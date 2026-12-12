@@ -1,0 +1,2 @@
+# Stratégie
+Contrôler structure et taille des libellés, identités et témoin sans inférence. Contrôler calcul du verdict par scénarios déterministes (PASS, faux choix sur PARK, refus, score insuffisant, latence, incomplet). Aucun benchmark sur Mac. Sur Oracle M01 PASS, exécuter une fois la release exacte, conserver stdout JSONL et hash du corpus. Si erreur, distinguer transport/qualité/latence, ne pas retester sur le même corpus jusqu'à réussite. L'intelligence utile sur un vrai projet reste M04.
