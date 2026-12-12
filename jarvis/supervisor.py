@@ -1,6 +1,7 @@
 """One bounded synthetic planning/execution cycle; model is advisory only."""
 from __future__ import annotations
 import os
+import tempfile
 from pathlib import Path
 from .core import Store, Refusal, digest, canonical, read_fixture
 from .memory import GitMemory
@@ -23,15 +24,21 @@ def stage(cache, source):
         raise Refusal("CACHE_NOT_ADMITTED")
     rootfd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
     try:
-        try:
-            fd=os.open(name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=rootfd)
-        except FileExistsError:
-            pass
-        else:
-            with os.fdopen(fd,"wb") as stream:
-                stream.write(source.data)
-                stream.flush()
-                os.fsync(stream.fileno())
+        # Publish only a completely written, fsynced file, without replacing an existing entry.
+        # A crash before link can leave an inert dot-prefixed temporary file, not a bad final cache.
+        if not (root/name).exists():
+            fd,tmp=tempfile.mkstemp(prefix=".stage-",dir=root)
+            try:
+                with os.fdopen(fd,"wb") as stream:
+                    stream.write(source.data)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                try:
+                    os.link(tmp,root/name,follow_symlinks=False)
+                except FileExistsError:
+                    pass
+            finally:
+                os.unlink(tmp)
         if digest(read_fixture(root,name))!=source.spec["source_sha"]:
             raise Refusal("CACHE_HASH_MISMATCH")
         return name

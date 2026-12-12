@@ -123,6 +123,8 @@ class Store:
                     valid = False
                 if not valid:
                     raise Refusal("RECEIPT_EVIDENCE_INVARIANT_FAILURE")
+            for row in self.db.execute("SELECT id FROM tasks"):
+                self.provenance(row["id"])
 
         except BaseException:
             self.db.close()
@@ -196,15 +198,24 @@ class Store:
                     if old is None or any(old.get(k)!=origin[k] for k in ("kind","source_name","source_sha","source_blob")):
                         raise Refusal("ORIGIN_NOT_BOUND")
                 return {"status": "NO_CHANGE_REQUIRED", "task_id": ident}
-            self.event("SUBMITTED", ident, **({"origin":origin} if origin is not None else {}))
+            self.event("SUBMITTED", ident, **({"origin":origin,"origin_sha256":digest(canonical(origin).encode())} if origin is not None else {}))
         return {"status": "PENDING", "task_id": ident}
 
     def provenance(self, task_id):
         rows=self.db.execute("SELECT detail FROM events WHERE task_id=? AND kind='SUBMITTED'",(task_id,)).fetchall()
         if len(rows)!=1:
             raise Refusal("ADMISSION_EVENT_INVARIANT_FAILURE")
-        detail=json.loads(rows[0]["detail"])
-        return detail.get("origin")
+        try:
+            detail=json.loads(rows[0]["detail"])
+            if detail=={}:
+                return None
+            if (not isinstance(detail,dict) or set(detail)!={"origin","origin_sha256"}
+                    or not isinstance(detail["origin"],dict)
+                    or digest(canonical(detail["origin"]).encode())!=detail["origin_sha256"]):
+                raise Refusal("ORIGIN_EVIDENCE_INVARIANT_FAILURE")
+            return detail["origin"]
+        except (ValueError,TypeError,KeyError) as exc:
+            raise Refusal("ORIGIN_EVIDENCE_INVARIANT_FAILURE") from exc
 
     def stop(self, project=None, value=True):
         with self.tx():
