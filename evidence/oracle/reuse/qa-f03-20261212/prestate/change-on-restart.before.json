@@ -1,0 +1,36 @@
+{
+  "changed": [
+    [
+      null,
+      "ready",
+      "https://github.com/fixture-owner/fixture-repo/pull/42",
+      "qa",
+      "cfcbcae06ec368ccd479e9cd9a319440",
+      "changed"
+    ],
+    {
+      "ok": true,
+      "classification": "success",
+      "head_sha": "2222222222222222222222222222222222222222",
+      "recovery": "fixture",
+      "owner_from_collector": "qa"
+    }
+  ],
+  "witness": [
+    [
+      null,
+      "ready",
+      "https://github.com/fixture-owner/fixture-repo/pull/42",
+      "qa",
+      "71cc2c01a33ce536799252b03809f540",
+      "witness"
+    ],
+    {
+      "ok": true,
+      "classification": "success",
+      "head_sha": "2222222222222222222222222222222222222222",
+      "recovery": "fixture",
+      "owner_from_collector": "qa"
+    }
+  ]
+}

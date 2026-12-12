@@ -1,0 +1,64 @@
+{
+  "body": [
+    [
+      null,
+      "ready",
+      "https://github.com/fixture-owner/fixture-repo/pull/42",
+      "qa",
+      "ad5fff31e6cc596f71fe006f118c6f39",
+      "body"
+    ],
+    {
+      "classification": "success",
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ok": true,
+      "owner_from_collector": "qa",
+      "recovery": "fixture"
+    }
+  ],
+  "negative": {
+    "events": [
+      {
+        "id": 4,
+        "kind": "pr_acceptance",
+        "payload": "{\"ok\": false, \"classification\": \"missing\", \"head_sha\": null, \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"negative\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"e424c453715d9492d90fb3a3cfaa9982\"}}",
+        "run_id": null
+      }
+    ],
+    "revision": "e424c453715d9492d90fb3a3cfaa9982"
+  },
+  "owner": [
+    [
+      null,
+      "ready",
+      "https://github.com/fixture-owner/fixture-repo/pull/42",
+      "qa",
+      "858b3a157f4b4bb3b872231f3e25f8f9",
+      "owner"
+    ],
+    {
+      "classification": "success",
+      "head_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ok": true,
+      "owner_from_collector": "qa",
+      "recovery": "fixture"
+    }
+  ],
+  "stable": [
+    [
+      null,
+      "ready",
+      "https://github.com/fixture-owner/fixture-repo/pull/42",
+      "qa",
+      "014a29d07ff146239b87e0661e9d96c3",
+      "stable"
+    ],
+    {
+      "classification": "success",
+      "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+      "ok": true,
+      "owner_from_collector": "qa",
+      "recovery": "fixture"
+    }
+  ]
+}

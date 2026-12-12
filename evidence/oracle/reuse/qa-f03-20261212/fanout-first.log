@@ -1,0 +1,44 @@
+test_A_native_entry_persistence_restart_and_dependency_wake (__main__.Fanout.test_A_native_entry_persistence_restart_and_dependency_wake) ... kanban.db (nominal.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+FANOUT ['t_5e6db1d8', 't_65f6dbc9', 't_dad707d9'] links 4 states ['todo', 'ready', 'ready'] root_events 1 subscriptions 4
+FANOUT_REPLAY_REJECTED task already decomposed or moved out of triage no additional rows
+ok
+test_B_malformed_aux_reply_has_no_storage_effect (__main__.Fanout.test_B_malformed_aux_reply_has_no_storage_effect) ... kanban.db (invalid.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+FANOUT_INVALID invalid dependency graph: child[0].parents[True] is not a valid index into children zero mutation
+ok
+test_C_atomic_rollback_storage_error_then_retry (__main__.Fanout.test_C_atomic_rollback_storage_error_then_retry) ... kanban.db (rollback.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+kanban DB /private/tmp/jarvis-qa-f03.ESyIM7F2/out/fanout/rollback.sqlite changed after this process initialized it (deleted, replaced or migrated externally); re-initializing.
+decompose: DB error on task root
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-qa-f03.ESyIM7F2/src/hermes_cli/kanban_decompose.py", line 284, in _apply_fanout
+    child_ids = decompose_triage_task(
+        conn,
+    ...<4 lines>...
+        auto_promote=routing.auto_promote,
+    )
+  File "/private/tmp/jarvis-qa-f03.ESyIM7F2/src/hermes_cli/kanban_db_graph.py", line 133, in decompose_triage_task
+    _insert_decomposed_child(conn, task_id, root_row, child, author, now)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/jarvis-qa-f03.ESyIM7F2/src/hermes_cli/kanban_db_graph.py", line 201, in _insert_decomposed_child
+    conn.execute(
+    ~~~~~~~~~~~~^
+        "INSERT INTO tasks "
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        ),
+        ^^
+    )
+    ^
+sqlite3.IntegrityError: fixture second insert failure
+FANOUT_ATOMIC_ROLLBACK DB error: IntegrityError zero mutation before retry
+kanban DB /private/tmp/jarvis-qa-f03.ESyIM7F2/out/fanout/rollback.sqlite changed after this process initialized it (deleted, replaced or migrated externally); re-initializing.
+FANOUT ['t_4c52f3ee', 't_e98dbe5b', 't_80b0afe6'] links 4 states ['todo', 'ready', 'ready'] root_events 1 subscriptions 4
+ok
+test_D_concurrent_fanout_same_root (__main__.Fanout.test_D_concurrent_fanout_same_root) ... kanban.db (concurrent.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+FANOUT ['t_ee7a5a49', 't_e7fe09b6', 't_760e811d'] links 4 states ['todo', 'ready', 'ready'] root_events 1 subscriptions 4
+FANOUT_CONCURRENT [True, False] single lineage event
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.520s
+
+OK

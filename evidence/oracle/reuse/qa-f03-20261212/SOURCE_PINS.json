@@ -1,0 +1,34 @@
+{
+  "jarvis_candidate": "237cb03c510ee33847c6260817452dc48b95ed72",
+  "jarvis_main_at_start": "5f3bb6dc215aaa4b9fe3437044f9a09682e2034e",
+  "hermes_release": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "patches": {
+    "02_store.patch": {"blob":"13035cccd737da5777f8850e50cc5886fb4d812d","sha256":"d4e06323d6269c053ab49addeed4c572b073d5aaa4e0b7e2b8071d1902cce6be"},
+    "01_graph.patch": {"blob":"e2eac5c983b1043bea976b48a9fd5e57a852ac50","sha256":"287054f87d7a6610bbf06c7b68cc337e3a19d561908b777897cd3fa4f67c3c8f"}
+  },
+  "original_blobs": {
+    "hermes_cli/kanban_db_connect.py":"3da95d714ed5fd1323acb2fb54e711127f7722b5",
+    "hermes_cli/kanban_pr_acceptance_store.py":"bbc56b6725c20c2f97bb88d3a879715b23d6572e",
+    "hermes_cli/kanban_pr_acceptance.py":"73ea1a5698b23233980047885f074166999b94a7",
+    "hermes_cli/kanban_db.py":"a2d337774b868f194f93f445f844ecc9c4b8d814",
+    "hermes_cli/sqlite_util.py":"b67d87c021d902df9dcfc7fd61e58cbbf2128cbb",
+    "hermes_cli/kanban_db_graph.py":"e3a1f306c46d076069c4c80334e04b4440aa1d18",
+    "hermes_cli/kanban_decompose.py":"47d280089ab00a9a9bd0d1325983226181e40a83",
+    "agent/deadline.py":"189fc0ebace45467c02d5ae44e1c888bf9549a5a",
+    "hermes_cli/kanban_db_schedule.py":"a18a06b51115646dafd3dc3f850be52d3942dccc",
+    "hermes_cli/sqlite_safe_read.py":"4ae73c2858e3409c7e01d98339e7d3514fc82d22",
+    "sqlite_support.py":"1cac31c0b09fe91b4725c5608e950a6cc73da1d1",
+    "hermes_cli/kanban_specify.py":"eefb92046754534a19a9221f8a3f99272c41af7c",
+    "hermes_time.py":"bfd738266a48ed83434a9ecbcf13580594741d7c",
+    "hermes_constants.py":"6440f9a8d3b7b474a4adb17c48a1272b184ee1ac",
+    "storage_errors.py":"b4184c118ed9a83f7657cef47218cba31b61c23f",
+    "persistence/core/errors.py":"b5ec8faf42ddcec9b911e778174d07a05c917ca0",
+    "persistence/core/identity.py":"a33c6364a6b66a21d88c4e6032500f66c5ef8498"
+  },
+  "patched_blobs": {
+    "hermes_cli/kanban_db_connect.py":"beb17c90b383c626a14d59f70082821062b6c586",
+    "hermes_cli/kanban_pr_acceptance_store.py":"0bc3d7e74e5a4eebf41d877d2c047135fb1a224b",
+    "hermes_cli/kanban_db_graph.py":"a3ecd70b12b8fc46f93a7b9c3919db25edf5db06",
+    "hermes_cli/kanban_decompose.py":"54b2f59c62677a0e5f9d437bf71dfebf397147aa"
+  }
+}

@@ -1,0 +1,46 @@
+test_A_migrate_real_legacy_and_partial_upgrade (__main__.QAStore.test_A_migrate_real_legacy_and_partial_upgrade) ... CHILD --legacy rc 0
+kanban.db (migration-0.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+LEGACY_PHASE migration-0.sqlite partial False history_run 1
+kanban.db (migration-0.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+MIGRATION False historical events unchanged 2 runs 1->2, triggers 2, reinit stable
+CHILD --legacy rc 0
+kanban.db (migration-1.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+LEGACY_PHASE migration-1.sqlite partial True history_run 1
+kanban.db (migration-1.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+MIGRATION True historical events unchanged 2 runs 1->2, triggers 2, reinit stable
+ok
+test_B_two_native_closers_same_snapshot (__main__.QAStore.test_B_two_native_closers_same_snapshot) ... kanban.db (concurrent.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+CLOSED race owner qa proofs 1 completed 1 ended_runs 1 head eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+RACE_RESULTS [True, False] collector_calls ['closer-0', 'closer-1'] run 1
+CHILD --retry-done rc 0
+ok
+test_C_reassign_and_version_during_collection_then_restart (__main__.QAStore.test_C_reassign_and_version_during_collection_then_restart) ... CLOSED race owner qa proofs 1 completed 1 ended_runs 1 head eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+kanban.db (concurrent.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+CHILD --collect-restart rc 0
+kanban.db (restart.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+RESTART_PHASE restart.sqlite owner/body rejected, stable captured, negative durable
+kanban.db (restart.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+CLOSED owner owner reviewer proofs 1 completed 1 ended_runs 1 head ffffffffffffffffffffffffffffffffffffffff
+CLOSED body owner qa proofs 1 completed 1 ended_runs 1 head 9999999999999999999999999999999999999999
+CLOSED stable owner qa proofs 1 completed 1 ended_runs 1 head cccccccccccccccccccccccccccccccccccccccc
+CLOSED negative owner qa proofs 2 completed 1 ended_runs 1 head 8888888888888888888888888888888888888888
+ok
+test_D_crash_before_commit_rolls_back_after_commit_not_repeated (__main__.QAStore.test_D_crash_before_commit_rolls_back_after_commit_not_repeated) ... kanban.db (crash-before.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+CHILD --crash rc 73
+CRASH_BEFORE_COMMIT 1 proof_present_inside_uncommitted_txn
+kanban.db (crash-before.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+CLOSED crash owner qa proofs 1 completed 1 ended_runs 1 head 7777777777777777777777777777777777777777
+kanban.db (crash-after.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+CHILD --crash rc 74
+CRASH_AFTER_COMMIT proof_and_completion_committed
+kanban.db (crash-after.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+CLOSED crash owner qa proofs 1 completed 1 ended_runs 1 head dddddddddddddddddddddddddddddddddddddddd
+ok
+test_E_parent_reopen_during_collection_does_not_consume_proof (__main__.QAStore.test_E_parent_reopen_during_collection_does_not_consume_proof) ... kanban.db (parent.sqlite): linked SQLite 3.50.4 (interpreter /usr/local/bin/python3) is vulnerable to the WAL-reset corruption bug (https://sqlite.org/wal.html#walresetbug) — using journal_mode=DELETE instead of enabling WAL. Upgrade to SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6); install a Python build bundled with SQLite 3.51.3+ (or backports 3.50.7 / 3.44.6) and restart Hermes. See `hermes doctor`. This warning fires once per process per database.
+CLOSED child owner qa proofs 1 completed 1 ended_runs 1 head 6666666666666666666666666666666666666666
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.085s
+
+OK

@@ -1,0 +1,1539 @@
+{
+  "databases": 12,
+  "files": {
+    "cases/change-on-restart.sqlite": {
+      "bytes": 122880,
+      "comments": [],
+      "events": [
+        {
+          "created_at": 1797094482,
+          "id": 1,
+          "kind": "assigned",
+          "payload": "{\"assignee\": \"reviewer\", \"from\": \"qa\"}",
+          "run_id": null,
+          "task_id": "changed"
+        },
+        {
+          "created_at": 1797094482,
+          "id": 2,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"3333333333333333333333333333333333333333\", \"recovery\": \"fixture\", \"owner_from_collector\": \"reviewer\", \"ownership\": {\"task_id\": \"changed\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"reviewer\", \"revision\": \"2801954d5c18da49006bef70b565a82e\"}}",
+          "run_id": null,
+          "task_id": "changed"
+        },
+        {
+          "created_at": 1797094482,
+          "id": 3,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 1,
+          "task_id": "changed"
+        },
+        {
+          "created_at": 1797094482,
+          "id": 4,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"2222222222222222222222222222222222222222\", \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"witness\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"71cc2c01a33ce536799252b03809f540\"}}",
+          "run_id": null,
+          "task_id": "witness"
+        },
+        {
+          "created_at": 1797094482,
+          "id": 5,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 2,
+          "task_id": "witness"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [],
+      "runs": [
+        {
+          "ended_at": 1797094482,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "reviewer",
+          "started_at": 1797094482,
+          "status": "completed",
+          "summary": "fixture verified",
+          "task_id": "changed"
+        },
+        {
+          "ended_at": 1797094482,
+          "id": 2,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 1797094482,
+          "status": "completed",
+          "summary": "fixture verified",
+          "task_id": "witness"
+        }
+      ],
+      "sha256": "683fcbda81a6963235822736637e288995eb76c4a6c874d5da6dab9b9b82fa84",
+      "subscriptions": [],
+      "tasks": [
+        {
+          "acceptance_revision": "4be8c4a167a745e89482cfe5b2a7ba6b",
+          "assignee": "reviewer",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "changed",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "7fbea4d434a34cbd4e5b610964f75ae5",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "witness",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "cases/concurrent.sqlite": {
+      "bytes": 122880,
+      "comments": [],
+      "events": [
+        {
+          "created_at": 1797094317,
+          "id": 1,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\", \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"race\", \"run_id\": 1, \"status\": \"running\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"0a7e5a0334855418824cec41216bf4e3\"}}",
+          "run_id": 1,
+          "task_id": "race"
+        },
+        {
+          "created_at": 1797094317,
+          "id": 2,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 1,
+          "task_id": "race"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [],
+      "runs": [
+        {
+          "ended_at": 1797094317,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 123,
+          "status": "done",
+          "summary": "fixture verified",
+          "task_id": "race"
+        }
+      ],
+      "sha256": "bfacdec9bb2fce591f7df34ae1de035f49653ffdede3d09171b76d14f5162b6c",
+      "subscriptions": [],
+      "tasks": [
+        {
+          "acceptance_revision": "05a0a750b825f2bd415bccbe3bc4d666",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "race",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "cases/crash-after.sqlite": {
+      "bytes": 122880,
+      "comments": [],
+      "events": [
+        {
+          "created_at": 1797094319,
+          "id": 1,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"dddddddddddddddddddddddddddddddddddddddd\", \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"crash\", \"run_id\": 1, \"status\": \"running\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"b1c96a79fe2deca006175d9fdf4fb834\"}}",
+          "run_id": 1,
+          "task_id": "crash"
+        },
+        {
+          "created_at": 1797094319,
+          "id": 2,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 1,
+          "task_id": "crash"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [],
+      "runs": [
+        {
+          "ended_at": 1797094319,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 123,
+          "status": "done",
+          "summary": "fixture verified",
+          "task_id": "crash"
+        }
+      ],
+      "sha256": "f12e7f09dc72c2207b4321b28ef463a76ef6acc5ebdc6066c9d456deb6d53508",
+      "subscriptions": [],
+      "tasks": [
+        {
+          "acceptance_revision": "7d58bf725816f09962538275b4eb19cd",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "crash",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "cases/crash-before.sqlite": {
+      "bytes": 122880,
+      "comments": [],
+      "events": [
+        {
+          "created_at": 1797094319,
+          "id": 1,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"7777777777777777777777777777777777777777\", \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"crash\", \"run_id\": 1, \"status\": \"running\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"3f80d49b4a1b9821280ed3b08b647de7\"}}",
+          "run_id": 1,
+          "task_id": "crash"
+        },
+        {
+          "created_at": 1797094319,
+          "id": 2,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 1,
+          "task_id": "crash"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [],
+      "runs": [
+        {
+          "ended_at": 1797094319,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 123,
+          "status": "done",
+          "summary": "fixture verified",
+          "task_id": "crash"
+        }
+      ],
+      "sha256": "1d578ab4595511d4a4502119da7d6a85cc50a40c3acda2818dc682c4bc796b1f",
+      "subscriptions": [],
+      "tasks": [
+        {
+          "acceptance_revision": "ff3c00c13d5835e15cd60460fcf0801b",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "crash",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "cases/migration-0.sqlite": {
+      "bytes": 126976,
+      "comments": [],
+      "events": [
+        {
+          "created_at": 1797094317,
+          "id": 1,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"head_sha\": \"1111111111111111111111111111111111111111\", \"historical\": true}",
+          "run_id": 1,
+          "task_id": "legacy-history"
+        },
+        {
+          "created_at": 1797094317,
+          "id": 2,
+          "kind": "completed",
+          "payload": "{\"history\": true}",
+          "run_id": 1,
+          "task_id": "legacy-history"
+        },
+        {
+          "created_at": 1797094317,
+          "id": 3,
+          "kind": "assigned",
+          "payload": "{\"assignee\": \"qa\", \"from\": \"reviewer\"}",
+          "run_id": null,
+          "task_id": "legacy-ready"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [],
+      "runs": [
+        {
+          "ended_at": 101,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 100,
+          "status": "done",
+          "summary": "history",
+          "task_id": "legacy-history"
+        },
+        {
+          "ended_at": null,
+          "id": 2,
+          "outcome": null,
+          "profile": "qa",
+          "started_at": 123,
+          "status": "running",
+          "summary": null,
+          "task_id": "legacy-live"
+        }
+      ],
+      "sha256": "f3ae2b1351a4468609a01e5af1116e0e59e996646e7ca0e42d8e815688e383d1",
+      "subscriptions": [],
+      "tasks": [
+        {
+          "acceptance_revision": "5e10df6ca0216a487455c29996f5e713",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "legacy-history",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "f925663cfbcdb0bfcd151f1f68fa049a",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": 2,
+          "id": "legacy-live",
+          "session_id": null,
+          "status": "running",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "9d9d716bed92b01141f8d5584b3b0b84",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "fixture-owner/fixture-repo",
+          "current_run_id": null,
+          "id": "legacy-ready",
+          "session_id": null,
+          "status": "ready",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "cases/migration-1.sqlite": {
+      "bytes": 126976,
+      "comments": [],
+      "events": [
+        {
+          "created_at": 1797094317,
+          "id": 1,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"head_sha\": \"1111111111111111111111111111111111111111\", \"historical\": true}",
+          "run_id": 1,
+          "task_id": "legacy-history"
+        },
+        {
+          "created_at": 1797094317,
+          "id": 2,
+          "kind": "completed",
+          "payload": "{\"history\": true}",
+          "run_id": 1,
+          "task_id": "legacy-history"
+        },
+        {
+          "created_at": 1797094317,
+          "id": 3,
+          "kind": "assigned",
+          "payload": "{\"assignee\": \"qa\", \"from\": \"reviewer\"}",
+          "run_id": null,
+          "task_id": "legacy-ready"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [],
+      "runs": [
+        {
+          "ended_at": 101,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 100,
+          "status": "done",
+          "summary": "history",
+          "task_id": "legacy-history"
+        },
+        {
+          "ended_at": null,
+          "id": 2,
+          "outcome": null,
+          "profile": "qa",
+          "started_at": 123,
+          "status": "running",
+          "summary": null,
+          "task_id": "legacy-live"
+        }
+      ],
+      "sha256": "79d83176fb99e0a0d679f72c17d4b70bb0c1686dbe3720d92f211fd3089bb9da",
+      "subscriptions": [],
+      "tasks": [
+        {
+          "acceptance_revision": "4695966b8ccc57f205942ca74962c7bd",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "legacy-history",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "bee738da351cd40a6cfad7006f4cc2bf",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": 2,
+          "id": "legacy-live",
+          "session_id": null,
+          "status": "running",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "645ff8d51ab585810c43a5c1571b7a46",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "fixture-owner/fixture-repo",
+          "current_run_id": null,
+          "id": "legacy-ready",
+          "session_id": null,
+          "status": "ready",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "cases/parent.sqlite": {
+      "bytes": 122880,
+      "comments": [],
+      "events": [
+        {
+          "created_at": 1797094319,
+          "id": 1,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"6666666666666666666666666666666666666666\", \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"child\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"5ab9eeaa22eb7d44a5c5ea69afcc9124\"}}",
+          "run_id": null,
+          "task_id": "child"
+        },
+        {
+          "created_at": 1797094319,
+          "id": 2,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 1,
+          "task_id": "child"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [
+        {
+          "child_id": "child",
+          "parent_id": "parent"
+        }
+      ],
+      "runs": [
+        {
+          "ended_at": 1797094319,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 1797094319,
+          "status": "completed",
+          "summary": "fixture verified",
+          "task_id": "child"
+        }
+      ],
+      "sha256": "a036bebb83abe90b262b2c43ef8c04c52b91daf200b232877f6e9beaf734fc93",
+      "subscriptions": [],
+      "tasks": [
+        {
+          "acceptance_revision": "85346defeddf0bc2fc6e79e97c3cb12f",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "child",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "4ba2bea8a6efaed8654b0581e51ad510",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "local-only",
+          "current_run_id": null,
+          "id": "parent",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "cases/restart.sqlite": {
+      "bytes": 122880,
+      "comments": [],
+      "events": [
+        {
+          "created_at": 1797094318,
+          "id": 1,
+          "kind": "assigned",
+          "payload": "{\"assignee\": \"reviewer\", \"from\": \"qa\"}",
+          "run_id": null,
+          "task_id": "owner"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 2,
+          "kind": "assigned",
+          "payload": "{\"assignee\": \"qa\", \"from\": \"qa\"}",
+          "run_id": null,
+          "task_id": "stable"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 3,
+          "kind": "assigned",
+          "payload": "{\"assignee\": \"reviewer\", \"from\": \"qa\"}",
+          "run_id": null,
+          "task_id": "unrelated"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 4,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": false, \"classification\": \"missing\", \"head_sha\": null, \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"negative\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"e424c453715d9492d90fb3a3cfaa9982\"}}",
+          "run_id": null,
+          "task_id": "negative"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 5,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"ffffffffffffffffffffffffffffffffffffffff\", \"recovery\": \"fixture\", \"owner_from_collector\": \"reviewer\", \"ownership\": {\"task_id\": \"owner\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"reviewer\", \"revision\": \"3f3d1197dfc509b2a2ce6eebdb0dcc2f\"}}",
+          "run_id": null,
+          "task_id": "owner"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 6,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 1,
+          "task_id": "owner"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 7,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"9999999999999999999999999999999999999999\", \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"body\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"0e05b66fcce04cdca5a00bacdd41becb\"}}",
+          "run_id": null,
+          "task_id": "body"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 8,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 2,
+          "task_id": "body"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 9,
+          "kind": "pr_acceptance",
+          "payload": "{\"classification\": \"success\", \"head_sha\": \"cccccccccccccccccccccccccccccccccccccccc\", \"ok\": true, \"owner_from_collector\": \"qa\", \"recovery\": \"fixture\", \"ownership\": {\"task_id\": \"stable\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"014a29d07ff146239b87e0661e9d96c3\"}}",
+          "run_id": null,
+          "task_id": "stable"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 10,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 3,
+          "task_id": "stable"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 11,
+          "kind": "pr_acceptance",
+          "payload": "{\"ok\": true, \"classification\": \"success\", \"head_sha\": \"8888888888888888888888888888888888888888\", \"recovery\": \"fixture\", \"owner_from_collector\": \"qa\", \"ownership\": {\"task_id\": \"negative\", \"run_id\": null, \"status\": \"ready\", \"contract\": \"https://github.com/fixture-owner/fixture-repo/pull/42\", \"assignee\": \"qa\", \"revision\": \"e424c453715d9492d90fb3a3cfaa9982\"}}",
+          "run_id": null,
+          "task_id": "negative"
+        },
+        {
+          "created_at": 1797094318,
+          "id": 12,
+          "kind": "completed",
+          "payload": "{\"result_len\": 16, \"summary\": \"fixture verified\"}",
+          "run_id": 4,
+          "task_id": "negative"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [],
+      "runs": [
+        {
+          "ended_at": 1797094318,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "reviewer",
+          "started_at": 1797094318,
+          "status": "completed",
+          "summary": "fixture verified",
+          "task_id": "owner"
+        },
+        {
+          "ended_at": 1797094318,
+          "id": 2,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 1797094318,
+          "status": "completed",
+          "summary": "fixture verified",
+          "task_id": "body"
+        },
+        {
+          "ended_at": 1797094318,
+          "id": 3,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 1797094318,
+          "status": "completed",
+          "summary": "fixture verified",
+          "task_id": "stable"
+        },
+        {
+          "ended_at": 1797094318,
+          "id": 4,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 1797094318,
+          "status": "completed",
+          "summary": "fixture verified",
+          "task_id": "negative"
+        }
+      ],
+      "sha256": "0842fd77f8fd53a32cd31ef18bb235abdbbc248f314fddf47131199bd8719cad",
+      "subscriptions": [],
+      "tasks": [
+        {
+          "acceptance_revision": "eb54e741f173ef5c3ff537bd8282bc7e",
+          "assignee": "qa",
+          "body": "revised specification",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "body",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "c69adc191f35d326b00db44f917762aa",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "negative",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "a8a4fb68f428fb672b2fd7dfbe59f644",
+          "assignee": "reviewer",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "owner",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "b411c6e4ac998da04ea9ed388e7ffcc3",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "stable",
+          "session_id": null,
+          "status": "done",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "a0e2d8034d5ae1e6fb7a6c077ba622cc",
+          "assignee": "reviewer",
+          "body": "fixture body",
+          "completion_contract": "https://github.com/fixture-owner/fixture-repo/pull/42",
+          "current_run_id": null,
+          "id": "unrelated",
+          "session_id": null,
+          "status": "ready",
+          "tenant": null,
+          "workspace_kind": "scratch",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "fanout/concurrent.sqlite": {
+      "bytes": 122880,
+      "comments": [
+        {
+          "author": "qa-fixture",
+          "body": "Decomposed into t_ee7a5a49, t_e7fe09b6, t_760e811d. Root will wake when all children complete.",
+          "task_id": "root"
+        }
+      ],
+      "events": [
+        {
+          "created_at": 1797094410,
+          "id": 1,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_ee7a5a49"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 2,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_e7fe09b6"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 3,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_760e811d"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 4,
+          "kind": "linked",
+          "payload": "{\"parent\": \"t_760e811d\", \"child\": \"t_ee7a5a49\"}",
+          "run_id": null,
+          "task_id": "t_ee7a5a49"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 5,
+          "kind": "decomposed",
+          "payload": "{\"child_ids\": [\"t_ee7a5a49\", \"t_e7fe09b6\", \"t_760e811d\"], \"root_assignee\": \"coordinateur\"}",
+          "run_id": null,
+          "task_id": "root"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 6,
+          "kind": "promoted",
+          "payload": null,
+          "run_id": null,
+          "task_id": "t_e7fe09b6"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 7,
+          "kind": "promoted",
+          "payload": null,
+          "run_id": null,
+          "task_id": "t_760e811d"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [
+        {
+          "child_id": "root",
+          "parent_id": "t_760e811d"
+        },
+        {
+          "child_id": "t_ee7a5a49",
+          "parent_id": "t_760e811d"
+        },
+        {
+          "child_id": "root",
+          "parent_id": "t_e7fe09b6"
+        },
+        {
+          "child_id": "root",
+          "parent_id": "t_ee7a5a49"
+        }
+      ],
+      "runs": [],
+      "sha256": "21bea4db85deec53d665b42b7c297f39518b2fc334cb55a48998a59a10b9dd6d",
+      "subscriptions": [
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 0,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "root"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 3,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_760e811d"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 2,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_e7fe09b6"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 1,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_ee7a5a49"
+        }
+      ],
+      "tasks": [
+        {
+          "acceptance_revision": "3245fced445792a689940ceb7f4e66b7",
+          "assignee": "coordinateur",
+          "body": "fixture body",
+          "completion_contract": "local-only",
+          "current_run_id": null,
+          "id": "root",
+          "session_id": "fixture-session",
+          "status": "todo",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": "/private/tmp/jarvis-qa-f03.ESyIM7F2/home/dummy-worktree"
+        },
+        {
+          "acceptance_revision": "7312aeae8eb907a094f5d9092c9686d6",
+          "assignee": "builder",
+          "body": "implement",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_760e811d",
+          "session_id": "fixture-session",
+          "status": "ready",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "874bc80eb6a73ce30802ee9ec491db5f",
+          "assignee": "qa",
+          "body": "docs",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_e7fe09b6",
+          "session_id": "fixture-session",
+          "status": "ready",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "fca7d3cb472c7ea6b647e492e83f50c1",
+          "assignee": "qa",
+          "body": "review evidence",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_ee7a5a49",
+          "session_id": "fixture-session",
+          "status": "todo",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "fanout/invalid.sqlite": {
+      "bytes": 122880,
+      "comments": [],
+      "events": [],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [],
+      "runs": [],
+      "sha256": "2f65ee0616df05f4bc70e63e913b529d8e472bceaf20795cd4d7db6516495a26",
+      "subscriptions": [
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 0,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "root"
+        }
+      ],
+      "tasks": [
+        {
+          "acceptance_revision": "36b1269b10c41de26822ab81b8ca8044",
+          "assignee": "qa",
+          "body": "fixture body",
+          "completion_contract": "local-only",
+          "current_run_id": null,
+          "id": "root",
+          "session_id": "fixture-session",
+          "status": "triage",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": "/private/tmp/jarvis-qa-f03.ESyIM7F2/home/dummy-worktree"
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "fanout/nominal.sqlite": {
+      "bytes": 122880,
+      "comments": [
+        {
+          "author": "qa-fixture",
+          "body": "Decomposed into t_5e6db1d8, t_65f6dbc9, t_dad707d9. Root will wake when all children complete.",
+          "task_id": "root"
+        }
+      ],
+      "events": [
+        {
+          "created_at": 1797094410,
+          "id": 1,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_5e6db1d8"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 2,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_65f6dbc9"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 3,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_dad707d9"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 4,
+          "kind": "linked",
+          "payload": "{\"parent\": \"t_dad707d9\", \"child\": \"t_5e6db1d8\"}",
+          "run_id": null,
+          "task_id": "t_5e6db1d8"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 5,
+          "kind": "decomposed",
+          "payload": "{\"child_ids\": [\"t_5e6db1d8\", \"t_65f6dbc9\", \"t_dad707d9\"], \"root_assignee\": \"coordinateur\"}",
+          "run_id": null,
+          "task_id": "root"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 6,
+          "kind": "promoted",
+          "payload": null,
+          "run_id": null,
+          "task_id": "t_65f6dbc9"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 7,
+          "kind": "promoted",
+          "payload": null,
+          "run_id": null,
+          "task_id": "t_dad707d9"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 8,
+          "kind": "completed",
+          "payload": "{\"result_len\": 12, \"summary\": \"fixture done\"}",
+          "run_id": 1,
+          "task_id": "t_dad707d9"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 9,
+          "kind": "promoted",
+          "payload": null,
+          "run_id": null,
+          "task_id": "t_5e6db1d8"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 10,
+          "kind": "completed",
+          "payload": "{\"result_len\": 12, \"summary\": \"fixture done\"}",
+          "run_id": 2,
+          "task_id": "t_65f6dbc9"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 11,
+          "kind": "completed",
+          "payload": "{\"result_len\": 12, \"summary\": \"fixture done\"}",
+          "run_id": 3,
+          "task_id": "t_5e6db1d8"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 12,
+          "kind": "promoted",
+          "payload": null,
+          "run_id": null,
+          "task_id": "root"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [
+        {
+          "child_id": "root",
+          "parent_id": "t_5e6db1d8"
+        },
+        {
+          "child_id": "root",
+          "parent_id": "t_65f6dbc9"
+        },
+        {
+          "child_id": "root",
+          "parent_id": "t_dad707d9"
+        },
+        {
+          "child_id": "t_5e6db1d8",
+          "parent_id": "t_dad707d9"
+        }
+      ],
+      "runs": [
+        {
+          "ended_at": 1797094410,
+          "id": 1,
+          "outcome": "completed",
+          "profile": "builder",
+          "started_at": 1797094410,
+          "status": "completed",
+          "summary": "fixture done",
+          "task_id": "t_dad707d9"
+        },
+        {
+          "ended_at": 1797094410,
+          "id": 2,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 1797094410,
+          "status": "completed",
+          "summary": "fixture done",
+          "task_id": "t_65f6dbc9"
+        },
+        {
+          "ended_at": 1797094410,
+          "id": 3,
+          "outcome": "completed",
+          "profile": "qa",
+          "started_at": 1797094410,
+          "status": "completed",
+          "summary": "fixture done",
+          "task_id": "t_5e6db1d8"
+        }
+      ],
+      "sha256": "f7b2d380d48274e86d648c72d6b6deaca66a5b2e05e8644711e37c37fe4db27d",
+      "subscriptions": [
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 0,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "root"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 1,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_5e6db1d8"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 2,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_65f6dbc9"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 3,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_dad707d9"
+        }
+      ],
+      "tasks": [
+        {
+          "acceptance_revision": "e7c1d27aef44ba5d804dff98c761ff03",
+          "assignee": "coordinateur",
+          "body": "fixture body",
+          "completion_contract": "local-only",
+          "current_run_id": null,
+          "id": "root",
+          "session_id": "fixture-session",
+          "status": "triage",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": "/private/tmp/jarvis-qa-f03.ESyIM7F2/home/dummy-worktree"
+        },
+        {
+          "acceptance_revision": "076b9f09b9f279bced9434c27f37c458",
+          "assignee": "qa",
+          "body": "review evidence",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_5e6db1d8",
+          "session_id": "fixture-session",
+          "status": "done",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "1ebdf349b900861a9c12d0ad7e0d95a6",
+          "assignee": "qa",
+          "body": "docs",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_65f6dbc9",
+          "session_id": "fixture-session",
+          "status": "done",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "0959bcd042cbbeae53a97cb3529dc3d7",
+          "assignee": "builder",
+          "body": "implement",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_dad707d9",
+          "session_id": "fixture-session",
+          "status": "done",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    },
+    "fanout/rollback.sqlite": {
+      "bytes": 126976,
+      "comments": [
+        {
+          "author": "qa-fixture",
+          "body": "Decomposed into t_4c52f3ee, t_e98dbe5b, t_80b0afe6. Root will wake when all children complete.",
+          "task_id": "root"
+        }
+      ],
+      "events": [
+        {
+          "created_at": 1797094410,
+          "id": 1,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_4c52f3ee"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 2,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_e98dbe5b"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 3,
+          "kind": "created",
+          "payload": "{\"by\": \"qa-fixture\", \"from_decompose_of\": \"root\"}",
+          "run_id": null,
+          "task_id": "t_80b0afe6"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 4,
+          "kind": "linked",
+          "payload": "{\"parent\": \"t_80b0afe6\", \"child\": \"t_4c52f3ee\"}",
+          "run_id": null,
+          "task_id": "t_4c52f3ee"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 5,
+          "kind": "decomposed",
+          "payload": "{\"child_ids\": [\"t_4c52f3ee\", \"t_e98dbe5b\", \"t_80b0afe6\"], \"root_assignee\": \"coordinateur\"}",
+          "run_id": null,
+          "task_id": "root"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 6,
+          "kind": "promoted",
+          "payload": null,
+          "run_id": null,
+          "task_id": "t_e98dbe5b"
+        },
+        {
+          "created_at": 1797094410,
+          "id": 7,
+          "kind": "promoted",
+          "payload": null,
+          "run_id": null,
+          "task_id": "t_80b0afe6"
+        }
+      ],
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "journal_mode": "delete",
+      "links": [
+        {
+          "child_id": "root",
+          "parent_id": "t_4c52f3ee"
+        },
+        {
+          "child_id": "root",
+          "parent_id": "t_80b0afe6"
+        },
+        {
+          "child_id": "t_4c52f3ee",
+          "parent_id": "t_80b0afe6"
+        },
+        {
+          "child_id": "root",
+          "parent_id": "t_e98dbe5b"
+        }
+      ],
+      "runs": [],
+      "sha256": "3c0f6c8211788efbebca4ae24e8f7ac152c589d3cec68c6ad94c5a32695b76ae",
+      "subscriptions": [
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 0,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "root"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 1,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_4c52f3ee"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 3,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_80b0afe6"
+        },
+        {
+          "chat_id": "fixture-chat",
+          "chat_type": "dm",
+          "delivery_mode": "notify",
+          "last_event_id": 2,
+          "notifier_profile": "qa",
+          "platform": "fixture",
+          "task_id": "t_e98dbe5b"
+        }
+      ],
+      "tasks": [
+        {
+          "acceptance_revision": "d4768b5890aff4b423ef9a0bc2c66b2b",
+          "assignee": "coordinateur",
+          "body": "fixture body",
+          "completion_contract": "local-only",
+          "current_run_id": null,
+          "id": "root",
+          "session_id": "fixture-session",
+          "status": "todo",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": "/private/tmp/jarvis-qa-f03.ESyIM7F2/home/dummy-worktree"
+        },
+        {
+          "acceptance_revision": "c396c4664de2af8c5f6d2dd76085d655",
+          "assignee": "qa",
+          "body": "review evidence",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_4c52f3ee",
+          "session_id": "fixture-session",
+          "status": "todo",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "f29c0b8bc2d5b4e5d6804a024b1cc540",
+          "assignee": "builder",
+          "body": "implement",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_80b0afe6",
+          "session_id": "fixture-session",
+          "status": "ready",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        },
+        {
+          "acceptance_revision": "3bac13de2e09cfc41cc86309a5b6ac3d",
+          "assignee": "qa",
+          "body": "docs",
+          "completion_contract": null,
+          "current_run_id": null,
+          "id": "t_e98dbe5b",
+          "session_id": "fixture-session",
+          "status": "ready",
+          "tenant": "fixture-tenant",
+          "workspace_kind": "worktree",
+          "workspace_path": null
+        }
+      ],
+      "triggers": [
+        {
+          "name": "tasks_acceptance_revision_insert",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_insert AFTER INSERT ON tasks BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        },
+        {
+          "name": "tasks_acceptance_revision_update",
+          "sql": "CREATE TRIGGER tasks_acceptance_revision_update AFTER UPDATE OF id, assignee, current_run_id, status, completion_contract, title, body, project_id, tenant, workspace_kind, workspace_path, branch_name, claim_lock, workflow_template_id, current_step_key, result ON tasks WHEN OLD.id IS NOT NEW.id OR OLD.assignee IS NOT NEW.assignee OR OLD.current_run_id IS NOT NEW.current_run_id OR OLD.status IS NOT NEW.status OR OLD.completion_contract IS NOT NEW.completion_contract OR OLD.title IS NOT NEW.title OR OLD.body IS NOT NEW.body OR OLD.project_id IS NOT NEW.project_id OR OLD.tenant IS NOT NEW.tenant OR OLD.workspace_kind IS NOT NEW.workspace_kind OR OLD.workspace_path IS NOT NEW.workspace_path OR OLD.branch_name IS NOT NEW.branch_name OR OLD.claim_lock IS NOT NEW.claim_lock OR OLD.workflow_template_id IS NOT NEW.workflow_template_id OR OLD.current_step_key IS NOT NEW.current_step_key OR OLD.result IS NOT NEW.result BEGIN UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) WHERE id=NEW.id; END"
+        }
+      ]
+    }
+  },
+  "scope": "synthetic native SQLite rows only",
+  "verdict": "PASS_READONLY_SQLITE"
+}
