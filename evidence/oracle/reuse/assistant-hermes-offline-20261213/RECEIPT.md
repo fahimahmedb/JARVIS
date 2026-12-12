@@ -1,0 +1,33 @@
+# ASSISTANT outillage Hermes — dépôt exact des pièces M02 — 2026-12-13
+
+Verdict auteur : PASS_SCOPE_OFFLINE_HANDOFF_PUBLISHED ; réception indépendante coordinateur encore due. Réponse au relais explicite du [coordinateur @ 8960fb82](https://github.com/fahimahmedb/JARVIS/blob/8960fb82c4c3a4d32d71036b250f1a26ff99eafa/evidence/oracle/reuse/COORD_HANDOFF_RECEPTION_20261213.md), blob 286c2fbda7940927ed4175dc19fb1547099253d1. Pas de nouveau lot de construction.
+
+## Autorité, base et périmètre
+
+OWNER a relayé la décision : déposer les octets déjà produits dans JARVIS privé, sans reconstruire ni rejouer. main lu à 57729a6b4f400e1587523e6879c7cd88b02cebcd, ETAT blob b04a21a7fe28dd63c780a09fa94621b9cf053c79 ; AGENTS 5d6ed5cbb51cf1859c4c7c60245e542998a2a5ce, MANDAT 37469364e8facdc24522be4dfac351eefff8d8df, ROADMAP de18c86fd82be2656f432fe4256a8d1d84836682, rôle ASSISTANT 4a2323f93e6ce171b4756ae3d34fb0316133f4e3, skills autonomous-execution/project-recovery/delivery/security/zero-cost relus. get_repo : dépôt id 1493880881, private, push=true, archived=false. Branche assistant dédiée créée depuis la base : assistant/hermes-offline-handoff-20261213. Écriture exclusivement dans evidence/oracle/reuse/assistant-hermes-offline-20261213/ ; pas de PR, merge, changement d'ETAT, droits ou protections. Commit messages [skip ci] ; aucun workflow lancé volontairement. Pas d'accès Oracle, Mac distant, modèle ou projet réel, aucun achat, installation, exécution native ou téléchargement de dépendance.
+
+## Octets d'origine et identité distante
+
+Archive originale de la livraison précédente : JARVIS_M02_Hermes_offline_preparation.zip, 16275 octets, SHA256 212e90ea468c44eaafb3c66f8b2887988e8b233b15c25ab1b3a83d135afdc55e, concordant avec la passation initiale. Contrôles de réception effectués dans ce tour : SHA256SUMS 4/4 OK, CRC ZIP sans erreur, 5/5 membres identiques octet pour octet aux fichiers locaux ; aucun helper/test historique rejoué. Les cinq membres exacts, non le conteneur ZIP, sont déposés. Le README reste l'original : ses mentions « non canonique » et « aucune modification GitHub » décrivent la mission initiale, non la présente transmission. Aucun fichier original édité.
+
+Avant mutation, le texte relu via Files (seul LF terminal omis par la lecture) a été comparé aux tailles et aux Git blobs recalculés depuis les originaux ; 5/5 concordants, y compris SHA256SUMS reconstitué à l'identique. Self-test SHA1 abc PASS. Écritures successives isolées, chaque blob relu après son commit ; relecture de l'ensemble au commit payload afb350f63b367697953f342018062439056bc6fc, SHA256 recalculés depuis le contenu distant (self-test SHA256 abc PASS), 5/5 concordants. Comparaison base...payload : ahead 5, behind 0, exactement cinq ajouts, zéro suppression. main relu après dépôt payload : 57729a6b4f400e1587523e6879c7cd88b02cebcd.
+
+| Fichier | Octets | Git blob | SHA256 |
+|---|---:|---|---|
+| README.md | 18112 | cc0fa020351e58609af130982ff063b30ea0d986 | 3a20f4f736f60e10d9480cef90a0183746e77d464c6c3e4a5562b3b2b30e6ead |
+| manifest.tsv | 6974 | 5815b285098f3a832ead2d5ce332bb3e1059d7ac | 29f67fb4c2e644af646328f374044c1c182372fd2c223a843e4c503d00021ff1 |
+| resolve_manifest.py | 5059 | b9d2b00b0d7734da6e97e136b8014711fa24420c | f6488778d890a201ee16d7a24ec945da1123ec2ba9b5c8330efb6a03233855ab |
+| VERIFICATION.txt | 446 | 45fc4b705c1febe9e66afd62c0b0bb253625ba61 | 46b2ffebbfe818498876da64d5a3b456abdb9f6e8cd2ee02ade60788ddd4794e |
+| SHA256SUMS | 324 | 6fa3a746e66ba68226efb5e8eaad0e99edd881c8 | f8c417d03a081d514932ed4c83f742b289f842b5508b1653af4ed583730ea30b |
+
+Commits de transmission : README ee8bb1e893feb1b9e3f7d83b636cd2311d8096ac ; manifeste ad977b52dd428c9e28657c2d160672432ae4916d ; helper 2e749e749fc70d68fc8fdd97801e95f01b9a8b84 ; vérification b008a05818cce165d1a05f9dc016012a7eca55e2 ; sommes afb350f63b367697953f342018062439056bc6fc. [Arbre payload immuable](https://github.com/fahimahmedb/JARVIS/tree/afb350f63b367697953f342018062439056bc6fc/evidence/oracle/reuse/assistant-hermes-offline-20261213).
+
+## Couverture et articulation avec les preuves postérieures
+
+Hermes v1.0.2 @ 750c82d8c6ea29fe0d431cd71d4baef86692eb64 ; pm/lock.json aebdcea15058750a7eb82f92b0c16e479fe474ac ; uv.lock 274f123cf618acc6ca87aaa55376dfb6f7abda34. Cible CPython 3.14.9+20261021 standard GNU/Linux aarch64, uv 0.13.5. Le manifeste statique couvre 76 candidats base (39 D + 37 T, 48691423 octets compressés), 1 B setuptools 84.1.0 (819380 octets) ; wheel 0.48.0 absent du lock racine, SHA256/taille inconnus si build editable retenu. 4/4 wheels du runtime PM recouvrent des fichiers de base. Aucune disponibilité physique des wheels ni compatibilité/import native démontrée. Archives Python/uv acquises PID 809038 et extraites statiquement PID 809211, non exécutées selon reçus ; Qwen P0 3/3 acquis séparément, pas de qualification Hermes. Tests du helper antérieurs sur fixtures seulement, consignés dans VERIFICATION.txt intact.
+
+Le reçu postérieur [COORD_NATIVE_PREFLIGHT_CACHE_REUSE @ fff7eeeb](https://github.com/fahimahmedb/JARVIS/blob/fff7eeeb467d119b68b47ea213178f14ae9fd339/evidence/oracle/reuse/COORD_NATIVE_PREFLIGHT_CACHE_REUSE_20261213.md), blob f4df50cd073cf457a8f5d9ff43b1a592d7033f98, est relu : préflight Linux PID 809520 et identité dédiée PID 809560 ; store PM local fetch-<sha256> réutilisable en théorie sous conditions, absence d'egress obligatoire, pas de facts forgé ni pm install nu. Cohérent avec les limites du README original ; le reçu coordinateur plus récent pilote les étapes de PM et l'ordre des admissions. Aucun arbitrage runtime par cet assistant. Le helper ne télécharge rien, ne valide que les métadonnées/stock explicitement désigné ; le mode offline et l'absence de fallback exigent un contrôle OS effectif. Un cache corrompu ou hors store peut déclencher une tentative réseau selon le reçu coordinateur. Ne pas traiter la présence d'un manifeste ou un exit 0 du helper sans inventaire comme une fermeture effective.
+
+## Passation
+
+PASS_SCOPE_OFFLINE_HANDOFF_PUBLISHED est une preuve de dépôt et de conservation des octets, non le verdict du coordinateur. Le coordinateur peut maintenant récupérer les cinq pièces par le commit payload ci-dessus, vérifier leurs SHA256 et décider de lever BLOCK_OUTILLAGE_HERMES_RECEIPT_UNAVAILABLE. UNKNOWN_WHEELHOUSE_AVAILABILITY, BLOCK_TOOLCHAIN_PINNED_NOT_DEMONSTRATED, BLOCK_REAL_M02 et admission native distincte restent ; le blocker build reste conditionnel au mode editable. Le principal choisit et exécute la suite, aucun test natif, modèle, téléchargement ou modification d'ETAT ici. Pas de nouvelle mission indépendante utile dans le périmètre assigné ; STOP sur objectif de transmission atteint, pas de travail asynchrone.
