@@ -1,0 +1,6 @@
+{
+  "citation_accepts_unbound_evidence": true,
+  "layout_nonfinite_accepted": true,
+  "layout_zero_page_accepted": true,
+  "rss_invalid_date_crashes_filter": true
+}
