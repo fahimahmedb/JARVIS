@@ -27,3 +27,9 @@ Sur le Mac, depuis la racine :
     python3 -m jarvis.pilot --workspace "$DEMO" status
 
 Le daemon lit les mandats Git synthétiques, admet un travail nouveau, produit des reçus et continue sans client. Le mode livré est déterministe et borné. Aucun modèle réel, service H24 ni accès réel aux projets.
+
+## Tableau de bord de recette (L09A)
+Après création et exécution d'un workspace synthétique :
+    python3 -m jarvis.dashboard --workspace "$DEMO" --port 0 --duration 120
+
+Ouvrir uniquement l'URL loopback affichée, depuis le Mac. Lecture seule, pas de service mobile exposé, pas d'authentification ni contrôle à distance ; le processus expire. La page affiche une observation, pas une preuve de liveness.

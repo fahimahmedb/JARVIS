@@ -1,0 +1,2 @@
+# L09A — tableau de bord local read-only
+Code/tests : 18cca26bfff04559112255ed6ac82472394a8423. 2/2 tests ciblés, PID 71781, log SHA256 89a712deaaa3544f74fbe71109fcc2a8487a3b5e8444c9d63e47937c1a4850dc. Vraies requêtes HTTP loopback sur processus CLI, HTML et JSON actuels, écritures/Host/origin refusés, XSS fixture échappée, arrêt à échéance sans client hostile. Pas d'authentification, aucune action HTTP, aucun port externe, iPhone/VPN/TLS non testés. Aucun service laissé actif. L09B BLOCK L11/L12.

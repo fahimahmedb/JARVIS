@@ -10,7 +10,9 @@ L05 : PARTIEL — L05A parcours autonome synthétique Git->admission->scheduler-
 L06 : PARTIEL — L06A cinq outils locaux typés, 5/5 tests ciblés ; evidence/lot-06/DELIVERY.md. L06B outils généraux et réels BLOCK L11.
 L07 : PARTIEL — L07A workers scoped et concurrence réelle, 5 nouveaux tests, 78 cumulés ; evidence/lot-07/DELIVERY.md. L07B agents IA et isolation OS non qualifiés.
 L08 : PARK — vrais projets hors pilote ; permissions et L11 requis.
-L09–L12 : non démarrés.
+L09 : PARTIEL — L09A dashboard local read-only, 2/2 tests ciblés ; evidence/lot-09/DELIVERY.md. L09B iPhone/authentification/commandes BLOCK.
+L10 : PARK — apprentissage sans corpus réel ni modèle qualifié, éviter métrique artificielle.
+L11–L12 : non démarrés.
 ## Preuves
 - Cadrage/besoins/SFD : d9f432a35acb54ef6dc41c6ef9877d2779d17391.
 - Développement : 1552fdb1423beb73ae9fe78279dafcb447905b37.
@@ -19,6 +21,6 @@ L09–L12 : non démarrés.
 ## Blocages et inconnues
 Oracle SSH précédemment bloqué ; état actuel, ressources et facturation UNKNOWN. Aucun contournement. Deuxième recherche en attente. Quotas et confidentialité des API gratuites non qualifiés. Revue indépendante UNKNOWN. Rulesets GitHub privés : BLOCK observé (HTTP 403, GitHub Pro ou dépôt public requis). Ne pas contourner ni acheter ; confidentialité conservée. Séparation technique des agents et protections serveur non garanties.
 ## Prochaine action
-Engager L09A interface de supervision locale en lecture seule ; L08 PARK. Qualifier sécurité et conditions de reprise, sans déploiement. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
+Engager L11A contrôles de sécurité locaux à valeur marginale ; L08/L10 PARK, Oracle non déployé. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
 ## Condition de réouverture
 Contradiction primaire, changement de code/contrat, incident ou nouvelle recherche changeant une décision. Pas de réaudit gratuit.
