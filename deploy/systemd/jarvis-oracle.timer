@@ -1,0 +1,11 @@
+[Unit]
+Description=JARVIS Oracle bounded autonomous ten-minute wakes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=10min
+AccuracySec=30s
+Unit=jarvis-oracle.service
+
+[Install]
+WantedBy=timers.target
