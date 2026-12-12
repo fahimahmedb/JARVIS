@@ -1,0 +1,16 @@
+{
+  "release": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "original_blobs": {
+    "hermes_cli/kanban_db_connect.py": "3da95d714ed5fd1323acb2fb54e711127f7722b5",
+    "hermes_cli/kanban_pr_acceptance_store.py": "bbc56b6725c20c2f97bb88d3a879715b23d6572e",
+    "hermes_cli/kanban_pr_acceptance.py": "73ea1a5698b23233980047885f074166999b94a7",
+    "hermes_cli/kanban_db.py": "a2d337774b868f194f93f445f844ecc9c4b8d814",
+    "hermes_cli/sqlite_util.py": "b67d87c021d902df9dcfc7fd61e58cbbf2128cbb"
+  },
+  "patched_blobs": {
+    "hermes_cli/kanban_db_connect.py": "beb17c90b383c626a14d59f70082821062b6c586",
+    "hermes_cli/kanban_pr_acceptance_store.py": "0bc3d7e74e5a4eebf41d877d2c047135fb1a224b"
+  },
+  "qa_commit": "eab56e7c9a10d6342f6f0d9a2566fdacacfd3443",
+  "qa_test_sha256": "3057bafaf54838cdef43fe4e72ec27e3724dcade7a50a7bf3d8737bf6544899d"
+}

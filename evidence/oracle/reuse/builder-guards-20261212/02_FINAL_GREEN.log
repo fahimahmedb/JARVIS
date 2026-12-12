@@ -1,0 +1,23 @@
+test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) ... ok
+test_aba_within_single_writer_transaction (__main__.StoreBuilder.test_aba_within_single_writer_transaction) ... ok
+test_bind_trigger_reassignment_blocks_before_collection (__main__.StoreBuilder.test_bind_trigger_reassignment_blocks_before_collection) ... ok
+test_bound_receipt_and_owner_metadata (__main__.StoreBuilder.test_bound_receipt_and_owner_metadata) ... ok
+test_cross_task_receipt_replay (__main__.StoreBuilder.test_cross_task_receipt_replay) ... ok
+test_delete_reinsert_same_identity (__main__.StoreBuilder.test_delete_reinsert_same_identity) ... ok
+test_migration_idempotent_and_backfill (__main__.StoreBuilder.test_migration_idempotent_and_backfill) ... ok
+test_missing_wrong_run_local_only_and_unassigned (__main__.StoreBuilder.test_missing_wrong_run_local_only_and_unassigned) ... ok
+test_native_complete_task_rejects_stale_then_rechecks (__main__.StoreBuilder.test_native_complete_task_rejects_stale_then_rechecks) ... ok
+test_native_write_transaction_fences_second_writer (__main__.StoreBuilder.test_native_write_transaction_fences_second_writer) ... ok
+test_negative_retained (__main__.StoreBuilder.test_negative_retained) ... ok
+test_noop_and_other_task_do_not_invalidate (__main__.StoreBuilder.test_noop_and_other_task_do_not_invalidate) ... ok
+test_pr_cannot_be_replaced (__main__.StoreBuilder.test_pr_cannot_be_replaced) ... ok
+test_reassignment_and_fresh_collection (__main__.StoreBuilder.test_reassignment_and_fresh_collection) ... ok
+test_reassignment_before_bind_transaction (__main__.StoreBuilder.test_reassignment_before_bind_transaction) ... ok
+test_record_requires_transaction (__main__.StoreBuilder.test_record_requires_transaction) ... ok
+test_run_status_contract_or_row_change (__main__.StoreBuilder.test_run_status_contract_or_row_change) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.059s
+
+OK
+STORE_FINAL_GREEN_EXIT=0

@@ -1,0 +1,197 @@
+test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) ... 
+  test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='assignee') ... FAIL
+  test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='status') ... FAIL
+  test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='current_run_id') ... FAIL
+  test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='completion_contract') ... FAIL
+  test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='body') ... FAIL
+  test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='title') ... FAIL
+  test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='claim_lock') ... FAIL
+test_bound_receipt_and_owner_metadata (__main__.StoreBuilder.test_bound_receipt_and_owner_metadata) ... ERROR
+test_cross_task_receipt_replay (__main__.StoreBuilder.test_cross_task_receipt_replay) ... FAIL
+test_delete_reinsert_same_identity (__main__.StoreBuilder.test_delete_reinsert_same_identity) ... FAIL
+test_migration_idempotent_and_backfill (__main__.StoreBuilder.test_migration_idempotent_and_backfill) ... ERROR
+test_missing_wrong_run_local_only_and_unassigned (__main__.StoreBuilder.test_missing_wrong_run_local_only_and_unassigned) ... FAIL
+test_native_complete_task_rejects_stale_then_rechecks (__main__.StoreBuilder.test_native_complete_task_rejects_stale_then_rechecks) ... FAIL
+test_native_write_transaction_fences_second_writer (__main__.StoreBuilder.test_native_write_transaction_fences_second_writer) ... ok
+test_negative_retained (__main__.StoreBuilder.test_negative_retained) ... ok
+test_noop_and_other_task_do_not_invalidate (__main__.StoreBuilder.test_noop_and_other_task_do_not_invalidate) ... ok
+test_pr_cannot_be_replaced (__main__.StoreBuilder.test_pr_cannot_be_replaced) ... ok
+test_reassignment_and_fresh_collection (__main__.StoreBuilder.test_reassignment_and_fresh_collection) ... 
+  test_reassignment_and_fresh_collection (__main__.StoreBuilder.test_reassignment_and_fresh_collection) (status='ready') ... FAIL
+  test_reassignment_and_fresh_collection (__main__.StoreBuilder.test_reassignment_and_fresh_collection) (status='blocked') ... FAIL
+  test_reassignment_and_fresh_collection (__main__.StoreBuilder.test_reassignment_and_fresh_collection) (status='review') ... FAIL
+test_record_requires_transaction (__main__.StoreBuilder.test_record_requires_transaction) ... FAIL
+test_run_status_contract_or_row_change (__main__.StoreBuilder.test_run_status_contract_or_row_change) ... ok
+
+======================================================================
+ERROR: test_bound_receipt_and_owner_metadata (__main__.StoreBuilder.test_bound_receipt_and_owner_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 102, in test_bound_receipt_and_owner_metadata
+    self.assertEqual(r["ownership"],{"task_id":"t","run_id":7,"status":"ready","contract":PR,"assignee":"qa","revision":self.row()["acceptance_revision"]})
+                                                                                                                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: No item with that key
+
+======================================================================
+ERROR: test_migration_idempotent_and_backfill (__main__.StoreBuilder.test_migration_idempotent_and_backfill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 153, in test_migration_idempotent_and_backfill
+    rev=row()["acceptance_revision"];self.assertRegex(rev,r"^[0-9a-f]{32}$")
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: No item with that key
+
+======================================================================
+FAIL: test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='assignee')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 95, in test_aba_mutations
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='status')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 95, in test_aba_mutations
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='current_run_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 95, in test_aba_mutations
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='completion_contract')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 95, in test_aba_mutations
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='body')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 95, in test_aba_mutations
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='title')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 95, in test_aba_mutations
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_aba_mutations (__main__.StoreBuilder.test_aba_mutations) (col='claim_lock')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 95, in test_aba_mutations
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_cross_task_receipt_replay (__main__.StoreBuilder.test_cross_task_receipt_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 137, in test_cross_task_receipt_replay
+    self.assertFalse(self.record(a,id="u"));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_delete_reinsert_same_identity (__main__.StoreBuilder.test_delete_reinsert_same_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 133, in test_delete_reinsert_same_identity
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_wrong_run_local_only_and_unassigned (__main__.StoreBuilder.test_missing_wrong_run_local_only_and_unassigned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 121, in test_missing_wrong_run_local_only_and_unassigned
+    self.assertIs(store.prepare_acceptance(self.c,"t",7,{"published_pr":PR}),False)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_pr_acceptance_store.py", line 35, in prepare_acceptance
+    return snapshot, collect_acceptance(contract, published_pr, assignee=assignee)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 14, in forbidden
+    def forbidden(*args,**kw):raise AssertionError("unexpected external action")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected external action
+
+======================================================================
+FAIL: test_native_complete_task_rejects_stale_then_rechecks (__main__.StoreBuilder.test_native_complete_task_rejects_stale_then_rechecks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 168, in test_native_complete_task_rejects_stale_then_rechecks
+    self.assertFalse(db.complete_task(self.c,"t",result="fixture",metadata={"published_pr":PR},expected_run_id=7))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reassignment_and_fresh_collection (__main__.StoreBuilder.test_reassignment_and_fresh_collection) (status='ready')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 83, in test_reassignment_and_fresh_collection
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reassignment_and_fresh_collection (__main__.StoreBuilder.test_reassignment_and_fresh_collection) (status='blocked')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 83, in test_reassignment_and_fresh_collection
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reassignment_and_fresh_collection (__main__.StoreBuilder.test_reassignment_and_fresh_collection) (status='review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 83, in test_reassignment_and_fresh_collection
+    self.assertFalse(self.record(a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_record_requires_transaction (__main__.StoreBuilder.test_record_requires_transaction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 161, in test_record_requires_transaction
+    self.assertFalse(store.record_acceptance(self.c,"t",a));self.assertEqual(self.events(),[])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.844s
+
+FAILED (failures=15, errors=2)
+STORE_RED_EXIT=1

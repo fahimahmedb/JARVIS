@@ -1,0 +1,15 @@
+test_bind_and_record (__main__.AdaptedStoreQA.test_bind_and_record) ... ok
+test_changed_run_status_contract_or_deleted (__main__.AdaptedStoreQA.test_changed_run_status_contract_or_deleted) ... ok
+test_missing_wrong_run_and_local_only (__main__.AdaptedStoreQA.test_missing_wrong_run_and_local_only) ... ok
+test_negative_receipt_retained (__main__.AdaptedStoreQA.test_negative_receipt_retained) ... ok
+test_pr_cannot_be_replaced (__main__.AdaptedStoreQA.test_pr_cannot_be_replaced) ... ok
+test_reassignment_invalidates_old_profile_proof (__main__.AdaptedStoreQA.test_reassignment_invalidates_old_profile_proof) ... OBS_REASSIGN ready accepted False success_events 0
+OBS_REASSIGN blocked accepted False success_events 0
+OBS_REASSIGN review accepted False success_events 0
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.335s
+
+OK
+STORE_QA_REPLAY_EXIT=0

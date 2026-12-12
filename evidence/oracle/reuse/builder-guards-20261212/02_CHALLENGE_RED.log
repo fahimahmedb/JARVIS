@@ -1,0 +1,32 @@
+test_bind_trigger_reassignment_blocks_before_collection (__main__.StoreBuilder.test_bind_trigger_reassignment_blocks_before_collection) ... FAIL
+test_reassignment_before_bind_transaction (__main__.StoreBuilder.test_reassignment_before_bind_transaction) ... ok
+test_aba_within_single_writer_transaction (__main__.StoreBuilder.test_aba_within_single_writer_transaction) ... ok
+
+======================================================================
+FAIL: test_bind_trigger_reassignment_blocks_before_collection (__main__.StoreBuilder.test_bind_trigger_reassignment_blocks_before_collection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 186, in test_bind_trigger_reassignment_blocks_before_collection
+    self.assertIs(store.prepare_acceptance(self.c,"t",7,{"published_pr":PR}),False)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_pr_acceptance_store.py", line 44, in prepare_acceptance
+    return snapshot, collect_acceptance(contract, published_pr, assignee=assignee)
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_store_builder.py", line 14, in forbidden
+    def forbidden(*args,**kw):raise AssertionError("unexpected external action")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected external action
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.153s
+
+FAILED (failures=1)
+CHALLENGE_RED_EXIT=1

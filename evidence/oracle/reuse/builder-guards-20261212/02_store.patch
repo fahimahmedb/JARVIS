@@ -1,0 +1,128 @@
+diff --git a/hermes_cli/kanban_db_connect.py b/hermes_cli/kanban_db_connect.py
+index 3da95d7..beb17c9 100644
+--- a/hermes_cli/kanban_db_connect.py
++++ b/hermes_cli/kanban_db_connect.py
+@@ -905,6 +905,7 @@ _LATER_TASK_COLUMNS = (
+     ("goal_mode", "goal_mode INTEGER NOT NULL DEFAULT 0"),
+     ("goal_max_turns", "goal_max_turns INTEGER"),
+     ("completion_contract", "completion_contract TEXT"),
++    ("acceptance_revision", "acceptance_revision TEXT"),
+     ("session_id", "session_id TEXT"),
+     # Typed block reason (VALID_BLOCK_KINDS); NULL = generic human blocker.
+     ("block_kind", "block_kind TEXT"),
+@@ -944,6 +945,36 @@ def _table_exists(conn: sqlite3.Connection, table: str) -> bool:
+     ).fetchone() is not None
+ 
+ 
++def _ensure_acceptance_revision(conn: sqlite3.Connection) -> None:
++    """Fence PR evidence across task mutations, including reassignment ABA."""
++    fields = (
++        "id", "assignee", "current_run_id", "status", "completion_contract",
++        "title", "body", "project_id", "tenant", "workspace_kind",
++        "workspace_path", "branch_name", "claim_lock", "workflow_template_id",
++        "current_step_key", "result",
++    )
++    changed = " OR ".join(f"OLD.{field} IS NOT NEW.{field}" for field in fields)
++    # No heartbeat churn: only changes to the task/ownership snapshot rotate
++    # the opaque revision. Insert also rotates it for a re-created task id.
++    with write_txn(conn):
++        conn.execute(
++            "CREATE TRIGGER IF NOT EXISTS tasks_acceptance_revision_insert "
++            "AFTER INSERT ON tasks BEGIN "
++            "UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) "
++            "WHERE id=NEW.id; END"
++        )
++        conn.execute(
++            "CREATE TRIGGER IF NOT EXISTS tasks_acceptance_revision_update "
++            f"AFTER UPDATE OF {', '.join(fields)} ON tasks WHEN {changed} BEGIN "
++            "UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) "
++            "WHERE id=NEW.id; END"
++        )
++        conn.execute(
++            "UPDATE tasks SET acceptance_revision=lower(hex(randomblob(16))) "
++            "WHERE acceptance_revision IS NULL"
++        )
++
++
+ def _migrate_add_optional_columns(conn: sqlite3.Connection) -> None:
+     """Add columns introduced after v1 to legacy DBs (called via ``init_db``)."""
+     cols = _column_names(conn, "tasks")
+@@ -971,6 +1002,7 @@ def _migrate_add_optional_columns(conn: sqlite3.Connection) -> None:
+                 _add_scheduled_until(conn, ddl)
+             else:
+                 _add_column_if_missing(conn, "tasks", name, ddl)
++    _ensure_acceptance_revision(conn)
+ 
+     # Indexes over additive ``tasks`` columns must be created AFTER the columns
+     # exist: ``executescript`` parses each statement against the live schema,
+diff --git a/hermes_cli/kanban_pr_acceptance_store.py b/hermes_cli/kanban_pr_acceptance_store.py
+index bbc56b6..0bc3d7e 100644
+--- a/hermes_cli/kanban_pr_acceptance_store.py
++++ b/hermes_cli/kanban_pr_acceptance_store.py
+@@ -6,7 +6,10 @@ from hermes_cli.kanban_pr_acceptance import _PR, collect_acceptance
+ 
+ 
+ def _snapshot(conn, task_id):
+-    row = conn.execute("SELECT current_run_id, status, completion_contract FROM tasks WHERE id=?", (task_id,)).fetchone()
++    row = conn.execute(
++        "SELECT current_run_id, status, completion_contract, assignee, "
++        "acceptance_revision, id FROM tasks WHERE id=?", (task_id,),
++    ).fetchone()
+     return tuple(row) if row else None
+ 
+ 
+@@ -14,11 +17,15 @@ def prepare_acceptance(conn, task_id, expected_run_id, metadata):
+     snapshot = _snapshot(conn, task_id)
+     if snapshot is None:
+         return False
+-    run_id, status, contract = snapshot
++    run_id, status, contract, assignee, revision, _ = snapshot
+     if not contract or contract == "local-only":
+         return None
+     if status not in {"running", "ready", "blocked", "review"} or (expected_run_id is not None and run_id != expected_run_id):
+         return False
++    # A PR proof must belong to a named responsible profile, never an ambient
++    # login. An unversioned board has not completed the required migration.
++    if not isinstance(assignee, str) or not assignee.strip() or not revision:
++        return False
+     published_pr = metadata.get("published_pr") if isinstance(metadata, dict) else None
+     match = _PR.fullmatch(published_pr) if isinstance(published_pr, str) else None
+     # Publication binds once. Retrying cannot replace the task's PR with a green sibling.
+@@ -27,11 +34,15 @@ def prepare_acceptance(conn, task_id, expected_run_id, metadata):
+             if _snapshot(conn, task_id) != snapshot:
+                 return False
+             conn.execute("UPDATE tasks SET completion_contract=? WHERE id=?", (published_pr, task_id))
+-        snapshot = (run_id, status, published_pr)
++            # Binding changes the revision; capture it under the same lock,
++            # before any reassignment can interleave with proof collection.
++            bound = _snapshot(conn, task_id)
++            if (bound is None or bound[:4] != (run_id, status, published_pr, assignee)
++                    or not bound[4] or bound[4] == revision or bound[5] != task_id):
++                return False
++            snapshot = bound
+         contract = published_pr
+-    # The assignee profile's gh login owns the repo: acceptance must not run as
+-    # the ambient login of whichever process completes the card (#122689).
+-    assignee = conn.execute("SELECT assignee FROM tasks WHERE id=?", (task_id,)).fetchone()["assignee"]
++    # Use the responsible profile from the snapshot, not a second read.
+     return snapshot, collect_acceptance(contract, published_pr, assignee=assignee)
+ 
+ 
+@@ -39,9 +50,15 @@ def record_acceptance(conn, task_id, acceptance):
+     """Called under complete_task's write_txn, before its terminal UPDATE."""
+     from hermes_cli.kanban_db import _append_event
+     snapshot, receipt = acceptance
+-    if _snapshot(conn, task_id) != snapshot:
++    if not conn.in_transaction or _snapshot(conn, task_id) != snapshot:
+         return False
+-    _append_event(conn, task_id, "pr_acceptance", receipt, run_id=snapshot[0])
++    run_id, status, contract, assignee, revision, snapshot_task = snapshot
++    # Bind persisted evidence to trusted DB ownership, not collector metadata.
++    receipt = {**receipt, "ownership": {
++        "task_id": snapshot_task, "run_id": run_id, "status": status,
++        "contract": contract, "assignee": assignee, "revision": revision,
++    }}
++    _append_event(conn, task_id, "pr_acceptance", receipt, run_id=run_id)
+     if not receipt["ok"]:
+         detail = f"PR acceptance {receipt['classification']}: {receipt.get('detail', '')} {receipt['recovery']}"
+         conn.execute("UPDATE tasks SET last_failure_error=? WHERE id=?", (detail, task_id))
