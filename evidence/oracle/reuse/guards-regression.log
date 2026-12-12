@@ -1,0 +1,14 @@
+test_arxiv_synthetic_transport (test_recovered_skills.RecoveredSkills.test_arxiv_synthetic_transport) ... ok
+test_atom (test_recovered_skills.RecoveredSkills.test_atom) ... ok
+test_citation_roundtrip_and_missing_quote (test_recovered_skills.RecoveredSkills.test_citation_roundtrip_and_missing_quote) ... ok
+test_discover_relative_and_dedup (test_recovered_skills.RecoveredSkills.test_discover_relative_and_dedup) ... ok
+test_form_layout_reject_bounds (test_recovered_skills.RecoveredSkills.test_form_layout_reject_bounds) ... ok
+test_form_layout_reject_overlap (test_recovered_skills.RecoveredSkills.test_form_layout_reject_overlap) ... ok
+test_form_layout_valid (test_recovered_skills.RecoveredSkills.test_form_layout_valid) ... ok
+test_json_feed (test_recovered_skills.RecoveredSkills.test_json_feed) ... ok
+test_rss_filter_and_timezone (test_recovered_skills.RecoveredSkills.test_rss_filter_and_timezone) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.028s
+
+OK

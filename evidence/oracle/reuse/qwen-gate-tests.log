@@ -1,0 +1,12 @@
+test_call_scope (test_qwen_tool_gate.QwenGateTests.test_call_scope) ... ok
+test_exact_call (test_qwen_tool_gate.QwenGateTests.test_exact_call) ... ok
+test_exact_final (test_qwen_tool_gate.QwenGateTests.test_exact_final) ... ok
+test_false_success_and_truncation (test_qwen_tool_gate.QwenGateTests.test_false_success_and_truncation) ... ok
+test_model_and_slot_identity (test_qwen_tool_gate.QwenGateTests.test_model_and_slot_identity) ... ok
+test_multiple_calls_and_text (test_qwen_tool_gate.QwenGateTests.test_multiple_calls_and_text) ... ok
+test_nonfinite_json (test_qwen_tool_gate.QwenGateTests.test_nonfinite_json) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

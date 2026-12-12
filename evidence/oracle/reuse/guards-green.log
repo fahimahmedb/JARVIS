@@ -1,0 +1,11 @@
+test_citation_changed_bytes_refused (test_recovered_skill_guards.GuardTests.test_citation_changed_bytes_refused) ... ok
+test_citation_independent_text_binding (test_recovered_skill_guards.GuardTests.test_citation_independent_text_binding) ... ok
+test_pdf_nonfinite_and_page (test_recovered_skill_guards.GuardTests.test_pdf_nonfinite_and_page) ... ok
+test_pdf_reuses_upstream_lint (test_recovered_skill_guards.GuardTests.test_pdf_reuses_upstream_lint) ... ok
+test_rss_invalid_cutoff_refused (test_recovered_skill_guards.GuardTests.test_rss_invalid_cutoff_refused) ... ok
+test_rss_isolates_bad_dates_and_normalizes (test_recovered_skill_guards.GuardTests.test_rss_isolates_bad_dates_and_normalizes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.026s
+
+OK
