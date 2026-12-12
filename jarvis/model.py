@@ -3,6 +3,10 @@ from __future__ import annotations
 import http.client
 import json
 import re
+import os
+import subprocess
+import sys
+from pathlib import Path
 from dataclasses import dataclass
 from .core import Refusal
 ID=re.compile(r"[0-9a-f]{64}\Z")
@@ -20,7 +24,7 @@ def unique_pairs(items):
 def strict_json(value):
     try:
         return json.loads(value,object_pairs_hook=unique_pairs,parse_constant=lambda x: (_ for _ in ()).throw(Refusal("NONFINITE_JSON")))
-    except (ValueError,TypeError,UnicodeError) as exc:
+    except (ValueError,TypeError,UnicodeError,RecursionError) as exc:
         raise Refusal("INVALID_JSON") from exc
 
 def candidates_checked(candidates):
@@ -56,11 +60,41 @@ class LocalBackend:
     port: int
     timeout: float=15
     max_tokens: int=128
+    wall_timeout: float=90
     def __post_init__(self):
-        if not isinstance(self.model,str) or not MODEL.fullmatch(self.model) or type(self.port) is not int or not 1<=self.port<=65535 or not .1<=self.timeout<=60 or type(self.max_tokens) is not int or not 16<=self.max_tokens<=512:
+        if (not isinstance(self.model,str) or not MODEL.fullmatch(self.model)
+            or type(self.port) is not int or not 1<=self.port<=65535
+            or type(self.timeout) not in (int,float) or not .1<=self.timeout<=120
+            or type(self.wall_timeout) not in (int,float) or not .5<=self.wall_timeout<=180
+            or self.timeout>self.wall_timeout or type(self.max_tokens) is not int or not 16<=self.max_tokens<=512):
             raise Refusal("INVALID_LOCAL_MODEL_CONFIG")
 
     def propose(self,candidates):
+        c=candidates_checked(candidates)
+        if not c:
+            return {"decision":"PARK","task_id":None}
+        envelope={"config":{"model":self.model,"port":self.port,"timeout":self.timeout,
+                            "max_tokens":self.max_tokens,"wall_timeout":self.wall_timeout},"candidates":c}
+        try:
+            p=subprocess.run([sys.executable,"-S","-B","-m","jarvis.model_transport"],
+                input=json.dumps(envelope,ensure_ascii=False).encode(),capture_output=True,
+                cwd=Path(__file__).resolve().parents[1],
+                env={"PATH":os.defpath,"LANG":"C","LC_ALL":"C"},timeout=self.wall_timeout)
+        except subprocess.TimeoutExpired as exc:
+            raise Refusal("MODEL_WALL_TIMEOUT") from exc
+        except OSError as exc:
+            raise Refusal("MODEL_TRANSPORT_UNAVAILABLE") from exc
+        if len(p.stdout)>LIMIT:
+            raise Refusal("MODEL_TRANSPORT_OUTPUT_LIMIT")
+        msg=strict_json(p.stdout)
+        if p.returncode!=0:
+            reason=msg.get("reason") if isinstance(msg,dict) else None
+            if not isinstance(reason,str) or len(reason)>120:
+                reason="MODEL_TRANSPORT_FAILED"
+            raise Refusal(reason)
+        return validate_proposal(msg,c)
+
+    def _transport(self,candidates):
         c=candidates_checked(candidates)
         if not c:
             return {"decision":"PARK","task_id":None}
