@@ -12,3 +12,5 @@
 9. Priorité Oracle-first (ADR-0003) : suivre les jalons transverses M01–M06 de ROADMAP.md ; ne pas dévier vers un développement Mac de substitution. Réconcilier état du serveur et preuves avant de préparer une bascule. Ne pas réexécuter un gate déjà réussi sans contradiction. Une commande OWNER en cours n'autorise ni double lancement ni estimation de succès.
 
 10. ADR-0004 : dissocier runtime agentique, modèle, preuve et infrastructure. Qualifier Hermes Kanban natif et NanoBot avant tout développement équivalent. GPT-OSS historique n'est qu'un canari ; ne pas le promouvoir sur présence ou conformité de format. Respecter les contraintes de contexte réel, coût, données et permissions.
+
+11. Extension OWNER F01–F30 dans docs/oracle/reuse/CAPABILITES.md : maximiser les fonctions natives à coût marginal nul. Lire le catalogue avant de construire. Ne pas activer les 185 skills en bloc : les 14 répertoires récupérés sont des références inertes ; contrôler dépendances, droits, effets, coûts et tests avant admission. Le profil de qualification généré n'est pas une sandbox ni une autorisation d'exécution. Un seul runtime agentique et un seul modèle actif au départ.

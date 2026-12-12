@@ -1,21 +1,21 @@
 # Roadmap BA — lots et critères de sortie
 L'avancement courant est uniquement dans ETAT.md. Chaque lot applique le cycle de MANDAT.md. Ordre par dépendances, sécurité transverse dès L00 ; les lots réversibles peuvent être qualifiés indépendamment sans contourner les critères.
 
-| ID | Capacité | Dépendances | Critère de sortie |
-|---|---|---|---|
-| L00 | Gouvernance et mémoire de développement | — | mandat, rôles, skills, état, preuves et dépôt privé vérifiés |
-| L01 | Socle transactionnel | L00 pour livraison formelle | file, baux, preuves, STOP, récupération et démonstration CLI synthétique |
-| L02 | Autonomie permanente | L01 | ordonnanceur borné, continuation sans client, crash/reprise, idle honnête, arrêt vérifié |
-| L03 | Moteur IA | L01, L11 pour accès externe | adapter local interchangeable, sorties contrôlées, benchmark utile, quotas fail-closed ; API optionnelle |
-| L04 | Mémoire des projets | L01 | lecture et réconciliation canonique par SHA, pas de deuxième canon, permissions vérifiées |
-| L05 | Superviseur intelligent | L02–L04 | choisit une prochaine action admissible, challenge et preuves, abstention, évaluation sur corpus tenu à part |
-| L06 | Outils opérationnels | L01, L11 pour chaque outil | adaptateurs terminal/Git/web/fichiers, permissions minimales, preuve et refus ; navigateur si utile |
-| L07 | Délégation multi-agents | L02–L06 | rôles, baux, isolement, absence de doublons, revue indépendante prouvée ou UNKNOWN |
-| L08 | Intégration projets réels | L04–L07, sécurité L11 | un projet en lecture seule puis écritures strictement autorisées ; recette projet par projet |
-| L09 | Interface iPhone | L02, L05, L11 | authentification, état, objectifs, STOP et reçus accessibles sans exposer de service public |
-| L10 | Amélioration continue | L05–L08 | apprentissage versionné avec corpus séparé et mesure du gain, rollback, pas d'auto-modification de politique |
-| L11 | Sécurité, coûts et confidentialité | transverse L00–L10 | permission réelle, isolation OS, injection, quota zéro, egress, récupération, pas de fuite ; condition de promotion, pas un chantier reporté |
-| L12 | Déploiement Oracle et recette | lots requis, inventaire Oracle, L11 | preuve déploiement exact, tests T01–T16 complets, endurance 24h/7j/30j, mobile, reprise, recette OWNER |
+| ID | Capacité | Dépendances | Critère de sortie | Extension réutilisable |
+|---|---|---|---|---|
+| L00 | Gouvernance et mémoire de développement | — | mandat, rôles, skills, état, preuves et dépôt privé vérifiés | F01 : profils canoniques |
+| L01 | Socle transactionnel | L00 pour livraison formelle | file, baux, preuves, STOP, récupération et démonstration CLI synthétique | F02 : file native, reprise/idempotence |
+| L02 | Autonomie permanente | L01 | ordonnanceur borné, continuation sans client, crash/reprise, idle honnête, arrêt vérifié | F02,F18,F19,F27 : réveils, veille et automatisation sans IA |
+| L03 | Moteur IA | L01, L11 pour accès externe | adapter local interchangeable, sorties contrôlées, benchmark utile, quotas fail-closed ; API optionnelle | F04,F05 : modèles locaux, option distante non admise |
+| L04 | Mémoire des projets | L01 | lecture et réconciliation canonique par SHA, pas de deuxième canon, permissions vérifiées | F01,F16,F17 : mémoire canonique et recherche locale |
+| L05 | Superviseur intelligent | L02–L04 | choisit une prochaine action admissible, challenge et preuves, abstention, évaluation sur corpus tenu à part | F03,F10,F29 : supervision utile, preuve et skills |
+| L06 | Outils opérationnels | L01, L11 pour chaque outil | adaptateurs terminal/Git/web/fichiers, permissions minimales, preuve et refus ; navigateur si utile | F06–F15,F18,F19,F27 : recherche, navigateur, documents, code, données et MCP |
+| L07 | Délégation multi-agents | L02–L06 | rôles, baux, isolement, absence de doublons, revue indépendante prouvée ou UNKNOWN | F02,F03 : délégation et revue native |
+| L08 | Intégration projets réels | L04–L07, sécurité L11 | un projet en lecture seule puis écritures strictement autorisées ; recette projet par projet | F11–F15,F28 : projets réels et intégrations autorisées |
+| L09 | Interface iPhone | L02, L05, L11 | authentification, état, objectifs, STOP et reçus accessibles sans exposer de service public | F20–F22 : webapp, alertes et voix |
+| L10 | Amélioration continue | L05–L08 | apprentissage versionné avec corpus séparé et mesure du gain, rollback, pas d'auto-modification de politique | F16,F17,F29 : amélioration mesurée |
+| L11 | Sécurité, coûts et confidentialité | transverse L00–L10 | permission réelle, isolation OS, injection, quota zéro, egress, récupération, pas de fuite ; condition de promotion, pas un chantier reporté | F05,F14,F23–F26 : droits, coût, isolation, sauvegarde et supply-chain |
+| L12 | Déploiement Oracle et recette | lots requis, inventaire Oracle, L11 | preuve déploiement exact, tests T01–T16 complets, endurance 24h/7j/30j, mobile, reprise, recette OWNER | F24,F25,F30 : déploiement, reprise et endurance |
 
 ## Ordonnancement Oracle-first — jalons transverses (ADR-0004)
 Les 13 lots restent inchangés. CONNECT un runtime agentique existant avant de construire ses équivalents. Le choix n'est pas lié au GPT-OSS de Quant-Trade.
@@ -30,5 +30,9 @@ Les 13 lots restent inchangés. CONNECT un runtime agentique existant avant de c
 | M06 | Extension multi-projets et recette (L06–L12) | intégrations au cas par cas, amélioration utile, restauration/endurance et recette OWNER |
 
 Le benchmark GPT-OSS déjà gelé reste une preuve historique de transport/décision bornée, pas le gate de sélection du cerveau. M03 spécifique GPT-OSS est PARK ; ne pas installer les unités historiques. Source de recherche et correspondance des lots : docs/oracle/reuse/REUSE.md. Réutiliser L01 pour les contrôles de preuve qui restent utiles ; pas de deuxième file d'orchestration. Mac administration/transfert seulement. Modèles distants gratuits facultatifs, non admis par défaut. Ne pas recommencer les lots synthétiques inchangés.
+
+## Extension de fonctionnalités réutilisables — 0 EUR
+Les 30 exigences F01–F30 dans [CAPABILITES.md](docs/oracle/reuse/CAPABILITES.md) enrichissent les lots ci-dessus, sans nouveau registre ni nouveau lot. Les 62 identités candidates et les 185 skills natifs sont inventoriés en preuves, 14 répertoires upstream récupérés, huit profils natifs générables.
+P0 d'abord, P1/P2 à la demande : un runtime principal et un modèle actif, pas d'empilement permanent de services. Le catalogue est une liste de réutilisation/admission, pas une déclaration de 30 fonctions livrées. Logiciels locaux sans quota commercial de requêtes ; ressources physiques et conditions de service restent des limites.
 
 Les API gratuites, la voix et l'automatisation navigateur ne sont pas des dépendances obligatoires du premier produit utile. Une alternative mieux prouvée peut remplacer une brique par ADR. Aucun nombre de lots clos ne représente à lui seul le pourcentage d'achèvement.
