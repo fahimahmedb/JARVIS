@@ -1,0 +1,2 @@
+# L05A — stratégie
+Créer projets synthétiques Git et cache/DB temporaires. Vérifier deux projets et quatre reçus avec provenance exacte, rotation, dédup après reopening, STOP, contrat invalide isolé, PARK et ID modèle non admissible, mutation HEAD durant proposition, mutation état durant proposition, cache altéré, provenance préexistante absente, priorité, contradiction de contrat, et absence de mutation Git source. Tests distincts du parcours CLI/démo de livraison. Exécuter suite complète ; vérifier RED/GREEN si défaut. Pas de modèle réel, pas de vrais projets ni de réseau.
