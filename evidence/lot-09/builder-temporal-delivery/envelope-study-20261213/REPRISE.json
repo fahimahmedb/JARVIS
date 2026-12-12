@@ -1,0 +1,24 @@
+{
+  "status": "STUDY_ONLY_NOT_ADMITTED",
+  "canonical_head_at_preparation": "69821ac3848192a64a4ccd1664351893af666de3",
+  "assembly": {
+    "commit": "424bdd9a38729a45643bc0a1a91d51806297e682",
+    "tree": "4208e0f930a9dc57f5d466c390292188a20d863e",
+    "reviewed_candidate": "2b84d604312959ab8481454d265dbf687d3fb74b",
+    "dashboard_blob": "f98d86959471532eaa6b1e2e0c7d3be8b6b719ce",
+    "receipt_commit": "22e6c362bb8bcd6cd8598b4e2a695739302d33c7",
+    "review_commit": "3dab46e85a82ce9c409040b9b38bb602de80be58",
+    "previous_passed": 54,
+    "previous_setup_errors": 3
+  },
+  "historical_profile_source_blob": "fcb96e730b87c0346f72b09ec58bf1193e2b31bc",
+  "methods": [
+    {"module": "test_pilot", "class": "PipelineTests", "method": "test_live_scheduler_discovers_new_git_commit_and_stop", "source_blob": "0b28c6c5fd283da259171722e3e8d3cc40991ca3"},
+    {"module": "test_pilot", "class": "PipelineTests", "method": "test_workspace_scope_and_catalog_validation", "source_blob": "0b28c6c5fd283da259171722e3e8d3cc40991ca3"},
+    {"module": "test_daemon", "class": "DaemonTests", "method": "test_detached_client_exits_before_new_work", "source_blob": "25332a4771cedabe52c616ff0f85a013097915fb"}
+  ],
+  "runtime_admission": {"profile_reviewed": false, "owner_scope_approved": false, "technical_permission_confirmed": false, "native_canaries_passed": false, "three_methods_admitted": false, "http_admitted": false},
+  "runtime_results": {"canaries_executed": 0, "methods_executed": 0, "http_executed": 0},
+  "blockers": ["BLOCK_LOCAL_REGRESSION_DEVNULL", "BLOCK_TEST_NETWORK_ISOLATION", "NO_ADMITTED_COMPATIBLE_ENVELOPE_IDENTIFIED"],
+  "scope": "Study artefact; not a permission token, runtime gate, or executable launcher. No main, Oracle, service, budget or test modification."
+}

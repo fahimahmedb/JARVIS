@@ -1,0 +1,5 @@
+Verification executed through GitHub connector, pinned ref 69821ac3848192a64a4ccd1664351893af666de3 (no candidate execution).
+PASS_EXACT_PROFILE_SOURCE_TEXT blob=fcb96e730b87c0346f72b09ec58bf1193e2b31bc length=529; reference PROFILE exact text after removal of its leading newline.
+PASS_SOURCE_SELECTOR_UNIQUE tests/test_pilot.py blob=0b28c6c5fd283da259171722e3e8d3cc40991ca3 definitions=2; test_live_scheduler_discovers_new_git_commit_and_stop:1; test_workspace_scope_and_catalog_validation:1
+PASS_SOURCE_SELECTOR_UNIQUE tests/test_daemon.py blob=25332a4771cedabe52c616ff0f85a013097915fb definitions=6; test_detached_client_exits_before_new_work:1
+Latest canon reread: ee843909a6bb2ca5ffccd8ef9bcbe66770f4c80c; ETAT blob e07072931bfe0929b78e751e3f93e0e1a2e678d4; L09A admission gates unchanged; Builder delivery branch remains 22e6c362bb8bcd6cd8598b4e2a695739302d33c7.
