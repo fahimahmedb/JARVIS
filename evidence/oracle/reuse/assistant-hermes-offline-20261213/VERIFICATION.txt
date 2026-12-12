@@ -1,0 +1,8 @@
+PASS Git blob fixture
+PASS exact metadata match and filename
+PASS rejects wrong digest
+PASS inventory missing/valid/bad digest/bad size/symlink
+PASS rejects non-lock-host URL
+PASS TSV transcription FNV-1a64 8f62b9840f45dc2e, 6974 bytes (not a cryptographic proof)
+PASS 39 direct + 37 transitive + 1 build; base total 48691423 bytes
+No actual checkout, Oracle, native packages, model, install or network operations executed by local helper tests.
