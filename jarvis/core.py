@@ -217,20 +217,42 @@ class Store:
         except (ValueError,TypeError,KeyError) as exc:
             raise Refusal("ORIGIN_EVIDENCE_INVARIANT_FAILURE") from exc
 
-    def stop(self, project=None, value=True):
+    def stop(self, project=None, value=True, *, expected_event_count=None, register=False, actor=None):
+        if type(value) is not bool or (project is not None and (not isinstance(project,str) or not SAFE_NAME.fullmatch(project))):
+            raise Refusal("INVALID_STOP_REQUEST")
+        if expected_event_count is not None and (type(expected_event_count) is not int or expected_event_count<0):
+            raise Refusal("INVALID_STOP_CAS")
+        if actor is not None and actor!="OWNER_HTTP_LOCAL":
+            raise Refusal("INVALID_STOP_ACTOR")
         with self.tx():
+            if expected_event_count is not None and self.db.execute("SELECT count(*) FROM events").fetchone()[0]!=expected_event_count:
+                raise Refusal("STALE_CONTROL_SNAPSHOT")
             if project is None:
-                self.db.execute("UPDATE control SET stopped=? WHERE id=1", (int(value),))
-                where, args = "", ()
+                before=self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]
+                where,args="",()
             else:
-                if not self.db.execute("SELECT 1 FROM projects WHERE id=?", (project,)).fetchone():
-                    raise Refusal("UNKNOWN_PROJECT")
-                self.db.execute("UPDATE projects SET stopped=? WHERE id=?", (int(value), project))
-                where, args = " AND project=?", (project,)
+                row=self.db.execute("SELECT stopped FROM projects WHERE id=?",(project,)).fetchone()
+                if row is None:
+                    if not register or actor!="OWNER_HTTP_LOCAL":
+                        raise Refusal("UNKNOWN_PROJECT")
+                    self.db.execute("INSERT INTO projects(id) VALUES(?)",(project,))
+                    self.event("PROJECT_REGISTERED",project=project,actor=actor)
+                    before=0
+                else:
+                    before=row[0]
+                where,args=" AND project=?",(project,)
+            if expected_event_count is not None and before==int(value):
+                return {"status":"NO_CHANGE_REQUIRED","project":project,"stopped":value}
+            if project is None:
+                self.db.execute("UPDATE control SET stopped=? WHERE id=1",(int(value),))
+            else:
+                self.db.execute("UPDATE projects SET stopped=? WHERE id=?",(int(value),project))
             if value:
-                # A stale worker cannot finalize after STOP, even after resume.
-                self.db.execute("UPDATE tasks SET status='PENDING', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_REVOKED' WHERE status='LEASED'" + where, args)
-            self.event("STOP" if value else "RESUME", project=project)
+                self.db.execute("UPDATE tasks SET status='PENDING', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_REVOKED' WHERE status='LEASED'"+where,args)
+            detail={"project":project}
+            if actor is not None:detail["actor"]=actor
+            self.event("STOP" if value else "RESUME",**detail)
+            return {"status":"STOP" if value else "RESUME","project":project,"stopped":value}
 
     def unpark(self, capability):
         if capability not in CAPS:
