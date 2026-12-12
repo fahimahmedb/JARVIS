@@ -1,0 +1,4 @@
+# Préparation M02/M03 — 2026-12-12
+M02 : corpus SHA256 861e575f48a39c7c0f3ccfb80086e02328107539f44fa646c97ec809b6c87267, 10 cas, témoin première tâche 3/10, 6 contrôles de calcul de verdict PASS (PID 78737). Baseline docs et code da0de0f4a831167fae7cec371f423063b0af04db. Aucun appel de modèle.
+M03 : code et unités préparés, commit 60089474c8d6b7b42675302d176f5ebf2a117893. PID 79131 : compilation et contrôle factory workspace, refus écrasement et chemin hors scope PASS. Service Linux, restrictions, user, timer et wake réel non exécutés ni installés.
+M01 : PID SSH 77982 terminé selon contrôle Mac PID 78782 ; sortie terminale non disponible via ce contrôle. Vérificateur de reçu et script M02 conditionnel préparés, syntaxe vérifiée ; exécution Oracle requise. L'absence du PID n'est pas preuve de succès ni du retour du timer. Aucun nouveau modèle ni service sur Mac, aucune mutation Oracle par l'agent.
