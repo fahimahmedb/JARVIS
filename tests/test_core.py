@@ -4,6 +4,7 @@ import json
 import multiprocessing as mp
 import os
 import sqlite3
+from contextlib import closing
 import subprocess
 import sys
 import tempfile
@@ -261,7 +262,7 @@ with Store(Path(sys.argv[1]), Path(sys.argv[2])) as s:
         self.submit()
         self.store.run_once()
         self.store.close()
-        with sqlite3.connect(self.db) as tamper:
+        with closing(sqlite3.connect(self.db)) as tamper, tamper:
             tamper.execute("DELETE FROM receipts")
         with self.assertRaisesRegex(Refusal, "RECEIPT_INVARIANT"):
             Store(self.db, self.fixtures)

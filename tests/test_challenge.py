@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 import subprocess
 import sys
 import tempfile
@@ -32,7 +33,7 @@ class ChallengeTests(unittest.TestCase):
     def test_receipt_content_corruption_refused(self):
         self.assertEqual(self.store.run_once()["status"], "DONE_VERIFIED")
         self.store.close()
-        with sqlite3.connect(self.db) as tamper:
+        with closing(sqlite3.connect(self.db)) as tamper, tamper:
             tamper.execute("UPDATE receipts SET evidence=?", (json.dumps({
                 "op": "line_count", "input": "a.txt", "expected": 2,
                 "result": 2, "source_sha256": "0"*64, "source_bytes": 8

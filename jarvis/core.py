@@ -151,7 +151,7 @@ class Store:
         self.db.execute("INSERT INTO events(at,kind,task_id,detail) VALUES(?,?,?,?)",
                         (time.time(), kind, task_id, canonical(detail)))
 
-    def submit(self, project, op, name, expected, source_sha, label="", priority=0, capability="local"):
+    def submit(self, project, op, name, expected, source_sha, label="", priority=0, capability="local", *, origin=None, observed_event_count=None):
         if not SAFE_NAME.fullmatch(project) or not SAFE_NAME.fullmatch(name):
             raise Refusal("INVALID_ID_OR_INPUT")
         if op not in OPS or capability not in CAPS or type(priority) is not int:
@@ -166,7 +166,23 @@ class Store:
         # Same frozen input is one operation. Changing the expected answer or capability
         # does not create another independently creditable task.
         ident = digest(canonical([project, op, name, source_sha]).encode())
+        if origin is not None:
+            if (not isinstance(origin, dict) or set(origin)!={"kind","commit","manifest_blob","source_blob","source_name","source_sha"}
+                    or origin["kind"]!="git-synthetic" or origin["source_sha"]!=source_sha
+                    or any(not isinstance(origin[k],str) or not re.fullmatch(r"[a-f0-9]{40}",origin[k]) for k in ("commit","manifest_blob","source_blob"))
+                    or not isinstance(origin["source_name"],str) or not SAFE_NAME.fullmatch(origin["source_name"])):
+                raise Refusal("INVALID_GIT_ORIGIN")
+            if type(observed_event_count) is not int or observed_event_count<0:
+                raise Refusal("MISSING_ADMISSION_CAS")
         with self.tx():
+            if origin is not None:
+                if self.db.execute("SELECT count(*) FROM events").fetchone()[0]!=observed_event_count:
+                    raise Refusal("STALE_QUEUE_SNAPSHOT")
+                if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+                    raise Refusal("GLOBAL_STOP")
+                p=self.db.execute("SELECT stopped FROM projects WHERE id=?",(project,)).fetchone()
+                if p and p["stopped"]:
+                    raise Refusal("PROJECT_STOP")
             self.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (project,))
             cursor = self.db.execute(
                 "INSERT OR IGNORE INTO tasks(id,project,op,input,source_sha,expected,label,priority,capability,status) VALUES(?,?,?,?,?,?,?,?,?,?)",
@@ -175,9 +191,20 @@ class Store:
                 existing = self.db.execute("SELECT expected,capability FROM tasks WHERE id=?", (ident,)).fetchone()
                 if existing["expected"] != canonical(expected) or existing["capability"] != capability:
                     raise Refusal("CONFLICTING_ADMISSION")
+                if origin is not None:
+                    old=self.provenance(ident)
+                    if old is None or any(old.get(k)!=origin[k] for k in ("kind","source_name","source_sha","source_blob")):
+                        raise Refusal("ORIGIN_NOT_BOUND")
                 return {"status": "NO_CHANGE_REQUIRED", "task_id": ident}
-            self.event("SUBMITTED", ident)
+            self.event("SUBMITTED", ident, **({"origin":origin} if origin is not None else {}))
         return {"status": "PENDING", "task_id": ident}
+
+    def provenance(self, task_id):
+        rows=self.db.execute("SELECT detail FROM events WHERE task_id=? AND kind='SUBMITTED'",(task_id,)).fetchall()
+        if len(rows)!=1:
+            raise Refusal("ADMISSION_EVENT_INVARIANT_FAILURE")
+        detail=json.loads(rows[0]["detail"])
+        return detail.get("origin")
 
     def stop(self, project=None, value=True):
         with self.tx():
