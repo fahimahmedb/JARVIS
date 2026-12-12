@@ -1,0 +1,22 @@
+test_auth_failure_is_not_green (__main__.PrQA.test_auth_failure_is_not_green) ... ok
+test_closed_pr_initial (__main__.PrQA.test_closed_pr_initial) ... ok
+test_exact_head_app_success_and_reread (__main__.PrQA.test_exact_head_app_success_and_reread) ... ok
+test_head_base_changes_during_collection (__main__.PrQA.test_head_base_changes_during_collection) ... ok
+test_incomplete_pagination (__main__.PrQA.test_incomplete_pagination) ... ok
+test_local_only_does_not_prove_completion (__main__.PrQA.test_local_only_does_not_prove_completion) ... ok
+test_no_required_checks (__main__.PrQA.test_no_required_checks) ... ok
+test_required_check_missing (__main__.PrQA.test_required_check_missing) ... ok
+test_ruleset_required_checks_merge (__main__.PrQA.test_ruleset_required_checks_merge) ... ok
+test_stale_pending_failed_check (__main__.PrQA.test_stale_pending_failed_check) ... ok
+test_validate_contract_and_wrong_publication (__main__.PrQA.test_validate_contract_and_wrong_publication) ... ok
+test_wrong_app_or_status_not_attributable (__main__.PrQA.test_wrong_app_or_status_not_attributable) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.018s
+
+OK
+PASS_HOST_HOME_READ_DENIED
+PASS_SOCKET_BIND_DENIED
+PASS_CLEAN_ENV
+OBS: native PR collection does not turn local-only into proof; terminal integration not tested
+PR_QA_EXIT=0
