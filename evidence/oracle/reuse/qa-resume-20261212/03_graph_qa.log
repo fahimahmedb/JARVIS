@@ -1,0 +1,68 @@
+test_dag (__main__.GraphQA.test_dag) ... ok
+test_manual_move_is_not_completion_proof (__main__.GraphQA.test_manual_move_is_not_completion_proof) ... ok
+test_parked_and_triage (__main__.GraphQA.test_parked_and_triage) ... ok
+test_reject_cycle_self_outofrange_invalid (__main__.GraphQA.test_reject_cycle_self_outofrange_invalid) ... ok
+test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) ... 
+  test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents=[False]) ... FAIL
+  test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents=[True]) ... FAIL
+  test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents=0) ... FAIL
+  test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents=False) ... FAIL
+  test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents='') ... FAIL
+test_tenant_order_and_override (__main__.GraphQA.test_tenant_order_and_override) ... ok
+test_wait_for_all_done (__main__.GraphQA.test_wait_for_all_done) ... ok
+test_workflow_columns_archive (__main__.GraphQA.test_workflow_columns_archive) ... ok
+
+======================================================================
+FAIL: test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents=[False])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-native-qa.uRVmfUM8/03_graph_qa.py", line 95, in test_strict_parent_index_contract
+    with self.subTest(parents=parents),self.assertRaises(ValueError):
+                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents=[True])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-native-qa.uRVmfUM8/03_graph_qa.py", line 95, in test_strict_parent_index_contract
+    with self.subTest(parents=parents),self.assertRaises(ValueError):
+                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-native-qa.uRVmfUM8/03_graph_qa.py", line 95, in test_strict_parent_index_contract
+    with self.subTest(parents=parents),self.assertRaises(ValueError):
+                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-native-qa.uRVmfUM8/03_graph_qa.py", line 95, in test_strict_parent_index_contract
+    with self.subTest(parents=parents),self.assertRaises(ValueError):
+                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_index_contract (__main__.GraphQA.test_strict_parent_index_contract) (parents='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-native-qa.uRVmfUM8/03_graph_qa.py", line 95, in test_strict_parent_index_contract
+    with self.subTest(parents=parents),self.assertRaises(ValueError):
+                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.023s
+
+FAILED (failures=5)
+PASS_HOST_HOME_READ_DENIED
+PASS_SOCKET_BIND_DENIED
+PASS_CLEAN_ENV
+OBS_MANUAL_READY_DONE_ALLOWED: workflow alone is not proof gate
+GRAPH_QA_EXIT=1

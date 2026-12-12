@@ -1,0 +1,20 @@
+{
+  "release": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "files": {
+    "kanban_workflow.py": {
+      "blob": "8f3ca6badbe5c01bca98f693e0b084ef3deeaf98",
+      "sha256": "fb7f9d33dc989767ebb24424e95265862b31f6f8bf9370bd0a4d7318639a3e1d",
+      "bytes": 6233
+    },
+    "kanban_db_graph.py": {
+      "blob": "e3a1f306c46d076069c4c80334e04b4440aa1d18",
+      "sha256": "b3aada2c8ec77fa0b4bcdcd6be084e2e91b9c9d57c68f7200b872232b94360ed",
+      "bytes": 9012
+    },
+    "kanban_pr_acceptance.py": {
+      "blob": "73ea1a5698b23233980047885f074166999b94a7",
+      "sha256": "6c9fc262137c8fba3c87c15e1ef67940105b1860a814dd4d0e95cb461c368da3",
+      "bytes": 14839
+    }
+  }
+}
