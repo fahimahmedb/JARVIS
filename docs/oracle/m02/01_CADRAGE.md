@@ -1,0 +1,2 @@
+# M02 — qualification décisionnelle sur Oracle
+L03/L05/L10. M01 prouve uniquement la compatibilité et le transport. Le besoin réel est de sélectionner une action utile selon le mandat, de refuser un travail sans preuve, et d'éviter les doublons. Réutiliser GPT-OSS et LocalBackend. Aucun autre modèle, aucun service facturé. Le corpus est synthétique et gelé avant observation, distinct du hash/comptage M01. Le test ne confère aucune autorité d'exécution ni aucune preuve d'intelligence générale.
