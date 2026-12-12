@@ -18,3 +18,12 @@ Python standard, aucun package à installer. Depuis la racine :
     python3 -m jarvis --db demo.sqlite status
 
 Les bases et logs d'exécution ordinaires restent dans var/ (ignoré). Les preuves de qualification choisies sont versionnées dans evidence/. Aucun accès externe implémenté dans le noyau. Aucun secret ni données de vrais projets.
+
+## Pilote autonome multiprojets (L05A)
+Sur le Mac, depuis la racine :
+    DEMO=$(python3 tools/create_demo_workspace.py)
+    python3 -m jarvis.pilot --workspace "$DEMO" init
+    python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 6 --interval 0.1
+    python3 -m jarvis.pilot --workspace "$DEMO" status
+
+Le daemon lit les mandats Git synthétiques, admet un travail nouveau, produit des reçus et continue sans client. Le mode livré est déterministe et borné. Aucun modèle réel, service H24 ni accès réel aux projets.

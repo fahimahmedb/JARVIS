@@ -6,7 +6,8 @@ L01 : LIVRE_TECHNIQUE_LOCAL — 26/26 tests, recette CLI 4 reçus uniques, STOP,
 L02 : LIVRE_TECHNIQUE_LOCAL — ordonnanceur borné, 6 nouveaux tests processus réels, 32/32 cumulés ; evidence/lot-02/DELIVERY.md. Pas de service permanent activé.
 L03 : PARTIEL — L03A adaptateur loopback et contrat qualifiés, 10 tests nouveaux, 42 cumulés ; evidence/lot-03/DELIVERY.md. L03B modèle réel/benchmark BLOCK Oracle, API externes non admises.
 L04 : PARTIEL — L04A lecture canonique Git synthétique qualifiée, 11 tests nouveaux, 53 cumulés ; evidence/lot-04/DELIVERY.md. Projets réels L04B non admis.
-L05–L12 : non démarrés.
+L05 : PARTIEL — L05A parcours autonome synthétique Git->admission->scheduler->preuve, 15 tests nouveaux, 68 cumulés ; evidence/lot-05/DELIVERY.md. L05B intelligence réelle BLOCK L03B.
+L06–L12 : non démarrés.
 ## Preuves
 - Cadrage/besoins/SFD : d9f432a35acb54ef6dc41c6ef9877d2779d17391.
 - Développement : 1552fdb1423beb73ae9fe78279dafcb447905b37.
@@ -15,6 +16,6 @@ L05–L12 : non démarrés.
 ## Blocages et inconnues
 Oracle SSH précédemment bloqué ; état actuel, ressources et facturation UNKNOWN. Aucun contournement. Deuxième recherche en attente. Quotas et confidentialité des API gratuites non qualifiés. Revue indépendante UNKNOWN. Rulesets GitHub privés : BLOCK observé (HTTP 403, GitHub Pro ou dépôt public requis). Ne pas contourner ni acheter ; confidentialité conservée. Séparation technique des agents et protections serveur non garanties.
 ## Prochaine action
-Engager L05A intégration déterministe mémoire/contrôleur, modèle réel reste BLOCK. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
+Engager L06A outils locaux à contrat typé, puis capacités indépendantes admissibles ; modèle réel/Oracle restent BLOCK. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
 ## Condition de réouverture
 Contradiction primaire, changement de code/contrat, incident ou nouvelle recherche changeant une décision. Pas de réaudit gratuit.
