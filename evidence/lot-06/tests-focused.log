@@ -1,0 +1,10 @@
+test_exact_manifest_and_source (test_tools.ToolTests.test_exact_manifest_and_source) ... ok
+test_grants_and_schema (test_tools.ToolTests.test_grants_and_schema) ... ok
+test_status_and_verification_is_read_only (test_tools.ToolTests.test_status_and_verification_is_read_only) ... ok
+test_syntax_does_not_execute (test_tools.ToolTests.test_syntax_does_not_execute) ... ok
+test_undeclared_and_stale_commit (test_tools.ToolTests.test_undeclared_and_stale_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 19.155s
+
+OK

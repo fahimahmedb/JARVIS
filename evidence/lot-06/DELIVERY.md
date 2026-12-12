@@ -1,0 +1,2 @@
+# L06A — outils locaux à contrat typé
+Code/tests : d214462eb4aaf16a23c935977d11682d07e9e4ff. 5/5 nouveaux tests ciblés PASS, log SHA256 4674261d35085fb174ebbece71c52e79fe02a8b2d7bd3a539d76a743153dcd6a. PID 69546, vérification 70177. Cinq outils read-only, scope de rôle/projet, vérification et hash, AST sans exécution, Git exact. Pas d'authentification de l'agent ni de sandbox OS ; grants = confiance applicative. L06B terminal général, web, navigateur, exécution et accès réels BLOCK qualification L11. Régression intégrale au lot suivant.
