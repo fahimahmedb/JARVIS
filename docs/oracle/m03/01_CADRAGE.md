@@ -1,0 +1,3 @@
+# M03 — autonomie Oracle, canari avant bascule
+L01/L02/L03/L11/L12. Reuse du service modèle existant et du pattern systemd de Quant-Trade (runbook historique blob 5b00ba9955deb35716c0f3447e8f2a830db84a36). Une unité JARVIS, un timer, un utilisateur système dédié, un seul cycle par réveil. Pas de deuxième ordonnanceur, pas de réinstallation. M01 doit avoir livré les preuves réelles, M02 doit avoir qualifié la voie IA avant activation ; sinon corriger le défaut précis.
+M03A : canari synthétique Oracle, aucune permission réelle GitHub ni d'autres projets. M04 rendra le service utile sur JARVIS en lecture seule. Pas de suppression du volume Quant-Trade. Basculer le timer Quant uniquement après preuve et possibilité de restauration.
