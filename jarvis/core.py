@@ -104,6 +104,26 @@ class Store:
                   WHERE (t.status='DONE_VERIFIED' AND (r.task_id IS NULL OR r.generation<>t.generation))
                      OR (t.status<>'DONE_VERIFIED' AND r.task_id IS NOT NULL) LIMIT 1""").fetchone():
                 raise Refusal("DATABASE_RECEIPT_INVARIANT_FAILURE")
+            for row in self.db.execute("""SELECT t.op,t.input,t.source_sha,t.expected,r.evidence
+                   FROM tasks t JOIN receipts r ON r.task_id=t.id"""):
+                try:
+                    e = json.loads(row["evidence"])
+                    valid = (
+                        isinstance(e, dict)
+                        and set(e) == {"op","input","expected","result","source_sha256","source_bytes"}
+                        and e["op"] == row["op"]
+                        and e["input"] == row["input"]
+                        and e["source_sha256"] == row["source_sha"]
+                        and canonical(e["expected"]) == row["expected"]
+                        and canonical(e["result"]) == row["expected"]
+                        and type(e["source_bytes"]) is int
+                        and 0 <= e["source_bytes"] <= MAX_BYTES
+                    )
+                except (ValueError, TypeError, KeyError):
+                    valid = False
+                if not valid:
+                    raise Refusal("RECEIPT_EVIDENCE_INVARIANT_FAILURE")
+
         except BaseException:
             self.db.close()
             raise
