@@ -240,28 +240,41 @@ class Store:
             self.event("CAPABILITY_RESTORED", count=n, capability=capability)
         return n
 
-    def claim(self, owner, seconds=30.0, available=("local",), *, now=None):
+    def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None):
         if not SAFE_NAME.fullmatch(owner) or not 0 < seconds <= 3600 or not set(available) <= CAPS:
             raise Refusal("INVALID_LEASE")
+        scoped=allowed_projects is not None
+        if scoped:
+            if not isinstance(allowed_projects,(tuple,list,frozenset)) or not 1<=len(allowed_projects)<=10 or not all(isinstance(p,str) and SAFE_NAME.fullmatch(p) for p in allowed_projects) or not available:
+                raise Refusal("INVALID_WORKER_SCOPE")
+            projects=tuple(sorted(set(allowed_projects)))
+            project_where=" AND project IN ("+",".join("?" for _ in projects)+")"
+            selection_where=" AND t.project IN ("+",".join("?" for _ in projects)+") AND t.capability IN ("+",".join("?" for _ in available)+")"
+            selection_args=projects+tuple(available)
+        else:
+            projects=()
+            project_where=""
+            selection_where=""
+            selection_args=()
         with self.tx():
             now = time.time() if now is None else now
             if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
                 return None
-            expired = self.db.execute("SELECT id,attempts FROM tasks WHERE status='LEASED' AND lease_until<=?", (now,)).fetchall()
+            expired = self.db.execute("SELECT id,attempts FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+projects).fetchall()
             for row in expired:
                 status = "BLOCK" if row["attempts"] >= MAX_ATTEMPTS else "PENDING"
                 self.db.execute("UPDATE tasks SET status=?, owner=NULL, lease_until=NULL, reason='LEASE_EXPIRED' WHERE id=?", (status, row["id"]))
                 self.event("LEASE_EXPIRED", row["id"], next=status)
-            unavailable = self.db.execute("SELECT t.id,t.capability FROM tasks t JOIN projects p ON t.project=p.id WHERE t.status='PENDING' AND p.stopped=0").fetchall()
-            for row in unavailable:
-                if row["capability"] not in available:
-                    self.db.execute("UPDATE tasks SET status='PARK',reason='CAPABILITY_UNAVAILABLE' WHERE id=?", (row["id"],))
-                    self.event("PARK", row["id"], reason="CAPABILITY_UNAVAILABLE")
+            if not scoped:
+                unavailable = self.db.execute("SELECT t.id,t.capability FROM tasks t JOIN projects p ON t.project=p.id WHERE t.status='PENDING' AND p.stopped=0").fetchall()
+                for row in unavailable:
+                    if row["capability"] not in available:
+                        self.db.execute("UPDATE tasks SET status='PARK',reason='CAPABILITY_UNAVAILABLE' WHERE id=?", (row["id"],))
+                        self.event("PARK", row["id"], reason="CAPABILITY_UNAVAILABLE")
             row = self.db.execute("""
                 SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
                 WHERE t.status='PENDING' AND p.stopped=0
-                ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1
-            """).fetchone()
+            """+selection_where+" ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1",selection_args).fetchone()
             if row is None:
                 return None
             self.db.execute("UPDATE control SET seq=seq+1 WHERE id=1")
