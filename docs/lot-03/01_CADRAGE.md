@@ -1,0 +1,2 @@
+# L03 — moteur IA, incrément A
+But : rendre le modèle interchangeable sans le rendre propriétaire de l'état ni des autorisations. Réutiliser le principe ModelBackend de Quant-Trade, sans importer son code financier. Mac Intel 8 Gio et espace faible ; aucun modèle téléchargé. GPT-OSS Oracle historique non vérifié actuellement : benchmark réel BLOCK. L03A construit le contrat et l'adaptateur local, L03B qualifie un vrai modèle.
