@@ -1,0 +1,2 @@
+# M01 — stratégie
+Préparation : syntaxe shell et compilation Python sur Mac uniquement ; pas de nouvelle campagne Mac. Oracle OWNER : vérifier identité, port du PID modèle, alias, poids, quiescence. Suite complète ARM puis quatre tâches synthétiques avec backend GPT-OSS explicitement sélectionné, aucune substitution ; contrôler reçus, provenance et relance idle. Consigner erreurs et durée, restaurer timer via trap. Aucun PASS runtime sans stdout Oracle. Test de reboot, service permanent et sécurité production restent distincts.
