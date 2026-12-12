@@ -1,0 +1,12 @@
+{
+  "release": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "blobs": {
+    "kanban_db_graph.py": "e3a1f306c46d076069c4c80334e04b4440aa1d18",
+    "kanban_decompose.py": "47d280089ab00a9a9bd0d1325983226181e40a83",
+    "kanban_workflow.py": "8f3ca6badbe5c01bca98f693e0b084ef3deeaf98",
+    "kanban_pr_acceptance_store.py": "bbc56b6725c20c2f97bb88d3a879715b23d6572e",
+    "kanban_pr_acceptance.py": "73ea1a5698b23233980047885f074166999b94a7",
+    "kanban_db.py": "a2d337774b868f194f93f445f844ecc9c4b8d814",
+    "kanban_db_connect.py": "3da95d714ed5fd1323acb2fb54e711127f7722b5"
+  }
+}

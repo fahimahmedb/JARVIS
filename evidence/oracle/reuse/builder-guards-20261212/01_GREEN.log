@@ -1,0 +1,13 @@
+test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) ... ok
+test_direct_invalid_before_transaction (__main__.BuilderGraph.test_direct_invalid_before_transaction) ... ok
+test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) ... ok
+test_native_validator_is_used_on_raw_input (__main__.BuilderGraph.test_native_validator_is_used_on_raw_input) ... ok
+test_nominal_fanout_forwards_dependencies_and_flags (__main__.BuilderGraph.test_nominal_fanout_forwards_dependencies_and_flags) ... ok
+test_nominal_preserves_edges_and_routing (__main__.BuilderGraph.test_nominal_preserves_edges_and_routing) ... ok
+test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK
+GRAPH_GREEN_EXIT=0

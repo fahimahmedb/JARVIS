@@ -1,0 +1,444 @@
+test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) ... 
+  test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x=None) ... ERROR
+  test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x=False) ... ERROR
+  test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x=0) ... ERROR
+  test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x='') ... FAIL
+  test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x={}) ... FAIL
+  test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x=()) ... FAIL
+test_direct_invalid_before_transaction (__main__.BuilderGraph.test_direct_invalid_before_transaction) ... FAIL
+test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) ... decompose: DB error on task fixture
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_decompose.py", line 282, in _apply_fanout
+    with kbc.connect_closing() as conn:
+         ~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 10, in forbidden
+    def forbidden(*args,**kwargs):raise AssertionError("unexpected external or DB action")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected external or DB action
+
+  test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) (children=[{'title': 'a'}, {'title': 'b'}, {'title': 'c', 'parents': [-1]}]) ... FAIL
+decompose: DB error on task fixture
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_decompose.py", line 282, in _apply_fanout
+    with kbc.connect_closing() as conn:
+         ~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 10, in forbidden
+    def forbidden(*args,**kwargs):raise AssertionError("unexpected external or DB action")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected external or DB action
+  test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) (children=[{'title': 'a'}, {'title': 'b'}, {'title': 'c', 'parents': [3]}]) ... FAIL
+decompose: DB error on task fixture
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_decompose.py", line 282, in _apply_fanout
+    with kbc.connect_closing() as conn:
+         ~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 10, in forbidden
+    def forbidden(*args,**kwargs):raise AssertionError("unexpected external or DB action")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected external or DB action
+  test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) (children=[{'title': 'a'}, {'title': 'b'}, {'title': 'c', 'parents': [2]}]) ... FAIL
+decompose: DB error on task fixture
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_decompose.py", line 282, in _apply_fanout
+    with kbc.connect_closing() as conn:
+         ~~~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 10, in forbidden
+    def forbidden(*args,**kwargs):raise AssertionError("unexpected external or DB action")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected external or DB action
+  test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) (children=[{'title': 'a', 'parents': [1]}, {'title': 'b', 'parents': [0]}]) ... FAIL
+test_native_validator_is_used_on_raw_input (__main__.BuilderGraph.test_native_validator_is_used_on_raw_input) ... ERROR
+test_nominal_fanout_forwards_dependencies_and_flags (__main__.BuilderGraph.test_nominal_fanout_forwards_dependencies_and_flags) ... ok
+test_nominal_preserves_edges_and_routing (__main__.BuilderGraph.test_nominal_preserves_edges_and_routing) ... ok
+test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) ... 
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=False) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=True) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=0) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=1) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=0.0) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p='') ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=None) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p={}) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=()) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[False]) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[True]) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[0.0]) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=['0']) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[None]) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[{}]) ... FAIL
+  test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[[]]) ... FAIL
+
+======================================================================
+ERROR: test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 44, in test_direct_bad_outer_shape
+    with self.assertRaises(ValueError):g._validate_children_graph(x)
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_db_graph.py", line 57, in _validate_children_graph
+    for idx, child in enumerate(children):
+                      ~~~~~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+
+======================================================================
+ERROR: test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 44, in test_direct_bad_outer_shape
+    with self.assertRaises(ValueError):g._validate_children_graph(x)
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_db_graph.py", line 57, in _validate_children_graph
+    for idx, child in enumerate(children):
+                      ~~~~~~~~~^^^^^^^^^^
+TypeError: 'bool' object is not iterable
+
+======================================================================
+ERROR: test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 44, in test_direct_bad_outer_shape
+    with self.assertRaises(ValueError):g._validate_children_graph(x)
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_db_graph.py", line 57, in _validate_children_graph
+    for idx, child in enumerate(children):
+                      ~~~~~~~~~^^^^^^^^^^
+TypeError: 'int' object is not iterable
+
+======================================================================
+ERROR: test_native_validator_is_used_on_raw_input (__main__.BuilderGraph.test_native_validator_is_used_on_raw_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 50, in test_native_validator_is_used_on_raw_input
+    with patch.object(d,"_validate_children_graph",wraps=g._validate_children_graph) as validator:
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1497, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py", line 1467, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'hermes_cli.kanban_decompose' from '/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_decompose.py'> does not have the attribute '_validate_children_graph'
+
+======================================================================
+FAIL: test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 44, in test_direct_bad_outer_shape
+    with self.assertRaises(ValueError):g._validate_children_graph(x)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 44, in test_direct_bad_outer_shape
+    with self.assertRaises(ValueError):g._validate_children_graph(x)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_direct_bad_outer_shape (__main__.BuilderGraph.test_direct_bad_outer_shape) (x=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 44, in test_direct_bad_outer_shape
+    with self.assertRaises(ValueError):g._validate_children_graph(x)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_direct_invalid_before_transaction (__main__.BuilderGraph.test_direct_invalid_before_transaction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 47, in test_direct_invalid_before_transaction
+    with self.assertRaises(ValueError):g.decompose_triage_task(None,"fixture",root_assignee=None,children=raw([False]))
+                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/src/hermes_cli/kanban_db_graph.py", line 116, in decompose_triage_task
+    with write_txn(conn):
+         ~~~~~~~~~^^^^^^
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 10, in forbidden
+    def forbidden(*args,**kwargs):raise AssertionError("unexpected external or DB action")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpected external or DB action
+
+======================================================================
+FAIL: test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) (children=[{'title': 'a'}, {'title': 'b'}, {'title': 'c', 'parents': [-1]}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 30, in test_indices_and_cycle_rejected_without_opening_db
+    self.assertFalse(result.ok);self.assertFalse(connect.connect_closing.called)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) (children=[{'title': 'a'}, {'title': 'b'}, {'title': 'c', 'parents': [3]}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 30, in test_indices_and_cycle_rejected_without_opening_db
+    self.assertFalse(result.ok);self.assertFalse(connect.connect_closing.called)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) (children=[{'title': 'a'}, {'title': 'b'}, {'title': 'c', 'parents': [2]}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 30, in test_indices_and_cycle_rejected_without_opening_db
+    self.assertFalse(result.ok);self.assertFalse(connect.connect_closing.called)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_indices_and_cycle_rejected_without_opening_db (__main__.BuilderGraph.test_indices_and_cycle_rejected_without_opening_db) (children=[{'title': 'a', 'parents': [1]}, {'title': 'b', 'parents': [0]}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 30, in test_indices_and_cycle_rejected_without_opening_db
+    self.assertFalse(result.ok);self.assertFalse(connect.connect_closing.called)
+                                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 25, in test_strict_parent_shapes
+    self.assertEqual(children,[]);self.assertTrue(reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'title': 'a', 'body': '', 'assignee': 'f[154 chars] []}] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+{'title': 'a', 'body': '', 'assignee': 'fallback', 'parents': []}
+
++ []
+- [{'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'a'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'b'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'c'}]
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 25, in test_strict_parent_shapes
+    self.assertEqual(children,[]);self.assertTrue(reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'title': 'a', 'body': '', 'assignee': 'f[154 chars] []}] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+{'title': 'a', 'body': '', 'assignee': 'fallback', 'parents': []}
+
++ []
+- [{'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'a'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'b'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'c'}]
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[False])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[True])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 23, in test_strict_parent_shapes
+    with self.assertRaises(ValueError):g._validate_children_graph(raw(p))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[0.0])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 25, in test_strict_parent_shapes
+    self.assertEqual(children,[]);self.assertTrue(reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'title': 'a', 'body': '', 'assignee': 'f[154 chars] []}] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+{'title': 'a', 'body': '', 'assignee': 'fallback', 'parents': []}
+
++ []
+- [{'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'a'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'b'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'c'}]
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=['0'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 25, in test_strict_parent_shapes
+    self.assertEqual(children,[]);self.assertTrue(reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'title': 'a', 'body': '', 'assignee': 'f[154 chars] []}] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+{'title': 'a', 'body': '', 'assignee': 'fallback', 'parents': []}
+
++ []
+- [{'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'a'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'b'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'c'}]
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[None])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 25, in test_strict_parent_shapes
+    self.assertEqual(children,[]);self.assertTrue(reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'title': 'a', 'body': '', 'assignee': 'f[154 chars] []}] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+{'title': 'a', 'body': '', 'assignee': 'fallback', 'parents': []}
+
++ []
+- [{'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'a'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'b'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'c'}]
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[{}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 25, in test_strict_parent_shapes
+    self.assertEqual(children,[]);self.assertTrue(reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'title': 'a', 'body': '', 'assignee': 'f[154 chars] []}] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+{'title': 'a', 'body': '', 'assignee': 'fallback', 'parents': []}
+
++ []
+- [{'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'a'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'b'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'c'}]
+
+======================================================================
+FAIL: test_strict_parent_shapes (__main__.BuilderGraph.test_strict_parent_shapes) (p=[[]])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-guards.AMmx0q9Q/out/test_graph_builder.py", line 25, in test_strict_parent_shapes
+    self.assertEqual(children,[]);self.assertTrue(reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'title': 'a', 'body': '', 'assignee': 'f[154 chars] []}] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+{'title': 'a', 'body': '', 'assignee': 'fallback', 'parents': []}
+
++ []
+- [{'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'a'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'b'},
+-  {'assignee': 'fallback', 'body': '', 'parents': [], 'title': 'c'}]
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.075s
+
+FAILED (failures=24, errors=4)
+GRAPH_RED_EXIT=1

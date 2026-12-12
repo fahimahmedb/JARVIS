@@ -1,0 +1,99 @@
+diff --git a/hermes_cli/kanban_db_graph.py b/hermes_cli/kanban_db_graph.py
+index e3a1f30..a3ecd70 100644
+--- a/hermes_cli/kanban_db_graph.py
++++ b/hermes_cli/kanban_db_graph.py
+@@ -54,17 +54,19 @@ def initial_task_state(
+ def _validate_children_graph(children: list) -> None:
+     """DB-free shape check + Kahn's cycle check on the sibling graph (a cycle
+     would deadlock every involved child in ``todo`` forever)."""
++    if not isinstance(children, list):
++        raise ValueError("children must be a list")
+     for idx, child in enumerate(children):
+         if not isinstance(child, dict):
+             raise ValueError(f"child[{idx}] is not a dict")
+         title = child.get("title")
+         if not isinstance(title, str) or not title.strip():
+             raise ValueError(f"child[{idx}].title is required")
+-        parents_idx = child.get("parents") or []
++        parents_idx = child.get("parents", [])
+         if not isinstance(parents_idx, list):
+             raise ValueError(f"child[{idx}].parents must be a list")
+         for p in parents_idx:
+-            if not isinstance(p, int) or p < 0 or p >= len(children):
++            if type(p) is not int or p < 0 or p >= len(children):
+                 raise ValueError(f"child[{idx}].parents[{p}] is not a valid index into children")
+             if p == idx:
+                 raise ValueError(f"child[{idx}] cannot list itself as a parent")
+@@ -72,7 +74,7 @@ def _validate_children_graph(children: list) -> None:
+     in_deg = [0] * len(children)
+     adj: list[list[int]] = [[] for _ in children]
+     for i, c in enumerate(children):
+-        for p in (c.get("parents") or []):
++        for p in (c.get("parents", [])):
+             adj[p].append(i)
+             in_deg[i] += 1
+     queue = [i for i in range(len(children)) if in_deg[i] == 0]
+@@ -104,11 +106,11 @@ def decompose_triage_task(
+         write_txn, recompute_ready,
+     )
+ 
++    _validate_children_graph(children)
+     if not children:
+         return None
+     if root_assignee is not None:
+         root_assignee = _canonical_assignee(root_assignee)
+-    _validate_children_graph(children)
+ 
+     # ONE txn so the fan-out is atomic; helpers that open their own write_txn
+     # (create_task, link_tasks, add_comment) must not be called in here.
+@@ -133,7 +135,7 @@ def decompose_triage_task(
+         ]
+         # Sibling edges within the decomposed graph.
+         for idx, child in enumerate(children):
+-            for p_idx in child.get("parents") or []:
++            for p_idx in child.get("parents", []):
+                 parent_id, child_id = child_ids[p_idx], child_ids[idx]
+                 _link(conn, parent_id, child_id)
+                 _append_event(conn, child_id, "linked", {"parent": parent_id, "child": child_id})
+diff --git a/hermes_cli/kanban_decompose.py b/hermes_cli/kanban_decompose.py
+index 47d2800..54b2f59 100644
+--- a/hermes_cli/kanban_decompose.py
++++ b/hermes_cli/kanban_decompose.py
+@@ -23,7 +23,7 @@ from dataclasses import dataclass
+ from typing import Optional
+ 
+ from hermes_cli import kanban_db as kb
+-from hermes_cli.kanban_db_graph import decompose_triage_task
++from hermes_cli.kanban_db_graph import _validate_children_graph, decompose_triage_task
+ from hermes_cli import kanban_db_connect as kbc
+ from hermes_cli import profiles as profiles_mod
+ from hermes_cli.kanban_specify import (
+@@ -240,6 +240,10 @@ def _apply_single(task: kb.Task, parsed: dict, routing: _Routing, author: str) -
+ def _clean_children(task_id: str, raw_tasks: list, routing: _Routing) -> tuple[list[dict], str]:
+     """Validate/normalise the LLM's ``tasks`` list; ``(children, "")`` or ``([], reason)``.
+     Unknown assignees route to the default; never assignee=None."""
++    try:
++        _validate_children_graph(raw_tasks)
++    except ValueError as exc:
++        return [], f"invalid dependency graph: {exc}"
+     children: list[dict] = []
+     for idx, entry in enumerate(raw_tasks):
+         if not isinstance(entry, dict):
+@@ -258,15 +262,12 @@ def _clean_children(task_id: str, raw_tasks: list, routing: _Routing) -> tuple[l
+                 "routing to default_assignee %r",
+                 task_id, idx, assignee, routing.default_assignee,
+             )
+-        parents = entry.get("parents") or []
+-        if not isinstance(parents, list):
+-            parents = []
++        parents = entry.get("parents", [])
+         children.append({
+             "title": title.strip()[:200],
+             "body": body.strip() if isinstance(body, str) else "",
+             "assignee": chosen,
+-            # Drop non-int, out-of-range and self parent indices.
+-            "parents": [p for p in parents if isinstance(p, int) and 0 <= p < len(raw_tasks) and p != idx],
++            "parents": list(parents),
+         })
+     return children, ""
+ 

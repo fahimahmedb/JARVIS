@@ -1,0 +1,15 @@
+test_dag (qa_replay.GraphQA.test_dag) ... ok
+test_manual_move_is_not_completion_proof (qa_replay.GraphQA.test_manual_move_is_not_completion_proof) ... ok
+test_parked_and_triage (qa_replay.GraphQA.test_parked_and_triage) ... ok
+test_reject_cycle_self_outofrange_invalid (qa_replay.GraphQA.test_reject_cycle_self_outofrange_invalid) ... ok
+test_strict_parent_index_contract (qa_replay.GraphQA.test_strict_parent_index_contract) ... ok
+test_tenant_order_and_override (qa_replay.GraphQA.test_tenant_order_and_override) ... ok
+test_wait_for_all_done (qa_replay.GraphQA.test_wait_for_all_done) ... ok
+test_workflow_columns_archive (qa_replay.GraphQA.test_workflow_columns_archive) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK
+OBS_MANUAL_READY_DONE_ALLOWED: workflow alone is not proof gate
+GRAPH_QA_REPLAY_EXIT=0
