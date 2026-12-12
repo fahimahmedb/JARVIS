@@ -9,7 +9,7 @@ from .__main__ import VAR
 from .core import Store, Refusal, SAFE_NAME, read_fixture
 from .daemon import serve
 from .memory import GitMemory
-from .model import strict_json
+from .model import strict_json, LocalBackend
 from .supervisor import Supervisor
 
 def synthetic_id(value):
@@ -50,14 +50,14 @@ class Workspace:
                 raise Refusal("INVALID_WORKSPACE_PROJECT")
             seen.add(p["project"]);repos.add(p["repo"])
         return value["projects"]
-    def step(self,store):
+    def step(self,store,backend=None):
         memories=[]
         for p in self.catalog():
             try:
                 memories.append(GitMemory(self.repos,p["repo"],p["project"]))
             except (Refusal,OSError,ValueError) as exc:
                 memories.append(UnavailableMemory(p["project"],str(exc)))
-        return Supervisor(store,memories).cycle()
+        return Supervisor(store,memories,backend=backend).cycle()
     def status(self,store):
         snapshot=store.status()
         snapshot["origins"]={t["id"]:store.provenance(t["id"]) for t in snapshot["tasks"]}
@@ -78,6 +78,8 @@ def main():
     p.add_argument("--interval",type=float,default=5)
     p.add_argument("--batch",type=int,default=1)
     p.add_argument("--max-wakes",type=int,default=10)
+    p.add_argument("--local-model")
+    p.add_argument("--model-port",type=int)
     args=parser.parse_args()
     try:
         w=Workspace(args.workspace)
@@ -85,7 +87,10 @@ def main():
             with Store(w.db,w.cache,create=True):
                 result={"status":"INITIALIZED"}
         elif args.command=="run":
-            result=serve(w.db,w.cache,args.interval,args.batch,args.max_wakes,step=w.step)
+            if (args.local_model is None)!=(args.model_port is None):
+                raise Refusal("MODEL_CONFIG_PAIR_REQUIRED")
+            backend=LocalBackend(args.local_model,args.model_port,timeout=120,max_tokens=512,wall_timeout=180) if args.local_model is not None else None
+            result=serve(w.db,w.cache,args.interval,args.batch,args.max_wakes,step=lambda store:w.step(store,backend))
         else:
             with Store(w.db,w.cache) as store:
                 if args.command=="status":
