@@ -10,3 +10,5 @@
 8. Commandes locales : python3 -m unittest discover -s tests -v ; python3 tools/check_governance.py ; git diff --check. Pas d'installation ou de CI payante sans qualification.
 
 9. Priorité Oracle-first (ADR-0003) : suivre les jalons transverses M01–M06 de ROADMAP.md ; ne pas dévier vers un développement Mac de substitution. Réconcilier état du serveur et preuves avant de préparer une bascule. Ne pas réexécuter un gate déjà réussi sans contradiction. Une commande OWNER en cours n'autorise ni double lancement ni estimation de succès.
+
+10. ADR-0004 : dissocier runtime agentique, modèle, preuve et infrastructure. Qualifier Hermes Kanban natif et NanoBot avant tout développement équivalent. GPT-OSS historique n'est qu'un canari ; ne pas le promouvoir sur présence ou conformité de format. Respecter les contraintes de contexte réel, coût, données et permissions.

@@ -17,19 +17,18 @@ L'avancement courant est uniquement dans ETAT.md. Chaque lot applique le cycle d
 | L11 | Sécurité, coûts et confidentialité | transverse L00–L10 | permission réelle, isolation OS, injection, quota zéro, egress, récupération, pas de fuite ; condition de promotion, pas un chantier reporté |
 | L12 | Déploiement Oracle et recette | lots requis, inventaire Oracle, L11 | preuve déploiement exact, tests T01–T16 complets, endurance 24h/7j/30j, mobile, reprise, recette OWNER |
 
-## Ordonnancement Oracle-first — jalons transverses
-Les jalons ci-dessous ne remplacent ni les 13 lots ni ETAT.md. Chaque sortie exige une preuve, et la branche de réparation minimale si échec. Le lot L12 n'est plus un chantier reporté à la fin : l'environnement cible est qualifié progressivement dès M01.
+## Ordonnancement Oracle-first — jalons transverses (ADR-0004)
+Les 13 lots restent inchangés. CONNECT un runtime agentique existant avant de construire ses équivalents. Le choix n'est pas lié au GPT-OSS de Quant-Trade.
 
-| Jalon | Besoin utilisateur et lots | Critère de passage |
+| Jalon | Besoin et lots | Critère de passage |
 |---|---|---|
-| M01 | Modèle existant accessible à JARVIS sur Oracle (L03/L12) | identité, poids, régression ARM, inférence réelle et reçu E2E, timer Quant rétabli |
-| M02 | Choisir le travail réellement utile, s'abstenir si aucun (L03/L05/L10) | corpus gelé distinct, témoin, score utile, refus, latence ; aucune promotion si échec |
-| M03 | Autonomie sans chat, ressources dédiées (L01/L02/L11/L12) | service système dédié, code immuable/état séparé, droits effectifs, reprise, STOP, bascule réversible du timer Quant |
-| M04 | Premier vrai projet utile en lecture seule (L04/L05/L06/L07/L08/L11) | GitHub lecture seule et SHA exact, une mission du projet JARVIS lui-même, preuve indépendante du modèle, aucun effet externe non autorisé |
-| M05 | Pilotage depuis iPhone (L09/L11/L12) | tunnel privé/authentification, lecture et STOP/reprise, test sur iPhone réel |
-| M06 | Extension multi-projets, outils, amélioration (L06–L12) | intégrations au cas par cas, évaluation utile, restauration/endurance 24h/7j/30j, recette OWNER |
+| M01 | Infrastructure et transport Oracle (L03/L12) | compatibilité ARM, identité modèle et transport ; résultat GPT-OSS = canari uniquement |
+| M02 | Sélection runtime + modèle (L03/L05/L07/L10) | Hermes candidat principal, NanoBot challenger ; capacité réelle, contexte, coût, corpus BA avec outils et témoin, verdict sur couple |
+| M03 | Autonomie sans chat, ressources dédiées (L01/L02/L11/L12) | orchestrateur natif retenu, file unique, code/état séparés, droits, reprise, STOP et bascule réversible |
+| M04 | Premier vrai projet utile (L04/L05/L06/L07/L08/L11) | JARVIS lecture seule, SHA exact, mission réelle et preuve indépendante, aucune mutation non autorisée |
+| M05 | Pilotage depuis iPhone (L09/L11/L12) | réutiliser Webapp native si qualifiée, tunnel privé/auth, suivi et STOP/reprise, test iPhone |
+| M06 | Extension multi-projets et recette (L06–L12) | intégrations au cas par cas, amélioration utile, restauration/endurance et recette OWNER |
 
-M03 peut être préparé sans M02 mais son activation avec le modèle réel exige un verdict approprié M01/M02 et les gates OS. L08 ne consiste pas à laisser JARVIS écrire indistinctement dans tous les dépôts. La première intégration est en lecture seule du dépôt JARVIS, sans Quant-Trade, Embauche ou Relais 27 ; les permissions sont ajoutées ensuite selon bénéfice et preuve.
-Le Mac reste un poste de transfert et d'administration, pas un environnement d'inférence de remplacement. Ne pas réouvrir les lots synthétiques pour multiplier les tests sans effet sur ces gates.
+Le benchmark GPT-OSS déjà gelé reste une preuve historique de transport/décision bornée, pas le gate de sélection du cerveau. M03 spécifique GPT-OSS est PARK ; ne pas installer les unités historiques. Source de recherche et correspondance des lots : docs/oracle/reuse/REUSE.md. Réutiliser L01 pour les contrôles de preuve qui restent utiles ; pas de deuxième file d'orchestration. Mac administration/transfert seulement. Modèles distants gratuits facultatifs, non admis par défaut. Ne pas recommencer les lots synthétiques inchangés.
 
 Les API gratuites, la voix et l'automatisation navigateur ne sont pas des dépendances obligatoires du premier produit utile. Une alternative mieux prouvée peut remplacer une brique par ADR. Aucun nombre de lots clos ne représente à lui seul le pourcentage d'achèvement.

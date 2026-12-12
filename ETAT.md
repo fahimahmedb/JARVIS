@@ -4,7 +4,7 @@ Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service
 L00 : LIVRE — dépôt GitHub privé créé et HEAD vérifié ; gouvernance portable, 9 rôles, 10 skills, 13 lots et preuves archivées. Reçu evidence/lot-00/RECEIPT.md. Contrôle documentaire PASS, protection serveur BLOCK (HTTP 403).
 L01 : LIVRE_TECHNIQUE_LOCAL — 26/26 tests, recette CLI 4 reçus uniques, STOP, PARK, restauration et idle ; evidence/lot-01/DELIVERY.md. Revue indépendante et recette OWNER UNKNOWN.
 L02 : LIVRE_TECHNIQUE_LOCAL — ordonnanceur borné, 6 nouveaux tests processus réels, 32/32 cumulés ; evidence/lot-02/DELIVERY.md. Pas de service permanent activé.
-L03 : PARTIEL — modèle GPT-OSS présent, poids SHA256 vérifiés, ARM 84/84 ; M01 réel 0/4 propositions conformes, M02 non lancé. M01R correctif de contrat court et arrêt sur refus, tests locaux RED/GREEN réussis ; recette Oracle requise, evidence/oracle/m01-repair/.
+L03 : PARTIEL — modèle GPT-OSS présent, SHA poids PASS, ARM 84/84, M01 0/4 conformes ; M01R résultat terminal UNKNOWN. GPT-OSS pruned canari, non sélectionné. ADR-0004 : Hermes premier candidat runtime, NanoBot challenger ; couple runtime/modèle non qualifié.
 L04 : PARTIEL — L04A lecture canonique Git synthétique qualifiée, 11 tests nouveaux, 53 cumulés ; evidence/lot-04/DELIVERY.md. Projets réels L04B non admis.
 L05 : PARTIEL — L05A parcours autonome synthétique Git->admission->scheduler->preuve, 15 tests nouveaux, 68 cumulés ; evidence/lot-05/DELIVERY.md. L05B intelligence réelle BLOCK L03B.
 L06 : PARTIEL — L06A cinq outils locaux typés, 5/5 tests ciblés ; evidence/lot-06/DELIVERY.md. L06B outils généraux et réels BLOCK L11.
@@ -13,7 +13,7 @@ L08 : PARK — vrais projets hors pilote ; permissions et L11 requis.
 L09 : PARTIEL — L09A dashboard local read-only, 2/2 tests ciblés ; evidence/lot-09/DELIVERY.md. L09B iPhone/authentification/commandes BLOCK.
 L10 : PARK — apprentissage sans corpus réel ni modèle qualifié, éviter métrique artificielle.
 L11 : PARTIEL — L11A délai mur modèle et canari OS Mac qualifiés ; 81/81 tests cumulés + canari séparé ; evidence/lot-11/DELIVERY.md. L11B droits, sandbox production/Linux, auth, facturation et egress réels BLOCK/UNKNOWN.
-L12 : EN_RECETTE_ORACLE — M01 release dc8309a14c21968cbd645cd1a080ffbfe6e7a050 a échoué sur format modèle ; timer Quant restauré. M01R préparé. Aucun service permanent ni endurance.
+L12 : EN_RECETTE_ORACLE — instance et service modèle accessibles par OWNER ; M01R/M02 historique lancé, résultat terminal UNKNOWN. M03 dédié GPT-OSS PARK branche park/m03-gptoss-cutover ; aucune activation. Nouveau chemin critique réutilisation native selon ADR-0004.
 ## Preuves
 - Cadrage/besoins/SFD : d9f432a35acb54ef6dc41c6ef9877d2779d17391.
 - Développement : 1552fdb1423beb73ae9fe78279dafcb447905b37.
@@ -22,7 +22,7 @@ L12 : EN_RECETTE_ORACLE — M01 release dc8309a14c21968cbd645cd1a080ffbfe6e7a050
 ## Blocages et inconnues
 Oracle instance RUNNING 2 OCPU/12 Go ; SSH OWNER et sudo confirmés ; service IA actif et endpoint modèle répond selon stdout OWNER. Hash modèle PASS, ARM 84/84, inférences M01 refusées et timer Quant restauré selon stdout OWNER ; facturation UNKNOWN. SSH via outil précédemment bloqué. Bandeau 4/24 contradictoire avec Free Tier officiel 2/12 ; aucun resize. Aucun contournement. Deuxième recherche en attente ; intégrer si elle change une décision, sans refaire les lots. Quotas et confidentialité des API gratuites non qualifiés. Revue indépendante UNKNOWN. Rulesets GitHub privés : BLOCK observé (HTTP 403, GitHub Pro ou dépôt public requis). Ne pas contourner ni acheter ; confidentialité conservée. Séparation technique des agents et protections serveur non garanties.
 ## Prochaine action
-Oracle-first. Ne pas rejouer M01 original : RED primaire archivé evidence/oracle/m01-repair/RECEIPT_RED.md. Exécuter deploy/oracle_m01_repair.sh sur Oracle avec le stage original et la nouvelle release exacte. Contrat court, aucune baisse des seuils, aucune répétition d'un refus ; si M01R réussit, le même script enchaîne M02 gelé une fois. Si échec, corriger la cause réelle sans repasser les gates inchangés. M03 préparé, activation toujours interdite avant verdict M01R/M02 et gates OS. Accès SSH direct agent bloqué, transfert OWNER. Mac uniquement administration/développement ciblé.
+Oracle-first, REUSE avant BUILD. ADR-0004 et docs/oracle/reuse/REUSE.md. Réconcilier la sortie terminale M01R/M02 sans rejeu, ne pas promouvoir GPT-OSS. Qualifier Hermes v1.0.2 SHA 750c82d8c6ea29fe0d431cd71d4baef86692eb64 sur Oracle, commencer par inventaire capacité et dépendances, puis recette BA native avec modèle admis, challenger NanoBot si échec matériel. Un seul worker initial et une seule file opérationnelle, GitHub canon du projet. Aucune nouvelle expérimentation Mac. Pas d'installation/activation sans droits, coût nul et critères vérifiés ; SSH direct agent bloqué. Aucun nouveau modèle choisi. Les travaux M03 antérieurs sont préservés en branche PARK, pas effacés.
 
 ## Condition de réouverture
 Contradiction primaire, changement de code/contrat, incident ou nouvelle recherche changeant une décision. Pas de réaudit gratuit.
