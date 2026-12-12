@@ -28,7 +28,7 @@ Source tests/conftest.py 4d561667a70efa1937d5a1fbed53b8c52c7d03ef L323–401 red
 
 ## Trace brute du contrôle local
 
-\`\`\`text
+```text
 PASS_SANDBOX_CANARIES
 PASS_LEGACY_DELTA fixture-owner/fixture-repo old=success_fixture/ambient_route new=refused/no_collection
 PASS_LEGACY_DELTA https://github.com/fixture-owner/fixture-repo/pull/7 old=success_fixture/ambient_route new=refused/no_collection
@@ -41,11 +41,11 @@ PASS_ROUTED_LOGINLESS_PIN_BRANCH
 OBS_SAME_HOME_NO_EXPLICIT_PIN helper_fixture_only
 PASS_PROFILE_EXPLICIT_CONFIG_BRANCH
 COMPATIBILITY_CHECK_EXIT=0
-\`\`\`
+```
 
 ## Harnais reproductible du seul contrôle local (archive, non code produit)
 
-\`\`\`python
+```python
 """New compatibility comparison, not replay of QA migration/reassignment."""
 from __future__ import annotations
 import ast,contextlib,importlib.util,os,socket,sqlite3,sys,types
@@ -162,4 +162,4 @@ r=pr._gh_env(named);assert r["GH_CONFIG_DIR"]==named+"/owned-gh"
 print("PASS_PROFILE_EXPLICIT_CONFIG_BRANCH")
 c.close()
 print("COMPATIBILITY_CHECK_EXIT=0")
-\`\`\`
+```
