@@ -1,0 +1,210 @@
+diff --git a/jarvis/dashboard.py b/jarvis/dashboard.py
+index 2649a2c..2bc087f 100644
+--- a/jarvis/dashboard.py
++++ b/jarvis/dashboard.py
+@@ -29,8 +29,17 @@ def _lease_text(task, now):
+     state="expiré à la lecture" if deadline<=now else "non échu à la lecture"
+     return f"{stamp} · {state}"
+ 
+-def render(snapshot):
++def _read_snapshot(workspace):
++    with Store(workspace.db,workspace.cache) as store:
++        snapshot=workspace.status(store)
++    # Attest the read only after the storage context exits successfully.
++    return snapshot,time.time()
++
++def render(snapshot, *, read_at=None):
+     now=time.time()
++    read_stamp=_utc_timestamp(read_at)
++    if read_stamp is None or read_at>now:
++        read_stamp="UNKNOWN"
+     esc=lambda x:html.escape(str(x),quote=True)
+     tasks=snapshot["tasks"]
+     receipts=snapshot["receipts"]
+@@ -60,7 +69,7 @@ def render(snapshot):
+ <header><small>JARVIS / PILOTE SYNTHÉTIQUE LOCAL</small><h1>Centre de supervision</h1><p>Lecture seule · aucune IA réelle ni accès aux projets privés</p></header>"""+f"""
+ <div class="grid"><div class="tile">Projets<div class="num">{len(snapshot["projects"])}</div></div><div class="tile">Tâches vérifiées<div class="num">{count("DONE_VERIFIED")}</div></div><div class="tile">Reçus<div class="num">{len(receipts)}</div></div><div class="tile">Blocages/PARK<div class="num">{count("BLOCK")+count("PARK")}</div></div></div>
+ <p class="hint">STOP global : {"ACTIF" if snapshot["global_stop"] else "INACTIF"}</p>
+-<p class="hint">Statut scheduler enregistré : {esc(beat.get("phase","UNKNOWN"))} / {esc(beat.get("reason") or beat.get("last_result") or "UNKNOWN")}<br>Dernier observed_at : {esc(stamp)}<br>Ancienneté à la lecture : {esc(age)}<br>Présence réelle du processus : UNKNOWN (présence du processus non affirmée).</p>
++<p class="hint">Dernière lecture réussie : {esc(read_stamp)}<br>Statut scheduler enregistré : {esc(beat.get("phase","UNKNOWN"))} / {esc(beat.get("reason") or beat.get("last_result") or "UNKNOWN")}<br>Dernier observed_at : {esc(stamp)}<br>Ancienneté à la lecture : {esc(age)}<br>Présence réelle du processus : UNKNOWN (présence du processus non affirmée).</p>
+ <p>Rafraîchir la page pour relire l'état actuel. <a href="/api/status">État JSON</a></p>"""+("".join(rows) or "<p>Aucune tâche admise.</p>")+"</main></body></html>"
+ 
+ def make_server(workspace,port):
+@@ -93,13 +102,12 @@ def make_server(workspace,port):
+                 self.reply(404,"NOT_FOUND")
+                 return
+             try:
+-                with Store(workspace.db,workspace.cache) as store:
+-                    snapshot=workspace.status(store)
++                snapshot,read_at=_read_snapshot(workspace)
+                 if self.path=="/api/status":
+                     body=json.dumps(snapshot,ensure_ascii=False,sort_keys=True)
+                     kind="application/json; charset=utf-8"
+                 else:
+-                    body=render(snapshot);kind="text/html; charset=utf-8"
++                    body=render(snapshot,read_at=read_at);kind="text/html; charset=utf-8"
+                 if len(body.encode())>2*1024*1024:
+                     raise Refusal("DASHBOARD_OUTPUT_LIMIT")
+             except Exception:
+diff --git a/tests/test_dashboard_rg04.py b/tests/test_dashboard_rg04.py
+new file mode 100644
+index 0000000..09583f2
+--- /dev/null
++++ b/tests/test_dashboard_rg04.py
+@@ -0,0 +1,83 @@
++"""RG04: actual read witness vs rendering time; no HTTP or real projects."""
++import hashlib
++import unittest
++from unittest.mock import MagicMock,patch
++from jarvis import dashboard
++
++T=1_800_000_000.0
++
++def fixture():
++    return {"projects":[],"tasks":[],"receipts":[],"origins":{},
++            "global_stop":False,"scheduler_last_observation":None,
++            "scheduler_liveness":"NOT_ASSERTED_FROM_HEARTBEAT"}
++
++class ReadWitnessTests(unittest.TestCase):
++    def test_r03_same_fixture_two_successful_reads(self):
++        snap=fixture()
++        w=MagicMock()
++        w.status.return_value=snap
++        store=MagicMock()
++        with patch.object(dashboard,"Store",return_value=store):
++            pages=[]
++            for instant,stamp in ((T,"2027-01-15T08:00:00+00:00"),
++                                  (T+600,"2027-01-15T08:10:00+00:00")):
++                with patch.object(dashboard.time,"time",return_value=instant):
++                    # On the original candidate, reproduce the old read/render path.
++                    if hasattr(dashboard,"_read_snapshot"):
++                        read,at=dashboard._read_snapshot(w)
++                        body=dashboard.render(read,read_at=at)
++                    else:
++                        with dashboard.Store(w.db,w.cache) as s:read=w.status(s)
++                        body=dashboard.render(read)
++                    pages.append(body)
++            hashes=[hashlib.sha256(p.encode()).hexdigest() for p in pages]
++            print("R03_SHA256",*hashes)
++            self.assertNotEqual(*pages)
++            for body,stamp in zip(pages,("2027-01-15T08:00:00+00:00","2027-01-15T08:10:00+00:00")):
++                self.assertIn("Dernière lecture réussie : "+stamp,body)
++                self.assertIn("Dernier observed_at : UNKNOWN",body)
++                self.assertIn("Présence réelle du processus : UNKNOWN",body)
++        self.assertEqual(w.status.call_count,2)
++
++    def test_unattested_render_does_not_invent_read(self):
++        snap=fixture()
++        snap["read_at"]=T
++        snap["last_successful_read_at"]=T
++        for instant in (T,T+600):
++            with patch.object(dashboard.time,"time",return_value=instant):
++                body=dashboard.render(snap)
++            self.assertIn("Dernière lecture réussie : UNKNOWN",body)
++            self.assertIn("Dernier observed_at : UNKNOWN",body)
++
++    def test_signal_distinct_from_read(self):
++        snap=fixture()
++        snap["scheduler_last_observation"]={"phase":"RUNNING","observed_at":T-600}
++        with patch.object(dashboard.time,"time",return_value=T):
++            body=dashboard.render(snap,read_at=T-2)
++        self.assertIn("Dernière lecture réussie : 2027-01-15T07:59:58+00:00",body)
++        self.assertIn("Dernier observed_at : 2027-01-15T07:50:00+00:00",body)
++
++    def test_failed_read_never_captures_success_timestamp(self):
++        for where in ("constructor","enter","status","exit"):
++            with self.subTest(where=where):
++                w=MagicMock(); w.status.return_value=fixture()
++                store=MagicMock()
++                err=RuntimeError("fixture failure")
++                if where=="enter":store.__enter__.side_effect=err
++                if where=="status":w.status.side_effect=err
++                if where=="exit":store.__exit__.side_effect=err
++                with patch.object(dashboard,"Store",return_value=store,
++                                  side_effect=err if where=="constructor" else None), \
++                     patch.object(dashboard.time,"time") as clock:
++                    with self.assertRaisesRegex(RuntimeError,"fixture failure"):
++                        dashboard._read_snapshot(w)
++                    clock.assert_not_called()
++
++    def test_invalid_or_future_witness(self):
++        for at in (None,True,"1800000000",float("nan"),float("inf"),-1,10**400,T+1):
++            with self.subTest(at=at),patch.object(dashboard.time,"time",return_value=T):
++                body=dashboard.render(fixture(),read_at=at)
++                self.assertIn("Dernière lecture réussie : UNKNOWN",body)
++                self.assertIn("Présence réelle du processus : UNKNOWN",body)
++
++if __name__=="__main__":unittest.main(verbosity=2)
+diff --git a/tests/test_dashboard_rg04_store.py b/tests/test_dashboard_rg04_store.py
+new file mode 100644
+index 0000000..99b683b
+--- /dev/null
++++ b/tests/test_dashboard_rg04_store.py
+@@ -0,0 +1,67 @@
++"""RG04: actual Store/Workspace read, error and recovery, without HTTP."""
++import copy
++import json
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++from jarvis import dashboard
++from jarvis.core import Store, digest
++from jarvis.pilot import Workspace
++
++ROOT=Path(__file__).resolve().parents[1]
++T=1_800_000_000.0
++
++class ReadWitnessStoreTests(unittest.TestCase):
++    def test_native_read_failure_does_not_refresh_witness(self):
++        with tempfile.TemporaryDirectory(prefix="rg04-",dir=ROOT) as td:
++            base=Path(td)
++            root=base/"synthetic-view"
++            root.mkdir()
++            (root/"repos").mkdir()
++            (root/"cache").mkdir()
++            (root/"catalog.json").write_text(json.dumps({"projects":[{"repo":"synthetic-view","project":"synthetic-view"}]}))
++            w=Workspace("synthetic-view",base=base)
++            hb=w.db.with_suffix(".scheduler.json")
++            with Store(w.db,w.cache,create=True):
++                pass
++            before=digest(w.db.read_bytes())
++            with patch.object(dashboard.time,"time",return_value=T):
++                snap,at=dashboard._read_snapshot(w)
++                first=dashboard.render(snap,read_at=at)
++            frozen=copy.deepcopy(snap)
++            with patch.object(dashboard.time,"time",return_value=T+600):
++                snap2,at2=dashboard._read_snapshot(w)
++                second=dashboard.render(snap2,read_at=at2)
++            self.assertEqual(snap,snap2)
++            self.assertEqual((at,at2),(T,T+600))
++            self.assertNotEqual(first,second)
++            self.assertIn("Dernière lecture réussie : 2027-01-15T08:10:00+00:00",second)
++            self.assertIn("Dernier observed_at : UNKNOWN",second)
++            self.assertFalse(hb.exists())
++            hb.write_bytes(b'{"phase":')
++            broken=hb.read_bytes()
++            # This clock is shared by the module but native read must not call it on failure.
++            with patch.object(dashboard.time,"time") as clock:
++                with self.assertRaises((ValueError,RuntimeError)):
++                    dashboard._read_snapshot(w)
++                clock.assert_not_called()
++            self.assertEqual(hb.read_bytes(),broken)
++            self.assertEqual(digest(w.db.read_bytes()),before)
++            with patch.object(dashboard.time,"time",return_value=T+1200):
++                self.assertEqual(dashboard.render(snap2,read_at=at2),second)
++                self.assertIn("Dernière lecture réussie : UNKNOWN",dashboard.render(snap2))
++            self.assertEqual(snap,frozen)
++            hb.unlink() # only the fictitious test fixture changes
++            with patch.object(dashboard.time,"time",return_value=T+1800):
++                recovered,at3=dashboard._read_snapshot(w)
++                third=dashboard.render(recovered,read_at=at3)
++            self.assertEqual(recovered,frozen)
++            self.assertEqual(at3,T+1800)
++            self.assertIn("Dernière lecture réussie : 2027-01-15T08:30:00+00:00",third)
++            self.assertIn("Présence réelle du processus : UNKNOWN",third)
++            self.assertEqual(digest(w.db.read_bytes()),before)
++            print("NATIVE_DB_UNCHANGED_SHA256",before)
++            print("PASS_NATIVE_READ_ERROR_NO_TIMESTAMP_AND_RECOVERY")
++
++if __name__=="__main__":unittest.main(verbosity=2)

@@ -1,0 +1,256 @@
+diff --git a/jarvis/dashboard.py b/jarvis/dashboard.py
+index f0e5a8c..2649a2c 100644
+--- a/jarvis/dashboard.py
++++ b/jarvis/dashboard.py
+@@ -1,6 +1,7 @@
+ """Loopback-only read-only dashboard for a synthetic workspace."""
+ from __future__ import annotations
+ import argparse
++from datetime import datetime, timezone
+ import html
+ import json
+ import sys
+@@ -9,7 +10,27 @@ from http.server import BaseHTTPRequestHandler,HTTPServer
+ from .core import Store,Refusal
+ from .pilot import Workspace
+ 
++def _utc_timestamp(value):
++    """Format an epoch timestamp without coercing untrusted values."""
++    if type(value) not in (int, float) or value < 0:
++        return None
++    try:
++        return datetime.fromtimestamp(value, timezone.utc).isoformat()
++    except (ValueError, OverflowError, OSError):
++        return None
++
++def _lease_text(task, now):
++    deadline=task.get("lease_until")
++    if deadline is None and task["status"]!="LEASED":
++        return "aucun bail enregistré"
++    stamp=_utc_timestamp(deadline)
++    if stamp is None:
++        return "UNKNOWN (échéance absente ou invalide)"
++    state="expiré à la lecture" if deadline<=now else "non échu à la lecture"
++    return f"{stamp} · {state}"
++
+ def render(snapshot):
++    now=time.time()
+     esc=lambda x:html.escape(str(x),quote=True)
+     tasks=snapshot["tasks"]
+     receipts=snapshot["receipts"]
+@@ -20,15 +41,26 @@ def render(snapshot):
+         rows.append(f'<section><h2>{esc(project)}</h2><p>{"STOP projet" if p["stopped"] else "Non arrêté"} · {len(pt)} tâche(s)</p>')
+         for t in pt:
+             origin=snapshot["origins"].get(t["id"]) or {}
+-            rows.append(f'<article><div class="status">{esc(t["status"])}</div><b>{esc(t["label"] or t["op"])}</b><p>Opération : {esc(t["op"])} · Génération {esc(t["generation"])}</p><small>Commit : {esc(origin.get("commit","non lié à Git"))}<br>Source SHA-256 : {esc(t["source_sha"])}</small></article>')
++            rows.append(f'<article><div class="status">Statut enregistré : {esc(t["status"])}</div><b>{esc(t["label"] or t["op"])}</b><p>Opération : {esc(t["op"])} · Génération {esc(t["generation"])}</p><p>Échéance du bail : {esc(_lease_text(t,now))}</p><small>Commit : {esc(origin.get("commit","non lié à Git"))}<br>Source SHA-256 : {esc(t["source_sha"])}</small></article>')
+         rows.append("</section>")
+-    beat=snapshot.get("scheduler_last_observation") or {}
++    beat=snapshot.get("scheduler_last_observation")
++    beat=beat if isinstance(beat,dict) else {}
++    observed=beat.get("observed_at")
++    stamp=_utc_timestamp(observed)
++    if stamp is None:
++        stamp="UNKNOWN (horodatage absent ou invalide)"
++        age="UNKNOWN (horodatage absent ou invalide)"
++    elif observed>now:
++        age="UNKNOWN (horodatage futur)"
++    else:
++        age=f"{int(now-observed)} s"
+     count=lambda state:sum(t["status"]==state for t in tasks)
+     return """<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JARVIS — Pilote local</title>
+ <style>body{background:#10141e;color:#edf2f7;font:15px system-ui,sans-serif;margin:0;padding:24px}main{max-width:900px;margin:auto}h1{font-size:28px;margin:4px 0}h2{font-size:18px}p,small{color:#aebbd0}small{overflow-wrap:anywhere;display:block}section,.tile,article{background:#1b2232;border:1px solid #33425a;border-radius:12px;padding:14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.tile{margin:0}.num{font-size:26px;font-weight:650}.status{color:#83c9e6;font-size:12px;margin-bottom:8px}article{background:#141a26}.hint{border-left:3px solid #dcb36b;padding-left:12px}a{color:#9ed8ff}</style></head><body><main>
+ <header><small>JARVIS / PILOTE SYNTHÉTIQUE LOCAL</small><h1>Centre de supervision</h1><p>Lecture seule · aucune IA réelle ni accès aux projets privés</p></header>"""+f"""
+ <div class="grid"><div class="tile">Projets<div class="num">{len(snapshot["projects"])}</div></div><div class="tile">Tâches vérifiées<div class="num">{count("DONE_VERIFIED")}</div></div><div class="tile">Reçus<div class="num">{len(receipts)}</div></div><div class="tile">Blocages/PARK<div class="num">{count("BLOCK")+count("PARK")}</div></div></div>
+-<p class="hint">STOP global : {"ACTIF" if snapshot["global_stop"] else "INACTIF"} · Dernière observation : {esc(beat.get("phase","aucune"))} / {esc(beat.get("reason") or beat.get("last_result") or "UNKNOWN")} · présence du processus non affirmée.</p>
++<p class="hint">STOP global : {"ACTIF" if snapshot["global_stop"] else "INACTIF"}</p>
++<p class="hint">Statut scheduler enregistré : {esc(beat.get("phase","UNKNOWN"))} / {esc(beat.get("reason") or beat.get("last_result") or "UNKNOWN")}<br>Dernier observed_at : {esc(stamp)}<br>Ancienneté à la lecture : {esc(age)}<br>Présence réelle du processus : UNKNOWN (présence du processus non affirmée).</p>
+ <p>Rafraîchir la page pour relire l'état actuel. <a href="/api/status">État JSON</a></p>"""+("".join(rows) or "<p>Aucune tâche admise.</p>")+"</main></body></html>"
+ 
+ def make_server(workspace,port):
+diff --git a/tests/test_dashboard_freshness.py b/tests/test_dashboard_freshness.py
+new file mode 100644
+index 0000000..057911e
+--- /dev/null
++++ b/tests/test_dashboard_freshness.py
+@@ -0,0 +1,109 @@
++"""L09A: deterministic pure-render tests on fictitious snapshots, no services."""
++import copy
++import hashlib
++import unittest
++from unittest.mock import patch
++from jarvis.dashboard import render
++
++NOW = 1_800_000_000.0
++
++def fixture(beat=None, status="LEASED", lease=NOW+60):
++    return {
++        "global_stop": True,
++        "projects": [{"id": "synthetic-view", "stopped": True}],
++        "tasks": [{"id": "t1", "project": "synthetic-view", "status": status,
++                   "label": "<script>alert(1)</script>", "op": "line_count",
++                   "generation": 2, "source_sha": "b"*64, "lease_until": lease}],
++        "origins": {"t1": {"commit": "a"*40}},
++        "receipts": [], "scheduler_last_observation": beat,
++        "scheduler_liveness": "NOT_ASSERTED_FROM_HEARTBEAT",
++    }
++
++def view(snapshot, now=NOW):
++    with patch("jarvis.dashboard.time.time", return_value=now):
++        return render(snapshot)
++
++class DashboardFreshnessTests(unittest.TestCase):
++    def test_recent_and_old_same_recorded_phase(self):
++        recent = fixture({"phase":"RUNNING", "reason":"fixture", "observed_at":NOW-2})
++        old = fixture({"phase":"RUNNING", "reason":"fixture", "observed_at":NOW-86402})
++        a, b = view(recent), view(old)
++        print("WITNESS recent", hashlib.sha256(a.encode()).hexdigest(),
++              "old", hashlib.sha256(b.encode()).hexdigest())
++        self.assertNotEqual(a,b)
++        for body in (a,b):
++            self.assertIn("Statut scheduler enregistré : RUNNING / fixture",body)
++            self.assertIn("Présence réelle du processus : UNKNOWN",body)
++        self.assertIn("Ancienneté à la lecture : 2 s",a)
++        self.assertIn("Ancienneté à la lecture : 86402 s",b)
++        self.assertIn("Dernier observed_at : 2027-01-15T07:59:58+00:00",a)
++    def test_absent_or_malformed_observation(self):
++        for beat in (None, {}, [], "RUNNING", {"phase":"WAITING"}):
++            with self.subTest(beat=beat):
++                body=view(fixture(beat))
++                self.assertIn("Dernier observed_at : UNKNOWN",body)
++                self.assertIn("Ancienneté à la lecture : UNKNOWN",body)
++                self.assertIn("Présence réelle du processus : UNKNOWN",body)
++    def test_invalid_and_future_observation(self):
++        for value in (True,False,"1800000000",{},[],float("nan"),float("inf"),float("-inf"),10**400,-1,NOW+0.001):
++            with self.subTest(value=value):
++                body=view(fixture({"phase":"RUNNING","observed_at":value}))
++                self.assertIn("Ancienneté à la lecture : UNKNOWN",body)
++                self.assertNotIn("Ancienneté à la lecture : 0 s",body)
++                self.assertIn("Présence réelle du processus : UNKNOWN",body)
++        body=view(fixture({"phase":"RUNNING","observed_at":NOW+1}))
++        self.assertIn("futur",body)
++    def test_epoch_zero_and_current_observation(self):
++        for observed,age in ((0,1800000000),(NOW,0),(NOW-0.25,0)):
++            with self.subTest(observed=observed):
++                body=view(fixture({"phase":"RUNNING","observed_at":observed}))
++                self.assertIn(f"Ancienneté à la lecture : {age} s",body)
++                self.assertIn("Présence réelle du processus : UNKNOWN",body)
++    def test_lease_boundary_and_recorded_status(self):
++        for lease, expected in ((NOW-1,"expiré à la lecture"),(NOW,"expiré à la lecture"),(NOW+1,"non échu à la lecture")):
++            with self.subTest(lease=lease):
++                snap=fixture({"phase":"RUNNING","observed_at":NOW},lease=lease)
++                body=view(snap)
++                self.assertIn("Statut enregistré : LEASED",body)
++                self.assertIn("Échéance du bail :",body)
++                self.assertIn(expected,body)
++                self.assertIn("Présence réelle du processus : UNKNOWN",body)
++        self.assertIn("2027-01-15T08:00:00+00:00",view(fixture(lease=NOW)))
++    def test_invalid_and_missing_lease(self):
++        for lease in (None,True,"1800000000",float("nan"),float("inf"),10**400,-1,{}):
++            with self.subTest(lease=lease):
++                body=view(fixture(lease=lease))
++                self.assertIn("Échéance du bail : UNKNOWN",body)
++                self.assertNotIn("non échu à la lecture",body)
++        snap=fixture(status="PENDING",lease=None)
++        self.assertIn("aucun bail enregistré",view(snap))
++        del snap["tasks"][0]["lease_until"]
++        self.assertIn("aucun bail enregistré",view(snap))
++        snap["tasks"][0]["status"]="LEASED"
++        self.assertIn("Échéance du bail : UNKNOWN",view(snap))
++    def test_read_only_and_escaped_recorded_fields(self):
++        snap=fixture({"phase":"<script>RUNNING</script>","reason":"<img src=x>",
++                      "observed_at":NOW,"pid":1,"alive":True},lease=NOW-1)
++        snap["scheduler_liveness"]="LIVE"
++        before=copy.deepcopy(snap)
++        body=view(snap)
++        self.assertEqual(snap,before)
++        self.assertIn("STOP global : ACTIF",body)
++        self.assertIn("STOP projet",body)
++        self.assertIn("a"*40,body);self.assertIn("b"*64,body)
++        self.assertIn("&lt;script&gt;RUNNING&lt;/script&gt;",body)
++        self.assertIn("&lt;img src=x&gt;",body)
++        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;",body)
++        self.assertNotIn("<script>",body)
++        self.assertIn("Présence réelle du processus : UNKNOWN",body)
++        self.assertIn("présence du processus non affirmée",body)
++    def test_one_clock_reference_per_render(self):
++        snap=fixture({"phase":"RUNNING","observed_at":NOW},lease=NOW)
++        with patch("jarvis.dashboard.time.time",side_effect=[NOW,NOW+100]) as clock:
++            body=render(snap)
++        self.assertEqual(clock.call_count,1)
++        self.assertIn("Ancienneté à la lecture : 0 s",body)
++        self.assertIn("expiré à la lecture",body)
++
++if __name__=="__main__":
++    unittest.main(verbosity=2)
+diff --git a/tests/test_dashboard_freshness_store.py b/tests/test_dashboard_freshness_store.py
+new file mode 100644
+index 0000000..81b43be
+--- /dev/null
++++ b/tests/test_dashboard_freshness_store.py
+@@ -0,0 +1,65 @@
++"""L09A read-only integration with the existing Store/Workspace, no HTTP/network."""
++import ast
++import copy
++import hashlib
++import json
++import subprocess
++import tempfile
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++from jarvis.core import Store, digest
++from jarvis.dashboard import render
++from jarvis.pilot import Workspace
++
++ROOT=Path(__file__).resolve().parents[1]
++NOW=1_800_000_000.0
++
++class FreshnessStoreTests(unittest.TestCase):
++    def test_persisted_lease_and_observation_are_not_rewritten(self):
++        with tempfile.TemporaryDirectory(prefix="l09a-",dir=ROOT) as td:
++            base=Path(td)
++            root=base/"synthetic-view"
++            root.mkdir()
++            (root/"repos").mkdir()
++            (root/"cache").mkdir()
++            (root/"catalog.json").write_text(json.dumps({"projects":[{"repo":"synthetic-view","project":"synthetic-view"}]}))
++            data=b"fixture\n"
++            (root/"cache"/"fixture.txt").write_bytes(data)
++            w=Workspace("synthetic-view",base=base)
++            hb=w.db.with_suffix(".scheduler.json")
++            with Store(w.db,w.cache,create=True) as store:
++                store.submit("synthetic-view","line_count","fixture.txt",1,digest(data),label="<script>fixture</script>")
++                lease=store.claim("fixture-owner",seconds=30,now=NOW-10)
++                self.assertEqual(lease["lease_until"],NOW+20)
++                hb.write_text(json.dumps({"phase":"EXITED","reason":"WAKE_LIMIT","pid":1,"observed_at":NOW-2,"alive":True}))
++                before=w.status(store)
++                frozen=copy.deepcopy(before)
++                dbhash=digest(w.db.read_bytes())
++                hhash=digest(hb.read_bytes())
++                for instant,age,word in ((NOW,2,"non échu à la lecture"),(NOW+20,22,"expiré à la lecture"),(NOW+21,23,"expiré à la lecture")):
++                    with self.subTest(instant=instant),patch("jarvis.dashboard.time.time",return_value=instant):
++                        body=render(w.status(store))
++                        self.assertIn("Statut enregistré : LEASED",body)
++                        self.assertIn(word,body)
++                        self.assertIn(f"Ancienneté à la lecture : {age} s",body)
++                        self.assertIn("Statut scheduler enregistré : EXITED / WAKE_LIMIT",body)
++                        self.assertIn("Présence réelle du processus : UNKNOWN",body)
++                        self.assertIn("&lt;script&gt;fixture&lt;/script&gt;",body)
++                        self.assertEqual(w.status(store),frozen)
++                        self.assertEqual(digest(w.db.read_bytes()),dbhash)
++                        self.assertEqual(digest(hb.read_bytes()),hhash)
++                self.assertEqual(before,frozen)
++                hb.unlink() # test fixture only, not a render side-effect
++                with patch("jarvis.dashboard.time.time",return_value=NOW):
++                    self.assertIn("Dernier observed_at : UNKNOWN",render(w.status(store)))
++                self.assertFalse(hb.exists())
++                hb.write_text(json.dumps({"phase":"RUNNING","observed_at":NOW+1}))
++                with patch("jarvis.dashboard.time.time",return_value=NOW):
++                    body=render(w.status(store))
++                    self.assertIn("Ancienneté à la lecture : UNKNOWN (horodatage futur)",body)
++                    self.assertIn("Présence réelle du processus : UNKNOWN",body)
++                self.assertEqual(digest(w.db.read_bytes()),dbhash)
++                print("FIXTURE_DB_UNCHANGED",dbhash,"ORIGINAL_OBSERVATION_SHA256",hhash)
++
++if __name__=="__main__":unittest.main(verbosity=2)

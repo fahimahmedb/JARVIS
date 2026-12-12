@@ -1,0 +1,106 @@
+{
+  "canonical_base": "ffb62169b107e905630a0ea03611a0afe802cc24",
+  "canonical_base_tree": "73f7566c1f06638b40a4b564bab1f0c5f2b27429",
+  "observed_main": "cf6c74ddbbb9bdda121ca0ca0df61f2892ead3d4",
+  "current_main_scope_differences": [],
+  "current_main_changed_paths": [
+    "ETAT.md",
+    "evidence/oracle/reuse/COORD_L09A_HERMES_VERIFY_20261212.md",
+    "evidence/oracle/reuse/COORD_M02_RESUME_20261212.md",
+    "evidence/oracle/reuse/HERMES_BOOTSTRAP_ACCOUNT_20261212.md",
+    "evidence/oracle/reuse/HERMES_BOOTSTRAP_STAGE_20261212.md"
+  ],
+  "existing_temporal_delivery": {
+    "commit": "244a107473b45817f4acd8ad99bd74f251cdf38c",
+    "path": "evidence/lot-09/builder-temporal-delivery/livraison-L09A-temporelle.tar.gz",
+    "blob": "9b72aa4d82005bdfe3de818d1f0fb9a918bd28e3"
+  },
+  "patches": [
+    {
+      "archive": "livraison-L09A.tar.gz",
+      "archive_sha256": "6705418ce4821b0ce503262dc9de5677fdc005bb2f958c1d475df7b26ef6020c",
+      "archive_size": 13984,
+      "member": "L09A-freshness.patch",
+      "patch_sha256": "5891b59df60d7e94b6ab0ba4a9ff0fd12f76deb09f5e7e87966aa6164c951d8e",
+      "patch_git_blob": "3401829c2f8db13a58306b7aa1e137efa27538f0",
+      "patch_size": 15294,
+      "manifest_entries": 16
+    },
+    {
+      "archive": "livraison-RG04.tar.gz",
+      "archive_sha256": "7b7be2133bb0724add8df7cde47f2ba6c01472afb39cb0fdb870ec0d96585f58",
+      "archive_size": 9279,
+      "member": "RG04.patch",
+      "patch_sha256": "abef4aa2d241167e14e7cf92b153224a99eec04d7fd7a5e9f6d49f590bd9e248",
+      "patch_git_blob": "41d9f9c1cb7d495d65c288f9ee7880dfd5e0f845",
+      "patch_size": 11297,
+      "manifest_entries": 12
+    },
+    {
+      "archive": "livraison-L09A-temporelle.tar.gz",
+      "archive_sha256": "d9a9c76a6def9fa31b739726e8f65eafcf6f366b7ef2cc7a0b6d869fc2f0c7fa",
+      "archive_size": 9765,
+      "member": "temporal.patch",
+      "patch_sha256": "3c6e7c8c53b8edc7b68103213fa575937140c3cab3be8800710a0ac9057c871d",
+      "patch_git_blob": "7af02cfb15d9896bba18562537f6996167c92586",
+      "patch_size": 14247,
+      "manifest_entries": 14
+    }
+  ],
+  "stages": [
+    {
+      "commit": "e1ba701056e531c5785710b89f350bf9bf68c84d",
+      "parents": [],
+      "tree": "73f7566c1f06638b40a4b564bab1f0c5f2b27429",
+      "dashboard_blob": "f0e5a8c63a18cd04a6c446aa77ad50174932dd09",
+      "raw_commit_base64": "dHJlZSA3M2Y3NTY2YzFmMDY2MzhiNDBhNGI1NjRiYWIxZjBjNWYyYjI3NDI5CmF1dGhvciBKQVJWSVMgQnVpbGRlciA8YnVpbGRlckBsb2NhbC5pbnZhbGlkPiAxNzk3MDk4NDMwICswMTAwCmNvbW1pdHRlciBKQVJWSVMgQnVpbGRlciA8YnVpbGRlckBsb2NhbC5pbnZhbGlkPiAxNzk3MDk4NDMwICswMTAwCgpFeGFjdCBKQVJWSVMgYmFzZSBzbmFwc2hvdCBmb3IgaXNvbGF0ZWQgTDA5QQo=",
+      "changes": []
+    },
+    {
+      "commit": "f3dc96be65f17424b6b104f3224ac5656edff54d",
+      "parents": [
+        "e1ba701056e531c5785710b89f350bf9bf68c84d"
+      ],
+      "tree": "2f7c83c16e120ba9f010c784d0fd7ad74058b13d",
+      "dashboard_blob": "2649a2c86d2b0e381200d794032526deb7ad24b0",
+      "raw_commit_base64": "dHJlZSAyZjdjODNjMTZlMTIwYmE5ZjAxMGM3ODRkMGZkN2FkNzQwNThiMTNkCnBhcmVudCBlMWJhNzAxMDU2ZTUzMWM1Nzg1NzEwYjg5ZjM1MGJmOWJmNjhjODRkCmF1dGhvciBKQVJWSVMgQnVpbGRlciA8YnVpbGRlckBsb2NhbC5pbnZhbGlkPiAxNzk3MDk4NjAxICswMTAwCmNvbW1pdHRlciBKQVJWSVMgQnVpbGRlciA8YnVpbGRlckBsb2NhbC5pbnZhbGlkPiAxNzk3MDk4NjAxICswMTAwCgpMMDlBOiBzZXBhcmF0ZSByZWNvcmRlZCBzdGF0dXMgb2JzZXJ2YXRpb24gYWdlIGFuZCBsZWFzZSBleHBpcnkgaW4gcmVhZC1vbmx5IHJlbmRlcmluZwo=",
+      "changes": [
+        "M\tjarvis/dashboard.py",
+        "A\ttests/test_dashboard_freshness.py",
+        "A\ttests/test_dashboard_freshness_store.py"
+      ]
+    },
+    {
+      "commit": "be5b0d6eaeba9a6725162cd57ba8614d2de1d112",
+      "parents": [
+        "f3dc96be65f17424b6b104f3224ac5656edff54d"
+      ],
+      "tree": "b874eeb134c34c50edee5de213576291802de285",
+      "dashboard_blob": "2bc087f83117c2e56970d00d5440525f283cc7b5",
+      "raw_commit_base64": "dHJlZSBiODc0ZWViMTM0YzM0YzUwZWRlZTVkZTIxMzU3NjI5MTgwMmRlMjg1CnBhcmVudCBmM2RjOTZiZTY1ZjE3NDI0YjZiMTA0ZjMyMjRhYzU2NTZlZGZmNTRkCmF1dGhvciBKQVJWSVMgQnVpbGRlciA8YnVpbGRlckBsb2NhbC5pbnZhbGlkPiAxNzk3MDk5NDQ4ICswMTAwCmNvbW1pdHRlciBKQVJWSVMgQnVpbGRlciA8YnVpbGRlckBsb2NhbC5pbnZhbGlkPiAxNzk3MDk5NDQ4ICswMTAwCgpMMDlBIFJHMDQ6IGF0dGVzdCBzdWNjZXNzZnVsIHJlYWQgdGltZSBzZXBhcmF0ZWx5IGZyb20gc2NoZWR1bGVyIG9ic2VydmF0aW9uCg==",
+      "changes": [
+        "M\tjarvis/dashboard.py",
+        "A\ttests/test_dashboard_rg04.py",
+        "A\ttests/test_dashboard_rg04_store.py"
+      ]
+    },
+    {
+      "commit": "2b84d604312959ab8481454d265dbf687d3fb74b",
+      "parents": [
+        "be5b0d6eaeba9a6725162cd57ba8614d2de1d112"
+      ],
+      "tree": "995c84c2250509a71f13bc9358f552ab0e250163",
+      "dashboard_blob": "f98d86959471532eaa6b1e2e0c7d3be8b6b719ce",
+      "raw_commit_base64": "dHJlZSA5OTVjODRjMjI1MDUwOWE3MWYxM2JjOTM1OGY1NTJhYjBlMjUwMTYzCnBhcmVudCBiZTViMGQ2ZWFlYmE5YTY3MjUxNjJjZDU3YmE4NjE0ZDJkZTFkMTEyCmF1dGhvciBKQVJWSVMgQnVpbGRlciA8YnVpbGRlckBsb2NhbC5pbnZhbGlkPiAxNzk3MTAyNjI5ICswMTAwCmNvbW1pdHRlciBKQVJWSVMgQnVpbGRlciA8YnVpbGRlckBsb2NhbC5pbnZhbGlkPiAxNzk3MTAyNjI5ICswMTAwCgpMMDlBOiBhbmNob3Igb2JzZXJ2YXRpb24gYWdlIGFuZCBsZWFzZSBleHBpcnkgdG8gc3VjY2Vzc2Z1bCByZWFkIHdpdG5lc3MK",
+      "changes": [
+        "M\tjarvis/dashboard.py",
+        "M\ttests/test_dashboard_freshness.py",
+        "M\ttests/test_dashboard_freshness_store.py",
+        "A\ttests/test_dashboard_temporal.py",
+        "A\ttests/test_dashboard_temporal_store.py"
+      ]
+    }
+  ],
+  "replay": "git archive canonical_base -> isolated index -> git apply --check --index and git apply --index per patch; git write-tree; hash-object -t commit -w exact payload; fsck --strict",
+  "scope": "identity and applicability on historical exact base only; no runtime tests or integration"
+}
