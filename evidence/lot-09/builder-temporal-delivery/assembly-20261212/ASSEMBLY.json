@@ -1,0 +1,49 @@
+{
+  "canonical_head": "a983f7c75a63c2c937dc79e10f3251afa19c9541",
+  "canonical_tree": "20e956b075054f551831c2956c6580026df10994",
+  "local_base_commit": "fd453dfe2e5bee8d9097f03fdbd00adfcc90f390",
+  "assembly_commit": "424bdd9a38729a45643bc0a1a91d51806297e682",
+  "assembly_tree": "4208e0f930a9dc57f5d466c390292188a20d863e",
+  "reviewed_candidate": "2b84d604312959ab8481454d265dbf687d3fb74b",
+  "reviewed_tree": "995c84c2250509a71f13bc9358f552ab0e250163",
+  "dashboard": "f98d86959471532eaa6b1e2e0c7d3be8b6b719ce",
+  "changed": {
+    "jarvis/dashboard.py": [
+      "100644",
+      "blob",
+      "f98d86959471532eaa6b1e2e0c7d3be8b6b719ce"
+    ],
+    "tests/test_dashboard_freshness.py": [
+      "100644",
+      "blob",
+      "b62efedc4d47b6a9fb72ed39ab46a92847bb73dc"
+    ],
+    "tests/test_dashboard_freshness_store.py": [
+      "100644",
+      "blob",
+      "70bb49354c68d419ba8729497bdd252af73e58d4"
+    ],
+    "tests/test_dashboard_rg04.py": [
+      "100644",
+      "blob",
+      "09583f21dd8ca07318035bdd6901bfc6b0223c95"
+    ],
+    "tests/test_dashboard_rg04_store.py": [
+      "100644",
+      "blob",
+      "99b683bf3d6b438c18dfc98b8d559f638f5ab944"
+    ],
+    "tests/test_dashboard_temporal.py": [
+      "100644",
+      "blob",
+      "bc18dcd98112a47e7cb8e3624445defa15c0434b"
+    ],
+    "tests/test_dashboard_temporal_store.py": [
+      "100644",
+      "blob",
+      "01544363dc1ecc7faebaff62f92375dd957a3ff2"
+    ]
+  },
+  "unchanged_paths": 281,
+  "scope": "isolated assembly only"
+}

@@ -1,0 +1,50 @@
+test_live_scheduler_discovers_new_git_commit_and_stop (test_pilot.PipelineTests.test_live_scheduler_discovers_new_git_commit_and_stop) ... fatal: could not open '/dev/null' for reading and writing: Operation not permitted
+ERROR
+test_workspace_scope_and_catalog_validation (test_pilot.PipelineTests.test_workspace_scope_and_catalog_validation) ... fatal: could not open '/dev/null' for reading and writing: Operation not permitted
+ERROR
+
+======================================================================
+ERROR: test_live_scheduler_discovers_new_git_commit_and_stop (test_pilot.PipelineTests.test_live_scheduler_discovers_new_git_commit_and_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-l09a-assembly.reDqAkBf/src/tests/test_pilot.py", line 20, in setUp
+    self.git("init","-q","-b","main")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/jarvis-builder-l09a-assembly.reDqAkBf/src/tests/test_pilot.py", line 37, in git
+    return subprocess.check_output(["git","-c","user.name=Pipeline Fixture","-c","user.email=fixture@local.invalid",*args],cwd=self.repo,text=True).strip()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-c', 'user.name=Pipeline Fixture', '-c', 'user.email=fixture@local.invalid', 'init', '-q', '-b', 'main']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_workspace_scope_and_catalog_validation (test_pilot.PipelineTests.test_workspace_scope_and_catalog_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-l09a-assembly.reDqAkBf/src/tests/test_pilot.py", line 20, in setUp
+    self.git("init","-q","-b","main")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/jarvis-builder-l09a-assembly.reDqAkBf/src/tests/test_pilot.py", line 37, in git
+    return subprocess.check_output(["git","-c","user.name=Pipeline Fixture","-c","user.email=fixture@local.invalid",*args],cwd=self.repo,text=True).strip()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-c', 'user.name=Pipeline Fixture', '-c', 'user.email=fixture@local.invalid', 'init', '-q', '-b', 'main']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.096s
+
+FAILED (errors=2)
+REGRESSION_EXIT=1

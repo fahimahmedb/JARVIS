@@ -1,0 +1,42 @@
+test_detached_client_exits_before_new_work (test_daemon.DaemonTests.test_detached_client_exits_before_new_work) ... Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    p=subprocess.Popen([sys.executable,'-c',sys.argv[1],*sys.argv[2:]],start_new_session=True,
+                       stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1005, in __init__
+    errread, errwrite) = self._get_handles(stdin, stdout, stderr)
+                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1721, in _get_handles
+    p2cread = self._get_devnull()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1150, in _get_devnull
+    self._devnull = os.open(os.devnull, os.O_RDWR)
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/dev/null'
+ERROR
+test_empty_queue_bounded_no_mutation (test_daemon.DaemonTests.test_empty_queue_bounded_no_mutation) ... ok
+test_invalid_database_fails_closed (test_daemon.DaemonTests.test_invalid_database_fails_closed) ... ok
+test_kill_with_active_lease_and_actual_expiry (test_daemon.DaemonTests.test_kill_with_active_lease_and_actual_expiry) ... ok
+test_project_stop_other_progress_and_signal (test_daemon.DaemonTests.test_project_stop_other_progress_and_signal) ... ok
+test_singleton_and_global_stop (test_daemon.DaemonTests.test_singleton_and_global_stop) ... ok
+
+======================================================================
+ERROR: test_detached_client_exits_before_new_work (test_daemon.DaemonTests.test_detached_client_exits_before_new_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-builder-l09a-assembly.reDqAkBf/src/tests/test_daemon.py", line 75, in test_detached_client_exits_before_new_work
+    pid = int(subprocess.check_output([sys.executable,"-c",launcher,SCRIPT,str(self.db),str(self.fixtures),".1","1","30"],cwd=ROOT,text=True))
+              ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/local/bin/python3', '-c', "\nimport subprocess,sys\np=subprocess.Popen([sys.executable,'-c',sys.argv[1],*sys.argv[2:]],start_new_session=True,\n                   stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\nprint(p.pid)\n", '\nfrom pathlib import Path\nimport sys\nfrom jarvis.daemon import serve\nserve(Path(sys.argv[1]),Path(sys.argv[2]),float(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]))\n', '/private/tmp/jarvis-builder-l09a-assembly.reDqAkBf/jarvis-daemon-dwx4bz38/state.sqlite', '/private/tmp/jarvis-builder-l09a-assembly.reDqAkBf/jarvis-daemon-dwx4bz38/fixtures', '.1', '1', '30']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.378s
+
+FAILED (errors=1)
+REGRESSION_EXIT=1

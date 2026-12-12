@@ -1,0 +1,10 @@
+test_handler_routes_read_witness_and_json (__main__.HandlerMemory.test_handler_routes_read_witness_and_json) ... ok
+test_invalid_port_never_constructs (__main__.HandlerMemory.test_invalid_port_never_constructs) ... ok
+test_native_error_returns_generic_failure_without_render (__main__.HandlerMemory.test_native_error_returns_generic_failure_without_render) ... ok
+test_refusals_precede_read (__main__.HandlerMemory.test_refusals_precede_read) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.300s
+
+OK
+HANDLER_MEMORY_EXIT=0
