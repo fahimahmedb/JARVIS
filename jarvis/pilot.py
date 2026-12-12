@@ -1,0 +1,104 @@
+"""Controlled synthetic Git-to-task pipeline; never reads real project repositories."""
+from __future__ import annotations
+import argparse
+import json
+import sqlite3
+import sys
+from pathlib import Path
+from .__main__ import VAR
+from .core import Store, Refusal, SAFE_NAME, read_fixture
+from .daemon import serve
+from .memory import GitMemory
+from .model import strict_json
+from .supervisor import Supervisor
+
+def synthetic_id(value):
+    return isinstance(value,str) and value.startswith("synthetic-") and SAFE_NAME.fullmatch(value) is not None
+
+class UnavailableMemory:
+    def __init__(self,project,reason):
+        self.project=project; self.reason=reason
+    def snapshot(self):
+        raise Refusal(self.reason)
+
+class Workspace:
+    def __init__(self,name,base=VAR):
+        if not synthetic_id(name):
+            raise Refusal("SYNTHETIC_WORKSPACE_REQUIRED")
+        base=Path(base)
+        root=base/name
+        if base.is_symlink() or root.is_symlink() or not root.is_dir() or root.resolve().parent!=base.resolve():
+            raise Refusal("WORKSPACE_NOT_ADMITTED")
+        self.root=root
+        self.repos=root/"repos"
+        self.cache=root/"cache"
+        self.db=root/"state.sqlite"
+        for p in (self.repos,self.cache):
+            if p.is_symlink() or not p.is_dir():
+                raise Refusal("WORKSPACE_DIRECTORY_NOT_ADMITTED")
+        self.catalog()
+    def catalog(self):
+        raw=read_fixture(self.root,"catalog.json")
+        if len(raw)>16384:
+            raise Refusal("CATALOG_TOO_LARGE")
+        value=strict_json(raw)
+        if not isinstance(value,dict) or set(value)!={"projects"} or not isinstance(value["projects"],list) or not 1<=len(value["projects"])<=10:
+            raise Refusal("INVALID_WORKSPACE_CATALOG")
+        seen=set();repos=set()
+        for p in value["projects"]:
+            if not isinstance(p,dict) or set(p)!={"repo","project"} or not synthetic_id(p["repo"]) or not synthetic_id(p["project"]) or p["project"] in seen or p["repo"] in repos:
+                raise Refusal("INVALID_WORKSPACE_PROJECT")
+            seen.add(p["project"]);repos.add(p["repo"])
+        return value["projects"]
+    def step(self,store):
+        memories=[]
+        for p in self.catalog():
+            try:
+                memories.append(GitMemory(self.repos,p["repo"],p["project"]))
+            except (Refusal,OSError,ValueError) as exc:
+                memories.append(UnavailableMemory(p["project"],str(exc)))
+        return Supervisor(store,memories).cycle()
+    def status(self,store):
+        snapshot=store.status()
+        snapshot["origins"]={t["id"]:store.provenance(t["id"]) for t in snapshot["tasks"]}
+        heartbeat=self.db.with_suffix(".scheduler.json")
+        snapshot["scheduler_last_observation"]=strict_json(read_fixture(self.root,heartbeat.name)) if heartbeat.exists() else None
+        snapshot["scheduler_liveness"]="NOT_ASSERTED_FROM_HEARTBEAT"
+        return snapshot
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workspace",required=True)
+    sp=parser.add_subparsers(dest="command",required=True)
+    for name in ("init","status"):
+        sp.add_parser(name)
+    for name in ("stop","resume"):
+        p=sp.add_parser(name);p.add_argument("--project")
+    p=sp.add_parser("run")
+    p.add_argument("--interval",type=float,default=5)
+    p.add_argument("--batch",type=int,default=1)
+    p.add_argument("--max-wakes",type=int,default=10)
+    args=parser.parse_args()
+    try:
+        w=Workspace(args.workspace)
+        if args.command=="init":
+            with Store(w.db,w.cache,create=True):
+                result={"status":"INITIALIZED"}
+        elif args.command=="run":
+            result=serve(w.db,w.cache,args.interval,args.batch,args.max_wakes,step=w.step)
+        else:
+            with Store(w.db,w.cache) as store:
+                if args.command=="status":
+                    result=w.status(store)
+                else:
+                    if args.project is not None and not synthetic_id(args.project):
+                        raise Refusal("SYNTHETIC_PROJECT_REQUIRED")
+                    store.stop(args.project,args.command=="stop")
+                    result={"status":args.command.upper()}
+        print(json.dumps(result,ensure_ascii=False,sort_keys=True))
+        return 0
+    except (Refusal,OSError,sqlite3.Error,ValueError,TypeError) as exc:
+        print(json.dumps({"status":"BLOCK","reason":str(exc)}),file=sys.stderr)
+        return 2
+if __name__=="__main__":
+    sys.exit(main())

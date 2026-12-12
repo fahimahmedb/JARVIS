@@ -27,7 +27,7 @@ def write_status(path: Path, data: dict):
         if os.path.exists(name):
             os.unlink(name)
 
-def serve(path: Path, fixtures: Path, interval: float, batch: int, max_wakes: int | None):
+def serve(path: Path, fixtures: Path, interval: float, batch: int, max_wakes: int | None, *, step=None):
     if not 0.1 <= interval <= 3600 or not 1 <= batch <= 20 or (max_wakes is not None and not 1 <= max_wakes <= 10000):
         raise Refusal("SCHEDULER_BOUNDS")
     if not path.is_file() or path.is_symlink():
@@ -59,7 +59,12 @@ def serve(path: Path, fixtures: Path, interval: float, batch: int, max_wakes: in
                         if halt.is_set():
                             break
                         # STOP is checked in Store.claim, under the reservation transaction.
-                        result = store.run_once(owner="scheduler-"+state["instance"][:16])
+                        if step is None:
+                            result = store.run_once(owner="scheduler-"+state["instance"][:16])
+                        else:
+                            cycle = step(store)
+                            state["last_admission"] = cycle["admission"]
+                            result = cycle["execution"]
                         state["last_result"] = result["status"]
                         if result["status"] == "DONE_VERIFIED":
                             state["verified"] += 1
