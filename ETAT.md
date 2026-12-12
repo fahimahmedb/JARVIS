@@ -22,6 +22,7 @@ L12 : BLOCK — accès/inventaire Oracle actuel et qualification modèle/permiss
 ## Blocages et inconnues
 Oracle SSH précédemment bloqué ; état actuel, ressources et facturation UNKNOWN. Aucun contournement. Deuxième recherche en attente ; intégrer si elle change une décision, sans refaire les lots. Quotas et confidentialité des API gratuites non qualifiés. Revue indépendante UNKNOWN. Rulesets GitHub privés : BLOCK observé (HTTP 403, GitHub Pro ou dépôt public requis). Ne pas contourner ni acheter ; confidentialité conservée. Séparation technique des agents et protections serveur non garanties.
 ## Prochaine action
-Reprendre L03B/L12 par accès Oracle authentifié et inventaire non destructif (réutiliser diagnostic Quant-Trade existant), vérifier modèle local, capacité/compte et charge réelle. Puis qualifier modèle réel sur corpus utile, avant L05B/L06B/L07B/L08/L09B/L10. Ne pas refaire les incréments A sans contradiction. L'accès SSH précédemment refusé n'est pas à contourner. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
+Priorité OWNER : Oracle-first. Retrouver l'accès administratif à quant-p0-targer. Clé publique Mac rapprochée exactement de la clé de lancement historique ; preuve evidence/oracle/ACCESS_RECOVERY_20261212.md. Accès OS actuel BLOCK/UNKNOWN. Aucun nouveau modèle ou développement de substitution sur Mac. Préserver les données et le modèle Oracle réutilisable avant toute réaffectation. Incrément dashboard local PARK branche park/l09b-local-control, non intégré.
+
 ## Condition de réouverture
 Contradiction primaire, changement de code/contrat, incident ou nouvelle recherche changeant une décision. Pas de réaudit gratuit.
