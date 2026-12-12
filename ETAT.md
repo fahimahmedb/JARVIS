@@ -12,15 +12,16 @@ L07 : PARTIEL — L07A workers scoped et concurrence réelle, 5 nouveaux tests, 
 L08 : PARK — vrais projets hors pilote ; permissions et L11 requis.
 L09 : PARTIEL — L09A dashboard local read-only, 2/2 tests ciblés ; evidence/lot-09/DELIVERY.md. L09B iPhone/authentification/commandes BLOCK.
 L10 : PARK — apprentissage sans corpus réel ni modèle qualifié, éviter métrique artificielle.
-L11–L12 : non démarrés.
+L11 : PARTIEL — L11A délai mur modèle et canari OS Mac qualifiés ; 81/81 tests cumulés + canari séparé ; evidence/lot-11/DELIVERY.md. L11B droits, sandbox production/Linux, auth, facturation et egress réels BLOCK/UNKNOWN.
+L12 : BLOCK — accès/inventaire Oracle actuel et qualification modèle/permissions manquent ; aucun déploiement ni endurance.
 ## Preuves
 - Cadrage/besoins/SFD : d9f432a35acb54ef6dc41c6ef9877d2779d17391.
 - Développement : 1552fdb1423beb73ae9fe78279dafcb447905b37.
 - Stratégie : e401764203060210fd32216e31e9cfd97094bba5.
 - Qualification et correction : bfa0ec11c30589c3b0d2fbc61cbe2523379f13e7 ; evidence/lot-01/ contient les logs RED/GREEN et leur reçu.
 ## Blocages et inconnues
-Oracle SSH précédemment bloqué ; état actuel, ressources et facturation UNKNOWN. Aucun contournement. Deuxième recherche en attente. Quotas et confidentialité des API gratuites non qualifiés. Revue indépendante UNKNOWN. Rulesets GitHub privés : BLOCK observé (HTTP 403, GitHub Pro ou dépôt public requis). Ne pas contourner ni acheter ; confidentialité conservée. Séparation technique des agents et protections serveur non garanties.
+Oracle SSH précédemment bloqué ; état actuel, ressources et facturation UNKNOWN. Aucun contournement. Deuxième recherche en attente ; intégrer si elle change une décision, sans refaire les lots. Quotas et confidentialité des API gratuites non qualifiés. Revue indépendante UNKNOWN. Rulesets GitHub privés : BLOCK observé (HTTP 403, GitHub Pro ou dépôt public requis). Ne pas contourner ni acheter ; confidentialité conservée. Séparation technique des agents et protections serveur non garanties.
 ## Prochaine action
-Engager L11A contrôles de sécurité locaux à valeur marginale ; L08/L10 PARK, Oracle non déployé. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
+Reprendre L03B/L12 par accès Oracle authentifié et inventaire non destructif (réutiliser diagnostic Quant-Trade existant), vérifier modèle local, capacité/compte et charge réelle. Puis qualifier modèle réel sur corpus utile, avant L05B/L06B/L07B/L08/L09B/L10. Ne pas refaire les incréments A sans contradiction. L'accès SSH précédemment refusé n'est pas à contourner. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
 ## Condition de réouverture
 Contradiction primaire, changement de code/contrat, incident ou nouvelle recherche changeant une décision. Pas de réaudit gratuit.
