@@ -1,0 +1,2 @@
+# Stratégie
+Tests HTTP réels avec secret éphémère généré localement (jamais imprimé), mode fichier, mauvais auth, origin absent/étranger, token falsifié, replay, projet inconnu, STOP avant admission, fencing bail, reprise, autre projet et état observé. Vérifier route historique read-only. Cas concurrent : modifier événement entre GET et POST, refuser 409 sans écriture. Tests du serveur sur processus réellement terminé. Aucun navigateur distant, TLS ou iPhone testé.
