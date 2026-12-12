@@ -248,7 +248,7 @@ class Store:
             if not isinstance(allowed_projects,(tuple,list,frozenset)) or not 1<=len(allowed_projects)<=10 or not all(isinstance(p,str) and SAFE_NAME.fullmatch(p) for p in allowed_projects) or not available:
                 raise Refusal("INVALID_WORKER_SCOPE")
             projects=tuple(sorted(set(allowed_projects)))
-            project_where=" AND project IN ("+",".join("?" for _ in projects)+")"
+            project_where=" AND project IN ("+",".join("?" for _ in projects)+") AND capability IN ("+",".join("?" for _ in available)+")"
             selection_where=" AND t.project IN ("+",".join("?" for _ in projects)+") AND t.capability IN ("+",".join("?" for _ in available)+")"
             selection_args=projects+tuple(available)
         else:
@@ -260,7 +260,7 @@ class Store:
             now = time.time() if now is None else now
             if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
                 return None
-            expired = self.db.execute("SELECT id,attempts FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+projects).fetchall()
+            expired = self.db.execute("SELECT id,attempts FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+selection_args).fetchall()
             for row in expired:
                 status = "BLOCK" if row["attempts"] >= MAX_ATTEMPTS else "PENDING"
                 self.db.execute("UPDATE tasks SET status=?, owner=NULL, lease_until=NULL, reason='LEASE_EXPIRED' WHERE id=?", (status, row["id"]))
