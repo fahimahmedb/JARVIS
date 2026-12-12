@@ -4,9 +4,10 @@ import argparse
 import json
 import sqlite3
 import sys
+import time
 from pathlib import Path
 from .__main__ import VAR
-from .core import Store, Refusal, SAFE_NAME, read_fixture
+from .core import Store, Refusal, SAFE_NAME, read_fixture, canonical, digest
 from .daemon import serve
 from .memory import GitMemory
 from .model import strict_json, LocalBackend
@@ -20,6 +21,25 @@ class UnavailableMemory:
         self.project=project; self.reason=reason
     def snapshot(self):
         raise Refusal(self.reason)
+
+class AuditedLocalBackend:
+    """Synthetic-only trace of actual backend proposals, without response text or secrets."""
+    def __init__(self, backend):
+        self.backend=backend
+    def propose(self,candidates):
+        start=time.monotonic()
+        trace={"model":self.backend.model,"candidate_sha256":digest(canonical(candidates).encode()),
+               "candidate_ids":[c["task_id"] for c in candidates]}
+        try:
+            result=self.backend.propose(candidates)
+            trace.update(status="VALID_PROPOSAL",proposal=result)
+            return result
+        except Refusal as exc:
+            trace.update(status="REFUSED",reason=str(exc))
+            raise
+        finally:
+            trace["elapsed_seconds"]=round(time.monotonic()-start,3)
+            print("REAL_MODEL_TRACE "+json.dumps(trace,sort_keys=True),file=sys.stderr,flush=True)
 
 class Workspace:
     def __init__(self,name,base=VAR):
@@ -89,7 +109,7 @@ def main():
         elif args.command=="run":
             if (args.local_model is None)!=(args.model_port is None):
                 raise Refusal("MODEL_CONFIG_PAIR_REQUIRED")
-            backend=LocalBackend(args.local_model,args.model_port,timeout=120,max_tokens=512,wall_timeout=180) if args.local_model is not None else None
+            backend=AuditedLocalBackend(LocalBackend(args.local_model,args.model_port,timeout=120,max_tokens=512,wall_timeout=180)) if args.local_model is not None else None
             result=serve(w.db,w.cache,args.interval,args.batch,args.max_wakes,step=lambda store:w.step(store,backend))
         else:
             with Store(w.db,w.cache) as store:

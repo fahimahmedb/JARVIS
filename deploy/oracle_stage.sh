@@ -6,9 +6,10 @@ cd "$(dirname "$0")/.."
 mkdir -p var
 exec > >(tee var/oracle-stage.log) 2>&1
 echo "=== JARVIS ORACLE M01 ==="
+printf "STAGE_DIR=%s\n" "$PWD"
 date -u +%FT%TZ
-printf 'RELEASE=%s\n' "\${1:-missing}"
-[[ \${1:-} =~ ^[a-f0-9]{40}$ ]]
+printf 'RELEASE=%s\n' "${1:-missing}"
+[[ ${1:-} =~ ^[a-f0-9]{40}$ ]]
 test "$(hostname)" = quant-p0-targer
 test "$(uname -m)" = aarch64
 test "$(nproc)" -ge 2
@@ -67,6 +68,8 @@ restore_timer() {
     exit "$rc"
 }
 trap restore_timer EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
 if systemctl is-active --quiet "$TIMER"; then
     WAS_ACTIVE=1
     sudo -n systemctl stop "$TIMER"
