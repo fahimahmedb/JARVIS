@@ -1,0 +1,39 @@
+test_model_refusal_stops_one_wake_not_idle (test_gptoss_contract.GPTOSSContractTests.test_model_refusal_stops_one_wake_not_idle) ... ERROR
+test_short_choice_schema_and_mapping (test_gptoss_contract.GPTOSSContractTests.test_short_choice_schema_and_mapping) ... ERROR
+test_strict_choice_no_fallback (test_gptoss_contract.GPTOSSContractTests.test_strict_choice_no_fallback) ... 
+  test_strict_choice_no_fallback (test_gptoss_contract.GPTOSSContractTests.test_strict_choice_no_fallback) (content='{"decision": "SELECT", "task_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}') ... FAIL
+
+======================================================================
+ERROR: test_model_refusal_stops_one_wake_not_idle (test_gptoss_contract.GPTOSSContractTests.test_model_refusal_stops_one_wake_not_idle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/user/JARVIS-pilot-20261212/tests/test_gptoss_contract.py", line 40, in test_model_refusal_stops_one_wake_not_idle
+    result=serve(db,root,.1,1,4,step=step,stop_on_admission_refusal=True)
+TypeError: serve() got an unexpected keyword argument 'stop_on_admission_refusal'
+
+======================================================================
+ERROR: test_short_choice_schema_and_mapping (test_gptoss_contract.GPTOSSContractTests.test_short_choice_schema_and_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/user/JARVIS-pilot-20261212/tests/test_gptoss_contract.py", line 19, in test_short_choice_schema_and_mapping
+    result,req=self.call('{"choice":"C1"}')
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/JARVIS-pilot-20261212/tests/test_gptoss_contract.py", line 16, in call
+    result=replace(b,model=MODEL).propose(C)
+  File "/Users/user/JARVIS-pilot-20261212/jarvis/model.py", line 94, in propose
+    raise Refusal(reason)
+jarvis.core.Refusal: INVALID_PROPOSAL_FIELDS
+
+======================================================================
+FAIL: test_strict_choice_no_fallback (test_gptoss_contract.GPTOSSContractTests.test_strict_choice_no_fallback) (content='{"decision": "SELECT", "task_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/user/JARVIS-pilot-20261212/tests/test_gptoss_contract.py", line 31, in test_strict_choice_no_fallback
+    with self.assertRaises(Refusal):replace(b,model=MODEL).propose(C)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Refusal not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.379s
+
+FAILED (failures=1, errors=2)
