@@ -1,0 +1,69 @@
+test_bind_and_record (__main__.StoreQA.test_bind_and_record) ... ok
+test_changed_run_status_contract_or_deleted (__main__.StoreQA.test_changed_run_status_contract_or_deleted) ... ok
+test_missing_wrong_run_and_local_only (__main__.StoreQA.test_missing_wrong_run_and_local_only) ... ok
+test_negative_receipt_retained (__main__.StoreQA.test_negative_receipt_retained) ... ok
+test_pr_cannot_be_replaced (__main__.StoreQA.test_pr_cannot_be_replaced) ... ok
+test_reassignment_invalidates_old_profile_proof (__main__.StoreQA.test_reassignment_invalidates_old_profile_proof) ... PASS_HOST_HOME_READ_DENIED
+PASS_SOCKET_BIND_DENIED
+PASS_CLEAN_ENV
+OBS_REASSIGN ready accepted True success_events 1
+
+  test_reassignment_invalidates_old_profile_proof (__main__.StoreQA.test_reassignment_invalidates_old_profile_proof) (status='ready') ... FAIL
+OBS_REASSIGN blocked accepted True success_events 1
+  test_reassignment_invalidates_old_profile_proof (__main__.StoreQA.test_reassignment_invalidates_old_profile_proof) (status='blocked') ... FAIL
+OBS_REASSIGN review accepted True success_events 1
+  test_reassignment_invalidates_old_profile_proof (__main__.StoreQA.test_reassignment_invalidates_old_profile_proof) (status='review') ... FAIL
+
+======================================================================
+FAIL: test_reassignment_invalidates_old_profile_proof (__main__.StoreQA.test_reassignment_invalidates_old_profile_proof) (status='ready')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-native-qa.uRVmfUM8/05_store_qa.py", line 112, in test_reassignment_invalidates_old_profile_proof
+    self.assertEqual((ok,success_count),(False,0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (True, 1) != (False, 0)
+
+First differing element 0:
+True
+False
+
+- (True, 1)
++ (False, 0)
+
+======================================================================
+FAIL: test_reassignment_invalidates_old_profile_proof (__main__.StoreQA.test_reassignment_invalidates_old_profile_proof) (status='blocked')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-native-qa.uRVmfUM8/05_store_qa.py", line 112, in test_reassignment_invalidates_old_profile_proof
+    self.assertEqual((ok,success_count),(False,0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (True, 1) != (False, 0)
+
+First differing element 0:
+True
+False
+
+- (True, 1)
++ (False, 0)
+
+======================================================================
+FAIL: test_reassignment_invalidates_old_profile_proof (__main__.StoreQA.test_reassignment_invalidates_old_profile_proof) (status='review')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-native-qa.uRVmfUM8/05_store_qa.py", line 112, in test_reassignment_invalidates_old_profile_proof
+    self.assertEqual((ok,success_count),(False,0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (True, 1) != (False, 0)
+
+First differing element 0:
+True
+False
+
+- (True, 1)
++ (False, 0)
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.235s
+
+FAILED (failures=3)
+STORE_QA_EXIT=1
