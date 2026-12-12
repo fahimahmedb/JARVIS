@@ -3,7 +3,8 @@ Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun agent r
 ## Situation
 L00 : LIVRE — dépôt GitHub privé créé et HEAD vérifié ; gouvernance portable, 9 rôles, 10 skills, 13 lots et preuves archivées. Reçu evidence/lot-00/RECEIPT.md. Contrôle documentaire PASS, protection serveur BLOCK (HTTP 403).
 L01 : LIVRE_TECHNIQUE_LOCAL — 26/26 tests, recette CLI 4 reçus uniques, STOP, PARK, restauration et idle ; evidence/lot-01/DELIVERY.md. Revue indépendante et recette OWNER UNKNOWN.
-L02–L12 : non démarrés dans le produit JARVIS ; aucun service permanent, modèle, API, interface iPhone ou déploiement Oracle. ROADMAP.md décrit les capacités, pas leur avancement.
+L02 : LIVRE_TECHNIQUE_LOCAL — ordonnanceur borné, 6 nouveaux tests processus réels, 32/32 cumulés ; evidence/lot-02/DELIVERY.md. Pas de service permanent activé.
+L03–L12 : non démarrés ; aucun modèle, API, interface iPhone ou déploiement Oracle.
 ## Preuves
 - Cadrage/besoins/SFD : d9f432a35acb54ef6dc41c6ef9877d2779d17391.
 - Développement : 1552fdb1423beb73ae9fe78279dafcb447905b37.
@@ -12,6 +13,6 @@ L02–L12 : non démarrés dans le produit JARVIS ; aucun service permanent, mod
 ## Blocages et inconnues
 Oracle SSH précédemment bloqué ; état actuel, ressources et facturation UNKNOWN. Aucun contournement. Deuxième recherche en attente. Quotas et confidentialité des API gratuites non qualifiés. Revue indépendante UNKNOWN. Rulesets GitHub privés : BLOCK observé (HTTP 403, GitHub Pro ou dépôt public requis). Ne pas contourner ni acheter ; confidentialité conservée. Séparation technique des agents et protections serveur non garanties.
 ## Prochaine action
-Engager L02 selon cycle BA, autonomie locale bornée, sans déploiement Oracle. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
+Engager L03, interface modèle et qualification locale simulée ; modèle réel dépend de l'inventaire Oracle. Ne pas relancer les 26 tests uniquement pour compter de nouveau le lot ; les rejouer en cas de nouveau changement, livraison ou qualification exacte.
 ## Condition de réouverture
 Contradiction primaire, changement de code/contrat, incident ou nouvelle recherche changeant une décision. Pas de réaudit gratuit.
