@@ -1,0 +1,14 @@
+SERVER [PosixPath('var/model-canary/b11742/llama-b11742/llama-server')]
+var/model-canary/b11742/llama-b11742/llama-server: Mach-O 64-bit executable x86_64
+
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform 1
+    minos 13.3
+      sdk 15.5
+   ntools 1
+     tool 3
+VERSION_EXIT -6 STDOUT  STDERR dyld[74192]: Symbol not found: (_cblas_sgemm$NEWLAPACK$ILP64)
+  Referenced from: '/Users/user/JARVIS-pilot-20261212/var/model-canary/b11742/llama-b11742/libggml-blas.0.27.0.dylib'
+  Expected in: '/System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate'
+

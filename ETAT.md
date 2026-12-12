@@ -4,7 +4,7 @@ Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun agent r
 L00 : LIVRE — dépôt GitHub privé créé et HEAD vérifié ; gouvernance portable, 9 rôles, 10 skills, 13 lots et preuves archivées. Reçu evidence/lot-00/RECEIPT.md. Contrôle documentaire PASS, protection serveur BLOCK (HTTP 403).
 L01 : LIVRE_TECHNIQUE_LOCAL — 26/26 tests, recette CLI 4 reçus uniques, STOP, PARK, restauration et idle ; evidence/lot-01/DELIVERY.md. Revue indépendante et recette OWNER UNKNOWN.
 L02 : LIVRE_TECHNIQUE_LOCAL — ordonnanceur borné, 6 nouveaux tests processus réels, 32/32 cumulés ; evidence/lot-02/DELIVERY.md. Pas de service permanent activé.
-L03 : PARTIEL — L03A adaptateur loopback et contrat qualifiés, 10 tests nouveaux, 42 cumulés ; evidence/lot-03/DELIVERY.md. L03B modèle réel/benchmark BLOCK Oracle, API externes non admises.
+L03 : PARTIEL — L03A adaptateur loopback et contrat qualifiés, 10 tests nouveaux, 42 cumulés ; evidence/lot-03/DELIVERY.md. L03B modèle réel BLOCK Oracle ; alternative Mac canari b11742/b6500 incompatible macOS 12, preuves evidence/lot-03b/DELIVERY.md, poids non téléchargés ; API externes non admises.
 L04 : PARTIEL — L04A lecture canonique Git synthétique qualifiée, 11 tests nouveaux, 53 cumulés ; evidence/lot-04/DELIVERY.md. Projets réels L04B non admis.
 L05 : PARTIEL — L05A parcours autonome synthétique Git->admission->scheduler->preuve, 15 tests nouveaux, 68 cumulés ; evidence/lot-05/DELIVERY.md. L05B intelligence réelle BLOCK L03B.
 L06 : PARTIEL — L06A cinq outils locaux typés, 5/5 tests ciblés ; evidence/lot-06/DELIVERY.md. L06B outils généraux et réels BLOCK L11.

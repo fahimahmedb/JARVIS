@@ -1,0 +1,4 @@
+# L03B — résultat du gate Mac
+BLOCK_MAC_ABI. b11742 et b6500, archives publiques téléchargées et taille/SHA256 vérifiés ; Mach-O Intel, minos 13.3, lancement --version code -6 et symbole Accelerate _cblas_sgemm$NEWLAPACK$ILP64 absent sur macOS 12.7.6. PID 74164/74196 et 74239/74305. Le binaire a été invoqué malgré minos incompatible pour constater le défaut ; à l'avenir refuser avant lancement. Aucune inférence ni poids téléchargés ; 41 466 596 octets d'archives au total, extraction locale ignorée par Git. Aucune installation globale, dépense ou serveur. Ne pas essayer d'autres versions ni compilation lourde sans décision matérielle.
+- b11742.log: SHA256 d75893abf02a89f5793498a2068ed2d30cfe9022163c4ccd09925103e8d5d334
+- b6500.log: SHA256 744cd31ee11f5dd2c8199070f18cdca2dd1cbb5208eea92bb6fa2be00bace445
