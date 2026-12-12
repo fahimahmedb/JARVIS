@@ -110,7 +110,7 @@ def main():
             if (args.local_model is None)!=(args.model_port is None):
                 raise Refusal("MODEL_CONFIG_PAIR_REQUIRED")
             backend=AuditedLocalBackend(LocalBackend(args.local_model,args.model_port,timeout=120,max_tokens=512,wall_timeout=180)) if args.local_model is not None else None
-            result=serve(w.db,w.cache,args.interval,args.batch,args.max_wakes,step=lambda store:w.step(store,backend))
+            result=serve(w.db,w.cache,args.interval,args.batch,args.max_wakes,step=lambda store:w.step(store,backend),stop_on_admission_refusal=backend is not None)
         else:
             with Store(w.db,w.cache) as store:
                 if args.command=="status":

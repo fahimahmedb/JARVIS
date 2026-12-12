@@ -27,7 +27,7 @@ def write_status(path: Path, data: dict):
         if os.path.exists(name):
             os.unlink(name)
 
-def serve(path: Path, fixtures: Path, interval: float, batch: int, max_wakes: int | None, *, step=None):
+def serve(path: Path, fixtures: Path, interval: float, batch: int, max_wakes: int | None, *, step=None, stop_on_admission_refusal=False):
     if not 0.1 <= interval <= 3600 or not 1 <= batch <= 20 or (max_wakes is not None and not 1 <= max_wakes <= 10000):
         raise Refusal("SCHEDULER_BOUNDS")
     if not path.is_file() or path.is_symlink():
@@ -65,6 +65,16 @@ def serve(path: Path, fixtures: Path, interval: float, batch: int, max_wakes: in
                             cycle = step(store)
                             state["last_admission"] = cycle["admission"]
                             result = cycle["execution"]
+                            admission=cycle["admission"]
+                            if stop_on_admission_refusal and admission.get("reason")=="MODEL_PROPOSAL_REFUSED":
+                                state["last_result"]="BLOCK"
+                                state["blocked"]+=1
+                                publish("EXITED","MODEL_PROPOSAL_REFUSED")
+                                return state
+                            if stop_on_admission_refusal and admission.get("status")=="PARK":
+                                state["last_result"]="PARK"
+                                publish("EXITED","MODEL_ABSTAINED")
+                                return state
                         state["last_result"] = result["status"]
                         if result["status"] == "DONE_VERIFIED":
                             state["verified"] += 1

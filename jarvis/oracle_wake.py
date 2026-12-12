@@ -32,7 +32,7 @@ def require_target(release):
         raise Refusal("STATE_DIRECTORY_NOT_PRIVATE")
 
 def wake(workspace,backend):
-    state=serve(workspace.db,workspace.cache,0.1,1,1,step=lambda store:workspace.step(store,backend))
+    state=serve(workspace.db,workspace.cache,0.1,1,1,step=lambda store:workspace.step(store,backend),stop_on_admission_refusal=True)
     admission=state.get("last_admission") or {}
     # Only for the frozen synthetic canary. Do not infer this policy for actual projects.
     if admission.get("reason")=="MODEL_PROPOSAL_REFUSED" or admission.get("status")=="PARK":
