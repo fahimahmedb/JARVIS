@@ -289,8 +289,21 @@ def check_tool_turn_budget(post_json, initial, continuation, *,
     # to the independently observed tool message content.
     if assistant.get('content') not in ('', None):
         raise ValueError('expected empty synthetic assistant tool-call content')
-    if tool_value in canonical(assistant).decode('utf-8'):
-        raise ValueError('oracle leaked into assistant tool call')
+    def contains_oracle(value):
+        if isinstance(value, str):
+            return tool_value in value
+        if isinstance(value, list):
+            return any(contains_oracle(x) for x in value)
+        if isinstance(value, dict):
+            return any(contains_oracle(k) or contains_oracle(v)
+                       for k, v in value.items())
+        return False
+    if (set(assistant) - {'role', 'content', 'tool_calls'}
+            or set(receipt) - {'role', 'name', 'tool_call_id', 'content'}):
+        raise ValueError('unexpected synthetic transcript fields')
+    if contains_oracle(assistant) or contains_oracle(
+            {k:v for k,v in receipt.items() if k != 'content'}):
+        raise ValueError('oracle leaked outside tool receipt')
     calls = assistant.get('tool_calls')
     if (type(calls) is not list or len(calls) != 1
             or type(calls[0]) is not dict or calls[0].get('type') != 'function'
@@ -306,11 +319,24 @@ def check_tool_turn_budget(post_json, initial, continuation, *,
             or ('name' in receipt and receipt['name'] != tool_name)):
         raise ValueError('tool transcript identity or receipt mismatch')
     try:
-        args = json.loads(call['function']['arguments'])
+        def unique_args(pairs):
+            obj = {}
+            for k, v in pairs:
+                if k in obj:
+                    raise ValueError('duplicate tool argument')
+                obj[k] = v
+            return obj
+        def invalid_constant(value):
+            raise ValueError('invalid JSON constant')
+        args = json.loads(call['function']['arguments'],
+                          object_pairs_hook=unique_args,
+                          parse_constant=invalid_constant)
     except (ValueError, RecursionError) as exc:
         raise ValueError('invalid tool arguments') from exc
     if type(args) is not dict:
         raise ValueError('tool arguments must be a JSON object')
+    if contains_oracle(args):
+        raise ValueError('oracle leaked into decoded tool arguments')
     definitions = first['tools']
     if (len(definitions) != 1 or type(definitions[0]) is not dict
             or definitions[0].get('type') != 'function'
@@ -354,6 +380,8 @@ def check_tool_turn_budget(post_json, initial, continuation, *,
                  zip(counts, (initial_output_budget, final_output_budget))]
     if counts[0] < MIN_CONTEXT:
         status = 'INSUFFICIENT_INITIAL_CONTEXT'
+    elif counts[1] < counts[0]:
+        status = 'BLOCK_CONTINUATION_COUNT_SHRANK'
     elif min(residuals) <= 0:
         status = 'BLOCK_TOOL_TURN_CONTEXT_BUDGET'
     else:
