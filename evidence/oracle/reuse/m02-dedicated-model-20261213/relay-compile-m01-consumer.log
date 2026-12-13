@@ -16,3 +16,12 @@ PASS_SCOPE_M02_M01_FULL_ARCHIVE_CONSUMER_ONLY
 ✅ Process 28792 has finished execution
 
 [executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+M02 consumer of merged M01 v2, exact full RED archive; strict and partial CLI invocations.
+Process started with PID 29282 (shell: /bin/zsh)
+Initial output:
+{"actual_report_blob": "332936f33ab189cd1a859aed7b79b1ab2397fcb0", "archive": "9f66d4e43f83b4fdb97a61f57ec59ca3254f4a3a", "byte_equal": true, "cleanup": true, "copy_s": 57.302506011, "expected_report": "332936f33ab189cd1a859aed7b79b1ab2397fcb0", "incomplete": ["model_child", "hermes_dev"], "marker": "PASS_SCOPE_M02_CONSUMER_M01_V2_RED_ONLY", "native_totals": null, "partial_exit": 3, "python": "3.13.7", "qualified": false, "report_equal": true, "route_exit": 55, "source": "0c1883c73ccdda879b99e98b65f68dc40e4faf1b", "strict_error": "BLOCK_ARCHIVE: unbalanced phase", "strict_exit": 2, "wall_s": 174.006795722}
+
+✅ Process 29282 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
