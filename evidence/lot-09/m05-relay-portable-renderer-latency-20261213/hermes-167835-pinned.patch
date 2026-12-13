@@ -1,0 +1,175 @@
+diff --git a/apps/desktop/src/app/chat/index.tsx b/apps/desktop/src/app/chat/index.tsx
+index fe0b30ebf55962c05ca29f1a8b80f9725fde60cc..4a0f70ceabe693a3181643c594d12cc9d3ff994d 100644
+--- a/apps/desktop/src/app/chat/index.tsx
++++ b/apps/desktop/src/app/chat/index.tsx
+@@ -318,50 +318,55 @@ export function ChatRuntimeBoundary({
+         return history.revealOlder(beforePrepend)
+       }
+ 
++      // The materialized window hides older store rows: reveal them, no I/O.
++      if (windowStateRef.current.get(runtimeIdRef.current ?? '')?.state.window.windowed) {
++        beforePrepend?.()
++        setWindowPages(pages => pages + 1)
++
++        return true
++      }
++
++      // Older rows exist only on the server. The REST tail arms Show earlier
++      // as soon as the first page lands, before session.resume binds the
++      // runtime that receives older pages. Growing the window then publishes
++      // nothing, and the list would wait for that commit forever, ignoring
++      // every later click. Report no growth; the next click retries.
++      if (!runtimeId || !storedId || !transcriptBackfillAvailable(storedId, tailProfile)) {
++        return false
++      }
++
+       // Network latency is not scroll intent. Capture at arrival, immediately
+       // before the store prepend, and only grow a window that has a page to show.
+-      if (
+-        !windowStateRef.current.get(runtimeIdRef.current ?? '')?.state.window.windowed &&
+-        runtimeId &&
+-        storedId &&
+-        transcriptBackfillAvailable(storedId, tailProfile)
+-      ) {
+-        let grew = false
+-        await backfillOlderTranscriptPage({
+-          storedSessionId: storedId,
+-          profile: tailProfile,
+-          // Stale-response guard: a session switch remounts/re-keys this view;
+-          // checking the live atoms (not captured props) discards a page that
+-          // resolves after the user moved on — same pattern as isCurrentResume.
+-          isCurrent: () => view.$storedId.get() === storedId && view.$runtimeId.get() === runtimeId,
+-          heldMessages: () => view.$messages.get(),
+-          applyOlderPage: olderPage => {
+-            const current = view.$messages.get()
+-
+-            if (mergeOlderTranscriptPage(current, olderPage) === current) {
+-              return false
+-            }
+-
+-            beforePrepend?.()
+-            setWindowPages(pages => pages + 1)
+-            sessionTileDelegate()?.updateSession(runtimeId, state => {
+-              const merged = mergeOlderTranscriptPage(state.messages, olderPage)
+-              grew = merged !== state.messages
+-
+-              return grew ? { ...state, messages: merged } : state
+-            })
++      let grew = false
++      await backfillOlderTranscriptPage({
++        storedSessionId: storedId,
++        profile: tailProfile,
++        // Stale-response guard: a session switch remounts/re-keys this view;
++        // checking the live atoms (not captured props) discards a page that
++        // resolves after the user moved on — same pattern as isCurrentResume.
++        isCurrent: () => view.$storedId.get() === storedId && view.$runtimeId.get() === runtimeId,
++        heldMessages: () => view.$messages.get(),
++        applyOlderPage: olderPage => {
++          const current = view.$messages.get()
++
++          if (mergeOlderTranscriptPage(current, olderPage) === current) {
++            return false
+           }
+-        })
+ 
+-        // Exhaustion and overlapping-only pages have no structural publication.
+-        // Do not leave the list waiting for a commit that will never arrive.
+-        return grew
+-      }
++          beforePrepend?.()
++          setWindowPages(pages => pages + 1)
++          sessionTileDelegate()?.updateSession(runtimeId, state => {
++            const merged = mergeOlderTranscriptPage(state.messages, olderPage)
++            grew = merged !== state.messages
+ 
+-      beforePrepend?.()
+-      setWindowPages(pages => pages + 1)
++            return grew ? { ...state, messages: merged } : state
++          })
++        }
++      })
+ 
+-      return true
++      // Exhaustion and overlapping-only pages have no structural publication.
++      // Do not leave the list waiting for a commit that will never arrive.
++      return grew
+     },
+     [runtimeId, storedId, tailProfile, view, history.page, history.revealOlder]
+   )
+diff --git a/apps/desktop/src/app/chat/runtime-backfill.test.tsx b/apps/desktop/src/app/chat/runtime-backfill.test.tsx
+index 1a04b502c9270ecaaeb9c5c569fe60ac0796ec49..214b2525012be5547284536d551f05f3594c5280 100644
+--- a/apps/desktop/src/app/chat/runtime-backfill.test.tsx
++++ b/apps/desktop/src/app/chat/runtime-backfill.test.tsx
+@@ -109,4 +109,72 @@ describe('runtime older-page expansion', () => {
+       expect($messages.get()).toHaveLength(addsRows ? 2 : 1)
+     }
+   )
++
++  // Show earlier is armed by the REST tail as soon as the first page lands,
++  // but session.resume binds the runtime later. A click in that gap has no
++  // runtime to receive a page and no materialized window to reveal: it must
++  // report no growth, or the list keeps waiting for a commit that never comes
++  // and every later click is ignored.
++  it('reports no growth before the runtime binds, then pages once it does', async () => {
++    const $messages = atom([message('tail')])
++    const $runtimeId = atom<string | null>(null)
++    const view = { ...PRIMARY_SESSION_VIEW, $messages, $runtimeId, $storedId: atom<string | null>('stored') }
++
++    recordTranscriptTail('stored', {
++      messages: Array.from({ length: 120 }, (_, index) => ({
++        id: index + 120,
++        role: 'user' as const,
++        content: 'tail',
++        timestamp: index + 2000
++      })),
++      pagination: { limit: 120, offset: 0, order: 'latest', returned: 120 }
++    })
++    vi.mocked(getOlderSessionMessages).mockResolvedValue({
++      session_id: 'stored',
++      messages: [{ id: 1, role: 'user', content: 'older', timestamp: 1000 }],
++      pagination: { limit: 120, offset: 120, order: 'latest', returned: 1 }
++    } as never)
++    vi.mocked(sessionTileDelegate).mockReturnValue({
++      updateSession: (_id: string, update: (state: { messages: ChatMessage[] }) => { messages: ChatMessage[] }) => {
++        $messages.set(update({ messages: $messages.get() }).messages)
++      }
++    } as never)
++    let window!: TranscriptWindowValue
++
++    function Observe() {
++      window = useTranscriptWindow()
++
++      return null
++    }
++
++    render(
++      <SessionViewProvider value={view}>
++        <ChatRuntimeBoundary
++          busy={false}
++          onCancel={() => {}}
++          onEdit={async () => {}}
++          onReload={async () => {}}
++          onThreadMessagesChange={() => {}}
++          suppressMessages={false}
++        >
++          <Observe />
++        </ChatRuntimeBoundary>
++      </SessionViewProvider>
++    )
++    expect(window.olderAvailable).toBe(true)
++
++    const anchors: string[] = []
++    await act(async () => {
++      expect(await window.expandWindow(() => anchors.push('early'))).toBe(false)
++    })
++    expect(anchors).toEqual([])
++
++    act(() => $runtimeId.set('runtime'))
++    await act(async () => {
++      expect(await window.expandWindow(() => anchors.push('bound'))).toBe(true)
++    })
++    expect(anchors).toEqual(['bound'])
++    expect(getOlderSessionMessages).toHaveBeenCalledTimes(1)
++    expect($messages.get()).toHaveLength(2)
++  })
+ })
