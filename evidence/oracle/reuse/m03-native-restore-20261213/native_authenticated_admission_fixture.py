@@ -27,8 +27,8 @@ def helpers(path,names):
     exec(compile(ast.Module(body=nodes,type_ignores=[]),path,"exec"),globals())
 helpers("tests/gateway/test_normal_runtime_boot.py",["control"])
 helpers("tests/gateway/fixtures/local_recovery_probe.py",["rpc","websocket","seed_offline_models_dev","daemon"])
-gpath=Path("/fixture/native_bound_read_guard_dev.py")
-need(blob(gpath.read_bytes())=="dcb5cbb8c14e9fc46575f807b2c36342c4a3822c","M03_GUARD_PIN")
+gpath=Path("/fixture/native_bound_read_guard_v2_dev.py")
+need(blob(gpath.read_bytes())=="12f113cfd7aa3d6e563eb3f501aa8be093c040c9","M03_GUARD_PIN")
 spec=importlib.util.spec_from_file_location("m03_guard",gpath)
 guard=importlib.util.module_from_spec(spec);sys.modules[spec.name]=guard;spec.loader.exec_module(guard)
 print("PASS_PINS_ISOLATION_HELPER_REUSE",flush=True)
@@ -54,12 +54,13 @@ class Peer(BaseHTTPRequestHandler):
             except OSError:pass
 
 def main():
+    need(home==Path("/scratch/state") and not list(home.iterdir()),"FRESH_HOME")
+    os.environ["HERMES_KANBAN_HOME"]=str(home)
     from hermes_cli import kanban_db as kb,kanban_db_dispatch as dispatch
     from hermes_cli.kanban_db_connect import connect as board_connect
     from hermes_cli.process_identity import worker_birth
     from agent import estop
     import psutil
-    need(home==Path("/scratch/state") and not list(home.iterdir()),"FRESH_HOME")
     workspace=home/"workspace";workspace.mkdir()
     peer=ThreadingHTTPServer(("127.0.0.1",0),Peer)
     peer.entered=threading.Event();peer.release=threading.Event();peer.requests=0;peer.failed=False
@@ -114,6 +115,13 @@ def main():
                 need(wm["pid"]!=proc.pid and wm["pid"]!=clients[0].pid and wm["claim_lock"]==task.claim_lock,"BOUND_WORKER_IDENTITY")
                 need(psutil.Process(wm["pid"]).uids().real==994 and psutil.Process(wm["pid"]).is_running(),"BOUND_WORKER_LIVE")
                 live=dispatch._process_fingerprint(wm["pid"]);need(live==wm["started_at"],"BOUND_NATIVE_FINGERPRINT")
+                submitter=clients[0].pid
+                submitter_fp=dispatch._process_fingerprint(submitter)
+                need(submitter_fp is not None,"SUBMITTER_FINGERPRINT_UNREADABLE")
+                with closing(sqlite3.connect(board.as_uri()+"?mode=ro",uri=True)) as db:
+                    pair=db.execute("SELECT t.worker_pid,r.worker_pid,t.worker_started_at,r.worker_started_at FROM tasks t JOIN task_runs r ON r.id=t.current_run_id AND r.task_id=t.id WHERE t.id=? AND r.id=?",(tid,task.current_run_id)).fetchone()
+                need(pair==(submitter,submitter,submitter_fp,submitter_fp),"NATIVE_SUBMITTER_ROW_IDENTITY")
+                print("PASS_NATIVE_SUBMITTER_ROW_IDENTITIES_DISTINCT_FROM_BOUND_WORKER",flush=True)
                 rid="kanban:"+json.dumps(["owned",tid,task.current_run_id],separators=(",",":"))
                 odb=Path(om["db"]).resolve(strict=True);need(odb==home/"state.db" and om["request_id"]==rid,"OWNER_DB_SCOPE")
                 rows=admissions(odb,om["session_id"],rid);need(len(rows)==1,"ONE_DURABLE_ADMISSION");original=rows[0]
@@ -131,14 +139,21 @@ def main():
                 print("PASS_NATIVE_AUTH_ADMISSION_AND_BOUND_WORKER",proc.pid,clients[0].pid,wm["pid"],flush=True)
                 print("PASS_NATIVE_RETRY_SINGLE_ADMISSION_FORGED_CLAIM_REFUSED",flush=True)
                 fs=board.stat()
-                authority=guard.BoundAuthority("owned",str(board),fs.st_dev,fs.st_ino,tid,task.current_run_id,task.claim_lock,wm["pid"],wm["started_at"],str(odb),om["session_id"],om["pid"],om["birth"])
+                authority=guard.BoundAuthority("owned",str(board),fs.st_dev,fs.st_ino,tid,task.current_run_id,task.claim_lock,wm["pid"],wm["started_at"],str(odb),om["session_id"],om["pid"],om["birth"],submitter,submitter_fp)
                 def receipt_matches(a):
                     rows=admissions(odb,a.session_id,rid)
                     return len(rows)==1 and rows[0]["admission_id"]==receipt["admission_id"] and rows[0].get("principal_id")==original.get("principal_id") and bool(original.get("principal_id")) and rows[0]["status"] not in ("unknown","terminal") and worker_birth(psutil.Process(a.owner_pid))==a.owner_birth
                 need(receipt_matches(authority),"INDEPENDENT_NATIVE_RECEIPT_MATCH")
-                def admitted():return guard.strict_bound_read(authority,fingerprint=dispatch._process_fingerprint,stop_clear=lambda:not estop.is_engaged(),reconciled=lambda:True,owner_receipt_matches=receipt_matches)
-                epoch,start=live.split("|");boot,sep,pid1=epoch.partition(":")
-                complete=bool(boot and sep and pid1.isdecimal() and start.isdecimal());strict=admitted()
+                def process_alive(pid):
+                    try:
+                        process=psutil.Process(pid)
+                        return process.uids().real==994 and process.is_running() and process.status() not in (psutil.STATUS_ZOMBIE,psutil.STATUS_DEAD)
+                    except (psutil.Error,OSError):return False
+                def admitted():return guard.strict_bound_read(authority,fingerprint=dispatch._process_fingerprint,process_alive=process_alive,stop_clear=lambda:not estop.is_engaged(),reconciled=lambda:True,owner_receipt_matches=receipt_matches)
+                def complete_fp(fp):
+                    epoch,start=fp.split("|");boot,sep,pid1=epoch.partition(":")
+                    return bool(boot and sep and pid1.isdecimal() and start.isdecimal())
+                complete=complete_fp(live) and complete_fp(submitter_fp);strict=admitted()
                 print("STRICT_READ_REAL_ADMISSION",strict,"COMPLETE_EPOCH",complete,flush=True)
                 need(strict is complete,"STRICT_GUARD_UNEXPECTED_RESULT")
                 report.update(native_auth=True,unique_admission=True,owner_marker=True,worker_marker=True,forged_claim_refused=True,independent_receipt=True,strict_guard=strict,complete_epoch=complete,worker_pid=wm["pid"],owner_pid=proc.pid,submitter_pid=clients[0].pid)
