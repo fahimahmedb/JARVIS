@@ -1,6 +1,9 @@
 import contextlib
 from pathlib import Path
 import sqlite3
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from native_excerpt import _snapshot_db, _scrub_local_state
@@ -17,7 +20,7 @@ CREATE TABLE task_runs(id INTEGER PRIMARY KEY,task_id TEXT,status TEXT,outcome T
  ended_at INTEGER,last_heartbeat_at INTEGER);
 CREATE TABLE task_links(parent_id TEXT,child_id TEXT);
 CREATE TABLE task_comments(id INTEGER PRIMARY KEY,task_id TEXT,author TEXT,body TEXT,created_at INTEGER);
-CREATE TABLE task_attachments(id INTEGER PRIMARY KEY,task_id TEXT,filename TEXT,size INTEGER);
+CREATE TABLE task_attachments(id INTEGER PRIMARY KEY,task_id TEXT,filename TEXT,size INTEGER,stored_path TEXT);
 CREATE TABLE kanban_notify_subs(task_id TEXT,chat_id TEXT);
 '''
 
@@ -27,6 +30,10 @@ class RestoreTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.src = Path(self.tmp.name) / 'source.db'
         self.dst = Path(self.tmp.name) / 'restored.db'
+        self.src_files = Path(self.tmp.name) / "source-files"
+        self.dst_files = Path(self.tmp.name) / "restored-files"
+        (self.src_files / "done").mkdir(parents=True)
+        (self.src_files / "done" / "proof.txt").write_bytes(b"proof-A-0001")
         self.db = sqlite3.connect(self.src)
         self.addCleanup(self.db.close)
         self.db.execute('PRAGMA journal_mode=WAL')
@@ -37,7 +44,7 @@ class RestoreTests(unittest.TestCase):
         self.add_task('dependent', 'todo')
         self.db.execute("INSERT INTO task_links VALUES('new','dependent')")
         self.db.execute("INSERT INTO task_comments VALUES(1,'done','fixture','proof',1)")
-        self.db.execute("INSERT INTO task_attachments VALUES(1,'done','proof.txt',12)")
+        self.db.execute("INSERT INTO task_attachments VALUES(1,'done','proof.txt',12,?)", (str(self.src_files / "done" / "proof.txt"),))
         self.db.execute("INSERT INTO kanban_notify_subs VALUES('done','synthetic')")
         self.db.execute("INSERT INTO task_runs(id,task_id,status,outcome,summary) VALUES(1,'done','done','completed','receipt')")
         self.db.commit()
@@ -50,9 +57,14 @@ class RestoreTests(unittest.TestCase):
         _snapshot_db(self.src, self.dst)
         with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
             _scrub_local_state(target)
+            shutil.copytree(self.src_files, self.dst_files)
+            target.execute("UPDATE task_attachments SET stored_path=? WHERE id=1", (str(self.dst_files / "done" / "proof.txt"),))
             # Fixture for the downstream native relocation status rule;
             # not a call to the full Hermes importer.
             target.execute("UPDATE tasks SET status='triage' WHERE workspace_kind IN ('dir','worktree') AND status IN ('ready','running','todo','scheduled')")
+
+    def check(self):
+        return inspect(self.src, self.dst, self.src_files, self.dst_files)
 
     def mutate_target(self, sql):
         with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
@@ -61,7 +73,7 @@ class RestoreTests(unittest.TestCase):
     def test_wal_snapshot_clean_and_read_only(self):
         self.transfer()
         before = (self.src.read_bytes(), self.dst.read_bytes())
-        result = inspect(self.src,self.dst)
+        result = self.check()
         self.assertEqual(result['verdict'],'CLEAR_COMPARISON_ONLY',result)
         self.assertFalse(result['resume_authorized'])
         self.assertEqual(result['tasks'],4)
@@ -75,7 +87,7 @@ class RestoreTests(unittest.TestCase):
         with contextlib.closing(sqlite3.connect(self.dst)) as target:
             self.assertEqual(target.execute("SELECT status,claim_lock,current_run_id FROM tasks WHERE id='new'").fetchone(),('ready',None,None))
             self.assertEqual(target.execute('SELECT status,outcome FROM task_runs WHERE id=2').fetchone(),('released','reclaimed'))
-        result = inspect(self.src,self.dst)
+        result = self.check()
         self.assertEqual(result['verdict'],'BLOCK')
         self.assertEqual(result['reconcile_task_ids'],['new'])
         self.assertEqual(result['issues'],[])
@@ -84,20 +96,20 @@ class RestoreTests(unittest.TestCase):
     def test_prior_failed_effect_not_automatically_replayed(self):
         self.db.execute("INSERT INTO task_runs(id,task_id,status,outcome) VALUES(2,'new','failed','gave_up')")
         self.transfer()
-        self.assertEqual(inspect(self.src,self.dst)['reconcile_task_ids'],['new'])
+        self.assertEqual(self.check()['reconcile_task_ids'],['new'])
 
     def test_scheduled_dir_and_review_dir(self):
         self.add_task('scheduled','scheduled','dir')
         self.add_task('review','review','dir')
         self.transfer()
-        result = inspect(self.src,self.dst)
+        result = self.check()
         self.assertEqual(result['verdict'],'CLEAR_COMPARISON_ONLY',result)
 
     def test_reject_stale_claim_and_notification(self):
         self.transfer()
         self.mutate_target("UPDATE tasks SET current_run_id=99 WHERE id='new'")
         self.mutate_target("INSERT INTO kanban_notify_subs VALUES('new','synthetic')")
-        result = inspect(self.src,self.dst)
+        result = self.check()
         self.assertIn('TARGET_CLAIM:new',result['issues'])
         self.assertIn('TARGET_NOTIFICATION_SUBSCRIPTION',result['issues'])
 
@@ -107,20 +119,58 @@ class RestoreTests(unittest.TestCase):
         self.mutate_target('DELETE FROM task_links')
         self.mutate_target('DELETE FROM task_attachments')
         self.mutate_target('DELETE FROM task_runs')
-        result = inspect(self.src,self.dst)
+        result = self.check()
         self.assertEqual(set(result['issues']),{'TASK_CHANGED:done','TASK_LINKS_CHANGED','TASK_ATTACHMENTS_CHANGED','RUN_HISTORY_CHANGED'})
 
     def test_source_ready_with_stale_claim_but_no_run(self):
         self.db.execute("UPDATE tasks SET claim_lock='unknown' WHERE id='new'")
         self.transfer()
-        self.assertEqual(inspect(self.src,self.dst)['reconcile_task_ids'],['new'])
+        self.assertEqual(self.check()['reconcile_task_ids'],['new'])
+
+    def test_same_size_attachment_change_detected(self):
+        self.transfer()
+        (self.dst_files / "done" / "proof.txt").write_bytes(b"proof-B-0001")
+        result = self.check()
+        self.assertIn("ATTACHMENT_BYTES_CHANGED:1", result["issues"])
+        self.assertEqual(result["verdict"], "BLOCK")
+
+    def test_attachment_roots_required(self):
+        self.transfer()
+        self.assertIn("ATTACHMENT_BYTES_UNVERIFIED", inspect(self.src, self.dst)["issues"])
+
+    def test_attachment_path_outside_root_refused(self):
+        self.transfer()
+        outside = Path(self.tmp.name) / "outside.txt"
+        outside.write_bytes(b"proof-A-0001")
+        with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+            target.execute("UPDATE task_attachments SET stored_path=? WHERE id=1", (str(outside),))
+        self.assertIn("ATTACHMENT_PATH_OR_FILE_INVALID:1", self.check()["issues"])
+
+    def test_attachment_symlink_refused(self):
+        self.transfer()
+        target = self.dst_files / "done" / "proof.txt"
+        target.unlink()
+        target.symlink_to(self.src_files / "done" / "proof.txt")
+        self.assertIn("ATTACHMENT_PATH_OR_FILE_INVALID:1", self.check()["issues"])
+
+    def test_cli_exit_codes_and_no_resume(self):
+        self.transfer()
+        command = [sys.executable, "-B", "restore_preflight.py", str(self.src), str(self.dst),
+                   "--source-attachments", str(self.src_files), "--restored-attachments", str(self.dst_files)]
+        result = subprocess.run(command, capture_output=True, text=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('"resume_authorized": false', result.stdout)
+        (self.dst_files / "done" / "proof.txt").write_bytes(b"proof-B-0001")
+        result = subprocess.run(command, capture_output=True, text=True, timeout=5)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("ATTACHMENT_BYTES_CHANGED:1", result.stdout)
 
     def test_same_missing_and_corrupt_file_fail_closed(self):
         self.assertEqual(inspect(self.src,self.src)['verdict'],'BLOCK')
-        self.assertEqual(inspect(self.src,self.dst)['verdict'],'BLOCK')
+        self.assertEqual(self.check()['verdict'],'BLOCK')
         self.assertFalse(self.dst.exists())
         self.dst.write_bytes(b'not sqlite')
-        self.assertEqual(inspect(self.src,self.dst)['verdict'],'BLOCK')
+        self.assertEqual(self.check()['verdict'],'BLOCK')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

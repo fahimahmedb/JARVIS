@@ -5,6 +5,7 @@ Both snapshots must be separate, quiescent, and supplied by the operator.
 """
 import argparse
 import contextlib
+import hashlib
 import json
 from pathlib import Path
 import sqlite3
@@ -31,7 +32,26 @@ def rows(db, table, fields):
     return [dict(r) for r in db.execute(f"SELECT {fields} FROM {table} ORDER BY 1,2")]
 
 
-def inspect(source, restored):
+def attachment_digest(root, row):
+    root = Path(root)
+    if root.is_symlink():
+        raise ValueError("attachment root is a symlink")
+    root = root.resolve(strict=True)
+    task = row["task_id"]
+    stored = Path(row["stored_path"])
+    name = stored.name
+    if not task or Path(task).name != task or task in {".", ".."} or not name or name in {".", ".."}:
+        raise ValueError("invalid attachment path component")
+    path = root / task / name
+    if stored != path or path.parent.is_symlink() or path.is_symlink():
+        raise ValueError("attachment path outside canonical location or symlink")
+    if not path.is_file() or path.stat().st_size != row["size"]:
+        raise ValueError("attachment missing or size changed")
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def inspect(source, restored, source_root=None, restored_root=None):
     """Return findings; a clear comparison is not permission to resume."""
     try:
         if Path(source).samefile(restored):
@@ -83,6 +103,21 @@ def inspect(source, restored):
                                   ("task_attachments", "id,task_id,filename,size")):
                 if rows(a, table, fields) != rows(b, table, fields):
                     issues.append(table.upper() + "_CHANGED")
+            attachments = rows(a, "task_attachments", "id,task_id,filename,size,stored_path")
+            target_attachments = {r["id"]: r for r in rows(b, "task_attachments", "id,task_id,filename,size,stored_path")}
+            if attachments and "TASK_ATTACHMENTS_CHANGED" not in issues:
+                if source_root is None or restored_root is None:
+                    issues.append("ATTACHMENT_BYTES_UNVERIFIED")
+                else:
+                    for row in attachments:
+                        target = target_attachments[row["id"]]
+                        try:
+                            if Path(row["stored_path"]).name != Path(target["stored_path"]).name:
+                                raise ValueError("attachment basename changed")
+                            if attachment_digest(source_root, row) != attachment_digest(restored_root, target):
+                                issues.append("ATTACHMENT_BYTES_CHANGED:" + str(row["id"]))
+                        except (OSError, ValueError, TypeError):
+                            issues.append("ATTACHMENT_PATH_OR_FILE_INVALID:" + str(row["id"]))
             if b.execute("SELECT 1 FROM kanban_notify_subs LIMIT 1").fetchone():
                 issues.append("TARGET_NOTIFICATION_SUBSCRIPTION")
             return {"verdict": "BLOCK" if issues or reconcile else "CLEAR_COMPARISON_ONLY",
@@ -98,8 +133,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source")
     p.add_argument("restored")
+    p.add_argument("--source-attachments")
+    p.add_argument("--restored-attachments")
     args = p.parse_args()
-    result = inspect(args.source, args.restored)
+    result = inspect(args.source, args.restored, args.source_attachments, args.restored_attachments)
     print(json.dumps(result, sort_keys=True))
     return 2 if result["verdict"] == "BLOCK" else 0
 
