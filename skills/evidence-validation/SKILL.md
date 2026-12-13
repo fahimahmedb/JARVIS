@@ -4,7 +4,7 @@ description: "Vérifier une preuve primaire, qualifier une conclusion ou contest
 ---
 # evidence-validation
 
-Identifier sujet, SHA, fichier/blob, run, log ou commande et périmètre. Refaire le contrôle matériel minimal ; distinguer prévu/exécuté/réussi et preuve de fonctionnement. Vérifier contradiction, indépendance réelle, exclusions et absence de doublons. Sans preuve requise : BLOCK/UNKNOWN. Ne jamais convertir un résumé en preuve.
+Identifier sujet, SHA, fichier/blob, run, log ou commande et périmètre. Réutiliser la preuve primaire déjà disponible ; ne refaire un contrôle que si une contradiction ou un changement matériel le justifie. Distinguer prévu/exécuté/réussi. Sans preuve requise, verdict concerné UNKNOWN/BLOCK ; poursuivre les autres actions réversibles admissibles. Ne jamais convertir un résumé en preuve.
 
 Respecter MANDAT.md et AGENTS.md ; signaler les limites et preuves observables.
 

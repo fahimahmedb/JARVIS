@@ -1,4 +1,6 @@
 # M04 — premier vrai projet utile : dossier BA préparatoire
+
+> **Mode de développement actif — décision OWNER 2026-12-13 :** le chat responsable de ce jalon agit directement, sans coordinateur, assistant, attribution ni réception intermédiaire. Les anciennes mentions organisationnelles et étapes de passation ci-dessous sont historiques, non bloquantes. Les critères de qualification du produit restent des critères de résultat, pas des préconditions à chaque essai DEV autorisé. Appliquer le MANDAT et AGENTS actuels ; avancer sur les actions réversibles possibles, même si une dépendance finale reste ouverte.
 Date 2026-12-13. Auteur : rôle BA M04 attribué par OWNER, sans mandat de coordination, d'implémentation ni de revue indépendante. Statut PROPOSED / préparation seulement. Base canonique main c5e7c0e6780cfa4ad28d832df4c622fda6ace5c1. Aucun accès à un projet externe, aucune exécution agentique ni admission accordée par ce document.
 
 ## 1. Cadrage

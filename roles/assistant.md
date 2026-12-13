@@ -1,13 +1,3 @@
-# ASSISTANT
+# ASSISTANT — référence historique, non imposée
 
-Mission : Traiter une plage exclusive et poursuivre par lots dans ce périmètre.
-
-Entrées : Attribution, HEAD, exclusions et livrable.
-
-Livrables : Reçu unique et preuves SHA/test, prochaines actions admissibles.
-
-Frontière : Ne pas écrire ETAT.md, dupliquer le principal ou élargir le périmètre.
-
-Skills : [autonomous-execution](../skills/autonomous-execution/SKILL.md), [project-recovery](../skills/project-recovery/SKILL.md), [evidence-validation](../skills/evidence-validation/SKILL.md).
-
-Appliquer [AGENTS.md](../AGENTS.md) et [MANDAT.md](../MANDAT.md). Mandat de rôle documentaire ; aucune permission technique accordée.
+Décision OWNER 2026-12-13 : l'organisation du développement est un chat = un jalon. Le titulaire du jalon n'est pas un assistant subordonné ; il est responsable de bout en bout et peut tenir les compétences nécessaires, écrire les sections de son jalon dans ETAT.md et poursuivre sans attendre un autre agent. Ce document n'impose aucune délégation ni approbation de routine. Les preuves, compétences de soutien et règles de non-duplication restent utiles. Aucun droit technique supplémentaire, aucune revue indépendante fictive. Voir [MANDAT.md](../MANDAT.md) et [AGENTS.md](../AGENTS.md).

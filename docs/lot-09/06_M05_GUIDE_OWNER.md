@@ -1,4 +1,6 @@
 # JARVIS — Guide OWNER : ce que je pourrai faire depuis mon iPhone (M05)
+
+> **Mode de développement actif — décision OWNER 2026-12-13 :** le chat responsable de ce jalon agit directement, sans coordinateur, assistant, attribution ni réception intermédiaire. Les anciennes mentions organisationnelles et étapes de passation ci-dessous sont historiques, non bloquantes. Les critères de qualification du produit restent des critères de résultat, pas des préconditions à chaque essai DEV autorisé. Appliquer le MANDAT et AGENTS actuels ; avancer sur les actions réversibles possibles, même si une dépendance finale reste ouverte.
 Date : 2026-12-13 — v0.1. Statut : PROPOSED / GUIDE UTILISATEUR PRÉVISIONNEL, NON ADMIS, NON ACTIVÉ.
 Ce document est une vue d'usage du contrat BA, pas une nouvelle SFD, un registre d'état ou une extension du mandat. Le Coordinateur en réceptionne le périmètre et décide de l'intégration. Aucune fonction mobile opérationnelle démontrée à cette date.
 
