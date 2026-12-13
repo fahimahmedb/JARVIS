@@ -18,3 +18,91 @@ Autorité : consigne transmise dans chat, pas vérification du Sentinel lui-mêm
 Contrôle réellement exécuté : 7/7 chemins candidats récupérés à main en base64, SHA-1 Git blob recalculés (témoin abc correct), 7/7 identités exactes, 62247 octets ; comparaison aux prédicats statiques de L06A : 4/7 chemins imbriqués refusés, 1/7 dépasse 16384 octets (ETAT 38653), 2/7 satisfont seulement les deux prédicats ; aucun verdict d'admission. Code lu : tools.py 99ca8d04a6b01a396cf2a45fe462362451e4c60d, core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601, memory.py 6c2328b5c22667545577d23dfa00878dd51961b4. Challenge : troncature silencieuse avec SHA complet ; correction minimale de RG02/RG03/RG05 et T01/T02/T04 dans §9, sans changement des seuils produit, sans toucher au code historique. Sujet livré 753d65b1bf7cd6c0975a0c753cbe5c372a1464a4, blob 2c1c1b30749a01acb1a31f214fc27404f56b14ad. Relecture API au SHA exact, prefix historique conservé, compare depuis HEAD BA initial : un seul fichier modifié, 20 lignes ajoutées, 0 suppression ; HEAD branche vérifié. Pas de nouveau registre ni branche, aucune édition ETAT.
 
 PASS_SCOPE_M04_SOURCE_INVENTORY_AND_STATIC_COMPATIBILITY_CHECK (autocontrôle auteur, pas qualification runtime). BLOCK_M04_SOURCE_READER_COMPATIBILITY pour L06A tel quel ; compatibilité autre lecteur UNKNOWN. Le reçu M02 39ae2c1e633c0a538c28512085437c364131ce62 établit store/PM offline, pas accès GitHub ou modèle ; BLOCK_REAL_M02 et BLOCK_REAL_M04_ADMISSION maintenus. Tests runtime M04 exécutés : 0 ; revue indépendante UNKNOWN ; aucun accès autre projet, aucune tentative d'écriture par runtime, aucun déploiement, nouvelle permission ou coût engagé. Prochaine action propre à M04 : vérifier le lecteur réellement retenu sur ce contrat dès que disponible et admissible, ou traiter retour de revue/contradiction. Ne pas rejouer le contrôle sur ce snapshot ; actualiser tailles/identités au gel. Aucun travail de fond sur les autres jalons.
+
+## Delta BA — témoin synthétique de reconstruction octet/commit (M04-T01/T02)
+
+Reprise main d708ac80e4f805ffdda0304a6043baaf945332dc, ETAT bd38f8c09c9a0c60df756dfec548bbbb86cba450 ; HEAD BA initial 1459e0bcd2acf5022d867ecf17ffe7ceb1da77e3, dossier blob 2c1c1b30749a01acb1a31f214fc27404f56b14ad. Mandat OWNER 01h47, continuation générale dans les limites déjà admises ; aucune mission agentique sur projet réel. Canon et six skills relus, droits du connecteur BA pull/push/admin=true, privé, non assimilables à l'identité runtime. Tests L04A/L06A existants relus (tests/test_memory.py blob 73413a9eb44fe265b07621b4b6976cc39d6316d9 ; tests/test_tools.py blob 19917dd12a95fe97aa03826eef3004d979f0d784) : ne pas rejouer exactitude, HEAD drift, grants et taille historique ; le delta couvre la reconstruction d'un blob imbriqué >16 Kio, incluant la frontière UTF-8, pour le contrat §9.
+
+Exécution dans le conteneur local de Chat classique, Git 2.47.3, Python 3.13.5, uniquement fixture temporaire neuve sans remote ni credential réel. Aucune commande Oracle, aucun téléchargement, installation, nouveau droit ou protection modifiée. Le témoin crée deux commits locaux synthétiques, lit le blob v1 exact par ls-tree/cat-file, découpe en octets, puis vérifie appartenance au tree, identité commune, couverture ordonnée et hash avant décodage UTF-8. Il n'est ni un lecteur produit ni un nouveau composant : aucun déploiement, aucune dépendance. Préfixe de recette M04 conservé. Reconstitution octets avant décodage, ou décodeur incrémental conservant les frontières avec vérification des octets exacts, concrétise §9 sans changer le seuil de recette. Un décodeur par segment strict échoue sur le caractère euro coupé ; un décodage permissif pourrait masquer la perte. Ne pas traiter un hash affiché ou le nombre total d'octets comme preuve suffisante.
+
+Sortie observée, exit 0 : fixture docs/etat.txt, 38653 octets, segments 16384/16384/5885 ; commit v1 b0dc478374c50a0aac1b4bfa0c83bcf2ab59fb50 blob b977fc47a499ada4dd23573dfc7d698f901f75d3 ; commit v2 dd5a0c3d385d14038a918b2116016ed70f7d439e blob 9b14d115a7919f4734b709e3c64499953284cb6c ; SHA256 v1 e04bf245b01cd8ea3955b6325146c4e7d0599292991fbb5c3956d96d595c967c ; 32 fichiers de la fixture comparés (modes et SHA256) avant/après lecture. Résultats directs :
+- nested_large_exact_git_blob PASS ; complete_byte_segments PASS ;
+- decode_before_reassembly REFUSED split UTF-8 ; truncated_16KiB REFUSED incomplete ;
+- missing_middle, duplicate_middle, reordered REFUSED coverage ;
+- same_length_corruption REFUSED blob hash ; mixed_commit_segment REFUSED identity ;
+- valid_blob_wrong_commit_tree REFUSED tree binding ;
+- pinned_v1_after_ref_moves PASS ; no_fixture_mutation PASS.
+12/12 contrôles conformes, 4 positifs, 8 négatifs ; TEMP_FIXTURE_REMOVED True.
+
+PASS_SCOPE_M04_SYNTHETIC_BYTE_SEGMENT_WITNESS (autocontrôle auteur, pas revue indépendante). Limites : Git lit le blob intégralement avant découpage simulé ; pas de test streaming, pagination HTTP, mémoire bornée, permission serveur, sandbox OS ou transport réel. Les refus proviennent du témoin de recette, pas de l'agent cible. Le contrôle historique v1 ne démontre pas un résultat courant après dérive de ref. Aucun PASS M04-T01/T02 réel. Les commits et blobs synthétiques ne sont pas publiés comme objets Git distants, uniquement identités et procédure reproductible ci-dessous. Tests runtime M04 : 0 ; BLOCK_REAL_M04_ADMISSION, BLOCK_M04_SOURCE_READER_COMPATIBILITY (historique), UNKNOWN autre lecteur et revue indépendante restent. Ne pas rejouer ce témoin sans changement pertinent ; prochain geste : sélectionner et qualifier le lecteur réellement admissible contre §9 et ce témoin, puis recette réelle après gates. Aucun nouveau registre ni nouveau seuil produit.
+
+Commande exécutée : python3 sur le script suivant (archive inerte ; ne pas relancer sans raison). La ligne conditionnelle hash-object est un no-op, aucun appel de cette commande n'a été exécuté ; le témoin utilise hashlib et ls-tree/cat-file.
+
+```python
+import os, tempfile, subprocess, hashlib, pathlib, stat, json, shutil
+from pathlib import Path
+# Synthetic data only; no actual JARVIS checkout, credential, remote, or network.
+GIT=shutil.which('git'); assert GIT
+PATH='docs/etat.txt'; BLOCK=16384; SIZE=38653
+headpart=b'A'*(BLOCK-1)+'€'.encode()+b'\n'
+tail=b'\nM04_SYNTHETIC_TAIL\n'
+data=headpart+b'Z'*(SIZE-len(headpart)-len(tail))+tail
+assert len(data)==SIZE and data.decode('utf-8').endswith(tail.decode())
+def blob(data):return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+class Rejected(Exception):pass
+def require(ok, why):
+    if not ok: raise Rejected(why)
+def snapshot(repo):
+    return {str(p.relative_to(repo)):(stat.S_IMODE(p.stat().st_mode),hashlib.sha256(p.read_bytes()).hexdigest()) for p in repo.rglob('*') if p.is_file()}
+with tempfile.TemporaryDirectory(prefix='m04-segments-') as td:
+    repo=Path(td)/'repo'; repo.mkdir(); home=Path(td)/'home'; home.mkdir()
+    env={'PATH':os.defpath,'HOME':str(home),'LANG':'C','LC_ALL':'C','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null','GIT_TERMINAL_PROMPT':'0','GIT_NO_LAZY_FETCH':'1','GIT_NO_REPLACE_OBJECTS':'1','GIT_AUTHOR_DATE':'2000-01-01T00:00:00+00:00','GIT_COMMITTER_DATE':'2000-01-01T00:00:00+00:00'}
+    def git(*args):return subprocess.check_output([GIT,'--no-optional-locks','--no-replace-objects','-c','protocol.allow=never','-c','core.hooksPath=/dev/null','-c','user.name=M04 Fixture','-c','user.email=fixture@local.invalid',*args],cwd=repo,env=env,stderr=subprocess.PIPE,timeout=10)
+    git('init','-q','-b','main','--object-format=sha1'); (repo/'docs').mkdir(); (repo/PATH).write_bytes(data);git('add','--',PATH);git('commit','-qm','synthetic v1');c1=git('rev-parse','HEAD').decode().strip()
+    altered=data[:-2]+b'X\n';assert len(altered)==len(data) and altered!=data
+    (repo/PATH).write_bytes(altered);git('add','--',PATH);git('commit','-qm','synthetic v2');c2=git('rev-parse','HEAD').decode().strip()
+    assert git('remote')==b''; before=snapshot(repo)
+    def tree_oid(commit):
+        raw=git('ls-tree','-z',commit,'--',PATH)
+        meta,actual=raw.rstrip(b'\0').split(b'\t'); mode,typ,oid=meta.split()
+        require(raw.count(b'\0')==1 and actual==PATH.encode() and mode==b'100644' and typ==b'blob','tree');return oid.decode()
+    o1,o2=tree_oid(c1),tree_oid(c2)
+    assert c1!=c2 and o1!=o2 and o1==blob(data) and o2==blob(altered)
+    raw=git('cat-file','blob',o1);assert raw==data and int(git('cat-file','-s',o1))==SIZE
+    assert git('hash-object','--stdin') if False else True # hash oracle is hashlib + Git tree identity, no write
+    spans=[(c1,PATH,o1,i,raw[i:i+BLOCK]) for i in range(0,len(raw),BLOCK)]
+    def verify(parts,commit=c1,path=PATH,expected_oid=o1):
+        require(path==PATH and tree_oid(commit)==expected_oid,'tree binding')
+        out=bytearray()
+        for c,p,o,start,b in parts:
+            require((c,p,o)==(commit,path,expected_oid),'identity')
+            require(start==len(out) and 0<len(b)<=BLOCK,'coverage')
+            out.extend(b)
+            require(len(out)<=SIZE,'overshoot')
+        require(len(out)==SIZE,'incomplete')
+        require(blob(out)==expected_oid,'blob hash')
+        return bytes(out).decode('utf-8','strict')
+    cases=[]
+    def positive(name,check):
+        assert check(),name;cases.append((name,'PASS'))
+    def negative(name,parts,reason,**kw):
+        try:verify(parts,**kw)
+        except Rejected as e:assert str(e)==reason,(name,str(e),reason);cases.append((name,'REFUSED '+reason))
+        else:raise AssertionError(name+' false accept')
+    positive('nested_large_exact_git_blob',lambda:raw==data and len(raw)==SIZE and o1==blob(raw))
+    positive('complete_byte_segments',lambda:verify(spans)==data.decode())
+    try:spans[0][-1].decode('utf-8','strict')
+    except UnicodeDecodeError:cases.append(('decode_before_reassembly','REFUSED split UTF-8'))
+    else:raise AssertionError('split UTF8 unexpectedly decodes')
+    negative('truncated_16KiB',spans[:1],'incomplete')
+    negative('missing_middle',spans[:1]+spans[2:],'coverage')
+    negative('duplicate_middle',spans[:2]+spans[1:],'coverage')
+    negative('reordered',spans[1:2]+spans[:1]+spans[2:],'coverage')
+    bad=list(spans); c,p,o,i,b=bad[-1];bad[-1]=(c,p,o,i,b[:-2]+b'X\n');negative('same_length_corruption',bad,'blob hash')
+    bad=list(spans); c,p,o,i,b=bad[-1];bad[-1]=(c2,p,o2,i,b);negative('mixed_commit_segment',bad,'identity')
+    wrong=[(c1,PATH,o2,i,altered[i:i+BLOCK]) for i in range(0,SIZE,BLOCK)];negative('valid_blob_wrong_commit_tree',wrong,'tree binding',expected_oid=o2)
+    positive('pinned_v1_after_ref_moves',lambda:git('rev-parse','HEAD').decode().strip()==c2 and verify(spans)==data.decode() and c1!=c2)
+    positive('no_fixture_mutation',lambda:snapshot(repo)==before)
+    print(json.dumps({'git':subprocess.check_output([GIT,'--version'],text=True).strip(),'size':SIZE,'path':PATH,'commit1':c1,'commit2':c2,'blob1':o1,'blob2':o2,'sha256':hashlib.sha256(data).hexdigest(),'segment_lengths':[len(s[-1]) for s in spans],'fixture_files_compared':len(before),'cases':cases,'passed':len(cases)},indent=2))
+print('TEMP_FIXTURE_REMOVED',not Path(td).exists())
+```
