@@ -1,0 +1,99 @@
+SOURCE_PINS_REUSED_FROM_FULL_REHASH a2d337774b868f194f93f445f844ecc9c4b8d814 3da95d714ed5fd1323acb2fb54e711127f7722b5 bbc56b6725c20c2f97bb88d3a879715b23d6572e
+TEST_ORACLE_CORRECTION compare native and patched manual synthesis, no change to patch transformation
+Process started with PID 28479 (shell: /bin/zsh)
+Initial output:
+SOURCE_PINS a2d337774b868f194f93f445f844ecc9c4b8d814 3da95d714ed5fd1323acb2fb54e711127f7722b5 bbc56b6725c20c2f97bb88d3a879715b23d6572e
+NATIVE_FUNCTION_SHA256 255cce40d3d2a6fdb3bb8dff54445598fb86c8b32377f00dbd1a2ac0c6da10d9
+CANDIDATE_FUNCTION_SHA256 487d39b5ab739bd8ff832fb2f1252b820a1f8c4a908ff7787a6756418948face
+PYTHON 3.13.7 SQLITE 3.50.4
+OBSERVED_NATIVE_FULL_FUNCTION_EXPIRED_TASK_COMPLETION
+PASS_NATIVE_FUNCTION_STRICT_COMPLETION_AND_DUPLICATE
+PASS_NATIVE_FUNCTION_REFUSAL explicit_none
+PASS_NATIVE_FUNCTION_REFUSAL blank_claim
+PASS_NATIVE_FUNCTION_REFUSAL bool_run
+PASS_NATIVE_FUNCTION_REFUSAL missing_run
+PASS_NATIVE_FUNCTION_REFUSAL wrong_claim
+PASS_NATIVE_FUNCTION_REFUSAL task_expired
+PASS_NATIVE_FUNCTION_REFUSAL run_expired
+PASS_NATIVE_FUNCTION_REFUSAL foreign_run
+PASS_NATIVE_FUNCTION_REFUSAL run_claim_divergent
+PASS_NATIVE_FUNCTION_REFUSAL run_ended
+PASS_NATIVE_FUNCTION_REFUSAL blocked_stale_pointer
+PASS_NATIVE_FUNCTION_REFUSAL pr_contract
+PASS_NATIVE_FUNCTION_REFUSAL metadata
+PASS_NATIVE_FUNCTION_REFUSAL created_cards
+PASS_NATIVE_FUNCTION_REFUSAL force
+PASS_NATIVE_FUNCTION_REFUSAL no_summary
+PASS_PARENT_GATE_PRESERVED
+PASS_REVOKE_BETWEEN_PRECHECK_AND_TRANSACTION
+PASS_MANUAL_LEGACY_AND_NO_EXTERNAL_ACCEPTANCE
+PASS_SQLITE_INTEGRITY_AND_CLEANUP
+PASS_SCOPE_M03_LOCAL_CLAIM_FENCE_NATIVE_FUNCTION_ADAPTERS_ONLY
+BEGIN_CANDIDATE_DIFF
+--- a/hermes_cli/kanban_db.py
++++ b/hermes_cli/kanban_db.py
+@@ -3,6 +3,7 @@
+     summary: Optional[str] = None, metadata: Optional[dict] = None,
+     created_cards: Optional[Iterable[str]] = None, expected_run_id: Optional[int] = None,
+     fire_lifecycle_hook: bool = True, force: bool = False,
++    expected_claim_lock: Any = _UNSET,
+ ) -> bool:
+     """``running|ready|blocked|review -> done``; records ``result``.
+ 
+@@ -21,6 +22,16 @@
+     whitespace-only evidence raises :class:`EmptyCompletionError` after an
+     auditable event. Approving a card out of ``review`` stays exempt.
+     """
++    # Opt-in only for an externally bound controller's local comparison.
++    # An explicitly missing claim never falls back to the manual route.
++    claim_fenced = expected_claim_lock is not _UNSET
++    if claim_fenced and (
++        type(expected_run_id) is not int or expected_run_id <= 0
++        or type(expected_claim_lock) is not str or not expected_claim_lock.strip()
++        or force or metadata is not None or created_cards is not None
++        or not (_substantive_text(summary) or _substantive_text(result))
++    ):
++        return False
+     now = int(time.time())
+     # Cheap pre-check; re-checked inside the txn to close the parent-reopen race.
+     if not _parents_satisfied(conn, task_id):
+@@ -32,7 +43,12 @@
+         conn, task_id, metadata, summary=summary, result=result,
+     )
+     handoff_summary = summary if summary is not None else result
+-    acceptance = prepare_acceptance(conn, task_id, expected_run_id, metadata)
++    # The native PR prepare step can bind a contract BEFORE the terminal
++    # transaction. The strict route refuses non-local contracts in its atomic
++    # UPDATE and never enters that step. Existing callers are unchanged.
++    if claim_fenced and metadata is not None:
++        return False
++    acceptance = None if claim_fenced else prepare_acceptance(conn, task_id, expected_run_id, metadata)
+     if acceptance is False:
+         return False
+     with write_txn(conn):
+@@ -52,6 +68,8 @@
+         # _claim_is_live for what "live" means.
+         if expected_run_id is None and not force and trow and _claim_is_live(trow):
+             raise LiveClaimError(task_id)
++        if claim_fenced:
++            now = int(time.time())  # authority time inside the write lock
+         sql = """
+                 UPDATE tasks
+                    SET status       = 'done',
+@@ -69,6 +87,9 @@
+         if expected_run_id is not None:
+             sql += " AND current_run_id = ?"
+             params = (*params, int(expected_run_id))
++        if claim_fenced:
++            sql += " AND status = 'running'\n AND COALESCE(completion_contract, '') IN ('', 'local-only')\n AND claim_lock = ?\n AND claim_expires >= ?\n AND EXISTS (\n   SELECT 1 FROM task_runs r\n   WHERE r.id = tasks.current_run_id\n     AND r.task_id = tasks.id\n     AND r.status = 'running'\n     AND r.ended_at IS NULL\n     AND r.claim_lock = tasks.claim_lock\n     AND r.claim_expires >= ?\n )"
++            params = (*params, expected_claim_lock, now, now)
+         if conn.execute(sql, params).rowcount != 1:
+             return False
+         if isinstance(metadata, dict):
+
+END_CANDIDATE_DIFF
+TEST_EXIT 0
+
+✅ Process 28479 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]

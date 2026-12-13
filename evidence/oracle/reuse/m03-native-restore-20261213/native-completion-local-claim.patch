@@ -1,0 +1,60 @@
+--- a/hermes_cli/kanban_db.py
++++ b/hermes_cli/kanban_db.py
+@@ -2609,6 +2609,7 @@
+     summary: Optional[str] = None, metadata: Optional[dict] = None,
+     created_cards: Optional[Iterable[str]] = None, expected_run_id: Optional[int] = None,
+     fire_lifecycle_hook: bool = True, force: bool = False,
++    expected_claim_lock: Any = _UNSET,
+ ) -> bool:
+     """``running|ready|blocked|review -> done``; records ``result``.
+ 
+@@ -2627,6 +2628,16 @@
+     whitespace-only evidence raises :class:`EmptyCompletionError` after an
+     auditable event. Approving a card out of ``review`` stays exempt.
+     """
++    # Opt-in only for an externally bound controller's local comparison.
++    # An explicitly missing claim never falls back to the manual route.
++    claim_fenced = expected_claim_lock is not _UNSET
++    if claim_fenced and (
++        type(expected_run_id) is not int or expected_run_id <= 0
++        or type(expected_claim_lock) is not str or not expected_claim_lock.strip()
++        or force or metadata is not None or created_cards is not None
++        or not (_substantive_text(summary) or _substantive_text(result))
++    ):
++        return False
+     now = int(time.time())
+     # Cheap pre-check; re-checked inside the txn to close the parent-reopen race.
+     if not _parents_satisfied(conn, task_id):
+@@ -2638,7 +2649,12 @@
+         conn, task_id, metadata, summary=summary, result=result,
+     )
+     handoff_summary = summary if summary is not None else result
+-    acceptance = prepare_acceptance(conn, task_id, expected_run_id, metadata)
++    # The native PR prepare step can bind a contract BEFORE the terminal
++    # transaction. The strict route refuses non-local contracts in its atomic
++    # UPDATE and never enters that step. Existing callers are unchanged.
++    if claim_fenced and metadata is not None:
++        return False
++    acceptance = None if claim_fenced else prepare_acceptance(conn, task_id, expected_run_id, metadata)
+     if acceptance is False:
+         return False
+     with write_txn(conn):
+@@ -2658,6 +2674,8 @@
+         # _claim_is_live for what "live" means.
+         if expected_run_id is None and not force and trow and _claim_is_live(trow):
+             raise LiveClaimError(task_id)
++        if claim_fenced:
++            now = int(time.time())  # authority time inside the write lock
+         sql = """
+                 UPDATE tasks
+                    SET status       = 'done',
+@@ -2675,6 +2693,9 @@
+         if expected_run_id is not None:
+             sql += " AND current_run_id = ?"
+             params = (*params, int(expected_run_id))
++        if claim_fenced:
++            sql += " AND status = 'running'\n AND COALESCE(completion_contract, '') IN ('', 'local-only')\n AND claim_lock = ?\n AND claim_expires >= ?\n AND EXISTS (\n   SELECT 1 FROM task_runs r\n   WHERE r.id = tasks.current_run_id\n     AND r.task_id = tasks.id\n     AND r.status = 'running'\n     AND r.ended_at IS NULL\n     AND r.claim_lock = tasks.claim_lock\n     AND r.claim_expires >= ?\n )"
++            params = (*params, expected_claim_lock, now, now)
+         if conn.execute(sql, params).rowcount != 1:
+             return False
+         if isinstance(metadata, dict):
