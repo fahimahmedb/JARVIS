@@ -1,0 +1,30 @@
+# Transcription de sorties terminales effectivement observées, pas fichier brut intégral.
+# ARM quant-p0-targer, UID1001, PID831460 (ssh -G, aucun affichage d'adresse ou clé)
+M04_WORKER_ACCESS_PREFLIGHT 1001
+quant-worker-01 ssh_config_exit 0 explicit_hostname False proxy_configured False
+quant-worker-02 ssh_config_exit 0 explicit_hostname False proxy_configured False
+NO_SSH_CONNECTION_NO_RESOURCE_MUTATION
+# ARM PID831602
+quant-worker-01 dns_resolved False known_host_entry False
+quant-worker-02 dns_resolved False known_host_entry False
+NO_SSH_CONNECTION_NO_RESOURCE_MUTATION
+# ARM PID831683, préparation compile DEV très légère avant réservation M02
+M04_BUILD_ROOT /dev/shm/jarvis-m04-build-m56i2aih MEMAVAILABLE_BYTES 11684061184
+SOURCE_OK evidence/oracle/reuse/m02-dedicated-model-20261213/native-reference-double.py d3c78637aacf2445a57d7d3ffe94609fd5f1852c
+SOURCE_OK evidence/oracle/m04/build-native-document-double.py 26aead148e0d5186dea75fe1de13393ed94675d2
+# ARM PID831695, umask077, nice19, timeout15s, ulimit -v 131072, audit Python sans socket/sous-processus
+SOURCE_OK jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+SOURCE_OK jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SOURCE_OK jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+SOURCE_OK jarvis/memory.py d2082b3e6d81836a878d6eea5275d28a628ce542
+SOURCE_OK jarvis/hermes_document.py 7dddf3bc972362b61eca2ad3079cb24056845f6f
+M04_OUTER_DIFF_ONLY [(11, 'DEV_SCRIPT'), (15, 'MODEL_SCRIPT'), (153, 'fixture payload')]
+M04_CANDIDATE_SHA256 0b6ec1cbb6fff4cb0e71bd4250f2a4cf053d8e97cd89fee09d50e0544d00b67c bytes 87715
+M04_COMPILE_ELAPSED_SECONDS 0.0208 MAX_RSS_KIB 18156
+PASS_SCOPE_M04_BUILD_COMPILE_ENVELOPE_DIFF_ONLY
+# Candidat généré uniquement; aucun appel au script outer, service, sudo, modèle ou runtime.
+# Mac PID25920 : racine privée précédente retrouvée, worker logs et 3 sources M04 exactes; 2 fichiers de l'ancien transfert absents.
+# Mac PID25973 après rétablissement du connecteur
+quant-worker-01 ssh_config_exit 0 explicit_hostname False known_host_entry False dns_resolved False
+quant-worker-02 ssh_config_exit 0 explicit_hostname False known_host_entry False dns_resolved False
+NO_SSH_CONNECTION_NO_RESOURCE_MUTATION
