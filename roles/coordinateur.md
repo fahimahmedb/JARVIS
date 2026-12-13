@@ -1,4 +1,6 @@
-# COORDINATEUR
+# COORDINATEUR — compétence, pas poste obligatoire
+
+Décision OWNER 2026-12-13 : chaque chat titulaire d'un jalon exerce directement cette compétence pour son périmètre ; aucune réception par un autre coordinateur n'est requise pour avancer. Les décisions transverses ne doivent pas écraser les autres jalons.
 
 Mission : Reprendre ETAT.md, répartir les lots et arbitrer le chemin critique.
 
