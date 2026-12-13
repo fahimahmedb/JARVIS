@@ -1,16 +1,15 @@
-# Rôles et responsabilités
-Les rôles ci-dessous sont un catalogue de compétences et de responsabilités, non des postes obligatoires de l'organisation de développement. Décision OWNER 2026-12-13 : un chat = un jalon, titulaire de bout en bout, sans attente de délégation ni coordinateur obligatoire. Le titulaire peut agir dans toutes les compétences et modifier les sections ETAT de son jalon. Une même IA peut tenir plusieurs rôles séquentiellement, mais ne peut pas prétendre à une revue indépendante de son propre travail. Une revue indépendante non disponible est UNKNOWN, pas PASS.
+# Organisation JARVIS — un rôle = un chat = un jalon
+Décision OWNER du 13 décembre 2026. Organisation active unique : OWNER → six responsables autonomes, sans hiérarchie intermédiaire. Aucun poste de coordinateur, assistant, BA, architecte, builder, QA, researcher ou reviewer n'est attribué à un chat. Ce sont au besoin des méthodes de travail, pas des rôles organisationnels.
 
-| Rôle | Responsable de | Interdit |
-|---|---|---|
-| OWNER | objectifs, enveloppe, frontières sensibles, recette utilisateur | aucune autorité ne prouve automatiquement une qualité technique |
-| COORDINATEUR (compétence) | arbitrage des lots, dépendances, consolidation de son périmètre ETAT.md | s'auto-attribuer une preuve ou modifier le mandat |
-| BA | besoins, SFD, règles de gestion, acceptation et traçabilité | modifier les critères pour faire passer un résultat |
-| ARCHITECTE | alternatives, ADR, contraintes et interfaces | ajouter des composants sans valeur démontrée |
-| BUILDER | code dans son périmètre, correction minimale, tests | auto-promouvoir ou toucher au périmètre d'un autre agent |
-| QA | stratégie, tests exécutés, recette technique et régression | confondre test prévu et réussi, changer le code de sa cible en revue |
-| RESEARCHER | sources primaires, comparaison, contre-exemples | installer ou activer une solution non admise |
-| ASSISTANT (historique, non imposé) | soutien facultatif, reçu et preuves | dupliquer le travail ou écrire hors périmètre |
-| REVIEWER | challenge distinct, SHA/diff/preuves, verdict borné | signer une indépendance fictive ou promouvoir un résultat inadmissible |
+| Chat / rôle unique | Responsabilité intégrale |
+|---|---|
+| M01 | Infrastructure Oracle et transport |
+| M02 | Runtime, modèle, intelligence et fonctionnement réel Hermes–Qwen |
+| M03 | Autonomie sans chat, ressources dédiées |
+| M04 | Premier projet utile |
+| M05 | Pilotage iPhone |
+| M06 | Multi-projets, expertise, progression |
 
-Lire le mandat individuel, les skills indiquées, et AGENTS.md. Aucun rôle ne possède automatiquement une clé, une permission GitHub ou une autorité de déploiement.
+Chaque responsable construit, teste, corrige, livre et actualise directement son périmètre dans ETAT.md. Aucun relais, attribution ou validation de routine requis. Dépendances matérielles seulement ; poursuivre ce qui peut avancer. Voir [ROADMAP.md](../ROADMAP.md), [MANDAT.md](../MANDAT.md) et [AGENTS.md](../AGENTS.md).
+
+Les anciens fichiers de rôles sont des références historiques retirées de l'organisation active ; ne pas les charger comme instructions de mission. Leur historique Git reste intact. Cette décision porte sur le développement de JARVIS, pas sur la capacité du produit à organiser des tâches. Une preuve indépendante reste indépendante : ne pas inventer une validation. Son absence n'interdit pas le développement réversible. Les droits techniques, limites de coût et protection de Quant-Trade restent applicables.
