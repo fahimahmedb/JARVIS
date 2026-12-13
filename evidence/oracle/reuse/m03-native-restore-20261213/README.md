@@ -38,3 +38,15 @@ Historique : 13/13 tests SQLite sur fixtures : [GREEN-attachment.log](GREEN-atta
 Le driver M06 `tools/m06_f24_m03_handoff_dev.py` (692f30762c6a2ac4b95b1e42e3b7e8b44072592d) et l'enveloppe chiffrée `tools/m06_f24_encrypted_dev.py` (4b9bd44cb5cb9ea4a5d20a313e3411355ae76310) ont été réutilisés **sans modification**, avec le comparateur M03 renforcé et les fixtures correspondantes ; cinq blobs vérifiés avant exécution. Conteneur local Python 3.13.5, GnuPG 2.4.7 déjà installé, commande `python -B m06_f24_m03_handoff_dev.py` dans scratch réunissant les cinq fichiers. Exit0, [journal exact 4/4](M03-M06-community.log) : nominal, interruption, pièce manquante, altération après déchiffrement ; nettoyage GPG 4/4. Réception du [reçu M06 Oracle antérieur](../../../m06/F24_M03_HANDOFF_DEV_20261213.md) (4/4 ancien comparateur) sans le recompter. Ce test du delta est local et synthétique : ni import Hermes complet, ni autorisation de reprise, ni sélection du moteur de sauvegarde de production.
 
 Candidat natif Oracle corrigé sur [PR #4](https://github.com/fahimahmedb/JARVIS/pull/4), commit b2fed67684f39f84e60650b6020c4840e69d8cc2, blob 42fdb4413c7d77c5350e72ef888de20857b5d913 ; il embarque exactement le comparateur renforcé. RED API PID827046/exit41 et garde concurrence PID827158/exit42 archivés sur cette branche. Dernier contrôle PID827641 : préparations M02 827618/827627, UID994 ponctuellement vide ; pas de concurrence ni contournement. Le candidat combiné reste non exécuté.
+
+## Raccord M02 — recommandation synthétique après comparaison
+
+[Six scénarios exécutés](M02-M03-pilot.log) sur Mac Python 3.13.7, PID25223, exit0, réemploi des cinq blobs exacts (M03 comparateur, fixture et extrait natif ; M02 référence et adaptateur). Un board interrompu ou altéré ne fournit pas la preuve synthétique attendue par la référence, même si sa priorité déclarée est supérieure. Si les deux candidats sont bloqués, la référence donne PARK. Les permissions ne sont que des valeurs déclarées dans la fixture. `execution_authorized=false` et `promotion=false` dans les six cas. Aucun nouveau moteur de décision ou dispatcher, pas d'inférence, aucune preuve d'autorité réelle.
+
+Pour reproduire depuis la racine d'un checkout de JARVIS avec Python >=3.11 :
+
+```sh
+PYTHONPATH="$PWD/tools" python3 -B evidence/oracle/reuse/m03-native-restore-20261213/test_m02_m03_pilot.py
+```
+
+Le run attesté a utilisé les mêmes cinq fichiers dans un scratch temporaire puis les a supprimés. Ce mode de reproduction dans le checkout n'a pas été exécuté séparément. La décision OWNER du 13 décembre 2026 16:51 CET réserve Oracle à JARVIS ; M01/M02 coordonnent seuls la transition matérielle. Ce pilote hors Oracle ne prouve pas sa libération effective ; l'essai natif M03 conserve sa garde de concurrence.
