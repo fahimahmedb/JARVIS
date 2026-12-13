@@ -54,6 +54,63 @@ class PinnedDocument:
     size: int
     segments: tuple[TextSegment, ...]
 
+# Consumer-side coverage proof. No assertion about live HEAD, model attention or
+# tool identity follows from reconstructing a pinned Git blob.
+DOCUMENT_SEGMENT_BYTES = 16384
+# A UTF-8 boundary can move a cut back by at most three bytes.
+MAX_DOCUMENT_SEGMENTS = (MAX_BYTES + DOCUMENT_SEGMENT_BYTES - 4) // (DOCUMENT_SEGMENT_BYTES - 3)
+DOCUMENT_PAGE_FIELDS = frozenset({"commit","path","source_blob","source_sha256","source_bytes",
+                                  "segment_count","index","start","end","segment_sha256","text"})
+
+def verify_document_pages(grant: DocumentGrant, path: str, pages) -> PinnedDocument:
+    """Reconstruct only a complete ordered document matching the controller grant."""
+    if (type(grant) is not DocumentGrant or not _document_path(path)
+            or path not in dict(grant.sources)):
+        raise Refusal("DOCUMENT_COVERAGE_SCOPE")
+    if type(pages) not in (tuple,list) or not 1 <= len(pages) <= MAX_DOCUMENT_SEGMENTS:
+        raise Refusal("DOCUMENT_COVERAGE_COUNT")
+    blob = dict(grant.sources)[path]
+    segments = []
+    raw = bytearray()
+    identity = None
+    for i, page in enumerate(pages):
+        if type(page) is not dict or set(page) != DOCUMENT_PAGE_FIELDS:
+            raise Refusal("DOCUMENT_COVERAGE_SCHEMA")
+        if (page["commit"],page["path"],page["source_blob"]) != (grant.commit,path,blob):
+            raise Refusal("DOCUMENT_COVERAGE_SCOPE")
+        size,count,sha = page["source_bytes"],page["segment_count"],page["source_sha256"]
+        if (type(size) is not int or not 0 <= size <= MAX_BYTES
+                or type(count) is not int or not 0 <= count <= MAX_DOCUMENT_SEGMENTS
+                or not isinstance(sha,str) or not HEX64.fullmatch(sha)):
+            raise Refusal("DOCUMENT_COVERAGE_SCHEMA")
+        if identity is None:
+            identity = (size,count,sha)
+        if identity != (size,count,sha) or len(pages) != max(1,count):
+            raise Refusal("DOCUMENT_COVERAGE_COUNT")
+        index,start,end,content = page["index"],page["start"],page["end"],page["text"]
+        if (type(index) is not int or index != i or type(start) is not int
+                or type(end) is not int or start != len(raw) or not isinstance(content,str)
+                or len(content) > DOCUMENT_SEGMENT_BYTES):
+            raise Refusal("DOCUMENT_COVERAGE_OFFSETS")
+        try:
+            chunk = content.encode("utf-8")
+        except UnicodeError as exc:
+            raise Refusal("DOCUMENT_COVERAGE_UTF8") from exc
+        if (len(chunk) > DOCUMENT_SEGMENT_BYTES or end != start+len(chunk) or end > size
+                or (count == 0 and (size != 0 or chunk)) or (count > 0 and not chunk)):
+            raise Refusal("DOCUMENT_COVERAGE_OFFSETS")
+        if page["segment_sha256"] != digest(chunk):
+            raise Refusal("DOCUMENT_COVERAGE_SEGMENT_HASH")
+        raw.extend(chunk)
+        if count:
+            segments.append(TextSegment(start,end,content))
+    data = bytes(raw)
+    size,count,sha = identity
+    actual_blob = hashlib.sha1(("blob "+str(len(data))+chr(0)).encode()+data).hexdigest()
+    if len(data) != size or digest(data) != sha or actual_blob != blob:
+        raise Refusal("DOCUMENT_COVERAGE_IDENTITY")
+    return PinnedDocument(grant.project,grant.commit,path,blob,sha,size,tuple(segments))
+
 @dataclass(frozen=True)
 class SourceTask:
     spec: dict
@@ -138,7 +195,7 @@ class GitMemory:
         segments = []
         start = 0
         while start < len(data):
-            end = min(start + 16384, len(data))
+            end = min(start + DOCUMENT_SEGMENT_BYTES, len(data))
             while end < len(data) and data[end] & 0xC0 == 0x80:
                 end -= 1
             segments.append(TextSegment(start, end, data[start:end].decode("utf-8")))
