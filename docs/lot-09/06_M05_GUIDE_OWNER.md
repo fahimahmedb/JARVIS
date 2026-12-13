@@ -4,6 +4,34 @@
 Date : 2026-12-13 — v0.1. Statut : PROPOSED / GUIDE UTILISATEUR PRÉVISIONNEL, NON ADMIS, NON ACTIVÉ.
 Ce document est une vue d'usage du contrat BA, pas une nouvelle SFD, un registre d'état ou une extension du mandat. Le Coordinateur en réceptionne le périmètre et décide de l'intégration. Aucune fonction mobile opérationnelle démontrée à cette date.
 
+## Disponible maintenant — pilote progressif (13 décembre 2026)
+
+La description prévisionnelle et les verdicts de départ ci-dessous sont historiques ; [ETAT.md](../../ETAT.md) reste l'état opérationnel actuel. Le [reçu M05](../../evidence/lot-09/m05-l09a-pilot-20261213/RECEIPT.md) et le [commit d'intégration](https://github.com/fahimahmedb/JARVIS/commit/1f2c3e1842a3dd9adfffc95ce0e82381d212f99f) démontrent la consultation locale L09A sur fixtures et la remise d'une capture hors ligne. Les critères du contrat R01–R20/C01–C23 sont inchangés.
+
+| Fonction | Disponibilité |
+|---|---|
+| Ouvrir la [démonstration HTML](../../evidence/lot-09/m05-l09a-pilot-20261213/pilot-offline.html) | Utilisable hors ligne ; télécharger/ouvrir le fichier local avec un lecteur HTML compatible. Capture réelle de 2 projets synthétiques, 4 tâches vérifiées et 4 reçus ; aucun état actualisé ni action. Affichage sur iPhone réel non testé. |
+| Consultation dynamique locale L09A | Fonctionnelle dans scratch isolé, intégrée à main ; HTML et JSON en lecture seule sur loopback, durée bornée, fixtures uniquement. Pas un service mobile disponible en permanence. |
+| Consultation authentifiée iPhone, depuis réseau distinct | Non disponible ; dépend du renderer/runtime admis, de l'authentification effective et du canal privé. |
+| Objectifs, chat stratégique, STOP/reprise à distance | Non disponibles. La consultation du STOP enregistré ne constitue pas un contrôle d'arrêt ni une preuve de quiescence. |
+| Notifications et voix | PARK. |
+
+La capture hors ligne est un livrable consultable dans le dépôt privé, pas GitHub Pages et pas une nouvelle interface d'exécution. Fichier exact 3711 octets, SHA256 63e7ad5295c25e6a233e5b79582c559203c245924d72ad7ea1a7430e4f65a392. Les dates, états et reçus sont ceux de la capture, jamais ceux d'un service présent. Aucun secret ni donnée réelle.
+
+### Reproduire le pilote local (développement uniquement)
+Dans une copie de développement isolée et autorisée du dépôt (jamais sur l'environnement Quant ou le runtime normal), utiliser Python et Git déjà présents. Le workspace doit être neuf et synthétique. Commandes correspondant au chemin testé :
+
+```bash
+NAME=$(python tools/create_demo_workspace.py)
+python -m jarvis.pilot --workspace "$NAME" init
+python -m jarvis.pilot --workspace "$NAME" run --interval 0.1 --batch 1 --max-wakes 6
+python -m jarvis.pilot --workspace "$NAME" stop
+python -m jarvis.dashboard --workspace "$NAME" --port 0 --duration 60
+```
+
+Ouvrir uniquement l'URL 127.0.0.1 annoncée dans l'environnement local autorisé. Le processus s'arrête à la limite prévue ; aucun daemon persistant, exposition réseau, modèle IA ou commande depuis la page. L'essai de capture a utilisé une durée de 3 secondes. Aucun lancement du pilote historique comme service permanent ni déploiement Mac/Oracle implicite. Ne pas rediriger le port via tunnel privé : L09A ne fournit pas d'authentification applicative. Le prochain pilote distant devra prouver ses protections propres, sans attendre la recette globale JARVIS.
+
+
 ## 1. Mon centre de commandement
 Après qualification, ouvrir une webapp privée sur iPhone, m'authentifier et consulter les projets que j'ai admis. Le téléphone sert de client ; le moteur tourne sur Oracle sans ChatGPT, Codex ni Desktop Commander ouverts. Une déconnexion n'arrête pas un travail admis. M05 n'est pas en lui-même la preuve d'autonomie M03, ni l'autorisation de travailler sur un projet réel M04/M06. Accès distant hors LAN prévu (Wi-Fi ou données mobiles), coût additionnel nul exigé, technologie exacte et coût effectif à vérifier.
 
