@@ -1,0 +1,12 @@
+diff --git a/hermes_cli/web_server.py b/hermes_cli/web_server.py
+--- a/hermes_cli/web_server.py
++++ b/hermes_cli/web_server.py
+@@ -855,7 +855,7 @@
+ app.include_router(_actions_routes.router, dependencies=[_Depends(_route_on("host_maintenance"))])
+ app.include_router(_audio_routes.router)
+ app.include_router(_display_routes.router)
+-app.include_router(_actions_routes.status_router)
++app.include_router(_actions_routes.status_router, dependencies=[_Depends(_route_on("host_maintenance"))])
+ app.include_router(_sessions_routes.list_router)
+ app.include_router(_profiles_routes.sessions_router)
+ app.include_router(_sessions_routes.search_router)
