@@ -1,0 +1,13 @@
+PID=391 FastAPI=0.128.2 Starlette=0.50.0 httpx=0.28.1
+native_fragment_fnv64=eaf4653804a0901e
+route_inventory_fnv64=e0529050771f1b17
+surface_name='webapp' guarded=False routes=30 status=200 handler_calls=30 ticket=PASS
+surface_name='webapp' guarded=True routes=30 status=404 handler_calls=0 ticket=PASS
+surface_name='webapp' guarded=True routes=30 status=404 handler_calls=0 ticket=PASS
+surface_name='webapp' guarded=True routes=30 status=404 handler_calls=0 ticket=PASS
+surface_name='serve' guarded=True routes=30 status=200 handler_calls=30 ticket=NOT_RUN
+surface_name='dashboard' guarded=True routes=30 status=200 handler_calls=30 ticket=NOT_RUN
+surface_name='gateway' guarded=True routes=30 status=200 handler_calls=30 ticket=NOT_RUN
+surface_name=None guarded=True routes=30 status=200 handler_calls=30 ticket=NOT_RUN
+PASS_SCOPE_M05_NATIVE_ADMIN_ROUTER_DEPENDENCY_ASGI_DOUBLES_ONLY
+elapsed_s=1.510155

@@ -1,0 +1,31 @@
+diff --git a/hermes_cli/web_server_surface.py b/hermes_cli/web_server_surface.py
+--- a/hermes_cli/web_server_surface.py
++++ b/hermes_cli/web_server_surface.py
+@@ -55,3 +55,5 @@
+     #: (native Desktop reaches the same file through its main process, not over HTTP).
+-    gateway_connections: bool = False
++    gateway_connections: bool = False
++    # Dedicated JARVIS Webapp: no raw host configuration, credentials or cron.
++    host_admin_config_cron: bool = True
+ 
+@@ -75,3 +77,3 @@
+         desktop_plugins=True, ui_preferences=True, client_direct_voice=False,
+-        gateway_connections=True),
++        gateway_connections=True, host_admin_config_cron=False),
+ }
+diff --git a/hermes_cli/web_server.py b/hermes_cli/web_server.py
+--- a/hermes_cli/web_server.py
++++ b/hermes_cli/web_server.py
+@@ -862,5 +862,5 @@
+ app.include_router(_memory_providers_routes.router)
+-app.include_router(_config_env_routes.config_router)
++app.include_router(_config_env_routes.config_router, dependencies=[_Depends(_route_on("host_admin_config_cron"))])
+ app.include_router(_models_routes.router)
+-app.include_router(_config_env_routes.router)
++app.include_router(_config_env_routes.router, dependencies=[_Depends(_route_on("host_admin_config_cron"))])
+ app.include_router(_messaging_routes.router)
+@@ -870,3 +870,3 @@
+ app.include_router(_status_routes.logs_router)
+-app.include_router(_cron_routes.router)
++app.include_router(_cron_routes.router, dependencies=[_Depends(_route_on("host_admin_config_cron"))])
+ app.include_router(_mcp_routes.router)
