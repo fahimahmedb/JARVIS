@@ -146,5 +146,7 @@ Priorité M02 2026-12-13 : natif réel Hermes–Qwen 4B 64K PASS DEV ; QA premie
 
 **M05 — ping iPhone réel après inscription :** PID834507 appel approuvé 3746e4f6-4488-4a71-afcc-6e1c75a8f8ae, deux pongs via DERP(par) 112/10 ms, direct non établi ; PASS_SCOPE_M05_TAILSCALE_IOS_PING_ONLY. INPUT IPv4 avec REJECT final et TCP22 autorisé ; IPv6 INPUT ACCEPT sans règle affichée. HTTPSCertificatesEnabled=false. Aucun changement de pare-feu ni ouverture. Maintenir ShieldsUp avant contrôle restrictif IPv4/IPv6 et politique tailnet ; OWNER doit activer HTTPS dans la console DNS et consentir à publication nom DNS. [Reçu](evidence/lot-09/m05-tailscale-enrollment-20261213/RECEIPT.md).
 
+**M05 — HTTPS Tailscale autorisé :** OWNER capture console, Oracle PID834708 BackendState Running, HTTPSCertificatesEnabled=True, PeerCount1, ShieldsUp=true confirmé PID834751, Serve/Funnel vides. PASS_SCOPE_M05_TAILSCALE_HTTPS_ENABLED ; pas de certificat émis ni accès applicatif. Prochain geste vérification politique Access controls pour limiter au seul TCP443 iPhone→JARVIS sans SSH, puis qualification privée. [Reçu](evidence/lot-09/m05-tailscale-enrollment-20261213/RECEIPT.md). Aucun coût engagé.
+
 ## Condition de réouverture
 Contradiction primaire, changement de code/contrat, incident ou nouvelle recherche changeant une décision. Pas de réaudit gratuit.
