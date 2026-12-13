@@ -214,3 +214,13 @@ Candidate exact fc0eb1517b19e26f8740361f0f37688e647cff9d; PID 840469, exit 1, 50
 - ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2B-TERMINAL.log: `2bf8ec576b36906ff1b7118640d328e8771f5c56`
 - ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2B-CLEANUP.log: `a42bf5bab5f45404d78414ab177fe12850b7b7dc`
 - ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2B-COMPILE.log: `74d455c95cdadd939755669b67e8daa0b6fe3a49`
+
+### R2c — diagnostic ciblé, NON_EXECUTED runtime
+
+Lecture native exacte Hermes 750c82d8c6ea29fe0d431cd71d4baef86692eb64 : session_worker_reservation.py 05e64f86ae68dc53f45a161bd1bf8a1ee5ebed30 L29 (hello mal formé), session_managed_worker.py 247368dc78ec32d4993b301451efc3ebde2aa413 L407/413/416/779 (autres causes), agent/managed_worker.py 1da476cbde7ba510c3e90d72967c6b24de4a1a0a L420/425 (adopt puis bind), session_managed_worker_log.py 7fe389e95de625696dc19059c9778f13a40ee5a3 (stderr natif logs/managed-worker.log). R2b ne capturait que restart.log et log submitter, pas stderr du managed worker, et filtrait les frames sans mots-clés. Cause racine UNKNOWN; les 13 rejets HTTP n'établissent aucune causalité. R2c ajoute projection bornée des fichiers de logs propres en labels fixes, numéros de ligne, catégories de routes exactes sans query/body/header; aucune modification des gardes, verdict, politique modèle, isolation ou autorité. 9/9 test conteneur Python 3.13.5 PID530 exit0, helper et test rehashés contre blobs exacts; pas de test runtime. Compilation complète et binding exact à vérifier avant toute exécution ARM, nouveau préflight et exclusivité effective nécessaires, priorité M02. Revue indépendante non réalisée.
+
+- m03_r2c_diagnostic.py: `1419a26b00ac658a3116497f2f24dfafc2382a83`
+- test_r2c_diagnostic_projection.py: `c6e62e29eea2921592cbbe4c500e8a09c0bab4f6`
+- native_authenticated_admission_fixture_r2c.py: `0ac19300fb98863c30cef77a6ca87f0ab7b57855`
+- native-authenticated-admission-r2c-envelope.py: `210e817c75611f62ae26332e5f80dee33275b169`
+- R2C-DIAGNOSTIC-PROJECTION-LOCAL.log: `f1d45da0814c2f9059759c278294e81fb7255b7a`
