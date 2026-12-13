@@ -83,9 +83,10 @@ def main():
                 print(json.dumps({"pilot":"synthetic-only","family":args.family,"case":args.case,
                     "result":"REFUSED","reason":str(exc),"authority_granted":False},ensure_ascii=False))
                 return 2
+            no_match=args.search is not None and result["matching_lines"]==0
             print(json.dumps({"pilot":"synthetic-only","family":args.family,"case":args.case,
-                "result":"BOUND_TEXT_ONLY",**result},ensure_ascii=False,indent=2))
-            return 0
+                "result":"NO_MATCH" if no_match else "BOUND_TEXT_ONLY",**result},ensure_ascii=False,indent=2))
+            return 3 if no_match else 0
     except (OSError,ValueError,RuntimeError) as exc:
         print("PILOT_BLOCK:",str(exc),file=sys.stderr)
         return 1
