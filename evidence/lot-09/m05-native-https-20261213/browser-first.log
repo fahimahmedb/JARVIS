@@ -1,0 +1,49 @@
+SOURCE boundary 4cd1aee5a80170aa921783e00edf5d9dff870bd4 c7e87c8de32ef691932863db5a54572c2b492d58cdd627c719093a85b9b7340e
+SOURCE cookies 4e3bfee0f5e090f0f502ac2e079e9f633a1a6a5e 634b0cda80e57d1859e2a138a2a650aef2d85e63dcc625df2f1a8e963483a29c
+SOURCE browser c7580598b1ec49fc30ddb275d7307d40fcc3e178 0de1f99f8da2bd446dee2b21004038be73f06e7cee5765a77527a4363ae62597
+SOURCE signin 903e029f625e8b21d727a7b226fa4066090dc6b6 68542d5323e1a1e62416dbe64b1a815c77f28dce60def3ec4857455653e58d6e
+SOURCE origin aa4085c9b64efb56fbdd04c62e28f38c44e7995c d487dcb2abf7f7f7edf9fbc43402c3456d6574d16af416ffccdcdc5946d8ea33
+SOURCE middleware d3178caf4a6073211e63bbca012712f6702227f9 360cdeac7c4737ca8a2e0a708b24547da695a8b5dee6a9116b30b961bb54fde5
+CLOSED 33917
+CLOSED 44985
+CLOSED 43759
+Traceback (most recent call last):
+  File "/tmp/m05-browser-dev/m05_browser_probe.py", line 167, in <module>
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--pack',required=True,type=Path);args=p.parse_args();run(args.pack)
+                                                                                                                        ~~~^^^^^^^^^^^
+  File "/tmp/m05-browser-dev/m05_browser_probe.py", line 124, in run
+    page=context.new_page(); page.goto(a+'/page')
+                             ~~~~~~~~~^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://127.0.0.1:43759/page
+Call log:
+  - navigating to "https://127.0.0.1:43759/page", waiting until "load"
+
