@@ -1,0 +1,30 @@
+[Reading last 25 lines (total: 25 lines)]
+
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+DEV_UID_GID 994 987 OWN_TMPFS /dev/shm/m06-r3-3db82k1j
+WITNESS_BLOB m05_native_auth_probe 2e156c59edcd8120d1926f12ed490cc3f361e304
+WITNESS_BLOB m06_f24_encrypted_dev 4b9bd44cb5cb9ea4a5d20a313e3411355ae76310
+WITNESS_BLOB m06_f24_m05_revocation_dev 33cb68fdb3d861622dd23cf2c44d392b85a560a8
+SOURCE basic 5e430a38fb680b2d18b9e849af1c408bccadb51e ec9f848b1a4cc34d8398d0364d144711f117d39d531d119ce9c703a8fb79e618
+SOURCE shared fbdeecb7005061120c9b47d875d0d121630423ca 78611a8e931644f3bacf98e08247f3cd79b5c770950287f5758dfffea039691e
+SOURCE boundary 4cd1aee5a80170aa921783e00edf5d9dff870bd4 37bad4fe17e4a708414bac4595d347616f2f5b72f236596067ba131306672cda
+SOURCE tickets e7b1098c7308d431aa03309c071700dcdd9cd3b2 c0a1a63623df7c7291d06a85c18f583ab112fa8b73ccc6359bbdbbd938f376a7
+R3_REVOCATION current_authority_denies_old_session PASS
+R3_REVOCATION encrypted_snapshot_restore_no_current_mutation PASS
+R3_REVOCATION COUNTEREXAMPLE restored_history_plus_old_key_readmits PASS
+R3_REVOCATION fresh_external_key_denies_old_and_accepts_fresh PASS
+PASS_F24_M05_REVOCATION_HANDOFF_DEV=4/4
+RESUME_AUTHORIZED=FALSE LISTENER_STARTED=FALSE STOP_QUALIFIED=FALSE
+OWN_GPG_AGENT_CLEANUP_EXIT 0
+OWN_SCRATCH_CLEANED True
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+M06_R3_EXIT=0
+✅ Process completed with exit code 0 (runtime: 15.27s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
