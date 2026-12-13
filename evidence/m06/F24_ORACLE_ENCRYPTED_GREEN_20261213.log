@@ -1,0 +1,33 @@
+[Reading last 28 lines (total: 28 lines)]
+
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+WITNESS_BLOB 4b9bd44cb5cb9ea4a5d20a313e3411355ae76310 UID 994 GID 987
+OWN_TMPFS /dev/shm/m06-g-5toqpzt9
+GPG_VERSION gpg (GnuPG) 2.4.4
+ENCRYPTED_CASE nominal PASS bytes 10315
+ENCRYPTED_CASE wrong_key PASS
+ENCRYPTED_CASE missing_key PASS
+ENCRYPTED_CASE oversized_key PASS
+ENCRYPTED_CASE tampered PASS
+ENCRYPTED_CASE truncated PASS
+ENCRYPTED_CASE wrong_inventory PASS
+ENCRYPTED_CASE authenticated_wrong_digest PASS
+ENCRYPTED_CASE authenticated_traversal PASS
+ENCRYPTED_CASE authenticated_duplicate PASS
+ENCRYPTED_CASE existing PASS
+ENCRYPTED_CASE parent_symlink PASS
+ENCRYPTED_CASE unexpected_source PASS
+PASS_F24_ENCRYPTED_DEV=13/13
+OWN_GPG_AGENT_CLEANUP_EXIT 0
+OWN_SCRATCH_CLEANED True
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+M06_ENCRYPTED_EXIT=0
+✅ Process completed with exit code 0 (runtime: 17.38s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
