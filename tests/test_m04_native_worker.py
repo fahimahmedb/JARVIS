@@ -19,22 +19,27 @@ class NativeWorkerTests(unittest.TestCase):
         from agent.daemon_pool import DaemonThreadPoolExecutor
         from tools.context import propagate_context_to_thread
         self.pool=DaemonThreadPoolExecutor(max_workers=1)
-        self.addCleanup(self.pool.shutdown,wait=True,cancel_futures=True)
         self.wrap=propagate_context_to_thread
         self.fixture=prior.NativeDocumentTests("test_native_dispatch_exact_pages_and_cleanup")
         self.addCleanup(self.fixture.doCleanups)
+        self.addCleanup(self.pool.shutdown,wait=True,cancel_futures=True)
         self.fixture.setUp()
 
     def submit(self,call):
         # Same submission idiom as pinned agent/tool_executor.py:969,1444.
         return self.pool.submit(self.wrap(call))
 
+    def find(self):
+        f=self.fixture
+        return json.loads(f.native.registry.dispatch(TOOL_NAME,
+                          {"path":f.path,"commit":f.commit,"find":"BLOCK_LATE"}))
+
     def test_native_worker_scope_and_reused_thread(self):
         f=self.fixture
         native=f.native
         owner_tid=threading.get_ident()
         def work():
-            return threading.get_ident(),native.current_session_tool_scope(),f.call(find="BLOCK_LATE")
+            return threading.get_ident(),native.current_session_tool_scope(),self.find()
         with f.bind():
             tid,scope,result=self.submit(work).result(timeout=10)
             self.assertNotEqual(tid,owner_tid)
@@ -69,7 +74,7 @@ class NativeWorkerTests(unittest.TestCase):
             return result
         try:
             with f.bind(reader):
-                pending=self.submit(lambda:f.call(find="BLOCK_LATE"))
+                pending=self.submit(lambda:self.find())
                 self.assertTrue(entered.wait(5))
                 f.running=False
                 release.set()
