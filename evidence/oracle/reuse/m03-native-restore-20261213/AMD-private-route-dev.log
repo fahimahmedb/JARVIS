@@ -1,0 +1,40 @@
+# ARM PID832854
+[Reading last 10 lines (total: 10 lines)]
+
+TARGET quant-worker-01
+operator CONFIG_OK direct True proxy False port 22
+operator USER_HOST_TRUST_PRESENT False
+jarvis-qual CONFIG_OK direct True proxy False port 22
+jarvis-qual USER_HOST_TRUST_PRESENT False
+TARGET quant-worker-02
+operator CONFIG_OK direct True proxy False port 22
+operator USER_HOST_TRUST_PRESENT False
+jarvis-qual CONFIG_OK direct True proxy False port 22
+jarvis-qual USER_HOST_TRUST_PRESENT False
+✅ Process completed with exit code 0 (runtime: 0.13s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+# ARM PID832926
+[Reading last 11 lines (total: 11 lines)]
+
+TARGET quant-worker-01
+operator EXISTING_HOST_RECORD_ANY False KNOWN_HOSTS_COMMAND_CONFIGURED False
+jarvis-qual EXISTING_HOST_RECORD_ANY False KNOWN_HOSTS_COMMAND_CONFIGURED False
+TCP22 CONNECTED SSH_BANNER True WALL 0.01
+TARGET quant-worker-02
+operator EXISTING_HOST_RECORD_ANY False KNOWN_HOSTS_COMMAND_CONFIGURED False
+jarvis-qual EXISTING_HOST_RECORD_ANY False KNOWN_HOSTS_COMMAND_CONFIGURED False
+TCP22 CONNECTED SSH_BANNER True WALL 0.009
+NO_SSH_AUTHENTICATION_NO_TRUST_CHANGE
+
+M03_DOMAIN_STATUS
+✅ Process completed with exit code 0 (runtime: 0.39s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+# Mac PID26191 — transcription de la sortie initiale effectivement observée (session non retrouvée à la relecture)
+TARGET quant-worker-01 CONFIG_RC 0
+EXISTING_MAC_HOST_RECORD_ANY False KNOWN_HOSTS_COMMAND_CONFIGURED False
+TARGET quant-worker-02 CONFIG_RC 0
+EXISTING_MAC_HOST_RECORD_ANY False KNOWN_HOSTS_COMMAND_CONFIGURED False
+NO_SSH_CONNECTION_NO_KEY_CONTENT_NO_TRANSFER
+Process 26191 has finished execution

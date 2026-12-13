@@ -50,3 +50,7 @@ PYTHONPATH="$PWD/tools" python3 -B evidence/oracle/reuse/m03-native-restore-2026
 ```
 
 Le run attesté a utilisé les mêmes cinq fichiers dans un scratch temporaire puis les a supprimés. Ce mode de reproduction dans le checkout n'a pas été exécuté séparément. La décision OWNER du 13 décembre 2026 16:51 CET réserve Oracle à JARVIS ; M01/M02 coordonnent seuls la transition matérielle. Ce pilote hors Oracle ne prouve pas sa libération effective ; l'essai natif M03 conserve sa garde de concurrence.
+
+## Restauration native réellement exécutée sur Oracle
+
+PID833025, invocation f57049406c584fb287ea1fd9e35cfcf6, exit0/37,75s. [Journal réel](ORACLE-NATIVE-GREEN.log). Candidat exact [restore-dev.sh](https://github.com/fahimahmedb/JARVIS/blob/b2fed67684f39f84e60650b6020c4840e69d8cc2/evidence/oracle/reuse/m03-native-restore-20261213/restore-dev.sh) blob42fdb4413c7d77c5350e72ef888de20857b5d913, modèle absent, source/PM/app déjà préparés. Export/import natifs non activés, 4 cartes, 2 runs, lien/commentaire/preuve, comparateur renforcé raccordé et altération détectée. Le run interrompu devient ready ; le comparateur exige réconciliation, aucune reprise autorisée. Nettoyage unité et scratch PASS. Ce résultat remplace le statut « candidat non exécuté » historique, pas les preuves RED. H06/STOP/reprise/absence de double effet et autonomie permanente restent à qualifier.
