@@ -97,7 +97,7 @@ def main():
                 assert len(matches) == 1 and int(matches[0]) > 0
                 markers = [l for l in r.stderr.splitlines() if
                            'vocab_only' in l or 'vocab only' in l or 'not loading tensors' in l]
-                assert markers, 'native vocab-only log marker missing'
+                assert any('vocab only - skipping tensors' in line for line in markers), 'native tensor-skip log marker missing'
                 print('NATIVE_RAW_QWEN_COUNT', label, 'bytes', len(prompt.encode()),
                       'tokens', matches[0], 'sha256', hashlib.sha256(prompt.encode()).hexdigest(),
                       'elapsed_s', round(time.monotonic()-t, 3), flush=True)
