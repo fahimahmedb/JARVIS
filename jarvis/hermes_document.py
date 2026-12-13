@@ -61,7 +61,8 @@ def bind_document_tool(native, *, scope: str, grant: DocumentGrant,
             if not allowed():
                 return _error()
             return json.dumps(page,ensure_ascii=False,separators=(",",":"))
-        except (Refusal,OSError,ValueError,TypeError):
+        except Exception:
+            # Never forward a native guard/transport exception to the model.
             return _error()
 
     schema = {"name":TOOL_NAME,

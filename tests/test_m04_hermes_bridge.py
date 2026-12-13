@@ -121,6 +121,9 @@ class NativeDocumentTests(unittest.TestCase):
             result=self.call()
             self.assertIn("error",result)
             self.assertNotIn("PRIVATE_FIXTURE_SECRET",json.dumps(result))
+        def unexpected(*args):raise RuntimeError("PRIVATE_FIXTURE_SECRET")
+        with self.bind(unexpected):
+            self.assertEqual(self.call(),{"error":"DOCUMENT_READ_REFUSED"})
 
     def test_collision_and_exception_cleanup(self):
         reg=self.native.registry
