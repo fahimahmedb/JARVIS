@@ -89,5 +89,75 @@ class ContextFixtureTests(unittest.TestCase):
             fixture.make_fixture(SEED, 1, 'Return '+TOOL_VALUE, TOOL_VALUE)
 
 
+class NativeChatBridgeTests(unittest.TestCase):
+    def body(self, prompt):
+        return {'model': 'jarvis-qwen35-4b', 'stream': False, 'max_tokens': 1024,
+                'messages': [{'role': 'system', 'content': 'Synthetic test only'},
+                             {'role': 'user', 'content': prompt}],
+                'tools': [{'type': 'function', 'function': {'name': 'lookup_receipt',
+                           'parameters': {'type': 'object'}}}]}
+
+    def run_bridge(self, post, build=None):
+        return fixture.calibrate_chat(post, build or self.body, seed=SEED,
+            tool_instruction=TOOL_INSTRUCTION, tool_value=TOOL_VALUE,
+            expected_model='jarvis-qwen35-4b', slot=65536, output_budget=1024, guard=128)
+
+    def test_exact_native_count_route_and_complete_body(self):
+        calls = []
+        def post(path, body):
+            self.assertEqual(path, '/v1/chat/completions/input_tokens')
+            self.assertEqual(body['tools'][0]['function']['name'], 'lookup_receipt')
+            self.assertEqual(body['messages'][0]['content'], 'Synthetic test only')
+            calls.append(body)
+            return {'object': 'response.input_tokens',
+                    'input_tokens': surrogate(body['messages'][1]['content'])}
+        f, body, count, digest, trace = self.run_bridge(post)
+        self.assertEqual(body, calls[-1])
+        self.assertEqual(body, calls[-2])
+        self.assertEqual(body['messages'][1]['content'], f.prompt)
+        self.assertEqual(count, surrogate(f.prompt))
+        self.assertEqual(len(digest), 64)
+        self.assertEqual(len(trace), len(calls))
+
+    def test_invalid_body_is_rejected_before_transport(self):
+        def forbidden(*_):
+            self.fail('unexpected transport call')
+        for change in ({'model': 'wrong'}, {'stream': True}, {'max_tokens': 512},
+                       {'tools': []}, {'max_completion_tokens': 512},
+                       {'messages': [{'role': 'user', 'content': 'not the fixture'}]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.run_bridge(forbidden, lambda p: dict(self.body(p), **change))
+        def leaked(prompt):
+            body = self.body(prompt)
+            body['messages'][0]['content'] = TOOL_VALUE
+            return body
+        with self.assertRaises(ValueError):
+            self.run_bridge(forbidden, leaked)
+
+    def test_wrong_native_response_is_not_a_count(self):
+        for value in ({'input_tokens': 64000}, {'object': 'response.input_tokens', 'input_tokens': True},
+                      {'object': 'response.input_tokens', 'input_tokens': 0}):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.run_bridge(lambda *_: value)
+
+    def test_same_fixture_with_changed_chat_body_is_refused(self):
+        n = 0
+        def build(prompt):
+            nonlocal n
+            n += 1
+            body = self.body(prompt)
+            body['messages'][0]['content'] += str(n)
+            return body
+        with self.assertRaisesRegex(ValueError, 'chat body changed on identical fixture'):
+            self.run_bridge(lambda *_: {'object': 'response.input_tokens', 'input_tokens': 64000}, build)
+
+    def test_transport_mutation_is_refused(self):
+        def post(_, body):
+            body['messages'][0]['content'] += ' changed'
+            return {'object': 'response.input_tokens', 'input_tokens': 64000}
+        with self.assertRaisesRegex(ValueError, 'chat body changed during native counting'):
+            self.run_bridge(post)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
