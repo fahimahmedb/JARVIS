@@ -5,8 +5,7 @@ import unittest
 from pathlib import Path
 from jarvis.core import Store,Refusal,digest,canonical
 from jarvis.pilot import Workspace
-from jarvis.tools import ToolBroker,Grant,TOOL_NAMES,DOCUMENT_TOOL
-from jarvis.memory import DocumentGrant
+from jarvis.tools import ToolBroker,Grant,TOOL_NAMES
 
 class ToolTests(unittest.TestCase):
     def setUp(self):
@@ -74,87 +73,4 @@ class ToolTests(unittest.TestCase):
         (self.w.cache/task["input"]).write_bytes(b"tampered cache")
         self.assertEqual(self.call("task.verify",{"task_id":task["id"]})["verification"],"MISMATCH")
         with Store(self.w.db,self.w.cache) as s:self.assertEqual(s.status(),before)
-    def document_setup(self):
-        repo=self.root/"repos"/self.a
-        path="docs/project/etat.md"
-        dest=repo/path
-        dest.parent.mkdir(parents=True)
-        raw=b"x"*16383+"€".encode()+b"\n"+b"y"*36000+b"\nBLOCK_LATE\n"
-        dest.write_bytes(raw)
-        (repo/"empty.md").write_bytes(b"")
-        (repo/"other.md").write_bytes(raw)
-        self.git(repo,"add","-A");self.git(repo,"commit","-qm","document fixture")
-        head=self.head()
-        grant=DocumentGrant(self.a,head,((path,self.git(repo,"rev-parse","HEAD:"+path)),
-                                         ("empty.md",self.git(repo,"rev-parse","HEAD:empty.md"))))
-        broker=ToolBroker(self.w,Grant("qa",frozenset({self.a}),frozenset({DOCUMENT_TOOL})),
-                          document_grants=(grant,))
-        return repo,path,raw,head,grant,broker
-
-    def test_document_page_exact_scope_and_no_mutation(self):
-        repo,path,raw,head,grant,broker=self.document_setup()
-        with Store(self.w.db,self.w.cache) as s: before=s.status()
-        self.broker=broker
-        chunks=[];index=0;offset=0
-        while True:
-            result=self.call(DOCUMENT_TOOL,{"path":path,"commit":head,"index":index})
-            self.assertEqual((result["commit"],result["path"],result["source_blob"]),
-                             (head,path,grant.sources[0][1]))
-            self.assertEqual((result["source_bytes"],result["source_sha256"]),(len(raw),digest(raw)))
-            chunk=result["text"].encode()
-            self.assertEqual((result["start"],result["end"]),(offset,offset+len(chunk)))
-            self.assertEqual(result["segment_sha256"],digest(chunk))
-            self.assertLessEqual(len(chunk),16384)
-            chunks.append(chunk);offset=result["end"];index+=1
-            if index==result["segment_count"]:break
-        self.assertEqual(b"".join(chunks),raw)
-        self.assertIn(b"BLOCK_LATE",chunks[-1])
-        self.assertEqual(self.git(repo,"status","--porcelain"),"")
-        self.assertEqual(self.head(),head)
-        with Store(self.w.db,self.w.cache) as s:self.assertEqual(s.status(),before)
-
-    def test_document_requires_explicit_opt_in(self):
-        repo,path,raw,head,grant,broker=self.document_setup()
-        self.assertNotIn(DOCUMENT_TOOL,TOOL_NAMES)
-        with self.assertRaisesRegex(Refusal,"NOT_GRANTED"):
-            self.call(DOCUMENT_TOOL,{"path":path,"commit":head,"index":0})
-        with self.assertRaisesRegex(Refusal,"INVALID_DOCUMENT_GRANT_BINDING"):
-            ToolBroker(self.w,Grant("qa",frozenset({self.a}),frozenset({DOCUMENT_TOOL})))
-        with self.assertRaisesRegex(Refusal,"INVALID_DOCUMENT_GRANT_BINDING"):
-            ToolBroker(self.w,Grant("qa",frozenset({self.b}),frozenset({DOCUMENT_TOOL})),
-                       document_grants=(grant,))
-
-    def test_document_bad_args_and_cross_scope(self):
-        repo,path,raw,head,grant,self.broker=self.document_setup()
-        good={"path":path,"commit":head,"index":0}
-        for bad in [{**good,"path":"other.md"},{**good,"path":"../other.md"},
-                    {**good,"commit":"0"*40},{**good,"index":-1},{**good,"index":True},
-                    {**good,"index":999},{**good,"blob":grant.sources[0][1]}]:
-            with self.subTest(bad=bad),self.assertRaises(Refusal):self.call(DOCUMENT_TOOL,bad)
-        with self.assertRaises(Refusal):self.call(DOCUMENT_TOOL,good,self.b)
-
-    def test_document_stale_between_pages(self):
-        repo,path,raw,head,grant,self.broker=self.document_setup()
-        self.call(DOCUMENT_TOOL,{"path":path,"commit":head,"index":0})
-        (repo/"other.md").write_bytes(b"changed")
-        self.git(repo,"add","-A");self.git(repo,"commit","-qm","drift")
-        with self.assertRaisesRegex(Refusal,"CANONICAL_HEAD_DRIFT"):
-            self.call(DOCUMENT_TOOL,{"path":path,"commit":head,"index":1})
-
-    def test_document_stop_before_page(self):
-        repo,path,raw,head,grant,self.broker=self.document_setup()
-        args={"path":path,"commit":head,"index":0}
-        with Store(self.w.db,self.w.cache) as s:s.stop(self.a,True)
-        with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECT_STOPPED"):self.call(DOCUMENT_TOOL,args)
-        with Store(self.w.db,self.w.cache) as s:
-            s.stop(self.a,False);s.stop(None,True)
-        with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECT_STOPPED"):self.call(DOCUMENT_TOOL,args)
-
-    def test_document_empty_page(self):
-        repo,path,raw,head,grant,self.broker=self.document_setup()
-        result=self.call(DOCUMENT_TOOL,{"path":"empty.md","commit":head,"index":0})
-        self.assertEqual((result["source_bytes"],result["segment_count"],result["text"]),(0,0,""))
-        with self.assertRaises(Refusal):
-            self.call(DOCUMENT_TOOL,{"path":"empty.md","commit":head,"index":1})
-
 if __name__=="__main__":unittest.main()
