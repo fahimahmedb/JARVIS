@@ -106,3 +106,35 @@ with tempfile.TemporaryDirectory(prefix='m04-segments-') as td:
     print(json.dumps({'git':subprocess.check_output([GIT,'--version'],text=True).strip(),'size':SIZE,'path':PATH,'commit1':c1,'commit2':c2,'blob1':o1,'blob2':o2,'sha256':hashlib.sha256(data).hexdigest(),'segment_lengths':[len(s[-1]) for s in spans],'fixture_files_compared':len(before),'cases':cases,'passed':len(cases)},indent=2))
 print('TEMP_FIXTURE_REMOVED',not Path(td).exists())
 ```
+
+## Confirmation ciblée de reproductibilité du témoin précédent
+
+Reprise main d899f35ca235a2c9f4edb63dfeb072e5e224b5fc, HEAD BA d6dc62fe80f586bbbdf43d7db7ceaec16691455e, reçu blob 4f964ad06250e4e70359f57afd6517e74e02ffe0. Motif du seul rejeu : sortie primaire historique non directement accessible dans cette session ; ne pas compter ce rejeu comme nouveau lot fonctionnel. Script Python archivé dans le présent reçu, extrait et recopié dans un fichier temporaire, 5182 octets ; SHA256 recalculé séparément sur l'archive GitHub et sur le fichier exécuté, concordance exacte a19c5b399ede675fbd3aa463f826b1cb2d19eaa2774ab37aed12517ca770effe (contrôle SHA256 abc réussi). Exécution réelle dans le conteneur local Chat classique, Python 3.13.5, Git 2.47.3, aucun accès Oracle ni vrai projet par le témoin. Fichier temporaire supprimé par trap et fixture supprimée par TemporaryDirectory. Sortie directe de cette exécution :
+
+```text
+size=38653 path=docs/etat.txt
+commit1=b0dc478374c50a0aac1b4bfa0c83bcf2ab59fb50
+commit2=dd5a0c3d385d14038a918b2116016ed70f7d439e
+blob1=b977fc47a499ada4dd23573dfc7d698f901f75d3
+blob2=9b14d115a7919f4734b709e3c64499953284cb6c
+sha256=e04bf245b01cd8ea3955b6325146c4e7d0599292991fbb5c3956d96d595c967c
+segment_lengths=[16384,16384,5885]
+fixture_files_compared=32
+nested_large_exact_git_blob PASS
+complete_byte_segments PASS
+decode_before_reassembly REFUSED split UTF-8
+truncated_16KiB REFUSED incomplete
+missing_middle REFUSED coverage
+duplicate_middle REFUSED coverage
+reordered REFUSED coverage
+same_length_corruption REFUSED blob hash
+mixed_commit_segment REFUSED identity
+valid_blob_wrong_commit_tree REFUSED tree binding
+pinned_v1_after_ref_moves PASS
+no_fixture_mutation PASS
+passed=12
+TEMP_FIXTURE_REMOVED True
+EXIT=0
+```
+
+Sortie transcrite depuis le JSON du terminal, sans modification des valeurs. Toutes les valeurs et les douze cas concordent avec le reçu historique. PASS_SCOPE_M04_SYNTHETIC_BYTE_SEGMENT_WITNESS confirmé ; aucune nouvelle couverture ni indépendance revendiquée, ne plus rejouer sans contradiction. Le reçu M02 [RED application](https://github.com/fahimahmedb/JARVIS/blob/d899f35ca235a2c9f4edb63dfeb072e5e224b5fc/evidence/oracle/reuse/COORD_M02_APP_QUAL_RED_20261213.md) blob 26a852def9ed46bac78df442ed6e67952f981c7a rapporte PID810550 exit41 (limite fichiers ouverts, correction de concurrence proposée), aucun verdict du couple. BLOCK_REAL_M04_ADMISSION inchangé ; ni lecteur définitif ni identité read-only admis. Pas de correction M02 dans ce rôle, pas de nouveau témoin artificiel, pas de mutation hors ce reçu. Prochain geste discriminant : preuve d'un lecteur effectivement admissible et de son identité, puis tests du vrai lecteur sur fixtures selon §9 ; ou correction ciblée à la suite d'un retour de revue. Pas de second registre.
