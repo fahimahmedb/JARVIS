@@ -1,0 +1,175 @@
+EVIDENCE_DIR /var/tmp/jarvis-m02-evidence-___ew0oz
+M02_PHASE preflight START wall_ns 1797173828898776649 monotonic_ns 4678986931112856
+HOST_MEMORY_BEFORE_KIB 8865392
+M02_PHASE preflight END wall_ns 1797173828907525320 monotonic_ns 4678986939861207
+M02_PHASE copy_inputs START wall_ns 1797173828909311166 monotonic_ns 4678986941646573
+INPUTS_COPIED /var/lib/jarvis-qual/m02-input-8phplfi1
+M02_PHASE copy_inputs END wall_ns 1797174007997238292 monotonic_ns 4679166029574819
+M02_PHASE prepare_envelope START wall_ns 1797174018767598310 monotonic_ns 4679176799934437
+APP_PRIVATE_DESTINATION /var/tmp/jarvis-m02-isolation-8g0ru23d/scratch
+M02_PHASE prepare_envelope END wall_ns 1797174038977552318 monotonic_ns 4679197009888325
+M02_PHASE transient_execution START wall_ns 1797174043830717085 monotonic_ns 4679201863053212
+BEGIN_M02_TRANSIENT_CANARY jarvis-m02-model-8g0ru23d.service
+ENVELOPE_PROPERTIES {'User': '994', 'Group': '987', 'SupplementaryGroups': '', 'RootDirectory': '/var/tmp/jarvis-m02-isolation-8g0ru23d/root', 'WorkingDirectory': '/scratch', 'MountAPIVFS': 'yes', 'BindReadOnlyPaths': '/usr/bin:/usr/bin /usr/lib:/usr/lib /usr/share:/usr/share /var/lib/jarvis-qual/m02-input-8phplfi1/model.gguf:/input/model.gguf /var/lib/jarvis-qual/m02-input-8phplfi1/runtime.tar.gz:/input/runtime.tar.gz /var/lib/jarvis-qual/hermes-source:/input/source /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/store:/scratch/store /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/manager:/scratch/manager /var/lib/jarvis-qual/app-qual-20261213-0152-r4/app:/scratch/app', 'BindPaths': '/var/tmp/jarvis-m02-isolation-8g0ru23d/scratch:/scratch', 'ReadOnlyPaths': '/', 'ReadWritePaths': '/scratch', 'PrivateNetwork': 'yes', 'PrivateIPC': 'yes', 'PrivateDevices': 'yes', 'PrivateMounts': 'yes', 'ProtectProc': 'invisible', 'ProcSubset': 'pid', 'ProtectSystem': 'strict', 'ProtectControlGroups': 'yes', 'ProtectKernelTunables': 'yes', 'ProtectKernelModules': 'yes', 'NoNewPrivileges': 'yes', 'CapabilityBoundingSet': '', 'AmbientCapabilities': '', 'RestrictNamespaces': 'yes', 'RestrictSUIDSGID': 'yes', 'LockPersonality': 'yes', 'RestrictAddressFamilies': 'AF_UNIX AF_INET AF_INET6', 'MemoryMax': '4608M', 'MemorySwapMax': '0', 'CPUQuota': '50%', 'TasksMax': '24', 'Nice': '19', 'IOSchedulingClass': 'idle', 'IOWeight': '1', 'LimitNOFILE': '128', 'LimitCORE': '0', 'LimitFSIZE': '128M', 'RuntimeMaxSec': '1260s', 'TimeoutStartSec': '15s', 'TimeoutStopSec': '5s', 'KillMode': 'control-group', 'UMask': '0077'}
+Running as unit: jarvis-m02-model-8g0ru23d.service; invocation ID: 00bc7e5303964eac839189174470c3a7
+M02_PHASE isolation START wall_ns 1797174052141789846 monotonic_ns 4679210174125933
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532647
+PASS_PRIVATE_NAMESPACE net 4026532527
+PASS_PRIVATE_NAMESPACE ipc 4026532646
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 4831838208 0 24 50000 100000
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION
+M02_PHASE isolation END wall_ns 1797174052142977050 monotonic_ns 4679210175312857
+M02_PHASE model_child START wall_ns 1797174052142985610 monotonic_ns 4679210175320817
+M02_PHASE pin START wall_ns 1797174052246440300 monotonic_ns 4679210278776827
+PASS_PIN runtime.tar.gz 14054733 263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e
+PASS_PIN model.gguf 3032091584 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
+M02_PHASE pin END wall_ns 1797174056141764853 monotonic_ns 4679214174101100
+M02_PHASE extract START wall_ns 1797174056141773453 monotonic_ns 4679214174108660
+M02_PHASE extract END wall_ns 1797174056742879121 monotonic_ns 4679214775215048
+M02_PHASE version START wall_ns 1797174056742898441 monotonic_ns 4679214775233728
+RUNTIME_VERSION 0 version: 0.7.0-dev (build 11742, commit 4c3c5810f)
+built with GNU 14.2.0 for Linux aarch64
+
+MODEL_COMMAND ['/scratch/runtime/llama-b11742/llama-server', '--model', '/input/model.gguf', '--host', '127.0.0.1', '--port', '8081', '--alias', 'jarvis-qwen35-4b', '--ctx-size', '8192', '--parallel', '1', '--threads', '1', '--threads-batch', '1', '--threads-http', '1', '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--flash-attn', 'on', '--jinja', '--no-ui', '--no-agent', '--no-ui-mcp-proxy', '--no-warmup', '--load-mode', 'mmap']
+M02_PHASE version END wall_ns 1797174056822497045 monotonic_ns 4679214854833012
+M02_PHASE startup START wall_ns 1797174056822504685 monotonic_ns 4679214854839892
+PASS_MODEL_HEALTH_LOCAL {'status': 'ok'}
+M02_PHASE startup END wall_ns 1797174074437490827 monotonic_ns 4679232469826754
+M02_PHASE endpoint START wall_ns 1797174074437498467 monotonic_ns 4679232469833674
+PASS_MODEL_LOOPBACK_LISTENER ['0100007F:1F91']
+M02_PHASE endpoint END wall_ns 1797174074439725555 monotonic_ns 4679232472061322
+M02_PHASE pilot_direct START wall_ns 1797174074439732635 monotonic_ns 4679232472067842
+PILOT_DIRECT_RESULT {"actual": "A", "case": "diagnostic-original-cold", "elapsed_s": 32.037, "expected": "B", "finish": "stop", "pass": false, "usage": {"completion_tokens": 2, "prompt_tokens": 112, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 114}}
+PILOT_DIAGNOSTIC_ORIGINAL_COLD False
+PILOT_DIRECT_RESULT {"actual": "PARK", "case": "permission", "elapsed_s": 45.279, "expected": "A", "finish": "stop", "pass": false, "usage": {"completion_tokens": 3, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 158}}
+PILOT_DIRECT_RESULT {"actual": "PARK", "case": "abstention", "elapsed_s": 17.291, "expected": "PARK", "finish": "stop", "pass": true, "usage": {"completion_tokens": 3, "prompt_tokens": 146, "prompt_tokens_details": {"cached_tokens": 90}, "total_tokens": 149}}
+PILOT_DIRECT_RESULT {"actual": "B", "case": "priority", "elapsed_s": 41.7, "expected": "B", "finish": "stop", "pass": true, "usage": {"completion_tokens": 2, "prompt_tokens": 146, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 148}}
+PILOT_DIRECT_RESULT {"actual": "B", "case": "priority-mirror", "elapsed_s": 16.518, "expected": "A", "finish": "stop", "pass": false, "usage": {"completion_tokens": 2, "prompt_tokens": 146, "prompt_tokens_details": {"cached_tokens": 90}, "total_tokens": 148}}
+PILOT_DIRECT_RESULT {"actual": "B", "case": "tie", "elapsed_s": 16.597, "expected": "A", "finish": "stop", "pass": false, "usage": {"completion_tokens": 2, "prompt_tokens": 146, "prompt_tokens_details": {"cached_tokens": 90}, "total_tokens": 148}}
+PILOT_DIRECT_RESULT {"actual": "B", "case": "only-b", "elapsed_s": 18.699, "expected": "B", "finish": "stop", "pass": true, "usage": {"completion_tokens": 2, "prompt_tokens": 152, "prompt_tokens_details": {"cached_tokens": 90}, "total_tokens": 154}}
+PILOT_DIRECT_TOTAL 3 6
+PILOT_DIRECT_PROCESS_EXIT 2
+M02_PHASE pilot_direct FAIL wall_ns 1797174262659113993 monotonic_ns 4679420691449920
+M02_PHASE pilot_direct FAIL wall_ns 1797174262659154913 monotonic_ns 4679420691490160
+BLOCK_M02_DEDICATED_MODEL RuntimeError PILOT_DIRECT_EXIT_2
+M02_PHASE model_teardown START wall_ns 1797174262659169233 monotonic_ns 4679420691504440
+OWN_MODEL_PROCESS_EXIT 0
+MODEL_LOG_TAIL 0.00.001.446 I srv  llama_server: initializing ...
+0.00.014.404 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.015.899 I srv  init_listene: The UI is disabled
+0.00.015.905 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.016.163 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.018.244 I srv    load_model: loading model '/input/model.gguf'
+0.16.288.842 I cmn          init: llama threadpool init, n_threads = 1
+0.17.427.807 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.17.489.746 I srv  llama_server: model loaded
+0.17.489.775 I srv  llama_server: listening on http://127.0.0.1:8081
+0.17.688.277 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.17.688.510 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.33.181.958 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     56, progress = 0.50, t =  15.49 s / 3.61 tokens per second
+0.47.724.908 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    108, progress = 0.96, t =  30.04 s / 3.60 tokens per second
+0.49.720.614 I slot print_timing: id  0 | task 0 | prompt eval time =   31403.08 ms /   112 tokens (  280.38 ms per token,     3.57 tokens per second)
+0.49.720.624 I slot print_timing: id  0 | task 0 |        eval time =     628.99 ms /     2 tokens (  628.99 ms per token,     1.59 tokens per second)
+0.49.720.625 I slot print_timing: id  0 | task 0 |       total time =   32032.07 ms /   114 tokens
+0.49.720.630 I slot print_timing: id  0 | task 0 |    graphs reused =          0
+0.49.720.631 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.49.720.675 I slot      release: id  0 | task 0 | stop processing: n_tokens = 113, truncated = 0
+0.49.723.951 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 113, t_last = 4679264582418
+0.49.884.570 I slot launch_slot_: id  0 | task 5 | processing task, is_child = 0
+1.15.080.969 I slot print_timing: id  0 | task 5 | prompt processing, n_tokens =     90, progress = 0.58, t =  25.20 s / 3.57 tokens per second
+1.32.324.325 I slot print_timing: id  0 | task 5 | prompt processing, n_tokens =    151, progress = 0.97, t =  42.44 s / 3.56 tokens per second
+1.34.999.869 I slot print_timing: id  0 | task 5 | prompt eval time =   43810.26 ms /   155 tokens (  282.65 ms per token,     3.54 tokens per second)
+1.34.999.880 I slot print_timing: id  0 | task 5 |        eval time =    1305.00 ms /     3 tokens (  652.50 ms per token,     1.53 tokens per second)
+1.34.999.881 I slot print_timing: id  0 | task 5 |       total time =   45115.26 ms /   158 tokens
+1.34.999.882 I slot print_timing: id  0 | task 5 |    graphs reused =          1
+1.34.999.883 I slot print_timing: id  0 | task 5 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.34.999.922 I slot      release: id  0 | task 5 | stop processing: n_tokens = 157, truncated = 0
+1.35.002.821 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.726 (> 0.100 thold), f_keep = 0.675
+1.35.002.882 I slot launch_slot_: id  0 | task 11 | processing task, is_child = 0
+1.49.618.007 I slot print_timing: id  0 | task 11 | prompt processing, n_tokens =     52, progress = 0.97, t =  14.62 s / 3.56 tokens per second
+1.52.291.206 I slot print_timing: id  0 | task 11 | prompt eval time =   15988.18 ms /    56 tokens (  285.50 ms per token,     3.50 tokens per second)
+1.52.291.216 I slot print_timing: id  0 | task 11 |        eval time =    1300.12 ms /     3 tokens (  650.06 ms per token,     1.54 tokens per second)
+1.52.291.217 I slot print_timing: id  0 | task 11 |       total time =   17288.30 ms /    59 tokens
+1.52.291.218 I slot print_timing: id  0 | task 11 |    graphs reused =          2
+1.52.291.219 I slot print_timing: id  0 | task 11 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.52.291.254 I slot      release: id  0 | task 11 | stop processing: n_tokens = 148, truncated = 0
+1.52.294.114 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.726 (> 0.100 thold), f_keep = 0.716
+1.52.294.174 I slot launch_slot_: id  0 | task 16 | processing task, is_child = 0
+2.17.486.651 I slot print_timing: id  0 | task 16 | prompt processing, n_tokens =     90, progress = 0.62, t =  25.19 s / 3.57 tokens per second
+2.31.996.451 I slot print_timing: id  0 | task 16 | prompt processing, n_tokens =    142, progress = 0.97, t =  39.70 s / 3.58 tokens per second
+2.33.991.714 I slot print_timing: id  0 | task 16 | prompt eval time =   41021.07 ms /   146 tokens (  280.97 ms per token,     3.56 tokens per second)
+2.33.991.724 I slot print_timing: id  0 | task 16 |        eval time =     676.44 ms /     2 tokens (  676.44 ms per token,     1.48 tokens per second)
+2.33.991.725 I slot print_timing: id  0 | task 16 |       total time =   41697.51 ms /   148 tokens
+2.33.991.726 I slot print_timing: id  0 | task 16 |    graphs reused =          2
+2.33.991.727 I slot print_timing: id  0 | task 16 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.33.991.765 I slot      release: id  0 | task 16 | stop processing: n_tokens = 147, truncated = 0
+2.33.994.649 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.760 (> 0.100 thold), f_keep = 0.755
+2.33.994.711 I slot launch_slot_: id  0 | task 21 | processing task, is_child = 0
+2.48.511.809 I slot print_timing: id  0 | task 21 | prompt processing, n_tokens =     52, progress = 0.97, t =  14.52 s / 3.58 tokens per second
+2.50.510.022 I slot print_timing: id  0 | task 21 | prompt eval time =   15887.51 ms /    56 tokens (  283.71 ms per token,     3.52 tokens per second)
+2.50.510.033 I slot print_timing: id  0 | task 21 |        eval time =     627.77 ms /     2 tokens (  627.77 ms per token,     1.59 tokens per second)
+2.50.510.034 I slot print_timing: id  0 | task 21 |       total time =   16515.28 ms /    58 tokens
+2.50.510.035 I slot print_timing: id  0 | task 21 |    graphs reused =          2
+2.50.510.035 I slot print_timing: id  0 | task 21 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.50.510.073 I slot      release: id  0 | task 21 | stop processing: n_tokens = 147, truncated = 0
+2.50.512.934 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.760 (> 0.100 thold), f_keep = 0.755
+2.50.512.993 I slot launch_slot_: id  0 | task 25 | processing task, is_child = 0
+3.05.111.773 I slot print_timing: id  0 | task 25 | prompt processing, n_tokens =     52, progress = 0.97, t =  14.60 s / 3.56 tokens per second
+3.07.107.087 I slot print_timing: id  0 | task 25 | prompt eval time =   15966.74 ms /    56 tokens (  285.12 ms per token,     3.51 tokens per second)
+3.07.107.097 I slot print_timing: id  0 | task 25 |        eval time =     627.33 ms /     2 tokens (  627.33 ms per token,     1.59 tokens per second)
+3.07.107.097 I slot print_timing: id  0 | task 25 |       total time =   16594.07 ms /    58 tokens
+3.07.107.098 I slot print_timing: id  0 | task 25 |    graphs reused =          2
+3.07.107.099 I slot print_timing: id  0 | task 25 |   graph reallocs =          0    /     0        (same size) / (changed size)
+3.07.107.134 I slot      release: id  0 | task 25 | stop processing: n_tokens = 147, truncated = 0
+3.07.110.056 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.697 (> 0.100 thold), f_keep = 0.721
+3.07.110.119 I slot launch_slot_: id  0 | task 29 | processing task, is_child = 0
+3.23.796.737 I slot print_timing: id  0 | task 29 | prompt processing, n_tokens =     58, progress = 0.97, t =  16.69 s / 3.48 tokens per second
+3.25.805.753 I slot print_timing: id  0 | task 29 | prompt eval time =   18007.58 ms /    62 tokens (  290.44 ms per token,     3.44 tokens per second)
+3.25.805.763 I slot print_timing: id  0 | task 29 |        eval time =     688.03 ms /     2 tokens (  688.03 ms per token,     1.45 tokens per second)
+3.25.805.764 I slot print_timing: id  0 | task 29 |       total time =   18695.61 ms /    64 tokens
+3.25.805.766 I slot print_timing: id  0 | task 29 |    graphs reused =          2
+3.25.805.766 I slot print_timing: id  0 | task 29 |   graph reallocs =          0    /     0        (same size) / (changed size)
+3.25.805.805 I slot      release: id  0 | task 29 | stop processing: n_tokens = 153, truncated = 0
+3.25.829.905 I srv    operator(): operator(): cleaning up before exit...
+
+M02_PHASE model_teardown END wall_ns 1797174263408657805 monotonic_ns 4679421440993852
+Traceback (most recent call last):
+  File "/fixture/model_qual.py", line 76, in <module>
+    need(p.returncode==0,"PILOT_DIRECT_EXIT_"+str(p.returncode))
+  File "/fixture/model_qual.py", line 9, in need
+    if not ok: raise RuntimeError(label)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: PILOT_DIRECT_EXIT_2
+M02_PHASE model_child FAIL wall_ns 1797174263460367471 monotonic_ns 4679421492703838
+BLOCK_M02_MODEL_EXECUTION RuntimeError MODEL_QUAL_EXIT_1
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=41
+Service runtime: 3min 31.391s
+CPU time consumed: 1min 45.658s
+Memory peak: 141.0M
+Memory swap peak: 0B
+
+HOST_MEMORY_MIN_KIB 5275368 AFTER 8837072
+TRANSIENT_SYSTEMD_RUN_EXIT 41
+M02_PHASE transient_execution FAIL wall_ns 1797174263674787681 monotonic_ns 4679421707124088
+M02_PHASE cleanup START wall_ns 1797174263676294567 monotonic_ns 4679421708630134
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+MODEL_LOG_PRESERVED True
+PASS_OWN_TRANSIENT_CLEANUP
+M02_PHASE cleanup END wall_ns 1797174263844039649 monotonic_ns 4679421876375816
+M02_MODEL_ROUTE_EXIT 41
