@@ -1,5 +1,7 @@
 # M03 — autonomie Oracle, canari avant bascule
 
+> **Mode de développement actif — décision OWNER 2026-12-13 :** le chat responsable de ce jalon agit directement, sans coordinateur, assistant, attribution ni réception intermédiaire. Les anciennes mentions organisationnelles et étapes de passation ci-dessous sont historiques, non bloquantes. Les critères de qualification du produit restent des critères de résultat, pas des préconditions à chaque essai DEV autorisé. Appliquer le MANDAT et AGENTS actuels ; avancer sur les actions réversibles possibles, même si une dépendance finale reste ouverte.
+
 > **Historique GPT-OSS — PARK (ADR-0004).** Texte conservé ci-dessous à l'identique ; les commandes, paramètres et choix d'architecture historiques ne sont pas applicables au runtime natif ni autorisés à l'exécution. En cas de conflit, appliquer le périmètre natif et la spécification stratégique en fin de ce document, sous réserve d'admission.
 
 L01/L02/L03/L11/L12. Reuse du service modèle existant et du pattern systemd de Quant-Trade (runbook historique blob 5b00ba9955deb35716c0f3447e8f2a830db84a36). Une unité JARVIS, un timer, un utilisateur système dédié, un seul cycle par réveil. Pas de deuxième ordonnanceur, pas de réinstallation. M01 doit avoir livré les preuves réelles, M02 doit avoir qualifié la voie IA avant activation ; sinon corriger le défaut précis.
