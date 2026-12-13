@@ -1,0 +1,74 @@
+===== Oracle PID834783: initial marker failure =====
+[Reading last 68 lines (total: 68 lines)]
+
+EVIDENCE_DIR /var/tmp/jarvis-m01-vocab-evidence-qucbdisj
+M01_PHASE preflight START wall_ns 1797180922816385894 monotonic_ns 4686080848722341
+HOST_MEMORY_BEFORE_KIB 11409996
+M01_PHASE preflight END wall_ns 1797180922820537549 monotonic_ns 4686080852873316
+M01_PHASE copy_inputs START wall_ns 1797180922822143555 monotonic_ns 4686080854478922
+DERIVED_METADATA {"chat_template_present": true, "derived_sha256": "a094f98ff7b263ccf3fc7ed7c9cdb09b2a970472ee605af96d1d22b89713ca8e", "derived_tensor_count": 0, "metadata_bytes": 10942866, "metadata_keys": 44, "original_tensor_count": 426, "qualified": false, "scope": "tensor_free_derived_metadata_not_inference_weights", "source_metadata_sha256": "0c2c3cd24a7ff925318fe871cba876835917ed6bbd064fd93b2ea6476f793a52", "version": 3}
+INPUTS_COPIED /var/lib/jarvis-qual/m01-vocab-input-78agbhks
+M01_PHASE copy_inputs END wall_ns 1797180923263441947 monotonic_ns 4686081295778274
+M01_PHASE prepare_envelope START wall_ns 1797180923265031593 monotonic_ns 4686081297367000
+APP_PRIVATE_DESTINATION /var/tmp/jarvis-m01-vocab-isolation-8c4nbls2/scratch
+M01_PHASE prepare_envelope END wall_ns 1797180923270260372 monotonic_ns 4686081302596219
+M01_PHASE transient_execution START wall_ns 1797180923271948019 monotonic_ns 4686081304283386
+BEGIN_M01_VOCAB_METADATA_CANARY jarvis-m01-vocab-meta-8c4nbls2.service
+ENVELOPE_PROPERTIES {'User': '994', 'Group': '987', 'SupplementaryGroups': '', 'RootDirectory': '/var/tmp/jarvis-m01-vocab-isolation-8c4nbls2/root', 'WorkingDirectory': '/scratch', 'MountAPIVFS': 'yes', 'BindReadOnlyPaths': '/usr/bin:/usr/bin /usr/lib:/usr/lib /usr/share:/usr/share /var/lib/jarvis-qual/m01-vocab-input-78agbhks/vocab-only.gguf:/input/vocab-only.gguf /var/lib/jarvis-qual/m01-vocab-input-78agbhks/runtime.tar.gz:/input/runtime.tar.gz', 'BindPaths': '/var/tmp/jarvis-m01-vocab-isolation-8c4nbls2/scratch:/scratch', 'ReadOnlyPaths': '/', 'ReadWritePaths': '/scratch', 'PrivateNetwork': 'yes', 'PrivateIPC': 'yes', 'PrivateDevices': 'yes', 'PrivateMounts': 'yes', 'ProtectProc': 'invisible', 'ProcSubset': 'pid', 'ProtectSystem': 'strict', 'ProtectControlGroups': 'yes', 'ProtectKernelTunables': 'yes', 'ProtectKernelModules': 'yes', 'NoNewPrivileges': 'yes', 'CapabilityBoundingSet': '', 'AmbientCapabilities': '', 'RestrictNamespaces': 'yes', 'RestrictSUIDSGID': 'yes', 'LockPersonality': 'yes', 'RestrictAddressFamilies': 'AF_UNIX AF_INET AF_INET6', 'MemoryMax': '1024M', 'MemorySwapMax': '0', 'CPUQuota': '50%', 'TasksMax': '24', 'Nice': '19', 'IOSchedulingClass': 'idle', 'IOWeight': '1', 'LimitNOFILE': '128', 'LimitCORE': '0', 'LimitFSIZE': '128M', 'RuntimeMaxSec': '150s', 'TimeoutStartSec': '15s', 'TimeoutStopSec': '5s', 'KillMode': 'control-group', 'UMask': '0077'}
+Running as unit: jarvis-m01-vocab-meta-8c4nbls2.service; invocation ID: 0947f1380e8c47f8be418486f64c25ee
+M01_PHASE isolation START wall_ns 1797180923372032909 monotonic_ns 4686081404368916
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532646
+PASS_PRIVATE_NAMESPACE net 4026532527
+PASS_PRIVATE_NAMESPACE ipc 4026532645
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 1073741824 0 24 50000 100000
+PASS_SCOPE_M01_TRANSIENT_SYNTHETIC_ISOLATION
+M01_PHASE isolation END wall_ns 1797180923373204233 monotonic_ns 4686081405539880
+M01_PHASE model_child START wall_ns 1797180923373210673 monotonic_ns 4686081405545880
+PASS_PIN vocab-only.gguf 10942866 a094f98ff7b263ccf3fc7ed7c9cdb09b2a970472ee605af96d1d22b89713ca8e
+PASS_PIN runtime.tar.gz 14054733 263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e
+Traceback (most recent call last):
+  File "/fixture/model_qual.py", line 52, in <module>
+    a,b=measure(64),measure(512)
+        ^^^^^^^^^^^
+  File "/fixture/model_qual.py", line 43, in measure
+    need(any("0 tensors" in s for s in marks) and any("vocab only - skipping tensors" in s for s in marks),"NATIVE_ZERO_TENSORS_MARKER")
+  File "/fixture/model_qual.py", line 4, in need
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: NATIVE_ZERO_TENSORS_MARKER
+M01_PHASE model_child FAIL wall_ns 1797180925816422109 monotonic_ns 4686083848758036
+BLOCK_M01_MODEL_EXECUTION RuntimeError MODEL_QUAL_EXIT_1
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=41
+Service runtime: 2.503s
+CPU time consumed: 1.257s
+Memory peak: 2.5M
+Memory swap peak: 0B
+
+HOST_MEMORY_MIN_KIB 11297624 AFTER 11349420
+TRANSIENT_SYSTEMD_RUN_EXIT 41
+M01_PHASE transient_execution FAIL wall_ns 1797180925921325177 monotonic_ns 4686083953661344
+M01_PHASE cleanup START wall_ns 1797180925923144384 monotonic_ns 4686083955479711
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+MODEL_LOG_PRESERVED False
+PASS_OWN_TRANSIENT_CLEANUP
+M01_PHASE cleanup END wall_ns 1797180925945941349 monotonic_ns 4686083978277636
+M01_VOCAB_ROUTE_EXIT 41
+✅ Process completed with exit code 41 (runtime: 3.27s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
