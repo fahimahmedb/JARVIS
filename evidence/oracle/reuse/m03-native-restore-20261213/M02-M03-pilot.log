@@ -1,0 +1,20 @@
+[Reading last 15 lines (total: 15 lines)]
+
+PYTHON 3.13.7
+PIN restore_preflight.py 2be496dd413c677ced6d882f6deb60034e359b8e
+PIN test_restore_preflight.py 1d453292d29ad20686c5549e90893dccefef1a6c
+PIN native_excerpt.py bd2556cfa42ddfe6f66011438f5d6a49beb146ed
+PIN m02_pilot_reference.py 1b3de15cbc139af4231f41b84dd816100250bad7
+PIN m02_pilot_hermes_tool.py 9915f0166dcf2ce071934efd09fc3cf40903a6bc
+WITNESS_BLOB 7f8d831cea66508d9e362f68b2fd56a9392b53d1
+priority_without_recovery {"candidate": null, "decision": "A", "execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "REFERENCE_ONLY"}
+wrong_candidate_refused {"candidate": "B", "decision": "A", "execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "BLOCK_MODEL_MISMATCH"}
+tamper_refused {"candidate": "A", "decision": "A", "execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "MATCH_REFERENCE_ONLY"}
+all_blocked {"candidate": "PARK", "decision": "PARK", "execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "MATCH_REFERENCE_ONLY"}
+declared_permission_refused {"candidate": "A", "decision": "A", "execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "MATCH_REFERENCE_ONLY"}
+higher_priority_clean {"candidate": "B", "decision": "B", "execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "MATCH_REFERENCE_ONLY"}
+PASS_SCOPE_M03_M02_SYNTHETIC_RECOMMENDATION_ONLY=6/6
+OWN_SCRATCH_CLEANUP True
+✅ Process completed with exit code 0 (runtime: 1.03s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
