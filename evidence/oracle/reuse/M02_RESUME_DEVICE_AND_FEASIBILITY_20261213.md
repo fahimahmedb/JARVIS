@@ -43,3 +43,48 @@ Décision : preuve locale d'identité ajoutée ; aucun changement de verdict M02
 OWNER remet m02.py dans ce chat. Lecture des octets de la pièce montée, sans import ni exécution : 19129 octets, 302 lignes, SHA256 f5f7d00302ad48f17a56a68922b1ef0cf00d781306fc2a4135ebd8dc741fc75a. Concordance avec le reçu historique HANDOFF et le shasum Mac PID16707. PASS_SCOPE_M02_OWNER_SCRIPT_IDENTITY. La disponibilité du script est confirmée dans cette session, mais ne prouve pas l'identité des octets effectivement exécutés sur Oracle ni une autorisation de relance. Aucun code de cette pièce publié.
 
 Analyse statique Python ast.parse réussie sur la source extérieure ; inspection des chaînes littérales embarquées sans les exécuter. Marqueur d'isolation PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION dans la première chaîne ; témoin modèle PASS_SCOPE_M02_DEDICATED_QWEN_LOCAL_CHAT_8K dans la seconde (contrat de réponse model jarvis-qwen35-4b, finish_reason stop, content OK) ; marqueurs externes TRANSIENT_SYSTEMD_RUN_EXIT ligne 276, PASS_OWN_TRANSIENT_CLEANUP ligne 298, M02_MODEL_ROUTE_EXIT ligne 301. Ce sont des marqueurs de code et critères attendus, pas des sorties observées. Ne pas exiger rétroactivement que ce témoin 8K satisfasse C2, ni le promouvoir en qualification Hermes+Qwen/64K : il s'agit d'un témoin local Qwen distinct, même si tous ses contrôles avaient réussi. La continuité Quant ne se déduit pas de ces marqueurs. Pour réconcilier PID813642, retrouver sortie historique complète, identité du run, code de sortie et nettoyage ; conserver UNKNOWN pour tout élément non observé. Aucun résultat de modèle ni nouvelle permission établi. Le ZIP QA de 42566 octets SHA256 7571a852cb84775908a3362a8ceb4ce0aa11493432fad2cc5c06dd3ee099af9e reste distinct et non remis dans cette session. BLOCK_REAL_M02 et refus technique historique inchangés. Aucun accès Oracle/Quant, aucun changement de script ou de protections, aucune dépense engagée. Reçu seul complété ; revue indépendante toujours due. Arrêt sur absence de preuve terminale et d'autre action indépendante utile actuellement admissible.
+
+## Reconnexion Oracle — journal historique retrouvé, verdict RED modèle (2026-12-13)
+
+OWNER annonce le rétablissement du connecteur existant. list_devices confirme Online du même appareil quant-p0-targer 8ceea4d9-4c05-4e47-8030-07f293642676 (last seen 12s), Mac également Online. BLOCK_DEVICE_OFFLINE levé à cet instant ; support case f9330c4c-22f3-4db2-8ca1-04848c634dad enregistré resolved par procédure officielle, sans effet sur protections. Main 69b774ddc297a3612d604c8e63928c8298f0bcc1, branche M02 avant delta 031dd48ac88955973c428209623e707c1c48339d, blob reçu af823933475ec7a515df1a582d5e4c9d8279bbc2. ETAT blob 5ad7b4a2402ac07c54a2a194c7c9130fc7aac5f0 relu. Lot de réconciliation historique uniquement ; aucune relance de l'opération refusée.
+
+### Lot 1 — historique de l'appel et fichier de sortie original
+
+get_recent_tool_calls Oracle depuis 2026-12-13T02:25:00Z, maxResults100 : 20 start_process, 47 read_process_output (255 entrées mémoire au contrôle). Parmi les 47, 44 concernent PID813642. Timestamps d'affichage du connecteur reproduits sans présumer leur fuseau. Lancement historique 02:42:34 : PID813642, checksum OK de /run/jarvis-m02-launch.Gnu1cH0y/m02.py, HOST_MEMORY_BEFORE_KIB 8694144. Historique de la commande et ps de PID813657 à 02:43:01 attestent le contrôle préalable du SHA256 exact f5f7d00302ad48f17a56a68922b1ef0cf00d781306fc2a4135ebd8dc741fc75a suivi de l'exécution Python de cette copie (PID813653). PASS_SCOPE_M02_HISTORICAL_EXECUTED_SCRIPT_IDENTITY pour ce lancement ; ni autorisation ni levée du refus technique antérieur n'en découlent. 02:45:32 : INPUTS_COPIED /var/lib/jarvis-qual/m02-input-_325zf55, APP_PRIVATE_DESTINATION /run/jarvis-m02-isolation-_banax97/scratch, BEGIN_M02_TRANSIENT_CANARY jarvis-m02-model-_banax97.service, propriétés de l'enveloppe observées. Dernière lecture enregistrée PID813642 à 02:47:11 : 6 lignes, aucun code de sortie final. Observations historiques PID813803, 813815, 813835, 813865 rattachées à l'unité ; invocation baca45625d5d4aa78353d9bad4daf876 ; à 02:46:45, sous-processus 813802 état D, read_bytes 1079279616, wchan non mesuré, mémoire unité 896245760 octets. Indices de lecture I/O pendant le test, pas diagnostic causal certain.
+
+Lecture directe actuelle du fichier /run/jarvis-m02-isolation-_banax97/unit-output.txt, 20 lignes, 899 octets, SHA256 134c1a1024b9f24c757dfacf4ca0b1fce3e171fe6954f2b584b4548d3d299297 (Oracle PID818375 terminé, sha256sum et wc -c). Transcription des lignes déterminantes :
+```
+Running as unit: jarvis-m02-model-_banax97.service; invocation ID: baca45625d5d4aa78353d9bad4daf876
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532657
+PASS_PRIVATE_NAMESPACE net 4026532588
+PASS_PRIVATE_NAMESPACE ipc 4026532656
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 4831838208 0 24 50000 100000
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION
+BLOCK_M02_MODEL_EXECUTION TimeoutExpired Command '['/usr/bin/python3', '-I', '-B', '/fixture/model_qual.py']' timed out after 155 seconds
+```
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION confirmé par original lisible. RED_SCOPE_M02_HISTORICAL_QWEN_8K_TIMEOUT : cause immédiate timeout 155s attestée, cause profonde UNKNOWN (I/O, extraction, démarrage ou autre non établi). Aucun marqueur PASS_SCOPE_M02_DEDICATED_QWEN_LOCAL_CHAT_8K. Ne pas augmenter arbitrairement délai, ressources ou droits ; ne pas relancer. BLOCK_RETAINED_CALL_RESULT_UNAVAILABLE reste exact pour l'ancien call_id, mais ne bloque plus la récupération du verdict modèle par ce fichier historique distinct. Pas de preuve de boucle Hermes/64K.
+
+### Lot 2 — état résiduel, ressources et continuité bornée
+
+Oracle PID818340 terminé : systemctl show unité historique -> LoadState=not-found, ActiveState=inactive, SubState=dead, InvocationID vide ; Result=success et ExecMainCode/Status=0 sont valeurs retournées pour unité non chargée, pas preuve de succès historique. journalctl _SYSTEMD_INVOCATION_ID exact -> No entries (visibilité/retention inconnues). Oracle PID818360 terminé : ps ciblé PID813642,813653,813790,813802,786136, seul PID786136 présent, llama-server, start Sat Dec 12 15:40:30 2026. PASS_SCOPE_M02_HISTORICAL_UNIT_NOT_ACTIVE_NOW, pas de preuve du code de sortie extérieur.
+
+get_file_info confirme encore présents /run/jarvis-m02-launch.Gnu1cH0y (mode700, créé 02:42:31.697Z) et /run/jarvis-m02-isolation-_banax97 (mode755, créé 02:45:32.835Z). get_file_info du dossier input dédié et read_file du scratch/model.log : EACCES, aucun accès supplémentaire ni élévation de privilège tenté. BLOCK_SCOPE_M02_RESIDUAL_CLEANUP_NOT_DEMONSTRATED : deux résidus constatés, état du dossier input et des octets résiduels UNKNOWN. Aucun effacement ni action de nettoyage. PASS_OWN_TRANSIENT_CLEANUP et M02_MODEL_ROUTE_EXIT non observés.
+
+Baseline Quant relue dans reçu 309e6a4d40a34d946a656e306c87725489852ec8 blob 5f0796958568a5674b41f7c31b00987d53b070f8, mêmes propriétés exactes. Oracle PID818367 terminé : systemctl show quant-local-model.service et quant-research-worker-v2.timer, ActiveState=active pour les deux, MainPID=786136 pour modèle, ActiveEnterTimestamp=Sat 2026-12-12 15:40:31 UTC pour les deux, concordance baseline. PASS_SCOPE_M02_QUANT_SERVICE_METADATA_CONTINUITY : observation bornée à ces deux services, pas preuve de santé fonctionnelle ou absence d'impact transitoire. Aucun accès aux données Quant. Même PID818367, df -B1 --output=target,avail /var/lib /run : racine 21285728256 octets disponibles, /run 1247354880. Réserve historique 20579483648 ; marge arithmétique actuelle 706244608 octets ; baisse de 2101067776 octets depuis préflight historique 23386796032, non attribuable aux seuls résidus sans preuve. Ne pas recréer une copie ni abaisser la réserve.
+
+### Décision
+
+Le rétablissement du canal et le RED historique sont établis. BLOCK_REAL_M02, BLOCK_M02_MODEL_EXECUTION_TOOL_REFUSAL, BLOCK_M02_DEDICATED_MODEL_PATH_NOT_PROVEN, BLOCK_M02_MODEL_COEXISTENCE_NOT_PROVEN maintenus ; aucun C2 ou recette historique intégrale exécuté. Priorité utile : revue des preuves RED par reviewer distinct et définition/admission de la récupération des journaux protégés et du nettoyage minimal des seuls résidus M02 identifiés, par l'autorité compétente et sans contournement des EACCES ni du refus historique. Si journal protégé inaccessible ou procédure non établie, UNKNOWN cause profonde ; aucun nouvel essai. Récupération du ZIP QA original reste un lot indépendant si remis par OWNER ; revue prospective CAMPAGNE toujours due. Arrêt de cette session sur limite d'admission/permission effective, pas ordre STOP OWNER. Aucun lancement modèle, téléchargement, dépense engagée, mutation distante du système, changement de protections ou autre jalon. Seul reçu M02 mis à jour ; ETAT et main inchangés.
