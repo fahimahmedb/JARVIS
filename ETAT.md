@@ -1,4 +1,5 @@
 # Etat canonique JARVIS
+**Organisation active — décision OWNER 13 décembre 2026 :** un rôle = un chat = un jalon M01–M06. Aucun coordinateur, assistant ou autre poste intermédiaire de développement. Chaque responsable actualise son périmètre directement et poursuit le DEV fonctionnel sans validation de routine. Les mentions anciennes de rôles, réceptions et blocages purement organisationnels ci-dessous sont historiques et supersédées ; les blocages matériels, protections et preuves de qualification restent distincts. Voir MANDAT.md, AGENTS.md et roles/README.md.
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
 L00 : LIVRE — dépôt GitHub privé créé et HEAD vérifié ; gouvernance portable, 9 rôles, 10 skills, 13 lots et preuves archivées. Reçu evidence/lot-00/RECEIPT.md. Contrôle documentaire PASS, protection serveur BLOCK (HTTP 403).
