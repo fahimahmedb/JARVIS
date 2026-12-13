@@ -1,0 +1,16 @@
+GPG_VERSION gpg (GnuPG) 2.4.7
+ENCRYPTED_CASE nominal PASS bytes 10315
+ENCRYPTED_CASE wrong_key PASS
+ENCRYPTED_CASE missing_key PASS
+ENCRYPTED_CASE oversized_key PASS
+ENCRYPTED_CASE tampered PASS
+ENCRYPTED_CASE truncated PASS
+ENCRYPTED_CASE wrong_inventory PASS
+ENCRYPTED_CASE authenticated_wrong_digest PASS
+ENCRYPTED_CASE authenticated_traversal PASS
+ENCRYPTED_CASE authenticated_duplicate PASS
+ENCRYPTED_CASE existing PASS
+ENCRYPTED_CASE parent_symlink PASS
+ENCRYPTED_CASE unexpected_source PASS
+PASS_F24_ENCRYPTED_DEV=13/13
+OWN_GPG_AGENT_CLEANUP_EXIT 0

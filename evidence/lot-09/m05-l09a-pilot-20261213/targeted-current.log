@@ -1,0 +1,11 @@
+test_live_scheduler_discovers_new_git_commit_and_stop (test_pilot.PipelineTests.test_live_scheduler_discovers_new_git_commit_and_stop) ... ok
+test_workspace_scope_and_catalog_validation (test_pilot.PipelineTests.test_workspace_scope_and_catalog_validation) ... ok
+test_detached_client_exits_before_new_work (test_daemon.DaemonTests.test_detached_client_exits_before_new_work) ... ok
+test_real_http_read_only_live_snapshot_and_escaping (test_dashboard.DashboardTests.test_real_http_read_only_live_snapshot_and_escaping) ... ok
+test_bounded_process_exits (test_dashboard.DashboardTests.test_bounded_process_exits) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.789s
+
+OK
+TEST_EXIT=0

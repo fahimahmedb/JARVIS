@@ -12,10 +12,15 @@ import m06_f24_strict_patch as patch
 import m06_f24_restore_dev as restore
 
 
+CASES = ("nominal", "failed_capture_recover_previous", "tampered_transfer")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
-    source = parser.parse_args().source
+    parser.add_argument("--scenario", choices=("all", *CASES), default="all")
+    args = parser.parse_args()
+    source = args.source
     original = capture.read_pinned(source, "backup.py")
     atomic = capture.read_pinned(source, "backup_atomic.py")
     candidate = patch.patch_text(original.decode("utf-8")).encode("utf-8")
@@ -23,9 +28,16 @@ def main():
     assert capture.blob(candidate) == "f3d76b118907af80e427699ca6731ec20fc03023"
     scope = capture.make_scope(candidate, atomic)
     native = restore.native_for_test(source)
+    cases = CASES if args.scenario == "all" else (args.scenario,)
+    run_roundtrip(scope, native, cases)
+
+
+def run_roundtrip(scope, native, cases=CASES):
+    if not cases or len(set(cases)) != len(cases) or not set(cases) <= set(CASES):
+        raise ValueError("invalid synthetic scenario")
     create = scope["create_quick_snapshot"]
     expected = {key: hashlib.sha256(data).hexdigest() for key, data in capture.REQUIRED.items()}
-    for case in ("nominal", "failed_capture_recover_previous", "tampered_transfer"):
+    for case in cases:
         with tempfile.TemporaryDirectory(prefix="m06-f24-roundtrip-") as tmp:
             root = Path(tmp)
             home = root / "synthetic-source"
@@ -85,7 +97,8 @@ def main():
             assert capture.inventory(snap) == before
             assert (home / "auth.json").read_text() == "synthetic-excluded-marker"
             print("ROUNDTRIP", case, "result", result, "calls", len(calls), "PASS", flush=True)
-    print("PASS_F24_SYNTHETIC_NON_DB_ROUNDTRIP=3/3", flush=True)
+    print(f"PASS_F24_SYNTHETIC_NON_DB_ROUNDTRIP={len(cases)}/{len(cases)}", flush=True)
+    return len(cases)
 
 
 if __name__ == "__main__":

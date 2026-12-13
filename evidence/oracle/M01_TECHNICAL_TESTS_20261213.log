@@ -74,3 +74,225 @@ PARK_NATIVE_REFLINK_UNAVAILABLE_ON_TESTED_FILESYSTEM
 ✅ Process completed with exit code 0 (runtime: 0.48s)
 
 [executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Mac separated offline development PID 21863 =====
+[Reading last 28 lines (total: 28 lines)]
+
+test_cumulative_events_not_summed (test_m01_resource_report.ReportTests.test_cumulative_events_not_summed) ... ok
+test_discontinuities_fail (test_m01_resource_report.ReportTests.test_discontinuities_fail) ... ok
+test_invalid_archive_fails (test_m01_resource_report.ReportTests.test_invalid_archive_fails) ... ok
+test_legacy_and_current_same_invocation (test_m01_resource_report.ReportTests.test_legacy_and_current_same_invocation) ... ok
+test_no_events_not_qualification (test_m01_resource_report.ReportTests.test_no_events_not_qualification) ... ok
+test_oom_precedence (test_m01_resource_report.ReportTests.test_oom_precedence) ... ok
+test_separate_invocations (test_m01_resource_report.ReportTests.test_separate_invocations) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK
+GIT_BLOB ffa099dc21ea16480f050bead08343d248d0355c
+GIT_BLOB 3d5603ef9138491fa18cdc9eb11bbfbf0f050432
+PASS_SCOPE_M01_ARCHIVED_RESOURCE_REPORT
+# M01 — Diagnostic mémoire (pilote en lecture seule)
+
+Observations archivées, pas un état temps réel ni une qualification de coexistence.
+
+| Unité | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |
+|---|---:|---:|---:|---:|---|---|
+| jarvis-m02-model-0wpekcxf.service | 2 | 4450.77 | 4608.00 | 157.23 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-17m9zdns.service | 2 | 4523.42 | 4608.00 | 84.58 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-jzqvvu01.service | 10 | 4608.00 | 4608.00 | 0.00 | 373 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+
+Un événement max signale une rencontre du plafond, pas nécessairement un OOM.
+Les compteurs ne sont pas additionnés entre échantillons. Aucun résultat agentique déduit.
+qualified = false
+✅ Process completed with exit code 0 (runtime: 0.27s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+===== Mac separated offline development PID 21893 =====
+[Reading last 18 lines (total: 18 lines)]
+
+PASS_SCOPE_M01_OWNER_REPORT_CLI
+BEGIN_REPORT
+# M01 — Diagnostic mémoire (pilote en lecture seule)
+
+Observations archivées, pas un état temps réel ni une qualification de coexistence.
+
+| Unité | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |
+|---|---:|---:|---:|---:|---|---|
+| jarvis-m02-model-0wpekcxf.service | 2 | 4450.77 | 4608.00 | 157.23 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-17m9zdns.service | 2 | 4523.42 | 4608.00 | 84.58 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-jzqvvu01.service | 10 | 4608.00 | 4608.00 | 0.00 | 373 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+| jarvis-m02-model-cf_awqju.service | 2 | 4608.00 | 4608.00 | 0.00 | 1141 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+
+Un événement max signale une rencontre du plafond, pas nécessairement un OOM.
+Les compteurs ne sont pas additionnés entre échantillons. Aucun résultat agentique déduit.
+qualified = false
+END_REPORT
+JSON_OK 4 invocations 16 samples; malformed input exit2
+✅ Process completed with exit code 0 (runtime: 0.52s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+===== Mac offline PID 22246 =====
+[Reading last 44 lines (total: 44 lines)]
+
+test_cumulative_events_not_summed (test_m01_resource_report.ReportTests.test_cumulative_events_not_summed) ... ok
+test_discontinuities_fail (test_m01_resource_report.ReportTests.test_discontinuities_fail) ... ok
+test_interval_deltas_not_totals (test_m01_resource_report.ReportTests.test_interval_deltas_not_totals) ... ok
+test_invalid_archive_fails (test_m01_resource_report.ReportTests.test_invalid_archive_fails) ... ok
+test_legacy_and_current_same_invocation (test_m01_resource_report.ReportTests.test_legacy_and_current_same_invocation) ... ok
+test_missing_counter_and_changed_device_unknown (test_m01_resource_report.ReportTests.test_missing_counter_and_changed_device_unknown) ... ok
+test_no_events_not_qualification (test_m01_resource_report.ReportTests.test_no_events_not_qualification) ... ok
+test_oom_precedence (test_m01_resource_report.ReportTests.test_oom_precedence) ... ok
+test_reset_or_decreasing_io_rejected (test_m01_resource_report.ReportTests.test_reset_or_decreasing_io_rejected) ... ok
+test_separate_invocations (test_m01_resource_report.ReportTests.test_separate_invocations) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.005s
+
+OK
+# M01 — Diagnostic mémoire (pilote en lecture seule)
+
+Observations archivées, pas un état temps réel ni une qualification de coexistence.
+
+| Unité | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |
+|---|---:|---:|---:|---:|---|---|
+| jarvis-m02-model-0wpekcxf.service | 2 | 4450.77 | 4608.00 | 157.23 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-17m9zdns.service | 2 | 4523.42 | 4608.00 | 84.58 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-jzqvvu01.service | 10 | 4608.00 | 4608.00 | 0.00 | 373 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+| jarvis-m02-model-cf_awqju.service | 2 | 4608.00 | 4608.00 | 0.00 | 1141 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+
+## Activité mesurée entre premier et dernier relevés
+
+| Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| jarvis-m02-model-0wpekcxf.service | 45.033 | 18.959 | 17.630 | 127.980 | 1943 | 8.076 |
+| jarvis-m02-model-17m9zdns.service | 79.424 | 11.646 | 10.964 | 135.863 | 0 | 14.119 |
+| jarvis-m02-model-jzqvvu01.service | 119.957 | 59.761 | 61.067 | 156.496 | 2194 | 1.812 |
+| jarvis-m02-model-cf_awqju.service | 64.558 | 28.089 | 28.592 | 247.082 | 29177 | 8.663 |
+
+Fenêtres partielles : le throttling agrégé ne constitue pas un temps mural perdu. Une lecture nulle dans une fenêtre ne prouve pas une absence de contention globale. Les compteurs de tokens natifs et les phases sont nécessaires pour attribuer la latence.
+Un événement max signale une rencontre du plafond, pas nécessairement un OOM.
+Les compteurs ne sont pas additionnés entre échantillons. Aucun résultat agentique déduit.
+qualified = false
+TAIL_NONSTREAM {"cpu_full_usec": 988561, "elapsed_ns": 2014875773, "io_full_usec": 0, "memory_full_usec": 0, "pgmajfault": 0, "read_bytes": 0, "throttled_usec": 1037461, "usage_usec": 1014337, "workingset_refault_file": 0}
+COMPACT {"cpu_full_usec": 24607950, "elapsed_ns": 64557869021, "io_full_usec": 8662890, "memory_full_usec": 599105, "pgmajfault": 92, "read_bytes": 259084288, "throttled_usec": 28592491, "usage_usec": 28089484, "workingset_refault_file": 29177}
+GIT_BLOB db89537b70db76b17cefd51e99f09a43fb2188b0
+GIT_BLOB 37012c1799d3da51539fdb0480d9078dcefd7e75
+PASS_SCOPE_M01_RESOURCE_LATENCY_INTERVALS
+✅ Process completed with exit code 0 (runtime: 0.24s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+===== Mac offline PID 22344 =====
+[Reading last 27 lines (total: 27 lines)]
+
+PASS_SCOPE_M01_OWNER_LATENCY_REPORT_CLI
+BEGIN_REPORT
+# M01 — Diagnostic mémoire (pilote en lecture seule)
+
+Observations archivées, pas un état temps réel ni une qualification de coexistence.
+
+| Unité | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |
+|---|---:|---:|---:|---:|---|---|
+| jarvis-m02-model-0wpekcxf.service | 2 | 4450.77 | 4608.00 | 157.23 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-17m9zdns.service | 2 | 4523.42 | 4608.00 | 84.58 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-jzqvvu01.service | 10 | 4608.00 | 4608.00 | 0.00 | 373 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+| jarvis-m02-model-cf_awqju.service | 2 | 4608.00 | 4608.00 | 0.00 | 1141 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+
+## Activité mesurée entre premier et dernier relevés
+
+| Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| jarvis-m02-model-0wpekcxf.service | 45.033 | 18.959 | 17.630 | 127.980 | 1943 | 8.076 |
+| jarvis-m02-model-17m9zdns.service | 79.424 | 11.646 | 10.964 | 135.863 | 0 | 14.119 |
+| jarvis-m02-model-jzqvvu01.service | 119.957 | 59.761 | 61.067 | 156.496 | 2194 | 1.812 |
+| jarvis-m02-model-cf_awqju.service | 64.558 | 28.089 | 28.592 | 247.082 | 29177 | 8.663 |
+
+Fenêtres partielles : le throttling agrégé ne constitue pas un temps mural perdu. Une lecture nulle dans une fenêtre ne prouve pas une absence de contention globale. Les compteurs de tokens natifs et les phases sont nécessaires pour attribuer la latence.
+Un événement max signale une rencontre du plafond, pas nécessairement un OOM.
+Les compteurs ne sont pas additionnés entre échantillons. Aucun résultat agentique déduit.
+qualified = false
+END_REPORT
+✅ Process completed with exit code 0 (runtime: 0.43s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+===== Mac offline PID 22396 =====
+[Reading last 2 lines (total: 2 lines)]
+
+PASS_SCOPE_M01_VOCAB_CANDIDATE_COMPILES_AND_REFUSES_OUTSIDE_ORACLE_ENVELOPE AssertionError
+GIT_BLOB 33e2879ae5058abaed8a14372a4ed76801d18d75
+✅ Process completed with exit code 0 (runtime: 0.23s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+===== Oracle PID 826376 =====
+[Reading last 2 lines (total: 2 lines)]
+
+ARCHIVE_NATIVE_TOOLS [('llama-b11742/llama-server', 72448, True), ('llama-b11742/llama-tokenize', 74656, True), ('llama-b11742/llama-cli', 1308848, True)]
+PASS_SCOPE_M01_ARCHIVE_INVENTORY_ONLY
+✅ Process completed with exit code 0 (runtime: 0.17s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 826514 =====
+[Reading last 1 lines (total: 1 lines)]
+
+BLOCK_OTHER_JARVIS_UNIT
+✅ Process completed with exit code 2 (runtime: 0.01s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 826595 =====
+[Reading last 2 lines (total: 2 lines)]
+
+jarvis-m06-f24-encrypted-dev-22926a9.service active running
+MemAvailable:    8880512 kB
+✅ Process completed with exit code 0 (runtime: 0.04s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 826701 =====
+[Reading last 1 lines (total: 1 lines)]
+
+BLOCK_OTHER_JARVIS_UNIT
+✅ Process completed with exit code 2 (runtime: 0.02s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 826752 =====
+[Reading last 7 lines (total: 7 lines)]
+
+Running as unit: jarvis-m01-vocab-only-20261213.service; invocation ID: d06f96a5320043e7ac0a2021abf0be70
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=218
+Service runtime: 4ms
+CPU time consumed: 1ms
+Memory peak: 512.0K
+Memory swap peak: 0B
+✅ Process completed with exit code 218 (runtime: 0.06s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 826779 =====
+[Reading last 10 lines (total: 10 lines)]
+
+NAME         STATUS CLASS
+CAPABILITIES    218 systemd
+2026-12-13T14:18:00+00:00 quant-p0-targer (python3)[826769]: jarvis-m01-vocab-only-20261213.service: PrivateNetwork=yes is configured, but the kernel does not support or we lack privileges for network namespace, proceeding without.
+2026-12-13T14:18:00+00:00 quant-p0-targer (python3)[826769]: jarvis-m01-vocab-only-20261213.service: Failed to drop capabilities: Operation not permitted
+2026-12-13T14:18:00+00:00 quant-p0-targer systemd[785027]: jarvis-m01-vocab-only-20261213.service: Main process exited, code=exited, status=218/CAPABILITIES
+2026-12-13T14:18:00+00:00 quant-p0-targer systemd[785027]: jarvis-m01-vocab-only-20261213.service: Failed with result 'exit-code'.
+LoadState=not-found
+ActiveState=inactive
+SubState=dead
+✅ Process completed with exit code 0 (runtime: 0.04s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== terminal observation preservation limits =====
+[{"pid":22298,"error":"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='No session found for PID 22298', annotations=None, meta=None), TextCont"}]
+For sessions not retrievable now, the receipt transcribes only the observed result from the original start_process output; do not call those excerpts a complete raw terminal archive.

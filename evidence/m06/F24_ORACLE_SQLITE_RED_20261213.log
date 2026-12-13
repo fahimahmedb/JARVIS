@@ -1,0 +1,24 @@
+[Reading last 19 lines (total: 19 lines)]
+
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+DEV_UID_GID 994 987
+WITNESS_BLOB m06_f24_snapshot_dev 2abb73366e635973ffb1c1a8f2db3ee214bf614f
+WITNESS_BLOB m06_f24_strict_patch 09daa7cea2a75582d4ac30d497c02db098cafeef
+WITNESS_BLOB m06_f24_sqlite_dev f13f2a2b4e7c05205835568ec0c856a6bd99b3eb
+PIN backup.py 9a811b99d1112bf755cf1d6f16703408d71fe499
+PIN backup_atomic.py 7fd5adf25c7b1bc7b33ed098f16e33aff63038a0
+PIN backup_sqlite.py b9f537e56d5aa803ece3d76f9300a42833af175a
+PIN backup_restore.py a11030d132351ca817f0abb7f8ca14f493e0da94
+PIN backup_integrity.py 72b93f87117288580018fe51e48ae5d331252dcf
+PIN backup.py 9a811b99d1112bf755cf1d6f16703408d71fe499
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+M06_SQLITE_EXIT=1
+✅ Process completed with exit code 1 (runtime: 60.19s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
