@@ -1,0 +1,7 @@
+{"event": "fixture_created", "workspace": "synthetic-demo-14bccb0a"}
+{"event": "bounded_run", "phase": "EXITED", "reason": "WAKE_LIMIT", "verified": 4, "wake": 6}
+{"event": "ready", "scope": "synthetic-read-only", "url": "http://127.0.0.1:46733"}
+{"event": "http_capture", "html_sha256": "3c54d699fea791bc396114568df98a4345f78c0a19a7544693a2d1824b379356", "json_sha256": "0e0e908f5d874fcb4349db45ceb58b836fab02b06cecc3e5196b1c7b7c9e017f", "projects": 2, "scheduler_liveness": "NOT_ASSERTED_FROM_HEARTBEAT", "stop": true, "verified": 4}
+{"event": "refusals_and_read_only", "foreign_host": 403, "post": 405, "snapshot_unchanged": true}
+{"event": "closed", "exit": 0, "port_closed": true}
+{"bytes": 3711, "event": "offline_export", "sha256": "63e7ad5295c25e6a233e5b79582c559203c245924d72ad7ea1a7430e4f65a392"}
