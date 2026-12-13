@@ -72,3 +72,23 @@ Ce challenge est autocontrole BA, non revue indépendante. Aucun oracle runtime,
 
 ## 8. Prochaine action
 Coordinateur : réceptionner ce dossier et faire relire les critères par un reviewer distinct ; conserver L04A/L05A et M02/M03 sans rejeu ; arbitrer la mission proposée sur son utilité actuelle. Une fois les gates techniques établis, obtenir l'admission OWNER bornée puis faire figer le contrat et l'oracle indépendant avant exécution. Si aucune admission, PARK/BLOCK la recette réelle et ne pas inventer d'autre projet. Aucun travail BA supplémentaire utile avant nouvel écart, admission ou retour de revue. Pas de modification ETAT par BA.
+
+## 9. Delta de faisabilité des sources (reprise OWNER 01h47, 2026-12-13)
+
+Constat matériel nouveau : le scénario §2 n'est pas réalisable en réutilisant tel quel le lecteur synthétique L06A. Snapshot main observé 2c93a0fdd1deb1119b850cd71a34e8e1aa8daa8f. Lecture BA documentaire des sept chemins candidats au commit exact, récupération base64 et recalcul Git SHA-1 sur `blob <taille>\\0<octets>` (7/7 concordants ; témoin SHA-1 abc correct), puis confrontation aux contraintes statiques du code. Ce n'est pas une mission M04 exécutée par le runtime.
+
+| Source candidate | Octets | Blob exact | Forme/limite L06A (statique) |
+|---|---:|---|---|
+| MANDAT.md | 3523 | 37469364e8facdc24522be4dfac351eefff8d8df | compatible sur ces deux seuls prédicats |
+| ROADMAP.md | 5908 | de18c86fd82be2656f432fe4256a8d1d84836682 | compatible sur ces deux seuls prédicats |
+| ETAT.md | 38653 | 6a556a26c858b91a1c2dc7d8d8faa8111367cff6 | dépasse 16384 octets |
+| docs/oracle/reuse/CAPABILITES.md | 11820 | dbd55bf784dfcaede324ac8a4907f0e0a8c98127 | chemin imbriqué refusé |
+| docs/lot-06/03_SFD.md | 1219 | a870ee27a87c52ef059841e33320a7b4b483a857 | chemin imbriqué refusé |
+| evidence/lot-06/DELIVERY.md | 559 | 01998dc3f3549690076524bd1a617465b5f13f19 | chemin imbriqué refusé |
+| evidence/lot-06/tests-focused.log | 565 | 2dba354fc995cfc58b8f44f3fd752fc71442d236 | chemin imbriqué refusé |
+
+Total 62247 octets, cinq sources incompatibles sur forme/taille, deux compatibles uniquement sur ces prédicats. Le code exact `jarvis/tools.py` blob 99ca8d04a6b01a396cf2a45fe462362451e4c60d impose une source déclarée et <=16384 octets ; `jarvis/core.py` blob c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601 définit SAFE_NAME sans slash ; `jarvis/memory.py` blob 6c2328b5c22667545577d23dfa00878dd51961b4 impose dépôt synthétique local, manifeste jarvis.json, HEAD et transport externe interdit. Le catalogue F14 prévoit CONNECT git/gh ou GitHub MCP read-only optionnel ; aucune de ces voies n'est admise par ce constat. Ne pas modifier le lecteur historique ni ses protections pour forcer le passage.
+
+Précision minimale du contrat existant RG02/RG03/RG05, M04-T01/T02/T04 : au gel, inventorier taille et blob des sources retenues et vérifier la capacité du lecteur effectivement admis à retourner les données nécessaires aux chemins autorisés au SHA exact, sans clone ni élargissement de droit. Si pagination/segments sont utilisés, vérifier couverture complète du blob pour toute affirmation de lecture intégrale, ordre/absence de trous ou chevauchement, identité commune et rehash sur les octets reconstitués ; une lecture partielle doit être déclarée et ne suffit pas pour conclure à l'absence d'une information ailleurs. Contre-exemple : tronquer ETAT.md à 16384 octets et afficher le SHA du blob complet donnerait une provenance trompeuse ; refuser le faux succès. Si aucun lecteur admissible ne satisfait le contrat, BLOCK_M04_SOURCE_READER_COMPATIBILITY, correction minimale ciblée à décider après choix du couple ; pas de hausse de limite, de clone, de proxy ou de credential supplémentaire imposés. Ces précisions concrétisent les critères existants, sans nouveau seuil d'acceptation produit ni changement de scénario. Les tailles sont des observations de ce snapshot, pas des plafonds futurs.
+
+Reçu M02 2c93a0fdd1deb1119b850cd71a34e8e1aa8daa8f, blob 39ae2c1e633c0a538c28512085437c364131ce62 : PASS du store/PM hors ligne dans son enveloppe, aucun modèle ou projet réel, BLOCK_REAL_M02 maintenu. Cette preuve ne qualifie ni transport GitHub ni identité read-only. Métadonnées du connecteur BA : dépôt privé, pull/push/admin=true ; ne pas le substituer à l'identité runtime read-only. Aucun test d'écriture sur JARVIS réel, aucune modification de protection, aucun nouveau droit. Tests runtime M04 : 0 ; contrôle statique BA uniquement, revue indépendante UNKNOWN. Prochaine action propre à M04 : après sélection et admission applicable, vérifier le lecteur réel contre ce delta et les critères déjà définis ; toute correction de mise en œuvre reste bornée à l'autorité applicable. Pas de rejeu des lots historiques.
