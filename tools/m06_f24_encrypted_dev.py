@@ -29,7 +29,7 @@ def sha(data):
 
 def safe_name(name):
     p = PurePosixPath(name)
-    if (not name or p.is_absolute() or str(p) != name or "\\" in name
+    if (not name or not p.parts or p.is_absolute() or str(p) != name or "\\" in name
             or any(x in ("", ".", "..") for x in p.parts)
             or p.name.lower() in (".env", "auth.json", "vault.key")):
         raise Refused("unsafe or secret path")
@@ -85,7 +85,7 @@ def tar_bytes(entries):
 
 
 def gpg_run(payload, key, home, encrypt):
-    if not isinstance(key, bytes) or len(key) < 32 or b"\n" in key or b"\r" in key:
+    if not isinstance(key, bytes) or not 32 <= len(key) <= 256 or b"\n" in key or b"\r" in key:
         raise Refused("missing or malformed key")
     if len(payload) > LIMIT:
         raise Refused("input size")
@@ -118,8 +118,10 @@ def seal(snapshot, expected, key, home):
 
 
 def open_bundle(ciphertext, expected, key, home, destination):
-    if destination.exists() or destination.is_symlink():
-        raise Refused("destination exists")
+    if (destination.exists() or destination.is_symlink()
+            or not destination.parent.is_dir()
+            or destination.parent.resolve() != destination.parent.absolute()):
+        raise Refused("destination not fresh/canonical")
     plain = gpg_run(ciphertext, key, home, False)
     entries = {}
     try:
@@ -175,6 +177,7 @@ def main():
             cases = [
                 ("wrong_key", cipher, secrets.token_urlsafe(32).encode(), expected),
                 ("missing_key", cipher, b"", expected),
+                ("oversized_key", cipher, b"x" * 65536, expected),
                 ("tampered", cipher[:-12] + bytes([cipher[-12] ^ 1]) + cipher[-11:], key, expected),
                 ("truncated", cipher[:len(cipher)//2], key, expected),
                 ("wrong_inventory", cipher, key, {**expected, "extra": sha(b"extra")}),
@@ -202,6 +205,15 @@ def main():
             else:
                 raise AssertionError("existing accepted")
             print("ENCRYPTED_CASE existing PASS", flush=True)
+            alias = root / "alias"
+            alias.symlink_to(target, target_is_directory=True)
+            try:
+                open_bundle(cipher, expected, key, home, alias / "new")
+            except Refused:
+                assert not (target / "new").exists()
+            else:
+                raise AssertionError("aliased parent accepted")
+            print("ENCRYPTED_CASE parent_symlink PASS", flush=True)
             (source / "auth.json").write_bytes(b"synthetic-excluded-secret")
             try:
                 seal(source, expected, key, home)
@@ -210,7 +222,7 @@ def main():
             else:
                 raise AssertionError("unexpected source copied")
             print("ENCRYPTED_CASE unexpected_source PASS", flush=True)
-            print("PASS_F24_ENCRYPTED_DEV=11/11", flush=True)
+            print("PASS_F24_ENCRYPTED_DEV=13/13", flush=True)
         finally:
             result = subprocess.run([GPGCONF, "--homedir", str(home), "--kill", "gpg-agent"],
                                     capture_output=True, timeout=5, check=False)
