@@ -1,0 +1,17 @@
+/tmp/m05_f24_ticket_generation.py:38: DeprecationWarning: This process (pid=558) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid=os.fork()
+fresh_exec old_ticket=REFUSED old_internal_before_after=REFUSED new_ticket=ACCEPTED replay=REFUSED new_internal=ACCEPTED
+fork_without_exec child_old_ticket=ACCEPTED child_old_internal=ACCEPTED child_exit=0
+original_parent old_ticket=ACCEPTED despite_child_consumption replay=REFUSED old_internal=ACCEPTED
+PASS_SCOPE_M05_F24_NATIVE_TICKET_PROCESS_GENERATION_ONLY pin=e7b1098c7308d431aa03309c071700dcdd9cd3b2 pid=558 python=3.13.5
+exit=0
+da10d4b0438fbc66d90b72180be9dd69870d3125
+70e750faeeaaf2589cf3e99729ec9cfcb3db4c1e9147a97471064c3656b88cb1  /tmp/m05_f24_ticket_generation.py
+post_rotation old_generation=REFUSED
+restored_valid_0600_file old_generation=ACCEPTED write_count_delta=0
+explicit_rotate_before_open old_generation=REFUSED
+fresh_home_without_browser_credential old_generation=REFUSED
+PASS_SCOPE_M05_F24_BROWSER_FILE_GENERATION_FRAGMENTS_ONLY writes_double=4 cleanup=PASS pid=604 python=3.13.5
+exit=0
+f156679bae29c67d17a290873710812ec8b37665
+a046efbdfe6cfd3afd9afd64a99c675190f4e9f057c93f40171fc95155ed6c4b  /tmp/m05_f24_browser_generation.py
