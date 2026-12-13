@@ -1,0 +1,16 @@
+PID=497 chat_fnv=5bf887e4718f30c6 mint_fnv=289d660483b7ea0a
+mint: baseline default unbound; candidate default process-home, explicit profile bound
+baseline_bound_host: close=None handles=1 scope=host operator=True discovery=1 relay=0
+candidate_bound_profile: close=None handles=1 scope=profile operator=False discovery=0 relay=0
+candidate_default_profile: close=None handles=1 scope=profile operator=False discovery=0 relay=0
+missing_ticket: close=4403 handles=0 scope=None operator=None discovery=0 relay=0
+missing_identity: close=4403 handles=0 scope=None operator=None discovery=0 relay=0
+empty_subject: close=4403 handles=0 scope=None operator=None discovery=0 relay=0
+missing_authority: close=1013 handles=0 scope=None operator=None discovery=0 relay=0
+unknown_ticket_home: close=4403 handles=0 scope=None operator=None discovery=0 relay=0
+relay_present: close=1013 handles=0 scope=None operator=None discovery=0 relay=0
+upgrade_refused: close=None handles=0 scope=None operator=None discovery=0 relay=0
+dashboard_preserved: close=None handles=1 scope=host operator=True discovery=1 relay=0
+dashboard_relay_preserved: close=None handles=0 scope=None operator=None discovery=0 relay=1
+PASS_SCOPE_M05_NATIVE_WS_IDENTITY_PROJECTION_AND_MINT_DOUBLES_ONLY
+elapsed_s=0.008843

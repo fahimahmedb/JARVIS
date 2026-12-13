@@ -1,0 +1,71 @@
+diff --git a/hermes_cli/web_routers/chat_ws.py b/hermes_cli/web_routers/chat_ws.py
+--- a/hermes_cli/web_routers/chat_ws.py
++++ b/hermes_cli/web_routers/chat_ws.py
+@@ -671,6 +671,10 @@
+     if not await _close_unless_sidecar_allowed(ws, allow_internal=True, socket=GATEWAY_SOCKET):
+         return
+     relay = getattr(ws.app.state, "session_relay", None)
++    from hermes_cli.web_server_surface import surface
++    if relay is not None and surface(ws.app.state) == "webapp":
++        await ws.close(code=1013)
++        return
+     if relay is not None:
+         # Standalone process with dashboard.sessions=gateway: the gateway runs every turn
+         # (``web_server_session_relay``), except on a host where no gateway runs and none may be
+@@ -690,13 +694,23 @@
+ 
+     # First chat client of a standalone dashboard: fire the discovery armed at boot (no-op
+     # otherwise). Off-loop: the first act is a config read + the ~350 ms `mcp` SDK import.
+-    await asyncio.to_thread(start_deferred_mcp_discovery_now)
++    from hermes_cli.web_server_surface import surface
++    webapp = surface(ws.app.state) == "webapp"
++    if not webapp:
++        await asyncio.to_thread(start_deferred_mcp_discovery_now)
+ 
+     # The authenticated identity (ticket / internal credential) stamped by
+     # _ws_auth_reason becomes the identity authority for session ownership and
+     # relay authorship. None on the legacy token path.
+     identity = getattr(ws, "_hermes_auth_identity", None)
+     authority = getattr(ws.app.state, "session_authority", None)
++    if webapp:
++        if not identity or not identity.get("user_id") or not getattr(ws, "_hermes_ticket_profile_home", None):
++            await ws.close(code=4403)
++            return
++        if authority is None:
++            await ws.close(code=1013)
++            return
+     if authority is not None and identity is None:
+         # The upgrade gate above has already verified the legacy token. Do not
+         # infer owner permissions from an identityless connection downstream.
+@@ -707,7 +721,8 @@
+     if identity is not None:
+         # The dashboard gate authorizes the whole host (its REST routes take ``?profile=`` for
+         # every profile), so its socket may select any served sibling too.
+-        identity = {**identity, 'profile_scope': 'host'}
++        identity = ({**identity, 'profile_scope': 'profile', 'capabilities': ['session:read'],
++                     'native_bootstrap': False} if webapp else {**identity, 'profile_scope': 'host'})
+     ticket_home = getattr(ws, "_hermes_ticket_profile_home", None)
+     served = authority
+     if ticket_home and authority is None:
+@@ -736,6 +751,6 @@
+         await handle_ws(
+             ws,
+             auth_identity=identity,
+-            operator=True,  # The dashboard upgrade gate above has verified this operator.
++            operator=not webapp,  # Webapp raw transport has no operator grant.
+             subprotocol=getattr(ws, "_hermes_ws_subprotocol", None),
+         )
+diff --git a/hermes_cli/web_routers/webapp.py b/hermes_cli/web_routers/webapp.py
+--- a/hermes_cli/web_routers/webapp.py
++++ b/hermes_cli/web_routers/webapp.py
+@@ -302,8 +302,8 @@
+                 profile_home = str(get_process_hermes_home().resolve())
+         else:
+             _name, home = _cron_profile_home(profile)
+-            if socket == GATEWAY_SOCKET and profile:
+-                profile_home = str(home)
++            if socket == GATEWAY_SOCKET:
++                profile_home = str((home if profile else get_process_hermes_home()).resolve())
+     elif socket == RELAY_SOCKET and validated_plugin is not None:
+         from hermes_cli.profiles import normalize_profile_name, validate_profile_name
+ 
