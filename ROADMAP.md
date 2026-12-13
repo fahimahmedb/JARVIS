@@ -1,5 +1,5 @@
 # Roadmap BA — lots et critères de sortie
-L'avancement courant est uniquement dans ETAT.md. Chaque lot applique le cycle de MANDAT.md. Ordre par dépendances, sécurité transverse dès L00 ; les lots réversibles peuvent être qualifiés indépendamment sans contourner les critères.
+L'avancement courant est uniquement dans ETAT.md. Un chat par jalon, responsabilité intégrale. Priorité au développement fonctionnel et aux essais réels réversibles ; les critères de sortie sont des objectifs de qualification, pas des formalités à répéter avant chaque action. Respecter les dépendances matérielles, les permissions et les protections. Les rôles du produit ne sont pas l'organisation des chats.
 
 | ID | Capacité | Dépendances | Critère de sortie | Extension réutilisable |
 |---|---|---|---|---|
