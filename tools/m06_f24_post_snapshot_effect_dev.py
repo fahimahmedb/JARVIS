@@ -34,7 +34,6 @@ def main():
         fixture.dst_files = prepared / "restored-files"
         fixture.db.execute("UPDATE tasks SET idempotency_key='fixture-new-v1' WHERE id='new'")
         fixture.transfer()
-        assert fixture.check()["verdict"] == "CLEAR_COMPARISON_ONLY"
         expected = {name: sha((prepared / name).read_bytes())
                     for name in ("restored.db", "restored-files/done/proof.txt")}
         ghome = root / "g"
@@ -43,6 +42,13 @@ def main():
         try:
             archive = enc.seal(prepared, expected, key, ghome)
             archive_digest = sha(archive)
+            # SQLite read-only inspection can create empty WAL/SHM sidecars.
+            # Seal the closed native snapshot first, then compare it.
+            assert fixture.check()["verdict"] == "CLEAR_COMPARISON_ONLY"
+            extras = {p.relative_to(prepared).as_posix():p.stat().st_size for p in prepared.rglob("*") if p.is_file() and p.relative_to(prepared).as_posix() not in expected}
+            assert set(extras) <= {"restored.db-wal","restored.db-shm"} and extras.get("restored.db-wal",0)==0
+            assert all(sha((prepared/n).read_bytes())==v for n,v in expected.items())
+            print("POST_COMPARE_AUXILIARIES",extras,flush=True)
             # Execute exactly one synthetic target write AFTER snapshot.
             effect_root = root / "independent-target"
             effect_root.mkdir(mode=0o700)
@@ -94,7 +100,9 @@ def main():
                 held.rename(target)
             assert fixture.db.execute("SELECT count(*) FROM task_events WHERE id=100").fetchone()==(1,)
             assert fixture.db.execute("SELECT count(*) FROM task_runs WHERE id=2").fetchone()==(1,)
-            assert enc.read_snapshot(prepared,expected)
+            assert all(sha((prepared/n).read_bytes())==v for n,v in expected.items())
+            extras = {p.relative_to(prepared).as_posix():p.stat().st_size for p in prepared.rglob("*") if p.is_file() and p.relative_to(prepared).as_posix() not in expected}
+            assert set(extras) <= {"restored.db-wal","restored.db-shm"} and extras.get("restored.db-wal",0)==0
             assert sha(archive)==archive_digest and target.read_bytes()==payload
             assert fixture.db.execute("SELECT status,result FROM tasks WHERE id='new'").fetchone()==current
             print("PASS_F24_POST_SNAPSHOT_EFFECT_DEV=4/4",flush=True)
