@@ -1,0 +1,12 @@
+M04_PROJECTION_LAUNCH_WRAPPER 844588 accda5bd866df79b10c4da16840f46ec39f9e082
+PASS_M04_SUDO_EXACT_LIST
+PASS_M04_IMMEDIATE_PREFLIGHT_NONATOMIC 24300412928 1247375360 11361472
+M03_ADMISSION_UNIT jarvis-m03-admission-iiq3_758.service
+M03_ADMISSION_EXIT 0 SECONDS 79.524
+PASS_CONTROLLER_EPOCH_FRESH_AND_UNCHANGED
+M03_ADMISSION_RECEIPT {"after_terminal_guard_refused": true, "board_reconciled": true, "complete_epoch": true, "external_effect": false, "forged_claim_refused": true, "independent_receipt": true, "m04_document_dev": {"after_terminal_gets": 0, "credential_scope_proven": false, "model": false, "nominal_gets": 5, "real_github": false, "scope": "M04_CONTROLLER_PROJECTION_WITH_TRANSPORT_DOUBLE_ONLY", "source_blob": "265c11f15dc82598918a1cfc1aec702048281f12", "source_bytes": 16442, "subprocess_gets": 0, "terminal_refused": true, "transport_double": true}, "model": false, "native_auth": true, "owner_marker": true, "owner_pid": 844610, "peer_reached": true, "quiescence_proven": false, "requests": 3, "strict_authority_dev": true, "strict_guard": true, "submitter_pid": 844811, "synthetic_transport_ok": true, "terminal_client_exit": 0, "terminal_run": "crashed", "terminal_task": "ready", "unique_admission": true, "worker_marker": true, "worker_pid": 844862}
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+PASS_OWN_TRANSIENT_CLEANUP
+M04_NATIVE_PROJECTION_WRAPPER_EXIT 0 SECONDS 79.678
