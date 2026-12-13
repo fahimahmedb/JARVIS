@@ -4,6 +4,7 @@ No model, service, credential persistence or runtime identity admission.
 """
 import argparse
 import getpass
+import pwd
 import re
 import tempfile
 import warnings
@@ -130,18 +131,30 @@ def _read_live_token():
         raise Refusal("OWNER_FINE_GRAINED_TOKEN_REQUIRED")
     return token
 
-def inspect_live(grant, *, scope_confirmed, queries=(), limit=5, pages=()):
-    mode = "LIVE_GITHUB_GET_ONLY"
-    _validate_request(grant, mode=mode, queries=queries, limit=limit, pages=pages)
-    if scope_confirmed is not True or grant.project != "JARVIS":
-        raise Refusal("OWNER_READ_ONLY_SCOPE_CONFIRMATION_REQUIRED")
-    # This pilot is for the trusted Oracle controller, never inside the model.
+def _trusted_live_gh():
+    # One-shot manual pilot: Oracle OWNER account, never the model UID.
+    # This is not a permanent controller service or a privilege grant.
+    try:
+        owner = pwd.getpwnam("ubuntu").pw_uid
+        model = pwd.getpwnam("jarvis-qual").pw_uid
+    except KeyError:
+        raise Refusal("OWNER_ORACLE_CONTROLLER_REQUIRED") from None
+    if owner == 0 or owner == model or os.getuid() != owner or os.geteuid() != owner:
+        raise Refusal("OWNER_ORACLE_CONTROLLER_REQUIRED")
     gh = LIVE_GH
     if not gh.is_file() or gh.is_symlink() or not os.access(gh, os.X_OK):
         raise Refusal("GH_EXECUTABLE_UNAVAILABLE")
     info = gh.stat()
     if info.st_uid != 0 or stat.S_IMODE(info.st_mode) & 0o022:
         raise Refusal("GH_EXECUTABLE_NOT_TRUSTED")
+    return gh
+
+def inspect_live(grant, *, scope_confirmed, queries=(), limit=5, pages=()):
+    mode = "LIVE_GITHUB_GET_ONLY"
+    _validate_request(grant, mode=mode, queries=queries, limit=limit, pages=pages)
+    if scope_confirmed is not True or grant.project != "JARVIS":
+        raise Refusal("OWNER_READ_ONLY_SCOPE_CONFIRMATION_REQUIRED")
+    gh = _trusted_live_gh()
     token = _read_live_token()
     with tempfile.TemporaryDirectory(prefix="m04-owner-gh-") as directory:
         home = Path(directory).resolve()
@@ -155,8 +168,13 @@ def inspect_live(grant, *, scope_confirmed, queries=(), limit=5, pages=()):
     result["runtime_admitted"] = False
     return result
 
+class _PrivateArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse's default diagnostics may echo a mistakenly supplied secret.
+        self.exit(2, '{"status":"BLOCK","reason":"OWNER_DOCUMENT_ARGUMENTS_INVALID"}\n')
+
 def main(argv=None):
-    p = argparse.ArgumentParser(description="JARVIS M04 manual OWNER document pilot (offline by default)")
+    p = _PrivateArgumentParser(description="JARVIS M04 manual OWNER document pilot (offline by default)")
     scope = p.add_mutually_exclusive_group(required=True)
     scope.add_argument("--capture", help="trusted prepared GitHub capture directory")
     scope.add_argument("--repo-root", help="trusted local Git checkout, main ref only")
