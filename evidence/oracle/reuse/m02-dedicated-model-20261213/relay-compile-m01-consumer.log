@@ -1,0 +1,18 @@
+M02 relay, compilation and cross-jalon full-archive consumption. Desktop Commander tool outputs, no model/service execution. Git source blobs checked on destination.
+
+Process started with PID 28709 (shell: /bin/zsh)
+Initial output:
+{"blob": "562a7860cd4fbadc192f9eaec4becd08a4b4dd62", "bytes": 27538, "embedded": {"DEV_SCRIPT": "6a10254f763afa394eaecc6f4947ece9040b7ffdfe46836dacdc96343872d0f0", "INSIDE_SCRIPT": "a2dc349cdfb6987e44e98aa02ab2bffc128c7f63643b26e75cff176fb07f56c0", "MODEL_SCRIPT": "ce58c6727f36c125e85f294d0eccd3fe5df767edc0341633c0d61097f4e9544b"}, "executed_candidate": false, "machine": "x86_64", "marker": "PASS_SCOPE_M02_RELAY_FULL_COMPILE_ONLY", "model": false, "python": "3.13.7", "seconds": 0.01946187805151567, "sha256": "720906df9bf87c88f25254831a13dca53ea8915c1d377e74de3d1ed2c3badca3"}
+
+✅ Process 28709 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+Process started with PID 28792 (shell: /bin/zsh)
+Initial output:
+{"python": "3.13.7", "results": [{"blob": "876704a4fc8f733312dc3bd224f52d2f6146b3d4", "cleanup": true, "copy_s": 160.69772969, "exit": 0, "http_s": 84.98400000000001, "native": {"cached_tokens": 871, "decode_s": 16.328629999999997, "fresh_tokens": 927, "generated_tokens": 86, "prefill_s": 68.64051099999999}, "qualified": false, "status": "PARSED", "wall_s": 307.798018139}, {"blob": "9f66d4e43f83b4fdb97a61f57ec59ca3254f4a3a", "error": "unbalanced phase", "status": "BLOCK_ARCHIVE"}, {"blob": "163847bba4178342658638c1403b6f7bc02713bc", "cleanup": true, "copy_s": 0.003725934, "exit": 0, "http_s": null, "native": null, "qualified": false, "status": "PARSED", "wall_s": 26.574220997}], "scope": "M02_consumer_M01_exact_full_archive_only", "source": "da1eb1ff2ba5da58ea71d6444d51d01633eed56f"}
+PASS_SCOPE_M02_M01_FULL_ARCHIVE_CONSUMER_ONLY
+
+✅ Process 28792 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
