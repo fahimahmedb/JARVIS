@@ -236,3 +236,134 @@ def compare_chat_preambles(post_json, baseline, candidate, *,
             'baseline_body_sha256': frozen[0][1], 'candidate_body_sha256': frozen[1][1],
             'baseline_input_tokens': counts[0], 'candidate_input_tokens': counts[1],
             'tokens_saved': counts[0] - counts[1]}
+
+
+def check_tool_turn_budget(post_json, initial, continuation, *,
+                           prompt, expected_model, tool_name, tool_value,
+                           slot, initial_output_budget, final_output_budget,
+                           guard, expected_initial_count=None):
+    """Count both exact chat bodies before the respective inference turns.
+
+    Use a synthetic planned assistant/tool pair during preparation, and repeat
+    on the actual independently observed tool transcript before turn two.
+    Only two messages may be appended, and the predeclared output budget may
+    change. No tool execution, transport permission or semantic PASS is
+    inferred. The caller must enforce hashes against the transmitted bodies.
+    """
+    for x in (slot, initial_output_budget, final_output_budget, guard):
+        if type(x) is not int or x < 0:
+            raise ValueError('invalid slot or predeclared budget')
+    if not initial_output_budget or not final_output_budget:
+        raise ValueError('output budgets must be positive')
+    if expected_initial_count is not None and (
+            type(expected_initial_count) is not int or expected_initial_count <= 0):
+        raise ValueError('invalid initial count witness')
+    if (not isinstance(tool_name, str) or not tool_name
+            or not isinstance(tool_value, str) or not tool_value):
+        raise ValueError('exact synthetic tool identity and receipt required')
+    first, first_hash = _chat_body(
+        initial, prompt=prompt, expected_model=expected_model,
+        output_budget=initial_output_budget, tool_value=tool_value)
+    def canonical(value):
+        try:
+            raw = json.dumps(value, sort_keys=True, ensure_ascii=False,
+                             separators=(',', ':'), allow_nan=False).encode('utf-8')
+        except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
+            raise ValueError('invalid chat continuation') from exc
+        if len(raw) > MAX_CHAT_BYTES:
+            raise ValueError('chat continuation exceeds size bound')
+        return raw
+
+    second_raw = canonical(continuation)
+    second = json.loads(second_raw)
+    if type(second) is not dict or type(second.get('messages')) is not list:
+        raise ValueError('invalid continuation messages')
+    if len(second['messages']) != len(first['messages']) + 2:
+        raise ValueError('continuation must append one call and one receipt')
+    assistant, receipt = second['messages'][-2:]
+    if type(assistant) is not dict or type(receipt) is not dict:
+        raise ValueError('invalid tool transcript')
+    if assistant.get('role') != 'assistant' or receipt.get('role') != 'tool':
+        raise ValueError('invalid tool transcript roles')
+    # No receipt may be supplied by the assistant; its occurrence is limited
+    # to the independently observed tool message content.
+    if assistant.get('content') not in ('', None):
+        raise ValueError('expected empty synthetic assistant tool-call content')
+    if tool_value in canonical(assistant).decode('utf-8'):
+        raise ValueError('oracle leaked into assistant tool call')
+    calls = assistant.get('tool_calls')
+    if (type(calls) is not list or len(calls) != 1
+            or type(calls[0]) is not dict or calls[0].get('type') != 'function'
+            or type(calls[0].get('function')) is not dict):
+        raise ValueError('expected one synthetic function call')
+    call = calls[0]
+    call_id = call.get('id')
+    if (not isinstance(call_id, str) or not call_id
+            or call['function'].get('name') != tool_name
+            or type(call['function'].get('arguments')) is not str
+            or receipt.get('tool_call_id') != call_id
+            or receipt.get('content') != tool_value
+            or ('name' in receipt and receipt['name'] != tool_name)):
+        raise ValueError('tool transcript identity or receipt mismatch')
+    try:
+        args = json.loads(call['function']['arguments'])
+    except (ValueError, RecursionError) as exc:
+        raise ValueError('invalid tool arguments') from exc
+    if type(args) is not dict:
+        raise ValueError('tool arguments must be a JSON object')
+    definitions = first['tools']
+    if (len(definitions) != 1 or type(definitions[0]) is not dict
+            or definitions[0].get('type') != 'function'
+            or type(definitions[0].get('function')) is not dict
+            or definitions[0]['function'].get('name') != tool_name):
+        raise ValueError('expected one declared synthetic tool')
+    base = json.loads(second_raw)
+    base['messages'] = base['messages'][:-2]
+    if (type(base.get('max_tokens')) is not int
+            or base['max_tokens'] != final_output_budget
+            or ('max_completion_tokens' in base and
+                (type(base['max_completion_tokens']) is not int
+                 or base['max_completion_tokens'] != final_output_budget))):
+        raise ValueError('continuation output budget mismatch')
+    base['max_tokens'] = initial_output_budget
+    if 'max_completion_tokens' in base:
+        base['max_completion_tokens'] = initial_output_budget
+    if canonical(base) != canonical(first):
+        raise ValueError('continuation changed initial history or settings')
+
+    counts = []
+    hashes = []
+    for body in (first, second):
+        raw = canonical(body)
+        digest = hashlib.sha256(raw).hexdigest()
+        response = post_json(COUNT_PATH, body)
+        if canonical(body) != raw:
+            raise ValueError('chat body changed during native counting')
+        if (type(response) is not dict
+                or response.get('object') != 'response.input_tokens'
+                or type(response.get('input_tokens')) is not int
+                or response['input_tokens'] <= 0):
+            raise ValueError('native input token response invalid')
+        counts.append(response['input_tokens'])
+        hashes.append(digest)
+    if hashes[0] != first_hash:
+        raise ValueError('initial body digest mismatch')
+    if expected_initial_count is not None and counts[0] != expected_initial_count:
+        raise ValueError('initial count changed')
+    residuals = [slot - p - r - guard for p, r in
+                 zip(counts, (initial_output_budget, final_output_budget))]
+    if counts[0] < MIN_CONTEXT:
+        status = 'INSUFFICIENT_INITIAL_CONTEXT'
+    elif min(residuals) <= 0:
+        status = 'BLOCK_TOOL_TURN_CONTEXT_BUDGET'
+    else:
+        status = 'TWO_TURN_BUDGET_FITS_UNQUALIFIED'
+    return {'scope': 'two_turn_native_input_count_only', 'qualified': False,
+            'status': status, 'initial_input_tokens': counts[0],
+            'continuation_input_tokens': counts[1],
+            'initial_residual_tokens': residuals[0],
+            'continuation_residual_tokens': residuals[1],
+            'initial_body_sha256': hashes[0], 'continuation_body_sha256': hashes[1],
+            'guard_tokens': guard, 'slot': slot,
+            'initial_output_budget': initial_output_budget,
+            'final_output_budget': final_output_budget}
