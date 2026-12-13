@@ -1,0 +1,18 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { parseConsultation, createConsultationReader } from './m05-consultation-core.ts'
+import { readFileSync } from 'node:fs'
+const document = JSON.parse(readFileSync(new URL('./consultation-projection.json',import.meta.url),'utf8'))
+const unknown='UNKNOWN'
+const sample={scope:['owned','p1','t1'],environment:'SYNTHETIC_DEV_ONLY',execution:unknown,verified_completion:unknown,
+ document,document_sha256:'f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61',
+ status:{source:'PINNED_CLOSED_DEV',scope:['owned','p1','t1'],source_sha256:'a'.repeat(64),captured_at:1760000000,observed_at:1760000001,
+ freshness:unknown,fleet_sentinel:'PRESENT_OBSERVED',profile_sentinel:'ABSENT_OBSERVED',raw_tasks:[['a','done',1,null,null],['b','running',2,null,7]],execution:unknown,stop_barrier:unknown,quiescence:unknown,verified_completion:unknown}}
+const response=(status=200,value=sample)=>({status,json:async()=>structuredClone(value)})
+test('exact document preserved; raw states remain UNKNOWN',()=>{const v=parseConsultation(sample);assert.deepEqual(v.document,document);assert.equal(v.status.verified_completion,unknown);assert.equal(v.document.searches[0].matches[0].excerpt_truncated,true);assert.equal(v.document.model_coverage,'EXCERPTS_ONLY')})
+test('reject foreign scope, false DONE, unpinned source and missing document',()=>{for(const modify of [v=>v.status.scope[1]='foreign',v=>v.status.verified_completion='DONE',v=>v.status.source='LIVE',v=>delete v.document]){const v=structuredClone(sample);modify(v);assert.equal(parseConsultation(v),null)}})
+test('only fixed GET and no-store; clear old snapshot on refresh and 401',async()=>{let views=[],status=200;const reader=createConsultationReader(async(path,options)=>{assert.equal(path,'/api/status');assert.equal(options.method,'GET');assert.equal(options.cache,'no-store');assert.equal(options.credentials,'same-origin');assert.equal(options.redirect,'error');return response(status)},v=>views.push(v));await reader.refresh();assert.equal(views.at(-1).kind,'ready');status=401;await reader.refresh();assert.equal(views.at(-2).kind,'loading');assert.deepEqual(views.at(-1),{kind:'signed-out'});reader.dispose()})
+test('503 and network failure clear state',async()=>{let views=[],mode=200;const reader=createConsultationReader(async()=>{if(mode===0)throw Error('offline');return response(mode)},v=>views.push(v));await reader.refresh();mode=503;await reader.refresh();assert.deepEqual(views.at(-1),{kind:'unavailable'});mode=0;await reader.refresh();assert.deepEqual(views.at(-1),{kind:'unavailable'});reader.dispose()})
+test('late response after suspend cannot reappear',async()=>{let views=[],resolve;const reader=createConsultationReader(()=>new Promise(r=>resolve=r),v=>views.push(v));const pending=reader.refresh();reader.suspend();resolve(response());await pending;assert.deepEqual(views.at(-1),{kind:'unavailable'});reader.dispose()})
+test('late first response cannot replace newer 401',async()=>{let views=[],resolve,calls=0;const reader=createConsultationReader(()=>++calls===1?new Promise(r=>resolve=r):Promise.resolve(response(401)),v=>views.push(v));const pending=reader.refresh();await reader.refresh();resolve(response());await pending;assert.deepEqual(views.at(-1),{kind:'signed-out'});reader.dispose()})
+test('dispose cancels publication',async()=>{let views=[],resolve;const reader=createConsultationReader(()=>new Promise(r=>resolve=r),v=>views.push(v));const pending=reader.refresh();reader.dispose();resolve(response());await pending;assert.deepEqual(views,[{kind:'loading'}])})
