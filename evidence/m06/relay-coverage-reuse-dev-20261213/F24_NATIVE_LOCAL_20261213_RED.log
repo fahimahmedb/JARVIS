@@ -10,7 +10,7 @@ Traceback (most recent call last):
     a, _ = run_case([candidate, "create", "--output-parent", str(parent), "--key-stdin"], key, env, 0,
            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                     ["PRODUCER", "ARCHIVE_FSYNC", cleanup, ack])
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/tmp/m06-f24-ZTqHiv/native_delta.py", line 65, in run_case
     assert p.returncode == code, (p.returncode, code, out)
            ^^^^^^^^^^^^^^^^^^^^
