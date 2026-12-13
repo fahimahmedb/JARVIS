@@ -4,7 +4,7 @@ description: "Cadrer, recueillir les besoins, rédiger SFD et relier exigences a
 ---
 # business-analysis
 
-Respecter l'ordre du cycle BA du mandat. Identifier acteur, objectif, source, priorité, règle, flux nominal, exceptions, données, permissions et critères mesurables. Définir les critères avant développement ; relier besoin, SFD, code, test, preuve. Ne rouvrir que les phases impactées. Livrer un dossier par lot.
+Réutiliser le contrat existant. Identifier uniquement le besoin ou critère manquant qui change le développement ; ne pas refaire le cycle BA sur chaque correction. Privilégier l'essai réel et regrouper la traçabilité par lot significatif. Conserver les critères gelés et les protections.
 
 Respecter MANDAT.md et AGENTS.md ; signaler les limites et preuves observables.
 
