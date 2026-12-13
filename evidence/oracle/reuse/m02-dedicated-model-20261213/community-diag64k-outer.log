@@ -1,0 +1,95 @@
+EVIDENCE_DIR /var/tmp/jarvis-m02-evidence-pwapge1u
+M02_PHASE preflight START wall_ns 1797172693372768382 monotonic_ns 4677851405104869
+HOST_MEMORY_BEFORE_KIB 8878224
+M02_PHASE preflight END wall_ns 1797172693379761168 monotonic_ns 4677851412097175
+M02_PHASE copy_inputs START wall_ns 1797172693381858255 monotonic_ns 4677851414193622
+INPUTS_COPIED /var/lib/jarvis-qual/m02-input-hazf28fi
+M02_PHASE copy_inputs END wall_ns 1797172835207085505 monotonic_ns 4677993239422152
+M02_PHASE prepare_envelope START wall_ns 1797172838022613802 monotonic_ns 4677996054949849
+APP_PRIVATE_DESTINATION /var/tmp/jarvis-m02-isolation-6y3c8t8q/scratch
+M02_PHASE prepare_envelope END wall_ns 1797172842715056991 monotonic_ns 4678000747393038
+M02_PHASE transient_execution START wall_ns 1797172844203773761 monotonic_ns 4678002236109728
+BEGIN_M02_TRANSIENT_CANARY jarvis-m02-model-6y3c8t8q.service
+ENVELOPE_PROPERTIES {'User': '994', 'Group': '987', 'SupplementaryGroups': '', 'RootDirectory': '/var/tmp/jarvis-m02-isolation-6y3c8t8q/root', 'WorkingDirectory': '/scratch', 'MountAPIVFS': 'yes', 'BindReadOnlyPaths': '/usr/bin:/usr/bin /usr/lib:/usr/lib /usr/share:/usr/share /var/lib/jarvis-qual/m02-input-hazf28fi/model.gguf:/input/model.gguf /var/lib/jarvis-qual/m02-input-hazf28fi/runtime.tar.gz:/input/runtime.tar.gz /var/lib/jarvis-qual/hermes-source:/input/source /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/store:/scratch/store /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/manager:/scratch/manager /var/lib/jarvis-qual/app-qual-20261213-0152-r4/app:/scratch/app', 'BindPaths': '/var/tmp/jarvis-m02-isolation-6y3c8t8q/scratch:/scratch', 'ReadOnlyPaths': '/', 'ReadWritePaths': '/scratch', 'PrivateNetwork': 'yes', 'PrivateIPC': 'yes', 'PrivateDevices': 'yes', 'PrivateMounts': 'yes', 'ProtectProc': 'invisible', 'ProcSubset': 'pid', 'ProtectSystem': 'strict', 'ProtectControlGroups': 'yes', 'ProtectKernelTunables': 'yes', 'ProtectKernelModules': 'yes', 'NoNewPrivileges': 'yes', 'CapabilityBoundingSet': '', 'AmbientCapabilities': '', 'RestrictNamespaces': 'yes', 'RestrictSUIDSGID': 'yes', 'LockPersonality': 'yes', 'RestrictAddressFamilies': 'AF_UNIX AF_INET AF_INET6', 'MemoryMax': '4608M', 'MemorySwapMax': '0', 'CPUQuota': '50%', 'TasksMax': '24', 'Nice': '19', 'IOSchedulingClass': 'idle', 'IOWeight': '1', 'LimitNOFILE': '128', 'LimitCORE': '0', 'LimitFSIZE': '128M', 'RuntimeMaxSec': '1260s', 'TimeoutStartSec': '15s', 'TimeoutStopSec': '5s', 'KillMode': 'control-group', 'UMask': '0077'}
+Running as unit: jarvis-m02-model-6y3c8t8q.service
+M02_PHASE isolation START wall_ns 1797172853745625241 monotonic_ns 4678011777961368
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532647
+PASS_PRIVATE_NAMESPACE net 4026532527
+PASS_PRIVATE_NAMESPACE ipc 4026532646
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 4831838208 0 24 50000 100000
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION
+M02_PHASE isolation END wall_ns 1797172853746829366 monotonic_ns 4678011779165133
+M02_PHASE model_child START wall_ns 1797172853746838526 monotonic_ns 4678011779173733
+M02_PHASE pin START wall_ns 1797172853844565729 monotonic_ns 4678011876901896
+PASS_PIN runtime.tar.gz 14054733 263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e
+PASS_PIN model.gguf 3032091584 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
+M02_PHASE pin END wall_ns 1797172857723904897 monotonic_ns 4678015756240904
+M02_PHASE extract START wall_ns 1797172857723914057 monotonic_ns 4678015756249264
+M02_PHASE extract END wall_ns 1797172858325924213 monotonic_ns 4678016358260100
+M02_PHASE version START wall_ns 1797172858325946213 monotonic_ns 4678016358281460
+RUNTIME_VERSION 0 version: 0.7.0-dev (build 11742, commit 4c3c5810f)
+built with GNU 14.2.0 for Linux aarch64
+
+PASS_RUNTIME_REASONING_HELP
+MODEL_COMMAND ['/scratch/runtime/llama-b11742/llama-server', '--model', '/input/model.gguf', '--host', '127.0.0.1', '--port', '8081', '--alias', 'jarvis-qwen35-4b', '--ctx-size', '65536', '--parallel', '1', '--threads', '1', '--threads-batch', '1', '--threads-http', '1', '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--flash-attn', 'on', '--jinja', '--no-ui', '--no-agent', '--no-ui-mcp-proxy', '--no-warmup', '--load-mode', 'mmap', '--reasoning', 'off']
+M02_PHASE version END wall_ns 1797172858455298614 monotonic_ns 4678016487634501
+M02_PHASE startup START wall_ns 1797172858455306534 monotonic_ns 4678016487641781
+PASS_MODEL_HEALTH_LOCAL {'status': 'ok'}
+M02_PHASE startup END wall_ns 1797172877739468639 monotonic_ns 4678035771804646
+M02_PHASE endpoint START wall_ns 1797172877739477519 monotonic_ns 4678035771812766
+PASS_MODEL_LOOPBACK_LISTENER ['0100007F:1F91']
+M02_PHASE endpoint END wall_ns 1797172877741403126 monotonic_ns 4678035773738773
+M02_PHASE hermes_dev START wall_ns 1797172877741410366 monotonic_ns 4678035773745574
+PASS_DEV_HERMES_SOURCE_AND_PYTHON_PINS
+DEV_FIXTURE_SHA256 7c846ca41cf792b8187767db2e9248063a3864888558895fe8e9feb536b42963
+DEV_TOOLSET_RESOLVED ['lookup_receipt']
+DEV_TOOL_SEARCH_MODE off
+DEV_PRE_AGENT_TOOL_NAMES ['lookup_receipt']
+DEV_ACTUAL_TOOL_NAMES ['lookup_receipt']
+DEV_NATIVE_STREAM_DISABLED True
+DEV_COMPACT_GUIDANCE False False False
+DEV_NATIVE_AGENT_READY
+DEV_WIRE_SHAPE {"model": "jarvis-qwen35-4b", "stream": false, "tool_names": ["lookup_receipt"], "parallel_tool_calls": null, "max_tokens": 384}
+DIAG_REASONING_WIRE {"reasoning_effort": "none", "reasoning": null, "chat_template_kwargs": null, "enable_thinking": null}
+DIAG_RENDERED native-1 tokens 1206 sha256 b855d064ff09a153b905bcc2b8b58f3edb82e1460e55bdedbdbf925694f1391f think_suffix 'n the exact status response.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+DIAG_RENDERED minimal tokens 382 sha256 8a8ad408af4f48766ceedad9a0c448ba0cb68a8c5a223a333fc1edcb4dabd7c9 think_suffix 'n the exact status response.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+DIAG_MINIMAL_START 382
+DIAG_MINIMAL_RESPONSE 126.612 {"choices": [{"finish_reason": "tool_calls", "index": 0, "message": {"role": "assistant", "content": "", "tool_calls": [{"type": "function", "function": {"name": "lookup_receipt", "arguments": "{\"lot\":\"LOT-A\"}"}, "id": "64XrXLvNeQRY7SOJfGsoYabqL9qOyluC"}]}}], "created": 1797173041, "model": "jarvis-qwen35-4b", "system_fingerprint": "b11742-4c3c5810f", "object": "chat.completion", "usage": {"completion_tokens": 28, "prompt_tokens": 382, "total_tokens": 410, "prompt_tokens_details": {"cached_tokens": 0}}, "id": "chatcmpl-OcOjXzbxaCcgUJhC04pU0heIi8jtZqMl", "timings": {"cache_n": 0, "prompt_n": 382, "prompt_ms": 108690.468, "prompt_per_token_ms": 284.5300209424084, "prompt_per_second": 3.514567625194143, "predicted_n": 28, "predicted_ms": 17915.651, "predicted_per_token_ms": 663.5426296296297, "predicted_per_second": 1.5070621770875083}}
+DIAG_MINIMAL_TOOL_VALID True rendered_tokens 382
+DEV_WIRE_REQUEST 1 messages 2 bytes 4465
+🔁 Transient APITimeoutError on custom — rebuilt client, waiting 4s before one last primary attempt.
+⏳ Provider temporarily unavailable — retrying automatically in 16s (cycle 1/5); send /stop to cancel
+⏳ Provider temporarily unavailable — retrying automatically in 34s (cycle 2/5); send /stop to cancel
+⏳ Provider temporarily unavailable — retrying automatically in 63s (cycle 3/5); send /stop to cancel
+Finished with result: success
+Main processes terminated with: code=killed/status=TERM
+Service runtime: 7min 2.844s
+CPU time consumed: 3min 6.899s
+Memory peak: 4.5G
+Memory swap peak: 0B
+
+BLOCK_DEV_POSITIVE_MARKER_MISSING
+HOST_MEMORY_MIN_KIB 4223376 AFTER 8849816
+TRANSIENT_SYSTEMD_RUN_EXIT 55
+M02_PHASE transient_execution FAIL wall_ns 1797173276796310005 monotonic_ns 4678434828646172
+M02_PHASE cleanup START wall_ns 1797173276798862934 monotonic_ns 4678434831198421
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+MODEL_LOG_PRESERVED True
+PASS_OWN_TRANSIENT_CLEANUP
+M02_PHASE cleanup END wall_ns 1797173276947254033 monotonic_ns 4678434979590040
+M02_MODEL_ROUTE_EXIT 55
