@@ -18,7 +18,7 @@ PINS = {
     "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
     "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
     "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
-    "jarvis/memory.py": "4d50312232c61ce0003e26a0d3edb9209c0171ae",
+    "jarvis/memory.py": "d2082b3e6d81836a878d6eea5275d28a628ce542",
     "tools/recovered_skill_guards.py": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
     "deploy/hermes/upstream-reference/MANIFEST.json": "f74b68036915ae1d359068860e4eebada03d9fe6",
     NATIVE+"sources.py": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
@@ -46,12 +46,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--family",choices=("maintenance","training"),default="maintenance")
     parser.add_argument("--case",choices=("current","stale","cross-project","negation"),default="current")
-    parser.add_argument("--quote",help="Optional exact quotation from the synthetic receipt")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--quote",help="Optional exact quotation from the synthetic receipt")
+    mode.add_argument("--search",help="Literal search through current granted synthetic receipt (M04)")
     args=parser.parse_args()
     try:
         preflight()
         from jarvis.core import Refusal
-        from jarvis.memory import DocumentGrant
+        from jarvis.memory import DocumentGrant, document_matches
         from tools.recovered_skill_guards import Refusal as QuoteRefusal
         from tools.m06_l10_receipt_dev import inspect_receipt
         from tools.m06_l10_receipt_dev_test import FAMILIES, PATH, fixture, commit
@@ -68,7 +70,15 @@ def main():
                 grant=other
             query=args.quote if args.quote is not None else (negative if args.case=="current" else positive)
             try:
-                result=inspect_receipt(memory,grant,PATH,query)
+                if args.search is not None:
+                    doc=memory.read_document(grant,PATH)
+                    hits=document_matches(doc,args.search)
+                    memory.assert_current(doc)
+                    result={**hits,"scope":"BOUND_TEXT_ONLY","project":doc.project,
+                        "commit":doc.commit,"path":doc.path,"blob":doc.blob,
+                        "text_sha256":doc.sha256,"claim_status":"UNKNOWN","authority_granted":False}
+                else:
+                    result=inspect_receipt(memory,grant,PATH,query)
             except (Refusal,QuoteRefusal) as exc:
                 print(json.dumps({"pilot":"synthetic-only","family":args.family,"case":args.case,
                     "result":"REFUSED","reason":str(exc),"authority_granted":False},ensure_ascii=False))
