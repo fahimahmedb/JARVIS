@@ -56,6 +56,17 @@ class Peer(BaseHTTPRequestHandler):
             try:self.send_error(400)
             except OSError:pass
 
+def diagnostic_verdict(strict, task_state, run_state, valid_statuses, client_exit, peer_reached, requests):
+    # Native board reconciliation is not OS quiescence, nor authorization to resume.
+    board_reconciled = bool(task_state and run_state and task_state[0] in valid_statuses
+        and task_state[0] != "running" and tuple(task_state[1:]) == (None, None, None, None)
+        and run_state[0] in ("done", "blocked", "crashed", "timed_out", "failed", "released")
+        and type(run_state[1]) is int and run_state[1] > 0 and run_state[2] is None)
+    transport_ok = (type(client_exit) is int and client_exit == 0 and peer_reached is True
+        and type(requests) is int and requests > 0)
+    return dict(strict_authority_dev=strict is True, board_reconciled=board_reconciled,
+                synthetic_transport_ok=transport_ok, quiescence_proven=False)
+
 def main():
     need(home==Path("/scratch/state") and not list(home.iterdir()),"FRESH_HOME")
     os.environ["HERMES_KANBAN_HOME"]=str(home)
@@ -196,12 +207,20 @@ def main():
                 dispatch.reap_worker_zombies()
                 with closing(board_connect(board="owned")) as conn:
                     dispatch.dispatch_once(conn,board="owned",max_spawn=0)
-                    terminal=kb.get_task(conn,tid).status;integrity=conn.execute("PRAGMA integrity_check").fetchone()[0]
+                with closing(sqlite3.connect(board.as_uri()+"?mode=ro",uri=True)) as db:
+                    db.execute("BEGIN")
+                    task_state=db.execute("SELECT status,current_run_id,claim_lock,claim_expires,worker_pid FROM tasks WHERE id=?",(tid,)).fetchone()
+                    run_state=db.execute("SELECT status,ended_at,claim_expires FROM task_runs WHERE id=? AND task_id=?",(task.current_run_id,tid)).fetchone()
+                    integrity=db.execute("PRAGMA integrity_check").fetchone()[0]
+                terminal=task_state[0] if task_state else None
                 need(integrity=="ok" and not admitted(),"AFTER_TERMINAL_GUARD_REFUSED")
                 if peer.failed or peer.rejected_http:
                     diagnostic(task.current_run_id);raise RuntimeError("UNEXPECTED_FIXTURE_HTTP")
                 report.update(terminal_task=terminal,terminal_client_exit=clients[0].returncode,after_terminal_guard_refused=True,requests=peer.requests,peer_reached=peer.entered.is_set(),external_effect=False,model=False)
+                verdict=diagnostic_verdict(strict,task_state,run_state,kb.VALID_STATUSES,clients[0].returncode,peer.entered.is_set(),peer.requests)
+                report.update(verdict,terminal_run=run_state[0] if run_state else None)
                 print("PASS_TERMINAL_GUARD_REFUSED",terminal,clients[0].returncode,flush=True)
+                print("M03_DIAGNOSTIC_VERDICT",json.dumps(verdict,sort_keys=True),flush=True)
             finally:subprocess.Popen=original_popen
     finally:
         peer.release.set()
@@ -210,5 +229,7 @@ def main():
             child.wait(timeout=10)
         peer.shutdown();peer.server_close()
     Path("/scratch/receipt.json").write_text(json.dumps(report,sort_keys=True))
-    print("PASS_SCOPE_M03_NATIVE_AUTHENTICATED_ADMISSION_DEV_ONLY",flush=True)
+    if not all(report[k] is True for k in ("strict_authority_dev","board_reconciled","synthetic_transport_ok")):
+        raise RuntimeError("R2_DIAGNOSTIC_INCOMPLETE")
+    print("PASS_SCOPE_M03_NATIVE_AUTHENTICATED_ADMISSION_AND_RECONCILED_BOARD_DEV_ONLY",flush=True)
 if __name__=="__main__":main()
