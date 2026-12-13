@@ -1,0 +1,26 @@
+diff --git a/hermes_cli/web_server_chat.py b/hermes_cli/web_server_chat.py
+--- a/hermes_cli/web_server_chat.py
++++ b/hermes_cli/web_server_chat.py
+@@ -457,6 +457,10 @@
+     once every gate passes, or None after closing the socket.
+     """
+     from hermes_cli.web_server import _DASHBOARD_EMBEDDED_CHAT_ENABLED
++    from hermes_cli.web_server_surface import surface, policy
++    if kind in ("console", "pty", "host-terminal") and surface(ws.app.state) == "webapp" and not policy(ws.app.state).host_terminal:
++        await ws.close(code=4403, reason="terminal surface disabled")
++        return None
+     peer = ws.client.host if ws.client else "?"
+     if not _DASHBOARD_EMBEDDED_CHAT_ENABLED:
+         _log.info("%s refused: embedded chat disabled peer=%s", kind, peer)
+diff --git a/hermes_cli/web_routers/chat_ws.py b/hermes_cli/web_routers/chat_ws.py
+--- a/hermes_cli/web_routers/chat_ws.py
++++ b/hermes_cli/web_routers/chat_ws.py
+@@ -751,4 +751,8 @@
+ async def _accept_channel_ws(ws: WebSocket, *, allow_internal: bool = False) -> Optional[str]:
++    from hermes_cli.web_server_surface import surface, policy
++    if surface(ws.app.state) == "webapp" and not policy(ws.app.state).host_terminal:
++        await ws.close(code=4403)
++        return None
+     if not await _close_unless_sidecar_allowed(ws, allow_internal=allow_internal):
+         return None
+     channel = _channel_or_close_code(ws)

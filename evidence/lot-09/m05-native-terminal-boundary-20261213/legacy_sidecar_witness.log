@@ -1,0 +1,10 @@
+PID=631 gate_fnv=55af785f7c784117 channel_fnv=83780dc6e77dc910
+guarded=False surf='webapp' terminal=False auth_ok=True 5 gates: PASS_DOUBLE
+guarded=True surf='webapp' terminal=False auth_ok=True 5 gates: REFUSED_PREAUTH
+guarded=True surf='webapp' terminal=False auth_ok=False 5 gates: REFUSED_PREAUTH
+guarded=True surf='webapp' terminal=True auth_ok=True 5 gates: PASS_DOUBLE
+guarded=True surf='dashboard' terminal=False auth_ok=True 5 gates: PASS_DOUBLE
+guarded=True surf='gateway' terminal=False auth_ok=True 5 gates: PASS_DOUBLE
+guarded=True surf='serve' terminal=False auth_ok=True 5 gates: PASS_DOUBLE
+cases=35 PASS_SCOPE_M05_NATIVE_LEGACY_WS_PREACCEPT_DOUBLES_ONLY
+elapsed_s=0.004355
