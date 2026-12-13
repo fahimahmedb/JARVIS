@@ -1,4 +1,7 @@
 # Etat canonique JARVIS
+
+**Clarification OWNER — 2026-12-13 :** l'OWNER indique ne pas être l'auteur des mentions de refus technique et demande la poursuite de M02. Ces mentions sont un signalement historique du coordinateur, non un ordre STOP de l'OWNER ni une interdiction générale du jalon. L'état d'un éventuel contrôle sur un nouvel appel distinct demeure UNKNOWN ; aucune levée du refus historique ni permission technique nouvelle n'est déduite. Les preuves historiques et les conditions d'admission restent préservées.
+
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
 L00 : LIVRE — dépôt GitHub privé créé et HEAD vérifié ; gouvernance portable, 9 rôles, 10 skills, 13 lots et preuves archivées. Reçu evidence/lot-00/RECEIPT.md. Contrôle documentaire PASS, protection serveur BLOCK (HTTP 403).
