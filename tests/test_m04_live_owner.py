@@ -16,13 +16,13 @@ from unittest.mock import patch
 from jarvis.core import Refusal
 from jarvis.memory import DocumentGrant
 from jarvis import owner_document as owner
-from test_m04_github_reader import GitHubReaderTests
+import test_m04_github_reader as prior
 
 FAKE = "github_pat_SYNTHETIC_ONLY_NOT_A_SECRET"
 
 class LiveOwnerTests(unittest.TestCase):
     def setUp(self):
-        self.f = GitHubReaderTests("test_exact_membership_and_pagination")
+        self.f = prior.GitHubReaderTests("test_exact_membership_and_pagination")
         self.addCleanup(self.f.doCleanups)
         self.f.setUp()
         self.grant = DocumentGrant("JARVIS", self.f.commit, ((self.f.path, self.f.blob),))
