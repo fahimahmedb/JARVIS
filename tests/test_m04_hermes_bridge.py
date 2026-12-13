@@ -165,4 +165,69 @@ class NativeDocumentTests(unittest.TestCase):
             self.assertEqual(len(fixture.calls),count)
         self.assertIsNone(self.native.registry.snapshot_registration(TOOL_NAME,scope=self.scope))
 
+    def test_targeted_search_smaller_and_late_evidence(self):
+        from test_m04_github_reader import GitHubReaderTests
+        f=GitHubReaderTests("test_exact_membership_and_pagination")
+        self.addCleanup(f.doCleanups);f.setUp()
+        with bind_document_tool(self.native,scope=self.scope,grant=f.grant,
+                                reader=f.reader.read_document,is_running=lambda:self.running):
+            args={"path":f.path,"commit":f.commit}
+            pages=[]
+            while True:
+                p=json.loads(self.native.registry.dispatch(TOOL_NAME,{**args,"index":len(pages)}))
+                pages.append(p)
+                if len(pages)==max(1,p["segment_count"]):break
+            old_calls=len(f.calls)
+            old_bytes=sum(len(json.dumps(p,ensure_ascii=False,separators=(",",":")).encode()) for p in pages)
+            f.calls.clear()
+            result=json.loads(self.native.registry.dispatch(TOOL_NAME,{**args,"find":"BLOCK_LATE"}))
+            new_bytes=len(json.dumps(result,ensure_ascii=False,separators=(",",":")).encode())
+            self.assertEqual(result["controller_coverage"],"COMPLETE_VERIFIED")
+            self.assertEqual(result["model_coverage"],"EXCERPTS_ONLY")
+            self.assertEqual(result["search"]["matching_lines"],1)
+            hit=result["search"]["matches"][0]
+            self.assertEqual(hit["pages"],[len(pages)-1])
+            self.assertIn("BLOCK_LATE",hit["excerpt"])
+            self.assertLess(new_bytes,old_bytes//10)
+            self.assertLess(len(f.calls),old_calls)
+            print("M04_TARGETED_COMPARISON",old_calls,len(f.calls),old_bytes,new_bytes,flush=True)
+            absent=json.loads(self.native.registry.dispatch(TOOL_NAME,{**args,"find":"NOT_PRESENT"}))
+            self.assertEqual(absent["search"]["matching_lines"],0)
+            self.assertEqual(absent["model_coverage"],"EXCERPTS_ONLY")
+
+    def test_targeted_cross_page_and_guard(self):
+        dest=self.repo/self.path
+        dest.write_bytes(b"x"*16382+b"ABCD"+"€".encode()+b"\n")
+        self.git("add","-A");self.git("commit","-qm","boundary")
+        self.commit=self.git("rev-parse","HEAD")
+        self.blob=self.git("rev-parse","HEAD:"+self.path)
+        self.grant=DocumentGrant("synthetic-p",self.commit,((self.path,self.blob),))
+        args={"path":self.path,"commit":self.commit}
+        with self.bind():
+            for bad in ({"find":""},{"find":"x"*129},{"find":"a\nb"},{"find":True},
+                        {"find":"x","index":0},{},{"find":"x","url":"outside"}):
+                result=json.loads(self.native.registry.dispatch(TOOL_NAME,{**args,**bad}))
+                self.assertIn("error",result)
+            self.assertEqual(self.reads,0)
+            result=json.loads(self.native.registry.dispatch(TOOL_NAME,{**args,"find":"ABCD"}))
+            self.assertEqual(result["search"]["matches"][0]["pages"],[0,1])
+            self.assertEqual(result["search"]["matches"][0]["column"],16383)
+            self.running=False
+            self.assertIn("error",json.loads(self.native.registry.dispatch(TOOL_NAME,{**args,"find":"ABCD"})))
+            self.assertEqual(self.reads,1)
+
+    def test_targeted_refuses_forged_document(self):
+        from dataclasses import replace
+        from jarvis.memory import TextSegment
+        def corrupt(grant,path):
+            doc=self.read(grant,path)
+            segments=list(doc.segments)
+            tail=segments[-1]
+            segments[-1]=TextSegment(tail.start,tail.end,tail.text.replace("BLOCK_LATE","CLEAR_LATE"))
+            return replace(doc,segments=tuple(segments))
+        with self.bind(corrupt):
+            args={"path":self.path,"commit":self.commit,"find":"BLOCK_LATE"}
+            self.assertEqual(json.loads(self.native.registry.dispatch(TOOL_NAME,args)),
+                             {"error":"DOCUMENT_READ_REFUSED"})
+
 if __name__=="__main__":unittest.main()

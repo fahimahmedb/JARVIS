@@ -9,7 +9,8 @@ import stat
 import sys
 from pathlib import Path
 from .core import Refusal
-from .memory import DocumentGrant, GitMemory, document_page, verify_document_pages
+from .memory import (DocumentGrant, GitMemory, document_page, verify_document_pages,
+                     document_matches, valid_document_query, MAX_DOCUMENT_SEGMENTS)
 from .github_document import GitHubDocumentReader, MAX_RESPONSE_BYTES
 from .model import strict_json
 
@@ -67,49 +68,34 @@ def capture_reader(root, grant):
         raise Refusal("OWNER_CAPTURE_ENDPOINT_REFUSED")
     return GitHubDocumentReader(REPOSITORY, grant.project, get)
 
-def _matches(text, query, limit):
-    hits, count = [], 0
-    for number, line in enumerate(text.split("\n"), 1):
-        col = line.find(query)
-        if col < 0:
-            continue
-        count += 1
-        start = max(0, col - 60)
-        end = min(len(line), start + 240)
-        hits.append({"line": number, "column": col + 1,
-                     "excerpt_start_column": start + 1,
-                     "excerpt": line[start:end],
-                     "excerpt_truncated": start > 0 or end < len(line)})
-        if len(hits) > limit:
-            hits.pop(0)
-    return {"query": query, "matching_lines": count, "shown": len(hits),
-            "omitted": count - len(hits),
-            "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER", "matches": hits}
-
-def inspect_documents(reader, grant, *, mode, queries=(), limit=5):
+def inspect_documents(reader, grant, *, mode, queries=(), limit=5, pages=()):
     if (type(grant) is not DocumentGrant or len(grant.sources) > 8
             or mode not in {"LOCAL_MAIN_ONLY", "HISTORICAL_CAPTURE_ONLY"}
             or type(queries) is not tuple or len(queries) > 4
-            or any(not isinstance(q, str) or not 1 <= len(q) <= 128
-                   or "\n" in q or "\r" in q for q in queries)
+            or any(not valid_document_query(q) for q in queries)
             or len(set(queries)) != len(queries)
-            or type(limit) is not int or not 1 <= limit <= 20):
+            or type(limit) is not int or not 1 <= limit <= 20
+            or type(pages) is not tuple or len(pages)>2
+            or any(type(p) is not tuple or len(p)!=2 or not isinstance(p[0],str)
+                   or p[0] not in dict(grant.sources) or type(p[1]) is not int
+                   or not 0<=p[1]<MAX_DOCUMENT_SEGMENTS for p in pages)
+            or len(set(pages))!=len(pages)):
         raise Refusal("OWNER_DOCUMENT_REQUEST_INVALID")
     if reader.head() != grant.commit:
         raise Refusal("CANONICAL_HEAD_DRIFT")
     results, total = [], 0
     for path, oid in grant.sources:
         doc = reader.read_document(grant, path)
-        pages = [document_page(doc, i) for i in range(max(1, len(doc.segments)))]
-        verified = verify_document_pages(grant, path, pages)
+        all_pages = [document_page(doc, i) for i in range(max(1, len(doc.segments)))]
+        verified = verify_document_pages(grant, path, all_pages)
         total += verified.size
         if total > 4 * 1024 * 1024:
             raise Refusal("OWNER_TOTAL_BYTES_LIMIT")
-        content = "".join(s.text for s in verified.segments)
         results.append({"path": path, "blob": oid, "sha256": verified.sha256,
                         "bytes": verified.size, "segments": len(verified.segments),
                         "coverage": "COMPLETE_VERIFIED",
-                        "search": [_matches(content, q, limit) for q in queries]})
+                        "search": [document_matches(verified, q, limit) for q in queries],
+                        "requested_pages": [document_page(verified, i) for p,i in pages if p==path]})
     if reader.head() != grant.commit:
         raise Refusal("CANONICAL_HEAD_DRIFT")
     return {"status": "OWNER_DOCUMENT_INSPECTION_ONLY", "mode": mode,
@@ -128,6 +114,8 @@ def main(argv=None):
     p.add_argument("--source", action="append", required=True, metavar="PATH=BLOB")
     p.add_argument("--find", action="append", default=[], metavar="LITERAL")
     p.add_argument("--limit", type=int, default=5)
+    p.add_argument("--page", action="append", default=[], metavar="PATH=INDEX",
+                   help="return up to two exact pages (zero-based)")
     args = p.parse_args(argv)
     try:
         grant = DocumentGrant("JARVIS", args.commit,
@@ -142,8 +130,9 @@ def main(argv=None):
             repo = repo.resolve()
             reader = GitMemory(repo.parent, repo.name, grant.project)
             mode = "LOCAL_MAIN_ONLY"
+        pages=tuple((p,int(i)) for p,i in (x.rsplit("=",1) for x in args.page))
         result = inspect_documents(reader, grant, mode=mode,
-                                   queries=tuple(args.find), limit=args.limit)
+                                   queries=tuple(args.find), limit=args.limit, pages=pages)
         print(json.dumps(result, indent=2, ensure_ascii=True))
         return 0
     except (Refusal, OSError, ValueError, TypeError, RecursionError):

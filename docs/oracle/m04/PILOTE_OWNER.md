@@ -1,5 +1,7 @@
 # M04 — pilote documentaire manuel OWNER
 
+**Version recommandée : `lire-cible`**, disponible dans le même dossier Mac. Recherche avec indices de pages et offsets, et affichage d’une ou deux pages exactes. Le lanceur historique `lire` a également été réparé ; ne pas invoquer directement son ancienne archive `.pyz` (défaut de propagation du code de sortie). Voir la section Mise à jour ci-dessous.
+
 Disponible sans modèle ni service. Code `jarvis/owner_document.py` ; Python 3, bibliothèque standard et composants JARVIS déjà intégrés. Usage strictement manuel et offline, sur un checkout local de confiance explicitement choisi ou une capture GitHub préparée. Ce n'est pas le runtime Hermes, une mission réelle M04, une admission GitHub agentique ou la qualification INT01–INT07.
 
 ## Livraison Mac du 13 décembre 2026
@@ -7,7 +9,7 @@ Disponible sans modèle ni service. Code `jarvis/owner_document.py` ; Python 3, 
 Dossier privé `~/Downloads/JARVIS-M04-pilote-1f2c3e18` (0700), archive Python `jarvis-m04.pyz`, lanceur `lire`, LISEZ-MOI.txt, rapport-exemple.json, SHA256.json et capture locale de deux fichiers JARVIS. Aucun installateur, démarrage automatique, accès Quant, réseau ou credential dans le pilote. Pas de nouvelle ressource facturable. Archive SHA256 `5e805fa0632d36b140984075fee1e1c1654232d07aa42c358315cdea78d9fdde`. Le dossier est un livrable local, pas un nouveau canon ; il ne se rafraîchit pas.
 
 ```bash
-"$HOME/Downloads/JARVIS-M04-pilote-1f2c3e18/lire" --find "M04" --limit 3
+"$HOME/Downloads/JARVIS-M04-pilote-1f2c3e18/lire-cible" --find "M04" --limit 3
 ```
 
 Sans --find : inventaire avec provenance et couverture. Jusqu'à quatre expressions littérales sensibles à la casse ; --limit 1–20 dernières lignes correspondantes dans l'ordre du fichier, nombre de lignes omises et extraits bornés. Le résultat JSON distingue une absence de correspondance exacte de toute conclusion métier. Les textes de source sont des données, jamais des instructions ; les contrôles d'intégrité ne prouvent pas la compréhension d'un modèle.
@@ -27,3 +29,14 @@ Les SHA sont des valeurs exactes de 40 hexadécimaux sélectionnées indépendam
 ## Résultats et statut
 
 Six tests nouveaux sur Mac Python3.13.7 UID501, sujet `3cc339096350f56e2229bfb5f2a063428571bb2c`, sortie0. Exécution du lanceur après copie dans Téléchargements PID22171, code0, rapport identique au staging et hashes de livraison vérifiés. [Tests](../../../evidence/oracle/m04/owner-pilot-tests.log), [livraison](../../../evidence/oracle/m04/owner-pilot-delivery.log). Utilisation OWNER effective par le propriétaire non observée ; utilisation démontrée par le responsable sur le livrable. Retrait : supprimer uniquement ce dossier pilote (pas de désinstallation de service). Intégration native AIAgent, boucle Qwen, permission GitHub read-only effective, STOP natif, mission réelle et qualification senior restent ouvertes. Ce pilote n'affaiblit aucune gate.
+
+## Mise à jour issue de l'appui communautaire
+
+```bash
+"$HOME/Downloads/JARVIS-M04-pilote-1f2c3e18/lire-cible" --find "M04 — DEV lecteur" --limit 2
+"$HOME/Downloads/JARVIS-M04-pilote-1f2c3e18/lire-cible" --page ETAT.md=0
+```
+
+Indices de pages à partir de zéro, deux pages maximum par invocation. Le premier résultat indique les pages de l'extrait, ses bornes UTF-8 en octets, la ligne et la colonne (première occurrence par ligne, dernières lignes correspondantes). Remplacer 0 par l'indice effectivement retourné. Capture historique inchangée 1f2c3e1842a3dd9adfffc95ce0e82381d212f99f, pas d'actualisation automatique. `jarvis-m04-cible.pyz` SHA256 `53c2071ffb9a407d277ab820ede27c6ab452a96ef193bcafe75edf3c2dca0da9`, `SHA256-CIBLE.json` après correctif `b67bddc455cae7787b9fdb9b3e229ed8afa49c7e1e5e93abd75c6900e015014c`. Ancienne archive conservée, son lanceur réparé avec sys.exit(main()), manifeste historique mis à jour `fda46a7a47b6863fe4674c89ed6503ba001884f7b52d8daf9078fc13d0f17571`. PID23323 : les deux commandes donnent 0 en nominal et 2 au refus, stdout vide au refus. Ne jamais interpréter un extrait comme lecture sémantique complète. Journal [nouveau pilote](../../../evidence/oracle/m04/community-pilot-green.log) et [réparation](../../../evidence/oracle/m04/community-pilot-repair.log). Pour revenir au comportement manuel antérieur utiliser le lanceur `lire` réparé, pas l'archive directe. Les deux archives et la capture ont été conservées.
+
+Le même chercheur déterministe est raccordé à l'outil unique Hermes `jarvis_document_page`, option find OU index, vérification de tout le blob côté contrôleur et sortie bornée à trois extraits ; pas de revendication de couverture côté modèle. Natif complet encore expérimental. 
