@@ -206,3 +206,11 @@ Delta R2 : fixture aa454a0f45471838742a96dfb6d4d9931c5de441, enveloppe 99945f7aa
 ### Reprise titulaire unique — R2b verdict DEV, NON_EXECUTED
 
 Cessions et ACK #21 7678266923 / 7678316124 / 7678324265. Lot relais SQL `aeaf532ce76b89e567d889ac37e4f8707dfa64e9` repris par ascendance, trois ajouts exacts, non rejoué. [Reçu du challenge et delta R2b](R2B-DIAGNOSTIC-VERDICT-LOCAL.log) : 6/6 contre-exemples sur extrait R2 (7678312330) puis 12/12 sur prédicat corrigé SQLite locale PID419. Préparation de la fixture et enveloppe R2b seulement ; ancienne paire épinglée conservée dans historique, garde V2 inchangée. Aucun PASS runtime, quiescence OS, STOP distribué ou droit de reprise. Préflight et créneau exclusif frais avant tout lancement.
+
+### R2b — terminal Oracle 2026-12-13
+
+Candidate exact fc0eb1517b19e26f8740361f0f37688e647cff9d; PID 840469, exit 1, 50.44s; unit jarvis-m03-admission-p0psrlud.service. Refus WS non authentifié PASS, événement natif owner_admitted présent; worker_lost et invalid_worker_frame, absence worker_bound, enfant 840705 exit 1, HTTP accepté 0 / rejeté 13; tâche/run encore running dans la dernière observation avant destruction de fixture. Cause racine UNKNOWN, aucune autorité worker, clôture, transport ou quiescence métier qualifiée. Compilation et prédicat 12/12 sur ARM PID 840457 exit0 (pas runtime natif). Cleanup unité PASS, staging vérifié/supprimé PID 840785 exit0. Aucun claim de calcul M03 restant; préflight non atomique, pas garantie de disponibilité générale. Reprise: isoler la provenance du frame invalide et des requêtes rejetées sans exposer de credential; ne pas relancer le candidat inchangé. Pas de modification main/ETAT, pas de promotion, budget additionnel engagé 0 EUR.
+
+- ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2B-TERMINAL.log: `2bf8ec576b36906ff1b7118640d328e8771f5c56`
+- ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2B-CLEANUP.log: `a42bf5bab5f45404d78414ab177fe12850b7b7dc`
+- ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2B-COMPILE.log: `74d455c95cdadd939755669b67e8daa0b6fe3a49`
