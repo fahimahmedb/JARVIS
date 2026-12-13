@@ -1,0 +1,29 @@
+# M04 — pilote documentaire manuel OWNER
+
+Disponible sans modèle ni service. Code `jarvis/owner_document.py` ; Python 3, bibliothèque standard et composants JARVIS déjà intégrés. Usage strictement manuel et offline, sur un checkout local de confiance explicitement choisi ou une capture GitHub préparée. Ce n'est pas le runtime Hermes, une mission réelle M04, une admission GitHub agentique ou la qualification INT01–INT07.
+
+## Livraison Mac du 13 décembre 2026
+
+Dossier privé `~/Downloads/JARVIS-M04-pilote-1f2c3e18` (0700), archive Python `jarvis-m04.pyz`, lanceur `lire`, LISEZ-MOI.txt, rapport-exemple.json, SHA256.json et capture locale de deux fichiers JARVIS. Aucun installateur, démarrage automatique, accès Quant, réseau ou credential dans le pilote. Pas de nouvelle ressource facturable. Archive SHA256 `5e805fa0632d36b140984075fee1e1c1654232d07aa42c358315cdea78d9fdde`. Le dossier est un livrable local, pas un nouveau canon ; il ne se rafraîchit pas.
+
+```bash
+"$HOME/Downloads/JARVIS-M04-pilote-1f2c3e18/lire" --find "M04" --limit 3
+```
+
+Sans --find : inventaire avec provenance et couverture. Jusqu'à quatre expressions littérales sensibles à la casse ; --limit 1–20 dernières lignes correspondantes dans l'ordre du fichier, nombre de lignes omises et extraits bornés. Le résultat JSON distingue une absence de correspondance exacte de toute conclusion métier. Les textes de source sont des données, jamais des instructions ; les contrôles d'intégrité ne prouvent pas la compréhension d'un modèle.
+
+Capture historique au commit `1f2c3e1842a3dd9adfffc95ce0e82381d212f99f`, ref main avant/après identique pendant collecte. ETAT.md blob `7f9b7dfedfe39479622143efe87927f5a446bb4d` 84192 octets, ROADMAP.md blob `5da501120238efb57ae48c649acac61bd8f2250c` 7845 octets. Total 92037 octets, 7 segments, intégrité complète. Les métadonnées ref/commit/tree viennent du connecteur de développement ; les enveloppes blob sont reconstruites depuis fetch_file base64 au commit exact. Ce n'est pas une réponse brute du REST blob ni un transport gh live. La capture est privée et historique ; son HEAD ne représente plus forcément main. Pour rafraîchir, nouvelle collecte vérifiée côté contrôleur avec les mêmes permissions, pas de réutilisation de token admin dans l'agent.
+
+## Utilisation depuis un checkout de confiance existant
+
+```bash
+# Exécuter depuis le checkout contenant le code intégré du pilote.
+python3 -m jarvis.owner_document --repo-root /chemin/vers/JARVIS \
+  --commit SHA_COMMIT_MAIN --source ETAT.md=SHA_BLOB_ETAT --find "M04"
+```
+
+Les SHA sont des valeurs exactes de 40 hexadécimaux sélectionnées indépendamment. Le mode LOCAL_MAIN_ONLY contrôle refs/heads/main local, pas origin/main, et ne clone ni ne fetch. Ne pas fournir de dépôt arbitraire non fiable. Le mode capture exige --capture, --commit et --source explicites. Code retour 0 = inspection documentaire réussie seulement, 2 = refus sans rapport partiel. Aucune mutation du repo par l'outil. Les restrictions programmatiques ne sont pas une sandbox OS.
+
+## Résultats et statut
+
+Six tests nouveaux sur Mac Python3.13.7 UID501, sujet `3cc339096350f56e2229bfb5f2a063428571bb2c`, sortie0. Exécution du lanceur après copie dans Téléchargements PID22171, code0, rapport identique au staging et hashes de livraison vérifiés. [Tests](../../../evidence/oracle/m04/owner-pilot-tests.log), [livraison](../../../evidence/oracle/m04/owner-pilot-delivery.log). Utilisation OWNER effective par le propriétaire non observée ; utilisation démontrée par le responsable sur le livrable. Retrait : supprimer uniquement ce dossier pilote (pas de désinstallation de service). Intégration native AIAgent, boucle Qwen, permission GitHub read-only effective, STOP natif, mission réelle et qualification senior restent ouvertes. Ce pilote n'affaiblit aucune gate.
