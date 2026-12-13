@@ -97,13 +97,20 @@ def main():
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--selftest",action="store_true")
     group.add_argument("--synthetic-fixture-json")
+    group.add_argument("--synthetic-fixture-stdin",action="store_true",help="Read at most 2048 UTF-8 bytes from stdin; synthetic fixtures only.")
     parser.add_argument("--candidate",choices=("A","B","PARK"))
     args=parser.parse_args()
     if args.selftest:
         if args.candidate is not None:parser.error("--candidate requires synthetic fixture")
         return selftest()
     try:
-        result=reference(parse_pilot_json(args.synthetic_fixture_json),args.candidate)
+        if args.synthetic_fixture_stdin:
+            raw=sys.stdin.buffer.read(2049)
+            if len(raw)>2048:raise ValueError("fixture too large")
+            raw=raw.decode("utf-8",errors="strict")
+        else:
+            raw=args.synthetic_fixture_json
+        result=reference(parse_pilot_json(raw),args.candidate)
     except (ValueError,TypeError):
         print(json.dumps({"scope":"synthetic_only","verdict":"BLOCK_INVALID_INPUT","execution_authorized":False},sort_keys=True))
         return 2
