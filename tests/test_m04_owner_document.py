@@ -128,4 +128,23 @@ class OwnerDocumentTests(unittest.TestCase):
         with self.assertRaisesRegex(Refusal,"OWNER_CAPTURE_HEAD_MISMATCH"):
             capture_reader(root,grant)
 
+    def test_search_page_navigation_and_exact_page(self):
+        report=self.inspect(queries=("BLOCK",),limit=1)
+        hit=report["sources"][0]["search"][0]["matches"][0]
+        self.assertEqual(hit["pages"],[3])
+        self.assertEqual(self.raw[hit["start_byte"]:hit["end_byte"]].decode(),hit["excerpt"])
+        rc,out,err=self.cli(("--page",self.path+"=3"))
+        self.assertEqual((rc,err),(0,""))
+        page=json.loads(out)["sources"][0]["requested_pages"][0]
+        self.assertIn("BLOCK late",page["text"])
+        self.assertEqual(page["text"].encode(),self.raw[page["start"]:page["end"]])
+
+    def test_page_scope_and_limits_fail_closed(self):
+        for extra in (("--page","other.md=0"),("--page",self.path+"=99"),
+                      ("--page",self.path+"=0","--page",self.path+"=0"),
+                      ("--find","a\x1bb"),("--page",self.path+"=no")):
+            rc,out,err=self.cli(extra)
+            self.assertEqual((rc,out),(2,""))
+            self.assertEqual(json.loads(err)["status"],"BLOCK")
+
 if __name__=="__main__":unittest.main()
