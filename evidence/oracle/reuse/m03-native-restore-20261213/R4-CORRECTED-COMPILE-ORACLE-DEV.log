@@ -1,0 +1,20 @@
+PRIMARY_M03_CORRECTED_COMPILE_AND_ORACLE 33961 501 3.13.7 3.50.4 59036 3304873bd353e06eeae0cc38908302ee6cabab4a
+PASS_CORRECTED_FULL_COMPILE_ONLY ed5e36d4296f9f0856d7acd52ce11eac7d762e1d 12f113cfd7aa3d6e563eb3f501aa8be093c040c9
+PASS_STAT_LOCAL_BINDING_PRESENT
+Traceback (most recent call last):
+  File "<string>", line 29, in <module>
+    assert snapshot()==("running",1,"claim","running",None,0)
+           ~~~~~~~~^^
+  File "exact-oracle-only", line 352, in completion_snapshot
+TypeError: connect() got multiple values for argument 'uri'
+Process 33961 finished. RED adapter, not native execution.
+PRIMARY 1171 3.13.5 3.46.1 EXTRACT 684 0x6fecddba f56ddfc664c89aa723106b2326169ac6bcf697a76fbd67336314869d820e9d5e
+PASS_ZERO
+PASS_OTHER_TASK_IGNORED
+PASS_EXACT_RUN_COUNT_ONE
+PASS_DUPLICATE_COUNT_TWO
+PASS_FOREIGN_RUN_REFUSED
+PASS_SCOPE_M03_R4_COMPLETION_ORACLE_REAL_SQLITE_ONLY
+65c4b432745c25f7efdfca7b044b18a6a1bc271f
+5c72777b585cfd9115dd0ad9d6e07c18ac99b28b
+PASS_OWN_SCRATCH_REMOVED
