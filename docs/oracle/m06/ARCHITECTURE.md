@@ -54,3 +54,6 @@ Ces corrections sont des critères de conception, aucun contrôle implémenté/t
 
 ## Dépendances et sortie
 M02 runtime/modèle non sélectionnés ; M03 autonomie, isolation, mode journal, droits et STOP runtime non qualifiés ; M04 premier projet réel non admis ; M05 mobile/auth et limites L09A non levées. L08/L10 PARK ; L11B BLOCK/UNKNOWN ; facturation globale UNKNOWN. Aucune promotion. Suite indépendante : matrice de recette T01–T16 et F24/F25/F29/F30, sans exécution. Réouverture sur changement matériel du runtime, des contraintes, des preuves de droit/coût ou échec d'un test ; reviewer distinct et coordinateur seul consolide ETAT.
+
+## Extension INT06 — compétence durable, non admise
+Réutiliser mémoire native/skills/GitHub et le contrat BA_L10_EXPERTISE.md, aucun deuxième canon. Une compétence est un comportement évalué, non un rôle ou une quantité de notes. Le gain doit se transférer à une nouvelle famille et survivre à restauration/versions/contradictions ; mesurer régression sur anciennes familles et temps de supervision. Préserver isolation, droits et budget ; pas d'auto-modification de politique, ni réentraînement coûteux présumé faisable.
