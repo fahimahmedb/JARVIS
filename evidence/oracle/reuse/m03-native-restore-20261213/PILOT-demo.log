@@ -1,0 +1,4 @@
+{"exit": 0, "issues": [], "reconcile_task_ids": [], "resume_authorized": false, "runs": 1, "scenario": "clean", "tasks": 4, "verdict": "CLEAR_COMPARISON_ONLY"}
+{"exit": 2, "issues": [], "reconcile_task_ids": ["new"], "resume_authorized": false, "runs": 2, "scenario": "interrupted", "tasks": 4, "verdict": "BLOCK"}
+{"exit": 2, "issues": ["ATTACHMENT_BYTES_CHANGED:1"], "reconcile_task_ids": [], "resume_authorized": false, "runs": 1, "scenario": "tampered", "tasks": 4, "verdict": "BLOCK"}
+PASS_SCOPE_M03_OPERATOR_PILOT_SYNTHETIC_3_OF_3
