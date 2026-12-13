@@ -1,0 +1,14 @@
+Transcription des sorties initiales complètes de Desktop Commander, processus terminés. La récupération ultérieure PID30954 renvoie No session found ; aucun rejeu pour reconstituer le journal.
+
+PID30931 (MacBook-Air.lan)
+{"blob": "88245cffa2522901ce25c4199c18b7e1ef5c199f", "bytes": 34263, "candidate_executed": false, "collector_executed": false, "compiled_new_layers": 4, "exact_delta": true, "old_candidate_recompiled": false, "python": "3.13.7", "scope": "PASS_SCOPE_M02_C2_R3_DELTA_COMPILE_ONLY", "seconds": 0.01368817500770092, "server_and_envelope_unchanged": true, "sha256": "07b788a7e2fdc4949e86fd41fb7520cdb251c8bcc1b01f09d8928ef434a64f81"}
+Process 30931 has finished execution.
+
+PID30954 (MacBook-Air.lan)
+{"python": "3.13.7", "reports": [{"cleanup": true, "copy_s": 0.003764774, "http_wall_s": null, "invocation": null, "native_totals": null, "qualified": false, "route_exit": 41, "source_blob": "3d7590fa0f76eed8fcc6c4e5309241b89d501625", "status": "PARSED", "transient_s": 23.025804765, "wall_s": 23.063748945}, {"cleanup": true, "copy_s": 0.003849773, "http_wall_s": null, "invocation": null, "native_totals": null, "qualified": false, "route_exit": 41, "source_blob": "32a0b39b216af79dd8e7454155b59a0939815275", "status": "PARSED", "transient_s": 110.564940272, "wall_s": 110.600336557}, {"cleanup": true, "copy_s": 0.003404093, "http_wall_s": null, "invocation": "044838dedc99473d84138517641cf257", "native_totals": null, "qualified": false, "route_exit": 0, "source_blob": "21e9e76c08190ac1d5a755a4ecee47eaa3ed6b63", "status": "PARSED", "transient_s": 23.030412284, "wall_s": 23.065935491}], "scope": "M02_M01_CONSUMER_NEW_DIAGNOSTIC_ARCHIVES_ONLY", "source": "0c1883c73ccdda879b99e98b65f68dc40e4faf1b"}
+PASS_SCOPE_M02_M01_DIAGNOSTIC_R3_REPORT_ONLY
+Process 30954 has finished execution.
+
+PID840118 (quant-p0-targer)
+{"c2_disk_margin_bytes": -1934713101, "c2_disk_snapshot_pass": false, "candidate_executed": false, "fs": {"/var/lib/jarvis-qual": {"available_bytes": 22221496320, "f_bavail": 5425170, "f_frsize": 4096, "st_dev": 2049}, "/var/tmp": {"available_bytes": 22221496320, "f_bavail": 5425170, "f_frsize": 4096, "st_dev": 2049}}, "own_scratch_absent": 3, "own_units_terminal": 3, "pid": 840118, "protected_evidence_touched": false, "removed_stage_files": 3, "same_fs": true, "scope": "PASS_SCOPE_M02_OWN_STAGE_CLEANUP_ONLY", "stage_absent": true, "utc": "2026-12-13T18:51:06.561368+00:00"}
+Process 840118 has finished execution.
