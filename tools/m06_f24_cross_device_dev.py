@@ -46,6 +46,7 @@ def cleanup(path):
 def produce():
     root=Path(tempfile.mkdtemp(prefix=PREFIX,dir="/dev/shm"))
     key_root(root)
+    print("KEY_ROOT="+str(root),flush=True)
     key=secrets.token_urlsafe(32).encode()
     try:
         with tempfile.TemporaryDirectory(prefix="m06-f24-durable-",dir="/dev/shm") as temp:
@@ -57,7 +58,6 @@ def produce():
             durable.durable_write(root/"receipt-sha256",sha(data["receipt.json"]).encode())
         assert not scratch.exists()
         assert {p.name for p in root.iterdir()}=={"fixture-key","receipt-sha256"}
-        print("KEY_ROOT="+str(root),flush=True)
         print("PRODUCER_ARCHIVE_SHA256="+sha(data["backup.gpg"]),flush=True)
         print("PRODUCER_RECEIPT_SHA256="+sha(data["receipt.json"]),flush=True)
         print("PRODUCER_SOURCE_AND_ARCHIVE_ABSENT",not scratch.exists(),flush=True)
