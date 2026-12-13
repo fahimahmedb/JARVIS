@@ -1,0 +1,18 @@
+diff --git a/hermes_cli/web_routers/profiles.py b/hermes_cli/web_routers/profiles.py
+--- a/hermes_cli/web_routers/profiles.py
++++ b/hermes_cli/web_routers/profiles.py
+@@ -31,6 +31,7 @@
+ 
+ import anyio
+-from fastapi import APIRouter, Body, HTTPException, Query, Request
++from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request
+ from fastapi.responses import FileResponse
++from hermes_cli.web_server_surface import route_on
+ 
+ from hermes_cli.session_listing import subagent_listing_scope
+@@ -1109,4 +1110,4 @@
+ 
+-@router.post("/api/profiles/{name}/open-terminal")
++@router.post("/api/profiles/{name}/open-terminal", dependencies=[Depends(route_on("host_maintenance"))])
+ async def open_profile_terminal_endpoint(name: str):
+     with _profile_errors("POST /api/profiles/%s/open-terminal failed", name):
