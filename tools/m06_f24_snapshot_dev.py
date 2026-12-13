@@ -124,11 +124,10 @@ def run_case(scope, name, strict):
         root = home / "state-snapshots"
         create = scope["create_quick_snapshot"]
         opts = {"strict": True} if strict else {}
-        first = create(hermes_home=home, keep=1, **opts)
+        first = create(label="baseline", hermes_home=home, keep=1, **opts)
         if not first:
             raise AssertionError("BASELINE_FIXTURE_NOT_CREATED")
-        old = root / "20000101-000000-complete"
-        (root / first).rename(old)
+        old = root / first
         old_inventory = inventory(old)
         if set(old_inventory) != set(REQUIRED) | {"manifest.json"}:
             raise AssertionError("BASELINE_FIXTURE_INCOMPLETE")
@@ -152,7 +151,7 @@ def run_case(scope, name, strict):
         try:
             shutil.copy2 = injected
             result = create(
-                hermes_home=home, keep=1,
+                label="candidate", hermes_home=home, keep=1,
                 max_file_size=64 if name == "oversize" else None, **opts
             )
         finally:
