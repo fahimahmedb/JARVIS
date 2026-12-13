@@ -1,0 +1,19 @@
+SOURCE basic 5e430a38fb680b2d18b9e849af1c408bccadb51e ec9f848b1a4cc34d8398d0364d144711f117d39d531d119ce9c703a8fb79e618
+SOURCE shared fbdeecb7005061120c9b47d875d0d121630423ca 78611a8e931644f3bacf98e08247f3cd79b5c770950287f5758dfffea039691e
+SOURCE boundary 4cd1aee5a80170aa921783e00edf5d9dff870bd4 37bad4fe17e4a708414bac4595d347616f2f5b72f236596067ba131306672cda
+SOURCE tickets e7b1098c7308d431aa03309c071700dcdd9cd3b2 c0a1a63623df7c7291d06a85c18f583ab112fa8b73ccc6359bbdbbd938f376a7
+test_counterexample_desktop_env_exempts_loopback_gate (__main__.NativeAuthTests.test_counterexample_desktop_env_exempts_loopback_gate) ... ok
+test_counterexample_rollback_and_native_key_rotation (__main__.NativeAuthTests.test_counterexample_rollback_and_native_key_rotation) ... ok
+test_counterexample_ticket_store_not_session_revocation (__main__.NativeAuthTests.test_counterexample_ticket_store_not_session_revocation) ... ok
+test_native_expiration_and_refresh (__main__.NativeAuthTests.test_native_expiration_and_refresh) ... ok
+test_native_host_boundary (__main__.NativeAuthTests.test_native_host_boundary) ... ok
+test_native_logout_survives_provider_restart (__main__.NativeAuthTests.test_native_logout_survives_provider_restart) ... ok
+test_native_password_and_token_kinds (__main__.NativeAuthTests.test_native_password_and_token_kinds) ... ok
+test_native_private_proxy_engages_gate (__main__.NativeAuthTests.test_native_private_proxy_engages_gate) ... ok
+test_native_ws_ticket_concurrent_consume (__main__.NativeAuthTests.test_native_ws_ticket_concurrent_consume) ... ok
+test_native_ws_ticket_single_use_and_expiry (__main__.NativeAuthTests.test_native_ws_ticket_single_use_and_expiry) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.628s
+
+OK
