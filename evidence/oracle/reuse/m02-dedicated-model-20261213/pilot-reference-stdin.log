@@ -1,0 +1,6 @@
+M02 bounded stdin connector, no model, no benchmark, no installation.
+Source commit c636fa79428aa78c92696d54c00f0c9d96d6f041 blob 1b3de15cbc139af4231f41b84dd816100250bad7
+Process started with PID 24923 (shell: /bin/zsh)
+PASS_SCOPE_M02_STDIN_CONNECTOR_ONLY 11 source_sha256 7bf6e6bd3f5312d2b9ec4da91c8058b9a6328ff1c5776a2b12838046aaf4ea0e
+Process 24923 finished execution on MacBook-Air.lan.
+Executed: exact equality of old argv and new stdin outputs; candidate A/B/PARK checks; 6 invalid inputs (empty, malformed UTF-8, 2049 bytes, 100000 bytes, duplicate key, unexpected path field); mutually exclusive flags reject. Temporary directory removed by context manager. No model or real project data.
