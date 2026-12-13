@@ -1,0 +1,33 @@
+M04_SOURCE_COMMIT d9196f1d64596e177740053e8749bf41d205f502
+SOURCE_OK jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+SOURCE_OK jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SOURCE_OK jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+SOURCE_OK jarvis/memory.py d2082b3e6d81836a878d6eea5275d28a628ce542
+SOURCE_OK jarvis/github_document.py a09839bec3ac03d54641e800236d88f05c2aa7dc
+SOURCE_OK jarvis/owner_document.py d799b845013d5b5e3c98d4a777f6da9523e5ee24
+SOURCE_OK tests/test_m04_live_owner.py af91024a7d34d1575c4e4c9061585596451689e7
+SOURCE_OK tests/test_m04_owner_document.py af06d721bf04eec34b2c72b150189f68d5e92118
+SOURCE_OK tests/test_m04_github_reader.py a9bc739cba5fba73f6582f46c9c63b0e000487d9
+ENV x86_64 3.13.7 501
+test_classic_token_and_accidental_arg_not_echoed (test_m04_live_owner.LiveOwnerTests.test_classic_token_and_accidental_arg_not_echoed) ... ok
+test_exact_live_get_and_no_persistence (test_m04_live_owner.LiveOwnerTests.test_exact_live_get_and_no_persistence) ... ok
+test_missing_confirmation_and_invalid_grant_before_secret (test_m04_live_owner.LiveOwnerTests.test_missing_confirmation_and_invalid_grant_before_secret) ... ok
+test_no_terminal_and_echo_fallback_refused (test_m04_live_owner.LiveOwnerTests.test_no_terminal_and_echo_fallback_refused) ... ok
+test_real_pty_hidden_input (test_m04_live_owner.LiveOwnerTests.test_real_pty_hidden_input) ... ok
+test_transport_refusal_and_drift_no_partial_output (test_m04_live_owner.LiveOwnerTests.test_transport_refusal_and_drift_no_partial_output) ... ok
+test_capture_reader_with_real_git_objects_and_scope (test_m04_owner_document.OwnerDocumentTests.test_capture_reader_with_real_git_objects_and_scope) ... ok
+test_cli_json_escapes_control_characters (test_m04_owner_document.OwnerDocumentTests.test_cli_json_escapes_control_characters) ... ok
+test_cli_refusal_has_no_partial_success (test_m04_owner_document.OwnerDocumentTests.test_cli_refusal_has_no_partial_success) ... ok
+test_complete_inventory_and_bounded_late_matches (test_m04_owner_document.OwnerDocumentTests.test_complete_inventory_and_bounded_late_matches) ... ok
+test_page_scope_and_limits_fail_closed (test_m04_owner_document.OwnerDocumentTests.test_page_scope_and_limits_fail_closed) ... ok
+test_ref_drift_across_documents_refuses (test_m04_owner_document.OwnerDocumentTests.test_ref_drift_across_documents_refuses) ... ok
+test_request_limits_and_bad_blob (test_m04_owner_document.OwnerDocumentTests.test_request_limits_and_bad_blob) ... ok
+test_search_page_navigation_and_exact_page (test_m04_owner_document.OwnerDocumentTests.test_search_page_navigation_and_exact_page) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 10.157s
+
+OK
+M04_LIVE_RESULT 14 0 0 0
+
+M04_LIVE_EXIT 0
