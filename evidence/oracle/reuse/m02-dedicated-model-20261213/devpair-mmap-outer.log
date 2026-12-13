@@ -1,0 +1,109 @@
+EVIDENCE_DIR /var/tmp/jarvis-m02-evidence-_xjli8nb
+M02_PHASE preflight START wall_ns 1797169056635937659 monotonic_ns 4674214668273986
+HOST_MEMORY_BEFORE_KIB 8887248
+M02_PHASE preflight END wall_ns 1797169056641096839 monotonic_ns 4674214673432766
+M02_PHASE copy_inputs START wall_ns 1797169056642683726 monotonic_ns 4674214675019333
+INPUTS_COPIED /var/lib/jarvis-qual/m02-input-kb5hmeta
+M02_PHASE copy_inputs END wall_ns 1797169226363189279 monotonic_ns 4674384395525606
+M02_PHASE prepare_envelope START wall_ns 1797169233838766813 monotonic_ns 4674391871102740
+APP_PRIVATE_DESTINATION /var/tmp/jarvis-m02-isolation-0wpekcxf/scratch
+M02_PHASE prepare_envelope END wall_ns 1797169243279522358 monotonic_ns 4674401311858285
+M02_PHASE transient_execution START wall_ns 1797169243282748410 monotonic_ns 4674401315084137
+BEGIN_M02_TRANSIENT_CANARY jarvis-m02-model-0wpekcxf.service
+ENVELOPE_PROPERTIES {'User': '994', 'Group': '987', 'SupplementaryGroups': '', 'RootDirectory': '/var/tmp/jarvis-m02-isolation-0wpekcxf/root', 'WorkingDirectory': '/scratch', 'MountAPIVFS': 'yes', 'BindReadOnlyPaths': '/usr/bin:/usr/bin /usr/lib:/usr/lib /usr/share:/usr/share /var/lib/jarvis-qual/m02-input-kb5hmeta/model.gguf:/input/model.gguf /var/lib/jarvis-qual/m02-input-kb5hmeta/runtime.tar.gz:/input/runtime.tar.gz /var/lib/jarvis-qual/hermes-source:/input/source /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/store:/scratch/store /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/manager:/scratch/manager /var/lib/jarvis-qual/app-qual-20261213-0152-r4/app:/scratch/app', 'BindPaths': '/var/tmp/jarvis-m02-isolation-0wpekcxf/scratch:/scratch', 'ReadOnlyPaths': '/', 'ReadWritePaths': '/scratch', 'PrivateNetwork': 'yes', 'PrivateIPC': 'yes', 'PrivateDevices': 'yes', 'PrivateMounts': 'yes', 'ProtectProc': 'invisible', 'ProcSubset': 'pid', 'ProtectSystem': 'strict', 'ProtectControlGroups': 'yes', 'ProtectKernelTunables': 'yes', 'ProtectKernelModules': 'yes', 'NoNewPrivileges': 'yes', 'CapabilityBoundingSet': '', 'AmbientCapabilities': '', 'RestrictNamespaces': 'yes', 'RestrictSUIDSGID': 'yes', 'LockPersonality': 'yes', 'RestrictAddressFamilies': 'AF_UNIX AF_INET AF_INET6', 'MemoryMax': '4608M', 'MemorySwapMax': '0', 'CPUQuota': '50%', 'TasksMax': '24', 'Nice': '19', 'IOSchedulingClass': 'idle', 'IOWeight': '1', 'LimitNOFILE': '128', 'LimitCORE': '0', 'LimitFSIZE': '128M', 'RuntimeMaxSec': '1260s', 'TimeoutStartSec': '15s', 'TimeoutStopSec': '5s', 'KillMode': 'control-group', 'UMask': '0077'}
+Running as unit: jarvis-m02-model-0wpekcxf.service; invocation ID: 7dd396c9b3804b31815055d6d6dd1bfc
+M02_PHASE isolation START wall_ns 1797169243359984710 monotonic_ns 4674401392320677
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532646
+PASS_PRIVATE_NAMESPACE net 4026532526
+PASS_PRIVATE_NAMESPACE ipc 4026532645
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 4831838208 0 24 50000 100000
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION
+M02_PHASE isolation END wall_ns 1797169243361135795 monotonic_ns 4674401393471402
+M02_PHASE model_child START wall_ns 1797169243361144995 monotonic_ns 4674401393480202
+M02_PHASE pin START wall_ns 1797169243465008998 monotonic_ns 4674401497345085
+PASS_PIN runtime.tar.gz 14054733 263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e
+PASS_PIN model.gguf 3032091584 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
+M02_PHASE pin END wall_ns 1797169247389872952 monotonic_ns 4674405422209319
+M02_PHASE extract START wall_ns 1797169247389880712 monotonic_ns 4674405422215919
+M02_PHASE extract END wall_ns 1797169247991394206 monotonic_ns 4674406023730053
+M02_PHASE version START wall_ns 1797169247991413166 monotonic_ns 4674406023748413
+RUNTIME_VERSION 0 version: 0.7.0-dev (build 11742, commit 4c3c5810f)
+built with GNU 14.2.0 for Linux aarch64
+
+MODEL_COMMAND ['/scratch/runtime/llama-b11742/llama-server', '--model', '/input/model.gguf', '--host', '127.0.0.1', '--port', '8081', '--alias', 'jarvis-qwen35-4b', '--ctx-size', '65536', '--parallel', '1', '--threads', '1', '--threads-batch', '1', '--threads-http', '1', '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--flash-attn', 'on', '--jinja', '--no-ui', '--no-agent', '--no-ui-mcp-proxy', '--no-warmup', '--load-mode', 'mmap']
+M02_PHASE version END wall_ns 1797169254067431179 monotonic_ns 4674412099767186
+M02_PHASE startup START wall_ns 1797169254067440899 monotonic_ns 4674412099776106
+PASS_MODEL_HEALTH_LOCAL {'status': 'ok'}
+M02_PHASE startup END wall_ns 1797169272847959565 monotonic_ns 4674430880295452
+M02_PHASE endpoint START wall_ns 1797169272847968965 monotonic_ns 4674430880304172
+PASS_MODEL_LOOPBACK_LISTENER ['0100007F:1F91']
+M02_PHASE endpoint END wall_ns 1797169272849844492 monotonic_ns 4674430882180299
+M02_PHASE hermes_dev START wall_ns 1797169272849852772 monotonic_ns 4674430882187979
+PASS_DEV_HERMES_SOURCE_AND_PYTHON_PINS
+DEV_FIXTURE_SHA256 8c1f4236cd3e41105fa93637eeb7773b94410aa0c29479dab8625b8bf917c645
+Traceback (most recent call last):
+  File "/fixture/hermes_dev.py", line 64, in <module>
+    need(set(agent.valid_tool_names)=={'lookup_receipt'},'DEV_NATIVE_TOOL_ALLOWLIST')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/fixture/hermes_dev.py", line 5, in need
+    if not ok: raise RuntimeError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: DEV_NATIVE_TOOL_ALLOWLIST
+DEV_HERMES_PROCESS_EXIT 1
+M02_PHASE hermes_dev FAIL wall_ns 1797169292095546168 monotonic_ns 4674450127882175
+BLOCK_M02_DEDICATED_MODEL RuntimeError DEV_HERMES_EXIT_1
+M02_PHASE model_teardown START wall_ns 1797169292095564648 monotonic_ns 4674450127899855
+OWN_MODEL_PROCESS_EXIT 0
+MODEL_LOG_TAIL 0.00.001.557 I srv  llama_server: initializing ...
+0.00.016.205 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.017.340 I srv  init_listene: The UI is disabled
+0.00.017.346 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.017.578 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.020.754 I srv    load_model: loading model '/input/model.gguf'
+0.16.693.996 I cmn          init: llama threadpool init, n_threads = 1
+0.17.981.373 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'false'
+0.17.989.638 I srv  llama_server: model loaded
+0.17.989.652 I srv  llama_server: listening on http://127.0.0.1:8081
+0.37.594.696 I srv    operator(): operator(): cleaning up before exit...
+
+M02_PHASE model_teardown END wall_ns 1797169292910458959 monotonic_ns 4674450942795046
+Traceback (most recent call last):
+  File "/fixture/model_qual.py", line 74, in <module>
+    need(p.returncode==0,"DEV_HERMES_EXIT_"+str(p.returncode))
+  File "/fixture/model_qual.py", line 9, in need
+    if not ok: raise RuntimeError(label)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: DEV_HERMES_EXIT_1
+M02_PHASE model_child FAIL wall_ns 1797169292948891508 monotonic_ns 4674450981227715
+BLOCK_M02_MODEL_EXECUTION RuntimeError MODEL_QUAL_EXIT_1
+Finished with result: exit-code
+Main processes terminated with: code=exited/status=41
+Service runtime: 49.648s
+CPU time consumed: 21.302s
+Memory peak: 4.3G
+Memory swap peak: 0B
+
+HOST_MEMORY_MIN_KIB 4479840 AFTER 8874560
+TRANSIENT_SYSTEMD_RUN_EXIT 41
+M02_PHASE transient_execution FAIL wall_ns 1797169293324819841 monotonic_ns 4674451357155768
+M02_PHASE cleanup START wall_ns 1797169293326754129 monotonic_ns 4674451359089696
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+MODEL_LOG_PRESERVED True
+PASS_OWN_TRANSIENT_CLEANUP
+M02_PHASE cleanup END wall_ns 1797169293501935926 monotonic_ns 4674451534272333
+M02_MODEL_ROUTE_EXIT 41

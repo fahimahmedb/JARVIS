@@ -1,0 +1,36 @@
+[Reading last 31 lines (total: 31 lines)]
+
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+WITNESS_BLOB ed0507e13c7448440540e85f412028e767fc2dcf UID 994 GID 987
+PIN backup_restore.py a11030d132351ca817f0abb7f8ca14f493e0da94
+PIN backup.py 9a811b99d1112bf755cf1d6f16703408d71fe499
+NATIVE missing result True native_calls 1 outputs ['boards/A.md', 'config.yaml']
+NATIVE same_size_corrupt result True native_calls 1 outputs ['boards/A.md', 'boards/B.md', 'config.yaml']
+NATIVE manifest_omission result True native_calls 1 outputs ['boards/A.md', 'config.yaml']
+Failed to restore boards/B.md: synthetic copy error
+NATIVE copy_error result True native_calls 1 outputs ['boards/A.md', 'config.yaml']
+GUARDED nominal result True native_calls 1 outputs ['boards/A.md', 'boards/B.md', 'config.yaml']
+GUARDED missing result False native_calls 0 outputs []
+GUARDED same_size_corrupt result False native_calls 0 outputs []
+GUARDED manifest_omission result False native_calls 0 outputs []
+GUARDED traversal result False native_calls 0 outputs []
+GUARDED unlisted result False native_calls 0 outputs []
+GUARDED symlink result False native_calls 0 outputs []
+GUARDED hardlink result False native_calls 0 outputs []
+GUARDED nonfresh result False native_calls 0 outputs ['config.yaml']
+GUARDED no_inventory result False native_calls 0 outputs []
+Failed to restore boards/B.md: synthetic copy error
+GUARDED copy_error result False native_calls 1 outputs ['boards/A.md', 'config.yaml']
+PASS_NATIVE_FALSE_SUCCESS_REPRODUCED=4/4
+PASS_GUARDED_NON_DB_RESTORE=11/11
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+M06_RESTORE_EXIT=0
+✅ Process completed with exit code 0 (runtime: 1.52s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

@@ -13,6 +13,104 @@ HEX40=re.compile(r"[0-9a-f]{40}\Z")
 HEX64=re.compile(r"[0-9a-f]{64}\Z")
 FIELDS={"op","name","expected","source_sha","label","priority","capability"}
 
+# Controller-owned grant for a trusted synthetic Git repository.
+# Not a credential, runtime tool registration or real-project admission.
+def _document_path(path):
+    return (isinstance(path, str) and 0 < len(path) <= 512
+            and all(SAFE_NAME.fullmatch(part) for part in path.split("/")))
+
+@dataclass(frozen=True)
+class DocumentGrant:
+    project: str
+    commit: str
+    sources: tuple[tuple[str, str], ...]
+
+    def __post_init__(self):
+        if (not isinstance(self.project, str) or not SAFE_NAME.fullmatch(self.project)
+                or not isinstance(self.commit, str) or not HEX40.fullmatch(self.commit)
+                or type(self.sources) is not tuple or not 1 <= len(self.sources) <= 20):
+            raise Refusal("INVALID_DOCUMENT_GRANT")
+        seen = set()
+        for item in self.sources:
+            if (type(item) is not tuple or len(item) != 2 or not _document_path(item[0])
+                    or not isinstance(item[1], str) or not HEX40.fullmatch(item[1])
+                    or item[0] in seen):
+                raise Refusal("INVALID_DOCUMENT_GRANT")
+            seen.add(item[0])
+
+@dataclass(frozen=True)
+class TextSegment:
+    start: int
+    end: int
+    text: str
+
+@dataclass(frozen=True)
+class PinnedDocument:
+    project: str
+    commit: str
+    path: str
+    blob: str
+    sha256: str
+    size: int
+    segments: tuple[TextSegment, ...]
+
+# Consumer-side coverage proof. No assertion about live HEAD, model attention or
+# tool identity follows from reconstructing a pinned Git blob.
+DOCUMENT_SEGMENT_BYTES = 16384
+# A UTF-8 boundary can move a cut back by at most three bytes.
+MAX_DOCUMENT_SEGMENTS = (MAX_BYTES + DOCUMENT_SEGMENT_BYTES - 4) // (DOCUMENT_SEGMENT_BYTES - 3)
+DOCUMENT_PAGE_FIELDS = frozenset({"commit","path","source_blob","source_sha256","source_bytes",
+                                  "segment_count","index","start","end","segment_sha256","text"})
+
+def verify_document_pages(grant: DocumentGrant, path: str, pages) -> PinnedDocument:
+    """Reconstruct only a complete ordered document matching the controller grant."""
+    if (type(grant) is not DocumentGrant or not _document_path(path)
+            or path not in dict(grant.sources)):
+        raise Refusal("DOCUMENT_COVERAGE_SCOPE")
+    if type(pages) not in (tuple,list) or not 1 <= len(pages) <= MAX_DOCUMENT_SEGMENTS:
+        raise Refusal("DOCUMENT_COVERAGE_COUNT")
+    blob = dict(grant.sources)[path]
+    segments = []
+    raw = bytearray()
+    identity = None
+    for i, page in enumerate(pages):
+        if type(page) is not dict or set(page) != DOCUMENT_PAGE_FIELDS:
+            raise Refusal("DOCUMENT_COVERAGE_SCHEMA")
+        if (page["commit"],page["path"],page["source_blob"]) != (grant.commit,path,blob):
+            raise Refusal("DOCUMENT_COVERAGE_SCOPE")
+        size,count,sha = page["source_bytes"],page["segment_count"],page["source_sha256"]
+        if (type(size) is not int or not 0 <= size <= MAX_BYTES
+                or type(count) is not int or not 0 <= count <= MAX_DOCUMENT_SEGMENTS
+                or not isinstance(sha,str) or not HEX64.fullmatch(sha)):
+            raise Refusal("DOCUMENT_COVERAGE_SCHEMA")
+        if identity is None:
+            identity = (size,count,sha)
+        if identity != (size,count,sha) or len(pages) != max(1,count):
+            raise Refusal("DOCUMENT_COVERAGE_COUNT")
+        index,start,end,content = page["index"],page["start"],page["end"],page["text"]
+        if (type(index) is not int or index != i or type(start) is not int
+                or type(end) is not int or start != len(raw) or not isinstance(content,str)
+                or len(content) > DOCUMENT_SEGMENT_BYTES):
+            raise Refusal("DOCUMENT_COVERAGE_OFFSETS")
+        try:
+            chunk = content.encode("utf-8")
+        except UnicodeError as exc:
+            raise Refusal("DOCUMENT_COVERAGE_UTF8") from exc
+        if (len(chunk) > DOCUMENT_SEGMENT_BYTES or end != start+len(chunk) or end > size
+                or (count == 0 and (size != 0 or chunk)) or (count > 0 and not chunk)):
+            raise Refusal("DOCUMENT_COVERAGE_OFFSETS")
+        if page["segment_sha256"] != digest(chunk):
+            raise Refusal("DOCUMENT_COVERAGE_SEGMENT_HASH")
+        raw.extend(chunk)
+        if count:
+            segments.append(TextSegment(start,end,content))
+    data = bytes(raw)
+    size,count,sha = identity
+    actual_blob = hashlib.sha1(("blob "+str(len(data))+chr(0)).encode()+data).hexdigest()
+    if len(data) != size or digest(data) != sha or actual_blob != blob:
+        raise Refusal("DOCUMENT_COVERAGE_IDENTITY")
+    return PinnedDocument(grant.project,grant.commit,path,blob,sha,size,tuple(segments))
+
 @dataclass(frozen=True)
 class SourceTask:
     spec: dict
@@ -60,8 +158,8 @@ class GitMemory:
     def assert_current(self,snapshot):
         if snapshot.project!=self.project or self.head()!=snapshot.commit:
             raise Refusal("CANONICAL_HEAD_DRIFT")
-    def _blob(self,commit,name,limit):
-        if not HEX40.fullmatch(commit) or not SAFE_NAME.fullmatch(name):
+    def _blob(self,commit,name,limit,*,nested=False):
+        if not HEX40.fullmatch(commit) or not (_document_path(name) if nested else SAFE_NAME.fullmatch(name)):
             raise Refusal("INVALID_OBJECT_PATH")
         raw=self._git("ls-tree","-z",commit,"--",name,limit=4096)
         entries=raw.split(b"\0")
@@ -79,6 +177,34 @@ class GitMemory:
         if len(data)!=n or check!=oid:
             raise Refusal("GIT_OBJECT_IDENTITY_MISMATCH")
         return oid,data
+    def read_document(self, grant: DocumentGrant, path: str) -> PinnedDocument:
+        """Read a controller-granted text blob in a trusted synthetic repository."""
+        if type(grant) is not DocumentGrant or grant.project != self.project:
+            raise Refusal("DOCUMENT_PROJECT_NOT_GRANTED")
+        if not _document_path(path) or path not in dict(grant.sources):
+            raise Refusal("DOCUMENT_PATH_NOT_GRANTED")
+        if self.head() != grant.commit:
+            raise Refusal("CANONICAL_HEAD_DRIFT")
+        oid, data = self._blob(grant.commit, path, MAX_BYTES, nested=True)
+        if oid != dict(grant.sources)[path]:
+            raise Refusal("DOCUMENT_BLOB_MISMATCH")
+        try:
+            data.decode("utf-8")
+        except UnicodeError as exc:
+            raise Refusal("DOCUMENT_NOT_UTF8") from exc
+        segments = []
+        start = 0
+        while start < len(data):
+            end = min(start + DOCUMENT_SEGMENT_BYTES, len(data))
+            while end < len(data) and data[end] & 0xC0 == 0x80:
+                end -= 1
+            segments.append(TextSegment(start, end, data[start:end].decode("utf-8")))
+            start = end
+        if self.head() != grant.commit:
+            raise Refusal("CANONICAL_HEAD_DRIFT")
+        return PinnedDocument(self.project, grant.commit, path, oid,
+                              digest(data), len(data), tuple(segments))
+
     def snapshot(self):
         head=self.head()
         manifest,raw=self._blob(head,"jarvis.json",65536)

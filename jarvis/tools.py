@@ -4,9 +4,12 @@ import ast
 import time
 from dataclasses import dataclass
 from .core import Store, Refusal, SAFE_NAME, canonical, digest, observe
-from .memory import GitMemory, HEX40, HEX64
+from .memory import GitMemory, DocumentGrant, HEX40, HEX64
 from .pilot import Workspace, synthetic_id
 TOOL_NAMES=frozenset({"git.manifest","git.source","python.syntax","task.verify","project.status"})
+DOCUMENT_TOOL="git.document"
+# Explicit opt-in; legacy TOOL_NAMES grants do not gain document access.
+SUPPORTED_TOOLS=TOOL_NAMES | {DOCUMENT_TOOL}
 ROLES=frozenset({"coordinateur","ba","architecte","builder","qa","researcher","assistant","reviewer"})
 
 @dataclass(frozen=True)
@@ -15,28 +18,67 @@ class Grant:
     projects:frozenset[str]
     tools:frozenset[str]
     def __post_init__(self):
-        if self.role not in ROLES or not isinstance(self.projects,frozenset) or not self.projects or not all(synthetic_id(x) for x in self.projects) or not isinstance(self.tools,frozenset) or not self.tools<=TOOL_NAMES:
+        if self.role not in ROLES or not isinstance(self.projects,frozenset) or not self.projects or not all(synthetic_id(x) for x in self.projects) or not isinstance(self.tools,frozenset) or not self.tools<=SUPPORTED_TOOLS:
             raise Refusal("INVALID_TOOL_GRANT")
 
 class ToolBroker:
-    def __init__(self,workspace:Workspace,grant:Grant):
+    def __init__(self,workspace:Workspace,grant:Grant,*,document_grants=()):
         self.workspace=workspace
         self.grant=grant
+        if (type(document_grants) is not tuple
+                or any(type(g) is not DocumentGrant or g.project not in grant.projects for g in document_grants)
+                or len({g.project for g in document_grants})!=len(document_grants)
+                or bool(document_grants)!=(DOCUMENT_TOOL in grant.tools)):
+            raise Refusal("INVALID_DOCUMENT_GRANT_BINDING")
+        self._document_grants=document_grants
+
+    def _assert_document_running(self, project):
+        # Synthetic Store only; future native runtime must supply its own effective STOP guard.
+        with Store(self.workspace.db,self.workspace.cache) as store:
+            state=store.status()
+        p=next((x for x in state["projects"] if x["id"]==project),None)
+        if p is None:
+            raise Refusal("DOCUMENT_PROJECT_STATE_UNKNOWN")
+        if state["global_stop"] or p["stopped"]:
+            raise Refusal("DOCUMENT_PROJECT_STOPPED")
+
+    def _document_page(self, project, repo, args):
+        grant=next((g for g in self._document_grants if g.project==project),None)
+        index=args["index"]
+        if grant is None or args["commit"]!=grant.commit or type(index) is not int or index<0:
+            raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
+        self._assert_document_running(project)
+        doc=GitMemory(self.workspace.repos,repo,project).read_document(grant,args["path"])
+        count=len(doc.segments)
+        if count==0 and index==0:
+            start,end,content=0,0,""
+        elif index<count:
+            seg=doc.segments[index]
+            start,end,content=seg.start,seg.end,seg.text
+        else:
+            raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
+        self._assert_document_running(project)
+        return {"commit":doc.commit,"path":doc.path,"source_blob":doc.blob,
+                "source_sha256":doc.sha256,"source_bytes":doc.size,
+                "segment_count":count,"index":index,"start":start,"end":end,
+                "segment_sha256":digest(content.encode("utf-8")),"text":content}
     def invoke(self,request):
         if not isinstance(request,dict) or set(request)!={"tool","project","args"}:
             raise Refusal("INVALID_TOOL_REQUEST")
         tool,project,args=request["tool"],request["project"],request["args"]
-        if not isinstance(tool,str) or tool not in TOOL_NAMES or tool not in self.grant.tools or not isinstance(project,str) or project not in self.grant.projects:
+        if not isinstance(tool,str) or tool not in SUPPORTED_TOOLS or tool not in self.grant.tools or not isinstance(project,str) or project not in self.grant.projects:
             raise Refusal("TOOL_OR_PROJECT_NOT_GRANTED")
         if not isinstance(args,dict):
             raise Refusal("INVALID_TOOL_ARGS")
         catalog={p["project"]:p["repo"] for p in self.workspace.catalog()}
         if project not in catalog:
             raise Refusal("PROJECT_NOT_ADMITTED")
-        expected={"git.manifest":set(),"git.source":{"name","commit"},"python.syntax":{"name","commit"},"task.verify":{"task_id"},"project.status":set()}[tool]
+        expected={"git.manifest":set(),"git.source":{"name","commit"},"python.syntax":{"name","commit"},"task.verify":{"task_id"},"project.status":set(),DOCUMENT_TOOL:{"path","commit","index"}}[tool]
         if set(args)!=expected:
             raise Refusal("INVALID_TOOL_ARGS")
-        if tool.startswith("git.") or tool=="python.syntax":
+        if tool==DOCUMENT_TOOL:
+            result=self._document_page(project,catalog[project],args)
+        elif tool.startswith("git.") or tool=="python.syntax":
             snap=GitMemory(self.workspace.repos,catalog[project],project).snapshot()
             base={"commit":snap.commit,"manifest_blob":snap.manifest_blob}
             if tool=="git.manifest":

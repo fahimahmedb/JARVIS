@@ -1,0 +1,76 @@
+===== Oracle PID 822669 =====
+[Reading last 18 lines (total: 18 lines)]
+
+test_ambiguous_mount (__main__.CgroupProbeTests.test_ambiguous_mount) ... ok
+test_invalid_membership (__main__.CgroupProbeTests.test_invalid_membership) ... ok
+test_missing_peak_is_not_zero_or_current (__main__.CgroupProbeTests.test_missing_peak_is_not_zero_or_current) ... ok
+test_namespaced_root (__main__.CgroupProbeTests.test_namespaced_root) ... ok
+test_root_mapping (__main__.CgroupProbeTests.test_root_mapping) ... ok
+test_subtree_and_escaped_mount (__main__.CgroupProbeTests.test_subtree_and_escaped_mount) ... ok
+test_unmapped_membership (__main__.CgroupProbeTests.test_unmapped_membership) ... ok
+test_exact_unit_name_only (__main__.ModelUnitObservationTests.test_exact_unit_name_only) ... ok
+test_inode_change_blocks (__main__.ModelUnitObservationTests.test_inode_change_blocks) ... ok
+test_invalid_identity_is_not_observed (__main__.ModelUnitObservationTests.test_invalid_identity_is_not_observed) ... ok
+test_invocation_change_blocks (__main__.ModelUnitObservationTests.test_invocation_change_blocks) ... ok
+test_observed_unit_preserves_identity_and_memory_composition (__main__.ModelUnitObservationTests.test_observed_unit_preserves_identity_and_memory_composition) ... ok
+test_systemctl_read_only_query (__main__.ModelUnitObservationTests.test_systemctl_read_only_query) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.006s
+
+OK
+✅ Process completed with exit code 0 (runtime: 0.12s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 822733 =====
+[Reading last 2 lines (total: 2 lines)]
+
+{"status": "BLOCK", "error": "model unit is not an identifiable live system service"}
+REMOVED_UNIT_PROBE_EXIT=2
+✅ Process completed with exit code 0 (runtime: 0.06s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 822800 =====
+[Reading last 2 lines (total: 2 lines)]
+
+{"file_identity": {"ctime_ns": 1797087475389523509, "device": 2049, "inode": 2911149, "mtime_ns": 1797087362046107612, "size": 3032091584}, "metadata": {"general.architecture": "qwen35", "general.name": "Qwen3.5-4B", "qwen35.attention.head_count": 16, "qwen35.attention.head_count_kv": 4, "qwen35.attention.key_length": 256, "qwen35.attention.layer_norm_rms_epsilon": 9.999999974752427e-07, "qwen35.attention.recurrent_layers": [true, true, true, false, true, true, true, false, true, true, true, false, true, true, true, false, true, true, true, false, true, true, true, false, true, true, true, false, true, true, true, false], "qwen35.attention.value_length": 256, "qwen35.block_count": 32, "qwen35.context_length": 262144, "qwen35.embedding_length": 2560, "qwen35.feed_forward_length": 9216, "qwen35.full_attention_interval": 4, "qwen35.rope.dimension_count": 64, "qwen35.rope.dimension_sections": [11, 11, 10, 0], "qwen35.rope.freq_base": 10000000.0, "qwen35.ssm.conv_kernel": 4, "qwen35.ssm.group_count": 16, "qwen35.ssm.inner_size": 4096, "qwen35.ssm.state_size": 128, "qwen35.ssm.time_step_rank": 32}, "metadata_count": 44, "metadata_prefix_bytes": 1535, "stopped_before": "tokenizer.ggml.model", "tensors": 426, "version": 3}
+PASS_SCOPE_M01_BOUNDED_GGUF_METADATA_PREFIX_NO_WEIGHT_READ
+✅ Process completed with exit code 0 (runtime: 0.04s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 824154 =====
+[Reading last 16 lines (total: 16 lines)]
+
+test_cold_and_warm_count_cache_once (m01_context_tests.ContextAccountingTests.test_cold_and_warm_count_cache_once) ... ok
+test_counter_divergences_block (m01_context_tests.ContextAccountingTests.test_counter_divergences_block) ... ok
+test_expected_count_and_guard_are_required (m01_context_tests.ContextAccountingTests.test_expected_count_and_guard_are_required) ... ok
+test_length_or_unknown_terminal_blocks (m01_context_tests.ContextAccountingTests.test_length_or_unknown_terminal_blocks) ... ok
+test_missing_and_invalid_counters_block (m01_context_tests.ContextAccountingTests.test_missing_and_invalid_counters_block) ... ok
+test_reserved_budget_cannot_be_cut_after_observation (m01_context_tests.ContextAccountingTests.test_reserved_budget_cannot_be_cut_after_observation) ... ok
+test_short_prompt_never_passes_configured_64k (m01_context_tests.ContextAccountingTests.test_short_prompt_never_passes_configured_64k) ... ok
+test_tool_turn_is_not_mission_qualification (m01_context_tests.ContextAccountingTests.test_tool_turn_is_not_mission_qualification) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+ARCHIVED_NATIVE_CHAT 48952f48c436dbdeef7927af5134b4a540215c50 {"cached_tokens": 0, "completion_tokens": 2, "configured_slot": 8192, "fresh_prompt_tokens": 20, "prompt_tokens": 20, "qualified": false, "scope": "native_chat_accounting_only", "status": "INSUFFICIENT_CONTEXT", "terminal_reason": "stop"}
+ARCHIVED_NATIVE_CHAT d0b06045e1a2e0d83c3ec799796983fa02d8c0c4 {"cached_tokens": 0, "completion_tokens": 2, "configured_slot": 65536, "fresh_prompt_tokens": 20, "prompt_tokens": 20, "qualified": false, "scope": "native_chat_accounting_only", "status": "INSUFFICIENT_CONTEXT", "terminal_reason": "stop"}
+PASS_SCOPE_M01_TWO_ARCHIVED_NATIVE_CHATS_REJECT_FULL_CONTEXT
+✅ Process completed with exit code 0 (runtime: 0.06s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle PID 824202 =====
+[Reading last 4 lines (total: 4 lines)]
+
+FILESYSTEM_DEVICES {"/home/ubuntu/jarvis-reuse.pj6wmLVd/models/Qwen3.5-4B-Q4_K_M.gguf": 2049, "/var/lib/jarvis-qual": 2049, "/var/tmp": 2049}
+FILESYSTEM_TYPES ["ext2/ext3", "ext2/ext3"]
+REFLINK_EXIT 1 STDERR cp: failed to clone '/var/tmp/jarvis-m01-cow-2mwhtpqz/copy' from '/var/tmp/jarvis-m01-cow-2mwhtpqz/source': Operation not supported
+PARK_NATIVE_REFLINK_UNAVAILABLE_ON_TESTED_FILESYSTEM
+✅ Process completed with exit code 0 (runtime: 0.48s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

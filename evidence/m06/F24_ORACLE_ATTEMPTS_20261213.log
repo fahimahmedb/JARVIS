@@ -1,0 +1,38 @@
+=== PID 820510 ===
+[Reading last 11 lines (total: 11 lines)]
+
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+PIN backup.py 9a811b99d1112bf755cf1d6f16703408d71fe499
+PIN backup_atomic.py 7fd5adf25c7b1bc7b33ed098f16e33aff63038a0
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+M06_DEV_EXIT=1
+✅ Process completed with exit code 1 (runtime: 26.92s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+=== PID 820606 ===
+[Reading last 6 lines (total: 6 lines)]
+
+2026-12-13T13:34:18+00:00 quant-p0-targer systemd[1]: Started jarvis-m06-f24-dev-6293bec.service - /usr/bin/python3 -I -B - --source /var/lib/jarvis-qual/hermes-source.
+2026-12-13T13:34:43+00:00 quant-p0-targer systemd[1]: jarvis-m06-f24-dev-6293bec.service: Service reached runtime time limit. Stopping.
+2026-12-13T13:34:44+00:00 quant-p0-targer systemd[1]: jarvis-m06-f24-dev-6293bec.service: Failed with result 'timeout'.
+LoadState=not-found
+ActiveState=inactive
+    PID STAT     ELAPSED
+✅ Process completed with exit code 1 (runtime: 14.27s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+=== PID 820664 ===
+[Reading last 1 lines (total: 1 lines)]
+
+BLOCK_M02_ACTIVE
+✅ Process completed with exit code 75 (runtime: 0.02s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
