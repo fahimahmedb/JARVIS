@@ -14,11 +14,16 @@ CREATE TABLE tasks(id TEXT PRIMARY KEY,title TEXT,body TEXT,assignee TEXT,status
  priority INTEGER,result TEXT,idempotency_key TEXT,workspace_kind TEXT,
  claim_lock TEXT,claim_expires INTEGER,current_run_id INTEGER,worker_pid INTEGER,
  last_heartbeat_at INTEGER,session_id TEXT,project_id TEXT,
- consecutive_failures INTEGER,last_failure_error TEXT);
+ consecutive_failures INTEGER,last_failure_error TEXT,
+ completion_contract TEXT,max_runtime_seconds INTEGER,max_retries INTEGER,
+ goal_mode INTEGER,goal_max_turns INTEGER,model_override TEXT,provider_override TEXT,
+ reasoning_effort TEXT,skills TEXT,block_kind TEXT,block_recurrences INTEGER,
+ scheduled_until INTEGER,tenant TEXT,workspace_path TEXT,branch_name TEXT);
 CREATE TABLE task_runs(id INTEGER PRIMARY KEY,task_id TEXT,status TEXT,outcome TEXT,
  summary TEXT,metadata TEXT,error TEXT,claim_lock TEXT,worker_pid INTEGER,
  ended_at INTEGER,last_heartbeat_at INTEGER);
 CREATE TABLE task_links(parent_id TEXT,child_id TEXT);
+CREATE TABLE task_events(id INTEGER PRIMARY KEY,task_id TEXT,run_id INTEGER,kind TEXT,payload TEXT,created_at INTEGER);
 CREATE TABLE task_comments(id INTEGER PRIMARY KEY,task_id TEXT,author TEXT,body TEXT,created_at INTEGER);
 CREATE TABLE task_attachments(id INTEGER PRIMARY KEY,task_id TEXT,filename TEXT,size INTEGER,stored_path TEXT);
 CREATE TABLE kanban_notify_subs(task_id TEXT,chat_id TEXT);
@@ -43,6 +48,7 @@ class RestoreTests(unittest.TestCase):
         self.add_task('blocked', 'blocked')
         self.add_task('dependent', 'todo')
         self.db.execute("INSERT INTO task_links VALUES('new','dependent')")
+        self.db.execute("INSERT INTO task_events VALUES(1,'done',1,'completed','receipt',1)")
         self.db.execute("INSERT INTO task_comments VALUES(1,'done','fixture','proof',1)")
         self.db.execute("INSERT INTO task_attachments VALUES(1,'done','proof.txt',12,?)", (str(self.src_files / "done" / "proof.txt"),))
         self.db.execute("INSERT INTO kanban_notify_subs VALUES('done','synthetic')")
@@ -59,6 +65,8 @@ class RestoreTests(unittest.TestCase):
             _scrub_local_state(target)
             shutil.copytree(self.src_files, self.dst_files)
             target.execute("UPDATE task_attachments SET stored_path=? WHERE id=1", (str(self.dst_files / "done" / "proof.txt"),))
+            target.execute("UPDATE tasks SET workspace_path=NULL,branch_name=NULL")
+            target.execute("INSERT INTO task_events(task_id,kind,payload,created_at) SELECT id,'imported','{}',2 FROM tasks")
             # Fixture for the downstream native relocation status rule;
             # not a call to the full Hermes importer.
             target.execute("UPDATE tasks SET status='triage' WHERE workspace_kind IN ('dir','worktree') AND status IN ('ready','running','todo','scheduled')")
@@ -171,6 +179,31 @@ class RestoreTests(unittest.TestCase):
         self.assertFalse(self.dst.exists())
         self.dst.write_bytes(b'not sqlite')
         self.assertEqual(self.check()['verdict'],'BLOCK')
+
+    def test_completion_contract_and_budget_cannot_silently_change(self):
+        self.db.execute("UPDATE tasks SET completion_contract='owner/repo',max_retries=1,max_runtime_seconds=30,goal_max_turns=2,provider_override='local' WHERE id='new'")
+        self.transfer()
+        self.mutate_target("UPDATE tasks SET completion_contract='local-only',max_retries=99,max_runtime_seconds=999,goal_max_turns=99,provider_override='remote' WHERE id='new'")
+        self.assertIn('TASK_CHANGED:new', self.check()['issues'])
+
+    def test_stale_worktree_path_cannot_survive_import(self):
+        self.db.execute("UPDATE tasks SET workspace_kind='worktree',workspace_path='/synthetic/old',branch_name='old' WHERE id='new'")
+        self.transfer()
+        self.assertEqual(self.check()['verdict'], 'CLEAR_COMPARISON_ONLY')
+        self.mutate_target("UPDATE tasks SET workspace_path='/synthetic/old',branch_name='old' WHERE id='new'")
+        self.assertIn('TARGET_WORKSPACE:new', self.check()['issues'])
+
+    def test_completion_event_history_cannot_disappear(self):
+        self.transfer()
+        self.mutate_target("DELETE FROM task_events WHERE id=1")
+        self.assertIn('TASK_EVENT_HISTORY_CHANGED', self.check()['issues'])
+
+    def test_native_failure_counter_reset_requires_reconciliation(self):
+        self.db.execute("UPDATE tasks SET consecutive_failures=1 WHERE id='new'")
+        self.transfer()
+        report = self.check()
+        self.assertEqual(report['verdict'], 'BLOCK')
+        self.assertIn('new', report['reconcile_task_ids'])
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -10,7 +10,11 @@ import json
 from pathlib import Path
 import sqlite3
 
-TASK_FIELDS = "id,title,body,assignee,status,priority,result,idempotency_key,workspace_kind"
+TASK_FIELDS = ("id,title,body,assignee,status,priority,result,idempotency_key,workspace_kind,"
+               "completion_contract,max_runtime_seconds,max_retries,goal_mode,goal_max_turns,"
+               "model_override,provider_override,reasoning_effort,skills,block_kind,"
+               "block_recurrences,scheduled_until,tenant")
+EVENT_FIELDS = "id,task_id,run_id,kind,payload,created_at"
 RUN_FIELDS = "id,task_id,status,outcome,summary,metadata,error"
 CLAIMS = "id,claim_lock,claim_expires,current_run_id,worker_pid"
 TERMINAL = {"done", "archived"}
@@ -78,6 +82,21 @@ def inspect(source, restored, source_root=None, restored_root=None):
             for c in rows(b, "tasks", CLAIMS):
                 if any(v is not None for k, v in c.items() if k != "id"):
                     issues.append("TARGET_CLAIM:" + c["id"])
+            for f in rows(a, "tasks", "id,status,consecutive_failures,last_failure_error"):
+                if f["status"] not in TERMINAL and (f["consecutive_failures"] or f["last_failure_error"]):
+                    # Native export resets the failure breaker. Do not lose that history.
+                    reconcile.add(f["id"])
+            for w in rows(b, "tasks", "id,workspace_path,branch_name"):
+                if w["workspace_path"] is not None or w["branch_name"] is not None:
+                    issues.append("TARGET_WORKSPACE:" + w["id"])
+            source_events = {r["id"]: r for r in rows(a, "task_events", EVENT_FIELDS)}
+            target_events = {r["id"]: r for r in rows(b, "task_events", EVENT_FIELDS)}
+            if any(target_events.get(id) != event for id, event in source_events.items()):
+                issues.append("TASK_EVENT_HISTORY_CHANGED")
+            added = [event for id, event in target_events.items() if id not in source_events]
+            if (any(event["kind"] != "imported" or event["run_id"] is not None for event in added)
+                    or sorted(event["task_id"] for event in added) != sorted(src)):
+                issues.append("TARGET_IMPORT_EVENTS_CHANGED")
             original = rows(a, "task_runs", RUN_FIELDS)
             imported = rows(b, "task_runs", RUN_FIELDS)
             expected_runs = []
