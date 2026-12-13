@@ -6,16 +6,18 @@ the administrator session to infer workload use. No reset, PID attachment,
 privilege change, network call, or workload launch. A lifetime peak is not
 a per-run peak unless the caller establishes a fresh dedicated cgroup.
 """
+import argparse
 import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import sys
 import time
 
 FIELDS = (
     "memory.current", "memory.peak", "memory.max", "memory.swap.current",
-    "memory.swap.max", "memory.events", "cpu.stat", "cpu.max",
+    "memory.swap.max", "memory.events", "memory.stat", "cpu.stat", "cpu.max",
     "pids.current", "pids.max", "io.stat", "cpu.pressure",
     "memory.pressure", "io.pressure",
 )
@@ -105,11 +107,70 @@ def snapshot():
     }
 
 
+
+def model_unit_properties(unit):
+    if not re.fullmatch(r"jarvis-m02-model-[A-Za-z0-9_-]+\.service", unit):
+        raise ValueError("only an exact JARVIS M02 model unit may be observed")
+    raw = subprocess.check_output(
+        ["systemctl", "--system", "--no-pager", "show",
+         "-p", "ControlGroup", "-p", "InvocationID", "-p", "ActiveState",
+         "--", unit], text=True, timeout=4)
+    rows = [line.partition("=") for line in raw.splitlines()]
+    names = {"ControlGroup", "InvocationID", "ActiveState"}
+    if len(rows) != len(names) or {key for key, sep, _ in rows if sep} != names:
+        raise ValueError("incomplete or ambiguous model unit identity")
+    result = {key: value for key, _, value in rows}
+    if (result["ControlGroup"] != "/system.slice/" + unit
+            or not re.fullmatch(r"[a-f0-9]{32}", result["InvocationID"])
+            or result["InvocationID"] == "0" * 32
+            or result["ActiveState"] not in ("active", "activating")):
+        raise ValueError("model unit is not an identifiable live system service")
+    return result
+
+
+def observe_model_unit(unit):
+    """Observe only a named existing JARVIS unit from the host, without attaching."""
+    start = time.monotonic_ns()
+    wall_start = time.time_ns()
+    props = model_unit_properties(unit)
+    member, directory = resolve("0::" + props["ControlGroup"],
+                                Path("/proc/self/mountinfo").read_text())
+    if directory != Path("/sys/fs/cgroup") / member.lstrip("/"):
+        raise ValueError("expected host cgroup mount unavailable")
+    before = directory.stat()
+    data, unavailable = values(directory)
+    after_props = model_unit_properties(unit)
+    after = directory.stat()
+    if (props != after_props or (before.st_dev, before.st_ino)
+            != (after.st_dev, after.st_ino)):
+        raise ValueError("model unit identity changed while sampling")
+    return {
+        "schema": "m01-cgroup-snapshot-v1",
+        "pid": os.getpid(),
+        "unit": unit,
+        "invocation_id": props["InvocationID"],
+        "membership": member,
+        "directory": str(directory),
+        "device": before.st_dev,
+        "inode": before.st_ino,
+        "start_monotonic_ns": start,
+        "end_monotonic_ns": time.monotonic_ns(),
+        "start_wall_ns": wall_start,
+        "end_wall_ns": time.time_ns(),
+        "scope": "named_model_unit_full_workload_coverage_not_verified",
+        "peak_semantics": "kernel_lifetime_peak_no_reset_not_per_process",
+        "values": data,
+        "unavailable": unavailable,
+    }
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model-unit", help="exact live JARVIS M02 model unit; read-only host observation")
+    args = parser.parse_args()
     try:
-        result = snapshot()
+        result = observe_model_unit(args.model_unit) if args.model_unit else snapshot()
         print(json.dumps(result, sort_keys=True))
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(json.dumps({"status": "BLOCK", "error": str(exc)}))
         return 2
     return 0
