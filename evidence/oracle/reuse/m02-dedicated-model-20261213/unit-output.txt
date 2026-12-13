@@ -1,0 +1,75 @@
+Running as unit: jarvis-m02-model-g96mo7r3.service
+M02_PHASE isolation START wall_ns 1797167167465881705 monotonic_ns 4672325498217992
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532645
+PASS_PRIVATE_NAMESPACE net 4026532525
+PASS_PRIVATE_NAMESPACE ipc 4026532644
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 4831838208 0 24 50000 100000
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION
+M02_PHASE isolation END wall_ns 1797167167467033869 monotonic_ns 4672325499369516
+M02_PHASE model_child START wall_ns 1797167167467042429 monotonic_ns 4672325499377636
+M02_PHASE pin START wall_ns 1797167167620079777 monotonic_ns 4672325652416544
+PASS_PIN runtime.tar.gz 14054733 263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e
+PASS_PIN model.gguf 3032091584 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
+M02_PHASE pin END wall_ns 1797167204862426057 monotonic_ns 4672362894762304
+M02_PHASE extract START wall_ns 1797167204862435137 monotonic_ns 4672362894770344
+M02_PHASE extract END wall_ns 1797167205463960359 monotonic_ns 4672363496296206
+M02_PHASE version START wall_ns 1797167205463981799 monotonic_ns 4672363496317046
+RUNTIME_VERSION 0 version: 0.7.0-dev (build 11742, commit 4c3c5810f)
+built with GNU 14.2.0 for Linux aarch64
+
+MODEL_COMMAND ['/scratch/runtime/llama-b11742/llama-server', '--model', '/input/model.gguf', '--host', '127.0.0.1', '--port', '8081', '--alias', 'jarvis-qwen35-4b', '--ctx-size', '8192', '--parallel', '1', '--threads', '1', '--threads-batch', '1', '--threads-http', '1', '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--flash-attn', 'on', '--jinja', '--no-ui', '--no-agent', '--no-ui-mcp-proxy', '--no-warmup', '--load-mode', 'none']
+M02_PHASE version END wall_ns 1797167205543327103 monotonic_ns 4672363575663190
+M02_PHASE startup START wall_ns 1797167205543335743 monotonic_ns 4672363575670950
+PASS_MODEL_HEALTH_LOCAL {'status': 'ok'}
+M02_PHASE startup END wall_ns 1797167266025825147 monotonic_ns 4672424058161114
+M02_PHASE endpoint START wall_ns 1797167266025845787 monotonic_ns 4672424058180994
+PASS_MODEL_LOOPBACK_LISTENER ['0100007F:1F91']
+M02_PHASE endpoint END wall_ns 1797167266028176516 monotonic_ns 4672424060512163
+M02_PHASE completion START wall_ns 1797167266028183756 monotonic_ns 4672424060519003
+SYNTHETIC_COMPLETION_RAW {"choices": [{"finish_reason": "stop", "index": 0, "message": {"role": "assistant", "content": "OK"}}], "created": 1797167272, "model": "jarvis-qwen35-4b", "system_fingerprint": "b11742-4c3c5810f", "object": "chat.completion", "usage": {"completion_tokens": 2, "prompt_tokens": 20, "total_tokens": 22, "prompt_tokens_details": {"cached_tokens": 0}}, "id": "chatcmpl-p2ufPNmB2bn0GL7pKqUTHVSWZoOqIWxI", "timings": {"cache_n": 0, "prompt_n": 20, "prompt_ms": 5798.993, "prompt_per_token_ms": 289.94965, "prompt_per_second": 3.4488746580656326, "predicted_n": 2, "predicted_ms": 621.773, "predicted_per_token_ms": 621.773, "predicted_per_second": 1.6083039951879543}} seconds 6.425
+PASS_SCOPE_M02_DEDICATED_QWEN_LOCAL_CHAT_8K
+M02_PHASE completion END wall_ns 1797167272452761671 monotonic_ns 4672430485097558
+M02_PHASE model_teardown START wall_ns 1797167272452775311 monotonic_ns 4672430485110518
+OWN_MODEL_PROCESS_EXIT 0
+MODEL_LOG_TAIL 0.00.001.324 I srv  llama_server: initializing ...
+0.00.070.391 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.071.500 I srv  init_listene: The UI is disabled
+0.00.071.505 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.071.749 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.073.563 I srv    load_model: loading model '/input/model.gguf'
+0.58.806.942 I cmn          init: llama threadpool init, n_threads = 1
+0.59.991.228 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+1.00.006.023 I srv  llama_server: model loaded
+1.00.006.040 I srv  llama_server: listening on http://127.0.0.1:8081
+1.00.480.798 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+1.00.481.070 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.04.918.105 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =     16, progress = 0.80, t =   4.44 s / 3.61 tokens per second
+1.06.901.874 I slot print_timing: id  0 | task 0 | prompt eval time =    5798.99 ms /    20 tokens (  289.95 ms per token,     3.45 tokens per second)
+1.06.901.884 I slot print_timing: id  0 | task 0 |        eval time =     621.77 ms /     2 tokens (  621.77 ms per token,     1.61 tokens per second)
+1.06.901.885 I slot print_timing: id  0 | task 0 |       total time =    6420.77 ms /    22 tokens
+1.06.901.890 I slot print_timing: id  0 | task 0 |    graphs reused =          0
+1.06.901.891 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.06.901.925 I slot      release: id  0 | task 0 | stop processing: n_tokens = 21, truncated = 0
+1.06.903.071 I srv    operator(): operator(): cleaning up before exit...
+
+M02_PHASE model_teardown END wall_ns 1797167273167597073 monotonic_ns 4672431199933120
+M02_PHASE model_child END wall_ns 1797167273221524958 monotonic_ns 4672431253860966
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 1min 45.826s
+CPU time consumed: 17.037s
+Memory peak: 1.5M
+Memory swap peak: 0B
