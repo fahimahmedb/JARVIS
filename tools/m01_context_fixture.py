@@ -199,3 +199,40 @@ def calibrate_chat(post_json, build_body, *, seed, tool_instruction, tool_value,
                                        output_budget=output_budget, guard=guard)
     body, digest = last
     return fixture, body, count, digest, trace
+
+
+def compare_chat_preambles(post_json, baseline, candidate, *,
+                           prompt, expected_model, output_budget, tool_value):
+    """Count two synthetic requests via the native no-inference route.
+
+    Only the first system message content may vary. All other fields, user
+    fixture, tool definitions and output budget must stay identical. No
+    network client or authorization is supplied here; use the existing
+    admitted transport. This is diagnostic only, never a quality verdict.
+    """
+    frozen = []
+    for body in (baseline, candidate):
+        value, digest = _chat_body(body, prompt=prompt, expected_model=expected_model,
+                                   output_budget=output_budget, tool_value=tool_value)
+        if value['messages'][0].get('role') != 'system':
+            raise ValueError('first message must be the system preamble')
+        frozen.append((value, digest))
+    a, b = (json.loads(json.dumps(x[0])) for x in frozen)
+    a['messages'][0]['content'] = b['messages'][0]['content'] = ''
+    if a != b:
+        raise ValueError('only the system preamble may differ')
+    counts = []
+    for body, digest in frozen:
+        response = post_json(COUNT_PATH, body)
+        _, after = _chat_body(body, prompt=prompt, expected_model=expected_model,
+                              output_budget=output_budget, tool_value=tool_value)
+        if after != digest:
+            raise ValueError('chat body changed during native counting')
+        if (type(response) is not dict or response.get('object') != 'response.input_tokens'
+                or type(response.get('input_tokens')) is not int or response['input_tokens'] <= 0):
+            raise ValueError('native input token response invalid')
+        counts.append(response['input_tokens'])
+    return {'scope': 'native_input_count_contrast_only', 'qualified': False,
+            'baseline_body_sha256': frozen[0][1], 'candidate_body_sha256': frozen[1][1],
+            'baseline_input_tokens': counts[0], 'candidate_input_tokens': counts[1],
+            'tokens_saved': counts[0] - counts[1]}
