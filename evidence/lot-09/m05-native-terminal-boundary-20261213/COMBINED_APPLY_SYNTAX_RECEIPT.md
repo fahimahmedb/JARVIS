@@ -1,0 +1,12 @@
+# M05 — combined five-patch apply and syntax receipt
+
+Decision: PASS_COMBINED_APPLY_AND_SYNTAX (DEV only). Supersedes only the text-composition limit of 88234f10f14bd019e196a0cff2ac0236f23915bd. No runtime qualification.
+
+Hermes pin: 750c82d8c6ea29fe0d431cd71d4baef86692eb64. JARVIS input: 2f6cdb5d1efdf85033d6058023cea3ba0e9e8b1e.
+Authorized optional MacBook-Air.lan, existing connection; no active Desktop Commander sessions when checked. No ARM use. Python 3.13.7; Git 2.37.1 (Apple Git-137.1); scratch creation PID 31471, compile PID 31498 completed; scratch removed by EXIT trap. No installation, runtime import, service, network listener, credential, or project checkout modified. The input manifest was transferred via existing connector, 259854 characters, only pinned public Hermes sources and M05 patches; each byte sequence independently rehashed as Git blob on Mac.
+
+Reproduction: materialize the ten pinned blobs in a new private scratch directory at paths shown in log; git init -q; in listed order run git apply --check then git apply for each patch, without force or special options. For each of five resulting Python source files use Python -I -B compile(read_bytes(), path, "exec"); record Git blob hashes. Remove scratch. No imports/execution of patched modules. All ten input pins matched, all five applications passed, all five compilations passed. Exact output in combined_apply_syntax.log.
+
+Challenge: previous text-context agreement alone cannot guarantee Git acceptance; actual git apply checks passed, including interaction of fifth maintenance patch with previous four. Compilation alone does not demonstrate import resolution, semantic correctness, native startup, authenticated negative boundary, M03/M04 admission, STOP, restore, iPhone, or operational readiness. Review and actual integrated native fixture still required. No replay of renderer/gateway R2, no M06 bench replay, no Tailscale, no ARM claim, no merge. Budget increment EUR 0.
+
+Next: reconcile the actual M03/M04 admission/STOP guard receipts and M01/OWNER window, then plan the integrated negative native fixture on the five exact resulting blobs; F24 gateway remains M05 and must include independent fresh browser generation and cold exec after proved old listener/process quiescence. No mobile recipe until guards proven.

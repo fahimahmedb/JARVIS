@@ -1,0 +1,33 @@
+MacBook-Air.lan
+PID 31471: Python 3.13.7; git version 2.37.1 (Apple Git-137.1); completed.
+PID 31498 terminal output:
+PIN 9d16817952d0e4e95a19bdcda94690bb17d2fabe hermes_cli/web_server_surface.py
+PIN c9207e04e78150090a0724f39a026b362f276a49 hermes_cli/web_server.py
+PIN 015d2d6816bd8b6c641e1add7d1075f0702 hermes_cli/web_routers/chat_ws.py
+PIN 6b48560c931271f14262d4fd0a8f18f053952634 hermes_cli/web_routers/webapp.py
+PIN 692afdbdc1231afc9fd6806f3ed30da836c85b90 hermes_cli/web_server_chat.py
+PIN 8ba7ae45006ec02bac296cd0317a5b6c0e82d394 candidate.patch
+PIN 9284c4f66528c8b9ba4f32fa56566f1c3b9013b5 admin_router.patch
+PIN 486d117e84c6312ca688003df1a43cb95c04ee21 ws_scope.patch
+PIN 277b001fca421b16011acec8e7c958d8ea5e4144 legacy_sidecar.patch
+PIN ab2ea4ee00316cc59802e335c4ad6d35892d4a16 host_maintenance.patch
+PINS_OK 10
+CHECK candidate.patch
+APPLIED candidate.patch
+CHECK admin_router.patch
+APPLIED admin_router.patch
+CHECK ws_scope.patch
+APPLIED ws_scope.patch
+CHECK legacy_sidecar.patch
+APPLIED legacy_sidecar.patch
+CHECK host_maintenance.patch
+APPLIED host_maintenance.patch
+COMPILED 93c296acb54a99339a28bcd22b70f063c10b546d hermes_cli/web_server_surface.py
+COMPILED 7811457b616aa3ac0ba7e76b4bfddd2c3c52b123 hermes_cli/web_server.py
+COMPILED 1752195af6db7f07db439e1d282b9831b4dd6e09 hermes_cli/web_routers/chat_ws.py
+COMPILED 982e90012311ce27bf5677c4b45f093d2f9c362c hermes_cli/web_routers/webapp.py
+COMPILED 803d142dc84c072f57b90180824712976576059c hermes_cli/web_server_chat.py
+COMPILE_OK 5
+PASS_COMBINED_APPLY_AND_SYNTAX
+SCRATCH_CLEANED
+Process 31498 has finished execution.
