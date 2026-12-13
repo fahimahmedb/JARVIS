@@ -1,0 +1,13 @@
+# M06 — F24 restauration non-DB en quarantaine — 2026-12-13
+
+Verdict: PASS_SCOPE_F24_NON_DB_RESTORE_GUARD_DEV_ORACLE. Not final F24 qualification, not activation.
+
+- Native pin: Hermes 750c82d8c6ea29fe0d431cd71d4baef86692eb64; backup.py blob 9a811b99d1112bf755cf1d6f16703408d71fe499; backup_restore.py blob a11030d132351ca817f0abb7f8ca14f493e0da94.
+- Witness and guard: tools/m06_f24_restore_dev.py blob ed0507e13c7448440540e85f412028e767fc2dcf. Oracle verified both native blobs and witness blob at runtime.
+- Oracle PID 824618, unit jarvis-m06-f24-restore-dev-bbe47ed, UID 994/GID 987, exit 0, 1.52 s (DC). Raw output: F24_ORACLE_RESTORE_DEV_20261213.log, blob b354dc4838182a9bdac569259f150ef0dc45398d.
+- Baseline extracted native restore returned True on four incorrect outcomes: missing file, same-size corruption, manifest omission, injected copy error. 4/4 reproduced, not a production incident.
+- Guard: independent SHA256 inventory, exact manifest and physical inventory, no links, fresh quarantine, verification before native invocation and output verification after. 11/11 assertions passed: nominal, missing, same-size corruption, manifest omission, traversal, extra file, symlink, hardlink, nonfresh destination, no inventory, injected copy error. Eight preflight negatives refused without invoking native; nonfresh preserved previous config; postcopy error left partial quarantine but returned False. No promotion or cleanup of dirty quarantine implied.
+- Native code executed as pinned AST extraction, actual local copy operations. Maintenance and config-permission functions are test doubles; DB/auth/implicit home prohibited. No full Hermes import, actual DB recovery, secret handling, encrypted archive, race resistance, atomic rollback, STOP/revocation or live deployment proven. Quiescent isolated destination and independent trusted inventory are caller prerequisites.
+- Unit configured private network/IPC/tmp/devices/mounts, ProtectSystem=strict, ProtectHome, NoNewPrivileges, no capabilities, AF_UNIX only, 128M RAM, no swap, 10% CPU quota, TasksMax8, NOFILE64, IOWeight1, runtime bound 60s. No model or install. Quant service before/after same PID 786136, active, same activation timestamp 4595189098886; not a performance non-impact proof.
+- Cleanup observation PID 824646: unit LoadState=not-found, ActiveState=inactive, MainPID=0; PID 824618 absent; Quant service unchanged at observation.
+- Decision: reuse native copy; do not activate unguarded restore; add verification as scoped DEV candidate. Next: connect capture and restoration inventory end-to-end on synthetic fixtures, then DB consistency, encryption and anti-rollback gates; no final F24 verdict. INT01–INT07 contracts untouched.
