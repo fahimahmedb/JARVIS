@@ -3,6 +3,7 @@
 Exact source slices with explicit imports and native-loader adapter; no Git, model
 or network. Independent boundary fixture; does not replay the pending Mac run.
 """
+from __future__ import annotations
 import base64,hashlib,json,re,sys,types
 from typing import Any
 from dataclasses import dataclass
@@ -306,7 +307,7 @@ def main():
     assert sys.flags.isolated and __debug__
     # Quote crosses page boundary but the complete line is short.
     quote="source transfer verified"
-    raw=("x"*16369+"\nDECISION: not "+quote+"\n").encode()
+    raw=("x"*16360+"\nDECISION: not "+quote+"\n").encode()
     oid=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
     grant=DocumentGrant("synthetic-a","a"*40,(("receipt.md",oid),))
     doc=pinned_document_from_bytes(grant,"receipt.md",oid,raw)
