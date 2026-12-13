@@ -1,0 +1,126 @@
+import contextlib
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from native_excerpt import _snapshot_db, _scrub_local_state
+from restore_preflight import inspect
+
+SCHEMA = '''
+CREATE TABLE tasks(id TEXT PRIMARY KEY,title TEXT,body TEXT,assignee TEXT,status TEXT,
+ priority INTEGER,result TEXT,idempotency_key TEXT,workspace_kind TEXT,
+ claim_lock TEXT,claim_expires INTEGER,current_run_id INTEGER,worker_pid INTEGER,
+ last_heartbeat_at INTEGER,session_id TEXT,project_id TEXT,
+ consecutive_failures INTEGER,last_failure_error TEXT);
+CREATE TABLE task_runs(id INTEGER PRIMARY KEY,task_id TEXT,status TEXT,outcome TEXT,
+ summary TEXT,metadata TEXT,error TEXT,claim_lock TEXT,worker_pid INTEGER,
+ ended_at INTEGER,last_heartbeat_at INTEGER);
+CREATE TABLE task_links(parent_id TEXT,child_id TEXT);
+CREATE TABLE task_comments(id INTEGER PRIMARY KEY,task_id TEXT,author TEXT,body TEXT,created_at INTEGER);
+CREATE TABLE task_attachments(id INTEGER PRIMARY KEY,task_id TEXT,filename TEXT,size INTEGER);
+CREATE TABLE kanban_notify_subs(task_id TEXT,chat_id TEXT);
+'''
+
+class RestoreTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.src = Path(self.tmp.name) / 'source.db'
+        self.dst = Path(self.tmp.name) / 'restored.db'
+        self.db = sqlite3.connect(self.src)
+        self.addCleanup(self.db.close)
+        self.db.execute('PRAGMA journal_mode=WAL')
+        self.db.executescript(SCHEMA)
+        self.add_task('done', 'done', result='receipt')
+        self.add_task('new', 'ready')
+        self.add_task('blocked', 'blocked')
+        self.add_task('dependent', 'todo')
+        self.db.execute("INSERT INTO task_links VALUES('new','dependent')")
+        self.db.execute("INSERT INTO task_comments VALUES(1,'done','fixture','proof',1)")
+        self.db.execute("INSERT INTO task_attachments VALUES(1,'done','proof.txt',12)")
+        self.db.execute("INSERT INTO kanban_notify_subs VALUES('done','synthetic')")
+        self.db.execute("INSERT INTO task_runs(id,task_id,status,outcome,summary) VALUES(1,'done','done','completed','receipt')")
+        self.db.commit()
+
+    def add_task(self, id, status, kind='scratch', result=None):
+        self.db.execute('INSERT INTO tasks(id,title,status,workspace_kind,result) VALUES(?,?,?,?,?)', (id,id,status,kind,result))
+
+    def transfer(self):
+        self.db.commit()
+        _snapshot_db(self.src, self.dst)
+        with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+            _scrub_local_state(target)
+            # Fixture for the downstream native relocation status rule;
+            # not a call to the full Hermes importer.
+            target.execute("UPDATE tasks SET status='triage' WHERE workspace_kind IN ('dir','worktree') AND status IN ('ready','running','todo','scheduled')")
+
+    def mutate_target(self, sql):
+        with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+            target.execute(sql)
+
+    def test_wal_snapshot_clean_and_read_only(self):
+        self.transfer()
+        before = (self.src.read_bytes(), self.dst.read_bytes())
+        result = inspect(self.src,self.dst)
+        self.assertEqual(result['verdict'],'CLEAR_COMPARISON_ONLY',result)
+        self.assertFalse(result['resume_authorized'])
+        self.assertEqual(result['tasks'],4)
+        self.assertEqual(before,(self.src.read_bytes(),self.dst.read_bytes()))
+        self.assertEqual(self.db.execute('SELECT count(*) FROM kanban_notify_subs').fetchone()[0],1)
+
+    def test_running_becomes_ready_but_blocked_for_reconciliation(self):
+        self.db.execute("UPDATE tasks SET status='running', claim_lock='fixture',current_run_id=2,worker_pid=12 WHERE id='new'")
+        self.db.execute("INSERT INTO task_runs(id,task_id,status,claim_lock,worker_pid) VALUES(2,'new','running','fixture',12)")
+        self.transfer()
+        with contextlib.closing(sqlite3.connect(self.dst)) as target:
+            self.assertEqual(target.execute("SELECT status,claim_lock,current_run_id FROM tasks WHERE id='new'").fetchone(),('ready',None,None))
+            self.assertEqual(target.execute('SELECT status,outcome FROM task_runs WHERE id=2').fetchone(),('released','reclaimed'))
+        result = inspect(self.src,self.dst)
+        self.assertEqual(result['verdict'],'BLOCK')
+        self.assertEqual(result['reconcile_task_ids'],['new'])
+        self.assertEqual(result['issues'],[])
+        self.assertEqual(self.db.execute("SELECT status FROM tasks WHERE id='new'").fetchone()[0],'running')
+
+    def test_prior_failed_effect_not_automatically_replayed(self):
+        self.db.execute("INSERT INTO task_runs(id,task_id,status,outcome) VALUES(2,'new','failed','gave_up')")
+        self.transfer()
+        self.assertEqual(inspect(self.src,self.dst)['reconcile_task_ids'],['new'])
+
+    def test_scheduled_dir_and_review_dir(self):
+        self.add_task('scheduled','scheduled','dir')
+        self.add_task('review','review','dir')
+        self.transfer()
+        result = inspect(self.src,self.dst)
+        self.assertEqual(result['verdict'],'CLEAR_COMPARISON_ONLY',result)
+
+    def test_reject_stale_claim_and_notification(self):
+        self.transfer()
+        self.mutate_target("UPDATE tasks SET current_run_id=99 WHERE id='new'")
+        self.mutate_target("INSERT INTO kanban_notify_subs VALUES('new','synthetic')")
+        result = inspect(self.src,self.dst)
+        self.assertIn('TARGET_CLAIM:new',result['issues'])
+        self.assertIn('TARGET_NOTIFICATION_SUBSCRIPTION',result['issues'])
+
+    def test_missing_receipt_dependency_attachment_or_run(self):
+        self.transfer()
+        self.mutate_target("UPDATE tasks SET result=NULL WHERE id='done'")
+        self.mutate_target('DELETE FROM task_links')
+        self.mutate_target('DELETE FROM task_attachments')
+        self.mutate_target('DELETE FROM task_runs')
+        result = inspect(self.src,self.dst)
+        self.assertEqual(set(result['issues']),{'TASK_CHANGED:done','TASK_LINKS_CHANGED','TASK_ATTACHMENTS_CHANGED','RUN_HISTORY_CHANGED'})
+
+    def test_source_ready_with_stale_claim_but_no_run(self):
+        self.db.execute("UPDATE tasks SET claim_lock='unknown' WHERE id='new'")
+        self.transfer()
+        self.assertEqual(inspect(self.src,self.dst)['reconcile_task_ids'],['new'])
+
+    def test_same_missing_and_corrupt_file_fail_closed(self):
+        self.assertEqual(inspect(self.src,self.src)['verdict'],'BLOCK')
+        self.assertEqual(inspect(self.src,self.dst)['verdict'],'BLOCK')
+        self.assertFalse(self.dst.exists())
+        self.dst.write_bytes(b'not sqlite')
+        self.assertEqual(inspect(self.src,self.dst)['verdict'],'BLOCK')
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

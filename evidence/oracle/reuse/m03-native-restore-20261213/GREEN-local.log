@@ -1,0 +1,13 @@
+test_missing_receipt_dependency_attachment_or_run (test_restore_preflight.RestoreTests.test_missing_receipt_dependency_attachment_or_run) ... ok
+test_prior_failed_effect_not_automatically_replayed (test_restore_preflight.RestoreTests.test_prior_failed_effect_not_automatically_replayed) ... ok
+test_reject_stale_claim_and_notification (test_restore_preflight.RestoreTests.test_reject_stale_claim_and_notification) ... ok
+test_running_becomes_ready_but_blocked_for_reconciliation (test_restore_preflight.RestoreTests.test_running_becomes_ready_but_blocked_for_reconciliation) ... ok
+test_same_missing_and_corrupt_file_fail_closed (test_restore_preflight.RestoreTests.test_same_missing_and_corrupt_file_fail_closed) ... ok
+test_scheduled_dir_and_review_dir (test_restore_preflight.RestoreTests.test_scheduled_dir_and_review_dir) ... ok
+test_source_ready_with_stale_claim_but_no_run (test_restore_preflight.RestoreTests.test_source_ready_with_stale_claim_but_no_run) ... ok
+test_wal_snapshot_clean_and_read_only (test_restore_preflight.RestoreTests.test_wal_snapshot_clean_and_read_only) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.109s
+
+OK
