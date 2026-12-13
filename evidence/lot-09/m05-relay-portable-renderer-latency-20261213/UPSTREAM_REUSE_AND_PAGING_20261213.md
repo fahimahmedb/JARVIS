@@ -58,3 +58,14 @@ Décision : retenir le correctif upstream minimal #167835 comme candidat distinc
 
 ## Suite
 BLOCK_RELAY_EXCLUSIVITY_UNPROVEN subsiste sur build/gateway : ancien fil peut encore réserver/commencer sans trace actuelle. Réutiliser le premier artefact valide reçu plutôt que lancer un doublon. Prochain geste effectif : preuve de clôture/prise exclusive du lot de construction ou source d'artefact exact admise de taille bornée, puis garde native/indépendante et gateway local. Le Mac reste renfort facultatif ; aucun essai Mac par ce lot. Les deux bancs précédents et ce lot sont publiés isolément sur la branche relais ; pas de mutation main/ETAT, pas de fusion. Vérification pré-écriture : HEAD main inchangé, HEAD relais 336353432c0c56d158e30a7abaa3234b69b82dad, arbres non tronqués et chemin nouveau absent. Aucune revue indépendante ni recette produit revendiquée.
+
+## D — réception exacte du delta natif, sans changement du pin
+
+API GET /repos/NousResearch/hermes-agent/pulls/167835/files?per_page=100 : exactement deux fichiers, patch unifié disponible pour chacun. Les deux blobs du pin et les deux blobs du merge ont été lus par SHA. Application stricte en mémoire du patch API : positions et comptes old/new de chaque hunk vérifiés, chaque ligne de contexte et de suppression identique, aucune recherche approximative/fuzz, concaténation des lignes préservées. Comparaison exacte des chaînes de contenu produites avec les fichiers retournés par l'API au merge SHA 1728ea376c37338d7204fcf30c7ad1d9d46bc006.
+
+| Fichier | Blob base exact | Blob résultat correspondant au merge | Résultat |
+|---|---|---|---|
+| apps/desktop/src/app/chat/index.tsx | fe0b30ebf55962c05ca29f1a8b80f9725fde60cc | 4a0f70ceabe693a3181643c594d12cc9d3ff994d | 1 hunk, +43/-38, contenu identique |
+| apps/desktop/src/app/chat/runtime-backfill.test.tsx | 1a04b502c9270ecaaeb9c5c569fe60ac0796ec49 | 214b2525012be5547284536d551f05f3594c5280 | 1 hunk, +68/-0, contenu identique |
+
+PASS_SCOPE_M05_UPSTREAM_PAGING_DELTA_EXACT_TEXT_APPLICABILITY (2/2). Pas de git apply local, pas de rehash indépendant des blobs, pas de build, pas de promotion. Le delta minimal produit les deux contenus upstream exacts sur la base épinglée : pas besoin d'importer les autres commits de la branche upstream. Prochaine action, après preuve d'exclusivité : intégrer ce seul delta dans une copie de construction M05 admise si retenu, conserver le pin et le SHA du delta séparément, vérifier les blobs produits avec git hash-object avant compilation, exécuter le test natif et la recette Webapp. Le renderer résultant ne doit pas être présenté comme un artefact non modifié de v1.0.2 ; identité de génération, sourceHash et reçu doivent refléter les deux fichiers réels. Aucun changement de code JARVIS ou Hermes effectué par ce témoin.
