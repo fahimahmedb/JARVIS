@@ -1,0 +1,38 @@
+[Reading last 33 lines (total: 33 lines)]
+
+NATIVE_ACCOUNTING 1 {"cached_tokens": 0, "completion_tokens": 28, "configured_slot": 65536, "fresh_prompt_tokens": 844, "prompt_tokens": 844, "qualified": false, "scope": "native_chat_accounting_only", "status": "INSUFFICIENT_CONTEXT", "terminal_reason": "tool_calls"}
+NATIVE_ACCOUNTING 2 {"cached_tokens": 871, "completion_tokens": 58, "configured_slot": 65536, "fresh_prompt_tokens": 83, "prompt_tokens": 954, "qualified": false, "scope": "native_chat_accounting_only", "status": "INSUFFICIENT_CONTEXT", "terminal_reason": "stop"}
+ARM_DEDICATED_INTERVAL {"events": {"max": 0, "oom": 0, "oom_kill": 0}, "first_monotonic_ns": 4684000334355754, "identity": [32, 994496], "invocation_id": "2c2406791cf54e088954ff7a3b0ba87a", "last_monotonic_ns": 4684004402761889, "latest_interval": {"cpu_full_usec": 69875, "elapsed_ns": 2025109894, "io_full_usec": 0, "memory_full_usec": 0, "pgmajfault": 0, "read_bytes": 0, "throttled_usec": 0, "usage_usec": 3754014, "workingset_refault_file": 0}, "memory_max_bytes": 9663676416, "observed_interval": {"cpu_full_usec": 84293, "elapsed_ns": 4068406135, "io_full_usec": 28000, "memory_full_usec": 0, "pgmajfault": 0, "read_bytes": 163840, "throttled_usec": 0, "usage_usec": 7699695, "workingset_refault_file": 0}, "observed_peak_bytes": 4671229952, "remaining_bytes": 4992446464, "samples": 3, "status": "NO_LIMIT_EVENT_OBSERVED", "unit": "jarvis-m02-model-f4fwkch5.service"}
+BEGIN_REPORT
+# M01 — Diagnostic mémoire (pilote en lecture seule)
+
+Observations archivées, pas un état temps réel ni une qualification de coexistence.
+
+| Unité | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |
+|---|---:|---:|---:|---:|---|---|
+| jarvis-m02-model-0wpekcxf.service | 2 | 4450.77 | 4608.00 | 157.23 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-17m9zdns.service | 2 | 4523.42 | 4608.00 | 84.58 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-jzqvvu01.service | 10 | 4608.00 | 4608.00 | 0.00 | 373 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+| jarvis-m02-model-cf_awqju.service | 2 | 4608.00 | 4608.00 | 0.00 | 1141 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+| jarvis-m02-model-f4fwkch5.service | 3 | 4454.83 | 9216.00 | 4761.17 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+
+## Activité mesurée entre premier et dernier relevés
+
+| Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| jarvis-m02-model-0wpekcxf.service | 45.033 | 18.959 | 17.630 | 127.980 | 1943 | 8.076 |
+| jarvis-m02-model-17m9zdns.service | 79.424 | 11.646 | 10.964 | 135.863 | 0 | 14.119 |
+| jarvis-m02-model-jzqvvu01.service | 119.957 | 59.761 | 61.067 | 156.496 | 2194 | 1.812 |
+| jarvis-m02-model-cf_awqju.service | 64.558 | 28.089 | 28.592 | 247.082 | 29177 | 8.663 |
+| jarvis-m02-model-f4fwkch5.service | 4.068 | 7.700 | 0.000 | 0.156 | 0 | 0.028 |
+
+Fenêtres partielles : le throttling agrégé ne constitue pas un temps mural perdu. Une lecture nulle dans une fenêtre ne prouve pas une absence de contention globale. Les compteurs de tokens natifs et les phases sont nécessaires pour attribuer la latence.
+Un événement max signale une rencontre du plafond, pas nécessairement un OOM.
+Les compteurs ne sont pas additionnés entre échantillons. Aucun résultat agentique déduit.
+qualified = false
+END_REPORT
+MAC_OFFLOAD_METRICS x86_64 3.13.7 elapsed_s 0.057916 maxrss_bytes 16912384
+PASS_SCOPE_M01_MAC_OFFLOAD_DEDICATED_RESOURCE_AND_NATIVE_ACCOUNTING
+✅ Process completed with exit code 0 (runtime: 0.44s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
