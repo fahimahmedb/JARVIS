@@ -1,0 +1,20 @@
+test_boolean_coerced_to_one (__main__.NativeContext.test_boolean_coerced_to_one) ... ok
+test_compressor_clamped_to_exact_positive_override (__main__.NativeContext.test_compressor_clamped_to_exact_positive_override) ... ok
+test_compressor_never_expanded (__main__.NativeContext.test_compressor_never_expanded) ... ok
+test_compressor_not_clamped_for_zero (__main__.NativeContext.test_compressor_not_clamped_for_zero) ... ok
+test_detection_failure_caught (__main__.NativeContext.test_detection_failure_caught) ... ok
+test_exact_string_override_skips_detection (__main__.NativeContext.test_exact_string_override_skips_detection) ... ok
+test_explicit_above_context_not_capped (__main__.NativeContext.test_explicit_above_context_not_capped) ... ok
+test_explicit_matching_override_skips_detection (__main__.NativeContext.test_explicit_matching_override_skips_detection) ... ok
+test_invalid_override_invokes_detection_and_does_not_cap (__main__.NativeContext.test_invalid_override_invokes_detection_and_does_not_cap) ... ok
+test_missing_override_invokes_detection_and_caps (__main__.NativeContext.test_missing_override_invokes_detection_and_caps) ... ok
+test_negative_skips_detection_but_not_usable (__main__.NativeContext.test_negative_skips_detection_but_not_usable) ... ok
+test_nonlocal_without_override_skips_query (__main__.NativeContext.test_nonlocal_without_override_skips_query) ... ok
+test_source_drift_refused (__main__.NativeContext.test_source_drift_refused) ... ok
+test_zero_skips_detection_but_not_usable (__main__.NativeContext.test_zero_skips_detection_but_not_usable) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.018s
+
+OK
+{"errors": 0, "execution_authorized": false, "failures": 0, "runtime_qualified": false, "scope": "native_functions_stub_dependencies_only", "source_blob": "b93af6a3f128c6acc0702c39a7dab21e4c62ee86", "source_sha256": "169e31b5b6c0164c394e59e37dec5783ab466f4e2dce764c3befa10a155aa0d0", "tests_run": 14}
