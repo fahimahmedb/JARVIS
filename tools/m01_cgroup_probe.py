@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""M01: read-only snapshot of the caller's own cgroup v2.
+
+Run inside the admitted workload cgroup before it is destroyed, not from
+the administrator session to infer workload use. No reset, PID attachment,
+privilege change, network call, or workload launch. A lifetime peak is not
+a per-run peak unless the caller establishes a fresh dedicated cgroup.
+"""
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import sys
+import time
+
+FIELDS = (
+    "memory.current", "memory.peak", "memory.max", "memory.swap.current",
+    "memory.swap.max", "memory.events", "cpu.stat", "cpu.max",
+    "pids.current", "pids.max", "io.stat", "cpu.pressure",
+    "memory.pressure", "io.pressure",
+)
+
+
+def unescape_mount(value):
+    return re.sub(r"\\(040|011|012|134)", lambda m: chr(int(m[1], 8)), value)
+
+
+def membership(text):
+    rows = [line[3:] for line in text.splitlines() if line.startswith("0::")]
+    if len(rows) != 1 or not rows[0].startswith("/"):
+        raise ValueError("unique unified cgroup membership unavailable")
+    path = PurePosixPath(rows[0])
+    if ".." in path.parts:
+        raise ValueError("unsafe cgroup membership")
+    return path
+
+
+def resolve(text, mountinfo):
+    member = membership(text)
+    candidates = []
+    for line in mountinfo.splitlines():
+        left, sep, right = line.partition(" - ")
+        if not sep or right.split()[0:1] != ["cgroup2"]:
+            continue
+        parts = left.split()
+        if len(parts) < 6:
+            raise ValueError("malformed cgroup2 mountinfo")
+        root = PurePosixPath(unescape_mount(parts[3]))
+        mount = PurePosixPath(unescape_mount(parts[4]))
+        if not root.is_absolute() or not mount.is_absolute():
+            raise ValueError("invalid cgroup2 mount")
+        if ".." in root.parts or ".." in mount.parts:
+            raise ValueError("unsafe cgroup2 mount")
+        try:
+            relative = member.relative_to(root)
+        except ValueError:
+            continue
+        candidates.append((len(root.parts), str(mount / relative)))
+    if not candidates:
+        raise ValueError("membership not mapped by a cgroup2 mount")
+    best = max(item[0] for item in candidates)
+    paths = {path for depth, path in candidates if depth == best}
+    if len(paths) != 1:
+        raise ValueError("ambiguous cgroup2 mount")
+    return str(member), Path(paths.pop())
+
+
+def values(directory):
+    data, unavailable = {}, {}
+    for field in FIELDS:
+        try:
+            data[field] = (directory / field).read_text().strip()
+        except OSError as exc:
+            data[field] = None
+            unavailable[field] = type(exc).__name__
+    return data, unavailable
+
+
+def snapshot():
+    proc = Path("/proc/self")
+    start = time.monotonic_ns()
+    member, directory = resolve((proc / "cgroup").read_text(),
+                                (proc / "mountinfo").read_text())
+    before = directory.stat()
+    data, unavailable = values(directory)
+    end_member, end_directory = resolve((proc / "cgroup").read_text(),
+                                        (proc / "mountinfo").read_text())
+    after = end_directory.stat()
+    if (member, directory, before.st_dev, before.st_ino) != (
+            end_member, end_directory, after.st_dev, after.st_ino):
+        raise ValueError("cgroup identity changed while sampling")
+    return {
+        "schema": "m01-cgroup-snapshot-v1",
+        "pid": os.getpid(),
+        "membership": member,
+        "directory": str(directory),
+        "device": before.st_dev,
+        "inode": before.st_ino,
+        "start_monotonic_ns": start,
+        "end_monotonic_ns": time.monotonic_ns(),
+        "scope": "caller_cgroup_dedication_not_verified",
+        "peak_semantics": "kernel_lifetime_peak_no_reset_not_per_process",
+        "values": data,
+        "unavailable": unavailable,
+    }
+
+
+def main():
+    try:
+        result = snapshot()
+        print(json.dumps(result, sort_keys=True))
+    except (OSError, ValueError) as exc:
+        print(json.dumps({"status": "BLOCK", "error": str(exc)}))
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
