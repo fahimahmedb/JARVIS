@@ -1,0 +1,64 @@
+# M04 GitHub identity and one-shot OWNER delivery. Transcript of observed outputs, not full raw terminal files.
+# Canon read at 12afd43afd0a5c9fa04d44590a6214a2cde281e8
+# GitHub connector identity fahimahmedb, repo 1493880881 private, admin/maintain/pull/push/triage true.
+# list_installations: one installation 161173551, account fahimahmedb, repository_selection=all.
+# Connector GET /repos/fahimahmedb/JARVIS/keys and /installation rejected by allowlist, HTTP 400 connector, not GitHub authorization.
+# App plugin permission setting Allow all actions; granted scopes not recorded (empty list), not a permission reduction.
+# Oracle ARM PID833793, metadata only, dedicated UID/GID 994/987.
+IDENTITY_UID 994
+.config/gh/hosts.yml ABSENT
+.config/gh/config.yml ABSENT
+.git-credentials ABSENT
+.ssh/config ABSENT
+.ssh/known_hosts ABSENT
+ENV_PRESENT GH_TOKEN False
+ENV_PRESENT GITHUB_TOKEN False
+ENV_PRESENT SSH_AUTH_SOCK False
+NO_CREDENTIAL_BYTES_READ_NO_NETWORK_NO_CHANGE
+# PID834269, dedicated gh auth status
+M04_GH_AUTH_STATUS_EXIT 1 NO_LOGIN_REPORTED True
+RAW_AUTH_OUTPUT_NOT_EMITTED
+# PID834489
+M04_GH_EXECUTABLE True False 0 0o755 True
+M04_GH_VERSION_EXIT 0 gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)
+# PID834574, existing OWNER account
+M04_CONTROLLER_IDENTITY ubuntu 1001
+.config/gh/hosts.yml PRESENT regular True mode 0o600 owner 1001
+.git-credentials ABSENT
+AMBIENT_GH_TOKEN_PRESENT False AMBIENT_GITHUB_TOKEN_PRESENT False
+M04_OWNER_GH_AUTH_EXIT 0 NO_LOGIN_REPORTED False
+RAW_AUTH_OUTPUT_NOT_EMITTED
+# PID834601, existing OWNER OAuth identity used only for metadata/auth diagnostic on JARVIS.
+AUTH_EXIT 0 OWNER_LOGIN_REPORTED True
+TOKEN_KIND_CLASSIC False TOKEN_KIND_OAUTH True TOKEN_KIND_FINE_GRAINED False
+OAUTH_SCOPE repo True
+OAUTH_SCOPE workflow True
+OAUTH_SCOPE admin:public_key False
+OAUTH_SCOPE read:org True
+OAUTH_SCOPE write:org False
+GH_REPO_GET / 0
+GH_REPO_ID 1493880881 PRIVATE True PERMISSIONS {"admin": true, "maintain": true, "push": true, "triage": true, "pull": true}
+GH_REPO_GET /keys 0
+DEPLOY_KEY_COUNT 0 READ_ONLY_COUNT 0 M04_NAMED_COUNT 0
+GH_REPO_GET /installation 1
+HTTP_STATUS 401
+NO_CREDENTIAL_VALUE_EMITTED_NO_MUTATION
+# PID834661, explicit authorized attempt, exact installation and repository IDs, POST /app/installations/161173551/access_tokens
+M04_MINT_REQUEST 161173551 1493880881 contents=read metadata=read
+M04_MINT_EXIT 1
+M04_MINT_HTTP_STATUS 401
+M04_MINT_REFUSED_NO_SECRET_EMITTED
+# No token generated or returned to the assistant. No write operation on repository contents or other repository probe.
+# Mac PID27158, package built from six pinned production files, no secret.
+M04_PACKAGE_SHA256 34f5a9e31fc6707ff9ca891d846338810f228129f3fe9823cb67aed1578ebafd BYTES 21298
+M04_PACKAGE_HELP_AND_REFUSAL_PASS
+# Oracle PID834640, owner UID1001, no model/service launch.
+M04_ORACLE_PACKAGE_VERIFIED /home/ubuntu/JARVIS-M04-live-d9196f1d/jarvis-m04-live.pyz 6/6
+M04_ORACLE_NONINTERACTIVE_REFUSAL 2
+M04_ORACLE_OWNER_UID_AND_GH_PASS
+M04_ORACLE_MODEL_UID_PACKAGE_READ_REFUSED 1
+PASS_SCOPE_M04_OWNER_LIVE_PILOT_DELIVERED_NO_TOKEN
+# PID834691, synthetic environment sentinel only, process terminated in finally.
+M04_OWNER_CAN_READ_OWN_SYNTHETIC_ENV True
+M04_MODEL_UID_ENV_DENIED True
+PASS_SCOPE_M04_CROSS_UID_ENV_REFUSAL_SYNTHETIC_ONLY
