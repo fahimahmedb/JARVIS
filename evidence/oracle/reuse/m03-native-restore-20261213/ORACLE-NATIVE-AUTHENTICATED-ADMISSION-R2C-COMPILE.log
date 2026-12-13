@@ -1,0 +1,13 @@
+[Reading last 8 lines (total: 8 lines)]
+
+PIN_AND_COMPILE native_authenticated_admission_fixture_r2c.py 0ac19300fb98863c30cef77a6ca87f0ab7b57855
+PIN_AND_COMPILE native-authenticated-admission-r2c-envelope.py 210e817c75611f62ae26332e5f80dee33275b169
+PIN_AND_COMPILE native_bound_read_guard_v2_dev.py 12f113cfd7aa3d6e563eb3f501aa8be093c040c9
+PIN_AND_COMPILE m03_r2c_diagnostic.py 1419a26b00ac658a3116497f2f24dfafc2382a83
+PIN_AND_COMPILE test_r2c_diagnostic_projection.py c6e62e29eea2921592cbbe4c500e8a09c0bab4f6
+PIN_AND_COMPILE test_r2b_diagnostic_verdict.py d48df3af1fd8ae413987473bb300bccdded46e15
+PASS_R2C_EXACT_EMBEDDING_AND_FULL_COMPILE
+PASS_NO_RUNTIME_EXECUTED
+✅ Process completed with exit code 0 (runtime: 0.06s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

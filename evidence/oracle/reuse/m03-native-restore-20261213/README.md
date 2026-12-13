@@ -224,3 +224,11 @@ Lecture native exacte Hermes 750c82d8c6ea29fe0d431cd71d4baef86692eb64 : session_
 - native_authenticated_admission_fixture_r2c.py: `0ac19300fb98863c30cef77a6ca87f0ab7b57855`
 - native-authenticated-admission-r2c-envelope.py: `210e817c75611f62ae26332e5f80dee33275b169`
 - R2C-DIAGNOSTIC-PROJECTION-LOCAL.log: `f1d45da0814c2f9059759c278294e81fb7255b7a`
+
+### R2c — terminal Oracle RED, rupture localisée
+
+PID840886 exit1 51.46s; owner_admitted / worker_lost, worker_bound absent. Logs natifs projetés: managed_worker.py L582/L540 (hello(), construction pid/birth/ancestors); owner session_managed_worker.py L655/L732, session_worker_reservation.py L76/L32 (refus structure du hello, avant réservation worker). Sources exactes au pin ci-dessus. L'exception précise dans hello reste UNKNOWN: worker_birth ou parents() notamment; pas de causalité HTTP (0 chat completions; GET api/tags 1, models 1, v1/models 4, other 4; POST api/show 3). Pas de réduction de sécurité. Nouveau geste discriminant: appeler hello natif seul sous mêmes restrictions et isoler type d'exception et composant, sans nouveau modèle, service permanent ni admission. Cleanup unité/staging PASS PID841188 exit0, ARM M03 libéré. Compilation et binding R2c exacts 6/6 PID840878 exit0. Pas de changement ETAT/main ni promotion. 0 EUR additionnel engagé.
+
+- ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2C-TERMINAL.log: `32c41197b9bc3540a7db9fabdd76c91744d0b3a1`
+- ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2C-CLEANUP.log: `657f01af6281d89c08874a5d979d482ceacca4d9`
+- ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2C-COMPILE.log: `5c5f1bff014572783fda53d8d43079072a807ea7`
