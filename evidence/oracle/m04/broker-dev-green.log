@@ -1,0 +1,48 @@
+[Reading last 43 lines (total: 43 lines)]
+
+M04_SOURCE_COMMIT a097834aaf194bf7e925a789f00ce6550425d175
+ENV aarch64 3.12.3 1001
+RESOURCE_PREFLIGHT 4697878528 6252265472
+M04_OWN_ROOT /dev/shm/jarvis-m04-dev-2ljii60g
+SOURCE_OK jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+SOURCE_OK jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SOURCE_OK jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+SOURCE_OK jarvis/memory.py d331c2b4c0ab582ea4c3beae75bba861930da3ca
+SOURCE_OK jarvis/__main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+SOURCE_OK jarvis/daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+SOURCE_OK jarvis/supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+SOURCE_OK jarvis/pilot.py 9f36c0d420620c9ff4ff3a883047d98063b44ff0
+SOURCE_OK jarvis/tools.py 0788c3a5de32978f7f9237b6d287725d2f99a689
+SOURCE_OK tests/test_tools.py 19917dd12a95fe97aa03826eef3004d979f0d784
+SOURCE_OK tests/test_m04_document_tool.py 2ef159c569c3248f0de0fc2e9279ce1ea268f3f0
+RUN test_m04_document_tool.py
+test_document_bad_args_and_cross_scope (test_m04_document_tool.DocumentToolTests.test_document_bad_args_and_cross_scope) ... ok
+test_document_empty_page (test_m04_document_tool.DocumentToolTests.test_document_empty_page) ... ok
+test_document_page_exact_scope_and_no_mutation (test_m04_document_tool.DocumentToolTests.test_document_page_exact_scope_and_no_mutation) ... ok
+test_document_requires_explicit_opt_in (test_m04_document_tool.DocumentToolTests.test_document_requires_explicit_opt_in) ... ok
+test_document_stale_between_pages (test_m04_document_tool.DocumentToolTests.test_document_stale_between_pages) ... ok
+test_document_stop_before_page (test_m04_document_tool.DocumentToolTests.test_document_stop_before_page) ... ok
+test_document_stop_during_read (test_m04_document_tool.DocumentToolTests.test_document_stop_during_read) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.303s
+
+OK
+TEST_EXIT test_m04_document_tool.py 0 0.567
+RUN test_tools.py
+test_exact_manifest_and_source (test_tools.ToolTests.test_exact_manifest_and_source) ... ok
+test_grants_and_schema (test_tools.ToolTests.test_grants_and_schema) ... ok
+test_status_and_verification_is_read_only (test_tools.ToolTests.test_status_and_verification_is_read_only) ... ok
+test_syntax_does_not_execute (test_tools.ToolTests.test_syntax_does_not_execute) ... ok
+test_undeclared_and_stale_commit (test_tools.ToolTests.test_undeclared_and_stale_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.276s
+
+OK
+TEST_EXIT test_tools.py 0 1.419
+TEMP_CLEANUP True
+M04_DEV_EXIT 0
+✅ Process completed with exit code 0 (runtime: 2.11s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

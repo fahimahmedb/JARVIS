@@ -1,0 +1,52 @@
+[Reading last 47 lines (total: 47 lines)]
+
+M04_SOURCE_COMMIT a3de4303419a62fff4e604258c5c8fb44132900f
+ENV aarch64 3.12.3 1001
+SOURCE_OK jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+SOURCE_OK jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SOURCE_OK jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+SOURCE_OK jarvis/memory.py d331c2b4c0ab582ea4c3beae75bba861930da3ca
+SOURCE_OK tests/test_memory.py 73413a9eb44fe265b07621b4b6976cc39d6316d9
+SOURCE_OK tests/test_m04_reader.py 4c1742af9ad0b618acabf70cbc05751afcad61c0
+RUN test_m04_reader.py
+test_empty_document (test_m04_reader.M04ReaderTests.test_empty_document) ... Traceback (most recent call last):
+  File "<stdin>", line 21, in <module>
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2141, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+  File "/usr/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2045, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/usr/bin/python3', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_m04_reader.py', '-v']' timed out after 17.999985120259225 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/usr/lib/python3.12/tempfile.py", line 1085, in __exit__
+    self.cleanup()
+  File "/usr/lib/python3.12/tempfile.py", line 1089, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "/usr/lib/python3.12/tempfile.py", line 1069, in _rmtree
+    _rmtree(name, onexc=onexc)
+  File "/usr/lib/python3.12/shutil.py", line 785, in rmtree
+    _rmtree_safe_fd(fd, path, onexc)
+  File "/usr/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onexc)
+  File "/usr/lib/python3.12/shutil.py", line 686, in _rmtree_safe_fd
+    _rmtree_safe_fd(dirfd, fullname, onexc)
+  File "/usr/lib/python3.12/shutil.py", line 697, in _rmtree_safe_fd
+    onexc(os.rmdir, fullname, err)
+  File "/usr/lib/python3.12/shutil.py", line 695, in _rmtree_safe_fd
+    os.rmdir(entry.name, dir_fd=topfd)
+OSError: [Errno 39] Directory not empty: '.git'
+✅ Process completed with exit code 1 (runtime: 37.25s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

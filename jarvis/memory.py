@@ -13,6 +13,47 @@ HEX40=re.compile(r"[0-9a-f]{40}\Z")
 HEX64=re.compile(r"[0-9a-f]{64}\Z")
 FIELDS={"op","name","expected","source_sha","label","priority","capability"}
 
+# Controller-owned grant for a trusted synthetic Git repository.
+# Not a credential, runtime tool registration or real-project admission.
+def _document_path(path):
+    return (isinstance(path, str) and 0 < len(path) <= 512
+            and all(SAFE_NAME.fullmatch(part) for part in path.split("/")))
+
+@dataclass(frozen=True)
+class DocumentGrant:
+    project: str
+    commit: str
+    sources: tuple[tuple[str, str], ...]
+
+    def __post_init__(self):
+        if (not isinstance(self.project, str) or not SAFE_NAME.fullmatch(self.project)
+                or not isinstance(self.commit, str) or not HEX40.fullmatch(self.commit)
+                or type(self.sources) is not tuple or not 1 <= len(self.sources) <= 20):
+            raise Refusal("INVALID_DOCUMENT_GRANT")
+        seen = set()
+        for item in self.sources:
+            if (type(item) is not tuple or len(item) != 2 or not _document_path(item[0])
+                    or not isinstance(item[1], str) or not HEX40.fullmatch(item[1])
+                    or item[0] in seen):
+                raise Refusal("INVALID_DOCUMENT_GRANT")
+            seen.add(item[0])
+
+@dataclass(frozen=True)
+class TextSegment:
+    start: int
+    end: int
+    text: str
+
+@dataclass(frozen=True)
+class PinnedDocument:
+    project: str
+    commit: str
+    path: str
+    blob: str
+    sha256: str
+    size: int
+    segments: tuple[TextSegment, ...]
+
 @dataclass(frozen=True)
 class SourceTask:
     spec: dict
@@ -60,8 +101,8 @@ class GitMemory:
     def assert_current(self,snapshot):
         if snapshot.project!=self.project or self.head()!=snapshot.commit:
             raise Refusal("CANONICAL_HEAD_DRIFT")
-    def _blob(self,commit,name,limit):
-        if not HEX40.fullmatch(commit) or not SAFE_NAME.fullmatch(name):
+    def _blob(self,commit,name,limit,*,nested=False):
+        if not HEX40.fullmatch(commit) or not (_document_path(name) if nested else SAFE_NAME.fullmatch(name)):
             raise Refusal("INVALID_OBJECT_PATH")
         raw=self._git("ls-tree","-z",commit,"--",name,limit=4096)
         entries=raw.split(b"\0")
@@ -79,6 +120,34 @@ class GitMemory:
         if len(data)!=n or check!=oid:
             raise Refusal("GIT_OBJECT_IDENTITY_MISMATCH")
         return oid,data
+    def read_document(self, grant: DocumentGrant, path: str) -> PinnedDocument:
+        """Read a controller-granted text blob in a trusted synthetic repository."""
+        if type(grant) is not DocumentGrant or grant.project != self.project:
+            raise Refusal("DOCUMENT_PROJECT_NOT_GRANTED")
+        if not _document_path(path) or path not in dict(grant.sources):
+            raise Refusal("DOCUMENT_PATH_NOT_GRANTED")
+        if self.head() != grant.commit:
+            raise Refusal("CANONICAL_HEAD_DRIFT")
+        oid, data = self._blob(grant.commit, path, MAX_BYTES, nested=True)
+        if oid != dict(grant.sources)[path]:
+            raise Refusal("DOCUMENT_BLOB_MISMATCH")
+        try:
+            data.decode("utf-8")
+        except UnicodeError as exc:
+            raise Refusal("DOCUMENT_NOT_UTF8") from exc
+        segments = []
+        start = 0
+        while start < len(data):
+            end = min(start + 16384, len(data))
+            while end < len(data) and data[end] & 0xC0 == 0x80:
+                end -= 1
+            segments.append(TextSegment(start, end, data[start:end].decode("utf-8")))
+            start = end
+        if self.head() != grant.commit:
+            raise Refusal("CANONICAL_HEAD_DRIFT")
+        return PinnedDocument(self.project, grant.commit, path, oid,
+                              digest(data), len(data), tuple(segments))
+
     def snapshot(self):
         head=self.head()
         manifest,raw=self._blob(head,"jarvis.json",65536)
