@@ -1,0 +1,87 @@
+# Transcript de sortie des outils (ciphertext synthétique omis ; aucune clé)
+# Première tentative : Code Mode exceeded the maximum number of tool calls.
+# Contrôle Oracle PID829577 : /dev/shm/m06-cross-key-q15re8t6 ; Mac PID24610 : aucun dossier.
+# Nettoyage Oracle PID829588 : OWN_KEY_DIRECTORY_ABSENT True, processus terminé.
+
+=== Oracle stage PID829601 ===
+CODE_ROOT=/dev/shm/m06-cross-code-xkfrtul6
+WITNESS_BLOB m06_f24_durable_dev.py 468ea91399da5bc6c0afb168de8c89eb278c86c1
+WITNESS_BLOB m06_f24_owner_pilot.py c8b65f2fc05e4f26b9e3bf05831db6e640db5cf2
+WITNESS_BLOB m06_f24_encrypted_dev.py 4b9bd44cb5cb9ea4a5d20a313e3411355ae76310
+WITNESS_BLOB m06_f24_snapshot_dev.py 2abb73366e635973ffb1c1a8f2db3ee214bf614f
+WITNESS_BLOB m06_f24_strict_patch.py 09daa7cea2a75582d4ac30d497c02db098cafeef
+WITNESS_BLOB m06_f24_roundtrip_dev.py 938303e1a90751f4d6693e598bf98e5ae3784063
+WITNESS_BLOB m06_f24_pilot_assets/backup_subset.py 583897c1313acb71565bc80703c18e51175ae9cb
+WITNESS_BLOB m06_f24_pilot_assets/atomic_subset.py 33dea1cffbb5fbe34ccea63f73876c76640c7eae
+WITNESS_BLOB m06_f24_pilot_assets/restore_subset.py 97cf8c190ee5aeb9df3c5dc05a600c17d7e642c3
+WITNESS_BLOB m06_f24_pilot_assets/m06_f24_restore_guard_excerpt.py 6aff5c5c9e218343adba200855aec8c9d4533025
+WITNESS_BLOB m06_f24_cross_device_dev.py 17a66e294e8eb34b883896044c4da8efdc80aa03
+CODE_STAGE_COMPLETE
+CODE_STAGE_EXIT=0
+
+=== Oracle producer PID829653 ===
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+STAGED_PINS_VERIFIED 11
+KEY_ROOT=/dev/shm/m06-cross-key-z7kq97nl
+PRODUCER 829669 ARCHIVE_FSYNC 6c31306f6301ea73fc10aeb481f41efbc2ee74ab10845fd7ce861aa67079541f
+OWN_GPG_AGENT_CLEANUP_EXIT 0
+PRODUCER_ARCHIVE_SHA256=6c31306f6301ea73fc10aeb481f41efbc2ee74ab10845fd7ce861aa67079541f
+PRODUCER_RECEIPT_SHA256=274c66b4e01d43e96c0c0b53544145d80052f9daa1c44cdc9b7a8b21996946a0
+PRODUCER_SOURCE_AND_ARCHIVE_ABSENT True
+[CROSS_BUNDLE omitted by controller]
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+CROSS_EXIT=0
+Process completed with exit code 0 (runtime: 10.09s)
+
+=== Mac store PID24645 ===
+MAC_ROOT=/private/tmp/m06-cross-device-pkx1bx7n
+MAC_STORED backup.gpg 10315 6c31306f6301ea73fc10aeb481f41efbc2ee74ab10845fd7ce861aa67079541f
+MAC_STORED receipt.json 596 274c66b4e01d43e96c0c0b53544145d80052f9daa1c44cdc9b7a8b21996946a0
+MAC_DIRECTORY_FSYNC PASS
+MAC_STORE_EXIT=0
+
+=== Mac separate read PID24665 ===
+MAC_READ backup.gpg 10315 6c31306f6301ea73fc10aeb481f41efbc2ee74ab10845fd7ce861aa67079541f
+MAC_READ receipt.json 596 274c66b4e01d43e96c0c0b53544145d80052f9daa1c44cdc9b7a8b21996946a0
+[MAC_BUNDLE omitted by controller]
+MAC_READ_EXIT=0
+
+=== Oracle recover PID829690 ===
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+STAGED_PINS_VERIFIED 11
+RECOVERY 829706 nominal NATIVE_RESTORE_BYTES_EXACT
+OWN_GPG_AGENT_CLEANUP_EXIT 0
+RECOVERED_ARCHIVE_SHA256=6c31306f6301ea73fc10aeb481f41efbc2ee74ab10845fd7ce861aa67079541f
+RECOVERED_RECEIPT_SHA256=274c66b4e01d43e96c0c0b53544145d80052f9daa1c44cdc9b7a8b21996946a0
+PASS_F24_CROSS_DEVICE_RECOVERY_DEV
+OWN_KEY_SCRATCH_CLEANED True
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+CROSS_EXIT=0
+
+=== Mac cleanup PID24683 ===
+OWN_MAC_COPY_CLEANED
+
+=== Oracle cleanup PID829723 ===
+OWN_CODE_AND_KEY_SCRATCH_ABSENT True
+MainPID=0
+LoadState=not-found
+ActiveState=inactive
+MainPID=0
+LoadState=not-found
+ActiveState=inactive
+BOTH_PIDS_ABSENT
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
