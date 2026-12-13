@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""M01: read-only snapshot of the caller's own cgroup v2.
+"""M01: read-only cgroup v2 resource snapshot.
 
-Run inside the admitted workload cgroup before it is destroyed, not from
-the administrator session to infer workload use. No reset, PID attachment,
-privilege change, network call, or workload launch. A lifetime peak is not
-a per-run peak unless the caller establishes a fresh dedicated cgroup.
+Default: caller's own cgroup. Optional --model-unit: observe an exact live
+JARVIS M02 system service from the host, checking invocation and cgroup
+identity before and after the read. Never use administrator-session totals
+as workload totals. No reset, PID attachment, privilege change, network
+call or workload launch. Lifetime peak is not per-run peak unless the
+cgroup is freshly dedicated; complete workload coverage must be established.
 """
 import argparse
 import json
