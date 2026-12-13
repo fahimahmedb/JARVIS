@@ -62,6 +62,48 @@ MAX_DOCUMENT_SEGMENTS = (MAX_BYTES + DOCUMENT_SEGMENT_BYTES - 4) // (DOCUMENT_SE
 DOCUMENT_PAGE_FIELDS = frozenset({"commit","path","source_blob","source_sha256","source_bytes",
                                   "segment_count","index","start","end","segment_sha256","text"})
 
+def pinned_document_from_bytes(grant: DocumentGrant, path: str, oid: str, data: bytes) -> PinnedDocument:
+    """One bounded page representation for local Git and admitted object transports."""
+    if (type(grant) is not DocumentGrant or not _document_path(path)
+            or path not in dict(grant.sources) or dict(grant.sources)[path] != oid):
+        raise Refusal("DOCUMENT_BLOB_MISMATCH")
+    if type(data) is not bytes or len(data)>MAX_BYTES:
+        raise Refusal("GIT_BLOB_TOO_LARGE")
+    actual=hashlib.sha1(("blob "+str(len(data))+chr(0)).encode()+data).hexdigest()
+    if actual!=oid:
+        raise Refusal("GIT_OBJECT_IDENTITY_MISMATCH")
+    try:
+        data.decode("utf-8")
+    except UnicodeError as exc:
+        raise Refusal("DOCUMENT_NOT_UTF8") from exc
+    segments=[]
+    start=0
+    while start<len(data):
+        end=min(start+DOCUMENT_SEGMENT_BYTES,len(data))
+        while end<len(data) and data[end]&0xC0==0x80:
+            end-=1
+        segments.append(TextSegment(start,end,data[start:end].decode("utf-8")))
+        start=end
+    return PinnedDocument(grant.project,grant.commit,path,oid,digest(data),
+                          len(data),tuple(segments))
+
+def document_page(doc: PinnedDocument, index: int) -> dict:
+    """Shared page contract for existing local and native tool adapters."""
+    if type(doc) is not PinnedDocument or type(index) is not int or index < 0:
+        raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
+    count = len(doc.segments)
+    if count == 0 and index == 0:
+        start, end, content = 0, 0, ""
+    elif index < count:
+        seg = doc.segments[index]
+        start, end, content = seg.start, seg.end, seg.text
+    else:
+        raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
+    return {"commit":doc.commit,"path":doc.path,"source_blob":doc.blob,
+            "source_sha256":doc.sha256,"source_bytes":doc.size,
+            "segment_count":count,"index":index,"start":start,"end":end,
+            "segment_sha256":digest(content.encode("utf-8")),"text":content}
+
 def verify_document_pages(grant: DocumentGrant, path: str, pages) -> PinnedDocument:
     """Reconstruct only a complete ordered document matching the controller grant."""
     if (type(grant) is not DocumentGrant or not _document_path(path)
@@ -186,24 +228,10 @@ class GitMemory:
         if self.head() != grant.commit:
             raise Refusal("CANONICAL_HEAD_DRIFT")
         oid, data = self._blob(grant.commit, path, MAX_BYTES, nested=True)
-        if oid != dict(grant.sources)[path]:
-            raise Refusal("DOCUMENT_BLOB_MISMATCH")
-        try:
-            data.decode("utf-8")
-        except UnicodeError as exc:
-            raise Refusal("DOCUMENT_NOT_UTF8") from exc
-        segments = []
-        start = 0
-        while start < len(data):
-            end = min(start + DOCUMENT_SEGMENT_BYTES, len(data))
-            while end < len(data) and data[end] & 0xC0 == 0x80:
-                end -= 1
-            segments.append(TextSegment(start, end, data[start:end].decode("utf-8")))
-            start = end
+        doc=pinned_document_from_bytes(grant,path,oid,data)
         if self.head() != grant.commit:
             raise Refusal("CANONICAL_HEAD_DRIFT")
-        return PinnedDocument(self.project, grant.commit, path, oid,
-                              digest(data), len(data), tuple(segments))
+        return doc
 
     def snapshot(self):
         head=self.head()

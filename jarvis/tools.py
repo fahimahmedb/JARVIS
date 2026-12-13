@@ -4,7 +4,7 @@ import ast
 import time
 from dataclasses import dataclass
 from .core import Store, Refusal, SAFE_NAME, canonical, digest, observe
-from .memory import GitMemory, DocumentGrant, HEX40, HEX64
+from .memory import GitMemory, DocumentGrant, HEX40, HEX64, document_page
 from .pilot import Workspace, synthetic_id
 TOOL_NAMES=frozenset({"git.manifest","git.source","python.syntax","task.verify","project.status"})
 DOCUMENT_TOOL="git.document"
@@ -49,19 +49,9 @@ class ToolBroker:
             raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
         self._assert_document_running(project)
         doc=GitMemory(self.workspace.repos,repo,project).read_document(grant,args["path"])
-        count=len(doc.segments)
-        if count==0 and index==0:
-            start,end,content=0,0,""
-        elif index<count:
-            seg=doc.segments[index]
-            start,end,content=seg.start,seg.end,seg.text
-        else:
-            raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
+        result=document_page(doc,index)
         self._assert_document_running(project)
-        return {"commit":doc.commit,"path":doc.path,"source_blob":doc.blob,
-                "source_sha256":doc.sha256,"source_bytes":doc.size,
-                "segment_count":count,"index":index,"start":start,"end":end,
-                "segment_sha256":digest(content.encode("utf-8")),"text":content}
+        return result
     def invoke(self,request):
         if not isinstance(request,dict) or set(request)!={"tool","project","args"}:
             raise Refusal("INVALID_TOOL_REQUEST")

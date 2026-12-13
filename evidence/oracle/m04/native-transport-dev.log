@@ -1,0 +1,129 @@
+M04_SOURCE_COMMIT 6f8a64daa1d7c81cbd69b147a34f1e379c2a648b
+HERMES_SOURCE_COMMIT 750c82d8c6ea29fe0d431cd71d4baef86692eb64
+ENV x86_64 3.13.7 501
+SOURCE_OK jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+SOURCE_OK jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SOURCE_OK jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+SOURCE_OK jarvis/memory.py 4d50312232c61ce0003e26a0d3edb9209c0171ae
+SOURCE_OK jarvis/hermes_document.py e030a3abc914a247725f04a1fa8b38a53db955ba
+SOURCE_OK tests/test_m04_hermes_bridge.py 9906274b311f85d4b90a9eaf8d2f9901c5f0a232
+SOURCE_OK tools/registry.py cdb33762d9fdf370ddba65d7f7445e7403ab9d7f
+SOURCE_OK tools/arg_validation.py d1084f91c1c7c5f24e129d0b8a407d164aa27288
+SOURCE_OK tools/__init__.py db946d0e2bc62d468804968c074f844b5fa0cbb3
+SOURCE_OK hermes_constants.py 6440f9a8d3b7b474a4adb17c48a1272b184ee1ac
+SOURCE_OK hermes_scope.py caa32072c026e7e796c3b261ab3a150416821be0
+SOURCE_OK tools/context.py c2dc13f0a12946b2cdfcc0045548dfb14aafdba4
+SOURCE_OK utils/env.py 5a595dc4f467c67532b225d336df34bfd91ab7af
+SOURCE_OK terminal_backends/hosted_scope.py 96d299f7828a08fb5baaa719e72203a8f0fa85d9
+SOURCE_OK jarvis/github_document.py f1859f52bee89e001cd56e5256fbe1d50b9d5106
+SOURCE_OK tests/test_m04_github_reader.py 3452012a55b0adffefe12563f453577cf01e7e71
+SOURCE_OK jarvis/__main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+SOURCE_OK jarvis/daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+SOURCE_OK jarvis/supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+SOURCE_OK jarvis/pilot.py 9f36c0d420620c9ff4ff3a883047d98063b44ff0
+SOURCE_OK jarvis/tools.py a70f72172a78d96e9d5f4e64d5d3599b2d87f2f7
+SOURCE_OK tests/test_tools.py 19917dd12a95fe97aa03826eef3004d979f0d784
+SOURCE_OK tests/test_m04_document_tool.py de963ed2a9525d4020b46e5a4b10545e8d083624
+SOURCE_OK tests/test_memory.py 73413a9eb44fe265b07621b4b6976cc39d6316d9
+SOURCE_OK tests/test_m04_reader.py f2fbada5f9ddcddda149f4770b0a5101a1199188
+COMPONENT_TEST_ONLY real registry/context/arg_validation; utils facade and terminal package init omitted
+NATIVE_REGISTRY_FILE /private/tmp/jarvis-m04-native-czt2zlm8/tools/registry.py
+RUN test_m04_hermes_bridge.py
+test_collision_and_exception_cleanup (test_m04_hermes_bridge.NativeDocumentTests.test_collision_and_exception_cleanup) ... ok
+test_native_dispatch_exact_pages_and_cleanup (test_m04_hermes_bridge.NativeDocumentTests.test_native_dispatch_exact_pages_and_cleanup) ... ok
+test_refusal_no_secret_and_head_drift (test_m04_hermes_bridge.NativeDocumentTests.test_refusal_no_secret_and_head_drift) ... ok
+test_scope_and_bad_arguments_refuse_before_reader (test_m04_hermes_bridge.NativeDocumentTests.test_scope_and_bad_arguments_refuse_before_reader) ... ok
+test_stop_before_and_during_read (test_m04_hermes_bridge.NativeDocumentTests.test_stop_before_and_during_read) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.561s
+
+OK
+M04_SUITE_RESULT test_m04_hermes_bridge.py 5 0 0 0
+RUN test_m04_github_reader.py
+test_concrete_command_get_only_and_explicit_env (test_m04_github_reader.GhGetTests.test_concrete_command_get_only_and_explicit_env) ... ok
+test_response_limit_and_errors_do_not_leak (test_m04_github_reader.GhGetTests.test_response_limit_and_errors_do_not_leak) ... ok
+test_drift_before_and_after (test_m04_github_reader.GitHubReaderTests.test_drift_before_and_after) ... ok
+test_exact_membership_and_pagination (test_m04_github_reader.GitHubReaderTests.test_exact_membership_and_pagination) ... ok
+test_same_blob_other_path_not_granted (test_m04_github_reader.GitHubReaderTests.test_same_blob_other_path_not_granted) ... ok
+test_symlink_and_empty (test_m04_github_reader.GitHubReaderTests.test_symlink_and_empty) ... ok
+test_tree_forgery_truncation_and_duplicate (test_m04_github_reader.GitHubReaderTests.test_tree_forgery_truncation_and_duplicate) ... ok
+test_wrong_blob_and_size (test_m04_github_reader.GitHubReaderTests.test_wrong_blob_and_size) ... ok
+test_wrong_grant_and_commit_mapping (test_m04_github_reader.GitHubReaderTests.test_wrong_grant_and_commit_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.604s
+
+OK
+M04_SUITE_RESULT test_m04_github_reader.py 9 0 0 0
+RUN test_m04_document_tool.py
+test_consumer_exact_complete_and_empty (test_m04_document_tool.DocumentToolTests.test_consumer_exact_complete_and_empty) ... ok
+test_consumer_refuses_coherent_truncation_or_forgery (test_m04_document_tool.DocumentToolTests.test_consumer_refuses_coherent_truncation_or_forgery) ... ok
+test_consumer_refuses_incomplete_reordered_duplicate_and_excess (test_m04_document_tool.DocumentToolTests.test_consumer_refuses_incomplete_reordered_duplicate_and_excess) ... ok
+test_consumer_refuses_scope_schema_and_offsets (test_m04_document_tool.DocumentToolTests.test_consumer_refuses_scope_schema_and_offsets) ... ok
+test_document_bad_args_and_cross_scope (test_m04_document_tool.DocumentToolTests.test_document_bad_args_and_cross_scope) ... ok
+test_document_empty_page (test_m04_document_tool.DocumentToolTests.test_document_empty_page) ... ok
+test_document_page_exact_scope_and_no_mutation (test_m04_document_tool.DocumentToolTests.test_document_page_exact_scope_and_no_mutation) ... ok
+test_document_requires_explicit_opt_in (test_m04_document_tool.DocumentToolTests.test_document_requires_explicit_opt_in) ... ok
+test_document_stale_between_pages (test_m04_document_tool.DocumentToolTests.test_document_stale_between_pages) ... ok
+test_document_stop_before_page (test_m04_document_tool.DocumentToolTests.test_document_stop_before_page) ... ok
+test_document_stop_during_read (test_m04_document_tool.DocumentToolTests.test_document_stop_during_read) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 8.738s
+
+OK
+M04_SUITE_RESULT test_m04_document_tool.py 11 0 0 0
+RUN test_m04_reader.py
+test_empty_document (test_m04_reader.M04ReaderTests.test_empty_document) ... ok
+test_head_drift_after_read (test_m04_reader.M04ReaderTests.test_head_drift_after_read) ... ok
+test_head_drift_before_read (test_m04_reader.M04ReaderTests.test_head_drift_before_read) ... ok
+test_invalid_grants (test_m04_reader.M04ReaderTests.test_invalid_grants) ... ok
+test_large_nested_utf8_exact_and_late_block (test_m04_reader.M04ReaderTests.test_large_nested_utf8_exact_and_late_block) ... ok
+test_legacy_reader_still_rejects_nested (test_m04_reader.M04ReaderTests.test_legacy_reader_still_rejects_nested) ... ok
+test_non_utf8_refused (test_m04_reader.M04ReaderTests.test_non_utf8_refused) ... ok
+test_same_blob_other_path_not_granted (test_m04_reader.M04ReaderTests.test_same_blob_other_path_not_granted) ... ok
+test_size_cap_preserved (test_m04_reader.M04ReaderTests.test_size_cap_preserved) ... ok
+test_symlink_refused (test_m04_reader.M04ReaderTests.test_symlink_refused) ... ok
+test_working_tree_ignored (test_m04_reader.M04ReaderTests.test_working_tree_ignored) ... ok
+test_wrong_blob (test_m04_reader.M04ReaderTests.test_wrong_blob) ... ok
+test_wrong_project (test_m04_reader.M04ReaderTests.test_wrong_project) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 5.099s
+
+OK
+M04_SUITE_RESULT test_m04_reader.py 13 0 0 0
+RUN test_memory.py
+test_duplicate_contract_refused (test_memory.MemoryTests.test_duplicate_contract_refused) ... ok
+test_duplicate_json_key_refused (test_memory.MemoryTests.test_duplicate_json_key_refused) ... ok
+test_exact_commit_blob_and_no_writes (test_memory.MemoryTests.test_exact_commit_blob_and_no_writes) ... ok
+test_external_object_and_config_refused (test_memory.MemoryTests.test_external_object_and_config_refused) ... ok
+test_invalid_operation_path_and_fields (test_memory.MemoryTests.test_invalid_operation_path_and_fields) ... ok
+test_missing_blob_refused (test_memory.MemoryTests.test_missing_blob_refused) ... ok
+test_repo_symlink_and_task_limit (test_memory.MemoryTests.test_repo_symlink_and_task_limit) ... ok
+test_source_size_limit (test_memory.MemoryTests.test_source_size_limit) ... ok
+test_symlink_blob_refused (test_memory.MemoryTests.test_symlink_blob_refused) ... ok
+test_working_tree_not_canonical_and_head_drift (test_memory.MemoryTests.test_working_tree_not_canonical_and_head_drift) ... ok
+test_wrong_project_refused (test_memory.MemoryTests.test_wrong_project_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.911s
+
+OK
+M04_SUITE_RESULT test_memory.py 11 0 0 0
+RUN test_tools.py
+test_exact_manifest_and_source (test_tools.ToolTests.test_exact_manifest_and_source) ... ok
+test_grants_and_schema (test_tools.ToolTests.test_grants_and_schema) ... ok
+test_status_and_verification_is_read_only (test_tools.ToolTests.test_status_and_verification_is_read_only) ... ok
+test_syntax_does_not_execute (test_tools.ToolTests.test_syntax_does_not_execute) ... ok
+test_undeclared_and_stale_commit (test_tools.ToolTests.test_undeclared_and_stale_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 24.281s
+
+OK
+M04_SUITE_RESULT test_tools.py 5 0 0 0
+M04_TOTAL 54
+
+M04_CANDIDATE_EXIT 0
