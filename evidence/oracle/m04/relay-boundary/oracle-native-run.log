@@ -1,0 +1,68 @@
+EVIDENCE_DIR /var/tmp/jarvis-m02-evidence-y5okr58s
+M02_PHASE preflight START wall_ns 1797185942348811508 monotonic_ns 4691100381148715
+HOST_MEMORY_BEFORE_KIB 11344604
+M02_PHASE preflight END wall_ns 1797185942352596482 monotonic_ns 4691100384932209
+M02_PHASE copy_inputs START wall_ns 1797185942354151287 monotonic_ns 4691100386486894
+INPUTS_COPIED /var/lib/jarvis-qual/m02-input-dwok98wn
+M02_PHASE copy_inputs END wall_ns 1797185942358501864 monotonic_ns 4691100390837991
+M02_PHASE prepare_envelope START wall_ns 1797185942360230470 monotonic_ns 4691100392565837
+APP_PRIVATE_DESTINATION /var/tmp/jarvis-m02-isolation-x9ddvgxk/scratch
+M02_PHASE prepare_envelope END wall_ns 1797185942365473369 monotonic_ns 4691100397809536
+M02_PHASE transient_execution START wall_ns 1797185942367127095 monotonic_ns 4691100399462582
+BEGIN_M02_TRANSIENT_CANARY jarvis-m02-dispatch-x9ddvgxk.service
+ENVELOPE_PROPERTIES {'User': '994', 'Group': '987', 'SupplementaryGroups': '', 'RootDirectory': '/var/tmp/jarvis-m02-isolation-x9ddvgxk/root', 'WorkingDirectory': '/scratch', 'MountAPIVFS': 'yes', 'BindReadOnlyPaths': '/usr/bin:/usr/bin /usr/lib:/usr/lib /usr/share:/usr/share /var/lib/jarvis-qual/hermes-source:/input/source /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/store:/scratch/store /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/manager:/scratch/manager /var/lib/jarvis-qual/app-qual-20261213-0152-r4/app:/scratch/app', 'BindPaths': '/var/tmp/jarvis-m02-isolation-x9ddvgxk/scratch:/scratch', 'ReadOnlyPaths': '/', 'ReadWritePaths': '/scratch', 'PrivateNetwork': 'yes', 'PrivateIPC': 'yes', 'PrivateDevices': 'yes', 'PrivateMounts': 'yes', 'ProtectProc': 'invisible', 'ProcSubset': 'pid', 'ProtectSystem': 'strict', 'ProtectControlGroups': 'yes', 'ProtectKernelTunables': 'yes', 'ProtectKernelModules': 'yes', 'NoNewPrivileges': 'yes', 'CapabilityBoundingSet': '', 'AmbientCapabilities': '', 'RestrictNamespaces': 'yes', 'RestrictSUIDSGID': 'yes', 'LockPersonality': 'yes', 'RestrictAddressFamilies': 'AF_UNIX AF_INET AF_INET6', 'MemoryMax': '1024M', 'MemorySwapMax': '0', 'CPUQuota': '50%', 'TasksMax': '24', 'Nice': '19', 'IOSchedulingClass': 'idle', 'IOWeight': '1', 'LimitNOFILE': '128', 'LimitCORE': '0', 'LimitFSIZE': '128M', 'RuntimeMaxSec': '150s', 'TimeoutStartSec': '15s', 'TimeoutStopSec': '5s', 'KillMode': 'control-group', 'UMask': '0077'}
+Running as unit: jarvis-m02-dispatch-x9ddvgxk.service; invocation ID: 5a0bcf46f0704d08a615e518209c51b2
+M02_PHASE isolation START wall_ns 1797185942479438510 monotonic_ns 4691100511774957
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532651
+PASS_PRIVATE_NAMESPACE net 4026532527
+PASS_PRIVATE_NAMESPACE ipc 4026532647
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 1073741824 0 24 50000 100000
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION
+M02_PHASE isolation END wall_ns 1797185942480767395 monotonic_ns 4691100513103162
+M02_PHASE model_child START wall_ns 1797185942480774235 monotonic_ns 4691100513109442
+PASS_NO_MODEL_SYNTHETIC_HEALTH
+QA_PROC_MEMINFO_READABLE False
+PASS_DEV_HERMES_SOURCE_AND_PYTHON_PINS
+PASS_M04_PAYLOAD_PINS 5
+M04_SYNTHETIC_WIRE 1 tool_calls
+M04_NATIVE_PROJECTED_CONTROLLER 85c07952e4fcdd164d79c39916fa32dd044aff4f 52057 1043
+M04_NATIVE_DOCUMENT_CALLBACK call_m04_document_01 jarvis_document_page
+PASS_M04_NATIVE_DOCUMENT_REINJECTION call_m04_document_01
+M04_SYNTHETIC_WIRE 2 stop
+PASS_SCOPE_M04_NATIVE_PROJECTED_HTTP_DOUBLE_ONLY
+SYNTHETIC_HTTP_DOUBLE_NO_MODEL
+SYNTHETIC_HTTP_DOUBLE_RESPONSE 1 tool_calls
+SYNTHETIC_HTTP_DOUBLE_RESPONSE 2 stop
+
+M02_PHASE model_child END wall_ns 1797185970185924618 monotonic_ns 4691128218260625
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 27.811s
+CPU time consumed: 13.889s
+Memory peak: 2.6M
+Memory swap peak: 0B
+
+HOST_MEMORY_MIN_KIB 11104276 AFTER 11322712
+TRANSIENT_SYSTEMD_RUN_EXIT 0
+M02_PHASE transient_execution END wall_ns 1797185970396772516 monotonic_ns 4691128429108603
+M02_PHASE cleanup START wall_ns 1797185970399395406 monotonic_ns 4691128431730853
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+MODEL_LOG_PRESERVED True
+PASS_OWN_TRANSIENT_CLEANUP
+M02_PHASE cleanup END wall_ns 1797185970420759805 monotonic_ns 4691128453095812
+M02_MODEL_ROUTE_EXIT 0
