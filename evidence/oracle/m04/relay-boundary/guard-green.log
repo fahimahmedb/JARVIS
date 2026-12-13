@@ -1,0 +1,20 @@
+SOURCE_BLOBS_VERIFIED 9
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_guarded_transport.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... STOP_CHILD_REAPED False 0.216242
+STOP_CHILD_REAPED True 0.096478
+ok
+test_nominal_guard_and_timeout_not_extended (test_m04_guarded_transport.GuardTests.test_nominal_guard_and_timeout_not_extended) ... ok
+test_strict_false_exception_and_sticky_refusal_before_spawn (test_m04_guarded_transport.GuardTests.test_strict_false_exception_and_sticky_refusal_before_spawn) ... ok
+test_original_extra_gets_after_stop_and_candidate_blocks (test_m04_guarded_transport.SweepTests.test_original_extra_gets_after_stop_and_candidate_blocks) ... SWEEP_AFTER_STOP original 6 TOTAL 7 NO_PUBLISHED_RESULT
+SWEEP_AFTER_STOP candidate 0 TOTAL 1 NO_PUBLISHED_RESULT
+ok
+test_concrete_command_get_only_and_explicit_env (test_m04_github_reader.GhGetTests.test_concrete_command_get_only_and_explicit_env) ... ok
+test_explicit_total_budget_and_invalid_json (test_m04_github_reader.GhGetTests.test_explicit_total_budget_and_invalid_json) ... ok
+test_response_limit_and_errors_do_not_leak (test_m04_github_reader.GhGetTests.test_response_limit_and_errors_do_not_leak) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.556s
+
+OK
+M04_GUARD_TESTS 7 FAILURES 0 ERRORS 0
+
+M04_GUARD_EXIT 0
