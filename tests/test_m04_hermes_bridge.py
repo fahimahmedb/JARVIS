@@ -137,4 +137,32 @@ class NativeDocumentTests(unittest.TestCase):
                 raise RuntimeError("fixture failure")
         self.assertIsNone(reg.snapshot_registration(TOOL_NAME,scope=self.scope))
 
+    def test_native_dispatch_with_github_object_reader(self):
+        # Reuse the actual Git-object fixture; no mocked registry, no model/network.
+        from test_m04_github_reader import GitHubReaderTests
+        fixture=GitHubReaderTests("test_exact_membership_and_pagination")
+        self.addCleanup(fixture.doCleanups)
+        fixture.setUp()
+        with bind_document_tool(self.native,scope=self.scope,grant=fixture.grant,
+                                reader=fixture.reader.read_document,
+                                is_running=lambda:self.running):
+            pages=[]
+            while True:
+                args={"path":fixture.path,"commit":fixture.commit,"index":len(pages)}
+                page=json.loads(self.native.registry.dispatch(TOOL_NAME,args))
+                self.assertNotIn("error",page)
+                pages.append(page)
+                if len(pages)==max(1,page["segment_count"]):break
+            doc=verify_document_pages(fixture.grant,fixture.path,pages)
+            self.assertEqual(b"".join(s.text.encode() for s in doc.segments),fixture.raw)
+            self.assertIn("BLOCK_LATE",doc.segments[-1].text)
+            self.assertGreater(len(fixture.calls),0)
+            self.assertTrue(all(x.startswith(fixture.prefix) for x in fixture.calls))
+            self.running=False
+            count=len(fixture.calls)
+            result=json.loads(self.native.registry.dispatch(TOOL_NAME,args))
+            self.assertIn("error",result)
+            self.assertEqual(len(fixture.calls),count)
+        self.assertIsNone(self.native.registry.snapshot_registration(TOOL_NAME,scope=self.scope))
+
 if __name__=="__main__":unittest.main()

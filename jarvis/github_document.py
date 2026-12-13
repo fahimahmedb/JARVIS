@@ -8,15 +8,16 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import json
 import os
 import re
 import selectors
 import stat
 import subprocess
 import time
+import threading
 from pathlib import Path
 from .core import Refusal, MAX_BYTES
+from .model import strict_json
 from .memory import DocumentGrant, HEX40, _document_path, pinned_document_from_bytes
 
 REPO=re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}\Z")
@@ -137,10 +138,12 @@ class GhReadOnlyGet:
     an explicit token whose read-only scope is verified OUTSIDE this code, and
     an admitted network path. Does not expose a credential to tool arguments.
     """
-    def __init__(self,repo,gh,home,token,*,timeout=12.0):
+    def __init__(self,repo,gh,home,token,*,max_calls,wall_seconds,timeout=12.0):
         if (not _repo_valid(repo) or not isinstance(token,str) or not token
                 or len(token)>4096 or any(c.isspace() for c in token)
-                or type(timeout) not in (int,float) or not 0<timeout<=30):
+                or type(timeout) not in (int,float) or not 0<timeout<=30
+                or type(max_calls) is not int or not 1<=max_calls<=128
+                or type(wall_seconds) not in (int,float) or not 0<wall_seconds<=600):
             raise Refusal("GH_CONTROLLER_CONFIG_INVALID")
         exe=Path(gh)
         root=Path(home)
@@ -157,6 +160,9 @@ class GhReadOnlyGet:
         if any(cfg.iterdir()):
             raise Refusal("GH_CONFIG_NOT_EMPTY")
         self._repo,self._gh,self._timeout=repo,str(exe),timeout
+        self._budget_lock=threading.Lock()
+        self._remaining=max_calls
+        self._wall_deadline=time.monotonic()+wall_seconds
         self._env={"PATH":os.defpath,"HOME":str(root),"GH_CONFIG_DIR":str(cfg),
                    "GH_TOKEN":token,"GH_PROMPT_DISABLED":"1",
                    "GH_NO_UPDATE_NOTIFIER":"1","GH_NO_EXTENSION_UPDATE_NOTIFIER":"1",
@@ -169,6 +175,12 @@ class GhReadOnlyGet:
         suffix=endpoint[len(prefix):]
         if suffix!="ref/heads/main" and not re.fullmatch(r"(?:commits|trees|blobs)/[0-9a-f]{40}",suffix):
             raise Refusal("GH_ENDPOINT_NOT_GRANTED")
+        with self._budget_lock:
+            now=time.monotonic()
+            if self._remaining<=0 or now>=self._wall_deadline:
+                raise Refusal("GH_CALL_BUDGET_EXHAUSTED")
+            self._remaining-=1
+            deadline=min(now+self._timeout,self._wall_deadline)
         args=[self._gh,"api","--hostname","github.com","--method","GET",
               "--header","Accept: application/vnd.github+json",
               "--header","X-GitHub-Api-Version: 2022-11-28",endpoint]
@@ -178,7 +190,6 @@ class GhReadOnlyGet:
                                stderr=subprocess.DEVNULL,env=self._env)
         except OSError as exc:
             raise Refusal("GH_GET_FAILED") from exc
-        deadline=time.monotonic()+self._timeout
         try:
             with selectors.DefaultSelector() as sel:
                 sel.register(p.stdout,selectors.EVENT_READ)
@@ -202,8 +213,8 @@ class GhReadOnlyGet:
                 p.wait(timeout=5)
             p.stdout.close()
         try:
-            obj=json.loads(out)
-        except (ValueError,UnicodeError) as exc:
+            obj=strict_json(out)
+        except (Refusal,ValueError,UnicodeError) as exc:
             raise Refusal("GH_RESPONSE_INVALID") from exc
         if type(obj) is not dict:
             raise Refusal("GH_RESPONSE_INVALID")

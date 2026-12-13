@@ -155,7 +155,8 @@ class GhGetTests(unittest.TestCase):
     def executable(self,body):
         self.exe.write_text("#!"+sys.executable+"\n"+body)
         self.exe.chmod(0o700)
-        return GhReadOnlyGet("fixture/project",self.exe,self.home,"fixture-token",timeout=2)
+        return GhReadOnlyGet("fixture/project",self.exe,self.home,"fixture-token",
+                             max_calls=4,wall_seconds=20,timeout=2)
 
     def test_concrete_command_get_only_and_explicit_env(self):
         get=self.executable("import json,os,sys\nprint(json.dumps({'args':sys.argv[1:],'token_present':os.environ.get('GH_TOKEN')=='fixture-token','home':os.environ.get('HOME'),'config':os.environ.get('GH_CONFIG_DIR')}))\n")
@@ -179,5 +180,23 @@ class GhGetTests(unittest.TestCase):
         with self.assertRaisesRegex(Refusal,"GH_RESPONSE_LIMIT"):get(endpoint)
         get=self.executable("import sys\nprint('PRIVATE_FIXTURE_SECRET',file=sys.stderr)\nsys.exit(1)\n")
         with self.assertRaisesRegex(Refusal,"^GH_GET_FAILED$"):get(endpoint)
+
+    def test_explicit_total_budget_and_invalid_json(self):
+        endpoint="repos/fixture/project/git/ref/heads/main"
+        self.executable("import sys\nprint('{}')\n")
+        get=GhReadOnlyGet("fixture/project",self.exe,self.home,"fixture-token",
+                          max_calls=1,wall_seconds=20,timeout=2)
+        self.assertEqual(get(endpoint),{})
+        with self.assertRaisesRegex(Refusal,"GH_CALL_BUDGET_EXHAUSTED"):get(endpoint)
+        get=self.executable("print('{\\\"x\\\":1,\\\"x\\\":2}')\n")
+        with self.assertRaisesRegex(Refusal,"GH_RESPONSE_INVALID"):get(endpoint)
+        with self.assertRaisesRegex(Refusal,"GH_CONTROLLER_CONFIG_INVALID"):
+            GhReadOnlyGet("fixture/project",self.exe,self.home,"fixture-token",
+                          max_calls=0,wall_seconds=20)
+        get=GhReadOnlyGet("fixture/project",self.exe,self.home,"fixture-token",
+                          max_calls=1,wall_seconds=0.001)
+        import time
+        time.sleep(0.01)
+        with self.assertRaisesRegex(Refusal,"GH_CALL_BUDGET_EXHAUSTED"):get(endpoint)
 
 if __name__=="__main__":unittest.main()
