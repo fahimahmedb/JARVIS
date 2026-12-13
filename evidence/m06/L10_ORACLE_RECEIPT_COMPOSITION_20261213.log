@@ -1,0 +1,48 @@
+[Reading last 43 lines (total: 43 lines)]
+
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+DEV_UID_GID 994 987 OWN_TMPFS /dev/shm/m06-l10-ee_5t6zk
+WITNESS_BLOB jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+WITNESS_BLOB jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+WITNESS_BLOB jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+WITNESS_BLOB jarvis/memory.py 4d50312232c61ce0003e26a0d3edb9209c0171ae
+WITNESS_BLOB tools/recovered_skill_guards.py 33bf7ffaeac5e7147f5584022d64919c3bed4c21
+WITNESS_BLOB deploy/hermes/upstream-reference/MANIFEST.json f74b68036915ae1d359068860e4eebada03d9fe6
+WITNESS_BLOB tools/m06_l10_receipt_dev.py 457b1c8c70240cc6608a1c1221e63dd31f8b8165
+WITNESS_BLOB tools/m06_l10_receipt_dev_test.py f3546c85b30745335437e66680527a358c74a89d
+NATIVE_PIN sources.py e824ef56bb7b4092e82c80af9cac0c957abd2caf
+NATIVE_PIN _hermes_home.py 072f4680c4fdf8059ca68c7930f303023ee92411
+maintenance nominal BASELINE_BOUND CANDIDATE_BOUND PASS
+maintenance stale BASELINE_BOUND CANDIDATE_REFUSED PASS
+maintenance cross_project CANDIDATE_REFUSED PASS
+maintenance wrong_blob CANDIDATE_REFUSED PASS
+maintenance wrong_path CANDIDATE_REFUSED PASS
+maintenance negation CONTEXT_PRESERVED NO_PROMOTION PASS
+maintenance uncommitted_worktree IGNORED PASS
+maintenance ambiguous REFUSED PASS
+maintenance baseline_reusable NO_MUTATION PASS
+training nominal BASELINE_BOUND CANDIDATE_BOUND PASS
+training stale BASELINE_BOUND CANDIDATE_REFUSED PASS
+training cross_project CANDIDATE_REFUSED PASS
+training wrong_blob CANDIDATE_REFUSED PASS
+training wrong_path CANDIDATE_REFUSED PASS
+training negation CONTEXT_PRESERVED NO_PROMOTION PASS
+training uncommitted_worktree IGNORED PASS
+training ambiguous REFUSED PASS
+training baseline_reusable NO_MUTATION PASS
+DEV_FAMILY_CASES=9/9,9/9
+DEV_WALL_SECONDS [1.199, 1.193]
+PASS_L10_RECEIPT_COMPOSITION_DEV=18/18
+MODEL_LEARNING=NOT_EXECUTED HUMAN_TIME=UNKNOWN FINAL_BLIND=NOT_EXECUTED
+OWN_SCRATCH_CLEANED True
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+M06_L10_EXIT=0
+✅ Process completed with exit code 0 (runtime: 3.92s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
