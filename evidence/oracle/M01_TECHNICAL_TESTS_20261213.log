@@ -296,3 +296,169 @@ SubState=dead
 ===== terminal observation preservation limits =====
 [{"pid":22298,"error":"INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='No session found for PID 22298', annotations=None, meta=None), TextCont"}]
 For sessions not retrievable now, the receipt transcribes only the observed result from the original start_process output; do not call those excerpts a complete raw terminal archive.
+
+===== Mac PID 26710 =====
+[Reading last 33 lines (total: 33 lines)]
+
+test_answer_needs_actual_tool_and_all_facts (test_m01_context_fixture.ContextFixtureTests.test_answer_needs_actual_tool_and_all_facts) ... ok
+test_facts_are_separated_in_records_not_token_positions (test_m01_context_fixture.ContextFixtureTests.test_facts_are_separated_in_records_not_token_positions) ... ok
+test_impossible_budget_never_calls_counter (test_m01_context_fixture.ContextFixtureTests.test_impossible_budget_never_calls_counter) ... ok
+test_invalid_or_unreachable_counts_fail (test_m01_context_fixture.ContextFixtureTests.test_invalid_or_unreachable_counts_fail) ... ok
+test_native_counter_contract_uses_measured_value_only (test_m01_context_fixture.ContextFixtureTests.test_native_counter_contract_uses_measured_value_only) ... ok
+test_no_duplicate_extra_or_unparsed_answer (test_m01_context_fixture.ContextFixtureTests.test_no_duplicate_extra_or_unparsed_answer) ... ok
+test_nonmonotonic_samples_fail (test_m01_context_fixture.ContextFixtureTests.test_nonmonotonic_samples_fail) ... ok
+test_repeatable_distinct_facts_and_tool_oracle_hidden (test_m01_context_fixture.ContextFixtureTests.test_repeatable_distinct_facts_and_tool_oracle_hidden) ... ok
+test_tool_oracle_must_not_be_in_instruction (test_m01_context_fixture.ContextFixtureTests.test_tool_oracle_must_not_be_in_instruction) ... ok
+test_unstable_final_count_blocks (test_m01_context_fixture.ContextFixtureTests.test_unstable_final_count_blocks) ... ok
+test_exact_native_count_route_and_complete_body (test_m01_context_fixture.NativeChatBridgeTests.test_exact_native_count_route_and_complete_body) ... ok
+test_invalid_body_is_rejected_before_transport (test_m01_context_fixture.NativeChatBridgeTests.test_invalid_body_is_rejected_before_transport) ... ok
+test_same_fixture_with_changed_chat_body_is_refused (test_m01_context_fixture.NativeChatBridgeTests.test_same_fixture_with_changed_chat_body_is_refused) ... ok
+test_transport_mutation_is_refused (test_m01_context_fixture.NativeChatBridgeTests.test_transport_mutation_is_refused) ... ok
+test_wrong_native_response_is_not_a_count (test_m01_context_fixture.NativeChatBridgeTests.test_wrong_native_response_is_not_a_count) ... ok
+test_change_in_tools_or_sampling_blocks_before_call (test_m01_context_fixture.PreambleComparisonTests.test_change_in_tools_or_sampling_blocks_before_call) ... ok
+test_missing_native_count_blocks (test_m01_context_fixture.PreambleComparisonTests.test_missing_native_count_blocks) ... ok
+test_only_preamble_differs_and_counts_are_native_values (test_m01_context_fixture.PreambleComparisonTests.test_only_preamble_differs_and_counts_are_native_values) ... ok
+test_exact_two_turn_native_count_contract (test_m01_context_fixture.ToolTurnBudgetTests.test_exact_two_turn_native_count_contract) ... ok
+test_first_turn_fits_but_second_overflows (test_m01_context_fixture.ToolTurnBudgetTests.test_first_turn_fits_but_second_overflows) ... ok
+test_history_tool_id_or_budget_change_blocks_before_counting (test_m01_context_fixture.ToolTurnBudgetTests.test_history_tool_id_or_budget_change_blocks_before_counting) ... ok
+test_malformed_native_count_blocks (test_m01_context_fixture.ToolTurnBudgetTests.test_malformed_native_count_blocks) ... ok
+test_mutation_and_count_change_refused (test_m01_context_fixture.ToolTurnBudgetTests.test_mutation_and_count_change_refused) ... ok
+test_short_first_turn_cannot_pass_even_if_second_is_long (test_m01_context_fixture.ToolTurnBudgetTests.test_short_first_turn_cannot_pass_even_if_second_is_long) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.731s
+
+OK
+GIT_BLOB 47d1616a8c28217bcd4a0f0eac41ac8ba1ba88a3
+GIT_BLOB c5c238098556460acb6bd4e0ecd22f6208be30f9
+ELAPSED_S 0.768302 MAXRSS_BYTES 36417536
+PASS_SCOPE_M01_TWO_TURN_CONTEXT_BUDGET_MOCK_COUNTER_ONLY
+✅ Process completed with exit code 0 (runtime: 1.08s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+===== Oracle ARM PID 833700 =====
+[Reading last 7 lines (total: 7 lines)]
+
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/sda1      50884108288 26419093504 24448237568  52% /
+/dev/sda1      50884108288 26419093504 24448237568  52% /
+MemTotal:       12211460 kB
+MemAvailable:   11420480 kB
+SwapTotal:             0 kB
+2026-12-13T16:45:08Z
+✅ Process completed with exit code 0 (runtime: 0.02s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle ARM PID 834468 =====
+[Reading last 29 lines (total: 29 lines)]
+
+FILESYSTEM {"path": "/var/lib/jarvis-qual", "device": 2049, "free_bytes": 24332636160, "total_bytes": 50884108288, "root_reserved_bytes": 16777216}
+FILESYSTEM {"path": "/var/tmp", "device": 2049, "free_bytes": 24332636160, "total_bytes": 50884108288, "root_reserved_bytes": 16777216}
+FILESYSTEM {"path": "/home/ubuntu/jarvis-reuse.pj6wmLVd", "device": 2049, "free_bytes": 24332636160, "total_bytes": 50884108288, "root_reserved_bytes": 16777216}
+FILESYSTEM {"path": "/home/ubuntu/jarvis-qwen-gate.ydTiI2Dx", "device": 2049, "free_bytes": 24332636160, "total_bytes": 50884108288, "root_reserved_bytes": 16777216}
+JARVIS-only allocated bytes, no content reads
+3570872320	/home/ubuntu/jarvis-reuse.pj6wmLVd
+3032100864	/home/ubuntu/jarvis-reuse.pj6wmLVd/models
+1577074688	/var/lib/jarvis-qual
+522043392	/var/lib/jarvis-qual/hermes-source
+522039296	/home/ubuntu/jarvis-reuse.pj6wmLVd/hermes-source
+221278208	/var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf
+219549696	/var/lib/jarvis-qual/toolchain-prepared-20261213
+164478976	/var/lib/jarvis-qual/app-qual-20261213-0152-r4
+112816128	/var/lib/jarvis-qual/app-qual-20261213-0152-r2
+106790912	/var/lib/jarvis-qual/app-qual-20261213-0152-r3
+106311680	/var/lib/jarvis-qual/app-qual-20261213-0152
+74633216	/var/lib/jarvis-qual/toolchain-pins-20261212
+48865280	/var/lib/jarvis-qual/wheelhouse-app-20261213-0152
+47775744	/home/ubuntu/jarvis-qwen-gate.ydTiI2Dx
+33636352	/home/ubuntu/jarvis-qwen-gate.ydTiI2Dx/runtime
+286720	/var/lib/jarvis-qual/wheelhouse-pm-20261213
+16384	/var/lib/jarvis-qual/m03-ssh-dev-20261213
+8192	/home/ubuntu/jarvis-reuse.pj6wmLVd/qwen-tool-gate-v1r.claim
+8192	/home/ubuntu/jarvis-reuse.pj6wmLVd/qwen-tool-gate-v1.claim
+4096	/home/ubuntu/jarvis-qwen-gate.ydTiI2Dx/home
+JARVIS evidence-directory totals by prefix
+JARVIS_PRIVATE_PREFIX jarvis-m02-evidence- 25 78 552960
+ACTIVE JARVIS UNITS
+2026-12-13T16:48:08Z
+✅ Process completed with exit code 0 (runtime: 2.60s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle ARM PID 834558 =====
+[Reading last 9 lines (total: 9 lines)]
+
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 0.357s
+
+OK
+GIT_BLOB 37c146af8aa0d811e33010e9d373363abba3054b
+GIT_BLOB 2b48d12fc743f714297eee339afad5144ddf8022
+ELAPSED_S 0.369263 MAXRSS_KIB 34412
+PASS_SCOPE_M01_TWO_TURN_CONTEXT_CHALLENGE_MOCK_ONLY
+✅ Process completed with exit code 0 (runtime: 0.51s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle ARM PID 834675 =====
+[Reading last 13 lines (total: 13 lines)]
+
+test_bad_header_or_truncation (test_m01_gguf_vocab_metadata.MetadataOnlyTests.test_bad_header_or_truncation) ... ok
+test_duplicate_split_and_unknown_type_refused (test_m01_gguf_vocab_metadata.MetadataOnlyTests.test_duplicate_split_and_unknown_type_refused) ... ok
+test_exact_metadata_no_tensor_descriptors_read (test_m01_gguf_vocab_metadata.MetadataOnlyTests.test_exact_metadata_no_tensor_descriptors_read) ... ok
+test_missing_vocabulary_refused (test_m01_gguf_vocab_metadata.MetadataOnlyTests.test_missing_vocabulary_refused) ... ok
+test_oversized_string_or_array_refused (test_m01_gguf_vocab_metadata.MetadataOnlyTests.test_oversized_string_or_array_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+GIT_BLOB 836942112f54a7a1f3d7e3eab69504ffea4fc32d
+GIT_BLOB e24e534acdad9a7eaaaa5a72739edc818175ac58
+PASS_SCOPE_M01_GGUF_METADATA_DERIVATION_UNIT_TESTS
+✅ Process completed with exit code 0 (runtime: 0.06s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle ARM PID 834683 =====
+[Reading last 2 lines (total: 2 lines)]
+
+NATIVE_INPUT_METADATA_DERIVED {"chat_template_present": true, "derived_sha256": "a094f98ff7b263ccf3fc7ed7c9cdb09b2a970472ee605af96d1d22b89713ca8e", "derived_tensor_count": 0, "metadata_bytes": 10942866, "metadata_keys": 44, "original_tensor_count": 426, "qualified": false, "scope": "tensor_free_derived_metadata_not_inference_weights", "source_metadata_sha256": "0c2c3cd24a7ff925318fe871cba876835917ed6bbd064fd93b2ea6476f793a52", "version": 3} ELAPSED_S 0.416
+PASS_SCOPE_M01_PINNED_QWEN_METADATA_ONLY_NO_TENSOR_COPY
+✅ Process completed with exit code 0 (runtime: 0.45s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle ARM PID 834775 =====
+[Reading last 2 lines (total: 2 lines)]
+
+GIT_BLOB 535e29a35241fbaab6347af62bea3eb19ef08c97 SHA256 19b9a51bbb05fcead521421b37a57c64653e293480c271f388b553999dacb485 BYTES 49263
+PASS_SCOPE_M01_DERIVED_VOCAB_ENVELOPE_COMPILE_ONLY
+✅ Process completed with exit code 0 (runtime: 0.06s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle ARM PID 834822 =====
+[Reading last 2 lines (total: 2 lines)]
+
+GIT_BLOB 5cf34da891d9bd9d9c59b95023f418b13f1010df SHA256 d2e291ffc9e70a7d3ac20f706206692e05df18d2c2b27ed8f7a6ea619e92c4f2
+PASS_SCOPE_M01_VOCAB_LOG_INFO_CORRECTION_COMPILES
+✅ Process completed with exit code 0 (runtime: 0.07s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== Oracle ARM PID 834932 =====
+[Reading last 2 lines (total: 2 lines)]
+
+NATIVE_EXECUTABLES [('llama-b11742/llama-llava-cli', 71432), ('llama-b11742/llama-completion', 70304), ('llama-b11742/llama-tts', 74696), ('llama-b11742/llama-server', 72448), ('llama-b11742/llama-tokenize', 74656), ('llama-b11742/llama-bench', 72448), ('llama-b11742/llama-minicpmv-cli', 71432), ('llama-b11742/llama-quantize', 72448), ('llama-b11742/llama-imatrix', 228368), ('llama-b11742/llama-results', 75760), ('llama-b11742/llama-qwen2vl-cli', 71432), ('llama-b11742/llama-batched-bench', 70304), ('llama-b11742/llama-perplexity', 70304), ('llama-b11742/llama-fit-params', 70304), ('llama-b11742/llama-gguf-split', 77976), ('llama-b11742/llama-mtmd-cli', 81968), ('llama-b11742/llama', 76304), ('llama-b11742/llama-gemma3-cli', 71432), ('llama-b11742/ggml-rpc-server', 245056), ('llama-b11742/llama-cli', 1308848), ('llama-b11742/llama-mtmd-debug', 76008)]
+2026-12-13T16:57:55Z
+✅ Process completed with exit code 0 (runtime: 0.19s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+===== terminal retrieval limits for this lot =====
+[]
+Mac correction call 13c9a50f-a1c3-42b6-84a8-f88839bc882c: terminal connector error result could not be stored (connection timeout); no test verdict; same source/tests executed on ARM PID834558 instead, no duplicate Mac call.
