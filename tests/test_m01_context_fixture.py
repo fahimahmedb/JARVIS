@@ -191,5 +191,93 @@ class PreambleComparisonTests(unittest.TestCase):
             self.compare(a,a,lambda *_:{'input_tokens':123})
 
 
+class ToolTurnBudgetTests(unittest.TestCase):
+    body = NativeChatBridgeTests.body
+
+    def pair(self):
+        first = self.body('synthetic task')
+        second = json.loads(json.dumps(first))
+        second['max_tokens'] = 512
+        second['messages'] += [
+            {'role': 'assistant', 'content': None, 'tool_calls': [
+                {'id': 'call_1', 'type': 'function', 'function': {
+                    'name': 'lookup_receipt', 'arguments': '{"lot":"TEST-042"}'}}]},
+            {'role': 'tool', 'tool_call_id': 'call_1', 'content': TOOL_VALUE}]
+        return first, second
+
+    def check(self, a, b, post, **kwargs):
+        return fixture.check_tool_turn_budget(
+            post, a, b, prompt='synthetic task', expected_model='jarvis-qwen35-4b',
+            tool_name='lookup_receipt', tool_value=TOOL_VALUE, slot=65536,
+            initial_output_budget=1024, final_output_budget=512, guard=128, **kwargs)
+
+    def test_exact_two_turn_native_count_contract(self):
+        a,b = self.pair()
+        calls=[]
+        def post(path, body):
+            self.assertEqual(path,fixture.COUNT_PATH)
+            calls.append(body)
+            return {'object':'response.input_tokens','input_tokens':64000+110*(len(calls)-1)}
+        r=self.check(a,b,post,expected_initial_count=64000)
+        self.assertEqual(r['status'],'TWO_TURN_BUDGET_FITS_UNQUALIFIED')
+        self.assertFalse(r['qualified'])
+        self.assertEqual(calls,[a,b])
+        self.assertEqual(r['initial_residual_tokens'],384)
+        self.assertEqual(r['continuation_residual_tokens'],786)
+        self.assertNotEqual(r['initial_body_sha256'],r['continuation_body_sha256'])
+
+    def test_first_turn_fits_but_second_overflows(self):
+        a,b=self.pair()
+        counts=iter((64000,64900))
+        r=self.check(a,b,lambda *_:{'object':'response.input_tokens','input_tokens':next(counts)})
+        self.assertEqual(r['status'],'BLOCK_TOOL_TURN_CONTEXT_BUDGET')
+        self.assertEqual(r['continuation_residual_tokens'],-4)
+        self.assertFalse(r['qualified'])
+
+    def test_short_first_turn_cannot_pass_even_if_second_is_long(self):
+        a,b=self.pair()
+        counts=iter((63999,64010))
+        self.assertEqual(self.check(a,b,lambda *_:{
+            'object':'response.input_tokens','input_tokens':next(counts)})['status'],
+            'INSUFFICIENT_INITIAL_CONTEXT')
+
+    def test_history_tool_id_or_budget_change_blocks_before_counting(self):
+        def forbidden(*_):
+            self.fail('unexpected native counter call')
+        changes=(
+            lambda b:b.update(max_tokens=511),
+            lambda b:b['messages'][0].update(content='changed'),
+            lambda b:b['messages'][-1].update(tool_call_id='other'),
+            lambda b:b['messages'][-1].update(content='forged'),
+            lambda b:b['messages'][-2]['tool_calls'][0]['function'].update(name='other'),
+            lambda b:b['messages'][-2]['tool_calls'][0]['function'].update(arguments='[]'),
+            lambda b:b.update(temperature=0.1),
+            lambda b:b['messages'].append({'role':'user','content':'new instruction'}),
+        )
+        for change in changes:
+            a,b=self.pair()
+            change(b)
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                self.check(a,b,forbidden)
+
+    def test_mutation_and_count_change_refused(self):
+        a,b=self.pair()
+        def mutate(_,body):
+            body['messages'][0]['content']='changed'
+            return {'object':'response.input_tokens','input_tokens':64000}
+        with self.assertRaisesRegex(ValueError,'changed during'):
+            self.check(a,b,mutate)
+        with self.assertRaisesRegex(ValueError,'initial count changed'):
+            self.check(a,b,lambda *_:{'object':'response.input_tokens','input_tokens':64001},
+                       expected_initial_count=64000)
+
+    def test_malformed_native_count_blocks(self):
+        a,b=self.pair()
+        for value in (True,0,'64000',None):
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                self.check(a,b,lambda *_:{'object':'response.input_tokens','input_tokens':value})
+
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
