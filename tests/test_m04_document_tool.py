@@ -9,7 +9,7 @@ from unittest.mock import patch
 from jarvis.core import Store,Refusal,digest,canonical
 from jarvis.pilot import Workspace
 from jarvis.tools import ToolBroker,Grant,TOOL_NAMES,DOCUMENT_TOOL
-from jarvis.memory import DocumentGrant,GitMemory
+from jarvis.memory import DocumentGrant,GitMemory,verify_document_pages
 
 class DocumentToolTests(unittest.TestCase):
     def setUp(self):
@@ -137,5 +137,58 @@ class DocumentToolTests(unittest.TestCase):
         with patch.object(GitMemory,"read_document",stop_after_read):
             with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECT_STOPPED"):
                 self.call(DOCUMENT_TOOL,{"path":path,"commit":head,"index":0})
+
+    def collect_pages(self,path,head):
+        pages=[]
+        while True:
+            page=self.call(DOCUMENT_TOOL,{"path":path,"commit":head,"index":len(pages)})
+            pages.append(page)
+            if len(pages)>=max(1,page["segment_count"]):return pages
+
+    def test_consumer_exact_complete_and_empty(self):
+        repo,path,raw,head,grant,self.broker=self.document_setup()
+        pages=self.collect_pages(path,head)
+        doc=verify_document_pages(grant,path,pages)
+        self.assertEqual((doc.commit,doc.blob,doc.sha256,doc.size),
+                         (head,grant.sources[0][1],digest(raw),len(raw)))
+        self.assertEqual(b"".join(s.text.encode() for s in doc.segments),raw)
+        self.assertIn("BLOCK_LATE",doc.segments[-1].text)
+        empty=verify_document_pages(grant,"empty.md",self.collect_pages("empty.md",head))
+        self.assertEqual((empty.size,empty.segments),(0,()))
+
+    def test_consumer_refuses_incomplete_reordered_duplicate_and_excess(self):
+        repo,path,raw,head,grant,self.broker=self.document_setup()
+        pages=self.collect_pages(path,head)
+        for bad in ([],pages[:-1],pages[1:],list(reversed(pages)),[pages[0]]*len(pages),[pages[0]]*66):
+            with self.subTest(length=len(bad)),self.assertRaises(Refusal):
+                verify_document_pages(grant,path,bad)
+
+    def test_consumer_refuses_coherent_truncation_or_forgery(self):
+        repo,path,raw,head,grant,self.broker=self.document_setup()
+        pages=self.collect_pages(path,head)
+        # Recomputed metadata and segment hashes cannot change the controller-pinned Git blob.
+        prefix=pages[0]["text"].encode()
+        truncated=[{**pages[0],"source_bytes":len(prefix),"segment_count":1,"source_sha256":digest(prefix)}]
+        with self.assertRaisesRegex(Refusal,"DOCUMENT_COVERAGE_IDENTITY"):
+            verify_document_pages(grant,path,truncated)
+        altered=[dict(p) for p in pages]
+        altered[-1]["text"]=altered[-1]["text"].replace("BLOCK_LATE","CLEAR_LATE")
+        altered[-1]["segment_sha256"]=digest(altered[-1]["text"].encode())
+        forged=b"".join(p["text"].encode() for p in altered)
+        for p in altered:p["source_sha256"]=digest(forged)
+        self.assertNotEqual(forged,raw)
+        with self.assertRaisesRegex(Refusal,"DOCUMENT_COVERAGE_IDENTITY"):
+            verify_document_pages(grant,path,altered)
+
+    def test_consumer_refuses_scope_schema_and_offsets(self):
+        repo,path,raw,head,grant,self.broker=self.document_setup()
+        pages=self.collect_pages(path,head)
+        for change in ({"commit":"0"*40},{"path":"other.md"},{"source_blob":"0"*40},
+                       {"index":True},{"start":1},{"end":-1},{"segment_count":0},
+                       {"segment_sha256":"0"*64},{"source_bytes":1024*1024+1},
+                       {"text":"\\ud800"},{"extra":"untrusted"}):
+            bad=[{**pages[0],**change},*pages[1:]]
+            with self.subTest(change=change),self.assertRaises(Refusal):
+                verify_document_pages(grant,path,bad)
 
 if __name__=="__main__":unittest.main()
