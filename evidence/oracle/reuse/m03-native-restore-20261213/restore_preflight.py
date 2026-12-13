@@ -82,6 +82,13 @@ def inspect(source, restored, source_root=None, restored_root=None):
             for c in rows(b, "tasks", CLAIMS):
                 if any(v is not None for k, v in c.items() if k != "id"):
                     issues.append("TARGET_CLAIM:" + c["id"])
+            # Imported task-local identities and breaker state must be scrubbed.
+            for local in rows(b, "tasks", "id,session_id,project_id,last_heartbeat_at,consecutive_failures,last_failure_error"):
+                for field in ("session_id", "project_id", "last_heartbeat_at", "last_failure_error"):
+                    if local[field] is not None:
+                        issues.append("TARGET_LOCAL_STATE:" + local["id"] + ":" + field)
+                if local["consecutive_failures"] != 0:
+                    issues.append("TARGET_LOCAL_STATE:" + local["id"] + ":consecutive_failures")
             for f in rows(a, "tasks", "id,status,consecutive_failures,last_failure_error"):
                 if f["status"] not in TERMINAL and (f["consecutive_failures"] or f["last_failure_error"]):
                     # Native export resets the failure breaker. Do not lose that history.

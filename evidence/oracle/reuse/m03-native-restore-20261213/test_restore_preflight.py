@@ -31,7 +31,7 @@ CREATE TABLE kanban_notify_subs(task_id TEXT,chat_id TEXT);
 
 class RestoreTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
+        self.tmp = tempfile.TemporaryDirectory(dir=str(Path(tempfile.gettempdir()).resolve()))
         self.addCleanup(self.tmp.cleanup)
         self.src = Path(self.tmp.name) / 'source.db'
         self.dst = Path(self.tmp.name) / 'restored.db'
@@ -204,6 +204,33 @@ class RestoreTests(unittest.TestCase):
         report = self.check()
         self.assertEqual(report['verdict'], 'BLOCK')
         self.assertIn('new', report['reconcile_task_ids'])
+
+
+    def test_imported_task_local_state_must_be_scrubbed(self):
+        self.transfer()
+        for field, value, clean in (
+            ("session_id", "fixture-session", None),
+            ("project_id", "fixture-project", None),
+            ("last_heartbeat_at", 42, None),
+            ("consecutive_failures", 1, 0),
+            ("last_failure_error", "fixture-error", None),
+            ("consecutive_failures", None, 0),
+        ):
+            with self.subTest(field=field, value=value):
+                with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+                    target.execute(f"UPDATE tasks SET {field}=? WHERE id='new'", (value,))
+                before = (self.src.read_bytes(), self.dst.read_bytes())
+                report = self.check()
+                self.assertEqual(report["verdict"], "BLOCK", report)
+                self.assertIn("TARGET_LOCAL_STATE:new:" + field, report["issues"])
+                self.assertFalse(report["resume_authorized"])
+                self.assertEqual(before, (self.src.read_bytes(), self.dst.read_bytes()))
+                with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+                    target.execute(f"UPDATE tasks SET {field}=? WHERE id='new'", (clean,))
+                report = self.check()
+                self.assertEqual(report["verdict"], "CLEAR_COMPARISON_ONLY", report)
+                self.assertFalse(report["resume_authorized"])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
