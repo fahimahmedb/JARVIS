@@ -75,16 +75,23 @@ def main():
             assert sha(target.read_bytes())==expected_effect
             # A missing or changed independent effect proof is not evidence
             # that the operation was never performed. Never invoke a worker.
-            absent = effect_root / "not-present"
-            assert not absent.exists()
-            missing_state = "UNKNOWN" if not absent.exists() else "PRESENT"
-            assert missing_state=="UNKNOWN" and not report["resume_authorized"]
-            print("R4_POST_SNAPSHOT missing_independent_proof UNKNOWN NO_REPLAY",flush=True)
-            changed = effect_root / "changed-fixture"
-            changed.write_bytes(payload[:-2]+b"2\n")
-            assert changed.stat().st_size==target.stat().st_size and sha(changed.read_bytes())!=expected_effect
-            assert not report["resume_authorized"]
-            print("R4_POST_SNAPSHOT changed_independent_proof UNKNOWN NO_REPLAY",flush=True)
+            # Exercise loss and same-size corruption at the SAME target path.
+            # These are deliberate fixture faults, not effects or a retry.
+            held = effect_root / "held-original"
+            target.rename(held)
+            try:
+                assert not target.exists()
+                missing = inspect(fixture.src,fixture.dst,fixture.src_files,fixture.dst_files)
+                assert missing["verdict"]=="BLOCK" and missing["resume_authorized"] is False
+                print("R4_POST_SNAPSHOT missing_independent_proof UNKNOWN NO_REPLAY",flush=True)
+                target.write_bytes(payload[:-2]+b"2\n")
+                assert target.stat().st_size==held.stat().st_size and sha(target.read_bytes())!=expected_effect
+                changed = inspect(fixture.src,fixture.dst,fixture.src_files,fixture.dst_files)
+                assert changed["verdict"]=="BLOCK" and changed["resume_authorized"] is False
+                print("R4_POST_SNAPSHOT changed_independent_proof UNKNOWN NO_REPLAY",flush=True)
+            finally:
+                target.unlink(missing_ok=True)
+                held.rename(target)
             assert fixture.db.execute("SELECT count(*) FROM task_events WHERE id=100").fetchone()==(1,)
             assert fixture.db.execute("SELECT count(*) FROM task_runs WHERE id=2").fetchone()==(1,)
             assert enc.read_snapshot(prepared,expected)
