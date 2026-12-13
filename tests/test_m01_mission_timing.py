@@ -65,3 +65,66 @@ class MissionTimingTests(unittest.TestCase):
                     fixture().replace(b'"prompt_ms": 0',b'"prompt_ms": NaN')):
             with self.assertRaises(ValueError):
                 summarize(raw)
+
+
+def partial_fixture():
+    raw=fixture(code=55).replace(b'DEV_WIRE_RESPONSE 1 ',
+        (phase('hermes_dev','START',15)+'\nDEV_WIRE_RESPONSE 1 ').encode())
+    raw=raw.replace((phase('model_child','END',16)+'\n').encode(), b'')
+    raw=raw.replace(b'transient_execution END',b'transient_execution FAIL')
+    return raw.replace((phase('transient_execution','START',13)+'\n').encode(),
+        (phase('transient_execution','START',13)+'\nRunning as unit: jarvis-m02-model-fixture.service\n').encode())
+
+
+def pin(raw):
+    import hashlib
+    return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+
+
+class PartialFailedArchiveTests(unittest.TestCase):
+    def test_strict_default_refuses(self):
+        raw=partial_fixture()
+        with self.assertRaisesRegex(ValueError,'unbalanced phase'):
+            summarize(raw,pin(raw))
+
+    def test_explicit_partial_with_pin(self):
+        raw=partial_fixture()
+        x=summarize(raw,pin(raw),allow_partial_failed=True)
+        self.assertEqual(x['status'],'PARTIAL_FAILED_ARCHIVE')
+        self.assertEqual(x['route_exit'],55)
+        self.assertEqual(x['incomplete_phases'],['model_child','hermes_dev'])
+        for name in x['incomplete_phases']:
+            self.assertIsNone(x['phases'][name]['duration_s'])
+            self.assertIsNone(x['phases'][name]['end_ns'])
+            self.assertEqual(x['phases'][name]['terminal'],'UNKNOWN')
+        self.assertIsNone(x['http_wall_s'])
+        self.assertIsNone(x['native_totals'])
+        self.assertEqual(len(x['requests']),1)
+        self.assertEqual(x['request_coverage'],'partial_observations_only')
+        self.assertFalse(x['qualified'])
+        self.assertAlmostEqual(x['wall_s'],18e-9)
+
+    def test_missing_pin_refused(self):
+        with self.assertRaises(ValueError):
+            summarize(partial_fixture(),allow_partial_failed=True)
+
+    def test_no_partial_success_or_unverified_cleanup(self):
+        raw=partial_fixture()
+        for bad in (raw.replace(b'M02_MODEL_ROUTE_EXIT 55',b'M02_MODEL_ROUTE_EXIT 0'),
+                    raw.replace(b'transient_execution FAIL',b'transient_execution END'),
+                    raw.replace(b'PASS_OWN_TRANSIENT_CLEANUP\n',b''),
+                    raw.replace(b'Running as unit: jarvis-m02-model-fixture.service\n',b''),
+                    raw.replace(b'cleanup END',b'cleanup FAIL'),
+                    raw.replace(b'M02_MODEL_ROUTE_EXIT 55\n',b''),
+                    raw.replace(b'hermes_dev START',b'unknown_phase START')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                summarize(bad,pin(bad),allow_partial_failed=True)
+
+    def test_success_unchanged_under_opt_in(self):
+        raw=fixture()
+        self.assertEqual(summarize(raw,pin(raw)),summarize(raw,pin(raw),allow_partial_failed=True))
+
+    def test_partial_http_cannot_exceed_parent(self):
+        raw=partial_fixture().replace(b'DEV_WIRE_RESPONSE 1 200 0 ',b'DEV_WIRE_RESPONSE 1 200 1 ')
+        with self.assertRaisesRegex(ValueError,'HTTP time exceeds observed parent phase'):
+            summarize(raw,pin(raw),allow_partial_failed=True)

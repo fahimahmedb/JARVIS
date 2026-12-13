@@ -63,11 +63,12 @@ def response(match):
     return item
 
 
-def summarize(raw, expected_blob=None):
+def summarize(raw, expected_blob=None, *, allow_partial_failed=False):
     need(isinstance(raw, bytes) and 0 < len(raw) <= MAX_BYTES, 'archive size')
     blob = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
     need(expected_blob is None or expected_blob == blob, 'archive blob mismatch')
     stack, phases, roots, requests = [], {}, [], []
+    incomplete = []
     unit, invocation, exit_code, previous = None, None, None, None
     cleanup_marker = False
     try:
@@ -86,6 +87,15 @@ def summarize(raw, expected_blob=None):
                         roots.append(name)
                     stack.append((name, ns))
                 else:
+                    if (allow_partial_failed and expected_blob is not None
+                            and event == 'FAIL' and name == 'transient_execution'
+                            and [n for n, _ in stack] == ['transient_execution', 'model_child', 'hermes_dev']):
+                        # Only the observed parent-abort shape: never invent child terminals.
+                        incomplete = [n for n, _ in stack[1:]]
+                        for n, start in stack[1:]:
+                            phases[n] = dict(start_ns=start, end_ns=None, duration_s=None,
+                                             terminal='UNKNOWN')
+                        del stack[1:]
                     need(stack and stack[-1][0] == name, 'unbalanced phase')
                     _, start = stack.pop()
                     phases[name] = dict(start_ns=start, end_ns=ns, duration_s=(ns-start)/1e9,
@@ -114,38 +124,53 @@ def summarize(raw, expected_blob=None):
         if exit_code == 0:
             need(roots == list(ROOT) and cleanup_marker and all(p['terminal']=='END' for p in phases.values()),
                  'inconsistent zero exit')
+        if incomplete:
+            need(exit_code != 0 and roots == list(ROOT) and unit is not None
+                 and cleanup_marker and phases['cleanup']['terminal'] == 'END'
+                 and phases['transient_execution']['terminal'] == 'FAIL'
+                 and all(phases[n]['terminal'] == 'END' for n in ROOT[:3]),
+                 'incomplete failed archive lacks terminal/cleanup evidence')
         total = (phases['cleanup']['end_ns']-phases['preflight']['start_ns'])/1e9
         gaps = total-sum(phases[n]['duration_s'] for n in roots)
         need(gaps >= -1e-9, 'overlapping root phases')
         http = sum(r['wall_s'] for r in requests) if requests else None
         if http is not None:
-            need('model_child' in phases and http<=phases['model_child']['duration_s']+0.002,
-                 'HTTP time exceeds model child')
+            bound = 'transient_execution' if incomplete else 'model_child'
+            need(bound in phases and http<=phases[bound]['duration_s']+0.002,
+                 'HTTP time exceeds observed parent phase' if incomplete else 'HTTP time exceeds model child')
         native = None
-        if requests and all(r['native'] is not None and r['http_status']==200 for r in requests):
+        if requests and not incomplete and all(r['native'] is not None and r['http_status']==200 for r in requests):
             native = {k:sum(r['native'][k] for r in requests) for k in requests[0]['native']}
     except (KeyError, TypeError, IndexError, OverflowError, RecursionError) as exc:
         raise ValueError('invalid outer log') from exc
-    return dict(scope='archived_phase_and_wire_metrics_only', qualified=False,
+    result = dict(scope='archived_phase_and_wire_metrics_only', qualified=False,
                 source_blob=blob, unit=unit, invocation_id=invocation, route_exit=exit_code,
                 cleanup_marker=cleanup_marker, wall_s=total, outside_root_phases_s=max(0,gaps),
                 phases=phases, http_wall_s=http, requests=requests, native_totals=native,
                 human_time_s=None, energy_j=None, independent_quality_verdict=None)
+    if incomplete:
+        result.update(status='PARTIAL_FAILED_ARCHIVE', incomplete_phases=incomplete,
+                      request_coverage='partial_observations_only', http_wall_s=None,
+                      native_totals=None)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--expected-blob')
+    parser.add_argument('--allow-partial-failed', action='store_true',
+                        help='Report only verified roots of a pinned failed parent-abort archive; exit 3.')
     args = parser.parse_args()
     try:
         with args.archive.open('rb') as f:
-            report = summarize(f.read(MAX_BYTES+1), args.expected_blob)
+            report = summarize(f.read(MAX_BYTES+1), args.expected_blob,
+                               allow_partial_failed=args.allow_partial_failed)
     except (OSError, ValueError) as exc:
         print('BLOCK_ARCHIVE: '+str(exc), file=sys.stderr)
         return 2
     print(json.dumps(report, sort_keys=True, allow_nan=False))
-    return 0
+    return 3 if report.get('status') == 'PARTIAL_FAILED_ARCHIVE' else 0
 
 
 if __name__ == '__main__':
