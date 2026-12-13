@@ -56,7 +56,7 @@ def main():
     assert sys.flags.isolated and __debug__
     with tempfile.TemporaryDirectory(prefix="m06-transfer-") as tmp:
         root=Path(tmp).resolve()
-        quote="snapshot accepted"
+        quote="snapshot transfer accepted"
         data=("x"*16383+"€\n"+"synthetic context\n"*1300+
               "DECISION: not "+quote+"\n")
         repo,memory,grant=fixture(root,"a",data)
