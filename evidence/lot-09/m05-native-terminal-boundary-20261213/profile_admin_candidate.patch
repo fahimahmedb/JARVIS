@@ -1,0 +1,80 @@
+diff --git a/hermes_cli/web_routers/profiles.py b/hermes_cli/web_routers/profiles.py
+--- a/hermes_cli/web_routers/profiles.py
++++ b/hermes_cli/web_routers/profiles.py
+@@ -1009,5 +1009,5 @@
+ 
+ 
+-@router.post("/api/profiles")
++@router.post("/api/profiles", dependencies=[Depends(route_on("host_maintenance"))])
+ async def create_profile_endpoint(body: ProfileCreate):
+     explicit_source = (body.clone_from or "").strip()
+@@ -1077,5 +1077,5 @@
+ 
+ 
+-@router.post("/api/profiles/active")
++@router.post("/api/profiles/active", dependencies=[Depends(route_on("host_maintenance"))])
+ async def set_active_profile_endpoint(body: ProfileActiveUpdate):
+     """Set the sticky active profile (mirrors ``hermes profile use``); does not retarget the
+@@ -1131,5 +1131,5 @@
+ 
+ 
+-@router.patch("/api/profiles/{name}")
++@router.patch("/api/profiles/{name}", dependencies=[Depends(route_on("host_maintenance"))])
+ async def rename_profile_endpoint(name: str, body: ProfileRename):
+     from hermes_cli import profiles as profiles_mod
+@@ -1150,5 +1150,5 @@
+ 
+ 
+-@router.delete("/api/profiles/{name}")
++@router.delete("/api/profiles/{name}", dependencies=[Depends(route_on("host_maintenance"))])
+ async def delete_profile_endpoint(name: str):
+     """The dashboard collects the user's confirmation in its own dialog, so ``yes=True``
+@@ -1186,5 +1186,5 @@
+ 
+ 
+-@router.put("/api/profiles/{name}/soul")
++@router.put("/api/profiles/{name}/soul", dependencies=[Depends(route_on("host_maintenance"))])
+ async def update_profile_soul(name: str, body: ProfileSoulUpdate):
+     soul_path = _resolve_profile_dir(name) / "SOUL.md"
+@@ -1208,5 +1208,5 @@
+ 
+ 
+-@router.put("/api/profiles/{name}/description")
++@router.put("/api/profiles/{name}/description", dependencies=[Depends(route_on("host_maintenance"))])
+ async def update_profile_description_endpoint(name: str, body: ProfileDescriptionUpdate):
+     """Set or clear a profile's role description (kanban routing signal), stored as
+@@ -1222,5 +1222,5 @@
+ 
+ 
+-@router.put("/api/profiles/{name}/model")
++@router.put("/api/profiles/{name}/model", dependencies=[Depends(route_on("host_maintenance"))])
+ async def update_profile_model_endpoint(name: str, body: ProfileModelUpdate):
+     """Set the main model for a specific profile's config.yaml without touching the dashboard's
+@@ -1238,5 +1238,5 @@
+ 
+ 
+-@router.post("/api/profiles/{name}/describe-auto")
++@router.post("/api/profiles/{name}/describe-auto", dependencies=[Depends(route_on("host_maintenance"))])
+ async def describe_profile_auto_endpoint(name: str, body: ProfileDescribeAuto):
+     """Auto-generate a profile's description via the auxiliary LLM (mirrors ``hermes profile
+@@ -1312,5 +1312,5 @@
+ 
+ 
+-@router.post("/api/profiles/{name}/export")
++@router.post("/api/profiles/{name}/export", dependencies=[Depends(route_on("host_maintenance"))])
+ async def export_profile_endpoint(name: str, body: ProfileExport):
+     from hermes_cli import profiles as profiles_mod
+@@ -1330,5 +1330,5 @@
+ 
+ 
+-@router.post("/api/profiles/{name}/export/download")
++@router.post("/api/profiles/{name}/export/download", dependencies=[Depends(route_on("host_maintenance"))])
+ async def download_profile_export_endpoint(
+     name: str,
+@@ -1349,5 +1349,5 @@
+ 
+ 
+-@router.post("/api/profiles/import")
++@router.post("/api/profiles/import", dependencies=[Depends(route_on("host_maintenance"))])
+ async def import_profile_endpoint(body: ProfileImport):
+     from hermes_cli import profiles as profiles_mod
