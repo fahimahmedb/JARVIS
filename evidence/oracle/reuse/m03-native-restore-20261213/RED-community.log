@@ -1,0 +1,61 @@
+test_attachment_path_outside_root_refused (test_restore_preflight.RestoreTests.test_attachment_path_outside_root_refused) ... ok
+test_attachment_roots_required (test_restore_preflight.RestoreTests.test_attachment_roots_required) ... ok
+test_attachment_symlink_refused (test_restore_preflight.RestoreTests.test_attachment_symlink_refused) ... ok
+test_cli_exit_codes_and_no_resume (test_restore_preflight.RestoreTests.test_cli_exit_codes_and_no_resume) ... ok
+test_completion_contract_and_budget_cannot_silently_change (test_restore_preflight.RestoreTests.test_completion_contract_and_budget_cannot_silently_change) ... FAIL
+test_completion_event_history_cannot_disappear (test_restore_preflight.RestoreTests.test_completion_event_history_cannot_disappear) ... FAIL
+test_missing_receipt_dependency_attachment_or_run (test_restore_preflight.RestoreTests.test_missing_receipt_dependency_attachment_or_run) ... ok
+test_native_failure_counter_reset_requires_reconciliation (test_restore_preflight.RestoreTests.test_native_failure_counter_reset_requires_reconciliation) ... FAIL
+test_prior_failed_effect_not_automatically_replayed (test_restore_preflight.RestoreTests.test_prior_failed_effect_not_automatically_replayed) ... ok
+test_reject_stale_claim_and_notification (test_restore_preflight.RestoreTests.test_reject_stale_claim_and_notification) ... ok
+test_running_becomes_ready_but_blocked_for_reconciliation (test_restore_preflight.RestoreTests.test_running_becomes_ready_but_blocked_for_reconciliation) ... ok
+test_same_missing_and_corrupt_file_fail_closed (test_restore_preflight.RestoreTests.test_same_missing_and_corrupt_file_fail_closed) ... ok
+test_same_size_attachment_change_detected (test_restore_preflight.RestoreTests.test_same_size_attachment_change_detected) ... ok
+test_scheduled_dir_and_review_dir (test_restore_preflight.RestoreTests.test_scheduled_dir_and_review_dir) ... ok
+test_source_ready_with_stale_claim_but_no_run (test_restore_preflight.RestoreTests.test_source_ready_with_stale_claim_but_no_run) ... ok
+test_stale_worktree_path_cannot_survive_import (test_restore_preflight.RestoreTests.test_stale_worktree_path_cannot_survive_import) ... FAIL
+test_wal_snapshot_clean_and_read_only (test_restore_preflight.RestoreTests.test_wal_snapshot_clean_and_read_only) ... ok
+
+======================================================================
+FAIL: test_completion_contract_and_budget_cannot_silently_change (test_restore_preflight.RestoreTests.test_completion_contract_and_budget_cannot_silently_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m03-community/test_restore_preflight.py", line 187, in test_completion_contract_and_budget_cannot_silently_change
+    self.assertIn('TASK_CHANGED:new', self.check()['issues'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TASK_CHANGED:new' not found in []
+
+======================================================================
+FAIL: test_completion_event_history_cannot_disappear (test_restore_preflight.RestoreTests.test_completion_event_history_cannot_disappear)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m03-community/test_restore_preflight.py", line 199, in test_completion_event_history_cannot_disappear
+    self.assertIn('TASK_EVENT_HISTORY_CHANGED', self.check()['issues'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TASK_EVENT_HISTORY_CHANGED' not found in []
+
+======================================================================
+FAIL: test_native_failure_counter_reset_requires_reconciliation (test_restore_preflight.RestoreTests.test_native_failure_counter_reset_requires_reconciliation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m03-community/test_restore_preflight.py", line 205, in test_native_failure_counter_reset_requires_reconciliation
+    self.assertEqual(report['verdict'], 'BLOCK')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CLEAR_COMPARISON_ONLY' != 'BLOCK'
+- CLEAR_COMPARISON_ONLY
++ BLOCK
+
+
+======================================================================
+FAIL: test_stale_worktree_path_cannot_survive_import (test_restore_preflight.RestoreTests.test_stale_worktree_path_cannot_survive_import)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m03-community/test_restore_preflight.py", line 194, in test_stale_worktree_path_cannot_survive_import
+    self.assertIn('TARGET_WORKSPACE:new', self.check()['issues'])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'TARGET_WORKSPACE:new' not found in []
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.401s
+
+FAILED (failures=4)
