@@ -1,0 +1,74 @@
+EVIDENCE_DIR /var/tmp/jarvis-m02-evidence-zb60c5b4
+M02_PHASE preflight START wall_ns 1797168734776707786 monotonic_ns 4673892809044073
+HOST_MEMORY_BEFORE_KIB 8899172
+M02_PHASE preflight END wall_ns 1797168734785249017 monotonic_ns 4673892817585184
+M02_PHASE copy_inputs START wall_ns 1797168734787182625 monotonic_ns 4673892819518192
+INPUTS_COPIED /var/lib/jarvis-qual/m02-input-3elatp1p
+M02_PHASE copy_inputs END wall_ns 1797168875479855479 monotonic_ns 4674033512192086
+M02_PHASE prepare_envelope START wall_ns 1797168884520271554 monotonic_ns 4674042552607841
+APP_PRIVATE_DESTINATION /var/tmp/jarvis-m02-isolation-bjyysnyn/scratch
+M02_PHASE prepare_envelope END wall_ns 1797168887137749948 monotonic_ns 4674045170086315
+M02_PHASE transient_execution START wall_ns 1797168891423151881 monotonic_ns 4674049455488008
+BEGIN_M02_TRANSIENT_CANARY jarvis-m02-model-bjyysnyn.service
+ENVELOPE_PROPERTIES {'User': '994', 'Group': '987', 'SupplementaryGroups': '', 'RootDirectory': '/var/tmp/jarvis-m02-isolation-bjyysnyn/root', 'WorkingDirectory': '/scratch', 'MountAPIVFS': 'yes', 'BindReadOnlyPaths': '/usr/bin:/usr/bin /usr/lib:/usr/lib /usr/share:/usr/share /var/lib/jarvis-qual/m02-input-3elatp1p/model.gguf:/input/model.gguf /var/lib/jarvis-qual/m02-input-3elatp1p/runtime.tar.gz:/input/runtime.tar.gz /var/lib/jarvis-qual/hermes-source:/input/source /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/store:/scratch/store /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/manager:/scratch/manager /var/lib/jarvis-qual/app-qual-20261213-0152-r4/app:/scratch/app', 'BindPaths': '/var/tmp/jarvis-m02-isolation-bjyysnyn/scratch:/scratch', 'ReadOnlyPaths': '/', 'ReadWritePaths': '/scratch', 'PrivateNetwork': 'yes', 'PrivateIPC': 'yes', 'PrivateDevices': 'yes', 'PrivateMounts': 'yes', 'ProtectProc': 'invisible', 'ProcSubset': 'pid', 'ProtectSystem': 'strict', 'ProtectControlGroups': 'yes', 'ProtectKernelTunables': 'yes', 'ProtectKernelModules': 'yes', 'NoNewPrivileges': 'yes', 'CapabilityBoundingSet': '', 'AmbientCapabilities': '', 'RestrictNamespaces': 'yes', 'RestrictSUIDSGID': 'yes', 'LockPersonality': 'yes', 'RestrictAddressFamilies': 'AF_UNIX AF_INET AF_INET6', 'MemoryMax': '4608M', 'MemorySwapMax': '0', 'CPUQuota': '50%', 'TasksMax': '24', 'Nice': '19', 'IOSchedulingClass': 'idle', 'IOWeight': '1', 'LimitNOFILE': '128', 'LimitCORE': '0', 'LimitFSIZE': '128M', 'RuntimeMaxSec': '1260s', 'TimeoutStartSec': '15s', 'TimeoutStopSec': '5s', 'KillMode': 'control-group', 'UMask': '0077'}
+Running as unit: jarvis-m02-model-bjyysnyn.service
+M02_PHASE isolation START wall_ns 1797168895115831672 monotonic_ns 4674053148167679
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532645
+PASS_PRIVATE_NAMESPACE net 4026532525
+PASS_PRIVATE_NAMESPACE ipc 4026532644
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 4831838208 0 24 50000 100000
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION
+M02_PHASE isolation END wall_ns 1797168895117058636 monotonic_ns 4674053149394283
+M02_PHASE model_child START wall_ns 1797168895117067996 monotonic_ns 4674053149403203
+M02_PHASE pin START wall_ns 1797168895242034096 monotonic_ns 4674053274370783
+PASS_PIN runtime.tar.gz 14054733 263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e
+PASS_PIN model.gguf 3032091584 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
+M02_PHASE pin END wall_ns 1797168899143382735 monotonic_ns 4674057175718902
+M02_PHASE extract START wall_ns 1797168899143390775 monotonic_ns 4674057175725982
+M02_PHASE extract END wall_ns 1797168899753207460 monotonic_ns 4674057785543467
+M02_PHASE version START wall_ns 1797168899753227300 monotonic_ns 4674057785562547
+RUNTIME_VERSION 0 version: 0.7.0-dev (build 11742, commit 4c3c5810f)
+built with GNU 14.2.0 for Linux aarch64
+
+MODEL_COMMAND ['/scratch/runtime/llama-b11742/llama-server', '--model', '/input/model.gguf', '--host', '127.0.0.1', '--port', '8081', '--alias', 'jarvis-qwen35-4b', '--ctx-size', '65536', '--parallel', '1', '--threads', '1', '--threads-batch', '1', '--threads-http', '1', '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--flash-attn', 'on', '--jinja', '--no-ui', '--no-agent', '--no-ui-mcp-proxy', '--no-warmup', '--load-mode', 'none']
+M02_PHASE version END wall_ns 1797168899877122276 monotonic_ns 4674057909458123
+M02_PHASE startup START wall_ns 1797168899877129716 monotonic_ns 4674057909464923
+PASS_MODEL_HEALTH_LOCAL {'status': 'ok'}
+M02_PHASE startup END wall_ns 1797168957843367719 monotonic_ns 4674115875703646
+M02_PHASE endpoint START wall_ns 1797168957843376559 monotonic_ns 4674115875711766
+PASS_MODEL_LOOPBACK_LISTENER ['0100007F:1F91']
+M02_PHASE endpoint END wall_ns 1797168957846136890 monotonic_ns 4674115878472737
+M02_PHASE hermes_dev START wall_ns 1797168957846145450 monotonic_ns 4674115878480657
+PASS_DEV_HERMES_SOURCE_AND_PYTHON_PINS
+DEV_FIXTURE_SHA256 3dd17b18e34d27d2d4fec2f9c9211927ef622b5eaa6f29cea3965c3cbc8a77b6
+Finished with result: timeout
+Main processes terminated with: code=killed/status=TERM
+Service runtime: 2min 31.236s
+CPU time consumed: 20.772s
+Memory peak: 4.5G
+Memory swap peak: 0B
+
+HOST_MEMORY_MIN_KIB 4129080 AFTER 8870116
+TRANSIENT_SYSTEMD_RUN_EXIT 1
+M02_PHASE transient_execution FAIL wall_ns 1797169046643213463 monotonic_ns 4674204675549470
+M02_PHASE cleanup START wall_ns 1797169046645226071 monotonic_ns 4674204677561518
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+MODEL_LOG_PRESERVED True
+PASS_OWN_TRANSIENT_CLEANUP
+M02_PHASE cleanup END wall_ns 1797169046718932563 monotonic_ns 4674204751268770
+M02_MODEL_ROUTE_EXIT 1
