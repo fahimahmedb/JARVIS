@@ -1,0 +1,35 @@
+[Reading last 30 lines (total: 30 lines)]
+
+QUANT_BEFORE
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+DEV_UID_GID 994 987 OWN_TMPFS /dev/shm/m06-owner-l10-xxl8v1r3
+WITNESS_BLOB jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+WITNESS_BLOB jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+WITNESS_BLOB jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+WITNESS_BLOB jarvis/memory.py 4d50312232c61ce0003e26a0d3edb9209c0171ae
+WITNESS_BLOB tools/recovered_skill_guards.py 33bf7ffaeac5e7147f5584022d64919c3bed4c21
+WITNESS_BLOB deploy/hermes/upstream-reference/MANIFEST.json f74b68036915ae1d359068860e4eebada03d9fe6
+WITNESS_BLOB tools/m06_l10_receipt_dev.py 457b1c8c70240cc6608a1c1221e63dd31f8b8165
+WITNESS_BLOB tools/m06_l10_receipt_dev_test.py f3546c85b30745335437e66680527a358c74a89d
+WITNESS_BLOB tools/m06_l10_owner_pilot.py ae8cc3678f920945e675fb0bb9b122bfe90c3ee1
+NATIVE_PIN sources.py e824ef56bb7b4092e82c80af9cac0c957abd2caf
+NATIVE_PIN _hermes_home.py 072f4680c4fdf8059ca68c7930f303023ee92411
+OWNER_CLI maintenance current exit 0 {"authority_granted": false, "blob": "7f69adb0e46dd4ee5764d535e881756095300239", "case": "current", "claim_status": "UNKNOWN", "commit": "c70b1de1d7b980e986b56d6a02152978497c50da", "context": "DECISION: snapshot transfer rejected", "family": "maintenance", "line": 1, "path": "receipts/decision.md", "pilot": "synthetic-only", "project": "a", "quote": "snapshot transfer rejected", "result": "BOUND_TEXT_ONLY", "scope": "BOUND_TEXT_ONLY", "source_id": 1, "text_sha256": "1e9bf72941c81bd4bf0549e5f3edde833980296f4accc5d01ac8ee5f83465b16", "url": "https://fixture.invalid/a/blob/c70b1de1d7b980e986b56d6a02152978497c50da/receipts/decision.md"}
+OWNER_CLI maintenance stale exit 2 {"authority_granted": false, "case": "stale", "family": "maintenance", "pilot": "synthetic-only", "reason": "CANONICAL_HEAD_DRIFT", "result": "REFUSED"}
+OWNER_CLI training cross-project exit 2 {"authority_granted": false, "case": "cross-project", "family": "training", "pilot": "synthetic-only", "reason": "DOCUMENT_PROJECT_NOT_GRANTED", "result": "REFUSED"}
+OWNER_CLI training negation exit 0 {"authority_granted": false, "blob": "9f7eae5d6e73195efd54fba651e3d2ba16407731", "case": "negation", "claim_status": "UNKNOWN", "commit": "7088bfe54075b9836d2f13f392ff584c33f338fe", "context": "NOTE: not reference calculation verified", "family": "training", "line": 2, "path": "receipts/decision.md", "pilot": "synthetic-only", "project": "a", "quote": "reference calculation verified", "result": "BOUND_TEXT_ONLY", "scope": "BOUND_TEXT_ONLY", "source_id": 1, "text_sha256": "3ad74b284fe38d4eebd82fb14a2c171a6e1e8999d17fea87dbebc1dba3e6613e", "url": "https://fixture.invalid/a/blob/7088bfe54075b9836d2f13f392ff584c33f338fe/receipts/decision.md"}
+OWNER_CLI training current exit 2 {"authority_granted": false, "case": "current", "family": "training", "pilot": "synthetic-only", "reason": "QUOTE_NOT_IN_BOUND_TEXT", "result": "REFUSED"}
+OWNER_CLI changed_component exit 1 PILOT_BLOCK: COMPONENT_DRIFT tools/m06_l10_receipt_dev.py
+OWNER_CLI optimized_mode exit 1 PILOT_BLOCK: Python 3.11+ POSIX, -I and no optimization required
+PASS_L10_OWNER_PILOT_CLI=7/7
+OWN_SCRATCH_CLEANED True
+QUANT_AFTER
+MainPID=786136
+ActiveState=active
+ActiveEnterTimestampMonotonic=4595189098886
+M06_OWNER_EXIT=0
+✅ Process completed with exit code 0 (runtime: 16.76s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
