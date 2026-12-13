@@ -1,0 +1,12 @@
+Source commit 2ca6fb0e25a1945d2d0836bb592618f60cdf2feb
+Blob fc63f482fd389ee8aea7236ccbbe2b3c13cced4a
+Oracle exact committed source read-back and execution via stdin, unprivileged.
+Process started with PID 828066 (shell: /bin/bash)
+Initial output:
+{"candidate_checks": 1536, "cases": 512, "execution_authorized": false, "invalid_rejected": 8, "marker": "PASS_SCOPE_M02_DETERMINISTIC_REFERENCE_ONLY", "uid": 1001}
+M02_CLI_EXIT 0
+
+✅ Process 828066 has finished execution
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+Other actual CLI tests on same source: PID828023 reference B/exit0; PID828031 candidate A rejected BLOCK_MODEL_MISMATCH/exit2; PID828039 candidate B MATCH_REFERENCE_ONLY/exit0. execution_authorized=false, promotion=false in all three.
