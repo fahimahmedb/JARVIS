@@ -1,0 +1,56 @@
+M04_SOURCE_COMMIT 1a786048dbb41e619f91de05dd3e03245af4c11a
+HERMES_SOURCE_COMMIT 750c82d8c6ea29fe0d431cd71d4baef86692eb64
+ENV x86_64 3.13.7 501
+SOURCE_OK jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+SOURCE_OK jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SOURCE_OK jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+SOURCE_OK jarvis/memory.py d2082b3e6d81836a878d6eea5275d28a628ce542
+SOURCE_OK jarvis/hermes_document.py 7dddf3bc972362b61eca2ad3079cb24056845f6f
+SOURCE_OK jarvis/owner_document.py aae398c94ae54d6a932d4a6e2904d97078d97526
+SOURCE_OK jarvis/github_document.py a09839bec3ac03d54641e800236d88f05c2aa7dc
+SOURCE_OK tests/test_m04_hermes_bridge.py 785bccd8ab07f1b32a02e734fdbcb377da75e7b5
+SOURCE_OK tests/test_m04_owner_document.py af06d721bf04eec34b2c72b150189f68d5e92118
+SOURCE_OK tests/test_m04_github_reader.py a9bc739cba5fba73f6582f46c9c63b0e000487d9
+SOURCE_OK tools/registry.py cdb33762d9fdf370ddba65d7f7445e7403ab9d7f
+SOURCE_OK tools/arg_validation.py d1084f91c1c7c5f24e129d0b8a407d164aa27288
+SOURCE_OK tools/__init__.py db946d0e2bc62d468804968c074f844b5fa0cbb3
+SOURCE_OK hermes_constants.py 6440f9a8d3b7b474a4adb17c48a1272b184ee1ac
+SOURCE_OK hermes_scope.py caa32072c026e7e796c3b261ab3a150416821be0
+SOURCE_OK tools/context.py c2dc13f0a12946b2cdfcc0045548dfb14aafdba4
+SOURCE_OK utils/env.py 5a595dc4f467c67532b225d336df34bfd91ab7af
+SOURCE_OK terminal_backends/hosted_scope.py 96d299f7828a08fb5baaa719e72203a8f0fa85d9
+COMPONENT_TEST_ONLY real registry/context/arg_validation; utils facade and terminal package init omitted
+RUN test_m04_hermes_bridge.py
+test_collision_and_exception_cleanup (test_m04_hermes_bridge.NativeDocumentTests.test_collision_and_exception_cleanup) ... ok
+test_native_dispatch_exact_pages_and_cleanup (test_m04_hermes_bridge.NativeDocumentTests.test_native_dispatch_exact_pages_and_cleanup) ... ok
+test_native_dispatch_with_github_object_reader (test_m04_hermes_bridge.NativeDocumentTests.test_native_dispatch_with_github_object_reader) ... ok
+test_refusal_no_secret_and_head_drift (test_m04_hermes_bridge.NativeDocumentTests.test_refusal_no_secret_and_head_drift) ... ok
+test_scope_and_bad_arguments_refuse_before_reader (test_m04_hermes_bridge.NativeDocumentTests.test_scope_and_bad_arguments_refuse_before_reader) ... ok
+test_stop_before_and_during_read (test_m04_hermes_bridge.NativeDocumentTests.test_stop_before_and_during_read) ... ok
+test_targeted_cross_page_and_guard (test_m04_hermes_bridge.NativeDocumentTests.test_targeted_cross_page_and_guard) ... ok
+test_targeted_refuses_forged_document (test_m04_hermes_bridge.NativeDocumentTests.test_targeted_refuses_forged_document) ... ok
+test_targeted_search_smaller_and_late_evidence (test_m04_hermes_bridge.NativeDocumentTests.test_targeted_search_smaller_and_late_evidence) ... M04_TARGETED_COMPARISON 28 7 53966 679
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 9.400s
+
+OK
+M04_SUITE_RESULT test_m04_hermes_bridge.py 9 0 0 0
+RUN test_m04_owner_document.py
+test_capture_reader_with_real_git_objects_and_scope (test_m04_owner_document.OwnerDocumentTests.test_capture_reader_with_real_git_objects_and_scope) ... ok
+test_cli_json_escapes_control_characters (test_m04_owner_document.OwnerDocumentTests.test_cli_json_escapes_control_characters) ... ok
+test_cli_refusal_has_no_partial_success (test_m04_owner_document.OwnerDocumentTests.test_cli_refusal_has_no_partial_success) ... ok
+test_complete_inventory_and_bounded_late_matches (test_m04_owner_document.OwnerDocumentTests.test_complete_inventory_and_bounded_late_matches) ... ok
+test_page_scope_and_limits_fail_closed (test_m04_owner_document.OwnerDocumentTests.test_page_scope_and_limits_fail_closed) ... ok
+test_ref_drift_across_documents_refuses (test_m04_owner_document.OwnerDocumentTests.test_ref_drift_across_documents_refuses) ... ok
+test_request_limits_and_bad_blob (test_m04_owner_document.OwnerDocumentTests.test_request_limits_and_bad_blob) ... ok
+test_search_page_navigation_and_exact_page (test_m04_owner_document.OwnerDocumentTests.test_search_page_navigation_and_exact_page) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.737s
+
+OK
+M04_SUITE_RESULT test_m04_owner_document.py 8 0 0 0
+
+M04_TARGET_EXIT 0
