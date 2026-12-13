@@ -58,3 +58,37 @@ class ReportTests(unittest.TestCase):
                     archive(dict(row(), values={})), archive(row(peak=101))):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 report.summarize(raw)
+
+
+    def test_interval_deltas_not_totals(self):
+        a,b = row(1,50), row(2000000001,80)
+        for r, cpu, read, fault in ((a,2000000,100,7),(b,3000000,300,9)):
+            r['values'].update({'cpu.stat': f'usage_usec {cpu}\nthrottled_usec {cpu}',
+                'memory.stat': f'workingset_refault_file {fault}\npgmajfault 1',
+                'io.stat': f'8:0 rbytes={read} wbytes=0',
+                'io.pressure': f'full avg10=0.00 total={cpu}'})
+        d=report.summarize(archive(a,b))['runs'][0]['observed_interval']
+        self.assertEqual(d['elapsed_ns'],2000000000)
+        self.assertEqual(d['usage_usec'],1000000)
+        self.assertEqual(d['read_bytes'],200)
+        self.assertEqual(d['workingset_refault_file'],2)
+        self.assertEqual(d['io_full_usec'],1000000)
+        self.assertIsNone(d['memory_full_usec'])
+
+    def test_missing_counter_and_changed_device_unknown(self):
+        a,b = row(1,50),row(2,80)
+        a['values']['io.stat']='8:0 rbytes=100'
+        b['values']['io.stat']='8:1 rbytes=200'
+        d=report.summarize(archive(a,b))['runs'][0]['observed_interval']
+        self.assertIsNone(d['read_bytes'])
+        self.assertIsNone(d['usage_usec'])
+        self.assertIsNone(report.summarize(archive(a))['runs'][0]['observed_interval'])
+
+    def test_reset_or_decreasing_io_rejected(self):
+        for key,x,y in (('cpu.stat','usage_usec 10','usage_usec 9'),
+                         ('io.stat','8:0 rbytes=10','8:0 rbytes=9')):
+            a,b=row(1,50),row(2,80)
+            a['values'][key]=x
+            b['values'][key]=y
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                report.summarize(archive(a,b))
