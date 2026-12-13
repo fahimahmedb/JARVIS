@@ -44,6 +44,81 @@ def events(value):
     return tuple(parsed[k] for k in EVENT_KEYS)
 
 
+def metrics(values):
+    """Optional raw counters. Missing data remains unknown, never zero."""
+    out = {}
+    for filename, names in (
+        ('cpu.stat', ('usage_usec', 'throttled_usec')),
+        ('memory.stat', ('workingset_refault_file', 'pgmajfault')),
+    ):
+        raw = values.get(filename)
+        if raw is None:
+            continue
+        parsed = {}
+        for line in raw.splitlines():
+            key, val = line.split()
+            if key in parsed:
+                raise ValueError('duplicate metric')
+            parsed[key] = integer(val)
+        for name in names:
+            if name in parsed:
+                out[name] = parsed[name]
+    raw = values.get('io.stat')
+    if raw is not None:
+        devices = {}
+        for line in raw.splitlines():
+            dev, *parts = line.split()
+            if not re.fullmatch(r'\d+:\d+', dev) or dev in devices:
+                raise ValueError('invalid io.stat device')
+            counters = {}
+            for part in parts:
+                key, value = part.split('=')
+                if key in counters:
+                    raise ValueError('duplicate io.stat counter')
+                counters[key] = integer(value)
+            if 'rbytes' in counters:
+                devices[dev] = counters['rbytes']
+        out['read_bytes_by_device'] = devices
+    for name in ('cpu', 'io', 'memory'):
+        raw = values.get(name + '.pressure')
+        if raw is None:
+            continue
+        full = [line for line in raw.splitlines() if line.startswith('full ')]
+        if len(full) != 1:
+            raise ValueError('invalid full pressure counter')
+        totals = re.findall(r'(?:^| )total=(\d+)(?: |$)', full[0])
+        if len(totals) != 1:
+            raise ValueError('invalid full pressure total')
+        out[name + '_full_usec'] = integer(totals[0])
+    return out
+
+
+def interval(start, end):
+    """Deltas between observations of one invocation, not whole-run totals."""
+    t0, a = start
+    t1, b = end
+    elapsed = t1 - t0
+    if elapsed <= 0:
+        raise ValueError('nonpositive interval')
+    d = {'elapsed_ns': elapsed}
+    for key in ('usage_usec', 'throttled_usec', 'workingset_refault_file',
+                'pgmajfault', 'cpu_full_usec', 'io_full_usec', 'memory_full_usec'):
+        if key not in a or key not in b:
+            d[key] = None
+        elif b[key] < a[key]:
+            raise ValueError('decreasing cumulative counter: ' + key)
+        else:
+            d[key] = b[key] - a[key]
+    x, y = a.get('read_bytes_by_device'), b.get('read_bytes_by_device')
+    if not x or not y or x.keys() != y.keys():
+        d['read_bytes'] = None
+    else:
+        if any(y[k] < x[k] for k in x):
+            raise ValueError('decreasing device read counter')
+        d['read_bytes'] = sum(y[k] - x[k] for k in x)
+    return d
+
+
 def normalize(row):
     unit = row['unit']
     if not isinstance(unit, str) or not re.fullmatch(r'jarvis-m02-model-[A-Za-z0-9_-]+\.service', unit):
@@ -65,7 +140,7 @@ def normalize(row):
     peak, cap, current = (integer(values[k]) for k in ('memory.peak', 'memory.max', 'memory.current'))
     if not cap or peak < current or peak > cap:
         raise ValueError('inconsistent finite memory counters')
-    return (unit, invocation), (integer(device), integer(inode)), integer(mono), peak, cap, events(values['memory.events'])
+    return (unit, invocation), (integer(device), integer(inode)), integer(mono), peak, cap, events(values['memory.events']), metrics(values)
 
 
 def summarize(raw):
@@ -75,25 +150,31 @@ def summarize(raw):
     for number, line in enumerate(raw.decode('utf-8').splitlines(), 1):
         try:
             row = json.loads(line, object_pairs_hook=unique_pairs)
-            key, identity, mono, peak, cap, ev = normalize(row)
+            key, identity, mono, peak, cap, ev, counters = normalize(row)
             old = groups.get(key)
             if old:
                 if (old['identity'] != identity or old['memory_max_bytes'] != cap
                         or mono <= old['last_monotonic_ns'] or peak < old['observed_peak_bytes']
                         or any(a < b for a, b in zip(ev, old['events']))):
                     raise ValueError('identity, limit or counter discontinuity')
+                point = (mono, counters)
+                old['latest_interval'] = interval(old['_last'], point)
+                old['observed_interval'] = interval(old['_first'], point)
                 old.update(last_monotonic_ns=mono, observed_peak_bytes=peak,
-                           events=ev, samples=old['samples']+1)
+                           events=ev, samples=old['samples']+1, _last=point)
             else:
                 groups[key] = dict(unit=key[0], invocation_id=key[1], identity=identity,
                                    first_monotonic_ns=mono, last_monotonic_ns=mono,
                                    observed_peak_bytes=peak, memory_max_bytes=cap,
-                                   events=ev, samples=1)
+                                   events=ev, samples=1, _first=(mono, counters), _last=(mono, counters),
+                                   latest_interval=None, observed_interval=None)
         except (KeyError, TypeError, ValueError, IndexError, RecursionError) as exc:
             raise ValueError('invalid snapshot line ' + str(number)) from exc
     if not groups:
         raise ValueError('empty archive')
     for item in groups.values():
+        item.pop('_first')
+        item.pop('_last')
         peak, cap = item['observed_peak_bytes'], item['memory_max_bytes']
         item['remaining_bytes'] = cap - peak
         item['events'] = dict(zip(EVENT_KEYS, item['events']))
@@ -116,7 +197,22 @@ def markdown(report):
             row['unit'], row['samples'], row['observed_peak_bytes']/2**20,
             row['memory_max_bytes']/2**20, row['remaining_bytes']/2**20,
             ev['max'], ev['oom'], ev['oom_kill'], row['status']))
-    lines += ['', 'Un événement max signale une rencontre du plafond, pas nécessairement un OOM.',
+    lines += ['', '## Activité mesurée entre premier et dernier relevés', '',
+              '| Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |',
+              '|---|---:|---:|---:|---:|---:|---:|']
+    def fmt(x, scale=1):
+        return 'UNKNOWN' if x is None else f'{x/scale:.3f}'
+    for row in report['runs']:
+        d = row['observed_interval'] or {}
+        lines.append('| {} | {} | {} | {} | {} | {} | {} |'.format(
+            row['unit'], fmt(d.get('elapsed_ns'), 1e9), fmt(d.get('usage_usec'), 1e6),
+            fmt(d.get('throttled_usec'), 1e6), fmt(d.get('read_bytes'), 2**20),
+            d.get('workingset_refault_file') if d.get('workingset_refault_file') is not None else 'UNKNOWN',
+            fmt(d.get('io_full_usec'), 1e6)))
+    lines += ['', 'Fenêtres partielles : le throttling agrégé ne constitue pas un temps mural perdu. '
+              'Une lecture nulle dans une fenêtre ne prouve pas une absence de contention globale. '
+              'Les compteurs de tokens natifs et les phases sont nécessaires pour attribuer la latence.',
+              'Un événement max signale une rencontre du plafond, pas nécessairement un OOM.',
               'Les compteurs ne sont pas additionnés entre échantillons. Aucun résultat agentique déduit.',
               'qualified = false']
     return '\n'.join(lines)
