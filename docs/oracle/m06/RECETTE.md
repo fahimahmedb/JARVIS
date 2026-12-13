@@ -1,4 +1,6 @@
 # M06 — contrat de recette proposé, à figer avant exécution
+
+> **Mode de développement actif — décision OWNER 2026-12-13 :** le chat responsable de ce jalon agit directement, sans coordinateur, assistant, attribution ni réception intermédiaire. Les anciennes mentions organisationnelles et étapes de passation ci-dessous sont historiques, non bloquantes. Les critères de qualification du produit restent des critères de résultat, pas des préconditions à chaque essai DEV autorisé. Appliquer le MANDAT et AGENTS actuels ; avancer sur les actions réversibles possibles, même si une dépendance finale reste ouverte.
 Date 2026-12-13. Auteur ARCHITECTE M06. Base c5e7c0e6780cfa4ad28d832df4c622fda6ace5c1, architecture 0542049dfa2a9643d3da1d10cc599edf78600f76 (ARCHITECTURE.md, blob 41b46b18254b32f415987c654d563a05f7396af4). Statut PREPARATION_ONLY / NOT_EXECUTED / NOT_ADMITTED. Ce document est une contribution architecturale à la recette BA/QA, non une nouvelle stratégie canonique et non un verdict indépendant.
 
 ## Admission et paramètres à figer
