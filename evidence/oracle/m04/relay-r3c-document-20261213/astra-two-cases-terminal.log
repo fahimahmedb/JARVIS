@@ -1,0 +1,7 @@
+PRIMARY_PID 1535 PYTHON 3.13.5 PROBE_SHA256 6bac7b4bbe556892ef0f1a3c1b907b6662b42919a71eb60061364596830383a1
+PIN_EXACT_EXTRACT memory_excerpt.py 8601 9d491cc14050b506a24eaeb7967b3611a16dd9ad
+PIN_EXACT_EXTRACT projection_excerpt.py 6216 bf5c386cf17fcf8662d32cd356a3e4882d8a43f8
+CASE negation {"actual_columns": [5], "blob": "84c16a9bf6ef2174d2907b0a018da60c43463421", "bytes": 25, "excerpt": "NOT\u2028release is approved", "first_column": 5, "fixture_reads": 2, "line": 1, "matching_lines": 1, "omitted": 0, "page_exact": true, "semantics": "CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE"}
+CASE overlap {"actual_columns": [1, 7], "blob": "c0dc5e380111390a3773fb56f4cc0956c5d5cf8b", "bytes": 14, "excerpt": "go no go no go", "first_column": 1, "fixture_reads": 2, "line": 1, "matching_lines": 1, "omitted": 0, "page_exact": true, "semantics": "CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE"}
+PASS_SCOPE_M04_TWO_ASTRA_CASES_PROJECTION_EXTRACT_SYNTHETIC_READER_ONLY
+EXIT 0
