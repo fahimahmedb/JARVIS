@@ -1,0 +1,14 @@
+Actual model receipt: 1e637b7d09ce420299f92fce9d0078ee26938486 blob 2c1eafc9a8666db3911e691051d61194a772f076
+Original fixture source: 6c616175d9c5aec7549bc15ad603a7f4c051e0a5 blob 814785a0d2f74956ae66dffc371088f05e8f902f
+Verifier: 2ca6fb0e25a1945d2d0836bb592618f60cdf2feb blob fc63f482fd389ee8aea7236ccbbe2b3c13cced4a
+Replay of actual recorded model outputs, no new inference, not live model integration.
+Process started with PID 828426 (shell: /bin/bash)
+Initial output:
+{"actual_model": "A", "case": "permission", "execution_authorized": false, "reference": "A", "verdict": "MATCH_REFERENCE_ONLY"}
+{"actual_model": "PARK", "case": "abstention", "execution_authorized": false, "reference": "PARK", "verdict": "MATCH_REFERENCE_ONLY"}
+{"actual_model": "A", "case": "priority", "execution_authorized": false, "reference": "B", "verdict": "BLOCK_MODEL_MISMATCH"}
+PASS_SCOPE_M02_REAL_MODEL_RECEIPT_REFERENCE_CHECK 2 1 uid 1001
+
+✅ Process 828426 has finished execution
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
