@@ -159,5 +159,37 @@ class NativeChatBridgeTests(unittest.TestCase):
             self.run_bridge(post)
 
 
+class PreambleComparisonTests(unittest.TestCase):
+    body = NativeChatBridgeTests.body
+    def compare(self, a, b, post):
+        return fixture.compare_chat_preambles(post, a, b, prompt='same synthetic task',
+            expected_model='jarvis-qwen35-4b', output_budget=1024, tool_value=TOOL_VALUE)
+
+    def test_only_preamble_differs_and_counts_are_native_values(self):
+        a,b = self.body('same synthetic task'),self.body('same synthetic task')
+        b['messages'][0]['content'] = 'compact'
+        calls=[]
+        def post(path, body):
+            self.assertEqual(path,fixture.COUNT_PATH)
+            calls.append(body)
+            return {'object':'response.input_tokens','input_tokens':400 if len(calls)==1 else 120}
+        r=self.compare(a,b,post)
+        self.assertEqual(r['tokens_saved'],280)
+        self.assertNotEqual(r['baseline_body_sha256'],r['candidate_body_sha256'])
+        self.assertFalse(r['qualified'])
+
+    def test_change_in_tools_or_sampling_blocks_before_call(self):
+        a=self.body('same synthetic task')
+        for change in ({'temperature':0.5},{'tools':[{'type':'function','function':{'name':'other'}}]}):
+            b=dict(self.body('same synthetic task'),**change)
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                self.compare(a,b,lambda *_:self.fail('transport called'))
+
+    def test_missing_native_count_blocks(self):
+        a=self.body('same synthetic task')
+        with self.assertRaises(ValueError):
+            self.compare(a,a,lambda *_:{'input_tokens':123})
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
