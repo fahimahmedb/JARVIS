@@ -13,6 +13,15 @@ def check(cmd):return subprocess.check_output(cmd,text=True,timeout=10)
 assert not subprocess.run(["/usr/bin/ps","-u","994","-o","pid="],capture_output=True,text=True,timeout=5).stdout.strip(),"BLOCK_UID_ACTIVE"
 assert not check(["/usr/bin/systemctl","list-units","--type=service","--state=activating,running","--no-legend","jarvis-m0*.service","--no-pager"]).strip(),"BLOCK_UNIT_ACTIVE"
 assert shutil.disk_usage(base).free>=21110063104,"BLOCK_DISK_RESERVE"
+# DEV controller-owned instantiation receipt, created anew, no procfs bind or privilege for worker.
+def controller_epoch():
+ import uuid,re
+ boot=P("/proc/sys/kernel/random/boot_id").read_text(encoding="utf-8").strip()
+ pid1=P("/proc/1/stat").read_text(encoding="utf-8").rsplit(")",1)[1].split()[19]
+ ns=os.readlink("/proc/self/ns/pid")
+ assert str(uuid.UUID(boot))==boot and re.fullmatch(r"[0-9]{1,20}",pid1) and re.fullmatch(r"pid:\[[0-9]+\]",ns),"INVALID_CONTROLLER_EPOCH"
+ return {"boot_id":boot,"pid1_start":pid1,"pid_namespace":ns}
+sealed_epoch=controller_epoch()
 temp=P(tempfile.mkdtemp(prefix="jarvis-m03-admission-",dir="/run"));temp.chmod(0o755)
 unit=temp.name+".service";root=temp/"root";scratch=temp/"scratch"
 for p in ("usr/bin","usr/lib","usr/share","dev","proc","sys","run","tmp","etc","fixture","scratch","renderer","proof","input/source"):(root/p).mkdir(parents=True,mode=0o755,exist_ok=True)
@@ -23,20 +32,14 @@ for p in ("usr/bin","usr/lib","usr/share","dev","proc","sys","run","tmp","etc","
 (root/"etc/nsswitch.conf").write_text("hosts: files\npasswd: files\ngroup: files\n")
 (root/"fixture/probe.py").write_text(PROBE)
 (root/"fixture/native_bound_read_guard_v2_dev.py").write_text(GUARD)
-# DEV controller-owned instantiation receipt, created anew, no procfs bind or privilege for worker.
-def controller_epoch():
- import uuid,re
- boot=P("/proc/sys/kernel/random/boot_id").read_text(encoding="utf-8").strip()
- pid1=P("/proc/1/stat").read_text(encoding="utf-8").rsplit(")",1)[1].split()[19]
- ns=os.readlink("/proc/self/ns/pid")
- assert str(uuid.UUID(boot))==boot and re.fullmatch(r"[0-9]{1,20}",pid1) and re.fullmatch(r"pid:\[[0-9]+\]",ns),"INVALID_CONTROLLER_EPOCH"
- return {"boot_id":boot,"pid1_start":pid1,"pid_namespace":ns}
-sealed_epoch=controller_epoch()
-epoch_file=root/"fixture/m03-instantiation-epoch.json"
-fd=os.open(epoch_file,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o444)
-with os.fdopen(fd,"w",encoding="utf-8") as f:json.dump(sealed_epoch,f,separators=(",",":"))
-epoch_file.chmod(0o444)
-assert epoch_file.stat().st_uid==0 and epoch_file.stat().st_gid==0,"EPOCH_OWNER"
+try:
+ epoch_file=root/"fixture/m03-instantiation-epoch.json"
+ fd=os.open(epoch_file,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o444)
+ with os.fdopen(fd,"w",encoding="utf-8") as f:json.dump(sealed_epoch,f,separators=(",",":"))
+ epoch_file.chmod(0o444)
+ assert epoch_file.stat().st_uid==0 and epoch_file.stat().st_gid==0,"EPOCH_OWNER"
+except BaseException:
+ shutil.rmtree(temp);raise
 for p in (scratch,*(scratch/x for x in ("home","state","tmp","app","store"))):
  p.mkdir(mode=0o700,exist_ok=True);os.chown(p,994,987)
 ro=" ".join(("/usr/bin:/usr/bin","/usr/lib:/usr/lib","/usr/share:/usr/share",str(src)+":/input/source",str(prior/"store")+":/scratch/store",str(app)+":/scratch/app"))
