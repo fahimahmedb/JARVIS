@@ -118,3 +118,84 @@ def answer_matches(fixture, response_text, *, observed_tool_value):
     expected = dict(fixture.oracle)
     return (type(response) is dict and response == expected
             and observed_tool_value == expected['receipt'])
+
+
+COUNT_PATH = '/v1/chat/completions/input_tokens'
+MAX_CHAT_BYTES = 4 * 1024 * 1024
+
+
+def _chat_body(body, *, prompt, expected_model, output_budget, tool_value):
+    """Freeze a text-only candidate, retaining all native template inputs."""
+    if (type(body) is not dict or not isinstance(expected_model, str) or not expected_model
+            or body.get('model') != expected_model or body.get('stream') is not False
+            or type(output_budget) is not int or output_budget <= 0
+            or type(body.get('max_tokens')) is not int or body['max_tokens'] != output_budget
+            or ('max_completion_tokens' in body and body['max_completion_tokens'] != output_budget)
+            or not isinstance(body.get('tools'), list) or not body['tools']):
+        raise ValueError('chat model, nonstream, tools or output budget mismatch')
+    messages = body.get('messages')
+    if (not isinstance(messages, list) or not messages
+            or any(type(m) is not dict or not isinstance(m.get('content'), str) for m in messages)
+            or sum(m.get('role') == 'user' and m['content'] == prompt for m in messages) != 1):
+        raise ValueError('exact text fixture must occur once as a user message')
+    # Reject any oracle value in the input, including escaped JSON strings.
+    def contains_oracle(value):
+        if isinstance(value, str):
+            return tool_value in value
+        if isinstance(value, list):
+            return any(contains_oracle(x) for x in value)
+        if isinstance(value, dict):
+            return any(contains_oracle(k) or contains_oracle(v) for k, v in value.items())
+        return False
+    try:
+        raw = json.dumps(body, sort_keys=True, ensure_ascii=False,
+                         separators=(',', ':'), allow_nan=False).encode('utf-8')
+        frozen = json.loads(raw)
+        if contains_oracle(frozen):
+            raise ValueError('tool oracle leaked into chat body')
+    except (TypeError, ValueError, RecursionError, UnicodeError) as exc:
+        raise ValueError('invalid synthetic chat body') from exc
+    if len(raw) > MAX_CHAT_BYTES:
+        raise ValueError('chat body exceeds calibration size bound')
+    return frozen, hashlib.sha256(raw).hexdigest()
+
+
+def calibrate_chat(post_json, build_body, *, seed, tool_instruction, tool_value,
+                   expected_model, slot, output_budget, guard):
+    """Use the pinned native chat count route via the caller's admitted transport.
+
+    No endpoint, credentials, proxy, subprocess or inference client is created.
+    post_json(path, body) must return the actual successful native JSON object.
+    build_body(prompt) must use the exact planned native chat request, including
+    system messages, history, tools and template options. Return the final frozen
+    body and canonical SHA; the caller must compare it to the body actually sent.
+    """
+    hashes = {}
+    last = None
+
+    def counter(prompt):
+        nonlocal last
+        body, digest = _chat_body(build_body(prompt), prompt=prompt,
+                                  expected_model=expected_model, output_budget=output_budget,
+                                  tool_value=tool_value)
+        prompt_hash = hashlib.sha256(prompt.encode('utf-8')).hexdigest()
+        if prompt_hash in hashes and hashes[prompt_hash] != digest:
+            raise ValueError('chat body changed on identical fixture')
+        hashes[prompt_hash] = digest
+        response = post_json(COUNT_PATH, body)
+        # Do not silently accept mutation by a transport adapter.
+        body, after = _chat_body(body, prompt=prompt, expected_model=expected_model,
+                                 output_budget=output_budget, tool_value=tool_value)
+        if after != digest:
+            raise ValueError('chat body changed during native counting')
+        if (type(response) is not dict or response.get('object') != 'response.input_tokens'
+                or type(response.get('input_tokens')) is not int or response['input_tokens'] <= 0):
+            raise ValueError('native input token response invalid')
+        last = body, digest
+        return response['input_tokens']
+
+    fixture, count, trace = calibrate(counter, seed=seed, tool_instruction=tool_instruction,
+                                       tool_value=tool_value, slot=slot,
+                                       output_budget=output_budget, guard=guard)
+    body, digest = last
+    return fixture, body, count, digest, trace
