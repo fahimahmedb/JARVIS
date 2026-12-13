@@ -1,0 +1,30 @@
+test_cycle (test_dev.TestBinding.test_cycle) ... ok
+test_fail_closed (test_dev.TestBinding.test_fail_closed) ... ok
+test_order (test_dev.TestBinding.test_order) ... ok
+test_oversized (test_dev.TestBinding.test_oversized) ... ok
+test_irrelevant_and_blocked (test_dev.TestBound.test_irrelevant_and_blocked) ... ok
+test_strict_bound (test_dev.TestBound.test_strict_bound) ... ok
+test_adaptive_branching (test_dev.TestInformation.test_adaptive_branching) ... ok
+test_bad_types (test_dev.TestInformation.test_bad_types) ... ok
+test_block_and_stop (test_dev.TestInformation.test_block_and_stop) ... ok
+test_oracle (test_dev.TestInformation.test_oracle) ... ok
+test_permutation (test_dev.TestInformation.test_permutation) ... ok
+test_synergy (test_dev.TestInformation.test_synergy) ... ok
+test_ties (test_dev.TestInformation.test_ties) ... ok
+test_uncertainty (test_dev.TestInformation.test_uncertainty) ... ok
+test_abstention (test_dev.TestMeasurement.test_abstention) ... ok
+test_discordant_exact (test_dev.TestMeasurement.test_discordant_exact) ... ok
+test_noncomparable (test_dev.TestMeasurement.test_noncomparable) ... ok
+test_pseudoreplication (test_dev.TestMeasurement.test_pseudoreplication) ... ok
+test_security_and_render (test_dev.TestMeasurement.test_security_and_render) ... ok
+test_throughput (test_dev.TestMeasurement.test_throughput) ... ok
+test_curated (test_dev.TestReceipt.test_curated) ... ok
+test_exotic_line_inside_quote (test_dev.TestReceipt.test_exotic_line_inside_quote) ... ok
+test_grid (test_dev.TestReceipt.test_grid) ... ok
+test_not_semantic (test_dev.TestReceipt.test_not_semantic) ... ok
+test_utf8_boundary (test_dev.TestReceipt.test_utf8_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.090s
+
+OK

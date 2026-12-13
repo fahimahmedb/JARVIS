@@ -1,0 +1,718 @@
+{
+  "repo": "fahimahmedb/JARVIS",
+  "read_only": true,
+  "main": "f58ab30710f217b11912e5251eb3dccac63ac885",
+  "branches_checked": 42,
+  "matching_research_or_astra": [],
+  "pulls": [
+    {
+      "number": 28,
+      "sha": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "base": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "draft": true
+    },
+    {
+      "number": 27,
+      "sha": "8c308fb9a99702019d884c518232641af0e45fe1",
+      "base": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "draft": false
+    },
+    {
+      "number": 24,
+      "sha": "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+      "base": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "draft": true
+    },
+    {
+      "number": 23,
+      "sha": "8e9378f581a46c1862dd1b887ce9bef8711e3f66",
+      "base": "ada9e70eb0c5667ad02f05d4b445f94efd9d6c1b",
+      "draft": true
+    },
+    {
+      "number": 20,
+      "sha": "dfe360301930c19f6f946794bf5f2d6b73aad1d9",
+      "base": "ada9e70eb0c5667ad02f05d4b445f94efd9d6c1b",
+      "draft": false
+    },
+    {
+      "number": 7,
+      "sha": "d1956ba2739d75252d422af59a228d19890df102",
+      "base": "69b774ddc297a3612d604c8e63928c8298f0bcc1",
+      "draft": true
+    },
+    {
+      "number": 5,
+      "sha": "bff2ee0cd8ada57276f949162111e1b838d908d3",
+      "base": "69b774ddc297a3612d604c8e63928c8298f0bcc1",
+      "draft": true
+    },
+    {
+      "number": 4,
+      "sha": "b2fed67684f39f84e60650b6020c4840e69d8cc2",
+      "base": "a261aec788dd57b1ad2d3e1cbdd9db7c80b5d811",
+      "draft": true
+    },
+    {
+      "number": 1,
+      "sha": "fb283374c6f6bd0e7cc6c2c1df9d1fa5d0c60fd3",
+      "base": "dd4a8bd48b4c1370b9cd8058852c98b500a57637",
+      "draft": true
+    }
+  ],
+  "verified_blobs": [
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "AGENTS.md",
+      "git_blob": "00c4fa2fdc99781629b9a4ad7b0244f639c7aa35",
+      "bytes": 4720,
+      "sha256": "f684bd17500303c32faaebd18b5a0dcf4b3c8290788385db1846f1a19c8d41ab"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "ETAT.md",
+      "git_blob": "8a86af048d39bd94414b5ce3d1dfda5c2af7b58b",
+      "bytes": 183581,
+      "sha256": "3ab8715f0ce924dcef5cdb636cc44acd8f80ff0093076ca82a45c4fd2e5a325c"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "MANDAT.md",
+      "git_blob": "35bc114d3f9a5f01dda3ac214353ab773109289d",
+      "bytes": 9167,
+      "sha256": "6cf7d47bf9d65cd86fa91519768c273c07caf0419a1547716ee5d852bb3acda8"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "ROADMAP.md",
+      "git_blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+      "bytes": 9702,
+      "sha256": "61315b51f79bc8ba5c5b8ddf51e0032240a63b5a39b7f74f4a5a9d6ccc9c19fa"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "decisions/ADR-0003.md",
+      "git_blob": "beca2c5ad9f01c5d9054dfb2fb2c88cdb01676d2",
+      "bytes": 2032,
+      "sha256": "7d26c821f644863ca21d66a6959a80116fd9d90b8ab000d5c349745664f5b964"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "decisions/ADR-0004.md",
+      "git_blob": "fe9fccf7c01291217bb27d5480a9486084bc871a",
+      "bytes": 4605,
+      "sha256": "ac30e3ee3258d8f5c4d2523c25d310f952d58239d2245f929804ffa2165b0273"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "decisions/ADR-0005.md",
+      "git_blob": "2d0e38d961e9973010e022c117671bd2df1312bb",
+      "bytes": 58289,
+      "sha256": "4458c5ebbc0eab5551c122d6d031bb53b7a5e87b014b794ec9445d33a1bcb8af"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "deploy/hermes/upstream-reference/MANIFEST.json",
+      "git_blob": "f74b68036915ae1d359068860e4eebada03d9fe6",
+      "bytes": 19523,
+      "sha256": "33e4c67915c4e7002ca67b6d534ed8427c0722517dcf249e4f7707548b21641c"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py",
+      "git_blob": "072f4680c4fdf8059ca68c7930f303023ee92411",
+      "bytes": 817,
+      "sha256": "e2fba7b30ee22afdb21e8411b6a18431da6efc9ec3ef55e2223481bf906f4376"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py",
+      "git_blob": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+      "bytes": 25790,
+      "sha256": "0c216e29e092faedcaa1ebae129db15dfc100465169490704b3628446db96788"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/lot-09/05_M05_IPHONE_CONTRAT.md",
+      "git_blob": "b0cb2e80abe1ed6b7aa3fea95b3826ce72bc298d",
+      "bytes": 88774,
+      "sha256": "0db54eeebe195087680bcc6f334495a1e0c37726f8ee1bf25cb15e00004c0b54"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/m02/03_SFD.md",
+      "git_blob": "1cadef94e86a5cd04505f11bfc88dbaf8e52b72f",
+      "bytes": 5294,
+      "sha256": "372167ed5d25041def411c4babdbe9a02b83ee50a3b1722257834682dc1f582e"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/m02/04_STRATEGIE_TESTS.md",
+      "git_blob": "e71a85f87ca3347bc7db4d8f755a709de05e6986",
+      "bytes": 3203,
+      "sha256": "a7e4b9a96c2febe6efbe0ba07014761de15b01c1ab603651cf7ac9fa22c5a0c2"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/m03/03_SFD.md",
+      "git_blob": "0470a8a3ab8f6cd3fb4806b960055f384c834224",
+      "bytes": 13535,
+      "sha256": "69e7c8ac0a15bdf3c0acb1693c93e5e9504eacec6a8feeb1309eb153100b0b4e"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/m04/BA_PREPARATION.md",
+      "git_blob": "3823832594f4157ed8260e321953cb806ab2ad4e",
+      "bytes": 71688,
+      "sha256": "7130097819d2ed52f72f55680a18f99741c4ca5a0fb88677ed7610cc61a601b7"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/m06/ARCHITECTURE.md",
+      "git_blob": "f4635113b33ea96f7213fa492030de084532ce77",
+      "bytes": 12723,
+      "sha256": "51a60babac4ec33741e7c1bdafa4492b9de2a8de4e4007389c0cfe762ba93a21"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+      "git_blob": "1813c4fd3fd009ad108883f30754d21f74f4b8b8",
+      "bytes": 15798,
+      "sha256": "b8289a076b1042cb547c2f8f73fbafc8c330868542493670ed0838d266e3e5fc"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/m06/RECETTE.md",
+      "git_blob": "03f994012608fbc9913fa9678c62018127d563aa",
+      "bytes": 32394,
+      "sha256": "431690287dcf1f7767e3dc35236cbf1510f42f621d2189b05f97bd05ed4627e4"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/reuse/CAPABILITES.md",
+      "git_blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2",
+      "bytes": 13688,
+      "sha256": "ec4e39bbbdb7f85d032bcd1668cc522071552785fad17334670d617986fd3440"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "docs/oracle/reuse/REUSE.md",
+      "git_blob": "de304955b8f0f118f48f8ae64f6d26c974ed876f",
+      "bytes": 19012,
+      "sha256": "06a376986ff2a6494516eda007efd283eb2be969a4e897119717519a92157f83"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "evidence/m06/l10/receipt-skill/SKILL.md",
+      "git_blob": "1418ea85f9c5747eae641af53969c5e849e0b109",
+      "bytes": 1364,
+      "sha256": "c7d24d22a90e0f2a9f901c112b7adcf084e7d8dadde372e538835a635d7b6e9f"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "evidence/oracle/BA_M01_USEFUL_COMPUTE_20261213.md",
+      "git_blob": "b039c41eb6ff37815a7c32e382750260d7f5676b",
+      "bytes": 91357,
+      "sha256": "ebe41d5a98a076c157d4651b0384c2b9ef8c5e148935473a24dee81f5e1e9976"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-exclusive-arm-cold-outer.log",
+      "git_blob": "876704a4fc8f733312dc3bd224f52d2f6146b3d4",
+      "bytes": 13263,
+      "sha256": "f1a57b3c9870d963703490653d00ed5ec9901ea09838028c3509eb82cfbe6be1"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "jarvis/__init__.py",
+      "git_blob": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+      "bytes": 58,
+      "sha256": "7bc31157336cfc13b74850691b40743e52c562d9b44ef785c295d6e4a97611c2"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "jarvis/core.py",
+      "git_blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "bytes": 21064,
+      "sha256": "3e7fa8fac0a0504e6c7b0d35cbdb3e242588586ecdb8d5702e89539386d4e41d"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "jarvis/github_document.py",
+      "git_blob": "a09839bec3ac03d54641e800236d88f05c2aa7dc",
+      "bytes": 10170,
+      "sha256": "2cecf6fbd709e35a0cce43358b008286b05eb72716294f07c8bbb2aecd1c6db3"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "jarvis/hermes_document.py",
+      "git_blob": "7dddf3bc972362b61eca2ad3079cb24056845f6f",
+      "bytes": 5838,
+      "sha256": "4f68567eeae9bb7baaea33aaaaeb00bafab470b68c7ed22a2810d85270079a67"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "jarvis/memory.py",
+      "git_blob": "d2082b3e6d81836a878d6eea5275d28a628ce542",
+      "bytes": 14956,
+      "sha256": "d2318d01a447cb99b7bf0e87f264b1f0158f9db845d1a79c0c51d9096da35e33"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "jarvis/model.py",
+      "git_blob": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+      "bytes": 7662,
+      "sha256": "e28b85bc8af76afd763b6edfabb6eb13f4a51a09d4e1c2066aec71743416a984"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "jarvis/owner_document.py",
+      "git_blob": "d799b845013d5b5e3c98d4a777f6da9523e5ee24",
+      "bytes": 11161,
+      "sha256": "fe5c240d689019572a13cf45df4b366812b5191715a1962b2827b3456f68215d"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "jarvis/supervisor.py",
+      "git_blob": "d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea",
+      "bytes": 5740,
+      "sha256": "c10d93bf5e573194538ac586d0bb45da6124569a8283e19236bc3f6f5633e5f5"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "roles/README.md",
+      "git_blob": "40f6ee553ca28806af8c325fe2e493ee0ecbf2eb",
+      "bytes": 1590,
+      "sha256": "6509c32dd300309295660c9ed5900da6f6ce42e528138a1550841445f6f77f19"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m01_context_accounting.py",
+      "git_blob": "6080904469501be4cc3026a026c36aa0abd33f12",
+      "bytes": 3970,
+      "sha256": "271c7bfee53274181d24e5c648618eb57ecb028e00d584b1d0f408fe7dd6a013"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m01_context_fixture.py",
+      "git_blob": "37c146af8aa0d811e33010e9d373363abba3054b",
+      "bytes": 20066,
+      "sha256": "a6700b47c5eddb3bd172e13b3d9612375d62cde1bdf68161507b81dcf0af9192"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m01_mission_timing.py",
+      "git_blob": "0c1883c73ccdda879b99e98b65f68dc40e4faf1b",
+      "bytes": 9177,
+      "sha256": "66f0fe6851d76a5b45e3b75439cac7d0435fa24beba74c064b1401db527ceab5"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m01_resource_report.py",
+      "git_blob": "db89537b70db76b17cefd51e99f09a43fb2188b0",
+      "bytes": 10613,
+      "sha256": "80aa03ecbdee3c1b2dc1163a312151862ff36e405634d9ffea6b43bddf8fcc0a"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m02_pilot_hermes_tool.py",
+      "git_blob": "9915f0166dcf2ce071934efd09fc3cf40903a6bc",
+      "bytes": 2661,
+      "sha256": "19600c1080bf05ad2ccc9a78aafd127de7c66cae4bd68dd1dbe9b57d6fa387e4"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m02_pilot_reference.py",
+      "git_blob": "1b3de15cbc139af4231f41b84dd816100250bad7",
+      "bytes": 5265,
+      "sha256": "7bf6e6bd3f5312d2b9ec4da91c8058b9a6328ff1c5776a2b12838046aaf4ea0e"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m06_l10_native_controls_dev.py",
+      "git_blob": "d1fd95a9f4c1d49042ac10d16264a4328f760f73",
+      "bytes": 8898,
+      "sha256": "af6909c1bf54d685f03d46c6a940a594baf2b5f66ea1ef8a5da6d74787b36a2f"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m06_l10_native_find_dev.py",
+      "git_blob": "903c058d9e318985a559b3bbb3883a0b9fae7250",
+      "bytes": 2629,
+      "sha256": "14d826a5f0bff3527ab0a85c6cb1a2b29290aba73ca5a8018537d0f9f1c7dd6e"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m06_l10_receipt_dev.py",
+      "git_blob": "457b1c8c70240cc6608a1c1221e63dd31f8b8165",
+      "bytes": 2045,
+      "sha256": "b132877d543ae4a0c4d80f71007237c757522d8c7fdc662f94dd800e69310c21"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m06_l10_receipt_dev_test.py",
+      "git_blob": "f3546c85b30745335437e66680527a358c74a89d",
+      "bytes": 5712,
+      "sha256": "63fcd0c3213e02f44066c603ac813fe3172c682eff205d46f621fec50d9ab84e"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/m06_l10_transferred_receipt_dev.py",
+      "git_blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+      "bytes": 1990,
+      "sha256": "5f1289a5d156e37a3a8ba61328e2509a12b5148cbe2e987ba9fe981c36542ba7"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/recovered_skill_guards.py",
+      "git_blob": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
+      "bytes": 5272,
+      "sha256": "fa25e940718007c7cee09159c11e91cf5520c5cadd2321d716a018f88461d179"
+    },
+    {
+      "ref": 0,
+      "commit": "f58ab30710f217b11912e5251eb3dccac63ac885",
+      "path": "tools/test_m06_l10_transferred_receipt_dev.py",
+      "git_blob": "8af2c72cf24d3d37422c58c5c367e77ba6dc851f",
+      "bytes": 7362,
+      "sha256": "2742873974bacbeb93e0314b3e80dcc831f6a52dddb246941a928305ee4e0d06"
+    },
+    {
+      "ref": 5,
+      "commit": "bff2ee0cd8ada57276f949162111e1b838d908d3",
+      "path": "evidence/oracle/reuse/M02_INTELLIGENCE_HANDOFF_20261213.md",
+      "git_blob": "e2167392f347b2e37ccc1b927e542929d43406d9",
+      "bytes": 17818,
+      "sha256": "a7d54c2d287cbaaf9522cb6c19b94f7cfa8b2060f8fa31159a3f63d0eb811bf5"
+    },
+    {
+      "ref": 20,
+      "commit": "dfe360301930c19f6f946794bf5f2d6b73aad1d9",
+      "path": "evidence/oracle/reuse/m03-native-restore-20261213/README.md",
+      "git_blob": "e0b689c973e0a5f0d0217327977b54ca83e7a1d3",
+      "bytes": 67597,
+      "sha256": "4bf9cacf55dc5b0bac8f393d1548409f4d0cd67b7ce1bd4204d9e3ec12d2d4d1"
+    },
+    {
+      "ref": 23,
+      "commit": "8e9378f581a46c1862dd1b887ce9bef8711e3f66",
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/RELAIS_M02_MISSION_ACCOUNTING_20261213.md",
+      "git_blob": "70d392eeb23ec960caeeb23e4735b4579cb6b8c7",
+      "bytes": 58202,
+      "sha256": "b60befad298034c08938b3b46fab2d82eff98feb6f93f9cd29c37f1c422f1e07"
+    },
+    {
+      "ref": 23,
+      "commit": "8e9378f581a46c1862dd1b887ce9bef8711e3f66",
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/relay-c2-r3-compile-metrics-cleanup.log",
+      "git_blob": "fc171d7fca24a4ac69f2f4ff7a0f1501f9eebd4e",
+      "bytes": 2459,
+      "sha256": "8dca81713f4320af2a706d4d5777decf80e7fc88f9be5d65be1c9b72ff4be063"
+    },
+    {
+      "ref": 23,
+      "commit": "8e9378f581a46c1862dd1b887ce9bef8711e3f66",
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/relay-diagnostic-r3-green.log",
+      "git_blob": "21e9e76c08190ac1d5a755a4ecee47eaa3ed6b63",
+      "bytes": 5917,
+      "sha256": "24c4fd8a5a9b7794dbeb074beaffa92051f3f66f3a49a704b458c24b658a2d3c"
+    },
+    {
+      "ref": 24,
+      "commit": "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+      "path": "evidence/oracle/m04/RELAY_OWNER_LIVE_CREDENTIAL_20261213.md",
+      "git_blob": "bc6667bc17fd1343f66cbc95a8811a0c6a044750",
+      "bytes": 12193,
+      "sha256": "ad1a691ddd8a5c8e5a38d78acaa29f33640ecbae4a925e6f6a36647d4d4ea6d0"
+    },
+    {
+      "ref": 24,
+      "commit": "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+      "path": "evidence/oracle/m04/relay-batch/native-find-many.patch",
+      "git_blob": "8c68e51422e6232f5cc2d69c45f9632da7ef4390",
+      "bytes": 4381,
+      "sha256": "0a289c2103dc1af4f65a9e2479862ae68416a29c009e8c925c6537b6dbd33f5e"
+    },
+    {
+      "ref": 27,
+      "commit": "8c308fb9a99702019d884c518232641af0e45fe1",
+      "path": "evidence/lot-09/m05-relay-portable-renderer-latency-20261213/GATEWAY_RECEIPT.md",
+      "git_blob": "a87583515a9e22ff43f628547d99c276382c2fb6",
+      "bytes": 2974,
+      "sha256": "c9abfee57944c274b2c8737bcd075fb66665066143628c78e3f1c16b3c945fe2"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_NATIVE_LEDGER_INTEGRITY_DEV.md",
+      "git_blob": "1d15b3bdacc45b95fe7f3210d73a5627da5064f3",
+      "bytes": 5250,
+      "sha256": "b45e4a036c74e09dd57b7ba865f215fb4f62f42b01431e742b6abd1288ca87ab"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_NATIVE_RENDER_DEDUP_DEV.md",
+      "git_blob": "18a68ef47801eeb64937b829b883d1dba00a6fc2",
+      "bytes": 2151,
+      "sha256": "767fc8ee213755111fa89dfe8d1648a7bd0f2cc09603b7ed8e5dcd668823ce1e"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_NATIVE_RESOLUTION_DEV.md",
+      "git_blob": "df34aff118eba46e0f11248d72c2120601fc9e2d",
+      "bytes": 4030,
+      "sha256": "e72f7d0c7408651bcd8352d1a6e9605af83af1c6e0d8217681bdd38e8800c63f"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_ROLLBACK_BOUNDARY_DEV.md",
+      "git_blob": "26397ce7379f2ea4b6878fa9b0d3ac0760b40a58",
+      "bytes": 4943,
+      "sha256": "8afc4439d8e6cdb2421fd487fd63f1c9aed8698c17cfde9741f30b3cefa9a793"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_SKILL_VIEW_DEPS_DEV.md",
+      "git_blob": "892678e1da4e4c667bd826e823b7708125801447",
+      "bytes": 4961,
+      "sha256": "4f53388af49c71b67a476ac36862124526b5f6d00d4c90eb734fd9ea66cf9a2b"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/ledger_integrity_probe.log",
+      "git_blob": "56296691a5e0e9ff42475160de51d5ec6469e819",
+      "bytes": 533,
+      "sha256": "5f045d23b653cc8b151b0b52976ae4dde0def47de3a4e3687b7dfa0fb9370d1c"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/memory_gate_probe.log",
+      "git_blob": "5b79156c5590466da1d4a94b4a8fd202970ccae7",
+      "bytes": 566,
+      "sha256": "c8606da71d34dfc6c0814a51e2c60fbb391669c42bc3bdd24734a4d101741615"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/memory_snapshot_probe.log",
+      "git_blob": "fb1efa6d6f7ccc98a76198128bac0d41fcc82eb1",
+      "bytes": 732,
+      "sha256": "a2b8a1d7ddb00059d50b5af821b495ef16ffe270dbc02760da9a0f0c6e9fdb3b"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/receipt-skill-native-candidate/SKILL.md",
+      "git_blob": "486d74b7c5712d8c886bd9a8dfe87f3d5599a795",
+      "bytes": 2023,
+      "sha256": "fef109d8f0a331e4ea6910643405b0ef4b02af853c2cbfa7bba06641df7ce4bb"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/resolution_probe.log",
+      "git_blob": "79367e9c16f536ffdcc9dc96f48ff2a31accc9b0",
+      "bytes": 723,
+      "sha256": "bdeb4d9c56a3a79ada196aa6cc594b252fcd1f7a5b74b3c9f112b14361e2e6b5"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/rollback_boundary_probe.log",
+      "git_blob": "626736608a3e7182060d39aaacad8f6b36f00b2a",
+      "bytes": 688,
+      "sha256": "bb0f811cc1674c17eaea2cf99c2a6e20b8e15bbc5e96c4ef8837171e6f69cccd"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/session_recall_probe.log",
+      "git_blob": "98588725d3372a359fe729842c8eeb02283c650a",
+      "bytes": 791,
+      "sha256": "fc6d2c53bbbdd8442cf8c3d00429e05a37e44598116b9da33178e0f5e4dda5f9"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/skill_view_deps_probe.log",
+      "git_blob": "9a3bcda3ba3d35d859d487740292df5f997e1ade",
+      "bytes": 545,
+      "sha256": "fdd4dfdf449d5b0bf495aa1edcd443357aad3d33111ffd23feef48db9e7a7d06"
+    },
+    {
+      "ref": 28,
+      "commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/view_probe.log",
+      "git_blob": "d61ecf2d920c9697fd38efbf19977e9fd27fdd67",
+      "bytes": 518,
+      "sha256": "05368355d30afca079c943a73c6d0f57900358665778332ccaf61a5b9b714c8c"
+    },
+    {
+      "ref": 100,
+      "commit": "2ba2f9be47da8c557e71390984d9c3c3ffc5f2ab",
+      "path": "AGENTS.md",
+      "git_blob": "aea43a87b1bea4824327f5b6037697f4e41adb59",
+      "bytes": 9168,
+      "sha256": "43524153c6cad80f69002124e6b493ed57df441f1d468377fc5c16505b774549"
+    },
+    {
+      "ref": 128,
+      "commit": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F24_NATIVE_LOCAL_20261213.md",
+      "git_blob": "ae5109663622755efa92d2d5955ba09aeede9039",
+      "bytes": 5474,
+      "sha256": "3c2b50bef1e35479676bdef0fcc0bfb071ce6590537bc5b6f2a7b1a764edf7cf"
+    },
+    {
+      "ref": 128,
+      "commit": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F24_NATIVE_LOCAL_20261213_GREEN.log",
+      "git_blob": "c6b2d7d833de554193ad5c2fde7d133ad39f7647",
+      "bytes": 1426,
+      "sha256": "0c504812eb9e48cb66e7c7326abc123e5d07bd3cf52c7212f9a7bd93314e923d"
+    },
+    {
+      "ref": 128,
+      "commit": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F24_NATIVE_LOCAL_20261213_RED.log",
+      "git_blob": "6569b78dde795d3f349ba34e333ac0ffd879e156",
+      "bytes": 1025,
+      "sha256": "39e71664a9116909fe3da29eb0123b87086890a278c84f787c8067594a6f330f"
+    },
+    {
+      "ref": 128,
+      "commit": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_EXACT_CANDIDATE_RENDER_LOCAL.log",
+      "git_blob": "df9042bcb04ea738ad0922020db99b2e59d75694",
+      "bytes": 891,
+      "sha256": "c0bc7be46092301e161507cb3e26584725ac9e5417605490b83ee44f14b752e1"
+    },
+    {
+      "ref": 128,
+      "commit": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_EXACT_CANDIDATE_RENDER_LOCAL.md",
+      "git_blob": "1bf8ccfff1ee92443a4c06e257c2b67b69d49e0d",
+      "bytes": 3668,
+      "sha256": "ec5b3f96046b4b52adf1512e2439e03c723f87c05647b69352d1f733f97152a7"
+    }
+  ],
+  "issues": [
+    21
+  ],
+  "comments": [
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7678826568",
+      "updated_at": "2026-12-13T19:29:23Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/pull/23#issuecomment-7678932841",
+      "updated_at": "2026-12-13T19:33:42Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7678974652",
+      "updated_at": "2026-12-13T19:35:35Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7678994950",
+      "updated_at": "2026-12-13T19:36:52Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7678952681",
+      "updated_at": "2026-12-13T19:34:35Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/pull/23#issuecomment-7678659283",
+      "updated_at": "2026-12-13T19:20:53Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7678932314",
+      "updated_at": "2026-12-13T19:33:41Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/pull/28#issuecomment-7678948208",
+      "updated_at": "2026-12-13T19:34:22Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/pull/28#issuecomment-7678969606",
+      "updated_at": "2026-12-13T19:35:21Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7678860505",
+      "updated_at": "2026-12-13T19:30:45Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7678989561",
+      "updated_at": "2026-12-13T19:36:31Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679005792",
+      "updated_at": "2026-12-13T19:37:35Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679012191",
+      "updated_at": "2026-12-13T19:37:59Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679042632",
+      "updated_at": "2026-12-13T19:39:59Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679045460",
+      "updated_at": "2026-12-13T19:40:11Z"
+    },
+    {
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679074787",
+      "updated_at": "2026-12-13T19:42:04Z"
+    }
+  ]
+}

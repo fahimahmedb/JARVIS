@@ -1,0 +1,193 @@
+{
+  "repo": "fahimahmedb/JARVIS",
+  "review_window_utc": "2026-12-13T20:13:39Z",
+  "mode": "READ_ONLY",
+  "main": {
+    "initial": "f58ab30710f217b11912e5251eb3dccac63ac885",
+    "review": "2ba2f9be47da8c557e71390984d9c3c3ffc5f2ab"
+  },
+  "prs": [
+    {
+      "number": 28,
+      "state": "open",
+      "draft": true,
+      "initial": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+      "review": "8cdef1e3fff8317077a5b617c76e78245e83dfc8"
+    },
+    {
+      "number": 27,
+      "state": "open",
+      "draft": false,
+      "initial": "8c308fb9a99702019d884c518232641af0e45fe1",
+      "review": "8c308fb9a99702019d884c518232641af0e45fe1"
+    },
+    {
+      "number": 24,
+      "state": "open",
+      "draft": true,
+      "initial": "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+      "review": "8480f771924b92b7b098ba5fe3086d753c7c2e64"
+    },
+    {
+      "number": 23,
+      "state": "open",
+      "draft": true,
+      "initial": "8e9378f581a46c1862dd1b887ce9bef8711e3f66",
+      "review": "8e9378f581a46c1862dd1b887ce9bef8711e3f66"
+    },
+    {
+      "number": 20,
+      "state": "open",
+      "draft": false,
+      "initial": "dfe360301930c19f6f946794bf5f2d6b73aad1d9",
+      "review": "1b34431d843af8b2e2f3ef557f8ef040b0c5f01c"
+    },
+    {
+      "number": 7,
+      "state": "open",
+      "draft": true,
+      "initial": "d1956ba2739d75252d422af59a228d19890df102",
+      "review": "d1956ba2739d75252d422af59a228d19890df102"
+    },
+    {
+      "number": 5,
+      "state": "open",
+      "draft": true,
+      "initial": "bff2ee0cd8ada57276f949162111e1b838d908d3",
+      "review": "bff2ee0cd8ada57276f949162111e1b838d908d3"
+    },
+    {
+      "number": 4,
+      "state": "open",
+      "draft": true,
+      "initial": "b2fed67684f39f84e60650b6020c4840e69d8cc2",
+      "review": "b2fed67684f39f84e60650b6020c4840e69d8cc2"
+    },
+    {
+      "number": 1,
+      "state": "open",
+      "draft": true,
+      "initial": "fb283374c6f6bd0e7cc6c2c1df9d1fa5d0c60fd3",
+      "review": "fb283374c6f6bd0e7cc6c2c1df9d1fa5d0c60fd3"
+    }
+  ],
+  "issue": {
+    "number": 21,
+    "state": "open",
+    "updated_at": "2026-12-13T20:11:55Z",
+    "count": 205,
+    "tail": [
+      {
+        "id": 7679415247,
+        "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679415247",
+        "at": "2026-12-13T20:04:37Z"
+      },
+      {
+        "id": 7679424982,
+        "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679424982",
+        "at": "2026-12-13T20:05:13Z"
+      },
+      {
+        "id": 7679441282,
+        "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679441282",
+        "at": "2026-12-13T20:06:15Z"
+      },
+      {
+        "id": 7679484312,
+        "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679484312",
+        "at": "2026-12-13T20:08:59Z"
+      },
+      {
+        "id": 7679529823,
+        "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679529823",
+        "at": "2026-12-13T20:11:55Z"
+      }
+    ],
+    "scope": "Comments are attributed reports. No inference about present host status, admission or activation."
+  },
+  "changes_since_initial_tree": {
+    "main": [
+      {
+        "path": "AGENTS.md",
+        "old": "00c4fa2fdc99781629b9a4ad7b0244f639c7aa35",
+        "now": "aea43a87b1bea4824327f5b6037697f4e41adb59"
+      }
+    ],
+    "pr23": [],
+    "pr28": [
+      {
+        "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F24_NATIVE_LOCAL_20261213.md",
+        "old": null,
+        "now": "ae5109663622755efa92d2d5955ba09aeede9039"
+      },
+      {
+        "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F24_NATIVE_LOCAL_20261213_GREEN.log",
+        "old": null,
+        "now": "c6b2d7d833de554193ad5c2fde7d133ad39f7647"
+      },
+      {
+        "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F24_NATIVE_LOCAL_20261213_RED.log",
+        "old": null,
+        "now": "6569b78dde795d3f349ba34e333ac0ffd879e156"
+      },
+      {
+        "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_EXACT_CANDIDATE_RENDER_LOCAL.log",
+        "old": null,
+        "now": "df9042bcb04ea738ad0922020db99b2e59d75694"
+      },
+      {
+        "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_EXACT_CANDIDATE_RENDER_LOCAL.md",
+        "old": null,
+        "now": "1bf8ccfff1ee92443a4c06e257c2b67b69d49e0d"
+      }
+    ],
+    "pr20": [
+      {
+        "path": "evidence/oracle/reuse/m03-native-restore-20261213/native-authenticated-admission-r3-dev-envelope.py",
+        "old": null,
+        "now": "99bb48fe2e19dc9642119e7d4c8c47cc098135a2"
+      },
+      {
+        "path": "evidence/oracle/reuse/m03-native-restore-20261213/native-authenticated-admission-r3a-dev-envelope.py",
+        "old": null,
+        "now": "22498d7a6ff55e0380ae6d1fef28fe0ccc2060b3"
+      },
+      {
+        "path": "evidence/oracle/reuse/m03-native-restore-20261213/native-authenticated-admission-r3b-dev-envelope.py",
+        "old": null,
+        "now": "98bf9faf3c96f9efb6315da6eebaab3b7ce0414f"
+      },
+      {
+        "path": "evidence/oracle/reuse/m03-native-restore-20261213/native-authenticated-admission-r3c-dev-envelope.py",
+        "old": null,
+        "now": "440dc02b4a24523f6ca31800485f3d7db196216a"
+      },
+      {
+        "path": "evidence/oracle/reuse/m03-native-restore-20261213/native-hello-wire-ancestry-envelope.py",
+        "old": null,
+        "now": "9cb1bb19260f7173a89bdd636a3ab013a403583b"
+      },
+      {
+        "path": "evidence/oracle/reuse/m03-native-restore-20261213/native-hello-wire-envelope.py",
+        "old": null,
+        "now": "03a0ab3ca3ae13c71ef6360ded5e0adedd3c3033"
+      },
+      {
+        "path": "evidence/oracle/reuse/m03-native-restore-20261213/native-sealed-epoch-dev-envelope.py",
+        "old": null,
+        "now": "ef87c2b9512a2d4dfd91080005fc5de4b9cf02df"
+      }
+    ]
+  },
+  "inputs_checked": 73,
+  "initial_records_superseded": [
+    {
+      "path": "AGENTS.md",
+      "old": "00c4fa2fdc99781629b9a4ad7b0244f639c7aa35",
+      "now": "aea43a87b1bea4824327f5b6037697f4e41adb59"
+    }
+  ],
+  "unchanged_inputs_in_replay": 13,
+  "consumed_inputs_note": "AGENTS.md at initial main is superseded and was read again at the reviewed main. PR 20 and PR 28 add evidence only. No prerequisite from these changes for the isolated DEV comparisons.",
+  "m06_f29_blob": "486d74b7c5712d8c886bd9a8dfe87f3d5599a795"
+}

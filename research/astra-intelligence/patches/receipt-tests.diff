@@ -1,0 +1,51 @@
+diff --git a/tools/test_m06_l10_receipt_lines_dev.py b/tools/test_m06_l10_receipt_lines_dev.py
+new file mode 100644
+--- /dev/null
++++ b/tools/test_m06_l10_receipt_lines_dev.py
+@@ -0,0 +1,46 @@
++"""M06 receipt regression, temporary synthetic Git only. Run with python3 -I -B."""
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path[:0] = [str(ROOT), str(ROOT / "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts")]
++from jarvis.core import Refusal
++from tools.m06_l10_receipt_dev_test import fixture, PATH
++from tools.m06_l10_receipt_dev import inspect_receipt
++
++
++class ReceiptLines(unittest.TestCase):
++    def read(self, text, quote):
++        with tempfile.TemporaryDirectory() as tmp:
++            _, memory, grant = fixture(Path(tmp), "a", text)
++            row = inspect_receipt(memory, grant, PATH, quote)
++            self.assertEqual(row["claim_status"], "UNKNOWN")
++            self.assertIs(row["authority_granted"], False)
++            return row["line"], row["context"]
++
++    def test_negation(self):
++        quote = "release is approved"
++        line = "NOT\u2028" + quote
++        self.assertEqual(self.read(line, quote), (1, line))
++
++    def test_overlap(self):
++        with self.assertRaisesRegex(Refusal, "^QUOTE_NOT_EXACT_OR_AMBIGUOUS$"):
++            self.read("go no go no go", "go no go")
++
++    def test_crlf(self):
++        self.assertEqual(self.read("prior\r\nnot a test case\r\n", "a test case"),
++                         (2, "not a test case"))
++
++    def test_duplicate(self):
++        with self.assertRaisesRegex(Refusal, "^QUOTE_NOT_EXACT_OR_AMBIGUOUS$"):
++            self.read("a test case\na test case", "a test case")
++
++    def test_utf8_limit(self):
++        with self.assertRaisesRegex(Refusal, "^QUOTE_CONTEXT_NOT_BOUNDED$"):
++            self.read("é" * 2048 + " a test case", "a test case")
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)

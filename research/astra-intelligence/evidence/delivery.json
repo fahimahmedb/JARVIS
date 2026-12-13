@@ -1,0 +1,484 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "target_branch": "research/astra-intelligence-prebuild",
+  "target_path": "research/astra-intelligence/",
+  "parent": "2ba2f9be47da8c557e71390984d9c3c3ffc5f2ab",
+  "parent_tree": "afe64f053ae11d6b6ceec944297e82a950ec65d3",
+  "read_at_utc": "2026-12-13T20:37Z",
+  "zip_sha256": "038908249255e691f82ab18a35819b95007268631f995ce1f4dc5022465b3447",
+  "initial_branches_checked": 43,
+  "preexisting_research_branch": false,
+  "preexisting_target_entries": 0,
+  "github_workflows_in_parent": [],
+  "consumed_records_compared_to_respective_refs": 73,
+  "superseded_records": [
+    {
+      "path": "AGENTS.md",
+      "from": "00c4fa2fdc99781629b9a4ad7b0244f639c7aa35",
+      "now": "aea43a87b1bea4824327f5b6037697f4e41adb59",
+      "compared_to": "2ba2f9be47da8c557e71390984d9c3c3ffc5f2ab"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "deploy/hermes/upstream-reference/MANIFEST.json",
+      "git_blob": "f74b68036915ae1d359068860e4eebada03d9fe6"
+    },
+    {
+      "path": "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py",
+      "git_blob": "072f4680c4fdf8059ca68c7930f303023ee92411"
+    },
+    {
+      "path": "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py",
+      "git_blob": "e824ef56bb7b4092e82c80af9cac0c957abd2caf"
+    },
+    {
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-exclusive-arm-cold-outer.log",
+      "git_blob": "876704a4fc8f733312dc3bd224f52d2f6146b3d4"
+    },
+    {
+      "path": "jarvis/__init__.py",
+      "git_blob": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51"
+    },
+    {
+      "path": "jarvis/core.py",
+      "git_blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601"
+    },
+    {
+      "path": "jarvis/memory.py",
+      "git_blob": "d2082b3e6d81836a878d6eea5275d28a628ce542"
+    },
+    {
+      "path": "jarvis/model.py",
+      "git_blob": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4"
+    },
+    {
+      "path": "tools/m01_mission_timing.py",
+      "git_blob": "0c1883c73ccdda879b99e98b65f68dc40e4faf1b"
+    },
+    {
+      "path": "tools/m06_l10_native_find_dev.py",
+      "git_blob": "903c058d9e318985a559b3bbb3883a0b9fae7250"
+    },
+    {
+      "path": "tools/m06_l10_receipt_dev.py",
+      "git_blob": "457b1c8c70240cc6608a1c1221e63dd31f8b8165"
+    },
+    {
+      "path": "tools/m06_l10_receipt_dev_test.py",
+      "git_blob": "f3546c85b30745335437e66680527a358c74a89d"
+    },
+    {
+      "path": "tools/m06_l10_transferred_receipt_dev.py",
+      "git_blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a"
+    },
+    {
+      "path": "tools/recovered_skill_guards.py",
+      "git_blob": "33bf7ffaeac5e7147f5584022d64919c3bed4c21"
+    },
+    {
+      "path": "tools/test_m06_l10_transferred_receipt_dev.py",
+      "git_blob": "8af2c72cf24d3d37422c58c5c367e77ba6dc851f"
+    }
+  ],
+  "refs": [
+    {
+      "branch": "main",
+      "pr": null,
+      "commit": "2ba2f9be47da8c557e71390984d9c3c3ffc5f2ab",
+      "tree_entries": 724,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [],
+      "projector": "7dddf3bc972362b61eca2ad3079cb24056845f6f"
+    },
+    {
+      "branch": "ba/m01-useful-compute-20261213",
+      "pr": 1,
+      "commit": "fb283374c6f6bd0e7cc6c2c1df9d1fa5d0c60fd3",
+      "tree_entries": 394,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [
+        {
+          "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-exclusive-arm-cold-outer.log",
+          "actual": null
+        },
+        {
+          "path": "jarvis/memory.py",
+          "actual": "6c2328b5c22667545577d23dfa00878dd51961b4"
+        },
+        {
+          "path": "tools/m01_mission_timing.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_native_find_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_receipt_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_receipt_dev_test.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_transferred_receipt_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/test_m06_l10_transferred_receipt_dev.py",
+          "actual": null
+        }
+      ],
+      "projector": null
+    },
+    {
+      "branch": "architecte/m03-canonical-alignment-20261213",
+      "pr": 4,
+      "commit": "b2fed67684f39f84e60650b6020c4840e69d8cc2",
+      "tree_entries": 541,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [
+        {
+          "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-exclusive-arm-cold-outer.log",
+          "actual": null
+        },
+        {
+          "path": "jarvis/memory.py",
+          "actual": "4d50312232c61ce0003e26a0d3edb9209c0171ae"
+        },
+        {
+          "path": "tools/m01_mission_timing.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_native_find_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_receipt_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_receipt_dev_test.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_transferred_receipt_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/test_m06_l10_transferred_receipt_dev.py",
+          "actual": null
+        }
+      ],
+      "projector": "e030a3abc914a247725f04a1fa8b38a53db955ba"
+    },
+    {
+      "branch": "docs/m02-intelligence-senior-20261213",
+      "pr": 5,
+      "commit": "bff2ee0cd8ada57276f949162111e1b838d908d3",
+      "tree_entries": 398,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [
+        {
+          "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-exclusive-arm-cold-outer.log",
+          "actual": null
+        },
+        {
+          "path": "jarvis/memory.py",
+          "actual": "6c2328b5c22667545577d23dfa00878dd51961b4"
+        },
+        {
+          "path": "tools/m01_mission_timing.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_native_find_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_receipt_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_receipt_dev_test.py",
+          "actual": null
+        },
+        {
+          "path": "tools/m06_l10_transferred_receipt_dev.py",
+          "actual": null
+        },
+        {
+          "path": "tools/test_m06_l10_transferred_receipt_dev.py",
+          "actual": null
+        }
+      ],
+      "projector": null
+    },
+    {
+      "branch": "ba/m06-l10-expertise-20261213",
+      "pr": 7,
+      "commit": "d1956ba2739d75252d422af59a228d19890df102",
+      "tree_entries": 463,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [
+        {
+          "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-exclusive-arm-cold-outer.log",
+          "actual": null
+        },
+        {
+          "path": "jarvis/memory.py",
+          "actual": "6c2328b5c22667545577d23dfa00878dd51961b4"
+        },
+        {
+          "path": "tools/m01_mission_timing.py",
+          "actual": null
+        }
+      ],
+      "projector": null
+    },
+    {
+      "branch": "m03/dev-parallel-capture-20261213",
+      "pr": 20,
+      "commit": "1b34431d843af8b2e2f3ef557f8ef040b0c5f01c",
+      "tree_entries": 787,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [
+        {
+          "path": "tools/m01_mission_timing.py",
+          "actual": null
+        }
+      ],
+      "projector": "7dddf3bc972362b61eca2ad3079cb24056845f6f"
+    },
+    {
+      "branch": "m02/relay-mission-accounting-20261213",
+      "pr": 23,
+      "commit": "21635faefea59fbbbc2acf647ecfa38e48c311e2",
+      "tree_entries": 742,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [
+        {
+          "path": "tools/m01_mission_timing.py",
+          "actual": null
+        }
+      ],
+      "projector": "7dddf3bc972362b61eca2ad3079cb24056845f6f"
+    },
+    {
+      "branch": "relay/m04-secure-credential-20261213",
+      "pr": 24,
+      "commit": "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+      "tree_entries": 754,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [],
+      "projector": "4857a3b005410efa0966114c4c3d4b968278a6fc"
+    },
+    {
+      "branch": "dev/m05-relay-portable-renderer-latency-20261213",
+      "pr": 27,
+      "commit": "8c308fb9a99702019d884c518232641af0e45fe1",
+      "tree_entries": 727,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [
+        {
+          "path": "tools/m01_mission_timing.py",
+          "actual": null
+        }
+      ],
+      "projector": "7dddf3bc972362b61eca2ad3079cb24056845f6f"
+    },
+    {
+      "branch": "relay/m06-coverage-reuse-dev-20261213",
+      "pr": 28,
+      "commit": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "tree_entries": 761,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [
+        {
+          "path": "tools/m01_mission_timing.py",
+          "actual": null
+        }
+      ],
+      "projector": "7dddf3bc972362b61eca2ad3079cb24056845f6f"
+    },
+    {
+      "branch": "m01/relay-mission-economy-20261213-24c71dc",
+      "pr": null,
+      "commit": "9e8d1f8709046266bf9bc1be4eb2c3091f4c4aee",
+      "tree_entries": 721,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [],
+      "projector": "7dddf3bc972362b61eca2ad3079cb24056845f6f"
+    },
+    {
+      "branch": "dev/m04-r3c-document-boundary-20261213",
+      "pr": null,
+      "commit": "4f00d17002a88a3872361ac46858f7ca7a68f4bc",
+      "tree_entries": 762,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [],
+      "projector": "4857a3b005410efa0966114c4c3d4b968278a6fc"
+    },
+    {
+      "branch": "dev/m05-native-terminal-boundary-20261213",
+      "pr": null,
+      "commit": "de1231e0253b71c12f5e8622319b9c2b966a1aaf",
+      "tree_entries": 764,
+      "added_or_changed_receipt_test_already_present": false,
+      "different_or_missing_replay_and_test_inputs": [],
+      "projector": "7dddf3bc972362b61eca2ad3079cb24056845f6f"
+    }
+  ],
+  "relevant_objects": [
+    {
+      "commit": "9e8d1f8709046266bf9bc1be4eb2c3091f4c4aee",
+      "path": "tools/m01_mission_timing.py",
+      "git_blob": "0c1883c73ccdda879b99e98b65f68dc40e4faf1b"
+    },
+    {
+      "commit": "21635faefea59fbbbc2acf647ecfa38e48c311e2",
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/OWNER_SUPPORT_COOPERATIVE_FENCE_20261213.md",
+      "git_blob": "dfc8dd92c7209b7c2d7003714a965f38dfa75a6e"
+    },
+    {
+      "commit": "21635faefea59fbbbc2acf647ecfa38e48c311e2",
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/OWNER_SUPPORT_ONE_SHOT_AUTHORITY_20261213.md",
+      "git_blob": "10bbd535a76261edbba85b442c359b0bb256d1c9"
+    },
+    {
+      "commit": "21635faefea59fbbbc2acf647ecfa38e48c311e2",
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/cooperative_fence_dev.py",
+      "git_blob": "c9057a78b480550d27ad9210dc0db1e30a92344a"
+    },
+    {
+      "commit": "21635faefea59fbbbc2acf647ecfa38e48c311e2",
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/one_shot_authority_dev.py",
+      "git_blob": "8b98fd4ce36ee944705c2384270282a98ea9784c"
+    },
+    {
+      "commit": "1b34431d843af8b2e2f3ef557f8ef040b0c5f01c",
+      "path": "evidence/oracle/reuse/m03-native-restore-20261213/native-authenticated-admission-r3c-dev-envelope.py",
+      "git_blob": "440dc02b4a24523f6ca31800485f3d7db196216a"
+    },
+    {
+      "commit": "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+      "path": "jarvis/hermes_document.py",
+      "git_blob": "4857a3b005410efa0966114c4c3d4b968278a6fc"
+    },
+    {
+      "commit": "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+      "path": "jarvis/m04_controller.py",
+      "git_blob": "9c313184dc8369403ac34fb83a95d5c4469914c7"
+    },
+    {
+      "commit": "4f00d17002a88a3872361ac46858f7ca7a68f4bc",
+      "path": "evidence/oracle/m04/relay-r3c-document-20261213/RECEIPT.md",
+      "git_blob": "1068fbd8fd9db61fcbb95a77a5fb1cbb1c07d4be"
+    },
+    {
+      "commit": "4f00d17002a88a3872361ac46858f7ca7a68f4bc",
+      "path": "evidence/oracle/m04/relay-r3c-document-20261213/local-terminal.log",
+      "git_blob": "8e81a9957d889972222e54657b3258a4538c2dc9"
+    },
+    {
+      "commit": "4f00d17002a88a3872361ac46858f7ca7a68f4bc",
+      "path": "evidence/oracle/m04/relay-r3c-document-20261213/native-projection-terminal.log",
+      "git_blob": "f63b4634c5ddc5f15ecdc961398f5e55b3b6d5f1"
+    },
+    {
+      "commit": "4f00d17002a88a3872361ac46858f7ca7a68f4bc",
+      "path": "evidence/oracle/m04/relay-r3c-document-20261213/native-red-terminal.log",
+      "git_blob": "42380fa6683e8ac0e13c7761eb13984997d3ec07"
+    },
+    {
+      "commit": "4f00d17002a88a3872361ac46858f7ca7a68f4bc",
+      "path": "evidence/oracle/m04/relay-r3c-document-20261213/projection-local.log",
+      "git_blob": "093a45a390b6763b2160baffc961bfb5a067d42c"
+    },
+    {
+      "commit": "de1231e0253b71c12f5e8622319b9c2b966a1aaf",
+      "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/KANBAN_READONLY_RECEIPT.md",
+      "git_blob": "d68f1ceb8a085d99c00bd8348fb8837e373efe61"
+    },
+    {
+      "commit": "de1231e0253b71c12f5e8622319b9c2b966a1aaf",
+      "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/OWNER_SUPPORT_SIX_PATCH_APPLY_20261213.md",
+      "git_blob": "34ee8d11d777d0b200cfc476c1d5c2797077d498"
+    },
+    {
+      "commit": "de1231e0253b71c12f5e8622319b9c2b966a1aaf",
+      "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/READONLY_BROWSE_RECEIPT.md",
+      "git_blob": "9f5a8368685285ebf327b1fc90a5bb840572d81f"
+    },
+    {
+      "commit": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/F29_EXACT_CANDIDATE_RENDER_LOCAL.log",
+      "git_blob": "df9042bcb04ea738ad0922020db99b2e59d75694"
+    },
+    {
+      "commit": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "path": "evidence/m06/relay-coverage-reuse-dev-20261213/receipt-skill-native-candidate/SKILL.md",
+      "git_blob": "486d74b7c5712d8c886bd9a8dfe87f3d5599a795"
+    }
+  ],
+  "coordination_only": [
+    {
+      "id": 7679569017,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679569017",
+      "updated_at": "2026-12-13T20:14:22Z"
+    },
+    {
+      "id": 7679595868,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679595868",
+      "updated_at": "2026-12-13T20:16:05Z"
+    },
+    {
+      "id": 7679645887,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679645887",
+      "updated_at": "2026-12-13T20:19:21Z"
+    },
+    {
+      "id": 7679770205,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679770205",
+      "updated_at": "2026-12-13T20:27:22Z"
+    },
+    {
+      "id": 7679784994,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679784994",
+      "updated_at": "2026-12-13T20:28:22Z"
+    },
+    {
+      "id": 7679827044,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679827044",
+      "updated_at": "2026-12-13T20:31:09Z"
+    },
+    {
+      "id": 7679841370,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679841370",
+      "updated_at": "2026-12-13T20:32:07Z"
+    },
+    {
+      "id": 7679846379,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679846379",
+      "updated_at": "2026-12-13T20:32:26Z"
+    },
+    {
+      "id": 7679871580,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679871580",
+      "updated_at": "2026-12-13T20:34:05Z"
+    },
+    {
+      "id": 7679899172,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679899172",
+      "updated_at": "2026-12-13T20:35:52Z"
+    },
+    {
+      "id": 7679907808,
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679907808",
+      "updated_at": "2026-12-13T20:36:26Z"
+    }
+  ]
+}

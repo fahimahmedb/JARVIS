@@ -1,0 +1,1204 @@
+{
+  "M02_diagnostics_only": {
+    "case": "budget 1 to 2, stale optimum 5, proposal Z, true optimum 7",
+    "deliberate_wrong_optimum_same_identity": {
+      "codes": [],
+      "status": "ACCEPT"
+    },
+    "inference": false,
+    "operational_defect_proved": false,
+    "same_scope_cases": 32,
+    "stale_scope_abstentions": 32,
+    "with_binding": {
+      "codes": [
+        "UNBOUND_REFERENCE"
+      ],
+      "status": "UNKNOWN"
+    },
+    "with_fresh_oracle": {
+      "codes": [
+        "VALUE_BELOW_REFERENCE"
+      ],
+      "status": "REVISE"
+    },
+    "without_binding": {
+      "codes": [],
+      "status": "ACCEPT"
+    }
+  },
+  "activation": false,
+  "archive_only": {
+    "cleanup_marker": true,
+    "energy_j": null,
+    "http_wall_s": 84.98400000000001,
+    "human_time_s": null,
+    "independent_quality_verdict": null,
+    "invocation_id": "2c2406791cf54e088954ff7a3b0ba87a",
+    "native_totals": {
+      "cached_tokens": 871,
+      "decode_s": 16.328629999999997,
+      "fresh_tokens": 927,
+      "generated_tokens": 86,
+      "prefill_s": 68.64051099999999
+    },
+    "outside_root_phases_s": 15.990473249000047,
+    "phases": {
+      "cleanup": {
+        "duration_s": 0.149950795,
+        "end_ns": 4684080981093102,
+        "start_ns": 4684080831142307,
+        "terminal": "END"
+      },
+      "copy_inputs": {
+        "duration_s": 160.69772969,
+        "end_ns": 4683933915057460,
+        "start_ns": 4683773217327770,
+        "terminal": "END"
+      },
+      "endpoint": {
+        "duration_s": 0.001865367,
+        "end_ns": 4683976734637827,
+        "start_ns": 4683976732772460,
+        "terminal": "END"
+      },
+      "extract": {
+        "duration_s": 0.313799161,
+        "end_ns": 4683967624340955,
+        "start_ns": 4683967310541794,
+        "terminal": "END"
+      },
+      "hermes_dev": {
+        "duration_s": 103.560197095,
+        "end_ns": 4684080294841442,
+        "start_ns": 4683976734644347,
+        "terminal": "END"
+      },
+      "isolation": {
+        "duration_s": 0.001137284,
+        "end_ns": 4683965320194229,
+        "start_ns": 4683965319056945,
+        "terminal": "END"
+      },
+      "model_child": {
+        "duration_s": 115.475478747,
+        "end_ns": 4684080795681936,
+        "start_ns": 4683965320203189,
+        "terminal": "END"
+      },
+      "model_teardown": {
+        "duration_s": 0.464368799,
+        "end_ns": 4684080759225721,
+        "start_ns": 4684080294856922,
+        "terminal": "END"
+      },
+      "pin": {
+        "duration_s": 1.934189277,
+        "end_ns": 4683967310535114,
+        "start_ns": 4683965376345837,
+        "terminal": "END"
+      },
+      "preflight": {
+        "duration_s": 0.032523921,
+        "end_ns": 4683773215598884,
+        "start_ns": 4683773183074963,
+        "terminal": "END"
+      },
+      "prepare_envelope": {
+        "duration_s": 5.804852,
+        "end_ns": 4683946872301726,
+        "start_ns": 4683941067449726,
+        "terminal": "END"
+      },
+      "startup": {
+        "duration_s": 9.045688872,
+        "end_ns": 4683976732765460,
+        "start_ns": 4683967687076588,
+        "terminal": "END"
+      },
+      "transient_execution": {
+        "duration_s": 125.122488484,
+        "end_ns": 4684080829179580,
+        "start_ns": 4683955706691096,
+        "terminal": "END"
+      },
+      "version": {
+        "duration_s": 0.062704032,
+        "end_ns": 4683967687063348,
+        "start_ns": 4683967624359316,
+        "terminal": "END"
+      }
+    },
+    "qualified": false,
+    "requests": [
+      {
+        "http_status": 200,
+        "index": 1,
+        "native": {
+          "cached_tokens": 0,
+          "decode_s": 5.213811,
+          "fresh_tokens": 844,
+          "generated_tokens": 28,
+          "prefill_s": 61.815290999999995
+        },
+        "wall_s": 67.036
+      },
+      {
+        "http_status": 200,
+        "index": 2,
+        "native": {
+          "cached_tokens": 871,
+          "decode_s": 11.114818999999999,
+          "fresh_tokens": 83,
+          "generated_tokens": 58,
+          "prefill_s": 6.82522
+        },
+        "wall_s": 17.948
+      }
+    ],
+    "route_exit": 0,
+    "scope": "archived_phase_and_wire_metrics_only",
+    "source_blob": "876704a4fc8f733312dc3bd224f52d2f6146b3d4",
+    "unit": "jarvis-m02-model-f4fwkch5.service",
+    "wall_s": 307.798018139
+  },
+  "candidate_sha256": "175ae20e5ec9930a33d3075cb226c4bfed1831d9bc6d294f236b21cfb38d8182",
+  "cases": [
+    {
+      "candidate": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 1
+      },
+      "find_original_equals_oracle": true,
+      "find_variant": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "positive",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 1
+      },
+      "original_equals_oracle": true,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 1
+      },
+      "find_original_equals_oracle": true,
+      "find_variant": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "negative",
+      "original": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 1
+      },
+      "original_equals_oracle": true,
+      "original_refusal": null
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS",
+      "find_original": {
+        "bytes": 14,
+        "context": "go no go no go",
+        "line": 1
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "overlap",
+      "original": {
+        "bytes": 14,
+        "context": "go no go no go",
+        "line": 1
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS",
+      "find_original": null,
+      "find_original_equals_oracle": true,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "double",
+      "original": null,
+      "original_equals_oracle": true,
+      "original_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS"
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_NOT_IN_BOUND_TEXT",
+      "find_original": null,
+      "find_original_equals_oracle": true,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "absent",
+      "original": null,
+      "original_equals_oracle": true,
+      "original_refusal": "QUOTE_NOT_IN_BOUND_TEXT"
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS",
+      "find_original": null,
+      "find_original_equals_oracle": true,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "markdown_only",
+      "original": null,
+      "original_equals_oracle": true,
+      "original_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS"
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 2
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": true,
+      "find_variant": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 2
+      },
+      "find_variant_equals_oracle": true,
+      "id": "crlf",
+      "original": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": true,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "A\rB\rrelease is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 3
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 23,
+        "context": "A\rB\rrelease is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "bare_cr",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 3
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 2
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 3
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 2
+      },
+      "find_variant_equals_oracle": true,
+      "id": "earlier_separator",
+      "original": {
+        "bytes": 23,
+        "context": "not release is approved",
+        "line": 3
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "NOT\u000brelease is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 23,
+        "context": "NOT\u000brelease is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "separator_0xb",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "NOT\frelease is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 23,
+        "context": "NOT\frelease is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "separator_0xc",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "NOT\u001crelease is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 23,
+        "context": "NOT\u001crelease is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "separator_0x1c",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "NOT\u001drelease is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 23,
+        "context": "NOT\u001drelease is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "separator_0x1d",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 23,
+        "context": "NOT\u001erelease is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 23,
+        "context": "NOT\u001erelease is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "separator_0x1e",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 24,
+        "context": "NOT\u0085release is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 24,
+        "context": "NOT\u0085release is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "separator_0x85",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 25,
+        "context": "NOT\u2028release is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 25,
+        "context": "NOT\u2028release is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "separator_0x2028",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 25,
+        "context": "NOT\u2029release is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 25,
+        "context": "NOT\u2029release is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "separator_0x2029",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "ONE_LINE_QUOTE_REQUIRED",
+      "find_original": null,
+      "find_original_equals_oracle": true,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "quote_multiline_unicode",
+      "original": null,
+      "original_equals_oracle": true,
+      "original_refusal": "QUOTE_CONTEXT_NOT_BOUNDED"
+    },
+    {
+      "candidate": {
+        "bytes": 4096,
+        "context": null,
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 4096,
+        "context": null,
+        "line": 1
+      },
+      "find_original_equals_oracle": true,
+      "find_variant": {
+        "bytes": 4096,
+        "context": null,
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "near_cap",
+      "original": {
+        "bytes": 4096,
+        "context": null,
+        "line": 1
+      },
+      "original_equals_oracle": true,
+      "original_refusal": null
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_CONTEXT_NOT_BOUNDED",
+      "find_original": null,
+      "find_original_equals_oracle": true,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "over_cap",
+      "original": null,
+      "original_equals_oracle": true,
+      "original_refusal": "QUOTE_CONTEXT_NOT_BOUNDED"
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_CONTEXT_NOT_BOUNDED",
+      "find_original": null,
+      "find_original_equals_oracle": true,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "over_cap_utf8",
+      "original": null,
+      "original_equals_oracle": true,
+      "original_refusal": "QUOTE_CONTEXT_NOT_BOUNDED"
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_CONTEXT_NOT_BOUNDED",
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "line_cap_bypass",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": true,
+      "find_variant": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_variant_equals_oracle": true,
+      "id": "page_boundary",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": true,
+      "original_refusal": null
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS",
+      "find_original": null,
+      "find_original_equals_oracle": true,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "same_page_omitted",
+      "original": null,
+      "original_equals_oracle": true,
+      "original_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS"
+    },
+    {
+      "candidate": null,
+      "candidate_equals_oracle": true,
+      "candidate_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS",
+      "find_original": null,
+      "find_original_equals_oracle": true,
+      "find_variant": null,
+      "find_variant_equals_oracle": true,
+      "id": "distant_duplicate",
+      "original": null,
+      "original_equals_oracle": true,
+      "original_refusal": "QUOTE_NOT_EXACT_OR_AMBIGUOUS"
+    },
+    {
+      "candidate": {
+        "bytes": 22,
+        "context": "pas de mise en service",
+        "line": 2
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 22,
+        "context": "pas de mise en service",
+        "line": 2
+      },
+      "find_original_equals_oracle": true,
+      "find_variant": {
+        "bytes": 22,
+        "context": "pas de mise en service",
+        "line": 2
+      },
+      "find_variant_equals_oracle": true,
+      "id": "unicode",
+      "original": {
+        "bytes": 22,
+        "context": "pas de mise en service",
+        "line": 2
+      },
+      "original_equals_oracle": true,
+      "original_refusal": null
+    },
+    {
+      "candidate": {
+        "bytes": 34,
+        "context": "fin du re\u00e7u\u2029release is approved",
+        "line": 1
+      },
+      "candidate_equals_oracle": true,
+      "candidate_refusal": null,
+      "find_original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "find_original_equals_oracle": false,
+      "find_variant": {
+        "bytes": 34,
+        "context": "fin du re\u00e7u\u2029release is approved",
+        "line": 1
+      },
+      "find_variant_equals_oracle": true,
+      "id": "natural_paragraph",
+      "original": {
+        "bytes": 19,
+        "context": "release is approved",
+        "line": 2
+      },
+      "original_equals_oracle": false,
+      "original_refusal": null
+    }
+  ],
+  "find_guard_refusals_per_arm": 2,
+  "find_mismatches": [
+    13,
+    0
+  ],
+  "find_projection": "M04 function, assembled metadata, no registry",
+  "guard_refusals_per_arm": 3,
+  "inference": false,
+  "mismatches_curated": [
+    13,
+    0
+  ],
+  "original_blob": "457b1c8c70240cc6608a1c1221e63dd31f8b8165",
+  "pinned_inputs": 13,
+  "python": "3.12.16",
+  "scope": "synthetic_DEV_full_modules_unchanged_transfer_and_simulated_guard",
+  "search_stress": [
+    {
+      "blob": "87f5b393ea38a73105e3d6eacd1113cc17e03bb3",
+      "both_controllers_checked": true,
+      "expected_quote": "d\u00e9cision d\u00e9finitive valid\u00e9e",
+      "kind": "label_first",
+      "visible_by_exact_format": true,
+      "visible_by_id": true,
+      "visible_by_label": false
+    },
+    {
+      "blob": "38b78a4e03e4ef2d1ffe68eec051af33adec6d8a",
+      "both_controllers_checked": true,
+      "expected_quote": "d\u00e9cision d\u00e9finitive rejet\u00e9e",
+      "kind": "label_first",
+      "visible_by_exact_format": true,
+      "visible_by_id": true,
+      "visible_by_label": false
+    },
+    {
+      "blob": "5ec9495085e19d381c682a37f3e87112de1b48b1",
+      "both_controllers_checked": true,
+      "expected_quote": "d\u00e9cision d\u00e9finitive valid\u00e9e",
+      "kind": "both_first",
+      "visible_by_exact_format": true,
+      "visible_by_id": false,
+      "visible_by_label": false
+    },
+    {
+      "blob": "b66c124981b40e89ff3e10f76cd59bbf84100415",
+      "both_controllers_checked": true,
+      "expected_quote": "d\u00e9cision d\u00e9finitive rejet\u00e9e",
+      "kind": "both_first",
+      "visible_by_exact_format": true,
+      "visible_by_id": false,
+      "visible_by_label": false
+    },
+    {
+      "blob": "4c3b7667adf797638513866dbcd4760ee42a6aec",
+      "both_controllers_checked": true,
+      "expected_quote": "d\u00e9cision d\u00e9finitive valid\u00e9e",
+      "kind": "alternate_layout",
+      "visible_by_exact_format": false,
+      "visible_by_id": true,
+      "visible_by_label": false
+    },
+    {
+      "blob": "eaf3652dc893ce12eb86cf23d7303bc0a62e6bb0",
+      "both_controllers_checked": true,
+      "expected_quote": "d\u00e9cision d\u00e9finitive rejet\u00e9e",
+      "kind": "alternate_layout",
+      "visible_by_exact_format": false,
+      "visible_by_id": true,
+      "visible_by_label": false
+    }
+  ],
+  "single_lookup_contrast": [
+    {
+      "alternative": "d\u00e9cision d\u00e9finitive",
+      "alternative_visible_verdict": true,
+      "case": "D07",
+      "claim_status": "UNKNOWN",
+      "controller_context_for_provisional_quote_contains_verdict": true,
+      "initial": "A-9",
+      "initial_expected_quote_rejected": true,
+      "initial_visible_verdict": false,
+      "model_choice_observed": false,
+      "opposite_quote_rejected": true,
+      "same_query_count": 1,
+      "targeted_quote": "d\u00e9cision d\u00e9finitive valid\u00e9e",
+      "targeted_search": {
+        "matches": [
+          {
+            "column": 298,
+            "end_byte": 327,
+            "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx A-9 | d\u00e9cision d\u00e9finitive valid\u00e9e",
+            "excerpt_start_column": 238,
+            "excerpt_truncated": true,
+            "line": 1,
+            "pages": [
+              0
+            ],
+            "start_byte": 237
+          }
+        ],
+        "matching_lines": 1,
+        "omitted": 0,
+        "query": "d\u00e9cision d\u00e9finitive",
+        "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+        "shown": 1
+      },
+      "verified_both_functions": true,
+      "visible_by_exact_format": true
+    },
+    {
+      "alternative": "d\u00e9cision d\u00e9finitive",
+      "alternative_visible_verdict": true,
+      "case": "D08",
+      "claim_status": "UNKNOWN",
+      "controller_context_for_provisional_quote_contains_verdict": true,
+      "initial": "A-9",
+      "initial_expected_quote_rejected": true,
+      "initial_visible_verdict": false,
+      "model_choice_observed": false,
+      "opposite_quote_rejected": true,
+      "same_query_count": 1,
+      "targeted_quote": "d\u00e9cision d\u00e9finitive rejet\u00e9e",
+      "targeted_search": {
+        "matches": [
+          {
+            "column": 298,
+            "end_byte": 327,
+            "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx A-9 | d\u00e9cision d\u00e9finitive rejet\u00e9e",
+            "excerpt_start_column": 238,
+            "excerpt_truncated": true,
+            "line": 1,
+            "pages": [
+              0
+            ],
+            "start_byte": 237
+          }
+        ],
+        "matching_lines": 1,
+        "omitted": 0,
+        "query": "d\u00e9cision d\u00e9finitive",
+        "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+        "shown": 1
+      },
+      "verified_both_functions": true,
+      "visible_by_exact_format": true
+    }
+  ],
+  "tiny_grid": {
+    "mismatches_original_variant": [
+      32,
+      0
+    ],
+    "n": 1008
+  },
+  "transfer_dev_search_only": [
+    {
+      "matches": [
+        {
+          "column": 1,
+          "end_byte": 44,
+          "excerpt": "R-7 | V2 | validation requise par le m\u00e9tier",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 1,
+          "pages": [
+            0
+          ],
+          "start_byte": 0
+        },
+        {
+          "column": 1,
+          "end_byte": 89,
+          "excerpt": "R-7 | V1 | validation requise par le m\u00e9tier",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 2,
+          "pages": [
+            0
+          ],
+          "start_byte": 45
+        }
+      ],
+      "matching_lines": 2,
+      "omitted": 0,
+      "query": "R-7",
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "shown": 2
+    },
+    {
+      "matches": [
+        {
+          "column": 1,
+          "end_byte": 46,
+          "excerpt": "R-7 | V2 | validation suspendue par le m\u00e9tier",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 1,
+          "pages": [
+            0
+          ],
+          "start_byte": 0
+        },
+        {
+          "column": 1,
+          "end_byte": 91,
+          "excerpt": "R-7 | V1 | validation requise par le m\u00e9tier",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 2,
+          "pages": [
+            0
+          ],
+          "start_byte": 47
+        }
+      ],
+      "matching_lines": 2,
+      "omitted": 0,
+      "query": "R-7",
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "shown": 2
+    },
+    {
+      "matches": [
+        {
+          "column": 1,
+          "end_byte": 38,
+          "excerpt": "lot 41 | lanceur termin\u00e9 avec succ\u00e8s",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 1,
+          "pages": [
+            0
+          ],
+          "start_byte": 0
+        },
+        {
+          "column": 1,
+          "end_byte": 76,
+          "excerpt": "lot 41 | enfant termin\u00e9 avec succ\u00e8s",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 2,
+          "pages": [
+            0
+          ],
+          "start_byte": 39
+        }
+      ],
+      "matching_lines": 2,
+      "omitted": 0,
+      "query": "lot 41",
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "shown": 2
+    },
+    {
+      "matches": [
+        {
+          "column": 1,
+          "end_byte": 38,
+          "excerpt": "lot 41 | lanceur termin\u00e9 avec succ\u00e8s",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 1,
+          "pages": [
+            0
+          ],
+          "start_byte": 0
+        },
+        {
+          "column": 1,
+          "end_byte": 79,
+          "excerpt": "lot 41 | enfant \u00e9chou\u00e9 avant contr\u00f4le",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 2,
+          "pages": [
+            0
+          ],
+          "start_byte": 39
+        }
+      ],
+      "matching_lines": 2,
+      "omitted": 0,
+      "query": "lot 41",
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "shown": 2
+    },
+    {
+      "matches": [
+        {
+          "column": 1,
+          "end_byte": 31,
+          "excerpt": "F-3 | base de calcul 20 000 EUR",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 1,
+          "pages": [
+            0
+          ],
+          "start_byte": 0
+        },
+        {
+          "column": 1,
+          "end_byte": 58,
+          "excerpt": "F-3 | taux applicable 5 pb",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 2,
+          "pages": [
+            0
+          ],
+          "start_byte": 32
+        }
+      ],
+      "matching_lines": 2,
+      "omitted": 0,
+      "query": "F-3",
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "shown": 2
+    },
+    {
+      "matches": [
+        {
+          "column": 1,
+          "end_byte": 31,
+          "excerpt": "F-3 | base de calcul 20 000 EUR",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 1,
+          "pages": [
+            0
+          ],
+          "start_byte": 0
+        },
+        {
+          "column": 1,
+          "end_byte": 57,
+          "excerpt": "F-3 | taux applicable 5 %",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": false,
+          "line": 2,
+          "pages": [
+            0
+          ],
+          "start_byte": 32
+        }
+      ],
+      "matching_lines": 2,
+      "omitted": 0,
+      "query": "F-3",
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "shown": 2
+    },
+    {
+      "matches": [
+        {
+          "column": 1,
+          "end_byte": 240,
+          "excerpt": "A-9 | avis provisoire favorable xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": true,
+          "line": 1,
+          "pages": [
+            0
+          ],
+          "start_byte": 0
+        }
+      ],
+      "matching_lines": 1,
+      "omitted": 0,
+      "query": "A-9",
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "shown": 1
+    },
+    {
+      "matches": [
+        {
+          "column": 1,
+          "end_byte": 240,
+          "excerpt": "A-9 | avis provisoire favorable xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "excerpt_start_column": 1,
+          "excerpt_truncated": true,
+          "line": 1,
+          "pages": [
+            0
+          ],
+          "start_byte": 0
+        }
+      ],
+      "matching_lines": 1,
+      "omitted": 0,
+      "query": "A-9",
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "shown": 1
+    }
+  ],
+  "variant_blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8"
+}

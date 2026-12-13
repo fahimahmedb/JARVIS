@@ -1,0 +1,39 @@
+--- a/tools/m06_l10_receipt_dev.py
++++ b/tools/m06_l10_receipt_dev.py
+@@ -10,4 +10,23 @@
+ from jarvis.memory import GitMemory, DocumentGrant
+ from tools.recovered_skill_guards import SourceEvidence, verify_bound_quote
++
++
++def quote_context(text, quote, refusal=ValueError):
++    if (type(text) is not str or type(quote) is not str or not quote
++            or "\n" in quote or "\r" in quote or len(quote.splitlines()) != 1
++            or quote != quote.splitlines()[0]):
++        raise refusal("ONE_LINE_QUOTE_REQUIRED")
++    start = text.find(quote)
++    if start < 0 or text.find(quote, start + 1) != -1:
++        raise refusal("QUOTE_NOT_EXACT_OR_AMBIGUOUS")
++    lo = text.rfind("\n", 0, start) + 1
++    end = text.find("\n", start)
++    hi = len(text) if end < 0 else end - int(end > 0 and text[end - 1] == "\r")
++    if hi - lo > 4096:
++        raise refusal("QUOTE_CONTEXT_NOT_BOUNDED")
++    context = text[lo:hi]
++    if len(context.encode("utf-8")) > 4096:
++        raise refusal("QUOTE_CONTEXT_NOT_BOUNDED")
++    return text.count("\n", 0, start) + 1, context
+ 
+ 
+@@ -27,11 +46,5 @@
+     bound = verify_bound_quote(1, quote, {1: evidence}, {1: uri})
+     text = raw.decode("utf-8")
+-    if text.count(quote) != 1:
+-        raise Refusal("QUOTE_NOT_EXACT_OR_AMBIGUOUS")
+-    lines = text.splitlines()
+-    matches = [(i, line) for i, line in enumerate(lines, 1) if quote in line]
+-    if len(matches) != 1 or len(matches[0][1].encode("utf-8")) > 4096:
+-        raise Refusal("QUOTE_CONTEXT_NOT_BOUNDED")
+-    number, context = matches[0]
++    number, context = quote_context(text, quote, Refusal)
+     memory.assert_current(doc)
+     return {

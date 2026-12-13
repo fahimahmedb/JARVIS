@@ -1,0 +1,34 @@
+ASTRA | Offline reproduction on Linux x86_64 | Synthetic Git workspaces only
+Run from staged delivery, before recording this log. Historical timings excluded from equality.
+Python 3.12.16
+git version 2.56.1
+2026-12-13T20:35:30Z
+FULL    verify.py --source <15 pinned JARVIS files> --m04 <PR24 projector>
+STUDY 30 hashes OK
+ASTRA_DEV 25/25
+transfer-dev.json IDENTICAL_BYTES
+sensitivity.json IDENTICAL_BYTES
+dev.json MATCH_STABLE_FIELDS
+examples.json IDENTICAL_BYTES
+M02 same_scope=32/32 stale_scope_unknown=32/32 wrong_same_scope_still_accepted=True
+SOURCE pinned_replay=13 pinned_existing_tests=2 m04=True
+replay.json IDENTICAL_BYTES
+M06 original existing_receipt=18/18 existing_transfer=10/10
+M06 original expected_failures=test_negation,test_overlap other=3/3
+M04 original find=2/2 hidden_refused=2/2 opposite_refused=2/2 batch_rejected_by_single_verifier=2/2 negation_preserved=False
+M06 candidate existing_receipt=18/18 existing_transfer=10/10
+M06 candidate regression=5/5
+M04 candidate find=2/2 hidden_refused=2/2 opposite_refused=2/2 batch_rejected_by_single_verifier=2/2 negation_preserved=True
+PATCH exact_diff=True checked=2 reversed=2 original_inputs_unchanged=15
+PASS_LOCAL_DEV_ONLY model=False activation=False
+PORTABLE verify.py
+STUDY 30 hashes OK
+ASTRA_DEV 25/25
+transfer-dev.json IDENTICAL_BYTES
+sensitivity.json IDENTICAL_BYTES
+dev.json MATCH_STABLE_FIELDS
+examples.json IDENTICAL_BYTES
+M02 same_scope=32/32 stale_scope_unknown=32/32 wrong_same_scope_still_accepted=True
+SOURCE SKIP (supply --source for the DEV modules and patch checks)
+M04 PR24 SKIP (optional --m04)
+PASS_LOCAL_DEV_ONLY model=False activation=False

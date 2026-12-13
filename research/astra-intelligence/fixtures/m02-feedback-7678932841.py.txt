@@ -1,0 +1,23 @@
+def project_feedback(rows, budget, optimum, plan):
+    if type(plan) is not list or any(type(x) is not str for x in plan):
+        return {'status':'REVISE','codes':['SHAPE']}
+    if len(plan)!=len(set(plan)):
+        return {'status':'REVISE','codes':['DUPLICATE']}
+    if any(x not in rows for x in plan):
+        return {'status':'REVISE','codes':['UNKNOWN_ID']}
+    seen={x for x,v in rows.items() if v[5] and v[4] and v[3]}
+    issues=set()
+    for x in plan:
+        duration,value,deps,authorized,fresh,done=rows[x]
+        if not authorized: issues.add('NOT_AUTHORIZED:'+x)
+        if not fresh: issues.add('STALE_PROOF:'+x)
+        if done: issues.add('ALREADY_DONE:'+x)
+        if not set(deps)<=seen: issues.add('UNMET_DEPENDENCY:'+x)
+        if authorized and fresh and not done: seen.add(x)
+    if sum(rows[x][0] for x in plan)>budget: issues.add('BUDGET')
+    if issues: return {'status':'REVISE','codes':sorted(issues)}
+    if optimum is None: return {'status':'UNKNOWN','codes':['NO_INDEPENDENT_ORACLE']}
+    value=sum(rows[x][1] for x in plan)
+    if value>optimum: return {'status':'UNKNOWN','codes':['ORACLE_CONTRADICTION']}
+    if value<optimum: return {'status':'REVISE','codes':['VALUE_BELOW_REFERENCE']}
+    return {'status':'ACCEPT','codes':[]}

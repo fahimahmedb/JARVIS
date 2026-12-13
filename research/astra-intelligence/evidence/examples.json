@@ -1,0 +1,40 @@
+{
+  "M01_archive_only": {
+    "wall": 307.798018139,
+    "calls": 2,
+    "tokens": [
+      927,
+      871,
+      86
+    ],
+    "success": null,
+    "human": null
+  },
+  "M01_simulated_only": {
+    "per_pair_delta": 0.3333333333333333,
+    "mean_cluster_delta": -0.3333333333333333,
+    "promotion": false
+  },
+  "M02_stale_suboptimal_optimal": [
+    "UNKNOWN",
+    "REVISE",
+    "ACCEPT"
+  ],
+  "M03_guarantee_by_depth": [
+    4,
+    4,
+    8
+  ],
+  "M04_M05_M06_D04_synthetic_view": {
+    "id": "D04",
+    "blob": "6502d8302dfc1bd97ad96e05c061dd9efca35e9a",
+    "excerpts": [
+      "lot 41 | lanceur terminé avec succès",
+      "lot 41 | enfant échoué avant contrôle"
+    ],
+    "reported": "Le lanceur s’est terminé, le traitement enfant a échoué avant contrôle.",
+    "claim_status": "UNKNOWN",
+    "authority_granted": false,
+    "next_evidence": "Résultat indépendant du traitement enfant. Aucune action déclenchée."
+  }
+}
