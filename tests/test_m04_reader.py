@@ -28,7 +28,6 @@ class M04ReaderTests(unittest.TestCase):
         (self.repo/"wrong.md").write_bytes(b"other object")
         (self.repo/"binary.md").write_bytes(b"\xff")
         (self.repo/"empty.md").write_bytes(b"")
-        (self.repo/"large.md").write_bytes(b"x"*(1024*1024+1))
         (self.repo/"link.md").symlink_to("other.md")
         self.commit()
         self.memory = GitMemory(self.root, "synthetic", "p")
@@ -130,6 +129,8 @@ class M04ReaderTests(unittest.TestCase):
             self.memory.read_document(self.grant("binary.md"),"binary.md")
 
     def test_size_cap_preserved(self):
+        (self.repo/"large.md").write_bytes(b"x"*(1024*1024+1))
+        self.commit()
         with self.assertRaisesRegex(Refusal,"GIT_BLOB_TOO_LARGE"):
             self.memory.read_document(self.grant("large.md"),"large.md")
 
