@@ -1,0 +1,14 @@
+Process started with PID 29255 (shell: /bin/zsh)
+Initial output:
+CANDIDATE 4047e53bd1cd31d21b05abd7b9045af1769283da FIXTURE 4f668b559764c9831ddf3262d81d68f11cdcb006
+PASS_COMPILE outer
+PASS_COMPILE app
+PASS_COMPILE inside
+PASS_COMPILE fixture
+PASS_EXACT_PATCH_AND_FIXTURE_BINDING
+PASS_SCOPE_M03_CLAIM_FENCE_CANDIDATE_COMPILE_ONLY
+TEST_EXIT 0
+
+✅ Process 29255 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
