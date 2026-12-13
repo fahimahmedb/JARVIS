@@ -1,0 +1,311 @@
+diff --git a/apps/desktop/src/entry.ts b/apps/desktop/src/entry.ts
+--- a/apps/desktop/src/entry.ts
++++ b/apps/desktop/src/entry.ts
+@@ -3,7 +3,14 @@
+ // read a shared preference before this machine's store hydrated it (#145213),
+ // in the production chunk graph and in dev's unbundled ESM alike. Keep this
+ // file's static imports free of app modules.
+-import { showBootFailure } from './lib/boot-failure'
+-import { bootRenderer } from './lib/ui-preferences/boot'
+-
+-void bootRenderer(() => import('./main')).catch(showBootFailure)
++const consultation = (window as Window & { __HERMES_M05_CONSULTATION__?: boolean }).__HERMES_M05_CONSULTATION__ === true
++if (consultation) {
++  void import('./app/shell/m05-consultation-view').then(m => m.mountConsultation()).catch(() => {
++    const root = document.getElementById('root')
++    if (root) root.textContent = 'Consultation indisponible — état UNKNOWN.'
++  })
++} else {
++  void import('./lib/boot-failure').then(({ showBootFailure }) =>
++    import('./lib/ui-preferences/boot').then(({ bootRenderer }) =>
++      bootRenderer(() => import('./main'))).catch(showBootFailure))
++}
+diff --git a/hermes_cli/web_server_dashboard.py b/hermes_cli/web_server_dashboard.py
+--- a/hermes_cli/web_server_dashboard.py
++++ b/hermes_cli/web_server_dashboard.py
+@@ -208,31 +208,33 @@
+         # Only a host that records its surface (the gateway's Webapp) names it to the page.
+         surface = getattr(application.state, "ui_surface", None)
+         surface_js = "" if surface is None else f"window.__HERMES_UI_SURFACE__={json.dumps(surface)};"
+-        # The session token must come from the operator (a launch link), never anonymous HTML: any
+-        # local account, or a sandbox reaching host loopback, can fetch this page. The
+-        # gateway-hosted listener (gateway/run_api.py) never publishes it either: local clients
+-        # use tickets.
+-        withheld = (gated or bool(getattr(_server().app.state, "withhold_session_token", False))
+-                    or not policy(application.state).html_token)
+-        token_js = "" if withheld else f'window.__HERMES_SESSION_TOKEN__="{_server()._SESSION_TOKEN}";'
+-        # Launcher-preselected profile (``--open-profile``): the SPA's fallback scope when the URL
+-        # omits ``?profile=`` (#73085). ``</`` escaped so a hostile name cannot close the script tag.
+-        initial_profile_js = json.dumps(str(getattr(application.state, "initial_profile", "") or "")).replace("</", "<\\/")
+-        # This backend's OWN profile name (empty when it cannot be named unambiguously). The SPA
+-        # falls back to it when neither the URL nor --open-profile names one, so requests carry an
+-        # explicit scope from the first paint: destructive routes 400 on an unnamed profile as soon
+-        # as the host serves more than one, and the switcher shows the same profile it writes. The
+-        # Webapp reads it as the profile its gateway socket and REST answer for when a request names
+-        # none, so a tab on any other profile names that profile on every request.
+-        from hermes_cli.web_server_profiles import serving_profile_name as _serving_profile_name
+-        serving_profile_js = json.dumps(_serving_profile_name()).replace("</", "<\\/")
+-        bootstrap_script = (
+-            f"<script>{token_js}"
+-            f"window.__HERMES_DASHBOARD_EMBEDDED_CHAT__={chat_js};"
+-            f'window.__HERMES_BASE_PATH__="{prefix}";'
+-            f"window.__HERMES_AUTH_REQUIRED__={'true' if gated else 'false'};"
+-            f"window.__HERMES_INITIAL_PROFILE__={initial_profile_js};"
+-            f"{surface_js}"
++        consultation_js = "window.__HERMES_M05_CONSULTATION__=true;" if getattr(application.state, "m05_consultation_dev", False) is True and surface == "webapp" and gated else ""
++        # The session token must come from the operator (a launch link), never anonymous HTML: any
++        # local account, or a sandbox reaching host loopback, can fetch this page. The
++        # gateway-hosted listener (gateway/run_api.py) never publishes it either: local clients
++        # use tickets.
++        withheld = (gated or bool(getattr(_server().app.state, "withhold_session_token", False))
++                    or not policy(application.state).html_token)
++        token_js = "" if withheld else f'window.__HERMES_SESSION_TOKEN__="{_server()._SESSION_TOKEN}";'
++        # Launcher-preselected profile (``--open-profile``): the SPA's fallback scope when the URL
++        # omits ``?profile=`` (#73085). ``</`` escaped so a hostile name cannot close the script tag.
++        initial_profile_js = json.dumps(str(getattr(application.state, "initial_profile", "") or "")).replace("</", "<\\/")
++        # This backend's OWN profile name (empty when it cannot be named unambiguously). The SPA
++        # falls back to it when neither the URL nor --open-profile names one, so requests carry an
++        # explicit scope from the first paint: destructive routes 400 on an unnamed profile as soon
++        # as the host serves more than one, and the switcher shows the same profile it writes. The
++        # Webapp reads it as the profile its gateway socket and REST answer for when a request names
++        # none, so a tab on any other profile names that profile on every request.
++        from hermes_cli.web_server_profiles import serving_profile_name as _serving_profile_name
++        serving_profile_js = json.dumps(_serving_profile_name()).replace("</", "<\\/")
++        bootstrap_script = (
++            f"<script>{token_js}"
++            f"window.__HERMES_DASHBOARD_EMBEDDED_CHAT__={chat_js};"
++            f'window.__HERMES_BASE_PATH__="{prefix}";'
++            f"window.__HERMES_AUTH_REQUIRED__={'true' if gated else 'false'};"
++            f"window.__HERMES_INITIAL_PROFILE__={initial_profile_js};"
++            f"{surface_js}"
++            f"{consultation_js}"
+             f"window.__HERMES_DASHBOARD_PROFILE__={serving_profile_js};"
+             f"</script>"
+         )
+diff --git a/apps/desktop/src/app/shell/m05-consultation-core.ts b/apps/desktop/src/app/shell/m05-consultation-core.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/desktop/src/app/shell/m05-consultation-core.ts
+@@ -0,0 +1,105 @@
++/** Dedicated DEV view of the existing /api/status read-only seam.
++ * No normal app boot, storage, cache, RPC, model, route selection or retry queue. */
++type Dict = Record<string, unknown>
++export type ConsultationSnapshot = {
++  scope: string[]
++  status: {
++    source: 'PINNED_CLOSED_DEV'
++    scope: string[]
++    source_sha256: string
++    captured_at: number
++    observed_at: number
++    freshness: 'UNKNOWN'
++    fleet_sentinel: string
++    profile_sentinel: string
++    raw_tasks: [string, string, number, string | null, number | null][]
++    execution: 'UNKNOWN'
++    stop_barrier: 'UNKNOWN'
++    quiescence: 'UNKNOWN'
++    verified_completion: 'UNKNOWN'
++  }
++  document: Dict
++  document_sha256: string
++  environment: 'SYNTHETIC_DEV_ONLY'
++  execution: 'UNKNOWN'
++  verified_completion: 'UNKNOWN'
++}
++export type ConsultationView =
++  | { kind: 'loading' | 'unavailable' | 'signed-out' }
++  | { kind: 'ready'; snapshot: ConsultationSnapshot }
++
++function record(x: unknown): x is Dict {
++  return typeof x === 'object' && x !== null && !Array.isArray(x)
++}
++const digest = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x)
++const timestamp = (x: unknown): x is number => typeof x === 'number' && Number.isSafeInteger(x) && x > 0 && x <= 8640000000000
++const scope = (x: unknown): x is string[] => Array.isArray(x) && x.length === 3 && x.every(y => typeof y === 'string' && y.length > 0)
++const sentinel = (x: unknown) => x === 'PRESENT_OBSERVED' || x === 'ABSENT_OBSERVED'
++export function parseConsultation(x: unknown): ConsultationSnapshot | null {
++  if (!record(x) || !record(x.status) || !record(x.document)) return null
++  const s = x.status
++  const d = x.document
++  if (x.environment !== 'SYNTHETIC_DEV_ONLY' || x.execution !== 'UNKNOWN' || x.verified_completion !== 'UNKNOWN'
++      || s.source !== 'PINNED_CLOSED_DEV' || !scope(x.scope) || !scope(s.scope)
++      || x.scope.some((v, i) => v !== (s.scope as string[])[i])
++      || !digest(s.source_sha256) || !digest(x.document_sha256)
++      || !timestamp(s.captured_at) || !timestamp(s.observed_at) || s.observed_at < s.captured_at
++      || !sentinel(s.fleet_sentinel) || !sentinel(s.profile_sentinel)
++      || ['freshness','execution','stop_barrier','quiescence','verified_completion'].some(k => s[k] !== 'UNKNOWN')
++      || !Array.isArray(s.raw_tasks) || s.raw_tasks.length > 100
++      || !s.raw_tasks.every(r => Array.isArray(r) && r.length === 5 && typeof r[0] === 'string'
++         && typeof r[1] === 'string' && Number.isSafeInteger(r[2])
++         && (r[3] === null || typeof r[3] === 'string') && (r[4] === null || Number.isSafeInteger(r[4])))
++      || d.controller_coverage !== 'COMPLETE_VERIFIED' || d.model_coverage !== 'EXCERPTS_ONLY'
++      || !digest(d.source_sha256) || typeof d.path !== 'string' || typeof d.source_blob !== 'string'
++      || typeof d.commit !== 'string' || !Array.isArray(d.searches)) return null
++  return x as unknown as ConsultationSnapshot
++}
++
++/** No old result survives refresh, failure, suspend, disposal or a late response. */
++export function createConsultationReader(fetcher: typeof fetch, publish: (view: ConsultationView) => void) {
++  let epoch = 0
++  let active: AbortController | null = null
++  let timer: ReturnType<typeof setTimeout> | null = null
++  let disposed = false
++  function invalidate() {
++    epoch++
++    if (timer !== null) clearTimeout(timer)
++    timer = null
++    active?.abort()
++    active = null
++  }
++  function suspend() {
++    invalidate()
++    if (!disposed) publish({kind:'unavailable'})
++  }
++  async function refresh() {
++    if (disposed) return
++    invalidate()
++    const own = epoch
++    const controller = new AbortController()
++    active = controller
++    publish({kind:'loading'})
++    timer = setTimeout(() => { if (own === epoch) suspend() }, 8000)
++    try {
++      const r = await fetcher('/api/status', {
++        method:'GET', credentials:'same-origin', cache:'no-store', redirect:'error', signal:controller.signal
++      })
++      if (own !== epoch || disposed) return
++      if (r.status === 401) { publish({kind:'signed-out'}); return }
++      if (r.status !== 200) { publish({kind:'unavailable'}); return }
++      const result = parseConsultation(await r.json())
++      if (own !== epoch || disposed) return
++      publish(result ? {kind:'ready',snapshot:result} : {kind:'unavailable'})
++    } catch {
++      if (own === epoch && !disposed) publish({kind:'unavailable'})
++    } finally {
++      if (own === epoch) {
++        if (timer !== null) clearTimeout(timer)
++        timer = null
++        active = null
++      }
++    }
++  }
++  return {refresh, suspend, dispose() { disposed = true; invalidate() }}
++}
+diff --git a/apps/desktop/src/app/shell/m05-consultation-view.tsx b/apps/desktop/src/app/shell/m05-consultation-view.tsx
+new file mode 100644
+--- /dev/null
++++ b/apps/desktop/src/app/shell/m05-consultation-view.tsx
+@@ -0,0 +1,112 @@
++/** Mounted inside the existing renderer only for the server-declared DEV consultation mode. */
++import '../../styles.css'
++import '../redesign/tokens/index.css'
++import { useEffect, useRef, useState } from 'react'
++import { createRoot } from 'react-dom/client'
++import { Button } from '../../components/ui/button'
++import { createConsultationReader, type ConsultationView, type ConsultationSnapshot } from './m05-consultation-core'
++
++function Details({ snapshot }: { snapshot: ConsultationSnapshot }) {
++  const s = snapshot.status
++  return (
++    <div className="space-y-5">
++      <section aria-label="État de la source" className="space-y-2 rounded-md border p-4">
++        <h2 className="font-semibold">Source scellée — {s.source}</h2>
++        <p>Portée : {snapshot.scope.join(' / ')}</p>
++        <p>Capturée : {new Date(s.captured_at * 1000).toISOString()}</p>
++        <p>Observée : {new Date(s.observed_at * 1000).toISOString()}</p>
++        <p>Fraîcheur : UNKNOWN — observation non live.</p>
++        <p className="break-all">SHA-256 : {s.source_sha256}</p>
++        <p>STOP flotte : {s.fleet_sentinel}</p>
++        <p>STOP profil : {s.profile_sentinel}</p>
++        <p>Barrière, quiescence, exécution et achèvement vérifié : UNKNOWN.</p>
++      </section>
++      <section aria-label="Tâches" className="space-y-2 rounded-md border p-4">
++        <h2 className="font-semibold">États bruts ({s.raw_tasks.length})</h2>
++        <p>Un état brut done ou running n'est pas une preuve de réussite ni d'activité réelle.</p>
++        <ul className="space-y-2">
++          {s.raw_tasks.map((row) => (
++            <li key={row[0]} className="whitespace-pre-wrap break-all rounded border p-2">
++              {JSON.stringify(row)} — achèvement vérifié : UNKNOWN
++            </li>
++          ))}
++        </ul>
++      </section>
++      <section aria-label="Preuve documentaire" className="space-y-2 rounded-md border p-4">
++        <h2 className="font-semibold">Projection documentaire synthétique M04</h2>
++        <p>COMPLETE_VERIFIED (couverture contrôleur) / EXCERPTS_ONLY (couverture modèle).</p>
++        <p>Les termes PASS_FIXTURE et BLOCK_LATE sont des littéraux de recherche, non des verdicts métier.</p>
++        <p className="break-all">Empreinte annoncée par la source : {snapshot.document_sha256}</p>
++        <pre className="whitespace-pre-wrap break-all text-xs" aria-label="Projection complète reçue">
++          {JSON.stringify(snapshot.document, null, 2)}
++        </pre>
++      </section>
++    </div>
++  )
++}
++
++function Consultation() {
++  const [view, setView] = useState<ConsultationView>({kind:'unavailable'})
++  const reader = useRef<ReturnType<typeof createConsultationReader> | null>(null)
++  const signingOut = useRef(false)
++  const visible = () => document.visibilityState === 'visible' && navigator.onLine !== false
++  useEffect(() => {
++    const current = createConsultationReader(window.fetch.bind(window), setView)
++    reader.current = current
++    const resume = () => {
++      if (!signingOut.current && visible()) void current.refresh()
++      else current.suspend()
++    }
++    const suspend = () => current.suspend()
++    document.addEventListener('visibilitychange', resume)
++    window.addEventListener('focus', resume)
++    window.addEventListener('online', resume)
++    window.addEventListener('pageshow', resume)
++    window.addEventListener('blur', suspend)
++    window.addEventListener('offline', suspend)
++    window.addEventListener('pagehide', suspend)
++    resume()
++    return () => {
++      current.dispose()
++      reader.current = null
++      document.removeEventListener('visibilitychange', resume)
++      window.removeEventListener('focus', resume)
++      window.removeEventListener('online', resume)
++      window.removeEventListener('pageshow', resume)
++      window.removeEventListener('blur', suspend)
++      window.removeEventListener('offline', suspend)
++      window.removeEventListener('pagehide', suspend)
++    }
++  }, [])
++  return (
++    <main className="h-dvh overflow-y-auto bg-background text-foreground">
++      <div className="mx-auto max-w-3xl space-y-4 p-4 text-sm">
++        <h1 className="text-xl font-semibold">JARVIS — Consultation DEV</h1>
++        <p>Fixture synthétique. Aucun outil, modèle, commande ni accès projet réel.</p>
++        <div className="flex flex-wrap gap-2">
++          <Button size="touch" variant="outline" type="button" onClick={() => {
++            if (!signingOut.current && visible()) void reader.current?.refresh()
++            else reader.current?.suspend()
++          }}>Actualiser</Button>
++          <form method="post" action="/auth/logout" onSubmit={() => {
++            signingOut.current = true
++            reader.current?.suspend()
++          }}>
++            <Button size="touch" variant="secondary" type="submit">Se déconnecter</Button>
++          </form>
++        </div>
++        {view.kind === 'ready' ? <Details snapshot={view.snapshot} /> :
++          <p role="status">{view.kind === 'loading' ? 'Lecture en cours — état UNKNOWN.' :
++            view.kind === 'signed-out' ? 'Session non valide — aucune donnée conservée.' :
++            'Source indisponible — état UNKNOWN, aucune donnée conservée.'}</p>}
++        {view.kind === 'signed-out' && <a className="underline" href="/login">Se connecter</a>}
++      </div>
++    </main>
++  )
++}
++
++export function mountConsultation() {
++  const root = document.getElementById('root')
++  if (!root) throw new Error('Renderer root missing')
++  createRoot(root).render(<Consultation />)
++}
