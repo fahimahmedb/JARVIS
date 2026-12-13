@@ -1,0 +1,40 @@
+M04_LAUNCH_WRAPPER 844196 bed5ea10d4a60d0bc38acea6a3fab29247708dff
+PASS_M04_SUDO_EXACT_LIST
+PASS_M04_IMMEDIATE_PREFLIGHT_NONATOMIC 24300830720 1247375360 11359752
+M03_ADMISSION_UNIT jarvis-m03-admission-j3zkqkiu.service
+M03_ADMISSION_EXIT 1 SECONDS 55.377
+DIAG   File "/fixture/probe.py", line 287, in main
+DIAG     m04_after_terminal=m04_stack.enter_context(m04_fixture.begin(admitted,Path("/scratch/tmp"),{'jarvis/__init__.py': '0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51', 'jarvis/core.py': 'c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601', 'jarvis/model.py': '7bb5dae15b35432b3efdf552f57cdeb5cb0722b4', 'jarvis/memory.py': 'd2082b3e6d81836a878d6eea5275d28a628ce542', 'jarvis/hermes_document.py': '4857a3b005410efa0966114c4c3d4b968278a6fc', 'jarvis/github_document.py': 'de6eb508a645715e12a81c69dacde5f9a61255de', 'ja
+DIAG   File "/scratch/store/python-3.14.9+20261021-linux-arm64/lib/python3.14/contextlib.py", line 530, in enter_context
+DIAG     result = _enter(cm)
+DIAG   File "/scratch/store/python-3.14.9+20261021-linux-arm64/lib/python3.14/contextlib.py", line 141, in __enter__
+DIAG     return next(self.gen)
+DIAG   File "/fixture/m04/m04_fixture.py", line 99, in begin
+DIAG     with guarded_document_controller(repo="fixture/project",grant=grant,
+DIAG          ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DIAG          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DIAG          wall_seconds=18,timeout=15,
+DIAG          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DIAG          is_running=lambda: admitted() is True and time.monotonic()<deadline) as (read,running):
+DIAG          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DIAG   File "/scratch/store/python-3.14.9+20261021-linux-arm64/lib/python3.14/contextlib.py", line 141, in __enter__
+DIAG     return next(self.gen)
+DIAG   File "/fixture/m04/jarvis/m04_controller.py", line 57, in guarded_document_controller
+DIAG                              wall_seconds=wall_seconds, timeout=timeout,
+DIAG                              is_running=running)
+DIAG   File "/fixture/m04/jarvis/github_document.py", line 153, in __init__
+DIAG     raise Refusal("GH_EXECUTABLE_UNAVAILABLE")
+DIAG jarvis.core.Refusal: GH_EXECUTABLE_UNAVAILABLE
+DIAG Finished with result: exit-code
+DIAG Main processes terminated with: code=exited/status=1
+DIAG Service runtime: 54.736s
+DIAG CPU time consumed: 27.393s
+DIAG Memory peak: 3.1M
+DIAG Memory swap peak: 0B
+DIAG IP traffic received: 33.5K
+DIAG IP traffic sent: 33.5K
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+PASS_OWN_TRANSIENT_CLEANUP
+M04_NATIVE_WRAPPER_EXIT 1 SECONDS 55.525
