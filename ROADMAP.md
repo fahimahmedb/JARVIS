@@ -36,3 +36,15 @@ Les 30 exigences F01–F30 dans [CAPABILITES.md](docs/oracle/reuse/CAPABILITES.m
 P0 d'abord, P1/P2 à la demande : un runtime principal et un modèle actif, pas d'empilement permanent de services. Le catalogue est une liste de réutilisation/admission, pas une déclaration de 30 fonctions livrées. Logiciels locaux sans quota commercial de requêtes ; ressources physiques et conditions de service restent des limites.
 
 Les API gratuites, la voix et l'automatisation navigateur ne sont pas des dépendances obligatoires du premier produit utile. Une alternative mieux prouvée peut remplacer une brique par ADR. Aucun nombre de lots clos ne représente à lui seul le pourcentage d'achèvement.
+
+## Extension prospective OWNER — critères intellectuels INT01–INT07
+S'ajoute aux gates historiques sans reclasser leurs résultats, déplacer leurs seuils ni créer de lot. Un socle utile peut être livré sans label senior ; activation d'une capacité et revendication intellectuelle nécessitent leurs preuves propres.
+| Jalon | Responsabilité | Qualification additionnelle |
+|---|---|---|
+| M01 | Calcul utile et contexte | M01-CU01–07/T-CU01–09 ; frontière mesurée qualité/ressources, coexistence, mission entière. |
+| M02 | Raisonnement et jugement | M02-INT01–08/TI01–08 ; référentiel commun, A–F, cas ouverts, correction externe, référence crédible et coût humain total. |
+| M03 | Direction stratégique | S01–S10/T1–T11 ; arbitrages, risques, trajectoires, comparaison directe/fixe/adaptative. |
+| M04 | Intelligence appliquée | IA01–07 et trajectoires inédites, référence humaine, aveugle, valeur réelle et charge humaine. |
+| M05 | Pilotage et synthèse | R13–R20/C14–C23 ; compréhension, confiance, proactivité utile et preuve iPhone réel. |
+| M06 | Expertise et transfert | I7.a–h/R8 ; gain sur familles nouvelles, non-régression, restauration, compétence par domaine. |
+Référentiel M02 unique ; pas de deuxième canon ni de qualification par moyenne globale. Réouvrir seulement phases affectées. Contributions documentaires sources : M01 12c38415504b9bfa1018f42bae8214d7325c195c ; M03 55d35a96da4adf099798b592f81021979e121e7f ; M04 24664ddac8b75147b000fb2c112eae983621acc5 ; M05 51d2c1cf5100dbd3d5f97605ee07e49e9de4398a ; guide 7e18debfa7039f79b116c6c1c6a3ed31bd63ea34 ; M06 651cd786fc51eab067c52ca26504507c176e090a. Revue indépendante et tests runtime dus. ETAT seul état opérationnel.
