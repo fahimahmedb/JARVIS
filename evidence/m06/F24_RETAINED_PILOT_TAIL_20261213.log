@@ -1,0 +1,7 @@
+ 2700
+jarvis-f24-pilot-niphj3qy 700
+jarvis-f24-pilot-niphj3qy/backup.gpg 600
+jarvis-f24-pilot-niphj3qy/receipt.json 600
+RETAINED_CASE second_create_no_overwrite PASS
+RETAINED_CASE implicit_pipe_refused PASS
+OWN_TEST_ARCHIVES_CLEANED True

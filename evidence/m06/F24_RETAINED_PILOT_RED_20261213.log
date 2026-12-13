@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/data/m06-dev/pilot-build/test_m06_f24_retained_pilot.py", line 73, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/m06-dev/pilot-build/test_m06_f24_retained_pilot.py", line 29, in main
+    p=run(['create','--output-parent',str(parent),'--key-stdin'],key,0,'PILOT_CREATED_SYNTHETIC_ONLY')
+  File "/mnt/data/m06-dev/pilot-build/test_m06_f24_retained_pilot.py", line 21, in run
+    assert p.returncode==code and marker in out,(p.returncode,code,out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, 0, 'PRODUCER 2396 ARCHIVE_FSYNC 3435328daa3449547c58ea3e19a1120d07af96a79477348cb496c1c8f54614c1\nOWN_GPG_AGENT_CLEANUP_EXIT 0\nPILOT_REFUSED: NOT_PRIVATE_SYNTHETIC_ARCHIVE_DIRECTORY\n')
