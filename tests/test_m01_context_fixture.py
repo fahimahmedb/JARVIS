@@ -278,6 +278,35 @@ class ToolTurnBudgetTests(unittest.TestCase):
                 self.check(a,b,lambda *_:{'object':'response.input_tokens','input_tokens':value})
 
 
+    def test_shrinking_continuation_does_not_pass(self):
+        a,b=self.pair()
+        for p2 in (63999,63000,20):
+            counts=iter((64000,p2))
+            r=self.check(a,b,lambda *_:{'object':'response.input_tokens',
+                                      'input_tokens':next(counts)})
+            self.assertEqual(r['status'],'BLOCK_CONTINUATION_COUNT_SHRANK')
+
+    def test_decoded_oracle_and_ambiguous_arguments_rejected(self):
+        # The oracle can be hidden behind JSON escapes in the wire arguments.
+        for args in ('{"lot":"TOOL-ONLY-4b25\\u00667"}',
+                     '{"lot":"TEST-042","lot":"other"}',
+                     '{"lot":NaN}'):
+            a,b=self.pair()
+            b['messages'][-2]['tool_calls'][0]['function']['arguments']=args
+            with self.subTest(args=args),self.assertRaises(ValueError):
+                self.check(a,b,lambda *_:self.fail('transport called'))
+
+    def test_unexpected_receipt_fields_and_oracle_in_call_id_rejected(self):
+        a,b=self.pair()
+        b['messages'][-1]['metadata']='unapproved'
+        with self.assertRaises(ValueError):
+            self.check(a,b,lambda *_:self.fail('transport called'))
+        a,b=self.pair()
+        b['messages'][-2]['tool_calls'][0]['id']=TOOL_VALUE
+        b['messages'][-1]['tool_call_id']=TOOL_VALUE
+        with self.assertRaises(ValueError):
+            self.check(a,b,lambda *_:self.fail('transport called'))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
