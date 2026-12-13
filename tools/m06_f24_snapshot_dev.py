@@ -125,7 +125,7 @@ def run_case(scope, name, strict):
             dest.write_bytes(data)
         root = home / "state-snapshots"
         create = scope["create_quick_snapshot"]
-        opts = {"strict": True} if strict else {}
+        opts = {"strict": True, "required_files": set(REQUIRED)} if strict else {}
         first = create(label="baseline", hermes_home=home, keep=1, **opts)
         print("BASELINE_CREATED", name, first, flush=True)
         if not first:
@@ -134,6 +134,20 @@ def run_case(scope, name, strict):
         old_inventory = inventory(old)
         if set(old_inventory) != set(REQUIRED) | {"manifest.json"}:
             raise AssertionError("BASELINE_FIXTURE_INCOMPLETE")
+        expected_source = dict(REQUIRED)
+        missing = "kanban/boards/b/metadata.json"
+        outside = Path(directory) / "outside-synthetic.txt"
+        if name == "missing_file":
+            (home / missing).unlink()
+            expected_source.pop(missing)
+        if name == "unlisted_file":
+            expected_source["auth.json"] = b"synthetic excluded credential marker"
+            (home / "auth.json").write_bytes(expected_source["auth.json"])
+        if name == "symlink_file":
+            outside.write_bytes(b"outside synthetic marker")
+            (home / "config.yaml").unlink()
+            (home / "config.yaml").symlink_to(outside)
+            expected_source["config.yaml"] = outside.read_bytes()
         target = {
             "root_error": "config.yaml",
             "nested_error": "kanban/boards/a/metadata.json",
@@ -164,27 +178,79 @@ def run_case(scope, name, strict):
                            if p.is_dir() and not p.name.startswith(".") and p != old)
         staging = sorted(p.name for p in root.iterdir() if p.name.startswith("."))
         manifest = {}
+        snapshot_files = []
         complete = False
         if result and (root / result / "manifest.json").is_file():
             manifest = json.loads((root / result / "manifest.json").read_text())["files"]
-            complete = set(manifest) == set(REQUIRED) and all(
+            snapshot_files = sorted(set(inventory(root / result)) - {"manifest.json"})
+            complete = set(manifest) == set(REQUIRED) and set(snapshot_files) == set(REQUIRED) and all(
                 (root / result / rel).read_bytes() == data
                 for rel, data in REQUIRED.items()
             )
-        expected_faults = 0 if name in {"nominal", "oversize"} else (
+        expected_faults = 0 if name in {"nominal", "oversize", "missing_file", "unlisted_file", "symlink_file"} else (
             len(REQUIRED) if name == "all_errors" else 1
         )
-        source_intact = all((home / rel).read_bytes() == data for rel, data in REQUIRED.items())
-        if name == "nominal":
+        source_intact = all((home / rel).read_bytes() == data for rel, data in expected_source.items())
+        if name == "missing_file":
+            source_intact = source_intact and not (home / missing).exists()
+        if name == "symlink_file":
+            source_intact = source_intact and (home / "config.yaml").is_symlink() and outside.read_bytes() == expected_source["config.yaml"]
+        if name in {"nominal", "unlisted_file"}:
             passed = bool(result) and complete and not old_preserved and len(published) == 1
         else:
             passed = result is None and old_preserved and not published
         passed = passed and source_intact and not staging and len(faults) == expected_faults
         observation = dict(case=name, strict=strict, result=result, old_preserved=old_preserved,
                            published=published, staging=staging, manifest=sorted(manifest),
-                           faults=faults, source_intact=source_intact, passed=bool(passed))
+                           snapshot_files=snapshot_files, faults=faults, source_intact=source_intact, passed=bool(passed))
         print("CASE", json.dumps(observation, sort_keys=True), flush=True)
-        return bool(passed)
+        return observation
+
+
+def preflight_cases(scope):
+    create = scope["create_quick_snapshot"]
+    results = []
+    for case in ("no_inventory", "zero_keep", "path_label", "root_symlink", "lock_symlink"):
+        with tempfile.TemporaryDirectory(prefix="m06-f24-preflight-") as directory:
+            home = Path(directory) / "home"
+            home.mkdir()
+            outside = Path(directory) / "outside"
+            outside.mkdir()
+            marker = outside / "marker"
+            marker.write_bytes(b"unchanged")
+            opts = dict(hermes_home=home, strict=True, required_files={"config.yaml"}, keep=1)
+            if case == "no_inventory":
+                opts.pop("required_files")
+            if case == "zero_keep":
+                opts["keep"] = 0
+            if case == "path_label":
+                opts["label"] = "../synthetic"
+            if case == "root_symlink":
+                (home / "state-snapshots").symlink_to(outside, target_is_directory=True)
+            if case == "lock_symlink":
+                (home / ".backup.lock").symlink_to(marker)
+            rejected = False
+            try:
+                result = create(**opts)
+                rejected = result is None and case.endswith("symlink")
+            except ValueError:
+                rejected = not case.endswith("symlink")
+            unchanged = inventory(outside) == {"marker": hashlib.sha256(b"unchanged").hexdigest()}
+            root_safe = not (home / "state-snapshots").exists() or (home / "state-snapshots").is_symlink()
+            passed = rejected and unchanged and root_safe
+            print("PREFLIGHT", json.dumps(dict(case=case, passed=passed, outside_unchanged=unchanged)), flush=True)
+            results.append(passed)
+    return results
+
+
+CASES = ["nominal", "root_error", "nested_error", "partial_write", "oversize", "all_errors",
+         "missing_file", "unlisted_file", "symlink_file"]
+
+
+def shape(observation):
+    # Ignore timestamp-derived IDs while preserving actual publication/retention outcomes.
+    return {**observation, "result": bool(observation["result"]),
+            "published": len(observation["published"]), "staging": len(observation["staging"])}
 
 
 def main():
@@ -195,7 +261,8 @@ def main():
     logging.basicConfig(level=logging.WARNING)
     faulthandler.dump_traceback_later(8, repeat=True)
     print("DEV_ENV", os.getuid(), os.getgid(), tempfile.gettempdir(), flush=True)
-    backup = read_pinned(args.source, "backup.py")
+    original = read_pinned(args.source, "backup.py")
+    backup = original
     atomic = read_pinned(args.source, "backup_atomic.py")
     if args.candidate:
         backup = args.candidate.read_bytes()
@@ -205,12 +272,22 @@ def main():
     strict = args.candidate is not None
     if strict and "strict" not in inspect.signature(scope["create_quick_snapshot"]).parameters:
         raise RuntimeError("CANDIDATE_STRICT_MODE_MISSING")
-    cases = ["nominal", "root_error", "nested_error", "partial_write", "oversize", "all_errors"]
-    results = [run_case(scope, case, strict) for case in cases]
-    print("SUMMARY", json.dumps({"passed": sum(results), "total": len(results),
+    results = [run_case(scope, case, strict) for case in CASES]
+    print("SUMMARY", json.dumps({"passed": sum(r["passed"] for r in results), "total": len(results),
                                 "strict": strict}), flush=True)
+    guards = preflight_cases(scope) if strict else []
+    compat = []
+    if strict:
+        baseline_scope = make_scope(original, atomic)
+        for case in CASES:
+            a = shape(run_case(baseline_scope, case, False))
+            b = shape(run_case(scope, case, False))
+            compat.append(a == b)
+            print("LEGACY_COMPAT", case, a == b, flush=True)
+        print("PREFLIGHT_SUMMARY", sum(guards), len(guards), flush=True)
+        print("LEGACY_SUMMARY", sum(compat), len(compat), flush=True)
     faulthandler.cancel_dump_traceback_later()
-    return 0 if all(results) else 1
+    return 0 if all(r["passed"] for r in results) and all(guards) and all(compat) else 1
 
 
 if __name__ == "__main__":
