@@ -8,6 +8,7 @@ copy fault is the test stimulus. Not a full Hermes or F24 qualification.
 import argparse
 import ast
 import errno
+import faulthandler
 import hashlib
 import inspect
 import json
@@ -114,6 +115,7 @@ def inventory(root):
 
 
 def run_case(scope, name, strict):
+    print("BEGIN_CASE", name, flush=True)
     with tempfile.TemporaryDirectory(prefix="m06-f24-") as directory:
         home = Path(directory) / "home"
         home.mkdir()
@@ -125,6 +127,7 @@ def run_case(scope, name, strict):
         create = scope["create_quick_snapshot"]
         opts = {"strict": True} if strict else {}
         first = create(label="baseline", hermes_home=home, keep=1, **opts)
+        print("BASELINE_CREATED", name, first, flush=True)
         if not first:
             raise AssertionError("BASELINE_FIXTURE_NOT_CREATED")
         old = root / first
@@ -190,12 +193,15 @@ def main():
     parser.add_argument("--candidate", type=Path, help="Patched backup.py copy, never active source")
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING)
+    faulthandler.dump_traceback_later(8, repeat=True)
+    print("DEV_ENV", os.getuid(), os.getgid(), tempfile.gettempdir(), flush=True)
     backup = read_pinned(args.source, "backup.py")
     atomic = read_pinned(args.source, "backup_atomic.py")
     if args.candidate:
         backup = args.candidate.read_bytes()
         print("CANDIDATE_BLOB", blob(backup), "SHA256", hashlib.sha256(backup).hexdigest(), flush=True)
     scope = make_scope(backup, atomic)
+    print("AST_LOADED", flush=True)
     strict = args.candidate is not None
     if strict and "strict" not in inspect.signature(scope["create_quick_snapshot"]).parameters:
         raise RuntimeError("CANDIDATE_STRICT_MODE_MISSING")
@@ -203,6 +209,7 @@ def main():
     results = [run_case(scope, case, strict) for case in cases]
     print("SUMMARY", json.dumps({"passed": sum(results), "total": len(results),
                                 "strict": strict}), flush=True)
+    faulthandler.cancel_dump_traceback_later()
     return 0 if all(results) else 1
 
 
