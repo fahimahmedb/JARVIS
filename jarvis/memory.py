@@ -62,6 +62,23 @@ MAX_DOCUMENT_SEGMENTS = (MAX_BYTES + DOCUMENT_SEGMENT_BYTES - 4) // (DOCUMENT_SE
 DOCUMENT_PAGE_FIELDS = frozenset({"commit","path","source_blob","source_sha256","source_bytes",
                                   "segment_count","index","start","end","segment_sha256","text"})
 
+def document_page(doc: PinnedDocument, index: int) -> dict:
+    """Shared page contract for existing local and native tool adapters."""
+    if type(doc) is not PinnedDocument or type(index) is not int or index < 0:
+        raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
+    count = len(doc.segments)
+    if count == 0 and index == 0:
+        start, end, content = 0, 0, ""
+    elif index < count:
+        seg = doc.segments[index]
+        start, end, content = seg.start, seg.end, seg.text
+    else:
+        raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
+    return {"commit":doc.commit,"path":doc.path,"source_blob":doc.blob,
+            "source_sha256":doc.sha256,"source_bytes":doc.size,
+            "segment_count":count,"index":index,"start":start,"end":end,
+            "segment_sha256":digest(content.encode("utf-8")),"text":content}
+
 def verify_document_pages(grant: DocumentGrant, path: str, pages) -> PinnedDocument:
     """Reconstruct only a complete ordered document matching the controller grant."""
     if (type(grant) is not DocumentGrant or not _document_path(path)
