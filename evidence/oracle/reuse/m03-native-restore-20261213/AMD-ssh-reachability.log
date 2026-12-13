@@ -1,0 +1,19 @@
+[Reading last 14 lines (total: 14 lines)]
+
+
+TARGET quant-worker-01
+user ubuntu
+hostname quant-worker-01
+port 22
+ssh: Could not resolve hostname quant-worker-01: Temporary failure in name resolution
+SSH_RC quant-worker-01 255
+
+TARGET quant-worker-02
+user ubuntu
+hostname quant-worker-02
+port 22
+ssh: Could not resolve hostname quant-worker-02: Temporary failure in name resolution
+SSH_RC quant-worker-02 255
+✅ Process completed with exit code 0 (runtime: 0.03s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

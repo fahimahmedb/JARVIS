@@ -1,0 +1,12 @@
+[Reading last 7 lines (total: 7 lines)]
+
+WITNESS_BLOB 5eb6232bfc0bd30fc25c5f26d07ba22f38d9ac2b
+SOURCE_BLOB 63a79dd164bc4489d7917fffcda5b35a59d155e5
+RED_NATIVE_HOST_TRUST accept-new
+RED_NATIVE_INHERITED_FORWARDING_AND_ENV
+PASS_STRICT_NO_FORWARD_NO_AGENT_NO_MUX
+PASS_REFUSE_EXTRA_OPTIONS_AND_ENV_2_OF_2
+PASS_SCOPE_M03_SSH_ARGV_DEV_NO_NETWORK
+✅ Process completed with exit code 0 (runtime: 0.16s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
