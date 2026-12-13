@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: native intact receipt, current fixture and local gate
+ok 1 - native intact receipt, current fixture and local gate
+  ---
+  duration_ms: 22.96834
+  type: 'test'
+  ...
+# Subtest: missing chunk after receipt is refused
+ok 2 - missing chunk after receipt is refused
+  ---
+  duration_ms: 4.093682
+  type: 'test'
+  ...
+# Subtest: modified chunk after receipt is refused
+ok 3 - modified chunk after receipt is refused
+  ---
+  duration_ms: 4.908632
+  type: 'test'
+  ...
+# Subtest: missing receipt is refused
+ok 4 - missing receipt is refused
+  ---
+  duration_ms: 4.53658
+  type: 'test'
+  ...
+# Subtest: stale marker needs distinct guard
+ok 5 - stale marker needs distinct guard
+  ---
+  duration_ms: 5.35668
+  type: 'test'
+  ...
+# Subtest: wrong product is refused
+ok 6 - wrong product is refused
+  ---
+  duration_ms: 6.699155
+  type: 'test'
+  ...
+# Subtest: new receipt over incomplete content does not prove provenance
+ok 7 - new receipt over incomplete content does not prove provenance
+  ---
+  duration_ms: 4.799381
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 247.006211
