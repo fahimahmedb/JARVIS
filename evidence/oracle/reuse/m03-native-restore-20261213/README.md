@@ -232,3 +232,9 @@ PID840886 exit1 51.46s; owner_admitted / worker_lost, worker_bound absent. Logs 
 - ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2C-TERMINAL.log: `32c41197b9bc3540a7db9fabdd76c91744d0b3a1`
 - ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2C-CLEANUP.log: `657f01af6281d89c08874a5d979d482ceacca4d9`
 - ORACLE-NATIVE-AUTHENTICATED-ADMISSION-R2C-COMPILE.log: `5c5f1bff014572783fda53d8d43079072a807ea7`
+
+### Diagnostic hello seul — candidat NON_EXECUTED
+
+Delta R2c: pas de gateway, pas de board, pas d'admission ni de modèle; appelle le vrai hello(), worker_birth et parents sous mêmes UID, RO, réseau loopback et ProcSubset, plafond runtime réduit 30s. Aucun résultat de valeur d'identité exposé, seulement types d'exception en liste fermée, disponibilité /proc et booléens. Exit0 signifiera exécution du diagnostic, pas preuve admission. Préflight et coordination nouveaux obligatoires. Candidat à compiler/vérifier avant lancement.
+- native_hello_component_probe.py: `1bd08de3a693d399d26e420177381f5fcf1911f2`
+- native-hello-component-envelope.py: `f77002a4e66ff5bd393fec390cd355e0799fafc9`
