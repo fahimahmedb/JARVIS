@@ -1,0 +1,44 @@
+def verify_transport(path,expected=False,shield=True,sid=None,listener=False):
+    ver=get("version","--json")
+    assert ver["short"]=="1.106.5" and ver["gitCommit"]=="051131ddb8d04fc5d29b248c27f5705ca55266d7","BLOCK_VERSION_DRIFT"
+    j=get("status","--json");p=get("debug","prefs");n=get("debug","netmap")
+    own=j["Self"];peers=list((j.get("Peer") or {}).values())
+    assert j["BackendState"]=="Running" and own["Online"] and len(peers)==1 and peers[0]["OS"]=="iOS" and peers[0]["Online"] and own["UserID"]==peers[0]["UserID"],"BLOCK_OWNER_PEER"
+    dns=own["DNSName"].rstrip(".")
+    assert re.fullmatch(r"[a-z0-9][a-z0-9.-]*\.ts\.net",dns) and dns in (j.get("CertDomains") or []),"BLOCK_HTTPS_DOMAIN"
+    assert p["ShieldsUp"] is shield and p["RunSSH"] is False and p["RouteAll"] is False and p["CorpDNS"] is False and p["NetfilterMode"]==0 and not p.get("AdvertiseRoutes") and not p.get("ExitNodeID"),"BLOCK_PREFS"
+    pi={str(ipaddress.ip_address(a)) for a in peers[0]["TailscaleIPs"]};si={str(ipaddress.ip_address(a)) for a in own["TailscaleIPs"]}
+    assert len(pi)==len(si)==2
+    for field,src,dst,key in (("PacketFilter","Srcs","Dsts","Net"),("PacketFilterRules","SrcIPs","DstPorts","IP")):
+        fs=n[field];assert len(fs)==1;f=fs[0]
+        assert f["IPProto"]==[6] and not f.get("Caps") and not f.get("SrcCaps")
+        assert len(f[src])==2 and {host(a) for a in f[src]}==pi
+        assert len(f[dst])==2 and {host(d[key]) for d in f[dst]}==si and all(d["Ports"]=={"First":443,"Last":443} for d in f[dst]),"BLOCK_ACL"
+    nft=json.loads(run_bytes(["/usr/sbin/nft","-j","list","table","inet","jarvis_m05_private_test"]))["nftables"]
+    chains=[x["chain"] for x in nft if "chain" in x];rules=[x["rule"] for x in nft if "rule" in x]
+    assert len(chains)==len(rules)==2
+    assert {c["name"] for c in chains}=={"input","forward"}
+    for c in chains:
+        assert c["hook"]==c["name"] and c["prio"]==-10 and c["type"]=="filter" and c["policy"]=="accept"
+    assert {z["chain"] for z in rules}=={"input","forward"}
+    for z in rules:
+        assert [e for e in z["expr"] if "counter" not in e]==[{"match":{"op":"==","left":{"meta":{"key":"iifname"}},"right":"tailscale0"}},{"drop":None}],"BLOCK_NFT"
+    raw=run_bytes([TS,"serve","status","--json"])
+    verdict=inspect_serve_json(raw,returncode=0,hostname=dns,socket_path=str(path),session_id=sid)
+    assert verdict==("CONFIG_EXPECTED_FOREGROUND_ONLY" if expected else "CONFIG_EMPTY_ONLY"),"BLOCK_SERVE_CONFIG"
+    ff=inspect_serve_json(run_bytes([TS,"funnel","status","--json"]),returncode=0,hostname=dns,socket_path=str(path),session_id=sid)
+    assert ff in (("CONFIG_EXPECTED_FOREGROUND_ONLY","CONFIG_EMPTY_ONLY") if expected else ("CONFIG_EMPTY_ONLY",)),"BLOCK_FUNNEL"
+    ss=run_bytes(["/usr/bin/ss","-H","-ltnp","sport = :443"]).decode().splitlines()
+    if not expected:assert not ss,"BLOCK_443_PREEXISTING"
+    if expected and (listener or ss):
+        pid=int(run_bytes(["/usr/bin/systemctl","show","tailscaled.service","-p","MainPID","--value"]).strip())
+        assert pid>1
+        uid=next(x for x in pathlib.Path(f"/proc/{pid}/status").read_text().splitlines() if x.startswith("Uid:"))
+        assert uid.split()[1:]==["0","0","0","0"]
+        addresses=set()
+        for row in ss:
+            loc=row.split()[3];a,port=loc.rsplit(":",1)
+            assert port=="443" and {int(x) for x in re.findall(r"pid=(\d+)",row)}=={pid}
+            addresses.add(str(ipaddress.ip_address(a.strip("[]").split("%")[0])))
+        assert addresses==si,"BLOCK_443_BIND"
+    return dns,(next(iter(json.loads(raw)["Foreground"])) if expected else None)
