@@ -33,3 +33,9 @@ Acceptation : huit familles discriminantes, comparaison D/F/A à ressources comp
 S08 : clarifier intentions matérielles, options réversibles, coût d'opportunité et seuil de suffisance ; proposer abandon/réduction de scope ou priorisation différente sans autorité implicite.
 S09 : détecter risques avancés, occasions et dépendances latentes, mesurer fausses alertes et risques manqués ; une prévision doit être conditionnelle et sourcée.
 S10 : optimiser valeur de portefeuille et minutes OWNER, pas volume d'activité ; mesurer supervision, correction, coordination, délai et rework, communiquer décision/alternatives/conséquences. S08–S10 -> T9–T11.
+
+
+Réemploi du delta documentaire historique [PR #4](https://github.com/fahimahmedb/JARVIS/pull/4) au sujet exact `b2fed67684f39f84e60650b6020c4840e69d8cc2`, sur la base `57ce607b7d945dd13282e8048ce04f82a6b47f41`. Précisions prospectives, non gelées et non exécutées ; aucun nouveau droit, seuil, ni verdict. En cas de divergence avec une formulation historique ci-dessus, appliquer MANDAT/AGENTS actuels et les distinctions ci-dessous.
+
+## Portée actuelle de l'acceptation — réconciliation prospective
+S01–S10 sont complémentaires aux H01–H06 ; les onze familles T1–T11 sont nécessaires à la revendication complète de couverture prospective M03 (T1–T8 = couverture initiale). Référentiel de niveau unique : [M02-INT01–08 et N1–N5](../m02/03_SFD.md). Ne pas confondre résultat organisationnel utile, gain de routage et niveau N4 : la revendication de direction senior exige en outre la référence qualifiée indépendante, le scope, les marges, la généralisation et les preuves définis par M02. M04/M06 gardent leur validation spécifique. Si la référence est absente, le niveau reste UNKNOWN même si les tests fonctionnels réussissent. Les liens détaillés INT/M02/T figurent dans [SFD](03_SFD.md). Aucun critère historique n'est diminué.
