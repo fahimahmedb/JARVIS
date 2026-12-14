@@ -1,0 +1,191 @@
+--- a/m05-native-build-envelope.py
++++ b/m05-native-build-envelope.py
+@@ -2,22 +2,119 @@
+ No persistent service, no gateway, no model, no real projects. Root is used only
+ to construct/clean the temporary root and supervise the dedicated UID cgroup."""
+ import os,sys,pathlib,tempfile,subprocess,socket,time,shutil,signal,ipaddress,re
++# OWNER support candidate: sampled resource gates, not an atomic quota.
++import stat
++from dataclasses import dataclass
++GIB=1024**3
++ROOT_FLOOR=24156209421
++MEM_FLOOR_KIB=4500000
++TMPFS_CAP=7*GIB//4
++PHASE_LIMIT={"deps":3*GIB,"build":4*GIB,"test":4*GIB}
++TMPFS=pathlib.Path("/dev/shm")
++PHASE_MARKER={"deps":("DEPS_PASS",b"PASS_M05_NATIVE_DEPS_ONLY\n"),"build":("BUILD_PASS",b"PASS_M05_NATIVE_RENDERER_BUILD\n"),"test":("TEST_PASS",b"PASS_M05_NATIVE_PAGING_TEST\n")}
++
++@dataclass(frozen=True)
++class Sample:
++ root_free_bytes:int
++ tmpfs_total_bytes:int
++ tmpfs_used_bytes:int
++ tmpfs_available_bytes:int
++ mem_available_kib:int
++ mounts_verified:bool
++ no_conflict:bool
++
++def current_reasons(s):
++ if not isinstance(s,Sample):return ("UNKNOWN_SAMPLE",)
++ values=(s.root_free_bytes,s.tmpfs_total_bytes,s.tmpfs_used_bytes,s.tmpfs_available_bytes,s.mem_available_kib)
++ if any(type(x) is not int or x<0 for x in values):return ("UNKNOWN_COUNTER",)
++ if s.tmpfs_total_bytes<=0 or s.tmpfs_used_bytes>s.tmpfs_total_bytes or s.tmpfs_available_bytes>s.tmpfs_total_bytes-s.tmpfs_used_bytes:return ("INCONSISTENT_TMPFS_COUNTERS",)
++ reasons=[]
++ if s.mounts_verified is not True:reasons.append("UNVERIFIED_MOUNTS")
++ if s.no_conflict is not True:reasons.append("CONFLICT_OR_UNKNOWN")
++ if s.root_free_bytes<ROOT_FLOOR:reasons.append("ROOT_RESERVE")
++ if s.mem_available_kib<MEM_FLOOR_KIB:reasons.append("HOST_MEMORY_RESERVE")
++ if s.tmpfs_used_bytes>TMPFS_CAP:reasons.append("TMPFS_GLOBAL_CAP")
++ return tuple(reasons)
++
++def preflight(phase,s):
++ if type(phase) is not str or phase not in PHASE_LIMIT:return ("UNKNOWN_PHASE",)
++ reasons=current_reasons(s)
++ if reasons:return reasons
++ growth=TMPFS_CAP-s.tmpfs_used_bytes
++ if s.tmpfs_available_bytes<growth:reasons+=("INSUFFICIENT_TMPFS_CAPACITY",)
++ if s.mem_available_kib*1024<MEM_FLOOR_KIB*1024+PHASE_LIMIT[phase]+growth:reasons+=("INSUFFICIENT_CONSERVATIVE_HEADROOM",)
++ return reasons
++
++def terminal_reasons(s,*,returncode,stop_reason,phase_marker_verified,unit_quiescent,transient_cleanup_verified):
++ reasons=current_reasons(s)
++ if type(returncode) is not int or returncode!=0:reasons+=("CHILD_NONZERO_OR_UNKNOWN",)
++ if type(stop_reason) is not str or stop_reason!="":reasons+=("STOP_OR_UNKNOWN",)
++ if phase_marker_verified is not True:reasons+=("PHASE_MARKER_UNVERIFIED",)
++ if unit_quiescent is not True:reasons+=("UNIT_QUIESCENCE_UNVERIFIED",)
++ if transient_cleanup_verified is not True:reasons+=("TRANSIENT_CLEANUP_UNVERIFIED",)
++ return reasons
++
++def mount_record_ok(text):
++ matches=[]
++ for line in text.splitlines():
++  left,sep,right=line.partition(" - ")
++  fields=left.split(); after=right.split()
++  if len(fields)>5 and fields[4]=="/dev/shm":
++   if not sep or len(after)<3:return False
++   matches.append((fields,after))
++ if len(matches)!=1:return False
++ fields,after=matches[0]; opts=set(fields[5].split(",")); super_opts=set(after[2].split(","))
++ return fields[3]=="/" and after[0]=="tmpfs" and {"rw","nosuid","nodev"}<=opts and "noexec" not in opts|super_opts
++
++def scratch_mounts_verified(scratch):
++ try:
++  parent=scratch.parent
++  if parent.parent!=TMPFS or not re.fullmatch(r"jarvis-m05-build-[A-Za-z0-9_]+",parent.name) or not re.fullmatch(r"m05-build-[0-9]{8}-[a-z0-9_]+",scratch.name):return False
++  if not (TMPFS.resolve()==TMPFS and parent.resolve()==parent and scratch.resolve()==scratch):return False
++  ps=parent.lstat(); ss=scratch.lstat(); ts=TMPFS.stat()
++  if not (stat.S_ISDIR(ps.st_mode) and ps.st_uid==0 and stat.S_IMODE(ps.st_mode)==0o700 and stat.S_ISDIR(ss.st_mode) and (ss.st_uid,ss.st_gid)==(994,987) and stat.S_IMODE(ss.st_mode)==0o700):return False
++  if not (ss.st_dev==ps.st_dev==ts.st_dev and ts.st_dev!=pathlib.Path("/").stat().st_dev):return False
++  return mount_record_ok(pathlib.Path("/proc/self/mountinfo").read_text())
++ except (OSError,ValueError,RuntimeError):return False
++
++def take_sample(scratch,no_conflict):
++ r=os.statvfs("/"); t=os.statvfs(TMPFS)
++ rows=[x.split() for x in pathlib.Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")]
++ if len(rows)!=1 or len(rows[0])!=3 or rows[0][2]!="kB" or not rows[0][1].isdecimal():raise RuntimeError("UNKNOWN_MEMAVAILABLE")
++ return Sample(r.f_bavail*r.f_frsize,t.f_blocks*t.f_frsize,(t.f_blocks-t.f_bfree)*t.f_frsize,t.f_bavail*t.f_frsize,int(rows[0][1]),scratch_mounts_verified(scratch),no_conflict)
++
++def marker_verified(scratch,phase):
++ name,expected=PHASE_MARKER[phase]
++ try:
++  fd=os.open(scratch/name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
++  with os.fdopen(fd,"rb") as f:
++   st=os.fstat(f.fileno())
++   return stat.S_ISREG(st.st_mode) and st.st_uid==994 and st.st_gid==987 and f.read(len(expected)+1)==expected
++ except OSError:return False
++
+ os.umask(0o022)
+ assert os.geteuid()==0
+ phase=sys.argv[1]
+ assert phase in ("deps","build","test")
+ scratch=pathlib.Path(sys.argv[2])
+-assert scratch.parent==pathlib.Path("/var/lib/jarvis-qual") and re.fullmatch(r"m05-build-20261213-[a-z0-9_]+",scratch.name)
+-assert scratch.resolve()==scratch and scratch.stat().st_uid==994 and scratch.stat().st_gid==987
++if not scratch_mounts_verified(scratch):raise RuntimeError("BLOCK_UNVERIFIED_PRIVATE_TMPFS_SCRATCH")
++marker=scratch/PHASE_MARKER[phase][0]
++if marker.exists() or marker.is_symlink():raise RuntimeError("BLOCK_PREEXISTING_PHASE_MARKER")
+ assert (scratch/"STAGE_PASS").is_file()
+ assert not (scratch/{"deps":"DEPS_PASS","build":"ARTIFACT_PASS","test":"TEST_PASS"}[phase]).exists()
+ if phase!="deps":assert (scratch/"DEPS_PASS").is_file()
+ if phase=="test":assert (scratch/"ARTIFACT_PASS").is_file()
+ def check(cmd,timeout=10):return subprocess.check_output(cmd,text=True,timeout=timeout)
+-p=subprocess.run(["/usr/bin/ps","-u","994","-o","pid="],capture_output=True,text=True,timeout=5)
+-if p.stdout.strip():raise RuntimeError("BLOCK_DEDICATED_UID_ACTIVE "+p.stdout.strip())
+-active=check(["/usr/bin/systemctl","list-units","--type=service","--state=activating,running","--no-legend","jarvis-m0*.service","--no-pager"])
+-if active.strip():raise RuntimeError("BLOCK_ACTIVE_OTHER_UNIT "+active.strip())
++def quiet_uid():
++ p=subprocess.run(["/usr/bin/ps","-u","994","-o","pid="],capture_output=True,text=True,timeout=5)
++ return p.returncode in (0,1) and not p.stderr.strip() and not p.stdout.strip()
++def no_other_units(own=None):
++ lines=check(["/usr/bin/systemctl","list-units","--type=service","--state=active,activating,deactivating","--plain","--no-legend","jarvis-m0*.service","--no-pager"]).splitlines()
++ return all(not x.strip() or x.split()[0]==own for x in lines)
++def admit_phase():
++ reasons=preflight(phase,take_sample(scratch,quiet_uid() and no_other_units()))
++ if reasons:raise RuntimeError("BLOCK_PREFLIGHT "+",".join(reasons))
++admit_phase()
+ ips=[]
+ if phase=="deps":
+  ips=sorted({x[4][0] for x in socket.getaddrinfo("registry.npmjs.org",443,socket.AF_INET,socket.SOCK_STREAM)})
+@@ -49,12 +146,16 @@
+ def stop(sig=None,frame=None):raise InterruptedError("wrapper interrupted")
+ signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
+ try:
++ admit_phase()
+  proc=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
+  start=time.monotonic()
+  while proc.poll() is None:
+   time.sleep(1)
+-  avail=int(next(x.split()[1] for x in pathlib.Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")))
+-  minmem=min(minmem,avail)
++  if proc.poll() is not None:break
++  sample=take_sample(scratch,no_other_units(unit))
++  minmem=min(minmem,sample.mem_available_kib)
++  reasons=current_reasons(sample)
++  if reasons:stop_reason="BLOCK_RESOURCE_SAMPLE "+",".join(reasons);break
+   vals=check(["/usr/bin/systemctl","show",unit,"-p","IPIngressBytes","-p","MemoryCurrent","-p","ActiveState","-p","ControlGroup"])
+   d=dict(x.split("=",1) for x in vals.splitlines() if "=" in x)
+   if d.get("ActiveState") in ("active","activating"):
+@@ -64,10 +165,6 @@
+    m=d.get("MemoryCurrent","")
+    if m.isdecimal():peak=max(peak,int(m))
+    if phase=="deps" and netpeak>350000000:stop_reason="BLOCK_DOWNLOAD_CAP";break
+-   if avail<4500000:stop_reason="BLOCK_HOST_MEMORY_RESERVE";break
+-   if shutil.disk_usage(scratch).free<18000000*1024:stop_reason="BLOCK_DISK_RESERVE";break
+-   others=check(["/usr/bin/systemctl","list-units","--type=service","--state=activating,running","--no-legend","jarvis-m0*.service","--no-pager"])
+-   if any(x.strip() and unit not in x for x in others.splitlines()):stop_reason="BLOCK_CONCURRENT_JARVIS_UNIT";break
+   if time.monotonic()-start>(105 if phase=="test" else 255):stop_reason="BLOCK_WALL_CAP";break
+  if stop_reason:
+   log.write(stop_reason+"\n");subprocess.run(["/usr/bin/systemctl","stop",unit],timeout=12,check=False)
+@@ -75,14 +172,26 @@
+  print("M05_TERMINAL",phase,rc,stop_reason,"network_peak",netpeak,"memory_peak",peak,"min_host_KiB",minmem,flush=True)
+  log.write("TERMINAL "+repr((rc,stop_reason,netpeak,peak,minmem))+"\n")
+ except Exception as e:
++ stop_reason="BLOCK_M05_WRAPPER"
+  print("BLOCK_M05_WRAPPER",type(e).__name__,str(e),flush=True);log.write("WRAPPER_ERROR "+repr(e)+"\n")
+ finally:
+- state=subprocess.run(["/usr/bin/systemctl","show",unit,"-p","LoadState","-p","ActiveState","-p","SubState"],capture_output=True,text=True,timeout=10).stdout
+- if any("ActiveState="+x in state for x in ("active","activating","deactivating")):
++ def read_unit_state():
++  r=subprocess.run(["/usr/bin/systemctl","show",unit,"-p","LoadState","-p","ActiveState","-p","SubState"],capture_output=True,text=True,timeout=10)
++  d=dict(x.split("=",1) for x in r.stdout.splitlines() if "=" in x)
++  return r,d
++ r,state=read_unit_state()
++ if state.get("ActiveState") in ("active","activating","deactivating"):
+   subprocess.run(["/usr/bin/systemctl","stop",unit],timeout=12,check=False)
+-  state=subprocess.run(["/usr/bin/systemctl","show",unit,"-p","LoadState","-p","ActiveState","-p","SubState"],capture_output=True,text=True,timeout=10).stdout
+- print("UNIT_AFTER",state.strip(),flush=True);log.write("UNIT_AFTER "+state)
+- if "ActiveState=inactive" in state and "SubState=dead" in state:
+-  shutil.rmtree(base);log.write("PASS_OWN_TRANSIENT_CLEANUP\n");print("PASS_OWN_TRANSIENT_CLEANUP",flush=True)
++  r,state=read_unit_state()
++ print("UNIT_AFTER",r.stdout.strip(),flush=True);log.write("UNIT_AFTER "+r.stdout)
++ unit_quiescent=(r.returncode==0 and state.get("ActiveState")=="inactive" and state.get("SubState")=="dead" and quiet_uid())
++ cleaned=False
++ if unit_quiescent:
++  shutil.rmtree(base);cleaned=not base.exists() and not base.is_symlink()
++  if cleaned:log.write("PASS_OWN_TRANSIENT_CLEANUP\n");print("PASS_OWN_TRANSIENT_CLEANUP",flush=True)
++ post=take_sample(scratch,quiet_uid() and no_other_units())
++ reasons=terminal_reasons(post,returncode=rc,stop_reason=stop_reason,phase_marker_verified=marker_verified(scratch,phase),unit_quiescent=unit_quiescent,transient_cleanup_verified=cleaned)
++ print("RESOURCE_TERMINAL",post,"REASONS",reasons,flush=True);log.write("RESOURCE_TERMINAL "+repr((post,reasons))+"\n")
++ if reasons:rc=71
+  log.close()
+ sys.exit(rc if not stop_reason else 71)
