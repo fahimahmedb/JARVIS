@@ -66,6 +66,14 @@ class WireTests(unittest.TestCase):
         r=reply(); r['choices'][0]['message']['function_call']={'name':'fake'}
         self.assertEqual(self.run_observer(response=r,reason='UNADMITTED_RESPONSE_TOOL_CALL')[2]['responses'],0)
 
+    def test_provider_error_denied(self):
+        r=reply(); r['error']={'message':'provider error'}
+        self.assertEqual(self.run_observer(response=r,reason='PROVIDER_ERROR')[2]['responses'],0)
+
+    def test_response_refusal_denied(self):
+        r=reply(); r['choices'][0]['message']['refusal']='refused'
+        self.assertEqual(self.run_observer(response=r,reason='MODEL_REFUSAL')[2]['responses'],0)
+
     def test_wrong_destination_latches(self):
         self.assertEqual(len(self.run_observer(path='/wrong',reason='WIRE_DESTINATION')[0]),0)
 
