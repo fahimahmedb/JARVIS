@@ -1,4 +1,14 @@
 {
+  "memory": {
+    "same_size": "STALE_RENDER",
+    "stale_replacement_refused": true,
+    "unrelated_preserved": true,
+    "restored_disk": "f78dd8327595a9686e82c53cbc8e7b7e52642a2163ef16a0e9c4e456919f877d",
+    "restored_prompt": "dd6569b522099bb59cb1039d46d0ce7b9e02bad820f0f745b024ece6140af3d2",
+    "fresh_load_equal": true,
+    "revoked": "BLOCK",
+    "policy_test": false
+  },
   "exact": "fef109d8f0a331e4ea6910643405b0ef4b02af853c2cbfa7bba06641df7ce4bb",
   "body_bytes": 2023,
   "full_json_bytes": 2657,

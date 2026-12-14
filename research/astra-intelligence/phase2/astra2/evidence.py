@@ -126,3 +126,15 @@ def exposure(skill, sequence):
         if packages != expected or rendered != expected:
             return 'DRIFT'
     return 'EXPOSURE_ONLY' if len(sessions) == 3 and len(fixed) == 1 else 'INCOMPARABLE'
+
+
+def snapshot_status(expected, rendered, *, current_scope, expected_scope, admitted):
+    """Compare exact independently expected prompt sections after M06 resolution.
+    Neither an equality test nor a memory entry confers authorization."""
+    if admitted is not True:
+        return 'BLOCK'
+    if not label(expected_scope) or expected_scope!=current_scope:
+        return 'STALE_SCOPE'
+    if any(type(x) is not bytes for x in (expected,rendered)):
+        return 'UNKNOWN'
+    return 'EQUAL_BYTES_ONLY' if expected==rendered else 'STALE_RENDER'

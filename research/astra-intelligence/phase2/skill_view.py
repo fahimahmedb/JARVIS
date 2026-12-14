@@ -11,6 +11,11 @@ import types
 
 HERE=Path(__file__).resolve().parent
 PINS={
+    'tools/memory_tool_store.py':'026759acd4609ab2213ae89253e93a34d9b739e7',
+    'tools/memory_tool.py':'4de9814df1449113d7344445c740febade5440f1',
+    'approval/threat_patterns.py':'adb3b57a606165f205f2dc24a2a8bd8fec9395a6',
+    'utils/files.py':'c4124596acebcd0fb0cf4037929997024afc3758',
+    'utils/env.py':'5a595dc4f467c67532b225d336df34bfd91ab7af',
     'agent/skill_utils.py':'8b8ef9fe2513bf5a45c59bfcf71c5b0e1f02d71f',
     'agent/skill_preprocessing.py':'12da1e9bf9d8d660c3f03298e51697de87b04c50',
     'agent/compression_marker.py':'56b641956c855b9bcdaec7f7e9aa6b44bcffdc11',
@@ -61,16 +66,22 @@ def test(root,src,candidate):
     import ruamel.yaml
     require(ruamel.yaml.__version__=='0.18.17')
     import utils
-    utils.env_var_enabled=lambda *a,**kw:False
+    from utils import env, files
+    utils.env_var_enabled=env.env_var_enabled
+    utils.atomic_write_text=files.atomic_write_text
+    utils.is_truthy_value=env.is_truthy_value
+    def mkdir(path):
+        require(path.resolve().is_relative_to(root))
+        path.mkdir(parents=True,exist_ok=True)
     local=root/'skills'
     target=local/SKILL/'SKILL.md'
     target.parent.mkdir(parents=True)
-    fake('hermes_constants',get_hermes_home=lambda:root,display_hermes_home=lambda:str(root),
+    fake('hermes_constants',mkdir_under_hermes_home=mkdir,get_hermes_home=lambda:root,display_hermes_home=lambda:str(root),
          get_config_path=lambda:root/'config.yaml',get_skills_dir=lambda:local,get_subprocess_home=lambda:root)
     registered={}
     def register(**kw):
         registered[kw['name']]=kw['handler']
-    fake('tools.registry',registry=types.SimpleNamespace(register=register),
+    fake('tools.registry',no_cache_check_fn=lambda fn:fn,registry=types.SimpleNamespace(register=register),
          tool_error=lambda msg,**kw:json.dumps(dict(kw,error=msg)))
     cfg={'skills':{'inline_shell':False,'template_vars':True,'disabled':[]}}
     fake('hermes_cli.config',cfg_get=lambda *args:None,load_config=lambda:cfg,load_config_readonly=lambda:cfg)
@@ -78,7 +89,7 @@ def test(root,src,candidate):
     fake('agent.safe_worker_policy',worker_config_snapshot=lambda:{})
     fake('terminal_backends.terminal_scope',terminal_env=lambda k,d:d)
     fake('hermes_cli._subprocess_compat',IS_WINDOWS=False,windows_hide_flags=lambda:{})
-    fake('tools.context',host_feature_refusal=lambda *args:None)
+    fake('tools.context',host_feature_enabled=lambda name:name=='builtin_memory',host_feature_refusal=lambda *args:None)
     call=ContextVar('call',default='one')
     fake('approval.context',_approval_tool_call_id=call)
     usage=[]
@@ -140,12 +151,52 @@ def test(root,src,candidate):
     require(view('off')[1].get('success') is False)
     target.unlink()
     absent()
+    f16=memory()
     require(not blocked)
-    return dict(exact=h,body_bytes=len(candidate),full_json_bytes=len(wire.encode()),
+    return dict(memory=f16,exact=h,body_bytes=len(candidate),full_json_bytes=len(wire.encode()),
         stub_bytes=len(stub.encode()),dedup=True,after_replacement='FULL',after_reset='FULL',
         fresh_session='FULL',same_size_change=compare(changed_pin),restored=compare(h),
         disabled_refused=True,empty_profile_before_after=True,observed_preprocessing=len(trace),
         counter_double_events=len(usage),blocked_events=blocked,model=False,qualification=False)
+
+
+def memory():
+    """Only on temporary synthetic store. No operational memory tool invocation."""
+    from tools.memory_tool import MemoryStore,get_memory_dir
+    from astra2.strategy import require
+    from astra2.evidence import snapshot_status
+    def load():
+        store=MemoryStore()
+        store.load_from_disk()
+        return store
+    def prompt(store):
+        return (store.format_for_system_prompt('memory') or '').encode()
+    first=load()
+    old='DEV project A v1 | evidence 17 | estimate 25'
+    new=old.replace('v1','v2').replace('25','18')
+    other='DEV project B | unrelated verified receipt'
+    require(not prompt(first) and first.add('memory',old)['success'])
+    require(first.add('memory',other)['success'])
+    path=get_memory_dir()/'MEMORY.md'
+    initial=path.read_bytes()
+    warm=load()
+    baseline=prompt(warm)
+    require(old.encode() in baseline and not prompt(first))
+    require(warm.replace('memory',old,new,matched_entry=old)['success'])
+    changed=load()
+    candidate=prompt(changed)
+    require(len(initial)==len(path.read_bytes()) and candidate!=baseline and new.encode() in candidate)
+    require(not warm.replace('memory','DEV project A','stale',matched_entry=old)['success'])
+    status=snapshot_status(candidate,prompt(warm),current_scope='A:v2',expected_scope='A:v2',admitted=True)
+    require(status=='STALE_RENDER')
+    require(changed.replace('memory',new,old,matched_entry=new)['success'])
+    restored=load()
+    require(path.read_bytes()==initial and prompt(restored)==baseline and other.encode() in baseline)
+    require(snapshot_status(baseline,prompt(restored),current_scope='revoked',
+                            expected_scope='A:v1',admitted=False)=='BLOCK')
+    return dict(same_size=status,stale_replacement_refused=True,unrelated_preserved=True,
+                restored_disk=sha256(initial).hexdigest(),restored_prompt=sha256(baseline).hexdigest(),
+                fresh_load_equal=True,revoked='BLOCK',policy_test=False)
 
 
 if __name__=='__main__':
