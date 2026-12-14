@@ -1,0 +1,174 @@
+{
+  "base": "b29742e7f235d93474345e0c4c046704470565e0",
+  "main": "2ba2f9be47da8c557e71390984d9c3c3ffc5f2ab",
+  "issue": 21,
+  "count": 278,
+  "last": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684038701",
+  "prs": [
+    {
+      "n": 23,
+      "state": "open",
+      "title": "M02 — reprise QA Hermes–Qwen et coordination du créneau ARM",
+      "head": "m02/relay-mission-accounting-20261213",
+      "sha": "21635faefea59fbbbc2acf647ecfa38e48c311e2",
+      "merged": false,
+      "draft": true
+    },
+    {
+      "n": 20,
+      "state": "open",
+      "title": "M03 DEV — intégration native, STOP cgroup, restauration M06 et transport parallèle",
+      "head": "m03/dev-parallel-capture-20261213",
+      "sha": "1b34431d843af8b2e2f3ef557f8ef040b0c5f01c",
+      "merged": false,
+      "draft": false
+    },
+    {
+      "n": 28,
+      "state": "open",
+      "title": "M06 DEV — preuves F24, convergence restauration M03 et rollback F29",
+      "head": "relay/m06-coverage-reuse-dev-20261213",
+      "sha": "8cdef1e3fff8317077a5b617c76e78245e83dfc8",
+      "merged": false,
+      "draft": true
+    },
+    {
+      "n": 27,
+      "state": "open",
+      "title": "M05 DEV — renderer Webapp natif ARM scellé et gateway auth/révocation",
+      "head": "dev/m05-relay-portable-renderer-latency-20261213",
+      "sha": "8c308fb9a99702019d884c518232641af0e45fe1",
+      "merged": false,
+      "draft": false
+    },
+    {
+      "n": 24,
+      "state": "open",
+      "title": "M04 DEV — projection documentaire native et raccord contrôleur : convergence M02/M03",
+      "head": "relay/m04-secure-credential-20261213",
+      "sha": "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+      "merged": false,
+      "draft": true
+    },
+    {
+      "n": 25,
+      "state": "closed",
+      "title": "M01 DEV — mesure de mission complète et preuve de copie native",
+      "head": "m01/relay-mission-economy-20261213-24c71dc",
+      "sha": "9e8d1f8709046266bf9bc1be4eb2c3091f4c4aee",
+      "merged": true,
+      "draft": false
+    },
+    {
+      "n": 19,
+      "state": "closed",
+      "title": "M03 — candidat natif policy/bind/registry : compilation seulement"
+    },
+    {
+      "n": 18,
+      "state": "closed",
+      "title": "M03 — admission native : claims et identité de session"
+    },
+    {
+      "n": 17,
+      "state": "closed",
+      "title": "M03 — STOP natif : autorité OS et reprise contrôlée"
+    },
+    {
+      "n": 7,
+      "state": "open",
+      "title": "M06 — réception documentaire INT01–INT07, restauration et progression intellectuelle",
+      "head": "ba/m06-l10-expertise-20261213",
+      "sha": "d1956ba2739d75252d422af59a228d19890df102",
+      "merged": false,
+      "draft": true
+    },
+    {
+      "n": 16,
+      "state": "closed",
+      "title": "M03 — garde worker native : 9 contrôles hors Oracle"
+    },
+    {
+      "n": 15,
+      "state": "closed",
+      "title": "M03 — quarantaine et fencing natifs : essais réels Oracle"
+    },
+    {
+      "n": 14,
+      "state": "closed",
+      "title": "M03 — restauration Hermes native GREEN et route AMD vérifiée"
+    },
+    {
+      "n": 13,
+      "state": "closed",
+      "title": "M03 — ressources distribuées : réception OWNER, accès et transport natif"
+    },
+    {
+      "n": 12,
+      "state": "closed",
+      "title": "M03 — décision OWNER Oracle et raccord de recommandation M02"
+    },
+    {
+      "n": 11,
+      "state": "closed",
+      "title": "M03 — raccord chiffré M06 vérifié après correction communautaire"
+    },
+    {
+      "n": 4,
+      "state": "open",
+      "title": "M03 — raccordement prospectif INT, calcul utile et recette de direction stratégique",
+      "head": "architecte/m03-canonical-alignment-20261213",
+      "sha": "b2fed67684f39f84e60650b6020c4840e69d8cc2",
+      "merged": false,
+      "draft": true
+    },
+    {
+      "n": 10,
+      "state": "closed",
+      "title": "M03 — pilote : corriger quatre fausses comparaisons positives"
+    },
+    {
+      "n": 9,
+      "state": "closed",
+      "title": "M03 — pilote opérateur de comparaison de restauration"
+    },
+    {
+      "n": 6,
+      "state": "closed",
+      "title": "M04 — Réception documentaire et revue indépendante INT01–INT07"
+    },
+    {
+      "n": 3,
+      "state": "closed",
+      "title": "M05 — passation Coordinateur : pilotage stratégique iPhone et preuves de compétences"
+    },
+    {
+      "n": 2,
+      "state": "closed",
+      "title": "M01 — inscription durable du calcul utile et passation coordinateur (périmètre propre)"
+    },
+    {
+      "n": 5,
+      "state": "open",
+      "title": "M02 — recherche et annexe expérimentale INT/TI (revue indépendante)",
+      "head": "docs/m02-intelligence-senior-20261213",
+      "sha": "bff2ee0cd8ada57276f949162111e1b838d908d3",
+      "merged": false,
+      "draft": true
+    },
+    {
+      "n": 8,
+      "state": "closed",
+      "title": "M02 : clarifier l'attribution OWNER du signalement historique"
+    },
+    {
+      "n": 1,
+      "state": "open",
+      "title": "M01 — enveloppe de calcul utile pour intelligence senior (BA)",
+      "head": "ba/m01-useful-compute-20261213",
+      "sha": "fb283374c6f6bd0e7cc6c2c1df9d1fa5d0c60fd3",
+      "merged": false,
+      "draft": true
+    }
+  ]
+}

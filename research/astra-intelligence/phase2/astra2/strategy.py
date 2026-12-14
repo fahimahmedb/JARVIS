@@ -1,0 +1,166 @@
+"""Offline M03 decision support. No state transitions, scheduling or execution."""
+from graphlib import TopologicalSorter
+from prototypes.feedback import seal
+from prototypes.information import advise
+
+
+def require(condition, reason="unrepresentable"):
+    if not condition:
+        raise ValueError(reason)
+
+
+def natural(x):
+    return type(x) is int and 0 <= x <= 10**9
+
+
+def label(x):
+    return type(x) is str and 0 < len(x) <= 256 and bool(x.strip())
+
+
+def impact(graph, changed):
+    """Transitive invalidation, including versioned objective/fact nodes."""
+    require(type(graph) is dict and 0 < len(graph) <= 512 and
+            all(label(k) and type(v) is tuple and len(v) <= len(graph)
+                and all(label(p) and p in graph for p in v)
+                and len(set(v)) == len(v) for k, v in graph.items()))
+    require(type(changed) in (tuple, set, frozenset) and set(changed) <= graph.keys())
+    affected = set(changed)
+    for k in TopologicalSorter(graph).static_order():
+        if affected.intersection(graph[k]):
+            affected.add(k)
+    return dict(recheck=sorted(affected), preserve=sorted(graph.keys() - affected))
+
+
+def portfolio(rows, budget, version, *, reserve=0, due=None, benefits=(),
+              exclusions=(), required=(), start=0):
+    """M02 serial rows. Each state stores ONE feasible witness, not a unique order.
+    Deadlines are absolute. Joint rewards apply once when the full set is present.
+    Already earned rewards are sunk. Dependencies of certified done rows are
+    assumed reconciled upstream. Objective: maximum incremental value."""
+    identity = seal(rows, budget, version)
+    require(len(rows) <= 14 and natural(start) and natural(reserve) and reserve <= budget)
+    due = {} if due is None else due
+    require(type(due) is dict and due.keys() <= rows.keys() and all(map(natural, due.values())))
+    require(all(type(s) is tuple and len(s) <= 64 for s in (benefits, exclusions, required)))
+    names = tuple(sorted(rows))
+    bit = {x: 1 << i for i, x in enumerate(names)}
+
+    def mask(xs):
+        require(type(xs) is tuple and len(xs) <= len(rows) and
+                all(x in rows for x in xs) and len(set(xs)) == len(xs))
+        return sum(bit[x] for x in xs)
+
+    need = mask(required)
+    conflicts = [mask(pair) for pair in exclusions if len(pair) == 2]
+    require(len(conflicts) == len(exclusions))
+    done = sum(bit[x] for x, r in rows.items() if all(r[3:]))
+    require(not any(done & c == c for c in conflicts), "inconsistent commitments")
+    bonus = []
+    for group, value in benefits:
+        require(group and type(value) is int and abs(value) <= 10**9)
+        m = mask(group)
+        if done & m != m:
+            bonus.append((m, value))
+    eligible = [(x, bit[x], d, v, mask(deps)) for x, (d, v, deps, a, f, completed)
+                in sorted(rows.items()) if a and f and not completed]
+    # All serial orders of the same subset have the same finish time and value.
+    states = {done: (0, 0, ())}
+    for subset in range(done, 1 << len(names)):
+        if subset not in states:
+            continue
+        elapsed, value, order = states[subset]
+        for x, b, d, v, deps in eligible:
+            target = subset | b
+            if target in states or deps & subset != deps:
+                continue
+            if elapsed + d > budget - reserve or (x in due and start + elapsed + d > due[x]):
+                continue
+            if any(target & c == c for c in conflicts):
+                continue
+            extra = sum(w for m, w in bonus if m & b and target & m == m)
+            states[target] = elapsed + d, value + v + extra, order + (x,)
+    feasible = {m: s for m, s in states.items() if m & need == need}
+    # This additional digest is not a compatible M02 feedback reference.
+    if due or benefits or exclusions or required or reserve or start:
+        import hashlib
+        import json
+        identity = hashlib.sha256(json.dumps(
+            [identity, due, benefits, exclusions, required, reserve, start],
+            sort_keys=True).encode()).hexdigest()
+    result = dict(scope=identity, execution_authorized=False, states=len(states))
+    if not feasible:
+        return dict(result, status="INFEASIBLE")
+    best = max(v for _, v, _ in feasible.values())
+    optima = {m: s for m, s in feasible.items() if s[1] == best}
+    elapsed, _, plan = min(optima.values())
+    # Marginal opportunity losses relative to a constrained rerun. None=infeasible.
+    def loss(b, include):
+        val = max((s[1] for m, s in feasible.items() if bool(m & b) == include), default=None)
+        return None if val is None else best - val
+
+    return dict(result, status="DEV_ADVICE", value=best, plan=plan, elapsed=elapsed,
+                tied_subsets=len(optima), remaining=budget-reserve-elapsed,
+                force_cost={x: loss(b, True) for x, b in bit.items() if not done & b},
+                omit_cost={x: loss(b, False) for x, b in bit.items() if not done & b})
+
+
+def frontier(options):
+    """All coordinates oriented higher-is-better by the caller. No implicit weights."""
+    require(type(options) is dict and 1 <= len(options) <= 256)
+    n = len(next(iter(options.values())))
+    require(1 <= n <= 32 and all(label(k) and type(v) is tuple and len(v) == n
+            and all(type(x) is int for x in v) for k, v in options.items()))
+    return sorted(k for k, v in options.items() if not any(
+        w != v and all(x >= y for x, y in zip(w, v)) for w in options.values()))
+
+
+def alternatives(options):
+    """Scenario columns. Expose rival criteria, never infer risk preference."""
+    non_dominated = frontier(options)
+    ideal = tuple(map(max, zip(*options.values())))
+    regret = {k: max(a-b for a, b in zip(ideal, v)) for k, v in options.items()}
+    floor = {k: min(v) for k, v in options.items()}
+    robust = sorted(k for k in options if floor[k] == max(floor.values()))
+    cautious = sorted(k for k in options if regret[k] == min(regret.values()))
+    return dict(frontier=non_dominated, regret=regret, worst=floor,
+                maximin=robust, minimax_regret=cautious,
+                preference_material=not bool(set(robust) & set(cautious)))
+
+
+def wait_value(now, later, signal, delay_cost, *, slack, delay, confirmed, current, running):
+    """One future signal. Explicit post-delay table can remove expired options.
+    delay_cost is a utility debit outside the future utilities, not a time."""
+    if running is False:
+        return dict(status='STOP', execution_authorized=False)
+    require(all(natural(x) for x in (slack, delay, delay_cost)))
+    args = dict(confirmed=confirmed, current=current, running=running, objective="maximin")
+    direct = advise(now, (), 0, 0, **args)
+    if direct["status"] != "DEV_ADVICE":
+        return direct
+    if delay > slack:
+        return dict(status="BLOCK_WAIT", direct=direct["direct"], execution_authorized=False)
+    decision = advise(later, ((signal, 0),), 0, 0, **args)
+    if decision["status"] != "DEV_ADVICE" or len(now[0]) != len(later[0]):
+        return dict(status="UNKNOWN", execution_authorized=False)
+    return dict(status="DEV_ADVICE", execution_authorized=False, direct=direct["direct"],
+                delta=decision["guarantee"]-delay_cost-direct["direct"],
+                signal_gain=decision["improvement"], later=decision)
+
+
+def premortem(graph, risks, observed, now):
+    """Risk = (node, leading indicator, consequence, mitigation, deadline,
+    reversible). No probabilistic ranking. Escalations are recommendations."""
+    require(natural(now) and type(risks) is dict and len(risks) <= 64 and
+            type(observed) is dict and all(label(x) and type(v) is bool
+                                           for x, v in observed.items()))
+    out = {}
+    for key, (node, signal, consequence, response, deadline, reversible) in risks.items():
+        require(all(map(label, (key, node, signal, consequence, response))) and
+                natural(deadline) and type(reversible) is bool)
+        state = observed.get(signal)
+        status = ("UNKNOWN" if state is None else "WATCH" if not state else
+                  "LATE" if deadline < now else "REVIEW" if not reversible else "ALERT")
+        out[key] = dict(status=status, slack=deadline-now, signal=signal,
+                        consequence=consequence, proposed=response, reversible=reversible,
+                        downstream=impact(graph, (node,))["recheck"], execution_authorized=False)
+    return out
