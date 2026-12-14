@@ -1,0 +1,30 @@
+@dataclass(frozen=True)
+class Attempt:
+    mission: str
+    run: str
+    attempt: str
+    arm: str
+    scope: str
+    turn: int
+    prompt_sha256: str
+    response_sha256: str
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+def well_formed(a):
+    return (
+        type(a) is Attempt
+        and all(map(label, (a.mission, a.run, a.attempt)))
+        and a.arm in ("B", "E")
+        and type(a.turn) is int
+        and a.turn in (0, 1)
+        and all(
+            type(x) is str and len(x) == 64 and not set(x) - set("0123456789abcdef")
+            for x in (a.scope, a.prompt_sha256, a.response_sha256)
+        )
+    )
+
+
