@@ -1,0 +1,20 @@
+PIN jarvis/core.py 76fe599561f0851e8a6d5b000351993bc285b878
+PIN jarvis/model.py 1f5a3400e000b6f82f0b2fe34ac5795327ada287
+PIN jarvis/memory.py 2d42abdd3ebac3e59a817337751dfb36531f7a57
+PIN jarvis/hermes_document.py 74d914a9a3125c47a93474c9669c4edb102737c4
+PIN m04_observed_projection.py 16d4dc4dd3a00b47b361453022b4a320cc9e8cc4
+PIN m04_observed_page_coverage.py d45fd97ad6ada4e782e596aa4b218535e93b525c
+PIN exchange_capture.py 497adf4b73ad20d3642852bb8eac51aceecca74b
+PIN dispatch_observer.py a3bdbe837599dd09eb229519d859eedadd8275ce
+PIN native_dispatch_excerpt.py 8ced7ba83a657d057d3f40a364617d0640922d6d
+PIN chat_completion_headers.py 7bf461aac85dafe9b743c96157568a451cd95cf9
+PIN sdk_bypass_excerpt.py ec541fecea508c261ba271b3acb97d60d5e299ac
+PRIMARY_PID 1560 PYTHON 3.13.5 HTTPX 0.28.1
+ISOLATED_SDK_METADATA_NOT_INSTALLED
+test_existing_dispatch_capture_consumed_by_rg05_once (__main__.CallerCoverage.test_existing_dispatch_capture_consumed_by_rg05_once) ... PASS_SCOPE_EXISTING_DISPATCH_HTTPX_MOCK_TO_RG05_ONCE factories=1 posts=1 pages=2 provenance_synthetic=true delivery=UNKNOWN interpretation=UNKNOWN
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
