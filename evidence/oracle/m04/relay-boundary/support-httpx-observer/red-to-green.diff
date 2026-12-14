@@ -1,0 +1,84 @@
+--- a/exchange_capture.py
++++ b/exchange_capture.py
+@@ -81,7 +81,11 @@
+                 or not target.path.endswith("/chat/completions")):
+             raise ValueError("unsupported endpoint")
+         original = {key: list(value) for key, value in client.event_hooks.items()}
+-        if any(getattr(hook, _MARK, False) for hooks in original.values() for hook in hooks):
++        nested = [getattr(hook, _MARK, None) for hooks in original.values() for hook in hooks]
++        if any(nested):
++            for previous in nested:
++                if type(previous) is _Observation:
++                    previous._invalidate("NESTED_OBSERVATION")
+             raise ValueError("nested observation")
+     except Exception:
+         obs._invalidate("OBSERVER_UNAVAILABLE")
+@@ -128,7 +132,7 @@
+             obs._invalidate("RESPONSE_UNOBSERVABLE")
+ 
+     for hook in (on_request, on_response):
+-        setattr(hook, _MARK, True)
++        setattr(hook, _MARK, obs)
+     expected = {**original, "request": [*original.get("request", ()), on_request],
+                 "response": [on_response, *original.get("response", ())]}
+     try:
+@@ -157,5 +161,11 @@
+             obs._invalidate("HOOK_CLEANUP_UNPROVEN")
+         if requests != 1 or responses != 1:
+             obs._invalidate("NO_SINGLE_COMPLETE_PAIR")
++        if obs._reason is None:
++            try:
++                if pending.stream is not stream or _eligible(pending, target) != initial:
++                    obs._invalidate("BUFFER_DRIFT_AT_SCOPE_EXIT")
++            except Exception:
++                obs._invalidate("BUFFER_DRIFT_AT_SCOPE_EXIT")
+         pending = stream = initial = None
+         obs._closed = True
+--- a/test_exchange_capture.py
++++ b/test_exchange_capture.py
+@@ -118,7 +118,7 @@
+         with self.scope() as outer:
+             with self.scope() as inner: self.send()
+         self.unknown(inner,"OBSERVER_UNAVAILABLE")
+-        self.assertEqual(outer.take()["status"],"OBSERVED_BUFFERED_REQUEST_AFTER_RESPONSE")
++        self.unknown(outer,"NESTED_OBSERVATION")
+         with observe_one_http_exchange(self.client,endpoint=URL,dedicated=False) as obs: self.send()
+         self.unknown(obs,"CLIENT_NOT_ADMITTED_FOR_OBSERVATION")
+ 
+@@ -135,6 +135,36 @@
+             self.client.post(URL, content=b"x"*(4*1024*1024+1), headers={"content-type":"application/json"})
+         self.unknown(obs,"UNSUPPORTED_REQUEST")
+ 
++    def test_transport_exception_is_not_retried(self):
++        self.client.close()
++        count=[]
++        def fail(request):
++            count.append(1)
++            raise httpx.ReadTimeout("synthetic timeout",request=request)
++        self.client=httpx.Client(transport=httpx.MockTransport(fail),trust_env=False)
++        self.addCleanup(self.client.close)
++        with self.assertRaises(httpx.ReadTimeout):
++            with self.scope() as obs: self.send()
++        self.unknown(obs,"CALL_FAILED")
++        self.assertEqual(count,[1])
++
++    def test_observer_does_not_read_response_stream(self):
++        self.client.close()
++        reads=[]
++        class Unread(httpx.SyncByteStream):
++            def __iter__(self):
++                reads.append(1)
++                yield b"synthetic"
++        self.client=httpx.Client(transport=httpx.MockTransport(lambda r:httpx.Response(200,stream=Unread())),trust_env=False)
++        self.addCleanup(self.client.close)
++        with self.scope() as obs:
++            response=self.client.send(self.client.build_request("POST",URL,json=BODY),stream=True)
++            self.addCleanup(response.close)
++        self.assertEqual(obs.take()["status"],"OBSERVED_BUFFERED_REQUEST_AFTER_RESPONSE")
++        self.assertEqual(reads,[])
++        self.assertEqual(response.read(),b"synthetic")
++        self.assertEqual(reads,[1])
++
+     def test_redirect_not_observed(self):
+         self.client.close()
+         def redirect(request):
