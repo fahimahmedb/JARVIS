@@ -395,3 +395,47 @@ def check_tool_turn_budget(post_json, initial, continuation, *,
             'guard_tokens': guard, 'slot': slot,
             'initial_output_budget': initial_output_budget,
             'final_output_budget': final_output_budget}
+
+
+def pin_observed_chat_count_body(raw, *, expected_body_sha256):
+    """Bridge a buffered count-request capture to the existing raw-body guard.
+
+    Compare JSON content with the independently frozen M01 canonical pin, then
+    retain the exact raw SHA for the corresponding inference request. Canonical
+    equality alone is NOT evidence of identical serialized inputs (including
+    key order). The caller must bind the actual count response to this capture,
+    retain the raw pin before inference, and enforce it on final wire bytes
+    using the existing admitted caller. No I/O, authority or count is inferred.
+    """
+    if (type(raw) is not bytes or not 1 <= len(raw) <= MAX_CHAT_BYTES
+            or not isinstance(expected_body_sha256, str)
+            or not re.fullmatch(r'[0-9a-f]{64}', expected_body_sha256)):
+        raise ValueError('bounded captured bytes and independent canonical pin required')
+
+    def unique_pairs(pairs):
+        obj = {}
+        for k, v in pairs:
+            if k in obj:
+                raise ValueError('duplicate chat body key')
+            obj[k] = v
+        return obj
+
+    def invalid_constant(value):
+        raise ValueError('invalid JSON constant')
+
+    try:
+        value = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_pairs,
+                           parse_constant=invalid_constant)
+        if type(value) is not dict:
+            raise ValueError('chat body must be an object')
+        canonical = json.dumps(value, sort_keys=True, ensure_ascii=False,
+                               separators=(',', ':'), allow_nan=False).encode('utf-8')
+        if len(canonical) > MAX_CHAT_BYTES:
+            raise ValueError('canonical chat body exceeds size bound')
+    except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
+        raise ValueError('invalid captured chat body') from exc
+    digest = hashlib.sha256(canonical).hexdigest()
+    if digest != expected_body_sha256:
+        raise ValueError('captured chat body differs from frozen M01 body')
+    return {'scope': 'observed_chat_body_pin_only', 'qualified': False,
+            'body_sha256': digest, 'wire_body_sha256': hashlib.sha256(raw).hexdigest()}
