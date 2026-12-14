@@ -133,6 +133,10 @@ def _chat_body(body, *, prompt, expected_model, output_budget, tool_value):
             or ('max_completion_tokens' in body and
                 (type(body['max_completion_tokens']) is not int
                  or body['max_completion_tokens'] != output_budget))
+            # b11742 native n_predict takes precedence over both OAI aliases.
+            or ('n_predict' in body and
+                (type(body['n_predict']) is not int
+                 or body['n_predict'] != output_budget))
             or not isinstance(body.get('tools'), list) or not body['tools']):
         raise ValueError('chat model, nonstream, tools or output budget mismatch')
     messages = body.get('messages')
@@ -356,11 +360,16 @@ def check_tool_turn_budget(post_json, initial, continuation, *,
             or base['max_tokens'] != final_output_budget
             or ('max_completion_tokens' in base and
                 (type(base['max_completion_tokens']) is not int
-                 or base['max_completion_tokens'] != final_output_budget))):
+                 or base['max_completion_tokens'] != final_output_budget))
+            or ('n_predict' in base and
+                (type(base['n_predict']) is not int
+                 or base['n_predict'] != final_output_budget))):
         raise ValueError('continuation output budget mismatch')
     base['max_tokens'] = initial_output_budget
     if 'max_completion_tokens' in base:
         base['max_completion_tokens'] = initial_output_budget
+    if 'n_predict' in base:
+        base['n_predict'] = initial_output_budget
     if canonical(base) != canonical(first):
         raise ValueError('continuation changed initial history or settings')
 
