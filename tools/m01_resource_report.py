@@ -65,11 +65,13 @@ def metrics(values):
                 out[name] = parsed[name]
     raw = values.get('io.stat')
     if raw is not None:
-        devices = {}
+        devices, seen = {}, set()
+        complete = True
         for line in raw.splitlines():
             dev, *parts = line.split()
-            if not re.fullmatch(r'\d+:\d+', dev) or dev in devices:
+            if not re.fullmatch(r'\d+:\d+', dev) or dev in seen:
                 raise ValueError('invalid io.stat device')
+            seen.add(dev)
             counters = {}
             for part in parts:
                 key, value = part.split('=')
@@ -78,7 +80,11 @@ def metrics(values):
                 counters[key] = integer(value)
             if 'rbytes' in counters:
                 devices[dev] = counters['rbytes']
-        out['read_bytes_by_device'] = devices
+            else:
+                complete = False
+        # A partial device set must not masquerade as total read bytes.
+        if complete:
+            out['read_bytes_by_device'] = devices
     for name in ('cpu', 'io', 'memory'):
         raw = values.get(name + '.pressure')
         if raw is None:
