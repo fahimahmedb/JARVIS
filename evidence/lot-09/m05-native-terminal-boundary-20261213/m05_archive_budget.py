@@ -122,3 +122,86 @@ def verify_archives(paths, received, *, source_local=False):
     it is never a fallback for an unknown or failed network receipt.
     """
     return _verify(paths, received, PINS, CAP, source_local=source_local)
+
+
+class BodyFailure(ValueError):
+    """Rejected acquisition; no automatic retry is authorized."""
+    def __init__(self, reason, received, counter_complete, cleanup_proven):
+        super().__init__(reason)
+        self.received = received
+        self.counter_complete = counter_complete
+        self.cleanup_proven = cleanup_proven
+
+
+def receive_body(stream, dest, limit, *, expected_size=None, expected_sha256=None):
+    """Copy a caller-authorized binary response to a fresh private file.
+
+    This enforces the file/body acceptance limit, not a network ingress quota.
+    Caller must enforce transport limits, timeout and authority independently.
+    Even the one-byte EOF probe may consume bytes; count them on rejection.
+    """
+    if type(limit) is not int or not 0 < limit <= CAP:
+        raise ValueError('INVALID_BODY_LIMIT')
+    if expected_size is not None and (type(expected_size) is not int or not 0 < expected_size <= limit):
+        raise ValueError('INVALID_EXPECTED_SIZE')
+    if expected_sha256 is not None and (type(expected_sha256) is not str or len(expected_sha256) != 64
+            or any(c not in '0123456789abcdef' for c in expected_sha256)):
+        raise ValueError('INVALID_EXPECTED_HASH')
+    received, complete, accepted, own = 0, True, False, None
+    failure, fd, created = None, None, False
+    try:
+        fd = os.open(dest, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        created = True
+        st = os.fstat(fd)
+        own = (st.st_dev, st.st_ino)
+        out = os.fdopen(fd, 'wb')
+        fd = None
+        with out:
+            h = hashlib.sha256()
+            while True:
+                request = min(1 << 20, limit - received + 1)
+                try:
+                    chunk = stream.read(request)
+                except BaseException:
+                    complete = False
+                    raise
+                if type(chunk) is not bytes:
+                    complete = False
+                    raise ValueError('INVALID_BODY_CHUNK')
+                received += len(chunk)
+                if len(chunk) > request or received > limit:
+                    raise ValueError('BODY_LIMIT_EXCEEDED')
+                if not chunk:
+                    break
+                if out.write(chunk) != len(chunk):
+                    raise ValueError('SHORT_BODY_WRITE')
+                h.update(chunk)
+            if received == 0 or (expected_size is not None and received != expected_size):
+                raise ValueError('BODY_SIZE_PIN')
+            digest = h.hexdigest()
+            if expected_sha256 is not None and digest != expected_sha256:
+                raise ValueError('BODY_HASH_PIN')
+        accepted = True
+        return Receipt(received, digest)
+    except Exception as e:
+        failure = e if isinstance(e, ValueError) else ValueError('BODY_IO_OR_OPEN_FAILED')
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        cleanup = not created
+        if not accepted and own is not None:
+            try:
+                st = os.stat(dest, follow_symlinks=False)
+                if (st.st_dev, st.st_ino) == own and stat.S_ISREG(st.st_mode):
+                    os.unlink(dest)
+                    cleanup = True
+            except FileNotFoundError:
+                cleanup = True
+            except OSError:
+                cleanup = False
+    if failure is not None:
+        raise BodyFailure(str(failure), received, complete, cleanup) from None
+    raise RuntimeError('BODY_UNEXPECTED_TERMINAL')
