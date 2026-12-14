@@ -1,0 +1,31 @@
+finally:
+ stopunit(serveunit)
+ if attempted:
+  try:
+   if get("debug","prefs")["ShieldsUp"] is not True:
+    subprocess.run([TS,"set","--shields-up=true"],check=True,timeout=5,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+   assert state(serveunit,"ActiveState")=="inactive"
+   verify_transport(path,expected=False,shield=True)
+   close_verified=True
+  except Exception:
+   close_verified=False
+ for n in (sockunit,proxy,unit):stopunit(n)
+ if proc is not None:
+  try:proc.wait(timeout=15)
+  except subprocess.TimeoutExpired:pass
+ cleanup=False
+ try:
+  for n in (serveunit,sockunit,proxy,unit):assert state(n,"ActiveState")=="inactive"
+  assert not os.path.lexists(path)
+  q=subprocess.run(["/usr/bin/ps","-u","994","-o","pid="],capture_output=True,text=True,timeout=5)
+  assert q.returncode in (0,1) and not q.stdout.strip() and not q.stderr.strip()
+  verify_transport(path,expected=False,shield=True)
+  guard()
+  shutil.rmtree(temp)
+  cleanup=True
+ except Exception:
+  print("BLOCK_TERMINAL_CLEANUP",flush=True)
+ receipt={"attempted":attempted,"window_opened":window_opened,"transport_closed_verified":close_verified if attempted else cleanup,"cleanup":cleanup,"native_fixture_terminal":success,"observations":observed,"safari_ui_verified":False}
+ fd=os.open(owner_root/"terminal.json",os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o400)
+ with os.fdopen(fd,"w") as out:out.write(json.dumps(receipt,sort_keys=True)+"\n")
+ print("M05_IPHONE_TERMINAL_NON_SECRET",json.dumps(receipt,sort_keys=True),flush=True)
