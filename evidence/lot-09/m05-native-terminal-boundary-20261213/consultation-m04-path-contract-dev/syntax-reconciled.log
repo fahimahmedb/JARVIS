@@ -1,0 +1,11 @@
+PID=2616 Node=v22.16.0 TS=5.8.3 source=b4713f001a3715001c3dd79f4345394ec2fb15af parent=8996077c54544b73ac43e804fa50bc0c212f8bd9 AST=PASS syntax=PASS tests=8
+renders the reported M04 summary, exact proof on demand and UNKNOWN on observed raw states
+clears immediately on refresh and does not restore an older response after 401
+clears on pagehide, rejects late data, and does not refetch after logout submission
+refuses to present inconsistent reported counts, even though transport returned 200
+preserves disclosure preference only for a continuous successful read of the same proof
+does not reopen changed decoded proof under identical advertised pins
+keeps reported summary but hides raw detail containing unrecognized evaluator-only fields
+consults without WebCrypto, but does not restore an earlier raw detail automatically
+Native execution=NON_EXECUTED; no module resolution/typecheck/DOM/Safari
+PROCESS_EXIT=0
