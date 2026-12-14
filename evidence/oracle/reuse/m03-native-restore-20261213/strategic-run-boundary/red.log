@@ -1,0 +1,10 @@
+PID=1042 PY=3.13.5 SQLITE=3.46.1 SOURCE=2f9db5df74023f36b4ea671e3d8104b0e7beb3a6
+PASS valid_closed storage=('integer', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+PASS valid_todo storage=('integer', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+PASS open storage=('integer', 'null') status=RECONCILE recheck=['a', 'b'] invalid=[]
+FAIL malformed_end storage=('integer', 'text') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+FAIL reverse_time storage=('integer', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+FAIL malformed_start storage=('text', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+PASS cross_scope storage=('text', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+TOTAL 4/7
+EXIT=1
