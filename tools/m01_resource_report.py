@@ -249,35 +249,35 @@ def summarize(raw):
 def markdown(report):
     lines = ['# M01 — Diagnostic mémoire (pilote en lecture seule)', '',
              'Observations archivées, pas un état temps réel ni une qualification de coexistence.', '',
-             '| Unité | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |',
-             '|---|---:|---:|---:|---:|---|---|']
+             '| Unité | InvocationID | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |',
+             '|---|---|---:|---:|---:|---:|---|---|']
     for row in report['runs']:
         ev = row['events']
-        lines.append('| {} | {} | {:.2f} | {:.2f} | {:.2f} | {} / {} / {} | {} |'.format(
-            row['unit'], row['samples'], row['observed_peak_bytes']/2**20,
+        lines.append('| {} | {} | {} | {:.2f} | {:.2f} | {:.2f} | {} / {} / {} | {} |'.format(
+            row['unit'], row['invocation_id'], row['samples'], row['observed_peak_bytes']/2**20,
             row['memory_max_bytes']/2**20, row['remaining_bytes']/2**20,
             ev['max'], ev['oom'], ev['oom_kill'], row['status']))
     lines += ['', '## Swap — valeurs échantillonnées, pas pic de vie', '',
-              '| Unité | Maximum swap observé (octets) | Relevés usage / total | Limites observées (octets ou max) | Relevés limite / total |',
-              '|---|---:|---:|---|---:|']
+              '| Unité | InvocationID | Maximum swap observé (octets) | Relevés usage / total | Limites observées (octets ou max) | Relevés limite / total |',
+              '|---|---|---:|---:|---|---:|']
     for row in report['runs']:
         swap = row['swap_observations']
         maximum = swap['max_sampled_current_bytes']
         limits = ', '.join(map(str, swap['limits_observed'])) or 'UNKNOWN'
-        lines.append('| {} | {} | {} / {} | {} | {} / {} |'.format(
-            row['unit'], 'UNKNOWN' if maximum is None else maximum,
+        lines.append('| {} | {} | {} | {} / {} | {} | {} / {} |'.format(
+            row['unit'], row['invocation_id'], 'UNKNOWN' if maximum is None else maximum,
             swap['current_samples'], row['samples'], limits,
             swap['limit_samples'], row['samples']))
     lines += ['', 'Un maximum échantillonné nul ne prouve pas une absence de swap entre les relevés. ',
               '', '## Activité mesurée entre premier et dernier relevés', '',
-              '| Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |',
-              '|---|---:|---:|---:|---:|---:|---:|']
+              '| Unité | InvocationID | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |',
+              '|---|---|---:|---:|---:|---:|---:|---:|']
     def fmt(x, scale=1):
         return 'UNKNOWN' if x is None else f'{x/scale:.3f}'
     for row in report['runs']:
         d = row['observed_interval'] or {}
-        lines.append('| {} | {} | {} | {} | {} | {} | {} |'.format(
-            row['unit'], fmt(d.get('elapsed_ns'), 1e9), fmt(d.get('usage_usec'), 1e6),
+        lines.append('| {} | {} | {} | {} | {} | {} | {} | {} |'.format(
+            row['unit'], row['invocation_id'], fmt(d.get('elapsed_ns'), 1e9), fmt(d.get('usage_usec'), 1e6),
             fmt(d.get('throttled_usec'), 1e6), fmt(d.get('read_bytes'), 2**20),
             d.get('workingset_refault_file') if d.get('workingset_refault_file') is not None else 'UNKNOWN',
             fmt(d.get('io_full_usec'), 1e6)))
