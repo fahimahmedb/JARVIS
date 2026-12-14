@@ -1,0 +1,123 @@
+TAP version 13
+# (node:1181) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1181) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: pagehide cannot be undone by online focus visible or manual refresh before pageshow
+not ok 1 - pagehide cannot be undone by online focus visible or manual refresh before pageshow
+  ---
+  duration_ms: 148.838111
+  type: 'test'
+  location: '/tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    6 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 6
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:60:108)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: blur cannot be undone by online visible pageshow or manual refresh before focus
+not ok 2 - blur cannot be undone by online visible pageshow or manual refresh before focus
+  ---
+  duration_ms: 41.222266
+  type: 'test'
+  location: '/tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    5 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 5
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:66:111)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: both lifecycle suspensions must be released in either event order
+not ok 3 - both lifecycle suspensions must be released in either event order
+  ---
+  duration_ms: 36.054489
+  type: 'test'
+  location: '/tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:72:35)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: periodic reads resume only after the actual paired foreground event
+not ok 4 - periodic reads resume only after the actual paired foreground event
+  ---
+  duration_ms: 32.350186
+  type: 'test'
+  location: '/tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:88:110)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: signed-out and unavailable copy describes display, not memory erasure
+not ok 5 - signed-out and unavailable copy describes display, not memory erasure
+  ---
+  duration_ms: 57.077352
+  type: 'test'
+  location: '/tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(h.words().includes('Session non valide — aucune donnée affichée.'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/m05-lifecycle-dev.KWsVxa/lifecycle.test.mjs:93:135)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 871.469758
