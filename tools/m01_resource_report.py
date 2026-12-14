@@ -87,6 +87,8 @@ def metrics(values):
                 devices[dev] = counters['rbytes']
             else:
                 complete = False
+        # Keep observed counters for continuity checks even if the total is unknown.
+        out['read_bytes_known_by_device'] = devices
         # A partial device set must not masquerade as total read bytes.
         if complete:
             out['read_bytes_by_device'] = devices
@@ -120,6 +122,14 @@ def interval(start, end, *, read_contiguous=True):
             raise ValueError('decreasing cumulative counter: ' + key)
         else:
             d[key] = b[key] - a[key]
+    # Adjacent observations must not hide a known decrease just because
+    # another device is incomplete. Across a known gap, identity continuity
+    # is not established by matching endpoint device numbers alone.
+    if read_contiguous:
+        known_a = a.get('read_bytes_known_by_device', {})
+        known_b = b.get('read_bytes_known_by_device', {})
+        if any(known_b[k] < known_a[k] for k in known_a.keys() & known_b.keys()):
+            raise ValueError('decreasing device read counter')
     x, y = a.get('read_bytes_by_device'), b.get('read_bytes_by_device')
     if not read_contiguous or not x or not y or x.keys() != y.keys():
         d['read_bytes'] = None
