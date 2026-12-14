@@ -1,0 +1,16 @@
+PRIMARY 407 3.13.5
+test_background_or_second_session (__main__.TestServeObservation.test_background_or_second_session) ... ok
+test_closed_representations (__main__.TestServeObservation.test_closed_representations) ... ok
+test_exact_foreground_not_closed (__main__.TestServeObservation.test_exact_foreground_not_closed) ... ok
+test_extra_mount_and_app_caps (__main__.TestServeObservation.test_extra_mount_and_app_caps) ... ok
+test_funnel_and_nested_service_refused (__main__.TestServeObservation.test_funnel_and_nested_service_refused) ... ok
+test_https_bool_not_int (__main__.TestServeObservation.test_https_bool_not_int) ... ok
+test_malformed_and_command_error (__main__.TestServeObservation.test_malformed_and_command_error) ... ok
+test_no_identifier_in_verdict (__main__.TestServeObservation.test_no_identifier_in_verdict) ... ok
+test_top_level_only_check_misses_foreground (__main__.TestServeObservation.test_top_level_only_check_misses_foreground) ... ok
+test_wrong_session_and_socket (__main__.TestServeObservation.test_wrong_session_and_socket) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
