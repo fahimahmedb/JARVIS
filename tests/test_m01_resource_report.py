@@ -55,7 +55,7 @@ class ReportTests(unittest.TestCase):
 
     def test_invalid_archive_fails(self):
         for raw in (b'', b'{"a":1,"a":2}\n', b'not-json', archive(dict(row(),unit='other.service')),
-                    archive(dict(row(), values={})), archive(row(peak=101))):
+                    archive(dict(row(), values={})), archive(row(peak=19))):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 report.summarize(raw)
 
@@ -92,3 +92,17 @@ class ReportTests(unittest.TestCase):
             b['values'][key]=y
             with self.subTest(key=key),self.assertRaises(ValueError):
                 report.summarize(archive(a,b))
+
+    def test_over_limit_peak_preserved_without_events(self):
+        a,b = row(1,90), row(2,105)
+        r = report.summarize(archive(a,b))
+        run = r['runs'][0]
+        self.assertEqual(run['observed_peak_bytes'], 105)
+        self.assertEqual(run['remaining_bytes'], -5)
+        self.assertEqual(run['status'], 'LIMIT_REACHED_OR_RECLAIM_OBSERVED')
+        self.assertFalse(r['qualified'])
+
+    def test_over_limit_peak_preserves_oom_precedence(self):
+        r = report.summarize(archive(row(1,105,1,1)))['runs'][0]
+        self.assertEqual(r['remaining_bytes'], -5)
+        self.assertEqual(r['status'], 'OOM_OBSERVED')
