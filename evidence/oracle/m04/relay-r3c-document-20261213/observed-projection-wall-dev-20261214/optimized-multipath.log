@@ -1,0 +1,22 @@
+PIN jarvis/core.py 76fe599561f0851e8a6d5b000351993bc285b878
+PIN jarvis/model.py 1f5a3400e000b6f82f0b2fe34ac5795327ada287
+PIN jarvis/memory.py 2d42abdd3ebac3e59a817337751dfb36531f7a57
+PIN jarvis/hermes_document.py 74d914a9a3125c47a93474c9669c4edb102737c4
+PIN m04_observed_projection.py c5054c6f9e2048b4387854b7a1f8b8bce423cd7f
+PIN m04_observed_page_coverage.py cd78e6fa0250172d90ce626ea52a37f2189ac063
+PIN exchange_capture.py 497adf4b73ad20d3642852bb8eac51aceecca74b
+PIN dispatch_observer.py a3bdbe837599dd09eb229519d859eedadd8275ce
+PIN native_dispatch_excerpt.py 8ced7ba83a657d057d3f40a364617d0640922d6d
+PIN chat_completion_headers.py 7bf461aac85dafe9b743c96157568a451cd95cf9
+PIN sdk_bypass_excerpt.py ec541fecea508c261ba271b3acb97d60d5e299ac
+PRIMARY_PID 2539 PYTHON 3.13.5 HTTPX 0.28.1
+SDK_METADATA_NOT_INSTALLED
+test_one_dispatch_seven_path_local_coverage (__main__.Multipath.test_one_dispatch_seven_path_local_coverage) ... MEASURED body_bytes=4194304 paths=7 pages=18 {"argument_parse": 126, "body_hash": 7, "body_hash_bytes": 29360128, "body_parse": 7, "receipt_hash": 18, "receipt_parse": 18}
+PASS_MULTIPATH_LOCAL_REFUSAL_AND_FULL_BATCH_GRANT_NO_EXTRA_POST
+PASS_SCOPE_OPTIMIZED_CALLER_MULTIPATH_MOCK_ONLY delivery=UNKNOWN interpretation=UNKNOWN
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.492s
+
+OK
