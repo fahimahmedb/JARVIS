@@ -13,7 +13,8 @@ import sqlite3
 TASK_FIELDS = ("id,title,body,assignee,status,priority,result,idempotency_key,workspace_kind,"
                "completion_contract,max_runtime_seconds,max_retries,goal_mode,goal_max_turns,"
                "model_override,provider_override,reasoning_effort,skills,block_kind,"
-               "block_recurrences,scheduled_until,tenant,workflow_template_id,current_step_key")
+               "block_recurrences,scheduled_until,tenant,workflow_template_id,current_step_key,"
+               "created_by,created_at,started_at,completed_at,worker_started_at")
 EVENT_FIELDS = "id,task_id,run_id,kind,payload,created_at"
 RUN_FIELDS = ("id,task_id,status,outcome,summary,metadata,error,profile,step_key,"
               "max_runtime_seconds,claim_expires,worker_started_at,started_at,ended_at,last_heartbeat_at")
