@@ -1,0 +1,9 @@
+PID=445 PYTHON=3.13.5 SQLITE=3.46.1 PINS=3/3
+PASS 1 live Kanban row alone is not listed
+PASS 2 complete response identical: durable queued vs absent row
+PASS 3 same response despite different principal/request; identity fields absent
+PASS 4 complete response identical: durable terminal vs claimed delivery with no row
+PASS 5 retry follows b without exposing b; no original-attempt binding
+PASS 6 other author filtered; missing read capability refused
+TOTAL 6/6; fixture files unchanged by reads; fixture removed
+SCOPE: exact native gateway and delivery modules + SQLite native admission DDL; profile/authority/roster/persistence doubles; no runtime admission
