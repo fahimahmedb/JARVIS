@@ -1,0 +1,17 @@
+test_cumulative_events_not_summed (test_m01_resource_report.ReportTests.test_cumulative_events_not_summed) ... ok
+test_discontinuities_fail (test_m01_resource_report.ReportTests.test_discontinuities_fail) ... ok
+test_interval_deltas_not_totals (test_m01_resource_report.ReportTests.test_interval_deltas_not_totals) ... ok
+test_invalid_archive_fails (test_m01_resource_report.ReportTests.test_invalid_archive_fails) ... ok
+test_legacy_and_current_same_invocation (test_m01_resource_report.ReportTests.test_legacy_and_current_same_invocation) ... ok
+test_missing_counter_and_changed_device_unknown (test_m01_resource_report.ReportTests.test_missing_counter_and_changed_device_unknown) ... ok
+test_no_events_not_qualification (test_m01_resource_report.ReportTests.test_no_events_not_qualification) ... ok
+test_oom_precedence (test_m01_resource_report.ReportTests.test_oom_precedence) ... ok
+test_over_limit_peak_preserved_without_events (test_m01_resource_report.ReportTests.test_over_limit_peak_preserved_without_events) ... ok
+test_over_limit_peak_preserves_oom_precedence (test_m01_resource_report.ReportTests.test_over_limit_peak_preserves_oom_precedence) ... ok
+test_reset_or_decreasing_io_rejected (test_m01_resource_report.ReportTests.test_reset_or_decreasing_io_rejected) ... ok
+test_separate_invocations (test_m01_resource_report.ReportTests.test_separate_invocations) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+OK

@@ -55,7 +55,7 @@ class ReportTests(unittest.TestCase):
 
     def test_invalid_archive_fails(self):
         for raw in (b'', b'{"a":1,"a":2}\n', b'not-json', archive(dict(row(),unit='other.service')),
-                    archive(dict(row(), values={})), archive(row(peak=101))):
+                    archive(dict(row(), values={})), archive(row(peak=19))):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 report.summarize(raw)
 
@@ -92,3 +92,135 @@ class ReportTests(unittest.TestCase):
             b['values'][key]=y
             with self.subTest(key=key),self.assertRaises(ValueError):
                 report.summarize(archive(a,b))
+
+    def test_over_limit_peak_preserved_without_events(self):
+        a,b = row(1,90), row(2,105)
+        r = report.summarize(archive(a,b))
+        run = r['runs'][0]
+        self.assertEqual(run['observed_peak_bytes'], 105)
+        self.assertEqual(run['remaining_bytes'], -5)
+        self.assertEqual(run['status'], 'LIMIT_REACHED_OR_RECLAIM_OBSERVED')
+        self.assertFalse(r['qualified'])
+
+    def test_over_limit_peak_preserves_oom_precedence(self):
+        r = report.summarize(archive(row(1,105,1,1)))['runs'][0]
+        self.assertEqual(r['remaining_bytes'], -5)
+        self.assertEqual(r['status'], 'OOM_OBSERVED')
+
+    def test_partial_io_device_read_counter_is_unknown(self):
+        a,b = row(1,50), row(2,80)
+        a['values'].update({'io.stat': '8:0 rbytes=100\n8:1 wbytes=5',
+                            'cpu.stat': 'usage_usec 10'})
+        b['values'].update({'io.stat': '8:0 rbytes=300\n8:1 wbytes=15',
+                            'cpu.stat': 'usage_usec 20'})
+        d = report.summarize(archive(a,b))['runs'][0]['observed_interval']
+        self.assertIsNone(d['read_bytes'])
+        self.assertEqual(d['usage_usec'], 10)
+
+    def test_duplicate_io_device_without_first_read_counter_rejected(self):
+        a = row()
+        a['values']['io.stat'] = '8:0 wbytes=5\n8:0 rbytes=100'
+        with self.assertRaises(ValueError):
+            report.summarize(archive(a))
+
+    def test_swap_sample_in_middle_not_hidden_by_zero_endpoints(self):
+        a,b,c = row(1,50), row(2,70), row(3,80)
+        for r,current in ((a,0),(b,4096),(c,0)):
+            r['values'].update({'memory.swap.current': str(current),
+                                'memory.swap.max': '0'})
+        result = report.summarize(archive(a,b,c))
+        swap = result['runs'][0]['swap_observations']
+        self.assertEqual(swap, {'current_samples': 3,
+            'max_sampled_current_bytes': 4096, 'limit_samples': 3,
+            'limits_observed': [0]})
+        self.assertIn('4096', report.markdown(result))
+        self.assertFalse(result['qualified'])
+
+    def test_missing_swap_samples_remain_explicit(self):
+        a,b = row(1,50), row(2,80)
+        a['values']['memory.swap.max'] = '0'
+        result = report.summarize(archive(a,b))
+        self.assertEqual(result['runs'][0]['swap_observations'], {
+            'current_samples': 0, 'max_sampled_current_bytes': None,
+            'limit_samples': 1, 'limits_observed': [0]})
+        self.assertIn('UNKNOWN', report.markdown(result))
+        b['values'].update({'memory.swap.current': '0', 'memory.swap.max': 'max'})
+        swap = report.summarize(archive(a,b))['runs'][0]['swap_observations']
+        self.assertEqual(swap, {'current_samples': 1,
+            'max_sampled_current_bytes': 0, 'limit_samples': 2,
+            'limits_observed': [0, 'max']})
+
+    def test_malformed_swap_counter_rejected(self):
+        for field,value in (('memory.swap.current','max'),
+                            ('memory.swap.current',-1),
+                            ('memory.swap.max','bad')):
+            a = row()
+            a['values'][field] = value
+            with self.subTest(field=field,value=value),self.assertRaises(ValueError):
+                report.summarize(archive(a))
+
+    def test_device_change_and_return_does_not_restore_window_total(self):
+        a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+        for r,device,count in ((a,'8:0',100),(b,'8:1',200),
+                               (c,'8:0',300),(d,'8:0',340)):
+            r['values']['io.stat'] = f'{device} rbytes={count}'
+        run = report.summarize(archive(a,b,c,d))['runs'][0]
+        self.assertIsNone(run['observed_interval']['read_bytes'])
+        self.assertEqual(run['latest_interval']['read_bytes'], 40)
+
+    def test_missing_middle_io_does_not_hide_uncertainty_or_cpu(self):
+        a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+        for r,count,cpu in ((a,100,10),(b,None,20),(c,300,30),(d,340,40)):
+            r['values']['cpu.stat'] = f'usage_usec {cpu}'
+            if count is not None:
+                r['values']['io.stat'] = f'8:0 rbytes={count}'
+        run = report.summarize(archive(a,b,c,d))['runs'][0]
+        self.assertIsNone(run['observed_interval']['read_bytes'])
+        self.assertEqual(run['observed_interval']['usage_usec'], 30)
+        self.assertEqual(run['latest_interval']['read_bytes'], 40)
+
+    def test_partial_io_observed_reset_still_rejected(self):
+        a,b = row(1,50), row(2,80)
+        a['values']['io.stat'] = '8:0 rbytes=100\n8:1 wbytes=5'
+        b['values']['io.stat'] = '8:0 rbytes=90\n8:1 wbytes=15'
+        with self.assertRaises(ValueError):
+            report.summarize(archive(a,b))
+
+    def test_common_device_reset_with_changed_device_set_rejected(self):
+        a,b = row(1,50), row(2,80)
+        a['values']['io.stat'] = '8:0 rbytes=100\n8:1 rbytes=5'
+        b['values']['io.stat'] = '8:0 rbytes=90\n8:2 rbytes=15'
+        with self.assertRaises(ValueError):
+            report.summarize(archive(a,b))
+
+    def test_returning_device_after_gap_does_not_invent_continuity(self):
+        a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+        for r,device,count in ((a,'8:0',100),(b,'8:1',200),
+                               (c,'8:0',50),(d,'8:0',90)):
+            r['values']['io.stat'] = f'{device} rbytes={count}'
+        run = report.summarize(archive(a,b,c,d))['runs'][0]
+        self.assertIsNone(run['observed_interval']['read_bytes'])
+        self.assertEqual(run['latest_interval']['read_bytes'],40)
+
+    def test_known_scalar_counter_decrease_after_missing_sample_rejected(self):
+        for field,template in (
+                ('cpu.stat','usage_usec {}'),
+                ('cpu.stat','throttled_usec {}'),
+                ('memory.stat','workingset_refault_file {}'),
+                ('memory.stat','pgmajfault {}'),
+                ('cpu.pressure','full avg10=0.00 total={}'),
+                ('io.pressure','full avg10=0.00 total={}'),
+                ('memory.pressure','full avg10=0.00 total={}')):
+            a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+            for r,n in ((a,10),(b,100),(d,90)):
+                r['values'][field] = template.format(n)
+            with self.subTest(field=field,template=template),self.assertRaises(ValueError):
+                report.summarize(archive(a,b,c,d))
+
+    def test_missing_scalar_sample_with_monotone_endpoints_keeps_delta(self):
+        a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+        for r,n in ((a,10),(b,100),(d,110)):
+            r['values']['cpu.stat'] = f'usage_usec {n}'
+        run = report.summarize(archive(a,b,c,d))['runs'][0]
+        self.assertEqual(run['observed_interval']['usage_usec'],100)
+        self.assertIsNone(run['latest_interval']['usage_usec'])

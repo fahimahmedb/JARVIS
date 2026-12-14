@@ -13,6 +13,8 @@ from pathlib import Path
 
 MAX_BYTES = 2 * 1024 * 1024
 EVENT_KEYS = ('max', 'oom', 'oom_kill')
+CUMULATIVE_KEYS = ('usage_usec', 'throttled_usec', 'workingset_refault_file',
+                   'pgmajfault', 'cpu_full_usec', 'io_full_usec', 'memory_full_usec')
 
 
 def integer(value):
@@ -47,6 +49,11 @@ def events(value):
 def metrics(values):
     """Optional raw counters. Missing data remains unknown, never zero."""
     out = {}
+    current, limit = values.get('memory.swap.current'), values.get('memory.swap.max')
+    if current is not None:
+        out['swap_current_bytes'] = integer(current)
+    if limit is not None:
+        out['swap_limit'] = 'max' if limit == 'max' else integer(limit)
     for filename, names in (
         ('cpu.stat', ('usage_usec', 'throttled_usec')),
         ('memory.stat', ('workingset_refault_file', 'pgmajfault')),
@@ -65,11 +72,13 @@ def metrics(values):
                 out[name] = parsed[name]
     raw = values.get('io.stat')
     if raw is not None:
-        devices = {}
+        devices, seen = {}, set()
+        complete = True
         for line in raw.splitlines():
             dev, *parts = line.split()
-            if not re.fullmatch(r'\d+:\d+', dev) or dev in devices:
+            if not re.fullmatch(r'\d+:\d+', dev) or dev in seen:
                 raise ValueError('invalid io.stat device')
+            seen.add(dev)
             counters = {}
             for part in parts:
                 key, value = part.split('=')
@@ -78,7 +87,13 @@ def metrics(values):
                 counters[key] = integer(value)
             if 'rbytes' in counters:
                 devices[dev] = counters['rbytes']
-        out['read_bytes_by_device'] = devices
+            else:
+                complete = False
+        # Keep observed counters for continuity checks even if the total is unknown.
+        out['read_bytes_known_by_device'] = devices
+        # A partial device set must not masquerade as total read bytes.
+        if complete:
+            out['read_bytes_by_device'] = devices
     for name in ('cpu', 'io', 'memory'):
         raw = values.get(name + '.pressure')
         if raw is None:
@@ -93,7 +108,7 @@ def metrics(values):
     return out
 
 
-def interval(start, end):
+def interval(start, end, *, read_contiguous=True):
     """Deltas between observations of one invocation, not whole-run totals."""
     t0, a = start
     t1, b = end
@@ -101,16 +116,23 @@ def interval(start, end):
     if elapsed <= 0:
         raise ValueError('nonpositive interval')
     d = {'elapsed_ns': elapsed}
-    for key in ('usage_usec', 'throttled_usec', 'workingset_refault_file',
-                'pgmajfault', 'cpu_full_usec', 'io_full_usec', 'memory_full_usec'):
+    for key in CUMULATIVE_KEYS:
         if key not in a or key not in b:
             d[key] = None
         elif b[key] < a[key]:
             raise ValueError('decreasing cumulative counter: ' + key)
         else:
             d[key] = b[key] - a[key]
+    # Adjacent observations must not hide a known decrease just because
+    # another device is incomplete. Across a known gap, identity continuity
+    # is not established by matching endpoint device numbers alone.
+    if read_contiguous:
+        known_a = a.get('read_bytes_known_by_device', {})
+        known_b = b.get('read_bytes_known_by_device', {})
+        if any(known_b[k] < known_a[k] for k in known_a.keys() & known_b.keys()):
+            raise ValueError('decreasing device read counter')
     x, y = a.get('read_bytes_by_device'), b.get('read_bytes_by_device')
-    if not x or not y or x.keys() != y.keys():
+    if not read_contiguous or not x or not y or x.keys() != y.keys():
         d['read_bytes'] = None
     else:
         if any(y[k] < x[k] for k in x):
@@ -138,9 +160,33 @@ def normalize(row):
             or not re.fullmatch(r'[0-9a-f]{32}', invocation) or invocation == '0'*32):
         raise ValueError('invalid invocation identity')
     peak, cap, current = (integer(values[k]) for k in ('memory.peak', 'memory.max', 'memory.current'))
-    if not cap or peak < current or peak > cap:
+    # memory.max may be exceeded temporarily; preserve the adverse observation.
+    if not cap or peak < current:
         raise ValueError('inconsistent finite memory counters')
     return (unit, invocation), (integer(device), integer(inode)), integer(mono), peak, cap, events(values['memory.events']), metrics(values)
+
+
+def collect_cumulative(known, counters):
+    """Retain continuity of scalar counters across missing observations."""
+    for key in CUMULATIVE_KEYS:
+        if key in counters:
+            if key in known and counters[key] < known[key]:
+                raise ValueError('decreasing cumulative counter: ' + key)
+            known[key] = counters[key]
+
+
+def collect_swap(summary, counters):
+    """Sampled gauges, not a lifetime peak or a no-swap guarantee."""
+    if 'swap_current_bytes' in counters:
+        value = counters['swap_current_bytes']
+        previous = summary['max_sampled_current_bytes']
+        summary['current_samples'] += 1
+        summary['max_sampled_current_bytes'] = value if previous is None else max(previous, value)
+    if 'swap_limit' in counters:
+        limit = counters['swap_limit']
+        summary['limit_samples'] += 1
+        if limit not in summary['limits_observed']:
+            summary['limits_observed'].append(limit)
 
 
 def summarize(raw):
@@ -158,12 +204,25 @@ def summarize(raw):
                         or any(a < b for a, b in zip(ev, old['events']))):
                     raise ValueError('identity, limit or counter discontinuity')
                 point = (mono, counters)
+                previous = old['observed_interval']
                 old['latest_interval'] = interval(old['_last'], point)
-                old['observed_interval'] = interval(old['_first'], point)
+                # A known gap or device change cannot disappear when the
+                # endpoint device set happens to match again.
+                read_contiguous = (old['latest_interval']['read_bytes'] is not None
+                                   and (previous is None or previous['read_bytes'] is not None))
+                old['observed_interval'] = interval(old['_first'], point,
+                                                    read_contiguous=read_contiguous)
+                collect_cumulative(old['_known_cumulative'], counters)
+                collect_swap(old['swap_observations'], counters)
                 old.update(last_monotonic_ns=mono, observed_peak_bytes=peak,
                            events=ev, samples=old['samples']+1, _last=point)
             else:
-                groups[key] = dict(unit=key[0], invocation_id=key[1], identity=identity,
+                swap = dict(current_samples=0, max_sampled_current_bytes=None,
+                            limit_samples=0, limits_observed=[])
+                collect_swap(swap, counters)
+                known = {}
+                collect_cumulative(known, counters)
+                groups[key] = dict(swap_observations=swap, _known_cumulative=known, unit=key[0], invocation_id=key[1], identity=identity,
                                    first_monotonic_ns=mono, last_monotonic_ns=mono,
                                    observed_peak_bytes=peak, memory_max_bytes=cap,
                                    events=ev, samples=1, _first=(mono, counters), _last=(mono, counters),
@@ -175,12 +234,13 @@ def summarize(raw):
     for item in groups.values():
         item.pop('_first')
         item.pop('_last')
+        item.pop('_known_cumulative')
         peak, cap = item['observed_peak_bytes'], item['memory_max_bytes']
         item['remaining_bytes'] = cap - peak
         item['events'] = dict(zip(EVENT_KEYS, item['events']))
         ev = item['events']
         item['status'] = ('OOM_OBSERVED' if ev['oom'] or ev['oom_kill'] else
-                          'LIMIT_REACHED_OR_RECLAIM_OBSERVED' if peak == cap or ev['max'] else
+                          'LIMIT_REACHED_OR_RECLAIM_OBSERVED' if peak >= cap or ev['max'] else
                           'NO_LIMIT_EVENT_OBSERVED')
     return {'scope': 'archived_partial_observations_only', 'qualified': False,
             'runs': list(groups.values())}
@@ -197,7 +257,19 @@ def markdown(report):
             row['unit'], row['samples'], row['observed_peak_bytes']/2**20,
             row['memory_max_bytes']/2**20, row['remaining_bytes']/2**20,
             ev['max'], ev['oom'], ev['oom_kill'], row['status']))
-    lines += ['', '## Activité mesurée entre premier et dernier relevés', '',
+    lines += ['', '## Swap — valeurs échantillonnées, pas pic de vie', '',
+              '| Unité | Maximum swap observé (octets) | Relevés usage / total | Limites observées (octets ou max) | Relevés limite / total |',
+              '|---|---:|---:|---|---:|']
+    for row in report['runs']:
+        swap = row['swap_observations']
+        maximum = swap['max_sampled_current_bytes']
+        limits = ', '.join(map(str, swap['limits_observed'])) or 'UNKNOWN'
+        lines.append('| {} | {} | {} / {} | {} | {} / {} |'.format(
+            row['unit'], 'UNKNOWN' if maximum is None else maximum,
+            swap['current_samples'], row['samples'], limits,
+            swap['limit_samples'], row['samples']))
+    lines += ['', 'Un maximum échantillonné nul ne prouve pas une absence de swap entre les relevés. ',
+              '', '## Activité mesurée entre premier et dernier relevés', '',
               '| Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |',
               '|---|---:|---:|---:|---:|---:|---:|']
     def fmt(x, scale=1):

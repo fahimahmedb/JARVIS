@@ -1,0 +1,30 @@
+test_partial_io_device_read_counter_is_unknown (test_m01_resource_report.ReportTests.test_partial_io_device_read_counter_is_unknown) ... FAIL
+
+======================================================================
+FAIL: test_partial_io_device_read_counter_is_unknown (test_m01_resource_report.ReportTests.test_partial_io_device_read_counter_is_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m01-overcap.AtN6JD/tests/test_m01_resource_report.py", line 117, in test_partial_io_device_read_counter_is_unknown
+    self.assertIsNone(d['read_bytes'])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 200 is not None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+test_duplicate_io_device_without_first_read_counter_rejected (test_m01_resource_report.ReportTests.test_duplicate_io_device_without_first_read_counter_rejected) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_io_device_without_first_read_counter_rejected (test_m01_resource_report.ReportTests.test_duplicate_io_device_without_first_read_counter_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m01-overcap.AtN6JD/tests/test_m01_resource_report.py", line 123, in test_duplicate_io_device_without_first_read_counter_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
