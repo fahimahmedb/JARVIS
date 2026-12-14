@@ -1,0 +1,19 @@
+PRIMARY 991 3.13.5 SQLite 3.46.1 IMPACT_EXCERPT 763 0x37e34765 f6a5e72e24c84fbe8f36c96ba3d125c305d35e8dcee5e5cb47baa4f535bbe24d
+test_dangling_run_ledger_requires_reconcile (__main__.ProjectionTest.test_dangling_run_ledger_requires_reconcile) ... FAIL
+
+======================================================================
+FAIL: test_dangling_run_ledger_requires_reconcile (__main__.ProjectionTest.test_dangling_run_ledger_requires_reconcile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-graph-ledger.Vy9iYP/test_m03_graph_projection.py", line 107, in test_dangling_run_ledger_requires_reconcile
+    self.assertEqual(r['status'], 'RECONCILE')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DEV_GRAPH_ONLY' != 'RECONCILE'
+- DEV_GRAPH_ONLY
++ RECONCILE
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
