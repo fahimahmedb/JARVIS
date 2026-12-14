@@ -18,7 +18,8 @@ CREATE TABLE tasks(id TEXT PRIMARY KEY,title TEXT,body TEXT,assignee TEXT,status
  completion_contract TEXT,max_runtime_seconds INTEGER,max_retries INTEGER,
  goal_mode INTEGER,goal_max_turns INTEGER,model_override TEXT,provider_override TEXT,
  reasoning_effort TEXT,skills TEXT,block_kind TEXT,block_recurrences INTEGER,
- scheduled_until INTEGER,tenant TEXT,workspace_path TEXT,branch_name TEXT);
+ scheduled_until INTEGER,tenant TEXT,workspace_path TEXT,branch_name TEXT,
+ workflow_template_id TEXT,current_step_key TEXT);
 CREATE TABLE task_runs(id INTEGER PRIMARY KEY,task_id TEXT,status TEXT,outcome TEXT,
  summary TEXT,metadata TEXT,error TEXT,claim_lock TEXT,worker_pid INTEGER,
  profile TEXT,step_key TEXT,max_runtime_seconds INTEGER,claim_expires INTEGER,
@@ -274,6 +275,30 @@ class RestoreTests(unittest.TestCase):
         report = self.check()
         self.assertIn('RUN_HISTORY_CHANGED', report['issues'])
         self.assertFalse(report['resume_authorized'])
+
+
+    def test_imported_workflow_and_current_step_must_match_source(self):
+        self.db.execute("UPDATE tasks SET workflow_template_id='wf',current_step_key='s2' WHERE id='done'")
+        self.transfer()
+        self.assertEqual(self.check()['verdict'], 'CLEAR_COMPARISON_ONLY')
+        for task, field, altered, expected in (
+            ('done', 'workflow_template_id', 'other', 'wf'),
+            ('done', 'workflow_template_id', None, 'wf'),
+            ('done', 'current_step_key', 'wrong', 's2'),
+            ('done', 'current_step_key', None, 's2'),
+            ('new', 'workflow_template_id', 'invented', None),
+            ('new', 'current_step_key', 'invented', None),
+        ):
+            with self.subTest(task=task, field=field, altered=altered):
+                with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+                    target.execute(f"UPDATE tasks SET {field}=? WHERE id=?", (altered, task))
+                report = self.check()
+                self.assertEqual(report['verdict'], 'BLOCK', report)
+                self.assertIn('TASK_CHANGED:' + task, report['issues'])
+                self.assertFalse(report['resume_authorized'])
+                with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+                    target.execute(f"UPDATE tasks SET {field}=? WHERE id=?", (expected, task))
+                self.assertEqual(self.check()['verdict'], 'CLEAR_COMPARISON_ONLY')
 
 
 if __name__ == '__main__':
