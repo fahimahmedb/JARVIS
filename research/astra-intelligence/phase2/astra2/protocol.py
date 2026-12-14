@@ -208,8 +208,8 @@ def first_body(raw, expected_sha256, *, pristine, expected_tools, dispatched):
             "reasoning_effort",
         }
         require(body.keys() <= allowed)
-        # Hermes pinned diagnostic observed medium; other values remain unqualified.
-        require("reasoning_effort" not in body or body["reasoning_effort"] == "medium")
+        # Native DEV observed none; the pinned diagnostic observed medium.
+        require("reasoning_effort" not in body or body["reasoning_effort"] in ("none", "medium"))
         messages = body["messages"]
         require(type(messages) is list and 1 <= len(messages) <= 64)
         require(
