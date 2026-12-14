@@ -1,0 +1,3 @@
+PID 743 PYTHON 3.13.5 FIXTURES 24 QUERIES 10 LIMITS 3
+PASS independent byte oracle + baseline + candidate: 720 cases, 4 cross-page excerpts, 19 full retained windows
+PASS invalid query/limit: 8 contrasts on both variants
