@@ -230,3 +230,57 @@ def recourse(utilities, switch_costs, signal, *, confirmed, current, running):
                            irreversible=sum(x is not None for x in costs.values())==1,
                            branches=branches)
     return dict(status='DEV_ADVICE', by_commitment=report, execution_authorized=False)
+
+
+def strategic_review(rows, budget, version, *, reserve, due, shared, confirmed_scope,
+                     running, current, additive, evidence, committed=()):
+    """M03 pre-selection only. Preserve sunk proofs. 'shared' maps benefit ID to
+    (tasks, adjustment); evidence is a controller-owned map from ID to the
+    independently attested (base seal, tasks, adjustment, primary receipt).
+    The base seal includes the objective version, which must also name the unit,
+    and cost convention. Deadlines and reserve are hashed separately. Receipts are not authentication."""
+    if running is False:
+        return dict(status='STOP', execution_authorized=False)
+    if running is not True or current is not True:
+        return dict(status='UNKNOWN', execution_authorized=False)
+    try:
+        require(type(rows) is dict and type(shared) is dict and type(evidence) is dict and
+                len(shared)<=64 and type(additive) is bool and type(due) is dict)
+        snapshot = rows.copy()
+        baseline=portfolio(snapshot,budget,version,due=due,reserve=reserve)
+        identity = baseline["scope"]
+        require(confirmed_scope==identity and natural(reserve) and reserve<=budget)
+        require(type(committed) is tuple and len(set(committed))==len(committed)
+                and set(committed)<=snapshot.keys())
+        # No decision can silently reissue or discard work with an unresolved claim.
+        if committed:
+            return dict(status='RECONCILE', open_claims=committed, execution_authorized=False)
+        terms, unbound, receipts = [], [], {}
+        for key,(group,delta) in sorted(shared.items()):
+            require(label(key) and type(group) is tuple and 2 <= len(group) <= len(rows)
+                    and all(x in snapshot for x in group) and len(set(group))==len(group)
+                    and type(delta) is int and abs(delta)<=10**9)
+            bound = evidence.get(key)
+            if (type(bound) is not tuple or len(bound)!=4 or type(bound[2]) is not int
+                    or bound[:3]!=(identity,group,delta) or not label(bound[3])):
+                unbound.append(key)
+            else:
+                require(bound[3] not in receipts.values(),'possible double count')
+                terms.append((group,delta))
+                receipts[key]=bound[3]
+        if (unbound or not shared) and not additive:
+            return dict(status='UNKNOWN', missing=unbound, execution_authorized=False)
+        if unbound:
+            # Partial corrections can be worse than none. Only a confirmed fallback.
+            return dict(status='BASELINE_ONLY', advice=baseline, missing=unbound, execution_authorized=False)
+        advice=(portfolio(snapshot,budget,version,due=due,reserve=reserve,benefits=tuple(terms))
+                if terms else baseline)
+        old={x for x,v in snapshot.items() if all(v[3:])}
+        base_selection=old.union(baseline['plan'])
+        adjusted_baseline=baseline['value']+sum(d for g,d in terms
+                  if set(g)<=base_selection and not set(g)<=old)
+        return dict(status='DEV_ADVICE', baseline=baseline, advice=advice,
+                    conditional_difference=advice['value']-adjusted_baseline, receipts=receipts,
+                    preserved=sorted(old), execution_authorized=False)
+    except (ValueError,TypeError):
+        return dict(status='UNKNOWN',execution_authorized=False)

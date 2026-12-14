@@ -155,3 +155,25 @@ class Consequences(unittest.TestCase):
         self.assertEqual(evaluate((0,1))['pilot']['guarantee'],9)
         self.assertEqual(evaluate((0,'?'))['pilot']['guarantee'],2)
         self.assertTrue(evaluate((0,1))['lock']['irreversible'])
+
+
+class Advisory(unittest.TestCase):
+    def test_receipt_binding(self):
+        from astra2.strategy import strategic_review,seal
+        rows=dict(A=row(1,8),B=row(1,7),C=row(1,6))
+        pin=seal(rows,2,'v')
+        change=(('A','B'),-7)
+        kw=dict(reserve=0,due={},shared={'reuse':change},confirmed_scope=pin,
+                running=True,current=True,additive=True,evidence={'reuse':(pin,*change,'receipt')})
+        def run(**changes):
+            return strategic_review(rows,2,'v',**dict(kw,**changes))
+        self.assertEqual(run()['conditional_difference'],6)
+        self.assertEqual(run(evidence={})['advice']['plan'],('A','B'))
+        self.assertEqual(run(evidence={},additive=False)['status'],'UNKNOWN')
+        self.assertEqual(run(running=False)['status'],'STOP')
+        self.assertEqual(run(committed=('A',))['status'],'RECONCILE')
+        self.assertEqual(run(reserve=1)['status'],'UNKNOWN')
+        self.assertEqual(run(due={'A':0})['status'],'UNKNOWN')
+        self.assertEqual(run(confirmed_scope='stale')['status'],'UNKNOWN')
+        self.assertEqual(run(shared={'reuse':(('A','B'),-8)})['status'],'BASELINE_ONLY')
+        self.assertEqual(run(shared={'x':change,'y':change},evidence=dict.fromkeys(('x','y'),(pin,*change,'r')))['status'],'UNKNOWN')

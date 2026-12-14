@@ -11,7 +11,7 @@ ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from replay import verified_copy, blob, LOG, SCRIPTS
 from astra2.evidence import exposure, visibility
-from astra2.reasoning import fee
+from astra2.domain import interpret
 from astra2.strategy import require
 from tests.transfer import projection
 
@@ -143,10 +143,9 @@ def exercise(root):
                         lambda g,p: g==grant and p==PATH and memory.head()==g.commit)
                     require(verified['claim_status']=='UNKNOWN' and verified['authority_granted'] is False)
             if i in ('D05','D06'):
-                base, rate = (r['excerpt'].split('|')[1].strip() for r in hit['search']['matches'])
-                amount = int(base.removeprefix('base de calcul ').removesuffix(' EUR').replace(' ',''))
-                number, unit = rate.removeprefix('taux applicable ').split()
-                check['fee_eur'] = str(fee(amount,int(number),unit))
+                verdict=interpret(hit,contract='F-3:EUR:integer:unique:v1',current=True)
+                require(verdict['status']=='REPORTED_ONLY' and verdict['amount'][1]==1)
+                check['fee_eur'] = str(verdict['amount'][0])
                 require(check['fee_eur']+' EUR'==case['dev_oracle'])
             data[i+' '+query] = check
     return dict(M01=fields, M01_context=context(), M03=governance(root),M02='synthetic A', M04_M06=data, F29_archived_render=h,
