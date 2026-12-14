@@ -1,0 +1,86 @@
+PRIMARY 493 3.13.5 SQLite 3.46.1 IMPACT_EXCERPT 763 0x37e34765 f6a5e72e24c84fbe8f36c96ba3d125c305d35e8dcee5e5cb47baa4f535bbe24d
+test_closed_run_retains_metadata_without_proving_quiescence (__main__.ProjectionTest.test_closed_run_retains_metadata_without_proving_quiescence) ... FAIL
+test_cycle_returns_unknown (__main__.ProjectionTest.test_cycle_returns_unknown) ... ok
+test_dangling_run_ledger_requires_reconcile (__main__.ProjectionTest.test_dangling_run_ledger_requires_reconcile) ... FAIL
+test_missing_and_external_parents_redacted (__main__.ProjectionTest.test_missing_and_external_parents_redacted) ... FAIL
+test_missing_native_run_ledger_unknown (__main__.ProjectionTest.test_missing_native_run_ledger_unknown) ... ok
+test_native_outgoing_cross_scope_not_disclosed (__main__.ProjectionTest.test_native_outgoing_cross_scope_not_disclosed) ... ERROR
+test_native_scope_and_transitive_invalidation (__main__.ProjectionTest.test_native_scope_and_transitive_invalidation) ... FAIL
+test_requires_existing_read_only_transaction (__main__.ProjectionTest.test_requires_existing_read_only_transaction) ... ok
+test_scope_size_bounded (__main__.ProjectionTest.test_scope_size_bounded) ... ok
+test_unknown_scope_freshness_or_change (__main__.ProjectionTest.test_unknown_scope_freshness_or_change) ... ok
+test_unsettled_claim_even_native_done (__main__.ProjectionTest.test_unsettled_claim_even_native_done) ... FAIL
+
+======================================================================
+ERROR: test_native_outgoing_cross_scope_not_disclosed (__main__.ProjectionTest.test_native_outgoing_cross_scope_not_disclosed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-graph-consolidated.yWhQfr/test_m03_graph_projection.py", line 159, in test_native_outgoing_cross_scope_not_disclosed
+    self.assertEqual(r['recheck_lower_bound'], ['A','B','C'])
+                     ~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'recheck_lower_bound'
+
+======================================================================
+FAIL: test_closed_run_retains_metadata_without_proving_quiescence (__main__.ProjectionTest.test_closed_run_retains_metadata_without_proving_quiescence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-graph-consolidated.yWhQfr/test_m03_graph_projection.py", line 118, in test_closed_run_retains_metadata_without_proving_quiescence
+    self.assertEqual(r['status'], 'DEV_GRAPH_ONLY')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'DEV_GRAPH_ONLY'
+- UNKNOWN
++ DEV_GRAPH_ONLY
+
+
+======================================================================
+FAIL: test_dangling_run_ledger_requires_reconcile (__main__.ProjectionTest.test_dangling_run_ledger_requires_reconcile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-graph-consolidated.yWhQfr/test_m03_graph_projection.py", line 107, in test_dangling_run_ledger_requires_reconcile
+    self.assertEqual(r['status'], 'RECONCILE')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'RECONCILE'
+- UNKNOWN
++ RECONCILE
+
+
+======================================================================
+FAIL: test_missing_and_external_parents_redacted (__main__.ProjectionTest.test_missing_and_external_parents_redacted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-graph-consolidated.yWhQfr/test_m03_graph_projection.py", line 86, in test_missing_and_external_parents_redacted
+    self.assertEqual(r['status'], 'RECONCILE')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'RECONCILE'
+- UNKNOWN
++ RECONCILE
+
+
+======================================================================
+FAIL: test_native_scope_and_transitive_invalidation (__main__.ProjectionTest.test_native_scope_and_transitive_invalidation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-graph-consolidated.yWhQfr/test_m03_graph_projection.py", line 69, in test_native_scope_and_transitive_invalidation
+    self.assertEqual(r['status'], 'DEV_GRAPH_ONLY')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'DEV_GRAPH_ONLY'
+- UNKNOWN
++ DEV_GRAPH_ONLY
+
+
+======================================================================
+FAIL: test_unsettled_claim_even_native_done (__main__.ProjectionTest.test_unsettled_claim_even_native_done)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-graph-consolidated.yWhQfr/test_m03_graph_projection.py", line 97, in test_unsettled_claim_even_native_done
+    self.assertEqual(r['status'], 'RECONCILE')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNKNOWN' != 'RECONCILE'
+- UNKNOWN
++ RECONCILE
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.017s
+
+FAILED (failures=5, errors=1)
