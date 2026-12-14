@@ -1,0 +1,8 @@
+PID 487 PYTHON 3.13.5 SUBJECT_SHA256 668a94646ddaea0e485e4ffb4ffcab1cf3e72c09e211d927ea354c36c637a14a
+test_per_get_timeout_keeps_remaining_call_not_revoked (__main__.Review.test_per_get_timeout_keeps_remaining_call_not_revoked) ... GET_TIMEOUT charged_then_distinct_success
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.203s
+
+OK
