@@ -94,3 +94,42 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
                 "remaining_duration": None, "business_value": None, "remaining_budget": None}
     except (sqlite3.Error, ImportError, ValueError, TypeError, KeyError, IndexError, AttributeError):
         return unknown
+
+
+def project_critical_path(conn, *, project_id, tenant, scope_attested, snapshot_current,
+                          changed, impact_fn, durations, targets, deadline,
+                          timing_attested, critical_path_fn):
+    """DEV S01 handoff to existing Astra critical_path; no scheduler or authority.
+
+    The caller must independently bind remaining durations and the relative
+    deadline (same time unit) to the same current scoped snapshot. None means
+    unknown; native done/archived status is never converted into zero duration.
+    `timing_attested` is a caller precondition, not an attestation mechanism.
+    Results are dependency-only lower bounds under unlimited parallel capacity,
+    not ETA, resource feasibility, completed-work proof or permission to act.
+    """
+    report = project_graph(conn, project_id=project_id, tenant=tenant,
+                           scope_attested=scope_attested, snapshot_current=snapshot_current,
+                           changed=changed, impact_fn=impact_fn)
+    report.update(timing_status="UNKNOWN", timing_by_target=None)
+    if report["status"] == "UNKNOWN" or timing_attested is not True:
+        return report
+    try:
+        graph = report["graph"]
+        if (type(durations) is not dict or durations.keys() != graph.keys()
+                or not callable(critical_path_fn)):
+            return report
+        # All invalidation seeds and their visible descendants are already
+        # in the existing recheck set, including redacted/missing parents.
+        # Do not discard independent target paths or expose external IDs.
+        recheck = set(report["recheck_lower_bound"])
+        if not recheck <= graph.keys():
+            return report
+        safe = {k: None if k in recheck else v for k, v in durations.items()}
+        by_target = critical_path_fn(graph, safe, targets, deadline)
+        if any(row["earliest"] is not None for row in by_target.values()):
+            report["timing_status"] = "DEV_LOWER_BOUND_ONLY"
+        report["timing_by_target"] = by_target
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError):
+        return report
+    return report
