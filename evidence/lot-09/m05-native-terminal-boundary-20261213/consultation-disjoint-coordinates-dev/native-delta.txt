@@ -1,0 +1,14 @@
+      (d: typeof sample) => {
+        // Different queries on LF lines need the minimum number of separator bytes.
+        d.document.source_bytes = 100; d.document.segment_count = 1
+        const first = { line: 2, column: 1, excerpt_start_column: 1, excerpt: 'A', excerpt_truncated: false, start_byte: 10, end_byte: 11, pages: [0] }
+        const second = { ...first, line: 4, excerpt: 'B', start_byte: 12, end_byte: 13 }
+        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first] }, { query: 'B', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [second] }]
+      },
+      (d: typeof sample) => {
+        // Adjacent scalar windows on one line must have adjacent UTF-8 byte intervals.
+        d.document.source_bytes = 4000; d.document.segment_count = 1
+        const first = { line: 2, column: 1, excerpt_start_column: 1, excerpt: 'A' + '😀'.repeat(239), excerpt_truncated: true, start_byte: 1000, end_byte: 1957, pages: [0] }
+        const second = { ...first, column: 301, excerpt_start_column: 241, excerpt: 'x'.repeat(60) + 'B', start_byte: 1958, end_byte: 2019 }
+        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first] }, { query: 'B', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [second] }]
+      },
