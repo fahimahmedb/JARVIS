@@ -1,0 +1,36 @@
+# DEV support — verified immutable Git tree metadata reuse
+
+## Scope and reason
+Independent M04/M06/M01 support, not a new controller, scheduler or persistent cache. Base PR24 `8480f771924b92b7b098ba5fe3086d753c7c2e64`; exact original reader `de6eb508a645715e12a81c69dacde5f9a61255de`, controller `9c313184dc8369403ac34fb83a95d5c4469914c7`. M04 T03 business scope #7697777387/#7697791967, separate M06 reference #7698065312, T04 technical admission remains BLOCK #7698284783. No oracle content accessed, no live mission or runtime credential.
+
+The existing read_document issues HEAD + commit + one GET per path component + blob + HEAD for every page/search. A bounded, concrete request shape is all 18 document pages plus one literal find for each of the 7 permitted paths, not a claim about a future model's actual requests. 25 requests need 143 GETs without reuse, above the existing GhReadOnlyGet maximum 128. Even the 18 pages alone require 99 GETs. No change to a contractual gate, provider limits or model's context.
+
+## Implementation and challenge
+Two product candidates on isolated support branch: reader blob `222358327cd8f796a91a9e3cd3efea2c7bf838fd` and controller `0ba9a83d3bdc655f5b3603d786f6dd0321d448a6` (commits b3101b8246df782675d1677fd1711dc60e30a729 / abd3311472ac8d5ee127d2422e093025ebe7475f). Default reader remains non-caching, explicit opt-in only in existing guarded_document_controller. Reuse verified, detached immutable tree mappings keyed by tree SHA, per reader and lifetime only, FIFO with aggregate 16 trees / 4096 entries / 1048576 canonical tree bytes and protected counters. These are storage accounting caps, not measured Python RSS. No persistent state, source text, blob, HEAD, commit, credential, authority, grant, result or admission cached. No network request removed other than duplicate immutable trees. Both HEAD calls, commit mapping, regular path and exact grant, blob response length and Git object hash, all current STOP/guard/budget checks remain. Git tree hash does not bind API size metadata; normalized size is untrusted and the blob size/data checks remain. Tree cache is not proof of fresh remote tree response, revocation latency, server commit authenticity, authority, read-only permission, or OS STOP. Untrusted API tree metadata can fail closed; content mutation at a new ref refuses.
+
+Counterexamples exercised: corrupt tree cannot enter cache, warmed cache still refuses scope/HEAD drift before and after and same-size blob corruption, mutation of returned tree and source API object cannot change verified metadata, parallel reads remain bounded, oversize entries are not retained, actual warm-controller revocation and escaped closure cause no further children. No additional GitHub endpoint or credential handling.
+
+## Actual tests
+New test blob `a1cf0978e1a98ad13c0f661f370b14b6f7241017`, commit a5686e86e13c2a4a69f2928f1d1a2c42d084ffe5. Actual isolated Chat container Python 3.13.5. Complete original/candidate reader and controller files and original tests `a9bc739cba5fba73f6582f46c9c63b0e000487d9`, `d70797bbc0cbf5c762fbf391c5c28ff3f4c29da4` rehashed against exact Git blobs. Dependencies limited to exact document-related prefix of memory.py (`d2082b3e6d81836a878d6eea5275d28a628ce542`, 8931 B, FNV32 07727d96, SHA256 b0074e7b9d9b1bcd208d15d2ccc5b584ec27db798b2108f0fa12b6a5cda32ecf), exact _request/document_result prefix of hermes_document.py (`4857a3b005410efa0966114c4c3d4b968278a6fc`, 3566 B, FNV32 e993b7e5, SHA256 9a94b99126ce856ea6389ae45a1cfc813faf4e2735c81ccb92fcd9c742b4b686), exact core constants/Refusal/digest and model strict_json functions as excerpts. No whole-repository test claimed. Real Git repositories in temporary fixtures, synthetic API objects, real bounded subprocesses emitting static synthetic JSON; no network, GitHub token, project source text, model, Oracle/Mac/AMD. First combined run PID594 hit terminal time limit during long mission test; no overall PASS counted. Replaced only slow Python subprocess fixture with equivalent shell/cat static JSON, corrected a quoting SyntaxError before functional execution; no product change. Separate completed runs:
+- PID2183 exit0, one differential mission test: baseline unrestricted fixture 143 GETs; real synthetic children stopped after 128 at 22/25; candidate 107 children, 25/25 equivalent results, 50 HEAD, 25 commits, 25 blobs, 7 trees, warm STOP refused. 36 fewer required calls (25.17%); 21 calls spare under max128, no latency/energy/network/quality gain claimed. Terminal `fbcb61dcfaf97cbad0e2851be66074dc2bd4b1e3`.
+- PID2588 exit0, 30/30: existing original reader/transport/controller regression classes 14, enabled reader regressions 7, 9 cache-specific tests. Same seven regressions are exercised with cache disabled/enabled, not independent capabilities. Terminal `5eeccb5cdc7a1107799b0508720dd5456dec0bce`.
+Reproduce in a complete trusted candidate checkout: `PYTHONPATH=.:tests python -B -m unittest test_m04_github_reader.GhGetTests test_m04_github_reader.GitHubReaderTests test_m04_controller.ControllerTests test_m04_verified_tree_cache.EnabledReaderRegression test_m04_verified_tree_cache.CacheTests test_m04_verified_tree_cache.MissionBudgetTests`. The current local runs used exact limited dependencies described above.
+
+## Actual mission metadata fit, not a runtime run
+Development GitHub GET only at main `a37eb27c860acc6eba3ed2d859dc284f0a334f46`. Root tree `6a545a702a869bb0e5642b642c5f7047e40048bb`; seven permitted paths' blob pins and byte sizes independently matched. Seven untruncated trees needed:
+
+| Prefix | Tree SHA | Entries | Canonical encoded bytes (computed) |
+|---|---|---:|---:|
+| / | 6a545a702a869bb0e5642b642c5f7047e40048bb | 16 | 554 |
+| docs | 4420c71d07fb7d088b36a7e8cb794743733709e9 | 16 | 608 |
+| docs/oracle | de8e95dc84ec808fd1266fd938072243146fef16 | 11 | 410 |
+| docs/oracle/reuse | 04c1b6746fb3a93c940266f443f7241a99574926 | 3 | 111 |
+| docs/lot-06 | 149d5a7535c8ac283dd71c90f206cc88f27c8eb7 | 4 | 168 |
+| evidence | c3082132392482f1f676da0d2fdbaa3f1330078a | 13 | 427 |
+| evidence/lot-06 | d90055b216cc23cb02c2478b25da5c1dccb7d55b | 2 | 84 |
+| Total | — | 65 | 2362 |
+
+Seven trees fit the proposed bounds (not a measured heap size). Tree bytes calculated from mode/name/SHA metadata, no independent rehash of actual remote tree here; candidate verifies at runtime. Shape calculation: MANDAT 9167 B/1 page/depth1; ROADMAP 9702/1/1; ETAT 183581/12/1; CAPABILITES 13688/1/4; SFD 1219/1/3; DELIVERY 559/1/3; tests-focused 565/1/3. No oracle, no grant issuance, no real runtime access. If the admitted grant changes or additional requests are needed, budget must still be checked in real context; 107 is conditional for this exact path/request shape, not a promise of complete mission.
+
+## Handoff
+REUSE candidate by M04 at next actually admitted real controller boundary; M06 F29 and M01 cost accounting may consume measured contrast only if compatible. No merge, activation, real credential, host, T03 or T04 execution, new gate, extra cost or change to project state. T04 admission/STOP/independence and R4/C2 restrictions remain. The previously frozen wire schema support is distinct and remains to compose only in its admitted context. Do not treat this cache as a way to increase the physical request limit or evade a refusal.
