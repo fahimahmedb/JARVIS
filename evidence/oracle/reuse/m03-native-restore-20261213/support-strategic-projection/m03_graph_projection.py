@@ -18,7 +18,7 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
     `impact_fn` is the existing Astra strategy.impact, not a dispatcher.
     """
     unknown = {"status": "UNKNOWN", "execution_authorized": False,
-               "verified_completion": "UNKNOWN"}
+               "verified_completion": "UNKNOWN", "quiescence": "UNKNOWN"}
     if (scope_attested is not True or snapshot_current is not True
             or not all(type(x) is str and 0 < len(x) <= 256 and x.strip()
                        for x in (project_id, tenant))
@@ -29,9 +29,11 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
         if not conn.in_transaction or conn.execute("PRAGMA query_only").fetchone()[0] != 1:
             return unknown
         rows = conn.execute(
-            "SELECT id,status,current_run_id IS NOT NULL OR claim_lock IS NOT NULL "
-            "OR worker_pid IS NOT NULL FROM tasks WHERE project_id=? AND tenant=? "
-            "ORDER BY id LIMIT ?", (project_id, tenant, MAX_TASKS + 1)).fetchall()
+            "SELECT t.id,t.status,t.current_run_id IS NOT NULL OR t.claim_lock IS NOT NULL "
+            "OR t.worker_pid IS NOT NULL OR EXISTS (SELECT 1 FROM task_runs r "
+            "WHERE r.task_id=t.id AND (r.ended_at IS NULL OR r.status='running')) "
+            "FROM tasks t WHERE t.project_id=? AND t.tenant=? "
+            "ORDER BY t.id LIMIT ?", (project_id, tenant, MAX_TASKS + 1)).fetchall()
         if not 0 < len(rows) <= MAX_TASKS:
             return unknown
         if any(type(r[0]) is not str or not 0 < len(r[0]) <= 256 or not r[0].strip()
