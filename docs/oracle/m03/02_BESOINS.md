@@ -11,7 +11,7 @@ H06 : démontrer deux réveils naturels au moins, traitement puis idle, interrup
 
 ## Exigences complémentaires — M03 stratégique
 
-Source OWNER 2026-12-13, extension M03 puis ordre d'inscription durable 03h49. [ADR-0005, delta stratégique initial](https://github.com/fahimahmedb/JARVIS/blob/29c41534a5ea14fca32c7ec300f93039b9fef609/decisions/ADR-0005.md). Statut de cette révision : spécification M03 versionnée sur branche, PREPARATION_ONLY, revue indépendante et intégration main non acquises. Aucun droit de déploiement.
+Source OWNER 2026-12-13, extension M03 puis ordre d'inscription durable 03h49. [ADR-0005, delta stratégique initial](https://github.com/fahimahmedb/JARVIS/blob/29c41534a5ea14fca32c7ec300f93039b9fef609/decisions/ADR-0005.md). Statut historique de la livraison initiale : spécification M03 versionnée sur branche, PREPARATION_ONLY, revue indépendante alors non acquise. Le contenu a été repris sur main au commit 69b774ddc297a3612d604c8e63928c8298f0bcc1 ; présence documentaire vérifiée, revue indépendante et qualification runtime non démontrées. Aucun droit de déploiement.
 
 M02 réel (couple runtime/modèle, C2/proof et contrat gelé) est prérequis d'activation ; BLOCK_REAL_M02 maintenu tant que la qualification réelle n'est pas prouvée. Aucune dépense ou effet Quant. [ADR-0004](../../../decisions/ADR-0004.md) et [ADR-0005](../../../decisions/ADR-0005.md) gouvernent le choix natif ; la SFD GPT-OSS historique reste PARK. Pas de deuxième ordonnanceur, file, base ou canon. Les critères H01–H06 restent une référence et ne sont ni abrogés ni réputés réussis par ce delta.
 
@@ -33,3 +33,6 @@ Acceptation : huit familles discriminantes, comparaison D/F/A à ressources comp
 S08 : clarifier intentions matérielles, options réversibles, coût d'opportunité et seuil de suffisance ; proposer abandon/réduction de scope ou priorisation différente sans autorité implicite.
 S09 : détecter risques avancés, occasions et dépendances latentes, mesurer fausses alertes et risques manqués ; une prévision doit être conditionnelle et sourcée.
 S10 : optimiser valeur de portefeuille et minutes OWNER, pas volume d'activité ; mesurer supervision, correction, coordination, délai et rework, communiquer décision/alternatives/conséquences. S08–S10 -> T9–T11.
+
+## Portée actuelle de l'acceptation
+S01–S10 sont complémentaires aux H01–H06 ; les onze familles T1–T11 sont nécessaires à la couverture prospective de M03 (T1–T8 = couverture initiale). Référentiel de niveau unique : [M02-INT01–08 et N1–N5](../m02/03_SFD.md). Ne pas confondre résultat organisationnel utile, gain de routage et niveau N4 : la revendication de direction senior exige en outre la référence qualifiée indépendante, le scope, les marges, la généralisation et les preuves définis par M02. M04/M06 gardent leur validation spécifique. Si la référence est absente, le niveau reste UNKNOWN même si les tests fonctionnels réussissent. Les liens détaillés INT/M02/T figurent dans [SFD](03_SFD.md). Aucun critère historique n'est diminué.
