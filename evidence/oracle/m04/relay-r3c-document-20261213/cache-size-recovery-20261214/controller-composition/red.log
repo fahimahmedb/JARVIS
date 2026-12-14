@@ -1,0 +1,21 @@
+test_explicit_recovery_page_and_search_same_controller (test_controller_size_recovery.ControllerRecoveryTests.test_explicit_recovery_page_and_search_same_controller) ... ERROR
+
+======================================================================
+ERROR: test_explicit_recovery_page_and_search_same_controller (test_controller_size_recovery.ControllerRecoveryTests.test_explicit_recovery_page_and_search_same_controller)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-size-48Kzzo/test_controller_size_recovery.py", line 40, in test_explicit_recovery_page_and_search_same_controller
+    row=read(self.f.grant,self.page)
+  File "/tmp/m04-size-48Kzzo/jarvis/m04_controller.py", line 52, in result_reader
+    return document_result(grant, args, active_reader.read_document, running)
+  File "/tmp/m04-size-48Kzzo/jarvis/hermes_document.py", line 52, in document_result
+    doc=reader(grant,path)
+  File "/tmp/m04-size-48Kzzo/jarvis/github_document.py", line 160, in read_document
+    raise Refusal("GITHUB_BLOB_INVALID")
+jarvis.core.Refusal: GITHUB_BLOB_INVALID
+
+----------------------------------------------------------------------
+Ran 1 test in 0.101s
+
+FAILED (errors=1)
+PROCESS_EXIT=1
