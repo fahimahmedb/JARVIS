@@ -1,0 +1,19 @@
+[Reading last 14 lines (total: 14 lines)]
+
+PASS_EXACT_EXISTING_SUDO_PERMISSION
+PASS_EXACT_HTTP_COMPILE_AND_PIN 7b05fac617f62af74c93862fcf7ee7b0dbcee7bec407cc1e1e6ab3fcd6b09022 53574
+PASS_NEW_BUNDLE_AND_DOM_RECEIPTS_RECONCILED
+PASS_STAGED_CLOSED_FIXTURE_AND_M04_EXPORT
+PASS_STAGED_EIGHT_MODULES_REUSE_DASHBOARD
+M05_GATEWAY_UNIT jarvis-m05-gateway-c30wjyw1.service
+M05_GATEWAY_EXIT 0 SECONDS 22.148
+M05_GATEWAY_RECEIPT {"anonymous_status": 401, "bad_pin": 503, "closed_routes": {"GET /api/dashboard/plugins/rescan": 404, "GET /api/peer/fixture": 404, "GET /api/sessions": 404, "GET /api/status?profile=foreign": 404, "POST /api/profiles": 404, "POST /api/status": 404, "POST /api/webapp/socket-ticket?socket=gateway": 404}, "gate_engaged": true, "listener_closed": true, "login": 200, "private_network_admitted": false, "providers": ["basic"], "renderer_assets": [{"bytes": 3276443, "path": "assets/browser-transport-DIWTSXBk.js", "sha256": "c98c058cfcbacd0a64f1fef78da636a3f482be5c1ba861f7dcbf3dbcbaa7a095"}, {"bytes": 8488, "path": "assets/index-Kr9kQByd.js", "sha256": "c401e4a9c1aab5007e9b5fafbdb131b33fd24832259762d9cb532c0472588a6d"}, {"bytes": 3168970, "path": "assets/main-Da6CMAFd.js", "sha256": "eaa822ad1df589daf151b7ff96a7ca31bf1c14ecf7e17378da7da70a29775f8d"}, {"bytes": 958, "path": "assets/rolldown-runtime-C_s2cVnS.js", "sha256": "5ad20d115dde331d723fdd7ddcbe48abe8e074b3f8fae1f40f70b7894cf87ad3"}, {"bytes": 468666, "path": "assets/tokens-DGDu5aAc.css", "sha256": "52f5931a50168be8416d8ef041ddc0bb22f9997d52a6c8b0de2c96014eea3f7f"}, {"bytes": 288939, "path": "assets/vendor-react-C8z5hhWX.js", "sha256": "80a94119baaf44331e8371162d4a70f52780a9deb23707ec1a6eabe3af9fcbe0"}, {"bytes": 9159, "path": "assets/m05-consultation-view-CxuGxk0o.js", "sha256": "b94071d3115c7ba0706426efb507ec8ecaddab0f22392644facda8deca7d4354"}, {"bytes": 3959, "path": "assets/button-B3DMzaml.js", "sha256": "ce88c97d79040325da7cda5b5d193856208208de8784c03e477b887d3be59cb4"}, {"bytes": 120660, "path": "assets/icons-Cn2_z0tr.js", "sha256": "473a1f6192eab5b4974041ff3f92cc1273bf925927fe147e3c283f0702ccb654"}, {"bytes": 728, "path": "assets/atom-DPaP1HVd.js", "sha256": "2380bfdfa80a27e9fe6cdf0478a017251530d7f2dfa2b8dc1b90700e2af5f0cd"}, {"bytes": 480, "path": "assets/icons-D6uws6fS.css", "sha256": "ce70744b331cfe5d56ef860dcdcfdbb8a068c11f03ed03147efe6635f97c50b8"}, {"bytes": 131, "path": "assets/utils-BnzyoCM_.js", "sha256": "a07d3094c4fc12681e5a28da326a0451d503d7dbc7d93afd866d6cc718e0823f"}, {"bytes": 350235, "path": "assets/vendor-md-BKVj-QXG.js", "sha256": "32b000e03a79f5705134ce942d3441e1a92d527d2cf0177494cda6113a6b6c19"}, {"bytes": 27158, "path": "assets/bundle-mjs-Dvhef5Db.js", "sha256": "e5e4ddc39e717b4e0830b1a2746add527f648fd50c57bb5a1a1325baaf17b6e7"}, {"bytes": 3802, "path": "assets/dist-N5WvAKEf.js", "sha256": "13a3066b6012ee51417c9ad04d33c367e5c6e5a53250a8338dd8d350af1fad04"}], "revoked_status": 401, "sign_out_ok": true, "source_unchanged": true, "status_under_stop": {"barrier": "UNKNOWN", "document_sha256": "f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61", "execution": "UNKNOWN", "fleet": "PRESENT_OBSERVED", "http": 200, "model_coverage": "EXCERPTS_ONLY", "profile": "ABSENT_OBSERVED", "quiescence": "UNKNOWN", "rows": 2, "source": "PINNED_CLOSED_DEV"}, "surface": "webapp", "ui_projection_rendered": false, "websocket": 403}
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+PASS_OWN_TRANSIENT_CLEANUP
+M05_GATEWAY_TERMINAL_RC 0
+PASS_OWN_OVERLAY_CLEANUP
+✅ Process completed with exit code 0 (runtime: 22.43s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
