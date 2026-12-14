@@ -1,0 +1,6 @@
+# M05 — PASS_SCOPE_M05_SERVER_FAILURE_RECOVERY_DEV_ONLY
+
+Candidat exact b98e569f635597d8f5cf5a63660de4f85ee58592, inchangé, issu de #7708470029. Nouveau contre-test des rejets précoces sur transport HTTP loopback réel, distinct des annulations initiées côté client et du délai simulé.
+Node 22.16.0 PID1030, fetch/Response HTTP réels, serveur local éphémère. Trois cas (fermeture socket avant en-têtes, fermeture serveur après en-têtes 200 et corps partiel sans EOF, JSON invalide complet). Une lecture initiale ready, puis loading/unavailable à la panne, deux requêtes seulement avant récupération explicite, signal client non annulé avant échéance, troisième requête ready. 3/3 exit0 ; sockets détruites et server.listening=false en finally. Pas de panne tardive réelle ni navigateur, Hermes, iPhone ou réseau distant. NO_CHANGE_REQUIRED pour ces trois frontières.
+Archive 05362112683ae65b0a31db7719ad9ed100025ce3, JSON gzip des fichiers base64, roundtrip local exact; test e0b6208b323a8e81076b97f37b24efd42f707035, journal 949a1f167022948d68f23121d0ea647e6d322d8f. Reproduction: compiler core exact comme dans RECEIPT.md, M05_CORE=chemin absolu du JS compilé node --test server-failure.test.cjs.
+Aucun nouveau code, seuil, hôte, droit, coût, build, merge, main/ETAT, activation. C01/C10 PARTIAL; revue indépendante du delta cumulé et voie/enveloppe de build autorisée dues.
