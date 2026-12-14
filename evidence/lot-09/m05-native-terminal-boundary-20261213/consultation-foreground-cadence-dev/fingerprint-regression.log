@@ -1,0 +1,55 @@
+TAP version 13
+# (node:1650) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1650) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: optional digest that never settles does not prevent ready consultation after bounded wait
+ok 1 - optional digest that never settles does not prevent ready consultation after bounded wait
+  ---
+  duration_ms: 9.978041
+  type: 'test'
+  ...
+# Subtest: periodic recheck after fallback is one GET, new proof starts closed and 503 stops cadence
+ok 2 - periodic recheck after fallback is one GET, new proof starts closed and 503 stops cadence
+  ---
+  duration_ms: 3.017201
+  type: 'test'
+  ...
+# Subtest: suspend aborts optional wait without publishing received but late result
+ok 3 - suspend aborts optional wait without publishing received but late result
+  ---
+  duration_ms: 2.750941
+  type: 'test'
+  ...
+# Subtest: new 401 while previous digest pending wins and old result cannot reappear
+ok 4 - new 401 while previous digest pending wins and old result cannot reappear
+  ---
+  duration_ms: 3.37706
+  type: 'test'
+  ...
+# Subtest: rejected or oversize digest degrades only the open preference
+ok 5 - rejected or oversize digest degrades only the open preference
+  ---
+  duration_ms: 19.630444
+  type: 'test'
+  ...
+# Subtest: dispose during digest aborts optional wait and prevents scheduled reads
+ok 6 - dispose during digest aborts optional wait and prevents scheduled reads
+  ---
+  duration_ms: 7.178577
+  type: 'test'
+  ...
+# Subtest: pending HTTP still expires at existing eight-second bound, no fingerprint attempted
+ok 7 - pending HTTP still expires at existing eight-second bound, no fingerprint attempted
+  ---
+  duration_ms: 4.082086
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 297.768833

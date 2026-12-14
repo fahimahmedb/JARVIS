@@ -1,0 +1,91 @@
+TAP version 13
+# (node:1474) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1474) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: pagehide cannot be undone by online focus visible or manual refresh before pageshow
+ok 1 - pagehide cannot be undone by online focus visible or manual refresh before pageshow
+  ---
+  duration_ms: 117.083375
+  type: 'test'
+  ...
+# Subtest: blur cannot be undone by online visible pageshow or manual refresh before focus
+ok 2 - blur cannot be undone by online visible pageshow or manual refresh before focus
+  ---
+  duration_ms: 41.728067
+  type: 'test'
+  ...
+# Subtest: both lifecycle suspensions must be released in either event order
+ok 3 - both lifecycle suspensions must be released in either event order
+  ---
+  duration_ms: 29.365981
+  type: 'test'
+  ...
+# Subtest: foreground restoration still requires visible and online
+ok 4 - foreground restoration still requires visible and online
+  ---
+  duration_ms: 34.67712
+  type: 'test'
+  ...
+# Subtest: logout remains terminal for all foreground signals and periodic reads
+ok 5 - logout remains terminal for all foreground signals and periodic reads
+  ---
+  duration_ms: 32.839867
+  type: 'test'
+  ...
+# Subtest: periodic reads resume only after the actual paired foreground event
+ok 6 - periodic reads resume only after the actual paired foreground event
+  ---
+  duration_ms: 21.243076
+  type: 'test'
+  ...
+# Subtest: signed-out and unavailable copy describes display, not memory erasure
+ok 7 - signed-out and unavailable copy describes display, not memory erasure
+  ---
+  duration_ms: 21.301074
+  type: 'test'
+  ...
+# Subtest: unmount detaches paired lifecycle listeners and cancels periodic read
+ok 8 - unmount detaches paired lifecycle listeners and cancels periodic read
+  ---
+  duration_ms: 24.602229
+  type: 'test'
+  ...
+# Subtest: resume burst shares the pending read without aborting or adding GETs
+ok 9 - resume burst shares the pending read without aborting or adding GETs
+  ---
+  duration_ms: 32.683069
+  type: 'test'
+  ...
+# Subtest: resume burst cannot extend the original eight second request deadline
+ok 10 - resume burst cannot extend the original eight second request deadline
+  ---
+  duration_ms: 18.04699
+  type: 'test'
+  ...
+# Subtest: resume during periodic pending read shares it but manual refresh still supersedes
+ok 11 - resume during periodic pending read shares it but manual refresh still supersedes
+  ---
+  duration_ms: 14.599345
+  type: 'test'
+  ...
+# Subtest: suspension aborts shared read and corresponding resume does not wait for old promise
+ok 12 - suspension aborts shared read and corresponding resume does not wait for old promise
+  ---
+  duration_ms: 22.736791
+  type: 'test'
+  ...
+# Subtest: resume burst cannot discard a pending 401 or cause periodic retry after it
+ok 13 - resume burst cannot discard a pending 401 or cause periodic retry after it
+  ---
+  duration_ms: 15.824605
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 751.187055
