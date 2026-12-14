@@ -104,7 +104,7 @@ def metrics(values):
     return out
 
 
-def interval(start, end):
+def interval(start, end, *, read_contiguous=True):
     """Deltas between observations of one invocation, not whole-run totals."""
     t0, a = start
     t1, b = end
@@ -121,7 +121,7 @@ def interval(start, end):
         else:
             d[key] = b[key] - a[key]
     x, y = a.get('read_bytes_by_device'), b.get('read_bytes_by_device')
-    if not x or not y or x.keys() != y.keys():
+    if not read_contiguous or not x or not y or x.keys() != y.keys():
         d['read_bytes'] = None
     else:
         if any(y[k] < x[k] for k in x):
@@ -184,8 +184,14 @@ def summarize(raw):
                         or any(a < b for a, b in zip(ev, old['events']))):
                     raise ValueError('identity, limit or counter discontinuity')
                 point = (mono, counters)
+                previous = old['observed_interval']
                 old['latest_interval'] = interval(old['_last'], point)
-                old['observed_interval'] = interval(old['_first'], point)
+                # A known gap or device change cannot disappear when the
+                # endpoint device set happens to match again.
+                read_contiguous = (old['latest_interval']['read_bytes'] is not None
+                                   and (previous is None or previous['read_bytes'] is not None))
+                old['observed_interval'] = interval(old['_first'], point,
+                                                    read_contiguous=read_contiguous)
                 collect_swap(old['swap_observations'], counters)
                 old.update(last_monotonic_ns=mono, observed_peak_bytes=peak,
                            events=ev, samples=old['samples']+1, _last=point)
