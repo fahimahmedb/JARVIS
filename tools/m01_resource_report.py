@@ -13,6 +13,8 @@ from pathlib import Path
 
 MAX_BYTES = 2 * 1024 * 1024
 EVENT_KEYS = ('max', 'oom', 'oom_kill')
+CUMULATIVE_KEYS = ('usage_usec', 'throttled_usec', 'workingset_refault_file',
+                   'pgmajfault', 'cpu_full_usec', 'io_full_usec', 'memory_full_usec')
 
 
 def integer(value):
@@ -114,8 +116,7 @@ def interval(start, end, *, read_contiguous=True):
     if elapsed <= 0:
         raise ValueError('nonpositive interval')
     d = {'elapsed_ns': elapsed}
-    for key in ('usage_usec', 'throttled_usec', 'workingset_refault_file',
-                'pgmajfault', 'cpu_full_usec', 'io_full_usec', 'memory_full_usec'):
+    for key in CUMULATIVE_KEYS:
         if key not in a or key not in b:
             d[key] = None
         elif b[key] < a[key]:
@@ -165,6 +166,15 @@ def normalize(row):
     return (unit, invocation), (integer(device), integer(inode)), integer(mono), peak, cap, events(values['memory.events']), metrics(values)
 
 
+def collect_cumulative(known, counters):
+    """Retain continuity of scalar counters across missing observations."""
+    for key in CUMULATIVE_KEYS:
+        if key in counters:
+            if key in known and counters[key] < known[key]:
+                raise ValueError('decreasing cumulative counter: ' + key)
+            known[key] = counters[key]
+
+
 def collect_swap(summary, counters):
     """Sampled gauges, not a lifetime peak or a no-swap guarantee."""
     if 'swap_current_bytes' in counters:
@@ -202,6 +212,7 @@ def summarize(raw):
                                    and (previous is None or previous['read_bytes'] is not None))
                 old['observed_interval'] = interval(old['_first'], point,
                                                     read_contiguous=read_contiguous)
+                collect_cumulative(old['_known_cumulative'], counters)
                 collect_swap(old['swap_observations'], counters)
                 old.update(last_monotonic_ns=mono, observed_peak_bytes=peak,
                            events=ev, samples=old['samples']+1, _last=point)
@@ -209,7 +220,9 @@ def summarize(raw):
                 swap = dict(current_samples=0, max_sampled_current_bytes=None,
                             limit_samples=0, limits_observed=[])
                 collect_swap(swap, counters)
-                groups[key] = dict(swap_observations=swap, unit=key[0], invocation_id=key[1], identity=identity,
+                known = {}
+                collect_cumulative(known, counters)
+                groups[key] = dict(swap_observations=swap, _known_cumulative=known, unit=key[0], invocation_id=key[1], identity=identity,
                                    first_monotonic_ns=mono, last_monotonic_ns=mono,
                                    observed_peak_bytes=peak, memory_max_bytes=cap,
                                    events=ev, samples=1, _first=(mono, counters), _last=(mono, counters),
@@ -221,6 +234,7 @@ def summarize(raw):
     for item in groups.values():
         item.pop('_first')
         item.pop('_last')
+        item.pop('_known_cumulative')
         peak, cap = item['observed_peak_bytes'], item['memory_max_bytes']
         item['remaining_bytes'] = cap - peak
         item['events'] = dict(zip(EVENT_KEYS, item['events']))
