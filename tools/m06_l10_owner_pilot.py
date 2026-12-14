@@ -18,12 +18,12 @@ PINS = {
     "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
     "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
     "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
-    "jarvis/memory.py": "d2082b3e6d81836a878d6eea5275d28a628ce542",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
     "tools/recovered_skill_guards.py": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
     "deploy/hermes/upstream-reference/MANIFEST.json": "f74b68036915ae1d359068860e4eebada03d9fe6",
     NATIVE+"sources.py": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
     NATIVE+"_hermes_home.py": "072f4680c4fdf8059ca68c7930f303023ee92411",
-    "tools/m06_l10_receipt_dev.py": "457b1c8c70240cc6608a1c1221e63dd31f8b8165",
+    "tools/m06_l10_receipt_dev.py": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
     "tools/m06_l10_receipt_dev_test.py": "f3546c85b30745335437e66680527a358c74a89d",
 }
 
