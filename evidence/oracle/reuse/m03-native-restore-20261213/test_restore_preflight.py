@@ -21,6 +21,8 @@ CREATE TABLE tasks(id TEXT PRIMARY KEY,title TEXT,body TEXT,assignee TEXT,status
  scheduled_until INTEGER,tenant TEXT,workspace_path TEXT,branch_name TEXT);
 CREATE TABLE task_runs(id INTEGER PRIMARY KEY,task_id TEXT,status TEXT,outcome TEXT,
  summary TEXT,metadata TEXT,error TEXT,claim_lock TEXT,worker_pid INTEGER,
+ profile TEXT,step_key TEXT,max_runtime_seconds INTEGER,claim_expires INTEGER,
+ worker_started_at INTEGER,started_at INTEGER NOT NULL DEFAULT 1,
  ended_at INTEGER,last_heartbeat_at INTEGER);
 CREATE TABLE task_links(parent_id TEXT,child_id TEXT);
 CREATE TABLE task_events(id INTEGER PRIMARY KEY,task_id TEXT,run_id INTEGER,kind TEXT,payload TEXT,created_at INTEGER);
@@ -31,7 +33,7 @@ CREATE TABLE kanban_notify_subs(task_id TEXT,chat_id TEXT);
 
 class RestoreTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
+        self.tmp = tempfile.TemporaryDirectory(dir=str(Path(tempfile.gettempdir()).resolve()))
         self.addCleanup(self.tmp.cleanup)
         self.src = Path(self.tmp.name) / 'source.db'
         self.dst = Path(self.tmp.name) / 'restored.db'
@@ -204,6 +206,75 @@ class RestoreTests(unittest.TestCase):
         report = self.check()
         self.assertEqual(report['verdict'], 'BLOCK')
         self.assertIn('new', report['reconcile_task_ids'])
+
+
+    def test_imported_task_local_state_must_be_scrubbed(self):
+        self.transfer()
+        for field, value, clean in (
+            ("session_id", "fixture-session", None),
+            ("project_id", "fixture-project", None),
+            ("last_heartbeat_at", 42, None),
+            ("consecutive_failures", 1, 0),
+            ("last_failure_error", "fixture-error", None),
+            ("consecutive_failures", None, 0),
+        ):
+            with self.subTest(field=field, value=value):
+                with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+                    target.execute(f"UPDATE tasks SET {field}=? WHERE id='new'", (value,))
+                before = (self.src.read_bytes(), self.dst.read_bytes())
+                report = self.check()
+                self.assertEqual(report["verdict"], "BLOCK", report)
+                self.assertIn("TARGET_LOCAL_STATE:new:" + field, report["issues"])
+                self.assertFalse(report["resume_authorized"])
+                self.assertEqual(before, (self.src.read_bytes(), self.dst.read_bytes()))
+                with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+                    target.execute(f"UPDATE tasks SET {field}=? WHERE id='new'", (clean,))
+                report = self.check()
+                self.assertEqual(report["verdict"], "CLEAR_COMPARISON_ONLY", report)
+                self.assertFalse(report["resume_authorized"])
+
+
+    def test_completed_run_lineage_must_be_preserved(self):
+        self.db.execute("UPDATE task_runs SET profile='fixture-profile',step_key='step-1',"
+                        "max_runtime_seconds=60,claim_expires=300,worker_started_at=120,"
+                        "started_at=100,ended_at=140,last_heartbeat_at=130 WHERE id=1")
+        self.transfer()
+        self.assertEqual(self.check()['verdict'], 'CLEAR_COMPARISON_ONLY')
+        for field, altered, expected in (
+            ('profile', 'other-profile', 'fixture-profile'), ('step_key', 'step-2', 'step-1'),
+            ('max_runtime_seconds', 600, 60), ('claim_expires', 301, 300),
+            ('worker_started_at', 121, 120), ('started_at', 101, 100),
+            ('ended_at', 141, 140), ('last_heartbeat_at', 131, 130),
+        ):
+            with self.subTest(field=field):
+                with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+                    target.execute(f"UPDATE task_runs SET {field}=? WHERE id=1", (altered,))
+                report = self.check()
+                self.assertEqual(report['verdict'], 'BLOCK', report)
+                self.assertIn('RUN_HISTORY_CHANGED', report['issues'])
+                self.assertFalse(report['resume_authorized'])
+                with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+                    target.execute(f"UPDATE task_runs SET {field}=? WHERE id=1", (expected,))
+                self.assertEqual(self.check()['verdict'], 'CLEAR_COMPARISON_ONLY')
+
+    def test_interrupted_run_scrub_end_and_heartbeat(self):
+        self.db.execute("INSERT INTO task_runs(id,task_id,status,started_at,last_heartbeat_at) "
+                        "VALUES(2,'new','running',100,110)")
+        self.transfer()
+        self.assertEqual(self.check()['issues'], [])
+        self.assertEqual(self.check()['reconcile_task_ids'], ['new'])
+        with contextlib.closing(sqlite3.connect(self.dst)) as target:
+            end = target.execute('SELECT ended_at FROM task_runs WHERE id=2').fetchone()[0]
+        for altered in ('NULL', '99', "'invalid'"):
+            with self.subTest(ended_at=altered):
+                self.mutate_target(f'UPDATE task_runs SET ended_at={altered} WHERE id=2')
+                self.assertIn('RUN_EXPORT_END_INVALID:2', self.check()['issues'])
+        with contextlib.closing(sqlite3.connect(self.dst)) as target, target:
+            target.execute('UPDATE task_runs SET ended_at=?,last_heartbeat_at=110 WHERE id=2', (end,))
+        report = self.check()
+        self.assertIn('RUN_HISTORY_CHANGED', report['issues'])
+        self.assertFalse(report['resume_authorized'])
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
