@@ -1,0 +1,20 @@
+PRIMARY_PID 524 PYTHON 3.13.5 HTTPX 0.28.1
+test_error_response_no_capture (__main__.ExchangeTests.test_error_response_no_capture) ... ok
+test_exact_capture_and_native_hook_preserved (__main__.ExchangeTests.test_exact_capture_and_native_hook_preserved) ... ok
+test_exception_preserved (__main__.ExchangeTests.test_exception_preserved) ... ok
+test_existing_request_hook_mutation_observed_after_hook (__main__.ExchangeTests.test_existing_request_hook_mutation_observed_after_hook) ... ok
+test_hook_drift_preserves_other_hooks (__main__.ExchangeTests.test_hook_drift_preserves_other_hooks) ... ok
+test_later_response_hook_mutation_invalidates (__main__.ExchangeTests.test_later_response_hook_mutation_invalidates) ... ok
+test_nested_and_nonadmitted_scope (__main__.ExchangeTests.test_nested_and_nonadmitted_scope) ... ok
+test_observer_does_not_read_response_stream (__main__.ExchangeTests.test_observer_does_not_read_response_stream) ... ok
+test_redirect_not_observed (__main__.ExchangeTests.test_redirect_not_observed) ... ok
+test_stream_and_oversize_not_observed (__main__.ExchangeTests.test_stream_and_oversize_not_observed) ... ok
+test_transport_exception_is_not_retried (__main__.ExchangeTests.test_transport_exception_is_not_retried) ... ok
+test_two_requests_no_attribution (__main__.ExchangeTests.test_two_requests_no_attribution) ... ok
+test_wrong_endpoint_and_missing_pair (__main__.ExchangeTests.test_wrong_endpoint_and_missing_pair) ... ok
+test_wrong_thread_invalidates (__main__.ExchangeTests.test_wrong_thread_invalidates) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.025s
+
+OK
