@@ -1,8 +1,8 @@
 """Compile only, never execute a host envelope. Local peer/verdict tests."""
 import ast, hashlib, json, os, sys, threading, textwrap, types
 from pathlib import Path
-PIN="f37651142814edb7f187065c40efac4d2e9fe9fc"
-PINS=((1356,0x763c1ca1),(1732,0xd37dcf9d),(3427,0xa6cdbecd),(824,0x87752905))
+PIN="3304873bd353e06eeae0cc38908302ee6cabab4a"
+PINS=((1356,0x763c1ca1),(1732,0xd37dcf9d),(3521,0x9ae9f587),(824,0x87752905))
 def need(ok,label):
     if not ok: raise RuntimeError(label)
 def blob(raw): return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
