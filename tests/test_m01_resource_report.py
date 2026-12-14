@@ -178,3 +178,26 @@ class ReportTests(unittest.TestCase):
         self.assertIsNone(run['observed_interval']['read_bytes'])
         self.assertEqual(run['observed_interval']['usage_usec'], 30)
         self.assertEqual(run['latest_interval']['read_bytes'], 40)
+
+    def test_partial_io_observed_reset_still_rejected(self):
+        a,b = row(1,50), row(2,80)
+        a['values']['io.stat'] = '8:0 rbytes=100\n8:1 wbytes=5'
+        b['values']['io.stat'] = '8:0 rbytes=90\n8:1 wbytes=15'
+        with self.assertRaises(ValueError):
+            report.summarize(archive(a,b))
+
+    def test_common_device_reset_with_changed_device_set_rejected(self):
+        a,b = row(1,50), row(2,80)
+        a['values']['io.stat'] = '8:0 rbytes=100\n8:1 rbytes=5'
+        b['values']['io.stat'] = '8:0 rbytes=90\n8:2 rbytes=15'
+        with self.assertRaises(ValueError):
+            report.summarize(archive(a,b))
+
+    def test_returning_device_after_gap_does_not_invent_continuity(self):
+        a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+        for r,device,count in ((a,'8:0',100),(b,'8:1',200),
+                               (c,'8:0',50),(d,'8:0',90)):
+            r['values']['io.stat'] = f'{device} rbytes={count}'
+        run = report.summarize(archive(a,b,c,d))['runs'][0]
+        self.assertIsNone(run['observed_interval']['read_bytes'])
+        self.assertEqual(run['latest_interval']['read_bytes'],40)
