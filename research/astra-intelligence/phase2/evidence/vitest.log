@@ -1,11 +1,10 @@
 
- RUN  v3.2.6 /workspace/scratch/dom/vitest-0zbNqf
+ RUN  v4.1.12 /workspace/scratch/dom/vitest-OBPbWD
 
- ✓ m05-consultation-view.test.tsx (6 tests) 207ms
 
  Test Files  1 passed (1)
       Tests  6 passed (6)
-   Start at  01:06:46
-   Duration  1.18s (transform 149ms, setup 0ms, collect 285ms, tests 207ms, environment 391ms, prepare 87ms)
+   Start at  01:32:30
+   Duration  1.50s (transform 189ms, setup 0ms, import 352ms, tests 242ms, environment 750ms)
 
-Reversal byte-identical
+Reversal byte-identical | real Button, cn | no CSS, fetch double, unused Slot/Loader blocked

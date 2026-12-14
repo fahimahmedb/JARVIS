@@ -1,1 +1,2 @@
+M04 find_many -> M05 | 10/10 | D01-D08 exact projections and two alternative lookups, byte-checked
 M05 React + linkedom | 5/5 DOM | original M04, U+2028, child failure, inert markup, false DONE | no CSS, Button substitute, fetch double

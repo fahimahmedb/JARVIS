@@ -6,7 +6,7 @@ const {join} = require('node:path')
 const strict = require('node:assert/strict')
 const ts = require('typescript')
 const {parseHTML} = require('linkedom')
-const git = (...args) => execFileSync('git', args, {encoding:'utf8'})
+const git = (...args) => execFileSync('git', ['--no-lazy-fetch',...args], {encoding:'utf8'})
 const m05 = 'c7fb8a25d051887cf08191c817a42bfc5a8bf65f:evidence/lot-09/m05-native-terminal-boundary-20261213/'
 const m04 = '680394a40a6f242ab995309318b05d0f6aabb7cd:evidence/oracle/m04/relay-r3c-document-20261213/'
 const read = (ref, pin) => {
@@ -79,6 +79,16 @@ async function run(){
     await render(s)
   }
   await render({...sample,verified_completion:'DONE'})
+  const views=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-I','-B','connect.py','--views']))
+  const pins=JSON.parse(require('node:fs').readFileSync('evidence/connect.json')).M04_M05_wires
+  strict.equal(views.length,10)
+  strict.deepEqual(views.map(x=>x.key),Object.keys(pins))
+  for (const {key,wire,sha256} of views) {
+    strict.equal(sha(wire),pins[key])
+    strict.equal(sha256,pins[key])
+    await render({...sample,document:JSON.parse(wire),document_sha256:sha256})
+  }
+  console.log('M04 find_many -> M05 | 10/10 | D01-D08 exact projections and two alternative lookups, byte-checked')
   console.log('M05 React + linkedom | 5/5 DOM | original M04, U+2028, child failure, inert markup, false DONE | no CSS, Button substitute, fetch double')
 }
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>rmSync(tmp,{recursive:true,force:true}))

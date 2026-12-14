@@ -88,6 +88,30 @@
       }
     }
   },
+  "M05": {
+    "overlay": "ce7e09d3c34effc2911538413b8a71acb1799d30",
+    "shell_only": {
+      "m05-consultation-core.ts": "a27405c205f2ee66993ca49c2ca33c897a53b888",
+      "m05-consultation-projection.fixture.json": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+      "m05-consultation-view.test.tsx": "1c82e25de821b0bf2d18583c82b6eb4eaf84875a",
+      "m05-consultation-view.tsx": "29b28f2e1e67da7512d2a2b55f406efa02ed7488"
+    },
+    "with_tests": "6902b0c94c5764dbce76fd768a71efddb5416c4f",
+    "reversed": true,
+    "build": false
+  },
+  "M04_M05_wires": {
+    "D01 R-7": "e40a312353ffb59aeb23ad6904000d7a877c1cc6e0a280d8983ce4308b9a33de",
+    "D02 R-7": "e0d76537c90f326b45021fd648eecaa45d7de5ed8ad06e5cabaf5d0a759e6fee",
+    "D03 lot 41": "fb90e50d9240caf4688cadca9f1055608c0898a3a984ec780aaed59f319e4fbc",
+    "D04 lot 41": "5863b906cbc609ca670a0f183be1f2a396612cf48983c5e119c5f93084d9c80a",
+    "D05 F-3": "18fbb80cabfdc99d5f56385cc01ec6decc0194359929cc251771f9c6163ba7c1",
+    "D06 F-3": "73db5405d6af5c2fc6a531071d982e7db4725f20543f20f78e162d1cb1333103",
+    "D07 A-9": "a8a3ecd9dd8d3a1ca7d55e2242642fc245d8e0170106e87cf735fb02298b6a78",
+    "D07 décision définitive": "7b0243fc9be66fff494fe87c07680265570f30d5eecff4451477cbfc87f15743",
+    "D08 A-9": "92761c119009d954874577dfeb5cd29227f09fe9eb9261da326a4adb7b3bc374",
+    "D08 décision définitive": "3be62e037e87e3d68842b2febf1567183815ee11c83431af88c006af5121a3f5"
+  },
   "M02": "synthetic A",
   "M04_M06": {
     "D01 R-7": {

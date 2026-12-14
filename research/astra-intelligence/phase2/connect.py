@@ -36,6 +36,53 @@ def git(ref):
     return subprocess.check_output(["git", "--no-lazy-fetch", "show", ref], cwd=ROOT)
 
 
+def overlay():
+    """Only the four new shell files. Never apply the release patch to a checkout."""
+    base = "fb89b5c9115cdb3f7eb2195554c4b9a6e6983d03:evidence/lot-09/m05-native-terminal-boundary-20261213/"
+    fixture = "680394a40a6f242ab995309318b05d0f6aabb7cd:evidence/oracle/m04/relay-r3c-document-20261213/consultation-projection.json"
+    combined = git(base + "m05-native-consultation-source-overlay.patch")
+    original = git(base + "renderer_consultation.patch")
+    require(blob(combined) == "ce7e09d3c34effc2911538413b8a71acb1799d30")
+    require(blob(original) == "b3c9ac682a6379be56ad80c2e9916e29348710ad")
+    path = Path("apps/desktop/src/app/shell")
+    name = "m05-consultation-view.test.tsx"
+
+    def apply(root, patch, *options):
+        subprocess.run(
+            ["git", "apply", "--no-index", *options, "-"], input=patch, cwd=root, check=True
+        )
+
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+        for root, patch in ((a, original), (b, combined)):
+            apply(root, patch, "--include=" + str(path) + "/*")
+        old, new = Path(a) / path, Path(b) / path
+        (old / name).write_bytes(git(base + name))
+        (old / "m05-consultation-projection.fixture.json").write_bytes(git(fixture))
+
+        def files(root):
+            return {k.name: blob(k.read_bytes()) for k in sorted(root.iterdir())}
+
+        pins = files(new)
+        require(
+            files(old) == pins
+            and len(pins) == 4
+            and pins[name] == "1c82e25de821b0bf2d18583c82b6eb4eaf84875a"
+        )
+        test_patch = (HERE / "patches/m05-dom.diff").read_bytes()
+        apply(new, test_patch)
+        changed = files(new)
+        require(changed[name] != pins[name])
+        apply(new, test_patch, "-R")
+        require(files(new) == pins)
+        return dict(
+            overlay=blob(combined),
+            shell_only=pins,
+            with_tests=changed[name],
+            reversed=True,
+            build=False,
+        )
+
+
 def governance(root):
     """Use current M03 DEV comparison reports as evidence filters, never grants."""
     from astra2.strategy import impact, portfolio
@@ -138,7 +185,7 @@ def context():
     )
 
 
-def exercise(root):
+def exercise(root, views=None):
     verified_copy(ROOT, root)
     for path, (ref, pin) in PINS.items():
         raw = git(ref + ":" + path)
@@ -148,7 +195,7 @@ def exercise(root):
     from jarvis.memory import document_page
     from jarvis.hermes_document import document_result, _checked_projection
     from tools.m06_l10_native_find_dev import verify_find_receipt
-    from tools.m06_l10_receipt_dev_test import fixture, PATH
+    from tools.m06_l10_receipt_dev_test import fixture, PATH, ENV
     from tools.m01_mission_timing import summarize
     from tools.m02_pilot_reference import reference, parse_pilot_json, pilot_task
     from examples import mission_fields
@@ -179,6 +226,9 @@ def exercise(root):
     )
     require(trace == "EXPOSURE_ONLY")
     data = {}
+    # Reproducible synthetic commit IDs in the isolated M06 fixture only.
+    ENV.update(GIT_AUTHOR_DATE="2026-12-13T00:00:00Z", GIT_COMMITTER_DATE="2026-12-13T00:00:00Z")
+    wires = {}
     for case in projection():
         i, doc = case["id"], case["document"]
         _, memory, grant = fixture(root, i.lower(), doc)
@@ -219,11 +269,28 @@ def exercise(root):
                 check["fee_eur"] = str(verdict["amount"][0])
                 require(check["fee_eur"] + " EUR" == case["dev_oracle"])
             data[i + " " + query] = check
+            # A *separate* M04 find_many request for M05. No conversion into
+            # a single-query M06 receipt or hidden controller context.
+            batch = dict(path=PATH, commit=grant.commit, find_many=[query])
+            result = document_result(grant, batch, memory.read_document, lambda: True)
+            wire = _checked_projection(grant, batch, result)
+            require(result["searches"] == [hit["search"]] and result["source_blob"] == case["blob"])
+            require(result["source_sha256"] == case["sha256"])
+            for excerpt in result["searches"][0]["matches"]:
+                require(
+                    doc.encode()[excerpt["start_byte"] : excerpt["end_byte"]].decode()
+                    == excerpt["excerpt"]
+                )
+            wires[i + " " + query] = hashlib.sha256(wire.encode()).hexdigest()
+            if views is not None:
+                views.append(dict(key=i + " " + query, wire=wire, sha256=wires[i + " " + query]))
     return dict(
         M01=fields,
         M01_partial=telemetry,
         M01_context=context(),
         M03=governance(root),
+        M05=overlay(),
+        M04_M05_wires=wires,
         M02="synthetic A",
         M04_M06=data,
         F29_archived_render=h,
@@ -235,4 +302,7 @@ def exercise(root):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
-        print(json.dumps(exercise(Path(tmp)), indent=2, ensure_ascii=False))
+        require(sys.argv[1:] in ([], ["--views"]))
+        views = [] if sys.argv[1:] else None
+        report = exercise(Path(tmp), views)
+        print(json.dumps(report if views is None else views, indent=2, ensure_ascii=False))
