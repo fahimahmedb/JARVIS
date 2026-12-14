@@ -137,6 +137,7 @@ def _checked_projection(grant,args,row):
         queries=[args["find"]] if key=="search" else args["find_many"]
         searches=[row[key]] if key=="search" else row[key]
         need(type(searches) is list and len(searches)==len(queries))
+        observed=[]
         for query,search in zip(queries,searches):
             need(type(search) is dict and set(search)=={"query","matching_lines","shown","omitted","selection","matches"})
             n,k,om=search["matching_lines"],search["shown"],search["omitted"]
@@ -177,6 +178,17 @@ def _checked_projection(grant,args,row):
                             possible=True
                             break
                     need(possible)
+                # Overlapping coordinates in one response must agree, even across queries.
+                for other_line,other_first,other_txt,other_lo,other_hi in observed:
+                    start=max(first,other_first)
+                    end=min(first+len(txt),other_first+len(other_txt))
+                    if line==other_line and start<end:
+                        need(txt[start-first:end-first]==other_txt[start-other_first:end-other_first]
+                             and lo+len(txt[:start-first].encode("utf-8"))
+                                 ==other_lo+len(other_txt[:start-other_first].encode("utf-8")))
+                    else:
+                        need(max(lo,other_lo)>=min(hi,other_hi))
+                observed.append((line,first,txt,lo,hi))
                 previous=line
                 previous_end=hi
     wire=json.dumps(row,ensure_ascii=False,separators=(",",":"))
