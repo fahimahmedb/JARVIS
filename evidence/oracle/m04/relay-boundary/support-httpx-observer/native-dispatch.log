@@ -1,0 +1,19 @@
+PRIMARY_PID 862 PYTHON 3.13.5 HTTPX 0.28.1
+PIN_FULL exchange_capture.py 497adf4b73ad20d3642852bb8eac51aceecca74b
+PIN_FULL chat_completion_headers.py 7bf461aac85dafe9b743c96157568a451cd95cf9
+PIN_EXTRACT_CODEPOINTS native_dispatch_excerpt.py 2402 edc4630a
+PIN_EXTRACT_CODEPOINTS sdk_bypass_excerpt.py 756 f285c1f6
+test_exact_native_plain_path (__main__.BridgeTests.test_exact_native_plain_path) ... ok
+test_extra_factory_contrast_never_promotes_first_capture (__main__.BridgeTests.test_extra_factory_contrast_never_promotes_first_capture) ... ok
+test_factory_error_propagates_without_dispatch_retry (__main__.BridgeTests.test_factory_error_propagates_without_dispatch_retry) ... ok
+test_nonadmitted_client_preserves_existing_call (__main__.BridgeTests.test_nonadmitted_client_preserves_existing_call) ... ok
+test_other_native_modes_preserve_factory_signature (__main__.BridgeTests.test_other_native_modes_preserve_factory_signature) ... ok
+test_provider_facade_keeps_existing_direct_call (__main__.BridgeTests.test_provider_facade_keeps_existing_direct_call) ... ok
+test_transport_status_exception_preserved_and_detached (__main__.BridgeTests.test_transport_status_exception_preserved_and_detached) ... ok
+test_unobservable_sdk_client_still_dispatches (__main__.BridgeTests.test_unobservable_sdk_client_still_dispatches) ... ok
+test_wrong_expected_endpoint_does_not_change_route (__main__.BridgeTests.test_wrong_expected_endpoint_does_not_change_route) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+OK
