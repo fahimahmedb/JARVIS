@@ -1,0 +1,15 @@
+[Reading last 10 lines (total: 10 lines)]
+
+PASS_EXACT_EXISTING_SUDO_PERMISSION
+PASS_EXACT_CLOSED_REHEARSAL_COMPILE 21d931dd77f19816a009852305ac5939cfb6231d0a89fae13f1ead6c9b713df5 57236
+PASS_NEW_BUNDLE_AND_DOM_RECEIPTS_RECONCILED
+PASS_STAGED_CLOSED_FIXTURE_AND_M04_EXPORT
+PASS_STAGED_EIGHT_MODULES_REUSE_DASHBOARD
+M05_GATEWAY_UNIT jarvis-m05-gateway-hszvhm18.service
+PASS_CLOSED_NATIVE_HTTPS_ORIGIN_COOKIE_REHEARSAL {"anonymous": 401, "login": 200, "host_rejected": 400, "secure_httponly_host_cookies": true, "status": 200, "hostile_logout": 403, "revoked": 401, "same_namespace": true, "real_tls": false, "serve_open": false}
+PASS_OWN_CLOSED_REHEARSAL_CLEANUP
+PASS_SCOPE_M05_NATIVE_HTTPS_ORIGIN_UDS_CLOSED_ONLY
+PASS_OWN_OVERLAY_CLEANUP
+✅ Process completed with exit code 0 (runtime: 22.03s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
