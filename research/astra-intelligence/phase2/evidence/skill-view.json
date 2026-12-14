@@ -1,0 +1,19 @@
+{
+  "exact": "fef109d8f0a331e4ea6910643405b0ef4b02af853c2cbfa7bba06641df7ce4bb",
+  "body_bytes": 2023,
+  "full_json_bytes": 2657,
+  "stub_bytes": 379,
+  "dedup": true,
+  "after_replacement": "FULL",
+  "after_reset": "FULL",
+  "fresh_session": "FULL",
+  "same_size_change": "DRIFT",
+  "restored": "EXPOSURE_ONLY",
+  "disabled_refused": true,
+  "empty_profile_before_after": true,
+  "observed_preprocessing": 7,
+  "counter_double_events": 12,
+  "blocked_events": [],
+  "model": false,
+  "qualification": false
+}
