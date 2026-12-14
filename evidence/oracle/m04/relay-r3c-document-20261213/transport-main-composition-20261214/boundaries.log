@@ -1,0 +1,32 @@
+PID 1717 PYTHON 3.13.5
+PIN_OK jarvis/__init__.py 58 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN_OK jarvis/memory.py 15032 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN_OK jarvis/github_document.py 14106 d1996d6c76e9366dd77b43d192ac7f2497d992ca
+PIN_OK tests/test_m04_github_reader.py 10470 a9bc739cba5fba73f6582f46c9c63b0e000487d9
+PIN_OK jarvis/core.py 1816 2294b0278c165a819e1a6d8ff51e2f3cb02b873a
+PIN_OK jarvis/model.py 849 255f62e685083eb60b3e2e790f62400e046b55aa
+TEST_PIN tests/test_m04_transport_boundaries.py 12865 9403c5426c54dcf934203cf04a8487764fc3e7a4
+test_bounded_fifo_and_oversize_tree_not_retained (test_m04_transport_boundaries.CacheTests.test_bounded_fifo_and_oversize_tree_not_retained) ... ok
+test_cached_reads_preserve_main_search_projection (test_m04_transport_boundaries.CacheTests.test_cached_reads_preserve_main_search_projection) ... ok
+test_concurrent_reads_preserve_content_and_bounds (test_m04_transport_boundaries.CacheTests.test_concurrent_reads_preserve_content_and_bounds) ... ok
+test_failed_tree_verification_is_never_cached (test_m04_transport_boundaries.CacheTests.test_failed_tree_verification_is_never_cached) ... ok
+test_invalid_cache_configuration_refused (test_m04_transport_boundaries.CacheTests.test_invalid_cache_configuration_refused) ... ok
+test_tree_cache_is_immutable_and_detached_from_transport (test_m04_transport_boundaries.CacheTests.test_tree_cache_is_immutable_and_detached_from_transport) ... ok
+test_warm_cache_blob_still_hash_checked (test_m04_transport_boundaries.CacheTests.test_warm_cache_blob_still_hash_checked) ... ok
+test_warm_cache_head_drift_before_and_after (test_m04_transport_boundaries.CacheTests.test_warm_cache_head_drift_before_and_after) ... ok
+test_warm_cache_wrong_grant_rejected_before_get (test_m04_transport_boundaries.CacheTests.test_warm_cache_wrong_grant_rejected_before_get) ... ok
+test_warm_read_still_fetches_head_commit_blob_head (test_m04_transport_boundaries.CacheTests.test_warm_read_still_fetches_head_commit_blob_head) ... ok
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_transport_boundaries.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... STOP_CHILD_REAPED False 0.809212
+STOP_CHILD_REAPED True 0.663375
+ok
+test_nominal_guard_and_timeout_not_extended (test_m04_transport_boundaries.GuardTests.test_nominal_guard_and_timeout_not_extended) ... ok
+test_observed_deadline_before_spawn_keeps_call_debited (test_m04_transport_boundaries.GuardTests.test_observed_deadline_before_spawn_keeps_call_debited) ... ok
+test_result_cutoff_after_parser_even_without_optional_guard (test_m04_transport_boundaries.GuardTests.test_result_cutoff_after_parser_even_without_optional_guard) ... ok
+test_strict_false_exception_and_sticky_refusal_before_spawn (test_m04_transport_boundaries.GuardTests.test_strict_false_exception_and_sticky_refusal_before_spawn) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 4.415s
+
+OK
+TRANSPORT_BOUNDARIES 15 failures 0 errors 0 skips 0
+PROCESS_EXIT=0

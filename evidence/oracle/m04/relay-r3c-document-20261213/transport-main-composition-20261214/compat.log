@@ -1,0 +1,31 @@
+PID 1253 PYTHON 3.13.5
+PIN_OK jarvis/__init__.py 58 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN_OK jarvis/memory.py 15032 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN_OK jarvis/github_document.py 14106 d1996d6c76e9366dd77b43d192ac7f2497d992ca
+PIN_OK tests/test_m04_github_reader.py 10470 a9bc739cba5fba73f6582f46c9c63b0e000487d9
+PIN_OK jarvis/core.py 1816 2294b0278c165a819e1a6d8ff51e2f3cb02b873a
+PIN_OK jarvis/model.py 849 255f62e685083eb60b3e2e790f62400e046b55aa
+test_concrete_command_get_only_and_explicit_env (test_m04_github_reader.GhGetTests.test_concrete_command_get_only_and_explicit_env) ... ok
+test_explicit_total_budget_and_invalid_json (test_m04_github_reader.GhGetTests.test_explicit_total_budget_and_invalid_json) ... ok
+test_response_limit_and_errors_do_not_leak (test_m04_github_reader.GhGetTests.test_response_limit_and_errors_do_not_leak) ... ok
+test_drift_before_and_after (test_m04_github_reader.GitHubReaderTests.test_drift_before_and_after) ... ok
+test_exact_membership_and_pagination (test_m04_github_reader.GitHubReaderTests.test_exact_membership_and_pagination) ... ok
+test_same_blob_other_path_not_granted (test_m04_github_reader.GitHubReaderTests.test_same_blob_other_path_not_granted) ... ok
+test_symlink_and_empty (test_m04_github_reader.GitHubReaderTests.test_symlink_and_empty) ... ok
+test_tree_forgery_truncation_and_duplicate (test_m04_github_reader.GitHubReaderTests.test_tree_forgery_truncation_and_duplicate) ... ok
+test_wrong_blob_and_size (test_m04_github_reader.GitHubReaderTests.test_wrong_blob_and_size) ... ok
+test_wrong_grant_and_commit_mapping (test_m04_github_reader.GitHubReaderTests.test_wrong_grant_and_commit_mapping) ... ok
+test_drift_before_and_after (__main__.EnabledReaderRegression.test_drift_before_and_after) ... ok
+test_exact_membership_and_pagination (__main__.EnabledReaderRegression.test_exact_membership_and_pagination) ... ok
+test_same_blob_other_path_not_granted (__main__.EnabledReaderRegression.test_same_blob_other_path_not_granted) ... ok
+test_symlink_and_empty (__main__.EnabledReaderRegression.test_symlink_and_empty) ... ok
+test_tree_forgery_truncation_and_duplicate (__main__.EnabledReaderRegression.test_tree_forgery_truncation_and_duplicate) ... ok
+test_wrong_blob_and_size (__main__.EnabledReaderRegression.test_wrong_blob_and_size) ... ok
+test_wrong_grant_and_commit_mapping (__main__.EnabledReaderRegression.test_wrong_grant_and_commit_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.027s
+
+OK
+TRANSPORT_COMPAT 17 failures 0 errors 0 skips 0
+PROCESS_EXIT=0

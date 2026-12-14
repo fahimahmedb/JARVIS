@@ -15,6 +15,8 @@ import stat
 import subprocess
 import time
 import threading
+from collections import OrderedDict
+from types import MappingProxyType
 from pathlib import Path
 from .core import Refusal, MAX_BYTES
 from .model import strict_json
@@ -24,6 +26,10 @@ REPO=re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}\Z")
 MAX_TREE_ENTRIES=4096
 MAX_TREE_DEPTH=16
 MAX_RESPONSE_BYTES=2*1024*1024
+# Per-controller, non-persistent cache of content-addressed tree metadata only.
+MAX_CACHED_TREES=16
+MAX_CACHED_TREE_ENTRIES=4096
+MAX_CACHED_TREE_BYTES=1024*1024
 MODES={"040000":"tree","100644":"blob","100755":"blob","120000":"blob","160000":"commit"}
 
 def _repo_valid(repo):
@@ -34,10 +40,15 @@ def _sha(value):
 
 class GitHubDocumentReader:
     """Controller-injected GET transport; scope is fixed to one repository and main."""
-    def __init__(self,repo,project,get_json):
-        if not _repo_valid(repo) or not isinstance(project,str) or not callable(get_json):
+    def __init__(self,repo,project,get_json,*,cache_verified_trees=False):
+        if (not _repo_valid(repo) or not isinstance(project,str) or not callable(get_json)
+                or type(cache_verified_trees) is not bool):
             raise Refusal("GITHUB_READER_SCOPE")
         self.repo,self.project,self._get=repo,project,get_json
+        self._cache_verified_trees=cache_verified_trees
+        self._tree_cache=OrderedDict()
+        self._tree_lock=threading.Lock()
+        self._cached_entries=self._cached_bytes=0
 
     def _object(self,suffix):
         obj=self._get("repos/"+self.repo+"/git/"+suffix)
@@ -56,6 +67,11 @@ class GitHubDocumentReader:
     def _tree(self,oid):
         if not _sha(oid):
             raise Refusal("GITHUB_TREE_INVALID")
+        if self._cache_verified_trees:
+            with self._tree_lock:
+                cached=self._tree_cache.get(oid)
+                if cached is not None:
+                    return cached[0]
         obj=self._object("trees/"+oid)
         entries=obj.get("tree")
         if (obj.get("sha")!=oid or obj.get("truncated") is not False
@@ -84,7 +100,29 @@ class GitHubDocumentReader:
         actual=hashlib.sha1(("tree "+str(len(data))+chr(0)).encode()+data).hexdigest()
         if actual!=oid:
             raise Refusal("GITHUB_TREE_IDENTITY_MISMATCH")
-        return result
+        if not self._cache_verified_trees:
+            return result
+        # Only the name, mode, type and object id are tree-hash bound. Size is
+        # untrusted metadata; the unchanged blob size and hash checks still apply.
+        frozen=MappingProxyType({name:MappingProxyType({
+            "mode":e["mode"],"type":e["type"],"sha":e["sha"],
+            "size":e.get("size") if (type(e.get("size")) is int
+                                      and 0<=e["size"]<=MAX_BYTES) else None,
+        }) for name,e in result.items()})
+        count,nbytes=len(frozen),len(data)
+        if count<=MAX_CACHED_TREE_ENTRIES and nbytes<=MAX_CACHED_TREE_BYTES:
+            with self._tree_lock:
+                if oid not in self._tree_cache:
+                    while self._tree_cache and (len(self._tree_cache)>=MAX_CACHED_TREES
+                            or self._cached_entries+count>MAX_CACHED_TREE_ENTRIES
+                            or self._cached_bytes+nbytes>MAX_CACHED_TREE_BYTES):
+                        _,(_,n,b)=self._tree_cache.popitem(last=False)
+                        self._cached_entries-=n
+                        self._cached_bytes-=b
+                    self._tree_cache[oid]=(frozen,count,nbytes)
+                    self._cached_entries+=count
+                    self._cached_bytes+=nbytes
+        return frozen
 
     def read_document(self,grant: DocumentGrant,path: str):
         if (type(grant) is not DocumentGrant or grant.project!=self.project
@@ -138,12 +176,13 @@ class GhReadOnlyGet:
     an explicit token whose read-only scope is verified OUTSIDE this code, and
     an admitted network path. Does not expose a credential to tool arguments.
     """
-    def __init__(self,repo,gh,home,token,*,max_calls,wall_seconds,timeout=12.0):
+    def __init__(self,repo,gh,home,token,*,max_calls,wall_seconds,timeout=12.0,is_running=None):
         if (not _repo_valid(repo) or not isinstance(token,str) or not token
                 or len(token)>4096 or any(c.isspace() for c in token)
                 or type(timeout) not in (int,float) or not 0<timeout<=30
                 or type(max_calls) is not int or not 1<=max_calls<=128
-                or type(wall_seconds) not in (int,float) or not 0<wall_seconds<=600):
+                or type(wall_seconds) not in (int,float) or not 0<wall_seconds<=600
+                or (is_running is not None and not callable(is_running))):
             raise Refusal("GH_CONTROLLER_CONFIG_INVALID")
         exe=Path(gh)
         root=Path(home)
@@ -160,6 +199,10 @@ class GhReadOnlyGet:
         if any(cfg.iterdir()):
             raise Refusal("GH_CONFIG_NOT_EMPTY")
         self._repo,self._gh,self._timeout=repo,str(exe),timeout
+        # Optional only for the historical manual pilot. An admitted controller
+        # must supply its real authority/STOP guard, not a model-provided flag.
+        self._is_running=is_running
+        self._revoked=threading.Event()
         self._budget_lock=threading.Lock()
         self._remaining=max_calls
         self._wall_deadline=time.monotonic()+wall_seconds
@@ -168,6 +211,20 @@ class GhReadOnlyGet:
                    "GH_NO_UPDATE_NOTIFIER":"1","GH_NO_EXTENSION_UPDATE_NOTIFIER":"1",
                    "GIT_TERMINAL_PROMPT":"0","LANG":"C.UTF-8"}
 
+    def _check_running(self):
+        if self._is_running is None:
+            return
+        if self._revoked.is_set():
+            raise Refusal("GH_CONTROLLER_REVOKED")
+        try:
+            allowed=self._is_running() is True
+        except Exception:
+            allowed=False
+        if not allowed:
+            self._revoked.set()
+        if self._revoked.is_set():
+            raise Refusal("GH_CONTROLLER_REVOKED")
+
     def __call__(self,endpoint):
         prefix="repos/"+self._repo+"/git/"
         if not isinstance(endpoint,str) or not endpoint.startswith(prefix):
@@ -175,6 +232,7 @@ class GhReadOnlyGet:
         suffix=endpoint[len(prefix):]
         if suffix!="ref/heads/main" and not re.fullmatch(r"(?:commits|trees|blobs)/[0-9a-f]{40}",suffix):
             raise Refusal("GH_ENDPOINT_NOT_GRANTED")
+        self._check_running()
         with self._budget_lock:
             now=time.monotonic()
             if self._remaining<=0 or now>=self._wall_deadline:
@@ -185,6 +243,11 @@ class GhReadOnlyGet:
               "--header","Accept: application/vnd.github+json",
               "--header","X-GitHub-Api-Version: 2022-11-28",endpoint]
         out=bytearray()
+        self._check_running()
+        # The authority callback may consume the remaining GET/wall time.
+        # Keep the reserved call charged; never spawn on an observed expiry.
+        if time.monotonic()>=deadline:
+            raise Refusal("GH_GET_TIMEOUT")
         try:
             p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
                                stderr=subprocess.DEVNULL,env=self._env)
@@ -194,16 +257,33 @@ class GhReadOnlyGet:
             with selectors.DefaultSelector() as sel:
                 sel.register(p.stdout,selectors.EVENT_READ)
                 while True:
+                    self._check_running()
                     remain=deadline-time.monotonic()
-                    if remain<=0 or not sel.select(remain):
+                    if remain<=0:
                         raise Refusal("GH_GET_TIMEOUT")
+                    interval=remain if self._is_running is None else min(remain,0.1)
+                    if not sel.select(interval):
+                        continue
+                    self._check_running()
                     chunk=os.read(p.stdout.fileno(),min(65536,MAX_RESPONSE_BYTES+1-len(out)))
                     if not chunk:
                         break
                     out.extend(chunk)
                     if len(out)>MAX_RESPONSE_BYTES:
                         raise Refusal("GH_RESPONSE_LIMIT")
-            if p.wait(timeout=max(0.01,deadline-time.monotonic()))!=0:
+            while True:
+                self._check_running()
+                remain=deadline-time.monotonic()
+                if remain<=0:
+                    raise Refusal("GH_GET_TIMEOUT")
+                try:
+                    code=p.wait(timeout=remain if self._is_running is None else min(remain,0.1))
+                    break
+                except subprocess.TimeoutExpired:
+                    if self._is_running is None:
+                        raise
+            self._check_running()
+            if code!=0:
                 raise Refusal("GH_GET_FAILED")
         except subprocess.TimeoutExpired as exc:
             raise Refusal("GH_GET_TIMEOUT") from exc
@@ -212,10 +292,15 @@ class GhReadOnlyGet:
                 p.kill()
                 p.wait(timeout=5)
             p.stdout.close()
+        if time.monotonic()>=deadline:
+            raise Refusal("GH_GET_TIMEOUT")
         try:
             obj=strict_json(out)
         except (Refusal,ValueError,UnicodeError) as exc:
             raise Refusal("GH_RESPONSE_INVALID") from exc
         if type(obj) is not dict:
             raise Refusal("GH_RESPONSE_INVALID")
+        self._check_running()
+        if time.monotonic()>=deadline:
+            raise Refusal("GH_GET_TIMEOUT")
         return obj
