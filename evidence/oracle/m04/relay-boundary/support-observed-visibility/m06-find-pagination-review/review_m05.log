@@ -1,0 +1,35 @@
+TAP version 13
+# LIMIT coherent false offset cannot be authenticated in summary; changed fingerprint closes detail
+# Subtest: PR45 actual producer plus M05 exact helper
+ok 1 - PR45 actual producer plus M05 exact helper
+  ---
+  duration_ms: 3.854233
+  type: 'test'
+  ...
+# Subtest: overlapping byte intervals refused with valid lengths
+ok 2 - overlapping byte intervals refused with valid lengths
+  ---
+  duration_ms: 0.672115
+  type: 'test'
+  ...
+# Subtest: unknown nested extension cannot disclose and recovery remains closed
+ok 3 - unknown nested extension cannot disclose and recovery remains closed
+  ---
+  duration_ms: 0.643321
+  type: 'test'
+  ...
+# Subtest: same-length coordinate forgery illustrates presentation-only limit
+ok 4 - same-length coordinate forgery illustrates presentation-only limit
+  ---
+  duration_ms: 1.230118
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 264.461736
