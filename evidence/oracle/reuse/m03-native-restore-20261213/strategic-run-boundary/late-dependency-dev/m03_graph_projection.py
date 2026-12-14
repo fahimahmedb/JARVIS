@@ -28,6 +28,9 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
     try:
         if not conn.in_transaction or conn.execute("PRAGMA query_only").fetchone()[0] != 1:
             return unknown
+        # Reuse the status vocabulary of the admitted native workflow.
+        # Do not project malformed or unrecognized status strings.
+        from hermes_cli.kanban_workflow import DEFAULT_STATUSES
         rows = conn.execute(
             "SELECT t.id,t.status,t.current_run_id IS NOT NULL OR t.claim_lock IS NOT NULL "
             "OR t.worker_pid IS NOT NULL OR EXISTS (SELECT 1 FROM task_runs r "
@@ -40,7 +43,7 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
         if not 0 < len(rows) <= MAX_TASKS:
             return unknown
         if any(type(r[0]) is not str or not 0 < len(r[0]) <= 256 or not r[0].strip()
-               or type(r[1]) is not str or not r[1].strip() or r[2] not in (0, 1) or r[3] not in (0, 1)
+               or type(r[1]) is not str or r[1] not in DEFAULT_STATUSES or r[2] not in (0, 1) or r[3] not in (0, 1)
                for r in rows):
             return unknown
         graph = {r[0]: [] for r in rows}
@@ -89,5 +92,5 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
                 "not_affected_in_visible_graph": affected["preserve"] if complete else [],
                 "graph_complete_within_scope": complete,
                 "remaining_duration": None, "business_value": None, "remaining_budget": None}
-    except (sqlite3.Error, ValueError, TypeError, KeyError, IndexError, AttributeError):
+    except (sqlite3.Error, ImportError, ValueError, TypeError, KeyError, IndexError, AttributeError):
         return unknown
