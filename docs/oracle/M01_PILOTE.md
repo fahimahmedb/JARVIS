@@ -10,6 +10,18 @@ Observations archivées, pas un état temps réel ni une qualification de stabil
 | jarvis-m02-model-cf_awqju.service | 2 | 4608.00 | 4608.00 | 0.00 | 1141 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
 | jarvis-m02-model-f4fwkch5.service | 3 | 4454.83 | 9216.00 | 4761.17 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
 
+## Swap — valeurs échantillonnées, pas pic de vie
+
+| Unité | Maximum swap observé (octets) | Relevés usage / total | Limites observées (octets ou max) | Relevés limite / total |
+|---|---:|---:|---|---:|
+| jarvis-m02-model-0wpekcxf.service | 0 | 2 / 2 | 0 | 2 / 2 |
+| jarvis-m02-model-17m9zdns.service | 0 | 2 / 2 | 0 | 2 / 2 |
+| jarvis-m02-model-jzqvvu01.service | 0 | 10 / 10 | 0 | 10 / 10 |
+| jarvis-m02-model-cf_awqju.service | 0 | 2 / 2 | 0 | 2 / 2 |
+| jarvis-m02-model-f4fwkch5.service | 0 | 3 / 3 | 0 | 3 / 3 |
+
+Un maximum échantillonné nul ne prouve pas une absence de swap entre les relevés.
+
 ## Activité mesurée entre premier et dernier relevés
 
 | Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |
@@ -25,7 +37,7 @@ Un événement max signale une rencontre du plafond, pas nécessairement un OOM.
 Les compteurs ne sont pas additionnés entre échantillons. Aucun résultat agentique déduit.
 qualified = false
 
-Source exacte : [19 relevés, 5 invocations](https://github.com/fahimahmedb/JARVIS/blob/8092b34c36bc6dba00af5a477fbb4ddc69e1c353/evidence/oracle/M01_LIVE_CGROUP_20261213.jsonl), blob `ce22ad50dd12de6dc63dbd58715d82857f94c5cd`. Code `db89537b70db76b17cefd51e99f09a43fb2188b0`. Quatre invocations historiques sous contrainte coexistence, une sur ARM dédié. Les observations sont partielles, pas une comparaison algorithmique contrôlée.
+Source exacte : [19 relevés, 5 invocations](https://github.com/fahimahmedb/JARVIS/blob/8092b34c36bc6dba00af5a477fbb4ddc69e1c353/evidence/oracle/M01_LIVE_CGROUP_20261213.jsonl), blob `ce22ad50dd12de6dc63dbd58715d82857f94c5cd`. Code intégré [PR #29](https://github.com/fahimahmedb/JARVIS/pull/29), blob `c198c22103adfdb67903a7bd4abc71cf41fb75c4`, merge `574b538bab5f6bdb86f7290b31a6a31b22d9223d`. [Terminal de régénération brute](https://github.com/fahimahmedb/JARVIS/blob/f88c76cdc4f95f1a55f38978ca49ca5f53a664cc/evidence/oracle/m01/relay-mission-economy-20261213/post-merge-native-multisample-20261214/full-terminal.log) : archive de 54 807 octets reconstituée sans perte, SHA Git vérifié, CLI JSON et Markdown exit 0/0, sorties identiques octet pour octet au [contrôle indépendant des cinq invocations](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7708053947). Aucun nouveau relevé Oracle. Quatre invocations historiques sous contrainte coexistence, une sur ARM dédié. Les observations sont partielles, pas une comparaison algorithmique contrôlée.
 
 ## Bascule OWNER et première boucle native réelle
 
@@ -48,6 +60,10 @@ Pic noyau agrégé 146567168 octets (139,78 Mio), max/OOM/OOM kill 0, service 6,
 
 Stockage ARM : PID834468 mesure libre24332636160 B, réserve20579483648 B ; marge3753152512 B. Copie 4B actuelle et overhead : marge176426739 B seulement. 9B candidat ~6,17 GB + overhead existant, déficit ~2961481677 B même en acquisition directe sans seconde copie. Inventaire limité JARVIS non-modèle ~2164174848 B (composants utiles), insuffisant même si tous étaient supprimés ; ne rien effacer, ne pas réduire réserve. PARK 9B. AMD : M03 a depuis prouvé TCP22/bannière sur les deux IP privées OWNER (PID832926), mais aucun trust hôte préexistant ni identité/admission JARVIS prouvés ; ne pas recréer ni assouplir SSH.
 
+
+## Coût des missions documentaires — raccord M04 (14 décembre)
+
+REUSE des preuves M04, pas nouvelle exécution M01 : [FIND dense](https://github.com/fahimahmedb/JARVIS/blob/f25077ca12c7e122753ece4eb983fd64cb8ecfdf/evidence/oracle/m04/relay-r3c-document-20261213/observed-projection-wall-dev-20261214/find-retained-materialization/RECEIPT.md), blob `8e370b308eedd99f2030167cd2d598edd940e384`, 524 288 lignes correspondantes, trois extraits retenus, parcours de segments 524 288 → 3 et visites logiques 33 554 432 → 192. [Chaîne Git locale](https://github.com/fahimahmedb/JARVIS/blob/fd6efb9b1b6089d37df3a6baf41ead4004cf412b/evidence/oracle/m04/relay-r3c-document-20261213/observed-projection-wall-dev-20261214/find-retained-materialization/CHAIN-RECEIPT.md), blob `008c0128aaeb785c488ff24810f7c7316a859460` : quatre sorties identiques octet pour octet, altération documentaire refusée ; garde d'autorité substituée. Candidat `74fe8113f3512d58450d3342d33ed8cdaebd8d56`, non intégré nativement. Ne pas additionner ces unités logiques aux réductions de parsing RG05 ni extrapoler la mesure locale unique à Oracle. Au prochain essai documentaire admis, mesurer temps complet, CPU, RSS/pic cgroup, I/O et tokens natifs à budget égal sur cette variante réellement consommée. T04 reste BLOCK, T03 NON_EXECUTED.
 
 ## Régénérer hors Oracle
 
