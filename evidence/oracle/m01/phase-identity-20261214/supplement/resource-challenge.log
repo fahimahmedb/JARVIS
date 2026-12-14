@@ -1,0 +1,3 @@
+COUNTER_DECREASE: PASS exit=2 stdout=empty BLOCK_ARCHIVE: invalid snapshot line 7
+IO_GAP: PASS exit=0 observed_read_bytes=null latest_read_bytes=0
+All challenges synthetic mutations of verified historical corpus, no runtime claim
