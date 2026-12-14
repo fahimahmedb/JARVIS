@@ -87,6 +87,21 @@ class Evaluation(unittest.TestCase):
         x[0] = replace(x[0], critical=True)
         self.assertEqual(paired(x, "E", ids, draws=20)["status"], "INCOMPARABLE")
 
+    def test_missing_human_is_not_zero(self):
+        rows = sample_rows()
+        ids = [f"d{i}" for i in range(6)]
+        original = paired(rows, "E", ids, draws=20)
+        rows[0] = replace(rows[0], human=None)
+        result = paired(rows, "E", ids, draws=20)
+        self.assertIsNone(result["arms"][rows[0].arm]["human_s"])
+        self.assertEqual(result["arms"][rows[0].arm]["missing_human"], 1)
+        self.assertEqual(result["mean_cluster_delta"], original["mean_cluster_delta"])
+        self.assertEqual(
+            result["arms"][rows[1].arm]["human_s"], original["arms"][rows[1].arm]["human_s"]
+        )
+        rows[0] = replace(rows[0], critical=True)
+        self.assertIsNone(paired(rows, "E", ids, draws=20)["descriptive"][rows[0].arm]["human_s"])
+
     def test_multiplicity(self):
         self.assertEqual(holm(dict(x=0.01, y=0.011, z=0.5)), dict(x=0.03, y=0.03, z=0.5))
         self.assertIsNone(precision(0, 0, 16, 0.05)["approx_n"])

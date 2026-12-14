@@ -12,6 +12,7 @@ import types
 
 HERE = Path(__file__).resolve().parent
 PINS = {
+    "agent/tool_snapshot.py": "7aae4ac424daef1d64a50f887b9d4688942a1722",
     "tools/memory_tool_store.py": "026759acd4609ab2213ae89253e93a34d9b739e7",
     "tools/memory_tool.py": "4de9814df1449113d7344445c740febade5440f1",
     "approval/threat_patterns.py": "adb3b57a606165f205f2dc24a2a8bd8fec9395a6",
@@ -203,9 +204,11 @@ def test(root, src, candidate):
     target.unlink()
     absent()
     f16 = memory()
+    first_turn = schema_comparison()
     require(not blocked)
     return dict(
         memory=f16,
+        first_turn=first_turn,
         exact=h,
         body_bytes=len(candidate),
         full_json_bytes=len(wire.encode()),
@@ -223,6 +226,58 @@ def test(root, src, candidate):
         blocked_events=blocked,
         model=False,
         qualification=False,
+    )
+
+
+def schema_comparison():
+    from astra2.strategy import require
+    from astra2.protocol import first_body
+
+    def never(*args, **kwargs):
+        raise AssertionError("no discovery")
+
+    fake("tools.user_device.schema", apply_device_parameter=never)
+    from agent.tool_snapshot import agent_tool_names, _tool_defs_content_changed
+
+    def schema(unit):
+        return [
+            {
+                "type": "function",
+                "function": {
+                    "name": "estimate",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {"rate": {"type": "integer", "description": unit}},
+                    },
+                },
+            }
+        ]
+
+    expected, changed = schema("basis points"), schema("percent")
+    base = types.SimpleNamespace(tools=expected)
+    require(agent_tool_names(base) == agent_tool_names(types.SimpleNamespace(tools=changed)))
+    require(
+        _tool_defs_content_changed(base, changed) and not _tool_defs_content_changed(base, expected)
+    )
+
+    def body(defs):
+        return json.dumps(
+            dict(model="DEV", messages=[dict(role="user", content="DEV")], tools=defs)
+        ).encode()
+
+    pin = sha256(body(expected)).hexdigest()
+
+    def compare(defs):
+        return first_body(body(defs), pin, pristine=True, expected_tools=expected, dispatched=0)
+
+    require(compare(expected) == "FIRST_BODY_ONLY" and compare(changed) == "TOOL_DRIFT")
+    return dict(
+        same_name=True,
+        upstream_content_changed=True,
+        altered=compare(changed),
+        exact=compare(expected),
+        dispatch=False,
+        body_double=True,
     )
 
 

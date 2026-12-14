@@ -160,3 +160,89 @@ def compare_bundles(candidates):
         comparable=len(objectives),
         promotion=False,
     )
+
+
+def first_body(raw, expected_sha256, *, pristine, expected_tools, dispatched):
+    """Evaluator-only check of the first rendered Chat Completions turn.
+    expected_sha256 is computed from an independently frozen body per arm.
+    'pristine' includes absent prior pin and new session, confirmed outside.
+    'dispatched' is an observed count for this attempt, not a model report.
+    No names, prompts or schema content are returned. This never grants a right.
+    """
+
+    def unique(pairs):
+        obj = dict(pairs)
+        require(len(obj) == len(pairs), "duplicate key")
+        return obj
+
+    def reject_number(_):
+        raise ValueError("nonfinite")
+
+    if pristine is not True:
+        return "UNCONFIRMED_SESSION"
+    if not natural(dispatched) or type(raw) is not bytes or not 1 <= len(raw) <= 2**20:
+        return "UNKNOWN"
+    try:
+        require(type(expected_tools) is list)
+        body = json.loads(
+            raw.decode("utf8"), object_pairs_hook=unique, parse_constant=reject_number
+        )
+        require(type(body) is dict and label(body.get("model")))
+        # Reject extensions we cannot interpret as a controlled first request.
+        allowed = {
+            "model",
+            "messages",
+            "tools",
+            "tool_choice",
+            "max_tokens",
+            "max_completion_tokens",
+            "temperature",
+            "stream",
+            "stream_options",
+            "seed",
+            "top_p",
+            "stop",
+            "presence_penalty",
+            "frequency_penalty",
+            "parallel_tool_calls",
+        }
+        require(body.keys() <= allowed)
+        messages = body["messages"]
+        require(type(messages) is list and 1 <= len(messages) <= 64)
+        require(
+            all(
+                type(m) is dict
+                and m.keys() == {"role", "content"}
+                and m["role"] in ("system", "user", "developer")
+                and type(m["content"]) is str
+                for m in messages
+            )
+        )
+        require([m["role"] for m in messages].count("user") == 1 and messages[-1]["role"] == "user")
+        defs = body.get("tools", [])
+        for group in (defs, expected_tools):
+            require(type(group) is list and len(group) <= 128)
+            names = []
+            for item in group:
+                require(type(item) is dict and item.get("type") == "function")
+                function = item["function"]
+                require(
+                    type(function) is dict
+                    and label(function.get("name"))
+                    and type(function.get("parameters")) is dict
+                )
+                names.append(function["name"])
+            require(len(set(names)) == len(names))
+        # Never treat Python's True == 1 or a name-only match as proof.
+        if json.dumps(defs, sort_keys=True, allow_nan=False) != json.dumps(
+            expected_tools, sort_keys=True, allow_nan=False
+        ):
+            return "TOOL_DRIFT"
+        if not defs and (body.get("tool_choice", "none") != "none" or dispatched):
+            return "TOOL_DRIFT"
+        if defs and body.get("tool_choice", "auto") not in ("auto", "required"):
+            return "UNSUPPORTED_CHOICE"
+        json.dumps(body, allow_nan=False)
+        return "FIRST_BODY_ONLY" if sha256(raw).hexdigest() == expected_sha256 else "BODY_DRIFT"
+    except (ValueError, KeyError, TypeError, RecursionError, OverflowError):
+        return "UNKNOWN"

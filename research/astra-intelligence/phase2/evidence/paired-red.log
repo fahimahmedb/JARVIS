@@ -1,0 +1,17 @@
+ERROR: test_missing_human_is_not_zero (test_evaluation.Evaluation.test_missing_human_is_not_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "research/astra-intelligence/phase2/tests/test_evaluation.py", line 95, in test_missing_human_is_not_zero
+    result = paired(rows, "E", ids, draws=20)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "research/astra-intelligence/phase2/astra2/evaluation.py", line 47, in paired
+    result = summarize(rows, treatment, expected=expected, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "research/astra-intelligence/prototypes/paired.py", line 71, in summarize
+    raise ValueError('invalid, unplanned or duplicate row')
+ValueError: invalid, unplanned or duplicate row
+
+----------------------------------------------------------------------
+Ran 67 tests in 0.087s
+
+FAILED (errors=1)

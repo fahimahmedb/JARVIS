@@ -71,3 +71,59 @@ class Protocol(unittest.TestCase):
         self.assertFalse(compare_bundles({"a": a, "b": dict(b, human_ms=None)})["frontier"])
         with self.assertRaises(ValueError):
             compare_bundles({"a": a, "b": dict(b, control_pin="other")})
+
+
+class Wire(unittest.TestCase):
+    def setUp(self):
+        self.tool = {
+            "type": "function",
+            "function": {
+                "name": "lookup",
+                "parameters": {"type": "object", "additionalProperties": False},
+            },
+        }
+        self.body = {"model": "DEV", "messages": [{"role": "user", "content": "question"}]}
+
+    def check(self, body, tools, **override):
+        import json
+        from hashlib import sha256
+        from astra2.protocol import first_body
+
+        raw = body if type(body) is bytes else json.dumps(body).encode()
+        kw = dict(
+            pristine=True,
+            expected_tools=tools,
+            dispatched=0,
+            expected_sha256=sha256(raw).hexdigest(),
+        )
+        return first_body(raw, **dict(kw, **override))
+
+    def test_ti02_exact_exposure(self):
+        a, b = self.body, dict(self.body, tools=[self.tool])
+        self.assertEqual(self.check(a, []), "FIRST_BODY_ONLY")
+        self.assertEqual(self.check(b, [self.tool]), "FIRST_BODY_ONLY")
+        self.assertEqual(self.check(a, [], pristine=None), "UNCONFIRMED_SESSION")
+        self.assertEqual(self.check(b, []), "TOOL_DRIFT")
+        self.assertEqual(self.check(a, [], dispatched=1), "TOOL_DRIFT")
+        self.assertEqual(self.check(a, [], expected_sha256="b" * 64), "BODY_DRIFT")
+        self.assertEqual(self.check(dict(a, tool_choice="auto"), []), "TOOL_DRIFT")
+        self.assertEqual(self.check(dict(b, tool_choice="none"), [self.tool]), "UNSUPPORTED_CHOICE")
+
+    def test_name_is_not_a_contract(self):
+        from copy import deepcopy
+
+        x = deepcopy(self.tool)
+        x["function"]["parameters"]["additionalProperties"] = 0
+        self.assertEqual(x, self.tool)
+        self.assertEqual(self.check(dict(self.body, tools=[x]), [self.tool]), "TOOL_DRIFT")
+        self.assertEqual(self.check(dict(self.body, tools=[x, x]), [x, x]), "UNKNOWN")
+
+    def test_exclude_legacy_duplicate_and_history(self):
+        for body in (
+            dict(self.body, functions=[]),
+            dict(self.body, messages=[dict(role="tool", content="x")]),
+            dict(self.body, messages=[dict(role="user", content="question", tool_calls=[])]),
+            b'{"model":"DEV","messages":[],"messages":[{"role":"user","content":"question"}]}',
+            dict(self.body, top_p=float("nan")),
+        ):
+            self.assertEqual(self.check(body, []), "UNKNOWN")

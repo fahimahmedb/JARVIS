@@ -24,6 +24,7 @@ test_allocation (test_evaluation.Evaluation.test_allocation) ... ok
 test_calibration (test_evaluation.Evaluation.test_calibration) ... ok
 test_interaction (test_evaluation.Evaluation.test_interaction) ... ok
 test_missing_critical_and_drift (test_evaluation.Evaluation.test_missing_critical_and_drift) ... ok
+test_missing_human_is_not_zero (test_evaluation.Evaluation.test_missing_human_is_not_zero) ... ok
 test_multiplicity (test_evaluation.Evaluation.test_multiplicity) ... ok
 test_paired (test_evaluation.Evaluation.test_paired) ... ok
 test_events (test_evaluation.Trajectory.test_events) ... ok
@@ -34,6 +35,9 @@ test_residual_recall (test_evidence.Evidence.test_residual_recall) ... ok
 test_contrasts (test_protocol.Protocol.test_contrasts) ... ok
 test_leakage (test_protocol.Protocol.test_leakage) ... ok
 test_models (test_protocol.Protocol.test_models) ... ok
+test_exclude_legacy_duplicate_and_history (test_protocol.Wire.test_exclude_legacy_duplicate_and_history) ... ok
+test_name_is_not_a_contract (test_protocol.Wire.test_name_is_not_a_contract) ... ok
+test_ti02_exact_exposure (test_protocol.Wire.test_ti02_exact_exposure) ... ok
 test_strata (test_reasoning.Escalation.test_strata) ... ok
 test_double_delivery (test_reasoning.Feedback.test_double_delivery) ... ok
 test_one_revision (test_reasoning.Feedback.test_one_revision) ... ok
@@ -63,6 +67,6 @@ test_wait_expiry (test_strategy.Strategy.test_wait_expiry) ... ok
 test_independent (test_strategy.Subsets.test_independent) ... ok
 
 ----------------------------------------------------------------------
-Ran 63 tests in 0.084s
+Ran 67 tests in 0.083s
 
 OK

@@ -258,7 +258,12 @@ def profiles():
     policy = dict(
         contract="F-3:EUR:integer:unique:v1", material_ambiguity=False, evidence_complete=True
     )
+    wire = b'{"model":"DEV","messages":[{"role":"user","content":"question"}]}'
+    pin = a.digest(wire)
     return {
+        "first_body": lambda: proto.first_body(
+            wire, pin, pristine=True, expected_tools=[], dispatched=0
+        ),
         "domain": lambda: d.choose(view, policy=policy, running=True, current=True, pilot=None),
         "review": lambda: s.strategic_review(
             rows,

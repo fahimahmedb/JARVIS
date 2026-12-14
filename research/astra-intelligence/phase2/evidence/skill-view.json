@@ -9,6 +9,14 @@
     "revoked": "BLOCK",
     "policy_test": false
   },
+  "first_turn": {
+    "same_name": true,
+    "upstream_content_changed": true,
+    "altered": "TOOL_DRIFT",
+    "exact": "FIRST_BODY_ONLY",
+    "dispatch": false,
+    "body_double": true
+  },
   "exact": "fef109d8f0a331e4ea6910643405b0ef4b02af853c2cbfa7bba06641df7ce4bb",
   "body_bytes": 2023,
   "full_json_bytes": 2657,

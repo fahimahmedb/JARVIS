@@ -1,13 +1,13 @@
 """Offline complements to prototypes.paired and the single INT/TI framework."""
 
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import product, combinations
 from math import ceil, isfinite
 from random import Random
 from statistics import mean
 
-from prototypes.paired import OUTCOMES, SUCCESS, summarize
+from prototypes.paired import OUTCOMES, SUCCESS, Trial, summarize
 from .strategy import label, natural, require
 from .reasoning import fits
 
@@ -44,7 +44,24 @@ def apportion(costs, shared):
 
 def paired(rows, treatment, expected, **kwargs):
     """Preserve historical summary, but withhold inferential comparisons on violations."""
-    result = summarize(rows, treatment, expected=expected, **kwargs)
+    # The frozen legacy helper sums human seconds independently from scores.
+    # A missing term contributes nothing to the *partial* sum. Its aggregate
+    # remains unknown and must never leak as zero, even on a vetoed comparison.
+    missing, partial = Counter(), []
+    for r in rows:
+        require(type(r) is Trial)
+        if r.human is None:
+            missing[r.arm] += 1
+            r = replace(r, human=0)
+        partial.append(r)
+    result = summarize(partial, treatment, expected=expected, **kwargs)
+    for arm, metrics in result["arms"].items():
+        metrics["missing_human"] = missing[arm]
+        if missing[arm]:
+            metrics["human_observed_s"] = (
+                metrics["human_s"] if missing[arm] < metrics["n"] else None
+            )
+            metrics["human_s"] = None
     if result["violations"]:
         return dict(
             status="INCOMPARABLE",
