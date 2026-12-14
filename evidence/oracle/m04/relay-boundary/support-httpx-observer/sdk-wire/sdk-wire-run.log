@@ -1,0 +1,13 @@
+PID 1481 PYTHON 3.13.5 HTTPX 0.28.1
+test_explicit_empty_tools_not_omitted (__main__.WireTests.test_explicit_empty_tools_not_omitted) ... ok
+test_extra_body_changes_stream_pin_not_execution_authority (__main__.WireTests.test_extra_body_changes_stream_pin_not_execution_authority) ... ok
+test_extra_body_priority_changes_frozen_pin (__main__.WireTests.test_extra_body_priority_changes_frozen_pin) ... ok
+test_f29_tools_and_section_on_off (__main__.WireTests.test_f29_tools_and_section_on_off) ... ok
+test_nonfinite_before_send_then_fresh_call (__main__.WireTests.test_nonfinite_before_send_then_fresh_call) ... ok
+test_plain_no_tools_on_off (__main__.WireTests.test_plain_no_tools_on_off) ... ok
+test_query_endpoint_mismatch_is_unknown (__main__.WireTests.test_query_endpoint_mismatch_is_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.012s
+
+OK
