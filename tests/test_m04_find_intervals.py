@@ -102,6 +102,27 @@ class FindIntervalTests(unittest.TestCase):
                 with self.subTest(size=len(data), query=query):
                     self.accept(*fixture(data, **query))
 
+    def test_single_ascii_cannot_span_two_pages(self):
+        g, a, row, _ = fixture(b"x" * (B-2) + b"\nQ\n" + b"z"*B, find="Q")
+        hit = row["search"]["matches"][0]
+        self.assertEqual((hit["start_byte"], hit["end_byte"], hit["pages"]), (B-1,B,[0]))
+        hit["pages"] = [0,1]
+        self.reject(g,a,row)
+
+    def test_single_multibyte_scalar_cannot_span_two_pages(self):
+        g, a, row, _ = fixture(b"x" * (B-3) + b"\n" + "\U0001f600".encode() + b"\n" + b"z"*B, find="\U0001f600")
+        hit = row["search"]["matches"][0]
+        self.assertEqual((hit["start_byte"], hit["end_byte"], hit["pages"]), (B-2,B+2,[1]))
+        hit["pages"] = [0,1]
+        self.reject(g,a,row)
+
+    def test_ascii_interior_cut_cannot_back_off(self):
+        g, a, row, _ = fixture(b"x" * (B-4) + b"\nQQ\n" + b"z"*B, find="QQ")
+        hit = row["search"]["matches"][0]
+        self.assertEqual((hit["start_byte"], hit["end_byte"], hit["pages"]), (B-3,B-1,[0]))
+        hit["pages"] = [0,1]
+        self.reject(g,a,row)
+
     def test_offsets_scoped_to_each_search(self):
         g, a, row, doc = fixture(b"ALPHA BETA\nALPHA BETA", find_many=["ALPHA", "BETA"])
         self.accept(g, a, row, doc)

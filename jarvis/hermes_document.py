@@ -160,6 +160,15 @@ def _checked_projection(grant,args,row):
                 need(lo>previous_end and pg[-1]-pg[0]+1==len(pg)
                      and pg[0]*minimum<=lo<(pg[0]+1)*DOCUMENT_SEGMENT_BYTES
                      and pg[-1]*minimum<=hi-1<(pg[-1]+1)*DOCUMENT_SEGMENT_BYTES)
+                if len(pg)==2:
+                    cut=lo
+                    possible=False
+                    for left,right in zip(txt,txt[1:]):
+                        cut+=len(left.encode("utf-8"))
+                        if (pg[1]-1)*minimum+DOCUMENT_SEGMENT_BYTES-len(right.encode("utf-8"))+1<=cut<=pg[1]*DOCUMENT_SEGMENT_BYTES:
+                            possible=True
+                            break
+                    need(possible)
                 previous=line
                 previous_end=hi
     wire=json.dumps(row,ensure_ascii=False,separators=(",",":"))
