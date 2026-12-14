@@ -21,3 +21,15 @@ Le [lecteur M03 consolidé](https://github.com/fahimahmedb/JARVIS/tree/7d3e09d0c
 - Comparer graphe et états avant toute traduction. Le codage T00… est local au calcul, la réponse restitue les identifiants d’origine. Conserver les acquis vérifiés, isoler les tâches incertaines et leurs descendants. L’indépendance doit être attestée et le budget des claims incertains déjà retenu. Un parent invisible, une obligation incertaine ou un couplage bloqué empêchent la sélection. Marges de dépendances sous capacité parallèle illimitée, portefeuille exact en série jusqu’à 14 cartes. Au-delà, diagnostic de graphe seul. L’avis ne réserve ni ne lance rien. Repli par suppression du raccord, sans modification de la base.
 - Lancer `python3 -I -B board_trial.py` en clone complet pour le nouveau raccord. [Neuf résultats](evidence/board.log) et [sorties détaillées](evidence/board.json) sur le DDL c76b9e8 et le lecteur 1c0370c complets, SQLite WAL sur fichiers jetables, données, périmètres et attestations synthétiques. T2 ajoute le prérequis, T5 conserve B, T7 immobilise deux unités et ne rejoue pas le travail sans reçu, T11 ramène la valeur réalisable de 12 à 4. Une écriture concurrente donne UNKNOWN. Aucune intervention sur un board réel.
 - [Coûts de la composition initiale](evidence/board-before.json) par `python3 -I -B measure_board.py`. Le même calcul de référence est effectué deux fois pour lier l’avis à la preuve. Ce coût justifie une correction ciblée. Les lectures échauffées excluent l’ouverture de connexion et le prix des attestations réelles.
+
+### Coût évité
+
+La [mesure après correction](evidence/board-after.json) montrait une régression possible sur trois cartes, de 334 à 503 µs. Pour contrôler le bruit, [compare_board.py](compare_board.py) alterne douze passages AB/BA sur la même connexion et compare la réponse complète à celle du commit df47642. [Résultats appariés](evidence/board-paired.json), médianes de temps écoulé en µs.
+
+| Cartes | Ancien | Réemploi du calcul | Passages plus rapides sur 12 |
+|---:|---:|---:|---:|
+| 3 | 511,33 | 446,76 | 10 |
+| 10 | 5 698,75 | 3 125,38 | 12 |
+| 14 | 93 704,66 | 48 085,80 | 12 |
+
+Sur le même appel, réutiliser seulement la référence calculée localement. Aucun cache intermission. Les neuf [scénarios de raccord](evidence/board-after.log) rendent le même JSON à l’octet près. [77 tests en composition](evidence/unit-board.log), incluant les neuf tests F29 désormais importés depuis le paquet entier. Les [diffs avec raccord de graphe](evidence/patches-board.log) sont amovibles. Le lecteur M03 reste fourni par son titulaire. Ces micro-mesures sur trois tailles ne démontrent ni gain de durée d’une mission, ni qualité du jugement d’un modèle.

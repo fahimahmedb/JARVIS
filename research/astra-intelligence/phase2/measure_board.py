@@ -12,7 +12,7 @@ from experiment import bench  # noqa: E402
 from astra2.strategy import impact  # noqa: E402
 
 
-def measure(n, project, ddl):
+def fixture(n):
     f = b.case()
     if n > 3:
         f = replace(
@@ -36,6 +36,11 @@ def measure(n, project, ddl):
             now=0,
             budget=n + 1,
         )
+    return f
+
+
+def measure(n, project, ddl):
+    f = fixture(n)
     pin = b.fingerprint(f)
     with b.board(f, ddl) as (conn, _):
 

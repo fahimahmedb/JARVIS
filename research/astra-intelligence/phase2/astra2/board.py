@@ -8,7 +8,7 @@ from hashlib import sha256
 import json
 import sqlite3
 
-from .strategy import impact, label, natural, require, strategic_review, critical_path
+from .strategy import impact, label, natural, require, _bound_review, critical_path
 
 
 @dataclass(frozen=True)
@@ -192,7 +192,8 @@ def _advise(frame, pin, view, evidence):
     )
     from .strategy import portfolio
 
-    scope = portfolio(rows, available, pin, **options)["scope"]
+    baseline = portfolio(rows, available, pin, **options)
+    scope = baseline["scope"]
     terms = {name: (encode(group), delta) for name, group, delta in frame.shared}
     require(type(evidence) is dict and evidence.keys() <= terms.keys())
     # Only carry receipts independently bound by the issuer to this full frame.
@@ -208,18 +209,7 @@ def _advise(frame, pin, view, evidence):
                 and label(attested[3])
             )
             bound[name] = (scope, encode(group), delta, attested[3])
-    report = strategic_review(
-        rows,
-        available,
-        pin,
-        **options,
-        confirmed_scope=scope,
-        shared=terms,
-        additive=frame.additive,
-        evidence=bound,
-        current=True,
-        running=True,
-    )
+    report = _bound_review(rows, available, pin, options, baseline, terms, frame.additive, bound)
     if "advice" not in report:
         return _end(report["status"], margins=margins, **affected)
     result = report["advice"]
