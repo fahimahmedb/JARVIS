@@ -9,8 +9,8 @@ from jarvis.core import Refusal
 from jarvis.memory import GitMemory, TextSegment, document_page, document_matches
 from jarvis.hermes_document import bind_document_tool, document_result, TOOL_NAME
 from jarvis.m04_controller import guarded_document_controller
-from test_m04_github_reader import GitHubReaderTests
-from test_m04_controller import ControllerTests as ControllerFixture
+import test_m04_github_reader as reader_fixture
+import test_m04_controller as controller_fixture
 
 REFUSED = {"error": "DOCUMENT_READ_REFUSED"}
 
@@ -63,7 +63,7 @@ class NativeDouble:
 
 class ProjectionTests(unittest.TestCase):
     def setUp(self):
-        f = GitHubReaderTests("test_exact_membership_and_pagination")
+        f = reader_fixture.GitHubReaderTests("test_exact_membership_and_pagination")
         f.setUp()
         self.addCleanup(f.doCleanups)
         self.f = f
@@ -150,7 +150,7 @@ class ProjectionTests(unittest.TestCase):
 
 class ControllerProjectionTests(unittest.TestCase):
     def test_actual_local_children_current_projection_and_latch(self):
-        fixture=ControllerFixture("test_nominal_scope_and_escaped_callbacks_after_close")
+        fixture=controller_fixture.ControllerTests("test_nominal_scope_and_escaped_callbacks_after_close")
         fixture.setUp()
         self.addCleanup(fixture.doCleanups)
         f=fixture.f
