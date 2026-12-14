@@ -1,0 +1,9 @@
+PIN owner_receipt_read_dev.py 4cc354e13887c030813426251b69c5158afa4e80
+PIN native_admissions.sql 24fc7ecb94ed238ce9f4f8662084f736e009555a
+PRIMARY 678 3.13.5 SQLite 3.46.1
+CHILD_REAPED 0 {"callback": false, "pid": 689, "query": "OperationalError", "readable": [false, false, false], "uid": 65533}
+PASS_DISTINCT_UID_NATIVE_0600_WAL_FAILS_CLOSED
+CHILD_REAPED 0 {"after_same_uid_restore": true, "after_same_uid_write": false, "callback": true, "pid": 699, "query": "started", "readable": [true, true, true], "uid": 65534}
+PASS_SAME_UID_CAN_WRITE_IN_PLACE_DESPITE_READER_MODE_RO
+PASS_NO_PERMISSION_RELAXATION
+PASS_SCOPE_M03_NATIVE_OWNER_STORE_MODE_BOUNDARY_DEV_ONLY
