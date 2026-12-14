@@ -1,0 +1,18 @@
+--- residual_excerpt_original.py
++++ residual_excerpt_deadline.py
+@@ -125,7 +125,7 @@
+     )
+ 
+ 
+-def residual(rows, *, budget, spent, held, reserve, uncertain, independent, version):
++def residual(rows, *, budget, spent, held, reserve, uncertain, independent, version, due=None, start=0):
+     """Affected tasks unavailable until M03 reconciles their claims.
+     Only for additive, serial, disjoint work. Held and spent are exclusive.
+     No retry, claim mutation, release or continuation authority."""
+@@ -139,5 +139,5 @@
+         return dict(status="BLOCK", execution_authorized=False)
+     affected = impact({k: v[2] for k, v in rows.items()}, uncertain)["recheck"]
+     safe = {k: v if k not in affected else (*v[:3], False, False, v[5]) for k, v in rows.items()}
+-    plan = portfolio(safe, budget - spent - held, version, reserve=reserve)
++    plan = portfolio(safe, budget - spent - held, version, reserve=reserve, due=due, start=start)
+     return dict(status="DEV_ADVICE", advice=plan, reconcile=affected, execution_authorized=False)
