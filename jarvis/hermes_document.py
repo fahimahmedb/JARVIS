@@ -13,7 +13,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from .core import Refusal
 from .memory import (DocumentGrant, PinnedDocument, document_page, MAX_DOCUMENT_SEGMENTS,
-                     verify_document_pages, document_matches, valid_document_query,
+                     verify_document_pages, document_matches, document_matches_many, valid_document_query,
                      DOCUMENT_SEGMENT_BYTES, DOCUMENT_PAGE_FIELDS, pinned_document_from_bytes)
 
 TOOL_NAME = "jarvis_document_page"
@@ -75,11 +75,7 @@ def document_result(grant, args, reader, is_running):
         if "find" in args:
             result["search"]=document_matches(verified,args["find"],3)
         else:
-            result["searches"]=[]
-            for q in args["find_many"]:
-                if is_running() is not True:
-                    raise Refusal("DOCUMENT_REVOKED")
-                result["searches"].append(document_matches(verified,q,3))
+            result["searches"]=document_matches_many(verified,args["find_many"],is_running)
     if is_running() is not True:
         raise Refusal("DOCUMENT_REVOKED")
     return result

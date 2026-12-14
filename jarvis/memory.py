@@ -159,20 +159,26 @@ def valid_document_query(query):
             and not any(0xd800<=ord(c)<=0xdfff for c in query))
 
 
-def document_matches(doc: PinnedDocument, query: str, limit: int = 3) -> dict:
-    """Literal search of a verified document; one match per line, bounded excerpts."""
+def _validate_document_search(doc, query, limit):
     if (type(doc) is not PinnedDocument or not valid_document_query(query)
             or type(limit) is not int or not 1<=limit<=20):
         raise Refusal("DOCUMENT_SEARCH_INVALID")
+
+
+def _prepare_document_search(doc):
+    return "".join(seg.text for seg in doc.segments).split("\n")
+
+
+def _document_matches_prepared(doc, query, limit, lines):
     hits, count, offset = [], 0, 0
-    for number,line in enumerate("".join(s.text for s in doc.segments).split("\n"),1):
+    for number,line in enumerate(lines,1):
         col=line.find(query)
         if col>=0:
             count+=1
             hits.append((number,line,col,offset))
             if len(hits)>limit:
                 hits.pop(0)
-        offset+=len(line.encode("utf-8"))+1
+        offset+=(len(line) if line.isascii() else len(line.encode("utf-8")))+1
     selected=hits
     hits=[]
     for number,line,col,offset in selected:
@@ -192,6 +198,25 @@ def document_matches(doc: PinnedDocument, query: str, limit: int = 3) -> dict:
             "omitted":count-len(hits),
             "selection":"LAST_MATCHING_LINES_IN_FILE_ORDER",
             "matches":hits}
+
+def document_matches(doc: PinnedDocument, query: str, limit: int = 3) -> dict:
+    """Literal search of a verified document; one match per line, bounded excerpts."""
+    _validate_document_search(doc,query,limit)
+    return _document_matches_prepared(doc,query,limit,_prepare_document_search(doc))
+
+
+def document_matches_many(doc, queries, is_running):
+    """Reuse lines within one validated request; recheck STOP before every query."""
+    prepared=None
+    results=[]
+    for query in queries:
+        if is_running() is not True:
+            raise Refusal("DOCUMENT_REVOKED")
+        _validate_document_search(doc,query,3)
+        if prepared is None:
+            prepared=_prepare_document_search(doc)
+        results.append(_document_matches_prepared(doc,query,3,prepared))
+    return results
 
 
 @dataclass(frozen=True)
