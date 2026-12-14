@@ -1,0 +1,13 @@
+# M03 DEV — actual consumption of PR #32 by M06 and M02
+
+2026-12-14, PR32 head 1b631de7831e81eb177fb91bcf0b288bffadf392, main 5b1db4442e9f2486b44f0ab748092fe17f40b017. No live restore, host, model or authorization. Existing M06 and M02 files are not changed.
+
+## M06 composition
+Five exact files rehashed locally (listed in m06-handoff.log 9bce26cc7f6be7e5891eaf5f0940a0a8050d0655). Exact existing driver 692f30762c6a2ac4b95b1e42e3b7e8b44072592d calls candidate 6093d085ddc60f7ed043eb411f95d9dced1f199e with updated fixture f12ca99c4a8d64a1d9842e010dbfc3a7c515cb41. Python3.13.5 SQLite3.46.1 GnuPG2.4.7 PID1686, 4/4, exit0, GPG agent cleanup 4/4 and scratch empty. Real symmetric encryption/decryption of disposable prepared fixtures; no real project or production backup. Historical tests not re-counted: this is compatibility after a changed comparator.
+
+## Actual selector consumption
+New script 13884d726f1079f965ce46454f5733d3e0ebaba4, journal 4f9a75a4da97952b5e388278234d007d8d9cb9f1, PID1778, eight exact pins checked. One actual F24 encrypted transfer (41044 bytes), then eight deliberate independent alterations to restored synthetic historical runs. Old comparator 50af94689f5675b272ec9956b3685afa8dc482a2 returns CLEAR; unchanged M02 selector/adapter and existing rows mapping recommend B. New comparator returns BLOCK RUN_HISTORY_CHANGED; same selector recommends A and rejects proposed B; if A lacks declared permission, PARK. The initial clean B is selected; after each undo, comparison returns CLEAR again. The log label restored=B is an inference from this returned CLEAR plus fixed selection inputs, not an extra selector invocation after each undo. Eight cases exit0, one GPG cleanup exit0, scratch empty. No authority: resume_authorized/execution_authorized/promotion false; permissions synthetic, no native registry or model call.
+
+Reproduce in private disposable directory: fetch the named blobs in script PINS, and m06_f24_m03_handoff_dev.py 692f30762c6a2ac4b95b1e42e3b7e8b44072592d for first run; set TMPDIR to private empty scratch, run python -B m06_f24_m03_handoff_dev.py and python -B test_lineage_consumption.py. First run was executed using a Python wrapper which rehashed all five files, printed PID/versions, invoked driver.main(), asserted scratch empty; no source changes. Candidate remains nonmerged. Scope only the exact old #32 candidate before subsequent review-driven modifications.
+
+Independent review arrived: #7708595922 favorable on run delta, two pre-existing task workflow/step coverage gaps to address; #7708641116 favorable on strategic S02 late edge. No self-review, no new permission, no forced R4. Do not replay these tests unless the relevant code or integration changes materially.
