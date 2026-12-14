@@ -1,0 +1,55 @@
+TAP version 13
+# (node:453) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:453) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: visible tab with no browser event loses old data when endpoint disappears
+ok 1 - visible tab with no browser event loses old data when endpoint disappears
+  ---
+  duration_ms: 3.435442
+  type: 'test'
+  ...
+# Subtest: revoked session discovered without browser events; no retry
+ok 2 - revoked session discovered without browser events; no retry
+  ---
+  duration_ms: 0.658372
+  type: 'test'
+  ...
+# Subtest: healthy reading uses one new fixed GET each interval, never marks source live
+ok 3 - healthy reading uses one new fixed GET each interval, never marks source live
+  ---
+  duration_ms: 0.676699
+  type: 'test'
+  ...
+# Subtest: manual refresh cancels old scheduled recheck
+ok 4 - manual refresh cancels old scheduled recheck
+  ---
+  duration_ms: 2.826576
+  type: 'test'
+  ...
+# Subtest: suspend and dispose cancel future reads
+ok 5 - suspend and dispose cancel future reads
+  ---
+  duration_ms: 0.806164
+  type: 'test'
+  ...
+# Subtest: hanging recheck clears old data immediately and times out without retry or late publication
+ok 6 - hanging recheck clears old data immediately and times out without retry or late publication
+  ---
+  duration_ms: 0.633254
+  type: 'test'
+  ...
+# Subtest: 503 does not create background retries
+ok 7 - 503 does not create background retries
+  ---
+  duration_ms: 0.339061
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 155.615431
