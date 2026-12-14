@@ -122,3 +122,39 @@ class ReportTests(unittest.TestCase):
         a['values']['io.stat'] = '8:0 wbytes=5\n8:0 rbytes=100'
         with self.assertRaises(ValueError):
             report.summarize(archive(a))
+
+    def test_swap_sample_in_middle_not_hidden_by_zero_endpoints(self):
+        a,b,c = row(1,50), row(2,70), row(3,80)
+        for r,current in ((a,0),(b,4096),(c,0)):
+            r['values'].update({'memory.swap.current': str(current),
+                                'memory.swap.max': '0'})
+        result = report.summarize(archive(a,b,c))
+        swap = result['runs'][0]['swap_observations']
+        self.assertEqual(swap, {'current_samples': 3,
+            'max_sampled_current_bytes': 4096, 'limit_samples': 3,
+            'limits_observed': [0]})
+        self.assertIn('4096', report.markdown(result))
+        self.assertFalse(result['qualified'])
+
+    def test_missing_swap_samples_remain_explicit(self):
+        a,b = row(1,50), row(2,80)
+        a['values']['memory.swap.max'] = '0'
+        result = report.summarize(archive(a,b))
+        self.assertEqual(result['runs'][0]['swap_observations'], {
+            'current_samples': 0, 'max_sampled_current_bytes': None,
+            'limit_samples': 1, 'limits_observed': [0]})
+        self.assertIn('UNKNOWN', report.markdown(result))
+        b['values'].update({'memory.swap.current': '0', 'memory.swap.max': 'max'})
+        swap = report.summarize(archive(a,b))['runs'][0]['swap_observations']
+        self.assertEqual(swap, {'current_samples': 1,
+            'max_sampled_current_bytes': 0, 'limit_samples': 2,
+            'limits_observed': [0, 'max']})
+
+    def test_malformed_swap_counter_rejected(self):
+        for field,value in (('memory.swap.current','max'),
+                            ('memory.swap.current',-1),
+                            ('memory.swap.max','bad')):
+            a = row()
+            a['values'][field] = value
+            with self.subTest(field=field,value=value),self.assertRaises(ValueError):
+                report.summarize(archive(a))
