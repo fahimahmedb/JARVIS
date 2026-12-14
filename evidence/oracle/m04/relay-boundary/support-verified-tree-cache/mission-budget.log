@@ -1,0 +1,9 @@
+PRIMARY_PID 2183 PYTHON 3.13.5 UTC 2026-12-14T12:11:50Z
+test_identical_25_requests_budget_red_then_green (test_m04_verified_tree_cache.MissionBudgetTests.test_identical_25_requests_budget_red_then_green) ... RED_BASELINE actual_children=128 completed=22/25 required=143
+GREEN_CACHED actual_children=107 completed=25/25 equal_results=25/25 head=50 commit=25 blob=25 tree=7 warm_stop=PASS
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.996s
+
+OK
