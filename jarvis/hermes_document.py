@@ -186,8 +186,19 @@ def _checked_projection(grant,args,row):
                         need(txt[start-first:end-first]==other_txt[start-other_first:end-other_first]
                              and lo+len(txt[:start-first].encode("utf-8"))
                                  ==other_lo+len(other_txt[:start-other_first].encode("utf-8")))
+                    elif line==other_line:
+                        # Disjoint columns require ordered UTF-8 bytes for every unseen character.
+                        if first<other_first:
+                            gap=other_first-first-len(txt)
+                            byte_gap=other_lo-hi
+                        else:
+                            gap=first-other_first-len(other_txt)
+                            byte_gap=lo-other_hi
+                        need(gap<=byte_gap<=4*gap)
+                    elif line>other_line:
+                        need(lo>=other_hi+line-other_line+first-1)
                     else:
-                        need(max(lo,other_lo)>=min(hi,other_hi))
+                        need(other_lo>=hi+other_line-line+other_first-1)
                 observed.append((line,first,txt,lo,hi))
                 previous=line
                 previous_end=hi

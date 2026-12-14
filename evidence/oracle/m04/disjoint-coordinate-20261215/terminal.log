@@ -1,0 +1,154 @@
+SCRATCH /var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb PID 60326 PYTHON 3.13.7
+PIN 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 jarvis/__init__.py
+PIN c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601 jarvis/core.py
+PIN 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4 jarvis/model.py
+PIN 74fe8113f3512d58450d3342d33ed8cdaebd8d56 jarvis/memory.py
+PIN cdc7fdfeb30fac474fa5cb1971f45cb20e5c4d68 jarvis/hermes_document.py
+PIN d0ba2948bd1877676ec1603458a1e8e29b8aff84 tests/test_m04_cross_query.py
+PIN 3b9bf62bd8b67342c2de6b24ba72cfbe31dc6d13 tests/test_m04_find_semantics.py
+PIN 2a3bef8ce6c2da93049decfc06003bc7dded8276 tests/test_m04_find_intervals.py
+PIN 1fbe1cf16a6ca64d41015095a631f39a77945e5f tests/test_m04_canonical_projection.py
+PIN d6301d65d0310e54c67234e71681c38c097324c6 tests/test_m04_projection_intervals.py
+PIN 09840d87ebce6ae7e8c70d9ace38b5295a768e92 base
+PIN 32926334315f541c8ad5a7872fc8e1587e944768 anchor
+PIN 55da32e2f48924e899f906e80ad12bb11159938a anchorTest
+TEST_BLOB 264ee8f0e79398ed0f7fce9f55dd3eb11ed1c6c2
+RED_PR76 CMD ['/usr/local/bin/python3', '-B', '-m', 'unittest', 'tests.test_m04_disjoint_coordinates'] EXIT 1
+FFFFFFFF.FFFF
+======================================================================
+FAIL: test_adjacent_columns_not_adjacent_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_adjacent_columns_not_adjacent_bytes) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_adjacent_columns_not_adjacent_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_adjacent_columns_not_adjacent_bytes) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_gap_too_few_utf8_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_gap_too_few_utf8_bytes) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_gap_too_few_utf8_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_gap_too_few_utf8_bytes) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_gap_too_many_utf8_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_gap_too_many_utf8_bytes) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_gap_too_many_utf8_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_gap_too_many_utf8_bytes) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_missing_lf_or_prefix (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_missing_lf_or_prefix) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_missing_lf_or_prefix (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_missing_lf_or_prefix) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_reverse_column_order (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_reverse_column_order) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_reverse_column_order (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_reverse_column_order) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_reverse_line_order (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_reverse_line_order) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_reverse_line_order (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_reverse_line_order) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-coordinate-22rt78eb/tests/test_m04_disjoint_coordinates.py", line 28, in contrast
+    with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.126s
+
+FAILED (failures=12)
+
+CANDIDATE_BLOB b20db085bd799d8cebdc336a9969601185d2069b
+GREEN_PR76 CMD ['/usr/local/bin/python3', '-B', '-m', 'unittest', 'tests.test_m04_disjoint_coordinates', 'tests.test_m04_cross_query', 'tests.test_m04_find_semantics', 'tests.test_m04_find_intervals', 'tests.test_m04_canonical_projection', 'tests.test_m04_projection_intervals'] EXIT 0
+.........NOMINAL 279
+..........................................
+----------------------------------------------------------------------
+Ran 51 tests in 0.666s
+
+OK
+
+GIT_MERGE_FILE_EXIT 0 STDERR 
+COMBINED_BLOB 2c7b9250f2ec8da76cc0c226abc5b68ad1312e29
+GREEN_COMBINED CMD ['/usr/local/bin/python3', '-B', '-m', 'unittest', 'tests.test_m04_disjoint_coordinates', 'tests.test_m04_cross_query', 'tests.test_m04_find_semantics', 'tests.test_m04_find_intervals', 'tests.test_m04_canonical_projection', 'tests.test_m04_projection_intervals', 'tests.test_m04_search_anchor'] EXIT 0
+.........NOMINAL 279
+.............................................
+----------------------------------------------------------------------
+Ran 54 tests in 0.737s
+
+OK
+
+PASS_M04_DEV_DISJOINT_COORDINATES
+CLEANUP True
+✅ Process completed with exit code 0 (runtime: 3.64s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
