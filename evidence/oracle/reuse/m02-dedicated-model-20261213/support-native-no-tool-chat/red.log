@@ -1,0 +1,35 @@
+test_provider_error_denied (test_native_no_tool_chat_dev.WireTests.test_provider_error_denied) ... NO_TOOL_FIRST_BODY 328 947d07d224e8b8897c68087d57df213049fad74bb18c334bc963ee08c9a2f3c5
+NO_TOOL_WIRE_RESPONSE 200 0.0 usage null
+FAIL
+test_response_refusal_denied (test_native_no_tool_chat_dev.WireTests.test_response_refusal_denied) ... NO_TOOL_FIRST_BODY 328 947d07d224e8b8897c68087d57df213049fad74bb18c334bc963ee08c9a2f3c5
+NO_TOOL_WIRE_RESPONSE 200 0.0 usage null
+FAIL
+
+======================================================================
+FAIL: test_provider_error_denied (test_native_no_tool_chat_dev.WireTests.test_provider_error_denied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-no-tool-chat.Ek7Aov/test_native_no_tool_chat_dev.py", line 71, in test_provider_error_denied
+    self.assertEqual(self.run_observer(response=r,reason='PROVIDER_ERROR')[2]['responses'],0)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/jarvis-no-tool-chat.Ek7Aov/test_native_no_tool_chat_dev.py", line 30, in run_observer
+    with self.assertRaisesRegex(RuntimeError, reason):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_response_refusal_denied (test_native_no_tool_chat_dev.WireTests.test_response_refusal_denied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-no-tool-chat.Ek7Aov/test_native_no_tool_chat_dev.py", line 75, in test_response_refusal_denied
+    self.assertEqual(self.run_observer(response=r,reason='MODEL_REFUSAL')[2]['responses'],0)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/jarvis-no-tool-chat.Ek7Aov/test_native_no_tool_chat_dev.py", line 30, in run_observer
+    with self.assertRaisesRegex(RuntimeError, reason):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=2)
