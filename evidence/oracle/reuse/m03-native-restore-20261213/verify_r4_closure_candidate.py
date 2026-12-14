@@ -1,7 +1,7 @@
 """Compile only, never execute a host envelope. Local peer/verdict tests."""
 import ast, hashlib, json, os, sys, threading, textwrap, types
 from pathlib import Path
-PIN="3304873bd353e06eeae0cc38908302ee6cabab4a"
+PIN="2b503af87d05bd7cf2760d4569cbd5c7747a4022"
 PINS=((1356,0x763c1ca1),(1732,0xd37dcf9d),(3521,0x9ae9f587),(824,0x87752905))
 def need(ok,label):
     if not ok: raise RuntimeError(label)
