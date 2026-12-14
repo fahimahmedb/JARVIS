@@ -31,13 +31,16 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
         rows = conn.execute(
             "SELECT t.id,t.status,t.current_run_id IS NOT NULL OR t.claim_lock IS NOT NULL "
             "OR t.worker_pid IS NOT NULL OR EXISTS (SELECT 1 FROM task_runs r "
-            "WHERE r.task_id=t.id AND (r.ended_at IS NULL OR r.status='running')) "
+            "WHERE r.task_id=t.id AND (r.ended_at IS NULL OR r.status='running')), "
+            "EXISTS (SELECT 1 FROM task_runs r WHERE r.task_id=t.id AND "
+            "(typeof(r.started_at)!='integer' OR (r.ended_at IS NOT NULL AND "
+            "(typeof(r.ended_at)!='integer' OR r.ended_at<r.started_at)))) "
             "FROM tasks t WHERE t.project_id=? AND t.tenant=? "
             "ORDER BY t.id LIMIT ?", (project_id, tenant, MAX_TASKS + 1)).fetchall()
         if not 0 < len(rows) <= MAX_TASKS:
             return unknown
         if any(type(r[0]) is not str or not 0 < len(r[0]) <= 256 or not r[0].strip()
-               or type(r[1]) is not str or not r[1].strip() or r[2] not in (0, 1)
+               or type(r[1]) is not str or not r[1].strip() or r[2] not in (0, 1) or r[3] not in (0, 1)
                for r in rows):
             return unknown
         graph = {r[0]: [] for r in rows}
@@ -64,12 +67,14 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
                 graph[child].append(parent)
         graph = {k: tuple(v) for k, v in graph.items()}
         open_claims = {r[0] for r in rows if r[2] or r[1] == "running"}
-        uncertain = hidden | open_claims
+        invalid_runs = {r[0] for r in rows if r[3]}
+        uncertain = hidden | open_claims | invalid_runs
         affected = impact_fn(graph, set(changed) | uncertain)
         complete = not hidden
         return {**unknown, "status": "RECONCILE" if uncertain else "DEV_GRAPH_ONLY",
                 "graph": graph, "native_states": {r[0]: r[1] for r in rows},
                 "open_claims": sorted(open_claims), "unresolved_parent_children": sorted(hidden),
+                "invalid_run_tasks": sorted(invalid_runs),
                 "recheck_lower_bound": affected["recheck"],
                 "not_affected_in_visible_graph": affected["preserve"] if complete else [],
                 "graph_complete_within_scope": complete,
