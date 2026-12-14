@@ -5,12 +5,12 @@ import shlex
 import unittest
 from jarvis.core import MAX_BYTES, Refusal
 from jarvis.github_document import GitHubDocumentReader, GhReadOnlyGet
-from test_m04_github_reader import GitHubReaderTests
+import test_m04_github_reader as reader_fixture
 
 
 class SizeRecoveryTests(unittest.TestCase):
     def setUp(self):
-        f=GitHubReaderTests("setUp")
+        f=reader_fixture.GitHubReaderTests("setUp")
         f.setUp()
         self.addCleanup(f.doCleanups)
         self.f=f

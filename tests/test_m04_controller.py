@@ -8,11 +8,11 @@ from jarvis.core import Refusal
 from jarvis.github_document import GhReadOnlyGet, GitHubDocumentReader
 from jarvis.hermes_document import document_result
 from jarvis.m04_controller import guarded_document_controller
-from test_m04_github_reader import GitHubReaderTests
+import test_m04_github_reader as reader_fixture
 
 class ControllerTests(unittest.TestCase):
     def setUp(self):
-        f=GitHubReaderTests("test_exact_membership_and_pagination")
+        f=reader_fixture.GitHubReaderTests("test_exact_membership_and_pagination")
         f.setUp()
         self.addCleanup(f.doCleanups)
         self.f=f

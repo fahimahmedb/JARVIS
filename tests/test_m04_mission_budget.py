@@ -13,7 +13,7 @@ from jarvis.memory import DocumentGrant
 from jarvis.github_document import GitHubDocumentReader
 from jarvis.hermes_document import bind_document_tool, TOOL_NAME
 from jarvis.m04_controller import guarded_document_controller
-from test_m04_github_reader import GitHubReaderTests
+import test_m04_github_reader as reader_fixture
 from test_m04_projection_controller import NativeDouble, REFUSED
 
 
@@ -25,7 +25,7 @@ class MissionBudgetRegression(unittest.TestCase):
               ("evidence/lot-06/tests-focused.log", 565))
 
     def setUp(self):
-        f = GitHubReaderTests("test_exact_membership_and_pagination")
+        f = reader_fixture.GitHubReaderTests("test_exact_membership_and_pagination")
         f.setUp(); self.addCleanup(f.doCleanups); self.f = f
         raw = {}
         for i, (path, size) in enumerate(self.SHAPES):
