@@ -22,8 +22,10 @@ class Receipt:
     sha256: str
 
 
-def _budget(role, accepted, received, pins, cap):
-    roles = set(pins) | {SOURCE}
+def _budget(role, accepted, received, pins, cap, *, source_local=False):
+    if type(source_local) is not bool:
+        raise ValueError('UNKNOWN_SOURCE_ORIGIN')
+    roles = set(pins) if source_local else set(pins) | {SOURCE}
     if role not in roles or role in accepted or not set(accepted) <= roles:
         raise ValueError('ROLE_OR_DUPLICATE')
     for key, size in accepted.items():
@@ -35,7 +37,7 @@ def _budget(role, accepted, received, pins, cap):
                   if key not in accepted and key != role)
     available = cap - received - reserve
     # Keep one byte for the nonempty source if a toolchain archive is next.
-    if role in pins and SOURCE not in accepted:
+    if role in pins and not source_local and SOURCE not in accepted:
         available -= 1
     if role in pins:
         if available < pins[role][0]:
@@ -46,9 +48,9 @@ def _budget(role, accepted, received, pins, cap):
     return available
 
 
-def body_limit(role, accepted, received):
-    """Maximum next body, preserving room for missing pinned archives."""
-    return _budget(role, accepted, received, PINS, CAP)
+def body_limit(role, accepted, received, *, source_local=False):
+    """Maximum next network body; local source never counts as a download."""
+    return _budget(role, accepted, received, PINS, CAP, source_local=source_local)
 
 
 def _fingerprint(st):
@@ -56,7 +58,9 @@ def _fingerprint(st):
             st.st_mtime_ns, st.st_ctime_ns)
 
 
-def _verify(paths, received, pins, cap):
+def _verify(paths, received, pins, cap, *, source_local=False):
+    if type(source_local) is not bool:
+        raise ValueError('UNKNOWN_SOURCE_ORIGIN')
     # The caller owns an exclusive, private scratch and passes fixed paths.
     if set(paths) != set(pins) | {SOURCE}:
         raise ValueError('INCOMPLETE_OR_UNEXPECTED_ARCHIVES')
@@ -78,7 +82,13 @@ def _verify(paths, received, pins, cap):
             identities.add(ident)
             if role in pins and st.st_size != pins[role][0]:
                 raise ValueError('SIZE_PIN_' + role)
-            total += st.st_size
+            if role == SOURCE and source_local:
+                # Preserve the individual source_slice archive limit. This
+                # local archive still consumes scratch, but not network body.
+                if st.st_size > cap:
+                    raise ValueError('LOCAL_SOURCE_ARCHIVE_CAP')
+            else:
+                total += st.st_size
             if total > received or total > cap:
                 raise ValueError('AGGREGATE_BODY_CAP')
         for role, (fd, st) in opened.items():
@@ -102,11 +112,13 @@ def _verify(paths, received, pins, cap):
             os.close(fd)
 
 
-def verify_archives(paths, received):
+def verify_archives(paths, received, *, source_local=False):
     """Verify exact toolchain pins and aggregate sizes, not source identity.
 
     `received` must come from the acquisition wrapper's measured cumulative
     body bytes, including partial/failed attempts. This is not a network quota.
     The source digest is evidence only until the existing source_slice passes.
+    source_local=True requires independently established local acquisition;
+    it is never a fallback for an unknown or failed network receipt.
     """
-    return _verify(paths, received, PINS, CAP)
+    return _verify(paths, received, PINS, CAP, source_local=source_local)
