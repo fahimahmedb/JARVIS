@@ -77,5 +77,31 @@ class ArchiveBudget(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'NONPRIVATE_OR_EMPTY'):
             _verify(self.paths, 9, self.pins, 15)
 
+    def test_local_source_not_network_body(self):
+        r = _verify(self.paths, 9, self.pins, 9, source_local=True)
+        self.assertEqual(sum(v.size for v in r.values()), 12)
+        self.assertEqual(_budget('node', {}, 0, self.pins, 9, source_local=True), 4)
+        with self.assertRaisesRegex(ValueError, 'AGGREGATE_BODY_CAP'):
+            _verify(self.paths, 9, self.pins, 9)
+        with self.assertRaisesRegex(ValueError, 'INSUFFICIENT'):
+            _budget('node', {}, 0, self.pins, 9)
+
+    def test_local_source_no_download_or_body_receipt(self):
+        with self.assertRaisesRegex(ValueError, 'ROLE_OR_DUPLICATE'):
+            body_limit(SOURCE, {}, 0, source_local=True)
+        with self.assertRaisesRegex(ValueError, 'ROLE_OR_DUPLICATE'):
+            body_limit('node', {SOURCE: 3}, 3, source_local=True)
+
+    def test_local_source_still_individually_bounded(self):
+        self.paths[SOURCE].write_bytes(b'x' * 10)
+        with self.assertRaisesRegex(ValueError, 'LOCAL_SOURCE_ARCHIVE_CAP'):
+            _verify(self.paths, 9, self.pins, 9, source_local=True)
+
+    def test_source_origin_unknown_not_accepted(self):
+        with self.assertRaisesRegex(ValueError, 'UNKNOWN_SOURCE_ORIGIN'):
+            body_limit('node', {}, 0, source_local=None)
+        with self.assertRaisesRegex(ValueError, 'UNKNOWN_SOURCE_ORIGIN'):
+            _verify(self.paths, 9, self.pins, 9, source_local=None)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
