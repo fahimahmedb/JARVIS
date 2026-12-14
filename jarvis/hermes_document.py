@@ -107,6 +107,22 @@ def _checked_projection(grant,args,row):
         need(integer(row["start"],0,size) and integer(row["end"],row["start"],size)
              and len(data)==row["end"]-row["start"]<=DOCUMENT_SEGMENT_BYTES
              and (bool(data)==bool(count)) and row["segment_sha256"]==hashlib.sha256(data).hexdigest())
+        if count:
+            # Canonical UTF-8 cuts can back off at most three bytes.
+            # These necessary interval bounds do not authenticate the content.
+            index,start,end=row["index"],row["start"],row["end"]
+            minimum=DOCUMENT_SEGMENT_BYTES-3
+            remaining=count-index-1
+            need(index*minimum<=start<=index*DOCUMENT_SEGMENT_BYTES
+                 and (not remaining or len(data)>=minimum)
+                 and (0 if not remaining else (remaining-1)*minimum+1)
+                     <=size-end<=remaining*DOCUMENT_SEGMENT_BYTES)
+            if remaining:
+                need(size-start>DOCUMENT_SEGMENT_BYTES)
+            if remaining>1:
+                need(size-end>=(remaining-2)*minimum+DOCUMENT_SEGMENT_BYTES+1)
+            if index:
+                need(start>=(index-1)*minimum+DOCUMENT_SEGMENT_BYTES-len(row["text"][0].encode("utf-8"))+1)
     else:
         key="search" if "find" in args else "searches"
         fields={"commit","path","source_blob","source_sha256","source_bytes","segment_count",
