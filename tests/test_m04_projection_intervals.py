@@ -94,10 +94,24 @@ class ProjectionIntervalTests(unittest.TestCase):
             self.assertEqual(json.loads(_checked_projection(grant, request, row)), row)
             self.assertEqual(row["model_coverage"], "EXCERPTS_ONLY")
 
-    def test_shape_does_not_authenticate_content(self):
-        grant, doc = fixture(b"abc")
-        # Same shape and self-consistent segment hash do not establish provenance.
-        self.accept(grant, with_text(document_page(doc, 0), "xyz"))
+    def test_nonfinal_page_when_remaining_fits_one_page(self):
+        grant, doc = fixture(b"a" * B)
+        page = dict(document_page(doc, 0), segment_count=2)
+        self.reject(grant, with_text(page, "a" * (B - 3)))
+
+    def test_final_page_of_unnecessary_ascii_split(self):
+        grant, doc = fixture(b"a" * B)
+        page = dict(document_page(doc, 0), index=1, segment_count=2, start=B - 3)
+        self.reject(grant, with_text(page, "a" * 3))
+
+    def test_first_scalar_width_excludes_previous_backoff(self):
+        grant, doc = fixture(b"a" * (B + 1))
+        page = dict(document_page(doc, 1), start=B - 3)
+        self.reject(grant, with_text(page, "a" * 4))
+
+    def test_too_many_future_pages_for_remaining_bytes(self):
+        grant, doc = fixture(b"a" * (2 * B - 1))
+        self.reject(grant, dict(document_page(doc, 0), segment_count=3))
 
 
 if __name__ == "__main__":
