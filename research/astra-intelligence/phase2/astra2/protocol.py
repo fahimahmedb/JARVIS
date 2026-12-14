@@ -205,8 +205,11 @@ def first_body(raw, expected_sha256, *, pristine, expected_tools, dispatched):
             "presence_penalty",
             "frequency_penalty",
             "parallel_tool_calls",
+            "reasoning_effort",
         }
         require(body.keys() <= allowed)
+        # Native DEV observed none; the pinned diagnostic observed medium.
+        require("reasoning_effort" not in body or body["reasoning_effort"] in ("none", "medium"))
         messages = body["messages"]
         require(type(messages) is list and 1 <= len(messages) <= 64)
         require(
@@ -289,7 +292,23 @@ def skill_preamble(frames, skill, *, expected_body, tools, prefix, suffix, secti
             continue
         system["content"] = prefix + suffix
         canonical = json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
-        if section in canonical or section in messages[-1]["content"]:
+        # Inspect decoded strings (including object keys), not only the escaped
+        # JSON serialization. Also refuse the two standard JSON string escape
+        # forms if another field contains an already-serialized string.
+        spellings = (section, json.dumps(section, ensure_ascii=False)[1:-1],
+                     json.dumps(section, ensure_ascii=True)[1:-1])
+        pending = [value]
+        residual = section in canonical
+        while pending and not residual:
+            part = pending.pop()
+            if isinstance(part, dict):
+                pending.extend(part.keys())
+                pending.extend(part.values())
+            elif isinstance(part, list):
+                pending.extend(part)
+            elif isinstance(part, str):
+                residual = any(spelling in part for spelling in spellings)
+        if residual:
             problems.append((i, "RESIDUAL_CONTENT"))
         comparison.append(canonical)
         evidence.append((session, invariant, packages, (skill,) if active else ()))

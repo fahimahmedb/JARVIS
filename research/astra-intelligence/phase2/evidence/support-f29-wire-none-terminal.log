@@ -1,0 +1,39 @@
+PRIMARY 930 3.13.5
+RED_NONE 6704 2cd50e1e170ed87e4da6da7ad23162540b0c0f33cbb664727fc5b09d79ed6e84
+OLD_REJECTS_OBSERVED_NONE {'status': 'INCOMPARABLE', 'issues': [(0, 'UNKNOWN'), (1, 'UNKNOWN'), (2, 'UNKNOWN')], 'promotion': False}
+test_nominal_and_native_medium (test_RED_NONE.F29Wire.test_nominal_and_native_medium) ... FAIL
+
+======================================================================
+FAIL: test_nominal_and_native_medium (test_RED_NONE.F29Wire.test_nominal_and_native_medium)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-f29.gXtQl1/reuse-none/test_f29_wire.py", line 71, in test_nominal_and_native_medium
+    self.assertEqual(self.compare(change=lambda i, body: body.update(reasoning_effort='none'))['status'],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     'EXPOSURE_ONLY')
+                     ^^^^^^^^^^^^^^^^
+AssertionError: 'INCOMPARABLE' != 'EXPOSURE_ONLY'
+- INCOMPARABLE
++ EXPOSURE_ONLY
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+GREEN_NONE 6704 9b4db9025470b4caa3442589caea7b86d95220967eecf59c0bd20ab96435e7a4
+test_already_serialized_unicode_and_line_breaks (test_GREEN_NONE.F29Wire.test_already_serialized_unicode_and_line_breaks) ... ok
+test_decoded_schema_property_key (test_GREEN_NONE.F29Wire.test_decoded_schema_property_key) ... ok
+test_multiline_section_hidden_in_tool_description (test_GREEN_NONE.F29Wire.test_multiline_section_hidden_in_tool_description) ... ok
+test_nominal_and_native_medium (test_GREEN_NONE.F29Wire.test_nominal_and_native_medium) ... ok
+test_other_body_drift_still_rejected (test_GREEN_NONE.F29Wire.test_other_body_drift_still_rejected) ... ok
+test_reasoning_effort_drift_still_rejected (test_GREEN_NONE.F29Wire.test_reasoning_effort_drift_still_rejected) ... ok
+test_residual_in_allowed_array (test_GREEN_NONE.F29Wire.test_residual_in_allowed_array) ... ok
+test_residual_in_user_text (test_GREEN_NONE.F29Wire.test_residual_in_user_text) ... ok
+test_unknown_reasoning_effort_still_rejected (test_GREEN_NONE.F29Wire.test_unknown_reasoning_effort_still_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK
+PASS_SCOPE_F29_WIRE_EXCERPTS_NONE_MEDIUM_ONLY
