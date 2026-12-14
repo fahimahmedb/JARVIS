@@ -1,0 +1,18 @@
+# R07 — native parity of R09 producer with corrected PR76 checker (DEV)
+
+PASS for one distinct synthetic full-module/native composition only. Inputs R09 candidate 58cb561f3012ca95864ebfcc177e342ec4495ad2 (#7716788272, #7716838910); exact corrected M04 PR76 2e63139bf25d89ad5ab69f4a82ef7e1727204d67 (#7717327036); M06 reference warning #7717120782. Main 9a2d96a4353186d96521db0a35dd71fbed760723 at publication check. PR76 draft; M04 has a separate active module lot #7717377491, no overlap or modification of that subject.
+
+Actual Mac Python3.13.7 SQLite3.50.4; reused exact prior harness and 28 pre/post source pins, native Hermes registry + M03 V2 guard/SQLite + M04 controller/local synthetic Git/gh + M06 full verifier. Original memory 74fe8113f3512d58450d3342d33ed8cdaebd8d56 and corrected bridge b20db085bd799d8cebdc336a9969601185d2069b vs R09 memory 2af130fb20f88543ffd53e7df66128ba785f4d39 and local composed bridge edd451908933dc98e4f2c05dd6054f5add9c06b7. Composed by git merge-file -p against old bridge 09840d87ebce6ae7e8c70d9ace38b5295a768e92 and R09 bridge 8a4c29b6771328f2ba283f96ce0bb61436ec5a38; checked exact R09 prefix and exact corrected PR76 suffix from def _checked_projection, no other delta. No commit of composed product code.
+
+Executed one method/two processes: original PID61132 6.440s exit0, candidate PID61238 6.011s exit0. Fixed synthetic git author/committer dates => same commit 4daa900469c68dd917daa7ac02f0516225edbd9f. Actual multi native request [BLOCK_LATE, not-present, euro sign, x] + actual single native request BLOCK_LATE, four pages, M06 receipts for both; each arm 27 synthetic GET, UNKNOWN factual claim and authority false, three actual local identity children reaped, own fixture removed. Byte-identical entire JSON bundle containing both native wire strings and both receipts, page/GET counts, Git blob 25435df302a6e2bcf1e69e2556638539a63ea98f. Candidate compared to persisted original separate-process bundle, no normalization, no shared candidate reference for that comparison. Within candidate arm M06 imports candidate memory (common-mode dependency explicitly not an independent oracle); frozen original arm comparison mitigates only this fixture. Not a performance benchmark, not broad qualification, not adoption of R09 or approval of PR76. No repeat of prior overlap/disjoint injections or R09 benchmark.
+
+Archive r09-native-evidence.b64 Git blob da5109908a1932870516a454459d73ecb7dae582, base64(gzip(JSON map path -> base64 bytes)), gzip SHA256 0e80d3da29cef51dffe2ea63a38d641c6f4be3f5d7a8c1fe58ddd474a5617b20. Members:
+- test_r07_r09_native.py e61d00503fab3b9ec79dcc40742e04d0dc2a4b0a
+- r09-original.log aaab6b196318a591e6178633aa82a9e707e462a5
+- r09-candidate.log c2ad3b20f88de180288e7e98630ee43ab8ab05b1
+- r09-original-wire.json and r09-r09-wire.json both 25435df302a6e2bcf1e69e2556638539a63ea98f
+- pins/manifest-r09-original.json 6f4841e824f365826a183e2c6230e4a3cad12e3a
+- manifest.json 983fc49b77d549f006035a6b3af25b623c4a2b09
+- work/jarvis/hermes_document.py edd451908933dc98e4f2c05dd6054f5add9c06b7 (locally composed, archived for exact replay)
+
+Reproduce in private isolated scratch reusing prior R07 pinned harness and corresponding manifests; stage baseline memory+corrected bridge and run python3 -I -B -u test_r07_r09_native.py from work; retain original wire; stage candidate memory and archived composition and repeat with clean private HOME/TMPDIR/XDG_CONFIG_HOME/HERMES_HOME. M04/M06/R09 consumers may review. Mission gain UNKNOWN, no model, Oracle, real project, permission change, cost, activation, merge, or ETAT. T04 admission BLOCK; T03 NON_EXECUTED.
