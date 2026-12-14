@@ -1,0 +1,14 @@
+# R07 — native publication contrast: visible literal vs false absence (DEV)
+
+PASS for one distinct synthetic native boundary. M04 candidate 87fe5d4566bdf07ed4bd387ded52adfdb068c467 (receipt 6be1b020d438a0d557866814f094a093a9ef6534), predecessor 2e63139bf25d89ad5ab69f4a82ef7e1727204d67. Main 9a2d96a4353186d96521db0a35dd71fbed760723. PR76 advanced independently to 4fffad306a9fc117ed1b0a42084756b964e503ac at publication check; that later known-line-end delta is NOT the tested subject. PR76 draft; no owner branch writes.
+
+Fresh private scratch after prior R07 cleanup, reuse prior exact harness, 28 pins, actual Hermes registry + M03 V2 guard/SQLite + M04 controller/local synthetic Git/gh + exact frozen M06 verifier. Actual Mac Python3.13.7 SQLite3.50.4. One method/two processes; only bridge changed b20db085bd799d8cebdc336a9969601185d2069b -> 5958ec4135b19d68c68ba01503be9791ff34f1c8. Queries DECISION:, BLOCK_LATE, not-present. Nominal exact witness and genuine absence. Test-only injection after actual controller sets BLOCK_LATE matching_lines/shown/omitted=0 and matches=[] while exact complete visible line 3 for DECISION: still contains BLOCK_LATE (checked against actual synthetic Git bytes). Selected quote remains valid; must refuse entire inconsistent batch. Prior bridge PID61584 6.887s exit0 publishes false absence; M06 refuses FIND_RESULT_MISMATCH. Corrected bridge PID61698 7.095s exit0 refuses DOCUMENT_READ_REFUSED before native publication; frozen M06 also refuses intercepted batch. Nominal + clean followup verified, 31 synthetic GET/arm, three identity children reaped/arm, fixture removed. 28/28 source pins pre/post. Baseline exit0 diagnostic not product success. No replay of earlier overlap, gap or R09 parity methods; no blanket claim for eight M04 counterexample families or newest HEAD.
+
+Archive visible-evidence.b64 Git blob 84d03e67dbf2751624d64551309df500423c2856, base64(gzip(JSON map path -> base64 bytes)), gzip SHA256 485784d0b96eec794527c441c886183ba71ef3b5b594dba2e6e136044ed615eb. Members:
+- test_r07_visible_witness.py 1ea1c30962806d72bc2dfa21e78f9e1aaa5b6155
+- visible-previous.log 0ca789b10fdfda891c24211a1eb838c5c19f92d2
+- visible-corrected.log 7fc5eb8d5fffd5f6e8cdfa7d238a0433396a2037
+- pins/manifest-visible-previous.json 6f4841e824f365826a183e2c6230e4a3cad12e3a
+- manifest.json 4e9047fb819c7bd183df367102aa59effa3500f7
+
+Reproduce using isolated scratch, prior R07 exact harness/28 pins and corresponding manifests; run python3 -I -B -u test_r07_visible_witness.py from work using private HOME/TMPDIR/XDG_CONFIG_HOME/HERMES_HOME, clean credentials. Synthetic identity/STOP callbacks and Python audit guard are not real OS admission. No real project/model/Oracle/iPhone, promotion/merge, ETAT, permission or cost. T04 BLOCK/T03 NON_EXECUTED. M04/M06/independent reviewer consumers; keep newest draft delta separate, integrate only exact reviewed/admitted route.
