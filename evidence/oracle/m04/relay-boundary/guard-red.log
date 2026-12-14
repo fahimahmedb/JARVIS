@@ -1,0 +1,224 @@
+SOURCE_BLOBS_VERIFIED 9
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_guarded_transport.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... 
+  test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_guarded_transport.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) (eof=False) ... ERROR
+  test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_guarded_transport.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) (eof=True) ... ERROR
+test_nominal_guard_and_timeout_not_extended (test_m04_guarded_transport.GuardTests.test_nominal_guard_and_timeout_not_extended) ... ERROR
+test_strict_false_exception_and_sticky_refusal_before_spawn (test_m04_guarded_transport.GuardTests.test_strict_false_exception_and_sticky_refusal_before_spawn) ... ok
+test_original_extra_gets_after_stop_and_candidate_blocks (test_m04_guarded_transport.SweepTests.test_original_extra_gets_after_stop_and_candidate_blocks) ... ERROR
+test_concrete_command_get_only_and_explicit_env (test_m04_github_reader.GhGetTests.test_concrete_command_get_only_and_explicit_env) ... ERROR
+test_explicit_total_budget_and_invalid_json (test_m04_github_reader.GhGetTests.test_explicit_total_budget_and_invalid_json) ... ERROR
+test_response_limit_and_errors_do_not_leak (test_m04_github_reader.GhGetTests.test_response_limit_and_errors_do_not_leak) ... ERROR
+
+======================================================================
+ERROR: test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_guarded_transport.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) (eof=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/tests/test_m04_guarded_transport.py", line 58, in test_kills_child_on_observed_stop_with_and_without_stdout_eof
+    with self.assertRaisesRegex(Refusal,"^GH_CONTROLLER_REVOKED$"):get(ENDPOINT)
+                                                                   ~~~^^^^^^^^^^
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 210, in __call__
+    p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL,env=self._env)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1840, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 15, in audit
+    if exe not in ("git","/usr/bin/git") and not (p.is_absolute() and p.is_relative_to(r) and p.name in ("gh-fixture","gh-synthetic")):raise RuntimeError("CHILD_REFUSED")
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CHILD_REFUSED
+
+======================================================================
+ERROR: test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_guarded_transport.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) (eof=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/tests/test_m04_guarded_transport.py", line 58, in test_kills_child_on_observed_stop_with_and_without_stdout_eof
+    with self.assertRaisesRegex(Refusal,"^GH_CONTROLLER_REVOKED$"):get(ENDPOINT)
+                                                                   ~~~^^^^^^^^^^
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 210, in __call__
+    p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL,env=self._env)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1840, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 15, in audit
+    if exe not in ("git","/usr/bin/git") and not (p.is_absolute() and p.is_relative_to(r) and p.name in ("gh-fixture","gh-synthetic")):raise RuntimeError("CHILD_REFUSED")
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CHILD_REFUSED
+
+======================================================================
+ERROR: test_nominal_guard_and_timeout_not_extended (test_m04_guarded_transport.GuardTests.test_nominal_guard_and_timeout_not_extended)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/tests/test_m04_guarded_transport.py", line 69, in test_nominal_guard_and_timeout_not_extended
+    self.assertEqual(get(ENDPOINT),{})
+                     ~~~^^^^^^^^^^
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 210, in __call__
+    p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL,env=self._env)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1840, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 15, in audit
+    if exe not in ("git","/usr/bin/git") and not (p.is_absolute() and p.is_relative_to(r) and p.name in ("gh-fixture","gh-synthetic")):raise RuntimeError("CHILD_REFUSED")
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CHILD_REFUSED
+
+======================================================================
+ERROR: test_original_extra_gets_after_stop_and_candidate_blocks (test_m04_guarded_transport.SweepTests.test_original_extra_gets_after_stop_and_candidate_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/tests/test_m04_guarded_transport.py", line 106, in test_original_extra_gets_after_stop_and_candidate_blocks
+    document_result(f.grant,args,reader.read_document,lambda:running[0])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/hermes_document.py", line 52, in document_result
+    doc=reader(grant,path)
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 94, in read_document
+    if self.head()!=grant.commit:
+       ~~~~~~~~~^^
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 49, in head
+    ref=self._object("ref/heads/main")
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 43, in _object
+    obj=self._get("repos/"+self.repo+"/git/"+suffix)
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/tests/test_m04_guarded_transport.py", line 99, in get
+    v=transport(endpoint)
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/original_transport.py", line 189, in __call__
+    p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL,env=self._env)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1840, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 15, in audit
+    if exe not in ("git","/usr/bin/git") and not (p.is_absolute() and p.is_relative_to(r) and p.name in ("gh-fixture","gh-synthetic")):raise RuntimeError("CHILD_REFUSED")
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CHILD_REFUSED
+
+======================================================================
+ERROR: test_concrete_command_get_only_and_explicit_env (test_m04_github_reader.GhGetTests.test_concrete_command_get_only_and_explicit_env)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/tests/test_m04_github_reader.py", line 164, in test_concrete_command_get_only_and_explicit_env
+    result=get(endpoint)
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 210, in __call__
+    p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL,env=self._env)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1840, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 15, in audit
+    if exe not in ("git","/usr/bin/git") and not (p.is_absolute() and p.is_relative_to(r) and p.name in ("gh-fixture","gh-synthetic")):raise RuntimeError("CHILD_REFUSED")
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CHILD_REFUSED
+
+======================================================================
+ERROR: test_explicit_total_budget_and_invalid_json (test_m04_github_reader.GhGetTests.test_explicit_total_budget_and_invalid_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/tests/test_m04_github_reader.py", line 189, in test_explicit_total_budget_and_invalid_json
+    self.assertEqual(get(endpoint),{})
+                     ~~~^^^^^^^^^^
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 210, in __call__
+    p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL,env=self._env)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1840, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 15, in audit
+    if exe not in ("git","/usr/bin/git") and not (p.is_absolute() and p.is_relative_to(r) and p.name in ("gh-fixture","gh-synthetic")):raise RuntimeError("CHILD_REFUSED")
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CHILD_REFUSED
+
+======================================================================
+ERROR: test_response_limit_and_errors_do_not_leak (test_m04_github_reader.GhGetTests.test_response_limit_and_errors_do_not_leak)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/tests/test_m04_github_reader.py", line 180, in test_response_limit_and_errors_do_not_leak
+    with self.assertRaisesRegex(Refusal,"GH_RESPONSE_LIMIT"):get(endpoint)
+                                                             ~~~^^^^^^^^^^
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-get-guard-j7fp7hy9/jarvis/github_document.py", line 210, in __call__
+    p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL,env=self._env)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 1840, in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 15, in audit
+    if exe not in ("git","/usr/bin/git") and not (p.is_absolute() and p.is_relative_to(r) and p.name in ("gh-fixture","gh-synthetic")):raise RuntimeError("CHILD_REFUSED")
+                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CHILD_REFUSED
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.587s
+
+FAILED (errors=7)
+M04_GUARD_TESTS 7 FAILURES 0 ERRORS 7
+
+M04_GUARD_EXIT 1

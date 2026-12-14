@@ -1,0 +1,18 @@
+M04_CONTROLLER_STAGED 9 CONTROLLER_BLOB 9c313184dc8369403ac34fb83a95d5c4469914c7 TEST_BLOB d70797bbc0cbf5c762fbf391c5c28ff3f4c29da4 UID 501 PID 30606
+test_external_guard_observed_false_on_poll_revokes_reader (test_m04_controller.ControllerTests.test_external_guard_observed_false_on_poll_revokes_reader) ... PASS_SHARED_LATCH_EXTERNAL_POLL
+ok
+test_invalid_or_unknown_guard_never_falls_back (test_m04_controller.ControllerTests.test_invalid_or_unknown_guard_never_falls_back) ... PASS_INVALID_UNKNOWN_GUARDS_ZERO_CHILDREN
+ok
+test_nominal_scope_and_escaped_callbacks_after_close (test_m04_controller.ControllerTests.test_nominal_scope_and_escaped_callbacks_after_close) ... PASS_SCOPE_NOMINAL_7_CHILDREN_AND_CLOSED_CALLBACKS
+ok
+test_original_pre_get_refusal_is_not_sticky_and_candidate_is (test_m04_controller.ControllerTests.test_original_pre_get_refusal_is_not_sticky_and_candidate_is) ... OBSERVED_UNLATCHED_COMPOSITION_REOPENS_AFTER_PRE_GET_REFUSAL
+PASS_SHARED_LATCH_PRE_GET_ZERO_CHILDREN
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.879s
+
+OK
+M04_CONTROLLER_EXIT 0 WALL 7.164157
+M04_CONTROLLER_STAGING_CLEANUP True
+M04_WRAPPER_EXIT 0
