@@ -1,0 +1,13 @@
+# INERT DEV syntax fixture only. Do not install or activate.
+[Unit]
+Description=DEV witness host loopback socket (not an admitted deployment)
+Requisite=jarvis-m05-gateway-dev.service
+After=jarvis-m05-gateway-dev.service
+StopPropagatedFrom=jarvis-m05-gateway-dev.service
+
+[Socket]
+ListenStream=127.0.0.1:19081
+Accept=no
+Backlog=8
+Service=jarvis-m05-bridge-dev.service
+PrivateNetwork=no
