@@ -201,3 +201,26 @@ class ReportTests(unittest.TestCase):
         run = report.summarize(archive(a,b,c,d))['runs'][0]
         self.assertIsNone(run['observed_interval']['read_bytes'])
         self.assertEqual(run['latest_interval']['read_bytes'],40)
+
+    def test_known_scalar_counter_decrease_after_missing_sample_rejected(self):
+        for field,template in (
+                ('cpu.stat','usage_usec {}'),
+                ('cpu.stat','throttled_usec {}'),
+                ('memory.stat','workingset_refault_file {}'),
+                ('memory.stat','pgmajfault {}'),
+                ('cpu.pressure','full avg10=0.00 total={}'),
+                ('io.pressure','full avg10=0.00 total={}'),
+                ('memory.pressure','full avg10=0.00 total={}')):
+            a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+            for r,n in ((a,10),(b,100),(d,90)):
+                r['values'][field] = template.format(n)
+            with self.subTest(field=field,template=template),self.assertRaises(ValueError):
+                report.summarize(archive(a,b,c,d))
+
+    def test_missing_scalar_sample_with_monotone_endpoints_keeps_delta(self):
+        a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+        for r,n in ((a,10),(b,100),(d,110)):
+            r['values']['cpu.stat'] = f'usage_usec {n}'
+        run = report.summarize(archive(a,b,c,d))['runs'][0]
+        self.assertEqual(run['observed_interval']['usage_usec'],100)
+        self.assertIsNone(run['latest_interval']['usage_usec'])
