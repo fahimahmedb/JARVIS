@@ -1,0 +1,9 @@
+# M05 — référentiel absolu des coordonnées, DEV uniquement
+
+Consomme la revue indépendante #7711642839, favorable au cycle de vie mais demandant correction sémantique. Source producteur M04 74fe8113f3512d58450d3342d33ed8cdaebd8d56, document_matches L168–190 relu: offset cumulé UTF-8 du blob, excerpt_start_column, segments intersectant [begin_byte,end_byte). Aucun test tiers recompté.
+
+Parent d4588061d99403a27f390896bac35810e50ceeba. Vue 4eb30466b57e51e954a1de9c5490d0ae1ae8a36c → 62d7c3ea322e9371e814955e2ddcd2dfa2e29070, test 6399f4110466adb7a1e8aca62fa2761892a0032a → 8996077c54544b73ac43e804fa50bc0c212f8bd9. Un libellé et trois assertions sémantiques ciblées; garde détail, UNKNOWN, JSON et lifecycle inchangés par inversion exacte. Huit titres conservés. Contraste indépendant synthétique : préfixe multioctet, [9,17) absolu et [0,8) relatif ont même longueur mais référentiels différents; pages 1,2, frontières demi-ouvertes; colonne codepoint ≠ UTF16.
+
+JS réellement exécuté en isolate Chat classique sur chaînes source exactes récupérées GitHub : 10/10 contrôles PASS, dont discriminant RED ancien libellé / GREEN nouveau. Ce sont contrôles textuels et arithmétiques, pas compilation TypeScript ni tests React/Vitest/DOM/Safari. check.cjs c8c206119d279f6198879350ab241fe40ce50a9a (fonction exécutée + entrée CLI de reproduction non exécutée), check.log c810ddc1f91d1037011d1db15757a76f322f4c85. Candidat natif huit tests NON_EXECUTED; revue distincte du nouveau delta demandée. Aucun nouveau contrôle ni critère.
+
+Inventaire UI attendu 6748/81565480 B (delta 294, arithmétique, non mesuré, hors serveur). Core, helper, fixture, gate et serveur inchangés. Aucun build, hôte, accès réel, droit, coût, activation, merge, main/ETAT, ni rejeu des refus/essais consommés. BLOCK_M05_BUILD_AUTHORIZED_PATH / BLOCK_LOCAL_BROWSER_POLICY; C01/C10 PARTIAL. Reprendre par voie de build effectivement admise et qualification native.

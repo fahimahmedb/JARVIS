@@ -1,0 +1,10 @@
+PASS RED legacy label fails all 3 new semantic assertions
+PASS GREEN corrected label meets all 3 semantic assertions
+PASS all 3 exact native assertions prepared
+PASS view reverse byte-equivalent string
+PASS test reverse byte-equivalent string
+PASS eight native titles exact
+PASS detail visibility and UNKNOWN unchanged
+PASS UTF8 offset counterexample absolute [9,17) vs relative [0,8)
+PASS half-open intersecting segments exactly 1,2
+PASS Unicode code-point column differs from UTF16
