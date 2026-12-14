@@ -1,0 +1,9 @@
+PID=522 PYTHON=3.13.5
+test_existing_budget_binding_wire_and_revocation (__main__.CompositionTests.test_existing_budget_binding_wire_and_revocation) ... PASS_COMPOSED_FIXTURE completed=25/25 equivalent=25/25 children=107 head=50 commit=25 blob=25 tree=7
+PASS_NO_CHILD_ON_STALE_WIRE_BOOL_DUPLICATE_WRONG_GRANT_FOREIGN_SCOPE_STOP_CLOSED
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.608s
+
+OK
