@@ -1,0 +1,21 @@
+[Reading last 16 lines (total: 16 lines)]
+
+DOM_LOG_SHA256 82de5f894f2f4192e9e9e219c27d2368316a79b28510a03263c0369df70badba BYTES 1329
+PASS_M05_CONSULTATION_INPUT_PINS 9
+SOURCE_HASH_BEFORE d45c3949b9a82eb16874ce0d334c06dc779b94a5d99c6e15f5b70aa8a72aeda4
+PASS_STAGED_PINNED_TEST_HELPER
+NATIVE_TEST_EXIT 0 SECONDS 8.663
+DOM_REPORT_SHA256 0db2f1b4494ceeff122bb0a854b21417052c717ff654f80a5df160c795d94bb7
+PASS_M05_NATIVE_CONSULTATION_DOM_TEST 3/3
+DOM_REPORT_SHA256 0db2f1b4494ceeff122bb0a854b21417052c717ff654f80a5df160c795d94bb7 BYTES 1890
+DOM_COUNTS {"success": true, "numTotalTests": 3, "numPassedTests": 3, "numFailedTests": 0, "numPendingTests": 0, "numTodoTests": 0}
+DOM_FILE /scratch/src/.build/webapp-workspace/apps/desktop/src/app/shell/m05-consultation-view.test.tsx passed
+DOM_CASE passed renders the complete M04 projection and preserves UNKNOWN on observed raw states
+DOM_CASE passed clears immediately on refresh and does not restore an older response after 401
+DOM_CASE passed clears on pagehide, rejects late data, and does not refetch after logout submission
+DOM_ACCEPTANCE test
+d45c3949b9a82eb16874ce0d334c06dc779b94a5d99c6e15f5b70aa8a72aeda4
+CONSULTATION_CHUNK {"bytes": 9159, "path": "assets/m05-consultation-view-CxuGxk0o.js", "sha256": "b94071d3115c7ba0706426efb507ec8ecaddab0f22392644facda8deca7d4354"}
+✅ Process completed with exit code 0 (runtime: 0.05s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
