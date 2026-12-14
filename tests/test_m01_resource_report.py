@@ -30,6 +30,26 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(len(r['runs']), 2)
         self.assertFalse(r['qualified'])
 
+    def test_markdown_preserves_invocation_identity_in_every_table(self):
+        invocations = ('a'*32, 'b'*32)
+        result = report.summarize(archive(
+            row(1, 50, invocation=invocations[0]),
+            row(2, 60, invocation=invocations[0]),
+            row(3, 70, invocation=invocations[1]),
+            row(4, 80, invocation=invocations[1])))
+        tables = [line for line in report.markdown(result).splitlines()
+                  if line.startswith('|')]
+        self.assertEqual(len(tables), 12)
+        for i in range(0, len(tables), 4):
+            header, separator, *rows = [line.strip('|').split('|')
+                                         for line in tables[i:i+4]]
+            self.assertEqual(header[1].strip(), 'InvocationID')
+            self.assertEqual(len(header), len(separator))
+            self.assertEqual([len(cells) for cells in rows], [len(header)]*2)
+            self.assertEqual([cells[0].strip() for cells in rows], [UNIT]*2)
+            self.assertEqual([cells[1].strip() for cells in rows], list(invocations))
+        self.assertFalse(result['qualified'])
+
     def test_legacy_and_current_same_invocation(self):
         first = {'unit': UNIT, 'properties': {'InvocationID': 'a'*32,
                  'ControlGroup': '/system.slice/'+UNIT}, 'identity': [32,42],
