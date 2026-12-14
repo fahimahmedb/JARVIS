@@ -1,0 +1,9 @@
+PID=563 PYTHON=3.13.5 SQLITE=3.46.1
+MATCH_SHA256=6f7483fa4a878c2b8f22e2010115c72a29c3cef4528d6b722160e6b5c70d6af0
+RECOVERY_SHA256=654827edfcb52e536ecf41e95587a391c3662e42f4811717a7f7a58765b277e4
+PASS missing
+PASS single active
+PASS ambiguous: terminal selected first
+PASS ambiguous: active selected first
+TOTAL 4/4; native partial-key recovery selection is not exact identity proof
+SCOPE: native function excerpts + real SQLite/DDL; holder, row and import adapters doubled; no live reclaim
