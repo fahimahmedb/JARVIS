@@ -185,10 +185,11 @@ agent:
 
     def rendered_count(client, body):
         rendered = count_json(original_send, client, '/apply-template', body).get('prompt')
-        need(type(rendered) is str and len(rendered) <= 4*1024**2, 'COUNT_TEMPLATE')
+        need(type(rendered) is str and 0 < len(rendered) <= 4*1024**2, 'COUNT_TEMPLATE')
         ids = count_json(original_send, client, '/tokenize', {'content': rendered, 'add_special': True,
                                                'parse_special': True}).get('tokens')
-        need(type(ids) is list and all(type(i) is int for i in ids), 'COUNT_TOKENS')
+        need(type(ids) is list and bool(ids) and all(type(i) is int and i >= 0 for i in ids), 'COUNT_TOKENS')
+        need(len(ids) + body['max_tokens'] < 65536, 'COUNT_CONTEXT_FIT')
         print('NO_TOOL_RENDERED', len(ids), hashlib.sha256(rendered.encode()).hexdigest(), flush=True)
 
     def callback(*args, **kwargs):

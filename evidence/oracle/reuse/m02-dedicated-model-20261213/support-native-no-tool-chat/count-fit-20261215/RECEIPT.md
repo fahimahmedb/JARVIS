@@ -1,0 +1,12 @@
+# M02 — DEV: garde de comptage avant envoi du canari sans outil
+Sujet parent 04eacf756d857ad3b1a6dc1e307e5a22b80db4a9, source 5a84362be76e2e9aefe8f624849fec73e9a6dd20. Candidat 4d2724933da7367fb4ecd0ae84333c1719d609c4 (11812 octets, SHA256 957adfc73e535f5ad4e233eead6c876fdfb7fabefbb476fc471b4e80cc8b08b3).
+ 
+Le comptage rendu acceptait une chaîne vide, une liste vide, un identifiant négatif et ne vérifiait pas la place de la sortie dans le contexte. Correction minimale : rendu non vide, liste non vide d'entiers non négatifs, len(ids)+body['max_tokens'] < 65536. Réemploi de la condition nécessaire de résidu positif M01 (94da930fb3309f0c519a1ac98956c6e187deac37), sans changer la configuration 65536/384 ni introduire un seuil C2. Ce garde n'est pas une preuve du comptage natif, de la marge supplémentaire requise ni de l'admission réelle.
+
+## Test exécuté
+Scratch privé, Python 3.13.5, HTTPX 0.28.1, MockTransport, PID408 : quatre méthodes unittest, exit 0. Cinq contre-exemples acceptés par l'ancien code atteignaient l'envoi simulé : liste vide, ID négatif, 65152 tokens (résidu nul), 65536 tokens, rendu vide. Candidat refuse avant cet envoi. Trois cas nominaux 1/64/65151 conservés ; trois refus historiques True/float/None conservés. Aucun socket ou subprocess observé par le hook d'audit. 65151 est une limite nécessaire mathématique, non une admission. PID446 : source complète reconstituée, blob original exact, compilation et AST original/candidat, diff inversable. Aucun lancement du module, C2, R4, modèle, Oracle, ou effet partagé. Pas de replay de la suite historique.
+
+Reproducteur et journaux : count-evidence.json.gz.b64, Git blob dc655404a09d91e56b8d25708c593a54d71b39d8, gzip SHA256 d7aeeff0613612d30c2a6046ada35a5a59565e14048fc1edc224bb5cece5421b. Décoder base64 puis gzip puis JSON (map des noms de fichiers vers le texte UTF-8), dans scratch isolé. python -I -B probe.py. Probe f0ba4802ec97f74fd6295b17cb8f2587abbb7e9e, log 13e2eea7f7b9d3e5ea03444336ad7ac29258c9a7, compile log 7083abf693d3c7baab94cf0571886808a6684dba.
+
+## Décision
+Candidat DEV isolé, revue distincte requise avant intégration. Branche historique, PR23 et C2 inchangées par ce lot. Ancien fil UNKNOWN ; aucune cessation déduite d'une absence de push. C2 88245cffa2522901ce25c4199c18b7e1ef5c199f gelée NON_EXECUTED. BLOCK_M02_DOUBLE_START_EXCLUSION avant copie partagée maintenu. Aucun droit ou coût supplémentaire. Prochaine action native uniquement après preuve de prévention commune du double démarrage avant tout effet partagé et admission effective du profil.
