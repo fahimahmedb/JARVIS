@@ -130,7 +130,9 @@ def _chat_body(body, *, prompt, expected_model, output_budget, tool_value):
             or body.get('model') != expected_model or body.get('stream') is not False
             or type(output_budget) is not int or output_budget <= 0
             or type(body.get('max_tokens')) is not int or body['max_tokens'] != output_budget
-            or ('max_completion_tokens' in body and body['max_completion_tokens'] != output_budget)
+            or ('max_completion_tokens' in body and
+                (type(body['max_completion_tokens']) is not int
+                 or body['max_completion_tokens'] != output_budget))
             or not isinstance(body.get('tools'), list) or not body['tools']):
         raise ValueError('chat model, nonstream, tools or output budget mismatch')
     messages = body.get('messages')
@@ -219,7 +221,9 @@ def compare_chat_preambles(post_json, baseline, candidate, *,
         frozen.append((value, digest))
     a, b = (json.loads(json.dumps(x[0])) for x in frozen)
     a['messages'][0]['content'] = b['messages'][0]['content'] = ''
-    if a != b:
+    # Python equality aliases booleans, integers and floats. Compare the
+    # frozen JSON representations, not Python's numeric equality.
+    if json.dumps(a, sort_keys=True) != json.dumps(b, sort_keys=True):
         raise ValueError('only the system preamble may differ')
     counts = []
     for body, digest in frozen:
