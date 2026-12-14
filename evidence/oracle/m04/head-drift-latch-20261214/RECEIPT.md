@@ -1,0 +1,18 @@
+# M04 DEV — observed canonical HEAD drift closes the same controller context
+
+Date: 2026-12-14. Author: M04. Independent review pending.
+Base main 6abb74d874e106a08a298a96e2f1872c613241ed. Hermes stock 750c82d8c6ea29fe0d431cd71d4baef86692eb64.
+RG02: a HEAD drift actually observed by GitHubDocumentReader invalidates the exact controller/grant context. No claim of atomic snapshot, detection of unobserved drift or real authority. The outer caller remains responsible for effective admission and STOP.
+
+## Reproduce / repair / verify
+- Baseline controller 0ba9a83d3bdc655f5b3603d786f6dd0321d448a6. New permanent test 98a717808ab0bd05e9416b3044074dfe0f35ab75. Mac Python 3.13.7 UID501, private scratch, local real Git and synthetic gh GET children, Python audit hook (not OS sandbox).
+- RED wrapper PID56211 / child56225 exit1: four methods, three failures, one nominal scope case passed. Pre-read and final HEAD drift were refused at observation but restoring old HEAD reopened the same controller, with seven and four additional children. Binding also reopened. Log bda3cfa41c1d21c97111d8463379bfcc8c1ecc5d.
+- Minimal correction: controller catches the existing CANONICAL_HEAD_DRIFT Refusal, sets its existing revoked event, rethrows original error. Other refusals unchanged. No new gate, authority, registry, retry or API. Candidate 044a820bccb84ff87db9744c21e6953feddf1538.
+- GREEN wrapper56435 / child56450 exit0: four methods, zero failures/errors/skips, 12.062s unittest. Log 89c29877cfdb0f64ce4582339bc3f8e7fee402cb. Nineteen existing targeted regression methods wrapper56639 / child56653 exit0, no failures/errors/skips, 26.389s unittest. Log 6f124ef645c87f016c7ab6b8198c41c9f2c2d655.
+- Real pinned Hermes registry composition wrapper57112 exit0: separate baseline/candidate scratch trees, 20 pinned files each rehashed before and after. Same three synthetic scenarios, actual native dispatch, live local Git HEAD and existing controller/transport. Baseline read after restored HEAD (7/4/4 additional local gh children); candidate refused each with 0/0/0 additional children. Both harnesses exit0 because baseline intentionally witnesses the defect. Logs 55f2f82216fb615cca4612e4fdcc321f2507e396 and 8536a16d40202cfa4ed065d443aa9f9ef3d05082. Registry cleanup and fixture removal verified. Not six new unit methods.
+- Existing native leaf bootstrap reuses explicit utils shim; no full AIAgent, model, real project/runtime GitHub access, actual credential or Oracle. No claim of OS sandbox, concurrent atomicity, distributed STOP or runtime activation. A request already delivered before drift observation is not recalled by this change.
+
+## Evidence
+Archive evidence.json.gz.b64: blob f85b82794953c1d48a737947840d56306af4e33e, 19757 B text including LF, decoded gzip 14817 B SHA256 b1f73fff7440a75926fb9577097d30942a28c070de267e0a506d3d5ee1ba35fa. Decode base64 then gzip then JSON mapping names to base64 exact bytes. Round-trip and pins checked locally.
+Members: runner.py 9a222c0906316e7674d0fb77bd40b6b4eddfa890; native_runner.py f715620bd88a4b0df8ecfc33a925e3eb1f45fb8e; patch.py 102508d9a56372c7813417d7b78f12ae2484ccf6; manifest.json 82ae5366e17427e96f524bd6e7c4dbd59e258b81; five logs above; exact candidate/test above. Reconstruct bundle files from pinned complete source texts at base and Hermes ref before using runners. Root private scratch and synthetic fixture only.
+Decision: PASS_SCOPE_M04_OBSERVED_HEAD_DRIFT_LATCH_DEV_ONLY. Review exact correction and test/proof scope independently before integration. T04 BLOCK_REAL_M04_ADMISSION; T03 NON_EXECUTED. No change to criteria, rights, cost or ETAT.
