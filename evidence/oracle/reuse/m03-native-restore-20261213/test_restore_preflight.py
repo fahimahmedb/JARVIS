@@ -19,7 +19,9 @@ CREATE TABLE tasks(id TEXT PRIMARY KEY,title TEXT,body TEXT,assignee TEXT,status
  goal_mode INTEGER,goal_max_turns INTEGER,model_override TEXT,provider_override TEXT,
  reasoning_effort TEXT,skills TEXT,block_kind TEXT,block_recurrences INTEGER,
  scheduled_until INTEGER,tenant TEXT,workspace_path TEXT,branch_name TEXT,
- workflow_template_id TEXT,current_step_key TEXT);
+ workflow_template_id TEXT,current_step_key TEXT,
+ created_by TEXT,created_at INTEGER NOT NULL DEFAULT 1,started_at INTEGER,
+ completed_at INTEGER,worker_started_at INTEGER);
 CREATE TABLE task_runs(id INTEGER PRIMARY KEY,task_id TEXT,status TEXT,outcome TEXT,
  summary TEXT,metadata TEXT,error TEXT,claim_lock TEXT,worker_pid INTEGER,
  profile TEXT,step_key TEXT,max_runtime_seconds INTEGER,claim_expires INTEGER,
