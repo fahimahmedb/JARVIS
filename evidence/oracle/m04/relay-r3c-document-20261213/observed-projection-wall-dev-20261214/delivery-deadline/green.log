@@ -1,0 +1,23 @@
+PIN jarvis/core.py 76fe599561f0851e8a6d5b000351993bc285b878
+PIN jarvis/model.py 1f5a3400e000b6f82f0b2fe34ac5795327ada287
+PIN jarvis/memory.py 2d42abdd3ebac3e59a817337751dfb36531f7a57
+PIN baseline/github_document_pre_delivery.py 468d24a94b6ed141948de29dc3d2732db7948b17
+SUBJECT candidate d1996d6c76e9366dd77b43d192ac7f2497d992ca
+PID 985 PYTHON 3.13.5
+test_completed_child_guard_crosses_wall_no_parse (__main__.Delivery.test_completed_child_guard_crosses_wall_no_parse) ... AFTER_WAIT_WALL pid 995 result GH_GET_TIMEOUT parses 0
+ok
+test_final_guard_crosses_per_call (__main__.Delivery.test_final_guard_crosses_per_call) ... FINAL_GUARD_LATE pid 996 result GH_GET_TIMEOUT parses 1
+ok
+test_nominal_and_revocation_priority (__main__.Delivery.test_nominal_and_revocation_priority) ... NOMINAL pid 997 result {'synthetic': True} parses 1
+ok
+test_parse_crosses_per_call (__main__.Delivery.test_parse_crosses_per_call) ... PARSE_EQUAL_DEADLINE pid 998 result GH_GET_TIMEOUT parses 1
+ok
+test_real_monotonic_parser_crosses_wall (__main__.Delivery.test_real_monotonic_parser_crosses_wall) ... REAL_PARSE_LATE pid 999 result GH_GET_TIMEOUT parses 1
+ok
+test_revocation_at_final_guard_has_priority (__main__.Delivery.test_revocation_at_final_guard_has_priority) ... STOP_PRIORITY pid 1000 result GH_CONTROLLER_REVOKED parses 1
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.038s
+
+OK

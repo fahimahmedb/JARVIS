@@ -1,0 +1,59 @@
+PIN jarvis/core.py 76fe599561f0851e8a6d5b000351993bc285b878
+PIN jarvis/model.py 1f5a3400e000b6f82f0b2fe34ac5795327ada287
+PIN jarvis/memory.py 2d42abdd3ebac3e59a817337751dfb36531f7a57
+PIN baseline/github_document_pre_delivery.py 468d24a94b6ed141948de29dc3d2732db7948b17
+SUBJECT baseline 468d24a94b6ed141948de29dc3d2732db7948b17
+PID 945 PYTHON 3.13.5
+test_completed_child_guard_crosses_wall_no_parse (__main__.Delivery.test_completed_child_guard_crosses_wall_no_parse) ... AFTER_WAIT_WALL pid 955 result {'synthetic': True} parses 1
+FAIL
+test_final_guard_crosses_per_call (__main__.Delivery.test_final_guard_crosses_per_call) ... FINAL_GUARD_LATE pid 956 result {'synthetic': True} parses 1
+FAIL
+test_nominal_and_revocation_priority (__main__.Delivery.test_nominal_and_revocation_priority) ... NOMINAL pid 957 result {'synthetic': True} parses 1
+ok
+test_parse_crosses_per_call (__main__.Delivery.test_parse_crosses_per_call) ... PARSE_EQUAL_DEADLINE pid 958 result {'synthetic': True} parses 1
+FAIL
+test_real_monotonic_parser_crosses_wall (__main__.Delivery.test_real_monotonic_parser_crosses_wall) ... REAL_PARSE_LATE pid 959 result {'synthetic': True} parses 1
+FAIL
+test_revocation_at_final_guard_has_priority (__main__.Delivery.test_revocation_at_final_guard_has_priority) ... STOP_PRIORITY pid 960 result GH_CONTROLLER_REVOKED parses 1
+ok
+
+======================================================================
+FAIL: test_completed_child_guard_crosses_wall_no_parse (__main__.Delivery.test_completed_child_guard_crosses_wall_no_parse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_delivery_deadline.py", line 110, in test_completed_child_guard_crosses_wall_no_parse
+    self.assertEqual(result,'GH_GET_TIMEOUT')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'synthetic': True} != 'GH_GET_TIMEOUT'
+
+======================================================================
+FAIL: test_final_guard_crosses_per_call (__main__.Delivery.test_final_guard_crosses_per_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_delivery_deadline.py", line 131, in test_final_guard_crosses_per_call
+    self.assertEqual(result,'GH_GET_TIMEOUT')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'synthetic': True} != 'GH_GET_TIMEOUT'
+
+======================================================================
+FAIL: test_parse_crosses_per_call (__main__.Delivery.test_parse_crosses_per_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_delivery_deadline.py", line 120, in test_parse_crosses_per_call
+    self.assertEqual(result,'GH_GET_TIMEOUT')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'synthetic': True} != 'GH_GET_TIMEOUT'
+
+======================================================================
+FAIL: test_real_monotonic_parser_crosses_wall (__main__.Delivery.test_real_monotonic_parser_crosses_wall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_delivery_deadline.py", line 145, in test_real_monotonic_parser_crosses_wall
+    self.assertEqual(result,'GH_GET_TIMEOUT')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'synthetic': True} != 'GH_GET_TIMEOUT'
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.040s
+
+FAILED (failures=4)

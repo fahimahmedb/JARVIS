@@ -292,6 +292,8 @@ class GhReadOnlyGet:
                 p.kill()
                 p.wait(timeout=5)
             p.stdout.close()
+        if time.monotonic()>=deadline:
+            raise Refusal("GH_GET_TIMEOUT")
         try:
             obj=strict_json(out)
         except (Refusal,ValueError,UnicodeError) as exc:
@@ -299,4 +301,6 @@ class GhReadOnlyGet:
         if type(obj) is not dict:
             raise Refusal("GH_RESPONSE_INVALID")
         self._check_running()
+        if time.monotonic()>=deadline:
+            raise Refusal("GH_GET_TIMEOUT")
         return obj
