@@ -68,6 +68,13 @@ class F29Wire(unittest.TestCase):
                 self.assertEqual(self.compare(medium=medium)['status'], 'EXPOSURE_ONLY')
         self.assertEqual(self.compare(tools=self.tool_with('Règle "Q"\nPreuve différente\tΩ'))['status'],
                          'EXPOSURE_ONLY')
+        self.assertEqual(self.compare(change=lambda i, body: body.update(reasoning_effort='none'))['status'],
+                         'EXPOSURE_ONLY')
+
+    def test_reasoning_effort_drift_still_rejected(self):
+        def change(i, body):
+            body['reasoning_effort'] = 'medium' if i == 1 else 'none'
+        self.assertEqual(self.compare(change=change)['status'], 'INCOMPARABLE')
 
     def test_other_body_drift_still_rejected(self):
         def change(i, body):
