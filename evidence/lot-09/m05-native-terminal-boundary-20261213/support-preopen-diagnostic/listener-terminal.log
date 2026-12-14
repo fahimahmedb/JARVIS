@@ -1,0 +1,17 @@
+PRIMARY 992 3.13.5
+OLD_VERIFY 3d1305c1006f784015c7efdba2e9335ebba22b05b758758372b518a750e06f6a
+HELPER_SHA256 ee29eafa531e2f4eb9ac1d4f0f6c8b69340f57d167ba73ebcb983c2050900057
+CANDIDATE_SHA256 b30dcf56dbb500bcdaae6b435ee07836625f38c23d8182c4e9886b9fffc1cbbd
+test_all_numeric_representations (__main__.TestListenerAddress.test_all_numeric_representations) ... ok
+test_exact_old_counterexample_and_fixed (__main__.TestListenerAddress.test_exact_old_counterexample_and_fixed) ... RED_OLD_OUTER_SCOPE_REFUSED_GREEN_EXACT_EXPECTED_BINDINGS
+ok
+test_no_scope_guess_or_bracket_trimming_of_malformed (__main__.TestListenerAddress.test_no_scope_guess_or_bracket_trimming_of_malformed) ... ok
+test_source_offsets_unchanged (__main__.TestListenerAddress.test_source_offsets_unchanged) ... ok
+test_unexpected_binding_and_wildcards_rejected (__main__.TestListenerAddress.test_unexpected_binding_and_wildcards_rejected) ... ok
+test_valid_nominal_equivalence (__main__.TestListenerAddress.test_valid_nominal_equivalence) ... ok
+test_wrong_owner_and_port_still_rejected (__main__.TestListenerAddress.test_wrong_owner_and_port_still_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.248s
+
+OK
