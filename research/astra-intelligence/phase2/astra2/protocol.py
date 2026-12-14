@@ -246,3 +246,55 @@ def first_body(raw, expected_sha256, *, pristine, expected_tools, dispatched):
         return "FIRST_BODY_ONLY" if sha256(raw).hexdigest() == expected_sha256 else "BODY_DRIFT"
     except (ValueError, KeyError, TypeError, RecursionError, OverflowError):
         return "UNKNOWN"
+
+
+def skill_preamble(frames, skill, *, expected_body, tools, prefix, suffix, section):
+    """Narrow evaluator diagnostic for a skill rendered in the first system
+    message. B, B+skill, B must be three separate first requests. The custodian
+    supplies expected wire hashes and independently isolated rendered bytes.
+    Not suitable for a later skill_view turn or a registry-only announcement.
+    """
+    from .evidence import exposure
+
+    require(
+        type(frames) is tuple
+        and len(frames) == 3
+        and type(expected_body) is tuple
+        and len(expected_body) == 3
+    )
+    require(
+        all(type(s) is str for s in (prefix, suffix, section))
+        and section.strip()
+        and section not in prefix + suffix
+        and sha256(section.encode()).hexdigest() == skill
+    )
+    require(type(tools) is list and tools)
+    comparison, evidence, problems = [], [], []
+    for i, (frame, pin) in enumerate(zip(frames, expected_body)):
+        session, invariant, packages, pristine, raw = frame
+        status = first_body(raw, pin, pristine=pristine, expected_tools=tools, dispatched=0)
+        if status != "FIRST_BODY_ONLY":
+            problems.append((i, status))
+            continue
+        value = json.loads(raw)
+        messages = value["messages"]
+        system = messages[0]
+        active = i == 1
+        if (
+            system["role"] != "system"
+            or len(messages) != 2
+            or system["content"] != prefix + (section if active else "") + suffix
+        ):
+            problems.append((i, "UNCONTROLLED_SECTION"))
+            continue
+        system["content"] = prefix + suffix
+        canonical = json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False)
+        if section in canonical or section in messages[-1]["content"]:
+            problems.append((i, "RESIDUAL_CONTENT"))
+        comparison.append(canonical)
+        evidence.append((session, invariant, packages, (skill,) if active else ()))
+    if problems or len(set(comparison)) != 1:
+        return dict(
+            status="INCOMPARABLE", issues=problems or [("all", "OUTSIDE_SECTION")], promotion=False
+        )
+    return dict(status=exposure(skill, tuple(evidence)), issues=[], promotion=False)

@@ -19,7 +19,7 @@ MODULES = {
     "evidence": ("strategy",),
     "science": ("strategy",),
     "evaluation": ("paired", "reasoning"),
-    "protocol": ("evaluation",),
+    "protocol": ("evaluation", "evidence"),
     "feedback": (),
     "information": (),
     "paired": (),

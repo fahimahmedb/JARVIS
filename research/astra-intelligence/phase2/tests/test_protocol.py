@@ -127,3 +127,55 @@ class Wire(unittest.TestCase):
             dict(self.body, top_p=float("nan")),
         ):
             self.assertEqual(self.check(body, []), "UNKNOWN")
+
+
+class Preamble(unittest.TestCase):
+    def setUp(self):
+        import json
+        from hashlib import sha256
+
+        self.sha = sha256
+        self.tools = [dict(type="function", function=dict(name="a", parameters={"type": "object"}))]
+        self.h = sha256(b"skill").hexdigest()
+
+        def example(i):
+            body = json.dumps(
+                dict(
+                    model="DEV",
+                    messages=[
+                        dict(role="system", content="begin" + ("skill" if i == 1 else "") + "end"),
+                        dict(role="user", content="q"),
+                    ],
+                    tools=self.tools,
+                )
+            ).encode()
+            return (str(i), "same", (self.h,) if i == 1 else (), True, body)
+
+        self.frames = tuple(map(example, range(3)))
+
+    def check(self, frames):
+        from astra2.protocol import skill_preamble
+
+        return skill_preamble(
+            frames,
+            self.h,
+            expected_body=tuple(self.sha(f[-1]).hexdigest() for f in frames),
+            tools=self.tools,
+            prefix="begin",
+            suffix="end",
+            section="skill",
+        )["status"]
+
+    def test_return_and_contamination(self):
+        a, b, c = self.frames
+        self.assertEqual(self.check(self.frames), "EXPOSURE_ONLY")
+        self.assertEqual(self.check((a, b, a)), "INCOMPARABLE")
+        self.assertEqual(self.check((a, b, (*c[:2], (self.h,), *c[3:]))), "DRIFT")
+        for edited in (
+            b[-1].replace(b"skill", b"skill "),
+            b[-1].replace(b'"q"', b'"answer"'),
+            b[-1].replace(b'"q"', b'"skill"'),
+            b[-1].replace(b'"DEV"', b'"dev"'),
+        ):
+            self.assertEqual(self.check((a, (*b[:-1], edited), c)), "INCOMPARABLE")
+        self.assertEqual(self.check((a, b, (*c[:3], False, c[-1]))), "INCOMPARABLE")
