@@ -22,7 +22,7 @@ FAIL: test_utf8_near_page_boundary_and_underfilled_cut (test_m04_canonical_proje
 Traceback (most recent call last):
   File "/tmp/m04-integrated-aZxzzn/tests/test_m04_canonical_projection.py", line 46, in test_utf8_near_page_boundary_and_underfilled_cut
     self.compare(raw,[16380,16384])
-    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
   File "/tmp/m04-integrated-aZxzzn/tests/test_m04_canonical_projection.py", line 33, in compare
     self.assertEqual(actual,expected)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
