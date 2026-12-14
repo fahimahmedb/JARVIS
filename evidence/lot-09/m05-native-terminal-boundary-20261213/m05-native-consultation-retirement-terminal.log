@@ -1,0 +1,8 @@
+[Reading last 3 lines (total: 3 lines)]
+
+PASS_VETO_CANDIDATE_COMPILE_ONLY 8b6ceaf7bec5b05f33c71a13283813d978e24008a3ca38d8fc073745f833e258
+PASS_ARCHIVE_19_EXACT_AND_SEALED_1225_BEFORE_RETIREMENT {'root_free': 24298369024, 'tmpfs_used': 1614442496, 'tmpfs_free': 4637822976, 'mem_available_kib': 9669136}
+PASS_M05_RETIRED_BUILD_PRESERVED_RENDERER {"after": {"mem_available_kib": 11257000, "root_free": 24298369024, "tmpfs_free": 6195183616, "tmpfs_used": 57081856}, "archive_sha256": "a68a916542fabc89089d333284e4f0489991efd448cef768ee8891fe4569298e", "before": {"mem_available_kib": 9669136, "root_free": 24298369024, "tmpfs_free": 4637822976, "tmpfs_used": 1614442496}, "github_archive_blob": "3e6d37c77a888b9d54c62dcf7f4f88e2ddac5455", "outputHash": "7c0eca779497916ed7a0aa099cb8a8349abbfdf1c6abdd218b40671ade56dcc9", "scope": "DEV_BUILD_RETIRED_RENDERER_AND_HTTP_HANDOFF_PRESERVED", "sourceHash": "d45c3949b9a82eb16874ce0d334c06dc779b94a5d99c6e15f5b70aa8a72aeda4", "tmpfs_released_bytes": 1557360640}
+✅ Process completed with exit code 0 (runtime: 1.77s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
