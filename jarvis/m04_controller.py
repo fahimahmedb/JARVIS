@@ -49,7 +49,14 @@ def guarded_document_controller(*, repo, grant, gh, home, token,
         active_reader = reader
         if active_reader is None:
             raise Refusal("DOCUMENT_REVOKED")
-        return document_result(grant, args, active_reader.read_document, running)
+        try:
+            return document_result(grant, args, active_reader.read_document, running)
+        except Refusal as exc:
+            # Observed canonical drift invalidates this exact grant/context.
+            # Restoring the old HEAD cannot silently readmit it.
+            if str(exc) == "CANONICAL_HEAD_DRIFT":
+                revoked.set()
+            raise
 
     try:
         if not running():
