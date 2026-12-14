@@ -7,7 +7,7 @@ ERROR: test_over_limit_peak_preserved_without_events (test_m01_resource_report.R
 Traceback (most recent call last):
   File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 153, in summarize
     key, identity, mono, peak, cap, ev, counters = normalize(row)
-                                                   ~~~~~~~~~~~~~^
+                                                   ~~~~~~~~~^^^^^
   File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 142, in normalize
     raise ValueError('inconsistent finite memory counters')
 ValueError: inconsistent finite memory counters
@@ -27,7 +27,7 @@ ERROR: test_over_limit_peak_preserves_oom_precedence (test_m01_resource_report.R
 Traceback (most recent call last):
   File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 153, in summarize
     key, identity, mono, peak, cap, ev, counters = normalize(row)
-                                                   ~~~~~~~~~~~~~^
+                                                   ~~~~~~~~~^^^^^
   File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 142, in normalize
     raise ValueError('inconsistent finite memory counters')
 ValueError: inconsistent finite memory counters
