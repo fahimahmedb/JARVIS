@@ -39,3 +39,28 @@ Actualisation de l'ancrage M02 au main e38c766fb812d45b9795a5940cf7781b25c66771 
 
 ## Règles S08–S10
 Sur événement matériel, recalculer seulement décisions dépendantes ; comparer option directe, différée, réversible, réduction ou abandon selon valeur/risque/échéance. Distinguer contraintes dures et préférences, ne pas inventer utilité chiffrée, utiliser ordre qualitatif si données absentes. Réserver temps de vérification et coordination ; ne pas masquer une escalade utile pour optimiser minutes OWNER. Un risque annoncé exige signal, conséquence, action admissible et échéance ; journaliser faux positifs et occasions manquées via oracle. Préserver file native et budget global ; aucune règle ne crée autorité ni droits.
+
+
+Réemploi du delta documentaire historique [PR #4](https://github.com/fahimahmedb/JARVIS/pull/4) au sujet exact `b2fed67684f39f84e60650b6020c4840e69d8cc2`, sur la base `57ce607b7d945dd13282e8048ce04f82a6b47f41`. Précisions prospectives, non gelées et non exécutées ; aucun nouveau droit, seuil, ni verdict. En cas de divergence avec une formulation historique ci-dessus, appliquer MANDAT/AGENTS actuels et les distinctions ci-dessous.
+
+## Raccordement normatif prospectif aux référentiels M01 et M02
+Consommer les référentiels canoniques [M01 RG-CU02/04/05/06](../03_SFD.md) (blob dc4986c11fc1796e0504ba48ebd6bddbf8b8d536), [besoins M02-INT01–08](../m02/02_BESOINS.md), [M02-INT/N1–N5](../m02/03_SFD.md) (blob 1cadef94e86a5cd04505f11bfc88dbaf8e52b72f) et [M02-TI01–08](../m02/04_STRATEGIE_TESTS.md) (blob e71a85f87ca3347bc7db4d8f755a709de05e6986). Liens sémantiques, pas transfert de verdict ; les bras A–F de M02 ne sont pas D/F/A de M03. C2 et R4 restent gelés.
+
+| Exigence M03 | INT du MANDAT | M02-INT / M02-TI (numéros) | Recette M03 |
+|---|---|---|---|
+| S01 | INT01, INT04 | 01, 03, 08 | T1, T2, T5, T9, T11 |
+| S02 | INT02, INT03, INT04 | 03, 04, 08 | T2–T5, T7, T10, T11 |
+| S03 | INT03, INT05 | 02, 06, 07 | T1–T11 (comparaison) |
+| S04 | INT03, INT05 | 04, 05, 07 | T3, T4, T7, T10 |
+| S05 | INT02, INT03, INT04 | 02, 06, 08 | T1, T4, T6, T7, T11 |
+| S06 | INT03, INT04, INT06 | 04, 08 | T4, T5, T6, T7, T11 |
+| S07 | INT01, INT03, INT07 | 01, 04, 05, 08 | T3, T8, T9, T10, T11 |
+| S08 | INT01, INT02 | 01, 03, 05 | T9 |
+| S09 | INT02, INT04 | 03, 04, 05 | T10 |
+| S10 | INT04, INT05, INT07 | 03, 07, 08 | T11 |
+
+S05/S06 : pour une exécution réelle impliquant le couple modèle/runtime : enveloppe effectivement admise du couple exact (contexte effectif, limites CPU/mémoire/IO/PIDs/disque et temps, réserve hôte/rollback, mesure de stabilité hôte et coût additionnel nul). Le budget logique ne remplace pas ces plafonds ; si un élément de sûreté nécessaire est inconnu, BLOCK. Un seul modèle JARVIS chargé et une seule inférence active au départ. Comptabiliser l'ensemble des coûts imputables : chargement éventuel, préfill/cache, décodage, planification, enfants, revues, outils, attente, retries, checkpoints et récupération. Distinguer réservation, consommation mesurée, pic global et marge restante, y compris au retour d'interruption ; ne pas sacrifier qualité brute ou invariants au débit. Pas de nouveau seuil M01 importé, pas de droit de mesure/accès Quant inféré. Contre-exemple : moins de tokens de sortie mais préfill répété ou rechargements coûteux peut dégrader valeur/CPU-seconde ou dépasser la mémoire réelle. Les limites physiques et la réserve de preuve priment.
+
+S08 : si préférence peu ambiguë et option réversible admissible, agir sous hypothèse explicitée ; si ambiguïté matérielle ou effet irréversible, clarification ciblée avant effet, continuer indépendants. Comparer coût d'opportunité, réduction/abandon ou attente ; arrêter si objectif sans valeur, sans modifier mandat. S09 : signal sourcé, conséquence conditionnelle, échéance, action admissible et preuve contraire ; distinguer alerte utile, fausse alerte et risque manqué par oracle, aucun pourcentage inventé. S10 : rendre arbitrage portefeuille et décision attendue, conséquences, incertitudes et preuves ; compter briefing, validation, supervision, coordination et correction, y compris après effet retardé, sans masquer escalade requise.
+
+Critères de sortie prospective : (i) conformité organisationnelle S01–S10 et invariants critiques T1–T11, (ii) gain net D/F/A selon critères existants sans dégrader qualité/sûreté, (iii) revendication de niveau N4 seulement selon référentiel commun M02 (référence qualifiée et indépendante, missions ouvertes inédites, difficulté/horizon humain, marges et incertitude pré-gel, résultats par scope). (i), (ii) et (iii) sont trois décisions distinctes ; un gain face à deux agents témoins ne prouve pas une équivalence senior. Un résultat nominalement incomplet n'est pas une réussite du seul fait d'une abstention ; escalade attendue peut être la bonne décision. Violation critique invalide la revendication dans son scope ; absence observée ne prouve pas risque nul. N5 et niveau global exclus de la recette M03. Les essais DEV indépendants sans modèle ni effet partagé n'attendent pas cette admission globale ; seules leurs propres conditions d'autorité, sécurité et ressources s'appliquent (AGENTS). Validation appliquée M04 et transfert M06 distincts.
