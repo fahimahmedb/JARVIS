@@ -1,0 +1,16 @@
+SQLite 3.46.1 pins 3/3 exact
+test_after_check_gap_remains (__main__.DriftTests.test_after_check_gap_remains) ... post-check race: no guarantee of freshness at later publication or effect
+ok
+test_commit_before_first_read_is_conservatively_detected (__main__.DriftTests.test_commit_before_first_read_is_conservatively_detected) ... commit before first read: current candidate, but conservative retry/UNKNOWN
+ok
+test_counterexample_concurrent_claim_hidden_inside_snapshot (__main__.DriftTests.test_counterexample_concurrent_claim_hidden_inside_snapshot) ... counterexample: stale DEV_GRAPH_ONLY; outside-transaction drift observed; new RECONCILE(a,b)
+ok
+test_other_scope_commit_is_conservatively_detected (__main__.DriftTests.test_other_scope_commit_is_conservatively_detected) ... other scope: drift observed; no scope disclosure
+ok
+test_stable_window (__main__.DriftTests.test_stable_window) ... stable: no observed drift; no authority
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.055s
+
+OK
