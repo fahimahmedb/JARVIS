@@ -1,0 +1,3 @@
+{"pid": 602, "pins": {"fixture.json": "979100eaf07db4b9183ea510e83e01c0e26cbf1e", "m05-consultation-core.ts": "3199bb1029367c2a2d446aaf3c827e304f358c06", "m05-consultation-summary.ts": "409373b6d4938ac0d14f2ffa12786fe729c10807"}, "playwright": "1.57.0", "start_utc": "2026-12-14T16:14:08Z"}
+{"chromium": "144.0.7559.96", "transport": "Playwright route.fulfill only; no server or remote origin"}
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://jarvis-m05.invalid/

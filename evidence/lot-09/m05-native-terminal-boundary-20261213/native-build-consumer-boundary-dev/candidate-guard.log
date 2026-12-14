@@ -1,0 +1,18 @@
+{"pid": 974, "utc": "2026-12-14T16:21:17Z", "expected_title_count": 8, "native_tests_executed": 0}
+test_duplicate_case_rejected (__main__.StrictReport.test_duplicate_case_rejected) ... ok
+test_exact_eight (__main__.StrictReport.test_exact_eight) ... ok
+test_extra_case_rejected (__main__.StrictReport.test_extra_case_rejected) ... ok
+test_failure_pending_todo_and_bad_envelope_rejected (__main__.StrictReport.test_failure_pending_todo_and_bad_envelope_rejected) ... ok
+test_historical_three_rejected (__main__.StrictReport.test_historical_three_rejected) ... ok
+test_multiple_files_rejected (__main__.StrictReport.test_multiple_files_rejected) ... ok
+test_order_does_not_change_exact_set (__main__.StrictReport.test_order_does_not_change_exact_set) ... ok
+test_partial_seven_rejected (__main__.StrictReport.test_partial_seven_rejected) ... ok
+test_renamed_case_rejected (__main__.StrictReport.test_renamed_case_rejected) ... ok
+test_wrong_count_type_rejected (__main__.StrictReport.test_wrong_count_type_rejected) ... ok
+test_wrong_file_rejected (__main__.StrictReport.test_wrong_file_rejected) ... ok
+test_wrong_status_rejected (__main__.StrictReport.test_wrong_status_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK
