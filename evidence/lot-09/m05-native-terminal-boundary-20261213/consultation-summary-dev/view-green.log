@@ -1,0 +1,42 @@
+TAP version 13
+# (node:791) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: closed detail is not in the JSX tree and summary exposes limits
+ok 1 - closed detail is not in the JSX tree and summary exposes limits
+  ---
+  duration_ms: 90.616312
+  type: 'test'
+  ...
+# Subtest: local toggle opens the exact raw proof, then removes it; no mount or reader
+ok 2 - local toggle opens the exact raw proof, then removes it; no mount or reader
+  ---
+  duration_ms: 41.419007
+  type: 'test'
+  ...
+# Subtest: malformed report cannot display counts or raw proof, even if previously opened
+ok 3 - malformed report cannot display counts or raw proof, even if previously opened
+  ---
+  duration_ms: 28.541111
+  type: 'test'
+  ...
+# Subtest: hostile literal is a text child, never a raw HTML property or link
+ok 4 - hostile literal is a text child, never a raw HTML property or link
+  ---
+  duration_ms: 36.379845
+  type: 'test'
+  ...
+# Subtest: existing consultation lifecycle and mount unchanged byte for byte
+ok 5 - existing consultation lifecycle and mount unchanged byte for byte
+  ---
+  duration_ms: 0.316416
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 518.090354

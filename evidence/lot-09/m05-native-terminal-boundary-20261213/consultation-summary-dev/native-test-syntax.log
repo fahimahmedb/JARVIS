@@ -1,0 +1,3 @@
+m05-consultation-view.tsx SYNTAX_TRANSPILE_PASS 5.8.3 OUTPUT_BYTES 8697
+m05-consultation-view.test.tsx SYNTAX_TRANSPILE_PASS 5.8.3 OUTPUT_BYTES 7428
+NATIVE_DOM_TESTS_NOT_EXECUTED: React/Vitest deps not present in isolated scratch
