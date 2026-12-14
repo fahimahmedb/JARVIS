@@ -74,6 +74,7 @@ def no_tool_request(raw):
 
 def no_tool_response(raw):
     result = decode_object(raw, 8*1024**2)
+    need(result.get('error') is None, 'PROVIDER_ERROR')
     need(result.get('model') == MODEL, 'RESPONSE_MODEL_DRIFT')
     choices = result.get('choices')
     need(type(choices) is list and len(choices) == 1 and type(choices[0]) is dict,
@@ -81,6 +82,7 @@ def no_tool_response(raw):
     choice = choices[0]
     message = choice.get('message')
     need(type(message) is dict and message.get('role') == 'assistant', 'RESPONSE_ROLE')
+    need(message.get('refusal') is None, 'MODEL_REFUSAL')
     tools = message.get('tool_calls')
     # Refuse before giving the HTTP response back to Hermes, not merely in a callback.
     need((tools is None or tools == []) and message.get('function_call') is None and
