@@ -1,0 +1,12 @@
+PINS_OK 5
+PRODUCER_PREFIX_PIN_OK
+test_all_utf8_widths_maximal_and_underfilled (__main__.Review.test_all_utf8_widths_maximal_and_underfilled) ... UTF8_WIDTH_GAP_CASES=10 canonical_fast_path_and_underfill
+ok
+test_cross_component_alternate_transport (__main__.Review.test_cross_component_alternate_transport) ... ok
+test_stop_during_normalization (__main__.Review.test_stop_during_normalization) ... ok
+test_zero_page_control (__main__.Review.test_zero_page_control) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.037s
+
+OK
