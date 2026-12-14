@@ -1,0 +1,12 @@
+PINS_VERIFIED 9
+PID 740 PYTHON 3.13.5 SQLITE 3.46.1 PSUTIL 7.2.2
+test_owner_replacement_during_real_child_is_terminal (__main__.Inflight.test_owner_replacement_during_real_child_is_terminal) ... NOMINAL_GETS=5 PIDS=753,795,805,815,825
+REVOKED_INFLIGHT_PID=856 OLD_INODE=1835170 NEW_INODE=1835179 RETURN=-9 NO_PROJECTION
+RESTORED_RECEIPT_TRUE LATCH_FALSE GETS=8 DB_BYTES_UNCHANGED
+REAPED_FIXTURE_GETS=8 AUTHORITY_CHILDREN=3 SCRATCH_REMOVED
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.498s
+
+OK
