@@ -10,7 +10,7 @@ from exchange_capture import observe_one_http_exchange
 
 
 def dispatch_with_observation(dispatch, agent, api_kwargs, *, make_client,
-                              endpoint, dedicated=False):
+                              endpoint, dedicated=False, feedback_identity=None):
     observation = None
     factory_calls = 0
     with ExitStack() as stack:
@@ -26,7 +26,8 @@ def dispatch_with_observation(dispatch, agent, api_kwargs, *, make_client,
                 except Exception:
                     http_client = None
                 observation = stack.enter_context(observe_one_http_exchange(
-                    http_client, endpoint=endpoint, dedicated=True))
+                    http_client, endpoint=endpoint, dedicated=True,
+                    feedback_identity=feedback_identity))
             return client
 
         result = dispatch(agent, api_kwargs, make_client=observed_make)
