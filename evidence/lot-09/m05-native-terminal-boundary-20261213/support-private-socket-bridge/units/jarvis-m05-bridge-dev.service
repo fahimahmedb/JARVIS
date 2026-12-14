@@ -1,0 +1,24 @@
+# INERT DEV syntax fixture only. Do not install or activate.
+[Unit]
+Description=DEV witness socket proxy in already active private gateway namespace
+Requisite=jarvis-m05-gateway-dev.service
+Requires=jarvis-m05-bridge-dev.socket
+After=jarvis-m05-gateway-dev.service jarvis-m05-bridge-dev.socket
+StopPropagatedFrom=jarvis-m05-gateway-dev.service
+JoinsNamespaceOf=jarvis-m05-gateway-dev.service
+
+[Service]
+Type=notify
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --connections-max=8 127.0.0.1:18080
+PrivateNetwork=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+Restart=no
+RuntimeMaxSec=60s
+TimeoutStopSec=5s
+KillMode=control-group
