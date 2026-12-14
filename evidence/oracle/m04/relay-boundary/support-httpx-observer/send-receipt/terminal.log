@@ -1,0 +1,17 @@
+PID 664 PYTHON 3.13.5 HTTPX 0.28.1
+test_decoded_entity_not_compressed_wire (__main__.TestReceipt.test_decoded_entity_not_compressed_wire) ... ok
+test_external_expected_and_stop_preserved (__main__.TestReceipt.test_external_expected_and_stop_preserved) ... ok
+test_missing_independent_request_pin_and_http_failure (__main__.TestReceipt.test_missing_independent_request_pin_and_http_failure) ... ok
+test_mutated_pre_send_capture_and_response_history (__main__.TestReceipt.test_mutated_pre_send_capture_and_response_history) ... ok
+test_no_read_or_close_on_unbuffered_stream (__main__.TestReceipt.test_no_read_or_close_on_unbuffered_stream) ... ok
+test_response_status_drift (__main__.TestReceipt.test_response_status_drift) ... ok
+test_same_bytes_different_response_and_request (__main__.TestReceipt.test_same_bytes_different_response_and_request) ... ok
+test_same_semantic_text_mutated_bytes_reject (__main__.TestReceipt.test_same_semantic_text_mutated_bytes_reject) ... SELF_PIN_CONTRAST old=BOUND retained=ENVELOPE_PIN_DRIFT
+ok
+test_single_actual_send_before_later_evaluator (__main__.TestReceipt.test_single_actual_send_before_later_evaluator) ... ONE_POST ONE_READ ONE_CLOSE BEFORE_LATER_BIND
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK
