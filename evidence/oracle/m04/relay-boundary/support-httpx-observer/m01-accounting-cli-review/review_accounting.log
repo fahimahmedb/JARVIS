@@ -1,0 +1,11 @@
+FULL_CANDIDATE_PIN_OK
+test_decoded_key_alias (__main__.Review.test_decoded_key_alias) ... ok
+test_exact_input_byte_boundary (__main__.Review.test_exact_input_byte_boundary) ... ok
+test_invalid_unicode_and_integer_limit (__main__.Review.test_invalid_unicode_and_integer_limit) ... ok
+test_nested_unused_duplicate (__main__.Review.test_nested_unused_duplicate) ... ok
+test_terminal_shape_deep_valid_json_refused (__main__.Review.test_terminal_shape_deep_valid_json_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 19.458s
+
+OK
