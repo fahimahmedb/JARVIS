@@ -1,0 +1,19 @@
+PRIMARY 925 3.13.5
+OLD 6e1fe64880c10cb447877f8b4493891e02c61d289443c84db5b12e2d459928ee
+VERIFY 3d1305c1006f784015c7efdba2e9335ebba22b05b758758372b518a750e06f6a
+test_acl (__main__.TestDiagnostic.test_acl) ... ok
+test_failure_reads_equal (__main__.TestDiagnostic.test_failure_reads_equal) ... ok
+test_funnel (__main__.TestDiagnostic.test_funnel) ... ok
+test_missing_acl_key (__main__.TestDiagnostic.test_missing_acl_key) ... ok
+test_nft (__main__.TestDiagnostic.test_nft) ... ok
+test_nominal_and_retry_equal (__main__.TestDiagnostic.test_nominal_and_retry_equal) ... ok
+test_old_aggregates_reason (__main__.TestDiagnostic.test_old_aggregates_reason) ... ok
+test_peer (__main__.TestDiagnostic.test_peer) ... ok
+test_postopen_failure_redacted (__main__.TestDiagnostic.test_postopen_failure_redacted) ... ok
+test_serve (__main__.TestDiagnostic.test_serve) ... ok
+test_timeout_redacted (__main__.TestDiagnostic.test_timeout_redacted) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.300s
+
+OK
