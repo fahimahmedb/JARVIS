@@ -180,9 +180,15 @@ def _checked_projection(grant,args,row):
                     need(possible)
                 # Overlapping coordinates in one response must agree, even across queries.
                 complete=not hit["excerpt_truncated"]
+                end_known=complete or len(txt)<240
                 for other_line,other_first,other_txt,other_lo,other_hi,other_complete,other_col,other_query in observed:
-                    # A visible complete LF line constrains any other excerpt from that line.
+                    other_end_known=other_complete or len(other_txt)<240
+                    # A short excerpt reaches the line end even with a hidden prefix.
                     if line==other_line:
+                        if end_known:
+                            need(other_first+len(other_txt)<=first+len(txt) and other_hi<=hi)
+                        if other_end_known:
+                            need(first+len(txt)<=other_first+len(other_txt) and hi<=other_hi)
                         if complete:
                             need(other_first+len(other_txt)<=1+len(txt)
                                  and other_complete==(other_first==1 and len(other_txt)==len(txt))
@@ -208,11 +214,11 @@ def _checked_projection(grant,args,row):
                         need(gap<=byte_gap<=4*gap)
                     elif line>other_line:
                         need(lo>=other_hi+line-other_line+first-1)
-                        if other_complete and line==other_line+1:
+                        if other_end_known and line==other_line+1:
                             need(lo<=other_hi+1+4*(first-1))
                     else:
                         need(other_lo>=hi+other_line-line+other_first-1)
-                        if complete and other_line==line+1:
+                        if end_known and other_line==line+1:
                             need(other_lo<=hi+1+4*(other_first-1))
                 observed.append((line,first,txt,lo,hi,complete,col,query))
                 previous=line
