@@ -7,8 +7,7 @@ Only one outbound body and one current batch are supported. No persistence.
 """
 from jarvis.core import Refusal
 from jarvis.memory import DocumentGrant, MAX_DOCUMENT_SEGMENTS, verify_document_pages
-from jarvis.model import strict_json
-from m04_observed_projection import observe_document_projection
+from m04_observed_projection import _projection_observer
 
 
 def observed_page_coverage(*, grant, path, body, body_sha256, expected_exchange,
@@ -36,6 +35,8 @@ def observed_page_coverage(*, grant, path, body, body_sha256, expected_exchange,
     fields = {"args", "call_id", "receipt", "receipt_sha256", "receipt_exchange",
               "provenance_confirmed"}
     try:
+        observe = _projection_observer(grant=grant, body=body, body_sha256=body_sha256,
+                                       expected_exchange=expected_exchange, body_exchange=body_exchange)
         for item in receipts:
             if type(item) is not dict or set(item) != fields:
                 return unknown("COVERAGE_INPUT_INVALID")
@@ -47,14 +48,11 @@ def observed_page_coverage(*, grant, path, body, body_sha256, expected_exchange,
             index = args["index"]
             if index in pages:
                 return unknown("DUPLICATE_PAGE_INDEX")
-            observed = observe_document_projection(
-                grant=grant, body=body, body_sha256=body_sha256,
-                expected_exchange=expected_exchange, body_exchange=body_exchange,
-                **item)
+            observed, row = observe(**item)
             if (observed["status"], observed.get("kind")) != (
                     "EXACT_PROJECTION_IN_OBSERVED_OUTBOUND", "PAGE"):
                 return unknown("PAGE_OBSERVATION_UNKNOWN")
-            pages[index] = strict_json(item["receipt"].decode("utf-8"))
+            pages[index] = row
         # The existing verifier checks count, common identity, contiguous offsets,
         # per-segment hashes, whole SHA256 and Git blob hash against the grant.
         doc = verify_document_pages(grant, path, [pages[i] for i in sorted(pages)])

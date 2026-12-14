@@ -1,0 +1,25 @@
+PIN jarvis/core.py 76fe599561f0851e8a6d5b000351993bc285b878
+PIN jarvis/model.py 1f5a3400e000b6f82f0b2fe34ac5795327ada287
+PIN jarvis/memory.py 2d42abdd3ebac3e59a817337751dfb36531f7a57
+PIN jarvis/hermes_document.py 74d914a9a3125c47a93474c9669c4edb102737c4
+PIN baseline/m04_observed_projection.py 16d4dc4dd3a00b47b361453022b4a320cc9e8cc4
+PIN baseline/m04_observed_page_coverage.py d45fd97ad6ada4e782e596aa4b218535e93b525c
+PIN m04_observed_projection.py c5054c6f9e2048b4387854b7a1f8b8bce423cd7f
+PIN m04_observed_page_coverage.py cd78e6fa0250172d90ce626ea52a37f2189ac063
+PRIMARY_PID 2073 PYTHON 3.13.5
+test_hash_parse_counts_at_page_and_body_bounds (__main__.SharedBatch.test_hash_parse_counts_at_page_and_body_bounds) ... COUNTS pages=1 body_bytes=732 before={"argument_parse": 1, "body_hash": 1, "body_hash_bytes": 732, "body_parse": 1, "receipt_hash": 1, "receipt_parse": 2} after={"argument_parse": 1, "body_hash": 1, "body_hash_bytes": 732, "body_parse": 1, "receipt_hash": 1, "receipt_parse": 1}
+COUNTS pages=2 body_bytes=17788 before={"argument_parse": 4, "body_hash": 2, "body_hash_bytes": 35576, "body_parse": 2, "receipt_hash": 2, "receipt_parse": 4} after={"argument_parse": 2, "body_hash": 1, "body_hash_bytes": 17788, "body_parse": 1, "receipt_hash": 2, "receipt_parse": 2}
+COUNTS pages=12 body_bytes=4194304 before={"argument_parse": 144, "body_hash": 12, "body_hash_bytes": 50331648, "body_parse": 12, "receipt_hash": 12, "receipt_parse": 24} after={"argument_parse": 12, "body_hash": 1, "body_hash_bytes": 4194304, "body_parse": 1, "receipt_hash": 12, "receipt_parse": 12}
+COUNTS pages=65 body_bytes=4194304 before={"argument_parse": 4225, "body_hash": 65, "body_hash_bytes": 272629760, "body_parse": 65, "receipt_hash": 65, "receipt_parse": 130} after={"argument_parse": 65, "body_hash": 1, "body_hash_bytes": 4194304, "body_parse": 1, "receipt_hash": 65, "receipt_parse": 65}
+ok
+test_late_receipt_checks_not_shared (__main__.SharedBatch.test_late_receipt_checks_not_shared) ... PASS_LATE_RECEIPT_PIN_AND_EXCHANGE_CHECKS_REMAIN_PER_RECEIPT
+ok
+test_no_reuse_across_invocations_or_changed_pins (__main__.SharedBatch.test_no_reuse_across_invocations_or_changed_pins) ... PASS_NO_CROSS_INVOCATION_BODY_OR_PROVENANCE_REUSE
+ok
+test_shared_body_validation_and_single_observer_contract (__main__.SharedBatch.test_shared_body_validation_and_single_observer_contract) ... PASS_UNSELECTED_CALL_HISTORY_STRICT_JSON_BOUND_AND_PUBLIC_CONTRACT
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.645s
+
+OK
