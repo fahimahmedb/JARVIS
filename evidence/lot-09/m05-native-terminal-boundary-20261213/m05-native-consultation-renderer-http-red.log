@@ -1,0 +1,42 @@
+[Reading last 37 lines (total: 37 lines)]
+
+PASS_EXACT_EXISTING_SUDO_PERMISSION
+PASS_EXACT_HTTP_COMPILE_AND_PIN 81627cbb81fc475beec667d233601eb3676943bf1496a12c90ecb0682fad843e 52244
+PASS_NEW_BUNDLE_AND_DOM_RECEIPTS_RECONCILED
+PASS_STAGED_CLOSED_FIXTURE_AND_M04_EXPORT
+PASS_STAGED_EIGHT_MODULES_REUSE_DASHBOARD
+M05_GATEWAY_UNIT jarvis-m05-gateway-uax1nv08.service
+M05_GATEWAY_EXIT 1 SECONDS 23.152
+DIAG   File "/scratch/store/python-3.14.9+20261021-linux-arm64/lib/python3.14/asyncio/runners.py", line 128, in run
+DIAG     return self._loop.run_until_complete(task)
+DIAG            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+DIAG   File "/scratch/store/python-3.14.9+20261021-linux-arm64/lib/python3.14/asyncio/base_events.py", line 720, in run_until_complete
+DIAG     return future.result()
+DIAG            ~~~~~~~~~~~~~^^
+DIAG   File "/input/source/tests/gateway/fixtures/webapp_gated_sign_out_peer.py", line 184, in probe
+DIAG     try:
+DIAG     
+DIAG   File "/fixture/probe.py", line 145, in boundary
+DIAG     report["renderer_assets"]=await verify_assets(browser)
+DIAG                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DIAG   File "/fixture/probe.py", line 59, in verify_assets
+DIAG     assert any(x["path"].endswith(".css") for x in result)
+DIAG            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DIAG AssertionError
+DIAG Finished with result: exit-code
+DIAG Main processes terminated with: code=exited/status=1
+DIAG Service runtime: 22.492s
+DIAG CPU time consumed: 11.209s
+DIAG Memory peak: 2.9M
+DIAG Memory swap peak: 0B
+DIAG IP traffic received: 6.4M
+DIAG IP traffic sent: 6.4M
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+PASS_OWN_TRANSIENT_CLEANUP
+M05_GATEWAY_TERMINAL_RC 1
+PASS_OWN_OVERLAY_CLEANUP
+✅ Process completed with exit code 1 (runtime: 23.38s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
