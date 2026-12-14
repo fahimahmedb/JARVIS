@@ -1,0 +1,21 @@
+## PID 853136 — historical operand and current node membership, read only
+[Reading last 4 lines (total: 4 lines)]
+
+READ_RC 0 0
+CURRENT_SELF_ADDRESS_COUNT 2
+RESULT [{"historical_address_matches_current_self": true, "historical_normalized_shape": "IPV6_WITH_SINGLE_TRAILING_BRACKET", "new_reconstructed_exact": true, "old_reconstructed_refused": true}]
+SCOPE_HISTORICAL_JOURNAL_CURRENT_SELF_READ_ONLY_NO_RAW_VALUES_RECONSTRUCTED_ZONE
+✅ Process completed with exit code 0 (runtime: 0.07s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+## PID 853153 — entire exact candidate compilation, in memory only
+[Reading last 4 lines (total: 4 lines)]
+
+PRIMARY 3.12.3 BYTES 77325 SHA256 99bb3b950f1f0ec33e88a8e515e32af8dc17a373a60eb5b02e0d84a5c186eb8b
+PASS_FULL_CANDIDATE_COMPILE 156af79cce84acfcf378fdaf4ee9708a5e66ecdc
+PASS_NESTED_LITERAL_COMPILE_AND_COMPOSED_EXCERPT_PINS 4 2
+SCOPE_COMPILE_ONLY_IN_MEMORY_NO_EXEC_NO_WRITE_NO_SERVE
+✅ Process completed with exit code 0 (runtime: 0.09s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
