@@ -1,0 +1,9 @@
+# M04 — final composition / synthetic mission budget (DEV only)
+
+Decision: REUSE existing seven historical byte/depth shapes, CONNECT exact current transport, bridge and controller, add maintainable independent expected-row regression. No real mission content or reserved oracle accessed. Parent PR36 10ded82941d4b8cce52b8e0d2a1fa822ca02af6a, stacked on PR34 1ab8cba7e8a3d305541f5e90230c9931c1dfe13a. Product pins unchanged.
+
+Actual execution PID2827 Python3.13.5, 2026-12-14, one unittest 1/1, 0.520s, process exit0, no failures/errors/skips; tool envelope 1 retained as discrepancy, subsequent read-only hash/log check successful. Test ffd2b8bbd524d41ecb3c7d56e77cfd974189c01d, runner 4b66445108ba46ce9d473978f2c799cb9043c398, journal 8a18188a971a0c68e8a699a38f7043eab646f4d3. Local Git hash = uploaded Git hash. Runner pins complete memory/transport/bridge/controller, tests and exact core/model dependency prefixes; no full package/runtime claim.
+
+Independent fixture oracle: raw ASCII synthetic bytes, actual Git SHA1 recomputed, explicit 16384-byte slices and hashes, one known literal per file on line 1. No document_result used to compute expected rows. Real temporary Git repo, native registry double, 107 actual local shell fixture children (50 HEAD,25 commit,25 blob,7 tree) for 25/25 exact output rows; remaining 21 under 128, no extra child after warm STOP/reasserted running or closed controller, no repo mutation. Prior uncached 143 is historical observation not rerun or current measurement. No real network, real credentials, native registry, model, host, mission execution, admission or qualification. Timing not native performance. Synthetic result only.
+
+PASS_SCOPE_M04_FINAL_COMPOSITION_BUDGET_INDEPENDENT_ROWS_DEV_ONLY. T04 BLOCK; T03 NON_EXECUTED. Test-only delta for distinct review, PR36 must not merge into PR34. No rights/activation/main/ETAT mutation.
