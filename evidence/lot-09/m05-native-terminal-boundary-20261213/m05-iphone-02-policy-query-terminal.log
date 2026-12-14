@@ -1,0 +1,9 @@
+[Reading last 4 lines (total: 4 lines)]
+
+SUDO_POLICY_ONLY --check-only PERMITTED
+SUDO_POLICY_ONLY --owner-run PERMITTED
+PASS_DISTINCT_PATH_PERMISSION_QUERY_ONLY
+NEXT_IDENTITY_STILL_ABSENT True
+✅ Process completed with exit code 0 (runtime: 0.06s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
