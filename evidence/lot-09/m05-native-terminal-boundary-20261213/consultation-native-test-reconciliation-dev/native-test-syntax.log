@@ -1,0 +1,3 @@
+m05-consultation-view.tsx SYNTAX_TRANSPILE_PASS 5.8.3 OUTPUT_BYTES 9438
+m05-consultation-view.test.tsx SYNTAX_TRANSPILE_PASS 5.8.3 OUTPUT_BYTES 10761
+NATIVE_DOM_TESTS_NOT_EXECUTED: missing react,react-dom,vitest,@testing-library/react,jsdom
