@@ -2,7 +2,7 @@
 +++ b/m05-consultation-view.test.tsx
 @@ -79,4 +79,19 @@
    })
- 
+
 +  it.each(['NOT\u2028release is approved', 'lot 41 | lanceur terminé avec succès\nlot 41 | enfant échoué avant contrôle', '<img src=x> <script>test</script>'])(
 +    'keeps the synthetic excerpt literal and completion UNKNOWN: %s', async excerpt => {
 +      const row = structuredClone(sample)
