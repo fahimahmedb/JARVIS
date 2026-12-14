@@ -1,0 +1,18 @@
+PRIMARY 649 3.13.5
+PIN old_pre 157 0x9535b44b e1f9b5076fc11e841073ff1fed09182d740fd3c7d7c85fbe5f17f2a2f25c8947
+PIN new_pre 442 0xcf579ea0 32f24ae82d5f4b673c6d40cd621bde725ad21bb6445076651ba73a5cb53b3597
+PIN old_guard 189 0xf0d5f52b aa8869f4acc7dbe17de9838872f6430cc08d6c8d8d82c3f33a8d146212d8cf89
+PIN new_guard 319 0x7e302f70 9d15affa9be9ffd0b8d399a4c73981e5c5c9748e2806a24d177a48ce5abdda5c
+PIN strict_json 461 0x522500e b069f121f90526fccdece57fd96260e58b96c8e711c1ab4d2517a89caabb4e28
+test_added_tool_and_nested_change (__main__.TestWire.test_added_tool_and_nested_change) ... ok
+test_bool_int_collision (__main__.TestWire.test_bool_int_collision) ... ok
+test_duplicate_keys (__main__.TestWire.test_duplicate_keys) ... ok
+test_invalid_body_and_nonfinite (__main__.TestWire.test_invalid_body_and_nonfinite) ... ok
+test_mutated_shared_schema (__main__.TestWire.test_mutated_shared_schema) ... ok
+test_nominal_and_dict_key_order (__main__.TestWire.test_nominal_and_dict_key_order) ... ok
+test_stale_grant_before_agent (__main__.TestWire.test_stale_grant_before_agent) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK
