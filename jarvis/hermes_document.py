@@ -124,6 +124,10 @@ def _checked_projection(grant,args,row):
             if index:
                 need(start>=(index-1)*minimum+DOCUMENT_SEGMENT_BYTES-len(row["text"][0].encode("utf-8"))+1)
     else:
+        minimum=DOCUMENT_SEGMENT_BYTES-3
+        need(not count or (count-1)*minimum+1<=size<=count*DOCUMENT_SEGMENT_BYTES)
+        if count>1:
+            need(size>=(count-2)*minimum+DOCUMENT_SEGMENT_BYTES+1)
         key="search" if "find" in args else "searches"
         fields={"commit","path","source_blob","source_sha256","source_bytes","segment_count",
                 "controller_coverage","model_coverage","search_semantics",key}
@@ -140,6 +144,7 @@ def _checked_projection(grant,args,row):
                  and integer(n,0,size+1) and integer(k,0,3) and k==min(3,n)
                  and integer(om,0,n) and om==n-k and type(search["matches"]) is list and len(search["matches"])==k)
             previous=0
+            previous_end=-1
             for hit in search["matches"]:
                 need(type(hit) is dict and set(hit)=={"line","column","excerpt_start_column","excerpt",
                      "excerpt_truncated","start_byte","end_byte","pages"})
@@ -150,7 +155,22 @@ def _checked_projection(grant,args,row):
                      and type(hit["excerpt_truncated"]) is bool and integer(lo,0,size) and integer(hi,lo+1,size)
                      and hi-lo==len(txt.encode("utf-8")) and type(pg) is list and 1<=len(pg)<=2
                      and all(integer(p,0,count-1) for p in pg) and pg==sorted(set(pg)))
+                # Separate LF lines cannot share bytes. The first and last
+                # excerpt bytes must be feasible in adjacent canonical pages.
+                need(lo>previous_end and pg[-1]-pg[0]+1==len(pg)
+                     and pg[0]*minimum<=lo<(pg[0]+1)*DOCUMENT_SEGMENT_BYTES
+                     and pg[-1]*minimum<=hi-1<(pg[-1]+1)*DOCUMENT_SEGMENT_BYTES)
+                if len(pg)==2:
+                    cut=lo
+                    possible=False
+                    for left,right in zip(txt,txt[1:]):
+                        cut+=len(left.encode("utf-8"))
+                        if (pg[1]-1)*minimum+DOCUMENT_SEGMENT_BYTES-len(right.encode("utf-8"))+1<=cut<=pg[1]*DOCUMENT_SEGMENT_BYTES:
+                            possible=True
+                            break
+                    need(possible)
                 previous=line
+                previous_end=hi
     wire=json.dumps(row,ensure_ascii=False,separators=(",",":"))
     need(len(wire.encode("utf-8"))<=104857)
     return wire
