@@ -1,0 +1,22 @@
+def listener_ip(value):
+    """Normalize numeric ss address, not the listener's authority."""
+    if type(value) is not str or not 1<=len(value)<=128:
+        raise ValueError("BLOCK_LISTENER_ADDRESS_FORMAT")
+    zone=r"[A-Za-z0-9_.-]{1,64}"
+    if value.startswith("["):
+        match=re.fullmatch(r"\[([0-9A-Fa-f:.]+)(?:%("+zone+r"))?\](?:%("+zone+r"))?",value)
+        if match is None or (match.group(2) is not None and match.group(3) is not None):
+            raise ValueError("BLOCK_LISTENER_ADDRESS_FORMAT")
+    else:
+        match=re.fullmatch(r"([0-9A-Fa-f:.]+)(?:%("+zone+r"))?",value)
+        if match is None:
+            raise ValueError("BLOCK_LISTENER_ADDRESS_FORMAT")
+    try:
+        address=ipaddress.ip_address(match.group(1))
+    except ValueError:
+        raise ValueError("BLOCK_LISTENER_ADDRESS_FORMAT") from None
+    if address.is_unspecified or (value.startswith("[") and address.version!=6):
+        raise ValueError("BLOCK_LISTENER_ADDRESS_FORMAT")
+    return str(address)
+
+
