@@ -1,0 +1,36 @@
+[Reading last 31 lines (total: 31 lines)]
+
+PASS_EXACT_EXISTING_SUDO_PERMISSION
+M05_STAGE_PREFLIGHT Sample(root_free_bytes=24299147264, tmpfs_total_bytes=6252265472, tmpfs_used_bytes=0, tmpfs_available_bytes=6252265472, mem_available_kib=11328640, mounts_verified=True, no_conflict=True) REASONS ()
+STAGE_ALLOWLIST_HOSTS [('nodejs.org', 2), ('registry.npmjs.org', 12), ('ports.ubuntu.com', 6)]
+M05_STAGE_PREFLIGHT Sample(root_free_bytes=24299147264, tmpfs_total_bytes=6252265472, tmpfs_used_bytes=0, tmpfs_available_bytes=6252265472, mem_available_kib=11328640, mounts_verified=True, no_conflict=True) REASONS ()
+M05_STAGE_PREFLIGHT Sample(root_free_bytes=24299147264, tmpfs_total_bytes=6252265472, tmpfs_used_bytes=90112, tmpfs_available_bytes=6252175360, mem_available_kib=11328640, mounts_verified=True, no_conflict=True) REASONS ()
+M05_STAGE_UNIT jarvis-m05-stage-p67n69_e.service SCRATCH /dev/shm/jarvis-m05-build-p67n69_e/m05-build-20261214-p67n69_e
+STAGE_CHILD_TERMINAL 0  INGRESS_SAMPLE 57357272 MEMORY_SAMPLE 475496448 MIN_HOST_KIB 10849732
+STAGE_FINAL_INGRESS 57357272 INVOCATION 757821ea998642259c2ddd1d6452cab5 BOOT 4aa3fb04ff1449fa8f080171d41c6701
+Running as unit: jarvis-m05-stage-p67n69_e.service
+PASS_STAGE_CHILD_ISOLATION 847614
+LOCAL_SOURCE_ARCHIVE 36785410
+ARCHIVE_VERIFIED node 33053712 42aa04922591ee5d4dbc7740d452621acf28508239daa512f5ee8c47ee224fdb TOTAL_BODY 33053712
+ARCHIVE_VERIFIED pnpm_native 22823456 8117d65f28e627e949d5fc65d63342266326826a56fa374317bf13fe1166a50e TOTAL_BODY 55877168
+ARCHIVE_VERIFIED pnpm_js 1054122 f5173f6127cc505cdb36ec17719fe54a8511c6fd8560c7ceb4bf7c73e3b4458b TOTAL_BODY 56931290
+ARCHIVE_VERIFIED libatomic 11602 35d7ecdc48adf16588aaff2e502e1ad524adc122bdeb2a77671582b33f6ef5e6 TOTAL_BODY 56942892
+PASS_STAGE_ARCHIVES 56942892 LOCAL_SOURCE 36785410
+PASS_SOURCE_SLICE_BASE_ONLY {'files': 6743, 'bytes': 81518297, 'normalized': ['apps/desktop/scripts/stage-msix-update.ps1', 'apps/desktop/scripts/update-relaunch-waiter.ps1', 'apps/desktop/scripts/verify-signed-payloads.ps1', 'scripts/build/windows-deps.ps1'], 'trees': {'apps/desktop': '7a0d09b88755d402872742604ce4459c23914601', 'apps/shared': '953dbcc9ef16361e51e30e06aa0fc8d01739e5f3', 'scripts/build': '784882e606e7cd2ddadca1f37e45885a6e8fa7bc'}, 'loose_files': {'package.json': 'ebc8b4c834a6e571a9fbb08f54ff124b31feeafd', 'pnpm-lock.yaml': '53bac5be9a3c0a489db78b92190923c03735937d', 'pnpm-workspace.yaml': '086ee1e91c0084de4e18b19b68dc02f825474655', '.npmrc': 'c1519f67911da01be2a4bc4d43dd74d17bf5e45e', 'pm/lock.json': 'aebdcea15058750a7eb82f92b0c16e479fe474ac', 'scripts/vitest-worker-slots.mjs': 'ea42a1a3611b5113f7d9138a7c8d5652605605b7', 'hermes_cli/web_server_dashboard.py': 'd7f276a6d8c14988562025a7b43cce511faeead1'}}
+PASS_M05_SOURCE_OVERLAY_ONLY (6747, 81538600) PINS 9
+TOOLCHAIN_NATIVE_VERSIONS v26.12.1 12.15.0
+SOURCE_HASH d45c3949b9a82eb16874ce0d334c06dc779b94a5d99c6e15f5b70aa8a72aeda4
+PASS_M05_STAGE_CHILD_ONLY
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 20.729s
+CPU time consumed: 11.609s
+Memory peak: 468.2M
+Memory swap peak: 0B
+IP traffic received: 54.6M
+IP traffic sent: 301.3K
+
+PASS_M05_STAGE_ACCEPTED /dev/shm/jarvis-m05-build-p67n69_e/m05-build-20261214-p67n69_e {'unit': 'jarvis-m05-stage-p67n69_e.service', 'invocation': '757821ea998642259c2ddd1d6452cab5', 'boot': '4aa3fb04ff1449fa8f080171d41c6701', 'sourceHash': 'd45c3949b9a82eb16874ce0d334c06dc779b94a5d99c6e15f5b70aa8a72aeda4', 'ingress': 57357272, 'body_expected': 56942892, 'stage_log_sha256': 'd67bc9451d7c512d3cac83209d90b9923c9a4dce1e438b2451fb5bdae863df47'} RESOURCE_TERMINAL Sample(root_free_bytes=24299057152, tmpfs_total_bytes=6252265472, tmpfs_used_bytes=381906944, tmpfs_available_bytes=5870358528, mem_available_kib=10873036, mounts_verified=True, no_conflict=True)
+✅ Process completed with exit code 0 (runtime: 21.23s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
