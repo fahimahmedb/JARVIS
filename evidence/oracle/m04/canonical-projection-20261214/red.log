@@ -1,0 +1,36 @@
+test_canonical_multibyte_cut_unchanged (test_m04_canonical_projection.CanonicalProjectionTests.test_canonical_multibyte_cut_unchanged) ... ok
+test_corrupt_content_is_not_normalized_into_success (test_m04_canonical_projection.CanonicalProjectionTests.test_corrupt_content_is_not_normalized_into_success) ... ok
+test_short_authenticated_alternate_cuts (test_m04_canonical_projection.CanonicalProjectionTests.test_short_authenticated_alternate_cuts) ... FAIL
+test_utf8_near_page_boundary_and_underfilled_cut (test_m04_canonical_projection.CanonicalProjectionTests.test_utf8_near_page_boundary_and_underfilled_cut) ... FAIL
+
+======================================================================
+FAIL: test_short_authenticated_alternate_cuts (test_m04_canonical_projection.CanonicalProjectionTests.test_short_authenticated_alternate_cuts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-integrated-aZxzzn/tests/test_m04_canonical_projection.py", line 42, in test_short_authenticated_alternate_cuts
+    self.compare(b"prefix\nNEEDLE\nsuffix",[7,10])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m04-integrated-aZxzzn/tests/test_m04_canonical_projection.py", line 33, in compare
+    self.assertEqual(actual,expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'com[244 chars]nt': 3, 'controller_coverage': 'COMPLETE_VERIF[395 chars]]}]}} != {'com[244 chars]nt': 1, 'controller_coverage': 'COMPLETE_VERIF[392 chars]]}]}}
+Diff is 1177 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_utf8_near_page_boundary_and_underfilled_cut (test_m04_canonical_projection.CanonicalProjectionTests.test_utf8_near_page_boundary_and_underfilled_cut)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-integrated-aZxzzn/tests/test_m04_canonical_projection.py", line 46, in test_utf8_near_page_boundary_and_underfilled_cut
+    self.compare(raw,[16380,16384])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/m04-integrated-aZxzzn/tests/test_m04_canonical_projection.py", line 33, in compare
+    self.assertEqual(actual,expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: {'com[247 chars]nt': 3, 'controller_coverage': 'COMPLETE_VERIF[399 chars]]}]}} != {'com[247 chars]nt': 2, 'controller_coverage': 'COMPLETE_VERIF[399 chars]]}]}}
+Diff is 1181 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+FAILED (failures=2)
+PROCESS_EXIT=1
