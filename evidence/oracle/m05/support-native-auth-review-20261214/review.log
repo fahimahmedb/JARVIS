@@ -1,0 +1,21 @@
+SOURCE session af546bf20d29609d6405445e81a9a784c834c902f411071de31ccf123a84062f
+SOURCE peek aed4ae8d58d1531d73f0f5a2bc49f2fbf3a833665a5e3fa51ef72612b8039327
+SOURCE verify 7632020911444f749c162037b978147b9435072ad1a2caa092fc79fc6b557ac5
+SOURCE sign 0745e185b0d66259441b2e05cfae0404fc261203f14b4734062fdd1a92f2049e
+SOURCE unsign 05a975c40a7e2684fee2bdf7826578c3ee4586b99be1e137041169e829fd1012
+SOURCE provider_verify 2c2686ea9820adfa29b8265484c4a62ce0c82eb2a417955dee11a0eee978be1f
+SOURCE load 39cbb813e1e34265e9175e6d62f601c52cb4d048ad62c573df969533ab6dd7f8
+SOURCE revoked 792be2615a7e7e6e18468573893c021ebe00f328554d883817ee6a1a1162de45
+SOURCE provider_session 69d672fcb82dc63de5fb8b00ba37a110b6c4217757b53cb512293d0ddd9ab0d6
+PID 1613
+test_bad_signature_or_owner_no_observation (__main__.Review.test_bad_signature_or_owner_no_observation) ... ok
+test_binding_changes_between_checks (__main__.Review.test_binding_changes_between_checks) ... ok
+test_expiry_at_exact_boundary (__main__.Review.test_expiry_at_exact_boundary) ... ok
+test_nominal_two_native_verifications (__main__.Review.test_nominal_two_native_verifications) ... ok
+test_revocation_file_replacement_same_mtime (__main__.Review.test_revocation_file_replacement_same_mtime) ... ok
+test_unavailable_and_revoked_no_data_next_request_denied (__main__.Review.test_unavailable_and_revoked_no_data_next_request_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.018s
+
+OK
