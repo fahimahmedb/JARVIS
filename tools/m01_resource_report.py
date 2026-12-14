@@ -138,7 +138,8 @@ def normalize(row):
             or not re.fullmatch(r'[0-9a-f]{32}', invocation) or invocation == '0'*32):
         raise ValueError('invalid invocation identity')
     peak, cap, current = (integer(values[k]) for k in ('memory.peak', 'memory.max', 'memory.current'))
-    if not cap or peak < current or peak > cap:
+    # memory.max may be exceeded temporarily; preserve the adverse observation.
+    if not cap or peak < current:
         raise ValueError('inconsistent finite memory counters')
     return (unit, invocation), (integer(device), integer(inode)), integer(mono), peak, cap, events(values['memory.events']), metrics(values)
 
@@ -180,7 +181,7 @@ def summarize(raw):
         item['events'] = dict(zip(EVENT_KEYS, item['events']))
         ev = item['events']
         item['status'] = ('OOM_OBSERVED' if ev['oom'] or ev['oom_kill'] else
-                          'LIMIT_REACHED_OR_RECLAIM_OBSERVED' if peak == cap or ev['max'] else
+                          'LIMIT_REACHED_OR_RECLAIM_OBSERVED' if peak >= cap or ev['max'] else
                           'NO_LIMIT_EVENT_OBSERVED')
     return {'scope': 'archived_partial_observations_only', 'qualified': False,
             'runs': list(groups.values())}
