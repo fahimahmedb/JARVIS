@@ -92,3 +92,20 @@ class Methods(unittest.TestCase):
         self.assertEqual([fee(20000,5,u) for u in ('pb','%')],[10,1000])
         with self.assertRaises(ValueError):
             fee(20000,5,'?')
+
+
+class Escalation(unittest.TestCase):
+    def test_strata(self):
+        from astra2.reasoning import effort
+        rows=tuple((str(i),'hard',0,1,.1,False) for i in range(100))
+        def evaluate(data,**kw):
+            return effort(data,**dict(dict(signature='hard',target='new',minimum_net=.1,alpha=.05,
+                        independent=True,frozen=True,remaining=(10,3,10),reserve=(1,1,1),cap=(3,2,3)),**kw))
+        self.assertEqual(evaluate(rows)['status'],'CONSIDER')
+        self.assertEqual(evaluate(rows[:3])['status'],'KEEP_BASELINE')
+        self.assertEqual(evaluate(rows,signature='other')['status'],'UNKNOWN')
+        self.assertEqual(evaluate(rows,remaining=(2,3,10))['status'],'BLOCK')
+        self.assertEqual(evaluate(rows+(('risk','hard',0,1,.1,True),))['status'],'VETO')
+        self.assertEqual(evaluate(rows,frozen=False)['status'],'UNKNOWN')
+        with self.assertRaises(ValueError):
+            evaluate(rows,target='0')

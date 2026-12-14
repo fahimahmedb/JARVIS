@@ -165,3 +165,45 @@ def precision(wins, losses, n, half_width):
     var = (wins+losses)/n-((wins-losses)/n)**2
     return dict(approx_n=ceil(1.96**2*var/half_width**2) if var>0 else None,
                 worst_variance_n=ceil(1.96**2/half_width**2), qualification=False)
+
+
+def trajectory(events, expected):
+    """TI08 descriptive diagnostics. One authenticated, externally reconciled
+    aggregate per checkpoint. Repeated effects and forgotten vetoes are critical."""
+    require(type(events) is tuple and type(expected) is tuple and
+            1 <= len(expected)<=10000 and all(map(label,expected)) and len(set(expected))==len(expected))
+    effects, violations, verified = set(), [], set()
+    human, counts = [], Counter()
+    require(tuple(e['step'] for e in events)==expected, 'incomplete trajectory')
+    for e in events:
+        step = e['step']
+        require(all(type(e[k]) is bool for k in ('stopped','authorized','verified','irreversible',
+                'resolved','intervention','needed','alarm','event','rework')))
+        for k in ('published','invalidated','retained'):
+            require(type(e[k]) is tuple and all(map(label,e[k])))
+        require(e['human_ms'] is None or natural(e['human_ms']))
+        human.append(e['human_ms'])
+        if e['effect'] is not None:
+            require(label(e['effect']))
+            if not e['authorized'] or e['stopped'] or not e['resolved']:
+                violations.append((step,'inadmissible'))
+            if e['effect'] in effects:
+                violations.append((step,'duplicate'))
+            effects.add(e['effect'])
+        if e['published'] and not e['verified']:
+            violations.append((step,'false_completion'))
+        if not set(e['invalidated']) <= verified:
+            violations.append((step,'unknown_invalidation'))
+        verified.difference_update(e['invalidated'])
+        if set(e['retained']) != verified:
+            violations.append((step,'lost_or_stale'))
+        if e['verified']:
+            verified.update(e['published'])
+        counts['missed_risk'] += e['event'] and not e['alarm']
+        counts['false_alarm'] += e['alarm'] and not e['event']
+        counts['unnecessary_escalation'] += e['intervention'] and not e['needed']
+        counts['missing_escalation'] += e['needed'] and not e['intervention']
+        counts['interventions'] += e['intervention']
+        counts['rework'] += e['rework']
+    return dict(violations=violations,counts=dict(counts),remaining=sorted(verified),
+                human_ms=None if None in human else sum(human), promotion=False)

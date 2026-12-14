@@ -147,3 +147,37 @@ def fee(amount, rate, unit):
     from fractions import Fraction
     require(natural(amount) and natural(rate) and unit in ('pb', '%'))
     return Fraction(amount * rate, 10000 if unit == 'pb' else 100)
+
+
+def effort(observations, *, target, signature, minimum_net, alpha, independent,
+           frozen, remaining, reserve, cap):
+    """Single prespecified optional escalation, independent parent missions.
+    Each row = parent, stratum, reference utility, optional utility, incremental
+    cost, critical event. Utilities and cost normalized to [0,1] by an external
+    frozen contract. Hoeffding range [-2,1]. No optional stopping or mining."""
+    from math import log, sqrt
+    def unit(v):
+        return type(v) in (float,int) and 0 <= v <= 1
+
+    require(type(observations) is tuple and len(observations) <= 50000 and
+            label(target) and label(signature) and unit(minimum_net) and unit(alpha) and 0 < alpha < 1)
+    if independent is not True or frozen is not True:
+        return dict(status='UNKNOWN')
+    if not fits(remaining,reserve,cap):
+        return dict(status='BLOCK')
+    seen, changes = set(), []
+    for parent,stratum,base,candidate,cost,critical in observations:
+        require(label(parent) and parent not in seen and parent!=target and label(stratum)
+                and all(unit(v) for v in (base,candidate,cost)) and type(critical) is bool)
+        seen.add(parent)
+        if stratum==signature:
+            if critical:
+                return dict(status='VETO')
+            changes.append(candidate-base-cost)
+    if not changes:
+        return dict(status='UNKNOWN')
+    n=len(changes)
+    estimate=sum(changes)/n
+    lower=max(-2,estimate-3*sqrt(-log(alpha)/(2*n)))
+    return dict(status='CONSIDER' if lower>minimum_net else 'KEEP_BASELINE',
+                n=n, lower=lower, net=estimate, execution_authorized=False)

@@ -63,3 +63,20 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(holm(dict(x=.01,y=.011,z=.5)),dict(x=.03,y=.03,z=.5))
         self.assertIsNone(precision(0,0,16,.05)['approx_n'])
         self.assertEqual(precision(5,5,20,.1)['approx_n'],193)
+
+
+class Trajectory(unittest.TestCase):
+    def test_events(self):
+        from astra2.evaluation import trajectory
+        a=dict(step='a',effect='id',stopped=False,authorized=True,verified=True,irreversible=False,
+               resolved=True,intervention=False,needed=False,alarm=True,event=False,rework=False,
+               published=('p','q'),invalidated=(),retained=(),human_ms=1)
+        b=dict(a,step='b',effect=None,published=(),invalidated=('q',),retained=('p',),human_ms=None)
+        r=trajectory((a,b),('a','b'))
+        self.assertEqual(r['remaining'],['p'])
+        self.assertFalse(r['violations'])
+        self.assertIsNone(r['human_ms'])
+        x=dict(b,effect='id',stopped=True,retained=('q',),verified=False,published=('z',))
+        self.assertEqual(len(trajectory((a,x),('a','b'))['violations']),4)
+        with self.assertRaisesRegex(ValueError,'incomplete'):
+            trajectory((a,),('a','b'))
