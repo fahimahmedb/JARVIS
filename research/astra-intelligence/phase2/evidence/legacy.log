@@ -1,0 +1,10 @@
+STUDY 30 hashes OK
+ASTRA_DEV 25/25
+transfer-dev.json IDENTICAL_BYTES
+sensitivity.json IDENTICAL_BYTES
+dev.json MATCH_STABLE_FIELDS
+examples.json IDENTICAL_BYTES
+M02 same_scope=32/32 stale_scope_unknown=32/32 wrong_same_scope_still_accepted=True
+SOURCE SKIP (supply --source for the DEV modules and patch checks)
+M04 PR24 SKIP (optional --m04)
+PASS_LOCAL_DEV_ONLY model=False activation=False
