@@ -1,0 +1,18 @@
+PRIMARY 535 3.13.5 HTTPX 0.28.1
+test_actual_objects_and_native_read_then_bind (__main__.TestFeedbackPair.test_actual_objects_and_native_read_then_bind) ... PAIR_ACTUAL_OBJECTS_BOUND_NO_EXTRA_SEND
+ok
+test_cross_attempt_and_independent_envelope_pin_remain_required (__main__.TestFeedbackPair.test_cross_attempt_and_independent_envelope_pin_remain_required) ... ok
+test_error_response_no_pair (__main__.TestFeedbackPair.test_error_response_no_pair) ... ok
+test_existing_request_only_mode_unchanged (__main__.TestFeedbackPair.test_existing_request_only_mode_unchanged) ... LEGACY_REQUEST_ONLY_NO_RESPONSE_PAIR
+ok
+test_extra_post_or_bad_identity_does_not_fabricate_pair (__main__.TestFeedbackPair.test_extra_post_or_bad_identity_does_not_fabricate_pair) ... ok
+test_late_entity_change_not_self_authenticated (__main__.TestFeedbackPair.test_late_entity_change_not_self_authenticated) ... ok
+test_late_response_request_or_status_change (__main__.TestFeedbackPair.test_late_response_request_or_status_change) ... ok
+test_single_take_after_scope_and_no_response_reference_left_in_observer (__main__.TestFeedbackPair.test_single_take_after_scope_and_no_response_reference_left_in_observer) ... ok
+test_two_existing_dispatches_feed_revision_contract (__main__.TestFeedbackPair.test_two_existing_dispatches_feed_revision_contract) ... ok
+test_unread_stream_not_read_or_closed_by_observer (__main__.TestFeedbackPair.test_unread_stream_not_read_or_closed_by_observer) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.005s
+
+OK
