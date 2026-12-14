@@ -1,0 +1,17 @@
+PID 1002
+test_duplicate_json_keys (__main__.VisibilityTests.test_duplicate_json_keys) ... ok
+test_duplicate_or_old_call (__main__.VisibilityTests.test_duplicate_or_old_call) ... ok
+test_exact_outbound_missing_and_no_splicing (__main__.VisibilityTests.test_exact_outbound_missing_and_no_splicing) ... ok
+test_exact_outbound_visible (__main__.VisibilityTests.test_exact_outbound_visible) ... ok
+test_hash_drift (__main__.VisibilityTests.test_hash_drift) ... ok
+test_no_multifind_promotion (__main__.VisibilityTests.test_no_multifind_promotion) ... ok
+test_no_wrapping_or_multimodal_inference (__main__.VisibilityTests.test_no_wrapping_or_multimodal_inference) ... ok
+test_receipt_only_false_positive_after_spill (__main__.VisibilityTests.test_receipt_only_false_positive_after_spill) ... ok
+test_same_bytes_wrong_exchange (__main__.VisibilityTests.test_same_bytes_wrong_exchange) ... ok
+test_wrong_arguments_and_name (__main__.VisibilityTests.test_wrong_arguments_and_name) ... ok
+test_wrong_grant_and_receipt (__main__.VisibilityTests.test_wrong_grant_and_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.008s
+
+OK
