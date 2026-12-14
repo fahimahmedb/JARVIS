@@ -1,0 +1,4 @@
+Native lowercase ID rejected by M02 seal as expected: row
+Old projection with elapsed time omitted ('A',)
+Remaining feasible plan from time 2 ()
+Absolute decisions after an interruption unavailable: strategic_review() got an unexpected keyword argument 'start'

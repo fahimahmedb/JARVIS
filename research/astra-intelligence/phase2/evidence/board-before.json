@@ -1,0 +1,68 @@
+{
+  "arch": "x86_64",
+  "python": "3.12.14",
+  "model": false,
+  "scope": "isolated fixture; verification callback is a double",
+  "rows": [
+    {
+      "n": 3,
+      "graph_only": {
+        "n_per_pass": 64,
+        "wall_us": 60.559,
+        "cpu_us": 60.58,
+        "min_us": 58.32,
+        "max_us": 71.124,
+        "python_peak_bytes": 3563
+      },
+      "advice": {
+        "n_per_pass": 8,
+        "wall_us": 334.023,
+        "cpu_us": 334.17,
+        "min_us": 326.42,
+        "max_us": 384.176,
+        "python_peak_bytes": 8163
+      },
+      "value": 12
+    },
+    {
+      "n": 10,
+      "graph_only": {
+        "n_per_pass": 32,
+        "wall_us": 75.275,
+        "cpu_us": 75.309,
+        "min_us": 70.685,
+        "max_us": 101.53,
+        "python_peak_bytes": 5474
+      },
+      "advice": {
+        "n_per_pass": 1,
+        "wall_us": 4373.043,
+        "cpu_us": 4374.475,
+        "min_us": 4268.293,
+        "max_us": 4887.523,
+        "python_peak_bytes": 124685
+      },
+      "value": 55
+    },
+    {
+      "n": 14,
+      "graph_only": {
+        "n_per_pass": 32,
+        "wall_us": 101.441,
+        "cpu_us": 101.504,
+        "min_us": 85.97,
+        "max_us": 181.111,
+        "python_peak_bytes": 6458
+      },
+      "advice": {
+        "n_per_pass": 1,
+        "wall_us": 97666.236,
+        "cpu_us": 97665.927,
+        "min_us": 93952.393,
+        "max_us": 107747.535,
+        "python_peak_bytes": 3279189
+      },
+      "value": 105
+    }
+  ]
+}

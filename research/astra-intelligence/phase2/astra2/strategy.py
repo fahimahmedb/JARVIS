@@ -345,6 +345,9 @@ def strategic_review(
     additive,
     evidence,
     committed=(),
+    start=0,
+    exclusions=(),
+    required=(),
 ):
     """M03 pre-selection only. Preserve sunk proofs. 'shared' maps benefit ID to
     (tasks, adjustment); evidence is a controller-owned map from ID to the
@@ -365,7 +368,10 @@ def strategic_review(
             and type(due) is dict
         )
         snapshot = rows.copy()
-        baseline = portfolio(snapshot, budget, version, due=due, reserve=reserve)
+        terms_of_plan = dict(
+            due=due, reserve=reserve, start=start, exclusions=exclusions, required=required
+        )
+        baseline = portfolio(snapshot, budget, version, **terms_of_plan)
         identity = baseline["scope"]
         require(confirmed_scope == identity and natural(reserve) and reserve <= budget)
         require(
@@ -376,6 +382,8 @@ def strategic_review(
         # No decision can silently reissue or discard work with an unresolved claim.
         if committed:
             return dict(status="RECONCILE", open_claims=committed, execution_authorized=False)
+        if baseline["status"] == "INFEASIBLE":
+            return dict(status="INFEASIBLE", execution_authorized=False)
         terms, unbound, receipts = [], [], {}
         accounted = set()
         for key, (group, delta) in sorted(shared.items()):
@@ -412,7 +420,7 @@ def strategic_review(
                 status="BASELINE_ONLY", advice=baseline, missing=unbound, execution_authorized=False
             )
         advice = (
-            portfolio(snapshot, budget, version, due=due, reserve=reserve, benefits=tuple(terms))
+            portfolio(snapshot, budget, version, **terms_of_plan, benefits=tuple(terms))
             if terms
             else baseline
         )

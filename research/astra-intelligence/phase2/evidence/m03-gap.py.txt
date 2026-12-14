@@ -1,0 +1,17 @@
+import sys
+sys.path[:0]=['.','..']
+from astra2.strategy import portfolio, strategic_review
+rows={"task-a/1": (2,1,(),True,True,False)}
+try:
+    portfolio(rows,3,"DEV")
+except ValueError as exc:
+    print("Native lowercase ID rejected by M02 seal as expected:",exc)
+else: raise AssertionError
+r={"A":(2,1,(),True,True,False)}
+print("Old projection with elapsed time omitted",portfolio(r,3,"DEV",due={"A":3})["plan"])
+print("Remaining feasible plan from time 2",portfolio(r,3,"DEV",due={"A":3},start=2)["plan"])
+try:
+    strategic_review(r,3,"DEV",start=2,due={"A":3},reserve=0,shared={},confirmed_scope="",running=True,current=True,additive=True,evidence={})
+except TypeError as exc:
+    print("Absolute decisions after an interruption unavailable:",exc)
+else: raise AssertionError

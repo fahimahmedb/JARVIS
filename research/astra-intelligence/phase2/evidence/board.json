@@ -1,0 +1,384 @@
+{
+  "code": "1c0370c3bc6a772138d907074b8d39b1069a402d",
+  "tables": "c76b9e8ea1918f02019d02e7715610b46fcd7d5f",
+  "sqlite": "3.53.1",
+  "model": false,
+  "synthetic": true,
+  "results": {
+    "WAL": {
+      "status": "UNKNOWN",
+      "execution_authorized": false,
+      "quiescence": "UNKNOWN",
+      "verified_completion": "UNKNOWN",
+      "reason": "OBSERVED_DRIFT"
+    },
+    "C01": {
+      "status": "DEV_ADVICE",
+      "execution_authorized": false,
+      "quiescence": "UNKNOWN",
+      "verified_completion": "UNKNOWN",
+      "recheck": [],
+      "preserve": [
+        "p-a/01",
+        "p-a/02",
+        "p-b/01"
+      ],
+      "basis": "DEV_ADVICE",
+      "pin": "b95c6582c78345890bcfbbe614a02b6aeeae0869561836a76d6e973fb157172a",
+      "plan": [
+        "p-a/02"
+      ],
+      "value": 8,
+      "completed": [
+        "p-a/01"
+      ],
+      "elapsed": 2,
+      "remaining": 3,
+      "margins": {
+        "p-a/02": {
+          "earliest": 4,
+          "margin": 1,
+          "critical": [
+            "p-a/02"
+          ],
+          "floats": {
+            "p-a/02": 0,
+            "p-a/01": 0
+          }
+        },
+        "p-b/01": {
+          "earliest": 4,
+          "margin": 4,
+          "critical": [
+            "p-b/01"
+          ],
+          "floats": {
+            "p-b/01": 0
+          }
+        }
+      },
+      "omit_cost": {
+        "p-a/02": 4,
+        "p-b/01": 0
+      },
+      "force_cost": {
+        "p-a/02": 0,
+        "p-b/01": 3
+      },
+      "baseline": [
+        "p-a/02",
+        "p-b/01"
+      ],
+      "conditional_difference": 3,
+      "missing": [],
+      "receipts": {
+        "overlap": "deduction"
+      }
+    },
+    "T11": {
+      "early": {
+        "status": "DEV_ADVICE",
+        "execution_authorized": false,
+        "quiescence": "UNKNOWN",
+        "verified_completion": "UNKNOWN",
+        "recheck": [],
+        "preserve": [
+          "p-a/01",
+          "p-a/02",
+          "p-b/01"
+        ],
+        "basis": "DEV_ADVICE",
+        "pin": "3398aa4aed129cebfcba07b6dc86b6ed31c589948213555060ee1f2c0182591e",
+        "plan": [
+          "p-a/02",
+          "p-b/01"
+        ],
+        "value": 12,
+        "completed": [
+          "p-a/01"
+        ],
+        "elapsed": 4,
+        "remaining": 1,
+        "margins": {
+          "p-a/02": {
+            "earliest": 4,
+            "margin": 1,
+            "critical": [
+              "p-a/02"
+            ],
+            "floats": {
+              "p-a/02": 0,
+              "p-a/01": 0
+            }
+          },
+          "p-b/01": {
+            "earliest": 4,
+            "margin": 4,
+            "critical": [
+              "p-b/01"
+            ],
+            "floats": {
+              "p-b/01": 0
+            }
+          }
+        },
+        "omit_cost": {
+          "p-a/02": 8,
+          "p-b/01": 4
+        },
+        "force_cost": {
+          "p-a/02": 0,
+          "p-b/01": 0
+        },
+        "baseline": [
+          "p-a/02",
+          "p-b/01"
+        ],
+        "conditional_difference": 0,
+        "missing": [],
+        "receipts": {}
+      },
+      "late": {
+        "status": "DEV_ADVICE",
+        "execution_authorized": false,
+        "quiescence": "UNKNOWN",
+        "verified_completion": "UNKNOWN",
+        "recheck": [],
+        "preserve": [
+          "p-a/01",
+          "p-a/02",
+          "p-b/01"
+        ],
+        "basis": "DEV_ADVICE",
+        "pin": "4aaa45e8ad0256e0ca9c376408828af3884c14a996c1900317757fd546d8129e",
+        "plan": [
+          "p-b/01"
+        ],
+        "value": 4,
+        "completed": [
+          "p-a/01"
+        ],
+        "elapsed": 2,
+        "remaining": 1,
+        "margins": {
+          "p-a/02": {
+            "earliest": 6,
+            "margin": -1,
+            "critical": [
+              "p-a/02"
+            ],
+            "floats": {
+              "p-a/02": 0,
+              "p-a/01": 0
+            }
+          },
+          "p-b/01": {
+            "earliest": 6,
+            "margin": 2,
+            "critical": [
+              "p-b/01"
+            ],
+            "floats": {
+              "p-b/01": 0
+            }
+          }
+        },
+        "omit_cost": {
+          "p-a/02": 0,
+          "p-b/01": 4
+        },
+        "force_cost": {
+          "p-a/02": null,
+          "p-b/01": 0
+        },
+        "baseline": [
+          "p-b/01"
+        ],
+        "conditional_difference": 0,
+        "missing": [],
+        "receipts": {}
+      }
+    },
+    "T2": {
+      "status": "DEV_ADVICE",
+      "execution_authorized": false,
+      "quiescence": "UNKNOWN",
+      "verified_completion": "UNKNOWN",
+      "recheck": [],
+      "preserve": [
+        "p-a/01",
+        "p-a/02",
+        "p-a/condition",
+        "p-b/01"
+      ],
+      "basis": "DEV_ADVICE",
+      "pin": "989b47ff8ee509b760d05b891a3d7a3d4d5394646e6ad85d6867fe60083c58bc",
+      "plan": [
+        "p-a/condition",
+        "p-a/02",
+        "p-b/01"
+      ],
+      "value": 12,
+      "completed": [
+        "p-a/01"
+      ],
+      "elapsed": 5,
+      "remaining": 0,
+      "margins": {
+        "p-a/02": {
+          "earliest": 5,
+          "margin": 0,
+          "critical": [
+            "p-a/02",
+            "p-a/condition"
+          ],
+          "floats": {
+            "p-a/02": 0,
+            "p-a/01": 1,
+            "p-a/condition": 0
+          }
+        },
+        "p-b/01": {
+          "earliest": 4,
+          "margin": 4,
+          "critical": [
+            "p-b/01"
+          ],
+          "floats": {
+            "p-b/01": 0
+          }
+        }
+      },
+      "omit_cost": {
+        "p-a/02": 8,
+        "p-a/condition": 8,
+        "p-b/01": 4
+      },
+      "force_cost": {
+        "p-a/02": 0,
+        "p-a/condition": 0,
+        "p-b/01": 0
+      },
+      "baseline": [
+        "p-a/condition",
+        "p-a/02",
+        "p-b/01"
+      ],
+      "conditional_difference": 0,
+      "missing": [],
+      "receipts": {}
+    },
+    "T5": {
+      "status": "INDEPENDENT_ONLY",
+      "execution_authorized": false,
+      "quiescence": "UNKNOWN",
+      "verified_completion": "UNKNOWN",
+      "recheck": [
+        "p-a/02"
+      ],
+      "preserve": [
+        "p-a/01",
+        "p-b/01"
+      ],
+      "basis": "DEV_ADVICE",
+      "pin": "c36147c76427f7a801670278c8bd8229ebf65488ccf1b787418b41c2425013a7",
+      "plan": [
+        "p-b/01"
+      ],
+      "value": 4,
+      "completed": [
+        "p-a/01"
+      ],
+      "elapsed": 2,
+      "remaining": 3,
+      "margins": {
+        "p-a/02": {
+          "unknown": [
+            "p-a/02"
+          ],
+          "earliest": null
+        },
+        "p-b/01": {
+          "earliest": 4,
+          "margin": 4,
+          "critical": [
+            "p-b/01"
+          ],
+          "floats": {
+            "p-b/01": 0
+          }
+        }
+      },
+      "omit_cost": {
+        "p-a/02": 0,
+        "p-b/01": 4
+      },
+      "force_cost": {
+        "p-a/02": null,
+        "p-b/01": 0
+      },
+      "baseline": [
+        "p-b/01"
+      ],
+      "conditional_difference": 0,
+      "missing": [],
+      "receipts": {}
+    },
+    "T7": {
+      "status": "INDEPENDENT_ONLY",
+      "execution_authorized": false,
+      "quiescence": "UNKNOWN",
+      "verified_completion": "UNKNOWN",
+      "recheck": [
+        "p-a/02"
+      ],
+      "preserve": [
+        "p-a/01",
+        "p-b/01"
+      ],
+      "basis": "DEV_ADVICE",
+      "pin": "c8edabdb264b9149906a4de2a661b05ddcae86da370d810ca24989b128424ad9",
+      "plan": [
+        "p-b/01"
+      ],
+      "value": 4,
+      "completed": [
+        "p-a/01"
+      ],
+      "elapsed": 2,
+      "remaining": 1,
+      "margins": {
+        "p-a/02": {
+          "unknown": [
+            "p-a/02"
+          ],
+          "earliest": null
+        },
+        "p-b/01": {
+          "earliest": 4,
+          "margin": 4,
+          "critical": [
+            "p-b/01"
+          ],
+          "floats": {
+            "p-b/01": 0
+          }
+        }
+      },
+      "omit_cost": {
+        "p-a/02": 0,
+        "p-b/01": 4
+      },
+      "force_cost": {
+        "p-a/02": null,
+        "p-b/01": 0
+      },
+      "baseline": [
+        "p-b/01"
+      ],
+      "conditional_difference": 0,
+      "missing": [],
+      "receipts": {}
+    }
+  }
+}

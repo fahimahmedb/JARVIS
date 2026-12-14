@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 DEST = Path("tools/astra_dev")
 MODULES = {
     "strategy": ("feedback", "information"),
+    "board": ("strategy",),
     "reasoning": ("strategy",),
     "domain": ("reasoning",),
     "resources": ("reasoning",),
@@ -28,7 +29,7 @@ MODULES = {
 OWNERS = {
     "M01": ("resources", "evaluation"),
     "M02": ("domain", "m02_feedback", "protocol"),
-    "M03": ("strategy", "resources", "science"),
+    "M03": ("board", "resources", "science"),
     "M04": ("evidence", "domain"),
     "M06": ("science", "evidence", "protocol"),
 }
