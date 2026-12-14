@@ -65,6 +65,18 @@ class FindIntervalTests(unittest.TestCase):
         row["segment_count"] = 2
         self.reject(g, a, row)
 
+    def test_count_requires_more_than_one_page_of_bytes(self):
+        g, a, row, _ = fixture(b"NEEDLE\n" + b"x" * (B - 7), find="NEEDLE")
+        self.assertEqual(row["source_bytes"], B)
+        row["segment_count"] = 2
+        self.reject(g, a, row)
+
+    def test_count_requires_enough_bytes_for_penultimate_page(self):
+        g, a, row, _ = fixture(b"NEEDLE\n" + b"x" * (2 * B - 11), find="NEEDLE")
+        self.assertEqual(row["source_bytes"], 2 * B - 4)
+        row["segment_count"] = 3
+        self.reject(g, a, row)
+
     def test_reversed_or_overlapping_excerpt_intervals(self):
         g, a, row, _ = fixture(b"NEEDLE\nNEEDLE\n", find="NEEDLE")
         for kind in ("reversed", "overlap"):
