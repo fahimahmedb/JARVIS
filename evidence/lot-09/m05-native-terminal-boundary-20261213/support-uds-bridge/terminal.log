@@ -1,0 +1,8 @@
+PID 464 PYTHON 3.13.5 UVICORN 0.48.0 HTTPX 0.28.1
+DIRECT_UDS {"body": {"client": null, "host": "fixture.invalid", "scheme": "http"}, "secure": false}
+UDS_TO_LOOPBACK_PROXY {"body": {"client": ["100.64.0.2", 0], "host": "fixture.invalid", "scheme": "https"}, "secure": true}
+PROXY_WITHOUT_FORWARDED_HEADERS {"body": {"client": ["127.0.0.1", 40196], "host": "fixture.invalid", "scheme": "http"}, "secure": false}
+PASS_UNPRIVILEGED_PATH_REFUSAL
+PROXY_TERMINAL -15
+PASS_OWN_SOCKET_CLEANUP
+PASS_SCOPE_SYNTHETIC_UDS_PROXY_METADATA_ONLY
