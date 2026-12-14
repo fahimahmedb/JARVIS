@@ -1,0 +1,23 @@
+TEST_BLOB=a0e4322b4cd532c48adcea5a8b496040f17ea9d1
+PIN old_tail.py 2544 c187340c5045f1eded0939d5032fb8bdb52b13c4e74d753afcef372f11392817
+PIN new_tail.py 3888 e73b545d7ad1e6ee736019b31e0e66f842c2ba58a72efca0c62137ad20ebd82f
+PRIMARY_M03_WRAPPER_TERMINAL 415 3.13.5
+RED_OLD_RESOURCE_VETO_LOST_CHILD_ZERO
+RED_OLD_CLEANUP_UNPROVEN_CHILD_ZERO
+PASS nominal_terminal_order
+PASS stop_mode_terminal_order
+PASS sticky_resource_veto_even_after_recovery rc=70
+PASS post_exit_memory_no_poll rc=70
+PASS post_exit_disk_reserve rc=70
+PASS foreign_unit_containing_own_name rc=70
+PASS cleanup_failed_state rc=70
+PASS cleanup_show_nonzero_even_with_dead_text rc=70
+PASS cleanup_ambiguous_duplicate_state rc=70
+PASS forced_stop_after_child_zero rc=70
+PASS receipt_mode_mismatch rc=1
+PASS receipt_child_nonzero rc=9
+PASS post_exit_observation_missing rc=1
+PASS cleanup_removal_error rc=1
+PASS_SCOPE_M03_WRAPPER_TERMINAL_PHASE_VETO_DOUBLES_ONLY 14/14; RED 2/2; OWN_FIXTURES_REMOVED
+TEST_EXIT=0
+PASS_OWN_SCRATCH_REMOVED
