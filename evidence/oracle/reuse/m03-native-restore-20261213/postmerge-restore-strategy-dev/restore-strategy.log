@@ -1,0 +1,9 @@
+PID=2856 PY=3.13.5 SQLITE=3.46.1 PINS=6/6
+clean CLEAR_COMPARISON_ONLY DEV_GRAPH_ONLY UNKNOWN recheck=[] NO_AUTHORITY
+late_edge CLEAR_COMPARISON_ONLY RECONCILE UNKNOWN recheck=['b', 'c'] NO_AUTHORITY
+interrupted BLOCK RECONCILE UNKNOWN recheck=['b', 'c'] NO_AUTHORITY
+changed_step BLOCK DEV_GRAPH_ONLY UNKNOWN recheck=[] NO_AUTHORITY
+forged_scope BLOCK DEV_GRAPH_ONLY UNKNOWN recheck=[] NO_AUTHORITY
+stale_source CLEAR_COMPARISON_ONLY UNKNOWN UNKNOWN recheck=None NO_AUTHORITY
+PASS 6/6; fixture directories removed; snapshots unchanged during inspection
+PROCESS_EXIT=0
