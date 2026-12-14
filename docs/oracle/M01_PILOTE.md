@@ -2,35 +2,35 @@
 
 Observations archivées, pas un état temps réel ni une qualification de stabilité sous charge complète.
 
-| Unité | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |
-|---|---:|---:|---:|---:|---|---|
-| jarvis-m02-model-0wpekcxf.service | 2 | 4450.77 | 4608.00 | 157.23 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
-| jarvis-m02-model-17m9zdns.service | 2 | 4523.42 | 4608.00 | 84.58 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
-| jarvis-m02-model-jzqvvu01.service | 10 | 4608.00 | 4608.00 | 0.00 | 373 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
-| jarvis-m02-model-cf_awqju.service | 2 | 4608.00 | 4608.00 | 0.00 | 1141 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
-| jarvis-m02-model-f4fwkch5.service | 3 | 4454.83 | 9216.00 | 4761.17 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| Unité | InvocationID | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |
+|---|---|---:|---:|---:|---:|---|---|
+| jarvis-m02-model-0wpekcxf.service | 7dd396c9b3804b31815055d6d6dd1bfc | 2 | 4450.77 | 4608.00 | 157.23 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-17m9zdns.service | 55ece8ee2328428a8ca91cc25eafff04 | 2 | 4523.42 | 4608.00 | 84.58 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
+| jarvis-m02-model-jzqvvu01.service | 1537f3fd1f02499683280f0f9fc14e90 | 10 | 4608.00 | 4608.00 | 0.00 | 373 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+| jarvis-m02-model-cf_awqju.service | 415cd5cb0a6042f6bddf07231c3c0298 | 2 | 4608.00 | 4608.00 | 0.00 | 1141 / 0 / 0 | LIMIT_REACHED_OR_RECLAIM_OBSERVED |
+| jarvis-m02-model-f4fwkch5.service | 2c2406791cf54e088954ff7a3b0ba87a | 3 | 4454.83 | 9216.00 | 4761.17 | 0 / 0 / 0 | NO_LIMIT_EVENT_OBSERVED |
 
 ## Swap — valeurs échantillonnées, pas pic de vie
 
-| Unité | Maximum swap observé (octets) | Relevés usage / total | Limites observées (octets ou max) | Relevés limite / total |
-|---|---:|---:|---|---:|
-| jarvis-m02-model-0wpekcxf.service | 0 | 2 / 2 | 0 | 2 / 2 |
-| jarvis-m02-model-17m9zdns.service | 0 | 2 / 2 | 0 | 2 / 2 |
-| jarvis-m02-model-jzqvvu01.service | 0 | 10 / 10 | 0 | 10 / 10 |
-| jarvis-m02-model-cf_awqju.service | 0 | 2 / 2 | 0 | 2 / 2 |
-| jarvis-m02-model-f4fwkch5.service | 0 | 3 / 3 | 0 | 3 / 3 |
+| Unité | InvocationID | Maximum swap observé (octets) | Relevés usage / total | Limites observées (octets ou max) | Relevés limite / total |
+|---|---|---:|---:|---|---:|
+| jarvis-m02-model-0wpekcxf.service | 7dd396c9b3804b31815055d6d6dd1bfc | 0 | 2 / 2 | 0 | 2 / 2 |
+| jarvis-m02-model-17m9zdns.service | 55ece8ee2328428a8ca91cc25eafff04 | 0 | 2 / 2 | 0 | 2 / 2 |
+| jarvis-m02-model-jzqvvu01.service | 1537f3fd1f02499683280f0f9fc14e90 | 0 | 10 / 10 | 0 | 10 / 10 |
+| jarvis-m02-model-cf_awqju.service | 415cd5cb0a6042f6bddf07231c3c0298 | 0 | 2 / 2 | 0 | 2 / 2 |
+| jarvis-m02-model-f4fwkch5.service | 2c2406791cf54e088954ff7a3b0ba87a | 0 | 3 / 3 | 0 | 3 / 3 |
 
 Un maximum échantillonné nul ne prouve pas une absence de swap entre les relevés.
 
 ## Activité mesurée entre premier et dernier relevés
 
-| Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |
-|---|---:|---:|---:|---:|---:|---:|
-| jarvis-m02-model-0wpekcxf.service | 45.033 | 18.959 | 17.630 | 127.980 | 1943 | 8.076 |
-| jarvis-m02-model-17m9zdns.service | 79.424 | 11.646 | 10.964 | 135.863 | 0 | 14.119 |
-| jarvis-m02-model-jzqvvu01.service | 119.957 | 59.761 | 61.067 | 156.496 | 2194 | 1.812 |
-| jarvis-m02-model-cf_awqju.service | 64.558 | 28.089 | 28.592 | 247.082 | 29177 | 8.663 |
-| jarvis-m02-model-f4fwkch5.service | 4.068 | 7.700 | 0.000 | 0.156 | 0 | 0.028 |
+| Unité | InvocationID | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| jarvis-m02-model-0wpekcxf.service | 7dd396c9b3804b31815055d6d6dd1bfc | 45.033 | 18.959 | 17.630 | 127.980 | 1943 | 8.076 |
+| jarvis-m02-model-17m9zdns.service | 55ece8ee2328428a8ca91cc25eafff04 | 79.424 | 11.646 | 10.964 | 135.863 | 0 | 14.119 |
+| jarvis-m02-model-jzqvvu01.service | 1537f3fd1f02499683280f0f9fc14e90 | 119.957 | 59.761 | 61.067 | 156.496 | 2194 | 1.812 |
+| jarvis-m02-model-cf_awqju.service | 415cd5cb0a6042f6bddf07231c3c0298 | 64.558 | 28.089 | 28.592 | 247.082 | 29177 | 8.663 |
+| jarvis-m02-model-f4fwkch5.service | 2c2406791cf54e088954ff7a3b0ba87a | 4.068 | 7.700 | 0.000 | 0.156 | 0 | 0.028 |
 
 Fenêtres partielles : le throttling agrégé ne constitue pas un temps mural perdu. Une lecture nulle dans une fenêtre ne prouve pas une absence de contention globale. Les compteurs de tokens natifs et les phases sont nécessaires pour attribuer la latence.
 Un événement max signale une rencontre du plafond, pas nécessairement un OOM.
@@ -38,6 +38,8 @@ Les compteurs ne sont pas additionnés entre échantillons. Aucun résultat agen
 qualified = false
 
 Source exacte : [19 relevés, 5 invocations](https://github.com/fahimahmedb/JARVIS/blob/8092b34c36bc6dba00af5a477fbb4ddc69e1c353/evidence/oracle/M01_LIVE_CGROUP_20261213.jsonl), blob `ce22ad50dd12de6dc63dbd58715d82857f94c5cd`. Code intégré [PR #29](https://github.com/fahimahmedb/JARVIS/pull/29), blob `c198c22103adfdb67903a7bd4abc71cf41fb75c4`, merge `574b538bab5f6bdb86f7290b31a6a31b22d9223d`. [Terminal de régénération brute](https://github.com/fahimahmedb/JARVIS/blob/f88c76cdc4f95f1a55f38978ca49ca5f53a664cc/evidence/oracle/m01/relay-mission-economy-20261213/post-merge-native-multisample-20261214/full-terminal.log) : archive de 54 807 octets reconstituée sans perte, SHA Git vérifié, CLI JSON et Markdown exit 0/0, sorties identiques octet pour octet au [contrôle indépendant des cinq invocations](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7708053947). Aucun nouveau relevé Oracle. Quatre invocations historiques sous contrainte coexistence, une sur ARM dédié. Les observations sont partielles, pas une comparaison algorithmique contrôlée.
+
+**Actualisation DEV du 14 décembre 2026.** Les trois tableaux ci-dessus reproduisent les 21 lignes tabulaires de la sortie Markdown réellement exécutée sur cette même archive brute, avec `InvocationID` et sans modification des autres cellules. Le rapport historique PR #29 et son terminal restent valides pour leur version ; [PR #35](https://github.com/fahimahmedb/JARVIS/pull/35) et [PR #37](https://github.com/fahimahmedb/JARVIS/pull/37) sont intégrées en source DEV. Code composé `1bb616f6c6a6cd55fd7ea6dad94b5f5a0d3869e2` au [merge #37](https://github.com/fahimahmedb/JARVIS/commit/e108bdab25c318848ac0965dd23ab9c3efae446d) ; [preuve de compatibilité sur 54 807 octets bruts](https://github.com/fahimahmedb/JARVIS/pull/37#issuecomment-7709846188) : quatre CLI exit 0, JSON `9797aba676465877de01ff6fa7ace27786cca7fb`, Markdown `e80ba56eb76d34330ce943a39cc7d174d2059ed7`, projection exacte des tableaux `eefd0dedceb6915659ac6e05f9463e76df5b68a5`. Les validations du parseur sont renforcées ; aucun nouveau relevé physique ni changement de qualification.
 
 ## Bascule OWNER et première boucle native réelle
 
@@ -58,12 +60,14 @@ Pic noyau agrégé 146567168 octets (139,78 Mio), max/OOM/OOM kill 0, service 6,
 
 [Contrôle deux tours](../../tools/m01_context_fixture.py) : 27/27 tests locaux (dont 9 nouveaux depuis 18), avec compteur substitut. Compte le premier corps exact et le corps après appel/résultat d'outil, conserve historique et paramètres, vérifie les budgets de sortie déclarés, refuse arguments ambigus, perte d'historique, divergence et dépassement au second tour. Vérifier les hashes contre les corps réellement envoyés, compter à nouveau le vrai transcript avant le deuxième tour. Aucun PASS sémantique ou permission déduit. Exemple arithmétique : P1=64000, sortie1=1024, garde128, C=65536 => marge384 ; P2=64900, sortie2=512, garde128 => marge−4, donc BLOCK. Aucun seuil abaissé.
 
+**Raccord DEV du corps compté.** [PR #33](https://github.com/fahimahmedb/JARVIS/pull/33) intégrée en source au [commit 4eb8768e](https://github.com/fahimahmedb/JARVIS/commit/4eb8768e882bb72545c77a39121072052a38404a), module `469c24918b1863a5d38f03f9c3a79b88230ed8c9`. Le helper compare le corps capturé au pin canonique indépendant et retient le SHA des octets bruts, à associer au résultat de compte **avant** chaque inférence. [Revue distincte](https://github.com/fahimahmedb/JARVIS/pull/33#issuecomment-7708877029) : égalité canonique Python, pas équivalence numérique exacte serveur (arrondi/underflow) ; le caller natif, son autorité et le contrôle effectif de la requête finale restent à démontrer. Compteurs de fixtures substitués, T-CU03 NON_EXECUTED.
+
 Stockage ARM : PID834468 mesure libre24332636160 B, réserve20579483648 B ; marge3753152512 B. Copie 4B actuelle et overhead : marge176426739 B seulement. 9B candidat ~6,17 GB + overhead existant, déficit ~2961481677 B même en acquisition directe sans seconde copie. Inventaire limité JARVIS non-modèle ~2164174848 B (composants utiles), insuffisant même si tous étaient supprimés ; ne rien effacer, ne pas réduire réserve. PARK 9B. AMD : M03 a depuis prouvé TCP22/bannière sur les deux IP privées OWNER (PID832926), mais aucun trust hôte préexistant ni identité/admission JARVIS prouvés ; ne pas recréer ni assouplir SSH.
 
 
 ## Coût des missions documentaires — raccord M04 (14 décembre)
 
-REUSE des preuves M04, pas nouvelle exécution M01 : [FIND dense](https://github.com/fahimahmedb/JARVIS/blob/f25077ca12c7e122753ece4eb983fd64cb8ecfdf/evidence/oracle/m04/relay-r3c-document-20261213/observed-projection-wall-dev-20261214/find-retained-materialization/RECEIPT.md), blob `8e370b308eedd99f2030167cd2d598edd940e384`, 524 288 lignes correspondantes, trois extraits retenus, parcours de segments 524 288 → 3 et visites logiques 33 554 432 → 192. [Chaîne Git locale](https://github.com/fahimahmedb/JARVIS/blob/fd6efb9b1b6089d37df3a6baf41ead4004cf412b/evidence/oracle/m04/relay-r3c-document-20261213/observed-projection-wall-dev-20261214/find-retained-materialization/CHAIN-RECEIPT.md), blob `008c0128aaeb785c488ff24810f7c7316a859460` : quatre sorties identiques octet pour octet, altération documentaire refusée ; garde d'autorité substituée. Candidat `74fe8113f3512d58450d3342d33ed8cdaebd8d56`, non intégré nativement. Ne pas additionner ces unités logiques aux réductions de parsing RG05 ni extrapoler la mesure locale unique à Oracle. Au prochain essai documentaire admis, mesurer temps complet, CPU, RSS/pic cgroup, I/O et tokens natifs à budget égal sur cette variante réellement consommée. T04 reste BLOCK, T03 NON_EXECUTED.
+REUSE des preuves M04, pas nouvelle exécution M01 : [FIND dense](https://github.com/fahimahmedb/JARVIS/blob/f25077ca12c7e122753ece4eb983fd64cb8ecfdf/evidence/oracle/m04/relay-r3c-document-20261213/observed-projection-wall-dev-20261214/find-retained-materialization/RECEIPT.md), blob `8e370b308eedd99f2030167cd2d598edd940e384`, 524 288 lignes correspondantes, trois extraits retenus, parcours de segments 524 288 → 3 et visites logiques 33 554 432 → 192. [Chaîne Git locale](https://github.com/fahimahmedb/JARVIS/blob/fd6efb9b1b6089d37df3a6baf41ead4004cf412b/evidence/oracle/m04/relay-r3c-document-20261213/observed-projection-wall-dev-20261214/find-retained-materialization/CHAIN-RECEIPT.md), blob `008c0128aaeb785c488ff24810f7c7316a859460` : quatre sorties identiques octet pour octet, altération documentaire refusée ; garde d'autorité substituée. Blob `74fe8113f3512d58450d3342d33ed8cdaebd8d56` intégré en source DEV par [PR #30](https://github.com/fahimahmedb/JARVIS/pull/30), relu identique sur main `3eba13a59c612eee0b14665161870ad2b6ba52d9` ; non intégré ni qualifié nativement. Ne pas additionner ces unités logiques aux réductions de parsing RG05 ni extrapoler la mesure locale unique à Oracle. Au prochain essai documentaire admis, mesurer temps complet, CPU, RSS/pic cgroup, I/O et tokens natifs à budget égal sur cette variante réellement consommée. T04 reste BLOCK, T03 NON_EXECUTED.
 
 ## Régénérer hors Oracle
 
