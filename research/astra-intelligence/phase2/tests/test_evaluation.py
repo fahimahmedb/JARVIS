@@ -1,0 +1,65 @@
+from collections import Counter
+from dataclasses import replace
+import unittest
+
+from astra2.evaluation import (apportion, calibration, design, factorial, holm,
+                                paired, precision, Run)
+from tests.test_dev import sample_rows
+
+
+def example():
+    plan = design(tuple((str(i),str(i//2),'pin',(100,2,1000)) for i in range(8)),('E','F29'),23)
+    rows = []
+    for case,(_,pin,cap,order) in plan['planned'].items():
+        for j,cell in enumerate(order):
+            rows.append(Run(case,j+1,cell,case+'-'+str(j),pin,cap,(50,1,100),None,
+                            'success' if all(cell) else 'wrong',False,True))
+    return plan,rows
+
+
+class Evaluation(unittest.TestCase):
+    def test_interaction(self):
+        plan, rows = example()
+        r = factorial(plan,rows)
+        self.assertEqual([x['delta'] for x in r['effects']],[.5,.5,1.])
+        self.assertEqual(r['effects'][-1]['parents'],4)
+        self.assertIsNone(r['cells']['00']['human_ms'])
+        self.assertEqual(set(Counter((a.position,a.cell) for a in rows).values()),{2})
+
+    def test_missing_critical_and_drift(self):
+        plan, rows = example()
+        for change in (dict(critical=True),dict(used=(101,1,1)),dict(invariant='other'),
+                       dict(exposure_confirmed=False),dict(position=2)):
+            r = factorial(plan,[replace(rows[0],**change)]+rows[1:])
+            self.assertIsNone(r['effects'])
+        self.assertIsNone(factorial(plan,rows[1:])['effects'])
+        with self.assertRaises(ValueError):
+            factorial(plan,rows+rows[:1])
+        with self.assertRaises(ValueError):
+            factorial(plan,[replace(rows[0],session=rows[1].session)]+rows[1:])
+
+    def test_allocation(self):
+        self.assertEqual(apportion(dict(a=2,b=3),dict(copy=(5,('b','a')))),dict(a=5,b=5))
+        with self.assertRaises(ValueError):
+            apportion(dict(a=2),dict(copy=(5,('a','a'))))
+
+    def test_calibration(self):
+        r=calibration(((.9,True,True),(.9,False,True),(.2,False,False)),(0,.5,1))
+        self.assertAlmostEqual(r['brier'],.86/3)
+        self.assertEqual(r['curve'][1]['risk'],.5)
+        self.assertIsNone(r['curve'][2]['risk'])
+        self.assertEqual(r['curve'][2]['false_refusals'],2)
+        with self.assertRaises(ValueError):
+            calibration(((float('nan'),True,True),),(0,))
+
+    def test_paired(self):
+        x=sample_rows()
+        ids=[f'd{i}' for i in range(6)]
+        self.assertAlmostEqual(paired(x,'E',ids,draws=20)['mean_cluster_delta'],-1/3)
+        x[0]=replace(x[0],critical=True)
+        self.assertEqual(paired(x,'E',ids,draws=20)['status'],'INCOMPARABLE')
+
+    def test_multiplicity(self):
+        self.assertEqual(holm(dict(x=.01,y=.011,z=.5)),dict(x=.03,y=.03,z=.5))
+        self.assertIsNone(precision(0,0,16,.05)['approx_n'])
+        self.assertEqual(precision(5,5,20,.1)['approx_n'],193)
