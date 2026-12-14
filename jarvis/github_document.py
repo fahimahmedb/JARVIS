@@ -124,6 +124,18 @@ class GitHubDocumentReader:
                     self._cached_bytes+=nbytes
         return frozen
 
+    def _discard_size_metadata(self,oid,entries):
+        # Size is not bound by the Git tree hash. On a size refusal, discard
+        # only the observed cached mapping; a later explicit request may
+        # fetch fresh metadata. No retry or budget reset in this request.
+        if self._cache_verified_trees:
+            with self._tree_lock:
+                cached=self._tree_cache.get(oid)
+                if cached is not None and cached[0] is entries:
+                    _,count,nbytes=self._tree_cache.pop(oid)
+                    self._cached_entries-=count
+                    self._cached_bytes-=nbytes
+
     def read_document(self,grant: DocumentGrant,path: str):
         if (type(grant) is not DocumentGrant or grant.project!=self.project
                 or not _document_path(path) or path not in dict(grant.sources)
@@ -138,7 +150,9 @@ class GitHubDocumentReader:
         oid=tree["sha"]
         parts=path.split("/")
         for i,name in enumerate(parts):
-            entry=self._tree(oid).get(name)
+            tree_oid=oid
+            entries=self._tree(tree_oid)
+            entry=entries.get(name)
             if entry is None:
                 raise Refusal("GITHUB_DOCUMENT_MISSING")
             oid=entry["sha"]
@@ -151,9 +165,12 @@ class GitHubDocumentReader:
         if oid!=dict(grant.sources)[path]:
             raise Refusal("DOCUMENT_BLOB_MISMATCH")
         if type(size) is not int or not 0<=size<=MAX_BYTES:
+            self._discard_size_metadata(tree_oid,entries)
             raise Refusal("GIT_BLOB_TOO_LARGE")
         blob=self._object("blobs/"+oid)
         content=blob.get("content")
+        if blob.get("sha")==oid and type(blob.get("size")) is int and blob["size"]!=size:
+            self._discard_size_metadata(tree_oid,entries)
         if (blob.get("sha")!=oid or type(blob.get("size")) is not int
                 or blob["size"]!=size or blob.get("encoding")!="base64"
                 or not isinstance(content,str) or len(content)>MAX_RESPONSE_BYTES):
@@ -163,6 +180,7 @@ class GitHubDocumentReader:
         except (ValueError,UnicodeError) as exc:
             raise Refusal("GITHUB_BLOB_INVALID") from exc
         if len(data)!=size:
+            self._discard_size_metadata(tree_oid,entries)
             raise Refusal("GITHUB_BLOB_INVALID")
         doc=pinned_document_from_bytes(grant,path,oid,data)
         if self.head()!=grant.commit:
