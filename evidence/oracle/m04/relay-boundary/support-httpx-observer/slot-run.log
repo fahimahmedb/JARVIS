@@ -1,0 +1,28 @@
+PIN_BLOB exchange_capture.py 491a05758ebc4f19562c069e194e8dfe09f4b99d
+PIN_BLOB dispatch_observer.py 2563f8e315e0c0a613b43b8647fee5a74453c88b
+PIN_BLOB native_dispatch_excerpt.py 8ced7ba83a657d057d3f40a364617d0640922d6d
+PIN_BLOB sdk_bypass_excerpt.py ec541fecea508c261ba271b3acb97d60d5e299ac
+PIN_BLOB chat_completion_headers.py 7bf461aac85dafe9b743c96157568a451cd95cf9
+PIN_BLOB served_model.py f1f1c31eb4f36f7b0c9068ab9d042bc251876e34
+PIN_EXCERPT reset 2f70a55fd782454a4cba860276a417bc6c81935b7a5123d5275ff66489fb0a94
+PIN_EXCERPT slot 695c27ef7e8815acf2d3d729e883f6c905732cda0e408eaba839086d1a720bf4
+PIN_EXCERPT create 59148ccf8e2812ed5a85a3ea627c4ee0ba6ad9bedfd5fc078612c3276d74fd95
+PIN_EXCERPT lock 2b9d27f6259a092a938ca172a90eec1e18f846dd719d2393db2e1868d907c36c
+PIN_EXCERPT image 01612635f8a310308e87357d3dd2a5e778e12cec9535e43dc48426706762ed80
+PIN_EXCERPT capture 5b8d0b9dec343ce70748e40d0361a3110692ccaeb3f2050f7c1e965654cae189
+PRIMARY 960 3.13.5 HTTPX 0.28.1
+test_error_releases_existing_slot_and_next_dispatch_uses_fresh_client (__main__.TestNativeSlotObservation.test_error_releases_existing_slot_and_next_dispatch_uses_fresh_client) ... ERROR_CLEANUP_NATIVE_NO_OBSERVER_RETRY_NEXT_FRESH_CLIENT
+ok
+test_injected_shared_httpx_not_proven_dedicated_by_native_slot (__main__.TestNativeSlotObservation.test_injected_shared_httpx_not_proven_dedicated_by_native_slot) ... DISTINCT_SDK_WRAPPERS_CAN_SHARE_HTTPX_DO_NOT_INFER_DEDICATED
+ok
+test_overlapping_native_checkout_is_distinct_with_fresh_httpx (__main__.TestNativeSlotObservation.test_overlapping_native_checkout_is_distinct_with_fresh_httpx) ... NATIVE_OVERLAP_DISTINCT_WRAPPERS_AND_HTTPX_ONE_POST_EACH
+ok
+test_sdk_subclass_fallback_is_not_silently_admitted (__main__.TestNativeSlotObservation.test_sdk_subclass_fallback_is_not_silently_admitted) ... SUBCLASS_UNKNOWN_NO_TRANSPORT_REPLACEMENT
+ok
+test_sequential_reuse_with_interleaved_unobserved_dispatch (__main__.TestNativeSlotObservation.test_sequential_reuse_with_interleaved_unobserved_dispatch) ... REUSE_SAME_SLOT_THREE_DISPATCHES_TWO_DISTINCT_PAIRS_ONE_EXISTING_HOOK
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+OK
