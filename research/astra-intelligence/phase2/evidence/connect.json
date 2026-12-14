@@ -8,6 +8,67 @@
       86
     ]
   },
+  "M01_context": {
+    "omitted": [
+      "copy"
+    ],
+    "byte_proxy_only": 1113,
+    "exact_tokens": null,
+    "baseline_bytes": 1123
+  },
+  "M03": {
+    "clean": {
+      "pilot": "B",
+      "plan": [
+        "B",
+        "C"
+      ],
+      "comparison": "CLEAR_COMPARISON_ONLY",
+      "resume": false,
+      "invalidation": {
+        "recheck": [],
+        "preserve": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    "tampered": {
+      "pilot": "A",
+      "plan": [
+        "A"
+      ],
+      "comparison": "BLOCK",
+      "resume": false,
+      "invalidation": {
+        "recheck": [
+          "B",
+          "C"
+        ],
+        "preserve": [
+          "A"
+        ]
+      }
+    },
+    "interrupted": {
+      "pilot": "A",
+      "plan": [
+        "A"
+      ],
+      "comparison": "BLOCK",
+      "resume": false,
+      "invalidation": {
+        "recheck": [
+          "B",
+          "C"
+        ],
+        "preserve": [
+          "A"
+        ]
+      }
+    }
+  },
   "M02": "synthetic A",
   "M04_M06": {
     "D01 R-7": {

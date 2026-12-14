@@ -129,3 +129,29 @@ class Strategy(unittest.TestCase):
         self.assertEqual(premortem(g, risk, {'queue':True}, 4)['delay']['status'], 'LATE')
         with self.assertRaises(ValueError):
             impact(dict(g, goal=('review',)), ('goal',))
+
+
+class Consequences(unittest.TestCase):
+    def test_lower_bound(self):
+        from astra2.strategy import critical_path
+        g = dict(A=(), B=('A',), C=('A',), D=('C','B'), X=())
+        d = dict(A=2,B=4,C=2,D=3,X=None)
+        r = critical_path(g,d,('D','X'),8)
+        self.assertEqual(r['D']['critical'],['A','B','D'])
+        self.assertEqual(r['D']['floats']['C'],2)
+        self.assertEqual(r['D']['margin'],-1)
+        self.assertIsNone(r['X']['earliest'])
+        d['C']=4
+        self.assertEqual(len(critical_path(g,d,('D',),9)['D']['critical']),4)
+
+    def test_recourse(self):
+        from astra2.strategy import recourse
+        u = dict(lock=(7,7),pilot=(9,2),shift=(1,10))
+        c = dict(lock=dict(lock=0,pilot=None,shift=None),
+                 pilot=dict(lock=None,pilot=0,shift=1),
+                 shift=dict(lock=None,pilot=None,shift=0))
+        def evaluate(s):
+            return recourse(u,c,s,confirmed=True,current=True,running=True)['by_commitment']
+        self.assertEqual(evaluate((0,1))['pilot']['guarantee'],9)
+        self.assertEqual(evaluate((0,'?'))['pilot']['guarantee'],2)
+        self.assertTrue(evaluate((0,1))['lock']['irreversible'])

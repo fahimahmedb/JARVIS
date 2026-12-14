@@ -28,6 +28,67 @@ def git(ref):
     return subprocess.check_output(['git','--no-lazy-fetch','show',ref],cwd=ROOT)
 
 
+def governance(root):
+    """Use current M03 DEV comparison reports as evidence filters, never grants."""
+    from astra2.strategy import impact, portfolio
+    prefix = 'd75c81f07c73e523e393a2287b7af0c10cdb23f1:'
+    path = 'evidence/oracle/reuse/m03-native-restore-20261213/'
+    pins = {
+        path+'native_excerpt.py':'bd2556cfa42ddfe6f66011438f5d6a49beb146ed',
+        path+'test_restore_preflight.py':'6f36bd87e54e02aa687d60c33ab3e4b72cb5f704',
+        path+'test_m02_m03_pilot.py':'7f8d831cea66508d9e362f68b2fd56a9392b53d1',
+        path+'restore_preflight.py':'50af94689f5675b272ec9956b3685afa8dc482a2',
+        'tools/m02_pilot_hermes_tool.py':'9915f0166dcf2ce071934efd09fc3cf40903a6bc',
+    }
+    for source,pin in pins.items():
+        raw=git(prefix+source)
+        require(blob(raw)==pin,source)
+        (root/source).parent.mkdir(exist_ok=True,parents=True)
+        (root/source).write_bytes(raw)
+    sys.path[:0]=[str(root/path), str(root/'tools')]
+    from test_m02_m03_pilot import report, rows
+    from m02_pilot_hermes_tool import handle
+    clean=report('clean')
+    evidence={}
+    for case in ('clean','tampered','interrupted'):
+        comparison=clean if case=='clean' else report(case)
+        tasks=rows(clean,comparison)
+        pilot=json.loads(handle({'tasks':tasks}))
+        require(pilot['execution_authorized'] is False)
+        # New synthetic dependency C magnifies the cost of a stale B.
+        serial={r['id']:(1,r['priorite'],(),r['autorise'],r['preuve'],False) for r in tasks}
+        serial['C']=(1,9,('B',),True,True,False)
+        advice=portfolio(serial,2,'synthetic-only')
+        require(advice['plan']==(('B','C') if case=='clean' else ('A',)))
+        require(advice['plan'][0]==pilot['decision'])
+        evidence[case]=dict(pilot=pilot['decision'],plan=advice['plan'],
+            comparison=comparison['verdict'],resume=comparison['resume_authorized'],
+            invalidation=impact({k:v[2] for k,v in serial.items()},() if case=='clean' else ('B',)))
+    return evidence
+
+
+def context():
+    from tools.m01_context_fixture import compare_chat_preambles, make_fixture
+    from astra2.resources import Block, pack
+    tool_value='independent-fixture-value'
+    f=make_fixture('b'*64,2,'Use admitted tool only.',tool_value)
+    body=dict(model='synthetic',max_tokens=80,stream=False,tools=[{'type':'function'}],
+              messages=[dict(role='system',content='Keep NOT. Keep NOT.'),dict(role='user',content=f.prompt)])
+    # Non-token test double for the external counter. Never label bytes as tokens.
+    def proxy(_,b):
+        size=len(json.dumps(b,ensure_ascii=False).encode())
+        return {'object':'response.input_tokens','input_tokens':size}
+    def count(blocks):
+        candidate=dict(body,messages=[dict(role='system',content=' '.join(t for _,t in blocks)),body['messages'][1]])
+        return compare_chat_preambles(proxy,body,candidate,prompt=f.prompt,expected_model='synthetic',
+                  output_budget=80,tool_value=tool_value)['candidate_input_tokens']
+    result=pack((Block('policy','Keep NOT.',(),True,0),Block('copy','Keep NOT.',(),False,0)),
+                5000,80,count)
+    require(result['omitted']==['copy'])
+    return dict(omitted=result['omitted'],byte_proxy_only=result['tokens'],
+                exact_tokens=None,baseline_bytes=proxy(None,body)['input_tokens'])
+
+
 def exercise(root):
     verified_copy(ROOT,root)
     for path, (ref, pin) in PINS.items():
@@ -88,7 +149,7 @@ def exercise(root):
                 check['fee_eur'] = str(fee(amount,int(number),unit))
                 require(check['fee_eur']+' EUR'==case['dev_oracle'])
             data[i+' '+query] = check
-    return dict(M01=fields,M02='synthetic A', M04_M06=data, F29_archived_render=h,
+    return dict(M01=fields, M01_context=context(), M03=governance(root),M02='synthetic A', M04_M06=data, F29_archived_render=h,
                 F29_synthetic_trace=trace, model=False, native_activation=False)
 
 

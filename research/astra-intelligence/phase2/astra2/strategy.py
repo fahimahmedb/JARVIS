@@ -164,3 +164,69 @@ def premortem(graph, risks, observed, now):
                         consequence=consequence, proposed=response, reversible=reversible,
                         downstream=impact(graph, (node,))["recheck"], execution_authorized=False)
     return out
+
+
+def critical_path(graph, durations, targets, deadline):
+    """Dependency lower bound under unlimited parallel capacity. Never a dispatch
+    estimate. Missing duration leaves the *affected* target indeterminate."""
+    impact(graph, ())
+    require(type(durations) is dict and durations.keys()==graph.keys() and
+            all(v is None or natural(v) for v in durations.values()) and
+            type(targets) is tuple and 1 <= len(targets) <= len(graph) and
+            len(set(targets))==len(targets) and set(targets)<=graph.keys() and natural(deadline))
+    order = tuple(TopologicalSorter(graph).static_order())
+    finish, missing = {}, {}
+    for k in order:
+        missing[k] = set().union(*(missing[p] for p in graph[k]))
+        if durations[k] is None:
+            missing[k].add(k)
+        finish[k] = None if missing[k] else durations[k]+max((finish[p] for p in graph[k]),default=0)
+    by_target = {}
+    for t in targets:
+        if missing[t]:
+            by_target[t]=dict(unknown=sorted(missing[t]), earliest=None)
+            continue
+        latest = {t:finish[t]}
+        for k in reversed(order):
+            if k in latest:
+                start = latest[k] - durations[k]
+                for p in graph[k]:
+                    latest[p] = min(latest.get(p,start),start)
+        floats = {k:v-finish[k] for k,v in latest.items()}
+        by_target[t] = dict(earliest=finish[t], margin=deadline-finish[t],
+                            critical=sorted(k for k,v in floats.items() if not v), floats=floats)
+    return by_target
+
+
+def recourse(utilities, switch_costs, signal, *, confirmed, current, running):
+    """Maximin value of each initial commitment with one possible switch.
+    Utilities are total final outcomes from the same origin. Switch cost includes
+    sunk loss. None forbids the transition. No assumed execution authority."""
+    if running is False:
+        return dict(status='STOP', execution_authorized=False)
+    if not (confirmed is True and current is True and running is True):
+        return dict(status='UNKNOWN', execution_authorized=False)
+    require(type(utilities) is dict and 1 <= len(utilities)<=12 and
+            type(switch_costs) is dict and switch_costs.keys()==utilities.keys())
+    frontier(utilities)
+    n = len(next(iter(utilities.values())))
+    require(type(signal) is tuple and len(signal)==n and n<=12 and
+            all(type(x) is int and x in (0,1) or type(x) is str and x=='?' for x in signal))
+    groups = {y:[w for w,s in enumerate(signal) if s in (y,'?')] for y in (0,1)}
+    report = {}
+    for first, costs in switch_costs.items():
+        require(type(costs) is dict and costs.keys()==utilities.keys() and costs[first]==0 and
+                all(x is None or natural(x) for x in costs.values()))
+        branches = {}
+        for y, worlds in groups.items():
+            if not worlds:
+                continue
+            pay = {k:min(utilities[k][w] for w in worlds)-c
+                   for k,c in costs.items() if c is not None}
+            best = max(pay.values())
+            branches[y]=dict(value=best, options=sorted(k for k,v in pay.items() if v==best))
+        guarantee=min(b['value'] for b in branches.values())
+        report[first]=dict(guarantee=guarantee, flexibility=guarantee-min(utilities[first]),
+                           irreversible=sum(x is not None for x in costs.values())==1,
+                           branches=branches)
+    return dict(status='DEV_ADVICE', by_commitment=report, execution_authorized=False)
