@@ -1,0 +1,15 @@
+PRIMARY 1778 3.13.5 3.46.1 PINS 8
+PASS_ENCRYPTED_HANDOFF 41044
+PASS_HIGHER_PRIORITY_CLEAN B
+PASS_CONSUMED profile old=B new=A no_alternative=PARK restored=B
+PASS_CONSUMED step_key old=B new=A no_alternative=PARK restored=B
+PASS_CONSUMED max_runtime_seconds old=B new=A no_alternative=PARK restored=B
+PASS_CONSUMED claim_expires old=B new=A no_alternative=PARK restored=B
+PASS_CONSUMED worker_started_at old=B new=A no_alternative=PARK restored=B
+PASS_CONSUMED started_at old=B new=A no_alternative=PARK restored=B
+PASS_CONSUMED ended_at old=B new=A no_alternative=PARK restored=B
+PASS_CONSUMED last_heartbeat_at old=B new=A no_alternative=PARK restored=B
+PASS_M03_M02_M06_LINEAGE_CONSUMPTION=8/8
+OWN_GPG_AGENT_CLEANUP 0
+SCRATCH_EMPTY
+PROCESS_EXIT=0
