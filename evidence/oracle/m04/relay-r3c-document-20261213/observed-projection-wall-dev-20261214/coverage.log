@@ -1,0 +1,16 @@
+PRIMARY_PID 927 PYTHON 3.13.5
+test_complete_reconstructs_source_order_not_call_order (__main__.Coverage.test_complete_reconstructs_source_order_not_call_order) ... ok
+test_duplicate_index_and_other_path_not_counted (__main__.Coverage.test_duplicate_index_and_other_path_not_counted) ... ok
+test_empty_blob_has_one_explicit_empty_page (__main__.Coverage.test_empty_blob_has_one_explicit_empty_page) ... ok
+test_old_history_cannot_be_promoted_to_current_batch (__main__.Coverage.test_old_history_cannot_be_promoted_to_current_batch) ... ok
+test_preview_partial_and_missing_receipt_not_complete (__main__.Coverage.test_preview_partial_and_missing_receipt_not_complete) ... ok
+test_shape_valid_forgery_not_complete_pinned_blob (__main__.Coverage.test_shape_valid_forgery_not_complete_pinned_blob) ... COUNTEREXAMPLE_SHAPE_AND_EXACT_CAPTURE_NOT_FULL_BLOB_IDENTITY
+ok
+test_union_of_separate_bodies_is_not_one_observed_batch (__main__.Coverage.test_union_of_separate_bodies_is_not_one_observed_batch) ... COUNTEREXAMPLE_INDIVIDUAL_EXACT_AND_BLOB_VALID_BUT_NO_SINGLE_BATCH
+ok
+test_unknown_provenance_pin_and_exchange (__main__.Coverage.test_unknown_provenance_pin_and_exchange) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK
