@@ -1,0 +1,4 @@
+def label(x):
+    return type(x) is str and 0 < len(x) <= 256 and bool(x.strip())
+
+
