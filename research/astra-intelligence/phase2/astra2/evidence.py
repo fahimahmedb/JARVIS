@@ -19,13 +19,17 @@ def reconcile(key, claims, versions, now, minimum):
     """Report evidence conflicts; even agreement never grants authority."""
     require(label(key) and natural(now) and natural(minimum) and minimum > 0 and
             type(versions) is dict and type(claims) is tuple and len(claims) <= 256)
-    rejected, supported = [], {}
+    rejected, supported, origins = [], {}, {}
     for c in claims:
         require(type(c) is Claim and all(map(label,(c.key,c.value,c.source,c.version,c.basis)))
                 and natural(c.valid_until) and type(c.visible) is bool)
         if c.key != key or not c.visible or c.valid_until <= now or versions.get(c.source) != c.version:
             rejected.append(c.source)
             continue
+        # A given primary document cannot corroborate itself under two aliases.
+        if origins.setdefault(c.source,c.basis)!=c.basis:
+            return dict(status='CONFLICT',counts={},excluded=[c.source],
+                        authority_granted=False,claim_status='UNKNOWN')
         supported.setdefault(c.value,set()).add(c.basis)
     conflict = len(supported) > 1
     enough = len(supported) == 1 and len(next(iter(supported.values()))) >= minimum

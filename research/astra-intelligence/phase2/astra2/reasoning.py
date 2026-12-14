@@ -133,7 +133,7 @@ def select(candidates):
         require(label(answer) and (type(check) is bool or check is None) and type(score) is int)
         votes[answer] += 1
         if check is not None:
-            results.setdefault(answer, set()).add(check)
+            results.setdefault(answer, set()).add((check,score if check else None))
         if check is True:
             verified[answer] = max(score, verified.get(answer, score))
     contradiction = any(len(s) > 1 for s in results.values())

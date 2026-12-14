@@ -79,6 +79,7 @@ def eligible(hosts, *, now, ram, storage, inference):
         if row is None:
             continue
         admitted, until, free, disk, idle, arm = row
+        require(type(arm) is bool)
         if (admitted is True and idle is True and all(natural(x) for x in (until,free,disk))
                 and until > now and free >= ram and disk >= storage and (not inference or arm is True)):
             ok.append(name)

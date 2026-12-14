@@ -37,11 +37,12 @@ class Subject:
 def partitions(subjects):
     """Check trusted opaque IDs. This cannot infer structural similarity from prose."""
     require(type(subjects) is tuple and 1 <= len(subjects) <= 50000)
-    cases, seen = set(),{}
+    cases, seen, parents = set(),{},{}
     for r in subjects:
         require(type(r) is Subject and all(map(label,vars(r).values())) and
                 r.partition in ('dev','validation','blind') and r.case not in cases)
         cases.add(r.case)
+        require(parents.setdefault(r.fingerprint,r.parent)==r.parent, "contamination: same content split between parents")
         for k in ('parent','family','structure','fingerprint'):
             key=(k,getattr(r,k))
             require(seen.setdefault(key,r.partition)==r.partition,'contamination:'+k)

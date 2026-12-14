@@ -18,7 +18,7 @@ class Protocol(unittest.TestCase):
                 partitions((self.x,other))
 
     def test_contrasts(self):
-        items=tuple(replace(self.x,case=str(k),parent=str(k)) for k in range(4))
+        items=tuple(replace(self.x,case=str(k),parent=str(k),fingerprint=str(k)) for k in range(4))
         pins={x.case:dict.fromkeys(FIXED,'fixed') for x in items}
         for campaign,contrasts in CONTRASTS.items():
             for factors in contrasts:

@@ -92,7 +92,7 @@ def factorial(plan, rows):
         parent,pin,cap,order = assigned[r.case]
         require(natural(r.position) and 1 <= r.position <= len(order) and r.cell in order)
         sessions.add(r.session)
-        if r.invariant != pin or not fits(r.cap,(0,0,0),r.used) or r.cap!=cap or not r.exposure_confirmed:
+        if r.invariant != pin or not fits(r.cap,(0,0,0),r.used) or r.cap!=cap or not r.exposure_confirmed or not r.used[2]:
             issues.append((r.case,r.cell,'scope_or_budget'))
         if order[r.position-1]!=r.cell:
             issues.append((r.case,r.cell,'order'))

@@ -120,8 +120,8 @@ def alternatives(options):
     ideal = tuple(map(max, zip(*options.values())))
     regret = {k: max(a-b for a, b in zip(ideal, v)) for k, v in options.items()}
     floor = {k: min(v) for k, v in options.items()}
-    robust = sorted(k for k in options if floor[k] == max(floor.values()))
-    cautious = sorted(k for k in options if regret[k] == min(regret.values()))
+    robust = sorted(k for k in non_dominated if floor[k] == max(floor.values()))
+    cautious = sorted(k for k in non_dominated if regret[k] == min(regret.values()))
     return dict(frontier=non_dominated, regret=regret, worst=floor,
                 maximin=robust, minimax_regret=cautious,
                 preference_material=not bool(set(robust) & set(cautious)))
@@ -256,10 +256,14 @@ def strategic_review(rows, budget, version, *, reserve, due, shared, confirmed_s
         if committed:
             return dict(status='RECONCILE', open_claims=committed, execution_authorized=False)
         terms, unbound, receipts = [], [], {}
+        accounted = set()
         for key,(group,delta) in sorted(shared.items()):
             require(label(key) and type(group) is tuple and 2 <= len(group) <= len(rows)
                     and all(x in snapshot for x in group) and len(set(group))==len(group)
                     and type(delta) is int and abs(delta)<=10**9)
+            # Consolidate multiple adjustments on the same set upstream.
+            require(frozenset(group) not in accounted,'duplicate interaction')
+            accounted.add(frozenset(group))
             bound = evidence.get(key)
             if (type(bound) is not tuple or len(bound)!=4 or type(bound[2]) is not int
                     or bound[:3]!=(identity,group,delta) or not label(bound[3])):
