@@ -1,0 +1,21 @@
+PIN jarvis/core.py 76fe599561f0851e8a6d5b000351993bc285b878
+PIN jarvis/model.py 1f5a3400e000b6f82f0b2fe34ac5795327ada287
+PIN jarvis/memory.py 2d42abdd3ebac3e59a817337751dfb36531f7a57
+PIN baseline/github_document.py 222358327cd8f796a91a9e3cd3efea2c7bf838fd
+SUBJECT candidate 468d24a94b6ed141948de29dc3d2732db7948b17
+PRIMARY_PID 525 PYTHON 3.13.5
+test_live_reservation_before_deadline_and_later_exhaustion (__main__.PreSpawn.test_live_reservation_before_deadline_and_later_exhaustion) ... NOMINAL_BEFORE_DEADLINE pid 535 subsequent_expired_no_child
+ok
+test_per_call_expired_after_second_guard (__main__.PreSpawn.test_per_call_expired_after_second_guard) ... BOUNDARY PER_CALL_EQUALITY deadline 101.0 observed 101.0 spawned 0 pids [] remaining 2
+ok
+test_real_clock_guard_crosses_wall (__main__.PreSpawn.test_real_clock_guard_crosses_wall) ... BOUNDARY REAL_MONOTONIC deadline 283.499671 after 283.527172 spawned 0 pids []
+ok
+test_revocation_priority_and_stickiness (__main__.PreSpawn.test_revocation_priority_and_stickiness) ... REVOCATION_PRIORITY_STICKY
+ok
+test_wall_expired_after_second_guard (__main__.PreSpawn.test_wall_expired_after_second_guard) ... BOUNDARY WALL deadline 101.0 observed 101.25 spawned 0 pids [] remaining 2
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.640s
+
+OK

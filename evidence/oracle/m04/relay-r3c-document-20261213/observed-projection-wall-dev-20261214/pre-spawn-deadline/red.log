@@ -1,0 +1,54 @@
+PIN jarvis/core.py 76fe599561f0851e8a6d5b000351993bc285b878
+PIN jarvis/model.py 1f5a3400e000b6f82f0b2fe34ac5795327ada287
+PIN jarvis/memory.py 2d42abdd3ebac3e59a817337751dfb36531f7a57
+PIN baseline/github_document.py 222358327cd8f796a91a9e3cd3efea2c7bf838fd
+SUBJECT baseline 222358327cd8f796a91a9e3cd3efea2c7bf838fd
+PRIMARY_PID 500 PYTHON 3.13.5
+test_live_reservation_before_deadline_and_later_exhaustion (__main__.PreSpawn.test_live_reservation_before_deadline_and_later_exhaustion) ... NOMINAL_BEFORE_DEADLINE pid 510 subsequent_expired_no_child
+ok
+test_per_call_expired_after_second_guard (__main__.PreSpawn.test_per_call_expired_after_second_guard) ... BOUNDARY PER_CALL_EQUALITY deadline 101.0 observed 101.0 spawned 1 pids [511] remaining 2
+FAIL
+test_real_clock_guard_crosses_wall (__main__.PreSpawn.test_real_clock_guard_crosses_wall) ... BOUNDARY REAL_MONOTONIC deadline 280.621409 after 280.653335 spawned 1 pids [512]
+FAIL
+test_revocation_priority_and_stickiness (__main__.PreSpawn.test_revocation_priority_and_stickiness) ... REVOCATION_PRIORITY_STICKY
+ok
+test_wall_expired_after_second_guard (__main__.PreSpawn.test_wall_expired_after_second_guard) ... BOUNDARY WALL deadline 101.0 observed 101.25 spawned 1 pids [513] remaining 2
+FAIL
+
+======================================================================
+FAIL: test_per_call_expired_after_second_guard (__main__.PreSpawn.test_per_call_expired_after_second_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_pre_spawn_deadline.py", line 127, in test_per_call_expired_after_second_guard
+    self.expired_case(10.0,1.0,1.0,'PER_CALL_EQUALITY')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_pre_spawn_deadline.py", line 121, in expired_case
+    self.assertEqual(len(self.children),0,'Popen crossed an already expired deadline')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Popen crossed an already expired deadline
+
+======================================================================
+FAIL: test_real_clock_guard_crosses_wall (__main__.PreSpawn.test_real_clock_guard_crosses_wall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_pre_spawn_deadline.py", line 148, in test_real_clock_guard_crosses_wall
+    self.assertEqual(len(self.children),0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_wall_expired_after_second_guard (__main__.PreSpawn.test_wall_expired_after_second_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_pre_spawn_deadline.py", line 124, in test_wall_expired_after_second_guard
+    self.expired_case(1.0,5.0,1.25,'WALL')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m04-spawn-deadline.kuNccfxC/test_m04_pre_spawn_deadline.py", line 121, in expired_case
+    self.assertEqual(len(self.children),0,'Popen crossed an already expired deadline')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Popen crossed an already expired deadline
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.661s
+
+FAILED (failures=3)

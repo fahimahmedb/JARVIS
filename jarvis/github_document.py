@@ -244,6 +244,10 @@ class GhReadOnlyGet:
               "--header","X-GitHub-Api-Version: 2022-11-28",endpoint]
         out=bytearray()
         self._check_running()
+        # The authority callback may consume the remaining GET/wall time.
+        # Keep the reserved call charged; never spawn on an observed expiry.
+        if time.monotonic()>=deadline:
+            raise Refusal("GH_GET_TIMEOUT")
         try:
             p=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
                                stderr=subprocess.DEVNULL,env=self._env)
