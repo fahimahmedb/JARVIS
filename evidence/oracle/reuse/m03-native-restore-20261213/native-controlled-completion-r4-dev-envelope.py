@@ -53,19 +53,41 @@ args=["/usr/bin/systemd-run","--unit="+unit,"--wait","--pipe","--collect","--ser
 print("M03_ADMISSION_UNIT",unit,flush=True)
 def stop(sig,frame):raise InterruptedError("wrapper interrupted")
 signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
+# Child exit, phase veto and wrapper cleanup are distinct observations.
+def resource_clear(start):
+ available=int(next(x.split()[1] for x in P("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")))
+ others=check(["/usr/bin/systemctl","list-units","--type=service","--state=activating,running","--no-legend","jarvis-m0*.service","--no-pager"])
+ return (available>=4500000 and not any(x.split() and x.split()[0]!=unit for x in others.splitlines())
+         and shutil.disk_usage(base).free>=24156209421 and time.monotonic()-start<=165)
+def unit_observation():
+ observed=subprocess.run(["/usr/bin/systemctl","show",unit,"-p","LoadState","-p","ActiveState","-p","SubState"],capture_output=True,text=True,timeout=10)
+ fields={}
+ for line in observed.stdout.splitlines():
+  key,sep,value=line.partition("=")
+  if not sep or key not in ("LoadState","ActiveState","SubState") or key in fields or not value:return observed.stdout,None
+  fields[key]=value
+ if observed.returncode!=0 or len(fields)!=3:return observed.stdout,None
+ return observed.stdout,fields
 rc=70
+resource_veto=False
+cleanup_veto=False
+cleanup_proven=False
+report=None
 try:
  with (temp/"run.log").open("w") as log:
   proc=subprocess.Popen(args,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT)
   start=time.monotonic()
   while proc.poll() is None:
    time.sleep(1)
-   available=int(next(x.split()[1] for x in P("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")))
-   others=check(["/usr/bin/systemctl","list-units","--type=service","--state=activating,running","--no-legend","jarvis-m0*.service","--no-pager"])
-   if available<4500000 or any(x.strip() and unit not in x for x in others.splitlines()) or time.monotonic()-start>165:
+   if not resource_clear(start):
+    resource_veto=True
     print("BLOCK_RESOURCE_OR_CONCURRENT",flush=True);subprocess.run(["/usr/bin/systemctl","stop",unit],timeout=12);break
   rc=proc.wait(timeout=15)
  print("M03_ADMISSION_EXIT",rc,"SECONDS",round(time.monotonic()-start,3),flush=True)
+ if not resource_clear(start):
+  resource_veto=True
+  print("BLOCK_RESOURCE_OR_CONCURRENT_POST_EXIT",flush=True)
+ if resource_veto and rc==0:rc=70
  if rc==0:
   assert controller_epoch()==sealed_epoch and json.loads(epoch_file.read_text())==sealed_epoch,"EPOCH_CONTROLLER_CHANGED"
   print("PASS_CONTROLLER_EPOCH_FRESH_AND_UNCHANGED",flush=True)
@@ -75,7 +97,8 @@ try:
    assert stat.S_ISREG(s.st_mode) and s.st_uid==994 and s.st_nlink==1 and 0<s.st_size<=65536,"INVALID_FIXTURE_RECEIPT"
    raw=f.read(65537)
    assert len(raw)==s.st_size,"INVALID_FIXTURE_RECEIPT_SIZE"
-  report=json.loads(raw);print("M03_ADMISSION_RECEIPT",json.dumps(report,sort_keys=True),flush=True)
+  report=json.loads(raw)
+  if type(report) is not dict or report.get("closure_mode")!=MODE:raise RuntimeError("INVALID_FIXTURE_RECEIPT_MODE")
  else:
   # bounded diagnostic, exclude credentials/token-bearing log lines
   lines=(temp/"run.log").read_text(errors="replace").splitlines()
@@ -83,11 +106,23 @@ try:
    if l.startswith(("M03_DIAG_PROJECTION_","M03_DIAG_HTTP_ROUTES")):print("DIAG",l[:2048],flush=True)
    elif not any(k in l.lower() for k in ("password","token","secret","cookie","authorization","ticket")):print("DIAG",l[:500],flush=True)
 finally:
- state=subprocess.run(["/usr/bin/systemctl","show",unit,"-p","LoadState","-p","ActiveState","-p","SubState"],capture_output=True,text=True,timeout=10).stdout
- if any("ActiveState="+x in state for x in ("active","activating","deactivating")):
+ state,fields=unit_observation()
+ if fields is not None and fields["ActiveState"] in ("active","activating","deactivating"):
+  # Forced cleanup after child terminal is not successful completion.
+  cleanup_veto=True
   subprocess.run(["/usr/bin/systemctl","stop",unit],timeout=12)
-  state=subprocess.run(["/usr/bin/systemctl","show",unit,"-p","LoadState","-p","ActiveState","-p","SubState"],capture_output=True,text=True,timeout=10).stdout
+  state,fields=unit_observation()
  print("UNIT_AFTER",state.strip(),flush=True)
- if "ActiveState=inactive" in state and "SubState=dead" in state:
-  shutil.rmtree(temp);print("PASS_OWN_TRANSIENT_CLEANUP",flush=True)
+ if (fields is not None and fields["LoadState"] in ("loaded","not-found")
+     and fields["ActiveState"]=="inactive" and fields["SubState"]=="dead"):
+  shutil.rmtree(temp)
+  cleanup_proven=not os.path.lexists(temp)
+  if cleanup_proven:print("PASS_OWN_TRANSIENT_CLEANUP",flush=True)
+ if not cleanup_proven or cleanup_veto:print("BLOCK_OWN_TRANSIENT_CLEANUP",flush=True)
+if resource_veto or cleanup_veto or not cleanup_proven:
+ if rc==0:rc=70
+if rc==0:
+ print("M03_ADMISSION_RECEIPT",json.dumps(report,sort_keys=True),flush=True)
+ print("PASS_SCOPE_M03_R4_WRAPPER_TERMINAL_DEV_ONLY",flush=True)
+print("M03_WRAPPER_EXIT",rc,flush=True)
 sys.exit(rc)
