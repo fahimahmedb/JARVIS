@@ -1,0 +1,62 @@
+## PID 848876
+[Reading last 12 lines (total: 12 lines)]
+
+PASS_RETIRED_HANDOFF_IDENTITY
+TRANSPORT {"running": true, "self_online": true, "peer_count": 1, "ios_online_count": 1, "shields_up": true, "run_ssh": false, "netfilter_mode": 0, "route_all": false, "corp_dns": false, "https": true}
+SERVE_EMPTY True
+FUNNEL_EMPTY True
+NFT_CHAIN {"name": "input", "hook": "input", "prio": -10, "policy": "accept", "type": "filter"}
+NFT_CHAIN {"name": "forward", "hook": "forward", "prio": -10, "policy": "accept", "type": "filter"}
+NFT_RULE {"chain": "input", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "tailscale0"}}, {"drop": null}]}
+NFT_RULE {"chain": "forward", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "tailscale0"}}, {"drop": null}]}
+PROXY_BINARY True
+LISTEN_443_EMPTY True
+UNITS_QUIET True
+RESOURCE 24298262528 57085952 11291252
+✅ Process completed with exit code 0 (runtime: 0.10s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+## PID 848914
+[Reading last 5 lines (total: 5 lines)]
+
+PRIVATE_URL [private DNS omitted]
+NETMAP_TOP_KEYS ['AllCaps', 'Cached', 'CollectServices', 'DERPMap', 'DNS', 'DisplayMessages', 'Domain', 'DomainAuditLogID', 'MachineKey', 'NodeKey', 'PacketFilter', 'PacketFilterRules', 'Peers', 'SSHPolicy', 'SelfNode', 'TKAEnabled', 'TKAHead', 'UserProfiles']
+FILTER_RULE_COUNT 1
+FILTER_RULE_KEYS [['Caps', 'Dsts', 'IPProto', 'SrcCaps', 'Srcs']]
+EXACT_FILTER False
+✅ Process completed with exit code 0 (runtime: 0.07s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+## PID 848940
+[Reading last 5 lines (total: 5 lines)]
+
+FILTER_SHAPE {"Caps": [], "Dsts": [{"Net": "host-prefix", "Ports": {"First": 443, "Last": 443}}, {"Net": "host-prefix", "Ports": {"First": 443, "Last": 443}}], "IPProto": [6], "SrcCaps": null, "Srcs": ["host-prefix", "host-prefix"]}
+RAW_RULE_SHAPE [{"DstPorts": [{"IP": "host-prefix", "Ports": {"First": 443, "Last": 443}}, {"IP": "host-prefix", "Ports": {"First": 443, "Last": 443}}], "IPProto": [6], "SrcIPs": ["host-prefix", "host-prefix"]}]
+SRC_MATCH True
+PROTO_MATCH True
+CAPS_EMPTY True
+✅ Process completed with exit code 0 (runtime: 0.07s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+## PID 848963
+[Reading last 3 lines (total: 3 lines)]
+
+PASS_EXACT_IOS_TO_SELF_TCP443 PacketFilter
+PASS_EXACT_IOS_TO_SELF_TCP443 PacketFilterRules
+PASS_POLICY_READ_ONLY_NO_CONFIGURATION_CHANGE
+✅ Process completed with exit code 0 (runtime: 0.07s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+## PID 848986
+[Reading last 3 lines (total: 3 lines)]
+
+PASS_REAL_PRIVATE_NAMESPACE_UDS_PROXY {"backend_ns": 4026532527, "proxy_ns_equal": true, "host_tcp_listener": false, "root_only_socket": true, "unprivileged_denied": true, "http": 200}
+PASS_OWN_UDS_FIXTURE_CLEANUP
+PASS_SCOPE_M05_NATIVE_UDS_TRANSPORT_ONLY_NO_SERVE
+✅ Process completed with exit code 0 (runtime: 0.45s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
