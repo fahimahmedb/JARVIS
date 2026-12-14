@@ -205,8 +205,11 @@ def first_body(raw, expected_sha256, *, pristine, expected_tools, dispatched):
             "presence_penalty",
             "frequency_penalty",
             "parallel_tool_calls",
+            "reasoning_effort",
         }
         require(body.keys() <= allowed)
+        # Hermes pinned diagnostic observed medium; other values remain unqualified.
+        require("reasoning_effort" not in body or body["reasoning_effort"] == "medium")
         messages = body["messages"]
         require(type(messages) is list and 1 <= len(messages) <= 64)
         require(
