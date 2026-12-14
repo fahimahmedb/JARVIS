@@ -143,6 +143,8 @@ def _checked_projection(grant,args,row):
             need(search["query"]==query and search["selection"]=="LAST_MATCHING_LINES_IN_FILE_ORDER"
                  and integer(n,0,size+1) and integer(k,0,3) and k==min(3,n)
                  and integer(om,0,n) and om==n-k and type(search["matches"]) is list and len(search["matches"])==k)
+            # Every matched LF line contains at least one full literal.
+            need(not n or n*len(query.encode("utf-8"))+n-1<=size)
             previous=0
             previous_end=-1
             for hit in search["matches"]:
@@ -155,6 +157,12 @@ def _checked_projection(grant,args,row):
                      and type(hit["excerpt_truncated"]) is bool and integer(lo,0,size) and integer(hi,lo+1,size)
                      and hi-lo==len(txt.encode("utf-8")) and type(pg) is list and 1<=len(pg)<=2
                      and all(integer(p,0,count-1) for p in pg) and pg==sorted(set(pg)))
+                # Necessary producer semantics, not proof of source content.
+                need(line>om and first==max(1,col-60) and "\n" not in txt
+                     and txt.find(query)==col-first
+                     and (hit["excerpt_truncated"] if first>1
+                          else (len(txt)==240 or not hit["excerpt_truncated"]))
+                     and lo>=previous_end+(line-previous)+first-1)
                 # Separate LF lines cannot share bytes. The first and last
                 # excerpt bytes must be feasible in adjacent canonical pages.
                 need(lo>previous_end and pg[-1]-pg[0]+1==len(pg)
