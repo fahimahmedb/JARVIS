@@ -1,0 +1,22 @@
+--- a/m05-consultation-view.test.tsx
++++ b/m05-consultation-view.test.tsx
+@@ -79,4 +79,19 @@
+   })
+ 
++  it.each(['NOT\u2028release is approved', 'lot 41 | lanceur terminé avec succès\nlot 41 | enfant échoué avant contrôle', '<img src=x> <script>test</script>'])(
++    'keeps the synthetic excerpt literal and completion UNKNOWN: %s', async excerpt => {
++      const row = structuredClone(sample)
++      row.document.searches[0].matches[0].excerpt = excerpt
++      // Renderer fixture only. The supplied digest is not a claim about this mutation.
++      fetcher.mockResolvedValueOnce({ status: 200, json: async () => row } as Response)
++      await act(async () => { mountConsultation() })
++      await waitFor(visible)
++      const pre = screen.getByLabelText(projectionLabel)
++      expect(JSON.parse(pre.textContent!).searches[0].matches[0].excerpt).toBe(excerpt)
++      expect(pre.querySelector('img,script')).toBeNull()
++      expect(host.textContent).toContain('achèvement vérifié : UNKNOWN')
++    }
++  )
++
+   it('clears immediately on refresh and does not restore an older response after 401', async () => {
+     await mountReady()

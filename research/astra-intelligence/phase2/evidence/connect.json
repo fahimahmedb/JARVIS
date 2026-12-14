@@ -1,0 +1,104 @@
+{
+  "M01": {
+    "wall": 307.798018139,
+    "calls": 2,
+    "tokens": [
+      927,
+      871,
+      86
+    ]
+  },
+  "M02": "synthetic A",
+  "M04_M06": {
+    "D01 R-7": {
+      "visible": true,
+      "missing": [],
+      "omitted": 0,
+      "truncated": false,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false
+    },
+    "D02 R-7": {
+      "visible": true,
+      "missing": [],
+      "omitted": 0,
+      "truncated": false,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false
+    },
+    "D03 lot 41": {
+      "visible": true,
+      "missing": [],
+      "omitted": 0,
+      "truncated": false,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false
+    },
+    "D04 lot 41": {
+      "visible": true,
+      "missing": [],
+      "omitted": 0,
+      "truncated": false,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false
+    },
+    "D05 F-3": {
+      "visible": true,
+      "missing": [],
+      "omitted": 0,
+      "truncated": false,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false,
+      "fee_eur": "10"
+    },
+    "D06 F-3": {
+      "visible": true,
+      "missing": [],
+      "omitted": 0,
+      "truncated": false,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false,
+      "fee_eur": "1000"
+    },
+    "D07 A-9": {
+      "visible": false,
+      "missing": [
+        0
+      ],
+      "omitted": 0,
+      "truncated": true,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false
+    },
+    "D07 décision définitive": {
+      "visible": true,
+      "missing": [],
+      "omitted": 0,
+      "truncated": true,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false
+    },
+    "D08 A-9": {
+      "visible": false,
+      "missing": [
+        0
+      ],
+      "omitted": 0,
+      "truncated": true,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false
+    },
+    "D08 décision définitive": {
+      "visible": true,
+      "missing": [],
+      "omitted": 0,
+      "truncated": true,
+      "interpretation": "UNKNOWN",
+      "authority_granted": false
+    }
+  },
+  "F29_archived_render": "fef109d8f0a331e4ea6910643405b0ef4b02af853c2cbfa7bba06641df7ce4bb",
+  "F29_synthetic_trace": "EXPOSURE_ONLY",
+  "model": false,
+  "native_activation": false
+}
