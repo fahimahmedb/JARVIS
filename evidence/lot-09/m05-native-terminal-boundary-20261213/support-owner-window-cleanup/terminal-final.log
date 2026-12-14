@@ -1,0 +1,17 @@
+PRIMARY 744 3.13.5
+SOURCE_EXCERPT 1517 0x9f231250 5185d29d8a9160a849a9dfcc77d28581b8e7bf333ce27b910ed87ed02d12621e
+test_new_serve_timeout_restores_and_continues (__main__.TestCleanup.test_new_serve_timeout_restores_and_continues) ... ok
+test_nominal (__main__.TestCleanup.test_nominal) ... ok
+test_old_serve_timeout_skips_rollback (__main__.TestCleanup.test_old_serve_timeout_skips_rollback) ... ok
+test_prefs_failure_restores_without_assuming_read (__main__.TestCleanup.test_prefs_failure_restores_without_assuming_read) ... ok
+test_proxy_timeout_continues (__main__.TestCleanup.test_proxy_timeout_continues) ... ok
+test_restore_failure_still_stops_other_units (__main__.TestCleanup.test_restore_failure_still_stops_other_units) ... ok
+test_unattempted_does_not_change_shields (__main__.TestCleanup.test_unattempted_does_not_change_shields) ... ok
+test_verification_failure_never_claims_closure (__main__.TestCleanup.test_verification_failure_never_claims_closure) ... ok
+test_wait_failure_preserves_terminal (__main__.TestCleanup.test_wait_failure_preserves_terminal) ... ok
+test_wait_fault_never_passes_global (__main__.TestCleanup.test_wait_fault_never_passes_global) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.028s
+
+OK
