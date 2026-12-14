@@ -179,7 +179,18 @@ def _checked_projection(grant,args,row):
                             break
                     need(possible)
                 # Overlapping coordinates in one response must agree, even across queries.
-                for other_line,other_first,other_txt,other_lo,other_hi in observed:
+                complete=not hit["excerpt_truncated"]
+                for other_line,other_first,other_txt,other_lo,other_hi,other_complete,other_col,other_query in observed:
+                    # A visible complete LF line constrains any other excerpt from that line.
+                    if line==other_line:
+                        if complete:
+                            need(other_first+len(other_txt)<=1+len(txt)
+                                 and other_complete==(other_first==1 and len(other_txt)==len(txt))
+                                 and txt.find(other_query)+1==other_col)
+                        if other_complete:
+                            need(first+len(txt)<=1+len(other_txt)
+                                 and complete==(first==1 and len(txt)==len(other_txt))
+                                 and other_txt.find(query)+1==col)
                     start=max(first,other_first)
                     end=min(first+len(txt),other_first+len(other_txt))
                     if line==other_line and start<end:
@@ -197,11 +208,22 @@ def _checked_projection(grant,args,row):
                         need(gap<=byte_gap<=4*gap)
                     elif line>other_line:
                         need(lo>=other_hi+line-other_line+first-1)
+                        if other_complete and line==other_line+1:
+                            need(lo<=other_hi+1+4*(first-1))
                     else:
                         need(other_lo>=hi+other_line-line+other_first-1)
-                observed.append((line,first,txt,lo,hi))
+                        if complete and other_line==line+1:
+                            need(other_lo<=hi+1+4*(other_first-1))
+                observed.append((line,first,txt,lo,hi,complete,col,query))
                 previous=line
                 previous_end=hi
+        # A visible literal proves at least that one line must be included or genuinely omitted.
+        for query,search in zip(queries,searches):
+            visible={line for line,_,txt,_,_,_,_,_ in observed if query in txt}
+            shown={hit["line"] for hit in search["matches"]}
+            missing=visible-shown
+            need(len(missing)<=search["omitted"]
+                 and (not missing or (bool(shown) and max(missing)<min(shown))))
     wire=json.dumps(row,ensure_ascii=False,separators=(",",":"))
     need(len(wire.encode("utf-8"))<=104857)
     return wire
