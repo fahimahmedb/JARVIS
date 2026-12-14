@@ -1,0 +1,20 @@
+PINS=2/2 3.13.5 0.28.1
+test_cross_turn (__main__.CountPair.test_cross_turn) ... ok
+test_final_wire_changed (__main__.CountPair.test_final_wire_changed) ... ok
+test_http_and_count_shape (__main__.CountPair.test_http_and_count_shape) ... ok
+test_nominal (__main__.CountPair.test_nominal) ... ok
+test_same_bytes_different_count_request (__main__.CountPair.test_same_bytes_different_count_request) ... ok
+test_same_object_retry_limitation (__main__.CountPair.test_same_object_retry_limitation) ... ok
+test_swapped_count_different_body (__main__.CountPair.test_swapped_count_different_body) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.012s
+
+OK
+CROSS_TURN refused before send
+RAW_DRIFT equal JSON refused before send
+HTTP503 and bool count refused
+NOMINAL 1 count + 1 mock inference
+SAME_BODY different request object refused
+LIMIT same request object sent twice: two count values accepted by pair check; original-return uniqueness external
+SWAP short=100 long=950; false-fit contrast; zero mock inference

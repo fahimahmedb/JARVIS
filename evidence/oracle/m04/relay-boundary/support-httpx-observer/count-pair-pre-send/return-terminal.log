@@ -1,0 +1,13 @@
+PINS=2/2 3.13.5 0.28.1
+RECEIPT_PIN=1/1
+test_existing_receipt_scope_is_not_count (__main__.OriginalReturn.test_existing_receipt_scope_is_not_count) ... ok
+test_original_return_local_value_preserved (__main__.OriginalReturn.test_original_return_local_value_preserved) ... ok
+test_original_return_nominal (__main__.OriginalReturn.test_original_return_nominal) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+EXISTING RECEIPT count refused, inference positive control retained
+ORIGINAL 950 retained, later 100 not substituted; zero mock inference
+ORIGINAL nominal one count and one mock inference
