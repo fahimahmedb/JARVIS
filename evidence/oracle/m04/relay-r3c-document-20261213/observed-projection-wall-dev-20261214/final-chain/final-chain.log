@@ -1,0 +1,11 @@
+PINS_VERIFIED 13
+PID 1088 PYTHON 3.13.5 HTTPX 0.28.1 SQLITE 3.46.1
+test_exact_final_transport_to_observed_coverage (__main__.FinalChain.test_exact_final_transport_to_observed_coverage) ... FINAL_TRANSPORT_GETS=13 TREE=1 BLOB=3 COMMIT=3 HEAD=6
+ONE_MOCK_POST TWO_PATHS THREE_PAGES EXACT_BLOB_COVERAGE BODY_BYTES=18484
+REAPED_GETS=13 AUTHORITY_CHILDREN=3 SCRATCH_REMOVED delivery=UNKNOWN interpretation=UNKNOWN
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 24.756s
+
+OK
