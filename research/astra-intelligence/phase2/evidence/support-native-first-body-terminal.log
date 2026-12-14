@@ -1,0 +1,31 @@
+PID 423 PYTHON 3.13.5 ORIGINAL_EXCERPT_SHA256 0667cd9f0cb867da9eb15b38fbfc89e6e2a88dd7bbbb1d2b2b337d18d994a8d8 CANDIDATE_EXCERPT_SHA256 3c09d06cc686a89bd0abfe7dce5464e6054925e4eac4fae17ecf1cf5602dfa39
+test_native_medium_and_legacy_absence (test_RED.FirstBodyRegression.test_native_medium_and_legacy_absence) ... FAIL
+
+======================================================================
+FAIL: test_native_medium_and_legacy_absence (test_RED.FirstBodyRegression.test_native_medium_and_legacy_absence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_first_body.py", line 33, in test_native_medium_and_legacy_absence
+AssertionError: 'UNKNOWN' != 'FIRST_BODY_ONLY'
+- UNKNOWN
++ FIRST_BODY_ONLY
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)
+test_dispatch_and_session (test_GREEN.FirstBodyRegression.test_dispatch_and_session) ... ok
+test_duplicate_key (test_GREEN.FirstBodyRegression.test_duplicate_key) ... ok
+test_native_medium_and_legacy_absence (test_GREEN.FirstBodyRegression.test_native_medium_and_legacy_absence) ... ok
+test_old_tool_pin (test_GREEN.FirstBodyRegression.test_old_tool_pin) ... ok
+test_reasoning_drift_even_if_supported (test_GREEN.FirstBodyRegression.test_reasoning_drift_even_if_supported) ... ok
+test_same_name_changed_schema (test_GREEN.FirstBodyRegression.test_same_name_changed_schema) ... ok
+test_unknown_extensions_and_tool_choice (test_GREEN.FirstBodyRegression.test_unknown_extensions_and_tool_choice) ... ok
+test_unqualified_reasoning_values (test_GREEN.FirstBodyRegression.test_unqualified_reasoning_values) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+PASS_SCOPE_ASTRA_NATIVE_REASONING_FIELD_EXCERPT_ONLY
