@@ -1,0 +1,28 @@
+PRIMARY PID=3803 2026-12-14T12:24:40Z
+Python 3.13.5
+test_binary_diagnostic_repair_and_atomic_consume_contract (__main__.ExchangeTests.test_binary_diagnostic_repair_and_atomic_consume_contract) ... ok
+test_capture_invalid_identity_or_stream (__main__.ExchangeTests.test_capture_invalid_identity_or_stream) ... ok
+test_cross_attempt_and_wrong_pin (__main__.ExchangeTests.test_cross_attempt_and_wrong_pin) ... ok
+test_cross_exchange_same_body_and_text (__main__.ExchangeTests.test_cross_exchange_same_body_and_text) ... PIN_EXACT feedback.py 2734 6e7bcc7c25316f10c604481eba0d4537c8bb095a62c8065d78cd96fe7f83147f
+PIN_EXACT projection.py 1269 08a5bfe48fc0b06d0ec77b83a9a12debbe299c3a9245df3f8f90edf46366c77d
+PIN_EXACT strategy_helpers.py 253 31ce20334cddaee429eb632b81122413458e573db9c4afa978bace2d3e7cf805
+PIN_EXACT portfolio.py 3940 1546c5533d23c6f43b45f0d02f567beafa3a21c29814a8cd4ebdf678289cb3c6
+PIN_EXACT reasoning.py 3775 4ba7af5b2772b6194627ef5cd9f5857b57ffcd2b77b5da97204af04d6635ba8b
+RED_OLD_CALLER_CANNOT_DISTINGUISH_SWAPPED_EXCHANGE
+GREEN_EXCHANGE_IDENTITY_MISMATCH_REFUSED
+ok
+test_exact_bytes_and_actual_request_response_identity (__main__.ExchangeTests.test_exact_bytes_and_actual_request_response_identity) ... ok
+test_modified_request_url_method_and_body (__main__.ExchangeTests.test_modified_request_url_method_and_body) ... ok
+test_provider_error_and_http_failure (__main__.ExchangeTests.test_provider_error_and_http_failure) ... ok
+test_redirect_history_refused (__main__.ExchangeTests.test_redirect_history_refused) ... ok
+test_revision_exact_history_settings_and_budgets (__main__.ExchangeTests.test_revision_exact_history_settings_and_budgets) ... PASS_REVISION_LINK_EXACT_ANSWER_FEEDBACK_BUDGET_NO_TOOL
+ok
+test_same_text_other_envelope (__main__.ExchangeTests.test_same_text_other_envelope) ... ok
+test_stop_unknown_or_dispatched_no_feedback (__main__.ExchangeTests.test_stop_unknown_or_dispatched_no_feedback) ... ok
+test_unbuffered_response_is_not_read (__main__.ExchangeTests.test_unbuffered_response_is_not_read) ... ok
+test_wrong_profile_even_when_body_pin_matches (__main__.ExchangeTests.test_wrong_profile_even_when_body_pin_matches) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.019s
+
+OK
