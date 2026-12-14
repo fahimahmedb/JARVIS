@@ -15,6 +15,8 @@ import stat
 import subprocess
 import time
 import threading
+from collections import OrderedDict
+from types import MappingProxyType
 from pathlib import Path
 from .core import Refusal, MAX_BYTES
 from .model import strict_json
@@ -24,6 +26,10 @@ REPO=re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}\Z")
 MAX_TREE_ENTRIES=4096
 MAX_TREE_DEPTH=16
 MAX_RESPONSE_BYTES=2*1024*1024
+# Per-controller, non-persistent cache of content-addressed tree metadata only.
+MAX_CACHED_TREES=16
+MAX_CACHED_TREE_ENTRIES=4096
+MAX_CACHED_TREE_BYTES=1024*1024
 MODES={"040000":"tree","100644":"blob","100755":"blob","120000":"blob","160000":"commit"}
 
 def _repo_valid(repo):
@@ -34,10 +40,15 @@ def _sha(value):
 
 class GitHubDocumentReader:
     """Controller-injected GET transport; scope is fixed to one repository and main."""
-    def __init__(self,repo,project,get_json):
-        if not _repo_valid(repo) or not isinstance(project,str) or not callable(get_json):
+    def __init__(self,repo,project,get_json,*,cache_verified_trees=False):
+        if (not _repo_valid(repo) or not isinstance(project,str) or not callable(get_json)
+                or type(cache_verified_trees) is not bool):
             raise Refusal("GITHUB_READER_SCOPE")
         self.repo,self.project,self._get=repo,project,get_json
+        self._cache_verified_trees=cache_verified_trees
+        self._tree_cache=OrderedDict()
+        self._tree_lock=threading.Lock()
+        self._cached_entries=self._cached_bytes=0
 
     def _object(self,suffix):
         obj=self._get("repos/"+self.repo+"/git/"+suffix)
@@ -56,6 +67,11 @@ class GitHubDocumentReader:
     def _tree(self,oid):
         if not _sha(oid):
             raise Refusal("GITHUB_TREE_INVALID")
+        if self._cache_verified_trees:
+            with self._tree_lock:
+                cached=self._tree_cache.get(oid)
+                if cached is not None:
+                    return cached[0]
         obj=self._object("trees/"+oid)
         entries=obj.get("tree")
         if (obj.get("sha")!=oid or obj.get("truncated") is not False
@@ -84,7 +100,29 @@ class GitHubDocumentReader:
         actual=hashlib.sha1(("tree "+str(len(data))+chr(0)).encode()+data).hexdigest()
         if actual!=oid:
             raise Refusal("GITHUB_TREE_IDENTITY_MISMATCH")
-        return result
+        if not self._cache_verified_trees:
+            return result
+        # Only the name, mode, type and object id are tree-hash bound. Size is
+        # untrusted metadata; the unchanged blob size and hash checks still apply.
+        frozen=MappingProxyType({name:MappingProxyType({
+            "mode":e["mode"],"type":e["type"],"sha":e["sha"],
+            "size":e.get("size") if (type(e.get("size")) is int
+                                      and 0<=e["size"]<=MAX_BYTES) else None,
+        }) for name,e in result.items()})
+        count,nbytes=len(frozen),len(data)
+        if count<=MAX_CACHED_TREE_ENTRIES and nbytes<=MAX_CACHED_TREE_BYTES:
+            with self._tree_lock:
+                if oid not in self._tree_cache:
+                    while self._tree_cache and (len(self._tree_cache)>=MAX_CACHED_TREES
+                            or self._cached_entries+count>MAX_CACHED_TREE_ENTRIES
+                            or self._cached_bytes+nbytes>MAX_CACHED_TREE_BYTES):
+                        _,(_,n,b)=self._tree_cache.popitem(last=False)
+                        self._cached_entries-=n
+                        self._cached_bytes-=b
+                    self._tree_cache[oid]=(frozen,count,nbytes)
+                    self._cached_entries+=count
+                    self._cached_bytes+=nbytes
+        return frozen
 
     def read_document(self,grant: DocumentGrant,path: str):
         if (type(grant) is not DocumentGrant or grant.project!=self.project

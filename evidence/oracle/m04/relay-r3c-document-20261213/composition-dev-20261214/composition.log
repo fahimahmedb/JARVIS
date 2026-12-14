@@ -1,0 +1,12 @@
+PRIMARY_PID 527 PYTHON 3.13.5 UTC 2026-12-14T12:26:37.898787+00:00
+test_composed_budget_exhausted_before_final_head_no_result (__main__.Composition.test_composed_budget_exhausted_before_final_head_no_result) ... PASS_COMPOSED_BUDGET_FINAL_HEAD_REQUIRED
+ok
+test_composed_cold_warm_projection_schema_and_scope (__main__.Composition.test_composed_cold_warm_projection_schema_and_scope) ... PASS_COMPOSED_COLD7_WARM4_SCHEMA_SCOPE_CLEANUP
+ok
+test_composed_late_revocation_no_publication_or_reopen (__main__.Composition.test_composed_late_revocation_no_publication_or_reopen) ... PASS_COMPOSED_LATE_STOP_NO_PUBLICATION_NO_REOPEN
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 25.959s
+
+OK
