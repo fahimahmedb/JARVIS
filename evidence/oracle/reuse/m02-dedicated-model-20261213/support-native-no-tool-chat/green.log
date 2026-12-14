@@ -1,0 +1,28 @@
+scope: synthetic httpx.MockTransport, no network/native inference
+Python 3.13.5
+httpx 0.28.1
+test_count_endpoint_actual_httpx_response (__main__.WireTests.test_count_endpoint_actual_httpx_response) ... ok
+test_duplicate_and_nonfinite_json (__main__.WireTests.test_duplicate_and_nonfinite_json) ... ok
+test_history_denied (__main__.WireTests.test_history_denied) ... ok
+test_legacy_function_call_denied (__main__.WireTests.test_legacy_function_call_denied) ... NO_TOOL_FIRST_BODY 328 947d07d224e8b8897c68087d57df213049fad74bb18c334bc963ee08c9a2f3c5
+ok
+test_nominal_and_second_turn_denied (__main__.WireTests.test_nominal_and_second_turn_denied) ... NO_TOOL_FIRST_BODY 328 947d07d224e8b8897c68087d57df213049fad74bb18c334bc963ee08c9a2f3c5
+NO_TOOL_WIRE_RESPONSE 200 0.0 usage null
+ok
+test_provider_error_denied (__main__.WireTests.test_provider_error_denied) ... NO_TOOL_FIRST_BODY 328 947d07d224e8b8897c68087d57df213049fad74bb18c334bc963ee08c9a2f3c5
+ok
+test_reasoning_drift_denied (__main__.WireTests.test_reasoning_drift_denied) ... ok
+test_response_refusal_denied (__main__.WireTests.test_response_refusal_denied) ... NO_TOOL_FIRST_BODY 328 947d07d224e8b8897c68087d57df213049fad74bb18c334bc963ee08c9a2f3c5
+ok
+test_tool_choice_denied (__main__.WireTests.test_tool_choice_denied) ... ok
+test_tool_response_denied_before_return (__main__.WireTests.test_tool_response_denied_before_return) ... NO_TOOL_FIRST_BODY 328 947d07d224e8b8897c68087d57df213049fad74bb18c334bc963ee08c9a2f3c5
+ok
+test_tool_schema_denied_before_transport (__main__.WireTests.test_tool_schema_denied_before_transport) ... ok
+test_wrong_answer_denied (__main__.WireTests.test_wrong_answer_denied) ... NO_TOOL_FIRST_BODY 328 947d07d224e8b8897c68087d57df213049fad74bb18c334bc963ee08c9a2f3c5
+ok
+test_wrong_destination_latches (__main__.WireTests.test_wrong_destination_latches) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+
+OK
