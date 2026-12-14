@@ -106,3 +106,19 @@ class ReportTests(unittest.TestCase):
         r = report.summarize(archive(row(1,105,1,1)))['runs'][0]
         self.assertEqual(r['remaining_bytes'], -5)
         self.assertEqual(r['status'], 'OOM_OBSERVED')
+
+    def test_partial_io_device_read_counter_is_unknown(self):
+        a,b = row(1,50), row(2,80)
+        a['values'].update({'io.stat': '8:0 rbytes=100\n8:1 wbytes=5',
+                            'cpu.stat': 'usage_usec 10'})
+        b['values'].update({'io.stat': '8:0 rbytes=300\n8:1 wbytes=15',
+                            'cpu.stat': 'usage_usec 20'})
+        d = report.summarize(archive(a,b))['runs'][0]['observed_interval']
+        self.assertIsNone(d['read_bytes'])
+        self.assertEqual(d['usage_usec'], 10)
+
+    def test_duplicate_io_device_without_first_read_counter_rejected(self):
+        a = row()
+        a['values']['io.stat'] = '8:0 wbytes=5\n8:0 rbytes=100'
+        with self.assertRaises(ValueError):
+            report.summarize(archive(a))
