@@ -1,0 +1,16 @@
+FAIL: test_blind_family (test_challenge.Challenge.test_blind_family)
+AssertionError: ValueError not raised
+FAIL: test_duplicate_adjustment (test_challenge.Challenge.test_duplicate_adjustment)
+AssertionError: 'BASELINE_ONLY' != 'UNKNOWN'
+FAIL: test_false_dominance (test_challenge.Challenge.test_false_dominance)
+AssertionError: 'bad' unexpectedly found in ['bad', 'better']
+FAIL: test_host_invalid (test_challenge.Challenge.test_host_invalid)
+AssertionError: ValueError not raised
+FAIL: test_overlapping_authority (test_challenge.Challenge.test_overlapping_authority)
+AssertionError: False is not true
+FAIL: test_slot_cost_conflict (test_challenge.Challenge.test_slot_cost_conflict)
+AssertionError: [{'factors': ['E'], 'delta': 0.5, 'parents': 4, 'positive': 4, 'negative': 0}, {'factors': ['F29'], 'delta': 0.5, 'parents': 4, 'positive': 4, 'negative': 0}, {'factors': ['E', 'F29'], 'delta': 1.0, 'parents': 4, 'positive': 4, 'negative': 0}] is not None
+FAIL: test_source_disagreement (test_challenge.Challenge.test_source_disagreement)
+AssertionError: 'SUPPORTED' == 'SUPPORTED'
+Ran 62 tests in 0.059s
+FAILED (failures=7)
