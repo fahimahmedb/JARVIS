@@ -284,3 +284,18 @@ def strategic_review(rows, budget, version, *, reserve, due, shared, confirmed_s
                     preserved=sorted(old), execution_authorized=False)
     except (ValueError,TypeError):
         return dict(status='UNKNOWN',execution_authorized=False)
+
+
+def residual(rows, *, budget, spent, held, reserve, uncertain, independent, version):
+    """Affected tasks unavailable until M03 reconciles their claims.
+    Only for additive, serial, disjoint work. Held and spent are exclusive.
+    No retry, claim mutation, release or continuation authority."""
+    seal(rows,budget,version)
+    require(all(natural(x) for x in (spent,held,reserve)) and type(uncertain) is tuple
+            and set(uncertain)<=rows.keys())
+    if independent is not True or spent+held+reserve>budget:
+        return dict(status='BLOCK',execution_authorized=False)
+    affected=impact({k:v[2] for k,v in rows.items()},uncertain)['recheck']
+    safe={k:v if k not in affected else (*v[:3],False,False,v[5]) for k,v in rows.items()}
+    plan=portfolio(safe,budget-spent-held,version,reserve=reserve)
+    return dict(status='DEV_ADVICE',advice=plan,reconcile=affected,execution_authorized=False)

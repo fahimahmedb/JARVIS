@@ -8,6 +8,25 @@
       86
     ]
   },
+  "M01_partial": {
+    "observed_peak_bytes": 4671229952,
+    "samples": 3,
+    "status": "NO_LIMIT_EVENT_OBSERVED",
+    "observed_interval": {
+      "elapsed_ns": 4068406135,
+      "usage_usec": 7699695,
+      "throttled_usec": 0,
+      "workingset_refault_file": 0,
+      "pgmajfault": 0,
+      "cpu_full_usec": 84293,
+      "io_full_usec": 28000,
+      "memory_full_usec": 0,
+      "read_bytes": 163840
+    },
+    "scope": "archived_partial_observations_only",
+    "mission_peak_bytes": null,
+    "qualified": false
+  },
   "M01_context": {
     "omitted": [
       "copy"

@@ -15,7 +15,10 @@ from astra2.domain import interpret
 from astra2.strategy import require
 from tests.transfer import projection
 
+RESOURCE = 'evidence/oracle/M01_LIVE_CGROUP_20261213.jsonl'
 PINS = {
+ 'tools/m01_resource_report.py': ('HEAD','db89537b70db76b17cefd51e99f09a43fb2188b0'),
+ RESOURCE: ('HEAD','ce22ad50dd12de6dc63dbd58715d82857f94c5cd'),
  'jarvis/hermes_document.py': ('8480f771924b92b7b098ba5fe3086d753c7c2e64','4857a3b005410efa0966114c4c3d4b968278a6fc'),
  'tools/m06_l10_receipt_dev_test.py': ('HEAD','f3546c85b30745335437e66680527a358c74a89d'),
  'tools/m02_pilot_reference.py': ('HEAD','1b3de15cbc139af4231f41b84dd816100250bad7'),
@@ -106,6 +109,12 @@ def exercise(root):
 
     raw = (root/LOG).read_bytes()
     report = summarize(raw,expected_blob=blob(raw))
+    from tools.m01_resource_report import summarize as resources
+    from astra2.resources import join_observation
+    archive = resources((root/RESOURCE).read_bytes())
+    telemetry = join_observation(report,archive)
+    require(telemetry['observed_peak_bytes']==4671229952)
+    require(join_observation(dict(report,unit='other'),archive) is None)
     fields = mission_fields(report)
     require(fields['tokens'] == (927,871,86) and fields['calls'] == 2)
     tasks = [pilot_task('A',True,True,1),pilot_task('B',False,True,3)]
@@ -148,7 +157,7 @@ def exercise(root):
                 check['fee_eur'] = str(verdict['amount'][0])
                 require(check['fee_eur']+' EUR'==case['dev_oracle'])
             data[i+' '+query] = check
-    return dict(M01=fields, M01_context=context(), M03=governance(root),M02='synthetic A', M04_M06=data, F29_archived_render=h,
+    return dict(M01=fields,M01_partial=telemetry, M01_context=context(), M03=governance(root),M02='synthetic A', M04_M06=data, F29_archived_render=h,
                 F29_synthetic_trace=trace, model=False, native_activation=False)
 
 

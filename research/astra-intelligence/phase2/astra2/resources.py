@@ -147,3 +147,19 @@ def assign(work, bids, *, envelope, reserve, handoff, capacities, reviewer):
     best = frontier(scores)
     return dict(status='DEV_ADVICE', execution_authorized=False,
                 options=[alternatives[scores[x]] for x in best], feasible_vectors=len(scores))
+
+
+def join_observation(timing, archive):
+    """Match M01 by both unit and invocation. Single-cgroup partial observations
+    never imply whole-host peak, energy, free resources or mission quality."""
+    require(timing['scope']=='archived_phase_and_wire_metrics_only' and
+            archive['scope']=='archived_partial_observations_only')
+    keys=('unit','invocation_id')
+    if not all(label(timing.get(k)) for k in keys):
+        return None
+    matches=[r for r in archive['runs'] if all(r.get(k)==timing[k] for k in keys)]
+    if len(matches)!=1:
+        return None
+    r=matches[0]
+    return {k:r[k] for k in ('observed_peak_bytes','samples','status','observed_interval')} | {
+        'scope':archive['scope'],'mission_peak_bytes':None,'qualified':False}
