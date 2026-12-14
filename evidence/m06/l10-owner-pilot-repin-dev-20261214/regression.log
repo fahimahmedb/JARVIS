@@ -1,0 +1,39 @@
+PID=1566 PYTHON=3.13.5 PINS=10/10 PILOT=ff02e85e5a31fa1a745534847d226f83f6323fda BASELINE=922502559bf84ffdd2d12ec83d9a3c70bf92aa77
+RED original exit=1 COMPONENT_DRIFT jarvis/memory.py
+RED partial exit=1 COMPONENT_DRIFT tools/m06_l10_receipt_dev.py
+PASS search_hit exit=0 result=BOUND_TEXT_ONLY
+PASS search_absent exit=3 result=NO_MATCH
+PASS maintenance_current exit=0 result=BOUND_TEXT_ONLY
+PASS training_negation exit=0 result=BOUND_TEXT_ONLY
+PASS stale_quote exit=2 result=REFUSED
+PASS foreign_search exit=2 result=REFUSED
+PASS invalid_search exit=2 result=REFUSED
+PASS short_quote exit=2 result=REFUSED
+PASS multiline_quote exit=2 result=REFUSED
+PASS same_size_tamper exit=1
+PASS nonisolated exit=1
+PASS optimized exit=1
+maintenance nominal BASELINE_BOUND CANDIDATE_BOUND PASS
+maintenance stale BASELINE_BOUND CANDIDATE_REFUSED PASS
+maintenance cross_project CANDIDATE_REFUSED PASS
+maintenance wrong_blob CANDIDATE_REFUSED PASS
+maintenance wrong_path CANDIDATE_REFUSED PASS
+maintenance negation CONTEXT_PRESERVED NO_PROMOTION PASS
+maintenance uncommitted_worktree IGNORED PASS
+maintenance ambiguous REFUSED PASS
+maintenance baseline_reusable NO_MUTATION PASS
+training nominal BASELINE_BOUND CANDIDATE_BOUND PASS
+training stale BASELINE_BOUND CANDIDATE_REFUSED PASS
+training cross_project CANDIDATE_REFUSED PASS
+training wrong_blob CANDIDATE_REFUSED PASS
+training wrong_path CANDIDATE_REFUSED PASS
+training negation CONTEXT_PRESERVED NO_PROMOTION PASS
+training uncommitted_worktree IGNORED PASS
+training ambiguous REFUSED PASS
+training baseline_reusable NO_MUTATION PASS
+DEV_FAMILY_CASES=9/9,9/9
+DEV_WALL_SECONDS [0.201, 0.188]
+PASS_L10_RECEIPT_COMPOSITION_DEV=18/18
+MODEL_LEARNING=NOT_EXECUTED HUMAN_TIME=UNKNOWN FINAL_BLIND=NOT_EXECUTED
+PASS GREEN 12/12 CLI and 18/18 receipt regression; 2 historical RED; own CLI fixtures cleaned
+PASS_SCOPE_M06_OWNER_PILOT_REPIN_DEV_ONLY
