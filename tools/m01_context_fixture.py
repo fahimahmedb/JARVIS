@@ -335,11 +335,14 @@ def check_tool_turn_budget(post_json, initial, continuation, *,
         args = json.loads(call['function']['arguments'],
                           object_pairs_hook=unique_args,
                           parse_constant=invalid_constant)
+        # Validate decoded values without changing the original arguments string.
+        json.dumps(args, ensure_ascii=False, allow_nan=False).encode('utf-8')
+        leaked = type(args) is dict and contains_oracle(args)
     except (ValueError, RecursionError) as exc:
         raise ValueError('invalid tool arguments') from exc
     if type(args) is not dict:
         raise ValueError('tool arguments must be a JSON object')
-    if contains_oracle(args):
+    if leaked:
         raise ValueError('oracle leaked into decoded tool arguments')
     definitions = first['tools']
     if (len(definitions) != 1 or type(definitions[0]) is not dict
