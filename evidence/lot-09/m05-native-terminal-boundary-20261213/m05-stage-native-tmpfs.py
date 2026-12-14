@@ -222,7 +222,7 @@ try:
  parent=pathlib.Path(tempfile.mkdtemp(prefix="jarvis-m05-build-",dir=TMPFS))
  scratch=parent/("m05-build-20261214-"+parent.name.rsplit("-",1)[-1])
  scratch.mkdir(mode=0o700);os.chown(scratch,994,987)
- root=parent/"stage-root";root.mkdir(mode=0o755)
+ root=parent/"stage-root";root.mkdir(mode=0o755);root.chmod(0o755)
  for p in ("usr/bin","usr/lib","usr/share","etc/ssl/certs","dev","proc","sys","run","tmp","fixture","scratch","input"):(root/p).mkdir(parents=True,mode=0o755,exist_ok=True)
  (root/"lib").symlink_to("usr/lib");(root/"bin").symlink_to("usr/bin")
  (root/"etc/passwd").write_text("root:x:0:0:root:/root:/usr/bin/false\njarvis-qual:x:994:987:synthetic:/scratch/home:/usr/bin/false\n")
@@ -286,14 +286,18 @@ try:
  post=take_sample(scratch,quiet_uid() and no_other_units())
  if current_reasons(post):raise RuntimeError("BLOCK_STAGE_TERMINAL_RESOURCES")
  # Root acceptance after the real child terminal and independent final accounting.
- sourcehash=(scratch/"sourceHash.txt").read_bytes()
+ fd=os.open(scratch/"sourceHash.txt",os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+ with os.fdopen(fd,"rb") as f:
+  st=os.fstat(f.fileno())
+  if not stat.S_ISREG(st.st_mode) or (st.st_uid,st.st_gid)!=(994,987):raise RuntimeError("BLOCK_SOURCE_HASH_TYPE")
+  sourcehash=f.read(66)
  if not re.fullmatch(rb"[0-9a-f]{64}\n",sourcehash):raise RuntimeError("BLOCK_SOURCE_HASH")
  for rel,expected in {"apps/desktop/src/app/chat/index.tsx":"4a0f70ceabe693a3181643c594d12cc9d3ff994d","apps/desktop/src/app/chat/runtime-backfill.test.tsx":"214b2525012be5547284536d551f05f3594c5280","apps/desktop/src/entry.ts":"d0f0a4cffdccb901c4428f04d27945bd99b64cf7","hermes_cli/web_server_dashboard.py":"a1ff84bd5dac4cdd3a1c7de9178140fd52d757b3","apps/desktop/src/app/shell/m05-consultation-core.ts":"a27405c205f2ee66993ca49c2ca33c897a53b888","apps/desktop/src/app/shell/m05-consultation-view.tsx":"29b28f2e1e67da7512d2a2b55f406efa02ed7488","apps/desktop/src/app/shell/m05-consultation-view.test.tsx":"1c82e25de821b0bf2d18583c82b6eb4eaf84875a","apps/desktop/src/app/shell/m05-consultation-projection.fixture.json":"979100eaf07db4b9183ea510e83e01c0e26cbf1e","scripts/vitest-worker-slots.mjs":"ea42a1a3611b5113f7d9138a7c8d5652605605b7"}.items():
   p=scratch/"src"/rel
   if p.resolve()!=p or not stat.S_ISREG(p.lstat().st_mode) or git_blob(p.read_bytes())!=expected:raise RuntimeError("BLOCK_TERMINAL_SOURCE_PIN "+rel)
  fd=os.open(scratch/"STAGE_PASS",os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o440)
  with os.fdopen(fd,"wb") as f:
-  os.fchown(f.fileno(),0,987);f.write(b"PASS_M05_ARM_NATIVE_TOOLCHAIN_PATCHED_SOURCE\n")
+  os.fchown(f.fileno(),0,987);os.fchmod(f.fileno(),0o440);f.write(b"PASS_M05_ARM_NATIVE_TOOLCHAIN_PATCHED_SOURCE\n")
  receipt={"unit":unit,"invocation":invocation,"boot":boot,"sourceHash":sourcehash.decode().strip(),"ingress":final_net,"body_expected":56942892,"stage_log_sha256":hashlib.sha256(raw).hexdigest()}
  (parent/"stage.accepted.json").write_text(json.dumps(receipt,sort_keys=True)+"\n")
  accepted=True
@@ -312,7 +316,7 @@ finally:
     if d.get("ActiveState") in ("active","activating","deactivating"):
      subprocess.run(["/usr/bin/systemctl","stop",unit],timeout=12,check=False)
     proc.wait(timeout=15)
-    r,d=state(unit);safe=(r.returncode==0 and d.get("ActiveState")=="inactive" and d.get("SubState")=="dead")
+    r,d=state(unit);safe=(r.returncode==0 and d.get("ActiveState")=="inactive" and d.get("SubState")=="dead" and quiet_uid())
    except Exception as e:
     safe=False;print("STAGE_CLEANUP_UNKNOWN",type(e).__name__,flush=True)
   if safe and root_mount_free(parent):
