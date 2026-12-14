@@ -1,0 +1,72 @@
+TAP version 13
+# (node:589) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: D02: projection produced is not proof of receipt by model or reading by owner
+ok 1 - D02: projection produced is not proof of receipt by model or reading by owner
+  ---
+  duration_ms: 133.721094
+  type: 'test'
+  ...
+# Subtest: same advertised pins but changed valid received text cannot reopen detail automatically
+ok 2 - same advertised pins but changed valid received text cannot reopen detail automatically
+  ---
+  duration_ms: 10.365577
+  type: 'test'
+  ...
+# Subtest: unknown extra raw capture fields are not exposed even with a requested open detail
+ok 3 - unknown extra raw capture fields are not exposed even with a requested open detail
+  ---
+  duration_ms: 115.706641
+  type: 'test'
+  ...
+# Subtest: exact known fixture still renders exact JSON, reported literal counts and unknown result
+ok 4 - exact known fixture still renders exact JSON, reported literal counts and unknown result
+  ---
+  duration_ms: 39.093315
+  type: 'test'
+  ...
+# Subtest: continuous identical decoded content reopens only a deliberately opened proof
+ok 5 - continuous identical decoded content reopens only a deliberately opened proof
+  ---
+  duration_ms: 13.915342
+  type: 'test'
+  ...
+# Subtest: local fingerprint missing permits explicit open of current view but no reopening
+ok 6 - local fingerprint missing permits explicit open of current view but no reopening
+  ---
+  duration_ms: 0.972222
+  type: 'test'
+  ...
+# Subtest: caller supplied digest field cannot substitute for fingerprint of decoded content
+ok 7 - caller supplied digest field cannot substitute for fingerprint of decoded content
+  ---
+  duration_ms: 1.275619
+  type: 'test'
+  ...
+# Subtest: suspend during actual asynchronous digest cannot publish late ready
+ok 8 - suspend during actual asynchronous digest cannot publish late ready
+  ---
+  duration_ms: 0.945713
+  type: 'test'
+  ...
+# Subtest: unknown fields reset prior preference and cannot open raw via stale or manual toggle
+ok 9 - unknown fields reset prior preference and cannot open raw via stale or manual toggle
+  ---
+  duration_ms: 2.834935
+  type: 'test'
+  ...
+# Subtest: body fingerprint is not claimed to authenticate source or model delivery
+ok 10 - body fingerprint is not claimed to authenticate source or model delivery
+  ---
+  duration_ms: 0.280942
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 786.219773
