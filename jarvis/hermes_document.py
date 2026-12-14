@@ -14,7 +14,7 @@ from pathlib import Path
 from .core import Refusal
 from .memory import (DocumentGrant, PinnedDocument, document_page, MAX_DOCUMENT_SEGMENTS,
                      verify_document_pages, document_matches, valid_document_query,
-                     DOCUMENT_SEGMENT_BYTES, DOCUMENT_PAGE_FIELDS)
+                     DOCUMENT_SEGMENT_BYTES, DOCUMENT_PAGE_FIELDS, pinned_document_from_bytes)
 
 TOOL_NAME = "jarvis_document_page"
 TOOLSET = "jarvis_m04_document"
@@ -55,6 +55,13 @@ def document_result(grant, args, reader, is_running):
         raise Refusal("DOCUMENT_IDENTITY")
     pages=[document_page(doc,i) for i in range(max(1,len(doc.segments)))]
     verified=verify_document_pages(grant,path,pages)
+    # Coverage proves the bytes, but a reader may supply shorter valid UTF-8
+    # cuts. Canonical pages are maximal prefixes within DOCUMENT_SEGMENT_BYTES.
+    # Keep the canonical reader fast path; normalize only an underfilled cut.
+    if any(a.end-a.start+len(b.text[0].encode("utf-8"))<=DOCUMENT_SEGMENT_BYTES
+           for a,b in zip(verified.segments,verified.segments[1:])):
+        verified=pinned_document_from_bytes(grant,path,verified.blob,
+                    b"".join(seg.text.encode("utf-8") for seg in verified.segments))
     if is_running() is not True:
         raise Refusal("DOCUMENT_REVOKED")
     if "index" in args:
