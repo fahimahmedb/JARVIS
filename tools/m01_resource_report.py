@@ -47,6 +47,11 @@ def events(value):
 def metrics(values):
     """Optional raw counters. Missing data remains unknown, never zero."""
     out = {}
+    current, limit = values.get('memory.swap.current'), values.get('memory.swap.max')
+    if current is not None:
+        out['swap_current_bytes'] = integer(current)
+    if limit is not None:
+        out['swap_limit'] = 'max' if limit == 'max' else integer(limit)
     for filename, names in (
         ('cpu.stat', ('usage_usec', 'throttled_usec')),
         ('memory.stat', ('workingset_refault_file', 'pgmajfault')),
@@ -150,6 +155,20 @@ def normalize(row):
     return (unit, invocation), (integer(device), integer(inode)), integer(mono), peak, cap, events(values['memory.events']), metrics(values)
 
 
+def collect_swap(summary, counters):
+    """Sampled gauges, not a lifetime peak or a no-swap guarantee."""
+    if 'swap_current_bytes' in counters:
+        value = counters['swap_current_bytes']
+        previous = summary['max_sampled_current_bytes']
+        summary['current_samples'] += 1
+        summary['max_sampled_current_bytes'] = value if previous is None else max(previous, value)
+    if 'swap_limit' in counters:
+        limit = counters['swap_limit']
+        summary['limit_samples'] += 1
+        if limit not in summary['limits_observed']:
+            summary['limits_observed'].append(limit)
+
+
 def summarize(raw):
     if not isinstance(raw, bytes) or len(raw) > MAX_BYTES:
         raise ValueError('archive exceeds bounded input')
@@ -167,10 +186,14 @@ def summarize(raw):
                 point = (mono, counters)
                 old['latest_interval'] = interval(old['_last'], point)
                 old['observed_interval'] = interval(old['_first'], point)
+                collect_swap(old['swap_observations'], counters)
                 old.update(last_monotonic_ns=mono, observed_peak_bytes=peak,
                            events=ev, samples=old['samples']+1, _last=point)
             else:
-                groups[key] = dict(unit=key[0], invocation_id=key[1], identity=identity,
+                swap = dict(current_samples=0, max_sampled_current_bytes=None,
+                            limit_samples=0, limits_observed=[])
+                collect_swap(swap, counters)
+                groups[key] = dict(swap_observations=swap, unit=key[0], invocation_id=key[1], identity=identity,
                                    first_monotonic_ns=mono, last_monotonic_ns=mono,
                                    observed_peak_bytes=peak, memory_max_bytes=cap,
                                    events=ev, samples=1, _first=(mono, counters), _last=(mono, counters),
@@ -204,7 +227,19 @@ def markdown(report):
             row['unit'], row['samples'], row['observed_peak_bytes']/2**20,
             row['memory_max_bytes']/2**20, row['remaining_bytes']/2**20,
             ev['max'], ev['oom'], ev['oom_kill'], row['status']))
-    lines += ['', '## Activité mesurée entre premier et dernier relevés', '',
+    lines += ['', '## Swap — valeurs échantillonnées, pas pic de vie', '',
+              '| Unité | Maximum swap observé (octets) | Relevés usage / total | Limites observées (octets ou max) | Relevés limite / total |',
+              '|---|---:|---:|---|---:|']
+    for row in report['runs']:
+        swap = row['swap_observations']
+        maximum = swap['max_sampled_current_bytes']
+        limits = ', '.join(map(str, swap['limits_observed'])) or 'UNKNOWN'
+        lines.append('| {} | {} | {} / {} | {} | {} / {} |'.format(
+            row['unit'], 'UNKNOWN' if maximum is None else maximum,
+            swap['current_samples'], row['samples'], limits,
+            swap['limit_samples'], row['samples']))
+    lines += ['', 'Un maximum échantillonné nul ne prouve pas une absence de swap entre les relevés. ',
+              '', '## Activité mesurée entre premier et dernier relevés', '',
               '| Unité | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |',
               '|---|---:|---:|---:|---:|---:|---:|']
     def fmt(x, scale=1):
