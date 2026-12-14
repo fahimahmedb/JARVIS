@@ -158,3 +158,23 @@ class ReportTests(unittest.TestCase):
             a['values'][field] = value
             with self.subTest(field=field,value=value),self.assertRaises(ValueError):
                 report.summarize(archive(a))
+
+    def test_device_change_and_return_does_not_restore_window_total(self):
+        a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+        for r,device,count in ((a,'8:0',100),(b,'8:1',200),
+                               (c,'8:0',300),(d,'8:0',340)):
+            r['values']['io.stat'] = f'{device} rbytes={count}'
+        run = report.summarize(archive(a,b,c,d))['runs'][0]
+        self.assertIsNone(run['observed_interval']['read_bytes'])
+        self.assertEqual(run['latest_interval']['read_bytes'], 40)
+
+    def test_missing_middle_io_does_not_hide_uncertainty_or_cpu(self):
+        a,b,c,d = row(1,50), row(2,60), row(3,70), row(4,80)
+        for r,count,cpu in ((a,100,10),(b,None,20),(c,300,30),(d,340,40)):
+            r['values']['cpu.stat'] = f'usage_usec {cpu}'
+            if count is not None:
+                r['values']['io.stat'] = f'8:0 rbytes={count}'
+        run = report.summarize(archive(a,b,c,d))['runs'][0]
+        self.assertIsNone(run['observed_interval']['read_bytes'])
+        self.assertEqual(run['observed_interval']['usage_usec'], 30)
+        self.assertEqual(run['latest_interval']['read_bytes'], 40)
