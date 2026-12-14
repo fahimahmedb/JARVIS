@@ -1,0 +1,112 @@
+"""M05 optional offline helpers: pinned toolchain and aggregate body budget.
+No network, extraction, privileges or service. Caller must enforce each body
+limit while receiving, count failed attempts too, and verify source Git trees.
+"""
+import hashlib
+import os
+import stat
+from dataclasses import dataclass
+
+CAP = 95_000_000
+SOURCE = 'source'
+PINS = {
+    'node': (33053712, '42aa04922591ee5d4dbc7740d452621acf28508239daa512f5ee8c47ee224fdb'),
+    'pnpm_native': (22823456, '8117d65f28e627e949d5fc65d63342266326826a56fa374317bf13fe1166a50e'),
+    'pnpm_js': (1054122, 'f5173f6127cc505cdb36ec17719fe54a8511c6fd8560c7ceb4bf7c73e3b4458b'),
+    'libatomic': (11602, '35d7ecdc48adf16588aaff2e502e1ad524adc122bdeb2a77671582b33f6ef5e6'),
+}
+
+@dataclass(frozen=True)
+class Receipt:
+    size: int
+    sha256: str
+
+
+def _budget(role, accepted, received, pins, cap):
+    roles = set(pins) | {SOURCE}
+    if role not in roles or role in accepted or not set(accepted) <= roles:
+        raise ValueError('ROLE_OR_DUPLICATE')
+    for key, size in accepted.items():
+        if type(size) is not int or size <= 0 or (key in pins and size != pins[key][0]):
+            raise ValueError('INVALID_ACCEPTED_SIZE')
+    if type(received) is not int or not sum(accepted.values()) <= received <= cap:
+        raise ValueError('INVALID_BODY_COUNTER')
+    reserve = sum(size for key, (size, _) in pins.items()
+                  if key not in accepted and key != role)
+    available = cap - received - reserve
+    # Keep one byte for the nonempty source if a toolchain archive is next.
+    if role in pins and SOURCE not in accepted:
+        available -= 1
+    if role in pins:
+        if available < pins[role][0]:
+            raise ValueError('INSUFFICIENT_AGGREGATE_BUDGET')
+        return pins[role][0]
+    if available <= 0:
+        raise ValueError('INSUFFICIENT_AGGREGATE_BUDGET')
+    return available
+
+
+def body_limit(role, accepted, received):
+    """Maximum next body, preserving room for missing pinned archives."""
+    return _budget(role, accepted, received, PINS, CAP)
+
+
+def _fingerprint(st):
+    return (st.st_dev, st.st_ino, st.st_mode, st.st_nlink, st.st_size,
+            st.st_mtime_ns, st.st_ctime_ns)
+
+
+def _verify(paths, received, pins, cap):
+    # The caller owns an exclusive, private scratch and passes fixed paths.
+    if set(paths) != set(pins) | {SOURCE}:
+        raise ValueError('INCOMPLETE_OR_UNEXPECTED_ARCHIVES')
+    if type(received) is not int or not 0 < received <= cap:
+        raise ValueError('INVALID_BODY_COUNTER')
+    out, opened, identities = {}, {}, set()
+    try:
+        total = 0
+        for role, path in paths.items():
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            opened[role] = (fd, None)
+            st = os.fstat(fd)
+            opened[role] = (fd, st)
+            if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or st.st_size <= 0:
+                raise ValueError('NONPRIVATE_OR_EMPTY_ARCHIVE')
+            ident = (st.st_dev, st.st_ino)
+            if ident in identities:
+                raise ValueError('DUPLICATE_ARCHIVE_INODE')
+            identities.add(ident)
+            if role in pins and st.st_size != pins[role][0]:
+                raise ValueError('SIZE_PIN_' + role)
+            total += st.st_size
+            if total > received or total > cap:
+                raise ValueError('AGGREGATE_BODY_CAP')
+        for role, (fd, st) in opened.items():
+            h = hashlib.sha256()
+            left = st.st_size
+            while left:
+                chunk = os.read(fd, min(left, 1 << 20))
+                if not chunk:
+                    raise ValueError('SHORT_ARCHIVE_' + role)
+                left -= len(chunk)
+                h.update(chunk)
+            if os.read(fd, 1) or _fingerprint(os.fstat(fd)) != _fingerprint(st):
+                raise ValueError('CHANGED_ARCHIVE_' + role)
+            digest = h.hexdigest()
+            if role in pins and digest != pins[role][1]:
+                raise ValueError('HASH_PIN_' + role)
+            out[role] = Receipt(st.st_size, digest)
+        return out
+    finally:
+        for fd, _ in opened.values():
+            os.close(fd)
+
+
+def verify_archives(paths, received):
+    """Verify exact toolchain pins and aggregate sizes, not source identity.
+
+    `received` must come from the acquisition wrapper's measured cumulative
+    body bytes, including partial/failed attempts. This is not a network quota.
+    The source digest is evidence only until the existing source_slice passes.
+    """
+    return _verify(paths, received, PINS, CAP)
