@@ -1,0 +1,33 @@
+PRIMARY_PID 481 PYTHON 3.13.5 HTTPX 0.28.1
+test_error_response_no_capture (__main__.ExchangeTests.test_error_response_no_capture) ... ok
+test_exact_capture_and_native_hook_preserved (__main__.ExchangeTests.test_exact_capture_and_native_hook_preserved) ... ok
+test_exception_preserved (__main__.ExchangeTests.test_exception_preserved) ... ok
+test_existing_request_hook_mutation_observed_after_hook (__main__.ExchangeTests.test_existing_request_hook_mutation_observed_after_hook) ... ok
+test_hook_drift_preserves_other_hooks (__main__.ExchangeTests.test_hook_drift_preserves_other_hooks) ... ok
+test_later_response_hook_mutation_invalidates (__main__.ExchangeTests.test_later_response_hook_mutation_invalidates) ... FAIL
+test_nested_and_nonadmitted_scope (__main__.ExchangeTests.test_nested_and_nonadmitted_scope) ... ok
+test_redirect_not_observed (__main__.ExchangeTests.test_redirect_not_observed) ... ok
+test_stream_and_oversize_not_observed (__main__.ExchangeTests.test_stream_and_oversize_not_observed) ... ok
+test_two_requests_no_attribution (__main__.ExchangeTests.test_two_requests_no_attribution) ... ok
+test_wrong_endpoint_and_missing_pair (__main__.ExchangeTests.test_wrong_endpoint_and_missing_pair) ... ok
+test_wrong_thread_invalidates (__main__.ExchangeTests.test_wrong_thread_invalidates) ... ok
+
+======================================================================
+FAIL: test_later_response_hook_mutation_invalidates (__main__.ExchangeTests.test_later_response_hook_mutation_invalidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-httpx-observer.eFVq0O/test_exchange_capture.py", line 105, in test_later_response_hook_mutation_invalidates
+    self.unknown(obs,"BUFFER_DRIFT_AT_SCOPE_EXIT")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/jarvis-httpx-observer.eFVq0O/test_exchange_capture.py", line 38, in unknown
+    self.assertEqual(r["status"], "UNKNOWN")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OBSERVED_BUFFERED_REQUEST_AFTER_RESPONSE' != 'UNKNOWN'
+- OBSERVED_BUFFERED_REQUEST_AFTER_RESPONSE
++ UNKNOWN
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.028s
+
+FAILED (failures=1)
