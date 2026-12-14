@@ -1,0 +1,12 @@
+# M04 DEV — concurrent native witness for exact PR74
+
+Date 2026-12-14. Parent candidate 2b3f88e7b7318593d5168640067c0395814f59da; controller 044a820bccb84ff87db9744c21e6953feddf1538. PR74 head unchanged and independent review pending. This is supplementary evidence, not a second correction.
+
+Reuses PR74 archive f85b82794953c1d48a737947840d56306af4e33e and both 20-pin private staging trees. Actual Hermes registry and native worker pool at 750c82d8c6ea29fe0d431cd71d4baef86692eb64, explicit leaf bootstrap. Real local Git synthetic HEAD, synthetic gh child deliberately held inside first blob GET. Second dispatch observes drift and returns DOCUMENT_READ_REFUSED; parent restores original HEAD. Distinct from the sequential witness: first dispatch was already in flight at drift observation.
+
+- Baseline: wrapper PID57517, first gh PID57571. Second refused, first returned READ after deliberate release; 6 children before drift, 8 total. First child reaped. 0.5282s from start of second dispatch to both results. Log 44ad823c447d02a14808febc4c4068114cb4632d.
+- Candidate: same wrapper, first gh PID57622. Second refused, first refused with no release marker; 6 children before drift, 7 total. First child actually reaped, no final HEAD GET. 0.2654s from start of second dispatch to both results; child fixture timeout 15s, transport timeout 20s. Log d60b30bbe0e7a0d8cdb49d0abd13773b03e7a248.
+- Both contrast harnesses exit0; baseline deliberately witnesses defect. Overall wrapper exit0. Two observations, not two new unit methods. Fixture cleanup and all pins rehashed. No new product change, no atomicity guarantee or inference about unobserved drift, native installation, real network, real credentials, production or distributed STOP. Python audit guard is not an OS sandbox.
+
+Archive af5dfee5e401ffc6772ba93a160e49b1a4271de4, text 7525B, decoded gzip 5642B SHA256 a8f12df3b56245cad9b759b1ae41bf91aca917f38108f65bc8ba00deadc621ba. Decode base64, gzip, JSON, base64 members. concurrent_runner.py a79b46a7de2d3741ac56cb4dc5b6bef4f2dd63d5; concurrent-manifest.json 9e8302d6f954cb65d5fd5ad79fc77520a2cc8ac0; two logs above. Reproduce in private scratch with runner.py/native_runner.py and pinned bundles from exact PR74 evidence, prepare baseline/candidate, then run concurrent_runner.py. Round-trip verified.
+Decision PASS_SCOPE_M04_CONCURRENT_OBSERVED_DRIFT_DEV_ONLY. NO_CHANGE_REQUIRED for candidate following this bounded witness. Review distinct remains required; no new authority, activation, cost or ETAT mutation. T04 BLOCK/T03 NON_EXECUTED.
