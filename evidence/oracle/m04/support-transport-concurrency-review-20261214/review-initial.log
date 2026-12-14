@@ -1,0 +1,22 @@
+PID 408 PYTHON 3.13.5 SUBJECT_SHA256 668a94646ddaea0e485e4ffb4ffcab1cf3e72c09e211d927ea354c36c637a14a
+test_inflight_callback_exception_stops_other_call (__main__.Review.test_inflight_callback_exception_stops_other_call) ... INFLIGHT_STOP one_child_reaped no_delivery
+ok
+test_one_reservation_two_simultaneous_callers (__main__.Review.test_one_reservation_two_simultaneous_callers) ... CONCURRENT_BUDGET one_spawn_one_refusal
+ok
+test_per_get_timeout_keeps_remaining_call_not_revoked (__main__.Review.test_per_get_timeout_keeps_remaining_call_not_revoked) ... FAIL
+test_sticky_revocation_overtakes_stale_true_final_callback (__main__.Review.test_sticky_revocation_overtakes_stale_true_final_callback) ... STALE_TRUE_FINAL no_delivery sticky_stop
+ok
+
+======================================================================
+FAIL: test_per_get_timeout_keeps_remaining_call_not_revoked (__main__.Review.test_per_get_timeout_keeps_remaining_call_not_revoked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-m04-deadline-review.sGj7AQ/review.py", line 131, in test_per_get_timeout_keeps_remaining_call_not_revoked
+    self.assertEqual(self.result(transport),{'fixture':True});self.assertEqual(transport._remaining,0);self.assert_reaped(2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'GH_GET_TIMEOUT' != {'fixture': True}
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.141s
+
+FAILED (failures=1)
