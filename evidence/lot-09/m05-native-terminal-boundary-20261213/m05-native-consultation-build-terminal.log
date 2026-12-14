@@ -1,0 +1,16 @@
+[Reading last 11 lines (total: 11 lines)]
+
+PASS_EXACT_EXISTING_SUDO_PERMISSION
+PASS_ACCEPTED_DEPS_RECONCILED d45c3949b9a82eb16874ce0d334c06dc779b94a5d99c6e15f5b70aa8a72aeda4
+REGISTRY_IP_COUNT 0
+M05_UNIT jarvis-m05-build-86v0qio4.service LOG /dev/shm/jarvis-m05-build-p67n69_e/m05-build-20261214-p67n69_e/jarvis-m05-build-86v0qio4.log
+M05_TERMINAL build 0  network_peak 0 memory_peak 3323891712 min_host_KiB 6664324
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+PASS_OWN_TRANSIENT_CLEANUP
+RESOURCE_TERMINAL Sample(root_free_bytes=24298868736, tmpfs_total_bytes=6252265472, tmpfs_used_bytes=1557430272, tmpfs_available_bytes=4694835200, mem_available_kib=9672232, mounts_verified=True, no_conflict=True) REASONS ()
+PASS_M05_PHASE_ACCEPTED build
+✅ Process completed with exit code 0 (runtime: 117.28s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
