@@ -169,21 +169,25 @@ def document_matches(doc: PinnedDocument, query: str, limit: int = 3) -> dict:
         col=line.find(query)
         if col>=0:
             count+=1
-            start=max(0,col-60)
-            end=min(len(line),start+240)
-            begin_byte=offset+len(line[:start].encode("utf-8"))
-            end_byte=begin_byte+len(line[start:end].encode("utf-8"))
-            pages=[i for i,seg in enumerate(doc.segments)
-                   if seg.start<end_byte and seg.end>begin_byte]
-            hits.append({"line":number,"column":col+1,
-                         "excerpt_start_column":start+1,
-                         "excerpt":line[start:end],
-                         "excerpt_truncated":start>0 or end<len(line),
-                         "start_byte":begin_byte,"end_byte":end_byte,
-                         "pages":pages})
+            hits.append((number,line,col,offset))
             if len(hits)>limit:
                 hits.pop(0)
         offset+=len(line.encode("utf-8"))+1
+    selected=hits
+    hits=[]
+    for number,line,col,offset in selected:
+        start=max(0,col-60)
+        end=min(len(line),start+240)
+        begin_byte=offset+len(line[:start].encode("utf-8"))
+        end_byte=begin_byte+len(line[start:end].encode("utf-8"))
+        pages=[i for i,seg in enumerate(doc.segments)
+               if seg.start<end_byte and seg.end>begin_byte]
+        hits.append({"line":number,"column":col+1,
+                     "excerpt_start_column":start+1,
+                     "excerpt":line[start:end],
+                     "excerpt_truncated":start>0 or end<len(line),
+                     "start_byte":begin_byte,"end_byte":end_byte,
+                     "pages":pages})
     return {"query":query,"matching_lines":count,"shown":len(hits),
             "omitted":count-len(hits),
             "selection":"LAST_MATCHING_LINES_IN_FILE_ORDER",
