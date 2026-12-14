@@ -1,0 +1,22 @@
+## PID 853098 — existing unit journal, non-elevated read only
+[Reading last 6 lines (total: 6 lines)]
+
+JOURNAL_RC 0
+ROWS 24
+SAFE_TRACE_FRAMES [[144, "<module>"], [135, "verify_transport"], [147, "<module>"]]
+SAFE_EXCEPTION_CLASSES ["ValueError", "RuntimeError"]
+SAFE_GUARD_MARKERS ["BLOCK_FOREGROUND_PREOPEN", "BLOCK_FOREGROUND_PREOPEN"]
+SCOPE_EXISTING_UNIT_JOURNAL_READ_ONLY_NO_RAW_VALUES
+✅ Process completed with exit code 0 (runtime: 0.05s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
+
+## PID 853107 — existing journal address shape classification, non-elevated read only
+[Reading last 3 lines (total: 3 lines)]
+
+JOURNAL_RC 0
+ADDRESS_REJECTION_CATEGORIES ["VALID_AFTER_BRACKET_TRIM_IPV6"]
+SCOPE_EXISTING_JOURNAL_ADDRESS_CLASSIFICATION_ONLY_NO_RAW_VALUES
+✅ Process completed with exit code 0 (runtime: 0.06s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
