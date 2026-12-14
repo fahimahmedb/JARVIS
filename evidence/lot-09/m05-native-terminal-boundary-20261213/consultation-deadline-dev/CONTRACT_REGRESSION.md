@@ -1,0 +1,7 @@
+# M05 DEV — non-régression du contrat serveur/lecteur après correction de deadline
+
+Parent 8e1441b9ecb83beff285d31da9ac381e5bfb713e. Réemploi sans réexécution du serveur : archive canonique 7447f26f883f4165380eecd5d1a3deaf4a00ae7e (commit 9fc8525e1c2bcbd7387a0be4659b6ff2164eb1b0), récupérée, rehash exact et décodée. Ses six entrées ont les SHA annoncés dans le reçu précédent. Test inchangé 3d378a3f380ef5ac453fb95e68600a7631e523f4 ; corpus candidat 61d8b851808a2c5bb948c05524c319ca05f3bcf2 issu du handler a9ceb4c5821ff66a81337eaf970381179addd8a1 exécuté lors du lot précédent. Core actuel ef9ee7efed430bbeabd9b13189be4822bf77e5c7 et summary 409373b6d4938ac0d14f2ffa12786fe729c10807 rehashés localement. Node 22.16.0, Response réelle, fetch double, horloge mock pour cadence. Commande : M05_CORPUS=status-contract-candidate.json node --experimental-strip-types --test status-contract-test.mjs.
+
+PID1077, exit0, 3/3 : révocation, expiration, 503 puis récupération. Pas de nouveau défaut ; trois régressions ciblées après modification du core, pas trois nouveaux scénarios. Journal exact e334ec93aecd24f498b068123aeb0eea959e27d3. Le corpus réemployé ne prouve pas une exécution serveur actuelle, un transport réel, un navigateur, la latence native ou l'autorité M03/M04.
+
+PASS_SCOPE_M05_DEADLINE_CONTRACT_REGRESSION_DEV_ONLY. Pas de nouveau code. Pas de stage, hôte, iPhone, coût, droit, main/ETAT, activation. C01/C10 PARTIAL. Revue indépendante due pour le delta deadline ; revue du handler distinct déjà reçue #7707406001.
