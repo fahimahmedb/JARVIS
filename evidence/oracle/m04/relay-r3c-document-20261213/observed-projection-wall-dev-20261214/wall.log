@@ -1,0 +1,10 @@
+PRIMARY_PID 645 PYTHON 3.13.5
+test_idle_between_gets_consumes_wall_even_with_calls_remaining (__main__.CumulativeWall.test_idle_between_gets_consumes_wall_even_with_calls_remaining) ... PASS_IDLE_COUNTS_NO_SECOND_CHILD remaining_calls=3
+ok
+test_remaining_wall_shortens_second_get_timeout_and_reaps_child (__main__.CumulativeWall.test_remaining_wall_shortens_second_get_timeout_and_reaps_child) ... PASS_REMAINING_WALL_CUTS_SECOND_GET remaining=3.640237 elapsed=3.641896 per_call_timeout=8 remaining_calls=2 CHILDREN_GONE
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.554s
+
+OK

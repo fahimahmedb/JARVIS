@@ -1,0 +1,16 @@
+PRIMARY_PID 488 PYTHON 3.13.5
+test_duplicate_current_id_in_old_history_refuses (__main__.ObservedProjection.test_duplicate_current_id_in_old_history_refuses) ... ok
+test_duplicate_json_and_unsupported_shapes (__main__.ObservedProjection.test_duplicate_json_and_unsupported_shapes) ... ok
+test_exact_mixed_batch_and_independent_complete_pages (__main__.ObservedProjection.test_exact_mixed_batch_and_independent_complete_pages) ... ok
+test_missing_or_reordered_batch_refuses (__main__.ObservedProjection.test_missing_or_reordered_batch_refuses) ... ok
+test_new_assistant_and_noncanonical_receipt_do_not_infer (__main__.ObservedProjection.test_new_assistant_and_noncanonical_receipt_do_not_infer) ... ok
+test_preview_or_spill_does_not_promote_and_other_exact_survives (__main__.ObservedProjection.test_preview_or_spill_does_not_promote_and_other_exact_survives) ... ok
+test_reordered_multifind_and_invalid_receipt (__main__.ObservedProjection.test_reordered_multifind_and_invalid_receipt) ... ok
+test_same_bytes_wrong_exchange_and_hash (__main__.ObservedProjection.test_same_bytes_wrong_exchange_and_hash) ... ok
+test_single_find_stays_observation_not_literal_evaluator (__main__.ObservedProjection.test_single_find_stays_observation_not_literal_evaluator) ... ok
+test_wrong_typed_arguments_and_grant (__main__.ObservedProjection.test_wrong_typed_arguments_and_grant) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.019s
+
+OK

@@ -1,0 +1,28 @@
+PRIMARY_PID 584 PYTHON 3.13.5
+test_idle_between_gets_consumes_wall_even_with_calls_remaining (__main__.CumulativeWall.test_idle_between_gets_consumes_wall_even_with_calls_remaining) ... ERROR
+test_remaining_wall_shortens_second_get_timeout_and_reaps_child (__main__.CumulativeWall.test_remaining_wall_shortens_second_get_timeout_and_reaps_child) ... FAIL
+
+======================================================================
+ERROR: test_idle_between_gets_consumes_wall_even_with_calls_remaining (__main__.CumulativeWall.test_idle_between_gets_consumes_wall_even_with_calls_remaining)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-observed.XbqcWJ/test_m04_cumulative_wall.py", line 47, in test_idle_between_gets_consumes_wall_even_with_calls_remaining
+    self.assertEqual(get(ENDPOINT),{"synthetic":True})
+                     ~~~^^^^^^^^^^
+  File "/tmp/m04-observed.XbqcWJ/jarvis/github_document.py", line 128, in __call__
+    raise Refusal("GH_GET_TIMEOUT")
+jarvis.core.Refusal: GH_GET_TIMEOUT
+
+======================================================================
+FAIL: test_remaining_wall_shortens_second_get_timeout_and_reaps_child (__main__.CumulativeWall.test_remaining_wall_shortens_second_get_timeout_and_reaps_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m04-observed.XbqcWJ/test_m04_cumulative_wall.py", line 65, in test_remaining_wall_shortens_second_get_timeout_and_reaps_child
+    self.assertGreater(remaining,0.25)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0.03444311200001948 not greater than 0.25
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.488s
+
+FAILED (failures=1, errors=1)
