@@ -1,0 +1,16 @@
+PINS_OK 5
+test_alt_pagination_rejected (__main__.Review.test_alt_pagination_rejected) ... ok
+test_crlf_control (__main__.Review.test_crlf_control) ... ok
+test_duplicate_quote_outside_shown_refused (__main__.Review.test_duplicate_quote_outside_shown_refused) ... ok
+test_forged_byte_coordinate (__main__.Review.test_forged_byte_coordinate) ... ok
+test_native_cross_boundary_oracle (__main__.Review.test_native_cross_boundary_oracle) ... ok
+test_omitted_quote_not_visible (__main__.Review.test_omitted_quote_not_visible) ... ok
+test_quote_outside_truncated_excerpt (__main__.Review.test_quote_outside_truncated_excerpt) ... ok
+test_unicode_line_separator_discrepancy_witness (__main__.Review.test_unicode_line_separator_discrepancy_witness) ... DISCREPANCY '\u2028' native_line=1 context_line=2
+DISCREPANCY '\r' native_line=1 context_line=2
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.078s
+
+OK
