@@ -1,0 +1,35 @@
+TAP version 13
+# (node:771) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:771) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: optional digest that never settles does not prevent ready consultation after bounded wait
+not ok 1 - optional digest that never settles does not prevent ready consultation after bounded wait
+  ---
+  duration_ms: 9.551547
+  type: 'test'
+  location: '/tmp/m05-receipt-boundary-dev/fingerprint-cadence.test.mjs:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'loading' !== 'ready'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'ready'
+  actual: 'loading'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/m05-receipt-boundary-dev/fingerprint-cadence.test.mjs:26:268)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 329.836434
