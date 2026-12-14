@@ -1,0 +1,48 @@
+test_over_limit_peak_preserved_without_events (test_m01_resource_report.ReportTests.test_over_limit_peak_preserved_without_events) ... ERROR
+test_over_limit_peak_preserves_oom_precedence (test_m01_resource_report.ReportTests.test_over_limit_peak_preserves_oom_precedence) ... ERROR
+
+======================================================================
+ERROR: test_over_limit_peak_preserved_without_events (test_m01_resource_report.ReportTests.test_over_limit_peak_preserved_without_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 153, in summarize
+    key, identity, mono, peak, cap, ev, counters = normalize(row)
+                                                   ~~~~~~~~~~~~~^
+  File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 142, in normalize
+    raise ValueError('inconsistent finite memory counters')
+ValueError: inconsistent finite memory counters
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/m01-overcap.AtN6JD/tests/test_m01_resource_report.py", line 98, in test_over_limit_peak_preserved_without_events
+    r = report.summarize(archive(a,b))
+  File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 172, in summarize
+    raise ValueError('invalid snapshot line ' + str(number)) from exc
+ValueError: invalid snapshot line 2
+
+======================================================================
+ERROR: test_over_limit_peak_preserves_oom_precedence (test_m01_resource_report.ReportTests.test_over_limit_peak_preserves_oom_precedence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 153, in summarize
+    key, identity, mono, peak, cap, ev, counters = normalize(row)
+                                                   ~~~~~~~~~~~~~^
+  File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 142, in normalize
+    raise ValueError('inconsistent finite memory counters')
+ValueError: inconsistent finite memory counters
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/m01-overcap.AtN6JD/tests/test_m01_resource_report.py", line 106, in test_over_limit_peak_preserves_oom_precedence
+    r = report.summarize(archive(row(1,105,1,1)))['runs'][0]
+        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 172, in summarize
+    raise ValueError('invalid snapshot line ' + str(number)) from exc
+ValueError: invalid snapshot line 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (errors=2)
