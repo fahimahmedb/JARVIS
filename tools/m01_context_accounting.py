@@ -8,6 +8,7 @@ No network, inference, or access to a model file is performed here.
 """
 import argparse
 import json
+import math
 import sys
 
 MIN_CONTEXT = 64000
@@ -64,6 +65,26 @@ def inspect_chat(response, *, slot=None, expected_prompt=None,
                 residual_tokens=slot-p-output_budget-guard)
 
 
+def unique_pairs(items):
+    obj = {}
+    for key, value in items:
+        if key in obj:
+            raise ValueError("duplicate JSON key")
+        obj[key] = value
+    return obj
+
+
+def finite_float(literal):
+    value = float(literal)
+    if not math.isfinite(value):
+        raise ValueError("nonfinite JSON number")
+    return value
+
+
+def invalid_constant(literal):
+    raise ValueError("invalid JSON constant")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--slot", type=int)
@@ -75,8 +96,9 @@ def main():
         raw = sys.stdin.buffer.read(65537)
         if len(raw) > 65536:
             raise ValueError("oversized response")
-        response = json.loads(raw)
-    except (ValueError, UnicodeError):
+        response = json.loads(raw, object_pairs_hook=unique_pairs,
+                              parse_float=finite_float, parse_constant=invalid_constant)
+    except (ValueError, UnicodeError, RecursionError):
         print(json.dumps({"scope": "native_chat_accounting_only", "qualified": False,
                           "status": "BLOCK_RESPONSE_INPUT"}))
         return 2
