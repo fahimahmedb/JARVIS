@@ -1,0 +1,26 @@
+PIN old.py 2f9db5df74023f36b4ea671e3d8104b0e7beb3a6
+PIN new.py 1c0370c3bc6a772138d907074b8d39b1069a402d
+PIN native_tables.sql c76b9e8ea1918f02019d02e7715610b46fcd7d5f
+PIN impact_excerpt.py ae3466fdae146e20b8045cba71dc85a8a9cdbf94
+PIN test_native_run_boundary.py 91ed99373e99dd67fdb940e20d45f7063fc9247c
+PID=464 PY=3.13.5 SQLITE=3.46.1 SOURCE=2f9db5df74023f36b4ea671e3d8104b0e7beb3a6
+PASS valid_closed storage=('integer', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+PASS valid_todo storage=('integer', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+PASS open storage=('integer', 'null') status=RECONCILE recheck=['a', 'b'] invalid=[]
+FAIL malformed_end storage=('integer', 'text') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+FAIL reverse_time storage=('integer', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+FAIL malformed_start storage=('text', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+PASS cross_scope storage=('text', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+TOTAL 4/7
+RED_EXIT=1
+PID=474 PY=3.13.5 SQLITE=3.46.1 SOURCE=1c0370c3bc6a772138d907074b8d39b1069a402d
+PASS valid_closed storage=('integer', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+PASS valid_todo storage=('integer', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+PASS open storage=('integer', 'null') status=RECONCILE recheck=['a', 'b'] invalid=[]
+PASS malformed_end storage=('integer', 'text') status=RECONCILE recheck=['a', 'b'] invalid=['a']
+PASS reverse_time storage=('integer', 'integer') status=RECONCILE recheck=['a', 'b'] invalid=['a']
+PASS malformed_start storage=('text', 'integer') status=RECONCILE recheck=['a', 'b'] invalid=['a']
+PASS cross_scope storage=('text', 'integer') status=DEV_GRAPH_ONLY recheck=[] invalid=[]
+TOTAL 7/7
+GREEN_EXIT=0
+PASS_OWN_SCRATCH_REMOVED
