@@ -1,0 +1,60 @@
+TAP version 13
+# (node:1086) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact M04 fixture: three literal searches, two hits, one truncated and one absent, no business verdict
+ok 1 - exact M04 fixture: three literal searches, two hits, one truncated and one absent, no business verdict
+  ---
+  duration_ms: 2.064919
+  type: 'test'
+  ...
+# Subtest: omissions remain explicit, counts are not converted to verdict
+ok 2 - omissions remain explicit, counts are not converted to verdict
+  ---
+  duration_ms: 0.477198
+  type: 'test'
+  ...
+# Subtest: inconsistent counts, missing matches or negative counters suppress summary
+ok 3 - inconsistent counts, missing matches or negative counters suppress summary
+  ---
+  duration_ms: 0.55116
+  type: 'test'
+  ...
+# Subtest: no asserted provenance from malformed pins or absent coverage metadata
+ok 4 - no asserted provenance from malformed pins or absent coverage metadata
+  ---
+  duration_ms: 0.337458
+  type: 'test'
+  ...
+# Subtest: invalid line order, repeated search, invalid byte/page range suppress summary
+ok 5 - invalid line order, repeated search, invalid byte/page range suppress summary
+  ---
+  duration_ms: 0.410108
+  type: 'test'
+  ...
+# Subtest: extra verdict, recommendation, hostile string or direction request cannot become structured verdict
+ok 6 - extra verdict, recommendation, hostile string or direction request cannot become structured verdict
+  ---
+  duration_ms: 0.168323
+  type: 'test'
+  ...
+# Subtest: null, arrays and unknown payload are not a zero-results report
+ok 7 - null, arrays and unknown payload are not a zero-results report
+  ---
+  duration_ms: 0.195214
+  type: 'test'
+  ...
+# Subtest: presentation does not modify the source projection
+ok 8 - presentation does not modify the source projection
+  ---
+  duration_ms: 0.226732
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.252923

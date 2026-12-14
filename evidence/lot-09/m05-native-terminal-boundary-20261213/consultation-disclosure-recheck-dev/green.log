@@ -1,0 +1,55 @@
+TAP version 13
+# (node:1068) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1068) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: same reported proof recheck clears old tree but restores explicitly opened detail
+ok 1 - same reported proof recheck clears old tree but restores explicitly opened detail
+  ---
+  duration_ms: 110.883715
+  type: 'test'
+  ...
+# Subtest: different reported document or scope resets disclosure; no extra call from toggle
+ok 2 - different reported document or scope resets disclosure; no extra call from toggle
+  ---
+  duration_ms: 33.5023
+  type: 'test'
+  ...
+# Subtest: 401 resets disclosure and stale click cannot reopen a later ready view
+ok 3 - 401 resets disclosure and stale click cannot reopen a later ready view
+  ---
+  duration_ms: 30.5329
+  type: 'test'
+  ...
+# Subtest: blur while read pending resets preference; late completion cannot reopen; focus recovers closed
+ok 4 - blur while read pending resets preference; late completion cannot reopen; focus recovers closed
+  ---
+  duration_ms: 22.825946
+  type: 'test'
+  ...
+# Subtest: malformed report with same advertised digest resets disclosure rather than exposing raw detail
+ok 5 - malformed report with same advertised digest resets disclosure rather than exposing raw detail
+  ---
+  duration_ms: 20.350088
+  type: 'test'
+  ...
+# Subtest: 503 and request timeout each reset preference; explicit new read is closed
+ok 6 - 503 and request timeout each reset preference; explicit new read is closed
+  ---
+  duration_ms: 28.202511
+  type: 'test'
+  ...
+# Subtest: explicit close remains closed across recheck and stale click from a prior ready is ignored
+ok 7 - explicit close remains closed across recheck and stale click from a prior ready is ignored
+  ---
+  duration_ms: 18.183327
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 677.677055

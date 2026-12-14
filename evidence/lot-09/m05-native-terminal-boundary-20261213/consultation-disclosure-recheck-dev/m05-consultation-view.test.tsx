@@ -1,0 +1,165 @@
+// DEV candidate for the native Vitest ui project; no server or network is started.
+import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import projection from './m05-consultation-projection.fixture.json'
+import { mountConsultation } from './m05-consultation-view'
+
+// Track the real React roots for cleanup; do not mock React rendering.
+const roots = vi.hoisted(() => [] as Array<{ unmount(): void }>)
+vi.mock('react-dom/client', async importOriginal => {
+  const actual = await importOriginal<typeof import('react-dom/client')>()
+  return { ...actual, createRoot: (...args: Parameters<typeof actual.createRoot>) => {
+    const root = actual.createRoot(...args)
+    roots.push(root)
+    return root
+  } }
+})
+
+const sample = {
+  scope: ['owned', 'p1', 't1'], environment: 'SYNTHETIC_DEV_ONLY',
+  execution: 'UNKNOWN', verified_completion: 'UNKNOWN', document: projection,
+  document_sha256: 'f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61',
+  status: {
+    source: 'PINNED_CLOSED_DEV', scope: ['owned', 'p1', 't1'],
+    source_sha256: 'a'.repeat(64), captured_at: 1760000000, observed_at: 1760000001,
+    freshness: 'UNKNOWN', fleet_sentinel: 'PRESENT_OBSERVED', profile_sentinel: 'ABSENT_OBSERVED',
+    raw_tasks: [['a', 'done', 1, null, null], ['b', 'running', 2, null, 7]],
+    execution: 'UNKNOWN', stop_barrier: 'UNKNOWN', quiescence: 'UNKNOWN', verified_completion: 'UNKNOWN'
+  }
+}
+const reply = (status = 200) => ({ status, json: async () => structuredClone(sample) }) as Response
+function deferred() {
+  let resolve!: (value: Response) => void
+  const promise = new Promise<Response>(r => { resolve = r })
+  return { promise, resolve }
+}
+const fetcher = vi.fn<typeof fetch>()
+let host: HTMLDivElement
+const projectionLabel = 'Projection complète reçue'
+const summaryLabel = 'Synthèse documentaire'
+const visible = () => expect(screen.queryByLabelText(summaryLabel)).not.toBeNull()
+const rawHidden = () => expect(screen.queryByLabelText(projectionLabel)).toBeNull()
+const cleared = () => { expect(screen.queryByLabelText(summaryLabel)).toBeNull(); rawHidden() }
+const openRaw = () => {
+  rawHidden()
+  fireEvent.click(screen.getByRole('button', { name: 'Afficher la preuve brute' }))
+  expect(screen.queryByLabelText(projectionLabel)).not.toBeNull()
+}
+async function mountReady() {
+  fetcher.mockResolvedValueOnce(reply())
+  await act(async () => { mountConsultation() })
+  await waitFor(visible)
+}
+
+beforeEach(() => {
+  host = document.createElement('div')
+  host.id = 'root'
+  document.body.append(host)
+  fetcher.mockReset()
+  vi.stubGlobal('fetch', fetcher)
+  vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
+  vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(true)
+})
+afterEach(async () => {
+  await act(async () => { while (roots.length) roots.pop()!.unmount() })
+  host.remove()
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+describe('M05 native consultation view — synthetic DEV only', () => {
+  it('renders the reported M04 summary, exact proof on demand and UNKNOWN on observed raw states', async () => {
+    await mountReady()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(fetcher).toHaveBeenCalledWith('/api/status', expect.objectContaining({
+      method: 'GET', cache: 'no-store', credentials: 'same-origin', redirect: 'error'
+    }))
+    rawHidden()
+    expect(screen.getByLabelText(summaryLabel).textContent).toContain('Résultat métier : UNKNOWN.')
+    expect(screen.getByLabelText(summaryLabel).textContent).toContain('1 extrait(s) tronqué(s)')
+    const callsBeforeDisclosure = fetcher.mock.calls.length
+    openRaw()
+    expect(JSON.parse(screen.getByLabelText(projectionLabel).textContent!)).toEqual(projection)
+    expect(screen.getByRole('button', { name: 'Masquer la preuve brute' }).getAttribute('aria-expanded')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: 'Masquer la preuve brute' }))
+    rawHidden()
+    expect(fetcher).toHaveBeenCalledTimes(callsBeforeDisclosure)
+    expect(host.textContent).toContain('STOP flotte : PRESENT_OBSERVED')
+    expect(host.textContent).toContain('Barrière, quiescence, exécution et achèvement vérifié : UNKNOWN.')
+    expect(host.textContent).toContain('["a","done",1,null,null] — achèvement vérifié : UNKNOWN')
+    expect(host.textContent).toContain('EXCERPTS_ONLY')
+    expect(screen.getAllByRole('button')).toHaveLength(3)
+    const logout = screen.getByRole('button', { name: 'Se déconnecter' }).closest('form')!
+    expect(logout.getAttribute('method')).toBe('post')
+    expect(logout.getAttribute('action')).toBe('/auth/logout')
+  })
+
+  it('clears immediately on refresh and does not restore an older response after 401', async () => {
+    await mountReady()
+    openRaw()
+    const old = deferred()
+    fetcher.mockReturnValueOnce(old.promise).mockResolvedValueOnce(reply(401))
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    cleared()
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    await screen.findByText('Session non valide — aucune donnée conservée.')
+    await act(async () => { old.resolve(reply()); await old.promise })
+    cleared()
+    expect(screen.getByText('Session non valide — aucune donnée conservée.')).not.toBeNull()
+  })
+
+  it('clears on pagehide, rejects late data, and does not refetch after logout submission', async () => {
+    await mountReady()
+    openRaw()
+    const old = deferred()
+    fetcher.mockReturnValueOnce(old.promise)
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    fireEvent(window, new Event('pagehide'))
+    await act(async () => { old.resolve(reply()); await old.promise })
+    cleared()
+    fetcher.mockResolvedValueOnce(reply())
+    fireEvent(window, new Event('pageshow'))
+    await waitFor(visible)
+    rawHidden()
+    openRaw()
+    const logout = screen.getByRole('button', { name: 'Se déconnecter' }).closest('form')!
+    // Prevent jsdom navigation; actual server logout is tested by the HTTP fixture.
+    logout.addEventListener('submit', event => event.preventDefault(), { once: true })
+    fireEvent.submit(logout)
+    cleared()
+    const calls = fetcher.mock.calls.length
+    fireEvent(window, new Event('focus'))
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    expect(fetcher).toHaveBeenCalledTimes(calls)
+    cleared()
+  })
+
+  it('refuses to present inconsistent reported counts, even though transport returned 200', async () => {
+    const bad = structuredClone(sample)
+    bad.document.searches[0].shown = 999
+    fetcher.mockResolvedValueOnce({ status: 200, json: async () => bad } as Response)
+    await act(async () => { mountConsultation() })
+    await screen.findByText('Projection incohérente ou non reconnue — couverture et résultat UNKNOWN. Aucun détail présenté.')
+    cleared()
+    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
+    expect(screen.getByText('STOP flotte : PRESENT_OBSERVED')).not.toBeNull()
+  })
+
+  it('preserves disclosure preference only for a continuous successful read of the same proof', async () => {
+    await mountReady()
+    openRaw()
+    const pending = deferred()
+    fetcher.mockReturnValueOnce(pending.promise)
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    cleared()
+    await act(async () => { pending.resolve(reply()); await pending.promise })
+    await waitFor(() => expect(screen.queryByLabelText(projectionLabel)).not.toBeNull())
+    expect(JSON.parse(screen.getByLabelText(projectionLabel).textContent!)).toEqual(projection)
+    fireEvent(window, new Event('blur'))
+    cleared()
+    fetcher.mockResolvedValueOnce(reply())
+    fireEvent(window, new Event('focus'))
+    await waitFor(visible)
+    rawHidden()
+  })
+})
