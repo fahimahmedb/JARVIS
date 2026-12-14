@@ -1,0 +1,18 @@
+PRIMARY_PID 605 PYTHON 3.13.5 HTTPX 0.28.1
+PIN_FULL m04_observed_projection.py 16d4dc4dd3a00b47b361453022b4a320cc9e8cc4
+PIN_FULL d02_observed_find.py e6760c252aef89e6d99a1a53b7cfee7ac80b53e3
+PIN_EXTRACT DocumentGrant 820 6d3492e2
+PIN_EXTRACT valid_document_query 223 3122bf64
+PIN_EXTRACT unique_pairs 171 a23c3956
+PIN_EXTRACT strict_json 288 3dc69561
+PIN_EXTRACT _request 998 63e4ec49
+PIN_EXTRACT _checked_projection 3604 2d373226
+PIN_EXTRACT visibility 640 fe5e2a82
+test_exact_capture_consumed_by_both_existing_adapters (__main__.Composition.test_exact_capture_consumed_by_both_existing_adapters) ... ok
+test_observer_does_not_manufacture_independent_provenance (__main__.Composition.test_observer_does_not_manufacture_independent_provenance) ... ok
+test_pretransport_preview_is_not_callback_receipt (__main__.Composition.test_pretransport_preview_is_not_callback_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK
