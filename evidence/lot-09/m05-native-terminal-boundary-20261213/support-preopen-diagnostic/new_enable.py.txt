@@ -1,0 +1,45 @@
+
+import sys,time,pathlib,subprocess
+# Fixed labels refer only to the pinned verify_transport source offsets.
+# Never print exception messages, paths, locals, raw configuration or identifiers.
+def _guard_detail(error):
+    groups=(
+        ("VERSION",(1,2)), ("STATUS_PREFS_NETMAP_READ",(3,)),
+        ("OWNER_PEER",(4,5)), ("HTTPS_DOMAIN",(6,7)), ("PREFS",(8,)),
+        ("PEER_ADDRESSES",(9,10)), ("ACL_RULES",(11,12,13,14,15)),
+        ("NFT_READ",(16,)), ("NFT_RULES",(17,18,19,20,21,22,23,24)),
+        ("SERVE_READ",(25,)), ("SERVE_CONFIG",(26,27)), ("FUNNEL_CONFIG",(28,29)),
+        ("LISTENER_READ",(30,)), ("LISTENER_PREEXISTING",(31,)),
+        ("LISTENER_OWNER",(32,33,34,35,36)), ("LISTENER_BIND",(37,38,39,40,41,42)),
+        ("SESSION_ID",(43,)),
+    )
+    site="UNKNOWN"; offset=-1
+    tb=error.__traceback__
+    while tb is not None:
+        if tb.tb_frame.f_code is verify_transport.__code__:
+            offset=tb.tb_lineno-tb.tb_frame.f_code.co_firstlineno
+            site=next((label for label,lines in groups if offset in lines),"UNKNOWN")
+        tb=tb.tb_next
+    kind=next((label for cls,label in ((AssertionError,"ASSERT"),(subprocess.TimeoutExpired,"TIMEOUT"),(KeyError,"KEY"),(TypeError,"TYPE"),(ValueError,"VALUE"),(OSError,"OS"),(RuntimeError,"RUNTIME")) if isinstance(error,cls)),"OTHER")
+    return site,offset if site!="UNKNOWN" else -1,kind
+path=pathlib.Path(sys.argv[1])
+deadline=time.monotonic()+7
+first_failure=None
+while True:
+    try:
+        verify_transport(path,expected=True,shield=True)
+        break
+    except Exception as error:
+        detail=_guard_detail(error)
+        if first_failure is None:first_failure=detail
+        if time.monotonic()>=deadline:
+            print("BLOCK_FOREGROUND_DETAIL_FIRST",*first_failure,flush=True)
+            print("BLOCK_FOREGROUND_DETAIL_LAST",*detail,flush=True)
+            raise RuntimeError("BLOCK_FOREGROUND_PREOPEN") from None
+        time.sleep(.25)
+subprocess.run([TS,"set","--shields-up=false"],check=True,timeout=5,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+try:
+    verify_transport(path,expected=True,shield=False,listener=True)
+except Exception as error:
+    print("BLOCK_FOREGROUND_POSTOPEN_DETAIL",*_guard_detail(error),flush=True)
+    raise RuntimeError("BLOCK_FOREGROUND_POSTOPEN") from None
