@@ -1,0 +1,160 @@
+{
+  "status": "INTERRUPTED_BY_OWNER_NO_RERUN",
+  "asof": "2026-12-14T01:35:42Z",
+  "source": "Instantanés déjà acquis avant interruption. Les PR sont celles de github.json à l’ouverture. Aucun rafraîchissement après l’ordre d’arrêt.",
+  "main": "81b8694ab33b12c9670fdd8053eff1047178bdfc",
+  "AGENTS_blob": "249e6b3433728474cd5f68ff8f4e6aa2bc1ec2e0",
+  "changes": {
+    "dev/m04-r3c-document-boundary-20261213": {
+      "before": "680394a40a6f242ab995309318b05d0f6aabb7cd",
+      "after": "c44a597135655101aeab514f0b688d14c7f65b7a"
+    },
+    "dev/m05-native-terminal-boundary-20261213": {
+      "before": "c7fb8a25d051887cf08191c817a42bfc5a8bf65f",
+      "after": "fb89b5c9115cdb3f7eb2195554c4b9a6e6983d03"
+    },
+    "m03/dev-pinned-read-status-20261213": {
+      "before": "d75c81f07c73e523e393a2287b7af0c10cdb23f1",
+      "after": "5ac6625d9bc0ffaf7c59b736ffb55c1d2f10fbe7"
+    },
+    "main": {
+      "before": "2ba2f9be47da8c557e71390984d9c3c3ffc5f2ab",
+      "after": "81b8694ab33b12c9670fdd8053eff1047178bdfc"
+    }
+  },
+  "issue_21_count": 303,
+  "last": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684649444",
+  "owner_anchors": [
+    7683974687,
+    7684114011,
+    7684363080
+  ],
+  "issue_21_delta": [
+    {
+      "id": 7684114011,
+      "at": "2026-12-14T01:00:21Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684114011"
+    },
+    {
+      "id": 7684116595,
+      "at": "2026-12-14T01:00:30Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684116595"
+    },
+    {
+      "id": 7684133430,
+      "at": "2026-12-14T01:01:32Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684133430"
+    },
+    {
+      "id": 7684133816,
+      "at": "2026-12-14T01:01:34Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684133816"
+    },
+    {
+      "id": 7684189279,
+      "at": "2026-12-14T01:04:56Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684189279"
+    },
+    {
+      "id": 7684201003,
+      "at": "2026-12-14T01:05:40Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684201003"
+    },
+    {
+      "id": 7684203272,
+      "at": "2026-12-14T01:05:48Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684203272"
+    },
+    {
+      "id": 7684215955,
+      "at": "2026-12-14T01:06:34Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684215955"
+    },
+    {
+      "id": 7684225240,
+      "at": "2026-12-14T01:07:08Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684225240"
+    },
+    {
+      "id": 7684236515,
+      "at": "2026-12-14T01:07:49Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684236515"
+    },
+    {
+      "id": 7684263975,
+      "at": "2026-12-14T01:09:28Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684263975"
+    },
+    {
+      "id": 7684275739,
+      "at": "2026-12-14T01:10:10Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684275739"
+    },
+    {
+      "id": 7684297911,
+      "at": "2026-12-14T01:11:27Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684297911"
+    },
+    {
+      "id": 7684323721,
+      "at": "2026-12-14T01:12:57Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684323721"
+    },
+    {
+      "id": 7684359897,
+      "at": "2026-12-14T01:15:03Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684359897"
+    },
+    {
+      "id": 7684363080,
+      "at": "2026-12-14T01:15:13Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684363080"
+    },
+    {
+      "id": 7684388134,
+      "at": "2026-12-14T01:16:42Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684388134"
+    },
+    {
+      "id": 7684422675,
+      "at": "2026-12-14T01:18:45Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684422675"
+    },
+    {
+      "id": 7684456412,
+      "at": "2026-12-14T01:20:46Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684456412"
+    },
+    {
+      "id": 7684484546,
+      "at": "2026-12-14T01:22:31Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684484546"
+    },
+    {
+      "id": 7684560974,
+      "at": "2026-12-14T01:27:12Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684560974"
+    },
+    {
+      "id": 7684584608,
+      "at": "2026-12-14T01:28:42Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684584608"
+    },
+    {
+      "id": 7684606247,
+      "at": "2026-12-14T01:30:05Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684606247"
+    },
+    {
+      "id": 7684643435,
+      "at": "2026-12-14T01:32:24Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684643435"
+    },
+    {
+      "id": 7684649444,
+      "at": "2026-12-14T01:32:46Z",
+      "url": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7684649444"
+    }
+  ],
+  "attempted_native_by_astra": false
+}
