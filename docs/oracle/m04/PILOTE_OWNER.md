@@ -41,7 +41,15 @@ Indices de pages à partir de zéro, deux pages maximum par invocation. Le premi
 
 Le même chercheur déterministe est raccordé à l'outil unique Hermes `jarvis_document_page`, option find OU index, vérification de tout le blob côté contrôleur et sortie bornée à trois extraits ; pas de revendication de couverture côté modèle. Natif complet encore expérimental. 
 
-## Pilote GitHub direct OWNER — livré sur Oracle, identité restreinte encore absente
+## Pilote GitHub direct OWNER — historique du 13 décembre 2026, statut actualisé
+
+**Actualisation du 14 décembre 2026 — ne pas rejouer la procédure historique ci-dessous pour admettre le runtime.** L'OWNER a rapporté deux lectures manuelles réussies de MANDAT.md (9167 octets, commit et blob épinglés, deux occurrences de INT01), corroborées sur le contenu par le connecteur de développement ; le PID, le journal brut et le code retour Oracle ne sont pas observés indépendamment. Voir le [reçu exact du relais](https://github.com/fahimahmedb/JARVIS/blob/8480f771924b92b7b098ba5fe3086d753c7c2e64/evidence/oracle/m04/RELAY_OWNER_LIVE_CREDENTIAL_20261213.md), blob `bc6667bc17fd1343f66cbc95a8811a0c6a044750`.
+
+Le PAT dédié existant `JARVIS-M04-read` a été restreint par l'OWNER après le [RED de configuration](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7698453445). La [preuve OWNER actualisée](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7698522296) rapporte : seul `fahimahmedb/JARVIS`, Contents et Metadata read-only, aucune permission utilisateur, expiration 2027-01-12. C'est une configuration conforme **sur preuve déclarée**, pas une lecture indépendante du compte, ni une preuve de l'identité effectivement utilisée par JARVIS. État présent du PAT et association au runtime non démontrés. Ne pas redemander les mêmes paramètres, créer/régénérer un jeton, utiliser le lien historique de création, tester une écriture réelle, ou transmettre sa valeur au chat.
+
+Le prochain geste n'est pas le pilote manuel : il faut une preuve d'admission du contrôleur indépendant, de sa garde M03/STOP et de sa lecture du reçu d'autorité protégé, puis une qualification de la livraison confinée du PAT existant à ce seul contrôleur dans une enveloppe autorisée. Le connecteur DEV ne peut pas s'y substituer. T04 reste `BLOCK_REAL_M04_ADMISSION`, T03 `NON_EXECUTED` ; aucune nouvelle manipulation OWNER demandée ici. Voir [état M04 après intégration du bridge](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7711406621) et [frontière M03](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7711170585).
+
+### Procédure historique du 13 décembre (conservée pour traçabilité, pas un ordre actuel)
 
 Nouvelle archive `/home/ubuntu/JARVIS-M04-live-d9196f1d/jarvis-m04-live.pyz` (dossier 0700, fichier 0600, UID1001), SHA256 `34f5a9e31fc6707ff9ca891d846338810f228129f3fe9823cb67aed1578ebafd`, 21298 octets. L'ancien pilote Mac offline reste intact. L'archive est utilisable sous `ubuntu` sur Oracle dans le terminal privé de l'OWNER, pas sous `jarvis-qual`, ni dans le modèle. Aucun service lancé.
 
