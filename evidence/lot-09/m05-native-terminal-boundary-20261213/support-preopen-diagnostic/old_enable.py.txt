@@ -1,0 +1,13 @@
+
+import sys,time,pathlib,subprocess
+path=pathlib.Path(sys.argv[1])
+deadline=time.monotonic()+7
+while True:
+    try:
+        verify_transport(path,expected=True,shield=True)
+        break
+    except Exception:
+        if time.monotonic()>=deadline:raise RuntimeError("BLOCK_FOREGROUND_PREOPEN")
+        time.sleep(.25)
+subprocess.run([TS,"set","--shields-up=false"],check=True,timeout=5,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+verify_transport(path,expected=True,shield=False,listener=True)
