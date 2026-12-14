@@ -18,7 +18,7 @@ CUMULATIVE_KEYS = ('usage_usec', 'throttled_usec', 'workingset_refault_file',
 
 
 def integer(value):
-    if type(value) is int and value >= 0:
+    if type(value) is int and 0 <= value < 10**20:
         return value
     if isinstance(value, str) and re.fullmatch(r'[0-9]{1,20}', value):
         return int(value)
@@ -61,6 +61,8 @@ def metrics(values):
         raw = values.get(filename)
         if raw is None:
             continue
+        if not isinstance(raw, str):
+            raise ValueError('invalid metric text')
         parsed = {}
         for line in raw.splitlines():
             key, val = line.split()
@@ -72,6 +74,8 @@ def metrics(values):
                 out[name] = parsed[name]
     raw = values.get('io.stat')
     if raw is not None:
+        if not isinstance(raw, str):
+            raise ValueError('invalid io.stat text')
         devices, seen = {}, set()
         complete = True
         for line in raw.splitlines():
@@ -98,6 +102,8 @@ def metrics(values):
         raw = values.get(name + '.pressure')
         if raw is None:
             continue
+        if not isinstance(raw, str):
+            raise ValueError('invalid pressure text')
         full = [line for line in raw.splitlines() if line.startswith('full ')]
         if len(full) != 1:
             raise ValueError('invalid full pressure counter')
