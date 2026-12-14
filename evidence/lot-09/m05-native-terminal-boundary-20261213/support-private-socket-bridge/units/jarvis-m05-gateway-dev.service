@@ -1,0 +1,9 @@
+# DUMMY for systemd-analyze verify only. Not a real server.
+[Unit]
+Description=DEV inert dummy gateway for unit syntax validation
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/true
+PrivateNetwork=yes
