@@ -1,5 +1,9 @@
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 from tools import m01_resource_report as report
 
 UNIT = 'jarvis-m02-model-fixture.service'
@@ -59,6 +63,51 @@ class ReportTests(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 report.summarize(raw)
 
+
+    def test_unsigned_counter_representation_bound(self):
+        maximum = 10**20 - 1
+        for value in (maximum, str(maximum)):
+            with self.subTest(value=value):
+                sample = row()
+                sample['values']['memory.peak'] = value
+                self.assertEqual(report.summarize(archive(sample))['runs'][0]
+                                 ['observed_peak_bytes'], maximum)
+        for value in (10**20, str(10**20)):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                sample = row()
+                sample['values']['memory.peak'] = value
+                report.summarize(archive(sample))
+
+    def test_malformed_optional_metrics_refuse_archive(self):
+        for key, value in (('cpu.stat', 42), ('memory.stat', {}),
+                           ('io.stat', {}), ('cpu.pressure', []),
+                           ('io.pressure', True), ('memory.pressure', 1)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                sample = row()
+                sample['values'][key] = value
+                report.summarize(archive(sample))
+        sample = row()
+        sample['values']['cpu.stat'] = None
+        self.assertFalse(report.summarize(archive(sample))['qualified'])
+
+    def test_cli_malformed_archive_refuses_both_formats(self):
+        malformed = (('memory.peak', 10**400),
+                     ('memory.peak', '1' + '0'*400), ('cpu.stat', 42),
+                     ('io.stat', {}), ('memory.pressure', []))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'fixture.jsonl'
+            for key, value in malformed:
+                sample = row()
+                sample['values'][key] = value
+                path.write_bytes(archive(sample))
+                for flags in ([], ['--json']):
+                    with self.subTest(key=key, flags=flags):
+                        result = subprocess.run(
+                            [sys.executable, '-B', report.__file__, str(path), *flags],
+                            capture_output=True, timeout=10)
+                        self.assertEqual(result.returncode, 2)
+                        self.assertEqual(result.stdout, b'')
+                        self.assertTrue(result.stderr.startswith(b'BLOCK_ARCHIVE: '))
 
     def test_interval_deltas_not_totals(self):
         a,b = row(1,50), row(2000000001,80)
