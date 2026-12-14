@@ -37,7 +37,7 @@ The above exception was the direct cause of the following exception:
 Traceback (most recent call last):
   File "/tmp/m01-overcap.AtN6JD/tests/test_m01_resource_report.py", line 106, in test_over_limit_peak_preserves_oom_precedence
     r = report.summarize(archive(row(1,105,1,1)))['runs'][0]
-        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/tmp/m01-overcap.AtN6JD/tools/m01_resource_report.py", line 172, in summarize
     raise ValueError('invalid snapshot line ' + str(number)) from exc
 ValueError: invalid snapshot line 1
