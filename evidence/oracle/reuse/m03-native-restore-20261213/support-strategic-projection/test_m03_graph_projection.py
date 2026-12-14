@@ -32,6 +32,8 @@ class ProjectionTest(unittest.TestCase):
         self.conn.executescript('''
           CREATE TABLE tasks(id TEXT PRIMARY KEY, title TEXT NOT NULL, status TEXT NOT NULL,
             project_id TEXT, tenant TEXT, current_run_id INTEGER, claim_lock TEXT, worker_pid INTEGER);
+          CREATE TABLE task_runs(id INTEGER PRIMARY KEY, task_id TEXT NOT NULL, status TEXT NOT NULL,
+            ended_at INTEGER, claim_lock TEXT, claim_expires INTEGER, worker_pid INTEGER);
           CREATE TABLE task_links(parent_id TEXT NOT NULL, child_id TEXT NOT NULL,
             PRIMARY KEY(parent_id,child_id));
         ''')
@@ -96,6 +98,33 @@ class ProjectionTest(unittest.TestCase):
         self.assertEqual(r['open_claims'], ['A'])
         self.assertEqual(r['recheck_lower_bound'], ['A','B','C'])
         self.assertNotIn('DO-NOT-EXPOSE', repr(r))
+
+    def test_dangling_run_ledger_requires_reconcile(self):
+        self.conn.execute("INSERT INTO task_runs VALUES(1,'A','running',NULL,'PRIVATE-LOCK',123,456)")
+        self.conn.execute("INSERT INTO task_runs VALUES(2,'D','done',NULL,NULL,NULL,NULL)")
+        self.conn.commit()
+        r = self.call()
+        self.assertEqual(r['status'], 'RECONCILE')
+        self.assertEqual(r['open_claims'], ['A','D'])
+        self.assertEqual(r['recheck_lower_bound'], ['A','B','C','D'])
+        self.assertNotIn('PRIVATE-LOCK', repr(r))
+        self.assertEqual(r['quiescence'], 'UNKNOWN')
+
+    def test_closed_run_retains_metadata_without_proving_quiescence(self):
+        self.conn.execute("INSERT INTO task_runs VALUES(1,'A','done',123,'PRIVATE-LOCK',NULL,456)")
+        self.conn.execute("INSERT INTO task_runs VALUES(2,'SECRET-OTHER-TENANT','running',NULL,'SECRET',123,456)")
+        self.conn.commit()
+        r = self.call()
+        self.assertEqual(r['status'], 'DEV_GRAPH_ONLY')
+        self.assertEqual(r['open_claims'], [])
+        self.assertEqual(r['quiescence'], 'UNKNOWN')
+        self.assertNotIn('PRIVATE-LOCK', repr(r))
+        self.assertNotIn('SECRET', repr(r))
+
+    def test_missing_native_run_ledger_unknown(self):
+        self.conn.execute('DROP TABLE task_runs')
+        self.conn.commit()
+        self.assertEqual(self.call()['status'], 'UNKNOWN')
 
     def test_cycle_returns_unknown(self):
         self.conn.execute("INSERT INTO task_links VALUES('C','A')")
