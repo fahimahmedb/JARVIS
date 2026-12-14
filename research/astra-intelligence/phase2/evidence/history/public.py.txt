@@ -1,0 +1,10 @@
+import concurrent.futures as cf,urllib.request,re,html
+urls=['https://www.itl.nist.gov/div898/handbook/pri/section3/pri333.htm','https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm','https://arxiv.org/abs/1706.03762','https://arxiv.org/abs/2002.06251','https://arxiv.org/abs/2210.03629','https://arxiv.org/abs/1706.04599','https://arxiv.org/abs/2207.07032','https://arxiv.org/abs/2305.18403','https://arxiv.org/abs/2309.08632','https://arxiv.org/abs/2305.14314','https://arxiv.org/abs/2209.07753','https://arxiv.org/abs/2306.05685','https://arxiv.org/abs/2401.10774','https://arxiv.org/abs/2405.14430','https://arxiv.org/abs/2402.03300']
+def read(url):
+ try:
+  s=urllib.request.urlopen(url,timeout=12).read(500000).decode()
+  t=html.unescape(re.search('<title>(.*?)</title>',s,re.S|re.I)[1])
+  print(url,' '.join(t.split()))
+  open(url.split('/')[-1]+'.txt','w').write(' '.join(html.unescape(re.sub('<[^>]*>',' ',s)).split()))
+ except Exception as e: print(url,e)
+with cf.ThreadPoolExecutor(4) as pool:list(pool.map(read,urls))

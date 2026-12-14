@@ -1,0 +1,387 @@
+{
+  "platform": "x86_64",
+  "python": "3.12.14",
+  "model": false,
+  "portfolio": {
+    "cases": 4000,
+    "feasible": 3338,
+    "ties": 285,
+    "joint_changes_value": 274,
+    "sum_avoided_loss": 944,
+    "disagreements": 0,
+    "overestimated_by_ablation": 323,
+    "infeasible": 662
+  },
+  "artificial_interactions": {
+    "eligible": 3338,
+    "regressions": 272,
+    "sum_loss": 713
+  },
+  "delay": {
+    "tables": 4000,
+    "mismatch": 0,
+    "positive_without_delay": 625,
+    "positive_after_expiry_and_cost": 135,
+    "reversal_to_loss": 449
+  },
+  "selection": {
+    "perfect": {
+      "sets": 8,
+      "first_correct": 4,
+      "vote_correct": 4,
+      "first_checked_correct": 7,
+      "best_checked_correct": 7,
+      "checked_wrong": 0,
+      "abstain": 1,
+      "missed_available": 0
+    },
+    "wrong_unit": {
+      "sets": 8,
+      "first_correct": 4,
+      "vote_correct": 4,
+      "first_checked_correct": 0,
+      "best_checked_correct": 0,
+      "checked_wrong": 7,
+      "abstain": 1,
+      "missed_available": 1
+    },
+    "incomplete": {
+      "sets": 8,
+      "first_correct": 4,
+      "vote_correct": 4,
+      "first_checked_correct": 0,
+      "best_checked_correct": 0,
+      "checked_wrong": 0,
+      "abstain": 8,
+      "missed_available": 7
+    },
+    "none": {
+      "sets": 8,
+      "first_correct": 4,
+      "vote_correct": 4,
+      "first_checked_correct": 0,
+      "best_checked_correct": 0,
+      "checked_wrong": 0,
+      "abstain": 8,
+      "missed_available": 7
+    }
+  },
+  "fictional_interaction": {
+    "violations": [],
+    "cells": {
+      "00": {
+        "n": 8,
+        "outcomes": {
+          "wrong": 8
+        },
+        "usage": [
+          400,
+          8,
+          800
+        ],
+        "human_ms": null
+      },
+      "01": {
+        "n": 8,
+        "outcomes": {
+          "wrong": 8
+        },
+        "usage": [
+          400,
+          8,
+          800
+        ],
+        "human_ms": null
+      },
+      "10": {
+        "n": 8,
+        "outcomes": {
+          "wrong": 8
+        },
+        "usage": [
+          400,
+          8,
+          800
+        ],
+        "human_ms": null
+      },
+      "11": {
+        "n": 8,
+        "outcomes": {
+          "success": 8
+        },
+        "usage": [
+          400,
+          8,
+          800
+        ],
+        "human_ms": null
+      }
+    },
+    "promotion": false,
+    "effects": [
+      {
+        "factors": [
+          "E"
+        ],
+        "delta": 0.5,
+        "parents": 4,
+        "positive": 4,
+        "negative": 0
+      },
+      {
+        "factors": [
+          "F29"
+        ],
+        "delta": 0.5,
+        "parents": 4,
+        "positive": 4,
+        "negative": 0
+      },
+      {
+        "factors": [
+          "E",
+          "F29"
+        ],
+        "delta": 1.0,
+        "parents": 4,
+        "positive": 4,
+        "negative": 0
+      }
+    ]
+  },
+  "costs": {
+    "portfolio6": {
+      "n_per_pass": 16,
+      "wall_us": 117.492,
+      "cpu_us": 117.577,
+      "min_us": 113.939,
+      "max_us": 136.939,
+      "python_peak_bytes": 6809
+    },
+    "subsets6": {
+      "n_per_pass": 8,
+      "wall_us": 273.82,
+      "cpu_us": 273.897,
+      "min_us": 262.06,
+      "max_us": 329.025,
+      "python_peak_bytes": 17688
+    },
+    "permutations6": {
+      "n_per_pass": 2,
+      "wall_us": 2037.932,
+      "cpu_us": 2038.405,
+      "min_us": 1909.851,
+      "max_us": 2150.807,
+      "python_peak_bytes": 15728
+    },
+    "impact3": {
+      "n_per_pass": 256,
+      "wall_us": 9.85,
+      "cpu_us": 9.855,
+      "min_us": 9.243,
+      "max_us": 12.006,
+      "python_peak_bytes": 1856
+    },
+    "critical3": {
+      "n_per_pass": 128,
+      "wall_us": 22.345,
+      "cpu_us": 22.094,
+      "min_us": 20.702,
+      "max_us": 26.041,
+      "python_peak_bytes": 2208
+    },
+    "premortem": {
+      "n_per_pass": 256,
+      "wall_us": 11.051,
+      "cpu_us": 11.055,
+      "min_us": 10.43,
+      "max_us": 14.293,
+      "python_peak_bytes": 1992
+    },
+    "recourse": {
+      "n_per_pass": 128,
+      "wall_us": 23.874,
+      "cpu_us": 23.882,
+      "min_us": 22.724,
+      "max_us": 25.494,
+      "python_peak_bytes": 2336
+    },
+    "alternatives": {
+      "n_per_pass": 256,
+      "wall_us": 10.955,
+      "cpu_us": 10.958,
+      "min_us": 10.367,
+      "max_us": 12.01,
+      "python_peak_bytes": 2296
+    },
+    "wait": {
+      "n_per_pass": 128,
+      "wall_us": 25.474,
+      "cpu_us": 25.476,
+      "min_us": 25.161,
+      "max_us": 29.269,
+      "python_peak_bytes": 4912
+    },
+    "effort100": {
+      "n_per_pass": 32,
+      "wall_us": 83.588,
+      "cpu_us": 83.612,
+      "min_us": 79.763,
+      "max_us": 91.642,
+      "python_peak_bytes": 11312
+    },
+    "select": {
+      "n_per_pass": 512,
+      "wall_us": 3.179,
+      "cpu_us": 3.18,
+      "min_us": 3.038,
+      "max_us": 3.415,
+      "python_peak_bytes": 1264
+    },
+    "route": {
+      "n_per_pass": 512,
+      "wall_us": 2.246,
+      "cpu_us": 2.247,
+      "min_us": 2.078,
+      "max_us": 2.455,
+      "python_peak_bytes": 992
+    },
+    "fee": {
+      "n_per_pass": 512,
+      "wall_us": 0.595,
+      "cpu_us": 0.595,
+      "min_us": 0.574,
+      "max_us": 0.793,
+      "python_peak_bytes": 112
+    },
+    "feedback": {
+      "n_per_pass": 16,
+      "wall_us": 153.073,
+      "cpu_us": 152.365,
+      "min_us": 148.875,
+      "max_us": 162.952,
+      "python_peak_bytes": 7482
+    },
+    "claims": {
+      "n_per_pass": 512,
+      "wall_us": 2.55,
+      "cpu_us": 2.551,
+      "min_us": 2.363,
+      "max_us": 3.001,
+      "python_peak_bytes": 456
+    },
+    "visibility": {
+      "n_per_pass": 512,
+      "wall_us": 1.303,
+      "cpu_us": 1.304,
+      "min_us": 1.282,
+      "max_us": 1.59,
+      "python_peak_bytes": 1352
+    },
+    "exposure": {
+      "n_per_pass": 512,
+      "wall_us": 1.947,
+      "cpu_us": 1.948,
+      "min_us": 1.922,
+      "max_us": 2.139,
+      "python_peak_bytes": 688
+    },
+    "derive20": {
+      "n_per_pass": 128,
+      "wall_us": 30.981,
+      "cpu_us": 30.992,
+      "min_us": 28.323,
+      "max_us": 33.104,
+      "python_peak_bytes": 3816
+    },
+    "transfer": {
+      "n_per_pass": 512,
+      "wall_us": 2.216,
+      "cpu_us": 2.217,
+      "min_us": 2.097,
+      "max_us": 3.075,
+      "python_peak_bytes": 2824
+    },
+    "discriminate": {
+      "n_per_pass": 64,
+      "wall_us": 51.517,
+      "cpu_us": 51.526,
+      "min_us": 50.375,
+      "max_us": 65.664,
+      "python_peak_bytes": 2416
+    },
+    "mutation": {
+      "n_per_pass": 512,
+      "wall_us": 3.453,
+      "cpu_us": 3.455,
+      "min_us": 3.337,
+      "max_us": 3.608,
+      "python_peak_bytes": 2200
+    },
+    "temporal": {
+      "n_per_pass": 512,
+      "wall_us": 4.845,
+      "cpu_us": 4.846,
+      "min_us": 4.714,
+      "max_us": 5.129,
+      "python_peak_bytes": 1120
+    },
+    "assignment": {
+      "n_per_pass": 64,
+      "wall_us": 49.461,
+      "cpu_us": 49.485,
+      "min_us": 44.347,
+      "max_us": 58.414,
+      "python_peak_bytes": 3402
+    },
+    "packing_proxy": {
+      "n_per_pass": 64,
+      "wall_us": 52.629,
+      "cpu_us": 52.638,
+      "min_us": 51.727,
+      "max_us": 56.169,
+      "python_peak_bytes": 4290
+    },
+    "hosts": {
+      "n_per_pass": 512,
+      "wall_us": 1.272,
+      "cpu_us": 1.272,
+      "min_us": 1.208,
+      "max_us": 1.307,
+      "python_peak_bytes": 552
+    },
+    "factorial32": {
+      "n_per_pass": 16,
+      "wall_us": 200.501,
+      "cpu_us": 199.928,
+      "min_us": 198.195,
+      "max_us": 215.54,
+      "python_peak_bytes": 9812
+    },
+    "paired6_draws100": {
+      "n_per_pass": 8,
+      "wall_us": 474.879,
+      "cpu_us": 474.148,
+      "min_us": 452.549,
+      "max_us": 523.725,
+      "python_peak_bytes": 8406
+    },
+    "apportion": {
+      "n_per_pass": 512,
+      "wall_us": 2.267,
+      "cpu_us": 2.268,
+      "min_us": 2.175,
+      "max_us": 2.571,
+      "python_peak_bytes": 888
+    },
+    "calibration": {
+      "n_per_pass": 256,
+      "wall_us": 12.837,
+      "cpu_us": 12.84,
+      "min_us": 12.015,
+      "max_us": 15.015,
+      "python_peak_bytes": 2688
+    }
+  }
+}

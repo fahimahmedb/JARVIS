@@ -1,0 +1,62 @@
+{
+  "provenance": "Transcription de la sortie affichée le 2026-12-14 vers 01:35 UTC, avant interruption. Aucun rejeu. SHA du code 6b9846978fe015e2ae91a37404531242d0b865bd. Les champs mémoire et F29 inchangés sont repris du fichier skill-view.json et figurent ici pour continuité.",
+  "registry": "UPSTREAM_MODULE_DISPATCH",
+  "M01_M04_F29": {
+    "views": [
+      "9db92c3ae3130b61fd845f246f98d70737ce9ecd8e8af8967d31bd7aa6502429",
+      "9db92c3ae3130b61fd845f246f98d70737ce9ecd8e8af8967d31bd7aa6502429",
+      "9db92c3ae3130b61fd845f246f98d70737ce9ecd8e8af8967d31bd7aa6502429"
+    ],
+    "scope_cleanup": true,
+    "reader_calls": 3,
+    "ordered_tool_sha256": "90449b1054021082c2152cc9c99f585ed58b3f31df7475cbcb94142e2ab4856f",
+    "rendered_system_double": true,
+    "body_pins": [
+      "3272793d6f5dc8959f5306e11d8a6908fc945ed9740a3bd6e4897bd26af2b920",
+      "320033327eb03d4e4f9bfcd07cc0c6e31c87811006fdc945b7a119e36ff8b21f",
+      "3272793d6f5dc8959f5306e11d8a6908fc945ed9740a3bd6e4897bd26af2b920"
+    ],
+    "body_bytes": [1046, 3083, 1046],
+    "contrast": "EXPOSURE_ONLY",
+    "additional_system": "INCOMPARABLE",
+    "stale_schema": "TOOL_DRIFT",
+    "exact_tokens": null,
+    "model": false,
+    "native_admission": false
+  },
+  "memory": {
+    "same_size": "STALE_RENDER",
+    "stale_replacement_refused": true,
+    "unrelated_preserved": true,
+    "restored_disk": "f78dd8327595a9686e82c53cbc8e7b7e52642a2163ef16a0e9c4e456919f877d",
+    "restored_prompt": "dd6569b522099bb59cb1039d46d0ce7b9e02bad820f0f745b024ece6140af3d2",
+    "fresh_load_equal": true,
+    "revoked": "BLOCK",
+    "policy_test": false
+  },
+  "first_turn": {
+    "same_name": true,
+    "upstream_content_changed": true,
+    "altered": "TOOL_DRIFT",
+    "exact": "FIRST_BODY_ONLY",
+    "dispatch": false,
+    "body_double": true
+  },
+  "exact": "fef109d8f0a331e4ea6910643405b0ef4b02af853c2cbfa7bba06641df7ce4bb",
+  "body_bytes": 2023,
+  "full_json_bytes": 2657,
+  "stub_bytes": 379,
+  "dedup": true,
+  "after_replacement": "FULL",
+  "after_reset": "FULL",
+  "fresh_session": "FULL",
+  "same_size_change": "DRIFT",
+  "restored": "EXPOSURE_ONLY",
+  "disabled_refused": true,
+  "empty_profile_before_after": true,
+  "observed_preprocessing": 7,
+  "counter_double_events": 12,
+  "blocked_events": [],
+  "model": false,
+  "qualification": false
+}

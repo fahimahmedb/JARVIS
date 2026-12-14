@@ -1,0 +1,10 @@
+import concurrent.futures as cf,urllib.request,re,html
+urls=['https://arxiv.org/abs/'+a for a in '2303.11366 2303.17651 2310.05736 2310.06839 2403.14469 2402.17753 2007.08972 2107.07511 2305.10601 2309.02427 2406.12045 2304.03442 2402.00838 2002.09074 2108.00055 2211.10435 2211.12588 2305.14251 2307.11760'.split()]
+def read(url):
+ try:
+  s=urllib.request.urlopen(url,timeout=12).read(500000).decode()
+  t=html.unescape(re.search('<title>(.*?)</title>',s,re.S|re.I)[1])
+  print(url,' '.join(t.split()))
+  open(url.split('/')[-1]+'.txt','w').write(' '.join(html.unescape(re.sub('<[^>]*>',' ',s)).split()))
+ except Exception as e: print(url,e)
+with cf.ThreadPoolExecutor(4) as pool:list(pool.map(read,urls))
