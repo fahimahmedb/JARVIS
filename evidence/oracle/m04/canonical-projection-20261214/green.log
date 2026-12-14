@@ -1,0 +1,10 @@
+test_canonical_multibyte_cut_unchanged (test_m04_canonical_projection.CanonicalProjectionTests.test_canonical_multibyte_cut_unchanged) ... ok
+test_corrupt_content_is_not_normalized_into_success (test_m04_canonical_projection.CanonicalProjectionTests.test_corrupt_content_is_not_normalized_into_success) ... ok
+test_short_authenticated_alternate_cuts (test_m04_canonical_projection.CanonicalProjectionTests.test_short_authenticated_alternate_cuts) ... ok
+test_utf8_near_page_boundary_and_underfilled_cut (test_m04_canonical_projection.CanonicalProjectionTests.test_utf8_near_page_boundary_and_underfilled_cut) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+PROCESS_EXIT=0
