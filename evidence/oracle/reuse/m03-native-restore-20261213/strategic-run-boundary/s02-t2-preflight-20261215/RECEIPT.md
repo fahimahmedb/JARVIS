@@ -8,7 +8,7 @@
 - Besoins M03 : docs/oracle/m03/02_BESOINS.md, blob 7518571772fd10f4e139e791abcfb44eb21eda7e.
 - SFD M03 : docs/oracle/m03/03_SFD.md, blob 99a8fec59204f49cb4bcb69516afae1b39f4db23.
 - Stratégie T2 : docs/oracle/m03/04_STRATEGIE_TESTS.md, blob e03be74f55af497bd16dfaa9f65863d69dd3bea7.
-- Lot isolé du préflight S01/T1 existant ; aucun fichier de PR20, de M05/M06 ou d'un autre titulaire modifié.
+- Lot distinct du préflight S01/T1 et de F24/R4 ; complémentaire, mais dans la même famille S02, du test de graphe S02/S04/S01 #7734619454 (invalidation de a et descendants, conservation de z). Scénario T2 différent ; ce reçu ne remplace pas ce test et ne constitue pas une qualification du projecteur produit. Aucun fichier de PR20, de M05/M06 ou d'un autre titulaire modifié.
 - Aucun code produit, Astra, Hermes, modèle, runtime, hôte, projet réel, permission, service ou effet partagé utilisé.
 - Aucune modification de main ou d'ETAT.md ; aucune fusion, activation ou dépense.
 
