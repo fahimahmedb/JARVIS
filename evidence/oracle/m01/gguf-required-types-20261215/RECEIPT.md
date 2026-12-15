@@ -4,7 +4,7 @@
 
 ## Subject and isolation
 
-- Base `main`: `b6efae1fdc6cbc9824930b95c6a68a7d07e8cc13`.
+- PR base snapshot: `b6efae1fdc6cbc9824930b95c6a68a7d07e8cc13`; current `main` at last reconciliation: `ef62ddc8e85b41f7a168044410ff09cee158edb1`.
 - Source baseline `tools/m01_gguf_vocab_metadata.py`: blob `836942112f54a7a1f3d7e3eab69504ffea4fc32d`.
 - Test baseline `tests/test_m01_gguf_vocab_metadata.py`: blob `e24e534acdad9a7eaaaa5a72739edc818175ac58`.
 - Candidate source: blob `8db9b2bc8caec50b134bd8c103072124d67049da`.
@@ -27,10 +27,14 @@ The baseline accepted three malformed synthetic fixtures: wrong type for `genera
 - GREEN: 6 methods, 0 failures, 0 errors, 0.003 s on Python 3.13.5.
 - The existing no-tensor-read assertion remains green: the stream ends at the metadata boundary; descriptor/data sentinel bytes are not consumed.
 
+## Counterexample challenge
+
+A synthetic optional GGUF bool metadata value encoded as `0x02` is accepted by the candidate. This was challenged against the exact pinned upstream reader rather than rejected speculatively: `ggml/src/gguf.cpp` lines 316–323 reads an `int8_t` and assigns `tmp != 0`; line 601 dispatches `GGUF_TYPE_BOOL` through that reader. The pinned runtime therefore also treats nonzero as true. Python 3.13.5 targeted run against candidate source blob `8db9b2bc8caec50b134bd8c103072124d67049da`: 193 metadata bytes consumed, tensor sentinel left unread, `qualified=false`. **Decision: `NO_CHANGE_REQUIRED` for this counterexample**; no bool restriction was added because it would diverge from the pinned reader.
+
 ## Boundaries
 
 - No model or tensor data was loaded; no native tokenizer or inference was executed.
-- No Oracle/AMD/Mac host, Quant service, process, permission, service, network, purchase or external project was touched.
+- No Oracle/AMD/Mac host, Quant service, runtime process, permission, service, model/network call, purchase or external project was touched. GitHub API was used only to read/publish repository objects.
 - `qualified=false` remains unchanged. This is parser correctness only, not a model or runtime qualification.
 - The `ETAT.md` entry exists only on this isolated PR branch; `main` remains unchanged. No merge or promotion is included; do not infer old-thread cessation or shared-state quiescence.
 
