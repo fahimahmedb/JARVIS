@@ -204,7 +204,7 @@
     "M04 must independently review the candidate and run the archived reproducer on the exact checkout before any adoption."
   ],
   "full_document_result_benchmark": {
-    "method": "AB/BA paired wall-clock comparisons of current bridge.document_result baseline vs candidate wrapper; 80 pairs per profile/query-count, median and p95",
+    "method": "AB/BA paired wall-clock comparisons of a scratch copy of the exact pinned bridge.document_result structure and pinned memory page/verification functions vs the candidate wrapper; synthetic reader; 80 pairs per profile/query-count, median and p95",
     "groups": 10,
     "total_pairs": 800,
     "includes": [
@@ -335,6 +335,9 @@
         "baseline_p95_ms": 148.387182,
         "candidate_p95_ms": 67.782504
       }
-    }
-  }
+    },
+    "execution_scope": "Scratch execution of source-copied controller/page/verification functions, not an import/run of the repository package. controller_repro.py is the durable exact-checkout reproducer and remains unexecuted in this session.",
+    "mission_end_to_end": "UNKNOWN / PARK"
+  },
+  "stop_limitation": "One str.find call is not preemptible; on a single line it can scan up to MAX_BYTES (1 MiB) before the next callback. The candidate polls between query scans for long lines; there is no 64 KiB intra-line STOP latency guarantee."
 }
