@@ -7,7 +7,7 @@ Périmètre : revue documentaire/source-scoped du candidat R08, sans adoption ni
 
 - `PASS_SCOPE_M06_CONSUMER_REVIEW_WELL_FORMED_FINITE_DOMAIN`
 - `NO_CHANGE_REQUIRED_FOR_VALID_DAG_DOMAIN`
-- `PARK_ADOPTION_PENDING_INPUT_SHAPE_GUARD_AND_REMAINING_CONSUMER_REVIEW`
+- `PARK_ADOPTION_PENDING_INPUT_SHAPE_GUARD_AND_M02_REVIEW`
 
 La preuve R08 est utile à conserver pour la qualification synthétique finie de `predict` / `discriminate`. Elle ne démontre ni causalité réelle, ni validité des hypothèses, ni utilité en production, ni expertise F29, ni capacité active de JARVIS.
 
@@ -43,6 +43,6 @@ Correction minimale proposée au propriétaire R08 : valider `all(type(m) is dic
 - Le défaut de forme invalide n'invalide pas la comparaison à l'oracle sur le domaine bien formé testé ; il limite la robustesse de l'interface d'entrée.
 - La source Astra III reste sur sa branche de recherche ; elle n'est pas présente dans le HEAD `main` examiné. Cette qualification ne constitue donc pas une intégration à `main`.
 - La revue M06 est scoped ; aucune revue M02, adoption, merge, promotion ou activation n'est revendiquée.
-- Prochaine action : R08 peut appliquer le garde minimal et ajouter le test de forme invalide ; M02 peut effectuer sa revue consommateur distincte si elle reste requise. Reconsidérer l'adoption seulement sur les nouveaux SHA et le reçu actualisé.
+- Prochaine action : R08 peut appliquer le garde minimal et ajouter le test de forme invalide ; La revue consommateur M02 n'est pas observée ici ; elle reste à effectuer avant toute adoption si le parcours l'exige. Reconsidérer l'adoption seulement sur les nouveaux SHA et le reçu actualisé.
 
-Aucun code R08, `main`, ETAT, PR28, PR90, runtime, modèle, Oracle, service Quant, permission, coût, donnée de projet ou activation n'a été modifié par cette revue.
+Aucun code R08, code source de `main`, PR28, PR90, runtime, modèle, Oracle, service Quant, permission, coût, donnée de projet ou activation n'a été modifié. Ce commit est evidence-only ; ETAT n'est pas modifié dans cette branche.
