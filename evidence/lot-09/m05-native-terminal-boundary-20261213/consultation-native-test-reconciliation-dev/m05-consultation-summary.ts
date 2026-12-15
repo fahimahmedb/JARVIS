@@ -11,6 +11,8 @@ const hex = (v: unknown, length: number): v is string => typeof v === 'string' &
 // distinct literal queries and three last matching lines per query.
 const M04_MAX_SOURCE_BYTES = 1024 * 1024
 const M04_MAX_SEGMENTS = 65
+const M04_DOCUMENT_SEGMENT_BYTES = 16384
+const M04_MIN_SEGMENT_BYTES = M04_DOCUMENT_SEGMENT_BYTES - 3
 const M04_MIN_SEARCHES = 1
 const M04_MAX_SEARCHES = 4
 const M04_MAX_QUERY_CODEPOINTS = 128
@@ -24,6 +26,13 @@ function validQuery(value: unknown): value is string {
     const cp = ch.codePointAt(0)!
     return cp >= 32 && cp !== 127 && !(cp >= 0xd800 && cp <= 0xdfff)
   })
+}
+function validSegmentGeometry(sourceBytes: unknown, segmentCount: unknown): boolean {
+  if (!integer(sourceBytes) || !integer(segmentCount)) return false
+  if (segmentCount === 0) return sourceBytes === 0
+  return (segmentCount - 1) * M04_MIN_SEGMENT_BYTES + 1 <= sourceBytes
+    && sourceBytes <= segmentCount * M04_DOCUMENT_SEGMENT_BYTES
+    && (segmentCount <= 1 || sourceBytes >= (segmentCount - 2) * M04_MIN_SEGMENT_BYTES + M04_DOCUMENT_SEGMENT_BYTES + 1)
 }
 function firstLiteralOffset(text: string, query: string): number {
   const hay = Array.from(text), needle = Array.from(query)
@@ -49,6 +58,7 @@ export function summarizeProjection(input: unknown): DocumentSummary {
       || !hex(d.source_sha256, 64) || !integer(d.source_bytes) || d.source_bytes > M04_MAX_SOURCE_BYTES
       || !integer(d.segment_count) || d.segment_count > M04_MAX_SEGMENTS
       || ((d.source_bytes === 0) !== (d.segment_count === 0)) || d.segment_count > d.source_bytes
+      || !validSegmentGeometry(d.source_bytes, d.segment_count)
       || d.controller_coverage !== 'COMPLETE_VERIFIED' || d.model_coverage !== 'EXCERPTS_ONLY'
       || d.search_semantics !== 'CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE' || !Array.isArray(d.searches)
       || d.searches.length < M04_MIN_SEARCHES || d.searches.length > M04_MAX_SEARCHES) return unknown()

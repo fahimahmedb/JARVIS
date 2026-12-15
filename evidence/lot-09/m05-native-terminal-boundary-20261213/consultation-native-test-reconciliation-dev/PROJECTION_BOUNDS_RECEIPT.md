@@ -100,3 +100,23 @@ All six source/test/fixture Git blob identities now match the fetched branch blo
 - core `3199bb1029367c2a2d446aaf3c827e304f358c06`
 
 Final byte-exact rerun: 24/24 tests passed, exit 0; full stdout SHA-256 `577c6b84736c9d5b6f2482aa6260870ffc258c95bb7da3a77b8dbb17857dcfda`. Strict TypeScript check again exited 0 with no diagnostics. The earlier GREEN hash `8606da4a730d5383fba72e4ac82646e00e92fcf3187eabd1f6d4fd6208fd5e5a` is retained only as historical, non-byte-exact scratch output and is not the final proof.
+
+## Independent segment-geometry counterexample and correction (15 December 2026)
+
+A second consumer-boundary challenge found that M05 checked only `segment_count <= 65`, `segment_count <= source_bytes`, and empty/non-empty consistency. It did not enforce the necessary source-byte geometry already checked by the current M04 producer.
+
+Exact producer sources on current main:
+- `jarvis/memory.py`, blob `74fe8113f3512d58450d3342d33ed8cdaebd8d56`: `DOCUMENT_SEGMENT_BYTES=16384`; `MAX_DOCUMENT_SEGMENTS=(MAX_BYTES + DOCUMENT_SEGMENT_BYTES - 4)//(DOCUMENT_SEGMENT_BYTES - 3)=65`.
+- `jarvis/hermes_document.py`, blob `e77afaed5b0722eb708af82a577d1851cda19d8b`, `_checked_projection` lines 127–130: for non-empty count `n`, `(n-1)*16381+1 <= source_bytes <= n*16384`; for `n>1`, also `source_bytes >= (n-2)*16381+16385`.
+
+RED reproduction against the exact prior M05 parser blob `b573c1cc569bee5861a7efadec955a1d95e93c02`: a 16,442-byte source with 3 segments (impossible under the producer's minimum segment geometry) returned `summary.kind='reported'` and `canDiscloseProjection=true`. Four targeted tests yielded 2 pass / 2 fail; stdout SHA-256 `dbdf72ebda2853a2c46b375354f5679aeec6326eb70208f7a78f135af36a5336`.
+
+Minimal correction: add `validSegmentGeometry` to the M05 summary guard, mirroring the producer's necessary interval constraints. It does not claim to reconstruct or authenticate segment contents. Empty source remains 0 bytes / 0 segments; a valid empty source with one query and zero hits remains accepted.
+
+GREEN after correction:
+- Exact existing M05 suites plus new segment-geometry suite: 28/28 PASS, Node 22.16.0, exit 0; stdout SHA-256 `020ae18265a6fcfd5a621244852c79c3c82b9a6017f95c4c8f08eb284dec0109`.
+- Strict TypeScript 5.8.3 check against the unchanged exact core: exit 0, no diagnostics.
+- The prior R07 synthetic M04 projection (52,412 bytes / 4 segments, blob `23ceecb840435bb2d10b76d58b74192d1b6ac917`) remains reportable and detail-disclosable.
+- New boundary tests accept feasible sizes/counts and reject impossible low/high pairs in both summary and raw-detail paths.
+
+Final changed parser blob: `3ea583c7b8359c851c5e843c3b935ed8a1dac6da`. Existing core and previous test blobs remain unchanged. No producer, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains DRAFT; independent review and any rebase/integration remain separate.
