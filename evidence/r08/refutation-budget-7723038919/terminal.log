@@ -1,0 +1,19 @@
+PIN helpers.part 255 aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN mutate.part 1060 537ced210f66dfe938a76a76bdb76458e482cbfa
+PID 1050 PYTHON 3.13.5
+test_critical_priority_and_unresolved (__main__.Refutation.test_critical_priority_and_unresolved) ... ok
+test_minimum_count_is_not_minimum_cost (__main__.Refutation.test_minimum_count_is_not_minimum_cost) ... ok
+test_oracle_256_and_permutation (__main__.Refutation.test_oracle_256_and_permutation) ... ok
+test_overlap_defeats_ratio_greedy (__main__.Refutation.test_overlap_defeats_ratio_greedy) ... ok
+test_zero_budget_reserve_and_types (__main__.Refutation.test_zero_budget_reserve_and_types) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.075s
+
+OK
+COUNT reference_cost=9 candidate_cost=4 coverage=4 unresolved=equiv
+ENUM 256 parity, 256 permutation checks, incomplete_critical 98
+GREEDY coverage=5 exact=6 budget=4
+PIN helpers.part 255 aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN mutate.part 1060 537ced210f66dfe938a76a76bdb76458e482cbfa
+PIPE_EXIT=0

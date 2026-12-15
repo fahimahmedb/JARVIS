@@ -1,0 +1,30 @@
+def mutate(checks, variants):
+    """Smallest diagnostic subset covering all detected DEV mutations.
+    A surviving, possibly equivalent, mutant remains unresolved."""
+    require(
+        type(checks) is dict
+        and 1 <= len(checks) <= 12
+        and type(variants) is dict
+        and 1 <= len(variants) <= 64
+    )
+    keys = sorted(checks)
+    detected = {}
+    for test, oracle in checks.items():
+        require(label(test) and type(oracle) is bool)
+        require(
+            all(
+                label(k) and v.keys() == checks.keys() and type(v[test]) is bool
+                for k, v in variants.items()
+            )
+        )
+        detected[test] = {k for k, v in variants.items() if v[test] != oracle}
+    cover = set().union(*detected.values())
+    minimal = next(
+        group
+        for size in range(len(keys) + 1)
+        for group in combinations(keys, size)
+        if set().union(*(detected[k] for k in group)) == cover
+    )
+    return dict(minimal=minimal, killed=sorted(cover), unresolved=sorted(variants.keys() - cover))
+
+

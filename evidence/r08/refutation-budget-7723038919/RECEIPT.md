@@ -1,0 +1,11 @@
+# R08 — Couverture de réfutations sous budget (DEV)
+
+Claim #7723038919, main 03549909144c30fbf7551e6e5c5078b7496fa24f, Astra III 44661d5efa3892cd41492a4eeab87c9da9242ea4. Lot distinct, hors STOP/D01/natif.
+
+Réemploi de science.mutate (71a281f1179d338ce9fe873266b0b865b94824fa) et de son principe d'énumération bornée. Candidat pour un objectif explicitement confirmé: maximiser la couverture critique, puis totale, à coût scalaire et réserve fixés, minimiser coût puis taille et départager déterministement. Aucun contrôle réel lancé par la fonction; les différences sont celles de la table fournie. Critiques manquantes -> INCOMPLETE_CRITICAL. Variantes non détectables et détectables non sélectionnées sont distinctes.
+
+Exécution Linux Chat Python3.13.5 PID1050, 5/5 méthodes, PIPE_EXIT=0, deux fragments épinglés avant/après. Témoin: minimum en nombre = un contrôle coût 9 hors budget 4; candidat deux contrôles coût total 4, quatre variantes couvertes dans la table, variante équivalente non résolue. Témoin glouton par ratio marginal: cinq variantes couvertes contre six par le candidat, même budget 4. 256 matrices synthétiques déterministes (graine 1508), 256/256 concordance oracle bitmask, 256/256 permutations de représentation, 98 situations critiques incomplètes explicitement signalées. Réserve, zéro budget, coût invalide, préférence non confirmée et STOP vérifiés. Aucun effet ni autorité.
+
+Limites: coût en unité fictive, pas un coût mission mesuré. Aucune exécution des réfutations dans le produit, aucune preuve d'équivalence des mutants non détectables, ni garantie de couverture hors table. Les matrices ne sont pas des missions indépendantes réelles. L'énumération est bornée à 12 contrôles et 64 variantes; complexité exponentielle en nombre de contrôles, non mesurée à l'extrême. Oracle distinct, même auteur. Revue indépendante et adoption M02/M06 seulement.
+
+Reproduction: python3 -I -B probe.py dans une copie privée. Extraits de sources exacts, pas import intégral des modules produit. Blobs locaux candidat df47eeef09203e8a44d06c363cf0c278998ad8aa, tests 1d739cf4bac6a8b040819842d33fd498adc9786b, probe cc5693f17d9a64b12985860e23dd9b8e85908bff, log 46a7c5a1bebb0268a8b6453c66e80f0c96c95bf1. CANDIDATE_DEV_ONLY / PARK_ADOPTION. Aucun Oracle/Mac/Quant/projet réel/modèle/droit/coût ajouté, activation, merge/main/ETAT, Work/Codex/automation.
