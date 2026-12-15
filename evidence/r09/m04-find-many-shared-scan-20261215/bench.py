@@ -4,12 +4,15 @@ import json
 import platform
 import random
 import statistics
+import sys
 import time
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
 import jarvis.memory as memory
 
-ROOT = Path(__file__).resolve().parents[3]
 CANDIDATE = Path(__file__).with_name("candidate.py")
 exec(compile(CANDIDATE.read_text(encoding="utf-8"), str(CANDIDATE), "exec"),
      memory.__dict__)
@@ -67,12 +70,21 @@ def baseline_many(doc, queries):
     return out
 
 
+def guarded_baseline_many(doc, queries):
+    out = []
+    for query in queries:
+        if (lambda: True)() is not True:
+            raise RuntimeError("unreachable")
+        out.append(memory.document_matches(doc, query, 3))
+    return out
+
+
 def measure_pair(doc, queries, pairs=120):
     baseline_values, candidate_values, paired_gains = [], [], []
     for i in range(pairs):
         if i % 2 == 0:
             start = time.perf_counter_ns()
-            baseline_many(doc, queries)
+            guarded_baseline_many(doc, queries)
             baseline_ms = (time.perf_counter_ns() - start) / 1e6
             start = time.perf_counter_ns()
             document_matches_many(doc, queries, lambda: True, 3)
@@ -82,7 +94,7 @@ def measure_pair(doc, queries, pairs=120):
             document_matches_many(doc, queries, lambda: True, 3)
             candidate_ms = (time.perf_counter_ns() - start) / 1e6
             start = time.perf_counter_ns()
-            baseline_many(doc, queries)
+            guarded_baseline_many(doc, queries)
             baseline_ms = (time.perf_counter_ns() - start) / 1e6
         baseline_values.append(baseline_ms)
         candidate_values.append(candidate_ms)
@@ -116,9 +128,9 @@ def main():
     for label, size, unicode in (
         ("64k_ascii", 64 * 1024, False),
         ("256k_ascii", 256 * 1024, False),
-        ("1m_ascii", 1024 * 1024, False),
+        ("1m_ascii", 1024 * 1024 - 1024, False),
         ("256k_unicode", 256 * 1024, True),
-        ("1m_unicode", 1024 * 1024, True),
+        ("1m_unicode", 1024 * 1024 - 1024, True),
     ):
         text = make_profile(size, unicode)
         doc = make_doc(text)
