@@ -2,65 +2,57 @@
 
 Date: 2026-12-15
 
-**Verdict:** `PASS_SCOPE_M06_F29_RECEIPT_SKILL_FIND_MANY_CONTRACT_ALIGNMENT_STATIC` / `NO_CHANGE_REQUIRED_TO_ACTIVE_SKILL` / `NO_PERFORMANCE_OR_INTELLECTUAL_GAIN_CLAIM`.
+**Verdict:** `PASS_SCOPE_M06_F29_RECEIPT_SKILL_FIND_MANY_CONTRACT_ALIGNMENT_STATIC_AND_FRAGMENT` / `NO_CHANGE_REQUIRED_TO_ACTIVE_SKILL` / `NO_PERFORMANCE_OR_INTELLECTUAL_GAIN_CLAIM`.
 
 ## Decision and scope
 
 The existing M06 receipt-verification candidate predates the native `find_many` contract integrated by M04 PR76. The candidate described only `find` and `index`, although the current native `jarvis_document_page` supports batching up to four distinct literal searches in one document. This lot updates only an evidence-branch candidate skill so its instructions match the exact current API.
 
-A second source challenge found that the first revised wording placed `excerpt_truncated` and `pages` at the search-object level, while the actual implementation nests them inside each item of `matches`. The same challenge confirmed that the native M06 verifier must receive the exact controller-captured query list and validates the whole ordered batch before binding the selected quote. The candidate was corrected accordingly.
+A second source challenge found that the first revised wording placed `excerpt_truncated` and `pages` at the search-object level, while the actual implementation nests them inside each item of `matches`. The candidate was corrected. A further source-fragment execution clarified that `start_byte` and `end_byte` delimit the UTF-8 bytes of the excerpt, not the match location; `column` and `excerpt_start_column` are 1-based character positions. The candidate now states that distinction.
 
 No active skill, main source, PR28, M02 protocol, F29 criteria, grant, authority, model, runtime, corpus, or production configuration is changed. The new candidate is not activated and has not been rendered to or tested with a model.
 
 ## Exact source identities
 
-- JARVIS main at final static check: `6401e2fc21c891c00f7c2be44063d488699550e6`.
+- JARVIS main at final static check: `179f04165cb0705ca08f01c9baf8d81244404877`.
 - M04 integrated bridge `jarvis/hermes_document.py`: blob `e77afaed5b0722eb708af82a577d1851cda19d8b`.
 - Native literal-search implementation `jarvis/memory.py`: blob `74fe8113f3512d58450d3342d33ed8cdaebd8d56`.
 - M06 native consumer verifier `tools/m06_l10_native_find_dev.py`: blob `b378c99e4814f1982f9f681756fd27730f98653a`.
 - Existing active skill on main: blob `1418ea85f9c5747eae641af53969c5e849e0b109` (unchanged).
 - Previous M06 DEV candidate baseline: blob `486d74b7c5712d8c886bd9a8dfe87f3d5599a795` (unchanged).
-- First `find_many` candidate revision: blob `021305915053722fc5559e302c3de2ca104efeec`.
-- Corrected candidate `SKILL.md`: blob `924ccb0259b960b92ea5e87d24c673ccc939df61`, commit `e6e04ddd949b9908d06475e8e0edc115b92c0389`.
+- Corrected candidate `SKILL.md`: blob `51e84bb4fbc477fb868ac46b91e662bd17109eb0`, commit `56bea107f22379a1f9abb32d149cdfe9a8a5b09e`.
+- Executed source-fragment witness: `witness.py`, Git blob `a0188bb69e557e1854e65c13788b9eedc4bd8650`, SHA-256 `3cc7ad8d9b98f559567e387c4c26d31e52e53b60d6c491730e59f42f4858e494`, commit `caad8e9243403831d2f9e42b5366adef012aba84`.
 
 ## Contract verified against source
 
 The current bridge accepts exactly one of three request shapes: `index`, `find`, or `find_many`, alongside `path` and `commit`. `find_many` must be a Python list of 1–4 distinct valid literal queries, all scoped to the same granted document and commit. The controller appends one result per query in request order.
 
-At the search-object level, `document_matches` returns `query`, `matching_lines`, `shown`, `omitted`, `selection` and `matches`. Each item of `matches` carries `line`, `column`, `excerpt_start_column`, `excerpt`, `excerpt_truncated`, `start_byte`, `end_byte` and `pages`. Search is case-sensitive and literal, returns only the first occurrence per line, and retains at most the last three matching lines in file order. Thus `omitted=0` does not mean all repeated occurrences on a line are shown.
+At the search-object level, `document_matches` returns `query`, `matching_lines`, `shown`, `omitted`, `selection` and `matches`. Each item of `matches` carries `line`, `column`, `excerpt_start_column`, `excerpt`, `excerpt_truncated`, `start_byte`, `end_byte` and `pages`. Search is case-sensitive and literal, returns only the first occurrence per line, and retains at most the last three matching lines in file order. `start_byte`/`end_byte` delimit excerpt bytes; `column`/`excerpt_start_column` delimit 1-based character positions. Thus `omitted=0` does not mean all repeated occurrences on a line are shown.
 
-The M06 native verifier `verify_find_many_receipt` explicitly requires the exact `find_many` list captured by the controller, not a list inferred from the response. It reconstructs the full ordered batch and binds the quote to the selected query. The candidate now preserves this controller-owned input requirement.
+The M06 native verifier `verify_find_many_receipt` explicitly requires the exact `find_many` list captured by the controller, not a list inferred from the response. It reconstructs the full ordered batch and binds the quote to the selected query. The candidate preserves this controller-owned input requirement.
 
 The response distinguishes `controller_coverage=COMPLETE_VERIFIED` from `model_coverage=EXCERPTS_ONLY`; complete controller verification is not complete model visibility. The candidate retains the need for explicit page reads when context is missing, abstention when grant/budget does not permit further reading, untrusted-document handling, independent factual corroboration, and `claim_status UNKNOWN` without it.
 
-## Executed static contract checks and test history
+## Executed tests and history
 
-The initial source/wording check executed 16 assertions and reported 16/16 PASS. A second challenge then exposed the field-nesting wording issue described above.
+### Static contract checks
 
-The first second-stage harness run reported 17/19 because two regular expressions were too specific: one expected `start=line.find(query)` while the source uses `col=line.find(query)`; another expected a French receipt phrase while the prior receipt uses English wording. Both were test-harness false negatives, not implementation failures. The source lines and receipt bytes were inspected, and the assertions were corrected.
+- Initial candidate: 16/16 source/wording assertions PASS.
+- Second challenge: the first harness run showed 17/19 because two regex assertions were too specific (`col=line.find` in source, and the previous receipt's English wording). They were harness false negatives, not implementation failures.
+- Final corrected candidate: **26/26 static assertions PASS** against the freshly fetched bridge, search implementation, native M06 verifier, active skill, prior candidate and readback candidate. Checks include exact request shapes, 1–4 unique literals, ordered results, field nesting, excerpt byte bounds vs character columns, controller/model coverage, native verifier query-list and quote binding, unchanged active skill and DEV-only boundary.
 
-The final static contract check executed **19 assertions; 19/19 PASS** against the freshly fetched source and corrected candidate. Checks covered:
-1. exact accepted request shapes;
-2. list type and 1–4 item bound;
-3. uniqueness and per-query validation;
-4. ordered result construction;
-5. controller/model coverage labels;
-6. exact search semantics;
-7. top-level search-object fields;
-8. nested excerpt/page fields;
-9. first occurrence per line;
-10. last-three-matching-lines behavior;
-11. omitted-count behavior;
-12. controller-owned query-list requirement in the native verifier;
-13. full ordered-batch recomputation;
-14. selected-query quote binding;
-15. corrected candidate field nesting;
-16. exact query-list rule in candidate;
-17. unchanged active-skill blob;
-18. unchanged previous candidate baseline;
-19. explicit DEV/non-activation boundary.
+### Source-fragment execution
 
-This is a static source/wording compatibility test. It is not a Python runtime test of the bridge, a test of Hermes tool rendering, a model run, or a measurement of tokens, latency, quality, or mission value.
+Python 3.13.5, `Linux-6.18.64-x86_64-with-glibc2.41`. The witness executes the verbatim `document_matches` function fragment from `jarvis/memory.py` blob `74fe8113f3512d58450d3342d33ed8cdaebd8d56` with local `PinnedDocument`/`TextSegment` fixtures and the exact `valid_document_query` fragment. It does not import the full JARVIS package or invoke the bridge/Hermes runtime.
+
+- 5 synthetic cases;
+- 25 Python `assert` statements plus 3 explicit refusal cases = 28 checks;
+- last-three selection, omitted count, first occurrence per line, UTF-8 excerpt byte offsets, bounded 240-character excerpt, multibyte prefix, ordered per-query identity, invalid query/limit refusal;
+- final `RESULT=PASS`.
+
+The first attempt at the Unicode test incorrectly expected `start_byte` to identify the match start. That assertion failed. Source inspection showed that it correctly identifies the excerpt start; the skill wording and witness were corrected, and the final run passed. This was a test expectation error, not a source defect.
+
+The batch-order check in the witness uses a list of per-query function calls; it is not an execution of the actual bridge loop. Bridge ordering and native verifier batch validation are covered by the static source checks.
 
 ## Challenge and limits
 
