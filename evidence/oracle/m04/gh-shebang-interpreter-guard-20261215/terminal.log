@@ -1,0 +1,35 @@
+M04 PR93 — shebang interpreter guard
+Environment: Python 3.13.5; Linux scratch container; UID=0; /tmp mode 1777 (sticky); no network.
+Baseline pins:
+  source jarvis/github_document.py blob 120d9aeaaeafde7edbf1b51ee57443c6e557bbbb
+  tests tests/test_m04_executable_integrity.py blob fcb5f06c34f3bf420fffb20f22f1c11e2cbe38e3
+
+RED — exact helper + GhReadOnlyGet constructor/__call__ fragments, Refusal/strict_json/repo-validation stubs:
+  interpreter_uid=65534
+  stored_executable_is_trusted_script=True
+  transport_result={}
+  synthetic_token_received_by_foreign_shebang_interpreter=True
+  captured_value=SYNTHETIC-ONLY-M04-PR93-SHEBANG
+  RESULT=RED_REPRODUCED
+
+CORRECTION:
+  _trusted_executable rejects a final executable whose first two bytes are #!.
+  Tests now use a copied native executable fixture instead of a Python shebang script.
+  Added test_foreign_owned_shebang_interpreter_refused_before_spawn.
+
+GREEN — targeted scratch fragment regression:
+  test_foreign_owned_shebang_interpreter_refused_before_spawn ... ok
+  test_native_executable_accepted ... ok
+  test_native_symlink_accepted_and_canonicalized ... ok
+  test_nested_foreign_symlink_still_refused ... ok
+  Ran 4 tests in 0.008s
+  OK
+
+Current candidate pins after correction:
+  branch m04/gh-executable-integrity-20261215
+  source commit 75032ecd9aa145221de788760b03f1e803dcc832
+  source blob d264b858568b4c0dbaf33493d14448618c43ab6b
+  test commit bf8eb11aea99f9cc945cb4a504568a82e7ef810e
+  test blob 7ff2570c07cb5ba64891ffac9360be40d9b47f8d
+
+Scope: fragment-level reproduction and targeted regression only. Full repository checkout, full maintained test-file execution, full transport regression suite, binary/vendor provenance, effective token scope, independent review, T03 and T04 are NOT qualified. No real credential, network, GitHub request, project read, model, Hermes runtime, permission change, STOP change, activation or admission.
