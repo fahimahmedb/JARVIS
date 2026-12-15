@@ -1,0 +1,29 @@
+def apportion(costs, shared):
+    """Integer ns. Exclusive per-run durations plus shared phases ONCE.
+    shared maps unique phase ID to (duration, tuple of beneficiary run IDs)."""
+
+    def duration(v):
+        return type(v) is int and 0 <= v <= 10**18
+
+    require(
+        type(costs) is dict
+        and costs
+        and all(label(k) and duration(v) for k, v in costs.items())
+        and type(shared) is dict
+    )
+    totals = costs.copy()
+    for phase, (duration_ns, runs) in shared.items():
+        require(
+            label(phase)
+            and duration(duration_ns)
+            and type(runs) is tuple
+            and runs
+            and len(set(runs)) == len(runs)
+            and set(runs) <= totals.keys()
+        )
+        share, extra = divmod(duration_ns, len(runs))
+        for i, k in enumerate(sorted(runs)):
+            totals[k] += share + (i < extra)
+    require(sum(totals.values()) == sum(costs.values()) + sum(n for n, _ in shared.values()))
+    return totals
+
