@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tmp/r08-science-discriminate-input-shape/run_committed_test_file.py", line 23, in <module>
+    exec(compile(SOURCE.read_text(), str(SOURCE), "exec"), science.__dict__)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r08-science-discriminate-input-shape/scratch/research/astra-intelligence/phase2/astra2/science.py", line 6, in <module>
+    from .strategy import label, natural, require, impact, frontier
+ModuleNotFoundError: No module named 'astra2'
+
+PROCESS_EXIT=1
