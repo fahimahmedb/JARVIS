@@ -62,6 +62,33 @@ class MetadataOnlyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             vocab.derive(io.BytesIO(data))
 
+    def test_required_metadata_types_refused(self):
+        def packed(entries):
+            return struct.pack('<4sIQQ', b'GGUF', 3, 99, len(entries)) + b''.join(entries)
+
+        cases = {
+            'architecture_must_be_string': [
+                entry('general.architecture', 4, struct.pack('<I', 7)),
+                entry('tokenizer.ggml.model', 8, string(b'gpt2')),
+                entry('tokenizer.ggml.tokens', 9,
+                      struct.pack('<IQ', 8, 2) + string(b'a') + string(b'b')),
+            ],
+            'tokenizer_model_must_be_string': [
+                entry('general.architecture', 8, string(b'qwen35')),
+                entry('tokenizer.ggml.model', 4, struct.pack('<I', 7)),
+                entry('tokenizer.ggml.tokens', 9,
+                      struct.pack('<IQ', 8, 2) + string(b'a') + string(b'b')),
+            ],
+            'tokens_must_be_array_of_strings': [
+                entry('general.architecture', 8, string(b'qwen35')),
+                entry('tokenizer.ggml.model', 8, string(b'gpt2')),
+                entry('tokenizer.ggml.tokens', 9, struct.pack('<IQI', 4, 1, 7)),
+            ],
+        }
+        for label, entries in cases.items():
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                vocab.derive(io.BytesIO(packed(entries)))
+
 
 if __name__ == '__main__':
     unittest.main()
