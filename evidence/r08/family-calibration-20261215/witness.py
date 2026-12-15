@@ -86,6 +86,29 @@ require(all(close(x["pooled_brier"], 0.25)
             and x["pooled_coverage"] == 1.0 for x in grid))
 require(close(max(x["family_risk_gap"] for x in grid), 1.0))
 
+# A second frozen-threshold guard: pooled refusal totals hide which family
+# is suffering false refusals, and undefined risk must remain None.
+abstain_a = tuple((0.4, False, True) for _ in range(N))
+abstain_b = tuple((0.4, False, False) for _ in range(N))
+abstain_pooled = calibration(abstain_a + abstain_b, THRESHOLD)
+abstain_A = calibration(abstain_a, THRESHOLD)
+abstain_B = calibration(abstain_b, THRESHOLD)
+abstention_case = {
+    "pooled": {"brier": abstain_pooled["brier"], **abstain_pooled["curve"][0]},
+    "family_A": {"brier": abstain_A["brier"], **abstain_A["curve"][0]},
+    "family_B": {"brier": abstain_B["brier"], **abstain_B["curve"][0]},
+}
+require(abstention_case["pooled"]["coverage"] == 0.0)
+require(abstention_case["pooled"]["risk"] is None)
+require(abstention_case["pooled"]["false_refusals"] == N)
+require(abstention_case["pooled"]["correct_abstentions"] == N)
+require(abstention_case["family_A"]["risk"] is None
+        and abstention_case["family_A"]["false_refusals"] == N
+        and abstention_case["family_A"]["correct_abstentions"] == 0)
+require(abstention_case["family_B"]["risk"] is None
+        and abstention_case["family_B"]["false_refusals"] == 0
+        and abstention_case["family_B"]["correct_abstentions"] == N)
+
 result = {
     "status": "PASS_SCOPE_SYNTHETIC_FAMILY_STRATIFICATION_COUNTEREXAMPLE",
     "execution_authorized": False,
@@ -124,6 +147,7 @@ result = {
         "pooled_metrics_invariant": True,
         "max_family_risk_gap": max(x["family_risk_gap"] for x in grid),
     },
+    "abstention_case": abstention_case,
     "decision": "NO_CHANGE_REQUIRED_IN_CALIBRATION_FUNCTION / STRATIFY_AT_CALLER / PARK_REAL_CALIBRATION",
 }
 print(json.dumps(result, indent=2, sort_keys=True))
