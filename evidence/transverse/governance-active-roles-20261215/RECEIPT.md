@@ -11,7 +11,7 @@ Statut : PASS_SCOPE_GOVERNANCE_ACTIVE_ROLE_REGISTRY_FIXTURE / DEV_ONLY / UNMERGE
 - Source avant correction : `tools/check_governance.py`, blob `4109f96ef19e0f3656ebfede8527d49f12b963d3`
 - Registre de référence : `roles/README.md`, blob `49f7fc0bedcaae8897dc6a59f411e9ae8a0521a0`
 - Branche isolée : `support/transverse-governance-active-roles-20261215`
-- HEAD de branche avant cette actualisation du reçu : `3b496c234b13b1f78ad33dc929ee46f720f6b4c9`
+- HEAD de branche avant cette actualisation du reçu : `fccde0f8d1107627e1bd6428ab98b77983b2241f`
 
 ## Constat et challenge
 
@@ -46,15 +46,16 @@ Python 3.13.5, scratch isolé, sans réseau ni service :
 ## Réconciliation main et collision
 
 - Comparaison base commune → main : 12 commits ; seul `ETAT.md` modifié (16 ajouts, 2 suppressions).
-- Comparaison main → branche avant cette actualisation du reçu : branche 22 commits en avance et 12 en retard ; le diff de contenu conserve exactement trois chemins : ce reçu, le test, le checker.
+- Comparaison main → branche avant cette actualisation du reçu : branche 23 commits en avance et 12 en retard ; le diff de contenu conserve exactement trois chemins : ce reçu, le test, le checker.
 - Aucun chevauchement de chemin avec les changements main observés ; aucun rebase ou merge effectué. Les incréments main restent dans ETAT.
 
 ## Revue et promotion
 
-- PR [#97](https://github.com/fahimahmedb/JARVIS/pull/97) ouverte en brouillon, cible `main`, HEAD au dernier contrôle `3b496c234b13b1f78ad33dc929ee46f720f6b4c9`.
+- PR [#97](https://github.com/fahimahmedb/JARVIS/pull/97) ouverte en brouillon, cible `main`, HEAD au dernier contrôle `fccde0f8d1107627e1bd6428ab98b77983b2241f`.
 - PR ouverte, non fusionnée ; aucune revue indépendante ni thread de revue enregistré.
-- Le SHA de base exposé par le résumé PR était `8e116f53d2c149acfb7e384b2e7a4f5afac99a83`, alors que main a avancé à `6ed8a129be363b1781d72aa482607c0b72e1b470`. Le champ mergeable est actuellement faux et le SHA de base est périmé ; aucun rebase automatique n'a été tenté.
-- Pas de reviewer demandé ; aucune auto-approbation.
+- Le SHA de base exposé par le résumé PR était `8e116f53d2c149acfb7e384b2e7a4f5afac99a83`, alors que main a avancé à `6ed8a129be363b1781d72aa482607c0b72e1b470`.
+- Le champ `mergeable` a retourné `false` puis `true` lors de lectures successives, alors que le SHA de base PR est resté ancien. La mergeabilité est donc UNKNOWN jusqu'au recalcul sur le dernier base SHA ; aucun rebase automatique n'a été tenté.
+- Le corps PR a été actualisé avec les blobs courants et le résultat 12/12 ; pas de reviewer demandé, aucune auto-approbation.
 - Branche non fusionnée. L'intégration reste PARK jusqu'à revue indépendante et exécution de la suite sur checkout complet.
 
 ## Limites et suite
