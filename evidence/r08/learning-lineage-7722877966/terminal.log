@@ -1,0 +1,25 @@
+PIN helpers.part 255 aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN episode.part 3544 2017400e576fdba875828985c008c2f082e07ab8
+PIN constants.part 401 bc0b9f00706183c8bbfede17924d2f9965eccd06
+PIN learn.part 2014 c1bbf0ab8f6d1f8717574d3443b0ca985905605a
+PID 717 PYTHON 3.13.5
+test_external_contract_and_frozen_rule (__main__.Lineage.test_external_contract_and_frozen_rule) ... ok
+test_identity_plan_and_observation (__main__.Lineage.test_identity_plan_and_observation) ... ok
+test_nominal_parity_and_exact_boundary (__main__.Lineage.test_nominal_parity_and_exact_boundary) ... ok
+test_order_and_multi_root (__main__.Lineage.test_order_and_multi_root) ... ok
+test_renamed_material_aliases (__main__.Lineage.test_renamed_material_aliases) ... ok
+test_veto_and_loss_preserved (__main__.Lineage.test_veto_and_loss_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.030s
+
+OK
+BOUND 58 NOT_ESTABLISHED 0.051046868683603405
+BOUND 59 BELOW_5PCT_ON_ASSUMPTIONS 0.048494525249423236
+BOUND 60 BELOW_5PCT_ON_ASSUMPTIONS 0.04606979898695208
+ALIASES train/train train/holdout holdout/holdout refused; legacy p 0.048494525249423236
+PIN helpers.part 255 aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN episode.part 3544 2017400e576fdba875828985c008c2f082e07ab8
+PIN constants.part 401 bc0b9f00706183c8bbfede17924d2f9965eccd06
+PIN learn.part 2014 c1bbf0ab8f6d1f8717574d3443b0ca985905605a
+PIPE_EXIT=0

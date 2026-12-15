@@ -1,0 +1,10 @@
+CONTRACT="independent-positive-integer-value-v1"
+VOCAB=frozenset({"disagree","equal","slack","fills","tight","loose","single",
+                 "several","expensive","small_items","tie_ratio","no_tie","close","spread"})
+
+
+def digest(value):
+    return sha256(json.dumps(value,ensure_ascii=True,sort_keys=True,
+                             separators=(",",":"),allow_nan=False).encode()).hexdigest()
+
+
