@@ -18,7 +18,10 @@
       "single long line"
     ],
     "repository_test_suite_executed": false,
-    "live_consumer_executed": false
+    "live_consumer_executed": false,
+    "full_document_result_compositions_exact": 10,
+    "full_document_result_stop_adversaries_passed": 3,
+    "one_two_query_fallback_equivalence": true
   },
   "inner_projection_vs_shared_join_candidate": {
     "method": "80 AB/BA pairs per profile and query count, 10 groups",
@@ -70,5 +73,6 @@
     "Full-controller memory benefit appears for Unicode fixtures but not ASCII fixtures.",
     "No actual memory pressure or concurrency constraint was observed.",
     "Single str.find remains non-preemptible for the full line, up to 1 MiB."
-  ]
+  ],
+  "decision_reason": "The streaming variant reduces inner Python allocation peak substantially, but is slower than the shared join/split candidate in all ten inner and all ten full-controller groups by median. The full controller shows no peak reduction for ASCII; Unicode gains require an unobserved memory-pressure justification. Keep the faster shared-scan candidate and PARK streaming."
 }
