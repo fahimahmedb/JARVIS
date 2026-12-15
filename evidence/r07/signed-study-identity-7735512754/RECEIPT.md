@@ -1,0 +1,30 @@
+# R07 — Identité du contexte d'étude signé
+
+Claim #7735512754, base main 03549909144c30fbf7551e6e5c5078b7496fa24f. Sources R08 d509e1474752b4d6dec7ff549d3a94b8dd462600, dossier evidence/r08/signed-net-7734768604.
+
+Verdict: PASS_SCOPE_INTERNAL_STUDY_CONTEXT_IDENTITY / UNKNOWN_WRAPPER_STATUS / REUSE / PARK_ADOPTION. Aucun verdict production.
+
+Les 4 objets source exacts ont été reconstitués dans un scratch isolé et vérifiés git hash-object puis SHA1 Git avant/après exécution : signed_report.py 477065304387301cbc078571248a9f53b8770343 ; observed_net.py 5174ed6adff172acd3ea40c54b80ceb673b54847 ; paired.py 4ec3143647ed392f4e1e1e41dd161a4b55c85e27 ; helpers.part aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4, placé dans astra2/strategy.py. Python 3.13.5, PID413, python3 -I -B witness.py. 64 parents fictifs, deux cohortes de 32, quatre rapports valides, deux contrôles négatifs. Aucune campagne auteur rejouée.
+
+Journal interne 6/6 groupes, PROCESS_EXIT=0 ; outil container.exec a pourtant retourné status 1 externe. Contradiction conservée : verdict enveloppe UNKNOWN, pas de réexécution pour effacer ce signal. PID413 absent constaté lors de lecture/archivage. Aucun effet partagé, modèle, projet réel, Oracle/Mac/Quant, permission ajoutée, coût, activation, merge/main/ETAT, STOP ou demande bloquée/masquée repris.
+
+Résultat discriminant : permuter les identités parent entre cohortes aux valeurs égales modifie study_pin mais pas le rapport complet ni projection.plan_pin. Deux marges .1 et .2 donnent également des rapports égaux et des study_pin distincts ; à 1.0, verdict différent avec bornes identiques. Les pins croisés sont refusés (UNKNOWN 2/2). Tous les résultats sont non autorisants. Il ne s'agit pas d'une collision cryptographique, ni d'une preuve d'origine, ni d'un incident réel. Le rapport est un diagnostic correctement conditionné à l'entrée, mais ne suffit pas isolément à rattacher son contexte d'étude. Le consommateur doit conserver le study_pin effectivement validé et sa provenance/attestation existante avec le résultat, sans le déduire du seul rapport ou de projection.plan_pin. Témoin caller test-only (pin, résultat) distingue les deux cas ; aucun module ni gate supplémentaire, aucun patch produit. Ne pas adopter ni fusionner. M05/M06/R08 : réutiliser cette limite à la jonction réelle seulement quand admise ; revue distincte nécessaire.
+
+Journal exact :
+```
+PYTHON=3.13.5 PID=413 PINS_PRE=4/4
+NOMINAL parents=64 cohort_n=32 net=1.5 lower=0.539677208680
+MEMBERSHIP_SWAP different_study_pin=True same_report=True same_projection_pin=True
+MARGIN_CHANGE same_verdict=True different_study_pin=True same_report=True
+CROSS_PIN_REFUSAL=2/2
+MARGIN_CONTROL verdict_changed=True bounds_unchanged=True
+CALLER_CONTEXT identity_distinguished=True no_authority=True
+PINS_POST=4/4 PASS_SCOPE_STUDY_CONTEXT_IDENTITY 6/6_GROUPS
+PROCESS_EXIT=0
+```
+
+Archive gzip JSON base64 (1917 octets gzip, SHA256 df5546204a03ce95380869afbfe2e5fec01cf4022399fe70148916f73fab84cf) : witness.py git d851f7909a1916502651a24c4120f05a35ac4a2d SHA256 2a0f2c0902b749f4f5668a29bf2fd99d4f7081f3368e8a6e953768986f32e7ea ; terminal.log git 4472ea57396b22d9181698a964645d020ecded7d SHA256 2adaf206532c95d2960041ab9b712b115cffe395a771704de790c7415250670f. Reproduction : matérialiser les 4 blobs exacts au chemin attendu dans un scratch, décoder l'archive (objet JSON de deux textes), exécuter witness.py uniquement si nouvel essai admis et utile. Pas de nouveau test nécessaire pour la conservation du reçu.
+
+```base64
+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
+```
