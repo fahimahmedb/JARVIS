@@ -68,3 +68,8 @@ Le témoin est archivé en gzip puis base64 pour conserver un blob texte lisible
 - `SHA256SUMS` — blob `c43dea1f1777fef0120a3b38fc5ade75791446f7`.
 
 Aucun changement de code source Astra n'a été poussé. Le patch reste un candidat destiné à la revue du titulaire M02.
+
+
+## Reconciliation with pre-existing R08 science oracle (15 Dec 2026)
+
+The branch `support/r08-science-discriminate-oracle-20261215` already qualifies the same `science.predict/discriminate` source against a finite-assignment oracle (57,694 prediction comparisons and 2,500 selector comparisons). This branch is **supplementary input-shape and provenance evidence**, not a new independent science experiment or a new selector qualification. M02's input contract verdict remains NO_CHANGE_REQUIRED; V3 only closes the runner-helper provenance and manifest-path defects. Source integration/adoption remains PARK with the source owner and M02/M06 review. No further parallel science-discriminate experiment is justified.
