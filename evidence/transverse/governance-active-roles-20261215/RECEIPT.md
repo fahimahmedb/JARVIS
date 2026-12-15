@@ -36,9 +36,9 @@ Python 3.13.5, scratch isolé contenant les contenus exacts des blobs GitHub fin
 
 ## Réconciliation main après livraison
 
-- HEAD main observé ensuite : `7d86fa7dc1986e12499b663cddb76a9461ca79d7`.
-- Deux commits main depuis la base du lot ; le diff main/base porte uniquement sur `ETAT.md` (2 ajouts, 1 suppression).
-- Comparaison branche/main : branche 6 commits en avance et 2 en retard ; les trois chemins de la branche restent distincts du seul chemin modifié par main.
+- HEAD main observé au dernier contrôle : `033975c747358891c6539b782fa07e333198ae93`.
+- Trois commits main depuis la base du lot ; leur diff cumulé ne touche que `ETAT.md` (2 ajouts, 1 suppression).
+- Comparaison branche/main : branche 7 commits en avance et 3 en retard ; les trois chemins de la branche restent distincts du seul chemin modifié par main.
 - Aucun rebase/merge effectué : aucun conflit de chemin constaté, et réécrire/merger l'historique n'apporterait pas de valeur à ce support DEV non fusionné.
 
 ## Limites et suite
