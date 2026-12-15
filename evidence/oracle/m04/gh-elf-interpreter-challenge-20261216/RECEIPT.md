@@ -12,7 +12,7 @@ Date : 16 décembre 2026. Verdict : `FAIL_SCOPE_PR93_ELF_PT_INTERP_TRUST_GAP` / 
 
 ## Contrat observé
 
-Le code exact PR93 vérifie le fichier exécutable et ses composants de chemin via `_trusted_executable`, refuse les shebang `#!`, puis conserve le chemin canonique dans `self._gh`. `GhReadOnlyGet.__call__` passe ce chemin en argv à `subprocess.Popen` et transmet `self._env`, qui contient `GH_TOKEN`. La vérification ne lit pas le segment ELF `PT_INTERP`.
+Le code exact PR93 vérifie le fichier exécutable et ses composants de chemin via `_trusted_executable`, refuse les shebang `#!`, puis conserve le chemin canonique dans `self._gh`. `GhReadOnlyGet.__call__` passe ce chemin en argv à `subprocess.Popen` et transmet `self._env`, qui contient `GH_TOKEN`. La vérification ne lit pas le segment ELF `PT_INTERP`. Challenge d'un autre vecteur : `_env` est une allowlist construite explicitement, pas une copie de `os.environ`; `LD_PRELOAD`/`LD_AUDIT` ne sont donc pas hérités et ce vecteur n'est pas revendiqué.
 
 ## Contre-exemple RED réellement exécuté
 
@@ -44,7 +44,7 @@ Limite : ce prototype utilise `Path.read_bytes()` pour la fixture ELF et ne couv
 
 ## Rectification de provenance
 
-Les deux premiers commits evidence de cette branche contenaient une corruption de transfert dans le script/terminal. Ce commit les remplace par les octets locaux vérifiés ci-dessus ; seuls les blobs et le terminal du HEAD corrigé font foi.
+Les trois premiers commits evidence de cette branche contenaient une corruption de transfert ou une syntaxe invalide dans le script ; le quatrième n'était pas byte-identical au probe exécuté. Ce commit remplace le script et le terminal par les octets locaux exécutés et vérifiés ci-dessus ; seuls les blobs et le terminal du HEAD corrigé font foi.
 
 ## Limites et décision
 
