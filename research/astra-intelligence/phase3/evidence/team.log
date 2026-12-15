@@ -1,0 +1,10 @@
+test_calibration_inconclusive_adverse_or_unfrozen (test_team.Team.test_calibration_inconclusive_adverse_or_unfrozen) ... ok
+test_dependent_deliverables_and_capacity (test_team.Team.test_dependent_deliverables_and_capacity) ... ok
+test_new_names_do_not_supply_independence (test_team.Team.test_new_names_do_not_supply_independence) ... ok
+test_strongest_solo_joint_and_review_charges (test_team.Team.test_strongest_solo_joint_and_review_charges) ... ok
+test_two_independent_witnesses_despite_bridge (test_team.Team.test_two_independent_witnesses_despite_bridge) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

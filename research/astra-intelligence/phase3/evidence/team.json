@@ -1,0 +1,64 @@
+{
+  "synthetic": true,
+  "graphs": 2401,
+  "decisions": 4802,
+  "supported": 1752,
+  "excess_if_assume_distinct_labels": 3050,
+  "false_support": 0,
+  "false_refusal": 0,
+  "median_ns": 8973.0,
+  "scenarios": {
+    "team": {
+      "median_ns": 374761.5,
+      "result": {
+        "execution_authorized": false,
+        "status": "CONSIDER_TEAM",
+        "team": [
+          [
+            "left",
+            "alpha",
+            "method1"
+          ],
+          [
+            "right",
+            "beta",
+            "method1"
+          ]
+        ],
+        "quality": [
+          9,
+          9
+        ],
+        "solo_upper": [
+          9,
+          9
+        ],
+        "total": [
+          5,
+          4,
+          5
+        ],
+        "net_lower": 0.27052373462367346
+      }
+    },
+    "sparse": {
+      "median_ns": 129210.5,
+      "result": {
+        "execution_authorized": false,
+        "status": "KEEP_SOLO",
+        "reason": "KEEP_BASELINE"
+      }
+    },
+    "expensive": {
+      "median_ns": 104473.0,
+      "result": {
+        "execution_authorized": false,
+        "status": "KEEP_SOLO",
+        "solo_upper": [
+          9,
+          9
+        ]
+      }
+    }
+  }
+}
