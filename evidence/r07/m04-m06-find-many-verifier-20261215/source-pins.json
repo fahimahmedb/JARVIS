@@ -1,0 +1,78 @@
+{
+  "project": "JARVIS",
+  "role": "R07 — Integrateur fonctionnel",
+  "scope": "DEV-only function-level M04 FIND_MANY to M06 receipt verifier composition",
+  "main_at_source_read": "da8ee71bb17528155e2f21024c300ca080f60068",
+  "main_at_evidence_branch_base": "b8dd3adf2baa0ab94072c6f33811ac6b47fecf11",
+  "m06_candidate_branch": "m06/f29-receipt-skill-find-many-20261215",
+  "m06_candidate_head": "0c792c6ea45bc1c38975e350836c357ccd0fb426",
+  "m06_candidate_skill_blob": "b170451286f397649d48e80483413222d910f8e2",
+  "sources": [
+    {
+      "path": "jarvis/memory.py",
+      "blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+      "role": "M04 exact document_matches, page and coverage fragments"
+    },
+    {
+      "path": "jarvis/core.py",
+      "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "role": "canonical JSON and Refusal fragments"
+    },
+    {
+      "path": "tools/m06_l10_native_find_dev.py",
+      "blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+      "role": "M06 verify_find_many_receipt and _verify_search_receipt"
+    },
+    {
+      "path": "tools/m06_l10_transferred_receipt_dev.py",
+      "blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+      "role": "M06 inspect_transferred_receipt"
+    },
+    {
+      "path": "tools/m06_l10_receipt_dev.py",
+      "blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+      "role": "M06 inspect_receipt and quote_context"
+    },
+    {
+      "path": "tools/recovered_skill_guards.py",
+      "blob": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
+      "role": "M06 verify_bound_quote source fragment"
+    },
+    {
+      "path": "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py",
+      "blob": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+      "sha256": "0c216e29e092faedcaa1ebae129db15dfc100465169490704b3628446db96788",
+      "role": "exact quote_in_evidence fragment"
+    },
+    {
+      "path": "deploy/hermes/upstream-reference/MANIFEST.json",
+      "blob": "f74b68036915ae1d359068860e4eebada03d9fe6",
+      "release": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+      "role": "upstream source identity check; manifest loader not executed in witness"
+    }
+  ],
+  "witness": {
+    "path": "witness.py.gz.b64",
+    "uncompressed_sha256": "dfc925a0e151706a829546a4aced2ccea713bf455d729c0cb8b30459796393e4",
+    "gzip_sha256": "19d63f39330fb00dd82ca2ea3c11ebd3aa6e6afd6b45471114fa27ab8375ca01",
+    "uncompressed_bytes": 23086,
+    "gzip_bytes": 6685,
+    "encoding": "base64(gzip(UTF-8 witness.py))"
+  },
+  "execution": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "command": "python3 -I -S -B witness.py",
+    "exit_code": 0,
+    "cases_passed": 10,
+    "nominal": 1,
+    "refusals": 9
+  },
+  "limits": [
+    "M04 Hermes bridge and native registry were not executed",
+    "Full JARVIS package import was not executed",
+    "The upstream citation loader was stubbed to the exact quote_in_evidence function after source SHA and manifest identity were verified",
+    "M03 project-scope binding and safety-state proof were not exercised; this is not live-project admission",
+    "No model, runtime, real credential, real project, network, activation or authority"
+  ]
+}
