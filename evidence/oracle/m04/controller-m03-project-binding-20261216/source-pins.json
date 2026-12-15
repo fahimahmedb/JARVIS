@@ -1,0 +1,15 @@
+{
+  "base_main": "8066db88b244ffcc6cfc25a9bd2bf96dd130f06a",
+  "main_reconciled_after_branch_creation": "b11afcdb08130198aacc965f107d85a64fc91940",
+  "main_reconciliation": "b11afcdb changed ETAT.md only; main M04 controller and test blobs remained identical to branch base",
+  "branch": "m04/controller-m03-project-binding-20261216",
+  "controller_commit": "818c6cec17eed67036c3ae216749eecbb2691e5f",
+  "controller_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+  "test_commit": "add2babe7ffb284967209d0d19ebf60d7ba8f141",
+  "test_blob": "3b558cb7dd3fc372a49934a6035d2fe1be13acf2",
+  "baseline_controller_blob": "044a820bccb84ff87db9744c21e6953feddf1538",
+  "baseline_test_blob": "43f6e9932978bd11615ab3aac63110edcd11d27c",
+  "witness_sha256": "a8182be06419bbd0df89fbe7830a22efdd2d3cc70dd5148490ef4c642f3646b8",
+  "runtime": "CPython 3.13.5",
+  "test_scope": "function-level source transcription with minimal stubs; full repository package and test suite not executed"
+}
