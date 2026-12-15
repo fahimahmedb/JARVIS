@@ -1,0 +1,21 @@
+# R09 — signed-report diagnostics-only fast path (DEV candidate)
+Claim #7734949857 on issue #21; OWNER convergence #7733330590. Source R08 ready terminal #7734916439 @ d509e1474752b4d6dec7ff549d3a94b8dd462600. Main base 03549909144c30fbf7551e6e5c5078b7496fa24f.
+Decision: PASS_SCOPE_LOCAL_SIGNED_REPORT_COST / CANDIDATE_DEV_ONLY / PARK_ADOPTION. No product integration.
+
+## Exact subject
+Full signed_report.py 477065304387301cbc078571248a9f53b8770343 → observed_net.py 5174ed6adff172acd3ea40c54b80ceb673b54847 → paired.py 4ec3143647ed392f4e1e1e41dd161a4b55c85e27; helpers.part aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4 used as astra2/strategy.py facade. 4/4 original Git blobs before/after, unchanged signed_report and helpers 2/2. Candidate paired 9a422d86c69adc4553fef2390a00d75ab5d27472, observed_net 98ef371f180b179d832aa8c0685fb0cb32d9dab8. The optional bool violations_only defaults False; True returns the complete ordered violations only after all existing row and pair validations; project opts in. No changes to native statistical default or signed cohort bound. This avoids unused per-arm statistics, one-draw bootstrap and binomial exact p-value; no claim that any evaluation or inference can be omitted from a consumer needing them.
+
+## Actual execution
+Linux Chat x86_64 Python 3.13.5 PID424, python -I -B bench.py; tool exit 0. 30/30 complete signed reports (E/F29 incl repetitions), 28/28 default summarize and 28/28 diagnostics projection/error parity; mixed cap/critical/render ordering, missing/duplicate/incomparable rows, wrong pin, nonfinite utility, synthetic STOP, tiny positive wall; 4/4 profile outputs match and independent simple net oracle -1/8. No replay of author tests. 32 timing +16 tracemalloc pairs, alternating AB/BA; complete signed_report, fixtures outside timed region, gc enabled with collect outside timing. Frozen thresholds from claim. Table median wall ms and paired gain median, not ratio of medians:
+| Cases | A ms | B ms | paired gain ms | paired gain % | peak A/B bytes |
+|---:|---:|---:|---:|---:|---:|
+|20|0.7785|0.5405|0.2449|31.46|34512/31520|
+|200|5.2592|3.8233|1.3232|26.53|273848/270936|
+|1000|30.0618|17.2753|12.9837|42.04|1246452/1243056|
+|2000|89.6355|35.6725|51.0426|59.73|2469324/2465928|
+2/2 large profiles meet gain threshold; no profile exceeds frozen regression thresholds. Paired gain ranges at n=1000 27.65–54.12%, n=2000 50.38–65.05%. At n=200 one pair slower; not universal. Peak tracemalloc, not RSS. Discordances balanced intentionally, worst expensive p-value scenario; frequency of that workload in real use UNKNOWN. No ARM, native mission, quality/model or system throughput claim. External attestations stipulated. Actual acceptance/adoption/independent review remain M02/M06/R08.
+
+## Durable reproduction
+Archive base64 at archive.b64, commit 0bdc7c91c994ac7a049e59fd2906eb246887ca0a, GET blob 3fd7ccce764c62e3df5cad3b725ec75539c46199 equals local Git hash, 8081 bytes incl LF. gzip 6058B SHA256 b0a3bfa9f1398fc2311c752db49c6830b867fc8bde433962af596ffe218e9044. Local roundtrip exact. Members bench.py ad558161f08706a2c2bc4c079714eaf4ed5e64eb, candidate.patch 9f17a85898f8dd6ec012439bcf4a31d3c9166f1e, raw.json 8d1e9dae75b479749f20b608e4d0e770af65faac, terminal.log 610f371ad23468702ef70d4cd7790847f0ae0728 (Git blobs). Decode gzip JSON in scratch; materialize four exact source files from R08 source commit in original/ (helpers.part → astra2/strategy.py), copy to candidate/, apply two-file patch only there, run python -I -B bench.py. Source and candidate hashes listed above. PID424 absent at post-check. No publication of product code outside support evidence.
+Old R09 #7733866897 is not taken over; archive GET @39bb416d15bba8232003646fe83a94f1659f3710 blob 4d6785f697b8fda093366e34adacdda4d21a2b7e read only, gzip 8496B SHA256 acb480709181b26de0ca5dbd3f47a4d0b2179e8f5b6a5e73732525aff66d6291, CRC/size verified, terminal exists inside archive but direct historical execution and physical cessation UNKNOWN. No benchmark replay or old claim closure.
+No STOP/refused/masked replay, no extra access, Oracle/Mac/Quant/real project, model, cost, activation, merge/main/ETAT, Work/Codex/automation. Next: independent consumer review exact two-file candidate if actual signed report path used and same source pins; retain default summarize for all statistical consumers. 
