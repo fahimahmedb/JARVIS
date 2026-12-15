@@ -1,40 +1,21 @@
-test_candidate1_hides_global_minimax_regret (__main__.AllocationGlobalRegretTests.test_candidate1_hides_global_minimax_regret) ... ok
-test_corrected_candidate_exposes_global_minimax_regret (__main__.AllocationGlobalRegretTests.test_corrected_candidate_exposes_global_minimax_regret) ... ok
-test_label_renaming_does_not_select_a_different_policy (__main__.AllocationGlobalRegretTests.test_label_renaming_does_not_select_a_different_policy) ... ok
-test_nested_leaf_uses_global_regret_set (__main__.AllocationGlobalRegretTests.test_nested_leaf_uses_global_regret_set) ... ok
-test_stop_guard_is_preserved (__main__.AllocationGlobalRegretTests.test_stop_guard_is_preserved) ... ok
-test_unique_maximin_still_selects_its_only_action (__main__.AllocationGlobalRegretTests.test_unique_maximin_still_selects_its_only_action) ... ok
-test_complements_require_different_second_calls (__main__.ExistingAllocationRegression.test_complements_require_different_second_calls) ... ok
-test_equal_floor_must_not_select_dominated_route (__main__.ExistingAllocationRegression.test_equal_floor_must_not_select_dominated_route) ... ok
-test_insufficient_model_no_default (__main__.ExistingAllocationRegression.test_insufficient_model_no_default) ... ok
-test_preserve_terminal_capacity_every_dimension (__main__.ExistingAllocationRegression.test_preserve_terminal_capacity_every_dimension) ... ok
+test_capacity_is_not_reusable (test_value.Exact.test_capacity_is_not_reusable) ... ok
+test_empty_eligible_and_unsupported (test_value.Exact.test_empty_eligible_and_unsupported) ... ok
+test_exact_value_not_a_joint_planner (test_value.Exact.test_exact_value_not_a_joint_planner) ... ok
+test_huge_nondivisible_budget_and_fallback (test_value.Exact.test_huge_nondivisible_budget_and_fallback) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.013s
+Ran 4 tests in 0.001s
 
 OK
-test_label_renaming_preserves_global_sets (test_allocation_global_regret.GlobalRegretRegression.test_label_renaming_preserves_global_sets) ... ok
-test_maximin_tie_exposes_global_minimax_regret (test_allocation_global_regret.GlobalRegretRegression.test_maximin_tie_exposes_global_minimax_regret) ... ok
-test_nested_leaf_uses_global_minimax_regret (test_allocation_global_regret.GlobalRegretRegression.test_nested_leaf_uses_global_minimax_regret) ... ok
-test_stop_is_preserved (test_allocation_global_regret.GlobalRegretRegression.test_stop_is_preserved) ... ok
-test_unique_maximin_remains_direct (test_allocation_global_regret.GlobalRegretRegression.test_unique_maximin_remains_direct) ... ok
-
-----------------------------------------------------------------------
-Ran 5 tests in 0.001s
-
-OK
-PYTHON 3.13.5
-SOURCE_BLOB_CHECKS=PASS {'allocation': '5795b50a376c60c7147ca0478fb3d7b0c7f659f7', 'require_label': '2b0ae007f076c8724ebb15c1f08d8da438339afe', 'frontier_alternatives': 'da2348b2c44af034034871782add2563cbcafb81', 'fits': '1902c9b7ba2a1d78d58faac4bc8f9616d8f74986', 'advise': 'e388b9d8c313945f68960f8223fc24303c28c2d7'}
-FRAGMENT_SHA256 helpers babf8faa5b76fea6ac44a8211ab4d27bde1f7488a7ed69311aae189ce2bb56e7
-FRAGMENT_SHA256 fits b21c729e905d5c7162627a27d7ad98464536479c29955ea2fe20e55b479dec9d
-FRAGMENT_SHA256 advise 5bcfafae274c8dffc11776b63f859a3c00729157a1bffa8055dacd30d4b51a87
-FRAGMENT_SHA256 allocation 8af9bf912597d40381db5c440192c6f6e15286346e8f6bc328f6f445aad4f4f9
-M03_ORACLE {'frontier': ['A', 'B', 'C'], 'maximin': ['A', 'B'], 'minimax_regret': ['C'], 'regrets': {'A': 5, 'B': 5, 'C': 2}}
-ORIGINAL_SOURCE {'execution_authorized': False, 'status': 'DEV_ADVICE', 'action': 'finish', 'choice': 'A', 'guarantee': 5, 'direct': 5, 'one_step': 5, 'branches': (), 'upper': 5, 'terminal_front': ['A', 'B', 'C']}
-R08_CANDIDATE1 {'execution_authorized': False, 'status': 'DEV_ADVICE', 'action': 'preference', 'choice': {'maximin': ['A', 'B'], 'minimax_regret': ['A', 'B']}, 'guarantee': 5, 'direct': 5, 'one_step': 5, 'branches': (), 'upper': 5, 'terminal_front': ['A', 'B', 'C']}
-CORRECTED_CANDIDATE {'execution_authorized': False, 'status': 'DEV_ADVICE', 'action': 'preference', 'choice': {'maximin': ['A', 'B'], 'minimax_regret': ['C']}, 'guarantee': 5, 'direct': 5, 'one_step': 5, 'branches': (), 'upper': 5, 'terminal_front': ['A', 'B', 'C']}
-EXHAUSTIVE_GLOBAL_RANKING {'cases': 20412, 'legacy_mismatches': 90, 'corrected_mismatches': 0, 'first_legacy': ({'A': (0, 0, 2), 'B': (1, 1, 1), 'C': (1, 1, 1)}, ('preference', {'maximin': ['B', 'C'], 'minimax_regret': ['A', 'B', 'C']}), ('preference', {'maximin': ['B', 'C'], 'minimax_regret': ['B', 'C']}))}
-RESULT=PASS M03_counterexample_corrected=1 nested_leaf_corrected=1 exhaustive_cases=20412 corrected_mismatches=0 existing_allocation_tests=4/4 internal_regressions=6/6 integration_test_file=5/5
-EXECUTION_AUTHORIZED=False NO_PRODUCT_SOURCE_CHANGE=True
+SOURCE_BLOB value.py 1b9c8b599835dfe563eba5810941e3ddf225664b
+SOURCE_SHA256 value.py 6dcf3a06508491cbb95e9c83d742f373d406c84360bad81e9d85663b4d94e423
+SOURCE_BLOB test_value.py 76c394114f83bece3a0dc19ac0012e013e881aca
+SOURCE_SHA256 test_value.py e8716d8d945819d490873c19fb7fc3ebf614c8e8d40e89a665f4377345007988
+SOURCE_BLOB feedback_seal_fragment 71f52464c6f3febc1f6d3543808a1b8f90c46b37
+SOURCE_SHA256 feedback_seal_fragment 99f104ab21306f7e0a84de5ee309b33f1968e093448e1b598268ffa733192d3e
+SOURCE_BLOB strategy_fragments 360dd3120cb9097bde8bcd882feac0d4b0a8a190
+SOURCE_SHA256 strategy_fragments 12f39a068c87b39551497226530952201be5038f48293d4ddfed6cffd82dec1f
+EXHAUSTIVE_CAPACITY_FALLBACK cases=40312 paths=2 mismatches=0
+RESULT=PASS value_tests=4/4 exhaustive_instances=40312 execution_authorized=False
 
 PROCESS_EXIT=0

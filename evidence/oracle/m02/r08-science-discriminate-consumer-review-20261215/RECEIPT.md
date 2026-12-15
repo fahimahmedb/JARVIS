@@ -70,3 +70,23 @@ L'exécution du runner R08 n'a pas été rejouée par M02. Le constat syntaxique
 - Aucun niveau N4/N5, gain F29, causalité réelle, performance mission ou qualification de production n'est revendiqué.
 
 Prochaine action précise : R08 répare le runner/manifeste et intègre le garde ainsi que la régression dans sa branche source propriétaire ; M02 peut alors consommer les preuves exactes sans rejouer les essais. R09 reste PARK jusqu'aux prérequis ETAT existants.
+
+
+## Addendum V2 — recheck de provenance R08 (15/12/2026, après #7752738050)
+
+R08 a publié un runner distinct V2 après le défaut V1 :
+
+- Branche support R08 relue : `support/r08-science-discriminate-input-shape-20261215`, HEAD `8f3d11e4a425f7100db555192a06b7447611f9a2`.
+- `provenance_runner_fixed.py`, blob `b4bde71781f1e4244788fa67ca41d837b56c0a3c`, SHA-256 recalculé par M02 `ecaf38f3779ed31d8ed7867026cac91db36c72235a6d37fbfa300b744c739dde` : correspondance exacte avec le V2 addendum.
+- Test réellement exécuté par M02 : `ast.parse` sur le runner V2 exact ; résultat `PASS` (aucune SyntaxError). Git blob SHA-1 et SHA-256 ont été recalculés et correspondent au fichier GitHub et à `PROVENANCE_ADDENDUM2.md`.
+- `provenance-fixed-terminal.log`, blob `fb47d2f39bbd50fb7923ad25321187a381729c00`, SHA-256 recalculé par M02 `0d0597df2b0fd91d5240419c561ffc07518529b278f727db129e8e30e1ebe137` : correspondance exacte avec le V2 addendum. Le terminal indique 5/5 tests, le blob du fichier de test `998177bdea81b9394afc038e593149516a89c6bc`, la source baseline `71a281f1179d338ce9fe873266b0b865b94824fa`, le candidat `548e774afe5c9ec9e677b83931237bb3fd31220a` et `PROCESS_EXIT=0`.
+- `PROVENANCE_ADDENDUM2.md`, blob `be2ee63d1c85cd9b0d16d6dc8cf88d604f91f783`, lie explicitement le hash V2 au hash du terminal. Le 5/5 V2 est distinct du terminal V1 ; aucun résultat V1 n'est réattribué au runner V2.
+
+**Résultat mis à jour :** `PASS_SCOPE_R08_V2_RUNNER_SYNTAX_AND_HASH` / `PASS_SCOPE_R08_V2_TEST_FILE_TERMINAL_BINDING`. Le `UNKNOWN_EXACT_RUNNER_EXECUTION_PROVENANCE` du V1 est clos pour le V2 dans le périmètre source/test déclaré par l'addendum.
+
+**Limites restantes :**
+- Le runner V2 exécute `witness.HELPERS_SOURCE` depuis l'archive, mais ne recalcule pas son Git blob SHA-1 pour le comparer au blob `strategy.py` `37b5a6e3e5b631ede7cb9b7160a07f8571165e9e`. L'équivalence du helper embarqué à cette source exacte reste `UNKNOWN_HELPER_SOURCE_ARCHIVE_MATCH`. Le runner vérifie bien les blobs source baseline, candidat et fichier de test.
+- `PROVENANCE_SHA256SUMS` conserve l'entrée `ecaf38f3…c739dde provenance_runner.py`, alors que ce hash correspond au nouveau fichier `provenance_runner_fixed.py`, pas au V1 `provenance_runner.py`. L'addendum V2 donne la bonne identité fichier/hash ; le manifeste historique garde une association de chemin périmée.
+- M02 n'a pas exécuté les cinq tests : seul le contrôle de syntaxe et les recalculs Git blob/SHA-256 du runner et du terminal ont été exécutés par M02. Le 5/5 provient du terminal R08, consommé sans rejeu.
+
+La décision du contrat consommateur reste favorable. L'intégration de `science.py` et du test dans la branche source propriétaire demeure à R08 ; aucune source Astra, branche produit ou runtime n'a été modifié par M02. `PARK_SOURCE_INTEGRATION_AND_ADOPTION` reste en vigueur. Aucun benchmark R09 supplémentaire, C2, lot masqué, modèle, Oracle, Quant ou projet réel n'a été consulté ou exécuté.
