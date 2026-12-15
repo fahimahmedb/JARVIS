@@ -156,3 +156,41 @@ Both terminal logs retain the unrelated spreadsheet-runtime startup warning on s
 The partition/Pareto coverage gap is closed for the pinned fragments and synthetic finite domain. The added discriminating-path microbenchmark is positive but saves only about `0.404 ms` per small synthetic call. Original graph-order benchmark results remain unchanged.
 
 `CANDIDATE_DEV_ONLY` / `PARK_ADOPTION_PENDING_R08_INPUT_SHAPE_GUARD_AND_M02_REVIEW` remains in force. No mission-level gain is established; no full package, real model, admitted consumer or production mission was executed.
+
+
+## Addendum — R08 guard × R09 cache candidate composition (scratch only)
+
+Date: 15 December 2026, 22:33Z. This is a separate R09 compatibility check using the exact one-line guard from the R08 candidate; it does not edit or promote either candidate.
+
+R08's candidate patch blob `220604f277f6cac1cae688257813daa7ed70a891` inserts:
+`require(all(type(m) is dict for m in models.values()))`
+immediately before `next(iter(models.values())).keys()`. R08 branch `support/r08-science-discriminate-input-shape-20261215` HEAD `b601c732b0080029c453c6e2503e1d2949823c57`, receipt blob `2169a5253fc9177dce7d49bf3fdecc64fcdda931`; its own disposition remains `PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION`.
+
+R09 composed that same guard line into scratch copies of the pinned baseline and the call-local cache candidate. No R08 or Astra source branch was changed.
+
+### Executed verification
+
+CPython 3.13.5, `python3 -I -B r08_r09_composition.py`, process exit 0:
+- Existing discriminating fixture remains equal to the independent finite-assignment oracle.
+- 64 additional seeded valid model sets: guarded baseline and guarded candidate both match the oracle.
+- Four malformed model-value cases (`None` first, `None` after valid, list, `dict` subclass): both guarded implementations refuse with the same `ValueError: unrepresentable`; no pre-validation `AttributeError`.
+- Candidate and baseline refusal parity: PASS; execution authority remains false.
+- 120 AB/BA timing pairs on the six-model, three-variable, six-experiment fixture: 118 candidate wins; baseline median `0.575405 ms`, candidate `0.194307 ms`, median reduction `66.23%` / `0.381098 ms` per synthetic call; p95 `0.958225 ms` → `0.385018 ms`.
+
+This is scratch composition on finite synthetic inputs, not an actual applied R08 patch in Astra, not a full package/import-graph run, and not a production mission. It supports compatibility of the one-line guard with the R09 candidate but does not replace M02 review or source-owner integration.
+
+New artifacts:
+- `r08_r09_composition.py` — blob `ac1cef9f83ba38589ca6f00015848163008d36e2`; local SHA-256 `b20159c62b5682f6e0cc662805fa7fa0898a185fe64c824f1a615ba35c926821`.
+- `r08_r09_composition_results.json` — blob `647c4b4ea21f0cb688adee8ff2743132ac9da2a1`; local SHA-256 `f41ecc0ebf11205c038556fb5b4234e8690abb1936acb56e57c6bb70e289881b`.
+- `r08_r09_composition_terminal.log` — blob `1a2848759ff9881f9e8c722ba83620f678c89e35`; local SHA-256 `baa5920cf19047e7b46c04e2fcafd9f7b58fe307a50059f4112cdf8eb2c24a89`.
+
+The terminal retains the unrelated spreadsheet-runtime startup warning on stderr; process exit was 0. No warning was suppressed.
+
+### Canon refresh after composition
+
+- Latest `main` observed: `6ed8a129be363b1781d72aa482607c0b72e1b470` (22:33:22Z).
+- Since R09 support base `7d86fa7dc1986e12499b663cddb76a9461ca79d7`, nine main commits change only `ETAT.md` (+15/−2); current ETAT blob `5e818390921e799c7e3e0237ccae747d67ab1f5b`.
+- R09 role remains blob `bb8e81d935304495ef76dc14297d2fe34375e3c7`.
+- No M02 review of R08's exact guard or R09's cost candidate was observed in the issue comments through #7752027191. M02's latest checkpoint #7752009603 says its three DEV PRs remain DRAFT/unreviewed; none is the R08/R09 review requested here.
+
+Disposition remains `CANDIDATE_DEV_ONLY` / `PARK_ADOPTION_PENDING_R08_INPUT_SHAPE_GUARD_AND_M02_REVIEW`. The scratch composition confirms compatibility only; no source integration, product change, activation, real consumer or mission-level saving is claimed.
