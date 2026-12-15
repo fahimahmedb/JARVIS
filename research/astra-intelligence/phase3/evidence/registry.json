@@ -1,0 +1,112 @@
+{
+  "scope": "isolated_registry_synthetic_frames_counts_packages",
+  "model": false,
+  "skill": "m06-receipt-verification",
+  "content": "fef109d8f0a331e4ea6910643405b0ef4b02af853c2cbfa7bba06641df7ce4bb",
+  "sizes": [
+    2657,
+    379
+  ],
+  "blocked_events": [],
+  "outputs": {
+    "full": {
+      "status": "RETAINED_ONLY",
+      "budget": "INSUFFICIENT_INITIAL_CONTEXT",
+      "used": "UNKNOWN",
+      "learned": "UNKNOWN",
+      "promotion": false,
+      "execution_authorized": false
+    },
+    "repeated": {
+      "status": "UNCONFIRMED",
+      "budget": "UNKNOWN",
+      "used": "UNKNOWN",
+      "learned": "UNKNOWN",
+      "promotion": false,
+      "execution_authorized": false
+    },
+    "removed": {
+      "status": "UNCONFIRMED",
+      "budget": "UNKNOWN",
+      "used": "UNKNOWN",
+      "learned": "UNKNOWN",
+      "promotion": false,
+      "execution_authorized": false
+    },
+    "mismatched": {
+      "status": "UNCONFIRMED",
+      "budget": "UNKNOWN",
+      "used": "UNKNOWN",
+      "learned": "UNKNOWN",
+      "promotion": false,
+      "execution_authorized": false
+    },
+    "old_call": {
+      "status": "UNCONFIRMED",
+      "budget": "UNKNOWN",
+      "used": "UNKNOWN",
+      "learned": "UNKNOWN",
+      "promotion": false,
+      "execution_authorized": false
+    },
+    "reread": {
+      "status": "RETAINED_ONLY",
+      "budget": "INSUFFICIENT_INITIAL_CONTEXT",
+      "used": "UNKNOWN",
+      "learned": "UNKNOWN",
+      "promotion": false,
+      "execution_authorized": false
+    },
+    "preamble": {
+      "status": "EXPOSURE_ONLY",
+      "budget": "UNKNOWN",
+      "used": "UNKNOWN",
+      "learned": "UNKNOWN",
+      "promotion": false,
+      "execution_authorized": false
+    }
+  },
+  "median_ns": 464867.0,
+  "samples_ns": [
+    488408,
+    485063,
+    550662,
+    536941,
+    454787,
+    464662,
+    444101,
+    578453,
+    463750,
+    554577,
+    586286,
+    514107,
+    611054,
+    477181,
+    450821,
+    465072,
+    436319,
+    461207,
+    512585,
+    494437,
+    439914,
+    453015,
+    428317,
+    449509,
+    434015,
+    427966,
+    472173,
+    432203,
+    448157,
+    548589,
+    533976,
+    451662,
+    472424,
+    503000,
+    1069746,
+    523511,
+    455088,
+    458813,
+    435027,
+    447035
+  ]
+}

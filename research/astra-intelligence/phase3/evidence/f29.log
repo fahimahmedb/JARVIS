@@ -1,0 +1,10 @@
+test_coherent_but_incorrect_tool_history (test_retention.Evidence.test_coherent_but_incorrect_tool_history) ... ok
+test_combine_exact_package_section_payload_alias (test_retention.Evidence.test_combine_exact_package_section_payload_alias) ... ok
+test_only_retained_no_promotion (test_retention.Evidence.test_only_retained_no_promotion) ... ok
+test_two_nested_escapes_pass_one_layer_only (test_retention.Evidence.test_two_nested_escapes_pass_one_layer_only) ... ok
+test_wrong_recipient_or_history (test_retention.Evidence.test_wrong_recipient_or_history) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.051s
+
+OK
