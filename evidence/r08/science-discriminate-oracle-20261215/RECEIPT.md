@@ -30,6 +30,13 @@ Does the selector preserve the compatible hypothesis set, intervention partition
 
 All executed checks passed. The equal-score fixture explicitly preserves both option labels; the selector does not choose one by insertion order.
 
+## Artefact identities
+
+- `witness.py`: Git blob `a7fe9e271085b75c147ec75eec52d0219ac1734a`; SHA256 `3887705b7dcc616025528d6eee6c0929994001f55a86235d24ca11be18e31b0f`.
+- `terminal.log`: Git blob `b388d459c808bf55d14d609a63858cd7c44ccae1`; SHA256 `0fd64ec86bcb90b144bfbd735c134fbb4176ec3d2cbf320304b4362674ff25b5`.
+- Embedded source fragment SHA256: `dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a`.
+- Embedded helper fragment SHA256: `4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc`.
+
 ## Limits
 
 - The exact function fragments were copied from the pinned source blobs and executed; the full Astra package/import graph was not exercised.
@@ -41,7 +48,7 @@ All executed checks passed. The equal-score fixture explicitly preserves both op
 ## Files
 
 - `witness.py` — exact source fragments plus independent oracle and deterministic test matrix.
-- `terminal.log` — executed command summary and environment.
+- `terminal.log` — captured command, environment and output.
 
 ## Next action
 
