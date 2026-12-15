@@ -1,0 +1,26 @@
+Environment: Python 3.13.5; Linux x86_64 (kernel 6.18.64)
+Command: python3 -I -B witness.py
+Exit: 0
+Result: PASS / DEV_ONLY / execution_authorized=false
+Seed: 20261215
+Scenarios: 2500
+Independent full-assignment oracle comparisons for predict: 57694
+Selector vs independent oracle: 2500
+Model/experiment insertion-order invariance: 2500
+Label-renaming invariance: 276
+Explicit counterexamples/boundaries: 8
+  - upstream intervention recomputes descendants
+  - equal Pareto scores preserve both labels
+  - budget boundary is inclusive; over-budget excluded
+  - non-discriminating signal excluded
+  - model miss is not success
+  - cycle rejected
+  - non-boolean intervention rejected
+  - unknown read rejected
+Source blob: science.py 71a281f1179d338ce9fe873266b0b865b94824fa
+Helper blob: strategy.py 37b5a6e3e5b631ede7cb9b7160a07f8571165e9e
+Source fragment SHA256: dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a
+Helper fragment SHA256: 4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc
+Witness SHA256: 3887705b7dcc616025528d6eee6c0929994001f55a86235d24ca11be18e31b0f
+Terminal log SHA256: 84fbf4426f75f90f20c7fdc51751ca34f57100d037f37818cee07f304df5c934
+Limitations: source fragments only, not a full package import; synthetic binary SCMs only; no real causal inference, model/runtime, Oracle, project data, production consumer, independent review or adoption.
