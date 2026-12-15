@@ -81,3 +81,18 @@ Après attestation/rebinding M06 de sa référence sur le snapshot final, repren
 ---
 
 Reçu evidence-only ; il ne vaut ni admission, ni qualification de mission, ni promotion.
+
+
+## Addendum — blocker de couverture du lecteur (réutilisation, sans rejeu)
+
+Le rafraîchissement des sources ne lève pas le blocage distinct déjà établi par M04 au commentaire [#7737519724](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7737519724) : `BLOCK_M04_SOURCE_READER_COMPATIBILITY`.
+
+Le contrat courant vérifie le blob complet côté contrôleur (`controller_coverage=COMPLETE_VERIFIED)) mais annonce `model_coverage=EXCERPTS_ONLY`. `find/find_many` ne renvoient que jusqu'à trois dernières lignes par littéral ; `find_many` accepte au plus quatre littéraux ; `PAGE` ne fournit qu'un index à la fois et doit être demandé explicitement. Aucun reçu existant ne démontre que le modèle a parcouru toutes les pages ni qu'il a découvert une contradiction non anticipée. Le témoin `BLOCK_LATE` prouve seulement la récupération du signal lorsqu'il est explicitement demandé.
+
+Ce constat est réutilisé sans refaire les tests ni changer BA §244. Le snapshot r2 est une préparation d'entrée, pas une preuve de couverture sémantique du modèle.
+
+- `BLOCK_M04_SOURCE_READER_COMPATIBILITY` reste ouvert.
+- `T03 = NON_EXECUTED`.
+- `T04 = BLOCK_REAL_M04_ADMISSION`.
+- La référence indépendante M06 reste non ouverte ; M06 seul peut l'attester/rebinder au snapshot r2 sans révéler son contenu.
+- Aucun patch, test supplémentaire, runtime, modèle, credential, accès projet, permission, coût, STOP ou effet partagé n'est ajouté par cet addendum.
