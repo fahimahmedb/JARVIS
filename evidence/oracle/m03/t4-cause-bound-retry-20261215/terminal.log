@@ -1,0 +1,24 @@
+COMMAND: python3 -I -B /mnt/data/m03_t4_witness.py
+Python 3.13.5
+
+test_global_stop_blocks_admission (__main__.T4Witness.test_global_stop_blocks_admission) ... ok
+test_source_sha_change_reopens_same_failure_cause_without_correction_evidence (__main__.T4Witness.test_source_sha_change_reopens_same_failure_cause_without_correction_evidence) ... ok
+test_unchanged_failed_x_is_skipped_and_independent_y_is_admitted (__main__.T4Witness.test_unchanged_failed_x_is_skipped_and_independent_y_is_admitted) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+PYTHON_VERSION=3.13.5
+MAIN_SHA=da8ee71bb17528155e2f21024c300ca080f60068
+SUPERVISOR_BLOB=d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+MODEL_BLOB=7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+STRATEGY_BLOB=e03be74f55af497bd16dfaa9f65863d69dd3bea7
+SFD_BLOB=99a8fec59204f49cb4bcb69516afae1b39f4db23
+ASSERTIONS=3_TEST_CASES
+UNCHANGED_X_SKIPPED_AND_Y_ADMITTED=PASS
+SOURCE_SHA_ONLY_CHANGE_READMITS_SAME_CAUSE_X=COUNTEREXAMPLE_CONFIRMED
+GLOBAL_STOP_BLOCKS_ADMISSION=PASS
+BUDGET_RESERVE=NOT_TESTED; budget/failure cause are not passed to backend
+SCOPE=exact Supervisor.admit_next decision path with FakeStore/FakeMemory; not full package/native runtime
+PROCESS_EXIT=0
