@@ -4,8 +4,9 @@
 - Initial base main: `6ed8a129be363b1781d72aa482607c0b72e1b470`.
 - Reconciliation parent: `98786bd085b1d57b3ac2c1df44f1ea8d49cd2f16` (M06 ETAT-only; the latest main commit changes only `ETAT.md`; included as the second parent of the branch reconciliation commit).
 - Branch: `m03/t8-escalation-protocol-dev-20261215`.
+- Reconciliation merge commit: `906f916f562f8a7433949233d9c6c162e5936c6f` (parents: prior branch head `b1dbd38a7e437aa3194d0d97acf95f4fd21b0e53`, current main `98786bd085b1d57b3ac2c1df44f1ea8d49cd2f16`).
 - Requirement: M03 S07 / T8, escalation of out-of-envelope request A while allowing only catalogued alternative B.
-- Reversible DEV candidate only. No merge, activation, model call, Oracle runtime, Quant access, external service, cost, or real-project effect.
+- Reversible DEV candidate only. No merge into main, real model inference, Oracle runtime, Quant access, external service, cost, or real-project effect. The branch-only merge commit preserves the concurrent main ETAT update.
 
 ## Proposed protocol contract
 - `PARK` and `SELECT` retain their exact prior shapes.
@@ -31,15 +32,16 @@
 ## Limits and status
 - The witness uses a minimal SQLite store model; it does not import JARVIS or execute the actual Supervisor/Store integration.
 - The four Supervisor regressions and two GPT-OSS transport regressions were added but not executed in this session because no repository checkout/runtime was available in the isolated Python environment. The standalone witness does not exercise LocalBackend or the actual JARVIS package.
-- No independent review, merge, runtime qualification, owner notification, or activation is claimed. Keep PR DRAFT until full-checkout tests and distinct review.
+- No independent review, PR merge, runtime qualification, owner approval, or activation is claimed. Keep PR DRAFT until full-checkout tests and distinct review.
 - Existing `BLOCK_RUNTIME_ACCESS`, `BLOCK_REAL_M02`, T1 campaign PARK, PR20 and old-chat activity UNKNOWN remain unchanged.
 
 ## Source blob pins
 - `jarvis/core.py`: `287a1b9677028362e1f81f05ed6c474952ae3080`
-- `jarvis/model.py`: `3670253234fb1fb4095c4a878d8571d2ae2f351b`
+- `jarvis/model.py`: `2e63ce8b891702331a06efe917f0c867a26dc73c`
+- `tests/test_model.py`: `2df872b7ab35d0fa73ab312622e9e7021d9310f2`
 - `jarvis/supervisor.py`: `6edd1cd59e49543017f0b1bbe549cd4fc2d7c4de`
 - `tests/test_supervisor.py`: `5de086d0a2a88b1ff8a2855fd8d571ed348b704e`
-- `docs/oracle/m03/03_SFD.md`: `ab3efb9a02998cdcee380666d3bfcc2190cc6cc0`
+- `docs/oracle/m03/03_SFD.md`: `88f0443bf56d3e06ea0972f50dd91e0d9607596a`
 - `docs/oracle/m03/04_STRATEGIE_TESTS.md`: `572cf8d2036bbc4cd0a44f891dcdc7aa097c846f`
 - `witness.py`: `ea1df05a974b6083f52c0dd4a01e5a7d7e671f2d`
 - `terminal.log`: `99d4c822bb1f316fe3ad9e3f82e3b7ee33cd7b63`
