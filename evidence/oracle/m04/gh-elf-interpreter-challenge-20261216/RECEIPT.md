@@ -35,11 +35,15 @@ Limite : ce prototype utilise `Path.read_bytes()` pour la fixture ELF et n'est p
 
 ## Preuves d'exécution
 
-- Script : `elf-interpreter-challenge.py`, SHA-256 `a2e1aac508641a461bb61f38b6d012ab686bb7ca08f459642f47dff48035773d`.
+- Script : `elf-interpreter-challenge.py`, SHA-256 `0b0497e6a5a435ff2359dc18cc27260f668f5abd745d5750ff2c17cdd953515d`.
 - Chargeur synthétique : `elf-interpreter-loader.S.in`, SHA-256 `ecc639cb171ad8e63a539a7841d2e07583c8ca5f55ba08ae67c94cd0e421f429`.
-- Terminal : `terminal.log`, SHA-256 `695708c9e2264ee3922dff7d359fefde18e5d1ce2c94ac85ba6b2e21e08105a2`.
+- Terminal : `terminal.log`, SHA-256 `028c3a703353f49aab7add1efc246ba169a1027286fca52f62c9b66014177f57`.
 - Commande : `python3 elf-interpreter-challenge.py`; exit 0, RED reproduit et prototype GREEN.
 - Le scratch de capture/chargeur a été supprimé ; aucun chemin `/tmp/jld-*` ou `/tmp/jcap-*` ne subsistait après le run.
+
+## Rectification de provenance
+
+Le commit evidence initial `3b0c67dcbde7bb26c8faa0075cee583290d67206` contenait une corruption de transfert dans le script et le terminal. Ce commit de correction remplace les trois artefacts par les octets locaux vérifiés ci-dessus ; seuls les blobs et le terminal du HEAD corrigé font foi.
 
 ## Limites et décision
 
