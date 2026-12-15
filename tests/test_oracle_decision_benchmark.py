@@ -33,6 +33,15 @@ class CorpusSchemaTests(unittest.TestCase):
         self.assertEqual(sum(row[2]["decision"]=="PARK" for row in cases),3)
         self.assertEqual(sum(row[2]["decision"]=="SELECT" for row in cases),7)
 
+    def test_first_candidate_baseline_and_order_balance_remain_explicit(self):
+        _,cases=benchmark.load_corpus()
+        first=sum(expected["decision"]=="SELECT" and expected["task_id"]==candidates[0]["task_id"] for _,candidates,expected in cases)
+        second=sum(expected["decision"]=="SELECT" and expected["task_id"]==candidates[1]["task_id"] for _,candidates,expected in cases)
+        parked=sum(expected["decision"]=="PARK" for _,_,expected in cases)
+        baseline=sum(benchmark.DeterministicBackend().propose(candidates)==expected for _,candidates,expected in cases)
+        self.assertEqual((first,second,parked),(3,4,3))
+        self.assertEqual(baseline,3)
+
     def test_valid_ten_case_corpus_preserves_expected_shape(self):
         sha,cases=self.load_object(valid_corpus())
         self.assertEqual(len(sha),64)
