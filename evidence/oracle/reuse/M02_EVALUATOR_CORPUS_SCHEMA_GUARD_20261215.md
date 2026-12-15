@@ -1,6 +1,6 @@
 # M02 DEV — garde stricte du schéma du corpus évaluateur (15/12/2026)
 
-Statut : **DEV CANDIDAT / NON FUSIONNÉ / AUCUNE QUALIFICATION DU MODÈLE**.
+Statut : **DEV CANDIDAT / PR #91 EN BROUILLON / NON FUSIONNÉ / AUCUNE QUALIFICATION DU MODÈLE**.
 
 ## Périmètre et séparation
 
@@ -31,15 +31,18 @@ Le corpus actuel observé sur main contient dix cas, sept SELECT et trois PARK ;
 Fichier de tests ajouté : `tests/test_oracle_decision_benchmark.py`.
 
 **Test réellement exécuté :** suite locale isolée de dix tests sur une reproduction scratch de la fonction `load_corpus` candidate et du contrat `strict_json` réutilisé ; 10/10 PASS, 0 échec, 0,007 s.
-Cas couverts : fixture structurée 10 cas (7 SELECT/3 PARK), corpus synthétique valide, booléens et autres types invalides d'index, version booléenne, ID mal typé, libellé mal typé, ID dupliqué, nombre PARK incorrect, clés JSON dupliquées, constante non finie.
+Cas couverts : fixture scratch reconstruite depuis le JSON consulté (10 cas, 7 SELECT/3 PARK ; pas une copie byte-for-byte et aucun hash canonique revendiqué), corpus synthétique valide, booléens et autres types invalides d'index, version booléenne, ID mal typé, libellé mal typé, ID dupliqué, nombre PARK incorrect, clés JSON dupliquées, constante non finie.
 
-**Limite de vérification :** le checkout complet du dépôt n'était pas disponible dans l'environnement local ; le test a porté sur la reproduction scratch de la fonction et non sur la suite complète du projet. Le fichier de test est livré pour exécution dans le checkout/CI. Aucun test Oracle, aucune inférence et aucun benchmark Q01–Q05 n'ont été exécutés.
+Le fichier de test livré contient également un test qui relira le vrai corpus depuis le checkout complet. Ce test n'a pas été exécuté contre un checkout réel dans cet environnement.
+
+**Limite de vérification :** le checkout complet du dépôt n'était pas disponible localement ; le test a porté sur la reproduction scratch de la fonction et non sur la suite complète du projet. Le fichier de test est livré pour exécution dans le checkout/CI. Aucun test Oracle, aucune inférence et aucun benchmark Q01–Q05 n'ont été exécutés.
 
 ## Identités GitHub
 
 Branche isolée : `m02/evaluator-schema-guard-20261215`, créée depuis le HEAD main ci-dessus.
 - Correctif source : commit `11865adc89f5103369f4ec6e7e8ace080a14cefd`, blob résultant `aa6275f594e97074be1a697d7cfb5945d821b072`.
-- Tests : commit `1e623a333cec1d9f84d1b89da0aeeb7041b65297`.
-- Ce reçu sera ajouté au même lot avant ouverture de la PR.
+- Tests : commit `1e623a333cec1d9f84d1b89da0aeeb7041b65297`, blob `747b12613ac188b75901626562ee6d31fb5784dc`.
+- Reçu initial : commit `7a3f593e56a858055968a082dcd26f9b31410861`.
+- PR [#91](https://github.com/fahimahmedb/JARVIS/pull/91), ouverte en brouillon vers `main`, HEAD `7a3f593e56a858055968a082dcd26f9b31410861`, base constatée à l'ouverture `ddeffd9bb294a153a5cc4f028665ae4c6b699a5f`. GitHub a ensuite confirmé `mergeable=true`, état `clean`. Aucun merge ni auto-merge demandé.
 
 Verdict limité : **PASS_SCOPE_M02_CORPUS_SCHEMA_MICROTESTS_ONLY**. Le correctif n'est ni fusionné ni promu. Prochaine action après livraison : exécuter le fichier de test et la suite pertinente dans un checkout complet, puis revue/intégration normale. Les blocages et admissions M02 existants restent inchangés.
