@@ -8,7 +8,7 @@
 - `jarvis/core.py`: blob `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`.
 - `jarvis/supervisor.py`: blob `d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea`.
 - `jarvis/model.py`: blob `7bb5dae15b35432b3efdf552f57cdeb5cb0722b4`.
-- `tests/test_core.py`: blob `0303c29c02013be32e85a1069fddba304b82c66`.
+- `tests/test_core.py`: blob `0303c29c02013be95ea3c1a92c299d8961d25855`.
 - `tests/test_supervisor.py`: blob `8ff2f7673efe28be32c85a1069fddba304b82c66`.
 - M03 SFD: blob `99a8fec59204f49cb4bcb69516afae1b39f4db23`.
 - M03 strategy: blob `e03be74f55af497bd16dfaa9f65863d69dd3bea7`.
