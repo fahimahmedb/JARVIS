@@ -74,3 +74,12 @@ A second fixture was added under the same frozen threshold (t=0.5), with 1,000 r
 - Pooled output: 1,000 false refusals and 1,000 correct abstentions, coverage 0%, risk `None`. Without the family split, the aggregate does not identify which family bears the false refusals.
 
 The witness now asserts that undefined risk remains `None` and that the family-specific refusal counts remain distinct. The exact local witness bytes were re-read and matched the published witness Git blob `957c5a300b5f2639150af6a635063ca402d1e8da`; the terminal log is Git blob `d335944e6ae0a83d8950ca7c7edb9a34d352c9ae`, SHA-256 `70b88c6776b742861642ab80901b73858d48c44a840472d265d3ca65754aff03`. Both execution and publication now refer to the same witness bytes.
+
+
+## Current-state reconciliation after publication (2026-12-15 14:18Z)
+
+- Current main observed: `bbf0a3dc1b418f46b023d0bb6896918c444699a7` (M05 status-summary update); current ETAT blob `6db3b820219be8db459262e390d91eb4220604d6`.
+- Support branch HEAD: `3341e7d319686628c4e0a0785fae70ef7a2664a9`; comparison to current main: 8 commits ahead / 5 behind. The branch delta remains exactly the four evidence files in this directory. No rebase, merge, PR or ETAT edit; the evidence branch is not an integration candidate.
+- Latest issue #21 comment observed: #7737978137 (14:17:32Z). Latest R08 work claim remains E03/D04 #7736426917; no R08 terminal for it is visible in the latest comments. The old chat's physical activity remains UNKNOWN; no exclusive takeover is claimed.
+- M02 C2 remains NON_EXECUTED and the Hermes destination remains protected/inaccessible to this agent in current ETAT. This synthetic DEV lot did not touch D01, C2, Hermes, the M02 family-transfer PR90, or the pending E03/D04 sequential experiment.
+- No new reviewer evidence exists yet. The candidate remains unreviewed and unqualified; M02/M05 own any D04 adoption decision.
