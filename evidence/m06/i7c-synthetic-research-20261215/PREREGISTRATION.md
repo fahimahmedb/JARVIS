@@ -1,7 +1,10 @@
 # M06 I7.c — preregistration v1.3
 
-This file and the two executable scripts are committed before the v1.3 run.
-No observed v1.3 result is included here.
+This preregistration and the SHA-256 commitments below are published before the v1.3 run. The exact source bytes are to be published in the terminal commit and must match these commitments. No observed v1.3 result is included here.
+
+## Exact source commitments
+- `experiment.py`: `270f2496382878dd9d7cf41491e68c66274ea5ce7d7ab32d0fcf8652028e34e5`
+- `oracle_check.py`: `459eb0d028f02db0359dec27b1e8b845c2ac23fbb979a3ff8d7f9a1ee64568f8`
 
 ## Fixed synthetic data-generating process
 - 64 deterministic seeds: 2026121700–2026121763.
