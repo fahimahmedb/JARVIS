@@ -19,13 +19,13 @@ SKILLS = (
 def validate_active_roles(text):
     """Validate the current role registry, not retained historical role files."""
     declared = re.findall(
-        r"(?m)^\\|\\s*(M\\d{2}|R\\d{2})(?:\\s*—[^|]*)?\\s*\\|",
+        r"(?m)^\|\s*(M\d{2}|R\d{2})(?:\s*—[^|]*)?\s*\|",
         text,
     )
     errors = []
     if declared != list(ACTIVE_ROLE_IDS):
         errors.append("active role index incomplete, duplicated or out of order")
-    if not re.search(r"(?m)^.*Rotation exacte\\s*:.*Ingénieur transverse.*$", text):
+    if not re.search(r"(?m)^.*Rotation exacte\s*:.*Ingénieur transverse.*$", text):
         errors.append("transverse rotation entry missing")
     return errors
 
@@ -48,11 +48,11 @@ def main():
         p = ROOT / "skills" / s / "SKILL.md"
         if p.is_file():
             front = p.read_text().split("---", 2)
-            if len(front) != 3 or f"\\nname: {s}\\n" not in front[1] or not re.search(r'^description: ".+"$', front[1], re.M):
+            if len(front) != 3 or f"\nname: {s}\n" not in front[1] or not re.search(r'^description: ".+"$', front[1], re.M):
                 errors.append(f"invalid skill metadata: {s}")
     roadmap = ROOT / "ROADMAP.md"
     if roadmap.is_file():
-        ids = re.findall(r"^\\| (L\\d\\d) \\|", roadmap.read_text(), re.M)
+        ids = re.findall(r"^\| (L\d\d) \|", roadmap.read_text(), re.M)
         if ids != [f"L{i:02}" for i in range(13)]:
             errors.append("roadmap IDs incomplete or duplicate")
     for name, expected in {
@@ -65,11 +65,11 @@ def main():
             errors.append(f"historical receipt mismatch: {name}")
     for md in [ROOT / "README.md", *list((ROOT / "roles").glob("*.md")), ROOT / "skills" / "README.md"]:
         if md.is_file():
-            for link in re.findall(r"\\]\\(([^)]+)\\)", md.read_text()):
+            for link in re.findall(r"\]\(([^)]+)\)", md.read_text()):
                 if "://" not in link and not link.startswith("#") and not (md.parent / link.split("#", 1)[0]).exists():
                     errors.append(f"broken link: {md.name} -> {link}")
     if errors:
-        print("\\n".join(errors))
+        print("\n".join(errors))
         return 1
     print(f"PASS governance: 6 jalons, 3 renforts, transverse rotation, {len(SKILLS)} skills, 13 lot IDs, 3 evidence SHA256, relative links")
     return 0
