@@ -5,6 +5,7 @@
   "candidate_path": "candidate.py",
   "candidate_sha256": "6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393",
   "command": "python3 -I -B benchmark.py",
+  "m02_review_of_r08_guard_observed": false,
   "m06_input_shape_review": {
     "adoption": "PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION",
     "comment_id": 7752278228,
@@ -13,7 +14,6 @@
     "test_file_execution_provenance": "UNKNOWN_COMMITTED_TEST_FILE_EXECUTION_PROVENANCE",
     "verdict": "PASS_SCOPE_M06_CONSUMER_CONTRACT_REVIEW"
   },
-  "m02_review_of_r08_guard_observed": false,
   "process_exit": 0,
   "r08_guard_patch_blob": "220604f277f6cac1cae688257813daa7ed70a891",
   "r08_support_head": "b601c732b0080029c453c6e2503e1d2949823c57",
@@ -108,4 +108,3 @@
   "terminal_path": "max_bound_terminal.log",
   "terminal_sha256": "03781ba47a5cde14eeaddbb915e423285e76195987362f3e1dd7c26c7ad19d5c"
 }
-
