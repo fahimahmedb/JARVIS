@@ -204,3 +204,17 @@ GREEN on the reduced behavioral harness: 23/23 PASS, exit 0; stdout SHA-256 `81c
 Updated parser blob: `dedaa5cf928530a9013bafcc7ae905b76a518272`. Updated permanent regression suite blob: `3dfaa57262c92540b0e1c4d731a25eaeed04a2ce`. RED summary blob `4ff9eadbbf2f9b6ceac6a05e4fbf19b6d19db195`; GREEN summary blob `eac87b12eaee93ea179fb8b87f838184dd92e311`. Full TypeScript module and full suite were not executed; no new strict TypeScript pass is claimed.
 
 No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.
+
+## Independent query-substring inclusion and visible-run challenge (15 December 2026)
+
+The M04 producer also cross-checks relationships among searches. If one query is a substring of another, the shorter query's matching-line count must account for lines implied by the longer query, including long-query lines that were omitted from its displayed matches. Separately, all visible excerpt windows are joined by line; any literal query visible in those windows must be represented by its reported match or lie within its legitimate omitted prefix, and a visible occurrence cannot precede the reported first column on a shown line.
+
+RED on the reduced behavioral harness: 30 tests, 26 pass / 4 fail. Invalid shapes included absent substring matches, a visible line omitted from a query with no omissions, an unrelated visible query not represented in its own results, and an omitted long-query line not reflected in the shorter query's count. RED stdout SHA-256 `e454b4211090aa47966b003c62607938dbead430784b003f279d1875e79f0974`.
+
+Minimal DEV correction: add the producer's pairwise substring count bound and construct contiguous visible runs from the already cross-checked excerpt windows; validate visible query positions and omitted-prefix membership.
+
+GREEN on the reduced behavioral harness: 30/30 PASS, exit 0. Positive controls preserve valid substring counts and visible hits inside the omitted prefix. GREEN stdout SHA-256 `c92b30a2d3c77bf47da6b2a53ce136a6440d059467d2a42c133633b31d2e59bd`.
+
+Updated parser blob: `52156f72205aaaef1169de61ca4f3ed3678b8958`. Updated permanent regression suite blob: `9ce5aaaf9ab7757673be79055016d6007f81a34c`. RED summary blob `e7ec5911dc074288837d631f254aff6d2345aa7d`; GREEN summary blob `f2dd70c3f256bd6b3433ee65ec4b73e8fa54b6f7`. Full TypeScript module and complete M05 suite were not executed in this batch; no strict TypeScript pass is claimed.
+
+No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.

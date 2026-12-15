@@ -134,3 +134,61 @@ test('rejects short truncated excerpt whose known line end excludes another exce
 test('accepts contained short truncated excerpts with a common known line end',()=>{
   assert.deepEqual(status(shortTruncatedProjection(true)),{summary:'reported',raw:true})
 })
+
+function omittedSubstringProjection(shortCount) {
+  const matches=[0,1,2].map(i=>({line:2+i,column:1,excerpt_start_column:1,excerpt:'ABC',excerpt_truncated:false,start_byte:2+4*i,end_byte:5+4*i,pages:[0]}))
+  return {...base,source_bytes:200,segment_count:1,searches:[
+    {query:'A',matching_lines:shortCount,shown:3,omitted:shortCount-3,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches},
+    {query:'ABC',matching_lines:4,shown:3,omitted:1,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:structuredClone(matches)}
+  ]}
+}
+test('rejects substring query with fewer matching lines than its longer literal',()=>{
+  const d=clone(base)
+  d.searches=[
+    {query:'A',matching_lines:0,shown:0,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[]},
+    {query:'ABC',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[{line:2,column:1,excerpt_start_column:1,excerpt:'ABC',excerpt_truncated:false,start_byte:2,end_byte:5,pages:[0]}]}
+  ]
+  assert.deepEqual(status(d),{summary:'unknown',raw:false})
+})
+test('rejects substring query whose visible long-literal line is omitted from its result',()=>{
+  const d=clone(base)
+  d.searches=[
+    {query:'A',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[{line:1,column:1,excerpt_start_column:1,excerpt:'A',excerpt_truncated:false,start_byte:0,end_byte:1,pages:[0]}]},
+    {query:'ABC',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[{line:2,column:1,excerpt_start_column:1,excerpt:'ABC',excerpt_truncated:false,start_byte:2,end_byte:5,pages:[0]}]}
+  ]
+  assert.deepEqual(status(d),{summary:'unknown',raw:false})
+})
+test('accepts substring query when its extra visible line is counted',()=>{
+  const matches=[
+    {line:1,column:1,excerpt_start_column:1,excerpt:'A',excerpt_truncated:false,start_byte:0,end_byte:1,pages:[0]},
+    {line:2,column:1,excerpt_start_column:1,excerpt:'ABC',excerpt_truncated:false,start_byte:2,end_byte:5,pages:[0]}
+  ]
+  const d=clone(base)
+  d.searches=[
+    {query:'A',matching_lines:2,shown:2,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches},
+    {query:'ABC',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[structuredClone(matches[1])]}
+  ]
+  assert.deepEqual(status(d),{summary:'reported',raw:true})
+})
+function visibleRunProjection(shortCount,shortMatches) {
+  const longMatch={line:2,column:5,excerpt_start_column:1,excerpt:'XYZ ABC',excerpt_truncated:false,start_byte:1,end_byte:8,pages:[0]}
+  return {...base,source_bytes:200,segment_count:1,searches:[
+    {query:'ABC',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[longMatch]},
+    {query:'XYZ',matching_lines:shortCount,shown:shortMatches.length,omitted:shortCount-shortMatches.length,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:shortMatches}
+  ]}
+}
+test('rejects visible unrelated query on a line omitted from that query result',()=>{
+  assert.deepEqual(status(visibleRunProjection(0,[])),{summary:'unknown',raw:false})
+})
+test('accepts visible unrelated query when its line is within the omitted prefix',()=>{
+  const matches=[2,3,4].map((line,i)=>({line,column:1,excerpt_start_column:1,excerpt:'XYZ',excerpt_truncated:false,start_byte:8+4*i,end_byte:11+4*i,pages:[0]}))
+  const d=visibleRunProjection(4,matches)
+  d.searches[0].matches[0].line=1; d.searches[0].matches[0].column=5; d.searches[0].matches[0].start_byte=0; d.searches[0].matches[0].end_byte=7
+  assert.deepEqual(status(d),{summary:'reported',raw:true})
+})
+test('rejects substring query count that omits an unseen long-query line',()=>{
+  assert.deepEqual(status(omittedSubstringProjection(3)),{summary:'unknown',raw:false})
+})
+test('accepts substring query count at the omitted-line lower bound',()=>{
+  assert.deepEqual(status(omittedSubstringProjection(4)),{summary:'reported',raw:true})
+})

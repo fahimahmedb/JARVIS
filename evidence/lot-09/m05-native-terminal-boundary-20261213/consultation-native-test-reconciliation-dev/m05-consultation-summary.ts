@@ -176,6 +176,47 @@ export function summarizeProjection(input: unknown): DocumentSummary {
     }
     searches.push({ query: q.query, matchingLines: q.matching_lines, shown: q.shown, omitted: q.omitted, truncated })
   }
+  for (const short of d.searches) {
+    for (const long of d.searches) {
+      if (short.query !== long.query && long.query.includes(short.query)) {
+        const longShown = new Set<number>(long.matches.map((m: Dict) => m.line as number))
+        const minLongShown = longShown.size ? Math.min(...longShown) : Infinity
+        let exclusive = 0
+        for (const m of short.matches) {
+          if (!longShown.has(m.line) && (!long.omitted || m.line > minLongShown)) exclusive++
+        }
+        if (short.matching_lines < long.matching_lines + exclusive) return unknown()
+      }
+    }
+  }
+  const visibleRuns: Array<{line:number;first:number;text:string}> = []
+  for (const item of [...observed].sort((a,b)=>a.line-b.line || a.first-b.first)) {
+    const prior = visibleRuns[visibleRuns.length - 1]
+    if (prior && prior.line === item.line) {
+      const end = prior.first + Array.from(prior.text).length
+      if (item.first <= end) {
+        prior.text += Array.from(item.excerpt).slice(end - item.first).join('')
+        continue
+      }
+    }
+    visibleRuns.push({line:item.line,first:item.first,text:item.excerpt})
+  }
+  for (const q of d.searches) {
+    const shown = new Map<number,number>()
+    for (const m of q.matches) shown.set(m.line,m.column)
+    const visible = new Set<number>()
+    for (const run of visibleRuns) {
+      const at = firstLiteralOffset(run.text,q.query)
+      if (at >= 0) {
+        visible.add(run.line)
+        const reported = shown.get(run.line)
+        if (reported !== undefined && run.first + at < reported) return unknown()
+      }
+    }
+    const missing = [...visible].filter(line => !shown.has(line))
+    if (missing.length > q.omitted || (missing.length > 0
+        && (shown.size === 0 || Math.max(...missing) >= Math.min(...shown.keys())))) return unknown()
+  }
   return { kind: 'reported', path: d.path, commit: d.commit, sourceBlob: d.source_blob, sourceSha256: d.source_sha256,
     sourceBytes: d.source_bytes, segmentCount: d.segment_count, searches,
     controllerCoverage: 'COMPLETE_VERIFIED', modelCoverage: 'EXCERPTS_ONLY', modelReceipt: 'UNKNOWN', ownerReading: 'UNKNOWN', businessVerdict: 'UNKNOWN' }
