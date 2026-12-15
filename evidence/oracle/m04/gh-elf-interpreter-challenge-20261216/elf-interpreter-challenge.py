@@ -4,7 +4,7 @@ from pathlib import Path
 SOURCE_BLOB = "d264b858568b4c0dbaf33493d14448618c43ab6b"
 
 def trusted_current(exe):
-    # Exact _trusted_executable from PR93 source blob.
+    # Faithful path-walk and shebang checks from PR93 _trusted_executable blob.
     try:
         if not exe.is_absolute(): return None
         trusted_uids = {0, os.getuid()}
@@ -28,9 +28,9 @@ def trusted_current(exe):
                 else: pending = list(target.parts) + pending
                 continue
             if pending:
-                if (not stat.S_ISDIR(s.st_mode) or s.st_uid not in trusted_uids
-                        or ((s.st_mode & (stat.S_IWGRP | stat.S_IWOTH))
-                            and not (s.st_mode & stat.S_ISVTX)): return None
+                writable = s.st_mode & (stat.S_IWGRP | stat.S_IWOTH)
+                sticky = s.st_mode & stat.S_ISVTX
+                if not stat.S_ISDIR(s.st_mode) or s.st_uid not in trusted_uids or (writable and not sticky): return None
                 resolved = candidate; continue
             if (not stat.S_ISREG(s.st_mode) or not os.access(candidate, os.X_OK)
                     or s.st_uid not in trusted_uids

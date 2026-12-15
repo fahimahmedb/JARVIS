@@ -16,7 +16,7 @@ Le code exact PR93 vérifie le fichier exécutable et ses composants de chemin v
 
 ## Contre-exemple RED réellement exécuté
 
-Environnement local isolé : CPython 3.13.5, Linux x86-64, UID 0, `/tmp` mode 1777 (sticky). Le probe réutilise textuellement le helper `_trusted_executable` du blob source épinglé.
+Environnement local isolé : CPython 3.13.5, Linux x86-64, UID 0, `/tmp` mode 1777 (sticky). Le probe reproduit le parcours de confiance et le refus shebang du helper PR93 épinglé, sans importer le package complet.
 
 1. Copie de `/usr/bin/true` dans un répertoire temporaire privé root, mode 0700.
 2. Remplacement du chemin `PT_INTERP` ELF par un chargeur ELF statique sous `/tmp`, possédé par UID/GID 65534, mode 0755.
@@ -35,20 +35,20 @@ Limite : ce prototype utilise `Path.read_bytes()` pour la fixture ELF et n'est p
 
 ## Preuves d'exécution
 
-- Script : `elf-interpreter-challenge.py`, SHA-256 `0b0497e6a5a435ff2359dc18cc27260f668f5abd745d5750ff2c17cdd953515d`.
+- Script : `elf-interpreter-challenge.py`, SHA-256 `5663bb33963cd4c65c508a9a98ea957576f56415be12d4e7badfd67df374d574`.
 - Chargeur synthétique : `elf-interpreter-loader.S.in`, SHA-256 `ecc639cb171ad8e63a539a7841d2e07583c8ca5f55ba08ae67c94cd0e421f429`.
-- Terminal : `terminal.log`, SHA-256 `028c3a703353f49aab7add1efc246ba169a1027286fca52f62c9b66014177f57`.
+- Terminal : `terminal.log`, SHA-256 `47cadee3bc8d463b8e1308cf880bc19201ac4761b4acc1246ac29423ef402f39`.
 - Commande : `python3 elf-interpreter-challenge.py`; exit 0, RED reproduit et prototype GREEN.
 - Le scratch de capture/chargeur a été supprimé ; aucun chemin `/tmp/jld-*` ou `/tmp/jcap-*` ne subsistait après le run.
 
 ## Rectification de provenance
 
-Le commit evidence initial `3b0c67dcbde7bb26c8faa0075cee583290d67206` contenait une corruption de transfert dans le script et le terminal. Ce commit de correction remplace les trois artefacts par les octets locaux vérifiés ci-dessus ; seuls les blobs et le terminal du HEAD corrigé font foi.
+Les deux premiers commits evidence de cette branche contenaient une corruption de transfert dans le script/terminal. Ce commit les remplace par les octets locaux vérifiés ci-dessus ; seuls les blobs et le terminal du HEAD corrigé font foi.
 
 ## Limites et décision
 
 - Le finding concerne le candidat PR93 exact au HEAD indiqué ; le code de PR93 n'a pas été modifié.
-- Le travail est limité à un helper exact recopié depuis le blob source et à une exécution Linux locale isolée. Le package complet et les régressions transport ne sont pas exécutés.
+- Le travail est limité à un helper de comportement recopié depuis le blob source et à une exécution Linux locale isolée. Le package complet et les régressions transport ne sont pas exécutés.
 - Aucun vrai GH_TOKEN, identité GitHub, binaire gh, réseau, projet privé, modèle, Hermes runtime, Oracle, Quant, permission, STOP, service, activation ou admission n'a été utilisé/modifié.
 - PR93 reste OPEN/DRAFT, non fusionnée. L'activité de l'ancien fil n'est pas observable ; cette branche evidence-only ne modifie ni PR93 ni son code.
 - La correction du transport doit être appliquée par le propriétaire du lot PR93 après réconciliation de son activité, puis vérifiée sur le full checkout par un reviewer distinct. T03 reste NON_EXECUTED ; T04 reste BLOCK_REAL_M04_ADMISSION.
