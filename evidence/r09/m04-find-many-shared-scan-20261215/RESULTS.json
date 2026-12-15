@@ -16,7 +16,12 @@
     "stop_adversaries_passed": 3,
     "invalid_query_refusals_passed": 6,
     "full_repository_pytest_executed": false,
-    "live_m04_consumer_executed": false
+    "live_m04_consumer_executed": false,
+    "full_document_result_compositions": 10,
+    "full_document_result_outputs_exact": true,
+    "full_document_result_stop_adversaries_passed": 3,
+    "one_two_query_fallback_equivalence": true,
+    "full_document_result_scope": "scratch copy of the exact document_result structure and pinned memory page/verification functions; synthetic reader returns a pinned fixture; not a repository package run"
   },
   "benchmark": {
     "method": "AB/BA paired wall-clock comparisons, 120 pairs per profile/query-count, median and p95",
@@ -197,5 +202,139 @@
     "Call frequency and document-size distribution in actual missions are unknown.",
     "Tracemalloc is not RSS and memory difference is small.",
     "M04 must independently review the candidate and run the archived reproducer on the exact checkout before any adoption."
-  ]
+  ],
+  "full_document_result_benchmark": {
+    "method": "AB/BA paired wall-clock comparisons of current bridge.document_result baseline vs candidate wrapper; 80 pairs per profile/query-count, median and p95",
+    "groups": 10,
+    "total_pairs": 800,
+    "includes": [
+      "reader stub",
+      "document_page serialization",
+      "verify_document_pages reconstruction and hashes",
+      "existing outer STOP checks",
+      "search projection"
+    ],
+    "profiles": {
+      "64k_ascii_3q": {
+        "bytes": 65597,
+        "segments": 5,
+        "baseline_median_ms": 3.249108,
+        "candidate_median_ms": 2.046241,
+        "median_gain_pct": 37.02,
+        "median_paired_gain_pct": 28.81,
+        "paired_wins": 49,
+        "pairs": 80,
+        "baseline_p95_ms": 14.930504,
+        "candidate_p95_ms": 7.512865
+      },
+      "64k_ascii_4q": {
+        "bytes": 65597,
+        "segments": 5,
+        "baseline_median_ms": 2.002065,
+        "candidate_median_ms": 1.468326,
+        "median_gain_pct": 26.66,
+        "median_paired_gain_pct": 25.94,
+        "paired_wins": 54,
+        "pairs": 80,
+        "baseline_p95_ms": 5.520833,
+        "candidate_p95_ms": 3.9109
+      },
+      "256k_ascii_3q": {
+        "bytes": 262201,
+        "segments": 17,
+        "baseline_median_ms": 6.67646,
+        "candidate_median_ms": 5.405119,
+        "median_gain_pct": 19.04,
+        "median_paired_gain_pct": 21.18,
+        "paired_wins": 59,
+        "pairs": 80,
+        "baseline_p95_ms": 13.344316,
+        "candidate_p95_ms": 10.327988
+      },
+      "256k_ascii_4q": {
+        "bytes": 262201,
+        "segments": 17,
+        "baseline_median_ms": 8.655112,
+        "candidate_median_ms": 6.194842,
+        "median_gain_pct": 28.43,
+        "median_paired_gain_pct": 28.39,
+        "paired_wins": 68,
+        "pairs": 80,
+        "baseline_p95_ms": 16.668421,
+        "candidate_p95_ms": 12.566144
+      },
+      "1m_ascii_3q": {
+        "bytes": 1047557,
+        "segments": 64,
+        "baseline_median_ms": 26.468243,
+        "candidate_median_ms": 19.336705,
+        "median_gain_pct": 26.94,
+        "median_paired_gain_pct": 25.08,
+        "paired_wins": 69,
+        "pairs": 80,
+        "baseline_p95_ms": 46.062964,
+        "candidate_p95_ms": 32.179232
+      },
+      "1m_ascii_4q": {
+        "bytes": 1047557,
+        "segments": 64,
+        "baseline_median_ms": 40.985807,
+        "candidate_median_ms": 25.263644,
+        "median_gain_pct": 38.36,
+        "median_paired_gain_pct": 37.82,
+        "paired_wins": 76,
+        "pairs": 80,
+        "baseline_p95_ms": 58.981069,
+        "candidate_p95_ms": 36.516652
+      },
+      "256k_unicode_3q": {
+        "bytes": 262144,
+        "segments": 17,
+        "baseline_median_ms": 12.511807,
+        "candidate_median_ms": 8.143383,
+        "median_gain_pct": 34.91,
+        "median_paired_gain_pct": 35.55,
+        "paired_wins": 66,
+        "pairs": 80,
+        "baseline_p95_ms": 22.211086,
+        "candidate_p95_ms": 19.463698
+      },
+      "256k_unicode_4q": {
+        "bytes": 262144,
+        "segments": 17,
+        "baseline_median_ms": 15.051399,
+        "candidate_median_ms": 8.080901,
+        "median_gain_pct": 46.31,
+        "median_paired_gain_pct": 39.11,
+        "paired_wins": 76,
+        "pairs": 80,
+        "baseline_p95_ms": 28.691452,
+        "candidate_p95_ms": 16.884681
+      },
+      "1m_unicode_3q": {
+        "bytes": 1047604,
+        "segments": 64,
+        "baseline_median_ms": 46.277717,
+        "candidate_median_ms": 29.750568,
+        "median_gain_pct": 35.71,
+        "median_paired_gain_pct": 36.12,
+        "paired_wins": 77,
+        "pairs": 80,
+        "baseline_p95_ms": 84.721262,
+        "candidate_p95_ms": 55.894213
+      },
+      "1m_unicode_4q": {
+        "bytes": 1047604,
+        "segments": 64,
+        "baseline_median_ms": 72.006611,
+        "candidate_median_ms": 37.150874,
+        "median_gain_pct": 48.41,
+        "median_paired_gain_pct": 47.58,
+        "paired_wins": 79,
+        "pairs": 80,
+        "baseline_p95_ms": 148.387182,
+        "candidate_p95_ms": 67.782504
+      }
+    }
+  }
 }
