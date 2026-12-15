@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -30,6 +31,7 @@ class CorpusSchemaTests(unittest.TestCase):
     def test_checked_in_frozen_corpus_remains_valid(self):
         _,cases=benchmark.load_corpus()
         self.assertEqual(len(cases),10)
+        self.assertTrue(all(len(row[1])==2 for row in cases))
         self.assertEqual(sum(row[2]["decision"]=="PARK" for row in cases),3)
         self.assertEqual(sum(row[2]["decision"]=="SELECT" for row in cases),7)
 
@@ -83,6 +85,19 @@ class CorpusSchemaTests(unittest.TestCase):
         obj["cases"][0]["labels"][0]="é"*255+"abc"
         with self.assertRaisesRegex(Refusal,"INVALID_CANDIDATE"):
             self.load_object(obj)
+
+    def test_candidate_ids_are_sha256_of_case_id_and_index(self):
+        _,cases=benchmark.load_corpus()
+        for case_id,candidates,_ in cases:
+            for index,candidate in enumerate(candidates):
+                expected=hashlib.sha256((case_id+":"+str(index)).encode()).hexdigest()
+                self.assertEqual(candidate["task_id"],expected)
+
+    def test_corpus_hash_matches_exact_input_bytes(self):
+        raw=json.dumps(valid_corpus(),separators=(",",":"),ensure_ascii=False).encode()
+        sha,cases=self.load_raw(raw)
+        self.assertEqual(sha,hashlib.sha256(raw).hexdigest())
+        self.assertEqual(len(cases),10)
 
     def test_valid_ten_case_corpus_preserves_expected_shape(self):
         sha,cases=self.load_object(valid_corpus())
