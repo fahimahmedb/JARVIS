@@ -71,19 +71,18 @@ The performance gain is strong in these synthetic profiles, but the 16/32-variab
 
 Decision: keep this as a development-only candidate. `PARK_ADOPTION_PENDING_R08_INPUT_SHAPE_GUARD_AND_M02_REVIEW`. Do not infer a real mission gain or authorize execution. After the input-shape correction and M02 review, the consuming owner can decide whether to integrate; R09 can measure the composed path only after a real admitted consumer and mission profile exist.
 
-## Reproduction bundle
+## Reproduction files
 
-`bundle.tar.gz.b64` contains:
-- `candidate.py`
-- `bench.py`
-- `RESULTS.json`
-- `terminal.log`
+The four files are stored individually beside this receipt so each can be inspected and fetched independently:
+- `candidate.py` — call-local graph-order reuse candidate.
+- `bench.py` — exact-fragment pinning, equivalence/oracle/refusal checks, AB/BA benchmark and allocation measurements.
+- `RESULTS.json` — structured results.
+- `terminal.log` — executed command output and retained startup warning.
 
 Local file hashes:
 - `candidate.py` SHA-256 `6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393`.
 - `bench.py` SHA-256 `4a2d8d47ed21cc51a25db5a769f4e40f605e7dd0336204971d3c0d9a1701542e`.
 - `RESULTS.json` SHA-256 `acc7dca7972adb6b42f86b0188e6e06e18c83a52e0185a762bedaaa212932c12`.
 - `terminal.log` SHA-256 `1963faadbc51c7f59167edd4a488b154b8e419bb90672c29b408998c0b7a8073`.
-- Compressed tar archive SHA-256 `d5054c9a7293a96f3bfc5234f28ef37ae3cd5964024386bc4eea6bd0aa491256`.
 
 The isolated Python startup emitted an unrelated `artifact_tool` spreadsheet warmup warning to stderr; the benchmark process still exited `0`, produced the results JSON and passed all assertions. The warning is retained in `terminal.log`, not silently discarded.
