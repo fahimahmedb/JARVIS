@@ -33,7 +33,7 @@
          text,
 --- a/tests/test_governance_active_roles.py
 +++ b/tests/test_governance_active_roles.py
-@@ -121,6 +143,29 @@
+@@ -121,6 +121,29 @@
          duplicate = self.roles_text + "\nRotation exacte : " + ", ".join(ACTIVE_ROTATION) + "."
          self.assertIn("exact role rotation duplicated", validate_active_roles(duplicate))
  
