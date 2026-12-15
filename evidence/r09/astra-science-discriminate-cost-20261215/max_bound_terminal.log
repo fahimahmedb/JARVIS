@@ -1,0 +1,85 @@
+$ python3 -I -B benchmark.py
+{
+  "correctness": {
+    "baseline_equals_closed_form_oracle": true,
+    "candidate_equals_closed_form_oracle": true,
+    "cycle_after_cache_refused": true,
+    "execution_authorized": false,
+    "inputs_immutable": true,
+    "invalid_table_after_cache_refused": true,
+    "valid_table_after_mutation_revalidated": true
+  },
+  "fixture": {
+    "affordable_experiments": 32,
+    "budget": 35,
+    "compatible_models": 24,
+    "dominated_designs": 29,
+    "experiments": 32,
+    "models": 24,
+    "nonempty_partitions": 32,
+    "pareto_frontier": [
+      "BALANCED_12_12",
+      "MID_8_16",
+      "NARROW_4_20"
+    ],
+    "partition_sizes": {
+      "BALANCED_12_12": [
+        12,
+        12
+      ],
+      "MID_8_16": [
+        8,
+        16
+      ],
+      "NARROW_4_20": [
+        4,
+        20
+      ]
+    },
+    "variables": 32
+  },
+  "limits": [
+    "Pinned helper/science/candidate fragments only; no full Astra package/import graph.",
+    "Synthetic deterministic binary models only; no real model, runtime, Oracle, project data, or production consumer.",
+    "This fixture reaches the declared maximum 32 variables / 24 models / 32 experiments; it is not evidence that real missions use this shape.",
+    "The closed-form oracle is independent of graphlib and the candidate but specialized to this fixture's explicit DAG shape.",
+    "Tracemalloc peak is not process RSS or device memory.",
+    "R08 guard is composed in scratch only; no source branch or product code modified.",
+    "Execution remains unauthorized."
+  ],
+  "memory_tracemalloc": {
+    "baseline_peak_bytes_median": 41352,
+    "candidate_peak_bytes_median": 45752,
+    "delta_bytes": 4400,
+    "delta_pct": 10.6,
+    "repeats_per_variant": 3,
+    "scope": "Python allocation peak only; not RSS; median of three alternating measurements"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "r08_guard": "require(all(type(m) is dict for m in models.values()))",
+  "result": "PASS_SCOPE_MAX_CONTRACT_NONEMPTY_PARTITION_PARETO",
+  "runtime": "3.13.5",
+  "source_sha256": {
+    "candidate": "6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393",
+    "helpers": "4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc",
+    "science": "dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a"
+  },
+  "timing": {
+    "baseline_median_ms": 171.807364,
+    "baseline_p95_ms": 193.365848,
+    "candidate_median_ms": 19.685272,
+    "candidate_p95_ms": 22.305559,
+    "median_gain_pct": 88.54,
+    "median_paired_gain_pct": 88.49,
+    "paired_wins": 60,
+    "pairs": 60,
+    "saved_ms_per_call": 152.122092
+  },
+  "topological_sort_calls": {
+    "baseline": 1584,
+    "candidate": 48,
+    "reduction_pct": 96.97
+  }
+}
+
+PROCESS_EXIT=0
