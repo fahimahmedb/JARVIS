@@ -9,7 +9,7 @@ Verdict: PASS_SCOPE_R07_M04_M05_DOCUMENT_PROJECTION_DEV_ONLY / PARK_LIVE_ROUTE_A
   - jarvis/hermes_document.py blob e77afaed5b0722eb708af82a577d1851cda19d8b; executed function slice _request/document_result, lines 26–86.
   - jarvis/memory.py blob 74fe8113f3512d58450d3342d33ed8cdaebd8d56; executed document contract helpers, lines 18–196.
   - jarvis/core.py blob c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601; executed constants/Refusal/digest, lines 28–47.
-- M03 status reused, not rerun: previous R07 support branch support/r07-m03-m05-status-composition-20261215, HEAD 912f2ff71b98a32b07d9d448bf770d2ae9df6f4a; source reader blob daf30ea7c869e448ed07d2ea412f4c8c019427e4; status JSON SHA256 c9d3da1aa9a424d7d01203d3200ddfcae6d6fbf0bb04b7ed2a1db7b5402dca32.
+- M03 status reused, not rerun: previous R07 support branch support/r07-m03-m05-status-composition-20261215, HEAD at status capture 912f2ff71b98a32b07d9d448bf770d2ae9df6f4a (now an ancestor of current branch HEAD 80b80489353fd3df62ecd8834fd7e3e51f6b19c5 after a main-only merge); source reader blob daf30ea7c869e448ed07d2ea412f4c8c019427e4; status JSON SHA256 c9d3da1aa9a424d7d01203d3200ddfcae6d6fbf0bb04b7ed2a1db7b5402dca32.
 - M05 consumer source branch dev/m05-native-terminal-boundary-20261213 HEAD cd93b92726967176acaf8b21e164db1eb5bcfa2e; core blob cc7e45cc1426536651b113f5cff556bc5e5b1139; summary blob 409373b6d4938ac0d14f2ffa12786fe729c10807.
 - Executed slice harness m04_slice.py Git blob a10b49ef65c16c469ca3658c21c9e3e65fdfa5f6; witness.py Git blob eeb65931f8353b12e2ff24a660d70f672525ab3d.
 
