@@ -45,4 +45,10 @@ Branche isolée : `m02/evaluator-schema-guard-20261215`, créée depuis le HEAD 
 - Reçu initial : commit `7a3f593e56a858055968a082dcd26f9b31410861` ; précision et réconciliation du test : commit `de12ed7c900b0edc7a7f3b72a957a86b5e3556aa`.
 - PR [#91](https://github.com/fahimahmedb/JARVIS/pull/91), ouverte en brouillon vers `main`, HEAD `7a3f593e56a858055968a082dcd26f9b31410861`, base constatée à l'ouverture `ddeffd9bb294a153a5cc4f028665ae4c6b699a5f`. GitHub a ensuite confirmé `mergeable=true`, état `clean`. Aucun merge ni auto-merge demandé.
 
+## Challenge et limites conservées
+
+- Le témoin `DeterministicBackend` sélectionne toujours le premier candidat. Sur le corpus actuel, il score 3/10 ; la SFD M02 le qualifie déjà de comparaison limitée, et non de moteur de règles optimisé. Le seuil historique `correct > baseline` ne prouve donc pas une supériorité sur un bon superviseur déterministe. Aucun changement de baseline ou de seuil n'est inclus ici.
+- `--release` est contrôlé au format SHA-1 de 40 caractères, mais le script ne le lie pas au HEAD réel du checkout. Aucune exécution n'a eu lieu ; avant tout futur benchmark, l'identité release/checkout doit être vérifiée par le lanceur. PARK séparé : ne pas modifier ce contrat historique dans ce lot.
+- Le SHA256 du corpus est inscrit dans les métadonnées de sortie, mais n'est pas épinglé en constante dans le chargeur. Le corpus exact demeure identifiable par son blob Git et le SHA256 du run ; aucun changement de corpus ni de politique de pin n'est effectué ici.
+
 Verdict limité : **PASS_SCOPE_M02_CORPUS_SCHEMA_MICROTESTS_ONLY**. Le correctif n'est ni fusionné ni promu. Prochaine action après livraison : exécuter le fichier de test et la suite pertinente dans un checkout complet, puis revue/intégration normale. Les blocages et admissions M02 existants restent inchangés.
