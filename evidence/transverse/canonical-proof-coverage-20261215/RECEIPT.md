@@ -129,3 +129,19 @@ Nouvelle observation du dépôt après la vérification §10 :
 Décision : `PASS_SCOPE_LATEST_CANON_RECONCILIATION` / `PARK_OWNER_SCOPED_FOLLOWUPS`. Les travaux M04/M05/M06 visibles sont déjà attribués et leurs suites sont soit en cours soit explicitement réservées à leurs titulaires. Aucun autre lot transverse distinct n'est établi par les preuves consultées. L'absence de visibilité sur le chat ancien n'est pas assimilée à son arrêt.
 
 Aucune modification de main, ETAT, PR titulaire, code produit, service, runtime, permission ou projet réel par cette actualisation.
+
+
+## 12. Challenge de cohérence des consignes de consolidation M04
+
+Un point de gouvernance matériel ressort de la dernière passation M04 :
+
+- Le commentaire M04 #7740004965 (15:24:32Z) dit : « ETAT.md laissé au coordinateur, conformément à la règle de consolidation ».
+- Au main `90fedf852c8f2b9677f9e91a3e204f635601d000`, les instructions canoniques actuelles disent l'inverse :
+  - `MANDAT.md` blob `7e70cc8ad2c11bf31135ba49f27c8f24862b2224` : six responsables autonomes M01–M06, pas de coordinateur ; chaque responsable actualise directement sa section ETAT.
+  - `AGENTS.md` blob `60aacdfab4617ce65fbb07360c2ab221e604d411` : un titulaire = un chat = un jalon ; aucune délégation/validation de routine ; chaque responsable actualise directement son périmètre dans ETAT.md.
+  - `roles/README.md` blob `49f7fc0bedcaae8897dc6a59f411e9ae8a0521a0` : aucun coordinateur dans l'organisation active ; chaque responsable met à jour son périmètre.
+- Le pointeur de la ligne M04 d'ETAT blob `00a4843f9af3c62c706ceee9cc99b589d747d1dc` reste `9cc1df2416bf63edb0a00c9f1b810ec0dced4d2e`, alors que PR93 est OPEN/DRAFT à `279b30a56a86165ffeadb1cbc14c69e2e80565de`.
+
+Le document Space du 12 décembre joint à cette conversation est un instantané historique et ne prévaut pas sur ces instructions canoniques du 15 décembre.
+
+Décision : `FAIL_SCOPE_STALE_M04_COORDINATOR_HANDOFF_WORDING` pour la seule formulation de passation, pas pour le correctif PR93. Action due : M04 met à jour sa propre section ETAT selon MANDAT/AGENTS actuels ; aucun coordinateur n'est à attendre ni à inventer. Transverse ne modifie pas ETAT ni la branche M04. Cette clarification ne constitue ni revue indépendante ni approbation de PR93.
