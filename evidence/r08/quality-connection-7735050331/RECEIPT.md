@@ -1,0 +1,12 @@
+# R08 — Raccord qualité descriptive par cohorte (DEV)
+
+Claim #7735050331. Consomme M06 #7734867916. Parent exact d509e1474752b4d6dec7ff549d3a94b8dd462600.
+R09 #7734949857 (optimisation violations_only) non touché. Aucun gate ajouté.
+Précritère : mêmes Trial/plan/membership validés par signed_report, métrique qualité existante paired.summarize par cohorte, parité avec Fraction, échecs et abstentions conservés, STOP/incomplétude propagés.
+
+Python 3.13.5 PID538, python -I -B test_quality_connection.py, exit0 directement capturé, 3/3 tests, 4/4 pins pré/post. 1024 tables nouvelles, oracle Fraction sur 5 paires, 3 parents inégalement répétés en famille1 + contrôle famille2. Contre-exemple : net famille1 +2/3, qualité poids parent -1/3, qualité poids paire +1/5. Les deux métriques qualité répondent à des estimands différents. Une moyenne par paire ne remplace pas celle par parent. Échec, faux refus et abstention correcte conservés. 5 gardes : STOP, manquant, pin drift, VETO critique, BLOCK cap. Aucun résultat qualité partiel sur non-succès de validation.
+Décision REUSE/CONNECT_DEV_WITNESS/NO_CHANGE_REQUIRED_IN_COMPONENTS ; pas de seuil de non-infériorité, pas d'inférence, pas de qualification ni adoption. Le gain net est descriptif ici (ne pas confondre avec borne inférieure favorable). M06 reste titulaire de BA/gate. Fixtures normalisation/coûts/indépendance stipulés, aucune authenticité ou efficacité réelle démontrée. Bootstrap 1 tirage non utilisé. Pas de benchmark de performance. Scratch supprimé, PID538 non observé.
+
+Reproduction : copier dans scratch les blobs entiers du parent, sous evidence/r08/signed-net-7734768604 : paired.py 4ec3143647ed392f4e1e1e41dd161a4b55c85e27, observed_net.py 5174ed6adff172acd3ea40c54b80ceb673b54847, signed_report.py 477065304387301cbc078571248a9f53b8770343 ; copier helpers.part aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4 vers astra2/strategy.py. Décoder strictement test-archive.b64 en gzip JSON map de 2 fichiers, test_quality_connection.py 9ec39e8429aec417a2f24f1264196192de3e8fce, run.log 65ca8719cdfd0f32da906de42ee489626b7b25d6 (Git hash-object). SHA256 gzip faac612f046fe4349f4af8de16ef31d9a64d855b7abfb16c470894fd49f6ce6e, 2156 octets. Exécuter le test depuis scratch. Le journal archivé est la preuve historique, ne pas l'écraser lors d'une reproduction.
+
+Aucun modèle/hôte/Oracle/Quant/projet réel/coût/droit nouveau. Evidence support uniquement, sans merge.
