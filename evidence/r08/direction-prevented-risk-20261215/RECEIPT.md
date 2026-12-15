@@ -71,9 +71,10 @@ Le premier lancement du harnais avait un paramètre as_of incohérent pour le ca
 - La revue doit être distincte de l'auteur R08. M03/M06 peuvent confirmer le sens de needed, puis le titulaire peut accepter, adapter ou rejeter le diff.
 - Aucun gain d'intelligence, aucune qualification N4/N5 et aucune capacité active ne sont revendiqués.
 
-## Empreintes locales
+## Objets GitHub vérifiés
 
-- witness.py SHA-256 : 9de7c1a248965d5b2aea3506229a56b69a53e2d7ed0012194466799e8490048a
-- terminal.log SHA-256 : 6cd8333534647adc498ca9112e96c3ee69724657b5924f9e0d303dd7e5283ea0
-- candidate.patch SHA-256 : 111715ebcccd2db58cf834429d8fec91a24df7b383d4c1af8f5fb4d3a14ff0f6
-- RECEIPT.md SHA-256 : f3ab4f22d80db0825dcc3ccf225a8e255c3e4175291144a9eb1e54d406b4051d
+- witness.py — blob `93d05bad94ed958f6125df82c52b286ff75f8822`
+- terminal.log — blob `ba4f95a26e3785fc62570777149cacb3a8ab43fe`
+- candidate.patch — blob `931c6cb680b1b3efad61d86b2bfa45e1a99668e9`
+
+Ces identités sont les blobs réellement relus sur le commit de support ; aucun manifeste SHA-256 local n'est revendiqué.
