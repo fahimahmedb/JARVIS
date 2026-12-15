@@ -43,12 +43,17 @@
   },
   "witness": {
     "path": "witness.py",
-    "git_blob": "b36b1afc9a182f49b0f0197fb1678c58981dbfea",
-    "sha256": "77f35bcf1a14f2d536cedbc3616d5567de3c42ad1cfa086cdad88ab356f948c9"
+    "git_blob": "eeb65931f8353b12e2ff24a660d70f672525ab3d",
+    "sha256": "68b20c09bb8aa96f85dcc41319b95e569e609d7b518f057af1286a3e9e3516ca"
   },
   "terminal": {
     "path": "terminal.log",
-    "git_blob": "f8d7a8155222a2d63dfcdec277f153b59a7200c7",
-    "sha256": "543a748d1d6680e0f4dea2cde253b9600a32104c24419e0edf4d53ca03bd50ad"
+    "git_blob": "6a9692a49b9d1fc9cec77201b261b4538f66b7ab",
+    "sha256": "3c08cb2166f8cf548094cc23e36dac7ab1ce68ea9810a7eb7704d8f81991360b"
+  },
+  "m03_status_reuse": {
+    "path": "m03-status.json",
+    "git_blob": "a6e52b6e004991a7dc8fc83db137aa5af74dbe83",
+    "sha256": "c9d3da1aa9a424d7d01203d3200ddfcae6d6fbf0bb04b7ed2a1db7b5402dca32"
   }
 }
