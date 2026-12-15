@@ -7,11 +7,11 @@ Statut : PASS_SCOPE_GOVERNANCE_ACTIVE_ROLE_REGISTRY_FIXTURE / DEV_ONLY / UNMERGE
 
 - Dépôt : `fahimahmedb/JARVIS`
 - Base commune du lot : `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`
-- HEAD main au dernier contrôle : `8e116f53d2c149acfb7e384b2e7a4f5afac99a83`
+- HEAD main au dernier contrôle : `3ea21ae88d79e9684848f80ed01ec0a0e2515660`
 - Source avant correction : `tools/check_governance.py`, blob `4109f96ef19e0f3656ebfede8527d49f12b963d3`
 - Registre de référence : `roles/README.md`, blob `49f7fc0bedcaae8897dc6a59f411e9ae8a0521a0`
 - Branche isolée : `support/transverse-governance-active-roles-20261215`
-- HEAD de branche avant cette actualisation du reçu : `fa3d09c601c4123cd3703449e773a7f668c4700b`
+- HEAD de branche avant cette actualisation du reçu : `889c6ca15a7c77d267bf9056d142751efc4fa93a`
 
 ## Constat et challenge
 
@@ -41,14 +41,15 @@ Python 3.13.5, scratch isolé, sans réseau ni service :
 
 ## Réconciliation main et collision
 
-- Comparaison base commune → main : 7 commits ; seul `ETAT.md` modifié (4 ajouts, 1 suppression).
-- Comparaison main → branche avant cette actualisation du reçu : branche 16 commits en avance et 7 en retard ; le diff de contenu conserve exactement trois chemins : ce reçu, le test, le checker.
-- Aucun chevauchement de chemin avec les changements main observés ; aucun rebase ou merge effectué.
+- Comparaison base commune → main : 8 commits ; seul `ETAT.md` modifié (14 ajouts, 1 suppression).
+- Comparaison main → branche avant cette actualisation du reçu : branche 17 commits en avance et 8 en retard ; le diff de contenu conserve exactement trois chemins : ce reçu, le test, le checker.
+- Aucun chevauchement de chemin avec les changements main observés ; aucun rebase ou merge effectué. Les incréments main restent dans ETAT.
 
 ## Revue et promotion
 
-- PR [#97](https://github.com/fahimahmedb/JARVIS/pull/97) ouverte en brouillon, cible `main`, HEAD de PR `fa3d09c601c4123cd3703449e773a7f668c4700b`.
-- PR ouverte, non fusionnée, mergeable au dernier relevé ; aucune revue indépendante ni thread de revue enregistré.
+- PR [#97](https://github.com/fahimahmedb/JARVIS/pull/97) ouverte en brouillon, cible `main`, HEAD au dernier contrôle `889c6ca15a7c77d267bf9056d142751efc4fa93a`.
+- PR ouverte, non fusionnée ; aucune revue indépendante ni thread de revue enregistré.
+- Le SHA de base exposé par le résumé PR était `8e116f53d2c149acfb7e384b2e7a4f5afac99a83`, alors que main a avancé à `3ea21ae88d79e9684848f80ed01ec0a0e2515660`. Le champ mergeable a varié entre deux lectures ; statut de mergeabilité UNKNOWN jusqu'au recalcul GitHub sur le dernier base SHA.
 - Pas de reviewer demandé ; aucune auto-approbation.
 - Branche non fusionnée. L'intégration reste PARK jusqu'à revue indépendante et exécution sur checkout complet.
 
