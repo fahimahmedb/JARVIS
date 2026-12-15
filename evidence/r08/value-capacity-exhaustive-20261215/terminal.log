@@ -1,0 +1,21 @@
+test_capacity_is_not_reusable (test_value.Exact.test_capacity_is_not_reusable) ... ok
+test_empty_eligible_and_unsupported (test_value.Exact.test_empty_eligible_and_unsupported) ... ok
+test_exact_value_not_a_joint_planner (test_value.Exact.test_exact_value_not_a_joint_planner) ... ok
+test_huge_nondivisible_budget_and_fallback (test_value.Exact.test_huge_nondivisible_budget_and_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+SOURCE_BLOB value.py 1b9c8b599835dfe563eba5810941e3ddf225664b
+SOURCE_SHA256 value.py 6dcf3a06508491cbb95e9c83d742f373d406c84360bad81e9d85663b4d94e423
+SOURCE_BLOB test_value.py 76c394114f83bece3a0dc19ac0012e013e881aca
+SOURCE_SHA256 test_value.py e8716d8d945819d490873c19fb7fc3ebf614c8e8d40e89a665f4377345007988
+SOURCE_BLOB feedback_seal_fragment 71f52464c6f3febc1f6d3543808a1b8f90c46b37
+SOURCE_SHA256 feedback_seal_fragment 99f104ab21306f7e0a84de5ee309b33f1968e093448e1b598268ffa733192d3e
+SOURCE_BLOB strategy_fragments 360dd3120cb9097bde8bcd882feac0d4b0a8a190
+SOURCE_SHA256 strategy_fragments 12f39a068c87b39551497226530952201be5038f48293d4ddfed6cffd82dec1f
+EXHAUSTIVE_CAPACITY_FALLBACK cases=40312 paths=2 mismatches=0
+RESULT=PASS value_tests=4/4 exhaustive_instances=40312 execution_authorized=False
+
+PROCESS_EXIT=0
