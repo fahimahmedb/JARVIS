@@ -218,3 +218,19 @@ GREEN on the reduced behavioral harness: 30/30 PASS, exit 0. Positive controls p
 Updated parser blob: `52156f72205aaaef1169de61ca4f3ed3678b8958`. Updated permanent regression suite blob: `9ce5aaaf9ab7757673be79055016d6007f81a34c`. RED summary blob `e7ec5911dc074288837d631f254aff6d2345aa7d`; GREEN summary blob `f2dd70c3f256bd6b3433ee65ec4b73e8fa54b6f7`. Full TypeScript module and complete M05 suite were not executed in this batch; no strict TypeScript pass is claimed.
 
 No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.
+
+## Independent shared segment-cut and UTF-8 boundary challenge (15 December 2026)
+
+M04 does more than check each page interval independently. It intersects feasible UTF-8 segment-cut positions across all matches and requires a two-page excerpt to admit a code-point boundary at the shared cut. The prior M05 consumer accepted:
+- a page-1 hit starting at byte 16,381 when a 32,768-byte, two-segment source forces the only cut to byte 16,384;
+- a two-page excerpt whose only feasible cut falls inside a four-byte UTF-8 code point.
+
+RED on the reduced behavioral harness: 34 tests, 32 pass / 2 fail. RED stdout SHA-256 `4ee968057fa3cb0340ef2a7105a43e899fca43884d89177cd673635e6dc2e609`.
+
+Minimal DEV correction: mirror M04's `min_tail`, `min_cut`, `max_cut` and shared cut-constraint intersection; for two-page matches, compute candidate cuts only at UTF-8 character boundaries and intersect them with the segment's feasible interval.
+
+GREEN on the reduced behavioral harness: 34/34 PASS, exit 0. Exact page-1 cut and cross-page UTF-8 boundary positive controls remain accepted. GREEN stdout SHA-256 `7f21dc8cbdd9bad37c3211d79fb88050f7c92376fdf9eb5a89a77e4c8914150a`.
+
+Updated parser blob: `52728b0d74aa43760636970346a125f04741cfd2`. Updated permanent regression suite blob: `74e71ae6dbc3700212dfa94b749969d059b0b238`. RED summary blob `f464d79326fbebdfe38da6a9bc6c6c6e33fdd055`; GREEN summary blob `e0126121e58e596b9808e1e02880f5480f7f4b06`. Full TypeScript module and complete M05 suite were not executed in this batch; no strict TypeScript pass is claimed.
+
+No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.

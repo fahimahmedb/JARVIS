@@ -87,6 +87,25 @@ export function summarizeProjection(input: unknown): DocumentSummary {
   const searches: SearchSummary[] = []
   const queries = new Set<string>()
   const observed: Array<{ line: number; first: number; excerpt: string; startByte: number; endByte: number; truncated: boolean; query: string; column: number }> = []
+  const cuts = new Map<number, {lo:number;hi:number;allowed:Set<number>|null}>()
+  const sourceBytes = d.source_bytes as number
+  const segmentCount = d.segment_count as number
+  const minTail = (n:number):number => n === 0 ? 0 : n === 1 ? 1 : (n - 2) * M04_MIN_SEGMENT_BYTES + M04_DOCUMENT_SEGMENT_BYTES + 1
+  const minCut = (k:number):number => k === segmentCount ? sourceBytes : Math.max(k * M04_MIN_SEGMENT_BYTES, sourceBytes - (segmentCount - k) * M04_DOCUMENT_SEGMENT_BYTES)
+  const maxCut = (k:number):number => k === segmentCount ? sourceBytes : Math.min(k * M04_DOCUMENT_SEGMENT_BYTES, sourceBytes - minTail(segmentCount - k))
+  const constrainCut = (k:number, lower:number, upper:number, allowed?:Set<number>):boolean => {
+    const prior = cuts.get(k) ?? {lo:minCut(k),hi:maxCut(k),allowed:null}
+    const lo = Math.max(prior.lo,lower), hi = Math.min(prior.hi,upper)
+    if (lo > hi) return false
+    let next = prior.allowed
+    if (allowed !== undefined) next = next === null ? new Set(allowed) : new Set([...next].filter(value=>allowed.has(value)))
+    if (next !== null) {
+      next = new Set([...next].filter(value=>lo<=value && value<=hi))
+      if (!next.size) return false
+    }
+    cuts.set(k,{lo,hi,allowed:next})
+    return true
+  }
   for (const q of d.searches) {
     if (!record(q) || !validQuery(q.query) || queries.has(q.query)
         || q.selection !== 'LAST_MATCHING_LINES_IN_FILE_ORDER'
@@ -124,7 +143,22 @@ export function summarizeProjection(input: unknown): DocumentSummary {
             || (previous !== -1 && page !== previous + 1)) return unknown()
         previous = page
       }
+      const firstPage = m.pages[0] as number, lastPage = m.pages[m.pages.length - 1] as number
+      if (!constrainCut(firstPage,minCut(firstPage),m.start_byte as number)
+          || !constrainCut(lastPage+1,m.end_byte as number,maxCut(lastPage+1))) return unknown()
       const currentChars = Array.from(m.excerpt)
+      if (m.pages.length === 2) {
+        let cut = m.start_byte as number
+        const possible = new Set<number>()
+        for (let i=0;i<currentChars.length-1;i++) {
+          cut += utf8ByteLength(currentChars[i])
+          const rightBytes = utf8ByteLength(currentChars[i+1])
+          const lower = (m.pages[1] as number - 1) * M04_MIN_SEGMENT_BYTES + M04_DOCUMENT_SEGMENT_BYTES - rightBytes + 1
+          const upper = (m.pages[1] as number) * M04_DOCUMENT_SEGMENT_BYTES
+          if (lower <= cut && cut <= upper) possible.add(cut)
+        }
+        if (!constrainCut(m.pages[1] as number,minCut(m.pages[1] as number),maxCut(m.pages[1] as number),possible)) return unknown()
+      }
       for (const other of observed) {
         const otherChars = Array.from(other.excerpt)
         if (other.line === m.line) {

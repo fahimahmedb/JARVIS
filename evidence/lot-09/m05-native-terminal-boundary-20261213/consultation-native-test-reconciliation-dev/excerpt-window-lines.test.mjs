@@ -192,3 +192,22 @@ test('rejects substring query count that omits an unseen long-query line',()=>{
 test('accepts substring query count at the omitted-line lower bound',()=>{
   assert.deepEqual(status(omittedSubstringProjection(4)),{summary:'reported',raw:true})
 })
+
+function pageCutProjection({sourceBytes=32768,segmentCount=2,start,end,text,pages}) {
+  const query=text.startsWith('aa')?'aa':text.startsWith('abcd')?'abcd':'ABC'
+  return {...base,source_bytes:sourceBytes,segment_count:segmentCount,searches:[
+    {query,matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[{line:2,column:1,excerpt_start_column:1,excerpt:text,excerpt_truncated:false,start_byte:start,end_byte:end,pages}]}
+  ]}
+}
+test('rejects page-1 hit before the only feasible segment cut',()=>{
+  assert.deepEqual(status(pageCutProjection({start:16381,end:16384,text:'ABC',pages:[1]})),{summary:'unknown',raw:false})
+})
+test('accepts page-1 hit exactly at the only feasible segment cut',()=>{
+  assert.deepEqual(status(pageCutProjection({start:16384,end:16387,text:'ABC',pages:[1]})),{summary:'reported',raw:true})
+})
+test('rejects cross-page excerpt with no UTF-8 character boundary at the required cut',()=>{
+  assert.deepEqual(status(pageCutProjection({start:16380,end:16389,text:'aa😀bbb',pages:[0,1]})),{summary:'unknown',raw:false})
+})
+test('accepts cross-page excerpt with a UTF-8 boundary at the required cut',()=>{
+  assert.deepEqual(status(pageCutProjection({start:16380,end:16391,text:'abcd😀efg',pages:[0,1]})),{summary:'reported',raw:true})
+})
