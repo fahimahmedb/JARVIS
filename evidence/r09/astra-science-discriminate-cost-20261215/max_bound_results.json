@@ -5,15 +5,23 @@
   "candidate_path": "candidate.py",
   "candidate_sha256": "6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393",
   "command": "python3 -I -B benchmark.py",
-  "latest_issue_comment_observed": 7752367318,
+  "latest_issue_comment_observed": 7752446006,
   "m02_review_of_r08_guard_observed": false,
   "m06_input_shape_review": {
     "adoption": "PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION",
     "comment_id": 7752278228,
     "receipt_blob": "20eea6c644a7d66115932c96efe0b9b8a45ec130",
     "receipt_commit": "3155f438e71be3ccdd0e939fada4332442fae7f8",
-    "test_file_execution_provenance": "UNKNOWN_COMMITTED_TEST_FILE_EXECUTION_PROVENANCE",
+    "test_file_execution_provenance": "PASS_VERSIONED_TEST_FILE_DIRECTLY_EXECUTED_5_OF_5",
     "verdict": "PASS_SCOPE_M06_CONSUMER_CONTRACT_REVIEW"
+  },
+  "m06_provenance_addendum": {
+    "branch_head": "876b2775618ddc5e0adcb5092f1e960509d8e025",
+    "comment_id": 7752446006,
+    "result": "PASS_5_OF_5",
+    "runner": "provenance_runner.py",
+    "runner_command": "python3 -I -B -S provenance_runner.py",
+    "versioned_test_blob": "998177bdea81b9394afc038e593149516a89c6bc"
   },
   "process_exit": 0,
   "r08_guard_patch_blob": "220604f277f6cac1cae688257813daa7ed70a891",
@@ -104,8 +112,8 @@
   "script_sha256": "6b1d984e75abe2c12dab1449722d3d08b2853b9029d54c05d528fd1b8afcd0df",
   "source_branch": "support/r09-astra-science-discriminate-cost-20261215",
   "source_branch_head_before_publication": "92ea4eed778b7b2016f696304ca3110b20220a0a",
-  "source_etat_blob": "fac61e024d1d9bd26bf8fed90b5932a8b846a0b5",
-  "source_main_head": "d8197626e673ef6f91d9372c87bdf6d221765bf8",
+  "source_etat_blob": "040584699f725d2496a4e972a1b5d1ee5d9f65f0",
+  "source_main_head": "fe951d10efac0f442b29e4e65c6918a864351c08",
   "terminal_path": "max_bound_terminal.log",
   "terminal_sha256": "03781ba47a5cde14eeaddbb915e423285e76195987362f3e1dd7c26c7ad19d5c"
 }
