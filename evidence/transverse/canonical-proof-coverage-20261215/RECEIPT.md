@@ -145,3 +145,18 @@ Un point de gouvernance matériel ressort de la dernière passation M04 :
 Le document Space du 12 décembre joint à cette conversation est un instantané historique et ne prévaut pas sur ces instructions canoniques du 15 décembre.
 
 Décision : `FAIL_SCOPE_STALE_M04_COORDINATOR_HANDOFF_WORDING` pour la seule formulation de passation, pas pour le correctif PR93. Action due : M04 met à jour sa propre section ETAT selon MANDAT/AGENTS actuels ; aucun coordinateur n'est à attendre ni à inventer. Transverse ne modifie pas ETAT ni la branche M04. Cette clarification ne constitue ni revue indépendante ni approbation de PR93.
+
+
+## 13. Dernière coupure observée — actualisation M06 et PR93
+
+Au contrôle suivant, main a encore avancé par un commit documentaire M06 :
+
+- Main HEAD : `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`.
+- Commit : `docs(M06): record G01 consumer challenge addendum`, un seul chemin modifié : `ETAT.md`.
+- ETAT blob : `4138c729f6425c6a50bc45125850cb851a15a213`.
+- M04 conserve dans ETAT le pointeur PR93 `9cc1df2416bf63edb0a00c9f1b810ec0dced4d2e`, toujours différent du HEAD réel.
+- PR93 : OPEN/DRAFT, base `90fedf852c8f2b9677f9e91a3e204f635601d000`, HEAD `b87562a1c7fab42be435d81e6351748410c34f21`; compare contre main courant : 5 ahead / 1 behind, toujours les mêmes cinq chemins.
+- M04 addendum #7740091601 rapporte 18/18 tests sous UID 0 et 13 PASS/5 SKIP sous UID 65534, sur fragments exacts dans un scratch avec stubs ; ce n'est pas un full-checkout. La revue indépendante et les régressions full-checkout/transport restent explicitement dues. Le challenge transverse et les commentaires M04 sont du même principal GitHub, pas une revue indépendante.
+- Le commit M06 est ETAT-only et ne change ni les sources M04 ni la décision transverse. Pas de rebase/merge demandé ou effectué.
+
+Cette coupure clôt la réconciliation de cette session ; le main est susceptible d'avancer à nouveau. Décision inchangée : `PARK_M04_ETAT_REFRESH_BY_M04`, `PARK_PR93_INDEPENDENT_REVIEW_AND_FULL_CHECKOUT_BY_ADMISSIBLE_REVIEWER`, `UNKNOWN_OLD_CHAT_ACTIVITY`. Aucun lot transverse supplémentaire non chevauchant n'est démontré. Aucun changement de main, ETAT, PR titulaire, code produit, service, runtime, permission ou projet réel.
