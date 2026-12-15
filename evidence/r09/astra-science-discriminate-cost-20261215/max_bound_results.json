@@ -108,12 +108,14 @@
       "reduction_pct": 96.97
     }
   },
+  "scope_authorization": "OUT_OF_ETAT_SCOPE_DIAGNOSTIC_ONLY",
+  "scope_note": "Current ETAT §R09 explicitly parks further R09 benchmarks/tests/patches/instruments until exact source integration/review in main and actual consumption by an admissible mission path. This synthetic max-bound benchmark is retained as diagnostic evidence only and does not satisfy or change that gate.",
   "script_path": "benchmark.py",
   "script_sha256": "6b1d984e75abe2c12dab1449722d3d08b2853b9029d54c05d528fd1b8afcd0df",
   "source_branch": "support/r09-astra-science-discriminate-cost-20261215",
   "source_branch_head_before_publication": "92ea4eed778b7b2016f696304ca3110b20220a0a",
-  "source_etat_blob": "040584699f725d2496a4e972a1b5d1ee5d9f65f0",
-  "source_main_head": "0082957fe25ef4333bd37e2d9e63593d03906f9d",
+  "source_etat_blob": "a59f88fb2d9f17995c8ce661dfb5cc48eefb6a01",
+  "source_main_head": "dde29812cba0ab70cc2ab4bf207172345011475c",
   "terminal_path": "max_bound_terminal.log",
   "terminal_sha256": "03781ba47a5cde14eeaddbb915e423285e76195987362f3e1dd7c26c7ad19d5c"
 }
