@@ -148,6 +148,8 @@ def check_revision_request(first_capture, first_bound, revision_capture, *,
     Compare the observed bodies, not model history metadata. Output budgets
     are independently predeclared; all other fields must remain identical.
     A positive result is only consistency, never dispatch or retry permission.
+    Invoke at the actual send boundary and send this same request object without
+    mutation; this function does not freeze a mutable HTTPX Request after return.
     """
     def fail(status):
         return {"status": status, "execution_authorized": False}
@@ -179,6 +181,14 @@ def check_revision_request(first_capture, first_bound, revision_capture, *,
                 {"role": "assistant", "content": first_bound["text"].decode("utf-8")},
                 {"role": "user", "content": feedback_text}]:
             return fail("REVISION_HISTORY_DRIFT")
+        # RequestCapture is frozen, but its httpx.Request remains mutable.
+        # Recheck the live object immediately before the caller sends it.
+        revision_request = revision_capture.request
+        if (type(revision_request) is not httpx.Request
+                or revision_request.method != "POST"
+                or str(revision_request.url) != revision_capture.url
+                or revision_request.content != revision_capture.body):
+            return fail("EXCHANGE_DRIFT")
         # Same pattern as M01's exact continuation comparison, for no-tool
         # B/E only. One predeclared budget field, no hidden profile changes.
         for value, budget in ((a, initial_output_budget), (b, final_output_budget)):
@@ -205,7 +215,8 @@ def check_revision_request(first_capture, first_bound, revision_capture, *,
             return fail("REVISION_SETTINGS_DRIFT")
         return {"status": "REVISION_BODY_MATCH", "execution_authorized": False,
                 "revision_prompt_sha256": _hash(revision_capture.body)}
-    except (ValueError, TypeError, RecursionError, OverflowError, KeyError, AttributeError):
+    except (ValueError, TypeError, RecursionError, OverflowError, KeyError,
+            AttributeError, httpx.RequestNotRead):
         return fail("INVALID_REVISION")
 
 
