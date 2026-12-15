@@ -1,0 +1,47 @@
+def estimate(rows, budget):
+    """Primal witnesses and upper bound in exact integer arithmetic."""
+    require(type(rows) is dict and 1<=len(rows)<=14)
+    rows=rows.copy()
+    identity=seal(rows,budget,CONTRACT)
+    require(all(v>0 and not parents and active and fresh and not done
+                for _,v,parents,active,fresh,done in rows.values()))
+    weights={k:r[0] for k,r in rows.items()}
+    benefits={k:r[1] for k,r in rows.items()}
+    ratios={k:Fraction(benefits[k],weights[k]) for k in rows}
+    keys=[k for k in rows if weights[k]<=budget]
+    density=sorted(keys,key=lambda k:(-ratios[k],weights[k],k))
+    value=sorted(keys,key=lambda k:(-benefits[k],weights[k],k))
+
+    def greedy(order):
+        plan=[]
+        left=budget
+        score=0
+        for k in order:
+            if weights[k]<=left:
+                plan.append(k)
+                score+=benefits[k]
+                left-=weights[k]
+        return score,tuple(sorted(plan)),left
+
+    by_value,by_density=greedy(value),greedy(density)
+    best=max((by_value,by_density,greedy(value[:1])),key=lambda r:(r[0],r[2],r[1]))
+    # Fractional relaxation. Remove only items individually infeasible.
+    remaining=budget
+    upper=0
+    for k in density:
+        if weights[k]>remaining:
+            upper+=remaining*benefits[k]//weights[k]
+            break
+        remaining-=weights[k]
+        upper+=benefits[k]
+    require(best[0]<=upper)
+    features=frozenset(("disagree" if by_value[1]!=by_density[1] else "equal",
+                        "slack" if best[2] else "fills",
+                        "tight" if 3*budget<=sum(weights.values()) else "loose",
+                        "single" if len(best[1])<=1 else "several",
+                        "expensive" if 2*max(weights.values())>budget else "small_items",
+                        "tie_ratio" if len(set(ratios.values()))<len(ratios) else "no_tie",
+                        "close" if max(benefits.values())<=2*min(benefits.values()) else "spread"))
+    return dict(plan=best[1],value=best[0],upper=upper,scope=identity,features=features)
+
+
