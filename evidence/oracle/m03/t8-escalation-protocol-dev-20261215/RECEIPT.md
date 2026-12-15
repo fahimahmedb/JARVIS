@@ -3,7 +3,7 @@
 ## Identity and scope
 - Initial base main: `6ed8a129be363b1781d72aa482607c0b72e1b470`.
 - Reconciliation parent 1: `98786bd085b1d57b3ac2c1df44f1ea8d49cd2f16` (M06 ETAT-only; included as the second parent of merge commit `906f916f562f8a7433949233d9c6c162e5936c6f`).
-- Reconciliation parent 2: `d8197626e673ef6f91d9372c87bdf6d221765bf8` (latest main HEAD at this receipt update; M01 ETAT-only, with intervening M04 ETAT-only commit `b7ecff434b435c80dc66fa0808ee9e62b05a4444`). This main tree is added as the second parent of the next branch reconciliation commit; prior branch HEAD: `93f9255d3b22e76f076defd0f5990ee30f0d6604`.
+- Reconciliation parent 2: `d8197626e673ef6f91d9372c87bdf6d221765bf8` (M01 ETAT-only, with intervening M04 ETAT-only commit `b7ecff434b435c80dc66fa0808ee9e62b05a4444`); included as the second parent of merge commit `5ecff029cf690f820d23f0b632285d6e03290360`, whose first parent is branch HEAD `93f9255d3b22e76f076defd0f5990ee30f0d6604`.
 - Branch: `m03/t8-escalation-protocol-dev-20261215`.
 - Reconciliation merge commit: `906f916f562f8a7433949233d9c6c162e5936c6f` (parents: prior branch head `b1dbd38a7e437aa3194d0d97acf95f4fd21b0e53`, current main `98786bd085b1d57b3ac2c1df44f1ea8d49cd2f16`).
 - Requirement: M03 S07 / T8, escalation of out-of-envelope request A while allowing only catalogued alternative B.
@@ -32,6 +32,7 @@
 
 ## Limits and status
 - The witness uses a minimal SQLite store model; it does not import JARVIS or execute the actual Supervisor/Store integration.
+- The Supervisor stages B's fixture before Store.submit. If the escalation-event write fails, the transaction rolls back B and its events, but an inert cache fixture may remain; no task is admitted or executed, and cache cleanup is outside this candidate.
 - The four Supervisor regressions and two GPT-OSS transport regressions were added but not executed in this session because no repository checkout/runtime was available in the isolated Python environment. The standalone witness does not exercise LocalBackend or the actual JARVIS package.
 - No independent review, PR merge, runtime qualification, owner approval, or activation is claimed. Keep PR DRAFT until full-checkout tests and distinct review.
 - Existing `BLOCK_RUNTIME_ACCESS`, `BLOCK_REAL_M02`, T1 campaign PARK, PR20 and old-chat activity UNKNOWN remain unchanged.
