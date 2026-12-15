@@ -1,0 +1,10 @@
+test_ambiguity_and_irreversibility (test_direction.Direction.test_ambiguity_and_irreversibility) ... ok
+test_delayed_outcome_and_conflicting_signal (test_direction.Direction.test_delayed_outcome_and_conflicting_signal) ... ok
+test_future_or_unresolved_never_fill_zero (test_direction.Direction.test_future_or_unresolved_never_fill_zero) ... ok
+test_goal_withdrawal (test_direction.Direction.test_goal_withdrawal) ... ok
+test_still_done_with_changed_input_is_not_preserved (test_direction.Direction.test_still_done_with_changed_input_is_not_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.237s
+
+OK

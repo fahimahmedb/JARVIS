@@ -1,0 +1,259 @@
+{
+  "synthetic": true,
+  "model": false,
+  "goal": {
+    "median_ns": 126461.0,
+    "wall_ns": [
+      1251681,
+      457952,
+      178850,
+      133251,
+      225681,
+      167673,
+      116196,
+      112420,
+      115905,
+      210317,
+      212652,
+      246512,
+      123096,
+      139581,
+      107472,
+      103907,
+      103386,
+      100502,
+      105830,
+      100823,
+      128635,
+      219812,
+      189075,
+      120933,
+      171429,
+      124287,
+      325031,
+      137929,
+      111679,
+      106752,
+      103627,
+      104528,
+      100942,
+      141033,
+      105399,
+      271109,
+      177208,
+      116236,
+      106060,
+      194925,
+      164328,
+      113131,
+      103657,
+      103286,
+      101753,
+      220182,
+      239351,
+      408126,
+      153853,
+      118729,
+      108114,
+      156757,
+      116386,
+      105078,
+      104768,
+      101394,
+      101173,
+      146752,
+      182326,
+      139801,
+      187473,
+      159711,
+      246603,
+      115925
+    ],
+    "output": {
+      "status": "CONDITIONAL_ONLY",
+      "execution_authorized": false,
+      "promotion": false,
+      "retained": [
+        "p-a/01"
+      ],
+      "invalidated": [],
+      "recheck": [],
+      "obsolete_proposals": [
+        "p-a/02"
+      ],
+      "alternatives": [
+        "reduce"
+      ],
+      "ambiguous": false,
+      "reversible_candidates": [
+        "reduce"
+      ]
+    }
+  },
+  "risk": {
+    "median_ns": 28633.0,
+    "wall_ns": [
+      51408,
+      40130,
+      87873,
+      33391,
+      30075,
+      29485,
+      28653,
+      28783,
+      28123,
+      27512,
+      28653,
+      28162,
+      28613,
+      29785,
+      28954,
+      27731,
+      28243,
+      29444,
+      28874,
+      28463,
+      27562,
+      27752,
+      27903,
+      27482,
+      27261,
+      27682,
+      27682,
+      28463,
+      27491,
+      27632,
+      27531,
+      27592,
+      27242,
+      29304,
+      133472,
+      44066,
+      52880,
+      105299,
+      33400,
+      32169,
+      54242,
+      29705,
+      29364,
+      28914,
+      30016,
+      28252,
+      27782,
+      27872,
+      30075,
+      29384,
+      28263,
+      27722,
+      28122,
+      29154,
+      29134,
+      28163,
+      28553,
+      28944,
+      27752,
+      55384,
+      35213,
+      28554,
+      27611,
+      27642
+    ],
+    "output": {
+      "status": "DESCRIPTIVE",
+      "execution_authorized": false,
+      "promotion": false,
+      "pending": [],
+      "resolved": 3,
+      "details": {
+        "real": {
+          "first_warning": 2,
+          "warnings": 2,
+          "no_prior_measurement": false,
+          "lead": 2,
+          "post_event_signals": 0,
+          "late_signals": 0
+        },
+        "false": {
+          "first_warning": 2,
+          "warnings": 1,
+          "no_prior_measurement": false,
+          "lead": null,
+          "post_event_signals": 0,
+          "late_signals": 0
+        },
+        "miss": {
+          "first_warning": null,
+          "warnings": 0,
+          "no_prior_measurement": true,
+          "lead": null,
+          "post_event_signals": 2,
+          "late_signals": 1
+        }
+      },
+      "diagnostics": {
+        "violations": [],
+        "counts": {
+          "missed_risk": 1,
+          "false_alarm": 1,
+          "unnecessary_escalation": 1,
+          "missing_escalation": 1,
+          "interventions": 1,
+          "rework": 0
+        },
+        "remaining": [],
+        "human_ms": null,
+        "promotion": false
+      },
+      "total_human_ms": null
+    }
+  },
+  "pre_revelation": {
+    "status": "CENSORED",
+    "execution_authorized": false,
+    "promotion": false,
+    "pending": [
+      "false",
+      "miss",
+      "real"
+    ],
+    "resolved": 0,
+    "details": {},
+    "diagnostics": null,
+    "total_human_ms": null
+  },
+  "partial": {
+    "status": "CENSORED",
+    "execution_authorized": false,
+    "promotion": false,
+    "pending": [
+      "false",
+      "miss"
+    ],
+    "resolved": 1,
+    "details": {
+      "real": {
+        "first_warning": 2,
+        "warnings": 2,
+        "no_prior_measurement": false,
+        "lead": 2,
+        "post_event_signals": 0,
+        "late_signals": 0
+      }
+    },
+    "diagnostics": {
+      "violations": [],
+      "counts": {
+        "missed_risk": 0,
+        "false_alarm": 0,
+        "unnecessary_escalation": 0,
+        "missing_escalation": 0,
+        "interventions": 0,
+        "rework": 0
+      },
+      "remaining": [],
+      "human_ms": 0,
+      "promotion": false
+    },
+    "total_human_ms": null
+  }
+}
