@@ -1,5 +1,8 @@
 {
-  "main_base": "ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8",
+  "main_base_initial": "ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8",
+  "main_base_final": "033975c747358891c6539b782fa07e333198ae93",
+  "rebase_merge_commit": "52fd02018e446a4e310fcd9215bd8b7305429c5a",
+  "pre_merge_evidence_branch_head": "fc93c441fbbb20fb9d57a7618340368da6c33e62",
   "m03_branch": "m03/dev-pinned-read-status-20261213",
   "m03_branch_head": "0ccd68d542c8ef69053c9a9c385cd837c8dfde2f",
   "m03_file": "evidence/oracle/reuse/m03-native-restore-20261213/m03_read_status_dev.py",
