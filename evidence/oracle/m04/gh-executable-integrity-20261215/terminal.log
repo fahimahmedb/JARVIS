@@ -1,0 +1,203 @@
+=== RED baseline: original GhReadOnlyGet fragment @ jarvis/github_document.py blob 13b895e77c469aac565068a063cf4ee0d8c9cd27 ===
+GROUP_WORLD_WRITABLE_EXECUTABLE_ACCEPTED=1
+SYNTHETIC_TOKEN_REACHED_UNTRUSTED_EXECUTABLE=1
+NETWORK=0 REAL_CREDENTIAL=0 PROJECT_READ=0
+FOREIGN_OWNED_STICKY_PARENT_SYMLINK_ACCEPTED=1
+=== GREEN candidate: patched GhReadOnlyGet fragment ===
+SAFE_PRIVATE_EXECUTABLE=ACCEPT
+SYMLINK_WITH_TRUSTED_TARGET_AND_PRIVATE_PARENTS=ACCEPT
+GROUP_WORLD_WRITABLE_EXECUTABLE=REFUSE
+GROUP_WORLD_WRITABLE_PARENT=REFUSE
+SYMLINK_TO_GROUP_WORLD_WRITABLE_TARGET=REFUSE
+FOREIGN_OWNED_STICKY_PARENT_SYMLINK=REFUSE
+STICKY_TMP_PARENT=ACCEPTED_AS_PARENT
+NETWORK=0 REAL_CREDENTIAL=0 PROJECT_READ=0
+=== GREEN focused unit tests: patched class fragment with dependency stubs ===
+test_group_world_writable_executable_refused_before_spawn (test_m04_executable_integrity.ExecutableIntegrityTests.test_group_world_writable_executable_refused_before_spawn) ... ok
+test_group_world_writable_parent_refused_before_spawn (test_m04_executable_integrity.ExecutableIntegrityTests.test_group_world_writable_parent_refused_before_spawn) ... ok
+test_private_executable_accepted (test_m04_executable_integrity.ExecutableIntegrityTests.test_private_executable_accepted) ... ok
+test_safe_symlink_to_private_executable_accepted (test_m04_executable_integrity.ExecutableIntegrityTests.test_safe_symlink_to_private_executable_accepted) ... ok
+test_setuid_or_setgid_executable_refused (test_m04_executable_integrity.ExecutableIntegrityTests.test_setuid_or_setgid_executable_refused) ... ok
+test_symlink_owned_by_other_uid_in_sticky_parent_refused (test_m04_executable_integrity.ExecutableIntegrityTests.test_symlink_owned_by_other_uid_in_sticky_parent_refused) ... ok
+test_symlink_to_group_world_writable_target_refused (test_m04_executable_integrity.ExecutableIntegrityTests.test_symlink_to_group_world_writable_target_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.011s
+
+OK
+
+
+=== Canonical-path correction and expanded maintained tests ===
+Candidate source blob: 3d8b56e5c17d0645ddd318b51ab890efc4f7753d
+Maintained test blob: 5248b78aae1c28b7fce003b32d1860229005bd87
+Python: 3.13.5
+Scratch package: minimal jarvis.github_document fragment (exact helper + GhReadOnlyGet constructor), Refusal stub; maintained tests file copied from exact GitHub blob. Not a full repository checkout.
+
+An initial scratch harness assembly failed before reaching the constructor because the harness-only _repo_valid regex stub contained one extra escape. The stub was corrected; the product source and maintained test file were not changed for that harness correction. Successful executions below are from the corrected scratch harness.
+
+ROOT RUN (uid=0; all ownership adversaries enabled):
+test_executable_owned_by_other_uid_refused ... ok
+test_foreign_owned_sticky_symlink_with_dotdot_refused ... ok
+test_group_world_writable_executable_refused_before_spawn ... ok
+test_group_world_writable_parent_refused_before_spawn ... ok
+test_parent_directory_owned_by_other_uid_refused ... ok
+test_private_executable_accepted ... ok
+test_safe_symlink_in_sticky_tmp_is_accepted ... ok
+test_safe_symlink_to_private_executable_accepted ... ok
+test_safe_symlink_uses_the_checked_canonical_target ... ok
+test_setuid_or_setgid_executable_refused ... ok
+test_symlink_owned_by_other_uid_in_sticky_parent_refused ... ok
+test_symlink_to_group_world_writable_target_refused ... ok
+Ran 12 tests in 0.015s
+OK
+
+UNPRIVILEGED RUN (uid=65534; owner-only adversaries skipped by design):
+test_executable_owned_by_other_uid_refused ... skipped 'requires root and chown'
+test_foreign_owned_sticky_symlink_with_dotdot_refused ... skipped 'requires root, lchown and a sticky temporary directory'
+test_group_world_writable_executable_refused_before_spawn ... ok
+test_group_world_writable_parent_refused_before_spawn ... ok
+test_parent_directory_owned_by_other_uid_refused ... skipped 'requires root and chown'
+test_private_executable_accepted ... ok
+test_safe_symlink_in_sticky_tmp_is_accepted ... ok
+test_safe_symlink_to_private_executable_accepted ... ok
+test_safe_symlink_uses_the_checked_canonical_target ... ok
+test_setuid_or_setgid_executable_refused ... ok
+test_symlink_owned_by_other_uid_in_sticky_parent_refused ... skipped 'requires root and a sticky temporary directory'
+test_symlink_to_group_world_writable_target_refused ... ok
+Ran 12 tests in 0.012s
+OK (skipped=4)
+
+Scratch SHA256:
+- minimal fragment module: 14f3454030896766981042db1601ee76da340f400544ea4c3106b05dc6e1513f
+- maintained test file: 41fe4d127b48d2a20760e5d824061b4a45caef33190e9f01f61cf709e01253ae
+- root run log: 03ffca7cf6848c16f943d00fb306dafd8c3ba371fa8a8c0d07e54e723c17c2fe
+- unprivileged run log: cc7b52d273c5e1dffb318a1151813077e18f999285ad675baf323faa89fd72f1
+- combined terminal: cd0a4a53b9a2d2b6b0712519267f64a81e502a65842dfa7a16c2f531b55a1c70
+
+The exact canonical resolved path returned by the guard is now stored in GhReadOnlyGet._gh and is the path later passed to Popen. The guard checks X_OK on that resolved target. No network, real credential, GitHub request, model, or project read. Full package execution remains unverified.
+
+
+=== Nested-symlink chain challenge and full-chain guard ===
+Owner challenge reused, not counted as an independent review:
+- PR comment: https://github.com/fahimahmedb/JARVIS/pull/93#issuecomment-7739076475
+- Correction de coordination: https://github.com/fahimahmedb/JARVIS/pull/93#issuecomment-7739081122
+- Baseline witness branch: support/transverse-m04-gh-nested-symlink-review-20261215
+- Review receipt blob: e82bb9ca4e06b1b249d195e900eb018a34a97c9f
+- Baseline witness blob: 0024408bb89e25a7972be6aa93657e53454986f6
+- Baseline terminal blob: 06794a1a8f340cf04e599c0742cecc3d3887d422
+
+The baseline witness proved the previous candidate could miss a foreign-owned intermediate symlink behind a trusted outer symlink, then execute a different target when the unresolved path was passed to Popen. The new candidate addresses both stages:
+- It walks each path component in order, following relative/absolute symlink targets while checking every encountered symlink owner and each directory's owner/write/sticky policy.
+- It rejects a foreign-owned nested symlink before construction succeeds.
+- It returns the canonical path and GhReadOnlyGet stores that path for Popen.
+- A separate positive test changes a trusted inner symlink after construction and verifies Popen still receives the original resolved executable path.
+
+Current candidate source blob: 120d9aeaaeafde7edbf1b51ee57443c6e557bbbb
+Current maintained test blob: a8b6ad89d5125531d0d76d9af57484b2e487bd3d
+Python: 3.13.5
+Scratch package: exact _trusted_executable helper, GhReadOnlyGet constructor, _check_running and __call__ fragments; strict_json and Refusal stubs; maintained test file. Not a full repository checkout/package run.
+
+ROOT RUN (uid=0; nested foreign-symlink chain rejection and trusted-chain pinning enabled):
+test_executable_owned_by_other_uid_refused ... ok
+test_foreign_owned_sticky_symlink_with_dotdot_refused ... ok
+test_group_world_writable_executable_refused_before_spawn ... ok
+test_group_world_writable_parent_refused_before_spawn ... ok
+test_nested_foreign_symlink_in_sticky_tmp_refused_before_spawn ... ok
+test_nested_trusted_symlink_swap_keeps_spawn_on_resolved_target ... ok
+test_parent_directory_owned_by_other_uid_refused ... ok
+test_private_executable_accepted ... ok
+test_safe_symlink_in_sticky_tmp_is_accepted ... ok
+test_safe_symlink_to_private_executable_accepted ... ok
+test_safe_symlink_uses_the_checked_canonical_target ... ok
+test_setuid_or_setgid_executable_refused ... ok
+test_symlink_owned_by_other_uid_in_sticky_parent_refused ... ok
+test_symlink_to_group_world_writable_target_refused ... ok
+Ran 14 tests in 0.022s
+OK
+
+UNPRIVILEGED RUN (uid=65534; owner-only adversaries skipped by design):
+test_executable_owned_by_other_uid_refused ... skipped 'requires root and chown'
+test_foreign_owned_sticky_symlink_with_dotdot_refused ... skipped 'requires root, lchown and a sticky temporary directory'
+test_group_world_writable_executable_refused_before_spawn ... ok
+test_group_world_writable_parent_refused_before_spawn ... ok
+test_nested_foreign_symlink_in_sticky_tmp_refused_before_spawn ... skipped 'requires root, lchown, sticky tmp and /usr/bin/true'
+test_nested_trusted_symlink_swap_keeps_spawn_on_resolved_target ... ok
+test_parent_directory_owned_by_other_uid_refused ... skipped 'requires root and chown'
+test_private_executable_accepted ... ok
+test_safe_symlink_in_sticky_tmp_is_accepted ... ok
+test_safe_symlink_to_private_executable_accepted ... ok
+test_safe_symlink_uses_the_checked_canonical_target ... ok
+test_setuid_or_setgid_executable_refused ... ok
+test_symlink_owned_by_other_uid_in_sticky_parent_refused ... skipped 'requires root and a sticky temporary directory'
+test_symlink_to_group_world_writable_target_refused ... ok
+Ran 14 tests in 0.012s
+OK (skipped=5)
+
+Scratch SHA256:
+- exact fragment module: 1d856d66144f8782930f7e0564ac857bdbaa16f03a54f28593a506b3eafa8419
+- maintained test scratch copy: 08913bdca1e9b393d393094ce6ab7e6dfffbc362f49a52099464c0fb0664b0f5
+- root log: df40092fbddabc7bb7bf25a0a9adaf1710e98450d723117d21a02741212a7947
+- unprivileged log: d8ffeac69bdda1763cd25931635d0bd2dad6fcdc32b7a68b36491ebce9c53612
+- combined terminal: aba0a8cc0fc00c2a703753d8f7fbf723f58d483e39ea89898d0ee2a1687bd32d
+
+Harness assembly notes: the first replay had a test-copy omission (the setuid subtest chmod line) and an unprivileged import attempt before making the scratch directory readable. Both were corrected in scratch only; the GitHub maintained test already contains the chmod line. The successful root and unprivileged runs above are the final executions. Earlier regex-stub correction is documented above.
+
+For the nested trusted-chain positive test, Popen is mocked and its argv/env are inspected. The GH_TOKEN value is only SYNTHETIC-ONLY. No real credential, network, GitHub request, model, or project read.
+
+
+=== Full symlink-component resolver regression suite ===
+Candidate source blob: 120d9aeaaeafde7edbf1b51ee57443c6e557bbbb
+Maintained test blob: d3789c7693fdb0b8505b166234cc0f3cce8eff6d
+Python: 3.13.5
+The resolver now walks the path in order, follows each relative/absolute symlink target, checks every encountered symlink owner, checks every directory's owner and write/sticky policy, rejects loops or more than 40 links, and returns the canonical executable path. The constructor stores that returned path for Popen.
+
+ROOT RUN (uid=0):
+test_executable_owned_by_other_uid_refused ... ok
+test_foreign_owned_sticky_symlink_with_dotdot_refused ... ok
+test_group_world_writable_executable_refused_before_spawn ... ok
+test_group_world_writable_parent_refused_before_spawn ... ok
+test_nested_foreign_symlink_in_sticky_tmp_refused_before_spawn ... ok
+test_nested_trusted_symlink_swap_keeps_spawn_on_resolved_target ... ok
+test_parent_directory_owned_by_other_uid_refused ... ok
+test_private_executable_accepted ... ok
+test_relative_symlink_target_with_dotdot_resolves_canonical_executable ... ok
+test_safe_symlink_in_sticky_tmp_is_accepted ... ok
+test_safe_symlink_to_private_executable_accepted ... ok
+test_safe_symlink_uses_the_checked_canonical_target ... ok
+test_setuid_or_setgid_executable_refused ... ok
+test_symlink_chain_over_40_is_refused_by_path_resolver ... ok
+test_symlink_loop_is_refused_by_path_resolver ... ok
+test_symlink_owned_by_other_uid_in_sticky_parent_refused ... ok
+test_symlink_to_group_world_writable_target_refused ... ok
+Ran 17 tests in 0.029s
+OK
+
+UNPRIVILEGED RUN (uid=65534):
+test_executable_owned_by_other_uid_refused ... skipped 'requires root and chown'
+test_foreign_owned_sticky_symlink_with_dotdot_refused ... skipped 'requires root, lchown and a sticky temporary directory'
+test_group_world_writable_executable_refused_before_spawn ... ok
+test_group_world_writable_parent_refused_before_spawn ... ok
+test_nested_foreign_symlink_in_sticky_tmp_refused_before_spawn ... skipped 'requires root, lchown, sticky tmp and /usr/bin/true'
+test_nested_trusted_symlink_swap_keeps_spawn_on_resolved_target ... ok
+test_parent_directory_owned_by_other_uid_refused ... skipped 'requires root and chown'
+test_private_executable_accepted ... ok
+test_relative_symlink_target_with_dotdot_resolves_canonical_executable ... ok
+test_safe_symlink_in_sticky_tmp_is_accepted ... ok
+test_safe_symlink_to_private_executable_accepted ... ok
+test_safe_symlink_uses_the_checked_canonical_target ... ok
+test_setuid_or_setgid_executable_refused ... ok
+test_symlink_chain_over_40_is_refused_by_path_resolver ... ok
+test_symlink_loop_is_refused_by_path_resolver ... ok
+test_symlink_owned_by_other_uid_in_sticky_parent_refused ... skipped 'requires root and a sticky temporary directory'
+test_symlink_to_group_world_writable_target_refused ... ok
+Ran 17 tests in 0.018s
+OK (skipped=5)
+
+Scratch SHA256:
+- exact fragment module: 1d856d66144f8782930f7e0564ac857bdbaa16f03a54f28593a506b3eafa8419
+- maintained test scratch copy: 951836deca5a59249311b8f54030cd00c42e26e6ad356725f7075fd37464a0a7
+- root log: c0664cb756e194cde6ef76a4271b32fdbbf552f0bbc5b2c9df64c209aec7fd11
+- unprivileged log: 6024687e3c139a641d3f00a32301a932f275fd1de16c6ef687608058795f5a6e
+- combined terminal: fced144879bbf982b9098f7ed5fd215dec7b899a94c8d8391cccb04e5a6f5014
+
+The 17-test run is against a minimal scratch package containing the exact resolver, GhReadOnlyGet constructor and __call__ fragments plus Refusal/strict_json stubs. It is not a full repository checkout/package run. Popen is mocked for the trusted nested-chain replacement test; only the synthetic GH_TOKEN string SYNTHETIC-ONLY is present. No real credential, network, GitHub request, model, or project read.
