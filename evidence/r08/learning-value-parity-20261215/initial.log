@@ -1,0 +1,15 @@
+PYTHON 3.13.5
+SOURCE_PINS {'research/astra-intelligence/phase3/astra3/learning.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '01d6f0934e1c2d515c58b54c8775603e1eee2336', 'research/astra-intelligence/phase3/astra3/value.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '1b9c8b599835dfe563eba5810941e3ddf225664b', 'research/astra-intelligence/phase2/astra2/strategy.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '37b5a6e3e5b631ede7cb9b7160a07f8571165e9e', 'research/astra-intelligence/prototypes/feedback.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '82e64aafaf7aa9032e69e126cecb8c3743c8e442'}
+FRAGMENT_SHA256 feedback 8f86d46c782edb7afafd6845705432cb5b52f7a833f45eace13e4804ca6cde62
+FRAGMENT_SHA256 strategy fbca31554da2cf1516fde57faa9bd0aa0d7859c05212532157f8c14eaba9ae34
+FRAGMENT_SHA256 learning daeb54513e3bdbd5b7b13a4a101eb9b920b5a0ed11e5a96fbb8c6b16ed7d83d4
+FRAGMENT_SHA256 value 6dcf3a06508491cbb95e9c83d742f373d406c84360bad81e9d85663b4d94e423
+EXHAUSTIVE_CASES 95940
+LEARNING_CERTIFICATES {True: 88456, False: 7484}
+BEST_VALUE_METHODS {'capacity': 95940, 'general': 0}
+FALLBACK_METHODS {'capacity': 9054, 'general': 86886}
+TIE_CASES 93015
+BOUNDARY_GUARDS=PASS STOP=PASS UNKNOWN=PASS DEPENDENCY_REJECTED=PASS
+RESULT=PASS value_parity=all_cases oracle_divergence=0 plan_invalid=0 scope_mismatch=0
+
+PROCESS_EXIT=0
