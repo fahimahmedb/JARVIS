@@ -1,0 +1,31 @@
+HARNESS_DRAFT_1: FAIL (4/5) — test double accidentally included an objective_version column that the pinned product schema does not contain. This was a witness-fixture defect, not a product test; corrected before final run.
+FINAL_COMMAND: python3 -I -S -B witness.py
+PYTHON_VERSION=3.13.5
+EXIT=0
+OUTPUT:
+test_B_continues_only_after_stale_A2_has_already_executed (__main__.T5Witness.test_B_continues_only_after_stale_A2_has_already_executed) ... ok
+test_global_stop_blocks_all_execution (__main__.T5Witness.test_global_stop_blocks_all_execution) ... ok
+test_no_pending_work_reaches_snapshot_and_sees_v2_without_A2 (__main__.T5Witness.test_no_pending_work_reaches_snapshot_and_sees_v2_without_A2) ... ok
+test_project_stop_is_coarse_and_does_not_neutralize_A2 (__main__.T5Witness.test_project_stop_is_coarse_and_does_not_neutralize_A2) ... ok
+test_removed_A2_is_not_reconciled_before_cycle_executes_it (__main__.T5Witness.test_removed_A2_is_not_reconciled_before_cycle_executes_it) ... ok
+test_task_schema_has_no_objective_version_or_withdrawn_state (__main__.T5Witness.test_task_schema_has_no_objective_version_or_withdrawn_state) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+
+PYTHON_VERSION=3.13.5
+MAIN_SHA=a5126b37317daaf066ae5dfb632be0deaf2ae891
+PR99_SHA=a1b8c0c180a0661059223985c967eef91091ef9b
+CORE_BLOB=c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SUPERVISOR_BLOB=d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+MEMORY_BLOB=74fe8113f3512d58450d3342d33ed8cdaebd8d56
+SFD_BLOB=99a8fec59204f49cb4bcb69516afae1b39f4db23
+STRATEGY_BLOB=e03be74f55af497bd16dfaa9f65863d69dd3bea7
+RESULT=COUNTEREXAMPLE_CONFIRMED
+SCOPE=exact Supervisor early-return/cycle shape + reduced SQLite Store.claim/stop/run_once; synthetic fixture only
+PROCESS_EXIT=0
+WITNESS_GIT_BLOB=9f11849a918b4913072ed16c619991ff4f6cf9e3
+WITNESS_SHA256=bde80fb4ed986205b26cf5b03d959e894d1c40d2f7fde697588a0c40f6b2517c
+SCOPE=exact Supervisor early-return/cycle shape + reduced SQLite Store.claim/stop/run_once; synthetic fixture only
