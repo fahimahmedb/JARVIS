@@ -6,7 +6,7 @@ Statut : PASS_SCOPE_GOVERNANCE_ACTIVE_ROLE_REGISTRY_FIXTURE / DEV_ONLY / UNMERGE
 ## Identités et périmètre
 
 - Dépôt : `fahimahmedb/JARVIS`
-- Base main vérifiée : `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`
+- Base main vérifiée au démarrage du lot : `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`
 - Source avant correction : `tools/check_governance.py`, blob `4109f96ef19e0f3656ebfede8527d49f12b963d3`
 - Registre de référence : `roles/README.md`, blob `49f7fc0bedcaae8897dc6a59f411e9ae8a0521a0`
 - Branche isolée : `support/transverse-governance-active-roles-20261215`
@@ -31,8 +31,15 @@ Python 3.13.5, scratch isolé contenant les contenus exacts des blobs GitHub fin
 - 5 tests / 5 PASS : registre courant, M04 manquant, M04 dupliqué, anciens rôles seuls, transverse absent.
 - Compilation syntaxique du checker et du test : PASS.
 - SHA Git recalculés et concordants : checker `ef5f5dd2c1e63f1858a853e1a851a221cd71c49a`, test `d3972419ed0138df7afc7d5883ea2a728a8a1971`, registre `49f7fc0bedcaae8897dc6a59f411e9ae8a0521a0`.
-- Comparaison à main : base `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`, branche avant cette actualisation du reçu `5d96299be91b00bbbf6771c3d8088df197fdef63`, 5 commits en avance, 0 en retard, exactement trois chemins modifiés (ce reçu, le test, le checker).
+- Comparaison initiale : base `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`, branche avant la première actualisation du reçu `5d96299be91b00bbbf6771c3d8088df197fdef63`, 5 commits en avance, 0 en retard, exactement trois chemins modifiés (ce reçu, le test, le checker).
 - Aucun checkout complet, service, réseau, jeton, projet réel ou environnement Oracle utilisé.
+
+## Réconciliation main après livraison
+
+- HEAD main observé ensuite : `7d86fa7dc1986e12499b663cddb76a9461ca79d7`.
+- Deux commits main depuis la base du lot ; le diff main/base porte uniquement sur `ETAT.md` (2 ajouts, 1 suppression).
+- Comparaison branche/main : branche 6 commits en avance et 2 en retard ; les trois chemins de la branche restent distincts du seul chemin modifié par main.
+- Aucun rebase/merge effectué : aucun conflit de chemin constaté, et réécrire/merger l'historique n'apporterait pas de valeur à ce support DEV non fusionné.
 
 ## Limites et suite
 
