@@ -1,0 +1,138 @@
+{
+  "synthetic": true,
+  "model": false,
+  "plan": "0a2bc761586fcaad5c7905ef96b62e5a9be6d945",
+  "discovery": {
+    "inputs": "dd12a612dc079298063853d095b416d2fa3f3284b488d45d566e6d13bd52a02d",
+    "episodes": "a523a6983ee9d1e320873526fef32307684e3776b4b8524e19538126ef8daca2",
+    "cases": 256,
+    "methods": {
+      "approx": {
+        "exact_calls": 0,
+        "errors": 12,
+        "value_loss": 38,
+        "median_ns": 45558.5,
+        "total_ns": 13410553
+      },
+      "general": {
+        "exact_calls": 256,
+        "errors": 0,
+        "value_loss": 0,
+        "median_ns": 143782.5,
+        "total_ns": 67077819
+      },
+      "certified": {
+        "exact_calls": 210,
+        "errors": 0,
+        "value_loss": 0,
+        "median_ns": 147703.0,
+        "total_ns": 71948097
+      }
+    }
+  },
+  "rule": {
+    "status": "HYPOTHESIS_ONLY",
+    "index": 0,
+    "when": [
+      "disagree"
+    ],
+    "pin": "5b1caaaec0007ed8232434df9dc4c376b5f521514d68439ac8eb14cba3047868",
+    "promotion": false
+  },
+  "calibration": {
+    "inputs": "f919e213fe98077e9d8b0a42b07b921fea93e2f91bf754659a908c82a5fbaf0c",
+    "episodes": "be426a374a6b2aee1007a35b48cec39ece60736729a55cc9e9bb9f9e33e2ed2b",
+    "cases": 256,
+    "methods": {
+      "approx": {
+        "exact_calls": 0,
+        "errors": 16,
+        "value_loss": 50,
+        "median_ns": 42209.0,
+        "total_ns": 13097099
+      },
+      "general": {
+        "exact_calls": 256,
+        "errors": 0,
+        "value_loss": 0,
+        "median_ns": 147543.5,
+        "total_ns": 66979093
+      },
+      "certified": {
+        "exact_calls": 208,
+        "errors": 0,
+        "value_loss": 0,
+        "median_ns": 146266.5,
+        "total_ns": 68494550
+      },
+      "learned": {
+        "exact_calls": 114,
+        "errors": 2,
+        "value_loss": 8,
+        "median_ns": 68939.0,
+        "total_ns": 47169801
+      }
+    },
+    "transfer": {
+      "n": 256,
+      "applied": 114,
+      "wins": 14,
+      "losses": 0,
+      "missed": 2,
+      "critical": 0,
+      "promotion": false,
+      "avoided": 142,
+      "unsafe_skips": 2,
+      "conditional_p": 0.02486109978480423,
+      "status": "BELOW_5PCT_ON_ASSUMPTIONS"
+    }
+  },
+  "shift": {
+    "inputs": "6a00dd63bbcffb05459aeae37f7411642db47a10464ffe84cee568b10a52f08f",
+    "episodes": "1e033ab3cbe8a6cb7f169ebfa7aa82b66aadee05b2e2d4d34e96204ca66a8593",
+    "cases": 256,
+    "methods": {
+      "approx": {
+        "exact_calls": 0,
+        "errors": 9,
+        "value_loss": 42,
+        "median_ns": 41462.5,
+        "total_ns": 16796559
+      },
+      "general": {
+        "exact_calls": 256,
+        "errors": 0,
+        "value_loss": 0,
+        "median_ns": 125149.0,
+        "total_ns": 92410798
+      },
+      "certified": {
+        "exact_calls": 213,
+        "errors": 0,
+        "value_loss": 0,
+        "median_ns": 137938.5,
+        "total_ns": 79878104
+      },
+      "learned": {
+        "exact_calls": 138,
+        "errors": 5,
+        "value_loss": 30,
+        "median_ns": 84763.5,
+        "total_ns": 64678692
+      }
+    },
+    "transfer": {
+      "n": 256,
+      "applied": 138,
+      "wins": 4,
+      "losses": 0,
+      "missed": 5,
+      "critical": 0,
+      "promotion": false,
+      "avoided": 118,
+      "unsafe_skips": 5,
+      "conditional_p": null,
+      "status": "DESCRIPTIVE"
+    }
+  }
+}
