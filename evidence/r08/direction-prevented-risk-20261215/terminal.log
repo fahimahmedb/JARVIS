@@ -1,0 +1,13 @@
+SOURCE_PINS {'astra3/direction.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '61d6eabbecff8162b8d200904ca722630c398f1a', 'astra3/tests/test_direction.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': 'bb19d600b53b0bd2b034c426ec5c63eddad438a4', 'astra2/evaluation.py@53dfe5207c9c647bb63bbaa8db9f4cb520ea57cd': '12b8d1c297594f691a1350aa58c685b1d6af3fb7', 'm03_risk_handoff.py@main': '8ddc97904780cf6a3fbf59ab754713c2a443b08a'}
+test_existing_genuine_false_alarm_unchanged (__main__.PreventedRiskTests.test_existing_genuine_false_alarm_unchanged) ... ok
+test_existing_missed_risk_unchanged (__main__.PreventedRiskTests.test_existing_missed_risk_unchanged) ... ok
+test_existing_true_event_unchanged (__main__.PreventedRiskTests.test_existing_true_event_unchanged) ... ok
+test_missing_independence_or_freeze_fails_closed (__main__.PreventedRiskTests.test_missing_independence_or_freeze_fails_closed) ... ok
+test_needed_but_not_intervened_is_not_false_alarm (__main__.PreventedRiskTests.test_needed_but_not_intervened_is_not_false_alarm) ... ok
+test_needed_risk_without_warning_is_missed (__main__.PreventedRiskTests.test_needed_risk_without_warning_is_missed) ... ok
+test_prevented_risk_is_not_false_alarm (__main__.PreventedRiskTests.test_prevented_risk_is_not_false_alarm) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

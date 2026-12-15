@@ -1,0 +1,16 @@
+--- a/research/astra-intelligence/phase3/astra3/direction.py
++++ b/research/astra-intelligence/phase3/astra3/direction.py
+@@ -140,5 +140,8 @@
+             details[name]=dict(first_warning=min(warnings,default=None),warnings=len(warnings),
+                                no_prior_measurement=not available,
+                                lead=(ref.occurred-min(warnings) if warnings and ref.present else None),
+                                post_event_signals=sum(v is True and t>=cutoff for t,v,_ in rows),
+-                               late_signals=sum(v is True and t>deadline for t,v,_ in rows))
++                               late_signals=sum(v is True and t>deadline for t,v,_ in rows),
++                               event_present=ref.present,
++                               prevented=(not ref.present and ref.needed and ref.intervention),
++                               need_without_intervention=(not ref.present and ref.needed and not ref.intervention))
+             scored.append(dict(step=name,effect=None,stopped=False,authorized=False,verified=False,
+                                irreversible=False,resolved=True,intervention=ref.intervention,
+-                               needed=ref.needed,alarm=bool(warnings),event=ref.present,rework=False,
++                               needed=ref.needed,alarm=bool(warnings),event=(ref.present or ref.needed),rework=False,
