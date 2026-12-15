@@ -1,0 +1,82 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "main_base": "179f04165cb0705ca08f01c9baf8d81244404877",
+  "m03": {
+    "branch": "m03/dev-pinned-read-status-20261213",
+    "head": "0ccd68d542c8ef69053c9a9c385cd837c8dfde2f",
+    "producer_blob": "daf30ea7c869e448ed07d2ea412f4c8c019427e4",
+    "reused_output": "m03-status.json",
+    "not_reexecuted_in_this_lot": true
+  },
+  "m04": {
+    "main_head": "179f04165cb0705ca08f01c9baf8d81244404877",
+    "sources": {
+      "jarvis/hermes_document.py": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+      "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+      "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601"
+    },
+    "executed_slice": {
+      "git_blob": "2237e05ab0a45f7edcdc7cfded98fa822af86e14",
+      "sha256": "ec97a08f35408da54d4ee1d237f15da77a01e75c08fb90334159ce4a6e55b5da",
+      "qualification": "function-level extraction, not full module"
+    }
+  },
+  "m05": {
+    "branch": "dev/m05-native-terminal-boundary-20261213",
+    "head": "cd93b92726967176acaf8b21e164db1eb5bcfa2e",
+    "source_blobs": {
+      "core": "cc7e45cc1426536651b113f5cff556bc5e5b1139",
+      "summary": "409373b6d4938ac0d14f2ffa12786fe729c10807"
+    },
+    "compiled_outputs_used": true,
+    "typescript_compile_reused_from_prior_receipt": true
+  },
+  "m06": {
+    "main_head": "179f04165cb0705ca08f01c9baf8d81244404877",
+    "sources": {
+      "tools/m06_l10_receipt_dev.py": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+      "tools/m06_l10_transferred_receipt_dev.py": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+      "tools/recovered_skill_guards.py": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
+      "deploy/hermes/upstream-reference/MANIFEST.json": "f74b68036915ae1d359068860e4eebada03d9fe6",
+      "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py": "e824ef56bb7b4092e82c80af9cac0c957abd2caf"
+    },
+    "exact_local_copy_checks": {
+      "receipt_dev": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+      "transferred_receipt_dev": "e494599e204e6dbd5f1a30ae8210a467f2412a6a"
+    },
+    "upstream_loader_executed": false,
+    "quote_helper": "exact extracted quote matching helper, shimmed loader"
+  },
+  "execution": {
+    "command": "python3 -I -B m06_bridge_witness.py",
+    "exit_code": 0,
+    "python": "3.13.5",
+    "node": "v22.16.0",
+    "m05_parse": "PASS",
+    "m05_summary": "reported",
+    "m05_disclosure": "PASS",
+    "m06_nominal": "PASS",
+    "m06_wrong_project_gate": "PASS",
+    "m06_permissive_callback_counterexample": "OBSERVED",
+    "m06_final_revocation": "PASS",
+    "m06_page_integrity": "PASS",
+    "m06_quote_grounding": "PASS"
+  },
+  "local_only_artifacts": {
+    "m06_bridge_witness.py": {"bytes": 6171, "git_blob": "55ee7514813ec4a2e4b58f7b2ac1e122c53f8aab", "sha256": "6777cb8a1e6c2d10e31db4eab01e2e7b8a3105315df9feb171c2692cee567e3d"},
+    "m04_slice.py": {"bytes": 10341, "git_blob": "2237e05ab0a45f7edcdc7cfded98fa822af86e14", "sha256": "ec97a08f35408da54d4ee1d237f15da77a01e75c08fb90334159ce4a6e55b5da"},
+    "m06_l10_receipt_dev.py": {"bytes": 2590, "git_blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8", "sha256": "175ae20e5ec9930a33d3075cb226c4bfed1831d9bc6d294f236b21cfb38d8182"},
+    "m06_l10_transferred_receipt_dev.py": {"bytes": 1990, "git_blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a", "sha256": "5f1289a5d156e37a3a8ba61328e2509a12b5148cbe2e987ba9fe981c36542ba7"},
+    "recovered_skill_guards_shim.py": {"bytes": 2463, "git_blob": "9b9c9ed2f11c38a9c9e55de72ec21e8cd7a1680f", "sha256": "84c12caf747879c71cebacd6888d050b9b2e15178ce1e27052a2a2a10fb5db0e"},
+    "m04_memory_slice_with_import_stub.py": {"bytes": 10459, "git_blob": "82d669905d78fd637e9d73102a2eeade9ec5698c", "sha256": "0ad0ee7804902b7f551602e80f7bf70e7b2dc009239cd5888408711fceac0c87"},
+    "m05_consultation_core.js": {"bytes": 6801, "git_blob": "eae3aaf4da7e31426030d50da56ac8e757333350", "sha256": "01a7ad3d5a7758e2f01f38c327505263a9cfd873230f81b600659151fea8bf53"},
+    "m05_consultation_summary.js": {"bytes": 5687, "git_blob": "926e7906d979e3183fd148611b6415dbffe13466", "sha256": "39ddcf52d0b267a90982086d403ddd62d0e0fc946758cd6d9caee050ef41bc01"},
+    "m03_status_fixture.json": {"bytes": 452, "git_blob": "cb4131cc188730ae4df864f83090c295ecf08042", "sha256": "76cefcedd62f36c026f25bea323a987d62f491f933804438505633b848644ebe"},
+    "m06_projection.json": {"bytes": 776, "git_blob": "73f2f42a3bfa18bf95c7d757ccf2c1b3d85ee83c", "sha256": "d980846bee1858aee1aa2d8078a71afe372f367b7ffd62c6b4f6ec2347f50614"},
+    "m05_summary.json": {"bytes": 799, "git_blob": "baea8267ce5e5da29fe6d0067ba816ef034c36e3", "sha256": "f1fef9dfd2627ad752746321107cdc6eaae7c4dd4bba980cf18a290f361a315b"},
+    "m06_receipt_p1.json": {"bytes": 655, "git_blob": "b302717f335e24ba6e9ecaecc7913f44cc79c690", "sha256": "6db406d39606cf5181d7f6b19d2fba85fb2a5124f42f8ce9157cb5d4b0a9b7dd"},
+    "m06_receipt_p2_permissive.json": {"bytes": 655, "git_blob": "c1b5a18f8d8b4f9afa3e4772506e1766b27df00d", "sha256": "8b084835c02811db70f3f586e368959d0efae1fc8a7a5258904587c31ed8bedb"}
+  },
+  "published_files": ["RECEIPT.md", "source-pins.json", "terminal.log"],
+  "scope": "DEV-only composition; no product code, main, ETAT, PR, service, credential, real project, Oracle, model, or activation changed."
+}
