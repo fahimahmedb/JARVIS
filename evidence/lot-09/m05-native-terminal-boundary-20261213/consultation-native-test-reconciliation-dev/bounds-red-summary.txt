@@ -1,0 +1,9 @@
+M05 projection bounds — RED counterexample summary
+Environment: Node.js v22.16.0
+Command: node --experimental-strip-types --test bounds.red.test.mjs
+Source under test: original m05-consultation-summary.ts blob 409373b6d4938ac0d14f2ffa12786fe729c10807
+Fixture: exact fixture.json blob 979100eaf07db4b9183ea510e83e01c0e26cbf1e
+Exit: 1
+TAP totals: 5 tests, 3 pass, 2 fail.
+Expected failures: five searches were reported instead of UNKNOWN; four matches for one search were reported instead of UNKNOWN. In both cases canDiscloseProjection remained true.
+Full stdout SHA-256: 1ece8bafdfb00e19f9e5e0b2a5c8bf2aff7f0f58eddbb8d6b3999663de8fc7f6

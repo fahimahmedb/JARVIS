@@ -7,6 +7,10 @@ const record = (v: unknown): v is Dict => typeof v === 'object' && v !== null &&
 const integer = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0
 const positive = (v: unknown): v is number => integer(v) && v > 0
 const hex = (v: unknown, length: number): v is string => typeof v === 'string' && v.length === length && /^[a-f0-9]+$/.test(v)
+// Keep the mobile reader aligned with the M04 tool contract: at most four
+// distinct literal queries and three last matching lines per query.
+const M04_MAX_SEARCHES = 4
+const M04_MAX_MATCHES_PER_SEARCH = 3
 export type SearchSummary = { query: string; matchingLines: number; shown: number; omitted: number; truncated: number }
 export type DocumentSummary = { kind: 'unknown' } | {
   kind: 'reported'; path: string; commit: string; sourceBlob: string; sourceSha256: string;
@@ -21,7 +25,8 @@ export function summarizeProjection(input: unknown): DocumentSummary {
   if (typeof d.path !== 'string' || d.path.length === 0 || !hex(d.commit, 40) || !hex(d.source_blob, 40)
       || !hex(d.source_sha256, 64) || !integer(d.source_bytes) || !integer(d.segment_count)
       || d.controller_coverage !== 'COMPLETE_VERIFIED' || d.model_coverage !== 'EXCERPTS_ONLY'
-      || d.search_semantics !== 'CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE' || !Array.isArray(d.searches)) return unknown()
+      || d.search_semantics !== 'CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE' || !Array.isArray(d.searches)
+      || d.searches.length > M04_MAX_SEARCHES) return unknown()
   const searches: SearchSummary[] = []
   const queries = new Set<string>()
   for (const q of d.searches) {
@@ -29,7 +34,8 @@ export function summarizeProjection(input: unknown): DocumentSummary {
         || q.selection !== 'LAST_MATCHING_LINES_IN_FILE_ORDER'
         || !integer(q.matching_lines) || !integer(q.shown) || !integer(q.omitted)
         || q.shown > q.matching_lines || q.matching_lines - q.shown !== q.omitted
-        || !Array.isArray(q.matches) || q.matches.length !== q.shown) return unknown()
+        || !Array.isArray(q.matches) || q.matches.length !== q.shown
+        || q.matches.length > M04_MAX_MATCHES_PER_SEARCH) return unknown()
     queries.add(q.query)
     let truncated = 0, lastLine = 0, lastEnd = 0
     for (const m of q.matches) {
