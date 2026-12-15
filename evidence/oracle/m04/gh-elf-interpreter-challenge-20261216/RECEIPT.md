@@ -29,15 +29,16 @@ Contrôles positifs/négatifs : ELF dynamique système accepté ; script shebang
 
 ## Challenge et correction minimale proposée
 
-Un prototype local distinct `trusted_proposed` applique récursivement le même résolveur de chemin au `PT_INTERP` du binaire, avec limites de profondeur/cycle et parsing ELF borné (classe 32/64, endianness, table program headers, segment unique, chemin absolu, terminaison NUL). Résultat GREEN du fragment : l'ELF dynamique système reste accepté ; shebang et binaire foreign-owned restent refusés ; le binaire root-owned dont le `PT_INTERP` pointe vers le chargeur UID 65534 est refusé.
+Un prototype local distinct `proposed` applique récursivement le même résolveur de chemin au `PT_INTERP` du binaire, avec limites de profondeur/cycle et parsing ELF64 little-endian adapté au témoin x86-64. Résultat GREEN du fragment : l'ELF dynamique système reste accepté ; shebang et binaire foreign-owned restent refusés ; le binaire root-owned dont le `PT_INTERP` pointe vers le chargeur UID 65534 est refusé.
 
-Limite : ce prototype utilise `Path.read_bytes()` pour la fixture ELF et n'est pas prêt à être intégré tel quel. Une implémentation produit doit borner les lectures d'en-tête/segments, conserver les refus fail-closed sur format ELF non supporté/malformé, appliquer les mêmes contrôles de propriétaire/mode/symlink au chargeur et ajouter des tests de régression dans le package complet. Le prototype GREEN n'est ni le patch PR93 ni une qualification de transport.
+Limite : ce prototype utilise `Path.read_bytes()` pour la fixture ELF et ne couvre que ELF64 little-endian dans ce test. Il n'est pas prêt à être intégré tel quel. Une implémentation produit doit borner les lectures d'en-tête/segments, conserver les refus fail-closed sur format ELF non supporté/malformé, appliquer les mêmes contrôles de propriétaire/mode/symlink au chargeur et ajouter des tests de régression dans le package complet. Le prototype GREEN n'est ni le patch PR93 ni une qualification de transport.
 
 ## Preuves d'exécution
 
-- Script : `elf-interpreter-challenge.py`, SHA-256 `5663bb33963cd4c65c508a9a98ea957576f56415be12d4e7badfd67df374d574`.
+- Script local exécuté : SHA-256 `988600ce186e494b9ed6f92b65c59a006433a90fcf1cab77d5727c634c8d9ec4`.
+- Blob Git du script archivé : à vérifier sur le HEAD corrigé.
 - Chargeur synthétique : `elf-interpreter-loader.S.in`, SHA-256 `ecc639cb171ad8e63a539a7841d2e07583c8ca5f55ba08ae67c94cd0e421f429`.
-- Terminal : `terminal.log`, SHA-256 `47cadee3bc8d463b8e1308cf880bc19201ac4761b4acc1246ac29423ef402f39`.
+- Terminal : SHA-256 `78132dc8da3a250fe43dbd7a6566b0b85802a3491e1743a9abd779cfaedc068d`.
 - Commande : `python3 elf-interpreter-challenge.py`; exit 0, RED reproduit et prototype GREEN.
 - Le scratch de capture/chargeur a été supprimé ; aucun chemin `/tmp/jld-*` ou `/tmp/jcap-*` ne subsistait après le run.
 
