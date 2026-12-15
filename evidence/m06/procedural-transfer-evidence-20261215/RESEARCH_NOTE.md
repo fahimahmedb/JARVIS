@@ -73,6 +73,21 @@ Do not run this matrix until M02/QA has frozen the actual holdout/custody/oracle
 
 Counterexample considered: a family label supplied by the candidate, duplicated rows, or pooled aggregation could make a per-family table look precise without independent origin. Therefore family/role labels and holdout membership must be fixed by the independent corpus owner before execution, and the final oracle must remain outside candidate access. Equal row counts are not equal token/CPU/human budgets; use the existing M01/M02 cost contract.
 
+
+## Pending R08 E03/D04 — M06 consumer intake, not duplicate execution
+
+Producer claim: https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7736426917. It pins Astra III `learning.py` blob `01d6f0934e1c2d515c58b54c8775603e1eee2336`, `evidence.py` blob `137383196ff4c4dc61f27bf937859edf06decdf5`, and `strategy.py` blob `37b5a6e3e5b631ede7cb9b7160a07f8571165e9e` at source commit `44661d5efa3892cd41492a4eeab87c9da9242ea4`. Its pre-registered comparison is a fixed one-sided exact binomial test at n=256 and alpha<5% versus four interim looks at n=64, 128, 192, 256 under H0 p=5%, with an independent integer-DP trajectory oracle and the exact `learning.validate` implementation on a minimal synthetic train set and prefixes of the same holdout.
+
+At this reconciliation, the issue timeline contains the claim but no later E03/D04 terminal. The result remains `UNKNOWN_PENDING_PRODUCER_TERMINAL`; this does not establish whether the producer's local scratch is active or complete. M06 does not rerun `learning.validate`, implement the DP oracle, inspect hidden holdout rows, or alter the producer's protocol. That would duplicate the producer's assigned experiment and risk contaminating the holdout.
+
+M06's later consumer-only check, after a terminal and independent review exist, is limited to:
+1. Confirm exact source pins, extracted implementation, test command/environment, exit status, stored log and byte-exact rerun evidence.
+2. Confirm the DP oracle is independent of the production p-value path and covers the declared trajectory domain, including the final-look boundary and early signals that later reverse.
+3. Confirm the fixed-holdout/single-look condition is distinguished from repeated interim inspection of the same observations; no threshold or stopping rule was selected after seeing outcomes.
+4. Restrict any conclusion to the tested policy, parent-mission unit, H0 and alpha; do not generalize to all sequential procedures or to a different holdout.
+5. Keep M06 F29/N4/N5 blocked until M02/QA separately freezes family distinctness, final custody, reference, power/effect-size plan and K0 restoration. A valid statistical primitive alone does not establish an independent corpus or an admitted evaluation.
+
+This is a consumer-intake checklist derived from the producer's declared protocol and existing M06 I7.c/I7.d rules, not a new statistical test or acceptance gate. No M06 test was executed and no claim is closed.
 ## Scope and next action
 
 - `NO_CHANGE_REQUIRED` to M06 I7.g/I7.h criteria and product code.
