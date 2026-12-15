@@ -29,8 +29,7 @@
      """Validate active IDs, reinforcement labels, populated responsibilities and exact rotation."""
 +    text = strip_fenced_code(text)
      rows = re.findall(
--        r"(?m)^|\s*((M\d{2}|R\d{2})(?:\s*—[^|]*)?)\s*\|\s*([^|]+?)\s*\|",
-+        r"(?m)^\|\s*((M\d{2}|R\d{2})(?:\s*—[^|]*)?)\s*\|\s*([^|]+?)\s*\|",
+         r"(?m)^\|\s*((M\d{2}|R\d{2})(?:\s*—[^|]*)?)\s*\|\s*([^|]+?)\s*\|",
          text,
 @@ -121,6 +143,29 @@
          duplicate = self.roles_text + "\nRotation exacte : " + ", ".join(ACTIVE_ROTATION) + "."
