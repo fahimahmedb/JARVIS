@@ -83,6 +83,9 @@ def summarize(raw, expected_blob=None, *, allow_partial_failed=False):
                     if name == 'model_child':
                         need([n for n, _ in stack] == ['transient_execution'],
                              'model child outside transient execution')
+                    if name == 'hermes_dev':
+                        need([n for n, _ in stack] == ['transient_execution', 'model_child'],
+                             'hermes dev outside model child')
                     need(name not in phases and all(name != n for n, _ in stack), 'duplicate phase')
                     if not stack:
                         need(name in ROOT and (not roots or ROOT.index(name)>ROOT.index(roots[-1])),
