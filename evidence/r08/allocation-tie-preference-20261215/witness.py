@@ -154,8 +154,8 @@ old = (
 )
 new = (
     b'        ranking = alternatives(dict(zip(leaders, matrix(leaders,ws))))\n'
-    b'        common = sorted(set(ranking["maximin"]) & set(ranking["minimax_regret"]))\n'
-    b'        choice = ((base["guarantee"], "finish", common[0]) if len(common)==1 else\n'
+    b'        choice = ((base["guarantee"], "finish", ranking["maximin"][0])\n'
+    b'                  if len(ranking["maximin"]) == 1 else\n'
     b'                  (base["guarantee"], "preference",\n'
     b'                   {"maximin": ranking["maximin"], "minimax_regret": ranking["minimax_regret"]}))'
 )
@@ -173,22 +173,26 @@ fixed_renamed = run(candidate, renamed_mapping)
 ambiguous = run(candidate, {"A": (1, 5, 4), "B": (1, 4, 5)})
 stopped = run(candidate, {}, running=False)
 
-assert fixed_original["choice"] == "B"
-assert fixed_renamed["choice"] == "A"
-assert original_mapping["A"] != renamed_mapping["A"]
-assert original_mapping[fixed_original["choice"]] == BALANCED
-assert renamed_mapping[fixed_renamed["choice"]] == BALANCED
+assert fixed_original["action"] == "preference"
+assert fixed_original["choice"] == {"maximin": ["A", "B"], "minimax_regret": ["B"]}
+assert fixed_renamed["action"] == "preference"
+assert fixed_renamed["choice"] == {"maximin": ["A", "Z"], "minimax_regret": ["A"]}
+unique = run(candidate, {"A": (1, 3, 2), "B": (2, 2, 2)})
+assert unique["action"] == "finish" and unique["choice"] == "B"
 assert ambiguous["action"] == "preference"
 assert set(ambiguous["choice"]) == {"maximin", "minimax_regret"}
 assert stopped["status"] == "STOP"
 assert fixed_original["execution_authorized"] is False
 assert fixed_renamed["execution_authorized"] is False
+assert unique["execution_authorized"] is False
 assert ambiguous["execution_authorized"] is False
 print("CANDIDATE_ORIGINAL", fixed_original)
 print("CANDIDATE_RENAMED", fixed_renamed)
+print("CANDIDATE_UNIQUE", unique)
 print("CANDIDATE_AMBIGUOUS", ambiguous)
 print("STOP_GUARD", stopped)
-print("PASS_CANDIDATE_SHARED_CRITERION_SELECTION")
+print("PASS_MAXIMIN_TIE_SURFACED")
+print("PASS_UNIQUE_MAXIMIN_SELECTED")
 print("PASS_AMBIGUITY_SURFACED")
 print("PASS_STOP_GUARD_PRESERVED")
 print("NO_PRODUCT_PATCH_NO_DISPATCH_NO_EXTERNAL_EFFECT")
