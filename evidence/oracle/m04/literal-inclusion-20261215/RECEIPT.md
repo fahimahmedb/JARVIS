@@ -1,0 +1,9 @@
+# M04 — literal inclusion count consistency (DEV only)
+
+Claim #7718407153, consumes M05 signal #7718346406 without replaying interface. Parent exact composed PR76 7c560a7faa2d31bce2376690c36c8b5e23e36c34, bridge 0b8b9d8d10bdc18217dcde3122e044649bd40bb1.
+
+Necessary condition: if literal short is contained in long, the matching LF-line set of long is contained in that of short. The short count must be at least the long count plus visible short-selected lines known not to be selected by long and not eligible for its omitted prefix (no omitted lines or line after earliest selected long). No inference of hidden source bytes, no exact count claim beyond these necessary conditions.
+
+Real execution in private Mac scratch PID63601 Python3.13.7 wrapper exit0. All 15 source pins printed and checked before/after. RED: 3 methods, 12 expected refusal-not-raised failures (two families x three UTF-8 literal pairs x two orders), exit1. GREEN: 75/75 full prior composition plus 3 new methods, exit0, not cumulative. 67 nominal cases in new method (66 inclusion + 1 unrelated), counts independently computed on fixture raw LF lines for inclusion cases. Candidate bridge 71bf6ca07a390fa1a3b11fa441582a33d8fcc04b (+8/-0); test f9b020c6c0914debc9632f30a8ba8668ac88c7b6; terminal complete tool response 60a1510dc59b10f908567c403dfa58e91b58872a. POST_PINS_OK / CLEANUP True. Audit guard inside test process refused sockets and subprocesses. No production project/model/native/Oracle/store/permission/activation/cost/admission. T04 BLOCK_REAL_M04_ADMISSION, T03 NON_EXECUTED. Author evidence only; distinct review on resulting exact head required.
+
+Reproduction: materialize terminal PINs in private scratch, add test_m04_literal_inclusion.py, run python -B -m unittest tests.test_m04_literal_inclusion on parent then on candidate with the ten prior test modules listed in terminal PINs. Verify pins and remove scratch. No replay of blocked admission.

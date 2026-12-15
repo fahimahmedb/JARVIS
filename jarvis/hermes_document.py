@@ -230,6 +230,15 @@ def _checked_projection(grant,args,row):
                 previous=line
                 previous_end=hi
                 previous_complete=not hit["excerpt_truncated"]
+        # Inclusion of literals implies inclusion of their matching LF-line sets.
+        for short,ss in zip(queries,searches):
+            for long,ls in zip(queries,searches):
+                if short!=long and short in long:
+                    long_shown={hit["line"] for hit in ls["matches"]}
+                    exclusive=sum(1 for hit in ss["matches"]
+                                  if hit["line"] not in long_shown
+                                  and (not ls["omitted"] or hit["line"]>min(long_shown)))
+                    need(ss["matching_lines"]>=ls["matching_lines"]+exclusive)
         # Join only contiguous, already cross-checked characters on each LF line.
         visible_runs=[]
         for line,first,txt,*_ in sorted(observed,key=lambda item:(item[0],item[1])):
