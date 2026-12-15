@@ -1,0 +1,699 @@
+[Reading last 694 lines (total: 694 lines)]
+
+SCRATCH /var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr PID 62769 PYTHON 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+PIN 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 jarvis/__init__.py
+PIN c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601 jarvis/core.py
+PIN 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4 jarvis/model.py
+PIN 74fe8113f3512d58450d3342d33ed8cdaebd8d56 jarvis/memory.py
+PIN 810abf61d3c7de57180b5f3996b5b08207df1ff0 jarvis/hermes_document.py
+PIN d0ba2948bd1877676ec1603458a1e8e29b8aff84 tests/test_m04_cross_query.py
+PIN 264ee8f0e79398ed0f7fce9f55dd3eb11ed1c6c2 tests/test_m04_disjoint_coordinates.py
+PIN 3b9bf62bd8b67342c2de6b24ba72cfbe31dc6d13 tests/test_m04_find_semantics.py
+PIN 2a3bef8ce6c2da93049decfc06003bc7dded8276 tests/test_m04_find_intervals.py
+PIN 1fbe1cf16a6ca64d41015095a631f39a77945e5f tests/test_m04_canonical_projection.py
+PIN d6301d65d0310e54c67234e71681c38c097324c6 tests/test_m04_projection_intervals.py
+PIN 1001f84d9642bc53e16e964bd2cd9fdccf7eb1d7 tests/test_m04_visible_witness.py
+PIN c832a6d415426dfdd9b1b8a2df14a30d8a4afbc8 tests/test_m04_known_line_end.py
+PIN 55da32e2f48924e899f906e80ad12bb11159938a tests/test_m04_search_anchor.py
+PIN b9efb4bfad8bf69a54183aee1902dcebdbb241d9 composition.patch
+TEST_BLOB e283c96932224bc748d244c4c5974441a48b8bce
+CMD ['tests.test_m04_partial_visible_witness'] EXIT 1
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=0, order=('ALPHA', 'BETA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=0, order=('ALPHA', 'Té😀RGT', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=0, order=('BETA', 'ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=0, order=('BETA', 'Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=0, order=('Té😀RGT', 'ALPHA', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=0, order=('Té😀RGT', 'BETA', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=2, order=('ALPHA', 'BETA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=2, order=('ALPHA', 'Té😀RGT', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=2, order=('BETA', 'ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=2, order=('BETA', 'Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=2, order=('Té😀RGT', 'ALPHA', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) (overlap=2, order=('Té😀RGT', 'BETA', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 82, in test_contiguous_witnesses_refuse_false_absence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_partial_witness_proves_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_partial_witness_proves_first_occurrence) (ch='x', order=('ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 59, in test_partial_witness_proves_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_partial_witness_proves_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_partial_witness_proves_first_occurrence) (ch='x', order=('Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 59, in test_partial_witness_proves_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_partial_witness_proves_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_partial_witness_proves_first_occurrence) (ch='é', order=('ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 59, in test_partial_witness_proves_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_partial_witness_proves_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_partial_witness_proves_first_occurrence) (ch='é', order=('Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 59, in test_partial_witness_proves_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_partial_witness_proves_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_partial_witness_proves_first_occurrence) (ch='😀', order=('ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 59, in test_partial_witness_proves_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_partial_witness_proves_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_partial_witness_proves_first_occurrence) (ch='😀', order=('Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 59, in test_partial_witness_proves_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=0, order=('ALPHA', 'BETA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=0, order=('ALPHA', 'Té😀RGT', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=0, order=('BETA', 'ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=0, order=('BETA', 'Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=0, order=('Té😀RGT', 'ALPHA', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=0, order=('Té😀RGT', 'BETA', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=2, order=('ALPHA', 'BETA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=2, order=('ALPHA', 'Té😀RGT', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=2, order=('BETA', 'ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=2, order=('BETA', 'Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=2, order=('Té😀RGT', 'ALPHA', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='x', overlap=2, order=('Té😀RGT', 'BETA', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=0, order=('ALPHA', 'BETA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=0, order=('ALPHA', 'Té😀RGT', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=0, order=('BETA', 'ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=0, order=('BETA', 'Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=0, order=('Té😀RGT', 'ALPHA', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=0, order=('Té😀RGT', 'BETA', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=2, order=('ALPHA', 'BETA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=2, order=('ALPHA', 'Té😀RGT', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=2, order=('BETA', 'ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=2, order=('BETA', 'Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=2, order=('Té😀RGT', 'ALPHA', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='é', overlap=2, order=('Té😀RGT', 'BETA', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=0, order=('ALPHA', 'BETA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=0, order=('ALPHA', 'Té😀RGT', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=0, order=('BETA', 'ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=0, order=('BETA', 'Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=0, order=('Té😀RGT', 'ALPHA', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=0, order=('Té😀RGT', 'BETA', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=2, order=('ALPHA', 'BETA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=2, order=('ALPHA', 'Té😀RGT', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=2, order=('BETA', 'ALPHA', 'Té😀RGT'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=2, order=('BETA', 'Té😀RGT', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=2, order=('Té😀RGT', 'ALPHA', 'BETA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) (ch='😀', overlap=2, order=('Té😀RGT', 'BETA', 'ALPHA'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 71, in test_touching_or_overlapping_witnesses_prove_first_occurrence
+    self.refuse(g,a,r)
+    ~~~~~~~~~~~^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-partial-witness-33uzz7nr/tests/test_m04_partial_visible_witness.py", line 43, in refuse
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.223s
+
+FAILED (failures=54)
+
+CANDIDATE_BLOB 634199f4ac531aef3a1c938030fa56234277fea4
+CMD ['tests.test_m04_cross_query', 'tests.test_m04_disjoint_coordinates', 'tests.test_m04_find_semantics', 'tests.test_m04_find_intervals', 'tests.test_m04_canonical_projection', 'tests.test_m04_projection_intervals', 'tests.test_m04_visible_witness', 'tests.test_m04_known_line_end', 'tests.test_m04_partial_visible_witness'] EXIT 0
+..NOMINAL 279
+...................................................................
+----------------------------------------------------------------------
+Ran 69 tests in 0.845s
+
+OK
+
+COMPOSITION_APPLY 0 
+PRIOR_COMBINED_EXACT 6b7aacbc73c9ce8c50f724934834501f0500b0f4
+COMBINED_BLOB 0b8b9d8d10bdc18217dcde3122e044649bd40bb1
+CMD ['tests.test_m04_cross_query', 'tests.test_m04_disjoint_coordinates', 'tests.test_m04_find_semantics', 'tests.test_m04_find_intervals', 'tests.test_m04_canonical_projection', 'tests.test_m04_projection_intervals', 'tests.test_m04_visible_witness', 'tests.test_m04_known_line_end', 'tests.test_m04_partial_visible_witness', 'tests.test_m04_search_anchor'] EXIT 0
+..NOMINAL 279
+......................................................................
+----------------------------------------------------------------------
+Ran 72 tests in 0.934s
+
+OK
+
+POST_PINS_OK
+CLEANUP True
+✅ Process completed with exit code 0 (runtime: 3.57s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]

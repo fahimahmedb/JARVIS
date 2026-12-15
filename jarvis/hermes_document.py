@@ -223,11 +223,26 @@ def _checked_projection(grant,args,row):
                 observed.append((line,first,txt,lo,hi,complete,col,query))
                 previous=line
                 previous_end=hi
-        # A visible literal proves at least that one line must be included or genuinely omitted.
+        # Join only contiguous, already cross-checked characters on each LF line.
+        visible_runs=[]
+        for line,first,txt,*_ in sorted(observed,key=lambda item:(item[0],item[1])):
+            if visible_runs and visible_runs[-1][0]==line:
+                _,start,prior=visible_runs[-1]
+                end=start+len(prior)
+                if first<=end:
+                    visible_runs[-1]=(line,start,prior+txt[end-first:])
+                    continue
+            visible_runs.append((line,first,txt))
+        # A visible literal proves a line is matched and bounds its first occurrence.
         for query,search in zip(queries,searches):
-            visible={line for line,_,txt,_,_,_,_,_ in observed if query in txt}
-            shown={hit["line"] for hit in search["matches"]}
-            missing=visible-shown
+            shown={hit["line"]:hit["column"] for hit in search["matches"]}
+            visible=set()
+            for line,first,txt in visible_runs:
+                at=txt.find(query)
+                if at>=0:
+                    visible.add(line)
+                    need(line not in shown or first+at>=shown[line])
+            missing=visible-shown.keys()
             need(len(missing)<=search["omitted"]
                  and (not missing or (bool(shown) and max(missing)<min(shown))))
     wire=json.dumps(row,ensure_ascii=False,separators=(",",":"))
