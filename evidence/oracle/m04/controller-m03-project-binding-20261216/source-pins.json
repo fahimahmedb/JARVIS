@@ -16,5 +16,15 @@
   "previous_test_blob_superseded": "3b558cb7dd3fc372a49934a6035d2fe1be13acf2",
   "witness_blob": "978c875cb5ae565ea3194738392f830a7617e08c",
   "current_main_at_reconciliation": "d112229f728c60dd3d821f8088ab5bf6b97e1304",
-  "current_main_reconciliation": "8 commits ahead of branch base, all main-side changes ETAT.md; M04 source/test blobs remain baseline"
+  "current_main_reconciliation": "8 commits ahead of branch base, all main-side changes ETAT.md; M04 source/test blobs remain baseline",
+  "syntax_check": {
+    "runtime": "CPython 3.13.5",
+    "command": "PYTHONPYCACHEPREFIX=/tmp/m04-pycache python3 -I -B -m py_compile /mnt/data/m04_scope_syntax/jarvis/m04_controller.py /mnt/data/m04_scope_syntax/tests/test_m04_controller.py",
+    "exit_code": 0,
+    "exact_source_blobs": {
+      "jarvis/m04_controller.py": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+      "tests/test_m04_controller.py": "4aca563e93969bab07b9b9713072bf7b6648f237"
+    },
+    "scope": "syntax compilation only; full tests not executed"
+  }
 }
