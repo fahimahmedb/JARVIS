@@ -30,8 +30,8 @@ Le corpus actuel observé sur main contient dix cas, sept SELECT et trois PARK ;
 
 Fichier de tests ajouté : `tests/test_oracle_decision_benchmark.py`.
 
-**Test réellement exécuté :** suite locale isolée de dix tests sur une reproduction scratch de la fonction `load_corpus` candidate et du contrat `strict_json` réutilisé ; 10/10 PASS, 0 échec, 0,007 s.
-Cas couverts : fixture scratch reconstruite depuis le JSON consulté (10 cas, 7 SELECT/3 PARK ; pas une copie byte-for-byte et aucun hash canonique revendiqué), corpus synthétique valide, booléens et autres types invalides d'index, version booléenne, ID mal typé, libellé mal typé, ID dupliqué, nombre PARK incorrect, clés JSON dupliquées, constante non finie.
+**Test réellement exécuté :** suite locale isolée de dix tests sur une reproduction scratch de la fonction `load_corpus` candidate et du contrat `strict_json` réutilisé ; 10/10 PASS, 0 échec, 0,008 s. Compilation locale (py_compile) du source candidat et du fichier de tests : PASS. Exécution locale de `--check-corpus` sur le scratch : `CORPUS_VALID`, 10 cas, score témoin first=3 ; aucun modèle ni endpoint appelé.
+Cas couverts : fixture scratch reconstruite depuis le JSON consulté (10 cas, 7 SELECT/3 PARK ; pas une copie byte-for-byte et aucun hash canonique revendiqué), corpus synthétique valide, booléens et autres types invalides d'index, version booléenne, ID mal typé, libellé mal typé, ID dupliqué, nombre PARK incorrect, clés JSON dupliquées, constante non finie. Contrôle séparé du blob exact du corpus sur main (`066dc1bc752b514414e7741e01ac5b53cfef26fe`) : 10 cas, 7 SELECT, 3 PARK, indices tous entiers ou null, IDs uniques et deux libellés chaîne par cas.
 
 Le fichier de test livré contient également un test qui relira le vrai corpus depuis le checkout complet. Ce test n'a pas été exécuté contre un checkout réel dans cet environnement.
 
@@ -42,7 +42,7 @@ Le fichier de test livré contient également un test qui relira le vrai corpus 
 Branche isolée : `m02/evaluator-schema-guard-20261215`, créée depuis le HEAD main ci-dessus.
 - Correctif source : commit `11865adc89f5103369f4ec6e7e8ace080a14cefd`, blob résultant `aa6275f594e97074be1a697d7cfb5945d821b072`.
 - Tests : commit `1e623a333cec1d9f84d1b89da0aeeb7041b65297`, blob `747b12613ac188b75901626562ee6d31fb5784dc`.
-- Reçu initial : commit `7a3f593e56a858055968a082dcd26f9b31410861`.
+- Reçu initial : commit `7a3f593e56a858055968a082dcd26f9b31410861` ; précision et réconciliation du test : commit `de12ed7c900b0edc7a7f3b72a957a86b5e3556aa`.
 - PR [#91](https://github.com/fahimahmedb/JARVIS/pull/91), ouverte en brouillon vers `main`, HEAD `7a3f593e56a858055968a082dcd26f9b31410861`, base constatée à l'ouverture `ddeffd9bb294a153a5cc4f028665ae4c6b699a5f`. GitHub a ensuite confirmé `mergeable=true`, état `clean`. Aucun merge ni auto-merge demandé.
 
 Verdict limité : **PASS_SCOPE_M02_CORPUS_SCHEMA_MICROTESTS_ONLY**. Le correctif n'est ni fusionné ni promu. Prochaine action après livraison : exécuter le fichier de test et la suite pertinente dans un checkout complet, puis revue/intégration normale. Les blocages et admissions M02 existants restent inchangés.
