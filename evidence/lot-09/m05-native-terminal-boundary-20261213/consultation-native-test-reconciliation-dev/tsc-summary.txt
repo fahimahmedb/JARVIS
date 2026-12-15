@@ -1,0 +1,5 @@
+M05 projection bounds — TypeScript check
+Command: tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --strict --skipLibCheck m05-consultation-core.ts m05-consultation-summary.ts
+Environment: TypeScript 5.8.3
+Exit: 0
+Diagnostics: none

@@ -1,11 +1,10 @@
-M05 projection bounds — GREEN correction summary
+M05 projection bounds — final GREEN summary
 Environment: Node.js v22.16.0
-Command: node --experimental-strip-types --test summary.test.mjs bounds.test.mjs
-Patched source: m05-consultation-summary.ts blob 6f2a988e5aab8f3195819ace43e84535202971d0
-Existing suite: summary.test.mjs blob f501c84d89e9aa65830dae0df94b4e00501a4f80
-Fixture: exact fixture.json blob 979100eaf07db4b9183ea510e83e01c0e26cbf1e
-New tests: bounds.test.mjs blob 8d752d628a3d4a4d46bc3142ea23bca5ab11405d
-Exit: 0
-TAP totals: 13 tests, 13 pass, 0 fail.
-Positive controls: four searches and three matches remain accepted. Negative controls: five searches and four matches return UNKNOWN; raw detail is denied.
-Full stdout SHA-256: 68dfe2fb3c72e930e43ff6caf808c80cd7f6860753284a6fbb93bc2d4a8784a3
+Command: node --experimental-strip-types --test summary.test.mjs bounds.test.mjs producer-contract.test.mjs
+Source: m05-consultation-summary.ts blob 96361616416822b22a3bea99a569a8cc93c63bf5
+Existing fixture: fixture.json blob 979100eaf07db4b9183ea510e83e01c0e26cbf1e
+Tests: summary.test.mjs 8; bounds.test.mjs 5; producer-contract.test.mjs 10.
+Exit: 0; TAP totals: 23 tests, 23 pass, 0 fail.
+Positive boundaries accepted: 4 searches, 3 hits, 128-code-point query, 240-code-point excerpt, 2 contiguous pages, 1 MiB source/65 segments.
+Negative boundaries fail closed: 5 searches, 4 hits, 129-code-point/control/surrogate query, 241-code-point excerpt, 3 or noncontiguous pages, oversized source, 66 segments, inconsistent empty dimensions, invalid shown count and query/excerpt mismatch. Raw detail denied on invalid projection.
+Full stdout SHA-256: 82b94311f00eac76b5fbb72fc1a4d4ee48732a3282a49d82f56d280acd2950a7

@@ -9,8 +9,30 @@ const positive = (v: unknown): v is number => integer(v) && v > 0
 const hex = (v: unknown, length: number): v is string => typeof v === 'string' && v.length === length && /^[a-f0-9]+$/.test(v)
 // Keep the mobile reader aligned with the M04 tool contract: at most four
 // distinct literal queries and three last matching lines per query.
+const M04_MAX_SOURCE_BYTES = 1024 * 1024
+const M04_MAX_SEGMENTS = 65
 const M04_MAX_SEARCHES = 4
+const M04_MAX_QUERY_CODEPOINTS = 128
 const M04_MAX_MATCHES_PER_SEARCH = 3
+const M04_MAX_EXCERPT_CODEPOINTS = 240
+const M04_MAX_PAGES_PER_MATCH = 2
+function validQuery(value: unknown): value is string {
+  if (typeof value !== 'string') return false
+  const chars = Array.from(value)
+  return chars.length >= 1 && chars.length <= M04_MAX_QUERY_CODEPOINTS && chars.every(ch => {
+    const cp = ch.codePointAt(0)!
+    return cp >= 32 && cp !== 127 && !(cp >= 0xd800 && cp <= 0xdfff)
+  })
+}
+function firstLiteralOffset(text: string, query: string): number {
+  const hay = Array.from(text), needle = Array.from(query)
+  for (let i = 0; i <= hay.length - needle.length; i++) {
+    let match = true
+    for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) { match = false; break }
+    if (match) return i
+  }
+  return -1
+}
 export type SearchSummary = { query: string; matchingLines: number; shown: number; omitted: number; truncated: number }
 export type DocumentSummary = { kind: 'unknown' } | {
   kind: 'reported'; path: string; commit: string; sourceBlob: string; sourceSha256: string;
@@ -23,31 +45,41 @@ export function summarizeProjection(input: unknown): DocumentSummary {
   if (!record(input)) return unknown()
   const d = input
   if (typeof d.path !== 'string' || d.path.length === 0 || !hex(d.commit, 40) || !hex(d.source_blob, 40)
-      || !hex(d.source_sha256, 64) || !integer(d.source_bytes) || !integer(d.segment_count)
+      || !hex(d.source_sha256, 64) || !integer(d.source_bytes) || d.source_bytes > M04_MAX_SOURCE_BYTES
+      || !integer(d.segment_count) || d.segment_count > M04_MAX_SEGMENTS
+      || ((d.source_bytes === 0) !== (d.segment_count === 0)) || d.segment_count > d.source_bytes
       || d.controller_coverage !== 'COMPLETE_VERIFIED' || d.model_coverage !== 'EXCERPTS_ONLY'
       || d.search_semantics !== 'CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE' || !Array.isArray(d.searches)
       || d.searches.length > M04_MAX_SEARCHES) return unknown()
   const searches: SearchSummary[] = []
   const queries = new Set<string>()
   for (const q of d.searches) {
-    if (!record(q) || typeof q.query !== 'string' || q.query.length === 0 || queries.has(q.query)
+    if (!record(q) || !validQuery(q.query) || queries.has(q.query)
         || q.selection !== 'LAST_MATCHING_LINES_IN_FILE_ORDER'
-        || !integer(q.matching_lines) || !integer(q.shown) || !integer(q.omitted)
-        || q.shown > q.matching_lines || q.matching_lines - q.shown !== q.omitted
+        || !integer(q.matching_lines) || q.matching_lines > d.source_bytes + 1
+        || !integer(q.shown) || !integer(q.omitted)
+        || q.shown !== Math.min(M04_MAX_MATCHES_PER_SEARCH, q.matching_lines)
+        || q.matching_lines - q.shown !== q.omitted
         || !Array.isArray(q.matches) || q.matches.length !== q.shown
         || q.matches.length > M04_MAX_MATCHES_PER_SEARCH) return unknown()
     queries.add(q.query)
     let truncated = 0, lastLine = 0, lastEnd = 0
     for (const m of q.matches) {
-      if (!record(m) || !positive(m.line) || m.line <= lastLine || !positive(m.column)
+      if (!record(m)) return unknown()
+      const excerptLength = typeof m.excerpt === 'string' ? Array.from(m.excerpt).length : 0
+      if (!positive(m.line) || m.line <= lastLine || m.line <= q.omitted || m.line > d.source_bytes + 1
+          || !positive(m.column) || m.column > d.source_bytes + 1
           || !positive(m.excerpt_start_column) || m.excerpt_start_column > m.column
-          || typeof m.excerpt !== 'string' || typeof m.excerpt_truncated !== 'boolean'
+          || typeof m.excerpt !== 'string' || excerptLength < 1 || excerptLength > M04_MAX_EXCERPT_CODEPOINTS
+          || m.excerpt.includes('\n') || firstLiteralOffset(m.excerpt, q.query) !== m.column - m.excerpt_start_column
+          || typeof m.excerpt_truncated !== 'boolean'
           || !integer(m.start_byte) || !integer(m.end_byte) || m.start_byte < lastEnd
           || m.end_byte <= m.start_byte || m.end_byte > d.source_bytes
-          || !Array.isArray(m.pages) || m.pages.length === 0) return unknown()
+          || !Array.isArray(m.pages) || m.pages.length === 0 || m.pages.length > M04_MAX_PAGES_PER_MATCH) return unknown()
       let previous = -1
       for (const page of m.pages) {
-        if (!integer(page) || page >= d.segment_count || page <= previous) return unknown()
+        if (!integer(page) || page >= d.segment_count || page <= previous
+            || (previous !== -1 && page !== previous + 1)) return unknown()
         previous = page
       }
       lastLine = m.line; lastEnd = m.end_byte

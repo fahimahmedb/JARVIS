@@ -2,55 +2,66 @@
 
 ## Decision
 
-'PASS_SCOPE_M05_PROJECTION_LIMITS_DEV_ONLY' / 'NO_PRODUCT_INTEGRATION'.
+'PASS_SCOPE_M05_PROJECTION_CONTRACT_BOUNDS_DEV_ONLY' / 'NO_PRODUCT_INTEGRATION'.
 
-A bounded correction was made to the isolated M05 consultation candidate. The existing summary parser accepted projection arrays larger than the M04 producer contract. The correction rejects an over-limit projection before summary or raw-detail disclosure. It does not change M04, the reader transport, authentication, runtime, renderer, or product authority.
+A bounded correction was made to the isolated M05 consultation candidate. Its summary parser accepted some projection dimensions larger or less constrained than the M04 producer contract. The correction now rejects out-of-contract dimensions before summary or raw-detail disclosure. M04, transport, authentication, runtime, renderer and product authority are unchanged.
 
 ## Exact source identities
 
 - Base candidate branch: 'dev/m05-native-terminal-boundary-20261213', HEAD 'cd93b92726967176acaf8b21e164db1eb5bcfa2e'.
-- Original M05 summary parser: 'm05-consultation-summary.ts', blob '409373b6d4938ac0d14f2ffa12786fe729c10807'.
-- Patched candidate parser: blob '6f2a988e5aab8f3195819ace43e84535202971d0'.
-- Existing Node summary suite: 'summary.test.mjs', blob 'f501c84d89e9aa65830dae0df94b4e00501a4f80'.
-- Exact synthetic M04 fixture reused without modification: 'fixture.json', blob '979100eaf07db4b9183ea510e83e01c0e26cbf1e'.
-- New bound tests: 'bounds.test.mjs', blob '8d752d628a3d4a4d46bc3142ea23bca5ab11405d'.
-- M04 producer source on current main: 'jarvis/hermes_document.py', blob 'e77afaed5b0722eb708af82a577d1851cda19d8b'.
+- Original M05 summary parser: blob '409373b6d4938ac0d14f2ffa12786fe729c10807'.
+- Final patched M05 summary parser: blob '96361616416822b22a3bea99a569a8cc93c63bf5'.
+- Existing M05 core types/reader, unchanged: blob '3199bb1029367c2a2d446aaf3c827e304f358c06'.
+- Existing summary suite, minimally corrected to use producer-valid omitted-hit shape: blob 'afd019df308c260e494e07300e5ffa0a37400080'.
+- Existing exact synthetic M04 fixture, unchanged: blob '979100eaf07db4b9183ea510e83e01c0e26cbf1e'.
+- Search-count/hit-count tests: blob 'e0f38cef6163f52fba709ffb5fa17ad0ae3dd828'.
+- Producer-boundary tests: blob 'f5aad8f6189ce5c1078f6b4db3bfe6b53e4354df'.
+- M04 bridge on current main: 'jarvis/hermes_document.py', blob 'e77afaed5b0722eb708af82a577d1851cda19d8b'.
+- M04 memory producer on current main: 'jarvis/memory.py', blob '74fe8113f3512d58450d3342d33ed8cdaebd8d56'.
+- M04 byte limit on current main: 'jarvis/core.py', blob 'c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601'.
 
-## Contract evidence and minimal correction
+## Producer contract enforced by the consumer
 
-The M04 bridge at the pinned source declares 'find_many' with 'maxItems: 4' and 'uniqueItems: true' (schema lines 335–345). The producer invokes 'document_matches(verified, q, 3)' for each requested literal (lines 79–82), and its tool description states up to three last matching lines per search (lines 335–338).
+The exact current M04 sources establish:
 
-Before the correction, M05 checked shape, uniqueness, ordering, counts, byte ranges and page indices, but did not enforce either producer bound. A five-query projection and a four-hit search were therefore accepted as 'reported', and 'canDiscloseProjection' allowed raw-detail disclosure.
+- Source bytes are capped at 1 MiB ('MAX_BYTES'); 'DOCUMENT_SEGMENT_BYTES' is 16,384 and 'MAX_DOCUMENT_SEGMENTS' is derived as 65.
+- 'find_many' accepts 1–4 distinct literals; each literal is 1–128 Unicode code points and excludes control characters and surrogate code points.
+- Each search returns the last 'min(3, matching_lines)' matches; omitted is exactly 'matching_lines - shown'.
+- Each excerpt is 1–240 Unicode code points; a match excerpt contains the requested literal at the reported column.
+- Each excerpt spans one or two contiguous page indices.
+- Empty source and zero segments correspond; non-empty source has a positive segment count not exceeding the byte count.
 
-The only candidate logic change is:
-- 'M04_MAX_SEARCHES = 4' and reject 'd.searches.length > 4';
-- 'M04_MAX_MATCHES_PER_SEARCH = 3' and reject 'q.matches.length > 3'.
+Relevant source locations: 'hermes_document.py' schema lines 335–345 and 'document_matches(verified, q, 3)' around lines 79–82; 'memory.py' 'valid_document_query' lines 156–160, 'document_matches' lines 162–190, and segment constants/validation around lines 59–65 and 112–141; 'hermes_document.py' projection validation around lines 130–255.
 
-Because 'canDiscloseProjection' calls 'summarizeProjection', the same fail-closed result prevents raw-detail disclosure. No new source of authority or independent gate was added.
+## Minimal candidate correction
+
+The M05 consumer now fails closed on:
+
+- source bytes over 1 MiB, segment count over 65, or inconsistent empty/non-empty dimensions;
+- more than four searches, queries outside 1–128 code points, control characters or unpaired surrogates;
+- more than three hits, a shown count different from 'min(3, matching_lines)', or impossible omitted counts;
+- excerpts outside 1–240 code points, embedded LF, or a literal not present at the reported column;
+- page spans outside one or two contiguous page indices.
+
+The raw-detail path calls the same summary validator, so invalid projections cannot be opened there either. The change remains presentation validation, not a server authorization gate or proof of authenticity.
+
+The existing omission test was corrected from an impossible M04 projection (3 total matches but only 1 shown) to a producer-valid case (5 total, last 3 shown, 2 omitted). Its intent—preserving omitted counts without inventing a verdict—remains unchanged.
 
 ## Executed tests
 
-Environment: Node.js 'v22.16.0', local isolated scratch, existing Node built-ins only; no package installation, download, network request, service, or real project access.
+Environment: Node.js 'v22.16.0', TypeScript '5.8.3', local isolated scratch, Node built-in test runner only. No package installation, download, network request, service, real project or privileged host access.
 
-RED against the exact original parser blob '409373b6...':
-- Command: 'node --experimental-strip-types --test bounds.red.test.mjs'.
-- Result: 3 passed / 2 failed, exit 1.
-- The only failures were the intended counterexamples: five searches and four matches were accepted instead of rejected.
-- Full local stdout SHA-256: '1ece8bafdfb00e19f9e5e0b2a5c8bf2aff7f0f58eddbb8d6b3999663de8fc7f6'; concise durable summary: 'bounds-red-summary.txt'.
-
-GREEN against patched parser blob '6f2a988e...', exact existing suite and exact fixture:
-- Command: 'node --experimental-strip-types --test summary.test.mjs bounds.test.mjs'.
-- Result: 13/13 passed, exit 0 (8 existing summary tests + 5 new boundary tests).
-- Positive controls: three matches and four searches remain accepted.
-- Negative controls: five searches and four matches return 'unknown'; raw detail is denied.
-- Full local stdout SHA-256: '68dfe2fb3c72e930e43ff6caf808c80cd7f6860753284a6fbb93bc2d4a8784a3'; concise durable summary: 'bounds-green-summary.txt'.
+1. Initial RED against original M05 parser: 5 tests, 3 pass / 2 fail. Five searches and four hits were incorrectly accepted. Full stdout SHA-256 '1ece8bafdfb00e19f9e5e0b2a5c8bf2aff7f0f58eddbb8d6b3999663de8fc7f6'; summary in 'bounds-red-summary.txt'.
+2. Expanded RED against the first 4-search/3-hit patch: 10 tests, 3 pass / 7 fail. This exposed missing query length/control validation, excerpt length, page-span, source-size/segment, producer count and query/excerpt consistency bounds. Full stdout SHA-256 '58b5a8791a17de9dbb2fa002cadef12ed37ec3e24529cc26dd6d22b3b2864a74'; summary in 'producer-contract-red-summary.txt'.
+3. Final GREEN: 'node --experimental-strip-types --test summary.test.mjs bounds.test.mjs producer-contract.test.mjs' — 23/23 passed, exit 0. Full stdout SHA-256 '82b94311f00eac76b5fbb72fc1a4d4ee48732a3282a49d82f56d280acd2950a7'; summary in 'bounds-green-summary.txt'.
+4. TypeScript: 'tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --strict --skipLibCheck m05-consultation-core.ts m05-consultation-summary.ts' — exit 0, no diagnostics; summary in 'tsc-summary.txt'.
 
 ## Limits and status
 
-- This is a DEV candidate correction in an isolated support branch, not a merge or product integration.
-- The full React/Vitest/Testing-Library DOM suite remains 'NON_EXECUTED'; no React DOM, browser, Safari, simulator or physical iPhone test was run.
-- No HTTP endpoint, auth/session, runtime, renderer, M03 STOP, M04 producer, M06 restore, Oracle, Quant-Trade, permissions, workflow, deployment, or cost was touched.
+- Candidate-only support branch and draft PR; no merge or main/product integration.
+- The full React/Vitest/Testing-Library DOM suite remains 'NON_EXECUTED'; no browser, Safari, simulator or physical iPhone test was run.
+- No HTTP endpoint, auth/session, runtime, renderer, M03 STOP, M04 producer, M06 restore, Oracle, Quant-Trade, permissions, workflow, deployment or cost was touched.
 - 'C01/C10' remain 'PARTIAL'; live mobile environment admission and renderer/fixture handoff remain BLOCK; F21/F22 remain PARK.
 - Independent review is required before integration. No self-review or promotion is claimed.
 
-Next useful action: independent review of the two bounds against the current M04 contract, then decide whether to carry this exact candidate into the next admitted native UI integration. Safari qualification remains a separate blocked lot.
+Next useful action: independent review of the final M05 consumer limits against the pinned M04 producer contract; then decide whether to carry this candidate into the next admitted native UI integration. Safari qualification remains a separate blocked lot.
