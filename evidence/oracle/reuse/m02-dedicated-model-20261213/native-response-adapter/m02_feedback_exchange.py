@@ -188,10 +188,16 @@ def check_revision_request(first_capture, first_bound, revision_capture, *,
                     (type(value["max_completion_tokens"]) is not int
                      or value["max_completion_tokens"] != budget)):
                 return fail("REVISION_BUDGET_DRIFT")
+            if ("n_predict" in value and
+                    (type(value["n_predict"]) is not int
+                     or value["n_predict"] != budget)):
+                return fail("REVISION_BUDGET_DRIFT")
         b["messages"] = b["messages"][:-2]
         b["max_tokens"] = initial_output_budget
         if "max_completion_tokens" in b:
             b["max_completion_tokens"] = initial_output_budget
+        if "n_predict" in b:
+            b["n_predict"] = initial_output_budget
         def canonical(value):
             return json.dumps(value, sort_keys=True, ensure_ascii=False,
                               separators=(",", ":"), allow_nan=False).encode("utf-8")
