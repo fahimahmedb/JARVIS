@@ -64,3 +64,17 @@ This does **not** prove that caller-supplied `roots` or `verified` attestations 
 
 No candidate code defect found in this scoped challenge; no code patch justified. Keep the existing G02 contract and fail-closed behavior. Adoption remains PARK until M03/M04 provide current, independently attested source lineage and an admitted consumer. R08 does not integrate or approve the candidate on its own.
 
+
+
+## Addendum — scope correction after canonical cross-check (2026-12-15)
+
+The initial description of this witness as an **independent new lot** was too broad and is corrected here.
+
+After the first publication, the existing canonical history was rechecked:
+- R08 claim #7734857977 and terminal #7734987952 already tested G02/F04 single-root-loss sensitivity on `team.corroborate`, with an exhaustive four-family/three-root grid.
+- R07 claim #7735441626 and terminal #7735523766 independently reviewed the same root-loss candidate over five-family intersection graphs, including a variant with claims duplicated within a family and reversed claim order.
+- M04 consumer review #7735243533 and M03 scope review #7735426966 further constrain how origin identity may be attested and consumed.
+
+Therefore this 1,114,064-decision matrix is a **supplementary stress extension of existing G02/F04 evidence**, not a distinct independent workstream and not a new functional milestone. It expands the source-to-basis alias multiplicity patterns, but the core invariant (duplicate claims in one evidence family do not create independent corroboration) was already addressed by the prior evidence. No claim is made that the earlier work was incomplete.
+
+**Corrected classification:** `SUPPLEMENTAL_SCOPE_EXTENSION / NO_NEW_INDEPENDENT_LOT / NO_CHANGE_REQUIRED / PARK`. Keep the script and log as additional evidence only; do not count this as another R08 task, adoption, integration, or qualification. The prior receipts remain authoritative for their original scope. No further experiment on this same G02/F04 question is justified absent a materially new counterexample or consumer requirement.
