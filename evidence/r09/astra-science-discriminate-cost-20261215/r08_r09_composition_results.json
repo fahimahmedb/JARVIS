@@ -1,0 +1,54 @@
+{
+  "artifacts": {
+    "script_sha256": "b20159c62b5682f6e0cc662805fa7fa0898a185fe64c824f1a615ba35c926821",
+    "terminal_sha256": "baa5920cf19047e7b46c04e2fcafd9f7b58fe307a50059f4112cdf8eb2c24a89"
+  },
+  "command": "python3 -I -B r08_r09_composition.py",
+  "guarded_discriminating_timing": {
+    "baseline_median_ms": 0.575405,
+    "baseline_p95_ms": 0.958225,
+    "candidate_median_ms": 0.194307,
+    "candidate_p95_ms": 0.385018,
+    "fixture": "6 models / 3 variables / 6 experiments / 5 nonempty partitions / 3 Pareto designs",
+    "median_gain_pct": 66.23,
+    "median_paired_gain_pct": 65.75,
+    "paired_wins": 118,
+    "pairs": 120,
+    "saved_ms_per_call": 0.381098
+  },
+  "limitations": [
+    "Scratch-only composition of the R08 one-line guard and R09 call-local cache candidate; neither source change was integrated.",
+    "Finite synthetic fixtures only; no full Astra package/import graph, real model, runtime, Oracle, project data, or production consumer.",
+    "The measured absolute saving is approximately 0.381 ms per small synthetic call, not a mission-level gain.",
+    "The R08 candidate still awaits M02 review and source-owner integration; this R09 test does not substitute for either.",
+    "Python startup emitted an unrelated artifact_tool spreadsheet warmup warning to stderr; exit remained 0 and warning retained."
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "process_exit": 0,
+  "r08_dependency": {
+    "adoption": "PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION",
+    "branch": "support/r08-science-discriminate-input-shape-20261215",
+    "guard": "require(all(type(m) is dict for m in models.values()))",
+    "head": "b601c732b0080029c453c6e2503e1d2949823c57",
+    "patch_blob": "220604f277f6cac1cae688257813daa7ed70a891",
+    "receipt_blob": "2169a5253fc9177dce7d49bf3fdecc64fcdda931"
+  },
+  "result": "PASS_SCOPE_SCRATCH_COMPOSITION_ONLY",
+  "runtime": "3.13.5",
+  "source_sha256": {
+    "candidate_guarded": "35967578effe8219fcb929ef416ff963747cb2180dd26fa8d6015e4b8fb92241",
+    "candidate_original": "6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393",
+    "helpers": "4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc",
+    "science_guarded": "0bc27b3f1af917e3143090bb0f556388f90dc62f5bbffc6544d80386fdfc1796",
+    "science_original": "dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a"
+  },
+  "tests": {
+    "baseline_candidate_refusal_parity": "PASS",
+    "execution_authorized": false,
+    "malformed_cases_outcome": "ValueError: unrepresentable",
+    "malformed_model_cases": 4,
+    "new_seeded_valid_oracle_cases": 64,
+    "valid_fixture_oracle_equivalence": "PASS"
+  }
+}
+
