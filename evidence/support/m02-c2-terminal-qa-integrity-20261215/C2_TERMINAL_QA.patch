@@ -1,0 +1,13 @@
+--- a/c2-frozen.py
++++ b/c2-frozen.py
+@@ -2 +2 @@
+-_ps=subprocess.run(["ps","-u","994","-o","pid="],capture_output=True,text=True)
++_ps=subprocess.run(["/usr/bin/ps","-u","994","-o","pid="],capture_output=True,text=True)
+@@ -4 +4 @@
+-if subprocess.check_output(["systemctl","list-units","--all","--state=active,activating,deactivating","--no-legend","jarvis-*.service"],text=True).strip():raise RuntimeError("EXISTING_JARVIS_UNIT")
++if subprocess.check_output(["/usr/bin/systemctl","list-units","--all","--state=active,activating,deactivating","--no-legend","jarvis-*.service"],text=True).strip():raise RuntimeError("EXISTING_JARVIS_UNIT")
+@@ -270 +270,3 @@
+-                    check=call(["/usr/bin/python3","-I","-B","/home/ubuntu/jarvis-m02-qa-original-4m7xcc03/qa_m02.py",bundle,"--mode","real","--case","tools:proof","--expected-sha256",sha,"--expected-run",detached["run_id"],"--expected-fixture-sha256",detached["fixture_sha256"]],timeout=15)
++                    for n,(_,h) in qa_files.items():
++                        need(hashlib.sha256(open(qa+"/"+n,"rb").read()).hexdigest()==h,"QA_TERMINAL_PIN_"+n)
++                    check=call(["/usr/bin/python3","-I","-B",qa+"/qa_m02.py",bundle,"--mode","real","--case","tools:proof","--expected-sha256",sha,"--expected-run",detached["run_id"],"--expected-fixture-sha256",detached["fixture_sha256"]],timeout=15)
