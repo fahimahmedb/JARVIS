@@ -9,7 +9,7 @@ Périmètre : inventaire des chemins suivis et scan heuristique des journaux/pre
 ## 1. Inventaire de l'arbre Git
 
 Lecture GET de l'arbre récursif au commit exact ci-dessus :
-- tree SHA : `7ea4391b4970a1fa078ede3323545dc4ed4c8454`
+- tree SHA : `0281542dc888498396c135b57ee79234a44aa3a3`
 - `997` entrées, arbre `truncated=false`
 - 830 blobs suivis au relevé.
 - Recherche des noms/composants de chemin `.env*`, `id_rsa`, `id_ed25519`, `credentials*`, `service-account*`, `secrets*`, `private*`, `certs/`, `keys/`, et extensions `.pem`, `.key`, `.p12`, `.pfx`, `.keystore`, `.jks` : **0 correspondance**.
