@@ -64,7 +64,7 @@ The M04 section of `ETAT.md` at blob `bfc8c459a7c7f6f5a6b9ceffb4f744523af099ae` 
 
 This is a stale ETAT pointer, not evidence that PR93 is integrated or approved. M04 owns that section; transverse does not edit it. Decision: `PARK_M04_ETAT_HEAD_REFRESH_BY_M04`. No source, PR, main, ETAT, permission, service or project was changed.
 
-The last visible transverse issue marker consulted was #7739450360 at 15:06:33Z. GitHub comments and commits do not reveal whether the inaccessible ChatGPT thread is still generating. Its activity remains `UNKNOWN`; this receipt does not claim handoff or quiescence.
+The last visible transverse issue marker consulted was #7739342980 at 15:03:07Z. GitHub comments and commits do not reveal whether the inaccessible ChatGPT thread is still generating. Its activity remains `UNKNOWN`; this receipt does not claim handoff or quiescence.
 
 ## 6. Reprise
 
@@ -95,3 +95,8 @@ A further read-only fetch after section 7 shows that M04 refreshed its own PR93 
 - The M04 section in ETAT still records PR93 head `9cc1df2416bf63edb0a00c9f1b810ec0dced4d2e`. The pointer remains stale; this receipt does not update M04's section.
 
 The original table remains a pinned snapshot at main `4e85a1fd85bf7042822e48963eedd6360245da7c`; sections 7–8 are subsequent observations, not a rewrite of that baseline. No PR93 review, test execution, rebase, merge or source modification was performed by transverse.
+
+
+## 9. Correction d'attribution du marqueur d'activité
+
+Challenge de la chronologie : le commentaire `#7739450360` du 15:06:33Z est une revue M03, pas un commentaire du rôle Transverse. Le dernier commentaire explicitement libellé `CORRECTION TRANSVERSE` dans les commentaires consultés est `#7739342980`, daté du 15:03:07Z. Les références précédentes à ce marqueur sont corrigées en conséquence. Cela ne permet toujours pas de savoir si l'ancienne conversation ChatGPT est arrêtée ou active : `UNKNOWN`.
