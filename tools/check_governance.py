@@ -24,14 +24,15 @@ SKILLS = (
 
 
 def validate_active_roles(text):
-    """Validate the active role table and exact rotation, not historical role files."""
-    declared = re.findall(
-        r"(?m)^\|\s*(M\d{2}|R\d{2})(?:\s*—[^|]*)?\s*\|",
+    """Validate populated active role rows and the exact rotation."""
+    rows = re.findall(
+        r"(?m)^\|\s*(M\d{2}|R\d{2})(?:\s*—[^|]*)?\s*\|\s*([^|]+?)\s*\|",
         text,
     )
+    declared = [role_id for role_id, responsibility in rows]
     errors = []
-    if declared != list(ACTIVE_ROLE_IDS):
-        errors.append("active role index incomplete, duplicated or out of order")
+    if declared != list(ACTIVE_ROLE_IDS) or any(not responsibility.strip() for _, responsibility in rows):
+        errors.append("active role index incomplete, duplicated, unordered or without responsibility")
 
     rotation_matches = list(re.finditer(r"Rotation exacte\s*:\s*([^.]+)\.", text))
     if not rotation_matches:
