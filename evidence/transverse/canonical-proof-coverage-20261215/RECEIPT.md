@@ -100,3 +100,15 @@ The original table remains a pinned snapshot at main `4e85a1fd85bf7042822e48963e
 ## 9. Correction d'attribution du marqueur d'activité
 
 Challenge de la chronologie : le commentaire `#7739450360` du 15:06:33Z est une revue M03, pas un commentaire du rôle Transverse. Le dernier commentaire explicitement libellé `CORRECTION TRANSVERSE` dans les commentaires consultés est `#7739342980`, daté du 15:03:07Z. Les références précédentes à ce marqueur sont corrigées en conséquence. Cela ne permet toujours pas de savoir si l'ancienne conversation ChatGPT est arrêtée ou active : `UNKNOWN`.
+
+
+## 10. Vérification secondaire des références et prévention de doublon
+
+Au HEAD main observé `27d60dcce2c0a4f4afa96545ba00e8e82084d222` (ETAT blob `bfc8c459a7c7f6f5a6b9ceffb4f744523af099ae`), les onze artefacts du tableau §3 ont été relus une seconde fois à leurs refs exactes. Résultat : **11/11 blobs correspondent exactement aux valeurs attendues** ; aucun artefact n'a dérivé ou disparu. Les cinq commits main M01, M02 evaluator, M02 TI, M04 common-page-cuts et M06 I7.c sont tous ancêtres du main actuel (compare : ahead main / behind 0). Les références M03, M05, M06 PR28, R07 et R09 restent des refs séparées et ne sont pas promues par cette vérification.
+
+Contrôle de non-doublon sur les observations récentes de l'issue #21 :
+- Le challenge transverse PR94 existe déjà : commentaire #7739876742, 15:20:20Z, `FAIL_SCOPE_M04_FIND_MANY_MIN_ITEMS`. Il porte précisément sur le minimum d'une requête `find_many` et la divulgation brute sur `searches=[]`. Je ne rejoue pas ce test ni ne republie ce finding. Le commentaire est un challenge de conversation, pas une revue GitHub formelle.
+- M01 a publié un nouveau lot défensif distinct dans #7739935387 à 15:22:15Z. Je ne touche pas à son lot de revue des matériaux sensibles ni à la reprise Hermes.
+- PR93 reste un sujet M04 actif ; aucune revue ou modification supplémentaire n'est entreprise ici.
+
+Décision : `PASS_SCOPE_RECEIPT_REFERENCE_RECHECK` / `NO_CHANGE_REQUIRED_IN_REFERENCED_ARTIFACTS` / `PARK_NEXT_TRANSVERSE_LOT_NO_DISJOINT_ACTION_OBSERVED`. Le lot précédent est terminé et vérifié. Aucun nouveau lot transverse indépendant et non chevauchant n'est démontré par les observations consultées à cette coupure ; ne pas inventer de travail ni reprendre un lot titulaire. Cette décision n'affirme pas que les conversations concernées sont arrêtées. Aucun code, PR titulaire, main, ETAT, permission, service, runtime, projet ou donnée réelle n'a été modifié.
