@@ -72,3 +72,15 @@ The last visible transverse issue marker consulted was #7739450360 at 15:06:33Z.
 - M04 owner: reconcile the PR93 pointer in its own ETAT section at the next authorized update.
 - Transverse: no additional change to main is justified by this lot. Do not review or modify PR93, M03/R08, R07 or R09 work under this receipt.
 - No activation, deployment, expenditure, token operation, vulnerability reproduction or STOP change occurred.
+
+
+## 7. Post-publication recheck
+
+A read-only recheck after the original snapshot found one unrelated main advancement and a newer M04 PR93 head:
+
+- Current main: `27d60dcce2c0a4f4afa96545ba00e8e82084d222`, commit `evidence(M02): verify prospective N4 N5 sample size arithmetic`. It adds only `evidence/oracle/m02/statistical-claims-check-20261215/RECEIPT.md`; `ETAT.md` remains blob `bfc8c459a7c7f6f5a6b9ceffb4f744523af099ae`.
+- PR93 remains OPEN/DRAFT. Current live head: `37ba6a301755e6d1eb3ed025ee8ba8d8070ce641` (updated `2026-12-15T15:14:55Z`); compare current main→PR93: `2` ahead / `1` behind. The compare lists five paths: PR93 receipt, fragment harness, terminal log, `jarvis/github_document.py`, and its focused test. This is metadata only; no source review or test execution by this lot.
+- The M04 section of current `ETAT.md` still points to PR93 head `9cc1df2416bf63edb0a00c9f1b810ec0dced4d2e`, not the live head `37ba6a301755e6d1eb3ed025ee8ba8d8070ce641`. The mismatch therefore persists. M04 remains the owner of its own ETAT correction.
+- The original comparison table and artifact rows remain pinned to base `4e85a1fd85bf7042822e48963eedd6360245da7c`; this addendum does not rewrite that historical snapshot.
+
+No main, ETAT, PR, source, test, permission, service, runtime or project was changed by this recheck. No merge or rebase was performed.
