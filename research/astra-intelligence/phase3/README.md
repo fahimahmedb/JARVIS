@@ -1,5 +1,7 @@
 # Astra III · Recherche appliquée
 
+**[Passation et prochaine action](HANDOFF.md)** · [Règles et mémoire](LEARNING.md) · [Contre-exemples et calcul exact](DISCOVERY.md) · [Ruptures et réplication](QUANT.md) · [Reproduction hors ligne](reproduce.py)
+
 Branche `research/astra-intelligence-phase3`, issue de [la passation](../phase2/HANDOFF.md) `53dfe5207c9c647bb63bbaa8db9f4cb520ea57cd`. Astra I `b29742e7f235d93474345e0c4c046704470565e0` et Astra II restent intactes. [Décisions A–I](../phase2/INVENTAIRE.md) et [références](../phase2/SOURCES.md) conservées. Toutes les mesures Astra III concernent des données DEV connues. Aucune campagne sur un modèle, aucune nouvelle permission. R08 peut consommer les raccords sur décision de ses titulaires. Les niveaux N4 et N5 restent sans attribution.
 
 ## Réconciliation au 15 décembre 2026 à 01 h 31 UTC
@@ -21,7 +23,7 @@ Branche `research/astra-intelligence-phase3`, issue de [la passation](../phase2/
 
 Les supports Astra `e764601a38930ad614ffed762cb324bfed3007f3` puis `b7b653a0f6adad0d94d9d70b5968dc8c0ba0f5a4` portent sur le premier corps. Le module final est déjà présent à l’identique dans Astra II, blob `b3270c0dd1f0bff9774deaa837e0c74cf6bcf1bf`. Conserver le contrôle de section et lui raccorder le contenu de compétence indépendant. Les branches R08 et les preuves R09 restent leurs sources primaires.
 
-## Ordre de reprise
+## Ordre des travaux de ce cycle
 
 1. D01, vérifier le contrat de consommation unique, sans inventer d’autorité ni écrire dans le Kanban.
 2. C02, statuer sur la proposition R09 dans le solveur consommé par M03.

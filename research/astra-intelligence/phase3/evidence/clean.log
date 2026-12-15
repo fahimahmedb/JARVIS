@@ -1,0 +1,73 @@
+HEAD a029b293ebf895290b09b437a97f705d34089a7e
+phase2 hashes 78
+phase3 hashes 65
+test_causal_predictions_feed_probes (test_allocation.Compute.test_causal_predictions_feed_probes) ... ok
+test_complements_require_different_second_calls (test_allocation.Compute.test_complements_require_different_second_calls) ... ok
+test_equal_floor_must_not_select_dominated_route (test_allocation.Compute.test_equal_floor_must_not_select_dominated_route) ... ok
+test_insufficient_model_no_default (test_allocation.Compute.test_insufficient_model_no_default) ... ok
+test_preserve_terminal_capacity_every_dimension (test_allocation.Compute.test_preserve_terminal_capacity_every_dimension) ... ok
+test_controlled_family_not_independent_seeds (test_chronology.Chronology.test_controlled_family_not_independent_seeds) ... ok
+test_invalid_even_if_inputs_rehashed (test_chronology.Chronology.test_invalid_even_if_inputs_rehashed) ... ok
+test_missing_repeated_wrong_parent (test_chronology.Chronology.test_missing_repeated_wrong_parent) ... ok
+test_post_selection_plan_drift (test_chronology.Chronology.test_post_selection_plan_drift) ... ok
+test_ambiguity_and_irreversibility (test_direction.Direction.test_ambiguity_and_irreversibility) ... ok
+test_delayed_outcome_and_conflicting_signal (test_direction.Direction.test_delayed_outcome_and_conflicting_signal) ... ok
+test_future_or_unresolved_never_fill_zero (test_direction.Direction.test_future_or_unresolved_never_fill_zero) ... ok
+test_goal_withdrawal (test_direction.Direction.test_goal_withdrawal) ... ok
+test_still_done_with_changed_input_is_not_preserved (test_direction.Direction.test_still_done_with_changed_input_is_not_preserved) ... ok
+test_agree_on_wrong_solution (test_learning.Transfer.test_agree_on_wrong_solution) ... ok
+test_critical_transfers_revoke_and_no_p_hacking (test_learning.Transfer.test_critical_transfers_revoke_and_no_p_hacking) ... ok
+test_instruction_and_seen_answer_are_not_experience (test_learning.Transfer.test_instruction_and_seen_answer_are_not_experience) ... ok
+test_no_context_shift_authority (test_learning.Transfer.test_no_context_shift_authority) ... ok
+test_tail_exact (test_learning.Transfer.test_tail_exact) ... ok
+test_combinations_external_oracle (test_loss.Marginal.test_combinations_external_oracle) ... ok
+test_deadline_after_interruption (test_loss.Marginal.test_deadline_after_interruption) ... ok
+test_deceptive_negative_prerequisite_versus_joint_loss (test_loss.Marginal.test_deceptive_negative_prerequisite_versus_joint_loss) ... ok
+test_new_reader_holds_late_ready_edges_in_all_variants (test_loss.Marginal.test_new_reader_holds_late_ready_edges_in_all_variants) ... ok
+test_patch_removable_in_private_copy (test_loss.Marginal.test_patch_removable_in_private_copy) ... ok
+test_coherent_but_incorrect_tool_history (test_retention.Evidence.test_coherent_but_incorrect_tool_history) ... ok
+test_combine_exact_package_section_payload_alias (test_retention.Evidence.test_combine_exact_package_section_payload_alias) ... ok
+test_only_retained_no_promotion (test_retention.Evidence.test_only_retained_no_promotion) ... ok
+test_two_nested_escapes_pass_one_layer_only (test_retention.Evidence.test_two_nested_escapes_pass_one_layer_only) ... ok
+test_wrong_recipient_or_history (test_retention.Evidence.test_wrong_recipient_or_history) ... ok
+test_calibration_inconclusive_adverse_or_unfrozen (test_team.Team.test_calibration_inconclusive_adverse_or_unfrozen) ... ok
+test_dependent_deliverables_and_capacity (test_team.Team.test_dependent_deliverables_and_capacity) ... ok
+test_new_names_do_not_supply_independence (test_team.Team.test_new_names_do_not_supply_independence) ... ok
+test_strongest_solo_joint_and_review_charges (test_team.Team.test_strongest_solo_joint_and_review_charges) ... ok
+test_two_independent_witnesses_despite_bridge (test_team.Team.test_two_independent_witnesses_despite_bridge) ... ok
+test_binary_revision_must_stop_after_failure (test_turn.Turn.test_binary_revision_must_stop_after_failure) ... ok
+test_commit_ambiguous_never_reissues (test_turn.Turn.test_commit_ambiguous_never_reissues) ... ok
+test_commit_without_positive_receipt (test_turn.Turn.test_commit_without_positive_receipt) ... ok
+test_concurrent_deliveries_shared_row_and_reopen (test_turn.Turn.test_concurrent_deliveries_shared_row_and_reopen) ... ok
+test_correct_first_terminal (test_turn.Turn.test_correct_first_terminal) ... ok
+test_limit_two_callers_of_pinned_m02_list (test_turn.Turn.test_limit_two_callers_of_pinned_m02_list) ... ok
+test_no_room_terminal (test_turn.Turn.test_no_room_terminal) ... ok
+test_revision_requires_released_message_even_for_consistent_wire (test_turn.Turn.test_revision_requires_released_message_even_for_consistent_wire) ... ok
+test_rollback_never_releases (test_turn.Turn.test_rollback_never_releases) ... ok
+test_stale_and_swapped_receipts_under_lock (test_turn.Turn.test_stale_and_swapped_receipts_under_lock) ... ok
+test_successful_continuation_then_no_third_turn (test_turn.Turn.test_successful_continuation_then_no_third_turn) ... ok
+test_suppressed_seal_failure_never_releases (test_turn.Turn.test_suppressed_seal_failure_never_releases) ... ok
+test_unknown_prevents_writes (test_turn.Turn.test_unknown_prevents_writes) ... ok
+test_capacity_is_not_reusable (test_value.Exact.test_capacity_is_not_reusable) ... ok
+test_empty_eligible_and_unsupported (test_value.Exact.test_empty_eligible_and_unsupported) ... ok
+test_exact_value_not_a_joint_planner (test_value.Exact.test_exact_value_not_a_joint_planner) ... ok
+test_huge_nondivisible_budget_and_fallback (test_value.Exact.test_huge_nondivisible_budget_and_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.973s
+
+OK
+seed=130701 {"feasible": 790, "infeasible": 410, "ties": 69, "forced_impossible": 1170, "omit_impossible": 446}
+M03 diff ab4a30dbb487b89b520bdc62fe2908466d40041f3f40eb7134a3e8f5fa6d1489
+d01-cost stable fields OK
+loss-cost stable fields OK
+registry stable fields OK
+allocation stable fields OK
+team stable fields OK
+direction stable fields OK
+learning stable fields OK
+recall stable fields OK
+discovery stable fields OK
+refutations stable fields OK
+chronology stable fields OK
+timings, platform, allocation peaks and speed comparisons excluded
