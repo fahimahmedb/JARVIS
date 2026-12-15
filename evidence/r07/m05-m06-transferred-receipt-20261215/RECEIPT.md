@@ -26,16 +26,17 @@ Command: `python3 -I -B m06_bridge_witness.py`; exit code 0. Python 3.13.5, Node
 
 1. **Nominal M05→M06:** M05 `parseConsultation` accepted the snapshot; `summarizeProjection` returned `reported`; `canDiscloseProjection` was true. M06 verified page coverage and bound the exact excerpt to the document text. Receipt remained `claim_status=UNKNOWN`, `authority_granted=false`, with four controller-current checks.
 2. **Wrong-project gate:** a `p2` grant was refused as `TRANSFER_AUTHORITY_NOT_CURRENT` when the controller callback rejected `p2`.
-3. **Controller trust-boundary counterexample:** the same `p2` grant was accepted when the callback was deliberately permissive. M06's helper delegates project/HEAD/STOP admission to its controller callback; it does not independently infer M03 project scope. This is a demonstrated dependency, not an exploit against a live route.
-4. **Final revocation:** callback returned false on the final check; M06 raised `TRANSFER_AUTHORITY_NOT_CURRENT` and withheld the receipt.
-5. **Page integrity:** a tampered page segment hash was rejected as `DOCUMENT_COVERAGE_SEGMENT_HASH`.
-6. **Quote grounding:** an absent quote was rejected as `QUOTE_NOT_IN_BOUND_TEXT`.
+3. **Actual M03 status gate:** a callback bound to the real M03 `scope[1]=p1` and conservatively refused `UNKNOWN` values for `stop_barrier`, `quiescence`, `execution` and `verified_completion`. M06 refused the otherwise matching `p1` grant as `TRANSFER_AUTHORITY_NOT_CURRENT`; the fixture is not an admission proof.
+4. **Controller trust-boundary counterexample:** the same `p2` grant was accepted when the callback was deliberately permissive. M06's helper delegates project/HEAD/STOP admission to its controller callback; it does not independently infer M03 project scope. This is a demonstrated dependency, not an exploit against a live route.
+5. **Final revocation:** callback returned false on the final check; M06 raised `TRANSFER_AUTHORITY_NOT_CURRENT` and withheld the receipt.
+6. **Page integrity:** a tampered page segment hash was rejected as `DOCUMENT_COVERAGE_SEGMENT_HASH`.
+7. **Quote grounding:** an absent quote was rejected as `QUOTE_NOT_IN_BOUND_TEXT`.
 
 ## Qualification boundary
 
 This is a **DEV-only source-level composition**, not live integration. The M06 consumer files are exact copies of the pinned source blobs, but the local harness uses a minimal `recovered_skill_guards` shim containing the extracted quote-matching helper; the upstream manifest loader and its full SHA-verification path were **not** executed. `GitMemory` is import-stubbed; M04 page verification uses the pinned function-level slice. The `is_current` callback is synthetic and controller-supplied. No real server route, HTTP auth, real project, real GitHub transport, Oracle, model, iPhone, live service, production runtime, activation, or spending was exercised. No independent review or E2E qualification is claimed.
 
-The decisive result is therefore conditional: M06 correctly blocks a wrong-project grant **when** its trusted callback enforces project scope, and correctly withholds after revocation. A permissive callback still accepts the grant. Before live adoption, the actual controller must bind `DocumentGrant.project` to trusted M03 `status.scope[1]` and enforce current HEAD/STOP at both the initial and final gates. This is consistent with the earlier M03/M04/M05 counterexample.
+The decisive result is therefore conditional: M06 correctly blocks a wrong-project grant **when** its trusted callback enforces project scope, and correctly withholds after revocation. A permissive callback still accepts the grant. The actual M03 fixture also has `stop_barrier`, `quiescence`, `execution` and `verified_completion` all `UNKNOWN`, so a conservative status-aware callback refuses even the matching `p1` grant. Before live adoption, the actual controller must bind `DocumentGrant.project` to trusted M03 `status.scope[1]`, obtain non-UNKNOWN STOP/quiescence/execution/completion state, and enforce current HEAD/STOP at both initial and final gates. This is consistent with the earlier M03/M04/M05 counterexample.
 
 No STOP was lifted. No blocked or masked operation was replayed. No source owner module was patched.
 

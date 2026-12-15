@@ -1,5 +1,6 @@
 M05_TO_M06_NOMINAL=PASS parsed=1 disclosable=1 controller_coverage=COMPLETE_VERIFIED quote_bound=1 claim_status=UNKNOWN authority_granted=0 controller_checks=4
 M06_CROSS_PROJECT_AUTHORITY_GATE=PASS refusal=TRANSFER_AUTHORITY_NOT_CURRENT
+M03_STATUS_UNKNOWN_GATE=PASS refusal=TRANSFER_AUTHORITY_NOT_CURRENT scope_project=p1 stop=UNKNOWN quiescence=UNKNOWN execution=UNKNOWN completion=UNKNOWN
 M06_CONTROLLER_TRUST_BOUNDARY=OBSERVED permissive_callback_accepts_p2; caller_must_bind_project_scope=1
 M06_FINAL_REVOCATION_GATE=PASS checks=4 receipt_withheld=1
 M06_PAGE_INTEGRITY_CHALLENGE=PASS refusal=DOCUMENT_COVERAGE_SEGMENT_HASH

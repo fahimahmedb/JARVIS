@@ -60,10 +60,11 @@
     "m06_permissive_callback_counterexample": "OBSERVED",
     "m06_final_revocation": "PASS",
     "m06_page_integrity": "PASS",
-    "m06_quote_grounding": "PASS"
+    "m06_quote_grounding": "PASS",
+    "m03_status_unknown_gate": "PASS"
   },
   "local_only_artifacts": {
-    "m06_bridge_witness.py": {"bytes": 6171, "git_blob": "55ee7514813ec4a2e4b58f7b2ac1e122c53f8aab", "sha256": "6777cb8a1e6c2d10e31db4eab01e2e7b8a3105315df9feb171c2692cee567e3d"},
+    "m06_bridge_witness.py": {"bytes": 7187, "git_blob": "b0328c08b29caf5c6edc5622590eeac7bc2ff760", "sha256": "533212cc6fa34dcaec579dae47eaee227aee20183c3a9aa0430416ca215b35ab"},
     "m04_slice.py": {"bytes": 10341, "git_blob": "2237e05ab0a45f7edcdc7cfded98fa822af86e14", "sha256": "ec97a08f35408da54d4ee1d237f15da77a01e75c08fb90334159ce4a6e55b5da"},
     "m06_l10_receipt_dev.py": {"bytes": 2590, "git_blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8", "sha256": "175ae20e5ec9930a33d3075cb226c4bfed1831d9bc6d294f236b21cfb38d8182"},
     "m06_l10_transferred_receipt_dev.py": {"bytes": 1990, "git_blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a", "sha256": "5f1289a5d156e37a3a8ba61328e2509a12b5148cbe2e987ba9fe981c36542ba7"},
@@ -75,7 +76,9 @@
     "m06_projection.json": {"bytes": 776, "git_blob": "73f2f42a3bfa18bf95c7d757ccf2c1b3d85ee83c", "sha256": "d980846bee1858aee1aa2d8078a71afe372f367b7ffd62c6b4f6ec2347f50614"},
     "m05_summary.json": {"bytes": 799, "git_blob": "baea8267ce5e5da29fe6d0067ba816ef034c36e3", "sha256": "f1fef9dfd2627ad752746321107cdc6eaae7c4dd4bba980cf18a290f361a315b"},
     "m06_receipt_p1.json": {"bytes": 655, "git_blob": "b302717f335e24ba6e9ecaecc7913f44cc79c690", "sha256": "6db406d39606cf5181d7f6b19d2fba85fb2a5124f42f8ce9157cb5d4b0a9b7dd"},
-    "m06_receipt_p2_permissive.json": {"bytes": 655, "git_blob": "c1b5a18f8d8b4f9afa3e4772506e1766b27df00d", "sha256": "8b084835c02811db70f3f586e368959d0efae1fc8a7a5258904587c31ed8bedb"}
+    "m06_receipt_p2_permissive.json": {"bytes": 655, "git_blob": "c1b5a18f8d8b4f9afa3e4772506e1766b27df00d", "sha256": "8b084835c02811db70f3f586e368959d0efae1fc8a7a5258904587c31ed8bedb"},
+    "m06_bridge_terminal.log": {"bytes": 772, "git_blob": "f87a3067cfe67b9582fee5f223f86b3e7131dc31", "sha256": "142ba4e7ef48d2d2a54479a3e6951bf93a25dcd97ca71237950fd0f3224b2f6c"
+    }
   },
   "published_files": ["RECEIPT.md", "source-pins.json", "terminal.log"],
   "scope": "DEV-only composition; no product code, main, ETAT, PR, service, credential, real project, Oracle, model, or activation changed."
