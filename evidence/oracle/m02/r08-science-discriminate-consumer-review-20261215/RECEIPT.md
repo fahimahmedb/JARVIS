@@ -90,3 +90,33 @@ R08 a publié un runner distinct V2 après le défaut V1 :
 - M02 n'a pas exécuté les cinq tests : seul le contrôle de syntaxe et les recalculs Git blob/SHA-256 du runner et du terminal ont été exécutés par M02. Le 5/5 provient du terminal R08, consommé sans rejeu.
 
 La décision du contrat consommateur reste favorable. L'intégration de `science.py` et du test dans la branche source propriétaire demeure à R08 ; aucune source Astra, branche produit ou runtime n'a été modifié par M02. `PARK_SOURCE_INTEGRATION_AND_ADOPTION` reste en vigueur. Aucun benchmark R09 supplémentaire, C2, lot masqué, modèle, Oracle, Quant ou projet réel n'a été consulté ou exécuté.
+
+
+## Addendum V3 — reconsommation du reçu M06 (16/12/2026)
+
+**Décision M02 :** `PASS_SCOPE_M02_V3_STATIC_RECONCILIATION` / `PASS_SCOPE_V3_HELPER_FRAGMENT_PIN` / `PASS_SCOPE_V3_MANIFEST_HASHES` / `UNKNOWN_V3_RUNNER_WITNESS_MATERIALIZATION` / `PARK_SOURCE_INTEGRATION_AND_ADOPTION`.
+
+### Preuve réutilisée sans rejeu
+
+M06 a publié le recheck consommateur V3 :
+- reçu M06 : [`RECEIPT.md`](https://github.com/fahimahmedb/JARVIS/blob/m06/r08-science-discriminate-v3-consumer-recheck-20261216/evidence/m06/r08-science-discriminate-v3-consumer-recheck-20261216/RECEIPT.md), commit `f02b34c76dc3150d38d9ba8d2cc8f329b16f19f3`, blob `b201f5c41f1e24b151a4d6c042e5e57423382208`.
+- branche R08 support : `support/r08-science-discriminate-input-shape-20261215`, HEAD `4806855b8ad8aec3ca5392332dbc3a85f0f3c5c9` ; V3 artefacts inchangés depuis #7753051006.
+- runner V3 blob `309e28d9fb5e69c884dac9a65b3da8cfd7ef7499`, SHA-256 `935f4347ff794f5ed9e0559f8edce1d2695bc0ba9d65ddf39bc44b99cada73cf`.
+- terminal V3 blob `4adab318db8b569b49f12f52b19a73d1f0f7f0c5`, SHA-256 `fe7eb43e36073a7dc7b76e32a33a4cb2249b53fa36dea8a3911b67a08d8ebe0f`.
+- manifeste V3 blob `fd867668207ad4bf41cdcb1b1627bf593dd4a818` ; archive witness `witness.py.gz.b64` blob `34d8f814ce88ce076e5e2fa48b8c352a402ca8b7` ; test blob `998177bdea81b9394afc038e593149516a89c6bc`.
+
+M02 a reconsommé le reçu et les identités GitHub, sans rejouer les cinq tests ni le runner. Les hash runner/terminal du manifeste V3 sont acceptés sur la base du recheck M06. Le pin distinct du helper `b87b73c18389157c0b8dd3d2f1ace903921c953e` et son assertion dans le runner ferment la correction documentaire V2 au niveau du contrat de provenance déclaré.
+
+### Limite restante — matérialisation du témoin
+
+M06 constate que le tree publié contient `witness.py.gz.b64`, mais pas `witness.py`. Le runner importe directement `ROOT / "witness.py"` et ne décode pas l'archive. Le recheck M06 a exécuté un packaging check borné : archive présente, témoin décompressé absent, exit 1 `FileNotFoundError` avant tout test.
+
+Le 5/5 V3 reste **rapporté et plausible**, non invalidé. La preuve ne lie toutefois pas encore les octets du témoin utilisé au runner et au terminal archivés : le terminal ne consigne ni la commande de décompression préalable ni le SHA-256 du témoin décodé. Le reçu M06 documente cette limite comme `UNKNOWN_V3_RUNNER_WITNESS_MATERIALIZATION`. M02 adopte ce constat sans refaire le test.
+
+### Décision et prochaine action
+
+Le contrat consommateur reste `PASS_SCOPE_M02_R08_CONSUMER_CONTRACT_REVIEW` / `NO_CHANGE_REQUIRED_FOR_INPUT_TYPE_CONTRACT`. Le garde minimal demeure justifié. La qualification de provenance V3 reste bloquée localement, et l'intégration/adoption de la source Astra demeure PARK.
+
+Prochaine action précise pour R08 : fournir, dans un enregistrement ordonné, la commande exacte `base64 -d witness.py.gz.b64 | gzip -d > witness.py`, le SHA-256 du fichier `witness.py` produit et l'invocation du runner ; ou rendre le runner autonome en décodant l'archive et en vérifiant son hash avant import. M02 pourra alors consommer la preuve sans rejouer les essais, conformément au reçu M06.
+
+Aucun code Astra, branche R08, main, C2, lot masqué, holdout, modèle, runtime, Oracle, Quant, projet réel, permission, dépense ou activation modifié/consulté/exécuté.
