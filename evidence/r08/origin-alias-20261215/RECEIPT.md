@@ -78,3 +78,12 @@ After the first publication, the existing canonical history was rechecked:
 Therefore this 1,114,064-decision matrix is a **supplementary stress extension of existing G02/F04 evidence**, not a distinct independent workstream and not a new functional milestone. It expands the source-to-basis alias multiplicity patterns, but the core invariant (duplicate claims in one evidence family do not create independent corroboration) was already addressed by the prior evidence. No claim is made that the earlier work was incomplete.
 
 **Corrected classification:** `SUPPLEMENTAL_SCOPE_EXTENSION / NO_NEW_INDEPENDENT_LOT / NO_CHANGE_REQUIRED / PARK`. Keep the script and log as additional evidence only; do not count this as another R08 task, adoption, integration, or qualification. The prior receipts remain authoritative for their original scope. No further experiment on this same G02/F04 question is justified absent a materially new counterexample or consumer requirement.
+
+
+## Current-state reconciliation after publication (2026-12-15 13:54Z)
+
+- Current main advanced after this support branch was created: `bc37582186ef960a522cfbd4a88152d8d9c680c1`. Its only changed file is `ETAT.md` (+12 lines), with the merge base still `b6efae1fdc6cbc9824930b95c6a68a7d07e8cc13`.
+- This branch is intentionally left unrebased and unmerged: compare `main...support/r08-origin-alias-20261215` = 4 commits ahead / 1 behind; the three-path delta remains only the evidence files in this directory. The support branch is not an integration candidate.
+- The refreshed ETAT states M02 C2 remains `NON_EXECUTED`, the Hermes destination/terminal bootstrap remains UNKNOWN, and no new D01 native admission is established. Do not launch C2 or re-arm a claim from this checkpoint.
+- Latest issue #21 observation: #7737294111 at 13:54:09Z. The latest R08 work claim remains E03/D04 #7736426917 (13:23:20Z); no terminal for that claim was observed in the latest comment page. The old chat's physical activity therefore remains UNKNOWN; no exclusive takeover is asserted.
+- R08's G02/F04 root-loss and duplicate-family work remains completed by the earlier receipts cited above. This supplemental extension does not create another open task. The next useful action is to consume the terminal/review for the already-open E03/D04 claim, without reproducing it; until then, PARK additional R08 experiments absent a materially new independent requirement.
