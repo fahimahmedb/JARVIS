@@ -1,0 +1,51 @@
+{
+  "command": "python3 -I -B partition_timing.py",
+  "limitations": [
+    "Synthetic finite structural models only; this is not a full Astra package or production mission profile.",
+    "The profile is intentionally small (3 variables, 6 models); absolute saving is approximately 0.404 ms per call.",
+    "The 118/120 paired wins and median result are local microbenchmark observations, not a mission-level guarantee.",
+    "No tracemalloc/RSS measurement was added in this timing addendum.",
+    "Python startup emitted an unrelated artifact_tool spreadsheet warmup warning to stderr; exit remained 0 and warning retained."
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "process_exit": 0,
+  "profile": {
+    "baseline_median_ms": 0.598979,
+    "baseline_p95_ms": 1.251339,
+    "candidate_median_ms": 0.194843,
+    "candidate_p95_ms": 0.392009,
+    "experiments": 6,
+    "median_gain_pct": 67.47,
+    "median_paired_gain_pct": 66.13,
+    "models": 6,
+    "nonempty_partitions": 5,
+    "paired_wins": 118,
+    "pairs": 120,
+    "pareto_designs": [
+      "E_B",
+      "E_C",
+      "E_D"
+    ],
+    "saved_ms_per_call": 0.404137,
+    "variables": 3
+  },
+  "reproduction": {
+    "functional_dependency": "partition_challenge.py",
+    "functional_dependency_sha256": "c5f2901cf1865d91df72f31d95ce406cdbd97a8c583f5cf02d395ee42b7d8353",
+    "script": "partition_timing.py",
+    "script_sha256": "f6311accd36006b2e74d6a30a08bad574032bd06204708999a25bca0283b5792",
+    "terminal_sha256": "2879b71cd7ffcce18c31f3d245a37765704cd8a7ff220fe74600555c4251f024"
+  },
+  "result": "PASS_SCOPE_SYNTHETIC_DISCRIMINATING_PATH_TIMING",
+  "runtime": "3.13.5",
+  "source": {
+    "astra_science_blob": "71a281f1179d338ce9fe873266b0b865b94824fa",
+    "astra_strategy_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+    "candidate_blob": "e4237168df04ba2b1cb8e06648bdf826b386b6a6",
+    "candidate_sha256": "6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393",
+    "helpers_sha256": "4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc",
+    "r08_witness_blob": "a7fe9e271085b75c147ec75eec52d0219ac1734a",
+    "science_sha256": "dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a"
+  }
+}
+
