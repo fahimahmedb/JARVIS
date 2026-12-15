@@ -251,3 +251,16 @@ No M02 review of the R08 `science.discriminate` input-shape contract was observe
 `PASS_SCOPE_MAX_CONTRACT_NONEMPTY_PARTITION_PARETO` closes the synthetic max-dimension partition/Pareto coverage gap for the pinned fragments. The observed performance gain is substantial on this deliberately max-sized synthetic fixture, with a measured 10.6% Python allocation-peak increase. It is not a mission-level gain or an adoption authorization.
 
 `CANDIDATE_DEV_ONLY` / `PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION` remains in force. Cross-milestone `PARK_END_TO_END_BENCHMARK` / `PARK_PERFORMANCE_MEASUREMENT` remains unchanged.
+
+
+## Scope reconciliation — ETAT §R09 gate takes precedence over this diagnostic
+
+Rechecked after the max-bound synthetic run. Latest main is `dde29812cba0ab70cc2ab4bf207172345011475c` (22:51:43Z); current ETAT blob is `a59f88fb2d9f17995c8ce661dfb5cc48eefb6a01`; R09 role blob remains `bb8e81d935304495ef76dc14297d2fe34375e3c7`.
+
+ETAT §R09 explicitly states `PARK_END_TO_END_BENCHMARK` / `PARK_PERFORMANCE_MEASUREMENT`, says there is no further R09 benchmark/test/patch/instrument, and permits resumption only after exact sources are integrated/reviewed in main and actually consumed by an admissible mission path. This is stricter than the narrow synthetic diagnostic interpretation used when the max-bound run was started.
+
+**Correction of status:** the max-bound benchmark above is retained for transparency as `OUT_OF_ETAT_SCOPE_DIAGNOSTIC_ONLY`. It must not be treated as an authorized new R09 work lot, an end-to-end performance result, an adoption qualification, or a reason to alter ETAT. It does not satisfy the cross-milestone gate. No further R09 benchmark, test, patch or instrument will be started before the ETAT prerequisites are met.
+
+M06's earlier UNKNOWN on the versioned R08 test file is closed by R08 provenance addendum #7752446006: exact versioned test blob `998177bdea81b9394afc038e593149516a89c6bc`, direct import/execution by `provenance_runner.py`, 5/5 PASS, exit 0. This closes provenance only. M02 review of the R08 consumer contract and source-owner integration remain PARK; no such review was found through issue comment #7752446006.
+
+No main or ETAT edit was made by R09. The only persisted changes are evidence files on the R09 support branch. The candidate remains DEV-only and PARK; the cross-milestone benchmark remains PARK.
