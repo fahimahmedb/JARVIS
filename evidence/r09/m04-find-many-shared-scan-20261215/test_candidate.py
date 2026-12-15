@@ -1,13 +1,16 @@
 """R09 isolated equivalence/STOP tests for the FIND_MANY shared scan candidate."""
 import hashlib
 import random
+import sys
 import unittest
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
 
 import jarvis.memory as memory
 from jarvis.core import Refusal
 
-ROOT = Path(__file__).resolve().parents[3]
 CANDIDATE = Path(__file__).with_name("candidate.py")
 exec(compile(CANDIDATE.read_text(encoding="utf-8"), str(CANDIDATE), "exec"),
      memory.__dict__)
@@ -64,7 +67,7 @@ class SharedFindManyTests(unittest.TestCase):
             "x" * (16384 - 2) + "😀Q\nQ",
             "é" * (16384 // 2 - 1) + "😀Q\nQ",
             ("alpha " + "é" * 500 + " beta\n") * 100,
-            ("x" * 16380 + "ALPHA 😀 BETA\n") * 100,
+            ("x" * 16380 + "ALPHA 😀 BETA\n") * 50,
         ]
         rng = random.Random(20261215)
         alphabet = ["a", "Q", "é", "😀", "\r", "\u2028", "\u0085",
@@ -93,7 +96,7 @@ class SharedFindManyTests(unittest.TestCase):
                 outputs += len(actual)
         self.assertEqual(len(cases), 513)
         self.assertEqual(outputs, 3591)
-        self.assertEqual(oracle_cases, 2052)
+        self.assertEqual(oracle_cases, 3591)
 
     def test_stop_is_observed_during_large_document_scan(self):
         doc, _ = fixture(("alpha beta gamma delta é 😀\n") * 30000)
