@@ -29,8 +29,9 @@ class ControllerTests(unittest.TestCase):
             +"print(json.dumps(objects[sys.argv[-1]]))\n")
         self.exe.chmod(0o700)
         self.args={"path":f.path,"commit":f.commit,"find_many":["BLOCK_LATE","not-present"]}
+        self.m03_scope=["fixture-root","fixture"]  # independent M03 status fixture, not derived from the grant
         self.options=dict(repo="fixture/project",grant=f.grant,
-                          m03_scope=["fixture-root",f.grant.project],
+                          m03_scope=self.m03_scope,
                           gh=self.exe,home=self.home,token="synthetic-only",
                           max_calls=12,wall_seconds=20,timeout=4)
         self.addCleanup(lambda:self.assertEqual(f.git("status","--porcelain"),b""))
@@ -68,7 +69,7 @@ class ControllerTests(unittest.TestCase):
                     with guarded_document_controller(**options,is_running=lambda:True):
                         self.fail("mismatched or unknown M03 scope was admitted")
                 self.assertEqual(self.calls(),[])
-        tuple_options=dict(self.options,m03_scope=("fixture-root",self.f.grant.project))
+        tuple_options=dict(self.options,m03_scope=tuple(self.m03_scope))
         with guarded_document_controller(**tuple_options,is_running=lambda:True) as (_,running):
             self.assertTrue(running())
         self.assertFalse(running())
