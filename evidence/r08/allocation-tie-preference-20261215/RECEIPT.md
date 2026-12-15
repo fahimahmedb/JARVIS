@@ -84,3 +84,8 @@ The minimal correction is a candidate only. M02/M03 must review the tie contract
 ## Post-publication reconciliation
 
 After the evidence branch was created, canonical main advanced from the recorded base `e54cdac764c8e4beafd311bc416219ef026c3173` to `18377efba072ab86415e91659278559b4da1b136` through two documentation commits: M01 read-only Quant recheck and M04 executable-path guard candidate. The support branch intentionally retains its original base; its only additions are the two evidence files in this directory. No rebase, merge, main write or ETAT write was attempted. It remains an isolated evidence supplement.
+
+
+## Isolation checkpoint after delivery
+
+The subsequent R08 claim #7739110020 targets Astra II `science.discriminate` and explicitly separates itself from E03/D04, G01 and this A01/A02 allocation lot. It is left to its author; no file, source path or effect from that claim was consumed or modified here. The physical activity of the inaccessible prior chat remains UNKNOWN. This evidence branch remains a standalone supplement awaiting M02/M03 review.
