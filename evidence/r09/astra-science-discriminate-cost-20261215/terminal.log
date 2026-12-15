@@ -1,0 +1,147 @@
+$ python3 -I -B bench.py
+{
+  "benchmark": {
+    "method": "120 AB/BA paired wall-clock comparisons per profile; median and p95",
+    "profiles": {
+      "16v_16m_16e": {
+        "baseline_median_ms": 24.198097,
+        "baseline_p95_ms": 28.625118,
+        "candidate_median_ms": 5.311931,
+        "candidate_p95_ms": 6.286586,
+        "median_gain_pct": 78.05,
+        "median_paired_gain_pct": 78.15,
+        "paired_wins": 120,
+        "pairs": 120,
+        "saved_ms_per_call": 18.886167
+      },
+      "32v_24m_32e": {
+        "baseline_median_ms": 154.096946,
+        "baseline_p95_ms": 191.608585,
+        "candidate_median_ms": 28.481164,
+        "candidate_p95_ms": 37.129098,
+        "median_gain_pct": 81.52,
+        "median_paired_gain_pct": 81.21,
+        "paired_wins": 120,
+        "pairs": 120,
+        "saved_ms_per_call": 125.615781
+      },
+      "5v_8m_8e": {
+        "baseline_median_ms": 1.795678,
+        "baseline_p95_ms": 2.076273,
+        "candidate_median_ms": 0.464143,
+        "candidate_p95_ms": 0.578376,
+        "median_gain_pct": 74.15,
+        "median_paired_gain_pct": 74.34,
+        "paired_wins": 120,
+        "pairs": 120,
+        "saved_ms_per_call": 1.331536
+      }
+    }
+  },
+  "limits": [
+    "Exact source fragments copied from R08's pinned witness; full Astra package/import graph not executed.",
+    "Finite synthetic binary structural models only; no model, runtime, Oracle, project data, or production consumer.",
+    "The 16/32-variable profiles are within function bounds but exceed the R08 witness's tested 2-5 variable domain.",
+    "The 5-variable/8-model/8-experiment profile matches the R08 witness maximum; actual invocation frequency and mission contribution remain UNKNOWN.",
+    "Candidate cache is call-local; no cross-call cache, global state, or authority change.",
+    "M06 #7739979470 found models={'M1': None} raises AttributeError before input-shape validation; this candidate preserves the existing behavior and does not resolve it.",
+    "Adoption remains PARK pending the R08 input-shape guard and M02 review.",
+    "Tracemalloc is not RSS."
+  ],
+  "memory_tracemalloc": {
+    "profiles": {
+      "16v_16m_16e": {
+        "baseline_peak_bytes_median": 15208,
+        "candidate_peak_bytes_median": 56448,
+        "delta_bytes": 41240,
+        "delta_pct": 271.2,
+        "repeats_per_variant": 5
+      },
+      "32v_24m_32e": {
+        "baseline_peak_bytes_median": 21216,
+        "candidate_peak_bytes_median": 33880,
+        "delta_bytes": 12664,
+        "delta_pct": 59.7,
+        "repeats_per_variant": 5
+      },
+      "5v_8m_8e": {
+        "baseline_peak_bytes_median": 9920,
+        "candidate_peak_bytes_median": 11064,
+        "delta_bytes": 1144,
+        "delta_pct": 11.5,
+        "repeats_per_variant": 5
+      }
+    },
+    "scope": "Python allocation peak only; not RSS; median of five alternating measurements"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "retained_cache_objects": {
+    "16v_16m_16e": {
+      "models_cached": 16,
+      "retained_cache_objects_bytes": 7032,
+      "scope": "shallow size of cache dict/value/order/signature tuples; excludes input models and referenced keys/parent tuples"
+    },
+    "32v_24m_32e": {
+      "models_cached": 24,
+      "retained_cache_objects_bytes": 16912,
+      "scope": "shallow size of cache dict/value/order/signature tuples; excludes input models and referenced keys/parent tuples"
+    },
+    "5v_8m_8e": {
+      "models_cached": 8,
+      "retained_cache_objects_bytes": 2144,
+      "scope": "shallow size of cache dict/value/order/signature tuples; excludes input models and referenced keys/parent tuples"
+    }
+  },
+  "runtime": "3.13.5",
+  "source": {
+    "astra_science_blob": "71a281f1179d338ce9fe873266b0b865b94824fa",
+    "astra_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+    "astra_strategy_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+    "base_etat_blob": "06f095970f0e0e7cac9d866c618e2a36099c5ef7",
+    "base_main_head": "7d86fa7dc1986e12499b663cddb76a9461ca79d7",
+    "helper_fragment_sha256": "4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc",
+    "m06_review_comment": 7739979470,
+    "m06_review_head": "40a3c0e79cabf6739d335058c1b663e2e5fbb289",
+    "m06_review_receipt_blob": "dd5463688bf4975f87a49a66942ea548ea2d3c95",
+    "r08_support_head": "594c56e35734355a73ad24485d5651797edbb037",
+    "r08_witness_blob": "a7fe9e271085b75c147ec75eec52d0219ac1734a",
+    "science_fragment_sha256": "dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a"
+  },
+  "tests": {
+    "cache_mutation_challenges": 3,
+    "existing_m06_malformed_model_attribute_error_preserved": [
+      "AttributeError",
+      "'NoneType' object has no attribute 'keys'"
+    ],
+    "independent_oracle_scenarios": 160,
+    "invalid_input_refusal_parity": 8,
+    "new_baseline_equivalence_scenarios": 500,
+    "result": "PASS"
+  },
+  "topological_sort_calls": {
+    "32v_24m_32e": {
+      "baseline_static_order_calls": 1584,
+      "candidate_static_order_calls": 48,
+      "reduction_pct": 96.97
+    },
+    "5v_8m_8e": {
+      "baseline_static_order_calls": 144,
+      "candidate_static_order_calls": 16,
+      "reduction_pct": 88.89
+    }
+  }
+}
+
+ENVIRONMENT_STARTUP_STDERR (process exit remained 0)
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+PROCESS_EXIT=0
