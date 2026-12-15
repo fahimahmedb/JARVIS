@@ -58,3 +58,12 @@ Le témoin de conservation après changement/restauration est conceptuellement d
 - Cette revue documentaire M02 ne constitue ni QA indépendante, ni gel, ni qualification N4/N5, ni APPROVE formel.
 
 Prochaine action précise : le titulaire PR90 ajoute la frontière primaire F7/INT07 proposée, rafraîchit la branche sur le main courant et demande à QA de comparer les familles exposées avant tout gel. K0 reste un témoin séparé et non exécuté.
+
+
+## Addendum custody F7 — preuve d'accès distinct
+
+PR90 affirme que la cohorte F7 est constituée et conservée par QA/évaluateur indépendant, scellée avant ouverture. Cette formulation décrit le contrôle attendu ; elle ne prouve pas qu'il est effectivement appliqué.
+
+Le recheck M02 n'a consulté ni corpus F7/K0, ni oracle, ni solution, ni espace de stockage du holdout. Aucun ACL, liste d'accès, identité de custodian, contrôle d'accès du candidat ou journal d'accès n'a été vérifié. Le fait qu'un dépôt GitHub soit privé ne démontre pas à lui seul que les auteurs/candidats n'y ont pas accès.
+
+Décision additionnelle : `UNKNOWN_F7_CUSTODY` jusqu'à preuve indépendante limitée aux métadonnées d'accès (custodian QA distinct, ACL effectives, séparation des auteurs/candidats, absence d'exposition des énoncés/solutions/oracles). Ne pas ouvrir le holdout pour produire cette preuve. Cette limite ne lève ni `UNKNOWN_F7_DISTINCTNESS_FROM_INT07_UNTIL_QA`, ni `PARK_F7_FREEZE_AND_PR90_INTEGRATION`.
