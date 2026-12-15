@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import threading
 
 import httpx
 
@@ -122,9 +123,12 @@ def accounting_observation(row, raw, request_sha256, expected_prompt, output_bud
 def make_observer(original_send, rendered_count):
     state = {'attempts': 0, 'responses': 0, 'request_sha256': None}
 
+    attempt_lock = threading.Lock()
+
     def observe(client, req, *args, **kwargs):
-        need(state['attempts'] == 0, 'WIRE_RETRY_OR_SECOND_TURN')
-        state['attempts'] += 1
+        with attempt_lock:
+            need(state['attempts'] == 0, 'WIRE_RETRY_OR_SECOND_TURN')
+            state['attempts'] += 1
         need(req.method == 'POST' and str(req.url) == BASE + '/v1/chat/completions',
              'WIRE_DESTINATION')
         body = no_tool_request(req.content)
