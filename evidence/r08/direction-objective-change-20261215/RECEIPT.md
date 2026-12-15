@@ -67,3 +67,8 @@ Aucun gain d'intelligence, aucune qualification N4/N5 et aucune capacité active
 - witness.py — blob `74884e9f7c6ceda1b2a51902d72883703d196eb6`
 - terminal.log — blob `95f553509c4afd9eb6a3d3ba54f3bf09fc3a09d4`
 - candidate.patch — blob `f884019a02494a616dc92648ec13bbafca9b3d90`
+
+
+## Reconciliation with existing R08 direction evidence (15 Dec 2026)
+
+The earlier branch `support/r08-strategic-scope-7723314198` already uses `astra3.direction.revise` as a descriptive companion for admissible-scope and regret comparisons. This branch is a **complementary counterexample** about classifying objective-version changes before retaining completed work; it is not a separate consumer or an independent direction module. M03 should review both together against the same caller contract. Adoption remains PARK; do not duplicate the direction.revise integration work.
