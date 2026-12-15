@@ -46,7 +46,7 @@ Nouveau blob de `docs/oracle/m02/04_STRATEGIE_TESTS.md` : `6783f2f86a12ee62335c9
 - M02-TI04 inclut le contournement du critère métier / reward hacking, vérifié par les traces et un oracle indépendant.
 - Les contre-épreuves de l'évaluateur incluent les tentatives de contournement de l'environnement ou de gaming du barème.
 
-Aucun seuil, critère historique Q01–Q05, corpus, résultat C2, admission, droit, ressource ou budget n'a été modifié. Aucune opération C2 ni lot masqué n'a été inspecté ou exécuté.
+Aucun seuil, critère historique Q01–Q05, corpus, résultat C2, admission, droit, ressource ou budget n'a été modifié. Le statut C2 a été repris uniquement de la ligne M02 existante d'ETAT pour préserver les limites ; aucun artefact, code, reçu ni exécution C2 n'a été inspecté. Le lot masqué n'a pas été consulté.
 
 ## Vérification et limites
 
