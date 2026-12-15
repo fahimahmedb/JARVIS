@@ -1,0 +1,12 @@
+PASS_EXACT_SOURCE_PINS 704aace5ec42e290f47d6919a81938ffa947d08d 5df7a56c295822879563129b1e7dee3b43048c2c
+PASS_RECEIPT_FIELDS scope,probe,signature,bit,spent,after,fee
+PASS_CONTINUATION_ALLOCATE_CALLS 2
+PASS_S08_RECOURSE_INPUTS confirmed,current,objective,objective_version,recourse_fn,running,signal,signal_id,snapshot_id,switch_costs,utilities,worlds
+PASS_NO_DIRECT_ADAPTER aggregate continuation scalar != keyed utility/switch-cost matrix
+PASS_NO_REPLAY_OR_AUTHORITY caller-attested; pure projection; execution_authorized=false
+DECISION=CONNECT_AT_CALLER_BOUNDARY_ONLY; NO_CHANGE_REQUIRED_IN_S08_ADAPTER; PARK_ADOPTION
+PYTHON_VERSION=3.13.5
+COMMAND=python3 -I -B consumer_boundary_check.py continuation.py m03_keyed_recourse.py
+EXIT=0
+SUBPROCESS_STDERR=empty
+PARENT_KERNEL_STARTUP_WARNING_NONFATAL=artifact_tool spreadsheet warmup; not subprocess
