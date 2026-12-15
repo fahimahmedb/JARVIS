@@ -41,7 +41,8 @@ Invocation note: an initial python3 -I -B -m unittest invocation failed before c
 
 ## Limits and next step
 
-- No product source, SFD, strategy criteria, ETAT.md, PR20, service, runtime, Oracle host, model, real project, or shared state was changed or used.
+- No product source, SFD, strategy criteria, PR20, service, runtime, Oracle host, model, real project, or shared state was changed or used.
+- ETAT.md was updated separately on main solely to record this DEV result: commit 0543655c8bca3e49cca87592a841aaec7b4417eb; resulting ETAT blob dabeed93557c7b306be6ef17b2d28daf6851340a. The DEV branch itself did not modify ETAT.md.
 - No test of the actual M03 scheduler or adaptive routing was performed. No QA fixture was frozen and no comparative D/F/A campaign was run.
 - This branch is separate from PR20. PR20's 73 changed paths contain no strategic-run-boundary paths; PR20 remains open and untouched.
 - The old chat's activity remains UNKNOWN; this lot was isolated in its own local scratch and new branch, without claiming that the old chat stopped.
