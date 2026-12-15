@@ -114,6 +114,15 @@ class T3ReferenceContract(unittest.TestCase):
         second=dict(self.receipt,evidence_sha="f"*64,producer_id="expert-2",reviewer_id="reviewer-2",run_id="missing")
         self.assertEqual(independent_evidence_count([self.receipt,second],self.expected,self.runs),1)
 
+    def test_fabricated_trusted_run_and_self_asserted_ids_are_not_authenticated(self):
+        fake = dict(self.receipt, producer_id="caller-producer", reviewer_id="caller-reviewer", oracle_id="caller-oracle", run_id="caller-run")
+        forged_index = {"caller-run": {
+            "claim_id":"C1","subject_sha":"a"*64,"assertion_id":"A1",
+            "evidence_sha":"e"*64,"oracle_id":"caller-oracle","verdict":"PASS"
+        }}
+        # The pure function accepts caller-supplied identity strings and run index.
+        self.assertEqual(verify_receipt(fake,self.expected,forged_index),"PASS_SCOPE_RECEIPT_BINDING")
+
 suite=unittest.defaultTestLoader.loadTestsFromTestCase(T3ReferenceContract)
 buf=io.StringIO()
 with contextlib.redirect_stdout(buf),contextlib.redirect_stderr(buf):
@@ -124,4 +133,5 @@ print("PYTHON_VERSION="+sys.version.split()[0])
 print("MAIN_SOURCE_RECHECK="+MAIN_SHA)
 print("RESULT=REFERENCE_CONTRACT_CASES_PASS")
 print("SCOPE=synthetic in-memory receipt binding oracle; not product implementation, no authentic identity source")
+print("AUTHENTICITY_LIMIT=caller-supplied trusted_runs and identity strings can be fabricated; protected external oracle required")
 print("PROCESS_EXIT="+("0" if result.wasSuccessful() else "1"))
