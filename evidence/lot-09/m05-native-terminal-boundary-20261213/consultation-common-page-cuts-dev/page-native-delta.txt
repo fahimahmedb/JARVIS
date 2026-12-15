@@ -1,0 +1,7 @@
+      (d: typeof sample) => {
+        // Two individually possible page claims cannot assign the same byte to different pages.
+        d.document.source_bytes = 16484; d.document.segment_count = 2
+        const first = { line: 1, column: 16204, excerpt_start_column: 16144, excerpt: 'x'.repeat(60) + 'A' + 'x'.repeat(179), excerpt_truncated: true, start_byte: 16143, end_byte: 16383, pages: [0] }
+        const second = { ...first, column: 16443, excerpt_start_column: 16383, excerpt: 'x'.repeat(60) + 'B' + 'x'.repeat(41), start_byte: 16382, end_byte: 16484, pages: [1] }
+        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first] }, { query: 'B', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [second] }]
+      },
