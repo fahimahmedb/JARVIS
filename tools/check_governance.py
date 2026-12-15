@@ -9,6 +9,13 @@ ACTIVE_ROLE_IDS = tuple(
     [f"M{i:02}" for i in range(1, 7)]
     + [f"R{i:02}" for i in range(7, 10)]
 )
+ACTIVE_ROTATION = (
+    "M01", "M02", "M03", "M04", "M05", "M06",
+    "Ingénieur transverse",
+    "Intégrateur fonctionnel (R07)",
+    "Expérimentateur intellectuel (R08)",
+    "Ingénieur performance système (R09)",
+)
 SKILLS = (
     "autonomous-execution", "project-recovery", "business-analysis",
     "deep-research", "evidence-validation", "development", "testing",
@@ -17,7 +24,7 @@ SKILLS = (
 
 
 def validate_active_roles(text):
-    """Validate the current role registry, not retained historical role files."""
+    """Validate the active role table and exact rotation, not historical role files."""
     declared = re.findall(
         r"(?m)^\|\s*(M\d{2}|R\d{2})(?:\s*—[^|]*)?\s*\|",
         text,
@@ -25,8 +32,17 @@ def validate_active_roles(text):
     errors = []
     if declared != list(ACTIVE_ROLE_IDS):
         errors.append("active role index incomplete, duplicated or out of order")
-    if not re.search(r"(?m)^.*Rotation exacte\s*:.*Ingénieur transverse.*$", text):
+
+    rotation_match = re.search(r"Rotation exacte\s*:\s*([^.]+)\.", text)
+    if rotation_match is None:
+        errors.append("exact role rotation missing")
         errors.append("transverse rotation entry missing")
+    else:
+        rotation = tuple(part.strip() for part in rotation_match.group(1).split(","))
+        if "Ingénieur transverse" not in rotation:
+            errors.append("transverse rotation entry missing")
+        if rotation != ACTIVE_ROTATION:
+            errors.append("active role rotation incomplete, duplicated or out of order")
     return errors
 
 
@@ -71,7 +87,7 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"PASS governance: 6 jalons, 3 renforts, transverse rotation, {len(SKILLS)} skills, 13 lot IDs, 3 evidence SHA256, relative links")
+    print(f"PASS governance: 6 jalons, 3 renforts, rotation exacte 10 rôles, {len(SKILLS)} skills, 13 lot IDs, 3 evidence SHA256, relative links")
     return 0
 
 
