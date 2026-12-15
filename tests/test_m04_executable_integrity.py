@@ -8,6 +8,7 @@ import sys
 import types
 import tempfile
 import unittest
+import shutil
 from pathlib import Path
 from unittest.mock import patch
 
@@ -27,7 +28,13 @@ class ExecutableIntegrityTests(unittest.TestCase):
         self.safe_exe = self.make_exe(self.root / "gh-safe")
 
     def make_exe(self, path):
-        path.write_text("#!" + sys.executable + "\nprint('{}')\n")
+        # The transport requires a native executable, not a script wrapper.
+        native = Path("/usr/bin/true")
+        if not native.is_file():
+            native = Path(sys.executable)
+        if native.read_bytes().startswith(b"#!"):
+            raise RuntimeError("native executable fixture unavailable")
+        shutil.copyfile(native, path)
         path.chmod(0o700)
         return path
 
@@ -45,6 +52,24 @@ class ExecutableIntegrityTests(unittest.TestCase):
 
     def test_private_executable_accepted(self):
         self.assertEqual(self.transport(self.safe_exe)._remaining, 1)
+
+    def test_foreign_owned_shebang_interpreter_refused_before_spawn(self):
+        tmp = Path(tempfile.gettempdir())
+        if (os.getuid() != 0 or not hasattr(os, "lchown")
+                or not (tmp.stat().st_mode & stat.S_ISVTX)):
+            self.skipTest("requires root, lchown and a sticky temporary directory")
+        interpreter = tmp / f"m04-gh-shebang-interpreter-{os.getpid()}"
+        script = self.root / "gh-script"
+        interpreter.unlink(missing_ok=True)
+        try:
+            interpreter.write_text("#!/bin/sh\\nexit 0\\n")
+            interpreter.chmod(0o755)
+            os.lchown(interpreter, 65534, 65534)
+            script.write_text(f"#!{interpreter}\\n")
+            script.chmod(0o700)
+            self.assert_refused_before_spawn(script)
+        finally:
+            interpreter.unlink(missing_ok=True)
 
     def test_safe_symlink_to_private_executable_accepted(self):
         link = self.root / "gh-link"
