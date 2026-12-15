@@ -1,0 +1,21 @@
+{
+  "local": true,
+  "synthetic": true,
+  "model": false,
+  "source_count": 11,
+  "candidate": "5b1caaaec0007ed8232434df9dc4c376b5f521514d68439ac8eb14cba3047868",
+  "states": [
+    "RECALLED_ONLY",
+    "UNCONFIRMED",
+    "UNCONFIRMED",
+    "UNCONFIRMED",
+    "RECALLED_ONLY",
+    "UNCONFIRMED"
+  ],
+  "restored_blob": "cb464c22bed9e110193d21c8203784d2fc5753ee",
+  "same_content_new_grant": true,
+  "stale_pages": "DOCUMENT_COVERAGE_SCOPE",
+  "first_read_wall_ns": 29635065,
+  "learned_by_recall": false,
+  "promotion": false
+}

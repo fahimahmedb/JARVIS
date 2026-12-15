@@ -124,3 +124,25 @@ def validate(train,locked,holdout,*,independent,frozen):
                 status="VETO" if metrics["critical"] or metrics["losses"] else
                        "DESCRIPTIVE" if p is None else
                        "BELOW_5PCT_ON_ASSUMPTIONS" if p<=Fraction(1,20) else "NOT_ESTABLISHED")
+
+def statement(locked):
+    """No executable skill text. Publish only to a caller's offline DEV fixture."""
+    require(locked.get("status")=="HYPOTHESIS_ONLY" and locked.get("promotion") is False
+            and type(locked["when"]) is tuple and 1<=len(locked["when"])<=2
+            and set(locked["when"])<=VOCAB and type(locked["pin"]) is str
+            and len(locked["pin"])==64 and not set(locked["pin"])-set("0123456789abcdef"))
+    return " ".join(("HYPOTHESIS_ONLY",CONTRACT,"AND".join(locked["when"]),locked["pin"]))
+
+
+def recall(locked, *, expected, receipt, current):
+    """Caller supplies M06 transferred receipt, independently frozen locator and grant check."""
+    hold=dict(status="UNCONFIRMED",execution_authorized=False,promotion=False)
+    try:
+        require(type(expected) is tuple and len(expected)==4 and current(expected) is True)
+        require(type(receipt) is dict and receipt["authority_granted"] is False
+                and receipt["claim_status"]=="UNKNOWN" and receipt["controller_coverage"]=="COMPLETE_VERIFIED"
+                and tuple(receipt[k] for k in ("project","commit","path","blob"))==expected)
+        require(receipt["context"]==statement(locked) and current(expected) is True)
+        return dict(hold,status="RECALLED_ONLY",candidate_pin=locked["pin"])
+    except (ValueError,TypeError,KeyError,AttributeError,RuntimeError,OSError,IndexError):
+        return hold

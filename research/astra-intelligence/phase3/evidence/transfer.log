@@ -1,0 +1,10 @@
+test_agree_on_wrong_solution (test_learning.Transfer.test_agree_on_wrong_solution) ... ok
+test_critical_transfers_revoke_and_no_p_hacking (test_learning.Transfer.test_critical_transfers_revoke_and_no_p_hacking) ... ok
+test_instruction_and_seen_answer_are_not_experience (test_learning.Transfer.test_instruction_and_seen_answer_are_not_experience) ... ok
+test_no_context_shift_authority (test_learning.Transfer.test_no_context_shift_authority) ... ok
+test_tail_exact (test_learning.Transfer.test_tail_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
