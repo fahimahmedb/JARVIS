@@ -1,0 +1,43 @@
+COMMAND=python3 -I -B witness.py
+{
+  "execution_authorized": false,
+  "exhaustive": {
+    "oracle": "per-solo strict coordinatewise dominance",
+    "solo_vector_domain": [
+      0,
+      1,
+      2
+    ],
+    "status_counts": {
+      "CONSIDER_TEAM": 18,
+      "KEEP_SOLO": 63,
+      "PREFERENCE_REQUIRED": 0
+    },
+    "two_producers_two_tasks": 81
+  },
+  "guards": {
+    "adverse_holdout": "KEEP_SOLO",
+    "count": 8,
+    "missing_holdout": "KEEP_SOLO",
+    "multiple_strong_teams_preference_required": 4,
+    "no_complete_solo": "NO_SOLO_COMPARISON",
+    "producer_origin_alias": "RECONCILE_ORIGINS",
+    "reviewer_origin_overlap": "NO_INDEPENDENT_REVIEW",
+    "stale_state": "UNKNOWN",
+    "stop": "STOP"
+  },
+  "promotion": false,
+  "scope": "exact choose/_known source; assign and effort are explicit test doubles; no resource-cost or holdout calibration qualification",
+  "source": {
+    "blob": "e473156d8d909c3ccc307eb9da928b2ab7ab143e",
+    "commit": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+    "fragment_git_blob": "e7bbdeb9a1a236c3cfe5f836f2ac756d1c638e23",
+    "fragment_sha256": "c6ef441f36b0e589d9c36a00ae862d1d85970fac0f2f879f3dc432fe532c5648",
+    "lines": "10-105",
+    "path": "research/astra-intelligence/phase3/astra3/team.py"
+  },
+  "status": "PASS_SCOPE_G01_COLLECTIVE_DOMINANCE_ORACLE"
+}
+WITNESS_GIT_BLOB=15f81c86117fc536c2de847da0342eed13047612
+PROCESS_EXIT=0
+SHELL_EXIT=0
