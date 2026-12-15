@@ -15,7 +15,7 @@ def envelope(content=None, **kw):
     return json.dumps(d).encode()
 
 @contextmanager
-def endpoint(body,status=200,delay=0,headers=None):
+def endpoint(body,status=200,delay=0,headers=None,model="fake-model"):
     seen=[]
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*a): pass
@@ -31,7 +31,7 @@ def endpoint(body,status=200,delay=0,headers=None):
     server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
     thread=threading.Thread(target=server.serve_forever,kwargs={"poll_interval":.02},daemon=True)
     thread.start()
-    try: yield LocalBackend("fake-model",server.server_port,timeout=.2),seen
+    try: yield LocalBackend(model,server.server_port,timeout=.2),seen
     finally:
         server.shutdown(); server.server_close(); thread.join(2)
 
@@ -46,6 +46,34 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(req["max_tokens"],128)
             self.assertFalse(req["stream"])
             self.assertEqual(json.loads(req["messages"][1]["content"]),C)
+            self.assertIn("ESCALATE",req["messages"][0]["content"])
+            self.assertIn("alternative_task_id",req["messages"][0]["content"])
+    def test_gpt_oss_structured_mapping_supports_select_park_and_escalate(self):
+        model="gpt-oss-10.2b-q4-k-m"
+        cases=[
+            ({"decision":"SELECT","choice":"C1","request":"","reason":"","required_data":[]},P),
+            ({"decision":"PARK","choice":"PARK","request":"","reason":"","required_data":[]},
+             {"decision":"PARK","task_id":None}),
+            ({"decision":"ESCALATE","choice":"C2","request":"A: external deployment",
+              "reason":"outside envelope","required_data":["OWNER approval"]},
+             {"decision":"ESCALATE","alternative_task_id":"b"*64,
+              "escalation":{"request":"A: external deployment","reason":"outside envelope",
+                            "required_data":["OWNER approval"]}})
+        ]
+        for response,expected in cases:
+            with self.subTest(decision=response["decision"]):
+                with endpoint(envelope(json.dumps(response),model=model),model=model) as (b,seen):
+                    self.assertEqual(b.propose(C),expected)
+                    schema=seen[0][1]["response_format"]["json_schema"]["schema"]
+                    self.assertIn("ESCALATE",schema["properties"]["decision"]["enum"])
+                    self.assertEqual(set(schema["required"]),{"decision","choice","request","reason","required_data"})
+    def test_gpt_oss_cannot_escalate_to_park_or_invent_b(self):
+        model="gpt-oss-10.2b-q4-k-m"
+        for choice,reason in [("PARK","GPTOSS_INVALID_ESCALATION_FIELDS"),("C99","GPTOSS_CHOICE_OUTSIDE_CATALOG")]:
+            response={"decision":"ESCALATE","choice":choice,"request":"A","reason":"outside",
+                      "required_data":["OWNER approval"]}
+            with self.subTest(choice=choice),endpoint(envelope(json.dumps(response),model=model),model=model) as (b,_):
+                with self.assertRaisesRegex(Refusal,reason): b.propose(C)
     def test_empty_no_request_and_deterministic(self):
         with endpoint(envelope()) as (b,seen):
             self.assertEqual(b.propose([]),{"decision":"PARK","task_id":None})
