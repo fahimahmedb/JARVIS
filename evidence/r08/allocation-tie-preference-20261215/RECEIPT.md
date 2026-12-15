@@ -56,6 +56,7 @@ Local candidate results after correction:
 - after renaming, it still surfaces `action=preference`, maximin=[A,Z], minimax-regret=[A];
 - a second multi-tie case also surfaces preference;
 - a unique maximin case still selects its sole option B;
+- a nested two-branch probe case surfaces the child-level A/B tie as preference while retaining the other branch's unique C action (probe guarantee 4);
 - `running=False` still returns STOP;
 - every output retains `execution_authorized=False`.
 
@@ -68,7 +69,8 @@ Actual local execution in the isolated Python 3.13.5 analysis kernel:
 - original counterexample and label-renaming counterexample executed;
 - independent maximin/minimax-regret oracle executed;
 - in-memory minimal correction executed against the same fixture;
-- ambiguity and STOP guards checked.
+- ambiguity and STOP guards checked;
+- nested probe branch propagation executed: original child selected A lexically, corrected child returned preference for A/B, and the other child retained unique C.
 
 `witness.py` is published as the clean-clone reproducer. It loads the five exact source blobs above with `git show`, verifies each Git blob SHA-1 before execution, and applies the proposed correction only in memory. The published script itself has not yet been executed from a local repository checkout in this session; do not treat that as a second run.
 
