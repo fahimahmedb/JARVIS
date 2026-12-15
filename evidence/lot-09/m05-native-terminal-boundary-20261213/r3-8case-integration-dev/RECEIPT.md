@@ -31,7 +31,9 @@ A new integration test was run on the connected Oracle host as UID 1001 (`ubuntu
 - `PHASE_MARKER["test"]` bytes are unchanged.
 - The scratch directory was removed by the test command's `finally` block.
 
-Host-reported UTC during the run: `2026-12-15T15:43:42Z`. The host clock appeared approximately 27 minutes ahead of the conversation clock; this timestamp is not used to order project events.
+Pre-commit host-reported UTC: `2026-12-15T15:43:42Z`. The host clock appeared approximately 27 minutes ahead of the conversation clock; this timestamp is not used to order project events.
+
+Post-commit verification: the integration test was rerun against the exact files fetched from candidate branch HEAD `1de4d4e582e20e9bb10ccdd10abba1195493c5ff`. **15/15 tests passed again** (remote process PID `871100`, exit 0; host-reported UTC `2026-12-15T15:45:11Z`). The temporary directory was again removed by the command's `finally` block. Host clock remained ahead of the conversation clock; timestamps are not used to infer cross-system ordering.
 
 ## Not executed / blockers preserved
 
