@@ -1,0 +1,18 @@
+def replication(first, second, *, novelty_review, useful, clean):
+    """Evidence checklist for a claim, not a proof of independence or discovery."""
+    fields = {"claim", "protocol", "source", "author", "verifier", "outcome", "code", "result"}
+    for r in (first, second):
+        require(type(r) is dict and r.keys() == fields and all(map(label, r.values())))
+    problems = []
+    for k in ("claim", "protocol", "outcome"):
+        if first[k] != second[k]:
+            problems.append("disagree:" + k)
+    for k in ("source", "code", "result"):
+        if first[k] == second[k]:
+            problems.append("shared:" + k)
+    if len({first["author"], first["verifier"], second["author"], second["verifier"]}) < 4:
+        problems.append("review_overlap")
+    for k, v in [("novelty", novelty_review), ("utility", useful), ("blind", clean)]:
+        if v is not True:
+            problems.append(k)
+    return dict(unresolved=problems, independent_review_required=True, N5="UNKNOWN")

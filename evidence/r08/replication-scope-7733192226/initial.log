@@ -1,0 +1,13 @@
+PYTHON 3.13.5 PID 1305
+test_alias_and_cross_material (test_replication_scope.Test.test_alias_and_cross_material) ... ok
+test_grid (test_replication_scope.Test.test_grid) ... GRID 256 diagnostic 1 unknown 255
+ok
+test_legacy_preserved (test_replication_scope.Test.test_legacy_preserved) ... ok
+test_malformed (test_replication_scope.Test.test_malformed) ... ok
+test_same_bytes_not_same_artifact (test_replication_scope.Test.test_same_bytes_not_same_artifact) ... ok
+test_unreconciled_and_membership (test_replication_scope.Test.test_unreconciled_and_membership) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.040s
+
+OK
