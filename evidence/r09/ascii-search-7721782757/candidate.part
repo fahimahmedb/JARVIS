@@ -1,0 +1,72 @@
+def valid_document_query(query):
+    return (isinstance(query,str) and 1 <= len(query) <= 128
+            and not any(ord(c)<32 or ord(c)==127 for c in query)
+            and not any(0xd800<=ord(c)<=0xdfff for c in query))
+
+
+def _ascii_sparse_hits(text, query, limit):
+    if not text.isascii() or type(query) is not str:
+        return None
+    cursor, number, count, hits = 0, 1, 0, []
+    while True:
+        pos = text.find(query, cursor)
+        if pos < 0:
+            return hits, count
+        if count == 16:
+            return None
+        start = max(cursor, text.rfind("\n", cursor, pos) + 1)
+        number += text.count("\n", cursor, start)
+        end = text.find("\n", pos)
+        if end < 0:
+            end = len(text)
+        hits.append((number, text[start:end], pos-start, start))
+        if len(hits) > limit:
+            hits.pop(0)
+        count += 1
+        cursor, number = end+1, number+1
+
+
+def document_matches(doc: PinnedDocument, query: str, limit: int = 3) -> dict:
+    """Literal search of a verified document; one match per line, bounded excerpts."""
+    if (type(doc) is not PinnedDocument or not valid_document_query(query)
+            or type(limit) is not int or not 1<=limit<=20):
+        raise Refusal("DOCUMENT_SEARCH_INVALID")
+    text = "".join(s.text for s in doc.segments)
+    fast = _ascii_sparse_hits(text, query, limit)
+    if fast is not None:
+        hits, count = fast
+        del fast, text
+    else:
+        hits, count, offset = [], 0, 0
+        lines = text.split("\n")
+        del text
+        for number,line in enumerate(lines,1):
+            col=line.find(query)
+            if col>=0:
+                count+=1
+                hits.append((number,line,col,offset))
+                if len(hits)>limit:
+                    hits.pop(0)
+            offset+=len(line.encode("utf-8"))+1
+        del lines
+    selected=hits
+    hits=[]
+    for number,line,col,offset in selected:
+        start=max(0,col-60)
+        end=min(len(line),start+240)
+        begin_byte=offset+len(line[:start].encode("utf-8"))
+        end_byte=begin_byte+len(line[start:end].encode("utf-8"))
+        pages=[i for i,seg in enumerate(doc.segments)
+               if seg.start<end_byte and seg.end>begin_byte]
+        hits.append({"line":number,"column":col+1,
+                     "excerpt_start_column":start+1,
+                     "excerpt":line[start:end],
+                     "excerpt_truncated":start>0 or end<len(line),
+                     "start_byte":begin_byte,"end_byte":end_byte,
+                     "pages":pages})
+    return {"query":query,"matching_lines":count,"shown":len(hits),
+            "omitted":count-len(hits),
+            "selection":"LAST_MATCHING_LINES_IN_FILE_ORDER",
+            "matches":hits}
+
+
