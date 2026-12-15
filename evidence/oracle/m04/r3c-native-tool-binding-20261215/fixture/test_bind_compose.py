@@ -104,6 +104,6 @@ with tempfile.TemporaryDirectory(prefix="m04-r3c-bind-") as td:
     need(len(gd.transport_calls)==before,"POST_CONTROLLER_NO_GET")
 
 print("PASS_SCOPE_M04_M03_R3C_NATIVE_TOOL_BINDING_FIXTURE_COMPOSITION")
-print("CHECKS=14 nominal=PASS mid_read_stop=PASS sticky=PASS scope_mismatch=PASS deregistration=PASS escaped_handler=PASS")
+print("CHECKS=17 nominal=PASS mid_read_stop=PASS sticky=PASS scope_mismatch=PASS deregistration=PASS escaped_handler=PASS")
 print("PINS m03_guard=12f113cfd7aa3d6e563eb3f501aa8be093c040c9 m04_controller=044a820bccb84ff87db9744c21e6953feddf1538 bridge_source=e77afaed5b0722eb708af82a577d1851cda19d8b")
 print("LIMITS=fake_registry synthetic_sqlite fake_process_ids stub_transport_reader_projection no_network no_real_stop no_credential no_native_hermes_registry no_T03_T04")
