@@ -27,9 +27,11 @@ Le registre actif indique au contraire six jalons M01–M06, trois renforts R07�
 
 ## Vérification exécutée
 
-Python 3.13.5, scratch isolé contenant le checker candidat, le test et la copie du registre actuel :
+Python 3.13.5, scratch isolé contenant les contenus exacts des blobs GitHub finaux du checker et du test, ainsi que le registre actuel :
 - 5 tests / 5 PASS : registre courant, M04 manquant, M04 dupliqué, anciens rôles seuls, transverse absent.
 - Compilation syntaxique du checker et du test : PASS.
+- SHA Git recalculés et concordants : checker `ef5f5dd2c1e63f1858a853e1a851a221cd71c49a`, test `d3972419ed0138df7afc7d5883ea2a728a8a1971`, registre `49f7fc0bedcaae8897dc6a59f411e9ae8a0521a0`.
+- Comparaison à main : base `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`, branche avant cette actualisation du reçu `5d96299be91b00bbbf6771c3d8088df197fdef63`, 5 commits en avance, 0 en retard, exactement trois chemins modifiés (ce reçu, le test, le checker).
 - Aucun checkout complet, service, réseau, jeton, projet réel ou environnement Oracle utilisé.
 
 ## Limites et suite
