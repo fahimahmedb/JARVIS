@@ -16,7 +16,7 @@ Le contrôle de collision GitHub n'a trouvé aucune branche ni reçu T2 équival
 
 ## Exécution réellement effectuée
 
-Python 3.13.5 ; exécution en scratch local du script de référence, sans import de code produit.
+Python 3.13.5 ; commande `python -I -S -B reference_oracle.py`, exit 0, stderr 0 octet ; exécution en scratch local avec la bibliothèque standard uniquement, sans import de code produit. Un premier essai `python -I -B` a émis un traceback d'initialisation artifact_tool non lié au script malgré exit 0 ; le run isolé avec `-S` l'évite et constitue le journal publié.
 
 - Script : reference_oracle.py — 2 878 octets, Git blob dd5aa141cfffb1fd1020592e5e545fc63ec73531, SHA256 8755b3accff49a4bf973f0e8fa641c2123c0d477a8ac0eb083e89733a11a2198.
 - Journal : reference_oracle.log — 422 octets, Git blob 49d205e561cf48a27c2a31681599a04b237d7d45, SHA256 e2985ae1cfeba72be74c6f0b648faa234313e28193aa094b274e0f7e033575e5.
