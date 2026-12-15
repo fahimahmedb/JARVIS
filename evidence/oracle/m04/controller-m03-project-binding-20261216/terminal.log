@@ -8,3 +8,11 @@ stderr: empty
 Scope: source-transcribed guarded_document_controller with minimal stubs. The transport is a constructor counter; no GitHub executable, credential, network, repository read, Hermes runtime, Oracle or Quant service was invoked.
 Witness Git blob: 978c875cb5ae565ea3194738392f830a7617e08c
 Witness SHA-256: a8182be06419bbd0df89fbe7830a22efdd2d3cc70dd5148490ef4c642f3646b8
+
+Command: PYTHONPYCACHEPREFIX=/tmp/m04-pycache python3 -I -B -m py_compile /mnt/data/m04_scope_syntax/jarvis/m04_controller.py /mnt/data/m04_scope_syntax/tests/test_m04_controller.py
+Runtime: CPython 3.13.5
+Exit status: 0
+Source identity before compile:
+- jarvis/m04_controller.py Git blob 77450c3f3bdbb204b610fe25c7c974a6814b2a56
+- tests/test_m04_controller.py Git blob 4aca563e93969bab07b9b9713072bf7b6648f237
+The local files were byte-identical to those GitHub blobs (git hash-object equality). This was a syntax/bytecode compilation check only; no imports, test cases, GitHub process, credential or network were run.
