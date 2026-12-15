@@ -74,3 +74,8 @@ Actual local execution in the isolated Python 3.13.5 analysis kernel:
 `PASS_SCOPE_ALLOCATION_TIE_LABEL_DEPENDENCE`: the current DEV selector can choose a maximin action that is not the unique common maximin/minimax-regret option, and its result is sensitive to arbitrary labels.
 
 The minimal correction is a candidate only. M02/M03 must review the tie contract and any consumer expectations; R08 does not self-approve or integrate this change. Adoption remains PARK. No change to Astra III, main or ETAT is proposed by this receipt.
+
+
+## Post-publication reconciliation
+
+After the evidence branch was created, canonical main advanced from the recorded base `e54cdac764c8e4beafd311bc416219ef026c3173` to `18377efba072ab86415e91659278559b4da1b136` through two documentation commits: M01 read-only Quant recheck and M04 executable-path guard candidate. Current compare main→support branch: 2 commits ahead / 2 behind; the support-side delta remains exactly the two evidence files in this directory. No rebase, merge, main write or ETAT write was attempted. The branch intentionally retains its original base and remains an isolated evidence supplement.
