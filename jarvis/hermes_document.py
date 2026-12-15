@@ -148,6 +148,7 @@ def _checked_projection(grant,args,row):
             need(not n or n*len(query.encode("utf-8"))+n-1<=size)
             previous=0
             previous_end=-1
+            previous_complete=False
             for hit in search["matches"]:
                 need(type(hit) is dict and set(hit)=={"line","column","excerpt_start_column","excerpt",
                      "excerpt_truncated","start_byte","end_byte","pages"})
@@ -164,6 +165,11 @@ def _checked_projection(grant,args,row):
                      and (hit["excerpt_truncated"] if first>1
                           else (len(txt)==240 or not hit["excerpt_truncated"]))
                      and lo>=previous_end+(line-previous)+first-1)
+                # A known line start bounds the unseen UTF-8 prefix.
+                if line==1:
+                    need(lo<=4*(first-1))
+                elif previous_complete and line==previous+1:
+                    need(lo<=previous_end+1+4*(first-1))
                 # Separate LF lines cannot share bytes. The first and last
                 # excerpt bytes must be feasible in adjacent canonical pages.
                 need(lo>previous_end and pg[-1]-pg[0]+1==len(pg)
@@ -223,6 +229,7 @@ def _checked_projection(grant,args,row):
                 observed.append((line,first,txt,lo,hi,complete,col,query))
                 previous=line
                 previous_end=hi
+                previous_complete=not hit["excerpt_truncated"]
         # Join only contiguous, already cross-checked characters on each LF line.
         visible_runs=[]
         for line,first,txt,*_ in sorted(observed,key=lambda item:(item[0],item[1])):

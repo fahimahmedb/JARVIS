@@ -7,13 +7,16 @@ from m03_graph_projection import project_graph
 def project_residual(conn, *, project_id, tenant, scope_attested, snapshot_current,
                      changed, impact_fn, rows, budget, spent, held, reserve,
                      independent, objective_version, snapshot_id, planning_attested,
-                     running, residual_fn):
+                     running, residual_fn, deadline_context=None):
     """Consume only controller-attested planning facts for this scoped snapshot.
 
     Rows use native IDs and Astra's (cost, value, deps, admissible, fresh,
     certified_done) shape. All costs share one additive serial budget; spent
     and held are disjoint. No status is proof or permission. Snapshot/version
     assertions come from the caller, not from this advisory adapter.
+    Optional deadline_context must attest serial time costs, an absolute start
+    and a deadline (None = explicitly none) for each native task in that same
+    clock. Omitted context retains legacy budget-only advice, not deadline advice.
     """
     unknown = dict(status="UNKNOWN", execution_authorized=False,
                    verified_completion="UNKNOWN", quiescence="UNKNOWN",
@@ -55,14 +58,29 @@ def project_residual(conn, *, project_id, tenant, scope_attested, snapshot_curre
         seed = tuple(sorted(aliases[k] for k in uncertain))
         # Bind the ephemeral aliases and full budget split to the solver version.
         # This is correlation, not an authenticated receipt or grant.
-        binding = json.dumps([project_id, tenant, snapshot_id, objective_version,
-                              aliases, converted, budget, spent, held, reserve, independent, seed],
-                             sort_keys=True, separators=(",", ":"), ensure_ascii=True,
-                             allow_nan=False).encode()
+        binding_data = [project_id, tenant, snapshot_id, objective_version,
+                        aliases, converted, budget, spent, held, reserve, independent, seed]
+        timing = {}
+        if deadline_context is not None:
+            report["residual_timing"] = "UNKNOWN"
+            if (type(deadline_context) is not dict
+                    or deadline_context.keys() != {"serial_time_attested", "start", "due"}
+                    or deadline_context["serial_time_attested"] is not True):
+                return report
+            start, due = deadline_context["start"], deadline_context["due"]
+            if (type(start) is not int or not 0 <= start <= 10**9
+                    or type(due) is not dict or due.keys() != graph.keys()
+                    or any(v is not None and (type(v) is not int or not 0 <= v <= 10**9)
+                           for v in due.values())):
+                return report
+            timing = dict(start=start, due={aliases[k]: v for k, v in due.items() if v is not None})
+            binding_data.append(["serial-deadlines-v1", start, due])
+        binding = json.dumps(binding_data, sort_keys=True, separators=(",", ":"),
+                             ensure_ascii=True, allow_nan=False).encode()
         version = "M03-residual-v1:" + hashlib.sha256(binding).hexdigest()
         result = residual_fn(converted, budget=budget, spent=spent, held=held,
                              reserve=reserve, uncertain=seed, independent=independent,
-                             version=version)
+                             version=version, **timing)
         if result["status"] == "BLOCK":
             report["residual_status"] = "BLOCK"
             return report
@@ -78,6 +96,8 @@ def project_residual(conn, *, project_id, tenant, scope_attested, snapshot_curre
         reconcile = sorted(native[a] for a in result["reconcile"])
         report.update(residual_status="DEV_ADVICE", residual_advice=advice,
                       residual_reconcile=reconcile)
+        if deadline_context is not None:
+            report["residual_timing"] = "ATTESTED_SERIAL_DEADLINES_ONLY"
     except (ValueError, TypeError, KeyError, IndexError, AttributeError):
         return report
     return report
