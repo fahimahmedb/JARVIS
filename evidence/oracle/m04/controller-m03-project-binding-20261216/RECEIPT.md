@@ -42,3 +42,9 @@ This guard checks project equality only. It does not authenticate the provenance
 No main product code, PR, service, permission, STOP, Oracle, Quant state, deployment, cost or activation was changed. The branch is not merged. T03 remains `NON_EXECUTED`; T04 remains `BLOCK_REAL_M04_ADMISSION`; `BLOCK_M04_SOURCE_READER_COMPATIBILITY` remains.
 
 **Next action:** execute the committed M04 controller regression and full relevant package tests on an exact checkout, then reconcile this branch with current main before any integration.
+
+## Addendum — exact witness and reconciliation (16 December 2026)
+
+- The committed `witness.py` now matches the locally executed file byte-for-byte: Git blob `978c875cb5ae565ea3194738392f830a7617e08c`, SHA-256 `a8182be06419bbd0df89fbe7830a22efdd2d3cc70dd5148490ef4c642f3646b8`. The command in `terminal.log` was run on this exact content.
+- The maintained regression was corrected so its M03 scope fixture is the independent literal `["fixture-root", "fixture"]`, not derived from `DocumentGrant.project`; current test blob `4aca563e93969bab07b9b9713072bf7b6648f237`, commit `d7b5a8723c6a1e11beebbbbe4d08d4bddf153dbb`. The regression itself remains unexecuted because the full checkout is unavailable.
+- At reconciliation, main was `d112229f728c60dd3d821f8088ab5bf6b97e1304`, eight commits ahead of branch base `8066db88b244ffcc6cfc25a9bd2bf96dd130f06a`; comparison showed only `ETAT.md` changed on main, and the main M04 controller/test blobs remained at their baseline values. No rebase or merge was performed.
