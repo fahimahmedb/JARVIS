@@ -67,3 +67,15 @@ No product code, tests, ETAT, PR20, PR99, main, runtime, Oracle, Quant, real pro
 ## Current-main reconciliation after test
 
 After the evidence branch was created from `cc8e7cb1b2cc51aa5a34253c17ab91251b92a173`, main advanced to `3517f7539c86749809ca20394e32d40b6a191202` via an M02 documentation-only commit changing `ETAT.md`. The T3 source/specification blobs were re-read at that newer main and are unchanged: core `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`, supervisor `d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea`, model `7bb5dae15b35432b3efdf552f57cdeb5cb0722b4`, tests/test_core `0303c29c02013be95ea3c1a92c299d8961d25855`, SFD `99a8fec59204f49cb4bcb69516afae1b39f4db23`, strategy `e03be74f55af497bd16dfaa9f65863d69dd3bea7`. The branch remains evidence-only. PR99 is still OPEN/DRAFT and touches core/model/supervisor; no T3 implementation was attempted to avoid overlap.
+
+
+## Reference contract challenge (not product implementation)
+
+A minimal pure-function contract was then exercised in a second isolated witness. It binds a receipt to `claim_id`, `subject_sha`, `assertion_id`, exact evidence digest and a trusted-run record; it requires producer/reviewer separation and an oracle identity distinct from both. The reducer counts only receipts whose run binding passes, deduplicates identical evidence digests, and does not count repeated output from the same producer as independent.
+
+Command: `python3 -I -S -B contract_witness.py`; CPython 3.13.5; 12/12 tests, exit 0. Cases include exact binding, wrong claim/subject/assertion, missing run (`UNKNOWN`), evidence digest mismatch, self-review, non-independent oracle, duplicate evidence from another expert, same producer with different evidence, and unverified run exclusion.
+
+- Contract witness blob: `e0b36c84e7d056c85bee22cc187d33f383721b17` (SHA256 `8aeaf73e9fc8c0eefed0c1734f42e5820489bc1a822b4a9df99bb79ff329814e`).
+- Contract terminal blob: `0f6d0617e8784f75ba4f4ff13cdb4a8e6f3fa6f6` (SHA256 `e96e5c7a12cc7aefe74cb707e02355bea25149ad624dee10e054ffdc0d3b8977`).
+
+This second witness validates the proposed decision contract only. Its `trusted_runs` input is a synthetic fixture; no authentic identity source, external oracle, package code, Store schema migration or runtime is exercised. It does not change the overall T3 verdict: current product remains `FAIL_SCOPE_M03_T3_CLAIM_SUBJECT_BINDING` / `PARK_ADOPTION`.
