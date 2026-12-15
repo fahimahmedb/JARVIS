@@ -10,7 +10,9 @@ def document_matches_many(doc, queries, is_running, limit=3):
 
     The caller must retain document_result's outer pre-read and post-search
     STOP checks. Poll during the shared scan at bounded byte intervals and
-    between query scans for a single long line.
+    between query scans for a single long line. A single str.find is not
+    preemptible: it may scan the entire line (up to MAX_BYTES) before polling;
+    this is not a 64 KiB intra-line STOP-latency guarantee.
     """
     if (type(doc) is not PinnedDocument or type(queries) is not list
             or not 2 <= len(queries) <= 4
@@ -19,8 +21,9 @@ def document_matches_many(doc, queries, is_running, limit=3):
             or type(limit) is not int or not 1 <= limit <= 20):
         raise Refusal("DOCUMENT_SEARCH_INVALID")
 
-    # At least four polls for small documents; at most 64 KiB between polls
-    # for larger documents. Long individual lines poll between query scans.
+    # For multi-line documents, poll at bounded byte thresholds. Long lines
+    # poll between query scans; one str.find is not preemptible and can scan
+    # the whole line (up to MAX_BYTES) before the next poll.
     check_bytes = min(65536, max(1, doc.size // 4))
     state = {q: {"hits": [], "count": 0} for q in queries}
     offset = 0
