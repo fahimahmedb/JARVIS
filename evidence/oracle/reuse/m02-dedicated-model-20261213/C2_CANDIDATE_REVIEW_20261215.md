@@ -8,6 +8,10 @@ Statut : **BLOCK_C2_ROOT_AUTHORITY_UNAVAILABLE** ; **C2 NON_EXECUTED**. Revue st
 - Reçu M02 de la voie Qwen dédiée blob `6984b2c9158d5ba76cbbc31d2cc7036fbc4c8508` : `BLOCK_REAL_M02` reste ouvert ; le prochain raccord exige Hermes+Qwen et une capture indépendante détachée avec le collecteur QA original. Le chat synthétique seul ne suffit pas.
 - Décision OWNER de cession/titulaire unique : commentaire [#7679005792](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7679005792). La vieille condition organisationnelle de double-start ne doit plus être répétée comme gate abstrait ; les protections et permissions concrètes restent applicables.
 
+## Réconciliation canonique supplémentaire
+
+- Main courant : `27d60dcce2c0a4f4afa96545ba00e8e82084d222`, `ETAT.md` blob `bfc8c459a7c7f6f5a6b9ceffb4f744523af099ae`. Le statut M02 confirme C2 `NON_EXECUTED` et `PARK_C2_EVALUATOR_REPAIR` jusqu'à un lot ultérieur distinct et admis ; aucun modèle/runtime lancé. La revue statique officielle de l'évaluateur est le reçu blob `034feca8dc937f33d9379820300d92669bab980e`.
+
 ## Candidat exact relu
 
 - Git blob : `88245cffa2522901ce25c4199c18b7e1ef5c199f`.
