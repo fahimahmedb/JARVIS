@@ -1,7 +1,7 @@
 [Unit]
 Description=JARVIS Oracle bounded synthetic wake
 After=quant-local-model.service
-Requires=quant-local-model.service
+Requisite=quant-local-model.service
 
 [Service]
 Type=oneshot
