@@ -19,14 +19,19 @@ Conservation des trois règles initiales (`__pycache__/`, `*.pyc`, `var/`) et aj
 - `.npmrc`, `.netrc`, `.pypirc` et répertoires `.ssh/`, avec exception `.npmrc.example` ;
 - clés privées et magasins courants : `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, `id_rsa`, `id_ed25519`.
 
+Blob candidat `.gitignore` : `551fbcfd5756d0be38edbe7f60f6d5901321d3d8`.
+
 ## Test réellement exécuté
 
 Script : `test_gitignore_guard.sh`  
-SHA-256 : `98767d8ec8a1d6ced5be8d4d3890e19d948f99ad452de931442b7c7478265f2a`  
+Git blob : `4d0b8d985c0cbe37bc98808445b5473f39288637`  
+SHA-256 : `43999577b178a2eb44c58839b32a64c36a6eb2e43e82f7c05f9f2d0236fd0d47`
+
 Sortie : `TEST_OUTPUT.txt`  
+Git blob : `506fa7074ac5aef488df0472ce463b6b8cdbfe39`  
 SHA-256 : `544ffb7d5b62bdc8dc0e003f38c6b9d56daff99f5acb61255efb83940d7d2b49`
 
-Exécution dans un dépôt Git temporaire avec des noms et contenus fictifs uniquement :
+Exécution de la version exacte du script commité, dans un dépôt Git temporaire avec des noms et contenus fictifs uniquement :
 - 20/20 chemins de données locales sensibles ignorés ;
 - 6/6 exemples/configurations non sensibles autorisés ;
 - les trois règles préexistantes restent couvertes ;
