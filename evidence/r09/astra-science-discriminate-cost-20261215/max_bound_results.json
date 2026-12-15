@@ -5,8 +5,18 @@
   "candidate_path": "candidate.py",
   "candidate_sha256": "6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393",
   "command": "python3 -I -B benchmark.py",
-  "latest_issue_comment_observed": 7752446006,
+  "latest_issue_comment_observed": 7752533421,
   "m02_review_of_r08_guard_observed": false,
+  "m06_after_cost_custody_review": {
+    "branch": "m06/after-cost-custody-crosswalk-20261215",
+    "comment_id": 7752533421,
+    "counterexample": "Hermes PPTX formatting: total tokens +42.0%, cost +45.6%",
+    "head": "46f37d9760965b02abae67a0f3641f298bc2ad29",
+    "jarvis_gain_or_admission": "NONE",
+    "methodological_implication": "Keep per-task/per-family total tokens and cost; include human supervision, validation, coordination and correction time.",
+    "receipt_blob": "410b5f391eb99319c8c227518e034bab21cb0510",
+    "verdict": "PASS_SCOPE_M06_EXTERNAL_EVIDENCE_CHALLENGE"
+  },
   "m06_input_shape_review": {
     "adoption": "PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION",
     "comment_id": 7752278228,
@@ -114,8 +124,8 @@
   "script_sha256": "6b1d984e75abe2c12dab1449722d3d08b2853b9029d54c05d528fd1b8afcd0df",
   "source_branch": "support/r09-astra-science-discriminate-cost-20261215",
   "source_branch_head_before_publication": "92ea4eed778b7b2016f696304ca3110b20220a0a",
-  "source_etat_blob": "a59f88fb2d9f17995c8ce661dfb5cc48eefb6a01",
-  "source_main_head": "dde29812cba0ab70cc2ab4bf207172345011475c",
+  "source_etat_blob": "1dd81d4dff3952d38a9703de52d40e9da0652d38",
+  "source_main_head": "6401e2fc21c891c00f7c2be44063d488699550e6",
   "terminal_path": "max_bound_terminal.log",
   "terminal_sha256": "03781ba47a5cde14eeaddbb915e423285e76195987362f3e1dd7c26c7ad19d5c"
 }
