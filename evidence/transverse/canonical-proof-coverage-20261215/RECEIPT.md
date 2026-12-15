@@ -84,3 +84,14 @@ A read-only recheck after the original snapshot found one unrelated main advance
 - The original comparison table and artifact rows remain pinned to base `4e85a1fd85bf7042822e48963eedd6360245da7c`; this addendum does not rewrite that historical snapshot.
 
 No main, ETAT, PR, source, test, permission, service, runtime or project was changed by this recheck. No merge or rebase was performed.
+
+## 8. PR93 evidence-pointer refresh
+
+A further read-only fetch after section 7 shows that M04 refreshed its own PR93 receipt again:
+
+- Main remains `27d60dcce2c0a4f4afa96545ba00e8e82084d222`; `ETAT.md` remains blob `bfc8c459a7c7f6f5a6b9ceffb4f744523af099ae`.
+- PR93 remains OPEN/DRAFT at head `37ba6a301755e6d1eb3ed025ee8ba8d8070ce641`; main→PR93 remains `2 ahead / 1 behind`.
+- Latest PR93 receipt blob: `e8db9535d98e56415b316e1d562e2af26672a379`. The latest PR93 commit `evidence(M04): record current main rebase` changes only that receipt file.
+- The M04 section in ETAT still records PR93 head `9cc1df2416bf63edb0a00c9f1b810ec0dced4d2e`. The pointer remains stale; this receipt does not update M04's section.
+
+The original table remains a pinned snapshot at main `4e85a1fd85bf7042822e48963eedd6360245da7c`; sections 7–8 are subsequent observations, not a rewrite of that baseline. No PR93 review, test execution, rebase, merge or source modification was performed by transverse.
