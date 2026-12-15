@@ -49,3 +49,7 @@ This is a static unit-file correction and parser/policy test. It is not a runtim
 No host unit, timer, service, model, process, permission, token, secret, quota, deployment, runtime, Oracle or Quant state was touched. No activation or spend.
 
 Decision: keep candidate on the isolated branch; do not install or activate it. Main integration/review remains pending.
+
+## Publication correction record
+
+A first draft of the test script was published with over-escaped shell sequences (`fac4eb08ebfbefdeb534564f478b296ebcc87e88`). The post-publication reread exposed the defect before relying on its output. That draft is superseded and is not the tested artifact. The corrected script blob `5724c552f43a2b84c587836482d40739348f7bbf` was then run against the exact published service and timer blobs; the terminal output above is from that corrected run. No product/runtime action occurred during the correction.
