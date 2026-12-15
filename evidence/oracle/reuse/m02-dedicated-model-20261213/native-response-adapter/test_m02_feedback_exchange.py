@@ -221,6 +221,35 @@ class ExchangeTests(unittest.TestCase):
             capture_request(req, ("fixture", "run", "attempt", "E", self.scope, 0))
 
 
+    def test_revision_live_request_object_mutation_is_refused(self):
+        first = self.exchange()
+        bound = self.bind(first)
+        feedback = "REVISE: VALUE_BELOW_REFERENCE"
+        nominal = self.exchange("E", 1, '["X","Y"]\n')
+
+        def check(candidate):
+            return check_revision_request(
+                first[0], bound, candidate[0], feedback_text=feedback,
+                initial_output_budget=128, final_output_budget=96)
+
+        self.assertEqual(check(nominal)["status"], "REVISION_BODY_MATCH")
+
+        # The frozen RequestCapture retains bytes, but the referenced Request
+        # can still be changed after capture. The actual object must be checked.
+        changed_body = json.loads(nominal[0].body)
+        changed_body["max_tokens"] = 4096
+        mutated_body = self.exchange("E", 1, '["X","Y"]\n')
+        mutated_body[0].request._content = dump(changed_body)
+        self.assertEqual(check(mutated_body)["status"], "EXCHANGE_DRIFT")
+
+        mutated_method = self.exchange("E", 1, '["X","Y"]\n')
+        mutated_method[0].request.method = "GET"
+        self.assertEqual(check(mutated_method)["status"], "EXCHANGE_DRIFT")
+
+        mutated_url = self.exchange("E", 1, '["X","Y"]\n')
+        mutated_url[0].request.url = httpx.URL("https://other.invalid/fixture")
+        self.assertEqual(check(mutated_url)["status"], "EXCHANGE_DRIFT")
+
     def test_revision_exact_history_settings_and_budgets(self):
         first = self.exchange()
         bound = self.bind(first)
