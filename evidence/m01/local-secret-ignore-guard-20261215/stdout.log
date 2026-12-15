@@ -1,0 +1,14 @@
+IGNORED_COUNT=11
+EXAMPLE_NOT_IGNORED=PASS
+TRACKED_FILE_STILL_TRACKED=PASS
+.gitignore:6:.env	.env
+.gitignore:7:.env.*	.env.local
+.gitignore:7:.env.*	.env.production
+.gitignore:6:.env	nested/.env
+.gitignore:7:.env.*	nested/.env.staging
+.gitignore:13:id_rsa	id_rsa
+.gitignore:14:id_ed25519	id_ed25519
+.gitignore:9:*.key	tls.key
+.gitignore:10:*.pem	signing.pem
+.gitignore:11:*.p12	bundle.p12
+.gitignore:12:*.pfx	bundle.pfx
