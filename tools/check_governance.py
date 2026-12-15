@@ -33,12 +33,19 @@ def validate_active_roles(text):
     if declared != list(ACTIVE_ROLE_IDS):
         errors.append("active role index incomplete, duplicated or out of order")
 
-    rotation_match = re.search(r"Rotation exacte\s*:\s*([^.]+)\.", text)
-    if rotation_match is None:
+    rotation_matches = list(re.finditer(r"Rotation exacte\s*:\s*([^.]+)\.", text))
+    if not rotation_matches:
         errors.append("exact role rotation missing")
         errors.append("transverse rotation entry missing")
+    elif len(rotation_matches) > 1:
+        errors.append("exact role rotation duplicated")
+        if not any(
+            "Ingénieur transverse" in tuple(part.strip() for part in match.group(1).split(","))
+            for match in rotation_matches
+        ):
+            errors.append("transverse rotation entry missing")
     else:
-        rotation = tuple(part.strip() for part in rotation_match.group(1).split(","))
+        rotation = tuple(part.strip() for part in rotation_matches[0].group(1).split(","))
         if "Ingénieur transverse" not in rotation:
             errors.append("transverse rotation entry missing")
         if rotation != ACTIVE_ROTATION:
