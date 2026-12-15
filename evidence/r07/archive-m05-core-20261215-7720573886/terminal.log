@@ -1,0 +1,12 @@
+{"name":"archive_nominal","queries":4,"sourceBytes":49266,"segments":4,"disclosure":true,"modelReceipt":"UNKNOWN","ownerReading":"UNKNOWN","businessVerdict":"UNKNOWN"}
+{"name":"receipt_as_projection","parse":false,"disclosure":false}
+{"name":"bundle_as_projection","parse":false,"disclosure":false}
+{"name":"foreign_receipt_and_forged_authority_extension","parse":true,"reported":true,"disclosure":false,"authorityNotPromoted":true}
+{"name":"archived_shared_cut_contradiction_at_consumer","parse":true,"reported":false,"disclosure":false}
+{"name":"well_shaped_but_unverified_hash","reported":true,"disclosure":true,"authenticity":"NOT_ESTABLISHED","modelReceipt":"UNKNOWN","ownerReading":"UNKNOWN","businessVerdict":"UNKNOWN"}
+{"name":"exact_projection_refresh","fingerprint":"6f6f106a53770fdbdc0fb00b9b1fca5611dd69af27cb9107ed76966dd8da50ba","reopenSame":true,"staleHandlerNoop":true}
+{"name":"changed_content_same_envelope_digest","sameAdvertisedDigest":true,"fingerprintChanged":true,"reopen":false,"authenticity":"NOT_ESTABLISHED"}
+{"name":"foreign_receipt_cannot_open_raw_detail","reopen":false,"toggleNoop":true}
+{"name":"401_after_real_archived_projection","signedOut":true,"openKey":null,"aborted":true,"staleHandlerNoop":true}
+{"trace":[["loading",false],["ready",false],["loading",false],["ready",true],["loading",false],["ready",false],["loading",false],["ready",false],["loading",false],["ready",false],["loading",false],["ready",false],["loading",false],["signed-out",false]],"requests":7}
+{"terminal":"PASS_SCOPE_R07_ARCHIVED_DOCUMENT_TO_M05_DEV_ONLY","methods":10,"pins":"3/3 pre/post","node":"v22.16.0","pid":452,"network":"fake fetch only","bundle":"ff4d7ca31a8ab9d8eeaae08954d52b0942061149"}
