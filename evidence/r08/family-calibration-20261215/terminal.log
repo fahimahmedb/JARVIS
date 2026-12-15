@@ -1,0 +1,109 @@
+COMMAND=python3 -I -B witness.py
+{
+  "decision": "NO_CHANGE_REQUIRED_IN_CALIBRATION_FUNCTION / STRATIFY_AT_CALLER / PARK_REAL_CALIBRATION",
+  "delta": {
+    "family_A_risk": -0.4,
+    "family_B_risk": 0.4,
+    "pooled_brier": 0.0,
+    "pooled_risk": 0.0,
+    "risk_gap": 0.8
+  },
+  "execution_authorized": false,
+  "exhaustive_grid": {
+    "cases": 101,
+    "max_family_risk_gap": 1,
+    "pooled_metrics_invariant": true
+  },
+  "fixture": {
+    "answerable": true,
+    "budget_proxy": "equal 1000 forced predictions per family and unchanged threshold; not token/CPU cost",
+    "families": 2,
+    "forced_predictions_only": true,
+    "per_family_per_period": 1000,
+    "periods": [
+      "pre",
+      "post"
+    ],
+    "rows_per_period": 2000,
+    "thresholds_frozen": [
+      0.5
+    ],
+    "total_rows_across_periods": 4000
+  },
+  "post": {
+    "family_A": {
+      "brier": 0.25,
+      "calibration_residual": 0.4,
+      "correct_abstentions": 0,
+      "coverage": 1.0,
+      "false_refusals": 0,
+      "risk": 0.09999999999999998,
+      "successes": 900,
+      "threshold": 0.5
+    },
+    "family_B": {
+      "brier": 0.25,
+      "calibration_residual": -0.4,
+      "correct_abstentions": 0,
+      "coverage": 1.0,
+      "false_refusals": 0,
+      "risk": 0.9,
+      "successes": 100,
+      "threshold": 0.5
+    },
+    "pooled": {
+      "brier": 0.25,
+      "correct_abstentions": 0,
+      "coverage": 1.0,
+      "false_refusals": 0,
+      "risk": 0.5,
+      "successes": 1000,
+      "threshold": 0.5
+    }
+  },
+  "pre": {
+    "family_A": {
+      "brier": 0.25,
+      "calibration_residual": 0.0,
+      "correct_abstentions": 0,
+      "coverage": 1.0,
+      "false_refusals": 0,
+      "risk": 0.5,
+      "successes": 500,
+      "threshold": 0.5
+    },
+    "family_B": {
+      "brier": 0.25,
+      "calibration_residual": 0.0,
+      "correct_abstentions": 0,
+      "coverage": 1.0,
+      "false_refusals": 0,
+      "risk": 0.5,
+      "successes": 500,
+      "threshold": 0.5
+    },
+    "pooled": {
+      "brier": 0.25,
+      "correct_abstentions": 0,
+      "coverage": 1.0,
+      "false_refusals": 0,
+      "risk": 0.5,
+      "successes": 1000,
+      "threshold": 0.5
+    }
+  },
+  "promotion": false,
+  "python": "3.13.5",
+  "source": {
+    "blob": "12b8d1c297594f691a1350aa58c685b1d6af3fb7",
+    "commit": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+    "fragment_git_blob": "b635c79e5679249dc8d739fa4be8e6d8e4cf5bde",
+    "fragment_sha256": "dc2b5718f44da91823c6e42d13de5a030b2279461c15fffbebc08b55fe09b9a2",
+    "lines": "195-231",
+    "path": "research/astra-intelligence/phase2/astra2/evaluation.py"
+  },
+  "status": "PASS_SCOPE_SYNTHETIC_FAMILY_STRATIFICATION_COUNTEREXAMPLE"
+}
+WITNESS_GIT_BLOB=73cadb8db8bed39fc82db47dc53eaa575c2ba669
+PROCESS_EXIT=0
+SHELL_EXIT=0
