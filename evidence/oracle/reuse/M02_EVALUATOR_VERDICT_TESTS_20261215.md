@@ -56,7 +56,7 @@ Le blob exact `066dc1bc752b514414e7741e01ac5b53cfef26fe` a été inspecté : ver
 
 Branche isolée : `m02/evaluator-verdict-tests-20261215`, créée depuis `21bea668bde75ae85fdb42f1de5b0aac32fff471`.
 - Correctif source : commit `7aad3cff8a911be50121df448e3a3635532fee83`, blob `aa6275f594e97074be1a697d7cfb5945d821b072`.
-- Tests : création commit `61acfdd7108b025759b627ad2bbc451dbcbe6340`, correction du placement du lanceur commit `d3e85b37dd6651df9cf43fd4294c3c90744cabdc`, ajout du témoin ordre/baseline commit à relever, blob courant à vérifier avant livraison.
+- Tests : création commit `61acfdd7108b025759b627ad2bbc451dbcbe6340`, correction du placement du lanceur commit `d3e85b37dd6651df9cf43fd4294c3c90744cabdc`, ajout du témoin ordre/baseline commit `fbc7cb0862aa85618d83f199cba9d5f7cacc997a`, blob final `81935f4d50b4ade469f5ebd36d989bfe58076eea` (18 méthodes).
 - Reçu initial : commit `2c26d0358a402e26326d6d7e71858f382d688cf0`.
 - Aucun changement de `ETAT.md` dans cette livraison ; la consolidation transversale reste hors de ce lot.
 
