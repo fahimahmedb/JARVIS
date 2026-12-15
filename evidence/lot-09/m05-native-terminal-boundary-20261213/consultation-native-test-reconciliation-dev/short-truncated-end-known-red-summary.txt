@@ -1,0 +1,9 @@
+M05 short-truncated excerpt end-known containment — RED before correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Pre-fix parser source pin: m05-consultation-summary.ts blob 5a10f54a1e4072335e710360d0d10eda6a5c823a.
+Behavioral harness source SHA-256: 226fc5fa41063004e160c09e0866056e9de3236c8682d074f9196f628162497f.
+Test harness SHA-256: bbf7302a9319e56bdab04362450ae9d87eb2f6d6e34bea5624417b2f85e779e3.
+Command: node --test contract-gap-red4.test.mjs
+Exit: 1; 23 tests, 22 pass / 1 fail.
+A short excerpt starting after column 1 was truncated but shorter than 240 code points, so its line end was known. The prior parser accepted a second excerpt extending beyond that known end.
+Full stdout SHA-256: d96dcc190cc3cdb098eba99dbe201cbbcbed6bf0336c6fe383ae4f475a37f3ba.

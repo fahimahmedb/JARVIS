@@ -115,3 +115,22 @@ function mismatchedCompleteProjection() {
 test('rejects two supposedly complete excerpts of different lengths for the same line',()=>{
   assert.deepEqual(status(mismatchedCompleteProjection()),{summary:'unknown',raw:false})
 })
+
+function shortTruncatedProjection(contained) {
+  const first=contained?'x'.repeat(60)+'AAA'+'y'.repeat(17)+'BBB'+'z'.repeat(17):'x'.repeat(60)+'AAA'+'y'.repeat(37)
+  const second=contained?first.slice(20):'y'.repeat(20)+'x'.repeat(40)+'BBB'+'z'.repeat(17)
+  const firstMatch={line:1,column:100,excerpt_start_column:40,excerpt:first,excerpt_truncated:true,start_byte:39,end_byte:39+first.length,pages:[0]}
+  const secondMatch=contained
+    ? {line:1,column:120,excerpt_start_column:60,excerpt:second,excerpt_truncated:true,start_byte:59,end_byte:59+second.length,pages:[0]}
+    : {line:1,column:180,excerpt_start_column:120,excerpt:second,excerpt_truncated:true,start_byte:119,end_byte:119+second.length,pages:[0]}
+  return {...base,source_bytes:200,segment_count:1,searches:[
+    {query:'AAA',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[firstMatch]},
+    {query:'BBB',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[secondMatch]}
+  ]}
+}
+test('rejects short truncated excerpt whose known line end excludes another excerpt',()=>{
+  assert.deepEqual(status(shortTruncatedProjection(false)),{summary:'unknown',raw:false})
+})
+test('accepts contained short truncated excerpts with a common known line end',()=>{
+  assert.deepEqual(status(shortTruncatedProjection(true)),{summary:'reported',raw:true})
+})

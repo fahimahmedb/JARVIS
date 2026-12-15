@@ -190,3 +190,17 @@ GREEN on the reduced behavioral harness: 21/21 PASS, exit 0; stdout SHA-256 `9dd
 Updated candidate parser blob: `5a10f54a1e4072335e710360d0d10eda6a5c823a`. Updated permanent regression suite blob: `b1fe5209e7b6fb8cc749dae8dbc16e722d5ba008`. RED summary blob `f0f714081409aac1c2e3443776daed207b55f6f3`; GREEN summary blob `2f2c06776cda9287db50a9aacc87a4d4a56ad759`. The full TypeScript module and complete M05 suite were not executed in this batch; no TypeScript strict pass is claimed.
 
 No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.
+
+## Independent short-truncated excerpt end-known containment challenge (15 December 2026)
+
+M04 defines `end_known = complete or len(excerpt) < 240`. Therefore a short excerpt may be truncated at its start but still prove the end of the line. The prior M05 parser enforced containment only for complete excerpts and accepted another excerpt extending beyond this known line end.
+
+RED on the reduced behavioral harness: 23 tests, 22 pass / 1 fail. RED stdout SHA-256 `d96dcc190cc3cdb098eba99dbe201cbbcbed6bf0336c6fe383ae4f475a37f3ba`.
+
+Minimal correction: apply same-line interval containment whenever either excerpt has a known end (`!truncated || codepoint_length < 240`), then retain the separate complete-state and first-query checks.
+
+GREEN on the reduced behavioral harness: 23/23 PASS, exit 0; stdout SHA-256 `81cf8f00050254d981ae7f0cda2a2de9b452a772b575351f18dd891561291729`. The contained short-truncated positive control, the exact R07 projection and prior cross-query boundaries remain accepted.
+
+Updated parser blob: `dedaa5cf928530a9013bafcc7ae905b76a518272`. Updated permanent regression suite blob: `3dfaa57262c92540b0e1c4d731a25eaeed04a2ce`. RED summary blob `4ff9eadbbf2f9b6ceac6a05e4fbf19b6d19db195`; GREEN summary blob `eac87b12eaee93ea179fb8b87f838184dd92e311`. Full TypeScript module and full suite were not executed; no new strict TypeScript pass is claimed.
+
+No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.

@@ -128,6 +128,10 @@ export function summarizeProjection(input: unknown): DocumentSummary {
       for (const other of observed) {
         const otherChars = Array.from(other.excerpt)
         if (other.line === m.line) {
+          const endKnown = !m.excerpt_truncated || currentChars.length < M04_MAX_EXCERPT_CODEPOINTS
+          const otherEndKnown = !other.truncated || otherChars.length < M04_MAX_EXCERPT_CODEPOINTS
+          if (endKnown && (other.first + otherChars.length > m.excerpt_start_column + currentChars.length || other.endByte > m.end_byte)) return unknown()
+          if (otherEndKnown && (m.excerpt_start_column + currentChars.length > other.first + otherChars.length || m.end_byte > other.endByte)) return unknown()
           if (!m.excerpt_truncated) {
             if (other.first + otherChars.length > m.excerpt_start_column + currentChars.length || other.endByte > m.end_byte) return unknown()
             if ((!other.truncated) !== (other.first === 1 && otherChars.length === currentChars.length)) return unknown()

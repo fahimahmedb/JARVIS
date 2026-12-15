@@ -1,0 +1,10 @@
+M05 short-truncated excerpt end-known containment — GREEN after correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Patched parser source pin (GitHub blob): dedaa5cf928530a9013bafcc7ae905b76a518272.
+Behavioral harness source SHA-256: 7d10412882eacab0515d466e8e0e8d74b2d10257173fa7adf1565dfe15005cf6.
+Test harness SHA-256: 25b5f0c5c140b38770c4a260f406648dd3478d2bd0f8496e8ce32011ffabe2f2.
+Command: node --test contract-gap.test.mjs
+Exit: 0; 23 tests, 23 pass, 0 fail.
+The invalid extension beyond a known short-excerpt line end now fails closed; the contained short-truncated positive control remains accepted, as do the exact R07 and earlier cross-query controls.
+Full stdout SHA-256: 81cf8f00050254d981ae7f0cda2a2de9b452a772b575351f18dd891561291729.
+Scope limit: reduced behavioral harness only. The permanent .mjs suite imports the actual TypeScript parser and fixture; the full TypeScript module and complete M05 suite were not executed in this batch. No TypeScript strict check is claimed for this parser blob.
