@@ -41,7 +41,7 @@ Résultat observé avec la logique exacte du candidat : registre réel valide = 
 
 ## Correction minimale proposée
 
-`PROPOSED_FIX.patch` :
+`PROPOSED_FIX.patch` (Git blob `3ac6e42429104f9ea4128a1984b6c1606b5f31a0`, SHA-256 `555dc63f209f015cf6ee04129218a61bdc9f753c44131625c3b851b0b87f05ff`) :
 - ignore les blocs Markdown clôturés par backticks ou tildes avant les deux recherches ;
 - traite une clôture absente de façon conservatrice : le reste du document n'est pas consommé comme registre ;
 - ajoute trois tests : faux registre entièrement clôturé refusé ; exemple de rotation clôturé sans effet sur le vrai registre ; clôture tilde ignorée.
