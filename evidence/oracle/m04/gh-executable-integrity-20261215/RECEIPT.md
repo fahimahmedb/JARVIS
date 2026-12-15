@@ -5,7 +5,7 @@ Date: 2026-12-15. Status: DEV_ONLY_CANDIDATE / isolated branch / not merged / no
 ## Scope and pins
 
 - Original branch ancestry began at main 21bea668bde75ae85fdb42f1de5b0aac32fff471.
-- Current main refresh target: 27d60dcce2c0a4f4afa96545ba00e8e82084d222.
+- Current main refresh target: 90fedf852c8f2b9677f9e91a3e204f635601d000.
 - Baseline source: jarvis/github_document.py blob 13b895e77c469aac565068a063cf4ee0d8c9cd27.
 - Candidate source: jarvis/github_document.py blob 120d9aeaaeafde7edbf1b51ee57443c6e557bbbb.
 - Maintained focused test: tests/test_m04_executable_integrity.py blob d3789c7693fdb0b8505b166234cc0f3cce8eff6d.
@@ -65,4 +65,4 @@ This hardens only the executable filesystem path trust boundary. It does not pin
 
 Decision: PASS_SCOPE_M04_GH_EXECUTABLE_PATH_GUARD_FRAGMENT / DEV_ONLY; candidate remains isolated and unmerged. No real credential, network, project read, model, Hermes, permission change, STOP change, activation, or admission.
 
-Branch refreshed with force-with-lease onto current main 27d60dcce2c0a4f4afa96545ba00e8e82084d222; candidate code commit 5586fbb2503add47d3e7490f879ab0332c536dd5 has that exact parent. GitHub compare reports 1 ahead / 0 behind and exactly five changed paths (this receipt, fragment harness, terminal log, jarvis/github_document.py, and tests/test_m04_executable_integrity.py). Main changes since 4e85 are M06 checksum-manifest and M02 sample-arithmetic evidence only; no M04 code conflict. No ETAT or other M04 product path was overwritten. PR93 remains OPEN/DRAFT; the owner challenge is not an independent review. Full-checkout execution of tests/test_m04_executable_integrity.py and transport regressions remain due. T03 remains NON_EXECUTED; T04 remains BLOCK_REAL_M04_ADMISSION.
+Branch refreshed with force-with-lease onto current main 90fedf852c8f2b9677f9e91a3e204f635601d000; candidate code commit fede89d65553d4a75b3869d63970b3b3d16b78cd has that exact parent. GitHub compare reports 1 ahead / 0 behind and exactly five changed paths (this receipt, fragment harness, terminal log, jarvis/github_document.py, and tests/test_m04_executable_integrity.py). The only main-side change since 27d60 is an ETAT-only M06 review note; no M04 code conflict. No ETAT or other M04 product path was overwritten. PR93 remains OPEN/DRAFT; the owner challenge is not an independent review. Full-checkout execution of tests/test_m04_executable_integrity.py and transport regressions remain due. T03 remains NON_EXECUTED; T04 remains BLOCK_REAL_M04_ADMISSION.
