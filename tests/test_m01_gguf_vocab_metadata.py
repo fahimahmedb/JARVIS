@@ -84,6 +84,11 @@ class MetadataOnlyTests(unittest.TestCase):
                 entry('tokenizer.ggml.model', 8, string(b'gpt2')),
                 entry('tokenizer.ggml.tokens', 9, struct.pack('<IQI', 4, 1, 7)),
             ],
+            'tokens_must_be_array': [
+                entry('general.architecture', 8, string(b'qwen35')),
+                entry('tokenizer.ggml.model', 8, string(b'gpt2')),
+                entry('tokenizer.ggml.tokens', 4, struct.pack('<I', 7)),
+            ],
         }
         for label, entries in cases.items():
             with self.subTest(label=label), self.assertRaises(ValueError):
