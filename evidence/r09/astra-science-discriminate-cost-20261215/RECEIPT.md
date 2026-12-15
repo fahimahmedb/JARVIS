@@ -194,3 +194,60 @@ The terminal retains the unrelated spreadsheet-runtime startup warning on stderr
 - No M02 review of R08's exact guard or R09's cost candidate was observed in the issue comments through #7752027191. M02's latest checkpoint #7752009603 says its three DEV PRs remain DRAFT/unreviewed; none is the R08/R09 review requested here.
 
 Disposition remains `CANDIDATE_DEV_ONLY` / `PARK_ADOPTION_PENDING_R08_INPUT_SHAPE_GUARD_AND_M02_REVIEW`. The scratch composition confirms compatibility only; no source integration, product change, activation, real consumer or mission-level saving is claimed.
+
+
+## Addendum — maximum-contract discriminating path, non-empty partitions and memory trade-off
+
+Date: 15 December 2026, 22:52Z. This is a bounded synthetic stress case for the already-pinned `science.discriminate` cache candidate. It is not the cross-milestone end-to-end benchmark parked in current `ETAT.md`.
+
+### Scope and fixture
+
+The fixture reaches all three declared maxima in the pinned contract: 32 variables, 24 models and 32 experiments. Each of the 24 models contains a 29-node deterministic chain plus a diagnostic output node. Model dictionaries are deliberately inserted in reverse variable order, while parent tuples define the DAG. All models satisfy the same 31 observed values, then the experiments create non-empty 12/12, 8/16 and 4/20 partitions. There are 32 affordable experiments: three non-dominated alternatives and 29 dominated alternatives.
+
+The oracle is an independent ordered equation evaluator for this explicit chain-shaped DAG. It does not call `graphlib`, `impact`, baseline `predict` or the R09 candidate. It is independent but fixture-specialized; it is not a general structural-model solver.
+
+The exact R08 guard line from patch blob `220604f277f6cac1cae688257813daa7ed70a891` was composed into scratch copies of baseline and candidate. Neither source branch nor Astra product code was modified.
+
+### Executed verification
+
+CPython 3.13.5, Linux x86_64, command `python3 -I -B benchmark.py`, process exit 0:
+- Baseline and R09 candidate both exactly match the independent oracle; all 32 partitions are non-empty.
+- Pareto frontier exactly `BALANCED_12_12`, `MID_8_16`, `NARROW_4_20`; all 29 dominated alternatives are excluded.
+- Inputs remain unchanged; cached graph-cycle mutation is refused; malformed table mutation is refused; a subsequent valid table mutation is re-read.
+- `execution_authorized=false`.
+- Topological-sort calls: baseline 1,584; candidate 48; reduction 96.97%.
+- 60 AB/BA pairs: candidate wins 60/60. Median baseline `171.807364 ms`, candidate `19.685272 ms`; reduction `88.54%` / `152.122092 ms` per synthetic call. p95 baseline `193.365848 ms`, candidate `22.305559 ms`.
+- Median `tracemalloc` peak: baseline `41,352 bytes`, candidate `45,752 bytes`; candidate adds `4,400 bytes` / `10.6%`. This is Python allocation peak only, not process RSS or device memory.
+
+### Reproducible artifacts and exact identities
+
+All three uploaded artifacts were re-read from the R09 support branch. Their Git blob IDs match the local `git hash-object` values of the executed files:
+- `max_bound_benchmark.py` — blob `5d821f9421cb4ab0b0a8af3daa2cf000b5c22f28`; local SHA-256 `6b1d984e75abe2c12dab1449722d3d08b2853b9029d54c05d528fd1b8afcd0df`.
+- `max_bound_results.json` — blob `2e82f21d4e8381c4cddd88b8fa189584e86fe504`; local SHA-256 `583054afe1abd04071f8175c694f37290d16e778377845923170307d37e9e345`.
+- `max_bound_terminal.log` — blob `a1ebc1badd04fb93579af48574841d2564612d2c`; local SHA-256 `03781ba47a5cde14eeaddbb915e423285e76195987362f3e1dd7c26c7ad19d5c`.
+
+The benchmark verifies source SHA-256 before compiling:
+- helpers `4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc`;
+- science `dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a`;
+- candidate module `6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393`.
+
+Candidate Git blob remains `e4237168df04ba2b1cb8e06648bdf826b386b6a6`; Astra III snapshot `44661d5efa3892cd41492a4eeab87c9da9242ea4`; source `science.py` blob `71a281f1179d338ce9fe873266b0b865b94824fa`; `strategy.py` blob `37b5a6e3e5b631ede7cb9b7160a07f8571165e9e`.
+
+### R08 consumer review and current dependency state
+
+M06 review #7752278228 remains `PASS_SCOPE_M06_CONSUMER_CONTRACT_REVIEW` / `NO_CHANGE_REQUIRED_FOR_WELL_FORMED_DOMAIN`. Its earlier committed-test provenance UNKNOWN is now closed by R08 provenance addendum #7752446006: branch HEAD `876b2775618ddc5e0adcb5092f1e960509d8e025`; runner `python3 -I -B -S provenance_runner.py`; exact versioned test blob `998177bdea81b9394afc038e593149516a89c6bc`; 5/5 PASS, exit 0. This closes only the test-file execution provenance gap.
+
+No M02 review of the R08 `science.discriminate` input-shape contract was observed through issue comment #7752446006, and no owner integration of the guard or R09 cache candidate was observed. R08 adoption and R09 candidate adoption therefore remain `PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION`.
+
+### Canon and interpretation
+
+- Latest `main` observed: `0082957fe25ef4333bd37e2d9e63593d03906f9d` (22:51:31Z).
+- Latest `ETAT.md` blob: `040584699f725d2496a4e972a1b5d1ee5d9f65f0`; R09 role blob: `bb8e81d935304495ef76dc14297d2fe34375e3c7`.
+- Current ETAT §R09 continues to park the cross-milestone end-to-end benchmark until exact sources are integrated/reviewed in main and consumed by an admissible mission path. This synthetic maximum-contract stress case does not satisfy or supersede that condition.
+- R09 support branch before this receipt update: `4a644885c641486f9036fe623fa0d91e3b8ea2eb`. The branch remains evidence-only; no product code, main, ETAT, PR, model, runtime, Oracle, Quant, project data, permissions, activation or spend changed.
+
+### Disposition
+
+`PASS_SCOPE_MAX_CONTRACT_NONEMPTY_PARTITION_PARETO` closes the synthetic max-dimension partition/Pareto coverage gap for the pinned fragments. The observed performance gain is substantial on this deliberately max-sized synthetic fixture, with a measured 10.6% Python allocation-peak increase. It is not a mission-level gain or an adoption authorization.
+
+`CANDIDATE_DEV_ONLY` / `PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION` remains in force. Cross-milestone `PARK_END_TO_END_BENCHMARK` / `PARK_PERFORMANCE_MEASUREMENT` remains unchanged.
