@@ -41,3 +41,30 @@ A synthetic optional GGUF bool metadata value encoded as `0x02` is accepted by t
 ## Next action
 
 Independent review of the exact PR HEAD, then a separate re-read of current `main` and `ETAT.md` before any integration or state consolidation. No auto-approval or merge by the author.
+
+
+## Addendum — couverture du type externe de tokenizer.ggml.tokens (15 décembre 2026)
+
+Le commentaire scoped #7738103117 avait identifié un manque de couverture : le test existant refusait un ARRAY dont l'élément n'était pas STRING, mais ne verrouillait pas le refus lorsque la valeur de `tokenizer.ggml.tokens` elle-même n'était pas un ARRAY.
+
+Correction minimale, test uniquement :
+- Ajout du sous-cas `tokens_must_be_array` : la valeur est encodée comme GGUF UINT32 (`kind=4`) avec la valeur synthétique 7.
+- Le code candidat existant refuse déjà cette forme par le contrôle `kind != 9` avant lecture du contenu de tableau. Aucun changement de source n'a été nécessaire.
+- Source conservée : blob `8db9b2bc8caec50b134bd8c103072124d67049da`.
+- Test mis à jour : blob `444b19d43212ce9307746e3bd8e2a93e135807d9`.
+- Commit de test : `a685163795ee2fd49acf0e87b754453c41e5278e`.
+
+Vérification réellement exécutée sur CPython 3.13.5, Linux x86_64, scratch privé temporaire, avec la source exacte et le test mis à jour :
+- `python -B -S -m unittest tests.test_m01_gguf_vocab_metadata.MetadataOnlyTests.test_required_metadata_types_refused -v` — 1 test, PASS.
+- `python -B -S -m unittest discover -s tests -v` — 6 méthodes, 0 failure, 0 error.
+- Les quatre formes requises (architecture non-string, tokenizer model non-string, tokens ARRAY avec élément non-string, tokens non-ARRAY) sont désormais couvertes dans le sous-cas ciblé.
+- Aucun test n'a été exécuté contre le baseline ; aucun fichier modèle, tenseur, tokenizer natif, runtime, hôte Oracle, service Quant, réseau ou projet réel n'a été utilisé.
+
+Portée et décision :
+- `PASS_SCOPE_LOCAL_GGUF_REQUIRED_TYPE_TEST_COVERAGE` — le manque de couverture identifié est fermé sur le candidat local.
+- Le parser et son comportement nominal restent inchangés ; `qualified=false` demeure.
+- PR #89 reste OPEN/DRAFT ; aucun rebase, merge, promotion, changement de main ou d'ETAT canonique n'est effectué ici.
+- Ce nouvel addendum n'est pas présenté comme une revue indépendante ni comme une qualification native/modèle/runtime.
+- L'activité physique de l'ancien chat M01 reste UNKNOWN ; aucun état de quiescence globale n'est revendiqué.
+
+Prochaine action : réconcilier la branche et le HEAD main avant toute intégration éventuelle. Ne pas lancer de modèle ni reprendre les opérations Hermes/Oracle bloquées.
