@@ -19,7 +19,7 @@ Branch: `m04/controller-m03-project-binding-20261216`.
 - The caller must pass the exact scope value from the trusted M03 status; the value must not be derived from the grant, model or mobile client.
 
 Changed source: `jarvis/m04_controller.py`, blob `77450c3f3bdbb204b610fe25c7c974a6814b2a56`, commit `818c6cec17eed67036c3ae216749eecbb2691e5f`.
-Regression added: `tests/test_m04_controller.py`, blob `3b558cb7dd3fc372a49934a6035d2fe1be13acf2`, commit `add2babe7ffb284967209d0d19ebf60d7ba8f141`.
+Regression added (with an independent M03 scope fixture, not derived from DocumentGrant): `tests/test_m04_controller.py`, blob `4aca563e93969bab07b9b9713072bf7b6648f237`, commit `d7b5a8723c6a1e11beebbbbe4d08d4bddf153dbb`.
 
 ## Executed evidence
 
