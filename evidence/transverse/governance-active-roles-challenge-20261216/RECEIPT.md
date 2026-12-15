@@ -34,7 +34,7 @@ La fonction `validate_active_roles` du blob candidat `3ab51e8ded9477eda01cdd2c3e
 
 Témoin synthétique :
 1. le tableau réel des rôles est absent ;
-2. les neuf lignes attendues sont placées dans un bloc `\`\`markdown` archivé ;
+2. les neuf lignes attendues sont placées dans un bloc de code Markdown clôturé, présenté comme exemple archivé ;
 3. la rotation attendue est placée dans ce même bloc.
 
 Résultat observé avec la logique exacte du candidat : registre réel valide = `[]`, mais faux registre clôturé = `[]` également. Le reproducer sort `FAIL_SCOPE_GOVERNANCE_CHECKER_FENCED_MARKDOWN_FALSE_PASS` avec exit 1, ce qui confirme le faux PASS. Aucun système réel, jeton, droit ou service n'est touché.
