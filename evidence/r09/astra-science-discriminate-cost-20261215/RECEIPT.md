@@ -189,7 +189,7 @@ The terminal retains the unrelated spreadsheet-runtime startup warning on stderr
 ### Canon refresh after composition
 
 - Latest `main` observed: `6ed8a129be363b1781d72aa482607c0b72e1b470` (22:33:22Z).
-- Since R09 support base `7d86fa7dc1986e12499b663cddb76a9461ca79d7`, nine main commits change only `ETAT.md` (+15/−2); current ETAT blob `5e818390921e799c7e3e0237ccae747d67ab1f5b`.
+- Since R09 support base `7d86fa7dc1986e12499b663cddb76a9461ca79d7`, ten main commits change only `ETAT.md` (+15/−2); current ETAT blob `5e818390921e799c7e3e0237ccae747d67ab1f5b`.
 - R09 role remains blob `bb8e81d935304495ef76dc14297d2fe34375e3c7`.
 - No M02 review of R08's exact guard or R09's cost candidate was observed in the issue comments through #7752027191. M02's latest checkpoint #7752009603 says its three DEV PRs remain DRAFT/unreviewed; none is the R08/R09 review requested here.
 
