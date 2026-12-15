@@ -1,0 +1,9 @@
+# R08 — projection nette des paires observées (DEV)
+
+Claim #7734202281, retour M06 #7732741757. Parent Astra III 44661d5efa3892cd41492a4eeab87c9da9242ea4.
+Source paired.py 4ec3143647ed392f4e1e1e41dd161a4b55c85e27, contrôlée avant/après.
+Nouveau raccord observed_net.py 5174ed6adff172acd3ea40c54b80ceb673b54847.
+Plan préfixé incluant identités, parent, ordre, invariants, cap, origine et contrat de normalisation. Réemploi summarize pour validité et violations, sans exporter son IC à un tirage ni p-value. Aucun forçage d'égalité, coût signé des deux bras, moyenne à poids égal des parents et des répétitions dans chaque parent. Les utilités/coûts complets et attestations sont externes; ce code ne prouve ni indépendance physique, ni vérité de l'oracle, ni mesure réelle. Pas de nouvelle inférence, gate ou adoption.
+
+Python 3.13.5 PID2189, python -I -B probe.py exit0, 4/4 méthodes, grille Fraction 64/64. Deux bras discordants et coût candidat inférieur: net +0.5 sur fixture stipulée. Garde manifeste incomplet/dupliqué/dérivé, coût invalide, attestation manquante, critique des deux bras, cap, rendu E/F29, STOP. Permutations des lignes dans chaque configuration. Aucun test historique rejoué. Source principale et archive à vérifier à distance.
+Archive gzip JSON map de probe.py, test_observed.py, terminal.log; 2132 B SHA256 ddebd429fbeef54280eaf013fd4cda23b1dc1bfa384bc58868bf4f770460af19, Git base64 0939df1a8c77ebfca964b383f5050a177e507efc. Décompression locale vérifiée. Git probe 87bcdb9e2c243835c9edcf7d8592ff934e438618, test 1096347b4216cfd2696bd8e8989e31b7233e4cce, log 591210e78b051b809723a4e7ff2bd3131478f90c. Reproduire sur scratch neuf avec les deux .py, décoder gzip JSON map, écrire ses trois membres, python -I -B probe.py. Fixtures nouvelles exclusivement. PARK adoption; revue M02/M06, contrat et jointure effectivement admis avant consommation. Aucun hôte/modèle/projet réel, coût/droit ajouté, STOP repris, activation, merge/main/ETAT, automation.
