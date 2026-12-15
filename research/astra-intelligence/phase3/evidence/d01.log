@@ -1,0 +1,18 @@
+test_binary_revision_must_stop_after_failure (test_turn.Turn.test_binary_revision_must_stop_after_failure) ... ok
+test_commit_ambiguous_never_reissues (test_turn.Turn.test_commit_ambiguous_never_reissues) ... ok
+test_commit_without_positive_receipt (test_turn.Turn.test_commit_without_positive_receipt) ... ok
+test_concurrent_deliveries_shared_row_and_reopen (test_turn.Turn.test_concurrent_deliveries_shared_row_and_reopen) ... ok
+test_correct_first_terminal (test_turn.Turn.test_correct_first_terminal) ... ok
+test_limit_two_callers_of_pinned_m02_list (test_turn.Turn.test_limit_two_callers_of_pinned_m02_list) ... ok
+test_no_room_terminal (test_turn.Turn.test_no_room_terminal) ... ok
+test_revision_requires_released_message_even_for_consistent_wire (test_turn.Turn.test_revision_requires_released_message_even_for_consistent_wire) ... ok
+test_rollback_never_releases (test_turn.Turn.test_rollback_never_releases) ... ok
+test_stale_and_swapped_receipts_under_lock (test_turn.Turn.test_stale_and_swapped_receipts_under_lock) ... ok
+test_successful_continuation_then_no_third_turn (test_turn.Turn.test_successful_continuation_then_no_third_turn) ... ok
+test_suppressed_seal_failure_never_releases (test_turn.Turn.test_suppressed_seal_failure_never_releases) ... ok
+test_unknown_prevents_writes (test_turn.Turn.test_unknown_prevents_writes) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.149s
+
+OK

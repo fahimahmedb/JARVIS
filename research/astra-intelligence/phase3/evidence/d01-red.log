@@ -1,0 +1,17 @@
+test_suppressed_seal_failure_never_releases (test_turn.Turn.test_suppressed_seal_failure_never_releases) ... FAIL
+
+======================================================================
+FAIL: test_suppressed_seal_failure_never_releases (test_turn.Turn.test_suppressed_seal_failure_never_releases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/astra/research/astra-intelligence/phase3/tests/test_turn.py", line 160, in test_suppressed_seal_failure_never_releases
+    self.assertEqual(result["status"], "UNCONFIRMED")
+AssertionError: 'REVISE' != 'UNCONFIRMED'
+- REVISE
++ UNCONFIRMED
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=1)
