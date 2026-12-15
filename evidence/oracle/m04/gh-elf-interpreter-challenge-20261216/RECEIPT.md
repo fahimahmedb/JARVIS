@@ -36,7 +36,7 @@ Limite : ce prototype utilise `Path.read_bytes()` pour la fixture ELF et ne couv
 ## Preuves d'exécution
 
 - Script local exécuté : SHA-256 `988600ce186e494b9ed6f92b65c59a006433a90fcf1cab77d5727c634c8d9ec4`.
-- Blob Git du script archivé : à vérifier sur le HEAD corrigé.
+- Blob Git du script archivé : `b30129afed9f6b63fdd28111e2bca27cc435d69` (identique au fichier local exécuté, vérifié par Git blob SHA-1).
 - Chargeur synthétique : `elf-interpreter-loader.S.in`, SHA-256 `ecc639cb171ad8e63a539a7841d2e07583c8ca5f55ba08ae67c94cd0e421f429`.
 - Terminal : SHA-256 `78132dc8da3a250fe43dbd7a6566b0b85802a3491e1743a9abd779cfaedc068d`.
 - Commande : `python3 elf-interpreter-challenge.py`; exit 0, RED reproduit et prototype GREEN.
