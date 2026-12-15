@@ -112,3 +112,20 @@ Contrôle de non-doublon sur les observations récentes de l'issue #21 :
 - PR93 reste un sujet M04 actif ; aucune revue ou modification supplémentaire n'est entreprise ici.
 
 Décision : `PASS_SCOPE_RECEIPT_REFERENCE_RECHECK` / `NO_CHANGE_REQUIRED_IN_REFERENCED_ARTIFACTS` / `PARK_NEXT_TRANSVERSE_LOT_NO_DISJOINT_ACTION_OBSERVED`. Le lot précédent est terminé et vérifié. Aucun nouveau lot transverse indépendant et non chevauchant n'est démontré par les observations consultées à cette coupure ; ne pas inventer de travail ni reprendre un lot titulaire. Cette décision n'affirme pas que les conversations concernées sont arrêtées. Aucun code, PR titulaire, main, ETAT, permission, service, runtime, projet ou donnée réelle n'a été modifié.
+
+
+## 11. Réconciliation après actualisation M06/M04
+
+Nouvelle observation du dépôt après la vérification §10 :
+
+- Main HEAD : `90fedf852c8f2b9677f9e91a3e204f635601d000`.
+- Commit main : `docs(M06): record scoped R08 consumer review in ETAT`, un seul fichier `ETAT.md` modifié.
+- ETAT blob : `00a4843f9af3c62c706ceee9cc99b589d747d1dc`.
+- M06 a ajouté dans son propre état le reçu de revue consommateur R08 science.discriminate : branche `m06/r08-science-discriminate-consumer-review-20261215`, commit `40a3c0e79cabf6739d335058c1b663e2e5fbb289`, blob `dd5463688bf4975f87a49a66942ea548ea2d3c95`. Verdict limité au domaine fini bien formé ; garde de forme d'entrée et revue M02 restent attendues. Cette intégration ETAT ne vaut pas adoption R08.
+- PR93 M04 demeure OPEN/DRAFT, base main `90fedf852c8f2b9677f9e91a3e204f635601d000`, HEAD `279b30a56a86165ffeadb1cbc14c69e2e80565de`, 2 ahead / 0 behind, cinq chemins. Son dernier commit ne change que le reçu M04 ; commit de code `fede89d65553d4a75b3869d63970b3b3d16b78cd`, reçu blob `35161315486e62da4fe982d2d1b9b5fe4edbdf8c`. Le reçu confirme le correctif de chaîne symlink, mais le test reste sur package scratch et revue indépendante/full-checkout restent dus. Aucun examen supplémentaire de PR93 n'est lancé ici, l'activité de l'ancien fil transverse restant UNKNOWN.
+- Le pointeur PR93 dans ETAT M04 reste l'ancien HEAD `9cc1df2416bf63edb0a00c9f1b810ec0dced4d2e`. La correction appartient à M04 ; pas de modification transverse.
+- PR94 reste DRAFT au HEAD `94e1ecde8194e9c7453dead64b8b492028a0b552`. Le challenge transverse #7739876742 existe déjà et son finding `FAIL_SCOPE_M04_FIND_MANY_MIN_ITEMS` n'a pas été rejoué. Aucune correction de l'auteur n'est encore observée dans la liste PR consultée.
+
+Décision : `PASS_SCOPE_LATEST_CANON_RECONCILIATION` / `PARK_OWNER_SCOPED_FOLLOWUPS`. Les travaux M04/M05/M06 visibles sont déjà attribués et leurs suites sont soit en cours soit explicitement réservées à leurs titulaires. Aucun autre lot transverse distinct n'est établi par les preuves consultées. L'absence de visibilité sur le chat ancien n'est pas assimilée à son arrêt.
+
+Aucune modification de main, ETAT, PR titulaire, code produit, service, runtime, permission ou projet réel par cette actualisation.
