@@ -1,0 +1,15 @@
+--- a/research/astra-intelligence/phase3/astra3/direction.py
++++ b/research/astra-intelligence/phase3/astra3/direction.py
+@@ -13,2 +13,2 @@
+ def revise(before, after, *, compare, worlds, utilities, unit, reversible, confirmed,
+-           current, running, preference=None):
++           current, running, preference=None, objective_change_kind=None):
+@@ -39,7 +39,10 @@
+         left,right=({c.key:c for c in f.cards} for f in (old,new))
+         modified=set(left)^set(right)
++        require(objective_change_kind in ("priority_only","criteria_or_units"))
++        if objective_change_kind == "criteria_or_units":
++            modified.update(left.keys() | right.keys())
+         for key in left.keys() & right.keys():
+             a,b=left[key],right[key]
+             def identity(c):

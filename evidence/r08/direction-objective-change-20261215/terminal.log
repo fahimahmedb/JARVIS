@@ -1,0 +1,12 @@
+SOURCE_PINS {'astra3/direction.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '61d6eabbecff8162b8d200904ca722630c398f1a', 'astra3/tests/test_direction.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': 'bb19d600b53b0bd2b034c426ec5c63eddad438a4', 'astra2/board.py@53dfe5207c9c647bb63bbaa8db9f4cb520ea57cd': 'aa826f34b8a307f5b45361a50b76690a3a000be7', 'astra2/strategy.py@53dfe5207c9c647bb63bbaa8db9f4cb520ea57cd': '37b5a6e3e5b631ede7cb9b7160a07f8571165e9e'}
+test_STOP_is_preserved (__main__.ObjectiveChangeTests.test_STOP_is_preserved) ... ok
+test_card_evidence_change_still_rechecks (__main__.ObjectiveChangeTests.test_card_evidence_change_still_rechecks) ... ok
+test_criteria_or_units_change_requires_recheck (__main__.ObjectiveChangeTests.test_criteria_or_units_change_requires_recheck) ... ok
+test_explicit_priority_only_preserves_completed_work (__main__.ObjectiveChangeTests.test_explicit_priority_only_preserves_completed_work) ... ok
+test_missing_objective_classification_fails_closed (__main__.ObjectiveChangeTests.test_missing_objective_classification_fails_closed) ... ok
+test_original_assumes_objective_change_is_non_invalidating (__main__.ObjectiveChangeTests.test_original_assumes_objective_change_is_non_invalidating) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
