@@ -1,0 +1,10 @@
+PASS: updated M04 candidate pins resolved executable path at construction
+PASS: nested symlink replaced after validation; transport still invokes the pinned original executable
+PASS: M04 GhReadOnlyGet candidate -> GitHubDocumentReader -> M04 Git page contract -> M06 inspect_transferred_receipt
+PASS: nominal exact blob/quote, COMPLETE_VERIFIED, claim UNKNOWN, authority false
+PASS: same-length page mutation refused DOCUMENT_COVERAGE_SEGMENT_HASH
+PASS: final current/STOP guard revocation refused TRANSFER_AUTHORITY_NOT_CURRENT
+PASS: unsupported endpoint refused GH_ENDPOINT_NOT_GRANTED before child spawn
+GET_CHILD_CALLS=14; CALLS_NOMINAL=9; REVOCATION_CHECKS=4
+NETWORK=0 REAL_CREDENTIAL=0 ORACLE=0 REAL_PROJECT=0 MODEL=0 ACTIVATION=0
+SCRATCH_REMOVED=1
