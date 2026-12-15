@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "script_path": "/mnt/data/partition_challenge.py",
+    "script_sha256": "c5f2901cf1865d91df72f31d95ce406cdbd97a8c583f5cf02d395ee42b7d8353",
+    "terminal_path": "/mnt/data/r09-astra-partition-challenge.log",
+    "terminal_sha256": "9b44f3c1d72beeb8e6c3359daeadfe80f96790429d81c9dff9600ca974d5286c"
+  },
+  "command": "python3 -I -B partition_challenge.py",
+  "coverage_gap_confirmed": {
+    "frontier_calls_in_legacy_shape": 0,
+    "interpretation": "legacy profiles do not exercise non-empty partitions or Pareto frontier",
+    "original_benchmark_generator": "intervenes on V0 and reads V0"
+  },
+  "limitations": [
+    "Targeted finite synthetic structural models only.",
+    "No full Astra package/import graph, real model, runtime, Oracle, project data, or production consumer executed.",
+    "This challenge closes a partition/Pareto test-coverage gap; it does not establish a mission-level performance gain.",
+    "The original R09 timing results remain separate and unchanged.",
+    "Python startup emitted an unrelated artifact_tool spreadsheet warmup warning to stderr; process exit was 0 and the warning is retained."
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "process_exit": 0,
+  "result": "PASS_SCOPE_TARGETED_PARTITION_AND_PARETO_CHALLENGE",
+  "runtime": "3.13.5",
+  "source": {
+    "astra_science_blob": "71a281f1179d338ce9fe873266b0b865b94824fa",
+    "astra_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+    "astra_strategy_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+    "candidate_blob": "e4237168df04ba2b1cb8e06648bdf826b386b6a6",
+    "candidate_sha256": "6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393",
+    "helpers_sha256": "4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc",
+    "r08_witness_blob": "a7fe9e271085b75c147ec75eec52d0219ac1734a",
+    "r09_candidate_branch_head": "bd1a8e34cb237fe62fe724c7347673391af8f675",
+    "science_sha256": "dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a"
+  },
+  "tests": {
+    "baseline_candidate_oracle_equivalence": "PASS",
+    "budget_boundary": "PASS",
+    "cache_cycle_refusal": "PASS",
+    "cache_table_mutation": "PASS",
+    "candidate_frontier_invocations": 1,
+    "deterministic_partition_fixture": 1,
+    "dominated_designs_removed": [
+      "E_B_expensive",
+      "E_C_expensive"
+    ],
+    "execution_authorized": false,
+    "input_immutability": "PASS",
+    "new_seeded_oracle_cases": 64,
+    "non_dominated_designs": [
+      "E_B",
+      "E_C",
+      "E_D"
+    ],
+    "nonempty_partitions": 5,
+    "over_budget_design_removed": [
+      "E_over_budget"
+    ]
+  }
+}
+
