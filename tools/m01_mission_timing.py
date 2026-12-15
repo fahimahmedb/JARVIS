@@ -156,10 +156,15 @@ def summarize(raw, expected_blob=None, *, allow_partial_failed=False):
         need(gaps >= -1e-9, 'overlapping root phases')
         http = sum(r['wall_s'] for r in requests) if requests else None
         if http is not None:
-            bound = 'transient_execution' if incomplete else ('hermes_dev' if short_wire else 'model_child')
-            need(bound in phases and http<=phases[bound]['duration_s']+0.002,
-                 'HTTP time exceeds observed parent phase' if incomplete else
-                 'HTTP time exceeds Hermes phase' if short_wire else 'HTTP time exceeds model child')
+            if incomplete and short_wire:
+                # Upper bound only: the missing Hermes terminal remains UNKNOWN.
+                window = (phases['transient_execution']['end_ns']-phases['hermes_dev']['start_ns'])/1e9
+                need(http<=window+0.002, 'HTTP time exceeds observed Hermes window')
+            else:
+                bound = 'transient_execution' if incomplete else ('hermes_dev' if short_wire else 'model_child')
+                need(bound in phases and http<=phases[bound]['duration_s']+0.002,
+                     'HTTP time exceeds observed parent phase' if incomplete else
+                     'HTTP time exceeds Hermes phase' if short_wire else 'HTTP time exceeds model child')
         native = None
         if requests and not incomplete and all(r['native'] is not None and r['http_status']==200 for r in requests):
             native = {k:sum(r['native'][k] for r in requests) for k in requests[0]['native']}

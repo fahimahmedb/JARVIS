@@ -86,3 +86,30 @@ class ShortWireTimingTests(unittest.TestCase):
         x = summarize(archive([OLD]))
         self.assertEqual(x['requests'], [dict(index=1,http_status=200,wall_s=.1,native=None)])
         self.assertIsNone(summarize(archive())['http_wall_s'])
+
+    def test_partial_short_wire_bounded_by_observed_hermes_window(self):
+        for duration in ('1.003', '2.5'):
+            raw = archive([SHORT.replace('0.123', duration)], partial=True)
+            pin = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+            with self.subTest(duration=duration), self.assertRaisesRegex(ValueError, 'HTTP time exceeds observed Hermes window'):
+                summarize(raw, pin, allow_partial_failed=True)
+        for duration in ('0.0', '1.001', '1.002'):
+            raw = archive([SHORT.replace('0.123', duration)], partial=True)
+            pin = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+            with self.subTest(duration=duration):
+                x = summarize(raw, pin, allow_partial_failed=True)
+                self.assertEqual(x['requests'][0]['wall_s'], float(duration))
+                self.assertIsNone(x['http_wall_s'])
+                self.assertIsNone(x['native_totals'])
+                for name in ('hermes_dev', 'model_child'):
+                    self.assertIsNone(x['phases'][name]['duration_s'])
+                    self.assertIsNone(x['phases'][name]['end_ns'])
+                    self.assertEqual(x['phases'][name]['terminal'], 'UNKNOWN')
+                self.assertFalse(x['qualified'])
+
+    def test_partial_legacy_wire_keeps_parent_bound(self):
+        raw = archive([OLD.replace('0.1', '2.5')], partial=True)
+        pin = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+        x = summarize(raw, pin, allow_partial_failed=True)
+        self.assertEqual(x['requests'][0]['wall_s'], 2.5)
+        self.assertIsNone(x['http_wall_s'])
