@@ -94,3 +94,65 @@ The isolated Python startup emitted an unrelated `artifact_tool` spreadsheet war
 - Compared with the support base `7d86fa7dc1986e12499b663cddb76a9461ca79d7`, the four intervening main commits modify only `ETAT.md` (+2/−1); no source-code rebase is required.
 - Latest issue #21 comment observed: `#7740598450` (15:43:10Z). No M02 review of this `science.discriminate` candidate was observed; M06's exact review #7739979470 remains the current consumer finding.
 - R08's later S09/S08 claims #7740415383 and #7740582160 are separate topics; neither branch nor claim was modified or replayed by this R09 lot.
+
+
+## Addendum — non-empty partitions, Pareto frontier and discriminating-path timing
+
+Date: 15 December 2026, 22:30–22:35Z. This addendum extends the same R09 evidence-only lot; it does not replace the original timing results.
+
+### Coverage gap found in the original benchmark
+
+The original `bench.py` generator sets `V0` to `False` in every model, uses observation `V0=False` (or `V0=True`, which leaves no compatible models), and every experiment intervenes on `V0` while reading `V0`. Thus no experiment can split compatible models into both Boolean groups. A direct instrumentation probe of that legacy shape recorded zero calls to `frontier`. The previous 500/160 correctness campaigns and timing profiles therefore exercised graph-order reuse and prediction, but did not exercise non-empty partitions or the Pareto-selection path. This narrows the interpretation of those results; it does not invalidate their measured graph-order savings.
+
+### Targeted correction and verification
+
+Exact source pins were rechecked by SHA-256 before compilation:
+- helpers: `4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc`
+- science fragment: `dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a`
+- candidate module: `6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393`
+
+Python 3.13.5, `python3 -I -B partition_challenge.py`, process exit 0:
+- 64 seeded nontrivial model sets compared candidate and baseline with an independent finite-assignment oracle: PASS.
+- A deterministic six-model fixture produced five non-empty partitions, including 3/3, 2/4 and 1/5 splits.
+- Pareto frontier exactly `E_B, E_C, E_D`; two dominated alternatives and one over-budget design were excluded.
+- Candidate reached the frontier exactly once; baseline/candidate/oracle outputs matched; inputs remained unchanged.
+- Budget boundary, table mutation re-read and cycle-after-cache refusal: PASS.
+- Execution authority remained `false`.
+
+New files and Git blobs:
+- `partition_challenge.py` — `65122ec2bba703fe3ed4228660fc21756270a3a8`; local SHA-256 `c5f2901cf1865d91df72f31d95ce406cdbd97a8c583f5cf02d395ee42b7d8353`.
+- `partition_challenge_results.json` — `c34352769a79f275ddf581818a292526f99be158`; local SHA-256 `40791323b59047f50d3837d753f983cbd794b5483166a2d4ded6c4f99ef766a8`.
+- `partition_challenge_terminal.log` — `bca0516d4f26f01c12a18b6a93aab1acdaaf88cb`; local SHA-256 `9b44f3c1d72beeb8e6c3359daeadfe80f96790429d81c9dff9600ca974d5286c`.
+
+### Timing on the newly covered path
+
+A separate `partition_timing.py` reran the functional reproducer and then performed 120 AB/BA paired comparisons on the same six-model, three-variable, six-experiment fixture with five non-empty partitions and three Pareto designs:
+- baseline median `0.598979 ms`, candidate median `0.194843 ms`;
+- median reduction `67.47%`, median paired reduction `66.13%`;
+- candidate won `118/120` pairs;
+- p95 baseline `1.251339 ms`, candidate `0.392009 ms`;
+- absolute median saving `0.404137 ms/call`.
+
+This is a small synthetic microbenchmark, not a full Astra package or mission profile. The absolute saving is sub-millisecond and must not be extrapolated to mission time. No RSS or tracemalloc claim is added.
+
+New files and Git blobs:
+- `partition_timing.py` — `f09bd94f514360364aa49d009ace6da40cb6cfcd`; local SHA-256 `f6311accd36006b2e74d6a30a08bad574032bd06204708999a25bca0283b5792`.
+- `partition_timing_results.json` — `e5412ecb6706464039447b0d3a484a74772a12d6`; local SHA-256 `8c098f68ef19caed654acb47d6ed5099f062db2ae36ca2b445d203b5686dfb00`.
+- `partition_timing_terminal.log` — `b004400fa8b96b06352c53b460287fe08e39b2da`; local SHA-256 `2879b71cd7ffcce18c31f3d245a37765704cd8a7ff220fe74600555c4251f024`.
+
+Both terminal logs retain the unrelated spreadsheet-runtime startup warning on stderr; both processes exited 0. No warning was suppressed.
+
+### Final canon reconciliation for this addendum
+
+- Latest `main` observed: `df6132a060927f90ddb09d0194394b3350e3bd0a` (22:30:32Z).
+- Since the R09 support base `7d86fa7dc1986e12499b663cddb76a9461ca79d7`, seven main commits change only `ETAT.md` (+13/−1); role R09 remains blob `bb8e81d935304495ef76dc14297d2fe34375e3c7`, unchanged.
+- Latest `ETAT.md` blob: `2c22297ac1246e57aaf4b262d06343edc3556379`.
+- R08 source support HEAD remains `594c56e35734355a73ad24485d5651797edbb037`; M06 consumer review #7739979470 remains the current consumer finding.
+- No M02 review of this exact `science.discriminate` candidate was observed after R09 terminal #7740626145. The latest issue #21 comment observed is #7751916636 (M02 PR96, unrelated to this candidate).
+- Support branch remains evidence-only. It has no product-source, PR, `main`, `ETAT.md`, model, runtime, Oracle, Quant, project-data, permission or activation changes.
+
+### Disposition
+
+The partition/Pareto coverage gap is closed for the pinned fragments and synthetic finite domain. The added discriminating-path microbenchmark is positive but saves only about `0.404 ms` per small synthetic call. Original graph-order benchmark results remain unchanged.
+
+`CANDIDATE_DEV_ONLY` / `PARK_ADOPTION_PENDING_R08_INPUT_SHAPE_GUARD_AND_M02_REVIEW` remains in force. No mission-level gain is established; no full package, real model, admitted consumer or production mission was executed.
