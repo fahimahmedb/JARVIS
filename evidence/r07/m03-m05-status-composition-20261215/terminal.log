@@ -1,0 +1,15 @@
+PINS_PRE=4/4
+RUNTIME=Python 3.13.5 SQLite 3.46.1 v22.16.0 Version 5.8.3 PID=1090 M03_UID=65534
+M03_NOMINAL=PASS source=PINNED_CLOSED_DEV tasks=2 execution=UNKNOWN completion=UNKNOWN
+M03_STOP_SENTINEL=PASS fleet=PRESENT_OBSERVED barrier=UNKNOWN quiescence=UNKNOWN
+M03_FOREIGN_SCOPE=PASS source=UNAVAILABLE
+M03_SOURCE_POST=PASS inode+sha256+no-sidecars
+M05_TSC_STRICT=PASS
+M05_CONSUMER=PASS parseConsultation=ready projection=reported rawDisclosure=eligible modelReceipt=UNKNOWN ownerReading=UNKNOWN businessVerdict=UNKNOWN
+M05_SCOPE_MISMATCH=PASS rejected
+M05_M03_UNAVAILABLE=PASS no_ready_view
+M05_FALSE_STOP_BARRIER=PASS rejected
+M05_UNKNOWN_EXTENSION=PASS summary_only raw_detail_hidden
+M05_ADVERTISED_DIGEST=SHAPE_ONLY forged_hex_accepted_not_authentication
+PINS_POST=4/4
+RESULT=PASS_SCOPE_R07_M03_M05_STATUS_CONSUMER_DEV_ONLY

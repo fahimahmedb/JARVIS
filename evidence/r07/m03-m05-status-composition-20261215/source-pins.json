@@ -1,0 +1,16 @@
+{
+  "main_base": "ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8",
+  "m03_branch": "m03/dev-pinned-read-status-20261213",
+  "m03_branch_head": "0ccd68d542c8ef69053c9a9c385cd837c8dfde2f",
+  "m03_file": "evidence/oracle/reuse/m03-native-restore-20261213/m03_read_status_dev.py",
+  "m03_blob": "daf30ea7c869e448ed07d2ea412f4c8c019427e4",
+  "m05_branch": "dev/m05-native-terminal-boundary-20261213",
+  "m05_branch_head": "cd93b92726967176acaf8b21e164db1eb5bcfa2e",
+  "m05_core_file": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-foreground-cadence-dev/m05-consultation-core.ts",
+  "m05_core_blob": "cc7e45cc1426536651b113f5cff556bc5e5b1139",
+  "m05_summary_file": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-foreground-cadence-dev/m05-consultation-summary.ts",
+  "m05_summary_blob": "409373b6d4938ac0d14f2ffa12786fe729c10807",
+  "m04_fixture_file": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-foreground-cadence-dev/fixture.json",
+  "m04_fixture_blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+  "m04_decoded_document_sha256": "f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61"
+}
