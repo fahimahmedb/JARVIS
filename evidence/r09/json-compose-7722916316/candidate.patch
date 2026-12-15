@@ -1,0 +1,27 @@
+--- a/jarvis/owner_document.py
++++ b/jarvis/owner_document.py
+@@ -169,4 +169,10 @@
+     return result
+ 
++def _emit_result(result, out):
++    serialized=json.dumps(result,indent=2,ensure_ascii=True)
++    for i in range(0,len(serialized),65536):
++        out.write(serialized[i:i+65536])
++    out.write('\n')
++
+ class _PrivateArgumentParser(argparse.ArgumentParser):
+     def error(self, message):
+@@ -195,5 +201,5 @@
+             result = inspect_live(grant, scope_confirmed=args.confirm_read_only,
+                                   queries=tuple(args.find), limit=args.limit, pages=pages)
+-            print(json.dumps(result, indent=2, ensure_ascii=True))
++            _emit_result(result, sys.stdout)
+             return 0
+         if args.confirm_read_only:
+@@ -211,5 +217,5 @@
+         result = inspect_documents(reader, grant, mode=mode,
+                                    queries=tuple(args.find), limit=args.limit, pages=pages)
+-        print(json.dumps(result, indent=2, ensure_ascii=True))
++        _emit_result(result, sys.stdout)
+         return 0
+     except (Refusal, OSError, ValueError, TypeError, RecursionError, EOFError, KeyboardInterrupt, getpass.GetPassWarning):
