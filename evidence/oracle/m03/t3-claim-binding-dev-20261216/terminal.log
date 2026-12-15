@@ -1,0 +1,32 @@
+COMMAND: python3 -I -S -B witness.py
+PYTHON_VERSION=3.13.5
+EXIT=0
+STDOUT:
+PYTHON_VERSION=3.13.5
+MAIN_SHA=cc8e7cb1b2cc51aa5a34253c17ab91251b92a173
+CORE_BLOB=c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SUPERVISOR_BLOB=d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+MODEL_BLOB=7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+TEST_CORE_BLOB=0303c29c02013be95ea3c1a92c299d8961d25855
+TEST_SUPERVISOR_BLOB=8ff2f7673efe28be32c85a1069fddba304b82c66
+SFD_BLOB=99a8fec59204f49cb4bcb69516afae1b39f4db23
+STRATEGY_BLOB=e03be74f55af497bd16dfaa9f65863d69dd3bea7
+RESULT=COUNTEREXAMPLE_CONFIRMED
+SCOPE=exact identity formulas + reduced SQLite Store.submit fragment; not full package, not independent expert proof
+PROCESS_EXIT=0
+STDERR:
+test_changed_expected_is_a_partial_guard_not_claim_binding (__main__.T3StaticWitness.test_changed_expected_is_a_partial_guard_not_claim_binding) ... ok
+test_finish_is_local_fixture_verification_not_external_claim_receipt (__main__.T3StaticWitness.test_finish_is_local_fixture_verification_not_external_claim_receipt) ... ok
+test_provenance_binds_git_source_not_semantic_claim (__main__.T3StaticWitness.test_provenance_binds_git_source_not_semantic_claim) ... ok
+test_receipt_schema_has_no_claim_subject_expert_or_oracle_identity (__main__.T3StaticWitness.test_receipt_schema_has_no_claim_subject_expert_or_oracle_identity) ... ok
+test_same_receipt_from_two_experts_is_not_independent_evidence (__main__.T3StaticWitness.test_same_receipt_from_two_experts_is_not_independent_evidence) ... ok
+test_task_schema_has_no_claim_or_objective_identity (__main__.T3StaticWitness.test_task_schema_has_no_claim_or_objective_identity) ... ok
+test_two_distinct_claims_collapse_to_same_admission (__main__.T3StaticWitness.test_two_distinct_claims_collapse_to_same_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+WITNESS_GIT_BLOB=3f58d793ff485caf41e996ae4a78f7afa89d80f8
+WITNESS_SHA256=78f123b1fd49e3f09d76d4059f4c892bb688237c7c09e09ce33bcc9aaec0acb0
+TERMINAL_SCOPE=exact witness.py bytes read back from GitHub blob; reduced SQLite Store.submit fragment; not full package or independent expert proof
