@@ -69,8 +69,10 @@ Le code candidat construit une métadonnée avec release, SHA256 du corpus, nomb
 
 Branche isolée : `m02/evaluator-verdict-tests-20261215`, créée depuis `21bea668bde75ae85fdb42f1de5b0aac32fff471`.
 - Correctif source : commit `7aad3cff8a911be50121df448e3a3635532fee83`, blob `aa6275f594e97074be1a697d7cfb5945d821b072`.
-- Tests : création commit `61acfdd7108b025759b627ad2bbc451dbcbe6340`, correction du placement du lanceur commit `d3e85b37dd6651df9cf43fd4294c3c90744cabdc`, ajout du témoin ordre/baseline commit `fbc7cb0862aa85618d83f199cba9d5f7cacc997a`, blob final `a1d24dde5ea519ff8349db972d185b3e754103b5` (25 méthodes).
-- Reçu initial : commit `2c26d0358a402e26326d6d7e71858f382d688cf0`.
+- Tests : création commit `61acfdd7108b025759b627ad2bbc451dbcbe6340`, correction du placement du lanceur commit `d3e85b37dd6651df9cf43fd4294c3c90744cabdc`, ajout du témoin ordre/baseline commit `fbc7cb0862aa85618d83f199cba9d5f7cacc997a`, ajout des sept frontières de schéma commit `187af0a4463eee710b65f15d82511124fc7bfbb0`, blob final `a1d24dde5ea519ff8349db972d185b3e754103b5` (25 méthodes).
+- Reçu initial : commit `2c26d0358a402e26326d6d7e71858f382d688cf0` ; reçu consolidé : commit `0c545c502d4b09258c62c03ab259aa20638a6a6e`, blob `a9daf9e532546ca1063a9ce6eb9c60345ff96d38`.
+- PR [#92](https://github.com/fahimahmedb/JARVIS/pull/92) : ouverte en brouillon, non fusionnée, aucun reviewer demandé ; GitHub `mergeable=true`, `clean`. Base à création `21bea668bde75ae85fdb42f1de5b0aac32fff471`. Main courant observé ensuite `e54cdac764c8e4beafd311bc416219ef026c3173`, deux commits en avance dont le seul fichier modifié est `ETAT.md` ; ce fichier n'est pas dans la PR, aucune collision sur les trois fichiers livrés.
+- PR [#91](https://github.com/fahimahmedb/JARVIS/pull/91) fermée sans merge car branche obsolète/divergente et delta `ETAT.md` indésirable.
 - Aucun changement de `ETAT.md` dans cette livraison ; la consolidation transversale reste hors de ce lot.
 
-Verdict limité visé : **PASS_SCOPE_M02_EVALUATOR_SCHEMA_AND_SUMMARY_TESTS_ONLY** après exécution effective ; sinon conserver UNKNOWN. Le code n'est ni fusionné ni promu. C2/proof, INT01–INT07, admissions, STOP et critères de qualification restent inchangés.
+Verdict limité : **PASS_SCOPE_M02_EVALUATOR_SCHEMA_AND_SUMMARY_TESTS_ONLY** pour les fonctions pures, les 25 scénarios scratch et le contrôle statique du corpus. Ce PASS ne vaut ni exécution sur checkout complet, ni revue indépendante, ni qualification du modèle. Le code n'est ni fusionné ni promu. C2/proof, INT01–INT07, admissions, STOP et critères de qualification restent inchangés.
