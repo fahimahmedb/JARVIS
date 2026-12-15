@@ -29,8 +29,10 @@ class ControllerTests(unittest.TestCase):
             +"print(json.dumps(objects[sys.argv[-1]]))\n")
         self.exe.chmod(0o700)
         self.args={"path":f.path,"commit":f.commit,"find_many":["BLOCK_LATE","not-present"]}
-        self.options=dict(repo="fixture/project",grant=f.grant,gh=self.exe,home=self.home,
-                          token="synthetic-only",max_calls=12,wall_seconds=20,timeout=4)
+        self.options=dict(repo="fixture/project",grant=f.grant,
+                          m03_scope=["fixture-root",f.grant.project],
+                          gh=self.exe,home=self.home,token="synthetic-only",
+                          max_calls=12,wall_seconds=20,timeout=4)
         self.addCleanup(lambda:self.assertEqual(f.git("status","--porcelain"),b""))
     def calls(self):
         return self.marker.read_text().splitlines() if self.marker.exists() else []
@@ -57,6 +59,21 @@ class ControllerTests(unittest.TestCase):
             with self.assertRaisesRegex(Refusal,"^DOCUMENT_REVOKED$"):read(f.grant,self.args)
         self.assertEqual(self.calls(),[])
         print("PASS_SHARED_LATCH_PRE_GET_ZERO_CHILDREN",flush=True)
+    def test_m03_scope_project_binding_fails_before_transport(self):
+        for scope in (["fixture-root","other-project"],["fixture-root",None],
+                      ["fixture-root"],None,"fixture-root/fixture"):
+            with self.subTest(scope=scope):
+                options=dict(self.options,m03_scope=scope)
+                with self.assertRaisesRegex(Refusal,"^DOCUMENT_CONTROLLER_PROJECT_SCOPE$"):
+                    with guarded_document_controller(**options,is_running=lambda:True):
+                        self.fail("mismatched or unknown M03 scope was admitted")
+                self.assertEqual(self.calls(),[])
+        tuple_options=dict(self.options,m03_scope=("fixture-root",self.f.grant.project))
+        with guarded_document_controller(**tuple_options,is_running=lambda:True) as (_,running):
+            self.assertTrue(running())
+        self.assertFalse(running())
+        self.assertEqual(self.calls(),[])
+        print("PASS_M03_PROJECT_SCOPE_BINDING_BEFORE_TRANSPORT",flush=True)
     def test_nominal_scope_and_escaped_callbacks_after_close(self):
         f=self.f
         with guarded_document_controller(**self.options,is_running=lambda:True) as (read,running):
