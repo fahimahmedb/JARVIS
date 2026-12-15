@@ -16,10 +16,10 @@ Périmètre : lecture seule de l'état GitHub ; aucune modification de droits, p
 | Endpoint | Résultat observé |
 |---|---|
 | `GET /repos/fahimahmedb/JARVIS/branches/main` | `commit.sha=914ed5aa914c1c3f85d87f5ec6999484d49f43f7`, `protected=false` |
-| `GET /repos/fahimahb/JARVIS/commits/914ed5aa914c1c3f85d87f5ec6999484d49f43f7` | `verification.verified=false`, `reason=unsigned` |
-| `GET /repos/fahimahb/JARVIS/contents/.github/workflows?ref=main` | HTTP 404 `Not Found` |
-| `GET /repos/fahimahb/JARVIS/actions/runs?per_page=100` | `total_count=0` |
-| `GET /repos/fahimahb/JARVIS/rulesets?per_page=100` | HTTP 403 ; GitHub indique que la fonction nécessite GitHub Pro ou un dépôt public |
+| `GET /repos/fahimahmedb/JARVIS/commits/914ed5aa914c1c3f85d87f5ec6999484d49f43f7` | `verification.verified=false`, `reason=unsigned` |
+| `GET /repos/fahimahmedb/JARVIS/contents/.github/workflows?ref=main` | HTTP 404 `Not Found` |
+| `GET /repos/fahimahmedb/JARVIS/actions/runs?per_page=100` | `total_count=0` |
+| `GET /repos/fahimahmedb/JARVIS/rulesets?per_page=100` | HTTP 403 ; GitHub indique que la fonction nécessite GitHub Pro ou un dépôt public |
 
 ## Interprétation et contre-exemple
 
