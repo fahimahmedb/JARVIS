@@ -33,7 +33,7 @@ class ActiveRoleRegistryTests(unittest.TestCase):
         index = next(i for i, line in enumerate(lines) if line.startswith("| M04 |"))
         del lines[index]
         self.assertIn(
-            "active role index incomplete, duplicated or out of order",
+            "active role index incomplete, duplicated, unordered or without responsibility",
             validate_active_roles("\n".join(lines)),
         )
 
@@ -42,8 +42,19 @@ class ActiveRoleRegistryTests(unittest.TestCase):
         index = next(i for i, line in enumerate(lines) if line.startswith("| M04 |"))
         lines.insert(index + 1, lines[index])
         self.assertIn(
-            "active role index incomplete, duplicated or out of order",
+            "active role index incomplete, duplicated, unordered or without responsibility",
             validate_active_roles("\n".join(lines)),
+        )
+
+    def test_empty_active_role_responsibility_is_rejected(self):
+        broken = self.roles_text.replace(
+            "| M04 | Premier projet utile |",
+            "| M04 |   |",
+            1,
+        )
+        self.assertIn(
+            "active role index incomplete, duplicated, unordered or without responsibility",
+            validate_active_roles(broken),
         )
 
     def test_legacy_role_names_do_not_substitute(self):
@@ -53,7 +64,7 @@ class ActiveRoleRegistryTests(unittest.TestCase):
             "Rotation exacte : coordinateur."
         )
         errors = validate_active_roles(legacy)
-        self.assertIn("active role index incomplete, duplicated or out of order", errors)
+        self.assertIn("active role index incomplete, duplicated, unordered or without responsibility", errors)
         self.assertIn("transverse rotation entry missing", errors)
         self.assertIn("active role rotation incomplete, duplicated or out of order", errors)
 
