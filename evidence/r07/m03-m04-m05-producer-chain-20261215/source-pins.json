@@ -1,0 +1,69 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "main_base": "465362b2400bf7df81ba9cc9cbe9094c3d44e0b7",
+  "main_base_observation": "2026-12-15T22:32:17Z",
+  "main_delta_since_prior_r07_snapshot": {
+    "from": "914ed5aa914c1c3f85d87f5ec6999484d49f43f7",
+    "to": "465362b2400bf7df81ba9cc9cbe9094c3d44e0b7",
+    "commits": 5,
+    "files": ["ETAT.md"],
+    "m04_source_blobs_unchanged": true
+  },
+  "m03": {
+    "branch": "m03/dev-pinned-read-status-20261213",
+    "head": "0ccd68d542c8ef69053c9a9c385cd837c8dfde2f",
+    "path": "evidence/oracle/reuse/m03-native-restore-20261213/m03_read_status_dev.py",
+    "blob": "daf30ea7c869e448ed07d2ea412f4c8c019427e4"
+  },
+  "m04": {
+    "source_ref": "main",
+    "main_head": "465362b2400bf7df81ba9cc9cbe9094c3d44e0b7",
+    "sources": [
+      {"path": "jarvis/hermes_document.py", "blob": "e77afaed5b0722eb708af82a577d1851cda19d8b", "lines": "26-86"},
+      {"path": "jarvis/memory.py", "blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56", "lines": "18-196"},
+      {"path": "jarvis/core.py", "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601", "lines": "28-47"}
+    ],
+    "executed_function_slice": {
+      "path": "m04_slice.py",
+      "git_blob": "2237e05ab0a45f7edcdc7cfded98fa822af86e14",
+      "sha256": "ec97a08f35408da54d4ee1d237f15da77a01e75c08fb90334159ce4a6e55b5da",
+      "note": "Function-level extraction of DocumentGrant, pinned document helpers and document_result; not a byte-identical copy of a whole source module."
+    }
+  },
+  "m05": {
+    "branch": "dev/m05-native-terminal-boundary-20261213",
+    "head": "cd93b92726967176acaf8b21e164db1eb5bcfa2e",
+    "core": {
+      "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-foreground-cadence-dev/m05-consultation-core.ts",
+      "blob": "cc7e45cc1426536651b113f5cff556bc5e5b1139"
+    },
+    "summary": {
+      "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-foreground-cadence-dev/m05-consultation-summary.ts",
+      "blob": "409373b6d4938ac0d14f2ffa12786fe729c10807"
+    }
+  },
+  "execution": {
+    "command": "python3 -I -B witness.py",
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "node": "v22.16.0",
+    "typescript": "5.8.3",
+    "m03_child_uid": 65534,
+    "exit_code": 0,
+    "source_pins_before_after": "4/4",
+    "scratch_cleanup": true
+  },
+  "scope": "DEV-only producer composition; no product code, main, ETAT, PR, service, credential, model, Oracle, real project, or activation changed.",
+  "local_only_artifacts": {
+    "bundle.tar.gz": {"bytes": 8601, "sha256": "d4773167282eb2945bfda3d2a1f673ad52ef6cac10ba7604fbea96a892d2a764", "git_blob": "21e8bb47094496336438e20aa40cb9a644982096", "status": "NOT_PUBLISHED_UPLOAD_INTEGRITY_MISMATCH"},
+    "witness.py": {"git_blob": "291877479ef5ee62f243dd6e784f98afd55092df", "sha256": "d49e9db99ea582102cbaa8db98f3ee0f17d4c8654acf3a9fdae616777a941244"},
+    "m04_slice.py": {"path": "m04_slice.py", "git_blob": "2237e05ab0a45f7edcdc7cfded98fa822af86e14", "sha256": "ec97a08f35408da54d4ee1d237f15da77a01e75c08fb90334159ce4a6e55b5da", "note": "Function-level extraction of DocumentGrant, pinned document helpers and document_result; not a byte-identical copy of a whole source module."},
+    "compose.cjs": {"git_blob": "14171302c599ac7b10961b17c7119ac5d6957795", "sha256": "e045184ce96ee1afa10cec5dba6748aa5ed607623babfbe870971480272d768d"},
+    "captured_outputs": {
+      "m03-status.json": {"git_blob": "cb4131cc188730ae4df864f83090c295ecf08042", "sha256": "76cefcedd62f36c026f25bea323a987d62f491f933804438505633b848644ebe"},
+      "m04-projection.json": {"git_blob": "ebc08f5f92ba4888e350fed67c1d019d661edf7a", "sha256": "dbdd6690db8be751a73fc7c67d4de093d2db80fbd2d3d9b3e76eb249772737a6"},
+      "m04-wrong-project-projection.json": {"git_blob": "ebc08f5f92ba4888e350fed67c1d019d661edf7a", "sha256": "dbdd6690db8be751a73fc7c67d4de093d2db80fbd2d3d9b3e76eb249772737a6"}
+    }
+  },
+  "published_files": ["RECEIPT.md", "source-pins.json", "terminal.log"]
+}
