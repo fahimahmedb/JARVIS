@@ -1,0 +1,10 @@
+M05 projection zero-searches correction — GREEN
+Environment: Node.js v22.16.0; TypeScript 5.8.3; local isolated scratch; no package installation.
+Command: node --experimental-strip-types --test summary.test.mjs bounds.test.mjs producer-contract.test.mjs
+Exit: 0; 24 tests, 24 pass, 0 fail.
+Regression: empty searches fail closed for both empty and non-empty sources in summary and raw disclosure.
+Counterexample preservation: empty source with one valid query and zero matches remains reportable and detail-disclosable.
+Full stdout SHA-256: 8606da4a730d5383fba72e4ac82646e00e92fcf3187eabd1f6d4fd6208fd5e5a
+TypeScript command: tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --strict --skipLibCheck m05-consultation-core.ts m05-consultation-summary.ts
+TypeScript exit: 0; no diagnostics.
+Local SHA-256: parser 24424635f712cf134163b26b99da228bc4b0a36a8983798c46d9bfbb95b68d30; producer-contract.test.mjs e18ee8c2901c6f10556ee45286511794ccce475cb2d3568cc67e541a52389434.

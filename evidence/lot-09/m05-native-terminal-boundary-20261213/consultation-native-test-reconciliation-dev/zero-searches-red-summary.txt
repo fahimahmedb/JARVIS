@@ -1,0 +1,9 @@
+M05 zero-searches regression — RED before correction
+Environment: Node.js v22.16.0; local isolated scratch; Node built-in test runner.
+Command: node --experimental-strip-types --test zero-searches.red.test.mjs
+Source under test: m05-consultation-summary.ts blob 96361616416822b22a3bea99a569a8cc93c63bf5
+Fixture: fixture.json blob 979100eaf07db4b9183ea510e83e01c0e26cbf1e
+Exit: 1 (expected before correction); 2 tests, 0 pass, 2 fail.
+Observed on the non-empty fixture: summarizeProjection returned kind='reported' for searches=[]; canDiscloseProjection returned true.
+The empty-source case was also included in the test loop but was not reached after the first assertion failed; both empty and non-empty cases are covered by the final GREEN regression.
+Full stdout SHA-256: af0f71890f5fc71351dafa3f01048fccb86cdfe3aff876790d12e90a06b7513c

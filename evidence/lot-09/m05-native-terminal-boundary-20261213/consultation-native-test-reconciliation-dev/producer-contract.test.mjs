@@ -77,13 +77,28 @@ test('source and segment maxima remain within the M04 one-megabyte grant', () =>
   assert.deepEqual(summarizeProjection(tooMany), {kind:'unknown'})
 })
 
-test('empty source has zero segments; inconsistent zero dimensions fail closed', () => {
+test('zero searches fail closed for empty and non-empty source', () => {
+  const nonEmpty = structuredClone(base)
+  nonEmpty.searches = []
   const empty = structuredClone(base)
   empty.source_bytes = 0; empty.segment_count = 0; empty.searches = []
+  for (const d of [nonEmpty, empty]) {
+    assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
+    assert.equal(canDiscloseProjection(d), false)
+  }
+})
+
+test('empty source has zero segments and one valid zero-result query', () => {
+  const empty = structuredClone(base)
+  empty.source_bytes = 0; empty.segment_count = 0
+  empty.searches = [{query:'x',matching_lines:0,shown:0,omitted:0,
+    selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[]}]
   assert.equal(summarizeProjection(empty).kind, 'reported')
+  assert.equal(canDiscloseProjection(empty), true)
   const bad = structuredClone(empty)
   bad.segment_count = 1
   assert.deepEqual(summarizeProjection(bad), {kind:'unknown'})
+  assert.equal(canDiscloseProjection(bad), false)
 })
 
 test('shown count must equal the producer last-three rule', () => {

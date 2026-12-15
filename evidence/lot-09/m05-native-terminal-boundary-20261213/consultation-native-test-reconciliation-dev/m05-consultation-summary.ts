@@ -7,10 +7,11 @@ const record = (v: unknown): v is Dict => typeof v === 'object' && v !== null &&
 const integer = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0
 const positive = (v: unknown): v is number => integer(v) && v > 0
 const hex = (v: unknown, length: number): v is string => typeof v === 'string' && v.length === length && /^[a-f0-9]+$/.test(v)
-// Keep the mobile reader aligned with the M04 tool contract: at most four
+// Keep the mobile reader aligned with the M04 tool contract: one to four
 // distinct literal queries and three last matching lines per query.
 const M04_MAX_SOURCE_BYTES = 1024 * 1024
 const M04_MAX_SEGMENTS = 65
+const M04_MIN_SEARCHES = 1
 const M04_MAX_SEARCHES = 4
 const M04_MAX_QUERY_CODEPOINTS = 128
 const M04_MAX_MATCHES_PER_SEARCH = 3
@@ -50,7 +51,7 @@ export function summarizeProjection(input: unknown): DocumentSummary {
       || ((d.source_bytes === 0) !== (d.segment_count === 0)) || d.segment_count > d.source_bytes
       || d.controller_coverage !== 'COMPLETE_VERIFIED' || d.model_coverage !== 'EXCERPTS_ONLY'
       || d.search_semantics !== 'CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE' || !Array.isArray(d.searches)
-      || d.searches.length > M04_MAX_SEARCHES) return unknown()
+      || d.searches.length < M04_MIN_SEARCHES || d.searches.length > M04_MAX_SEARCHES) return unknown()
   const searches: SearchSummary[] = []
   const queries = new Set<string>()
   for (const q of d.searches) {

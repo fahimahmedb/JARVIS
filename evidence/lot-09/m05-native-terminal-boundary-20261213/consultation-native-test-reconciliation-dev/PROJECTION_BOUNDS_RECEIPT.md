@@ -65,3 +65,24 @@ Environment: Node.js 'v22.16.0', TypeScript '5.8.3', local isolated scratch, Nod
 - Independent review is required before integration. No self-review or promotion is claimed.
 
 Next useful action: independent review of the final M05 consumer limits against the pinned M04 producer contract; then decide whether to carry this candidate into the next admitted native UI integration. Safari qualification remains a separate blocked lot.
+
+## Independent review counterexample and minimal correction (15 December 2026)
+
+The transverse review on PR #94 identified that an empty `searches` array was accepted as `kind='reported'`; `canDiscloseProjection` consequently allowed raw-detail disclosure. The finding was independently reproduced in local scratch before editing: 2/2 regression assertions failed on the exact pre-correction parser. The non-empty fixture directly demonstrated both incorrect outcomes; the empty-source case is covered by the final regression.
+
+The current M04 producer was re-read on main:
+- `jarvis/hermes_document.py`, blob `e77afaed5b0722eb708af82a577d1851cda19d8b`: `find_many` schema has `minItems:1`, `maxItems:4`, `uniqueItems:true`; returned `searches` length is checked against the supplied query count. `index` and singular `find` use different response shapes.
+- `jarvis/memory.py`, blob `74fe8113f3512d58450d3342d33ed8cdaebd8d56`: `valid_document_query` requires 1–128 characters and rejects control/surrogate code points.
+
+Minimal correction on this support branch:
+- add `M04_MIN_SEARCHES = 1` and reject `searches.length < 1` as well as values above the existing maximum of four;
+- replace the invalid empty-source/zero-query test with a valid empty-source response containing one valid query and zero matches;
+- add regression coverage proving that zero searches are rejected for both empty and non-empty sources by both summary and raw-detail disclosure.
+
+Verification:
+- RED reproduction: 2 tests, 0 pass / 2 fail before correction; stdout SHA-256 `af0f71890f5fc71351dafa3f01048fccb86cdfe3aff876790d12e90a06b7513c`.
+- GREEN: 24/24 tests passed, exit 0; stdout SHA-256 `8606da4a730d5383fba72e4ac82646e00e92fcf3187eabd1f6d4fd6208fd5e5a`.
+- Strict TypeScript check on the core and summary parser: exit 0, no diagnostics.
+- Summaries: `zero-searches-red-summary.txt` and `correction-green-summary.txt`.
+
+Scope remains DEV candidate-only. No M04 producer, M03 authority, transport, authentication, runtime, renderer, browser, Safari, simulator, physical iPhone, Oracle, Quant-Trade, service, workflow, permission, deployment, merge or activation was changed. PR #94 remains draft; independent re-review of this correction is still required before integration.
