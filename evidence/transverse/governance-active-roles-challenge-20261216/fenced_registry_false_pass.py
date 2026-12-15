@@ -17,7 +17,7 @@ if baseline_errors:
     raise SystemExit(2)
 rows = "\n".join(
     line for line in roles_text.splitlines()
-    if re.match(r"^\\|\\s*(?:M\\d{2}|R\\d{2})", line)
+    if re.match(r"^\|\s*(?:M\d{2}|R\d{2})", line)
 )
 fenced = (
     "## Exemple archivé, non actif\n\n```markdown\n"
