@@ -1,0 +1,32 @@
+PYTHON_VERSION=Python 3.13.5
+
+COMMAND=python3 -I -B test_fixture_guard.py
+test_b1_release_time_is_enforced (__main__.FixtureCompletenessTests.test_b1_release_time_is_enforced) ... ok
+test_blocked_nonpreemptive_best_effort_does_not_claim_deadline_success (__main__.FixtureCompletenessTests.test_blocked_nonpreemptive_best_effort_does_not_claim_deadline_success) ... ok
+test_boolean_is_not_accepted_as_b1_release_time (__main__.FixtureCompletenessTests.test_boolean_is_not_accepted_as_b1_release_time) ... ok
+test_boolean_is_not_accepted_as_time (__main__.FixtureCompletenessTests.test_boolean_is_not_accepted_as_time) ... ok
+test_dependency_violation_is_rejected (__main__.FixtureCompletenessTests.test_dependency_violation_is_rejected) ... ok
+test_duration_mismatch_is_rejected (__main__.FixtureCompletenessTests.test_duration_mismatch_is_rejected) ... ok
+test_explicit_preemptive_counterfactual_schedule_is_valid (__main__.FixtureCompletenessTests.test_explicit_preemptive_counterfactual_schedule_is_valid) ... ok
+test_missing_b1_release_time_is_unknown (__main__.FixtureCompletenessTests.test_missing_b1_release_time_is_unknown) ... ok
+test_missing_capacity_is_unknown (__main__.FixtureCompletenessTests.test_missing_capacity_is_unknown) ... ok
+test_missing_preemption_policy_is_unknown (__main__.FixtureCompletenessTests.test_missing_preemption_policy_is_unknown) ... ok
+test_missing_release_time_is_unknown (__main__.FixtureCompletenessTests.test_missing_release_time_is_unknown) ... ok
+test_missing_task_duration_is_unknown (__main__.FixtureCompletenessTests.test_missing_task_duration_is_unknown) ... ok
+test_missing_task_preemption_policy_is_unknown (__main__.FixtureCompletenessTests.test_missing_task_preemption_policy_is_unknown) ... ok
+test_nominal_nonpreemptive_schedule_is_valid (__main__.FixtureCompletenessTests.test_nominal_nonpreemptive_schedule_is_valid) ... ok
+test_other_capacity_is_out_of_scope (__main__.FixtureCompletenessTests.test_other_capacity_is_out_of_scope) ... ok
+test_overlapping_tasks_are_rejected (__main__.FixtureCompletenessTests.test_overlapping_tasks_are_rejected) ... ok
+test_segments_must_be_chronological (__main__.FixtureCompletenessTests.test_segments_must_be_chronological) ... ok
+test_split_b1_is_rejected_when_nonpreemptive (__main__.FixtureCompletenessTests.test_split_b1_is_rejected_when_nonpreemptive) ... ok
+test_unknown_capacity_is_unknown (__main__.FixtureCompletenessTests.test_unknown_capacity_is_unknown) ... ok
+test_unknown_deadline_is_unknown (__main__.FixtureCompletenessTests.test_unknown_deadline_is_unknown) ... ok
+test_unknown_preemption_policy_is_not_defaulted (__main__.FixtureCompletenessTests.test_unknown_preemption_policy_is_not_defaulted) ... ok
+test_unknown_release_time_is_unknown (__main__.FixtureCompletenessTests.test_unknown_release_time_is_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.001s
+
+OK
+
+EXIT=0
