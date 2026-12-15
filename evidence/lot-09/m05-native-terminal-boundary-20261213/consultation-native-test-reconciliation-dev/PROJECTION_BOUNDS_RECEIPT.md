@@ -120,3 +120,23 @@ GREEN after correction:
 - New boundary tests accept feasible sizes/counts and reject impossible low/high pairs in both summary and raw-detail paths.
 
 Final changed parser blob: `3ea583c7b8359c851c5e843c3b935ed8a1dac6da`. Existing core and previous test blobs remain unchanged. No producer, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains DRAFT; independent review and any rebase/integration remain separate.
+
+## Independent UTF-8 byte-span and page-interval counterexample (15 December 2026)
+
+A third consumer-boundary challenge found two omissions relative to the current M04 producer:
+1. M05 accepted an excerpt whose `end_byte-start_byte` did not equal its UTF-8 byte length.
+2. M05 accepted a page index that did not contain the reported start/end byte interval.
+
+Exact producer source: `jarvis/hermes_document.py` blob `e77afaed5b0722eb708af82a577d1851cda19d8b`, lines 173–198. The producer requires `hi-lo == len(txt.encode("utf-8"))` (line 181), and checks the first/last byte against the first/last canonical page bounds (lines 197–198).
+
+RED on the exact prior M05 parser blob `3ea583c7b8359c851c5e843c3b935ed8a1dac6da`: 2 tests, 0 pass / 2 fail. Both invalid projections returned `summary.kind='reported'` and `canDiscloseProjection=true`. Stdout SHA-256 `da45ae3af639766d8f52fd5e2331ab236ef15a1a42592ddbc4885b231aad1b89`.
+
+Minimal correction: add a UTF-8 byte-length check (rejecting unpaired surrogates) and a page-interval bounds check using the producer's necessary segment bounds. No source bytes are reconstructed and no authenticity claim is added.
+
+GREEN:
+- Node 22.16.0: 29/29 tests PASS, exit 0; stdout SHA-256 `883dff832cc7e6d99bc4ff5a0c36e0308c62df24700b83611f09290cefff7305`.
+- TypeScript 5.8.3 strict check: exit 0, no diagnostics.
+- The 240-code-point multibyte excerpt positive control remains accepted with its correct 300-byte interval across pages 0 and 1.
+- The previous empty-search and segment-geometry regressions remain in the same suite; the exact R07 projection remains accepted.
+
+Final parser blob: `c529f210a6f2e81a8816dcaa30ce305a4aea7eb2`. Updated test blobs: summary `de618301e577cae837b9857fb9e57ea4a79ea9ad`, producer-contract `6815e9bc4d076b4642914da38b3ef1b7bfadc4ba`; bounds and segment-geometry suites unchanged. Red summary blob `fc9882d7a5b962eceb6764cd85d43c67cb88be30`, green summary blob `c7aa66fe703bbb510ce2da2fc8db3befb3993191`. No producer, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains DRAFT; independent review and any rebase/integration remain separate.

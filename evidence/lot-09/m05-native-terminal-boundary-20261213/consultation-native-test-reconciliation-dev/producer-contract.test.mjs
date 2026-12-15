@@ -37,7 +37,8 @@ test('240-code-point excerpt crossing two adjacent pages is accepted', () => {
   const d = structuredClone(base), q = d.searches[0], m = q.matches[0]
   m.excerpt = 'x'.repeat(60) + q.query + 'y'.repeat(170)
   m.column = 61; m.excerpt_start_column = 1; m.excerpt_truncated = true
-  m.start_byte = 100; m.end_byte = 340; m.pages = [0,1]
+  d.source_bytes = 16540; d.segment_count = 2
+  m.start_byte = 16300; m.end_byte = 16540; m.pages = [0,1]
   assert.equal(summarizeProjection(d).kind, 'reported')
   assert.equal(canDiscloseProjection(d), true)
 })
@@ -46,7 +47,8 @@ test('241-code-point excerpt fails closed', () => {
   const d = structuredClone(base), q = d.searches[0], m = q.matches[0]
   m.excerpt = 'x'.repeat(60) + q.query + 'y'.repeat(171)
   m.column = 61; m.excerpt_start_column = 1; m.excerpt_truncated = true
-  m.start_byte = 100; m.end_byte = 341; m.pages = [0,1]
+  d.source_bytes = 16541; d.segment_count = 2
+  m.start_byte = 16300; m.end_byte = 16541; m.pages = [0,1]
   assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
   assert.equal(canDiscloseProjection(d), false)
 })
@@ -56,11 +58,11 @@ test('page spans are limited to one or two contiguous pages', () => {
   two.searches[0].matches[0].pages = [0,1]
   assert.equal(summarizeProjection(two).kind, 'reported')
   const three = structuredClone(base)
-  three.segment_count = 3
+  three.source_bytes = 32766; three.segment_count = 3
   three.searches[0].matches[0].pages = [0,1,2]
   assert.deepEqual(summarizeProjection(three), {kind:'unknown'})
   const gap = structuredClone(base)
-  gap.segment_count = 3
+  gap.source_bytes = 32766; gap.segment_count = 3
   gap.searches[0].matches[0].pages = [0,2]
   assert.deepEqual(summarizeProjection(gap), {kind:'unknown'})
 })
@@ -114,4 +116,22 @@ test('excerpt must contain its literal at the reported column', () => {
   d.searches[0].matches[0].column = 1
   d.searches[0].matches[0].excerpt_start_column = 1
   assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
+})
+
+test('excerpt byte spans and page intervals match producer UTF-8 coordinates', () => {
+  const badSpan = structuredClone(base)
+  badSpan.searches[0].matches[0].end_byte = badSpan.searches[0].matches[0].start_byte + 1
+  assert.deepEqual(summarizeProjection(badSpan), {kind:'unknown'})
+  assert.equal(canDiscloseProjection(badSpan), false)
+  const badPage = structuredClone(base)
+  badPage.searches[0].matches[0].pages = [1]
+  assert.deepEqual(summarizeProjection(badPage), {kind:'unknown'})
+  assert.equal(canDiscloseProjection(badPage), false)
+  const unicode = structuredClone(base), q = unicode.searches[0], m = q.matches[0]
+  unicode.source_bytes = 16600; unicode.segment_count = 2
+  m.excerpt = 'é'.repeat(60) + q.query + 'y'.repeat(170)
+  m.column = 61; m.excerpt_start_column = 1; m.excerpt_truncated = true
+  m.start_byte = 16300; m.end_byte = 16600; m.pages = [0,1]
+  assert.equal(summarizeProjection(unicode).kind, 'reported')
+  assert.equal(canDiscloseProjection(unicode), true)
 })

@@ -34,6 +34,28 @@ function validSegmentGeometry(sourceBytes: unknown, segmentCount: unknown): bool
     && sourceBytes <= segmentCount * M04_DOCUMENT_SEGMENT_BYTES
     && (segmentCount <= 1 || sourceBytes >= (segmentCount - 2) * M04_MIN_SEGMENT_BYTES + M04_DOCUMENT_SEGMENT_BYTES + 1)
 }
+function utf8ByteLength(value: string): number {
+  let bytes = 0
+  for (const ch of value) {
+    const cp = ch.codePointAt(0)!
+    if (cp >= 0xd800 && cp <= 0xdfff) return -1
+    bytes += cp <= 0x7f ? 1 : cp <= 0x7ff ? 2 : cp <= 0xffff ? 3 : 4
+  }
+  return bytes
+}
+function validByteSpan(start: unknown, end: unknown, excerpt: unknown): boolean {
+  return integer(start) && integer(end) && typeof excerpt === 'string'
+    && end > start && end - start === utf8ByteLength(excerpt)
+}
+function validPageByteInterval(start: unknown, end: unknown, pages: unknown): boolean {
+  if (!integer(start) || !integer(end) || !Array.isArray(pages) || pages.length === 0) return false
+  const first = pages[0], last = pages[pages.length - 1]
+  return integer(first) && integer(last)
+    && start >= first * M04_MIN_SEGMENT_BYTES
+    && start < (first + 1) * M04_DOCUMENT_SEGMENT_BYTES
+    && end - 1 >= last * M04_MIN_SEGMENT_BYTES
+    && end - 1 < (last + 1) * M04_DOCUMENT_SEGMENT_BYTES
+}
 function firstLiteralOffset(text: string, query: string): number {
   const hay = Array.from(text), needle = Array.from(query)
   for (let i = 0; i <= hay.length - needle.length; i++) {
@@ -86,7 +108,9 @@ export function summarizeProjection(input: unknown): DocumentSummary {
           || typeof m.excerpt_truncated !== 'boolean'
           || !integer(m.start_byte) || !integer(m.end_byte) || m.start_byte < lastEnd
           || m.end_byte <= m.start_byte || m.end_byte > d.source_bytes
-          || !Array.isArray(m.pages) || m.pages.length === 0 || m.pages.length > M04_MAX_PAGES_PER_MATCH) return unknown()
+          || !validByteSpan(m.start_byte, m.end_byte, m.excerpt)
+          || !Array.isArray(m.pages) || m.pages.length === 0 || m.pages.length > M04_MAX_PAGES_PER_MATCH
+          || !validPageByteInterval(m.start_byte, m.end_byte, m.pages)) return unknown()
       let previous = -1
       for (const page of m.pages) {
         if (!integer(page) || page >= d.segment_count || page <= previous

@@ -1,0 +1,8 @@
+M05 projection byte-span/page-interval regression — RED before correction
+Environment: Node.js v22.16.0; exact M05 parser blob 3ea583c7b8359c851c5e843c3b935ed8a1dac6da; exact M04 fixture blob 979100eaf07db4b9183ea510e83e01c0e26cbf1e; isolated local scratch.
+M04 producer source: hermes_document.py blob e77afaed5b0722eb708af82a577d1851cda19d8b lines 173-198. It requires end_byte-start_byte to equal the UTF-8 byte length of the excerpt and requires the first/last page indices to contain the byte interval.
+Command: node --experimental-strip-types --test byte-span-red.test.mjs
+Result: exit 1; 2 tests, 0 pass / 2 fail.
+Counterexample 1: a 70-byte ASCII excerpt with a 1-byte reported interval was still returned as summary kind='reported' and raw detail disclosable=true.
+Counterexample 2: an excerpt beginning at byte 16,352 was attributed only to page 1, although the producer's minimum page-1 offset is 16,381; it was also reported and detail-disclosable.
+Full stdout SHA-256: da45ae3af639766d8f52fd5e2331ab236ef15a1a42592ddbc4885b231aad1b89
