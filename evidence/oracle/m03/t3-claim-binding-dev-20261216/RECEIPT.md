@@ -62,3 +62,8 @@ A valid SHA can identify bytes while failing to identify the proposition those b
 No product code, tests, ETAT, PR20, PR99, main, runtime, Oracle, Quant, real project, permission, quota, STOP, activation or shared effect was changed. PR99 remains OPEN/DRAFT and touches core/model/supervisor; any T3 implementation on those paths is parked pending reconciliation and a distinct reviewer.
 
 **Next action:** review this evidence and the minimal contract; do not implement against the shared core/supervisor while PR99 remains an unreconciled draft.
+
+
+## Current-main reconciliation after test
+
+After the evidence branch was created from `cc8e7cb1b2cc51aa5a34253c17ab91251b92a173`, main advanced to `3517f7539c86749809ca20394e32d40b6a191202` via an M02 documentation-only commit changing `ETAT.md`. The T3 source/specification blobs were re-read at that newer main and are unchanged: core `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`, supervisor `d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea`, model `7bb5dae15b35432b3efdf552f57cdeb5cb0722b4`, tests/test_core `0303c29c02013be95ea3c1a92c299d8961d25855`, SFD `99a8fec59204f49cb4bcb69516afae1b39f4db23`, strategy `e03be74f55af497bd16dfaa9f65863d69dd3bea7`. The branch remains evidence-only. PR99 is still OPEN/DRAFT and touches core/model/supervisor; no T3 implementation was attempted to avoid overlap.
