@@ -5,6 +5,7 @@
   "candidate_path": "candidate.py",
   "candidate_sha256": "6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393",
   "command": "python3 -I -B benchmark.py",
+  "latest_issue_comment_observed": 7752367318,
   "m02_review_of_r08_guard_observed": false,
   "m06_input_shape_review": {
     "adoption": "PARK_ADOPTION_PENDING_M02_REVIEW_AND_SOURCE_INTEGRATION",
