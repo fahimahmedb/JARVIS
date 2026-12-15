@@ -33,7 +33,7 @@ Observed terminal result: exit 0; exact source Git-blob pins 4/4 before and afte
 - M05 summary remains available for an unknown document extension, but raw-detail disclosure is refused.
 - Challenge: a forged 64-hex `document_sha256` is accepted by `parseConsultation`. This is a shape-only client parser, not source authentication; the result is recorded as a limitation, not treated as a security defect or proof.
 
-Full terminal output and the reproducible witness are committed beside this receipt. `source-pins.json` records the exact source branches, HEADs and blobs.
+**Post-publication reproduction:** fetched `witness.py` from this branch, confirmed its Git blob `03aa4382b655b2a21a012f8a36b78f630d6c3c75`, then executed that exact file in scratch as `python3 witness.py` (PID 1090, exit 0). `terminal.log` records this run. `source-pins.json` records the exact source branches, HEADs and blobs.
 
 ## Limits / decision
 
