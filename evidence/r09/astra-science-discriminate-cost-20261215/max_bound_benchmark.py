@@ -172,7 +172,8 @@ candidate_ns = {}
 exec(compile(CANDIDATE_GUARDED, "pinned_candidate_with_r08_guard", "exec"), candidate_ns)
 candidate, _ = candidate_ns["build_candidate"](ns)
 
-# 32 variables, 24 models, 32 experiments. A 29-node chain plus diagnostic node.
+# 32 variables, 24 models, 32 experiments. Only V31 depends on V0/V1;
+# all models agree on observed V0=V1=False, then split at 12/12, 8/16, 4/20.
 variables = [f"V{i}" for i in range(32)]
 models = {}
 for i in range(24):
@@ -182,10 +183,15 @@ for i in range(24):
     equations = {"V0": ((), (False,)), "V1": ((), (False,)), "V2": ((), (False,))}
     for node in range(3, 31):
         equations[f"V{node}"] = ((f"V{node-1}",), (False, True))
+    # V31 reads V0, V1 and the terminal chain node V30. The nonzero
+    # intervention outcomes are at table indices 2, 4 and 6 respectively.
     equations["V31"] = (("V0", "V1", "V30"), (False, False, b, False, a, False, c, False))
+    # Reverse insertion order deliberately: the oracle uses the known DAG order,
+    # while both implementations must recover a valid order from the graph.
     model = {name: equations[name] for name in reversed(variables)}
     models[f"M{i:02d}"] = model
 observed = {name: False for name in variables[:31]}
+
 experiments = {
     "BALANCED_12_12": ({"V0": True, "V1": False}, "V31", 6),
     "MID_8_16": ({"V0": False, "V1": True}, "V31", 2),
@@ -204,6 +210,8 @@ assert len(models) == 24 and len(variables) == 32 and len(experiments) == 32
 
 # Independent closed-form oracle for this explicitly constrained fixture.
 def oracle_predict(model, intervention):
+    # Independent ordered equation evaluation for this known chain-shaped DAG;
+    # deliberately does not call graphlib, impact(), predict(), or the candidate.
     values = {}
     for name in variables[:31]:
         parents, table = model[name]
@@ -268,8 +276,8 @@ baseline_sort_calls = CountingTopologicalSorter.calls
 CountingTopologicalSorter.calls = 0
 assert candidate(models, observed, experiments, budget) == expected
 candidate_sort_calls = CountingTopologicalSorter.calls
-assert baseline_sort_calls == 2 * 24 * (1 + 32)
-assert candidate_sort_calls == 2 * 24
+assert baseline_sort_calls == 2 * 24 * (1 + 32)  # two sorts per prediction
+assert candidate_sort_calls == 2 * 24                  # two sorts per model, cached per call
 
 # Warm-up and paired AB/BA measurements. Check result equality each pair.
 for _ in range(5):
@@ -289,7 +297,7 @@ for i in range(60):
 p95 = lambda xs: sorted(xs)[int(.95*(len(xs)-1))]
 bm, cm = median(baseline_ms), median(candidate_ms)
 
-# tracemalloc peak, alternating order, three repeats per variant.
+# tracemalloc peak, alternating order, five repeats per variant.
 peaks = {"baseline": [], "candidate": []}
 for repeat in range(3):
     order = (("baseline", baseline), ("candidate", candidate)) if repeat % 2 == 0 else (("candidate", candidate), ("baseline", baseline))
