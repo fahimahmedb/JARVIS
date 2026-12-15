@@ -98,3 +98,7 @@ En sortie, fournir à `corroborate` les propositions vérifiées de M04, clés n
 ## E03–E05/D04 · Expérience, transfert et mémoire
 
 Voir [le protocole, les résultats négatifs et la restauration](LEARNING.md). Le [raccord](astra3/learning.py) traite des épisodes appliqués au choix d’un solveur. Il ne contient pas de nouvelle mémoire. Le rappel effectif d’un reçu M06 reste distinct de l’efficacité d’une règle hors de sa distribution d’origine.
+
+## F01–F06 et B02 · Réfutation, référence exacte et robustesse
+
+La [recherche de contre-exemples](DISCOVERY.md) distingue les régularités observées et une preuve de valeur sur tâches indépendantes. Le [banc chronologique](QUANT.md) suit une règle à travers une rupture synthétique et conserve les pertes. Les deux protocoles ont été publiés avant leurs résultats respectifs.

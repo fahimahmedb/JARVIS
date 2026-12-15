@@ -1,0 +1,9 @@
+test_controlled_family_not_independent_seeds (test_chronology.Chronology.test_controlled_family_not_independent_seeds) ... ok
+test_invalid_even_if_inputs_rehashed (test_chronology.Chronology.test_invalid_even_if_inputs_rehashed) ... ok
+test_missing_repeated_wrong_parent (test_chronology.Chronology.test_missing_repeated_wrong_parent) ... ok
+test_post_selection_plan_drift (test_chronology.Chronology.test_post_selection_plan_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.044s
+
+OK

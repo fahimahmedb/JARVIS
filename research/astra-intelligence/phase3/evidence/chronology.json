@@ -1,0 +1,263 @@
+{
+  "pins": {
+    "731": "425931889ee076c6a059ad4956ff04dc71f7c551a51e8f7f3cc0513b736ec67a",
+    "732": "9b6650c5d9e97765be376fef44d5e045b4a9ddfa2c30ae2765c00996c6f16f41"
+  },
+  "report": {
+    "execution_authorized": false,
+    "promotion": false,
+    "qualification": "UNKNOWN",
+    "status": "SYNTHETIC_ONLY",
+    "panels": {
+      "731": {
+        "chosen": "same",
+        "rules": {
+          "flat": {
+            "development_net": 0,
+            "stable": {
+              "n": 64,
+              "gross": 0,
+              "net": 0,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 0,
+              "losses": 0,
+              "ties": 32
+            },
+            "break": {
+              "n": 64,
+              "gross": 0,
+              "net": 0,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 0,
+              "losses": 0,
+              "ties": 32
+            }
+          },
+          "same": {
+            "development_net": 116,
+            "stable": {
+              "n": 64,
+              "gross": 185,
+              "net": 57,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 21,
+              "losses": 6,
+              "ties": 5
+            },
+            "break": {
+              "n": 64,
+              "gross": -180,
+              "net": -308,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 0,
+              "losses": 32,
+              "ties": 0
+            }
+          },
+          "opposite": {
+            "development_net": -500,
+            "stable": {
+              "n": 64,
+              "gross": -185,
+              "net": -313,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 0,
+              "losses": 32,
+              "ties": 0
+            },
+            "break": {
+              "n": 64,
+              "gross": 180,
+              "net": 52,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 20,
+              "losses": 7,
+              "ties": 5
+            }
+          },
+          "placebo": {
+            "development_net": -162,
+            "stable": {
+              "n": 64,
+              "gross": 77,
+              "net": -51,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 9,
+              "losses": 20,
+              "ties": 3
+            },
+            "break": {
+              "n": 64,
+              "gross": -36,
+              "net": -164,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 4,
+              "losses": 26,
+              "ties": 2
+            }
+          }
+        }
+      },
+      "732": {
+        "chosen": "same",
+        "rules": {
+          "flat": {
+            "development_net": 0,
+            "stable": {
+              "n": 64,
+              "gross": 0,
+              "net": 0,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 0,
+              "losses": 0,
+              "ties": 32
+            },
+            "break": {
+              "n": 64,
+              "gross": 0,
+              "net": 0,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 0,
+              "losses": 0,
+              "ties": 32
+            }
+          },
+          "same": {
+            "development_net": 95,
+            "stable": {
+              "n": 64,
+              "gross": 189,
+              "net": 61,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 22,
+              "losses": 4,
+              "ties": 6
+            },
+            "break": {
+              "n": 64,
+              "gross": -192,
+              "net": -320,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 0,
+              "losses": 32,
+              "ties": 0
+            }
+          },
+          "opposite": {
+            "development_net": -479,
+            "stable": {
+              "n": 64,
+              "gross": -189,
+              "net": -317,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 0,
+              "losses": 32,
+              "ties": 0
+            },
+            "break": {
+              "n": 64,
+              "gross": 192,
+              "net": 64,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 25,
+              "losses": 2,
+              "ties": 5
+            }
+          },
+          "placebo": {
+            "development_net": -179,
+            "stable": {
+              "n": 64,
+              "gross": 21,
+              "net": -107,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 9,
+              "losses": 22,
+              "ties": 1
+            },
+            "break": {
+              "n": 64,
+              "gross": 4,
+              "net": -124,
+              "qualification": "UNKNOWN",
+              "parents": 32,
+              "wins": 6,
+              "losses": 24,
+              "ties": 2
+            }
+          }
+        }
+      }
+    },
+    "sign_tests": {
+      "731/same/stable": 0.0029623061418533325,
+      "731/same/break": 1.0,
+      "731/opposite/stable": 1.0,
+      "731/opposite/break": 0.0095786452293396,
+      "731/placebo/stable": 0.987940227612853,
+      "731/placebo/break": 0.9999957848340273,
+      "732/same/stable": 0.00026676058769226074,
+      "732/same/break": 1.0,
+      "732/opposite/stable": 1.0,
+      "732/opposite/break": 2.823770046234131e-06,
+      "732/placebo/stable": 0.9946630797348917,
+      "732/placebo/break": 0.9998375428840518
+    },
+    "adjusted": {
+      "732/opposite/break": 3.388524055480957e-05,
+      "732/same/stable": 0.002934366464614868,
+      "731/same/stable": 0.029623061418533325,
+      "731/opposite/break": 0.0862078070640564,
+      "731/placebo/stable": 1,
+      "732/placebo/stable": 1,
+      "732/placebo/break": 1,
+      "731/placebo/break": 1,
+      "731/same/break": 1,
+      "731/opposite/stable": 1,
+      "732/same/break": 1,
+      "732/opposite/stable": 1
+    }
+  },
+  "replication": {
+    "unresolved": [
+      "shared:source",
+      "shared:code",
+      "review_overlap",
+      "novelty",
+      "utility",
+      "blind"
+    ],
+    "independent_review_required": true,
+    "N5": "UNKNOWN"
+  },
+  "wall_ns": [
+    8175049,
+    7722876,
+    7955760,
+    7779783,
+    8100868,
+    7486189,
+    8026997,
+    8384807,
+    7669746,
+    8169593,
+    7401951,
+    7591398
+  ],
+  "median_ns": 7867771.5
+}
