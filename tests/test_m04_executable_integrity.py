@@ -181,6 +181,15 @@ class ExecutableIntegrityTests(unittest.TestCase):
         second.symlink_to(first)
         self.assertIsNone(_trusted_executable(first))
 
+    def test_symlink_chain_of_40_is_accepted_by_path_resolver(self):
+        link = self.root / "chain-0"
+        link.symlink_to(self.safe_exe)
+        for index in range(1, 40):
+            next_link = self.root / f"chain-{index}"
+            next_link.symlink_to(link)
+            link = next_link
+        self.assertEqual(_trusted_executable(link), self.safe_exe.resolve())
+
     def test_symlink_chain_over_40_is_refused_by_path_resolver(self):
         link = self.root / "chain-0"
         link.symlink_to(self.safe_exe)
