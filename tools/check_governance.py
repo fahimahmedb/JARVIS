@@ -9,6 +9,12 @@ ACTIVE_ROLE_IDS = tuple(
     [f"M{i:02}" for i in range(1, 7)]
     + [f"R{i:02}" for i in range(7, 10)]
 )
+ACTIVE_ROLE_LABELS = (
+    "M01", "M02", "M03", "M04", "M05", "M06",
+    "R07 — Intégrateur fonctionnel",
+    "R08 — Expérimentateur intellectuel",
+    "R09 — Ingénieur performance système",
+)
 ACTIVE_ROTATION = (
     "M01", "M02", "M03", "M04", "M05", "M06",
     "Ingénieur transverse",
@@ -24,15 +30,20 @@ SKILLS = (
 
 
 def validate_active_roles(text):
-    """Validate populated active role rows and the exact rotation."""
+    """Validate active IDs, reinforcement labels, populated responsibilities and exact rotation."""
     rows = re.findall(
-        r"(?m)^\|\s*(M\d{2}|R\d{2})(?:\s*—[^|]*)?\s*\|\s*([^|]+?)\s*\|",
+        r"(?m)^\|\s*((M\d{2}|R\d{2})(?:\s*—[^|]*)?)\s*\|\s*([^|]+?)\s*\|",
         text,
     )
-    declared = [role_id for role_id, responsibility in rows]
+    labels = tuple(label.strip() for label, _, _ in rows)
+    declared = [role_id for _, role_id, _ in rows]
     errors = []
-    if declared != list(ACTIVE_ROLE_IDS) or any(not responsibility.strip() for _, responsibility in rows):
-        errors.append("active role index incomplete, duplicated, unordered or without responsibility")
+    if (
+        declared != list(ACTIVE_ROLE_IDS)
+        or labels != ACTIVE_ROLE_LABELS
+        or any(not responsibility.strip() for _, _, responsibility in rows)
+    ):
+        errors.append("active role index incomplete, duplicated, mislabeled, unordered or without responsibility")
 
     rotation_matches = list(re.finditer(r"Rotation exacte\s*:\s*([^.]+)\.", text))
     if not rotation_matches:
@@ -95,7 +106,7 @@ def main():
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"PASS governance: 6 jalons, 3 renforts, rotation exacte 10 rôles, {len(SKILLS)} skills, 13 lot IDs, 3 evidence SHA256, relative links")
+    print(f"PASS governance: 6 jalons, 3 renforts, labels de rôle exacts, rotation 10 rôles, {len(SKILLS)} skills, 13 lot IDs, 3 evidence SHA256, relative links")
     return 0
 
 
