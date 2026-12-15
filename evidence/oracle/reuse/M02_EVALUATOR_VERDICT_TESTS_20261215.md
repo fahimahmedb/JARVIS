@@ -20,7 +20,7 @@ Aucun changement au runtime Hermes–Qwen, au transport, au comptage natif, à C
 
 ## Lacune de test identifiée
 
-La stratégie M02 `docs/oracle/m02/04_STRATEGIE_TESTS.md` exige le contrôle déterministe du verdict pour PASS, faux choix sur PARK, refus, score insuffisant, latence et exécution incomplète. Le fichier précédent couvrait le schéma mais pas ces branches de `summarize()`.
+La stratégie M02 `docs/oracle/m02/04_STRATEGIE_TESTS.md` (blob `e71a85f87ca3347bc7db4d8f755a709de05e6986`) exige structure/taille des libellés, identités et témoin sans inférence, puis verdict PASS, faux choix sur PARK, refus, score insuffisant, latence et incomplet. Le SFD `docs/oracle/m02/03_SFD.md` (blob `1cadef94e86a5cd04505f11bfc88dbaf8e52b72f`) fixe 10 cas, 7 SELECT/3 PARK, deux candidats, IDs dérivés du SHA256 et hash du corpus dans la trace. Les tests ajoutés couvrent ces invariants structurels et les branches du verdict, sans inférence.
 
 ## Correction minimale
 
@@ -50,7 +50,7 @@ Blob réel lu en lecture seule sur main : `fixtures/oracle/decision-v1.json`, `0
 
 ## Tests
 
-**Exécution réellement effectuée :** `python -B -m unittest discover -s tests -p test_oracle_decision_benchmark.py -v` dans un scratch local ; 25 scénarios de test, 0 échec, 0 erreur, 0,027 s. Les dix scénarios de schéma initiaux, sept scénarios de verdict, un test de baseline/ordre et sept frontières supplémentaires de schéma (version flottante, type/compte de cas, nombre de libellés, index hors plage, limite UTF-8 512/513 octets) ont tous été exécutés dans le harnais scratch. Le garde `if __name__ == "__main__"` a été replacé après les classes de tests pour que l'exécution directe ne masque pas les sept nouveaux tests.
+**Exécution réellement effectuée :** `python -B -m unittest discover -s tests -p test_oracle_decision_benchmark.py -v` dans un scratch local ; 27 scénarios de test, 0 échec, 0 erreur, 0,025 s. Les dix scénarios de schéma initiaux, sept scénarios de verdict, un test de baseline/ordre, sept frontières supplémentaires de schéma (version flottante, type/compte de cas, nombre de libellés, index hors plage, limite UTF-8 512/513 octets), un test d'identifiants SHA256 dérivés et un test de SHA256 sur les octets exacts du corpus fourni ont tous été exécutés dans le harnais scratch. Le garde `if __name__ == "__main__"` a été replacé après les classes de tests pour que l'exécution directe ne masque pas les sept nouveaux tests.
 
 **Limite exacte de cette exécution :** le harnais scratch utilisait les corps `load_corpus` et `summarize` recopiés depuis le blob candidat exact, avec un adaptateur local des fonctions pures de `jarvis.model` (`strict_json`, `candidates_checked`, `validate_proposal`, `DeterministicBackend`) et `LocalBackend` neutralisé. La fixture utilisée était une reconstruction synthétique de dix cas (7 SELECT/3 PARK), pas les octets exacts du blob publié. Le blob canonique du vrai corpus a été inspecté séparément en lecture seule sur GitHub ; le test `test_checked_in_frozen_corpus_remains_valid` n'a donc pas été exécuté contre les octets réels du checkout complet. Les premiers essais scratch ont rencontré des erreurs de harnais (regex ID mal échappée, résolution vers le premier dossier temporaire, puis import `pathlib` manquant pour les sept tests ajoutés) ; ces erreurs de harnais ont été corrigées avant l'exécution finale verte. Le harnais n'est pas le checkout complet. Le CLI complet `python -B -m tools.oracle_decision_benchmark --check-corpus` a également été exécuté dans le même scratch : code retour 0, `CORPUS_VALID`, 10 cas, `deterministic_first_score=3`, modèle étiqueté `gpt-oss-10.2b-q4-k-m` ; aucune instance `LocalBackend` n'est appelée dans cette branche `--check-corpus`. Le score first=3 confirme 3 choix attendus en première position, 4 en seconde et 3 PARK ; le nouveau test verrouille cette répartition `(3,4,3)` et le score témoin 3/10. Aucun test Oracle, aucune inférence, aucun benchmark Q01–Q05 ni aucune suite complète du projet n'ont été exécutés.
 
@@ -65,11 +65,15 @@ Le code candidat construit une métadonnée avec release, SHA256 du corpus, nomb
 - Les sept nouveaux tests vérifient le calcul de verdict à partir de lignes synthétiques, pas le transport, le modèle, la capture native ni l'intégrité de la machine.
 - Pas de revue indépendante revendiquée ; PR laissée en brouillon.
 
+## Frontière canonique M02 laissée intacte
+
+Main observé `e54cdac764c8e4beafd311bc416219ef026c3173`, ETAT blob `2912ca32ce734291fec115d9a34cbc17ca6197e6`. Le statut M02 courant indique toujours C2 NON_EXECUTED, transfert Hermes historique retrouvé mais destination protégée EACCES et reçu terminal bootstrap UNKNOWN ; l'ETAT interdit de lancer C2 ou de réarmer le claim sur ce constat. Ce lot n'a fait aucune action Oracle/Quant et n'a touché à aucune de ces opérations.
+
 ## Identités GitHub
 
 Branche isolée : `m02/evaluator-verdict-tests-20261215`, créée depuis `21bea668bde75ae85fdb42f1de5b0aac32fff471`.
 - Correctif source : commit `7aad3cff8a911be50121df448e3a3635532fee83`, blob `aa6275f594e97074be1a697d7cfb5945d821b072`.
-- Tests : création commit `61acfdd7108b025759b627ad2bbc451dbcbe6340`, correction du placement du lanceur commit `d3e85b37dd6651df9cf43fd4294c3c90744cabdc`, ajout du témoin ordre/baseline commit `fbc7cb0862aa85618d83f199cba9d5f7cacc997a`, ajout des sept frontières de schéma commit `187af0a4463eee710b65f15d82511124fc7bfbb0`, blob final `a1d24dde5ea519ff8349db972d185b3e754103b5` (25 méthodes).
+- Tests : création commit `61acfdd7108b025759b627ad2bbc451dbcbe6340`, correction du placement du lanceur commit `d3e85b37dd6651df9cf43fd4294c3c90744cabdc`, témoin ordre/baseline commit `fbc7cb0862aa85618d83f199cba9d5f7cacc997a`, frontières de schéma commit `187af0a4463eee710b65f15d82511124fc7bfbb0`, identifiants/hash corpus commit `32a5a42f26daa0a2c69d53deb45cd888127df8d2`, blob final `9579324c2c1a534a24b3be4533cd388aab36bdd9` (27 méthodes).
 - Reçu initial : commit `2c26d0358a402e26326d6d7e71858f382d688cf0` ; reçu consolidé : commit `0c545c502d4b09258c62c03ab259aa20638a6a6e`, blob `a9daf9e532546ca1063a9ce6eb9c60345ff96d38`.
 - PR [#92](https://github.com/fahimahmedb/JARVIS/pull/92) : ouverte en brouillon, non fusionnée, aucun reviewer demandé ; GitHub `mergeable=true`, `clean`. Base à création `21bea668bde75ae85fdb42f1de5b0aac32fff471`. Main courant observé ensuite `e54cdac764c8e4beafd311bc416219ef026c3173`, deux commits en avance dont le seul fichier modifié est `ETAT.md` ; ce fichier n'est pas dans la PR, aucune collision sur les trois fichiers livrés.
 - PR [#91](https://github.com/fahimahmedb/JARVIS/pull/91) fermée sans merge car branche obsolète/divergente et delta `ETAT.md` indésirable.
