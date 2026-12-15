@@ -91,3 +91,8 @@ The witness now asserts that undefined risk remains `None` and that the family-s
 - Current comparison for this evidence-only branch: `support/r08-family-calibration-20261215` is 9 commits ahead / 7 behind; the branch delta remains only the four files under this directory. No rebase or merge; it remains a non-integration evidence branch.
 - Latest R08 issue comment is #7738263912 (G01 terminal). The D04 synthetic family-stratification result is published at #7738024386. The older R08 E03/D04 sequential-holdout claim #7736426917 still has no terminal in the observed issue comments. Old chat activity remains UNKNOWN.
 - Current ETAT continues to leave M02 C2 NON_EXECUTED and Hermes destination/bootstrap unresolved. This synthetic D04 witness does not alter those conditions and does not authorize D01 or N4/N5.
+
+
+## Downstream reference without promotion (2026-12-15 14:27Z)
+
+M06 comment #7738270762 cites this D04 witness as a synthetic counterexample in its procedural-transfer crosswalk and recommends keeping source/holdout, task/family/role, and partial/full success separate, with pooled metrics secondary. The same M06 comment explicitly states that R08 D04 remains synthetic and **unreviewed**. This is evidence of downstream documentary reuse, not an independent review, D04 completion, or adoption. Reviewer and M02/M05 consumer decision remain outstanding.
