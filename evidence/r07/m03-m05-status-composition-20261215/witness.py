@@ -3,7 +3,7 @@ D=pathlib.Path(__file__).parent
 
 def git_blob(path):
     b=path.read_bytes()
-    return hashlib.sha1(f"blob {len(b)}\\0".encode()+b).hexdigest()
+    return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
 pins={
  'src/m03_read_status_dev.py':'daf30ea7c869e448ed07d2ea412f4c8c019427e4',
  'm05/m05-consultation-core.ts':'cc7e45cc1426536651b113f5cff556bc5e5b1139',
@@ -48,10 +48,12 @@ print('M03_STOP_SENTINEL=PASS fleet=PRESENT_OBSERVED barrier=UNKNOWN quiescence=
 wrong=observe(['other','p1','t1'])
 assert wrong['source']=='UNAVAILABLE'
 print('M03_FOREIGN_SCOPE=PASS source=UNAVAILABLE')
+# Preserve source fixture immutability and exact identity after both reads.
 assert git_blob(D/'src/m03_read_status_dev.py')==pins['src/m03_read_status_dev.py']
 assert hashlib.sha256(db.read_bytes()).hexdigest()==source_sha and db.stat().st_ino==st.st_ino
 assert not any(os.path.lexists(str(db)+suffix) for suffix in ('-wal','-shm','-journal'))
 print('M03_SOURCE_POST=PASS inode+sha256+no-sidecars')
+# Compile the exact M05 TypeScript modules and run the actual exported consumer functions.
 cmd=['tsc','--strict','--target','es2022','--lib','es2022,dom','--module','commonjs','--moduleResolution','node','--outDir',str(D/'out'),str(D/'m05/m05-consultation-core.ts'),str(D/'m05/m05-consultation-summary.ts')]
 r=subprocess.run(cmd,capture_output=True,text=True)
 assert r.returncode==0,(r.stdout,r.stderr)
