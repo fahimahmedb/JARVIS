@@ -30,6 +30,8 @@ class FixtureServer:
                 owner.gets.append(self.path)
                 if self.path == "/v1/models":
                     if owner.mode == "bad_models": self.send({"data": [7]})
+                    elif owner.mode == "bad_alias": self.send({"data": [{"id": "wrong-model"}]})
+                    elif owner.mode == "duplicate_json": self.send(None, b'{"data":[],"data":[{"id":"jarvis-qwen35-4b"}]}')
                     else: self.send({"data": [{"id": gate.MODEL}]})
                 elif self.path == "/slots":
                     self.send([7] if owner.mode == "bad_slots" else [{"n_ctx": 65536}])
@@ -95,6 +97,22 @@ class QwenGateRunTests(unittest.TestCase):
             self.assertEqual(server.gets, ["/v1/models", "/slots"])
             self.assertEqual(server.posts, [])
             self.assertEqual(self.verdict(output)["reason"], "SLOT_ENTRY")
+
+    def test_wrong_model_alias_blocks_before_slots(self):
+        with tempfile.TemporaryDirectory() as tmp, FixtureServer("bad_alias") as server:
+            output = str(Path(tmp) / "run.jsonl")
+            self.assertEqual(self.run_gate(server, output), 2)
+            self.assertEqual(server.gets, ["/v1/models"])
+            self.assertEqual(server.posts, [])
+            self.assertEqual(self.verdict(output)["reason"], "MODEL_ALIAS")
+
+    def test_duplicate_model_json_blocks_before_slots(self):
+        with tempfile.TemporaryDirectory() as tmp, FixtureServer("duplicate_json") as server:
+            output = str(Path(tmp) / "run.jsonl")
+            self.assertEqual(self.run_gate(server, output), 2)
+            self.assertEqual(server.gets, ["/v1/models"])
+            self.assertEqual(server.posts, [])
+            self.assertEqual(self.verdict(output)["reason"], "DUPLICATE_JSON_KEY")
 
     def test_existing_output_is_not_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp, FixtureServer() as server:
