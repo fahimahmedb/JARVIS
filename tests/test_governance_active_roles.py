@@ -25,7 +25,7 @@ class ActiveRoleRegistryTests(unittest.TestCase):
         del lines[index]
         self.assertIn(
             "active role index incomplete, duplicated or out of order",
-            validate_active_roles("\\n".join(lines)),
+            validate_active_roles("\n".join(lines)),
         )
 
     def test_duplicate_active_role_is_rejected(self):
@@ -34,13 +34,13 @@ class ActiveRoleRegistryTests(unittest.TestCase):
         lines.insert(index + 1, lines[index])
         self.assertIn(
             "active role index incomplete, duplicated or out of order",
-            validate_active_roles("\\n".join(lines)),
+            validate_active_roles("\n".join(lines)),
         )
 
     def test_legacy_role_names_do_not_substitute(self):
         legacy = (
-            "| owner | Old |\\n| coordinateur | Old |\\n"
-            "| builder | Old |\\n| reviewer | Old |\\n"
+            "| owner | Old |\n| coordinateur | Old |\n"
+            "| builder | Old |\n| reviewer | Old |\n"
             "Rotation exacte : coordinateur"
         )
         errors = validate_active_roles(legacy)
@@ -49,8 +49,8 @@ class ActiveRoleRegistryTests(unittest.TestCase):
 
     def test_missing_transverse_rotation_is_rejected(self):
         broken = re.sub(
-            r"(Rotation exacte\\s*:[^\\n]*)Ingénieur transverse,\\s*",
-            r"\\1",
+            r"(Rotation exacte\s*:[^\n]*)Ingénieur transverse,\s*",
+            r"\1",
             self.roles_text,
         )
         self.assertIn("transverse rotation entry missing", validate_active_roles(broken))
