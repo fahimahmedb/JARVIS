@@ -42,18 +42,21 @@ The allocator constructs the maximin set, then selects `undominated[0]`; the lis
 
 This is a deterministic label-dependence counterexample, not an execution or runtime failure.
 
-## Minimal correction challenged in memory only
+## Self-challenge and corrected minimal candidate
 
-Replace the lexical first-maximin selection with:
-- calculate the intersection of maximin and minimax-regret sets;
-- if exactly one common option exists, select it;
-- otherwise surface `action=preference` with both sets instead of selecting by name.
+The first candidate idea was to select the unique intersection of maximin and minimax-regret. That version was rejected during challenge: it would silently add minimax-regret as a secondary decision criterion even though the caller explicitly supplies `objective="maximin"`.
 
-Local candidate results:
-- original labels: selects B;
-- renamed labels: selects the same underlying balanced profile;
-- two common options: surfaces `action=preference`;
-- `running=False`: still returns STOP;
+Corrected candidate:
+- preserve maximin as the only declared objective;
+- if exactly one non-dominated maximin option remains, select it;
+- if multiple maximin options remain, return `action=preference` with both maximin and minimax-regret sets for inspection; do not choose by label or silently add a secondary preference.
+
+Local candidate results after correction:
+- the counterexample surfaces `action=preference`, maximin=[A,B], minimax-regret=[B];
+- after renaming, it still surfaces `action=preference`, maximin=[A,Z], minimax-regret=[A];
+- a second multi-tie case also surfaces preference;
+- a unique maximin case still selects its sole option B;
+- `running=False` still returns STOP;
 - every output retains `execution_authorized=False`.
 
 No production source, Astra III branch, main, ETAT, PR, caller, model, runtime, Oracle, Quant, project, permission, cost or activation was changed. No STOP, blocked or masked operation was replayed.
