@@ -1,0 +1,11 @@
+MAIN_HEAD=ab678117496213582fa96b401d9023ec11493657
+ETAT_BLOB=5810c7f4763e665624d2cdc06dd4a8b8643dbae0
+COMMAND=/opt/pyvenv/bin/python -I -S -B witness.py
+PID=770
+EXIT=0
+PYTHON_VERSION=3.13.5
+PASS_CANONICAL_UTF8_BOUNDARY=1 pages=2
+PASS_UNDERFILLED_NORMALIZATION=1 original_pages=3 canonical_pages=2
+PASS_FIND=1 PASS_FIND_MANY=1 batch_queries=2
+PASS_NEGATIVES=5 forged_projection absent_quote stale_current mid_transfer_revocation tampered_page
+SCOPE=DEV_SYNTHETIC; copied current-source functions for M04 result + M06 verifier/transfer/receipt; controller, native registry, Git acquisition and recovered citation matcher stubbed
