@@ -58,3 +58,8 @@ CPython 3.13.5 :
 ## Décision et limites
 
 PASS_SCOPE en DEV seulement. PARK jusqu'à revue M03 et intégration par le propriétaire. R08 ne s'auto-approuve pas. Données synthétiques, aucun modèle probabiliste, aucun gain réel revendiqué. Aucun code produit, main, ETAT, PR23, runtime, modèle, Oracle, Quant, projet réel, permission, coût ou activation modifié.
+
+
+## Reconciliation with prior allocation tie-preference evidence (15 Dec 2026)
+
+The earlier branch `support/r08-allocation-tie-preference-20261215` also challenges the same `astra3/allocation.py` terminal selector, but with a different counterexample: label-dependent selection among maximin ties. This branch addresses the separate defect where minimax-regret was computed only among maximin leaders rather than all feasible terminal actions. These are **complementary candidates for one allocation consumer**, not separate integration projects. M03 should review the two contracts together; adoption remains PARK and no candidate is integrated by R08.
