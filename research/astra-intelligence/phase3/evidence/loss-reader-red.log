@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/astra/research/astra-intelligence/phase3/cost_loss.py", line 80, in <module>
+    profile(n) for n in ("tiny","chain","dense","ties","required")
+    ^^^^^^^^^^
+  File "/workspace/astra/research/astra-intelligence/phase3/cost_loss.py", line 38, in profile
+    raise ValueError(ref)
+ValueError: {'status': 'RECONCILE', 'execution_authorized': False, 'quiescence': 'UNKNOWN', 'verified_completion': 'UNKNOWN', 'recheck': ['dev-1', 'dev-10', 'dev-11', 'dev-12', 'dev-13', 'dev-2', 'dev-3', 'dev-4', 'dev-5', 'dev-6', 'dev-7', 'dev-8', 'dev-9'], 'preserve': ['dev-0']}

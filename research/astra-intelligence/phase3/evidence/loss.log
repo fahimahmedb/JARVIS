@@ -1,0 +1,11 @@
+test_combinations_external_oracle (test_loss.Marginal.test_combinations_external_oracle) ... ok
+test_deadline_after_interruption (test_loss.Marginal.test_deadline_after_interruption) ... ok
+test_deceptive_negative_prerequisite_versus_joint_loss (test_loss.Marginal.test_deceptive_negative_prerequisite_versus_joint_loss) ... ok
+test_new_reader_holds_late_ready_edges_in_all_variants (test_loss.Marginal.test_new_reader_holds_late_ready_edges_in_all_variants) ... ok
+test_patch_removable_in_private_copy (test_loss.Marginal.test_patch_removable_in_private_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.768s
+
+OK
+seed=130701 {"feasible": 790, "infeasible": 410, "ties": 69, "forced_impossible": 1170, "omit_impossible": 446}

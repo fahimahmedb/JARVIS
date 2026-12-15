@@ -25,6 +25,7 @@ def source(commit, path, pin):
 
 def module(name, raw):
     mod = types.ModuleType(name)
+    mod.__package__ = name.rpartition(".")[0]
     if name in sys.modules:
         if getattr(sys.modules[name], "_exact_bytes", None) != raw:
             raise RuntimeError(f"refuse shadowed import {name}")
