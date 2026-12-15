@@ -41,6 +41,21 @@ On constructed rows with two synthetic families and a frozen threshold, pooled B
 
 This is a finite synthetic counterexample, not observed model drift, independent family provenance, or a JARVIS result. The R08 receipt explicitly remains unreviewed and does not close R08 E03/D04 claim `#7736426917`; it is not a calibration qualification.
 
+
+## Precision from AFTER and transfer limits
+
+The paper's reported cross-role result is specific, not universal: for its PDF skill, in-role evolution yields +11.7 points for Project Management and +6.2 for Data Science, while applying the evolved skill across PM/DS roles produces losses of 4.8–7.5 points. This is a concrete example of role-specialization, not an estimate for JARVIS or every skill. The paper also distinguishes M1 (partial test progress) from M2 (all tests passed), and its benchmark fixes task-skill annotations so skill-content quality is not confounded with retrieval. The public benchmark keeps verifiers, reference solutions, generators and provenance on the oracle side. Its own limitations are material: technology-sector procedural workflows, automated pytest functional checks, and no direct measure of readability, untested edge cases or user preference. Sources: https://arxiv.org/abs/2606.23127 (sections 2.1–2.3, 4.4, Limitations); https://github.com/DavydenkoGr/AFTER.
+
+## R08 G01 — distinguish individual expertise from collective choice (evidence-only)
+
+R08 G01 terminal: https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7738263912. Exact support branch `support/r08-team-choice-oracle-20261215`, latest HEAD `c963e2d7670f7649b71f230265d5e7706dafc6c3`, base main `21bea668bde75ae85fdb42f1de5b0aac32fff471`; compare is 5 ahead / 0 behind and contains only four evidence paths. Latest receipt blob `92701d8556e0b156a737cd5e82a838a72bb0b704`; witness blob `15f81c86117fc536c2de847da0342eed13047612`; fragment blob `e7bbdeb9a1a236c3cfe5f836f2ac756d1c638e23`; terminal blob `080b9a4beba5274aa7faa59f03b2fbf8bcced1cc`. The fragment was fetched against Astra III source snapshot `44661d5efa3892cd41492a4eeab87c9da9242ea4`, source blob `e473156d8d909c3ccc307eb9da928b2ab7ab143e`; a direct byte comparison confirmed it is exactly source lines 10–105.
+
+The already-executed witness reports 81/81 agreement with an independent per-solo strict coordinatewise-dominance oracle (18 `CONSIDER_TEAM`, 63 `KEEP_SOLO`), plus a four-producer case that returns `PREFERENCE_REQUIRED` rather than choosing arbitrarily. It keeps `execution_authorized=false` and promotion false. The source's `assign` and `effort` are replaced by explicit test doubles; no real resource accounting, held-out statistical gate, human coordination, mission outcome or productivity gain is measured. No distinct reviewer exists; S03 adoption remains with M03.
+
+M06 implication (inference from existing I7.e/I7.h, not a new gate): a collective team's output must not be attributed as an individual's acquired expertise or F29 skill gain. If a future admissible multi-producer mission is evaluated, report individual solo skill competence separately from team-policy value; compare the policy on held-out parent missions against the strongest eligible complete solo baseline, and include real assignment, handoff, reviewer, resource and human coordination costs. This reuses the existing I7.h cost requirement and G01's separation of selection cases from held-out policy evidence. It does not authorize or recommend team dispatch, does not qualify S03, and does not change M06 acceptance criteria.
+
+Decision: `NO_CHANGE_REQUIRED` to M06 product, criteria and F29 status. Consume G01 only as a boundary/counterexample for evidence attribution. G01's finite synthetic result is not a JARVIS productivity result, individual competence proof, or independent review.
+
 ## Minimal future measurement layout (reuse existing criteria)
 
 For the same frozen skill candidate and admitted model:
