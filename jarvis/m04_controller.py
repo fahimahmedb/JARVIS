@@ -13,9 +13,15 @@ from .hermes_document import document_result
 from .memory import DocumentGrant
 
 @contextmanager
-def guarded_document_controller(*, repo, grant, gh, home, token,
+def guarded_document_controller(*, repo, grant, m03_scope, gh, home, token,
                                 max_calls, wall_seconds, is_running, timeout=12.0):
     """Reuse exact GET and projection; share one fail-closed latch for this job.
+
+    m03_scope must be the exact scope value from the trusted M03 status;
+    element 1 is its project identifier. The caller must not derive it from
+    the M04 grant, model or mobile client. This check binds project identity
+    only; it does not prove status freshness, STOP/quiescence, credential
+    isolation or admission.
 
     A false/unknown/exception from the trusted external guard is terminal for
     these callbacks, including refusal before the first GET. A fresh context
@@ -25,6 +31,9 @@ def guarded_document_controller(*, repo, grant, gh, home, token,
     """
     if type(grant) is not DocumentGrant or not callable(is_running):
         raise Refusal("DOCUMENT_CONTROLLER_CONFIG_INVALID")
+    if (type(m03_scope) not in (tuple, list) or len(m03_scope) < 2
+            or type(m03_scope[1]) is not str or m03_scope[1] != grant.project):
+        raise Refusal("DOCUMENT_CONTROLLER_PROJECT_SCOPE")
     revoked = Event()
 
     def running():
