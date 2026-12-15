@@ -1,0 +1,17 @@
+PYTHON 3.13.5 PID 1262 PINS_PRE 8
+test_context_and_rescope (__main__.Seam.test_context_and_rescope) ... RESCOPE old UNKNOWN; fresh single KEEP_SOLO; missing external parent UNKNOWN
+ok
+test_external_dependency (__main__.Seam.test_external_dependency) ... EXTERNAL_DEPENDENCY CONSIDER_TEAM preserve ['b'] blocked ['a', 'x', 'z']
+ok
+test_reachability_grid (__main__.Seam.test_reachability_grid) ... GRAPH_GRID 256 team_incomplete 162 b_independent_a_affected 21
+ok
+test_remaining_resources (__main__.Seam.test_remaining_resources) ... RESOURCE_REDUCTION 3 axes no stale reuse and no fresh team
+ok
+test_stop_and_attestation (__main__.Seam.test_stop_and_attestation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.046s
+
+OK
+PINS_POST 8 METHODS 5 OK True
+PROCESS_EXIT=0

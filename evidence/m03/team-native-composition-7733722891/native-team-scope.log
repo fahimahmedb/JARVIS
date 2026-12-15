@@ -1,0 +1,20 @@
+PYTHON 3.13.5 SQLite 3.46.1 PID 1418 PINS_PRE 12
+test_foreign_parent_scope (__main__.NativeSeam.test_foreign_parent_scope) ... FOREIGN_SCOPE 2/2 redaction and no independent preservation inferred
+ok
+test_invalid_run_and_changed (__main__.NativeSeam.test_invalid_run_and_changed) ... INVALID_RUN plus explicit change invalidates both team outputs
+ok
+test_nominal_graph_not_authority (__main__.NativeSeam.test_nominal_graph_not_authority) ... NOMINAL complete graph; team advisory only; completion/quiescence UNKNOWN
+ok
+test_reader_refusals (__main__.NativeSeam.test_reader_refusals) ... READER_REFUSALS 6/6
+ok
+test_status_not_readiness (__main__.NativeSeam.test_status_not_readiness) ... STATUS boundary unaffected != ready, done != verified completion
+ok
+test_visible_open_dependency (__main__.NativeSeam.test_visible_open_dependency) ... VISIBLE_CLAIM blocked a/x/z, b preserved; stale team proof rejected on re-scope
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.152s
+
+OK
+PINS_POST 12 METHODS 6 OK True
+PROCESS_EXIT=0
