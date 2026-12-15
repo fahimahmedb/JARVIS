@@ -81,6 +81,8 @@ def options(scope, guard=lambda: True):
                 gh="synthetic-gh", home="private-home", token="SYNTHETIC_ONLY",
                 max_calls=12, wall_seconds=20, is_running=guard)
 
+# Negative: mismatched, absent, malformed, or non-sequence scopes fail
+# before the credential-bearing transport is even constructed.
 for scope in (["root", "p2"], ["root", None], ["root"], None, "root/p1"):
     before = len(transport_constructions)
     try:
@@ -90,6 +92,7 @@ for scope in (["root", "p2"], ["root", None], ["root"], None, "root/p1"):
         assert str(exc) == "DOCUMENT_CONTROLLER_PROJECT_SCOPE", (scope, exc)
     assert len(transport_constructions) == before
 
+# Positive: exact project binding works for JSON list and internal tuple.
 for scope in (["root", "p1"], ("root", "p1")):
     opts = options(scope)
     with guarded_document_controller(**opts) as (read, running):
@@ -97,6 +100,7 @@ for scope in (["root", "p1"], ("root", "p1")):
         assert read(opts["grant"], {}) == {"project": "p1"}
     assert running() is False
 
+# Existing STOP and unknown/exception behavior remains fail-closed.
 for guard in (lambda: False, lambda: None, lambda: 1,
               lambda: (_ for _ in ()).throw(RuntimeError("PRIVATE"))):
     before = len(transport_constructions)
