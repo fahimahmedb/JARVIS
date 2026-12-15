@@ -1,0 +1,9 @@
+M05 cross-query byte-gap and line-spacing challenge — RED before correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Pre-fix parser source pin: m05-consultation-summary.ts blob 22a60a3307e3c45807c76eadfa2d4075f5d575af.
+Behavioral harness source SHA-256: 1a8b5b5482d62e637c77b48d9a3e56b96685b724099084b2e0c7fb7e076873f9.
+Test harness SHA-256: 7a0db20e473abb90af52adcea155e74309033860f6fb56740d46c4231db9ae96.
+Command: node --test contract-gap-red2.test.mjs
+Exit: 1; 20 tests, 16 pass / 4 fail.
+The four invalid projections concerned disjoint same-line byte gaps (too short / too long), cross-query line gaps, and adjacent complete lines exceeding the producer upper bound. The exact R07 M04→M05 projection remained a positive control.
+Full stdout SHA-256: 6e716e10a51ccdf81637e23dda436a19d02d204533807fcba70938be2f5ae876.

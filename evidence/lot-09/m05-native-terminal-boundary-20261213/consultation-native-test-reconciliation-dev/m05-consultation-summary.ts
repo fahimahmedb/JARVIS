@@ -86,7 +86,7 @@ export function summarizeProjection(input: unknown): DocumentSummary {
       || d.searches.length < M04_MIN_SEARCHES || d.searches.length > M04_MAX_SEARCHES) return unknown()
   const searches: SearchSummary[] = []
   const queries = new Set<string>()
-  const observed: Array<{ line: number; first: number; excerpt: string; startByte: number; truncated: boolean; query: string; column: number }> = []
+  const observed: Array<{ line: number; first: number; excerpt: string; startByte: number; endByte: number; truncated: boolean; query: string; column: number }> = []
   for (const q of d.searches) {
     if (!record(q) || !validQuery(q.query) || queries.has(q.query)
         || q.selection !== 'LAST_MATCHING_LINES_IN_FILE_ORDER'
@@ -126,21 +126,38 @@ export function summarizeProjection(input: unknown): DocumentSummary {
       }
       const currentChars = Array.from(m.excerpt)
       for (const other of observed) {
-        if (other.line !== m.line) continue
-        if (!m.excerpt_truncated && firstLiteralOffset(m.excerpt, other.query) + 1 !== other.column) return unknown()
-        if (!other.truncated && firstLiteralOffset(other.excerpt, q.query) + 1 !== m.column) return unknown()
         const otherChars = Array.from(other.excerpt)
-        const overlapStart = Math.max(m.excerpt_start_column, other.first)
-        const overlapEnd = Math.min(m.excerpt_start_column + currentChars.length, other.first + otherChars.length)
-        if (overlapStart < overlapEnd) {
-          if (currentChars.slice(overlapStart - m.excerpt_start_column, overlapEnd - m.excerpt_start_column).join('')
-              !== otherChars.slice(overlapStart - other.first, overlapEnd - other.first).join('')) return unknown()
-          const currentByte = m.start_byte + utf8ByteLength(currentChars.slice(0, overlapStart - m.excerpt_start_column).join(''))
-          const otherByte = other.startByte + utf8ByteLength(otherChars.slice(0, overlapStart - other.first).join(''))
-          if (currentByte !== otherByte) return unknown()
+        if (other.line === m.line) {
+          if (!m.excerpt_truncated && firstLiteralOffset(m.excerpt, other.query) + 1 !== other.column) return unknown()
+          if (!other.truncated && firstLiteralOffset(other.excerpt, q.query) + 1 !== m.column) return unknown()
+          const overlapStart = Math.max(m.excerpt_start_column, other.first)
+          const overlapEnd = Math.min(m.excerpt_start_column + currentChars.length, other.first + otherChars.length)
+          if (overlapStart < overlapEnd) {
+            if (currentChars.slice(overlapStart - m.excerpt_start_column, overlapEnd - m.excerpt_start_column).join('')
+                !== otherChars.slice(overlapStart - other.first, overlapEnd - other.first).join('')) return unknown()
+            const currentByte = m.start_byte + utf8ByteLength(currentChars.slice(0, overlapStart - m.excerpt_start_column).join(''))
+            const otherByte = other.startByte + utf8ByteLength(otherChars.slice(0, overlapStart - other.first).join(''))
+            if (currentByte !== otherByte) return unknown()
+          } else if (m.excerpt_start_column + currentChars.length <= other.first) {
+            const gap = other.first - m.excerpt_start_column - currentChars.length
+            const byteGap = other.startByte - m.end_byte
+            if (gap > byteGap || byteGap > 4 * gap) return unknown()
+          } else {
+            const gap = m.excerpt_start_column - other.first - otherChars.length
+            const byteGap = m.start_byte - other.endByte
+            if (gap > byteGap || byteGap > 4 * gap) return unknown()
+          }
+        } else if (m.line > other.line) {
+          const otherEndKnown = !other.truncated || otherChars.length < M04_MAX_EXCERPT_CODEPOINTS
+          if (m.start_byte < other.endByte + (m.line - other.line) + m.excerpt_start_column - 1) return unknown()
+          if (otherEndKnown && m.line === other.line + 1 && m.start_byte > other.endByte + 1 + 4 * (m.excerpt_start_column - 1)) return unknown()
+        } else {
+          const endKnown = !m.excerpt_truncated || currentChars.length < M04_MAX_EXCERPT_CODEPOINTS
+          if (other.startByte < m.end_byte + (other.line - m.line) + other.first - 1) return unknown()
+          if (endKnown && other.line === m.line + 1 && other.startByte > m.end_byte + 1 + 4 * (other.first - 1)) return unknown()
         }
       }
-      observed.push({line:m.line,first:m.excerpt_start_column,excerpt:m.excerpt,startByte:m.start_byte,
+      observed.push({line:m.line,first:m.excerpt_start_column,excerpt:m.excerpt,startByte:m.start_byte,endByte:m.end_byte,
         truncated:m.excerpt_truncated,query:q.query,column:m.column})
       lastLine = m.line; lastEnd = m.end_byte; lastComplete = !m.excerpt_truncated
       if (m.excerpt_truncated) truncated++

@@ -70,3 +70,35 @@ test('rejects contradictory complete excerpts for two queries on the same line',
   assert.equal(a.length,100); assert.equal(b.length,100)
   assert.deepEqual(status(sameLineProjection(a,b)), {summary:'unknown',raw:false})
 })
+
+function disjointProjection(secondStart) {
+  const make=(column,first,excerpt,start)=>({line:1,column,excerpt_start_column:first,excerpt,excerpt_truncated:true,start_byte:start,end_byte:start+240,pages:[0]})
+  const firstText='a'.repeat(60)+'AAA'+'b'.repeat(177), secondText='c'.repeat(60)+'BBB'+'d'.repeat(177)
+  return {...base,source_bytes:900,segment_count:1,searches:[
+    {query:'AAA',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(100,40,firstText,100)]},
+    {query:'BBB',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(400,340,secondText,secondStart)]}
+  ]}
+}
+test('rejects disjoint same-line excerpts whose byte gap is shorter than the column gap',()=>assert.deepEqual(status(disjointProjection(339)),{summary:'unknown',raw:false}))
+test('rejects disjoint same-line excerpts whose byte gap exceeds four bytes per hidden column',()=>assert.deepEqual(status(disjointProjection(600)),{summary:'unknown',raw:false}))
+test('accepts disjoint same-line excerpts at an exact byte-gap boundary',()=>assert.deepEqual(status(disjointProjection(400)),{summary:'reported',raw:true}))
+function crossLineProjection(secondLine,secondStart) {
+  const make=(line,query,start)=>({line,column:1,excerpt_start_column:1,excerpt:query,excerpt_truncated:false,start_byte:start,end_byte:start+1,pages:[0]})
+  return {...base,searches:[
+    {query:'X',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(2,'X',100)]},
+    {query:'Y',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(secondLine,'Y',secondStart)]}
+  ]}
+}
+test('rejects cross-query line gap with insufficient intervening bytes',()=>assert.deepEqual(status(crossLineProjection(4,101)),{summary:'unknown',raw:false}))
+test('accepts cross-query line gap at the minimum byte boundary',()=>assert.deepEqual(status(crossLineProjection(4,103)),{summary:'reported',raw:true}))
+function crossAdjacentProjection(secondStart) {
+  const make=(line,query,start)=>({line,column:1,excerpt_start_column:1,excerpt:query,excerpt_truncated:false,start_byte:start,end_byte:start+1,pages:[0]})
+  return {...base,searches:[
+    {query:'X',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(1,'X',0)]},
+    {query:'Y',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(2,'Y',secondStart)]}
+  ]}
+}
+test('rejects cross-query adjacent complete line beyond the producer upper byte bound',()=>assert.deepEqual(status(crossAdjacentProjection(200)),{summary:'unknown',raw:false}))
+test('accepts cross-query adjacent complete line at the exact upper byte bound',()=>assert.deepEqual(status(crossAdjacentProjection(2)),{summary:'reported',raw:true}))
+const r07 = JSON.parse(readFileSync(new URL('./r07-projection.json', import.meta.url), 'utf8'))
+test('positive control: exact R07 M04-to-M05 projection remains reportable',()=>assert.deepEqual(status(r07),{summary:'reported',raw:true}))

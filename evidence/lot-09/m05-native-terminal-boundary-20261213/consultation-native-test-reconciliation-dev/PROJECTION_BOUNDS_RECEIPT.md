@@ -159,3 +159,20 @@ GREEN on the patched reduced behavioral harness: 12/12 PASS, exit 0. Four positi
 Final candidate parser blob: `22a60a3307e3c45807c76eadfa2d4075f5d575af`. New permanent regression suite blob: `f2fd1650722a203fa527795cd551fe2d282c8271`. RED summary blob `9db7f9a7e03c00d9f6076950bae5ecc2aeae12ee`; GREEN summary blob `83c13b48ca2083ff7df18326ae38152797ad1e26`. The permanent suite imports the actual TypeScript parser and exact fixture; it is committed for execution in the repository's normal test environment. It was not executed against the full TypeScript module in this local batch, and no new full-suite or strict TypeScript pass is claimed.
 
 No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.
+
+## Independent cross-query byte-gap and line-spacing challenge (15 December 2026)
+
+The prior candidate compared same-line overlapping excerpts but did not check disjoint same-line excerpt windows or byte distances across different searches. M04 requires:
+- for disjoint excerpts on the same line, the byte gap to be between one and four bytes per hidden character;
+- across different lines, the byte gap to cover at least the intervening line breaks and omitted prefix;
+- when the preceding line end is known and the next line is adjacent, an upper bound of one newline plus at most four bytes per omitted prefix character.
+
+RED on the local reduced behavioral harness (not byte-identical TypeScript): 20 tests, 16 pass / 4 fail. Invalid examples: same-line disjoint windows with byte gaps too short/too long; cross-query line gap too short; cross-query adjacent complete line too far. The exact R07 projection remains a positive control. RED stdout SHA-256 `6e716e10a51ccdf81637e23dda436a19d02d204533807fcba70938be2f5ae876`; pre-fix harness SHA-256 `1a8b5b5482d62e637c77b48d9a3e56b96685b724099084b2e0c7fb7e076873f9`.
+
+Minimal DEV correction: compare non-overlapping same-line character/byte gaps and apply cross-search line lower/upper byte bounds. The exact R07 synthetic M04 projection (52,412 bytes / 4 segments) passes the updated behavioral harness.
+
+GREEN: 20/20 PASS, exit 0; stdout SHA-256 `86e114b9eeb49a21b72d4935386eae5551a194a6fb750669651ed706a606da96`; patched harness SHA-256 `9d497ba84790eadf7ed0f0dc9e506529d504589d656e0841b12769057dcca8c8`. Test harness SHA-256 `c2e5aa27c929350573ffe1ec7379e2038a50a2ae27b1ec481909d3b5d3726ee4`.
+
+Updated candidate parser blob: `8dcddcb5b15142b7e2acb03a1620a898e5090504`. Updated permanent regression suite blob: `ea52e2a23531f33d19b720c6b6bc2f7ba8338ac7`. RED summary blob `d413dc778ed90a6e67e30c8137b06cf0c14ad3b3`; GREEN summary blob `23f634842a71d7d7a98090e36495a224fd572ad7`. The permanent suite imports the actual TypeScript parser and exact R07 projection, but it was not executed against the full TypeScript module in this local batch; no new full-suite or strict TypeScript pass is claimed.
+
+No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.
