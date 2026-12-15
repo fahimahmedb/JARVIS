@@ -1,0 +1,119 @@
+{
+  "post_hoc": true,
+  "synthetic": true,
+  "attempts": 671,
+  "witnesses": {
+    "equal&tight": {
+      "mutation": "infeasible_padding",
+      "items": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          19,
+          1
+        ]
+      ],
+      "budget": 6,
+      "approx": 3,
+      "oracle": 4
+    },
+    "tie_ratio&tight": {
+      "mutation": "infeasible_padding",
+      "items": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          19,
+          1
+        ]
+      ],
+      "budget": 6,
+      "approx": 3,
+      "oracle": 4
+    },
+    "tight": {
+      "mutation": "infeasible_padding",
+      "items": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          19,
+          1
+        ]
+      ],
+      "budget": 6,
+      "approx": 3,
+      "oracle": 4
+    },
+    "equal&fills": {
+      "mutation": "larger_values",
+      "items": [
+        [
+          3,
+          8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "budget": 4,
+      "approx": 9,
+      "oracle": 10
+    }
+  },
+  "remaining": [],
+  "minimal_cover": {
+    "minimal": [
+      "[[[3,2],[3,2],[4,3],[19,1]],6]",
+      "[[[3,8],[2,5],[2,5],[1,1]],4]"
+    ],
+    "killed": [
+      "equal&fills",
+      "equal&tight",
+      "tie_ratio&tight",
+      "tight"
+    ],
+    "unresolved": []
+  },
+  "wall_ns": 33670098,
+  "promotion": false
+}
