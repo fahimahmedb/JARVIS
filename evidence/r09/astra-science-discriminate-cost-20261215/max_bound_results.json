@@ -103,8 +103,8 @@
   "script_sha256": "6b1d984e75abe2c12dab1449722d3d08b2853b9029d54c05d528fd1b8afcd0df",
   "source_branch": "support/r09-astra-science-discriminate-cost-20261215",
   "source_branch_head_before_publication": "92ea4eed778b7b2016f696304ca3110b20220a0a",
-  "source_etat_blob": "a5f9ac6f68778d1ee6fb6930bf16b56aff0a9e72",
-  "source_main_head": "98786bd085b1d57b3ac2c1df44f1ea8d49cd2f16",
+  "source_etat_blob": "fac61e024d1d9bd26bf8fed90b5932a8b846a0b5",
+  "source_main_head": "d8197626e673ef6f91d9372c87bdf6d221765bf8",
   "terminal_path": "max_bound_terminal.log",
   "terminal_sha256": "03781ba47a5cde14eeaddbb915e423285e76195987362f3e1dd7c26c7ad19d5c"
 }
