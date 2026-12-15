@@ -34,7 +34,7 @@ Résultats :
 
 Le contre-exemple du cache de disponibilité montre qu'une ancienne liste ready contenant A2 pourrait autoriser à tort son exécution après l'arrivée de P. La disponibilité doit donc être recalculée après l'événement matériel, avant tout effet.
 
-Le premier libellé de journal annonçait 11/11 alors que le script contient 12 assertions. Cette incohérence a été corrigée en 12/12, puis le script a été réexécuté avant publication. Aucun critère produit n'a été changé.
+La première sortie locale annonçait 11/11 avant toute publication, alors que le script contient 12 assertions. Cette incohérence a été corrigée en 12/12, puis le script a été réexécuté avant publication. Aucun critère produit n'a été changé.
 
 ## Limite de la fixture
 
