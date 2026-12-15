@@ -1,0 +1,74 @@
+{
+  "decision": "PARK_STREAMING_VARIANT_UNLESS_REAL_MEMORY_PRESSURE",
+  "source_pins": {
+    "main_base": "21bea668bde75ae85fdb42f1de5b0aac32fff471",
+    "memory_py_blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "hermes_document_py_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "max_document_bytes": 1048576
+  },
+  "correctness": {
+    "python": "3.13.5",
+    "documents": 514,
+    "baseline_equivalent_outputs": 3598,
+    "independent_utf8_byte_oracle_queries": 3598,
+    "stop_cases_passed": [
+      "small document",
+      "64 KiB multi-line",
+      "1 MiB Unicode",
+      "single long line"
+    ],
+    "repository_test_suite_executed": false,
+    "live_consumer_executed": false
+  },
+  "inner_projection_vs_shared_join_candidate": {
+    "method": "80 AB/BA pairs per profile and query count, 10 groups",
+    "time_delta_pct_slower": {
+      "64k_ascii_3q": 25.27,
+      "64k_ascii_4q": 47.52,
+      "256k_ascii_3q": 45.84,
+      "256k_ascii_4q": 11.41,
+      "1m_ascii_3q": 5.81,
+      "1m_ascii_4q": 3.98,
+      "256k_unicode_3q": 23.4,
+      "256k_unicode_4q": 18.41,
+      "1m_unicode_3q": 11.64,
+      "1m_unicode_4q": 13.13
+    },
+    "tracemalloc_peak_reduction_pct": {
+      "64k_ascii": 67.3,
+      "256k_ascii": 91.77,
+      "1m_ascii": 97.94,
+      "256k_unicode": 93.14,
+      "1m_unicode": 98.28
+    }
+  },
+  "full_document_result_vs_shared_join_candidate": {
+    "method": "60 AB/BA pairs per profile and query count, 10 groups; source-copied controller/page verifier; synthetic reader",
+    "time_delta_pct_slower": {
+      "64k_ascii_3q": 4.85,
+      "64k_ascii_4q": 6.08,
+      "256k_ascii_3q": 3.77,
+      "256k_ascii_4q": 22.31,
+      "1m_ascii_3q": 13.39,
+      "1m_ascii_4q": 5.11,
+      "256k_unicode_3q": 11.39,
+      "256k_unicode_4q": 17.11,
+      "1m_unicode_3q": 10.45,
+      "1m_unicode_4q": 10.79
+    },
+    "full_controller_tracemalloc_peak_reduction_pct": {
+      "64k_ascii": 0,
+      "256k_ascii": 0,
+      "1m_ascii": 0,
+      "256k_unicode": 57.47,
+      "1m_unicode": 58
+    }
+  },
+  "limits": [
+    "Python tracemalloc only, not RSS.",
+    "Streaming scan is slower in all ten inner groups and all ten full-controller groups by median.",
+    "Full-controller memory benefit appears for Unicode fixtures but not ASCII fixtures.",
+    "No actual memory pressure or concurrency constraint was observed.",
+    "Single str.find remains non-preemptible for the full line, up to 1 MiB."
+  ]
+}
