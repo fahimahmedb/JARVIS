@@ -176,3 +176,17 @@ GREEN: 20/20 PASS, exit 0; stdout SHA-256 `86e114b9eeb49a21b72d4935386eae5551a19
 Updated candidate parser blob: `8dcddcb5b15142b7e2acb03a1620a898e5090504`. Updated permanent regression suite blob: `ea52e2a23531f33d19b720c6b6bc2f7ba8338ac7`. RED summary blob `d413dc778ed90a6e67e30c8137b06cf0c14ad3b3`; GREEN summary blob `23f634842a71d7d7a98090e36495a224fd572ad7`. The permanent suite imports the actual TypeScript parser and exact R07 projection, but it was not executed against the full TypeScript module in this local batch; no new full-suite or strict TypeScript pass is claimed.
 
 No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.
+
+## Independent complete same-line excerpt containment challenge (15 December 2026)
+
+A final same-line check found that the candidate accepted two excerpts both marked complete, with the same byte start and matching overlapping characters, but different total lengths (100 versus 120). A complete excerpt represents the entire line; M04 requires the other excerpt's full character/byte interval to be contained and its completeness state to agree with the shared full-line length.
+
+RED on the reduced behavioral harness: 21 tests, 20 pass / 1 fail. The invalid pair remained `reported` and raw-detail disclosable. RED stdout SHA-256 `99c21238f63dca6fbe17c0323cecd0dabd1745781bf5a49a47f2215e71ab5f04`.
+
+Minimal correction: when either same-line excerpt is complete, enforce containment of the other excerpt's column and byte interval, equality of the derived complete/incomplete state, and the other query's reported first column.
+
+GREEN on the reduced behavioral harness: 21/21 PASS, exit 0; stdout SHA-256 `9dd4526e131bd97573a0608c20e075c09f41d4879f4c8095c41ca8dbb654ee55`. The exact R07 projection and prior same-line overlap, disjoint-gap, and cross-line positive controls remain accepted.
+
+Updated candidate parser blob: `5a10f54a1e4072335e710360d0d10eda6a5c823a`. Updated permanent regression suite blob: `b1fe5209e7b6fb8cc749dae8dbc16e722d5ba008`. RED summary blob `f0f714081409aac1c2e3443776daed207b55f6f3`; GREEN summary blob `2f2c06776cda9287db50a9aacc87a4d4a56ad759`. The full TypeScript module and complete M05 suite were not executed in this batch; no TypeScript strict pass is claimed.
+
+No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.

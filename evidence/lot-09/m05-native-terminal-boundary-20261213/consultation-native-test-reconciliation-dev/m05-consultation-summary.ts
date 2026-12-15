@@ -128,8 +128,16 @@ export function summarizeProjection(input: unknown): DocumentSummary {
       for (const other of observed) {
         const otherChars = Array.from(other.excerpt)
         if (other.line === m.line) {
-          if (!m.excerpt_truncated && firstLiteralOffset(m.excerpt, other.query) + 1 !== other.column) return unknown()
-          if (!other.truncated && firstLiteralOffset(other.excerpt, q.query) + 1 !== m.column) return unknown()
+          if (!m.excerpt_truncated) {
+            if (other.first + otherChars.length > m.excerpt_start_column + currentChars.length || other.endByte > m.end_byte) return unknown()
+            if ((!other.truncated) !== (other.first === 1 && otherChars.length === currentChars.length)) return unknown()
+            if (firstLiteralOffset(m.excerpt, other.query) + 1 !== other.column) return unknown()
+          }
+          if (!other.truncated) {
+            if (m.excerpt_start_column + currentChars.length > other.first + otherChars.length || m.end_byte > other.endByte) return unknown()
+            if ((!m.excerpt_truncated) !== (m.excerpt_start_column === 1 && currentChars.length === otherChars.length)) return unknown()
+            if (firstLiteralOffset(other.excerpt, q.query) + 1 !== m.column) return unknown()
+          }
           const overlapStart = Math.max(m.excerpt_start_column, other.first)
           const overlapEnd = Math.min(m.excerpt_start_column + currentChars.length, other.first + otherChars.length)
           if (overlapStart < overlapEnd) {

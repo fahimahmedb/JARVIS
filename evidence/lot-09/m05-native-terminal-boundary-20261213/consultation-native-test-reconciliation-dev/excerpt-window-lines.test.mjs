@@ -102,3 +102,16 @@ test('rejects cross-query adjacent complete line beyond the producer upper byte 
 test('accepts cross-query adjacent complete line at the exact upper byte bound',()=>assert.deepEqual(status(crossAdjacentProjection(2)),{summary:'reported',raw:true}))
 const r07 = JSON.parse(readFileSync(new URL('./r07-projection.json', import.meta.url), 'utf8'))
 test('positive control: exact R07 M04-to-M05 projection remains reportable',()=>assert.deepEqual(status(r07),{summary:'reported',raw:true}))
+
+function mismatchedCompleteProjection() {
+  const first='x'.repeat(29)+'AAA'+'y'.repeat(68)
+  const second=first+'z'.repeat(20)
+  const make=(column,excerpt)=>({line:1,column,excerpt_start_column:1,excerpt,excerpt_truncated:false,start_byte:0,end_byte:excerpt.length,pages:[0]})
+  return {...base,source_bytes:200,segment_count:1,searches:[
+    {query:'AAA',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(30,first)]},
+    {query:'y',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(33,second)]}
+  ]}
+}
+test('rejects two supposedly complete excerpts of different lengths for the same line',()=>{
+  assert.deepEqual(status(mismatchedCompleteProjection()),{summary:'unknown',raw:false})
+})
