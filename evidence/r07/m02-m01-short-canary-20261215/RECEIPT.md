@@ -1,6 +1,6 @@
 # R07 — M02 accounting projection → M01 short-projection reader (DEV)
 
-**Decision:** `PASS_SCOPE_M02_ACCOUNTING_PROJECTION_TO_M01_SHORT_READER_COMPOSITION` / `BLOCK_CURRENT_MAIN_CONSUMER` / `PARK_ADOPTION`.
+**Decision:** `PASS_SCOPE_M02_ACCOUNTING_PROJECTION_TO_M01_SHORT_READER_COMPOSITION` / `PARK_OPTIONAL_READER_ADOPTION` / `NO_CHANGE_REQUIRED_MAIN`.
 
 ## Canon and source identities
 
@@ -10,7 +10,7 @@
 - Executed M02 function: `accounting_observation`, extracted from that pinned source; executed function excerpt SHA256 `ad6902337044e434984adaba91fff54c09d5c525c4c1a3fc42a0c29c40d0829f`. The full M02 source blob pin is the GitHub-returned blob above; the witness separately pins the executed excerpt.
 - M01 consumer candidate: `tools/m01_context_accounting.py`, PR84 branch `m01/short-projection-diagnostic-20261215`, HEAD `8d134385cd4d9f8c95a4b21c48eefc76e5f8d9ed`, Git blob `5c99007f563698e59205cdbd79e186a72dd911b0` (recomputed by the witness).
 - PR84 remains OPEN/DRAFT and is 1 commit ahead / 7 behind current main. M02 source branch is 10 ahead / 224 behind current main. Neither candidate is on main.
-- Current-main M01 baseline remains `tools/m01_context_accounting.py` blob `f2b8667124f32f1c7d41c69c6ca197f0e7837395`; static source inspection confirms it has no `inspect_short_projection`. No current-main consumer adoption is claimed.
+- Current-main M01 baseline remains `tools/m01_context_accounting.py` blob `f2b8667124f32f1c7d41c69c6ca197f0e7837395`; static source inspection confirms it has no `inspect_short_projection`. The existing `inspect_chat` baseline path remains available; this optional reader is not a current-main requirement.
 
 ## Reuse boundary
 
@@ -31,9 +31,9 @@
 
 This was a pure-function/CLI composition using synthetic response bytes. No model, socket, HTTP request, Oracle host, real project, credential, permission, cost, activation or production runtime was touched. It does not prove prompt provenance, absence of truncation, model context capacity, response authenticity, quality or real mission usefulness. The consumer deliberately reports both hashes as unverified.
 
-**PASS** is limited to the DEV candidate-to-candidate interface. **BLOCK** current-main consumption because PR84's reader is not in main. **PARK** adoption until M02's source and M01 PR84 are reconciled onto current main and independently reviewed. Do not merge either candidate from this receipt; do not modify `main` or `ETAT.md`.
+**PASS** is limited to the DEV candidate-to-candidate interface. **PARK** adoption of the optional reader until PR84 is reconciled onto current main and independently reviewed, and the M02 producer source is similarly integrated. **NO_CHANGE_REQUIRED** for current main: its existing baseline reader remains unchanged and this receipt identifies no defect in that path. Do not merge either candidate from this receipt; do not modify `main` or `ETAT.md`.
 
-Next R07 action, only after the source reaches main: rerun this consumer against the current-main source pins; do not replay the M02 producer tests already covered by its receipt.
+Next R07 action, only after the candidate source reaches main: rerun this consumer against current-main source pins; do not replay the M02 producer tests already covered by its receipt.
 
 ## Reproducer and terminal
 
