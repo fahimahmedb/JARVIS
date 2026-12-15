@@ -29,11 +29,12 @@
   },
   "m03_reused": {
     "branch": "support/r07-m03-m05-status-composition-20261215",
-    "branch_head": "912f2ff71b98a32b07d9d448bf770d2ae9df6f4a",
     "reader_blob": "daf30ea7c869e448ed07d2ea412f4c8c019427e4",
     "status_file": "m03-status.json",
     "status_sha256": "c9d3da1aa9a424d7d01203d3200ddfcae6d6fbf0bb04b7ed2a1db7b5402dca32",
-    "status_git_blob": "a6e52b6e004991a7dc8fc83db137aa5af74dbe83"
+    "status_git_blob": "a6e52b6e004991a7dc8fc83db137aa5af74dbe83",
+    "branch_head_at_status_capture": "912f2ff71b98a32b07d9d448bf770d2ae9df6f4a",
+    "branch_current_head_after_merge": "80b80489353fd3df62ecd8834fd7e3e51f6b19c5"
   },
   "m05": {
     "branch": "dev/m05-native-terminal-boundary-20261213",
