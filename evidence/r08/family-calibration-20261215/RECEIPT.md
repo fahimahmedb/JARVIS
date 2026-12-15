@@ -54,13 +54,23 @@ Command: `python3 -I -B witness.py`.
 
 Environment: CPython 3.13.5, isolated local Linux container, standard library only. The runner loads the exact extracted source fragment after checking its SHA-256, executes the pinned function, then compares pooled and family-separated reports. It also checks the 101-point cancellation grid. Exit status 0; stderr empty.
 
-- Witness Git blob expected after publication: `73cadb8db8bed39fc82db47dc53eaa575c2ba669`.
+- Witness Git blob expected after publication: `957c5a300b5f2639150af6a635063ca402d1e8da`.
 - Fragment Git blob: `b635c79e5679249dc8d739fa4be8e6d8e4cf5bde`.
-- Terminal log SHA-256: `cf4235d49a84cf6f909a764ddd33e2b0e50594efa7f27a62a67fd7cd245f9306`.
-- Terminal log Git blob expected after publication: `3b7043cd5c84d6c4e2cb0a012ab38ba2634ffc51`.
+- Terminal log SHA-256: `70b88c6776b742861642ab80901b73858d48c44a840472d265d3ca65754aff03`.
+- Terminal log Git blob expected after publication: `d335944e6ae0a83d8950ca7c7edb9a34d352c9ae`.
 
 ## Limits and review
 
 The test proves only a finite synthetic reporting counterexample. It does not show that any deployed model has drifted, that the two fixture families are independent, or that Brier score is generally uninformative. The calibration residual is a descriptive diagnostic, not a significance test. Threshold and sample sizes were fixed by construction, not selected from outcomes.
 
 No distinct reviewer has reviewed this candidate; R08 does not self-qualify it. Integration remains with M02/M05. No changes to main, ETAT, runtime, models, Oracle, Quant, credentials, permissions, budget, services or projects. No STOP, blocked or masked operation replayed.
+
+
+## Addendum — family-level abstention and refusal guard
+
+A second fixture was added under the same frozen threshold (t=0.5), with 1,000 rows per family and (p=0.4) for every row:
+- Family A: all rows answerable but abstained; 1,000 false refusals, zero correct abstentions, coverage 0%, risk `None`.
+- Family B: all rows unanswerable and correctly abstained; zero false refusals, 1,000 correct abstentions, coverage 0%, risk `None`.
+- Pooled output: 1,000 false refusals and 1,000 correct abstentions, coverage 0%, risk `None`. Without the family split, the aggregate does not identify which family bears the false refusals.
+
+The witness now asserts that undefined risk remains `None` and that the family-specific refusal counts remain distinct. The exact local witness bytes were re-read and matched the published witness Git blob `957c5a300b5f2639150af6a635063ca402d1e8da`; the terminal log is Git blob `d335944e6ae0a83d8950ca7c7edb9a34d352c9ae`, SHA-256 `70b88c6776b742861642ab80901b73858d48c44a840472d265d3ca65754aff03`. Both execution and publication now refer to the same witness bytes.
