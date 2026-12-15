@@ -1,0 +1,89 @@
+# R09 — Astra III `science.discriminate` call-local graph-order reuse
+
+Date: 15 December 2026  
+Disposition: `PASS_SCOPE_SYNTHETIC_COST_CHARACTERIZATION` / `CANDIDATE_DEV_ONLY` / `PARK_ADOPTION_PENDING_R08_INPUT_SHAPE_GUARD_AND_M02_REVIEW`
+
+## Canon and ownership
+
+- Base `main` HEAD: `7d86fa7dc1986e12499b663cddb76a9461ca79d7`.
+- Base `ETAT.md` blob: `06f095970f0e0e7cac9d866c618e2a36099c5ef7`.
+- `MANDAT.md`: `7e70cc8ad2c11bf31135ba49f27c8f24862b2224`.
+- `AGENTS.md`: `60aacdfab4617ce65fbb07360c2ab221e604d411`.
+- R09 role: `bb8e81d935304495ef76dc14297d2fe34375e3c7`.
+- R08 source support branch HEAD: `594c56e35734355a73ad24485d5651797edbb037`.
+- R08 witness blob: `a7fe9e271085b75c147ec75eec52d0219ac1734a`.
+- Astra III research snapshot: `44661d5efa3892cd41492a4eeab87c9da9242ea4`.
+- Astra `science.py` blob: `71a281f1179d338ce9fe873266b0b865b94824fa`.
+- Astra `strategy.py` blob: `37b5a6e3e5b631ede7cb9b7160a07f8571165e9e`.
+- M06 consumer review #7739979470: branch HEAD `40a3c0e79cabf6739d335058c1b663e2e5fbb289`, receipt blob `dd5463688bf4975f87a49a66942ea548ea2d3c95`.
+
+R09 did not modify the R08 branch, Astra research branch, `main`, `ETAT.md`, any PR, model, runtime, Oracle, Quant service, project data, permission, or activation. This support branch contains evidence and a development-only candidate only.
+
+## Question and minimal candidate
+
+The pinned `discriminate` calls `predict` for each compatible model's baseline and again for each affordable experiment. `predict` rebuilds and validates the same model graph and performs two topological sorts per call (`impact(...).static_order()` and its own `TopologicalSorter.static_order()`).
+
+The candidate caches only the validated topological order and its ordered parent signature **inside one `discriminate` invocation**, keyed by the equation dictionary identity. It reuses the order only while the same dictionary, key set and parent tuples remain; a changed graph is revalidated and re-sorted. It does not cache predictions, tables, outputs or state across invocations. Table shape/type checks and intervention validation still run for every prediction. The existing public `predict` function is not changed.
+
+The candidate is not an Astra source patch and is not integrated.
+
+## Source pin verification
+
+`bench.py` embeds the exact `require` / `natural` / `label` / `impact` / `frontier` and `predict` / `discriminate` fragments from the R08 witness and verifies their SHA-256 before compiling:
+
+- helpers fragment SHA-256: `4e8220e92a03c62a9c3c9a11fcfbbb480d14d9698036595c03130a335f49ecbc`.
+- science fragment SHA-256: `dcd04299df23193fb8e79cb5a59cbcecb38efee9e08067ca20cd4000ae90c01a`.
+
+This is exact fragment reuse, not execution of the full Astra package/import graph.
+
+## Tests and measurements actually executed
+
+Runtime: Python `3.13.5`, Linux x86_64, isolated scratch. Command: `python3 -I -B bench.py`; process exit `0`.
+
+- 500 new deterministic baseline/candidate equivalence scenarios: PASS.
+- 160 independent finite-assignment oracle scenarios (2–5 variables, 1–8 models, 0–8 experiments): PASS.
+- 8 malformed/refusal parity cases: PASS.
+- 3 cache mutation challenges (changed graph/cycle, invalid table, valid restoration): PASS.
+- M06 malformed-input challenge preserved exactly: `models={"M1": None}` raises the same `AttributeError: 'NoneType' object has no attribute 'keys'` in baseline and candidate. This is a pre-existing issue, not fixed by R09.
+- 120 AB/BA paired timing comparisons per profile, 360 total; candidate won `360/360` pairs. Median and p95:
+
+| Profile | Baseline median | Candidate median | Median gain | Saved per call | Baseline p95 | Candidate p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| 5 variables / 8 models / 8 experiments | 1.795678 ms | 0.464143 ms | 74.15% | 1.331536 ms | 2.076273 ms | 0.578376 ms |
+| 16 variables / 16 models / 16 experiments | 24.198097 ms | 5.311931 ms | 78.05% | 18.886167 ms | 28.625118 ms | 6.286586 ms |
+| 32 variables / 24 models / 32 experiments | 154.096946 ms | 28.481164 ms | 81.52% | 125.615781 ms | 191.608585 ms | 37.129098 ms |
+
+Instrumented `TopologicalSorter.static_order()` calls:
+- 5v/8m/8e: `144 → 16` (`−88.89%`).
+- 32v/24m/32e: `1,584 → 48` (`−96.97%`).
+
+Memory observations:
+- `tracemalloc` peak (median of five alternating measurements; not RSS): 5v `9,920 → 11,064 B` (`+1,144 B`); 16v `15,208 → 56,448 B` (`+41,240 B`); 32v `21,216 → 33,880 B` (`+12,664 B`).
+- Shallow retained cache objects (cache dict/value/order/signature tuples only; excludes existing input models and referenced keys/parent tuples): 5v `2,144 B`; 16v `7,032 B`; 32v `16,912 B`.
+
+The `tracemalloc` peak is noisy and not an RSS measurement. The retained-object sizes show the actual call-local cache object footprint separately; neither measure is a device/RSS profile.
+
+## Challenge and disposition
+
+M06 review #7739979470 found that `discriminate` reads `next(iter(models.values())).keys()` before checking that every model value is a dictionary. The malformed input above therefore raises `AttributeError`. R09 deliberately preserves this behavior and does not add the guard because the correction belongs to R08. M02 review has not been observed at the latest issue check.
+
+The performance gain is strong in these synthetic profiles, but the 16/32-variable cases exceed the R08 witness's tested 2–5 variable domain (although they remain within the function's declared bounds). The 5v/8m/8e profile matches the R08 witness maximum; its absolute saving is about `1.33 ms` per call. Actual invocation frequency, mission-level contribution, full package/import behavior and runtime resource use remain `UNKNOWN`.
+
+Decision: keep this as a development-only candidate. `PARK_ADOPTION_PENDING_R08_INPUT_SHAPE_GUARD_AND_M02_REVIEW`. Do not infer a real mission gain or authorize execution. After the input-shape correction and M02 review, the consuming owner can decide whether to integrate; R09 can measure the composed path only after a real admitted consumer and mission profile exist.
+
+## Reproduction bundle
+
+`bundle.tar.gz.b64` contains:
+- `candidate.py`
+- `bench.py`
+- `RESULTS.json`
+- `terminal.log`
+
+Local file hashes:
+- `candidate.py` SHA-256 `6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393`.
+- `bench.py` SHA-256 `172627503f70d5768330ea550d370fd05de937a47cfc6c6e902d3798a7f77fc2`.
+- `RESULTS.json` SHA-256 `9b580ad5616047fd571ad65f8a95bcf4ec63e00680b16536882df7cce56b9aea`.
+- `terminal.log` SHA-256 `b53f737f4e7d7776799d8b10469b33aa241524255797a9d9f239ed3ad2f00dbe`.
+- Compressed tar archive SHA-256 `d5054c9a7293a96f3bfc5234f28ef37ae3cd5964024386bc4eea6bd0aa491256`.
+
+The isolated Python startup emitted an unrelated `artifact_tool` spreadsheet warmup warning to stderr; the benchmark process still exited `0`, produced the results JSON and passed all assertions. The warning is retained in `terminal.log`, not silently discarded.
