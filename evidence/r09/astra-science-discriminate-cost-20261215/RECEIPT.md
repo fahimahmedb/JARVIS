@@ -81,9 +81,9 @@ Decision: keep this as a development-only candidate. `PARK_ADOPTION_PENDING_R08_
 
 Local file hashes:
 - `candidate.py` SHA-256 `6eba78c2c2cc8aa8ac39396f9b13885c7c5cf5339231dfaa4cb3092fefb18393`.
-- `bench.py` SHA-256 `172627503f70d5768330ea550d370fd05de937a47cfc6c6e902d3798a7f77fc2`.
-- `RESULTS.json` SHA-256 `9b580ad5616047fd571ad65f8a95bcf4ec63e00680b16536882df7cce56b9aea`.
-- `terminal.log` SHA-256 `b53f737f4e7d7776799d8b10469b33aa241524255797a9d9f239ed3ad2f00dbe`.
+- `bench.py` SHA-256 `4a2d8d47ed21cc51a25db5a769f4e40f605e7dd0336204971d3c0d9a1701542e`.
+- `RESULTS.json` SHA-256 `acc7dca7972adb6b42f86b0188e6e06e18c83a52e0185a762bedaaa212932c12`.
+- `terminal.log` SHA-256 `1963faadbc51c7f59167edd4a488b154b8e419bb90672c29b408998c0b7a8073`.
 - Compressed tar archive SHA-256 `d5054c9a7293a96f3bfc5234f28ef37ae3cd5964024386bc4eea6bd0aa491256`.
 
 The isolated Python startup emitted an unrelated `artifact_tool` spreadsheet warmup warning to stderr; the benchmark process still exited `0`, produced the results JSON and passed all assertions. The warning is retained in `terminal.log`, not silently discarded.
