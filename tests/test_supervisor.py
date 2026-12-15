@@ -164,4 +164,76 @@ class SupervisorTests(unittest.TestCase):
         with self.assertRaisesRegex(Refusal,"ORIGIN"):
             self.store.provenance(ident)
 
+
+    def test_escalation_records_request_and_admits_only_catalogued_alternative(self):
+        a,_,_=self.create("a",two=False)
+        b,_,bspecs=self.create("b",two=False)
+        alternative=task_id("b",bspecs[0])
+        escalation={"request":"A: external deployment","reason":"outside the admitted envelope",
+                    "required_data":["OWNER approval","resource grant"]}
+        proposal={"decision":"ESCALATE","alternative_task_id":alternative,"escalation":escalation}
+        result=Supervisor(self.store,[a,b],Backend(lambda _:proposal)).cycle()
+        self.assertEqual(result["admission"]["status"],"ESCALATED_ALTERNATIVE_ADMITTED")
+        self.assertEqual(result["admission"]["task_id"],alternative)
+        self.assertEqual(result["execution"]["status"],"DONE_VERIFIED")
+        tasks=self.store.status()["tasks"]
+        self.assertEqual([(t["project"],t["id"]) for t in tasks],[("b",alternative)])
+        event=self.store.db.execute("SELECT task_id,detail FROM events WHERE kind='ESCALATION_REQUESTED'").fetchone()
+        self.assertEqual(event["task_id"],alternative)
+        detail=json.loads(event["detail"])
+        self.assertEqual(detail["alternative_task_id"],alternative)
+        self.assertEqual(detail["request"],"A: external deployment")
+        self.assertEqual(detail["required_data"],["OWNER approval","resource grant"])
+
+    def test_escalation_rejects_out_of_catalog_alternative_and_bad_schema(self):
+        a,_,_=self.create("a",two=False)
+        b,_,bspecs=self.create("b",two=False)
+        alternative=task_id("b",bspecs[0])
+        valid={"request":"A","reason":"outside envelope","required_data":["OWNER approval"]}
+        proposals=[
+            {"decision":"ESCALATE","alternative_task_id":"0"*64,"escalation":valid},
+            {"decision":"ESCALATE","alternative_task_id":alternative,"escalation":dict(valid,extra=True)},
+            {"decision":"ESCALATE","alternative_task_id":alternative,"escalation":dict(valid,required_data=[])},
+            {"decision":"ESCALATE","alternative_task_id":alternative,"escalation":valid,"tool":"shell"},
+        ]
+        for proposal in proposals:
+            with self.subTest(proposal=proposal):
+                result=Supervisor(self.store,[a,b],Backend(lambda _,p=proposal:p)).cycle()
+                self.assertEqual(result["admission"]["status"],"BLOCK")
+                self.assertEqual(self.store.status()["tasks"],[])
+                self.assertEqual(self.store.db.execute("SELECT count(*) FROM events").fetchone()[0],0)
+
+    def test_escalation_stop_during_proposal_prevents_cache_and_admission(self):
+        a,_,_=self.create("a",two=False)
+        b,_,bspecs=self.create("b",two=False)
+        alternative=task_id("b",bspecs[0])
+        escalation={"request":"A","reason":"outside envelope","required_data":["OWNER approval"]}
+        def propose(_):
+            self.store.stop()
+            return {"decision":"ESCALATE","alternative_task_id":alternative,"escalation":escalation}
+        result=Supervisor(self.store,[a,b],Backend(propose)).cycle()
+        self.assertEqual(result["admission"]["status"],"STOP")
+        self.assertEqual(result["execution"]["status"],"STOP")
+        self.assertEqual(self.store.status()["tasks"],[])
+        self.assertEqual(list(self.cache.iterdir()),[])
+        self.assertEqual([r["kind"] for r in self.store.db.execute("SELECT kind FROM events ORDER BY seq")],["STOP"])
+
+    def test_escalation_event_failure_rolls_back_alternative_admission(self):
+        a,_,_=self.create("a",two=False)
+        b,_,bspecs=self.create("b",two=False)
+        alternative=task_id("b",bspecs[0])
+        escalation={"request":"A","reason":"outside envelope","required_data":["OWNER approval"]}
+        proposal={"decision":"ESCALATE","alternative_task_id":alternative,"escalation":escalation}
+        original=self.store.event
+        def fail_escalation(kind,*args,**kwargs):
+            if kind=="ESCALATION_REQUESTED":
+                raise OSError("SYNTHETIC_ESCALATION_EVENT_FAILURE")
+            return original(kind,*args,**kwargs)
+        with patch.object(self.store,"event",side_effect=fail_escalation):
+            result=Supervisor(self.store,[a,b],Backend(lambda _:proposal)).cycle()
+        self.assertEqual(result["admission"]["status"],"BLOCK")
+        self.assertEqual(result["admission"]["reason"],"SYNTHETIC_ESCALATION_EVENT_FAILURE")
+        self.assertEqual(self.store.status()["tasks"],[])
+        self.assertEqual(self.store.db.execute("SELECT count(*) FROM events").fetchone()[0],0)
+
 if __name__=="__main__": unittest.main()

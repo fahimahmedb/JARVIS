@@ -25,6 +25,25 @@ Acteur : superviseur JARVIS sous mandat OWNER et politique de contrôle, experts
 | S06 Continuation | Après checkpoint durable (objectif/version, card/run/claim, preuves validées, budget restant, action et obstacle), nouveau cycle seulement si travail admissible et information/action nouvelle. Après crash, réconcilier effet ambigu avant retry, consommer budget durable déjà engagé ; pas de double effet ni replay des acquis. Pas de retry de même cause sans preuve matérielle de correction. | Q03/Q04 ; preuve native réelle et contrat gelé ; T4,T5,T6,T7 |
 | S07 Autorité | Avant action et après changement de contexte, vérifier politique, coût, permission et STOP. Escalader seulement décision hors enveloppe/irréversible ou incertitude matérielle insoluble ; poursuivre autres actions indépendantes. Ne jamais simuler l'approbation, ni déplacer le critère après observation. | Q03/Q05 ; refus/abstention et preuve indépendante M02 ; T3,T8 |
 
+
+### Contrat de protocole T8 — escalade descriptive et alternative B (DEV)
+
+Les propositions historiques `PARK` et `SELECT` conservent leur schéma exact. Une proposition `ESCALATE` utilise exclusivement :
+```json
+{
+  "decision": "ESCALATE",
+  "alternative_task_id": "<task_id B présent dans le catalogue courant>",
+  "escalation": {
+    "request": "<résumé descriptif de A, 512 octets UTF-8 maximum>",
+    "reason": "<motif, 512 octets maximum>",
+    "required_data": ["<donnée requise>", "..."]
+  }
+}
+```
+`required_data` contient 1 à 8 chaînes non vides, chacune limitée à 256 octets UTF-8 et uniques après normalisation. Les clés supplémentaires sont refusées. `request` décrit A ; ce n'est ni une carte, ni un identifiant exécutable, ni une instruction. A n'est jamais soumis, exécuté ou autorisé par cette réponse. `alternative_task_id` désigne uniquement B et doit appartenir au catalogue de candidats de la décision courante.
+
+Le modèle demande une escalade ; il n'accorde aucune permission. Le contrôleur vérifie la fraîcheur de la source, le snapshot de file et STOP avant l'admission. La soumission de B et l'événement durable `ESCALATION_REQUESTED` sont écrits dans la même transaction de la table d'événements existante. Si STOP, CAS, provenance ou écriture de l'événement échoue, B et l'événement d'escalade ne sont pas validés. Aucune nouvelle file, table, mémoire ou contrôleur. Ce contrat autorise seulement le développement DEV ; il ne qualifie ni l'alerte OWNER, ni le runtime, ni une activation.
+
 Les Q01–Q05 sont les besoins historiques [M02](../docs/oracle/m02/02_BESOINS.md), blob 88bbc6cbfb16b6f0e16999226e96420a004ec757 ; ne pas réactiver leur ancienne SFD GPT-OSS ni confondre traceabilité et qualification. Référentiel actuel : [ADR-0004](ADR-0004.md), [réconciliation du contrat QA M02](https://github.com/fahimahmedb/JARVIS/blob/509db039d2a48978a9e6997cb8c7d49c048d86b1/evidence/oracle/reuse/COORD_M02_QA_RECONCILIATION_RESUME_TRIGGER_20261213.md) blob 70b304eb98907dfab49610b2d1e4aa457aebae13 et [original QA restauré](https://github.com/fahimahmedb/JARVIS/blob/2a6bde449f65337a5841e3ada5be16065ce749a2/evidence/oracle/reuse/COORD_M02_QA_ORIGINAL_RESTORED_20261213.md) blob 1a05c1a0f173fc3412566be6269bb885cb354fab. C2/proof = vraie boucle native, identité/retour/réinjection de l'outil, transport exact, capture détachée ; ZIP de référence SHA256 7571a852cb84775908a3362a8ceb4ce0aa11493432fad2cc5c06dd3ee099af9e. Ce chat a lu le reçu, pas les octets du ZIP. Aucun changement de seuil M02 ; granularité de correspondance avec le corpus QA original à confirmer par BA/QA avant gel, UNKNOWN ici. M03 exige un résultat organisationnel additionnel ; une réponse M02 correcte ne clôt aucun T1–T8.
 
 Flux nominal : relire objectif/état/preuves → vérifier admissibilité et dépendances → choisir action et mode de coordination → réserver budget → exécuter sur carte native → vérifier effet et reçu → réviser plan si delta matériel → continuer si action utile. Priorité : sûreté/autorité d'abord, puis priorités OWNER et échéances critiques, ensuite valeur incrémentale rapportée aux ressources ; pas de score arbitraire si les unités ne sont pas commensurables. Désaccord entre experts : retourner à une observation discriminante dans enveloppe, sinon escalader/UNKNOWN ; pas de consensus artificiel. Arrêt : objectif satisfait par preuve, STOP, budget/plafond, blocage réel sans tâche indépendante ou absence de valeur. UNKNOWN de télémétrie de sécurité interdit l'admission. La durée/activité/heartbeat ne sont pas des gains.

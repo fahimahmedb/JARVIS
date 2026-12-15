@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 from dataclasses import dataclass
-from .core import Refusal
+from .core import Refusal, validate_escalation
 ID=re.compile(r"[0-9a-f]{64}\Z")
 MODEL=re.compile(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}\Z")
 LIMIT=65536
@@ -41,12 +41,25 @@ def candidates_checked(candidates):
 
 def validate_proposal(value,candidates):
     allowed={c["task_id"] for c in candidates_checked(candidates)}
-    if not isinstance(value,dict) or set(value)!={"decision","task_id"}:
+    if not isinstance(value,dict):
         raise Refusal("INVALID_PROPOSAL_FIELDS")
-    if value["decision"]=="PARK" and value["task_id"] is None:
-        return value
-    if value["decision"]=="SELECT" and isinstance(value["task_id"],str) and value["task_id"] in allowed:
-        return value
+    decision=value.get("decision")
+    if decision in ("PARK","SELECT"):
+        if set(value)!={"decision","task_id"}:
+            raise Refusal("INVALID_PROPOSAL_FIELDS")
+        if decision=="PARK" and value["task_id"] is None:
+            return dict(value)
+        if decision=="SELECT" and isinstance(value["task_id"],str) and value["task_id"] in allowed:
+            return dict(value)
+        raise Refusal("PROPOSAL_OUTSIDE_CATALOG")
+    if decision=="ESCALATE":
+        if set(value)!={"decision","alternative_task_id","escalation"}:
+            raise Refusal("INVALID_PROPOSAL_FIELDS")
+        alternative=value["alternative_task_id"]
+        if not isinstance(alternative,str) or alternative not in allowed:
+            raise Refusal("PROPOSAL_OUTSIDE_CATALOG")
+        return {"decision":"ESCALATE","alternative_task_id":alternative,
+                "escalation":validate_escalation(value["escalation"])}
     raise Refusal("PROPOSAL_OUTSIDE_CATALOG")
 
 class DeterministicBackend:

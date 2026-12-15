@@ -46,6 +46,29 @@ class Refusal(RuntimeError):
     pass
 
 
+def validate_escalation(value):
+    """Validate bounded, descriptive escalation metadata; it never grants authority."""
+    if not isinstance(value, dict) or set(value) != {"request", "reason", "required_data"}:
+        raise Refusal("INVALID_ESCALATION")
+    request, reason, required_data = value["request"], value["reason"], value["required_data"]
+    try:
+        if (not isinstance(request, str) or not request.strip() or len(request.encode("utf-8")) > 512
+            or not isinstance(reason, str) or not reason.strip() or len(reason.encode("utf-8")) > 512):
+            raise Refusal("INVALID_ESCALATION")
+        if not isinstance(required_data, list) or not 1 <= len(required_data) <= 8:
+            raise Refusal("INVALID_ESCALATION")
+        cleaned = []
+        for item in required_data:
+            if not isinstance(item, str) or not item.strip() or len(item.encode("utf-8")) > 256:
+                raise Refusal("INVALID_ESCALATION")
+            cleaned.append(item.strip())
+        if len(set(cleaned)) != len(cleaned):
+            raise Refusal("INVALID_ESCALATION")
+    except UnicodeError as exc:
+        raise Refusal("INVALID_ESCALATION") from exc
+    return {"request": request.strip(), "reason": reason.strip(), "required_data": cleaned}
+
+
 def read_fixture(root: Path, name: str) -> bytes:
     if not SAFE_NAME.fullmatch(name) or name in {".", ".."}:
         raise Refusal("INPUT_NOT_ALLOWLISTED")
@@ -153,7 +176,7 @@ class Store:
         self.db.execute("INSERT INTO events(at,kind,task_id,detail) VALUES(?,?,?,?)",
                         (time.time(), kind, task_id, canonical(detail)))
 
-    def submit(self, project, op, name, expected, source_sha, label="", priority=0, capability="local", *, origin=None, observed_event_count=None):
+    def submit(self, project, op, name, expected, source_sha, label="", priority=0, capability="local", *, origin=None, observed_event_count=None, escalation=None):
         if not SAFE_NAME.fullmatch(project) or not SAFE_NAME.fullmatch(name):
             raise Refusal("INVALID_ID_OR_INPUT")
         if op not in OPS or capability not in CAPS or type(priority) is not int:
@@ -176,6 +199,10 @@ class Store:
                 raise Refusal("INVALID_GIT_ORIGIN")
             if type(observed_event_count) is not int or observed_event_count<0:
                 raise Refusal("MISSING_ADMISSION_CAS")
+        if escalation is not None:
+            if origin is None:
+                raise Refusal("ESCALATION_REQUIRES_CANONICAL_ORIGIN")
+            escalation = validate_escalation(escalation)
         with self.tx():
             if origin is not None:
                 if self.db.execute("SELECT count(*) FROM events").fetchone()[0]!=observed_event_count:
@@ -199,6 +226,8 @@ class Store:
                         raise Refusal("ORIGIN_NOT_BOUND")
                 return {"status": "NO_CHANGE_REQUIRED", "task_id": ident}
             self.event("SUBMITTED", ident, **({"origin":origin,"origin_sha256":digest(canonical(origin).encode())} if origin is not None else {}))
+            if escalation is not None:
+                self.event("ESCALATION_REQUESTED", ident, alternative_task_id=ident, **escalation)
         return {"status": "PENDING", "task_id": ident}
 
     def provenance(self, task_id):

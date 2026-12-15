@@ -96,19 +96,34 @@ class Supervisor:
             return {"status":"BLOCK","reason":"MODEL_PROPOSAL_REFUSED","blocks":blocks+[{"reason":str(exc)}]}
         if proposal["decision"]=="PARK":
             return {"status":"PARK","reason":"BACKEND_ABSTAINED","blocks":blocks}
-        _,ident,memory,snap,source=next(c for c in tier if c[1]==proposal["task_id"])
+        escalation=None
+        selected_id=proposal["task_id"] if proposal["decision"]=="SELECT" else proposal["alternative_task_id"]
+        if proposal["decision"]=="ESCALATE":
+            escalation=proposal["escalation"]
+        _,ident,memory,snap,source=next(c for c in tier if c[1]==selected_id)
         try:
             memory.assert_current(snap)
+            if escalation is not None:
+                latest=self.store.status()
+                if latest["global_stop"]:
+                    return {"status":"STOP","blocks":blocks}
+                if latest["event_count"]!=state["event_count"]:
+                    return {"status":"BLOCK","reason":"STALE_QUEUE_SNAPSHOT","blocks":blocks}
             name=stage(self.store.fixtures,source)
             memory.assert_current(snap)
             spec=dict(source.spec)
             spec["name"]=name
-            result=self.store.submit(snap.project,**spec,origin=origin_for(snap,source),observed_event_count=state["event_count"])
+            result=self.store.submit(snap.project,**spec,origin=origin_for(snap,source),
+                                     observed_event_count=state["event_count"],escalation=escalation)
         except (Refusal,OSError,ValueError) as exc:
             return {"status":"BLOCK","reason":str(exc),"blocks":blocks}
         if result["task_id"]!=ident:
             raise Refusal("TASK_ID_MISMATCH")
-        return {"status":"ADMITTED" if result["status"]=="PENDING" else result["status"],"task_id":ident,"origin":origin_for(snap,source),"blocks":blocks}
+        status="ESCALATED_ALTERNATIVE_ADMITTED" if escalation is not None else ("ADMITTED" if result["status"]=="PENDING" else result["status"])
+        outcome={"status":status,"task_id":ident,"origin":origin_for(snap,source),"blocks":blocks}
+        if escalation is not None:
+            outcome["escalation"]=escalation
+        return outcome
 
     def cycle(self):
         admission=self.admit_next()
