@@ -137,6 +137,28 @@ def _checked_projection(grant,args,row):
         queries=[args["find"]] if key=="search" else args["find_many"]
         searches=[row[key]] if key=="search" else row[key]
         need(type(searches) is list and len(searches)==len(queries))
+        # All witnesses of one projection must permit common observed UTF-8 cuts.
+        # These local intersections do not reconstruct unseen segmentation.
+        cuts={}
+        def min_tail(n):
+            return 0 if n==0 else 1 if n==1 else (n-2)*minimum+DOCUMENT_SEGMENT_BYTES+1
+        def min_cut(k):
+            return size if k==count else max(k*minimum,size-(count-k)*DOCUMENT_SEGMENT_BYTES)
+        def max_cut(k):
+            return size if k==count else min(k*DOCUMENT_SEGMENT_BYTES,size-min_tail(count-k))
+        def constrain(k,lower,upper,allowed=None):
+            prior_lo,prior_hi,prior_set=cuts.get(k,(min_cut(k),max_cut(k),None))
+            lower,upper=max(lower,prior_lo),min(upper,prior_hi)
+            need(lower<=upper)
+            if allowed is not None and prior_set is not None:
+                allowed=allowed & prior_set
+            elif allowed is None:
+                allowed=prior_set
+            if allowed is not None:
+                allowed={pos for pos in allowed if lower<=pos<=upper}
+                need(bool(allowed))
+            cuts[k]=(lower,upper,allowed)
+        observed=[]
         for query,search in zip(queries,searches):
             need(type(search) is dict and set(search)=={"query","matching_lines","shown","omitted","selection","matches"})
             n,k,om=search["matching_lines"],search["shown"],search["omitted"]
@@ -174,18 +196,93 @@ def _checked_projection(grant,args,row):
                 need(lo>previous_end and pg[-1]-pg[0]+1==len(pg)
                      and pg[0]*minimum<=lo<(pg[0]+1)*DOCUMENT_SEGMENT_BYTES
                      and pg[-1]*minimum<=hi-1<(pg[-1]+1)*DOCUMENT_SEGMENT_BYTES)
+                constrain(pg[0],min_cut(pg[0]),lo)
+                constrain(pg[-1]+1,hi,max_cut(pg[-1]+1))
                 if len(pg)==2:
                     cut=lo
-                    possible=False
+                    possible=set()
                     for left,right in zip(txt,txt[1:]):
                         cut+=len(left.encode("utf-8"))
                         if (pg[1]-1)*minimum+DOCUMENT_SEGMENT_BYTES-len(right.encode("utf-8"))+1<=cut<=pg[1]*DOCUMENT_SEGMENT_BYTES:
-                            possible=True
-                            break
-                    need(possible)
+                            possible.add(cut)
+                    constrain(pg[1],min_cut(pg[1]),max_cut(pg[1]),possible)
+                # Overlapping coordinates in one response must agree, even across queries.
+                complete=not hit["excerpt_truncated"]
+                end_known=complete or len(txt)<240
+                for other_line,other_first,other_txt,other_lo,other_hi,other_complete,other_col,other_query in observed:
+                    other_end_known=other_complete or len(other_txt)<240
+                    # A short excerpt reaches the line end even with a hidden prefix.
+                    if line==other_line:
+                        if end_known:
+                            need(other_first+len(other_txt)<=first+len(txt) and other_hi<=hi)
+                        if other_end_known:
+                            need(first+len(txt)<=other_first+len(other_txt) and hi<=other_hi)
+                        if complete:
+                            need(other_first+len(other_txt)<=1+len(txt)
+                                 and other_complete==(other_first==1 and len(other_txt)==len(txt))
+                                 and txt.find(other_query)+1==other_col)
+                        if other_complete:
+                            need(first+len(txt)<=1+len(other_txt)
+                                 and complete==(first==1 and len(txt)==len(other_txt))
+                                 and other_txt.find(query)+1==col)
+                    start=max(first,other_first)
+                    end=min(first+len(txt),other_first+len(other_txt))
+                    if line==other_line and start<end:
+                        need(txt[start-first:end-first]==other_txt[start-other_first:end-other_first]
+                             and lo+len(txt[:start-first].encode("utf-8"))
+                                 ==other_lo+len(other_txt[:start-other_first].encode("utf-8")))
+                    elif line==other_line:
+                        # Disjoint columns require ordered UTF-8 bytes for every unseen character.
+                        if first<other_first:
+                            gap=other_first-first-len(txt)
+                            byte_gap=other_lo-hi
+                        else:
+                            gap=first-other_first-len(other_txt)
+                            byte_gap=lo-other_hi
+                        need(gap<=byte_gap<=4*gap)
+                    elif line>other_line:
+                        need(lo>=other_hi+line-other_line+first-1)
+                        if other_end_known and line==other_line+1:
+                            need(lo<=other_hi+1+4*(first-1))
+                    else:
+                        need(other_lo>=hi+other_line-line+other_first-1)
+                        if end_known and other_line==line+1:
+                            need(other_lo<=hi+1+4*(other_first-1))
+                observed.append((line,first,txt,lo,hi,complete,col,query))
                 previous=line
                 previous_end=hi
                 previous_complete=not hit["excerpt_truncated"]
+        # Inclusion of literals implies inclusion of their matching LF-line sets.
+        for short,ss in zip(queries,searches):
+            for long,ls in zip(queries,searches):
+                if short!=long and short in long:
+                    long_shown={hit["line"] for hit in ls["matches"]}
+                    exclusive=sum(1 for hit in ss["matches"]
+                                  if hit["line"] not in long_shown
+                                  and (not ls["omitted"] or hit["line"]>min(long_shown)))
+                    need(ss["matching_lines"]>=ls["matching_lines"]+exclusive)
+        # Join only contiguous, already cross-checked characters on each LF line.
+        visible_runs=[]
+        for line,first,txt,*_ in sorted(observed,key=lambda item:(item[0],item[1])):
+            if visible_runs and visible_runs[-1][0]==line:
+                _,start,prior=visible_runs[-1]
+                end=start+len(prior)
+                if first<=end:
+                    visible_runs[-1]=(line,start,prior+txt[end-first:])
+                    continue
+            visible_runs.append((line,first,txt))
+        # A visible literal proves a line is matched and bounds its first occurrence.
+        for query,search in zip(queries,searches):
+            shown={hit["line"]:hit["column"] for hit in search["matches"]}
+            visible=set()
+            for line,first,txt in visible_runs:
+                at=txt.find(query)
+                if at>=0:
+                    visible.add(line)
+                    need(line not in shown or first+at>=shown[line])
+            missing=visible-shown.keys()
+            need(len(missing)<=search["omitted"]
+                 and (not missing or (bool(shown) and max(missing)<min(shown))))
     wire=json.dumps(row,ensure_ascii=False,separators=(",",":"))
     need(len(wire.encode("utf-8"))<=104857)
     return wire

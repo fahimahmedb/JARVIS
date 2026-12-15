@@ -1,0 +1,188 @@
+[Reading last 183 lines (total: 183 lines)]
+
+SCRATCH /var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by PID 61024 PYTHON 3.13.7
+PIN 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 jarvis/__init__.py
+PIN c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601 jarvis/core.py
+PIN 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4 jarvis/model.py
+PIN 74fe8113f3512d58450d3342d33ed8cdaebd8d56 jarvis/memory.py
+PIN b20db085bd799d8cebdc336a9969601185d2069b jarvis/hermes_document.py
+PIN d0ba2948bd1877676ec1603458a1e8e29b8aff84 tests/test_m04_cross_query.py
+PIN 264ee8f0e79398ed0f7fce9f55dd3eb11ed1c6c2 tests/test_m04_disjoint_coordinates.py
+PIN 3b9bf62bd8b67342c2de6b24ba72cfbe31dc6d13 tests/test_m04_find_semantics.py
+PIN 2a3bef8ce6c2da93049decfc06003bc7dded8276 tests/test_m04_find_intervals.py
+PIN 1fbe1cf16a6ca64d41015095a631f39a77945e5f tests/test_m04_canonical_projection.py
+PIN d6301d65d0310e54c67234e71681c38c097324c6 tests/test_m04_projection_intervals.py
+PIN 09840d87ebce6ae7e8c70d9ace38b5295a768e92 base
+PIN 32926334315f541c8ad5a7872fc8e1587e944768 anchor
+PIN 55da32e2f48924e899f906e80ad12bb11159938a anchorTest
+TEST_BLOB 1001f84d9642bc53e16e964bd2cd9fdccf7eb1d7
+RED_PR76_VISIBLE_WITNESS CMD ['/usr/local/bin/python3', '-B', '-m', 'unittest', 'tests.test_m04_visible_witness'] EXIT 1
+FFFFFFFFFFFF.FFFF
+======================================================================
+FAIL: test_adjacent_cross_query_lf_anchor (tests.test_m04_visible_witness.VisibleWitnessTests.test_adjacent_cross_query_lf_anchor) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_adjacent_cross_query_lf_anchor (tests.test_m04_visible_witness.VisibleWitnessTests.test_adjacent_cross_query_lf_anchor) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_complete_line_bounds_disjoint_hit (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_bounds_disjoint_hit) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_complete_line_bounds_disjoint_hit (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_bounds_disjoint_hit) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_complete_line_extent (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_extent) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_complete_line_extent (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_extent) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_complete_line_proves_earlier_occurrence (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_proves_earlier_occurrence) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_complete_line_proves_earlier_occurrence (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_proves_earlier_occurrence) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_conflicting_complete_truncation (tests.test_m04_visible_witness.VisibleWitnessTests.test_conflicting_complete_truncation) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_conflicting_complete_truncation (tests.test_m04_visible_witness.VisibleWitnessTests.test_conflicting_complete_truncation) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_later_visible_literal_claimed_omitted (tests.test_m04_visible_witness.VisibleWitnessTests.test_later_visible_literal_claimed_omitted) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_later_visible_literal_claimed_omitted (tests.test_m04_visible_witness.VisibleWitnessTests.test_later_visible_literal_claimed_omitted) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_visible_literal_claimed_absent (tests.test_m04_visible_witness.VisibleWitnessTests.test_visible_literal_claimed_absent) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_visible_literal_claimed_absent (tests.test_m04_visible_witness.VisibleWitnessTests.test_visible_literal_claimed_absent) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_visible_omissions_exceed_claim (tests.test_m04_visible_witness.VisibleWitnessTests.test_visible_omissions_exceed_claim) (order=['ALPHA', 'BETA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_visible_omissions_exceed_claim (tests.test_m04_visible_witness.VisibleWitnessTests.test_visible_omissions_exceed_claim) (order=['BETA', 'ALPHA'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m04-pr76-visible-witness-st_8o9by/tests/test_m04_visible_witness.py", line 25, in contrast
+    with self.assertRaisesRegex(Refusal,"DOCUMENT_PROJECTION_INVALID"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.037s
+
+FAILED (failures=16)
+
+CANDIDATE_BLOB 5958ec4135b19d68c68ba01503be9791ff34f1c8
+GREEN_PR76_VISIBLE_WITNESS CMD ['/usr/local/bin/python3', '-B', '-m', 'unittest', 'tests.test_m04_visible_witness', 'tests.test_m04_disjoint_coordinates', 'tests.test_m04_cross_query', 'tests.test_m04_find_semantics', 'tests.test_m04_find_intervals', 'tests.test_m04_canonical_projection', 'tests.test_m04_projection_intervals'] EXIT 0
+..................NOMINAL 279
+..........................................
+----------------------------------------------------------------------
+Ran 60 tests in 0.619s
+
+OK
+
+GIT_MERGE_FILE_EXIT 1 STDERR 
+CLEANUP True
+Traceback (most recent call last):
+  File "<string>", line 38, in <module>
+    assert m.returncode==0
+           ^^^^^^^^^^^^^^^
+AssertionError
+✅ Process completed with exit code 1 (runtime: 1.56s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
