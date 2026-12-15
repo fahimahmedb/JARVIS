@@ -37,9 +37,9 @@ Contre-exemples traités : un plan multi-rôles qui tenterait d'emprunter la ré
 ## Recontrôle après exécution
 
 - Main observé ensuite : `040c5dbd739495256135da7ff303aaea031a9096`.
-- `ETAT.md` courant au recontrôle : blob `92ee36956e3441767a353241dfffd4ec249f0c73`; T6 n'y figurait pas encore.
+- `ETAT.md` courant au recontrôle : blob `92ee36956e3441767a353241dfffd4ec249f0c73`; T6 n'y figurait pas encore avant la présente consolidation.
 - Blobs M03 SFD, stratégie, `jarvis/core.py`, MANDAT, AGENTS et ROADMAP inchangés par rapport aux pins ci-dessus.
-- La branche evidence-only est restée distincte : comparaison avec main, 4 commits en avance / 3 en retard depuis la base `43bd0a6`, trois fichiers ajoutés seulement. Aucun rebase, merge ou modification de source.
+- La branche evidence-only est restée distincte : comparaison avec main au recontrôle, diff limité à trois fichiers ajoutés (`RECEIPT.md`, `witness.py`, `terminal.log`), aucun changement de source. Aucun rebase ni merge.
 - Au contrôle, aucune branche, commit, PR ou revendication T6 antérieure visible ; activité physique des autres fils toujours UNKNOWN.
 
 ## Décision
@@ -49,6 +49,6 @@ Contre-exemples traités : un plan multi-rôles qui tenterait d'emprunter la ré
 - Réutiliser ce fixture au raccord d'un mécanisme stratégique existant effectivement admis ; geler auparavant fixtures, oracle, quotas et mesures avec BA/QA selon la stratégie. Ne créer ni seconde file ni nouveau ledger.
 - Ne pas modifier `core.py`, `model.py` ou `supervisor.py` pendant que PR99 reste OPEN/DRAFT et touche ces surfaces ; aucune intégration ou promotion n'est demandée.
 
-Aucun code produit, test produit, ETAT, PR20, PR99, main, runtime, Oracle, Quant, projet réel, permission, quota réel, STOP ou activation n'a été modifié. Cette branche est evidence-only.
+Aucun code produit ni test produit n'a été modifié. Cette branche evidence-only ne touche pas ETAT, PR20, PR99, main, runtime, Oracle, Quant, projet réel, permission, quota réel, STOP ou activation.
 
 **Prochaine action :** PARK le produit T6 jusqu'à l'identification du consommateur budgétaire existant et de son admission ; conserver le fixture pour la recette ciblée, sans relancer les lots déjà terminés.
