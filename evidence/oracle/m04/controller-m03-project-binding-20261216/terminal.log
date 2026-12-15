@@ -6,4 +6,5 @@ stdout:
 stderr: empty
 
 Scope: source-transcribed guarded_document_controller with minimal stubs. The transport is a constructor counter; no GitHub executable, credential, network, repository read, Hermes runtime, Oracle or Quant service was invoked.
+Witness Git blob: 978c875cb5ae565ea3194738392f830a7617e08c
 Witness SHA-256: a8182be06419bbd0df89fbe7830a22efdd2d3cc70dd5148490ef4c642f3646b8
