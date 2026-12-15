@@ -88,10 +88,6 @@ class CorpusSchemaTests(unittest.TestCase):
             self.load_raw(raw)
 
 
-if __name__=="__main__":
-    unittest.main()
-
-
 def summary_rows(count=10, correct=10, elapsed=10.0):
     return [
         {"correct":i < correct,"status":"VALID","false_admit":False,"elapsed_seconds":elapsed}
@@ -139,3 +135,7 @@ class SummaryDecisionTests(unittest.TestCase):
         result=benchmark.summarize(summary_rows(correct=10),baseline=10)
         self.assertEqual(result["status"],"BLOCK")
         self.assertEqual(result["correct"],result["deterministic_first_score"])
+
+
+if __name__=="__main__":
+    unittest.main()
