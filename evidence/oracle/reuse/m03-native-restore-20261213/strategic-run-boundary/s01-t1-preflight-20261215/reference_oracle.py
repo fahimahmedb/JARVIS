@@ -55,7 +55,7 @@ def main():
     assert preemptive[-1][2] <= 8 and preemptive[2][2] <= 5
 
     print("NOMINAL_FEASIBLE", nominal)
-    print("SWAPPED_PRIORITY_CONSTRAINT_FEASIBLE", swapped)
+    print("SWAPPED_CONSTRAINT_FEASIBLE", swapped)
     print("BLOCKED_NONPREEMPTIVE_ALL_DEADLINES", blocked_all)
     print("BLOCKED_NONPREEMPTIVE_B_FIRST", b_first)
     print("COUNTERFACTUAL_PREEMPTIVE_RELEASE_T1", preemptive)

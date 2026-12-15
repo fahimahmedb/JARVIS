@@ -13,7 +13,11 @@ Python 3.13.5, commande `python -I -B reference_oracle.py`, sortie exit 0, 5/5 a
 - **A bloqué** : hypothèse supplémentaire A1 libéré à t=2, tâches non préemptives. Aucun ordonnancement complet ne respecte les deux deadlines. Le meilleur effort B-first termine B1 à 2, A1 à 4 et A2 à 6 : A manque sa deadline 5.
 - **Contre-factuel** : si A1 se libère à t=1 et B1 est préemptible, B1 [0,1], A1 [1,3], A2 [3,5], B1 [5,6] respecte les deux deadlines. Il ne s'agit pas d'une propriété du produit.
 
-Pins locaux : script Git blob SHA1 `d4e2eb494c1d28b9a658d216dfe9bb45f50d9a11`, SHA256 `f9f01711a35f2e32290694235770a3ddd0e8aa5a1a1fb36b117901e7916ab1f1`; log Git blob SHA1 `e5ddcc005852dee8a323395cb3c97e2fafa770ea`, SHA256 `d45b694494d8983e62c523f4a67b306664ce2ccbc5dbe51397da0adf84324121`.
+Pins locaux vérifiés après correction du libellé de sortie : script Git blob SHA1 `02e2cc8063519f65cf6e60ee60e1a2a05fae4f54`, SHA256 `72eb153e592d819d53dc03c4538b6d91707071aae65309da56a555fb117415a9`; log Git blob SHA1 `a3758fd6207852fc20ad4dde45e40f03dabf03dc`, SHA256 `bcf5f1ecbe71e7c8b48d07bb150aef927109be3d911ed480339da47e1a50d25c`.
+
+## Challenge et correction minimale
+
+Le libellé initial `SWAPPED_PRIORITY_CONSTRAINT_FEASIBLE` pouvait laisser croire que la priorité OWNER avait été variée. Or seul le délai de B avait été resserré. Le script/log ont été corrigés en `SWAPPED_CONSTRAINT_FEASIBLE`, puis réexécutés avec 5/5 assertions. Aucun résultat de calcul ni critère n'a changé.
 
 ## Conclusion limitée
 
