@@ -86,7 +86,7 @@ require(all(close(x["pooled_brier"], 0.25)
             and x["pooled_coverage"] == 1.0 for x in grid))
 require(close(max(x["family_risk_gap"] for x in grid), 1.0))
 
-# A second frozen-threshold guard: pooled refusal totals hide which family
+# A second frozen-threshold guard: the pooled refusal totals hide which family
 # is suffering false refusals, and undefined risk must remain None.
 abstain_a = tuple((0.4, False, True) for _ in range(N))
 abstain_b = tuple((0.4, False, False) for _ in range(N))
