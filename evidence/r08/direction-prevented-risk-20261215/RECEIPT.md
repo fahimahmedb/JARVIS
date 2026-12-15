@@ -78,3 +78,8 @@ Le premier lancement du harnais avait un paramètre as_of incohérent pour le ca
 - candidate.patch — blob `931c6cb680b1b3efad61d86b2bfa45e1a99668e9`
 
 Ces identités sont les blobs réellement relus sur le commit de support ; aucun manifeste SHA-256 local n'est revendiqué.
+
+
+## Reconciliation with existing R08 S09 evidence (15 Dec 2026)
+
+The earlier branch `support/r08-censored-risk-7735088286` already tests the same `astra3.direction.delayed` / `astra2.evaluation.trajectory` consumer, with censored-risk bounds. This branch is a **complementary counterexample** about classifying an intervention judged necessary when the event is not observed; it is not a new independent consumer or a replacement for the censored-risk bounds. Treat both as one S09/TI08 evidence family for distinct review, keep adoption PARK, and do not duplicate the delayed() integration work.
