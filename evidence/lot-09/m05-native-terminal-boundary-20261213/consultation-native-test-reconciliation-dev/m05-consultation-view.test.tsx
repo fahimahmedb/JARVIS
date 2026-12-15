@@ -37,6 +37,7 @@ function deferred() {
 }
 const fetcher = vi.fn<typeof fetch>()
 let host: HTMLDivElement
+let browserOnline = true
 const projectionLabel = 'Projection complète reçue'
 const summaryLabel = 'Synthèse documentaire'
 const visible = () => expect(screen.queryByLabelText(summaryLabel)).not.toBeNull()
@@ -54,6 +55,7 @@ async function mountReady() {
 }
 
 beforeEach(() => {
+  browserOnline = true
   host = document.createElement('div')
   host.id = 'root'
   document.body.append(host)
@@ -63,7 +65,7 @@ beforeEach(() => {
   vi.stubGlobal('crypto', webcrypto)
   vi.stubGlobal('TextEncoder', TextEncoder)
   vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
-  vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(true)
+  vi.spyOn(window.navigator, 'onLine', 'get').mockImplementation(() => browserOnline)
 })
 afterEach(async () => {
   await act(async () => { while (roots.length) roots.pop()!.unmount() })
@@ -209,5 +211,27 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     await waitFor(visible)
     rawHidden()
     openRaw()
+  })
+
+  it('distinguishes the browser network hint from actual source availability', async () => {
+    browserOnline = false
+    await act(async () => { mountConsultation() })
+    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('hors ligne')
+    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('indisponible ou non vérifiée')
+    expect(fetcher).not.toHaveBeenCalled()
+
+    browserOnline = true
+    fetcher.mockRejectedValueOnce(new Error('synthetic source unavailable'))
+    fireEvent(window, new Event('online'))
+    await screen.findByText('Source indisponible — état UNKNOWN, aucune donnée conservée.')
+    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('en ligne')
+    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('disponibilité du service non garantie')
+    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('indisponible ou non vérifiée')
+    expect(fetcher).toHaveBeenCalledTimes(1)
+
+    fetcher.mockResolvedValueOnce(reply())
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    await waitFor(visible)
+    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('réponse reçue')
   })
 })
