@@ -1,0 +1,2145 @@
+{
+  "synthetic": true,
+  "model": false,
+  "qualification": "UNKNOWN",
+  "promotion": false,
+  "challenge": {
+    "train": "dd12a612dc079298063853d095b416d2fa3f3284b488d45d566e6d13bd52a02d",
+    "examined": 45560,
+    "certificates": 35870,
+    "specialized_errors": 0,
+    "refusals": 0,
+    "hypotheses": {
+      "close": {
+        "support": null,
+        "control": 7,
+        "tested": 6236,
+        "failures": 29,
+        "smallest": {
+          "items": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "budget": 6,
+          "greedy": 3,
+          "reference": 4
+        }
+      },
+      "close&equal": {
+        "support": 5,
+        "control": null,
+        "tested": 4854,
+        "failures": 15,
+        "smallest": {
+          "items": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "budget": 6,
+          "greedy": 3,
+          "reference": 4
+        }
+      },
+      "close&loose": {
+        "support": 5,
+        "control": null,
+        "tested": 5284,
+        "failures": 29,
+        "smallest": {
+          "items": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "budget": 6,
+          "greedy": 3,
+          "reference": 4
+        }
+      },
+      "equal&expensive": {
+        "support": 67,
+        "control": null,
+        "tested": 4914,
+        "failures": 9,
+        "smallest": {
+          "items": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "budget": 6,
+          "greedy": 3,
+          "reference": 4
+        }
+      },
+      "equal&fills": {
+        "support": null,
+        "control": 8,
+        "tested": 338,
+        "failures": 0,
+        "smallest": null
+      },
+      "equal&tie_ratio": {
+        "support": 15,
+        "control": 15,
+        "tested": 4720,
+        "failures": 17,
+        "smallest": {
+          "items": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "budget": 6,
+          "greedy": 3,
+          "reference": 4
+        }
+      },
+      "equal&tight": {
+        "support": 26,
+        "control": null,
+        "tested": 1493,
+        "failures": 0,
+        "smallest": null
+      },
+      "expensive&fills": {
+        "support": null,
+        "control": 17,
+        "tested": 1019,
+        "failures": 2,
+        "smallest": {
+          "items": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "budget": 4,
+          "greedy": 4,
+          "reference": 5
+        }
+      },
+      "expensive&tie_ratio": {
+        "support": 11,
+        "control": 11,
+        "tested": 3889,
+        "failures": 30,
+        "smallest": {
+          "items": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "budget": 6,
+          "greedy": 3,
+          "reference": 4
+        }
+      },
+      "fills": {
+        "support": 31,
+        "control": null,
+        "tested": 1266,
+        "failures": 2,
+        "smallest": {
+          "items": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "budget": 4,
+          "greedy": 4,
+          "reference": 5
+        }
+      },
+      "fills&tie_ratio": {
+        "support": null,
+        "control": 4,
+        "tested": 704,
+        "failures": 2,
+        "smallest": {
+          "items": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "budget": 4,
+          "greedy": 4,
+          "reference": 5
+        }
+      },
+      "single": {
+        "support": 2,
+        "control": 2,
+        "tested": 2899,
+        "failures": 8,
+        "smallest": {
+          "items": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "budget": 6,
+          "greedy": 3,
+          "reference": 4
+        }
+      },
+      "tie_ratio&tight": {
+        "support": 5,
+        "control": null,
+        "tested": 1047,
+        "failures": 0,
+        "smallest": null
+      },
+      "tight": {
+        "support": null,
+        "control": 46,
+        "tested": 1822,
+        "failures": 0,
+        "smallest": null
+      }
+    }
+  },
+  "wall_ns": 2435971459,
+  "cpu_ns": 2435671293,
+  "timings": [
+    {
+      "n": 5,
+      "median_ns": {
+        "capacity": 22909.5,
+        "certificate": 76740.5,
+        "general": 48709.0
+      },
+      "faster_than_general": 114,
+      "faster_than_certificate": 114,
+      "wall_ns": [
+        {
+          "capacity": 46861,
+          "certificate": 186111,
+          "general": 66640
+        },
+        {
+          "certificate": 89315,
+          "capacity": 25849,
+          "general": 42385
+        },
+        {
+          "certificate": 93371,
+          "general": 50997,
+          "capacity": 26099
+        },
+        {
+          "general": 42775,
+          "certificate": 34202,
+          "capacity": 22274
+        },
+        {
+          "general": 52539,
+          "capacity": 99741,
+          "certificate": 104037
+        },
+        {
+          "capacity": 23576,
+          "general": 76896,
+          "certificate": 78588
+        },
+        {
+          "capacity": 25268,
+          "certificate": 35945,
+          "general": 51999
+        },
+        {
+          "certificate": 71258,
+          "capacity": 20651,
+          "general": 37857
+        },
+        {
+          "certificate": 31758,
+          "general": 143206,
+          "capacity": 37477
+        },
+        {
+          "general": 48864,
+          "certificate": 80722,
+          "capacity": 22364
+        },
+        {
+          "general": 54402,
+          "capacity": 24598,
+          "certificate": 33571
+        },
+        {
+          "capacity": 28073,
+          "general": 46501,
+          "certificate": 75785
+        },
+        {
+          "capacity": 24116,
+          "certificate": 31398,
+          "general": 51899
+        },
+        {
+          "certificate": 26980,
+          "capacity": 20280,
+          "general": 38628
+        },
+        {
+          "certificate": 79149,
+          "general": 48052,
+          "capacity": 23075
+        },
+        {
+          "general": 42043,
+          "certificate": 69585,
+          "capacity": 19309
+        },
+        {
+          "general": 49364,
+          "capacity": 23796,
+          "certificate": 79610
+        },
+        {
+          "capacity": 20301,
+          "general": 40161,
+          "certificate": 49034
+        },
+        {
+          "capacity": 23485,
+          "certificate": 140622,
+          "general": 67082
+        },
+        {
+          "certificate": 99800,
+          "capacity": 23285,
+          "general": 38708
+        },
+        {
+          "certificate": 82044,
+          "general": 48614,
+          "capacity": 22174
+        },
+        {
+          "general": 41853,
+          "certificate": 70566,
+          "capacity": 20130
+        },
+        {
+          "general": 49384,
+          "capacity": 24246,
+          "certificate": 82444
+        },
+        {
+          "capacity": 26660,
+          "general": 111308,
+          "certificate": 37687
+        },
+        {
+          "capacity": 24437,
+          "certificate": 33030,
+          "general": 51608
+        },
+        {
+          "certificate": 70467,
+          "capacity": 20611,
+          "general": 38818
+        },
+        {
+          "certificate": 82094,
+          "general": 48974,
+          "capacity": 24117
+        },
+        {
+          "general": 39850,
+          "certificate": 67532,
+          "capacity": 20000
+        },
+        {
+          "general": 50456,
+          "capacity": 20821,
+          "certificate": 83876
+        },
+        {
+          "capacity": 28393,
+          "general": 43045,
+          "certificate": 32039
+        },
+        {
+          "capacity": 23896,
+          "certificate": 81243,
+          "general": 50075
+        },
+        {
+          "certificate": 74052,
+          "capacity": 21041,
+          "general": 38338
+        },
+        {
+          "certificate": 79159,
+          "general": 48753,
+          "capacity": 22233
+        },
+        {
+          "general": 40462,
+          "certificate": 70116,
+          "capacity": 19259
+        },
+        {
+          "general": 48674,
+          "capacity": 23074,
+          "certificate": 29384
+        },
+        {
+          "capacity": 19729,
+          "general": 39419,
+          "certificate": 96997
+        },
+        {
+          "capacity": 22985,
+          "certificate": 29684,
+          "general": 49014
+        },
+        {
+          "certificate": 68273,
+          "capacity": 19710,
+          "general": 143306
+        },
+        {
+          "certificate": 141334,
+          "general": 53130,
+          "capacity": 25649
+        },
+        {
+          "general": 39360,
+          "certificate": 70377,
+          "capacity": 21593
+        },
+        {
+          "general": 49835,
+          "capacity": 23695,
+          "certificate": 358612
+        },
+        {
+          "capacity": 31567,
+          "general": 64097,
+          "certificate": 79290
+        },
+        {
+          "capacity": 26430,
+          "certificate": 84638,
+          "general": 50326
+        },
+        {
+          "certificate": 31988,
+          "capacity": 21502,
+          "general": 43245
+        },
+        {
+          "certificate": 32830,
+          "general": 107272,
+          "capacity": 56476
+        },
+        {
+          "general": 46070,
+          "certificate": 177739,
+          "capacity": 25569
+        },
+        {
+          "general": 53331,
+          "capacity": 25778,
+          "certificate": 88053
+        },
+        {
+          "capacity": 96445,
+          "general": 48133,
+          "certificate": 80582
+        },
+        {
+          "capacity": 30496,
+          "certificate": 88674,
+          "general": 50776
+        },
+        {
+          "certificate": 75514,
+          "capacity": 21682,
+          "general": 39460
+        },
+        {
+          "certificate": 80952,
+          "general": 48473,
+          "capacity": 21362
+        },
+        {
+          "general": 38568,
+          "certificate": 68914,
+          "capacity": 21122
+        },
+        {
+          "general": 49074,
+          "capacity": 23565,
+          "certificate": 80992
+        },
+        {
+          "capacity": 20821,
+          "general": 39109,
+          "certificate": 68514
+        },
+        {
+          "capacity": 23004,
+          "certificate": 90507,
+          "general": 64247
+        },
+        {
+          "certificate": 33421,
+          "capacity": 20551,
+          "general": 41082
+        },
+        {
+          "certificate": 80541,
+          "general": 49334,
+          "capacity": 22143
+        },
+        {
+          "general": 39370,
+          "certificate": 26811,
+          "capacity": 19269
+        },
+        {
+          "general": 49885,
+          "capacity": 23876,
+          "certificate": 156727
+        },
+        {
+          "capacity": 27241,
+          "general": 38999,
+          "certificate": 72639
+        },
+        {
+          "capacity": 37657,
+          "certificate": 311741,
+          "general": 75004
+        },
+        {
+          "certificate": 108344,
+          "capacity": 26020,
+          "general": 41293
+        },
+        {
+          "certificate": 93071,
+          "general": 49835,
+          "capacity": 22504
+        },
+        {
+          "general": 42073,
+          "certificate": 77808,
+          "capacity": 22184
+        },
+        {
+          "general": 51868,
+          "capacity": 116035,
+          "certificate": 107142
+        },
+        {
+          "capacity": 23065,
+          "general": 42404,
+          "certificate": 74262
+        },
+        {
+          "capacity": 25178,
+          "certificate": 32149,
+          "general": 64388
+        },
+        {
+          "certificate": 70787,
+          "capacity": 19489,
+          "general": 36996
+        },
+        {
+          "certificate": 31928,
+          "general": 50847,
+          "capacity": 26170
+        },
+        {
+          "general": 40251,
+          "certificate": 69064,
+          "capacity": 20040
+        },
+        {
+          "general": 49905,
+          "capacity": 21542,
+          "certificate": 28654
+        },
+        {
+          "capacity": 22795,
+          "general": 39229,
+          "certificate": 151799
+        },
+        {
+          "capacity": 29284,
+          "certificate": 88664,
+          "general": 49635
+        },
+        {
+          "certificate": 71708,
+          "capacity": 20781,
+          "general": 35714
+        },
+        {
+          "certificate": 79129,
+          "general": 49835,
+          "capacity": 23866
+        },
+        {
+          "general": 39400,
+          "certificate": 67222,
+          "capacity": 19940
+        },
+        {
+          "general": 49985,
+          "capacity": 112300,
+          "certificate": 102525
+        },
+        {
+          "capacity": 22343,
+          "general": 39019,
+          "certificate": 68964
+        },
+        {
+          "capacity": 24076,
+          "certificate": 80091,
+          "general": 48303
+        },
+        {
+          "certificate": 332783,
+          "capacity": 1673538,
+          "general": 82104
+        },
+        {
+          "certificate": 175234,
+          "general": 54893,
+          "capacity": 29704
+        },
+        {
+          "general": 42334,
+          "certificate": 126031,
+          "capacity": 25608
+        },
+        {
+          "general": 53601,
+          "capacity": 33431,
+          "certificate": 186732
+        },
+        {
+          "capacity": 25298,
+          "general": 41573,
+          "certificate": 76305
+        },
+        {
+          "capacity": 24877,
+          "certificate": 87973,
+          "general": 49555
+        },
+        {
+          "certificate": 74202,
+          "capacity": 20761,
+          "general": 41223
+        },
+        {
+          "certificate": 63175,
+          "general": 55934,
+          "capacity": 24256
+        },
+        {
+          "general": 40571,
+          "certificate": 32729,
+          "capacity": 19459
+        },
+        {
+          "general": 62194,
+          "capacity": 25819,
+          "certificate": 82805
+        },
+        {
+          "capacity": 21352,
+          "general": 41633,
+          "certificate": 70186
+        },
+        {
+          "capacity": 21943,
+          "certificate": 83396,
+          "general": 51147
+        },
+        {
+          "certificate": 69705,
+          "capacity": 20400,
+          "general": 38548
+        },
+        {
+          "certificate": 122886,
+          "general": 50676,
+          "capacity": 23064
+        },
+        {
+          "general": 39139,
+          "certificate": 72800,
+          "capacity": 21082
+        },
+        {
+          "general": 51758,
+          "capacity": 21122,
+          "certificate": 55214
+        },
+        {
+          "capacity": 20992,
+          "general": 40411,
+          "certificate": 28443
+        },
+        {
+          "capacity": 21873,
+          "certificate": 79821,
+          "general": 49235
+        },
+        {
+          "certificate": 65909,
+          "capacity": 20041,
+          "general": 36124
+        },
+        {
+          "certificate": 77477,
+          "general": 50887,
+          "capacity": 64027
+        },
+        {
+          "general": 42173,
+          "certificate": 72038,
+          "capacity": 20841
+        },
+        {
+          "general": 49995,
+          "capacity": 23135,
+          "certificate": 79400
+        },
+        {
+          "capacity": 19960,
+          "general": 38398,
+          "certificate": 67101
+        },
+        {
+          "capacity": 23685,
+          "certificate": 77997,
+          "general": 57927
+        },
+        {
+          "certificate": 31558,
+          "capacity": 19610,
+          "general": 37647
+        },
+        {
+          "certificate": 77738,
+          "general": 46911,
+          "capacity": 20922
+        },
+        {
+          "general": 57597,
+          "certificate": 70707,
+          "capacity": 20131
+        },
+        {
+          "general": 48744,
+          "capacity": 21703,
+          "certificate": 78238
+        },
+        {
+          "capacity": 19990,
+          "general": 37667,
+          "certificate": 67302
+        },
+        {
+          "capacity": 23105,
+          "certificate": 77176,
+          "general": 47051
+        },
+        {
+          "certificate": 67822,
+          "capacity": 18959,
+          "general": 38829
+        },
+        {
+          "certificate": 29514,
+          "general": 49855,
+          "capacity": 20992
+        },
+        {
+          "general": 69335,
+          "certificate": 69716,
+          "capacity": 20341
+        },
+        {
+          "general": 49255,
+          "capacity": 21172,
+          "certificate": 77548
+        },
+        {
+          "capacity": 19900,
+          "general": 36335,
+          "certificate": 66631
+        },
+        {
+          "capacity": 20611,
+          "certificate": 78528,
+          "general": 48233
+        },
+        {
+          "certificate": 64658,
+          "capacity": 19509,
+          "general": 36796
+        },
+        {
+          "certificate": 77837,
+          "general": 49545,
+          "capacity": 22834
+        },
+        {
+          "general": 43266,
+          "certificate": 71458,
+          "capacity": 23395
+        },
+        {
+          "general": 52249,
+          "capacity": 23335,
+          "certificate": 78168
+        },
+        {
+          "capacity": 19439,
+          "general": 37597,
+          "certificate": 85760
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "median_ns": {
+        "capacity": 55133.0,
+        "certificate": 499263.5,
+        "general": 583952.0
+      },
+      "faster_than_general": 120,
+      "faster_than_certificate": 116,
+      "wall_ns": [
+        {
+          "capacity": 92820,
+          "certificate": 1489420,
+          "general": 622821
+        },
+        {
+          "certificate": 508888,
+          "capacity": 103977,
+          "general": 326553
+        },
+        {
+          "certificate": 70206,
+          "general": 881702,
+          "capacity": 59139
+        },
+        {
+          "general": 319873,
+          "certificate": 343268,
+          "capacity": 45208
+        },
+        {
+          "general": 905307,
+          "capacity": 87292,
+          "certificate": 731345
+        },
+        {
+          "capacity": 56335,
+          "general": 436319,
+          "certificate": 379633
+        },
+        {
+          "capacity": 133302,
+          "certificate": 717023,
+          "general": 712767
+        },
+        {
+          "certificate": 550562,
+          "capacity": 54182,
+          "general": 359423
+        },
+        {
+          "certificate": 973440,
+          "general": 693598,
+          "capacity": 61253
+        },
+        {
+          "general": 314815,
+          "certificate": 508518,
+          "capacity": 137998
+        },
+        {
+          "general": 1039090,
+          "capacity": 71709,
+          "certificate": 832838
+        },
+        {
+          "capacity": 55243,
+          "general": 302126,
+          "certificate": 363559
+        },
+        {
+          "capacity": 57708,
+          "certificate": 637603,
+          "general": 715842
+        },
+        {
+          "certificate": 70586,
+          "capacity": 44026,
+          "general": 406735
+        },
+        {
+          "certificate": 810505,
+          "general": 607798,
+          "capacity": 57076
+        },
+        {
+          "general": 347525,
+          "certificate": 466595,
+          "capacity": 53331
+        },
+        {
+          "general": 696432,
+          "capacity": 62535,
+          "certificate": 1570452
+        },
+        {
+          "capacity": 69154,
+          "general": 320585,
+          "certificate": 358111
+        },
+        {
+          "capacity": 69224,
+          "certificate": 1413886,
+          "general": 649401
+        },
+        {
+          "certificate": 345422,
+          "capacity": 44117,
+          "general": 296427
+        },
+        {
+          "certificate": 680418,
+          "general": 637793,
+          "capacity": 54632
+        },
+        {
+          "general": 312823,
+          "certificate": 343239,
+          "capacity": 40331
+        },
+        {
+          "general": 629301,
+          "capacity": 51948,
+          "certificate": 56836
+        },
+        {
+          "capacity": 37767,
+          "general": 289067,
+          "certificate": 388907
+        },
+        {
+          "capacity": 48704,
+          "certificate": 694168,
+          "general": 604242
+        },
+        {
+          "certificate": 339953,
+          "capacity": 38809,
+          "general": 275697
+        },
+        {
+          "certificate": 652485,
+          "general": 616331,
+          "capacity": 52369
+        },
+        {
+          "general": 260233,
+          "certificate": 354606,
+          "capacity": 45318
+        },
+        {
+          "general": 624713,
+          "capacity": 50116,
+          "certificate": 54963
+        },
+        {
+          "capacity": 37847,
+          "general": 270518,
+          "certificate": 320595
+        },
+        {
+          "capacity": 55093,
+          "certificate": 657393,
+          "general": 663112
+        },
+        {
+          "certificate": 403900,
+          "capacity": 43155,
+          "general": 310729
+        },
+        {
+          "certificate": 56596,
+          "general": 607438,
+          "capacity": 146101
+        },
+        {
+          "general": 334095,
+          "certificate": 359263,
+          "capacity": 40892
+        },
+        {
+          "general": 622380,
+          "capacity": 50056,
+          "certificate": 698505
+        },
+        {
+          "capacity": 43365,
+          "general": 268896,
+          "certificate": 401988
+        },
+        {
+          "capacity": 62043,
+          "certificate": 682621,
+          "general": 627508
+        },
+        {
+          "certificate": 356479,
+          "capacity": 39990,
+          "general": 300945
+        },
+        {
+          "certificate": 672116,
+          "general": 708691,
+          "capacity": 65629
+        },
+        {
+          "general": 300063,
+          "certificate": 355987,
+          "capacity": 41864
+        },
+        {
+          "general": 586826,
+          "capacity": 61663,
+          "certificate": 677673
+        },
+        {
+          "capacity": 120002,
+          "general": 307504,
+          "certificate": 327835
+        },
+        {
+          "capacity": 56385,
+          "certificate": 657543,
+          "general": 581408
+        },
+        {
+          "certificate": 57126,
+          "capacity": 38769,
+          "general": 292031
+        },
+        {
+          "certificate": 704715,
+          "general": 618144,
+          "capacity": 52810
+        },
+        {
+          "general": 266723,
+          "certificate": 321596,
+          "capacity": 42414
+        },
+        {
+          "general": 998509,
+          "capacity": 79180,
+          "certificate": 75634
+        },
+        {
+          "capacity": 45298,
+          "general": 348086,
+          "certificate": 368146
+        },
+        {
+          "capacity": 58368,
+          "certificate": 59150,
+          "general": 621288
+        },
+        {
+          "certificate": 504902,
+          "capacity": 55433,
+          "general": 365242
+        },
+        {
+          "certificate": 1040532,
+          "general": 641830,
+          "capacity": 59530
+        },
+        {
+          "general": 273723,
+          "certificate": 350549,
+          "capacity": 43005
+        },
+        {
+          "general": 693968,
+          "capacity": 55543,
+          "certificate": 724635
+        },
+        {
+          "capacity": 53400,
+          "general": 293914,
+          "certificate": 354826
+        },
+        {
+          "capacity": 71368,
+          "certificate": 884486,
+          "general": 1006601
+        },
+        {
+          "certificate": 443691,
+          "capacity": 52570,
+          "general": 301475
+        },
+        {
+          "certificate": 698815,
+          "general": 735791,
+          "capacity": 72640
+        },
+        {
+          "general": 359202,
+          "certificate": 383849,
+          "capacity": 43576
+        },
+        {
+          "general": 759537,
+          "capacity": 160953,
+          "certificate": 68895
+        },
+        {
+          "capacity": 47311,
+          "general": 317760,
+          "certificate": 372052
+        },
+        {
+          "capacity": 54022,
+          "certificate": 59800,
+          "general": 637673
+        },
+        {
+          "certificate": 493625,
+          "capacity": 55173,
+          "general": 336088
+        },
+        {
+          "certificate": 778186,
+          "general": 1079380,
+          "capacity": 72189
+        },
+        {
+          "general": 293394,
+          "certificate": 71889,
+          "capacity": 44377
+        },
+        {
+          "general": 682922,
+          "capacity": 61102,
+          "certificate": 847490
+        },
+        {
+          "capacity": 56846,
+          "general": 314335,
+          "certificate": 625404
+        },
+        {
+          "capacity": 280173,
+          "certificate": 706076,
+          "general": 580868
+        },
+        {
+          "certificate": 371150,
+          "capacity": 42013,
+          "general": 299913
+        },
+        {
+          "certificate": 739136,
+          "general": 688731,
+          "capacity": 62885
+        },
+        {
+          "general": 284680,
+          "certificate": 383760,
+          "capacity": 42284
+        },
+        {
+          "general": 844786,
+          "capacity": 65119,
+          "certificate": 815992
+        },
+        {
+          "capacity": 53691,
+          "general": 262116,
+          "certificate": 319382
+        },
+        {
+          "capacity": 65188,
+          "certificate": 712927,
+          "general": 736212
+        },
+        {
+          "certificate": 469129,
+          "capacity": 44266,
+          "general": 275406
+        },
+        {
+          "certificate": 864897,
+          "general": 740158,
+          "capacity": 55944
+        },
+        {
+          "general": 615660,
+          "certificate": 361567,
+          "capacity": 61723
+        },
+        {
+          "general": 586496,
+          "capacity": 53962,
+          "certificate": 769272
+        },
+        {
+          "capacity": 55303,
+          "general": 402999,
+          "certificate": 401737
+        },
+        {
+          "capacity": 56045,
+          "certificate": 713067,
+          "general": 611654
+        },
+        {
+          "certificate": 365582,
+          "capacity": 41122,
+          "general": 439494
+        },
+        {
+          "certificate": 823043,
+          "general": 707799,
+          "capacity": 62504
+        },
+        {
+          "general": 372122,
+          "certificate": 363979,
+          "capacity": 47982
+        },
+        {
+          "general": 700187,
+          "capacity": 62645,
+          "certificate": 677112
+        },
+        {
+          "capacity": 43876,
+          "general": 401125,
+          "certificate": 604664
+        },
+        {
+          "capacity": 57256,
+          "certificate": 768792,
+          "general": 733808
+        },
+        {
+          "certificate": 372643,
+          "capacity": 44427,
+          "general": 380504
+        },
+        {
+          "certificate": 939299,
+          "general": 888963,
+          "capacity": 95815
+        },
+        {
+          "general": 670273,
+          "certificate": 692817,
+          "capacity": 103697
+        },
+        {
+          "general": 1165731,
+          "capacity": 72910,
+          "certificate": 950005
+        },
+        {
+          "capacity": 154954,
+          "general": 477111,
+          "certificate": 81092
+        },
+        {
+          "capacity": 153892,
+          "certificate": 1128475,
+          "general": 918587
+        },
+        {
+          "certificate": 387456,
+          "capacity": 47932,
+          "general": 416239
+        },
+        {
+          "certificate": 1202517,
+          "general": 1451031,
+          "capacity": 73331
+        },
+        {
+          "general": 327995,
+          "certificate": 391661,
+          "capacity": 44667
+        },
+        {
+          "general": 621979,
+          "capacity": 53531,
+          "certificate": 664674
+        },
+        {
+          "capacity": 45068,
+          "general": 556601,
+          "certificate": 338571
+        },
+        {
+          "capacity": 56265,
+          "certificate": 785526,
+          "general": 625014
+        },
+        {
+          "certificate": 1822963,
+          "capacity": 65720,
+          "general": 491943
+        },
+        {
+          "certificate": 691625,
+          "general": 709211,
+          "capacity": 62795
+        },
+        {
+          "general": 306803,
+          "certificate": 337380,
+          "capacity": 44567
+        },
+        {
+          "general": 708931,
+          "capacity": 64968,
+          "certificate": 65539
+        },
+        {
+          "capacity": 45850,
+          "general": 410821,
+          "certificate": 76285
+        },
+        {
+          "capacity": 56595,
+          "certificate": 724995,
+          "general": 617833
+        },
+        {
+          "certificate": 167503,
+          "capacity": 52769,
+          "general": 299182
+        },
+        {
+          "certificate": 705496,
+          "general": 694159,
+          "capacity": 60452
+        },
+        {
+          "general": 295407,
+          "certificate": 391291,
+          "capacity": 47632
+        },
+        {
+          "general": 716923,
+          "capacity": 61643,
+          "certificate": 756282
+        },
+        {
+          "capacity": 50156,
+          "general": 308587,
+          "certificate": 400184
+        },
+        {
+          "capacity": 49254,
+          "certificate": 812397,
+          "general": 649861
+        },
+        {
+          "certificate": 348957,
+          "capacity": 44747,
+          "general": 270669
+        },
+        {
+          "certificate": 672125,
+          "general": 604373,
+          "capacity": 50757
+        },
+        {
+          "general": 258731,
+          "certificate": 326453,
+          "capacity": 44017
+        },
+        {
+          "general": 628610,
+          "capacity": 52189,
+          "certificate": 660337
+        },
+        {
+          "capacity": 40862,
+          "general": 321937,
+          "certificate": 360685
+        },
+        {
+          "capacity": 47131,
+          "certificate": 672175,
+          "general": 612164
+        },
+        {
+          "certificate": 373915,
+          "capacity": 40081,
+          "general": 288706
+        },
+        {
+          "certificate": 644683,
+          "general": 597783,
+          "capacity": 55224
+        },
+        {
+          "general": 272552,
+          "certificate": 571283,
+          "capacity": 56786
+        },
+        {
+          "general": 665936,
+          "capacity": 56656,
+          "certificate": 674228
+        },
+        {
+          "capacity": 45598,
+          "general": 375307,
+          "certificate": 467026
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "median_ns": {
+        "capacity": 95930.0,
+        "certificate": 2582280.5,
+        "general": 5528416.5
+      },
+      "faster_than_general": 120,
+      "faster_than_certificate": 115,
+      "wall_ns": [
+        {
+          "capacity": 85449,
+          "certificate": 6399657,
+          "general": 6544085
+        },
+        {
+          "certificate": 2485394,
+          "capacity": 109996,
+          "general": 2092992
+        },
+        {
+          "certificate": 6292626,
+          "general": 7332156,
+          "capacity": 119240
+        },
+        {
+          "general": 2073352,
+          "certificate": 2263940,
+          "capacity": 83245
+        },
+        {
+          "general": 5669835,
+          "capacity": 91509,
+          "certificate": 6023409
+        },
+        {
+          "capacity": 80902,
+          "general": 2112040,
+          "certificate": 2408238
+        },
+        {
+          "capacity": 90286,
+          "certificate": 6075196,
+          "general": 6251123
+        },
+        {
+          "certificate": 2262588,
+          "capacity": 71147,
+          "general": 2319544
+        },
+        {
+          "certificate": 5707821,
+          "general": 6227587,
+          "capacity": 102986
+        },
+        {
+          "general": 2741821,
+          "certificate": 2515931,
+          "capacity": 82334
+        },
+        {
+          "general": 5746741,
+          "capacity": 115745,
+          "certificate": 6066744
+        },
+        {
+          "capacity": 80531,
+          "general": 1932519,
+          "certificate": 97257
+        },
+        {
+          "capacity": 110617,
+          "certificate": 6646912,
+          "general": 6430705
+        },
+        {
+          "certificate": 3048876,
+          "capacity": 91017,
+          "general": 2235647
+        },
+        {
+          "certificate": 6390433,
+          "general": 6175780,
+          "capacity": 151529
+        },
+        {
+          "general": 1988875,
+          "certificate": 2029786,
+          "capacity": 79570
+        },
+        {
+          "general": 6255019,
+          "capacity": 111067,
+          "certificate": 5999413
+        },
+        {
+          "capacity": 86871,
+          "general": 3036937,
+          "certificate": 2674460
+        },
+        {
+          "capacity": 111018,
+          "certificate": 6216149,
+          "general": 6216250
+        },
+        {
+          "certificate": 2334656,
+          "capacity": 83977,
+          "general": 2581029
+        },
+        {
+          "certificate": 5849977,
+          "general": 6388280,
+          "capacity": 120823
+        },
+        {
+          "general": 2287125,
+          "certificate": 2386625,
+          "capacity": 73521
+        },
+        {
+          "general": 6994827,
+          "capacity": 110938,
+          "certificate": 107402
+        },
+        {
+          "capacity": 93962,
+          "general": 2115286,
+          "certificate": 2368999
+        },
+        {
+          "capacity": 98709,
+          "certificate": 132179,
+          "general": 6227006
+        },
+        {
+          "certificate": 2228156,
+          "capacity": 71678,
+          "general": 2157169
+        },
+        {
+          "certificate": 7029198,
+          "general": 7425456,
+          "capacity": 123717
+        },
+        {
+          "general": 2389830,
+          "certificate": 2724856,
+          "capacity": 88043
+        },
+        {
+          "general": 6883138,
+          "capacity": 191389,
+          "certificate": 6028106
+        },
+        {
+          "capacity": 95204,
+          "general": 2474748,
+          "certificate": 2565445
+        },
+        {
+          "capacity": 113261,
+          "certificate": 5966342,
+          "general": 5680131
+        },
+        {
+          "certificate": 117647,
+          "capacity": 60582,
+          "general": 2139382
+        },
+        {
+          "certificate": 5865790,
+          "general": 5793371,
+          "capacity": 100031
+        },
+        {
+          "general": 2029446,
+          "certificate": 2352224,
+          "capacity": 78609
+        },
+        {
+          "general": 7775916,
+          "capacity": 107402,
+          "certificate": 6149198
+        },
+        {
+          "capacity": 89295,
+          "general": 2186913,
+          "certificate": 101143
+        },
+        {
+          "capacity": 97817,
+          "certificate": 6233737,
+          "general": 6405436
+        },
+        {
+          "certificate": 2513527,
+          "capacity": 74663,
+          "general": 2426886
+        },
+        {
+          "certificate": 7263092,
+          "general": 5504846,
+          "capacity": 92309
+        },
+        {
+          "general": 2194535,
+          "certificate": 2209287,
+          "capacity": 67682
+        },
+        {
+          "general": 5636675,
+          "capacity": 86130,
+          "certificate": 7874546
+        },
+        {
+          "capacity": 88483,
+          "general": 1947642,
+          "certificate": 2304401
+        },
+        {
+          "capacity": 108794,
+          "certificate": 6099373,
+          "general": 5884099
+        },
+        {
+          "certificate": 2579797,
+          "capacity": 80061,
+          "general": 2254806
+        },
+        {
+          "certificate": 5769976,
+          "general": 5987464,
+          "capacity": 100532
+        },
+        {
+          "general": 2129667,
+          "certificate": 105279,
+          "capacity": 67533
+        },
+        {
+          "general": 6020344,
+          "capacity": 305832,
+          "certificate": 6062438
+        },
+        {
+          "capacity": 84427,
+          "general": 2878778,
+          "certificate": 2436140
+        },
+        {
+          "capacity": 94643,
+          "certificate": 5889397,
+          "general": 5551987
+        },
+        {
+          "certificate": 2065691,
+          "capacity": 68954,
+          "general": 1927892
+        },
+        {
+          "certificate": 8754594,
+          "general": 7697819,
+          "capacity": 111759
+        },
+        {
+          "general": 2060843,
+          "certificate": 2362749,
+          "capacity": 81082
+        },
+        {
+          "general": 6499387,
+          "capacity": 105259,
+          "certificate": 5764879
+        },
+        {
+          "capacity": 90186,
+          "general": 2048154,
+          "certificate": 2044488
+        },
+        {
+          "capacity": 89896,
+          "certificate": 85559,
+          "general": 6476242
+        },
+        {
+          "certificate": 117657,
+          "capacity": 65640,
+          "general": 2338843
+        },
+        {
+          "certificate": 6316131,
+          "general": 6696456,
+          "capacity": 101053
+        },
+        {
+          "general": 1998259,
+          "certificate": 105589,
+          "capacity": 62955
+        },
+        {
+          "general": 5895014,
+          "capacity": 109225,
+          "certificate": 5727012
+        },
+        {
+          "capacity": 72390,
+          "general": 2024208,
+          "certificate": 2513026
+        },
+        {
+          "capacity": 110547,
+          "certificate": 170107,
+          "general": 6309671
+        },
+        {
+          "certificate": 2301977,
+          "capacity": 80252,
+          "general": 2457793
+        },
+        {
+          "certificate": 5740502,
+          "general": 6755765,
+          "capacity": 119781
+        },
+        {
+          "general": 2159161,
+          "certificate": 3088585,
+          "capacity": 85459
+        },
+        {
+          "general": 6100525,
+          "capacity": 113702,
+          "certificate": 6217632
+        },
+        {
+          "capacity": 89355,
+          "general": 2520367,
+          "certificate": 2191721
+        },
+        {
+          "capacity": 143246,
+          "certificate": 106300,
+          "general": 6141697
+        },
+        {
+          "certificate": 2243299,
+          "capacity": 79420,
+          "general": 2173763
+        },
+        {
+          "certificate": 8036310,
+          "general": 8269431,
+          "capacity": 173091
+        },
+        {
+          "general": 2099992,
+          "certificate": 2071188,
+          "capacity": 73731
+        },
+        {
+          "general": 6404505,
+          "capacity": 103396,
+          "certificate": 6740712
+        },
+        {
+          "capacity": 92169,
+          "general": 2039351,
+          "certificate": 2210339
+        },
+        {
+          "capacity": 114913,
+          "certificate": 6751189,
+          "general": 6913934
+        },
+        {
+          "certificate": 139531,
+          "capacity": 69114,
+          "general": 2731826
+        },
+        {
+          "certificate": 6571968,
+          "general": 6141918,
+          "capacity": 220903
+        },
+        {
+          "general": 2411593,
+          "certificate": 2797936,
+          "capacity": 254284
+        },
+        {
+          "general": 5767723,
+          "capacity": 96556,
+          "certificate": 6453709
+        },
+        {
+          "capacity": 86211,
+          "general": 1981443,
+          "certificate": 102475
+        },
+        {
+          "capacity": 91929,
+          "certificate": 76085,
+          "general": 6351745
+        },
+        {
+          "certificate": 2203448,
+          "capacity": 77757,
+          "general": 1894372
+        },
+        {
+          "certificate": 5901495,
+          "general": 6271603,
+          "capacity": 168655
+        },
+        {
+          "general": 2346945,
+          "certificate": 2525815,
+          "capacity": 90457
+        },
+        {
+          "general": 6451306,
+          "capacity": 112259,
+          "certificate": 7185956
+        },
+        {
+          "capacity": 117358,
+          "general": 2429099,
+          "certificate": 2375549
+        },
+        {
+          "capacity": 109295,
+          "certificate": 7046454,
+          "general": 6348881
+        },
+        {
+          "certificate": 2338112,
+          "capacity": 92320,
+          "general": 5568241
+        },
+        {
+          "certificate": 7330824,
+          "general": 7094868,
+          "capacity": 159180
+        },
+        {
+          "general": 2313485,
+          "certificate": 142175,
+          "capacity": 105740
+        },
+        {
+          "general": 6742675,
+          "capacity": 131559,
+          "certificate": 5846232
+        },
+        {
+          "capacity": 95304,
+          "general": 4483593,
+          "certificate": 2458103
+        },
+        {
+          "capacity": 185450,
+          "certificate": 7831689,
+          "general": 5955136
+        },
+        {
+          "certificate": 2225332,
+          "capacity": 96626,
+          "general": 2043758
+        },
+        {
+          "certificate": 7348500,
+          "general": 6764769,
+          "capacity": 108344
+        },
+        {
+          "general": 2517503,
+          "certificate": 2562080,
+          "capacity": 86000
+        },
+        {
+          "general": 6109789,
+          "capacity": 109175,
+          "certificate": 6133315
+        },
+        {
+          "capacity": 88604,
+          "general": 2260104,
+          "certificate": 3660640
+        },
+        {
+          "capacity": 109796,
+          "certificate": 100051,
+          "general": 6213095
+        },
+        {
+          "certificate": 1916405,
+          "capacity": 104608,
+          "general": 1924838
+        },
+        {
+          "certificate": 6708234,
+          "general": 7474652,
+          "capacity": 120982
+        },
+        {
+          "general": 2291992,
+          "certificate": 2584764,
+          "capacity": 112960
+        },
+        {
+          "general": 6153696,
+          "capacity": 111699,
+          "certificate": 7121909
+        },
+        {
+          "capacity": 164488,
+          "general": 2433576,
+          "certificate": 2340275
+        },
+        {
+          "capacity": 333884,
+          "certificate": 7727943,
+          "general": 6181588
+        },
+        {
+          "certificate": 2538205,
+          "capacity": 87822,
+          "general": 2647379
+        },
+        {
+          "certificate": 7338314,
+          "general": 7034647,
+          "capacity": 152340
+        },
+        {
+          "general": 2079601,
+          "certificate": 2465314,
+          "capacity": 85189
+        },
+        {
+          "general": 6944220,
+          "capacity": 104488,
+          "certificate": 107222
+        },
+        {
+          "capacity": 85849,
+          "general": 2313695,
+          "certificate": 150156
+        },
+        {
+          "capacity": 106061,
+          "certificate": 7560692,
+          "general": 6707633
+        },
+        {
+          "certificate": 2427357,
+          "capacity": 87753,
+          "general": 3043267
+        },
+        {
+          "certificate": 6142019,
+          "general": 6215559,
+          "capacity": 121203
+        },
+        {
+          "general": 2134875,
+          "certificate": 2345633,
+          "capacity": 83376
+        },
+        {
+          "general": 6807593,
+          "capacity": 202907,
+          "certificate": 6983960
+        },
+        {
+          "capacity": 89435,
+          "general": 2741611,
+          "certificate": 2378954
+        },
+        {
+          "capacity": 106551,
+          "certificate": 6613330,
+          "general": 7094367
+        },
+        {
+          "certificate": 2737775,
+          "capacity": 85118,
+          "general": 2165752
+        },
+        {
+          "certificate": 5917198,
+          "general": 6174127,
+          "capacity": 114112
+        },
+        {
+          "general": 1846379,
+          "certificate": 1993020,
+          "capacity": 79530
+        },
+        {
+          "general": 6837288,
+          "capacity": 105259,
+          "certificate": 6509703
+        },
+        {
+          "capacity": 90376,
+          "general": 2124299,
+          "certificate": 2413626
+        }
+      ]
+    }
+  ]
+}
