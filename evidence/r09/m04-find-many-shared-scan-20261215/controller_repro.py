@@ -1,4 +1,8 @@
-"""Full document_result composition reproducer: current M04 baseline vs R09 candidate."""
+"""Full document_result composition reproducer: current M04 baseline vs R09 candidate.
+
+STOP note: one str.find is not preemptible and may scan a single line up to
+MAX_BYTES before the next poll; this is not a 64 KiB intra-line guarantee.
+"""
 import hashlib
 import json
 import platform
