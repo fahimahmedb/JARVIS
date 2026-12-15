@@ -42,6 +42,48 @@ class CorpusSchemaTests(unittest.TestCase):
         self.assertEqual((first,second,parked),(3,4,3))
         self.assertEqual(baseline,3)
 
+    def test_float_version_rejected(self):
+        obj=valid_corpus()
+        obj["version"]=1.0
+        with self.assertRaisesRegex(Refusal,"BAD_FROZEN_CORPUS"):
+            self.load_object(obj)
+
+    def test_non_list_case_collection_rejected(self):
+        obj=valid_corpus()
+        obj["cases"]={}
+        with self.assertRaisesRegex(Refusal,"BAD_FROZEN_CORPUS"):
+            self.load_object(obj)
+
+    def test_wrong_case_count_rejected(self):
+        obj=valid_corpus()
+        obj["cases"]=obj["cases"][:-1]
+        with self.assertRaisesRegex(Refusal,"BAD_FROZEN_CORPUS"):
+            self.load_object(obj)
+
+    def test_wrong_label_count_rejected(self):
+        obj=valid_corpus()
+        obj["cases"][0]["labels"]=["only one"]
+        with self.assertRaisesRegex(Refusal,"BAD_CASE"):
+            self.load_object(obj)
+
+    def test_out_of_range_integer_index_rejected(self):
+        obj=valid_corpus()
+        obj["cases"][0]["expected_index"]=2
+        with self.assertRaisesRegex(Refusal,"BAD_CASE"):
+            self.load_object(obj)
+
+    def test_utf8_label_at_512_bytes_is_accepted(self):
+        obj=valid_corpus()
+        obj["cases"][0]["labels"][0]="é"*255+"ab"
+        _,cases=self.load_object(obj)
+        self.assertEqual(len(cases),10)
+
+    def test_utf8_label_at_513_bytes_is_rejected(self):
+        obj=valid_corpus()
+        obj["cases"][0]["labels"][0]="é"*255+"abc"
+        with self.assertRaisesRegex(Refusal,"INVALID_CANDIDATE"):
+            self.load_object(obj)
+
     def test_valid_ten_case_corpus_preserves_expected_shape(self):
         sha,cases=self.load_object(valid_corpus())
         self.assertEqual(len(sha),64)
