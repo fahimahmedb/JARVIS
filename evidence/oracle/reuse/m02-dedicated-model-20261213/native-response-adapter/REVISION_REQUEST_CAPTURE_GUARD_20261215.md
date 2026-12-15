@@ -9,8 +9,6 @@ Statut : **PASS_SCOPE_REVISION_REQUEST_OBJECT_BINDING_ONLY** après correction c
 - Test avant correction : blob `011ef3a353251fa297a7c57dce85eaf5c0c5ad68`.
 - Source corrigée : blob `e8ff5b605246fb20f3620d279cfc2e949459a6d1` (13 653 octets).
 - Test corrigé : blob `7311131822860b0bf3b26586fde33c39ef1450be` (14 méthodes).
-- Branche PR23 `m02/relay-mission-accounting-20261213` : HEAD `096806682b863af4bf89190b66798074aaf5a030`.
-- Branche d'archives B/E `m02/be-budget-continuation-20261215` : HEAD `a7919bdac44bee9e0763a87301544876bf837e35`.
 - Les deux branches portent maintenant les mêmes blobs source/test corrigés.
 
 ## Contre-exemple observé avant correction
