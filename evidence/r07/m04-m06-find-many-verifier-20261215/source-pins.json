@@ -74,5 +74,18 @@
     "The upstream citation loader was stubbed to the exact quote_in_evidence function after source SHA and manifest identity were verified",
     "M03 project-scope binding and safety-state proof were not exercised; this is not live-project admission",
     "No model, runtime, real credential, real project, network, activation or authority"
-  ]
+  ],
+  "main_rechecked_after_publication": "f8ee9b5da6d17bc3e2e6ff9926df93fb29605b3f",
+  "main_rechecked_source_blobs_unchanged": true,
+  "evidence_branch_final_relation": {
+    "status": "diverged",
+    "ahead_by": 4,
+    "behind_by": 3,
+    "changed_files_only": [
+      "evidence/r07/m04-m06-find-many-verifier-20261215/RECEIPT.md",
+      "evidence/r07/m04-m06-find-many-verifier-20261215/source-pins.json",
+      "evidence/r07/m04-m06-find-many-verifier-20261215/terminal.log",
+      "evidence/r07/m04-m06-find-many-verifier-20261215/witness.py.gz.b64"
+    ]
+  }
 }
