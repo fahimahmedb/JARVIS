@@ -38,7 +38,11 @@ def _iter_document_lines_stream(doc, is_running):
 
 
 def document_matches_many_stream(doc, queries, is_running, limit=3):
-    """PARKED memory-oriented alternative; slower in scratch than shared join/split."""
+    """PARKED memory-oriented alternative; slower in scratch than shared join/split.
+
+    A single str.find is not preemptible and can scan a whole line (up to
+    MAX_BYTES) before the next callback; no 64 KiB intra-line guarantee.
+    """
     if (type(doc) is not PinnedDocument or type(queries) is not list
             or not 2 <= len(queries) <= 4
             or any(not valid_document_query(q) for q in queries)
