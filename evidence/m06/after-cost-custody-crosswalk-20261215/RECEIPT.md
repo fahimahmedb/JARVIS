@@ -11,7 +11,7 @@ Add a source-checked measurement/custody clarification to the existing M06 proce
 ## Exact source identities
 
 - JARVIS main at branch creation: `dde29812cba0ab70cc2ab4bf207172345011475c`.
-- Existing M06 research note: `m06/procedural-transfer-evidence-20261215`, branch HEAD `e2caed8b2f3c1d9e7a5e2d4d7b4f1c4d6e2a8b7c` (source note is evidence-only and not merged).
+- Existing M06 research note: `m06/procedural-transfer-evidence-20261215`, branch HEAD `e2ca95810ea99f786bf49435d2df11891a4f6915`, `RESEARCH_NOTE.md` blob `f298891ea2deb99817b5b6c0bdeb9b61e812f262` (source note is evidence-only and not merged).
 - AFTER paper: Belikova et al., arXiv `2606.23127v1`, submitted 2026-06-22.
 - AFTER public repository: `DavydenkoGr/AFTER`, main HEAD `161ac61f317560a98e1b6a9885507b39ea51dea4`.
 - AFTER `README.md`: blob `a39eb008ad79a139753a23e8cf0ad54b204d616e`.
