@@ -86,3 +86,11 @@ Local file hashes:
 - `terminal.log` SHA-256 `1963faadbc51c7f59167edd4a488b154b8e419bb90672c29b408998c0b7a8073`.
 
 The isolated Python startup emitted an unrelated `artifact_tool` spreadsheet warmup warning to stderr; the benchmark process still exited `0`, produced the results JSON and passed all assertions. The warning is retained in `terminal.log`, not silently discarded.
+
+
+## Final reconciliation after publication
+
+- Latest `main` rechecked: `914ed5aa914c1c3f85d87f5ec6999484d49f43f7`.
+- Compared with the support base `7d86fa7dc1986e12499b663cddb76a9461ca79d7`, the four intervening main commits modify only `ETAT.md` (+2/−1); no source-code rebase is required.
+- Latest issue #21 comment observed: `#7740598450` (15:43:10Z). No M02 review of this `science.discriminate` candidate was observed; M06's exact review #7739979470 remains the current consumer finding.
+- R08's later S09/S08 claims #7740415383 and #7740582160 are separate topics; neither branch nor claim was modified or replayed by this R09 lot.
