@@ -10,7 +10,7 @@
 - Candidate source: blob `8db9b2bc8caec50b134bd8c103072124d67049da`.
 - Candidate tests: blob `088083c56fe65863150cfc848682804e59eea28d`.
 - Active M01 PRs #83, #84 and #85 were inspected; their changed paths do not overlap this tool/test pair. No open GGUF PR was found.
-- The isolated work changes only the GGUF metadata parser and its unit tests. `ETAT.md` and all shared runtime/resource state were left untouched because the prior M01 thread's activity remains UNKNOWN.
+- The isolated work changes only the GGUF metadata parser, its unit tests and one append-only M01 status entry in `ETAT.md` on this PR branch. `main` and all shared runtime/resource state remain untouched; the prior M01 thread's activity remains UNKNOWN.
 
 ## Primary source contract
 
@@ -32,7 +32,7 @@ The baseline accepted three malformed synthetic fixtures: wrong type for `genera
 - No model or tensor data was loaded; no native tokenizer or inference was executed.
 - No Oracle/AMD/Mac host, Quant service, process, permission, service, network, purchase or external project was touched.
 - `qualified=false` remains unchanged. This is parser correctness only, not a model or runtime qualification.
-- No `ETAT.md` update, merge or promotion is included in this branch; do not infer old-thread cessation or shared-state quiescence.
+- The `ETAT.md` entry exists only on this isolated PR branch; `main` remains unchanged. No merge or promotion is included; do not infer old-thread cessation or shared-state quiescence.
 
 ## Next action
 
