@@ -108,9 +108,9 @@ class SharedFindManyTests(unittest.TestCase):
                     self.assertEqual(stripped, hits)
                     oracle_cases += 1
                 outputs += len(actual)
-        self.assertEqual(len(cases), 513)
-        self.assertEqual(outputs, 3591)
-        self.assertEqual(oracle_cases, 3591)
+        self.assertEqual(len(cases), 514)
+        self.assertEqual(outputs, 3598)
+        self.assertEqual(oracle_cases, 3598)
 
     def test_stop_is_observed_during_large_document_scan(self):
         doc, _ = fixture(("alpha beta gamma delta é 😀\n") * 30000)
