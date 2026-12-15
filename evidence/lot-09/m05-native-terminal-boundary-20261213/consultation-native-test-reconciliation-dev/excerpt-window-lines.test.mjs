@@ -1,0 +1,72 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { summarizeProjection, canDiscloseProjection } from './m05-consultation-summary.ts'
+const base = JSON.parse(readFileSync(new URL('./fixture.json', import.meta.url), 'utf8'))
+const clone = value => structuredClone(value)
+const status = value => ({summary:summarizeProjection(value).kind,raw:canDiscloseProjection(value)})
+test('positive control: exact M04 fixture remains reportable and detail-disclosable', () => {
+  assert.deepEqual(status(base), {summary:'reported',raw:true})
+})
+test('rejects excerpt window shorter than the producer 60-character prefix', () => {
+  const d=clone(base), m=d.searches[0].matches[0]
+  m.excerpt=m.excerpt.slice(1); m.excerpt_start_column+=1; m.end_byte-=1
+  assert.deepEqual(status(d), {summary:'unknown',raw:false})
+})
+test('rejects truncated=false when excerpt starts after column 1', () => {
+  const d=clone(base); d.searches[0].matches[0].excerpt_truncated=false
+  assert.deepEqual(status(d), {summary:'unknown',raw:false})
+})
+test('rejects truncated=true on a short excerpt beginning at column 1', () => {
+  const d=clone(base); d.searches[1].matches[0].excerpt_truncated=true
+  assert.deepEqual(status(d), {summary:'unknown',raw:false})
+})
+test('rejects matching line count that is impossible in UTF-8 source bytes', () => {
+  const d=clone(base)
+  const matches=[0,1,2].map(i=>({line:5480+i,column:1,excerpt_start_column:1,excerpt:'é',excerpt_truncated:false,start_byte:6000+3*i,end_byte:6002+3*i,pages:[0]}))
+  d.searches=[{query:'é',matching_lines:5482,shown:3,omitted:5479,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches}]
+  assert.deepEqual(status(d), {summary:'unknown',raw:false})
+})
+test('accepts exact UTF-8 line-count feasibility boundary', () => {
+  const d=clone(base)
+  const matches=[0,1,2].map(i=>({line:5479+i,column:1,excerpt_start_column:1,excerpt:'é',excerpt_truncated:false,start_byte:5478+3*i,end_byte:5480+3*i,pages:[0]}))
+  d.searches=[{query:'é',matching_lines:5481,shown:3,omitted:5478,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches}]
+  assert.deepEqual(status(d), {summary:'reported',raw:true})
+})
+test('rejects two-line gap with insufficient intervening bytes', () => {
+  const d=clone(base), match=(line,start)=>({line,column:1,excerpt_start_column:1,excerpt:'X',excerpt_truncated:false,start_byte:start,end_byte:start+1,pages:[0]})
+  d.searches=[{query:'X',matching_lines:2,shown:2,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[match(2,100),match(4,101)]}]
+  assert.deepEqual(status(d), {summary:'unknown',raw:false})
+})
+test('rejects impossible first-line byte offset for a column-1 excerpt', () => {
+  const d=clone(base), m=d.searches[0].matches[0]; d.searches[0].query='X'
+  m.line=1; m.column=1; m.excerpt_start_column=1; m.excerpt='X'; m.excerpt_truncated=false
+  m.start_byte=1; m.end_byte=2; m.pages=[0]; d.searches[0].matching_lines=1; d.searches[0].shown=1; d.searches[0].omitted=0
+  assert.deepEqual(status(d), {summary:'unknown',raw:false})
+})
+test('rejects next line too far after a complete previous line', () => {
+  const d=clone(base), match=(line,start)=>({line,column:1,excerpt_start_column:1,excerpt:'X',excerpt_truncated:false,start_byte:start,end_byte:start+1,pages:[0]})
+  d.searches=[{query:'X',matching_lines:2,shown:2,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[match(1,0),match(2,200)]}]
+  assert.deepEqual(status(d), {summary:'unknown',raw:false})
+})
+test('accepts exact byte boundary between consecutive complete lines', () => {
+  const d=clone(base), match=(line,start)=>({line,column:1,excerpt_start_column:1,excerpt:'X',excerpt_truncated:false,start_byte:start,end_byte:start+1,pages:[0]})
+  d.searches=[{query:'X',matching_lines:2,shown:2,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[match(1,0),match(2,2)]}]
+  assert.deepEqual(status(d), {summary:'reported',raw:true})
+})
+function sameLineProjection(textA,textB=textA) {
+  const make=(column,excerpt)=>({line:1,column,excerpt_start_column:1,excerpt,excerpt_truncated:false,start_byte:0,end_byte:100,pages:[0]})
+  return {...base,source_bytes:100,segment_count:1,searches:[
+    {query:'AAA',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(30,textA)]},
+    {query:'BBB',matching_lines:1,shown:1,omitted:0,selection:'LAST_MATCHING_LINES_IN_FILE_ORDER',matches:[make(40,textB)]}
+  ]}
+}
+test('positive control: overlapping same-line queries agree on complete excerpt bytes', () => {
+  const line='x'.repeat(29)+'AAA'+'y'.repeat(7)+'BBB'+'z'.repeat(58)
+  assert.deepEqual(status(sameLineProjection(line)), {summary:'reported',raw:true})
+})
+test('rejects contradictory complete excerpts for two queries on the same line', () => {
+  const a='x'.repeat(29)+'AAA'+'y'.repeat(68), b='z'.repeat(39)+'BBB'+'w'.repeat(58)
+  assert.equal(a.length,100); assert.equal(b.length,100)
+  assert.deepEqual(status(sameLineProjection(a,b)), {summary:'unknown',raw:false})
+})

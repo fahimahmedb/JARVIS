@@ -140,3 +140,22 @@ GREEN:
 - The previous empty-search and segment-geometry regressions remain in the same suite; the exact R07 projection remains accepted.
 
 Final parser blob: `c529f210a6f2e81a8816dcaa30ce305a4aea7eb2`. Updated test blobs: summary `de618301e577cae837b9857fb9e57ea4a79ea9ad`, producer-contract `6815e9bc4d076b4642914da38b3ef1b7bfadc4ba`; bounds and segment-geometry suites unchanged. Red summary blob `fc9882d7a5b962eceb6764cd85d43c67cb88be30`, green summary blob `c7aa66fe703bbb510ce2da2fc8db3befb3993191`. No producer, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains DRAFT; independent review and any rebase/integration remain separate.
+
+## Independent excerpt-window, line-geometry and cross-query challenge (15 December 2026)
+
+A further source-to-consumer comparison found that the M05 summary parser did not enforce several necessary M04 producer constraints:
+- excerpt start column must be exactly `max(1, column - 60)`;
+- if the excerpt starts after column 1 it must be marked truncated; if it starts at column 1, a short excerpt cannot be marked truncated;
+- `matching_lines * utf8_byte_length(query) + matching_lines - 1 <= source_bytes`;
+- reported byte intervals must allow at least the intervening line breaks and omitted excerpt prefix; first-line offsets and consecutive complete-line offsets also have producer bounds;
+- same-line results from different queries must agree wherever their excerpt windows overlap, including byte coordinates; a complete excerpt must contain the other query at its reported column.
+
+RED on a local reduced behavioral harness mirroring the exact existing validator branches (not a byte-identical build of the full TypeScript module): 12 tests, 4 pass / 8 fail. Eight impossible projections were reported and raw-detail disclosable. Pre-fix parser blob `c529f210a6f2e81a8816dcaa30ce305a4aea7eb2`. RED stdout SHA-256 `1b3ee60bc95f61b06b5799cde8e4c6016feba9d3c8c827579284670a0643024f`; harness source SHA-256 `c6cc21d03d010ebf1d60a33fb1206a731701d46ad1f0770e3087ff587d5cb47a`.
+
+Minimal DEV correction: add the producer window/truncation rules, UTF-8 query line-count feasibility, line-to-byte lower/upper bounds, and same-line cross-query full-line/overlap consistency. The existing per-query literal search, source/core, and earlier three fixes are unchanged.
+
+GREEN on the patched reduced behavioral harness: 12/12 PASS, exit 0. Four positive controls cover the exact M04 fixture, exact UTF-8 feasibility boundary, exact consecutive-line byte boundary, and consistent same-line two-query overlap. GREEN stdout SHA-256 `f6064b574c243d7868b612764f87fe4f89b23878faeb6583a48b551515e1544a`; harness source SHA-256 `1a8b5b5482d62e637c77b48d9a3e56b96685b724099084b2e0c7fb7e076873f9`.
+
+Final candidate parser blob: `22a60a3307e3c45807c76eadfa2d4075f5d575af`. New permanent regression suite blob: `f2fd1650722a203fa527795cd551fe2d282c8271`. RED summary blob `9db7f9a7e03c00d9f6076950bae5ecc2aeae12ee`; GREEN summary blob `83c13b48ca2083ff7df18326ae38152797ad1e26`. The permanent suite imports the actual TypeScript parser and exact fixture; it is committed for execution in the repository's normal test environment. It was not executed against the full TypeScript module in this local batch, and no new full-suite or strict TypeScript pass is claimed.
+
+No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.

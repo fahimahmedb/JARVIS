@@ -1,0 +1,10 @@
+M05 excerpt-window / line geometry / cross-query challenge — GREEN after correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Patched parser source pin (GitHub blob): 22a60a3307e3c45807c76eadfa2d4075f5d575af.
+Behavioral harness source SHA-256: 1a8b5b5482d62e637c77b48d9a3e56b96685b724099084b2e0c7fb7e076873f9.
+Test harness SHA-256: 7ccddc143a0945d47e89827924cb32752c8f4b32c490f7f1061cc93b88a0e5fd.
+Command: node --test contract-gap.test.mjs
+Exit: 0; 12 tests, 12 pass, 0 fail.
+Eight invalid shapes now fail closed; four positive controls remain reportable, including the exact M04 fixture, the UTF-8 line-count boundary, the consecutive-line byte boundary and a consistent two-query same-line excerpt.
+Full stdout SHA-256: f6064b574c243d7868b612764f87fe4f89b23878faeb6583a48b551515e1544a.
+Scope limit: the permanent .mjs regression file imports the actual TypeScript parser, but that exact full module and the full 29-test suite were not executed in this local container during this batch. The 12/12 result is only the isolated behavioral harness. No TypeScript strict check is claimed for this new blob.

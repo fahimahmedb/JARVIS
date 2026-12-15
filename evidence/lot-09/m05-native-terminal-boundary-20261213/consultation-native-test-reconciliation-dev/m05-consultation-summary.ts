@@ -86,27 +86,34 @@ export function summarizeProjection(input: unknown): DocumentSummary {
       || d.searches.length < M04_MIN_SEARCHES || d.searches.length > M04_MAX_SEARCHES) return unknown()
   const searches: SearchSummary[] = []
   const queries = new Set<string>()
+  const observed: Array<{ line: number; first: number; excerpt: string; startByte: number; truncated: boolean; query: string; column: number }> = []
   for (const q of d.searches) {
     if (!record(q) || !validQuery(q.query) || queries.has(q.query)
         || q.selection !== 'LAST_MATCHING_LINES_IN_FILE_ORDER'
         || !integer(q.matching_lines) || q.matching_lines > d.source_bytes + 1
+        || (q.matching_lines > 0 && q.matching_lines * utf8ByteLength(q.query) + q.matching_lines - 1 > d.source_bytes)
         || !integer(q.shown) || !integer(q.omitted)
         || q.shown !== Math.min(M04_MAX_MATCHES_PER_SEARCH, q.matching_lines)
         || q.matching_lines - q.shown !== q.omitted
         || !Array.isArray(q.matches) || q.matches.length !== q.shown
         || q.matches.length > M04_MAX_MATCHES_PER_SEARCH) return unknown()
     queries.add(q.query)
-    let truncated = 0, lastLine = 0, lastEnd = 0
+    let truncated = 0, lastLine = 0, lastEnd = -1, lastComplete = false
     for (const m of q.matches) {
       if (!record(m)) return unknown()
       const excerptLength = typeof m.excerpt === 'string' ? Array.from(m.excerpt).length : 0
       if (!positive(m.line) || m.line <= lastLine || m.line <= q.omitted || m.line > d.source_bytes + 1
           || !positive(m.column) || m.column > d.source_bytes + 1
           || !positive(m.excerpt_start_column) || m.excerpt_start_column > m.column
+          || m.excerpt_start_column !== Math.max(1, m.column - 60)
           || typeof m.excerpt !== 'string' || excerptLength < 1 || excerptLength > M04_MAX_EXCERPT_CODEPOINTS
           || m.excerpt.includes('\n') || firstLiteralOffset(m.excerpt, q.query) !== m.column - m.excerpt_start_column
           || typeof m.excerpt_truncated !== 'boolean'
+          || (m.excerpt_start_column > 1 ? !m.excerpt_truncated : (excerptLength < M04_MAX_EXCERPT_CODEPOINTS && m.excerpt_truncated))
           || !integer(m.start_byte) || !integer(m.end_byte) || m.start_byte < lastEnd
+          || m.start_byte < lastEnd + (m.line - lastLine) + m.excerpt_start_column - 1
+          || (m.line === 1 && m.start_byte > 4 * (m.excerpt_start_column - 1))
+          || (lastComplete && m.line === lastLine + 1 && m.start_byte > lastEnd + 1 + 4 * (m.excerpt_start_column - 1))
           || m.end_byte <= m.start_byte || m.end_byte > d.source_bytes
           || !validByteSpan(m.start_byte, m.end_byte, m.excerpt)
           || !Array.isArray(m.pages) || m.pages.length === 0 || m.pages.length > M04_MAX_PAGES_PER_MATCH
@@ -117,7 +124,25 @@ export function summarizeProjection(input: unknown): DocumentSummary {
             || (previous !== -1 && page !== previous + 1)) return unknown()
         previous = page
       }
-      lastLine = m.line; lastEnd = m.end_byte
+      const currentChars = Array.from(m.excerpt)
+      for (const other of observed) {
+        if (other.line !== m.line) continue
+        if (!m.excerpt_truncated && firstLiteralOffset(m.excerpt, other.query) + 1 !== other.column) return unknown()
+        if (!other.truncated && firstLiteralOffset(other.excerpt, q.query) + 1 !== m.column) return unknown()
+        const otherChars = Array.from(other.excerpt)
+        const overlapStart = Math.max(m.excerpt_start_column, other.first)
+        const overlapEnd = Math.min(m.excerpt_start_column + currentChars.length, other.first + otherChars.length)
+        if (overlapStart < overlapEnd) {
+          if (currentChars.slice(overlapStart - m.excerpt_start_column, overlapEnd - m.excerpt_start_column).join('')
+              !== otherChars.slice(overlapStart - other.first, overlapEnd - other.first).join('')) return unknown()
+          const currentByte = m.start_byte + utf8ByteLength(currentChars.slice(0, overlapStart - m.excerpt_start_column).join(''))
+          const otherByte = other.startByte + utf8ByteLength(otherChars.slice(0, overlapStart - other.first).join(''))
+          if (currentByte !== otherByte) return unknown()
+        }
+      }
+      observed.push({line:m.line,first:m.excerpt_start_column,excerpt:m.excerpt,startByte:m.start_byte,
+        truncated:m.excerpt_truncated,query:q.query,column:m.column})
+      lastLine = m.line; lastEnd = m.end_byte; lastComplete = !m.excerpt_truncated
       if (m.excerpt_truncated) truncated++
     }
     searches.push({ query: q.query, matchingLines: q.matching_lines, shown: q.shown, omitted: q.omitted, truncated })
