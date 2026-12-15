@@ -93,6 +93,32 @@ def no_tool_response(raw):
     return result
 
 
+def accounting_observation(row, raw, request_sha256, expected_prompt, output_budget):
+    """Bounded projection for M01 offline checks, not a qualification verdict."""
+    def counter(*path):
+        value = row
+        for key in path:
+            if type(value) is not dict:
+                return None
+            value = value.get(key)
+        return value if type(value) is int and 0 <= value < 2**63 else None
+
+    return {
+        'scope': 'short_canary_accounting_projection_only', 'qualified': False,
+        'request_sha256': request_sha256, 'response_sha256': hashlib.sha256(raw).hexdigest(),
+        'response_bytes': len(raw), 'expected_prompt': expected_prompt,
+        'output_budget': output_budget,
+        'response': {
+            'choices': [{'finish_reason': row['choices'][0]['finish_reason']}],
+            'usage': {'prompt_tokens': counter('usage', 'prompt_tokens'),
+                      'completion_tokens': counter('usage', 'completion_tokens'),
+                      'total_tokens': counter('usage', 'total_tokens'),
+                      'prompt_tokens_details': {'cached_tokens': counter('usage', 'prompt_tokens_details', 'cached_tokens')}},
+            'timings': {key: counter('timings', key) for key in ('prompt_n', 'cache_n', 'predicted_n')},
+        },
+    }
+
+
 def make_observer(original_send, rendered_count):
     state = {'attempts': 0, 'responses': 0, 'request_sha256': None}
 
@@ -104,20 +130,26 @@ def make_observer(original_send, rendered_count):
         body = no_tool_request(req.content)
         state['request_sha256'] = hashlib.sha256(req.content).hexdigest()
         print('NO_TOOL_FIRST_BODY', len(req.content), state['request_sha256'], flush=True)
-        rendered_count(client, body)
+        expected_prompt = rendered_count(client, body)
+        need(hashlib.sha256(req.content).hexdigest() == state['request_sha256'],
+             'WIRE_BODY_DRIFT_AFTER_COUNT')
         req.extensions['timeout'] = {'connect': 3.0, 'read': 180.0, 'write': 5.0, 'pool': 3.0}
         kwargs['follow_redirects'] = False
         started = time.monotonic()
         response = original_send(client, req, *args, **kwargs)
         try:
             need(response.status_code == 200, 'WIRE_HTTP_STATUS')
-            row = no_tool_response(response.read())
+            raw = response.read()
+            row = no_tool_response(raw)
         except BaseException:
             response.close()
             raise
         state['responses'] += 1
         print('NO_TOOL_WIRE_RESPONSE', response.status_code, round(time.monotonic()-started, 3),
               'usage', json.dumps(row.get('usage'), ensure_ascii=True), flush=True)
+        print('NO_TOOL_ACCOUNTING_OBSERVATION', json.dumps(accounting_observation(
+            row, raw, state['request_sha256'], expected_prompt, body['max_tokens']),
+            ensure_ascii=True, sort_keys=True), flush=True)
         return response
 
     return observe, state
@@ -191,6 +223,7 @@ agent:
         need(type(ids) is list and bool(ids) and all(type(i) is int and i >= 0 for i in ids), 'COUNT_TOKENS')
         need(len(ids) + body['max_tokens'] < 65536, 'COUNT_CONTEXT_FIT')
         print('NO_TOOL_RENDERED', len(ids), hashlib.sha256(rendered.encode()).hexdigest(), flush=True)
+        return len(ids)
 
     def callback(*args, **kwargs):
         raise RuntimeError('UNADMITTED_NATIVE_CALLBACK')
