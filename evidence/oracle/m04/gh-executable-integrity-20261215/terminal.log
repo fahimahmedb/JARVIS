@@ -201,3 +201,28 @@ Scratch SHA256:
 - combined terminal: fced144879bbf982b9098f7ed5fd215dec7b899a94c8d8391cccb04e5a6f5014
 
 The 17-test run is against a minimal scratch package containing the exact resolver, GhReadOnlyGet constructor and __call__ fragments plus Refusal/strict_json stubs. It is not a full repository checkout/package run. Popen is mocked for the trusted nested-chain replacement test; only the synthetic GH_TOKEN string SYNTHETIC-ONLY is present. No real credential, network, GitHub request, model, or project read.
+
+
+=== Exact 40-link boundary regression ===
+Candidate source blob: 120d9aeaaeafde7edbf1b51ee57443c6e557bbbb
+Maintained test blob: fcb5f06c34f3bf420fffb20f22f1c11e2cbe38e3
+Python: 3.13.5
+
+ROOT RUN (uid=0):
+Ran 18 tests in 0.023s
+OK
+
+UNPRIVILEGED RUN (uid=65534):
+Ran 18 tests in 0.018s
+OK (skipped=5)
+
+The exact 40-symlink chain is accepted; a 41+ chain is refused. Relative symlink targets containing .. resolve to the expected canonical executable. Loop and over-limit cases refuse.
+
+Scratch SHA256:
+- exact fragment module: 1d856d66144f8782930f7e0564ac857bdbaa16f03a54f28593a506b3eafa8419
+- maintained test scratch copy: e04006cb192acbd616178e1f28e0879dc3f119d4e8e325d54e85ef37b8fe1999
+- root log: dfbb0c9553f9838d6e3a09cb9608686252c0e790997b60d0b05497e103f4aaff
+- unprivileged log: 697c20ad834dfe52f924679012d6f5c862ce8440ccddbf839756a19be433bad8
+- combined terminal: 5d50522c42c1a6d54f822ac0cd328fdf2e087b8434a6f6e72a9ed83087ad7daf
+
+The 18-test run uses the exact helper, constructor, _check_running and __call__ fragments plus strict_json/Refusal stubs. It is not a full repository checkout/package run. Popen is mocked for trusted-chain pinning; the only GH_TOKEN is SYNTHETIC-ONLY. No network, real credential, GitHub request, model, or project read.
