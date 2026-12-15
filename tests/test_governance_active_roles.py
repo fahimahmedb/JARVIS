@@ -92,6 +92,10 @@ class ActiveRoleRegistryTests(unittest.TestCase):
         self.assertIn("exact role rotation missing", errors)
         self.assertIn("transverse rotation entry missing", errors)
 
+    def test_duplicate_rotation_heading_is_rejected(self):
+        duplicate = self.roles_text + "\nRotation exacte : " + ", ".join(ACTIVE_ROTATION) + "."
+        self.assertIn("exact role rotation duplicated", validate_active_roles(duplicate))
+
 
 if __name__ == "__main__":
     unittest.main()
