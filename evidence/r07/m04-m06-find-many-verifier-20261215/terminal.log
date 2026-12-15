@@ -1,0 +1,29 @@
+RUN=python3 -I -S -B witness.py
+EXIT=0
+SCRIPT_SHA256=dfc925a0e151706a829546a4aced2ccea713bf455d729c0cb8b30459796393e4
+PASS nominal_find_many_to_m06_receipt pages 2 searches 4 omitted_NEEDLE 2
+REFUSED controller_query_order_changed FIND_RESULT_MISMATCH
+REFUSED worker_search_results_reordered FIND_RESULT_MISMATCH
+REFUSED forged_excerpt FIND_RESULT_MISMATCH
+REFUSED quote_in_document_but_not_selected_excerpt QUOTE_NOT_IN_RETURNED_EXCERPTS
+REFUSED tuple_not_controller_list FIND_RESULT_INVALID
+REFUSED duplicate_query FIND_RESULT_INVALID
+REFUSED mutated_page DOCUMENT_COVERAGE_SEGMENT_HASH
+REFUSED cross_project_grant_not_current TRANSFER_AUTHORITY_NOT_CURRENT
+REFUSED revoked_at_final_return_gate TRANSFER_AUTHORITY_NOT_CURRENT
+REFUSED non_boolean_current_guard TRANSFER_AUTHORITY_NOT_CURRENT
+PYTHON 3.13.5 Linux-6.18.64-x86_64-with-glibc2.41
+CASES=10 PASS; NOMINAL=1; REFUSALS=9
+M04_SOURCE=jarvis/memory.py@74fe8113f3512d58450d3342d33ed8cdaebd8d56
+M06_VERIFIER=tools/m06_l10_native_find_dev.py@b378c99e4814f1982f9f681756fd27730f98653a
+M06_TRANSFER=tools/m06_l10_transferred_receipt_dev.py@e494599e204e6dbd5f1a30ae8210a467f2412a6a
+M06_RECEIPT=tools/m06_l10_receipt_dev.py@c6dad37397d7aa2853b3b05822baff6bb5d619f8
+M06_GUARDS=tools/recovered_skill_guards.py@33bf7ffaeac5e7147f5584022d64919c3bed4c21
+UPSTREAM_CITATIONS=sources.py@e824ef56bb7b4092e82c80af9cac0c957abd2caf sha256=0c216e29e092faedcaa1ebae129db15dfc100465169490704b3628446db96788 release=750c82d8c6ea29fe0d431cd71d4baef86692eb64
+BRIDGE_REGISTRY=NOT_EXECUTED; FULL_PACKAGE_IMPORT=NOT_EXECUTED; MODEL=NOT_EXECUTED
+NETWORK=0; REAL_CREDENTIAL=0; REAL_PROJECT=0; ACTIVATION=0; AUTHORITY_GRANTED=0
+
+HARNESS_ATTEMPTS:
+- First run failed before assertions because the generated source retained escaped "\\n" sequences; corrected source literal newlines.
+- Second run reached seven refusal checks, then expected SEGMENT_HASH while the test had changed page length; actual earlier refusal was DOCUMENT_COVERAGE_OFFSETS. The counterexample was corrected to same-length mutation so hash validation is reached.
+- Final corrected run above: exit 0. No product source changed; the two initial failures were harness construction/expectation defects.
