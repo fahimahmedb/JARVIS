@@ -1,0 +1,25 @@
+CANDIDATE REPRODUCER
+command: python3 reproduce.py
+exit: 1 (expected negative result)
+stdout: FAIL_SCOPE_GOVERNANCE_CHECKER_FENCED_MARKDOWN_FALSE_PASS
+
+PATCH VALIDATION
+git apply --check proposed.patch: exit 0
+git apply proposed.patch: exit 0
+python3 -m py_compile tools/check_governance.py tests/test_governance_active_roles.py: exit 0
+
+CORRECTED TEST SUITE
+command: python3 -m unittest discover -s tests -v
+exit: 0
+tests: 15
+failures: 0
+errors: 0
+result: OK
+
+PATCH SHA-256: 555dc63f209f015cf6ee04129218a61bdc9f753c44131625c3b851b0b87f05ff
+REPRODUCER SHA-256: 17b2284e0e6688aa857dd80732a4f123485b0ec34c39391cf7a8a24368222a22
+CORRECTED CHECKER SCRATCH SHA-256: 3f207143bef3a1fa2c3571d46351497b79235db2e73973bd648cc870fc0a4c0e
+CORRECTED TEST SCRATCH SHA-256: 294db54ca3429f5a3e2f3ea35256426e28b9799960ff07e42bae337fd165c51f
+
+Scope: isolated scratch copy of the exact PR #97 candidate checker, test file and current roles/README.md. Not a full repository checkout; full test suite not run.
+Python subprocesses emitted a non-fatal environment spreadsheet warmup traceback on stderr; all listed exit codes are authoritative and zero where expected.

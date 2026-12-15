@@ -1,0 +1,63 @@
+--- a/tools/check_governance.py
++++ b/tools/check_governance.py
+@@ -29,8 +29,30 @@
+ )
+ 
+ 
++def strip_fenced_code(text):
++    """Exclude fenced Markdown examples from the authoritative role registry."""
++    visible = []
++    fence_char = None
++    fence_size = 0
++    for line in text.splitlines():
++        opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
++        if fence_char is None:
++            if opening:
++                fence_char = opening.group(1)[0]
++                fence_size = len(opening.group(1))
++                continue
++            visible.append(line)
++            continue
++        closing = re.match(r"^ {0,3}(`{3,}|~{3,})[ \t]*$", line)
++        if closing and closing.group(1)[0] == fence_char and len(closing.group(1)) >= fence_size:
++            fence_char = None
++            fence_size = 0
++    return "\n".join(visible)
++
++
+ def validate_active_roles(text):
+     """Validate active IDs, reinforcement labels, populated responsibilities and exact rotation."""
++    text = strip_fenced_code(text)
+     rows = re.findall(
+         r"(?m)^\\|\\s*((M\\d{2}|R\\d{2})(?:\\s*—[^|]*)?)\\s*\\|\\s*([^|]+?)\\s*\\|",
+         text,
+--- a/tests/test_governance_active_roles.py
++++ b/tests/test_governance_active_roles.py
+@@ -121,6 +121,29 @@
+         duplicate = self.roles_text + "\\nRotation exacte : " + ", ".join(ACTIVE_ROTATION) + "."
+         self.assertIn("exact role rotation duplicated", validate_active_roles(duplicate))
+ 
++    def test_fenced_registry_cannot_substitute_for_active_registry(self):
++        rows = "\\n".join(
++            line for line in self.roles_text.splitlines()
++            if re.match(r"^\\|\\s*(?:M\\d{2}|R\\d{2})", line)
++        )
++        fake = (
++            "## Exemple archivé, non actif\\n\\n```markdown\\n"
++            + rows
++            + "\\nRotation exacte : "
++            + ", ".join(ACTIVE_ROTATION)
++            + ".\\n```\\n"
++        )
++        errors = validate_active_roles(fake)
++        self.assertIn("active role index incomplete, duplicated, mislabeled, unordered or without responsibility", errors)
++        self.assertIn("exact role rotation missing", errors)
++
++    def test_fenced_rotation_example_does_not_duplicate_real_rotation(self):
++        fake = "\\n```markdown\\nRotation exacte : M01.\\n```\\n"
++        self.assertEqual(validate_active_roles(self.roles_text + fake), [])
++
++    def test_tilde_fenced_rotation_example_is_ignored(self):
++        fake = "\\n~~~markdown\\nRotation exacte : M01.\\n~~~\\n"
++        self.assertEqual(validate_active_roles(self.roles_text + fake), [])
+ 
