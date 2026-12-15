@@ -4,10 +4,10 @@
 
 ## Identité et sources épinglées
 
-- Main de base : `43bd0a61c79fcecc7ece6e0b664c4a76671dda2f`.
+- Main de base du témoin : `43bd0a61c79fcecc7ece6e0b664c4a76671dda2f`.
 - `MANDAT.md` : blob `7e70cc8ad2c11bf31135ba49f27c8f24862b2224`.
 - `AGENTS.md` : blob `60aacdfab4617ce65fbb07360c2ab221e604d411`.
-- `ETAT.md` : blob `ee8fdd6e8b9ca2b1ab70b03e5b13cb6132ee0f14`.
+- `ETAT.md` au moment de création : blob `ee8fdd6e8b9ca2b1ab70b03e5b13cb6132ee0f14`.
 - `ROADMAP.md` : blob `5acf037462fd33c29af5c11c6bb14769a6a65a80`.
 - M03 SFD : blob `99a8fec59204f49cb4bcb69516afae1b39f4db23`.
 - M03 stratégie : blob `e03be74f55af497bd16dfaa9f65863d69dd3bea7`.
@@ -34,6 +34,14 @@ Dans `jarvis/core.py`, la seule surface de quota observée est `Store.simulate_q
 
 Contre-exemples traités : un plan multi-rôles qui tenterait d'emprunter la réserve ; un mode direct non qualifié alors qu'un autre mode semble moins coûteux ; un coût de planification omis ; une réserve insuffisante ; une seconde consommation de vérification. La politique refuse ou PARK au lieu de basculer silencieusement.
 
+## Recontrôle après exécution
+
+- Main observé ensuite : `040c5dbd739495256135da7ff303aaea031a9096`.
+- `ETAT.md` courant au recontrôle : blob `92ee36956e3441767a353241dfffd4ec249f0c73`; T6 n'y figurait pas encore.
+- Blobs M03 SFD, stratégie, `jarvis/core.py`, MANDAT, AGENTS et ROADMAP inchangés par rapport aux pins ci-dessus.
+- La branche evidence-only est restée distincte : comparaison avec main, 4 commits en avance / 3 en retard depuis la base `43bd0a6`, trois fichiers ajoutés seulement. Aucun rebase, merge ou modification de source.
+- Au contrôle, aucune branche, commit, PR ou revendication T6 antérieure visible ; activité physique des autres fils toujours UNKNOWN.
+
 ## Décision
 
 - `PASS_SCOPE_M03_T6_BUDGET_POLICY_FIXTURE_ONLY`.
@@ -41,6 +49,6 @@ Contre-exemples traités : un plan multi-rôles qui tenterait d'emprunter la ré
 - Réutiliser ce fixture au raccord d'un mécanisme stratégique existant effectivement admis ; geler auparavant fixtures, oracle, quotas et mesures avec BA/QA selon la stratégie. Ne créer ni seconde file ni nouveau ledger.
 - Ne pas modifier `core.py`, `model.py` ou `supervisor.py` pendant que PR99 reste OPEN/DRAFT et touche ces surfaces ; aucune intégration ou promotion n'est demandée.
 
-Aucun code produit, test produit, ETAT, PR20, PR99, main, runtime, Oracle, Quant, projet réel, permission, quota réel, STOP ou activation n'a été modifié. Cette branche est evidence-only. L'activité physique des autres fils reste UNKNOWN ; aucun claim/branche/PR T6 visible n'a été trouvé au contrôle.
+Aucun code produit, test produit, ETAT, PR20, PR99, main, runtime, Oracle, Quant, projet réel, permission, quota réel, STOP ou activation n'a été modifié. Cette branche est evidence-only.
 
 **Prochaine action :** PARK le produit T6 jusqu'à l'identification du consommateur budgétaire existant et de son admission ; conserver le fixture pour la recette ciblée, sans relancer les lots déjà terminés.
