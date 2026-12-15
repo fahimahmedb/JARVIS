@@ -225,7 +225,7 @@ class ExchangeTests(unittest.TestCase):
         first = self.exchange()
         bound = self.bind(first)
         feedback = "REVISE: VALUE_BELOW_REFERENCE"
-        nominal = self.exchange("E", 1, '["X","Y"]\\n')
+        nominal = self.exchange("E", 1, '["X","Y"]\n')
 
         def check(candidate):
             return check_revision_request(
@@ -238,15 +238,15 @@ class ExchangeTests(unittest.TestCase):
         # can still be changed after capture. The actual object must be checked.
         changed_body = json.loads(nominal[0].body)
         changed_body["max_tokens"] = 4096
-        mutated_body = self.exchange("E", 1, '["X","Y"]\\n')
+        mutated_body = self.exchange("E", 1, '["X","Y"]\n')
         mutated_body[0].request._content = dump(changed_body)
         self.assertEqual(check(mutated_body)["status"], "EXCHANGE_DRIFT")
 
-        mutated_method = self.exchange("E", 1, '["X","Y"]\\n')
+        mutated_method = self.exchange("E", 1, '["X","Y"]\n')
         mutated_method[0].request.method = "GET"
         self.assertEqual(check(mutated_method)["status"], "EXCHANGE_DRIFT")
 
-        mutated_url = self.exchange("E", 1, '["X","Y"]\\n')
+        mutated_url = self.exchange("E", 1, '["X","Y"]\n')
         mutated_url[0].request.url = httpx.URL("https://other.invalid/fixture")
         self.assertEqual(check(mutated_url)["status"], "EXCHANGE_DRIFT")
 
