@@ -1,0 +1,74 @@
+# JARVIS — Ingénieur transverse — réconciliation des références de preuve
+
+Date : 2026-12-15  
+Verdict : `PASS_SCOPE_CANONICAL_EVIDENCE_REFERENCE_RECONCILIATION`  
+Décision : `NO_CHANGE_REQUIRED_MAIN` · `PARK_M04_ETAT_HEAD_REFRESH_BY_M04` · `UNKNOWN_OLD_CHAT_ACTIVITY`
+
+## 1. Identité canonique et autorité
+
+- Dépôt : `fahimahmedb/JARVIS`
+- Base exacte : `main` @ `4e85a1fd85bf7042822e48963eedd6360245da7c`
+- `ETAT.md` blob : `bfc8c459a7c7f6f5a6b9ceffb4f744523af099ae`
+- `MANDAT.md` blob : `7e70cc8ad2c11bf31135ba49f27c8f24862b2224`
+- `AGENTS.md` blob : `60aacdfab4617ce65fbb07360c2ab221e604d411`
+- `roles/README.md` blob : `49f7fc0bedcaae8897dc6a59f411e9ae8a0521a0`
+- Skills relus : project-recovery `b5b5f4f59aa571f608dcbfe17463d9213db35b93`, evidence-validation `78654002a6be820171058a71125d776f5f2fb89e`.
+
+Le périmètre transverse actif reste limité aux raccords/correctifs ciblés. Les titulaires M01–M06 conservent leurs artefacts et leur ETAT. Cette note est un reçu ponctuel, pas un registre, une revue formelle ou une autorité de promotion.
+
+## 2. Méthode et limites
+
+Contrôles effectués exclusivement par lectures GitHub : HEAD, ETAT, PR ouvertes, comparaisons de commits, récupération de fichiers aux refs épinglées et lecture des blobs exacts. Aucun checkout, script de test, code produit, service, runtime, modèle, Oracle, machine Quant, projet réel, secret ou jeton n'a été utilisé.
+
+Aucun test logiciel n'a été exécuté par ce lot. Les tests cités dans les reçus restent des résultats rapportés par leurs producteurs ; ils ne sont ni rejoués ni validés indépendamment ici. La vérification porte sur l'existence, l'identité et la position des preuves, pas sur leur validité technique.
+
+## 3. Artefacts retrouvés et blobs vérifiés
+
+| Périmètre | Ref exacte | Fichier | Blob vérifié | Position |
+|---|---|---|---|---|
+| M01 | `563b00410f84f215b04a13332a519ed19f8a836b` | `evidence/m01/quant-readonly-recheck-20261215/RECEIPT.md` | `4143d52bcd49a2c62197704640e4977b8687af23` | Main |
+| M02 | `7ea4391b4970a1fa078ede3323545dc4ed4c8454` | `evidence/oracle/m02/evaluator-quality-static-review-20261215/RECEIPT.md` | `034feca8dc937f33d9379820300d92669bab980e` | Main |
+| M02 | `52adf4a44ba9879aadfaec83a8a2274d203fb171` | `docs/oracle/m02/04_STRATEGIE_TESTS.md` | `5a9a219b571f1325f73ed8e90338c728719b6571` | Main |
+| M03 | `m03/s02-t2-projector-cycle-guard-20261215` | `evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/s02-t2-projector-cycle-guard-20261215/RECEIPT.md` | `abcdce19d22ca454d86c0c9841718305867229b3` | Support/DEV |
+| M04 | `06e0eeb0a120d51fca1eb4fee01db299062cf4f1` | `evidence/oracle/m04/common-page-cuts-20261215/RECEIPT.md` | `f3a7107ab48ca224d59c241ce1695f997a15b2ae` | Main |
+| M04 | PR93 head `5d5cc1d90d33a909f813f9b71733f01b137bc06f` | `evidence/oracle/m04/gh-executable-integrity-20261215/RECEIPT.md` | `05c3c7499fdfd015998966d502e2ce071171b973` | PR DRAFT |
+| M05 | `9a2ec5a07d3a83da7443faf9940c56993ea09d39` | `evidence/lot-09/m05-safari-ios-smoke-7735500560/CANDIDATE.md` | `7f77883d4fc31ea13fccf271bd013b8648010e09` | Support, candidat inerte |
+| M06 | PR28 head `40f3b5b9136cbcce03728f99a74cb5ed9c11b103` | `evidence/m06/relay-coverage-reuse-dev-20261213/RECEIPT.md` | `5f098e696ff113240be179d87dca22b78be56052` | PR DRAFT |
+| M06 | Main commit `64c5993e5fffd3c8e2f1f3c2eb75890fedf20783` | `evidence/m06/i7c-synthetic-research-20261215/RECEIPT.md` | `8995bc1e429c6b8fe09fb930db49eb6e78f07f29` | Main |
+| R07 | `784a8ba2ad57d93a6f18e9aae187fe6435a22f11` | `evidence/r07/m04-gh-to-m06-receipt-composition-20261215/RECEIPT.md` | `3b506c7b53192f64e4afed7da594c0c17bf0bd30` | Support |
+| R09 | `8dd882646d2ea453896fe5883e80b47d7a77e8d6` | `evidence/r09/m04-find-many-shared-scan-20261215/RECEIPT.md` | `888d22dee04a291169fbdc6b68f28877b87aeabc` | Support |
+
+The M01, M02 and M04 commits identified as Main were confirmed ancestors of the selected main snapshot. The M03, M05, M06 PR28, R07 and R09 artifacts remain separate support/DEV refs; their presence does not establish integration, activation or end-to-end use.
+
+The M06 I7.c receipt is present on main. The latest main commit `4e85a1fd85bf7042822e48963eedd6360245da7c` corrects its `FINAL_SHA256SUMS.txt` manifest (blob `b5a52ba9e3f0adba1cf10322bae0526013280ca2`); the receipt itself is blob `8995bc1e429c6b8fe09fb930db49eb6e78f07f29`. This audit did not recompute the archive hashes or rerun the experiment.
+
+## 4. Selected open-PR coverage at the same main snapshot
+
+Comparisons below are metadata-only, base `main` @ `4e85a1fd85bf7042822e48963eedd6360245da7c`. Ahead/behind is divergence, not a mergeability or correctness verdict.
+
+| PR / owner | Head | Ahead / behind | Changed paths returned |
+|---|---|---:|---|
+| #89 M01 | `eb6f2f7106d5e5ab0f872efab188932332f36388` | 4 / 26 | 6: 3 evidence, 1 test, 1 tool, 1 ETAT |
+| #92 M02 | `3ae67cea5ea5218614e3df3cac8445793b407d90` | 17 / 15 | 3: 1 evidence, 1 test, 1 tool |
+| #90 M02 | `8ddf0d3ba70d98307261e0a2cbfb1931f16b682a` | 1 / 23 | 1 documentation file |
+| #20 M03 | `4ec8800c1a2054b80ae2b279cf378afd3f4218b7` | 39 / 259 | 73 evidence-only paths |
+| #93 M04 | `5d5cc1d90d33a909f813f9b71733f01b137bc06f` | 1 / 0 | 5: 3 evidence, 1 test, 1 source |
+| #94 M05 | `94e1ecde8194e9c7453dead64b8b492028a0b552` | 135 / 252 | 300 evidence paths returned; API result cap means total not asserted |
+| #28 M06 | `40f3b5b9136cbcce03728f99a74cb5ed9c11b103` | 48 / 259 | 66 evidence-only paths |
+
+All seven selected PRs were open at the last PR-list read; #20 was non-draft, the others were draft. No PR was merged, rebased or modified by this lot. Large behind counts and evidence-only diffs are not treated as integration proof.
+
+## 5. Material discrepancy and decision
+
+The M04 section of `ETAT.md` at blob `bfc8c459a7c7f6f5a6b9ceffb4f744523af099ae` still names PR93 head `9cc1df2416bf63edb0a00c9f1b810ec0dced4d2e`. The live PR list now exposes head `5d5cc1d90d33a909f813f9b71733f01b137bc06f`, OPEN/DRAFT, compared to the same main snapshot at 1 ahead / 0 behind. The PR's current receipt blob is `05c3c7499fdfd015998966d502e2ce071171b973`.
+
+This is a stale ETAT pointer, not evidence that PR93 is integrated or approved. M04 owns that section; transverse does not edit it. Decision: `PARK_M04_ETAT_HEAD_REFRESH_BY_M04`. No source, PR, main, ETAT, permission, service or project was changed.
+
+The last visible transverse issue marker consulted was #7739450360 at 15:06:33Z. GitHub comments and commits do not reveal whether the inaccessible ChatGPT thread is still generating. Its activity remains `UNKNOWN`; this receipt does not claim handoff or quiescence.
+
+## 6. Reprise
+
+- Reuse this receipt; do not repeat the 11 file fetches or the seven PR comparisons unless a newer main/PR head changes the decision.
+- M04 owner: reconcile the PR93 pointer in its own ETAT section at the next authorized update.
+- Transverse: no additional change to main is justified by this lot. Do not review or modify PR93, M03/R08, R07 or R09 work under this receipt.
+- No activation, deployment, expenditure, token operation, vulnerability reproduction or STOP change occurred.
