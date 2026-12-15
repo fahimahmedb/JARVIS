@@ -71,3 +71,12 @@ Côté M04, `bind_document_tool` utilise exactement ces surfaces : `jarvis/herme
 ## Prochaine action utile
 
 Quand un checkout Hermes exact et un environnement DEV autorisé sont disponibles, exécuter `M04_NATIVE_REGISTRY_TEST=1` avec le commit `750c82d8c6ea29fe0d431cd71d4baef86692eb64` sur `PYTHONPATH`, consigner le run complet et comparer le runtime installé à ce pin. Ne pas assimiler ce test à T03/T04 ou à une admission réelle.
+
+
+## Publication et réconciliation après écriture
+
+- Comment de coordination publié sur l'issue #21 : [#7752434720](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7752434720).
+- Main au dernier contrôle après publication : `4946f8b36f0e70da9a375ca0c64e8b88f91b3ee7`; `ETAT.md` blob `2d26344a21da465fb377c34934095048f43b6423`.
+- Comparaison depuis la base de ce reçu `d8197626e673ef6f91d9372c87bdf6d221765bf8` : 8 commits main ; chemins main modifiés = `ETAT.md`, `docs/oracle/m02/04_STRATEGIE_TESTS.md`, `evidence/oracle/m02/source-validity-review-20261215/RECEIPT.md`. Aucun des blobs M04/Hermes épinglés dans ce reçu n'est dans ce diff.
+- Branche evidence-only : 1 commit en avance / 9 en retard sur le main actuel ; son diff depuis le merge-base reste un seul fichier, ce reçu. Pas de rebase/merge nécessaire pour préserver le point de preuve statique.
+- PR93, lot séparé non touché : OPEN/DRAFT, HEAD `6f42db654c533fe81f876b175b77271d8364305e`, mise à jour observée le 2026-12-15 à 22:48:15Z. L'activité de l'ancien fil n'est pas directement observable ; aucune modification de sa branche ni de PR93 n'a été effectuée.
