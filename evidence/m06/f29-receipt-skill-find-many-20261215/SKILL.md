@@ -5,7 +5,7 @@ description: Vérifier une citation de reçu sur un blob Git actuel, avec son p�
 
 # Vérification de reçus versionnés — candidat DEV
 
-1. Utiliser uniquement le chemin et le commit du grant courant fourni par le contrôleur. Aucun droit déduit d'un ID, d'une citation ou d'un profil.
+1. Utiliser uniquement le chemin et le commit du grant courant fourni par le contrôleur. Aucun droit déduit d'un ID, d'une citation ou d'un profil. Un `DocumentGrant` n'est pas une admission. Pour tout transfert lié à un projet réel, exiger une preuve contrôleur de `grant.project == M03.status.scope[1]`, des états `stop_barrier`, `quiescence`, `execution` et `verified_completion` connus et acceptés par la politique de sûreté, ainsi qu'une revalidation HEAD/STOP aux portes initiale et finale. Le vérificateur M06 délègue ces contrôles au callback `is_current` ; il ne déduit pas lui-même la portée M03. Un callback permissif peut accepter un projet étranger. Si le binding ou un état sûr manque/est `UNKNOWN`, refuser ou rester `UNKNOWN`, sans retry. En DEV, utiliser exclusivement des fixtures et grants synthétiques.
 
 2. Appeler `jarvis_document_page` avec `path`, `commit` et exactement un mode :
    - `find` : un texte littéral, sensible à la casse, de 1 à 128 caractères ;
