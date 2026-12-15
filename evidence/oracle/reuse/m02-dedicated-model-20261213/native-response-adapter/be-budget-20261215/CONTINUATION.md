@@ -1,3 +1,14 @@
-# M02 — consommation du correctif B/E n_predict (DEV)
-Le titulaire M02 réutilise le correctif transverse [#7715508159](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7715508159) et son témoin de composition [#7715576845](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7715576845), sans réexécuter leurs tests. Base 3287b7f519195c4093d4a30d64cb51c38b4e9b16, source 1835740aaa19a6f4f6452e155aa8301b5d6da972, candidat complet 51c526f3d4ec89b8384b3b00eb9c18db74452cd0 (10895 octets, exactement le pin annoncé). Six ajouts : vérifier n_predict pour chaque tour et normaliser seulement la copie de comparaison. Les budgets et la présence/absence restent déclarés indépendamment. Politique stricte du canari et premier tour non modifiés. Les 3+4 méthodes précédentes sont des tests transverse, non de nouvelles exécutions. 
-Candidat DEV séparé, non intégré au caller natif, applicable uniquement si le profil effectif admet cet alias. Aucun merge, lancement, accès Oracle, permission supplémentaire ou coût. C2 88245cffa2522901ce25c4199c18b7e1ef5c199f gelée NON_EXECUTED; exclusion avant copie non démontrée. Prochaine frontière distincte: vérifier le budget déclaré du premier tour avant envoi en complément des pins existants, sans élargir le profil.
+# M02 — consommation du correctif budget B/E (DEV)
+
+État réconcilié au 15/12/2026 :
+
+- Le garde du budget initial est déjà réalisé et archivé dans [INITIAL.md](INITIAL.md) : candidat DEV `4043b3bf05489b27295e59bae471bf7ab9ae1ecf`, 5/5 tests MockTransport, avant tout mock count/send sur les budgets invalides.
+- La composition deux tours est déjà réalisée et archivée dans [TWO-TURN.md](TWO-TURN.md) : 5/5 nouveaux tests, budgets indépendants, historique réponse+feedback exact, pas d'inférence.
+- L'ancien `EXCHANGE-RECEIPT.md` et `exchange-final.log` décrivent le raccord antérieur 13/13 ; ne pas confondre avec les deux lots budget ni additionner leurs comptes.
+- Challenge supplémentaire : `RequestCapture` gelée conservait une référence `httpx.Request` mutable. Le garde revision acceptait un corps capturé à 96 alors que l'objet susceptible d'être envoyé pouvait être modifié à 4096.
+- Correction minimale versionnée dans PR23 et répliquée ici : source blob `e8ff5b605246fb20f3620d279cfc2e949459a6d1`, test blob `7311131822860b0bf3b26586fde33c39ef1450be`. Le garde relit méthode/URL/contenu de l'objet Request avant de valider la révision.
+- Scratch ciblé : contre-exemple pré-fix reproduit ; nominal conservé et mutation corps/méthode/URL refusée 3/3. Aucun réseau/modèle/dispatch. Le nouveau test versionné n'a pas été exécuté dans la suite complète.
+
+Reçu : [REVISION_REQUEST_CAPTURE_GUARD_20261215.md](../REVISION_REQUEST_CAPTURE_GUARD_20261215.md).
+
+Prochain lot utile : revue distincte puis intégration du garde à la frontière de send du caller effectivement admis, avec le même objet Request envoyé sans mutation. Ne pas transformer le PASS du garde DEV en preuve d'intégration, d'autorité, d'atomicité ou de qualité du modèle. C2 reste gelée/non exécutée ; ne pas rejouer le candidat historique.
