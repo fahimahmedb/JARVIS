@@ -85,6 +85,12 @@ def _trusted_executable(exe):
                     or s.st_uid not in trusted_uids
                     or s.st_mode & (stat.S_IWGRP | stat.S_IWOTH | stat.S_ISUID | stat.S_ISGID)):
                 return None
+            # This transport hands GH_TOKEN to the executable. Accept only a native
+            # executable here; a script can redirect execution to an untrusted shebang
+            # interpreter that would receive the same credential environment.
+            with candidate.open("rb") as stream:
+                if stream.read(2) == b"#!":
+                    return None
             return candidate
         return None
     except (OSError, RuntimeError):
