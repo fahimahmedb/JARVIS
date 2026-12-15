@@ -32,9 +32,9 @@ def project_graph(conn, *, project_id, tenant, scope_attested, snapshot_current,
         # Do not project malformed or unrecognized status strings.
         from hermes_cli.kanban_workflow import DEFAULT_STATUSES
         rows = conn.execute(
-            "SELECT t.id,t.status,t.current_run_id IS NOT NULL OR t.claim_lock IS NOT NULL "
-            "OR t.worker_pid IS NOT NULL OR EXISTS (SELECT 1 FROM task_runs r "
-            "WHERE r.task_id=t.id AND (r.ended_at IS NULL OR r.status='running')), "
+            "SELECT t.id,t.status,CASE WHEN t.current_run_id IS NOT NULL OR t.claim_lock IS NOT NULL "
+            "OR t.worker_pid IS NOT NULL THEN 1 ELSE EXISTS (SELECT 1 FROM task_runs r "
+            "WHERE r.task_id=t.id AND (r.ended_at IS NULL OR r.status='running')) END, "
             "EXISTS (SELECT 1 FROM task_runs r WHERE r.task_id=t.id AND "
             "(typeof(r.started_at)!='integer' OR (r.ended_at IS NOT NULL AND "
             "(typeof(r.ended_at)!='integer' OR r.ended_at<r.started_at)))) "
