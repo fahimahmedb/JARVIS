@@ -1,5 +1,34 @@
 COMMAND=python3 -I -B witness.py
 {
+  "abstention_case": {
+    "family_A": {
+      "brier": 0.16000000000000003,
+      "correct_abstentions": 0,
+      "coverage": 0.0,
+      "false_refusals": 1000,
+      "risk": null,
+      "successes": 0,
+      "threshold": 0.5
+    },
+    "family_B": {
+      "brier": 0.16000000000000003,
+      "correct_abstentions": 1000,
+      "coverage": 0.0,
+      "false_refusals": 0,
+      "risk": null,
+      "successes": 1000,
+      "threshold": 0.5
+    },
+    "pooled": {
+      "brier": 0.16000000000000003,
+      "correct_abstentions": 1000,
+      "coverage": 0.0,
+      "false_refusals": 1000,
+      "risk": null,
+      "successes": 1000,
+      "threshold": 0.5
+    }
+  },
   "decision": "NO_CHANGE_REQUIRED_IN_CALIBRATION_FUNCTION / STRATIFY_AT_CALLER / PARK_REAL_CALIBRATION",
   "delta": {
     "family_A_risk": -0.4,
@@ -104,6 +133,6 @@ COMMAND=python3 -I -B witness.py
   },
   "status": "PASS_SCOPE_SYNTHETIC_FAMILY_STRATIFICATION_COUNTEREXAMPLE"
 }
-WITNESS_GIT_BLOB=73cadb8db8bed39fc82db47dc53eaa575c2ba669
+WITNESS_GIT_BLOB=957c5a300b5f2639150af6a635063ca402d1e8da
 PROCESS_EXIT=0
 SHELL_EXIT=0
