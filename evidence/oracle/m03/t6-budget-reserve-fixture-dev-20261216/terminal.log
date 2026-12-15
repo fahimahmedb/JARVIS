@@ -1,0 +1,25 @@
+COMMAND: python3 -I -S -B witness.py
+PYTHON_VERSION=3.13.5
+EXIT=0
+STDOUT:
+PYTHON_VERSION=3.13.5
+TESTS=10
+RESULT=PASS
+SCOPE=synthetic M03 T6 budget policy fixture only; no JARVIS package/runtime/model/Oracle/Quant/product code
+PROCESS_EXIT=0
+STDERR:
+test_boolean_is_not_a_valid_cost (__main__.T6BudgetFixture.test_boolean_is_not_a_valid_cost) ... ok
+test_direct_over_budget_parks_without_negative_balance (__main__.T6BudgetFixture.test_direct_over_budget_parks_without_negative_balance) ... ok
+test_direct_unqualified_blocks_even_if_other_mode_is_cheaper (__main__.T6BudgetFixture.test_direct_unqualified_blocks_even_if_other_mode_is_cheaper) ... ok
+test_exact_case_selects_direct_and_keeps_one_reserved (__main__.T6BudgetFixture.test_exact_case_selects_direct_and_keeps_one_reserved) ... ok
+test_multi_role_four_cannot_spend_verification_reserve (__main__.T6BudgetFixture.test_multi_role_four_cannot_spend_verification_reserve) ... ok
+test_planning_cost_is_included_not_borrowed_from_reserve (__main__.T6BudgetFixture.test_planning_cost_is_included_not_borrowed_from_reserve) ... ok
+test_reserve_greater_than_budget_blocks (__main__.T6BudgetFixture.test_reserve_greater_than_budget_blocks) ... ok
+test_unknown_cost_blocks (__main__.T6BudgetFixture.test_unknown_cost_blocks) ... ok
+test_verification_cost_above_reserve_blocks (__main__.T6BudgetFixture.test_verification_cost_above_reserve_blocks) ... ok
+test_verification_reserve_is_consumed_once_after_work (__main__.T6BudgetFixture.test_verification_reserve_is_consumed_once_after_work) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.055s
+
+OK
