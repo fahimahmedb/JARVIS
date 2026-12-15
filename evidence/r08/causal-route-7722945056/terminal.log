@@ -1,0 +1,28 @@
+PIN helpers.part 255 aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN impact.part 763 ae3466fdae146e20b8045cba71dc85a8a9cdbf94
+PIN frontier.part 1304 4a16bcdf9e9f1130f099b506c0a7a401d07b8600
+PIN fits.part 358 9aef856069c49b918a21ca397510c40e4c308f1b
+PIN science.part 2684 ec60399f942fdb44e37155771be63d0cfd3b8cca
+PIN advise.part 3153 b3b8d85f997850d3cd2a18e8b76b035e40b7fd20
+PIN allocation.py 7161 5795b50a376c60c7147ca0478fb3d7b0c7f659f7
+PID 917 PYTHON 3.13.5
+test_all_binary_partitions (__main__.Causal.test_all_binary_partitions) ... ok
+test_budget_reserve_and_seen (__main__.Causal.test_budget_reserve_and_seen) ... ok
+test_decision_relevance_vs_hypothesis_count (__main__.Causal.test_decision_relevance_vs_hypothesis_count) ... ok
+test_missing_world_and_model_miss (__main__.Causal.test_missing_world_and_model_miss) ... ok
+test_stop_and_preference (__main__.Causal.test_stop_and_preference) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.038s
+
+OK
+ENUM 64 strict_benefit 2
+RELEVANCE count_design=count count_value=3 chosen=useful decision_value=9
+PIN helpers.part 255 aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN impact.part 763 ae3466fdae146e20b8045cba71dc85a8a9cdbf94
+PIN frontier.part 1304 4a16bcdf9e9f1130f099b506c0a7a401d07b8600
+PIN fits.part 358 9aef856069c49b918a21ca397510c40e4c308f1b
+PIN science.part 2684 ec60399f942fdb44e37155771be63d0cfd3b8cca
+PIN advise.part 3153 b3b8d85f997850d3cd2a18e8b76b035e40b7fd20
+PIN allocation.py 7161 5795b50a376c60c7147ca0478fb3d7b0c7f659f7
+PIPE_EXIT=0

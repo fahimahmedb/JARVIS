@@ -1,0 +1,70 @@
+def predict(equations, intervention):
+    """Deterministic binary structural model, supplied exogenous state.
+    equation = (ordered parents, table indexed by binary parent values).
+    An intervention replaces an equation. This function never performs it."""
+    require(
+        type(equations) is dict
+        and 1 <= len(equations) <= 32
+        and type(intervention) is dict
+        and intervention.keys() <= equations.keys()
+        and all(type(v) is bool for v in intervention.values())
+    )
+    graph = {k: p for k, (p, t) in equations.items()}
+    impact(graph, ())
+    values = {}
+    for key in TopologicalSorter(graph).static_order():
+        parents, table = equations[key]
+        require(
+            len(parents) <= 6
+            and type(table) is tuple
+            and len(table) == 2 ** len(parents)
+            and all(type(v) is bool for v in table)
+        )
+        index = 0
+        for p in parents:
+            index = 2 * index + values[p]
+        values[key] = intervention.get(key, table[index])
+    return values
+
+
+def discriminate(models, observed, experiments, budget):
+    """Minimax surviving hypotheses for an admitted single diagnostic design.
+    Cost is an independent Pareto dimension, not subtracted from information."""
+    require(
+        type(models) is dict
+        and 1 <= len(models) <= 24
+        and all(map(label, models))
+        and type(observed) is dict
+        and observed
+        and all(type(v) is bool for v in observed.values())
+        and type(experiments) is dict
+        and len(experiments) <= 32
+        and natural(budget)
+    )
+    variables = next(iter(models.values())).keys()
+    require(observed.keys() <= variables and all(m.keys() == variables for m in models.values()))
+    remaining = {}
+    for k, m in models.items():
+        prediction = predict(m, {})
+        if all(prediction[key] == v for key, v in observed.items()):
+            remaining[k] = m
+    choices, partitions = {}, {}
+    for name, (intervention, read, cost) in experiments.items():
+        require(label(name) and read in variables and natural(cost))
+        if cost > budget:
+            continue
+        groups = {False: [], True: []}
+        for k, m in remaining.items():
+            groups[predict(m, intervention)[read]].append(k)
+        if all(groups.values()):
+            choices[name] = (-max(map(len, groups.values())), -cost)
+            partitions[name] = groups
+    return dict(
+        compatible=sorted(remaining),
+        partitions=partitions,
+        designs=frontier(choices) if choices else [],
+        status="MODEL_MISS" if not remaining else "CONDITIONAL_ONLY",
+        execution_authorized=False,
+    )
+
+
