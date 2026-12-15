@@ -86,3 +86,17 @@ Verification:
 - Summaries: `zero-searches-red-summary.txt` and `correction-green-summary.txt`.
 
 Scope remains DEV candidate-only. No M04 producer, M03 authority, transport, authentication, runtime, renderer, browser, Safari, simulator, physical iPhone, Oracle, Quant-Trade, service, workflow, permission, deployment, merge or activation was changed. PR #94 remains draft; independent re-review of this correction is still required before integration.
+
+## Byte-exact verification follow-up (15 December 2026)
+
+A post-commit file reconciliation found that the first local scratch copy of `fixture.json` had one trailing LF. Its parsed JSON was equivalent, but its bytes did not match the pinned fixture blob; that first GREEN stdout hash is therefore superseded as exact-source evidence. The trailing LF was removed and the suite rerun against byte-exact files.
+
+All six source/test/fixture Git blob identities now match the fetched branch blobs exactly:
+- parser `b573c1cc569bee5861a7efadec955a1d95e93c02`
+- producer-contract tests `4911639025021267c18cfd557072bd9c8975e0e8`
+- summary tests `afd019df308c260e494e07300e5ffa0a37400080`
+- bounds tests `e0f38cef6163f52fba709ffb5fa17ad0ae3dd828`
+- fixture `979100eaf07db4b9183ea510e83e01c0e26cbf1e`
+- core `3199bb1029367c2a2d446aaf3c827e304f358c06`
+
+Final byte-exact rerun: 24/24 tests passed, exit 0; full stdout SHA-256 `577c6b84736c9d5b6f2482aa6260870ffc258c95bb7da3a77b8dbb17857dcfda`. Strict TypeScript check again exited 0 with no diagnostics. The earlier GREEN hash `8606da4a730d5383fba72e4ac82646e00e92fcf3187eabd1f6d4fd6208fd5e5a` is retained only as historical, non-byte-exact scratch output and is not the final proof.
