@@ -1,0 +1,17 @@
+test_equal_floor_must_not_select_dominated_route (test_allocation.Compute.test_equal_floor_must_not_select_dominated_route) ... FAIL
+
+======================================================================
+FAIL: test_equal_floor_must_not_select_dominated_route (test_allocation.Compute.test_equal_floor_must_not_select_dominated_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/astra/research/astra-intelligence/phase3/tests/test_allocation.py", line 16, in test_equal_floor_must_not_select_dominated_route
+    self.assertEqual(check(W,actions,{})["choice"],"B")
+AssertionError: 'A' != 'B'
+- A
++ B
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,10 @@
+test_causal_predictions_feed_probes (test_allocation.Compute.test_causal_predictions_feed_probes) ... ok
+test_complements_require_different_second_calls (test_allocation.Compute.test_complements_require_different_second_calls) ... ok
+test_equal_floor_must_not_select_dominated_route (test_allocation.Compute.test_equal_floor_must_not_select_dominated_route) ... ok
+test_insufficient_model_no_default (test_allocation.Compute.test_insufficient_model_no_default) ... ok
+test_preserve_terminal_capacity_every_dimension (test_allocation.Compute.test_preserve_terminal_capacity_every_dimension) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.012s
+
+OK
