@@ -47,7 +47,7 @@ Reproducer: `test_candidate.py` blob `55c92ba79fd0a4593ae0296dd39566733e8398ea`.
 
 ## 4. Local performance comparison
 
-- 120 AB/BA paired wall-clock comparisons for each of five profiles and each of 3-/4-query cardinalities (10 comparisons groups; 1,200 paired observations).
+- 120 AB/BA paired wall-clock pairs for each of five profiles and each of 3-/4-query cardinalities (10 groups; 1,200 pairs total).
 - Same four literal queries, same document and verified pinned-document representation for both arms.
 - Baseline retains the existing per-query STOP callback; candidate uses bounded polling.
 - Inputs are within the 1 MiB `MAX_BYTES` limit. The largest ASCII and Unicode fixtures are 1,047,557 B and 1,047,604 B.
