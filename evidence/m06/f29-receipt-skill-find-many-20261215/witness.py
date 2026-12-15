@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 import hashlib
+import platform
+import sys
 
 SOURCE_MAIN = "6401e2fc21c891c00f7c2be44063d488699550e6"
 SOURCE_BLOB = "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
@@ -130,6 +132,8 @@ for q, limit in [("", 3), ("NEEDLE", 0), ("NEEDLE", True)]:
     else:
         raise AssertionError((q, limit, "expected refusal"))
 
+print(f"PYTHON={sys.version.split()[0]}")
+print(f"PLATFORM={platform.platform()}")
 print("RESULT=PASS")
 print("CASES=5")
 print("ASSERTIONS=25")
