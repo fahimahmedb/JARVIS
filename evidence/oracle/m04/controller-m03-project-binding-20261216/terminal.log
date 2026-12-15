@@ -1,0 +1,9 @@
+Command: python3 -I -B m04_project_scope_binding_witness.py
+Runtime: CPython 3.13.5
+Exit status: 0
+stdout:
+{"matching_list_and_tuple_scopes": 2, "mismatched_or_malformed_scope_refusals": 5, "real_credential_or_network": false, "stop_unknown_exception_refusals": 4, "transport_constructions": 2}
+stderr: empty
+
+Scope: source-transcribed guarded_document_controller with minimal stubs. The transport is a constructor counter; no GitHub executable, credential, network, repository read, Hermes runtime, Oracle or Quant service was invoked.
+Witness SHA-256: a8182be06419bbd0df89fbe7830a22efdd2d3cc70dd5148490ef4c642f3646b8
