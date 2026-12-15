@@ -1,0 +1,9 @@
+# M04 — observed witness consumption (DEV only)
+
+Claim: issue #21 comment 7718340395. Consumes M04 candidate 7c560a7faa2d31bce2376690c36c8b5e23e36c34, no candidate mutation. Existing observers from support c95abc152eaf6fbedb7166fede9b08b92c9694e3, exact pins in terminal.
+
+Hypothesis: outbound byte equality alone must not qualify a contradictory FIND_MANY projection. Invalid receipt must become UNKNOWN without invalidating independently exact PAGE receipts or complete pinned byte coverage.
+
+Executed Mac scratch PID63477 Python3.13.7 wrapper exit 0. Probe Git blob 2d5fef4f7f903ae97abac9018724c9072d1c8bd1; complete terminal tool response blob 68a64e67180d2b55584f93f0728313a3d4aae8d2. Baseline bridge 6b7aacbc73c9ce8c50f724934834501f0500b0f4 accepted 4/4 contradictory projections (touching/overlap x earlier first occurrence/false absence); candidate bridge 0b8b9d8d10bdc18217dcde3122e044649bd40bb1 returns UNKNOWN INVALID_PROJECTION_OR_BODY for 4/4. Both arms preserve 4 nominal observations, 8 exact pages and 4 complete pinned byte coverages. One method per arm, not added to prior 72-test count. Interpretation UNKNOWN, delivery UNKNOWN, authority_granted false. POST_PINS_OK, CLEANUP True.
+
+Reproduce in private scratch: copy exact eleven files from terminal PINs at candidate/support commits into corresponding paths, plus probe.py; run python -B probe.py with M04_ARM=baseline and prior composed bridge blob substituted, then M04_ARM=candidate and candidate bridge blob restored; rehash source files. Body, grants, receipts and provenance flags are synthetic fixtures. No actual provider, model, document project, native capture, store, Oracle, admission, activation or economic result. No production guarantee; no independent review claimed. Evidence only. T04 BLOCK_REAL_M04_ADMISSION, T03 NON_EXECUTED. PR76 remains separate for independent review.
