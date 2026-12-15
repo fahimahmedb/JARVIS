@@ -73,7 +73,7 @@ Point de vigilance : dans le cas `challenge`, l'alternative retenue propose de r
 
 ## Frontière canonique M02 laissée intacte
 
-Main observé `563b00410f84f215b04a13332a519ed19f8a836b`, ETAT blob `2912ca32ce734291fec115d9a34cbc17ca6197e6`. Le statut M02 courant indique toujours C2 NON_EXECUTED, transfert Hermes historique retrouvé mais destination protégée EACCES et reçu terminal bootstrap UNKNOWN ; l'ETAT interdit de lancer C2 ou de réarmer le claim sur ce constat. Ce lot n'a fait aucune action Oracle/Quant et n'a touché à aucune de ces opérations.
+Main observé au contrôle final `18377efba072ab86415e91659278559b4da1b136`, ETAT blob `57b0f86af58830ff05d717a250481fc7dd9c2b6f`. Le statut M02 courant indique toujours C2 NON_EXECUTED, transfert Hermes historique retrouvé mais destination protégée EACCES et reçu terminal bootstrap UNKNOWN ; l'ETAT interdit de lancer C2 ou de réarmer le claim sur ce constat. Ce lot n'a fait aucune action Oracle/Quant et n'a touché à aucune de ces opérations.
 
 ## Identités GitHub
 
