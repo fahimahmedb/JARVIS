@@ -47,3 +47,12 @@ This is not a full G01 qualification:
 This lot is separate from R08 G02 corroboration and the D04 family-calibration witness; it does not touch the pending R08 E03/D04 sequential-holdout claim `#7736426917`, M02's F7 transfer/restoration design, or the M03 S03 consumer.
 
 No distinct reviewer has reviewed this candidate. R08 does not self-qualify it. No model, Oracle, Quant service, project runtime, credential, permission, cost, main, ETAT or consumer branch was changed. No STOP, blocked or masked operation replayed.
+
+
+## Publication verification (2026-12-15 14:24Z)
+
+- Current main still `21bea668bde75ae85fdb42f1de5b0aac32fff471`.
+- Branch HEAD at verification: `b49f06098a33d6b98763b0e94b5620faec98e0f3`; compare main...branch = 4 ahead / 0 behind. The only four paths in the branch delta are the evidence files in this directory.
+- Published fragment blob: `e7bbdeb9a1a236c3cfe5f836f2ac756d1c638e23`; witness blob: `15f81c86117fc536c2de847da0342eed13047612`; terminal log blob: `080b9a4beba5274aa7faa59f03b2fbf8bcced1cc`; receipt blob before this addendum: `18edea085be14b59def465f6403fb5b6b3faea6a`.
+- Latest issue #21 comment observed at reconciliation: #7738071984 (14:20:42Z). No later G01 claim was present. Latest R08 claim remains E03/D04 #7736426917; no terminal observed. Physical activity of the inaccessible prior chat remains UNKNOWN.
+- No rebase, merge, PR, main or ETAT mutation. The branch is evidence-only and not an integration candidate.
