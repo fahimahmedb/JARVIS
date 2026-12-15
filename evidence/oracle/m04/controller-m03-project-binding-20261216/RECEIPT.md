@@ -48,3 +48,9 @@ No main product code, PR, service, permission, STOP, Oracle, Quant state, deploy
 - The committed `witness.py` now matches the locally executed file byte-for-byte: Git blob `978c875cb5ae565ea3194738392f830a7617e08c`, SHA-256 `a8182be06419bbd0df89fbe7830a22efdd2d3cc70dd5148490ef4c642f3646b8`. The command in `terminal.log` was run on this exact content.
 - The maintained regression was corrected so its M03 scope fixture is the independent literal `["fixture-root", "fixture"]`, not derived from `DocumentGrant.project`; current test blob `4aca563e93969bab07b9b9713072bf7b6648f237`, commit `d7b5a8723c6a1e11beebbbbe4d08d4bddf153dbb`. The regression itself remains unexecuted because the full checkout is unavailable.
 - At reconciliation, main was `d112229f728c60dd3d821f8088ab5bf6b97e1304`, eight commits ahead of branch base `8066db88b244ffcc6cfc25a9bd2bf96dd130f06a`; comparison showed only `ETAT.md` changed on main, and the main M04 controller/test blobs remained at their baseline values. No rebase or merge was performed.
+
+## Addendum — syntax check of exact committed blobs (16 December 2026)
+
+The exact contents fetched from the branch were materialized under `/mnt/data/m04_scope_syntax/`. Before compilation, `git hash-object` matched the GitHub blob IDs exactly: controller `77450c3f3bdbb204b610fe25c7c974a6814b2a56`, test `4aca563e93969bab07b9b9713072bf7b6648f237`.
+
+Executed `PYTHONPYCACHEPREFIX=/tmp/m04-pycache python3 -I -B -m py_compile ...` under CPython 3.13.5; exit 0 for both exact files. This is syntax/bytecode compilation only. It does not import the package, run `tests/test_m04_controller.py`, or qualify the controller, GitHub transport, Hermes registry or live route.
