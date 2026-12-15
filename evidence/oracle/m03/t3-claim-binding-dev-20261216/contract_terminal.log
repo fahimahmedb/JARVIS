@@ -1,9 +1,10 @@
 COMMAND: python3 -I -S -B contract_witness.py
 PYTHON_VERSION=3.13.5
 EXIT=0
-STDOUT:
+STDOUT+STDERR:
 test_distinct_evidence_and_distinct_producer_can_count_twice (__main__.T3ReferenceContract.test_distinct_evidence_and_distinct_producer_can_count_twice) ... ok
 test_exact_claim_subject_assertion_and_run_pass (__main__.T3ReferenceContract.test_exact_claim_subject_assertion_and_run_pass) ... ok
+test_fabricated_trusted_run_and_self_asserted_ids_are_not_authenticated (__main__.T3ReferenceContract.test_fabricated_trusted_run_and_self_asserted_ids_are_not_authenticated) ... ok
 test_missing_external_run_is_unknown (__main__.T3ReferenceContract.test_missing_external_run_is_unknown) ... ok
 test_oracle_must_be_separate_from_producer_and_reviewer (__main__.T3ReferenceContract.test_oracle_must_be_separate_from_producer_and_reviewer) ... ok
 test_producer_and_reviewer_must_differ (__main__.T3ReferenceContract.test_producer_and_reviewer_must_differ) ... ok
@@ -16,7 +17,7 @@ test_wrong_claim_rejected_even_when_sha_is_plausible (__main__.T3ReferenceContra
 test_wrong_subject_rejected (__main__.T3ReferenceContract.test_wrong_subject_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.000s
+Ran 13 tests in 0.000s
 
 OK
 
@@ -24,9 +25,8 @@ PYTHON_VERSION=3.13.5
 MAIN_SOURCE_RECHECK=3517f7539c86749809ca20394e32d40b6a191202
 RESULT=REFERENCE_CONTRACT_CASES_PASS
 SCOPE=synthetic in-memory receipt binding oracle; not product implementation, no authentic identity source
+AUTHENTICITY_LIMIT=caller-supplied trusted_runs and identity strings can be fabricated; protected external oracle required
 PROCESS_EXIT=0
-STDERR:
-<empty>
-CONTRACT_WIT_BLOB=e0b36c84e7d056c85bee22cc187d33f383721b17
-CONTRACT_WIT_SHA256=8aeaf73e9fc8c0eefed0c1734f42e5820489bc1a822b4a9df99bb79ff329814e
+CONTRACT_WIT_BLOB=887574491438940d3d9fd8bcd6b329175a08fd9a
+CONTRACT_WIT_SHA256=b09da98f7d6a8ea70da1f9b0b3580cd7166b2129d29c1d24e11c261b7bb25887
 SCOPE=synthetic in-memory receipt binding oracle; not product implementation, no authentic identity source
