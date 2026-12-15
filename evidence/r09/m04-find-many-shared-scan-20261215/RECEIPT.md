@@ -80,7 +80,22 @@ Reproduction scripts:
 
 Neither comparison measures model latency, real reader/network transport, actual query frequency, quality on live missions, or end-to-end mission cost. The scratch full-controller timings were run from copied source functions; the durable controller reproducer still needs to be executed on the exact checkout by M04.
 
-## 5. Proposed minimal M04 integration (not applied)
+## 5. Challenged alternative: stream segments instead of joining
+
+A second scratch variant streams lines from the pinned 16 KiB segments rather than building one joined string and line list. It preserves the same output and passed 3,598 baseline comparisons plus 3,598 independent UTF-8 byte-oracle checks. Ten full synthetic controller compositions were identical; STOP adversaries passed for a small document, multi-line documents, a 1 MiB-class document and a single long line.
+
+The tradeoff is unfavorable for the current target:
+- inner search median was **3.98%–47.52% slower** than the shared join/split candidate in all ten groups;
+- full synthetic controller median was **3.77%–22.31% slower** in all ten groups;
+- inner Python tracemalloc peak fell **67.3%–98.28%**;
+- full-controller tracemalloc peak did not improve for ASCII; it fell **57.47%–58.0%** for Unicode fixtures.
+
+No memory-pressure incident or concurrency constraint was observed. The faster shared-scan candidate remains preferred. **PARK** the streaming variant unless real memory pressure makes its allocation reduction worth the CPU penalty. The same non-preemptible single-`str.find` limitation applies.
+
+Parked code: `candidate_stream.py` blob `860db9184ee8d89693470ab1af02de9df4c6ca27`.
+Tradeoff evidence: `STREAM_RESULTS.json` blob `e1abd20ad8a134cc44337cd84a0b6d52c9c52f94`.
+
+## 6. Proposed minimal M04 integration (not applied)
 
 Import `document_matches_many` from `jarvis.memory`. In `document_result`:
 - keep the existing `find` branch unchanged;
@@ -90,8 +105,8 @@ Import `document_matches_many` from `jarvis.memory`. In `document_result`:
 
 No change to the verifier, source grant, page semantics, registry, transport, scheduler, model or permissions is proposed. M04 owns any product integration and independent review.
 
-## 6. Terminal disposition
+## 7. Terminal disposition
 
-**PASS** is limited to scratch equivalence and local synthetic performance. **PARK** M04 adoption pending M04 review and execution of `test_candidate.py` plus `controller_repro.py` on the exact checkout. **PARK** mission end-to-end measurement until an admitted real consumer exists.
+**PASS** is limited to scratch equivalence and local synthetic performance. **PARK** M04 adoption pending M04 review and execution of `test_candidate.py` plus `controller_repro.py` on the exact checkout. **PARK** the streaming alternative pending real memory-pressure evidence. **PARK** mission end-to-end measurement until an admitted real consumer exists.
 
 No product code, main, ETAT, PR, model, service, Oracle/Quant state, permission, resource, cost or STOP was changed. No activation or merge. Next consumer is M04: inspect, execute the checkout reproducers, then accept, adapt or reject independently. R09 should measure a real mission only after an admitted consumer is integrated and exercised.
