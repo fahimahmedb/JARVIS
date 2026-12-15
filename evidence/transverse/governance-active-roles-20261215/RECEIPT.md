@@ -7,11 +7,11 @@ Statut : PASS_SCOPE_GOVERNANCE_ACTIVE_ROLE_REGISTRY_FIXTURE / DEV_ONLY / UNMERGE
 
 - Dépôt : `fahimahmedb/JARVIS`
 - Base commune du lot : `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`
-- HEAD main au dernier contrôle : `44c4c5c1a784ea952ec5dd928024afebff80064e`
+- HEAD main au dernier contrôle : `465362b2400bf7df81ba9cc9cbe9094c3d44e0b7`
 - Source avant correction : `tools/check_governance.py`, blob `4109f96ef19e0f3656ebfede8527d49f12b963d3`
 - Registre de référence : `roles/README.md`, blob `49f7fc0bedcaae8897dc6a59f411e9ae8a0521a0`
 - Branche isolée : `support/transverse-governance-active-roles-20261215`
-- HEAD de branche avant cette actualisation du reçu : `535d61716431fdcc278fb5839d4247bedd27e5a9`
+- HEAD de branche avant cette actualisation du reçu : `9132f33f08ed834a3f44f79178038ffe2eecfdd5`
 
 ## Constat et challenge
 
@@ -45,15 +45,15 @@ Python 3.13.5, scratch isolé, sans réseau ni service :
 
 ## Réconciliation main et collision
 
-- Comparaison base commune → main : 10 commits ; seul `ETAT.md` modifié (15 ajouts, 1 suppression).
-- Comparaison main → branche avant cette actualisation du reçu : branche 18 commits en avance et 10 en retard ; le diff de contenu conserve exactement trois chemins : ce reçu, le test, le checker.
+- Comparaison base commune → main : 11 commits ; seul `ETAT.md` modifié (16 ajouts, 2 suppressions).
+- Comparaison main → branche avant cette actualisation du reçu : branche 19 commits en avance et 11 en retard ; le diff de contenu conserve exactement trois chemins : ce reçu, le test, le checker.
 - Aucun chevauchement de chemin avec les changements main observés ; aucun rebase ou merge effectué. Les incréments main restent dans ETAT.
 
 ## Revue et promotion
 
-- PR [#97](https://github.com/fahimahmedb/JARVIS/pull/97) ouverte en brouillon, cible `main`, HEAD au dernier contrôle `535d61716431fdcc278fb5839d4247bedd27e5a9`.
+- PR [#97](https://github.com/fahimahmedb/JARVIS/pull/97) ouverte en brouillon, cible `main`, HEAD au dernier contrôle `9132f33f08ed834a3f44f79178038ffe2eecfdd5`.
 - PR ouverte, non fusionnée ; aucune revue indépendante ni thread de revue enregistré.
-- Le SHA de base exposé par le résumé PR était `8e116f53d2c149acfb7e384b2e7a4f5afac99a83`, alors que main a avancé à `44c4c5c1a784ea952ec5dd928024afebff80064e`. Le champ mergeable n'est pas retenu comme preuve tant que le SHA de base n'est pas rafraîchi.
+- Le SHA de base exposé par le résumé PR était `8e116f53d2c149acfb7e384b2e7a4f5afac99a83`, alors que main a avancé à `465362b2400bf7df81ba9cc9cbe9094c3d44e0b7`. Le champ mergeable est actuellement faux et le SHA de base est périmé ; aucun rebase automatique n'a été tenté.
 - Pas de reviewer demandé ; aucune auto-approbation.
 - Branche non fusionnée. L'intégration reste PARK jusqu'à revue indépendante et exécution de la suite sur checkout complet.
 
