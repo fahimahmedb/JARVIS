@@ -1,4 +1,8 @@
-COMMAND: python3 -I -S -B witness.py
+COMMAND: python3 -I -S -B /tmp/witness.py
+SOURCE: exact bytes fetched from branch witness.py and copied to isolated scratch
+WITNESS_GIT_BLOB_RECOMPUTED=0de9e0bca06387b3e41cdc98167bd65bd3d54249
+WITNESS_GIT_BLOB_REMOTE=0de9e0bca06387b3e41cdc98167bd65bd3d54249
+WITNESS_GIT_BLOB_MATCH=1
 PYTHON_VERSION=3.13.5
 EXIT=0
 STDOUT:
@@ -20,6 +24,6 @@ test_verification_cost_above_reserve_blocks (__main__.T6BudgetFixture.test_verif
 test_verification_reserve_is_consumed_once_after_work (__main__.T6BudgetFixture.test_verification_reserve_is_consumed_once_after_work) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.055s
+Ran 10 tests in 0.000s
 
 OK
