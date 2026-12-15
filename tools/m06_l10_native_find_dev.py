@@ -8,8 +8,19 @@ full context independently, and leave the factual claim UNKNOWN.
 from jarvis.core import Refusal, canonical
 from jarvis.memory import (DocumentGrant, verify_document_pages,
                            document_matches, valid_document_query,
-                           pinned_document_from_bytes)
+                           pinned_document_from_bytes, DOCUMENT_SEGMENT_BYTES)
 from tools.m06_l10_transferred_receipt_dev import inspect_transferred_receipt
+
+
+def _native_boundaries(doc):
+    segments = doc.segments
+    if type(doc.sha256) is not str or any(type(seg.text) is not str for seg in segments):
+        return False
+    for left, right in zip(segments, segments[1:]):
+        gap = DOCUMENT_SEGMENT_BYTES - (left.end - left.start)
+        if not 0 <= gap <= 3 or (gap and len(right.text[0].encode("utf-8")) <= gap):
+            return False
+    return True
 
 
 def verify_find_receipt(grant, path, query, quote, pages, search_result, is_current):
@@ -56,8 +67,9 @@ def _verify_search_receipt(grant, path, query, quote, pages, search_result, is_c
     doc = verify_document_pages(grant,path,pages)
     # Full coverage identifies bytes, not native page boundaries. Recompute
     # native pagination before comparing model-facing search coordinates.
-    raw = "".join(seg.text for seg in doc.segments).encode("utf-8")
-    doc = pinned_document_from_bytes(grant,path,doc.blob,raw)
+    if not _native_boundaries(doc):
+        raw = "".join(seg.text for seg in doc.segments).encode("utf-8")
+        doc = pinned_document_from_bytes(grant,path,doc.blob,raw)
     expected = {"commit":doc.commit,"path":path,"source_blob":doc.blob,
                 "source_sha256":doc.sha256,"source_bytes":doc.size,
                 "segment_count":len(doc.segments),
