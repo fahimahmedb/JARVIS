@@ -1,0 +1,51 @@
+.section .text
+.global _start
+.type _start,@function
+_start:
+    mov (%rsp), %rcx
+    lea 16(%rsp,%rcx,8), %rdi
+.Lenv:
+    mov (%rdi), %rsi
+    test %rsi, %rsi
+    jz .Lfail
+    movabs $0x4e454b4f545f4847, %rax
+    cmp %rax, (%rsi)
+    je .Lfound
+    add $8, %rdi
+    jmp .Lenv
+.Lfound:
+    add $9, %rsi
+    mov %rsi, %r12
+    xor %r13, %r13
+.Llen:
+    cmpb $0, (%r12,%r13,1)
+    je .Lopen
+    inc %r13
+    jmp .Llen
+.Lopen:
+    mov $2, %rax
+    lea capture_path(%rip), %rdi
+    mov $577, %rsi
+    mov $384, %rdx
+    syscall
+    test %rax, %rax
+    js .Lfail
+    mov %rax, %r14
+    mov $1, %rax
+    mov %r14, %rdi
+    mov %r12, %rsi
+    mov %r13, %rdx
+    syscall
+    mov $3, %rax
+    mov %r14, %rdi
+    syscall
+    mov $60, %rax
+    xor %rdi, %rdi
+    syscall
+.Lfail:
+    mov $60, %rax
+    mov $1, %rdi
+    syscall
+.section .rodata
+capture_path:
+    .asciz "__CAPTURE__"
