@@ -4,7 +4,8 @@
 
 ## Base and exact inputs
 
-- Support branch created from current `main` HEAD `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`; no product-code or ETAT changes.
+- Initial support branch base: `ecb3bd1cc48744cbd4b854c50d21cdda0e9eeae8`.
+- Before final publication, `main` advanced to `033975c747358891c6539b782fa07e333198ae93). The three intervening commits changed `ETAT.md` only. The support branch was merged with that latest main using merge commit `52fd02018e446a4e310fcd9215bd8b7305429c5a` (first parent current main, second parent prior evidence branch `fc93c441fbbb20fb9d57a7618340368da6c33e62)); no force update.
 - M03 source branch: `m03/dev-pinned-read-status-20261213` HEAD `0ccd68d542c8ef69053c9a9c385cd837c8dfde2f`; `m03_read_status_dev.py` Git blob `daf30ea7c869e448ed07d2ea412f4c8c019427e4`.
 - M05 source branch: `dev/m05-native-terminal-boundary-20261213` HEAD `cd93b92726967176acaf8b21e164db1eb5bcfa2e`; core blob `cc7e45cc1426536651b113f5cff556bc5e5b1139`; summary blob `409373b6d4938ac0d14f2ffa12786fe729c10807`.
 - Reused M04 projection fixture, not a new M04 execution: blob `979100eaf07db4b9183ea510e83e01c0e26cbf1e`; its advertised decoded-document SHA256 is `f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61`.
