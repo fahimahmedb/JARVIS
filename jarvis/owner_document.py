@@ -106,6 +106,7 @@ def inspect_documents(reader, grant, *, mode, queries=(), limit=5, pages=()):
                         "coverage": "COMPLETE_VERIFIED",
                         "search": [document_matches(verified, q, limit) for q in queries],
                         "requested_pages": [document_page(verified, i) for p,i in pages if p==path]})
+        del doc, all_pages, verified
     if reader.head() != grant.commit:
         raise Refusal("CANONICAL_HEAD_DRIFT")
     return {"status": "OWNER_DOCUMENT_INSPECTION_ONLY", "mode": mode,
