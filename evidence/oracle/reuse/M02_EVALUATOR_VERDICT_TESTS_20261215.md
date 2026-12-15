@@ -41,7 +41,9 @@ Le blob exact `066dc1bc752b514414e7741e01ac5b53cfef26fe` a été inspecté : ver
 
 ## Tests
 
-À renseigner après exécution du test ciblé sur le snapshot exact de cette branche. Aucun test Oracle, aucune inférence, aucun benchmark Q01–Q05 et aucune suite complète du projet ne sont présumés.
+**Exécution réellement effectuée :** `python -B -m unittest discover -s tests -p test_oracle_decision_benchmark.py -v` dans un scratch local ; 17 tests, 0 échec, 0 erreur, 0,008 s. Les dix tests de schéma et les sept tests de verdict ont tous été découverts par unittest. Le garde `if __name__ == "__main__"` a été replacé après les classes de tests pour que l'exécution directe ne masque pas les sept nouveaux tests.
+
+**Limite exacte de cette exécution :** le harnais scratch utilisait les corps `load_corpus` et `summarize` recopiés depuis le blob candidat exact, avec un adaptateur local des fonctions pures de `jarvis.model` (`strict_json`, `candidates_checked`, `validate_proposal`, `DeterministicBackend`) et `LocalBackend` neutralisé. La fixture utilisée était une reconstruction synthétique de dix cas (7 SELECT/3 PARK), pas les octets exacts du blob publié. Le blob canonique du vrai corpus a été inspecté séparément en lecture seule sur GitHub ; le test `test_checked_in_frozen_corpus_remains_valid` n'a donc pas été exécuté contre les octets réels du checkout complet. Deux premiers essais scratch ont échoué à cause du harnais (regex ID mal échappée, puis résolution vers le premier dossier temporaire) ; ces erreurs de harnais ont été corrigées, et l'exécution finale ci-dessus est verte. Aucun test Oracle, aucune inférence, aucun benchmark Q01–Q05 ni aucune suite complète du projet n'ont été exécutés.
 
 ## Limites / challenge
 
@@ -53,6 +55,9 @@ Le blob exact `066dc1bc752b514414e7741e01ac5b53cfef26fe` a été inspecté : ver
 ## Identités GitHub
 
 Branche isolée : `m02/evaluator-verdict-tests-20261215`, créée depuis `21bea668bde75ae85fdb42f1de5b0aac32fff471`.
-Le reçu et les tests seront finalisés avec les SHA des commits exacts de cette branche avant livraison.
+- Correctif source : commit `7aad3cff8a911be50121df448e3a3635532fee83`, blob `aa6275f594e97074be1a697d7cfb5945d821b072`.
+- Tests : création commit `61acfdd7108b025759b627ad2bbc451dbcbe6340`, correction du placement du lanceur commit `d3e85b37dd6651df9cf43fd4294c3c90744cabdc`, blob final `25b519c2df626e3e2057755f11c4e8915b0603b3`.
+- Reçu initial : commit `2c26d0358a402e26326d6d7e71858f382d688cf0`.
+- Aucun changement de `ETAT.md` dans cette livraison ; la consolidation transversale reste hors de ce lot.
 
 Verdict limité visé : **PASS_SCOPE_M02_EVALUATOR_SCHEMA_AND_SUMMARY_TESTS_ONLY** après exécution effective ; sinon conserver UNKNOWN. Le code n'est ni fusionné ni promu. C2/proof, INT01–INT07, admissions, STOP et critères de qualification restent inchangés.
