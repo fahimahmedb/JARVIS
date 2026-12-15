@@ -171,6 +171,44 @@ exec(compile(candidate_raw.decode("utf-8"), "allocation_candidate.py", "exec"),
 fixed_original = run(candidate, original_mapping)
 fixed_renamed = run(candidate, renamed_mapping)
 ambiguous = run(candidate, {"A": (1, 5, 4), "B": (1, 4, 5)})
+
+# Nested branch: a useful probe reveals two incomparable maximin terminal
+# actions in one child and a unique action in the other child.
+W4 = ("w1", "w2", "w3", "w4")
+nested_probe_data = {"w1": 0, "w2": 0, "w3": 1, "w4": 1}
+original_nested_options = {
+    "A": allocation.Option(dict(zip(W4, (5, 10, 0, 0))), ZERO),
+    "B": allocation.Option(dict(zip(W4, (10, 5, 0, 0))), ZERO),
+    "C": allocation.Option(dict(zip(W4, (0, 0, 6, 6))), ZERO),
+}
+original_nested_probe = {
+    "P": allocation.Probe(nested_probe_data, ZERO, 1, "sig-P")
+}
+original_nested = allocation.allocate(
+    W4, original_nested_options, original_nested_probe, left=LEFT, reserve=ZERO,
+    seen=frozenset(), depth=2, objective="maximin", confirmed=True,
+    current=True, running=True,
+)
+candidate_nested_options = {
+    "A": candidate.Option(dict(zip(W4, (5, 10, 0, 0))), ZERO),
+    "B": candidate.Option(dict(zip(W4, (10, 5, 0, 0))), ZERO),
+    "C": candidate.Option(dict(zip(W4, (0, 0, 6, 6))), ZERO),
+}
+candidate_nested_probe = {
+    "P": candidate.Probe(nested_probe_data, ZERO, 1, "sig-P")
+}
+candidate_nested = candidate.allocate(
+    W4, candidate_nested_options, candidate_nested_probe, left=LEFT, reserve=ZERO,
+    seen=frozenset(), depth=2, objective="maximin", confirmed=True,
+    current=True, running=True,
+)
+assert original_nested["action"] == "probe"
+assert original_nested["branches"][0][1] == (5, "finish", "A")
+assert candidate_nested["action"] == "probe"
+assert candidate_nested["branches"][0][1][1] == "preference"
+assert candidate_nested["branches"][0][1][2]["maximin"] == ["A", "B"]
+assert candidate_nested["branches"][1][1] == (6, "finish", "C")
+assert candidate_nested["execution_authorized"] is False
 stopped = run(candidate, {}, running=False)
 
 assert fixed_original["action"] == "preference"
@@ -190,8 +228,11 @@ print("CANDIDATE_ORIGINAL", fixed_original)
 print("CANDIDATE_RENAMED", fixed_renamed)
 print("CANDIDATE_UNIQUE", unique)
 print("CANDIDATE_AMBIGUOUS", ambiguous)
+print("ORIGINAL_NESTED", original_nested)
+print("CANDIDATE_NESTED", candidate_nested)
 print("STOP_GUARD", stopped)
 print("PASS_MAXIMIN_TIE_SURFACED")
+print("PASS_NESTED_BRANCH_PREFERENCE_SURFACED")
 print("PASS_UNIQUE_MAXIMIN_SELECTED")
 print("PASS_AMBIGUITY_SURFACED")
 print("PASS_STOP_GUARD_PRESERVED")
