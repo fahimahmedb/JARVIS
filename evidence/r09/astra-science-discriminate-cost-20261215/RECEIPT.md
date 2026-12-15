@@ -264,3 +264,16 @@ ETAT §R09 explicitly states `PARK_END_TO_END_BENCHMARK` / `PARK_PERFORMANCE_MEA
 M06's earlier UNKNOWN on the versioned R08 test file is closed by R08 provenance addendum #7752446006: exact versioned test blob `998177bdea81b9394afc038e593149516a89c6bc`, direct import/execution by `provenance_runner.py`, 5/5 PASS, exit 0. This closes provenance only. M02 review of the R08 consumer contract and source-owner integration remain PARK; no such review was found through issue comment #7752446006.
 
 No main or ETAT edit was made by R09. The only persisted changes are evidence files on the R09 support branch. The candidate remains DEV-only and PARK; the cross-milestone benchmark remains PARK.
+
+
+## Final canon and external-cost crosswalk refresh
+
+Latest main rechecked after the scope correction: `6401e2fc21c891c00f7c2be44063d488699550e6` (22:52:55Z); current ETAT blob `1dd81d4dff3952d38a9703de52d40e9da0652d38`; R09 role remains `bb8e81d935304495ef76dc14297d2fe34375e3c7`. ETAT §R09 is unchanged in substance: `PARK_END_TO_END_BENCHMARK` / `PARK_PERFORMANCE_MEASUREMENT`, no further R09 benchmark/test/patch/instrument until exact source integration/review in main and actual consumption by an admissible mission path. The out-of-scope diagnostic status above therefore remains mandatory.
+
+Read-only reuse of M06 AFTER cost/custody crosswalk #7752533421, branch `m06/after-cost-custody-crosswalk-20261215` HEAD `46f37d9760965b02abae67a0f3641f298bc2ad29`, receipt blob `410b5f391eb99319c8c227518e034bab21cb0510`:
+- Published Table G.1 arithmetic: five of six task/model pairs reduce total tokens; Hermes PPTX formatting is the counterexample (+42.0% total tokens and +45.6% cost).
+- The external paper's cost outcomes are not JARVIS measurements and confer no JARVIS gain or admission.
+- For any future admissible R09 cost comparison, retain per-task/per-family token and monetary cost outcomes, including adverse cases, and include human supervision, validation, coordination and correction time. Do not infer a blanket token/cost saving from pooled means.
+- The public AFTER repository exposes oracle-side test/generator/solution files to repository readers; the intended runner boundary is not repository secrecy. This does not establish or change JARVIS holdout custody.
+
+This read-only crosswalk changes no current permission or gate. M06 review #7752278228 plus R08 provenance addendum #7752446006 closes the versioned-test execution provenance question (5/5 PASS), but M02 consumer-contract review and source-owner integration remain absent. Latest issue comment observed: #7752533421. No ETAT or product-source edit was made by R09.
