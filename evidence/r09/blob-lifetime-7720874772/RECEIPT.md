@@ -1,0 +1,20 @@
+# R09 -> M04 — release blob response references before document construction
+
+Claim #7720874772; base main d8e3a3b80f979d3db49741bd7862a57bf6addaab. Distinct from Base64 normalization PARK #7720834222, tree hash #7720855296 and PAGE 2x2 #7720845954. Original source jarvis/github_document.py blob 13b895e77c469aac565068a063cf4ee0d8c9cd27; exact read_document excerpt 2571 B FNV32 351f503b, Git e7b5a84a51fc338a9c039bd584b5291b01b3cd62. Original memory.py blob 74fe8113f3512d58450d3342d33ed8cdaebd8d56; exact defs + constructor excerpt 3249 B FNV32 5c6028f3, Git 2037eb76287a2facbff33431ff1c6a1df26fa2cb. Core constants/Refusal/digest and _sha copied; actual read_document and pinned_document_from_bytes executed, fixture head/tree/transport, not full module or real GET. No changes to memory.py or earlier candidates.
+
+Candidate exact excerpt e6e0484cded0bff36e996e34aa3a7f2e37ba2fda: one line del blob,content after length check and before constructor. No other change, no altered guard, no cache or new dependency. Fresh fixture JSON bytes prepared outside measured interval, json.loads creates a new dict/content on each GET. Retained fixture dict prepared outside measured interval and reused; this is a counterexample to universal gain. Actual GhReadOnlyGet returns obj at end of call; live ownership, allocator RSS and cold/mission effect not demonstrated.
+
+Criteria frozen #7720874772: exact result/refusal/trace; >=10% peak reduction in at least two large fresh profiles; no >10% peak increase or median slowdown >20% AND >0.5ms; otherwise PARK. Linux Chat Python3.13.5 PID491 exit0. 42 paired scenarios, 6 nominal with independent blob/digest/coverage/byte oracle, 36 refusals (scope, HEAD pre/post, commit, tree, nonregular, oid, size, malformed Base64/encoding/type, size cap, length, wrong hash, invalid UTF8). Exact public error message/cause and fixture trace preserved; two HEAD checks nominal. 12 profiles = 6 sizes/texts x 2 ownership modes, 12 balanced AB/BA timing pairs each (144 pairs /288 calls), 4 separate allocation pairs each (48 pairs /96 calls). No assertion or timings of real GhReadOnlyGet, tree validation, PAGE, STOP or mission; guards outside excerpt unchanged, not qualified. No RSS measurement; tracemalloc traced allocations only, fixture inputs excluded.
+
+| Fresh profile | Peak baseline B | Candidate B | Reduction |
+|---|---:|---:|---:|
+| ASCII 8 KiB | 34127 | 34127 | 0% |
+| mixed 262140 B | 2197173 | 1835556 | 16.4583% |
+| ASCII 1 MiB | 4265024 | 4265024 | 0% |
+| BMP 1 MiB | 4591437 | 4265024 | 7.1092% |
+| nonBMP 1 MiB | 7737168 | 6292015 | 18.6781% |
+| mixed 1048570 B | 8785711 | 7340566 | 16.4488% |
+
+All six retained profiles 0% peak gain. Three fresh profiles pass >=10%; no joint timing regression or peak increase. Median nonBMP fresh 30.002686 -> 31.999484 ms, retained 14.015619 ->16.031691 ms (not beyond joint bound), no universal latency improvement or speedup claim. PASS_SCOPE_LOCAL_READER_LIFETIME_CANDIDATE / CONSUMER_REVIEW_REQUIRED. Candidate for M04 review of exact delta, if still applicable; do not integrate or combine percentages with UTF8/cut/coverage. No real transport, no Oracle/Mac/model/real project/activation/merge, no additional cost incurred.
+
+Archive scripts-and-logs.b64 Git 594bc7cb9494befa0b7059b5398dd0638479b80b 6580 ASCII bytes FNV32 0405ab95, gzip 4934 B SHA256 812ff0ca1d63aa0d369dc16b0fa74db1b9421ade42b5b9690f398aaab5fb6204. raw.b64 Git 4e0ce6366702442ab4d730b5d43c980230ccde23 2328 ASCII bytes FNV32 a93a049e, gzip 1744 B SHA256 485d527b25ae8e9283e858c8cb0109f1b6de2741409c32d4fdc709038538ba13. Members Git pins: reader.part e7b5a84a51fc338a9c039bd584b5291b01b3cd62; memory.part 2037eb76287a2facbff33431ff1c6a1df26fa2cb; candidate.part e6e0484cded0bff36e996e34aa3a7f2e37ba2fda; probe.py 5630122912a10380ec6162cb304c1c6b20cca6d6; terminal.log 65272bca7fe58f7b79ba14f763912d51c0ffbfb3; raw.json 0ac80d3ec92276ecbd302ec2666dc1f41c9f4dbb. Decode base64 and gzip JSON mapping only these named files into fresh private scratch, verify pins, preserve historic logs, execute python -I -B probe.py only for a material new question. No product file touched.
