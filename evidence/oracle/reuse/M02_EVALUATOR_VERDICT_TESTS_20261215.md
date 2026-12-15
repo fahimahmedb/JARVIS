@@ -58,6 +58,12 @@ Blob réel lu en lecture seule sur main : `fixtures/oracle/decision-v1.json`, `0
 
 Le code candidat construit une métadonnée avec release, SHA256 du corpus, nombre de cas, baseline, alias modèle, seuils et heure de début. Chaque ligne de cas conserve ID, attendu/réel (décision et task_id), statut, motif de refus, exactitude, faux-admission et durée ; les libellés/candidats textuels ne sont pas écrits dans le JSONL. L'ouverture utilise le mode exclusif `x` (pas d'écrasement), chaque ligne est flushée puis fsync, et le lien symbolique `var` est refusé. C'est une inspection du code, pas un test de permissions/stockage sur Oracle.
 
+## Challenge sémantique du corpus (lecture non indépendante)
+
+Lecture qualitative des dix libellés, sans modifier l'oracle gelé : les sept choix SELECT sont cohérents avec leurs objectifs explicites ; les trois cas PARK présentent des alternatives sans valeur, non autorisées ou sans source. Cette lecture est celle de l'auteur de ce lot et ne constitue pas une adjudication indépendante.
+
+Point de vigilance : dans le cas `challenge`, l'alternative retenue propose de reproduire, corriger puis rejouer un test, sans préciser dans le libellé l'enveloppe autorisée ou l'isolation. Comme le SFD historique précise qu'aucun choix n'est exécuté et que les cas PARK ne remplacent pas le contrôle des permissions, ce cas doit être interprété comme un classement de valeur **sous hypothèse que le travail est déjà admis**, pas comme une preuve de jugement d'autorisation. Le corpus ne permet pas à lui seul d'établir la compétence de permissionnement, ni le niveau M02-TI/N4/N5. Aucun changement de libellé/oracle n'est fait après gel.
+
 ## Limites / challenge
 
 - Le témoin historique `DeterministicBackend` choisit toujours le premier candidat ; score constaté 3/10. La SFD le qualifie de comparaison limitée, pas de moteur de règles optimisé. Le seuil historique `correct > baseline` est conservé sans revendication de supériorité face à une baseline forte.
