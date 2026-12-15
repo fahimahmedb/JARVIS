@@ -1,0 +1,35 @@
+--- original.py
++++ candidate.py
+@@ -117,12 +117,13 @@
+     additive,
+     evidence,
+     committed=(),
++    start=0,
+ ):
+     """M03 pre-selection only. Preserve sunk proofs. 'shared' maps benefit ID to
+     (tasks, adjustment); evidence is a controller-owned map from ID to the
+     independently attested (base seal, tasks, adjustment, primary receipt).
+     The base seal includes the objective version, which must also name the unit,
+-    and cost convention. Deadlines and reserve are hashed separately. Receipts are not authentication."""
++    and cost convention. Absolute start, deadlines and reserve are hashed separately. Receipts are not authentication."""
+     if running is False:
+         return dict(status="STOP", execution_authorized=False)
+     if running is not True or current is not True:
+@@ -137,7 +138,7 @@
+             and type(due) is dict
+         )
+         snapshot = rows.copy()
+-        baseline = portfolio(snapshot, budget, version, due=due, reserve=reserve)
++        baseline = portfolio(snapshot, budget, version, due=due, reserve=reserve, start=start)
+         identity = baseline["scope"]
+         require(confirmed_scope == identity and natural(reserve) and reserve <= budget)
+         require(
+@@ -184,7 +185,7 @@
+                 status="BASELINE_ONLY", advice=baseline, missing=unbound, execution_authorized=False
+             )
+         advice = (
+-            portfolio(snapshot, budget, version, due=due, reserve=reserve, benefits=tuple(terms))
++            portfolio(snapshot, budget, version, due=due, reserve=reserve, benefits=tuple(terms), start=start)
+             if terms
+             else baseline
+         )
