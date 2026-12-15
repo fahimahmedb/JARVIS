@@ -83,3 +83,11 @@ The witness now asserts that undefined risk remains `None` and that the family-s
 - Latest issue #21 comment observed: #7737978137 (14:17:32Z). Latest R08 work claim remains E03/D04 #7736426917; no R08 terminal for it is visible in the latest comments. The old chat's physical activity remains UNKNOWN; no exclusive takeover is claimed.
 - M02 C2 remains NON_EXECUTED and the Hermes destination remains protected/inaccessible to this agent in current ETAT. This synthetic DEV lot did not touch D01, C2, Hermes, the M02 family-transfer PR90, or the pending E03/D04 sequential experiment.
 - No new reviewer evidence exists yet. The candidate remains unreviewed and unqualified; M02/M05 own any D04 adoption decision.
+
+
+## Latest reconciliation (2026-12-15 14:28Z)
+
+- Current main observed: `21bea668bde75ae85fdb42f1de5b0aac32fff471`.
+- Current comparison for this evidence-only branch: `support/r08-family-calibration-20261215` is 9 commits ahead / 7 behind; the branch delta remains only the four files under this directory. No rebase or merge; it remains a non-integration evidence branch.
+- Latest R08 issue comment is #7738263912 (G01 terminal). The D04 synthetic family-stratification result is published at #7738024386. The older R08 E03/D04 sequential-holdout claim #7736426917 still has no terminal in the observed issue comments. Old chat activity remains UNKNOWN.
+- Current ETAT continues to leave M02 C2 NON_EXECUTED and Hermes destination/bootstrap unresolved. This synthetic D04 witness does not alter those conditions and does not authorize D01 or N4/N5.
