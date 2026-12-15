@@ -28,7 +28,7 @@ HEAD observé avant correction : `8a8015f75c959ba7f7eebf6a916d1c346c09cae1`.
 Commit : `4946f8b36f0e70da9a375ca0c64e8b88f91b3ee7`  
 Nouveau blob de `docs/oracle/m02/04_STRATEGIE_TESTS.md` : `c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0`.
 
-Seules les descriptions de TI01, TI03, TI04, TI05, TI06 et TI07 ont été précisées. Aucun seuil, corpus, résultat historique, critère Q01–Q05, C2, droit, permission, ressource ou admission n'a été modifié. C2 et le lot masqué n'ont pas été consultés.
+Seules les descriptions de TI01, TI03, TI04, TI05, TI06 et TI07 ont été précisées. Aucun seuil, corpus, résultat historique, critère Q01–Q05, C2, droit, permission, ressource ou admission n'a été modifié. Le statut C2 a été repris uniquement de la ligne M02 existante d'ETAT pour préserver les limites ; aucun artefact, code, reçu ni exécution C2 n'a été inspecté. Le lot masqué n'a pas été consulté.
 
 ## Vérification et limites
 
