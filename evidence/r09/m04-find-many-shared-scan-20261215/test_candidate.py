@@ -11,6 +11,20 @@ sys.path.insert(0, str(ROOT))
 import jarvis.memory as memory
 from jarvis.core import Refusal
 
+EXPECTED_MEMORY_BLOB = "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
+EXPECTED_BRIDGE_BLOB = "e77afaed5b0722eb708af82a577d1851cda19d8b"
+
+
+def git_blob_sha(path):
+    data = Path(path).read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+if git_blob_sha(ROOT / "jarvis" / "memory.py") != EXPECTED_MEMORY_BLOB:
+    raise SystemExit("MEMORY_SOURCE_PIN_MISMATCH")
+if git_blob_sha(ROOT / "jarvis" / "hermes_document.py") != EXPECTED_BRIDGE_BLOB:
+    raise SystemExit("BRIDGE_SOURCE_PIN_MISMATCH")
+
 CANDIDATE = Path(__file__).with_name("candidate.py")
 exec(compile(CANDIDATE.read_text(encoding="utf-8"), str(CANDIDATE), "exec"),
      memory.__dict__)
