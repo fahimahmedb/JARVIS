@@ -61,40 +61,32 @@ def make_doc(text):
     return memory.pinned_document_from_bytes(grant, "fixture.md", oid, data)
 
 
-def baseline_many(doc, queries):
+def baseline_many(doc, queries, is_running):
     out = []
     for query in queries:
-        if True is not True:
-            raise RuntimeError("unreachable")
-        out.append(memory.document_matches(doc, query, 3))
-    return out
-
-
-def guarded_baseline_many(doc, queries):
-    out = []
-    for query in queries:
-        if (lambda: True)() is not True:
-            raise RuntimeError("unreachable")
+        if is_running() is not True:
+            raise memory.Refusal("DOCUMENT_REVOKED")
         out.append(memory.document_matches(doc, query, 3))
     return out
 
 
 def measure_pair(doc, queries, pairs=120):
     baseline_values, candidate_values, paired_gains = [], [], []
+    is_running = lambda: True
     for i in range(pairs):
         if i % 2 == 0:
             start = time.perf_counter_ns()
-            guarded_baseline_many(doc, queries)
+            baseline_many(doc, queries, is_running)
             baseline_ms = (time.perf_counter_ns() - start) / 1e6
             start = time.perf_counter_ns()
-            document_matches_many(doc, queries, lambda: True, 3)
+            document_matches_many(doc, queries, is_running, 3)
             candidate_ms = (time.perf_counter_ns() - start) / 1e6
         else:
             start = time.perf_counter_ns()
-            document_matches_many(doc, queries, lambda: True, 3)
+            document_matches_many(doc, queries, is_running, 3)
             candidate_ms = (time.perf_counter_ns() - start) / 1e6
             start = time.perf_counter_ns()
-            guarded_baseline_many(doc, queries)
+            baseline_many(doc, queries, is_running)
             baseline_ms = (time.perf_counter_ns() - start) / 1e6
         baseline_values.append(baseline_ms)
         candidate_values.append(candidate_ms)
