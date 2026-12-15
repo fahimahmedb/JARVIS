@@ -169,7 +169,7 @@ ns = {"TopologicalSorter": CountingTopologicalSorter}
 exec(compile(HELPERS + "\n" + SCIENCE_GUARDED, "pinned_science_with_r08_guard", "exec"), ns)
 baseline = ns["discriminate"]
 candidate_ns = {}
-exec(compile(CANDIDATE_GUARDED, "pinned_candidate_with_r08_guard", "exec"), candidate_ns)
+exec(compile(CANDIDATE_GUARDED, "r09_candidate_with_r08_guard", "exec"), candidate_ns)
 candidate, _ = candidate_ns["build_candidate"](ns)
 
 # 32 variables, 24 models, 32 experiments. Only V31 depends on V0/V1;
