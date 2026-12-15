@@ -5,11 +5,13 @@
   "branch": "m04/controller-m03-project-binding-20261216",
   "controller_commit": "818c6cec17eed67036c3ae216749eecbb2691e5f",
   "controller_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
-  "test_commit": "add2babe7ffb284967209d0d19ebf60d7ba8f141",
-  "test_blob": "3b558cb7dd3fc372a49934a6035d2fe1be13acf2",
+  "test_commit": "d7b5a8723c6a1e11beebbbbe4d08d4bddf153dbb",
+  "test_blob": "4aca563e93969bab07b9b9713072bf7b6648f237",
   "baseline_controller_blob": "044a820bccb84ff87db9744c21e6953feddf1538",
   "baseline_test_blob": "43f6e9932978bd11615ab3aac63110edcd11d27c",
   "witness_sha256": "a8182be06419bbd0df89fbe7830a22efdd2d3cc70dd5148490ef4c642f3646b8",
   "runtime": "CPython 3.13.5",
-  "test_scope": "function-level source transcription with minimal stubs; full repository package and test suite not executed"
+  "test_scope": "function-level source transcription with minimal stubs; full repository package and test suite not executed",
+  "previous_test_commit_superseded": "add2babe7ffb284967209d0d19ebf60d7ba8f141",
+  "previous_test_blob_superseded": "3b558cb7dd3fc372a49934a6035d2fe1be13acf2"
 }
