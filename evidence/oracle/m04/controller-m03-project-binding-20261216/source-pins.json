@@ -13,5 +13,8 @@
   "runtime": "CPython 3.13.5",
   "test_scope": "function-level source transcription with minimal stubs; full repository package and test suite not executed",
   "previous_test_commit_superseded": "add2babe7ffb284967209d0d19ebf60d7ba8f141",
-  "previous_test_blob_superseded": "3b558cb7dd3fc372a49934a6035d2fe1be13acf2"
+  "previous_test_blob_superseded": "3b558cb7dd3fc372a49934a6035d2fe1be13acf2",
+  "witness_blob": "978c875cb5ae565ea3194738392f830a7617e08c",
+  "current_main_at_reconciliation": "d112229f728c60dd3d821f8088ab5bf6b97e1304",
+  "current_main_reconciliation": "8 commits ahead of branch base, all main-side changes ETAT.md; M04 source/test blobs remain baseline"
 }
