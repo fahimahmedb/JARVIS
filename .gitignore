@@ -1,3 +1,28 @@
 __pycache__/
 *.pyc
 var/
+
+# Local environment and credential files: keep real values out of Git.
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!*.env.example
+!.env.template
+!*.env.template
+.npmrc
+!.npmrc.example
+.netrc
+.pypirc
+.ssh/
+
+# Private keys and credential stores.
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
