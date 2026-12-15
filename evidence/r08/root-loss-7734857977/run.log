@@ -1,0 +1,14 @@
+PID 400 PYTHON 3.13.5 PINS {'strategy.part': 'aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4', 'evidence.part': 'f69ed0e52eb2e83efac8e9129be25c50ef8db44a', 'team.part': '92dc437d382e02aaa49f6432d224ebdc920e6118', 'root_loss.py': '391286476bdd0734bde5d858ec67bc2005d2f08b'}
+test_grid (__main__.RootLoss.test_grid) ... GRID {'nominal': 7203, 'residual': 12066, 'FRAGILE_SINGLE_LOSS': 2341, 'nominal_not_supported': 3050, 'ROBUST_SINGLE_LOSS': 1812, 'witness': 7344}
+ok
+test_guards (__main__.RootLoss.test_guards) ... GUARDS conflict/verification/root/STOP/current/expiry/bounded=8
+ok
+test_witnesses (__main__.RootLoss.test_witnesses) ... WITNESSES fragile=2 robust=3 bridge=fragile
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.336s
+
+OK
+POST_PINS_OK 4
+PROCESS_EXIT=0
