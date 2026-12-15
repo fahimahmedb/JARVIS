@@ -17,7 +17,7 @@ It does **not** execute the actual `jarvis/hermes_document.py` bridge loop, Herm
 ## Exact source identities
 
 - Main at source read: `da8ee71bb17528155e2f21024c300ca080f60068`.
-- Main at evidence-branch base: `b8dd3adf2baa0ab94072c6f33811ac6b47fecf11`. The tested source blobs were re-read on current main before branch creation and remained identical.
+- Main at evidence-branch base: `b8dd3adf2baa0ab94072c6f33811ac6b47fecf11`. After publication, main advanced to `8e50c6d2e98a5b4d53e62f69b2888a9ff00dcfed` and then `f8ee9b5da6d17bc3e2e6ff9926df93fb29605b3f`. The six tested source blobs were re-read at final main HEAD `f8ee9b5da6d17bc3e2e6ff9926df93fb29605b3f` and remained identical. No rebase or merge was performed.
 - Current M06 candidate branch at read: `m06/f29-receipt-skill-find-many-20261215`, HEAD `0c792c6ea45bc1c38975e350836c357ccd0fb426`; candidate SKILL blob `b170451286f397649d48e80483413222d910f8e2`. This skill is evidence-only and was not activated or executed as a model skill.
 - M04 `jarvis/memory.py`: blob `74fe8113f3512d58450d3342d33ed8cdaebd8d56`.
 - M04 `jarvis/core.py`: blob `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`.
@@ -87,3 +87,8 @@ No source code, M04/M06 branch, active skill, main, ETAT, PR, grant, permission,
 ## Next admissible step
 
 When a separate synthetic bridge test is authorized, run this same exact query/receipt contract through the actual `bind_document_tool` + Hermes registry with a synthetic grant, while keeping M03 controller-binding review separate and independently reviewed. Until then: retain this function-level PASS, keep full bridge/runtime/live adoption PARKED, and do not infer F29 gain or model use.
+
+
+## Addendum — post-publication main reconciliation
+
+At final verification, main HEAD is `f8ee9b5da6d17bc3e2e6ff9926df93fb29605b3f`. The M04/M06 verifier, transfer, receipt, guard and upstream citation blobs used by this witness remain byte-identical to their source pins. The evidence branch is `4` commits ahead and `3` behind current main; the exact compare reports only the four evidence files in this receipt directory as branch changes. It remains an evidence-only branch and is intentionally not rebased, merged or promoted.
