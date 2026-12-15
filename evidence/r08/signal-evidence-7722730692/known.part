@@ -1,0 +1,6 @@
+def _known(groups, principal):
+    deps = groups[principal]
+    require(type(deps) is frozenset and deps and all(map(label,deps)))
+    return deps
+
+

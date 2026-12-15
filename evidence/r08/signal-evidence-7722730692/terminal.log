@@ -1,0 +1,31 @@
+PIN helpers.part 255 aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN fits.part 358 9aef856069c49b918a21ca397510c40e4c308f1b
+PIN frontier.part 1304 4a16bcdf9e9f1130f099b506c0a7a401d07b8600
+PIN claim.part 1956 f69ed0e52eb2e83efac8e9129be25c50ef8db44a
+PIN known.part 149 ea685852d99a940337025bc0c219a479d67d76ac
+PIN corroborate.part 1732 5d1770257bb524c20c2a13a1e0b7376dee610306
+PIN advise.part 3153 b3b8d85f997850d3cd2a18e8b76b035e40b7fd20
+PIN allocation.py 7161 5795b50a376c60c7147ca0478fb3d7b0c7f659f7
+PID 567 PYTHON 3.13.5
+test_conflict_prevents_false_gain (__main__.TestSignal.test_conflict_prevents_false_gain) ... ok
+test_exhaustive_conditional_bound (__main__.TestSignal.test_exhaustive_conditional_bound) ... ok
+test_good_and_wrong_agreement (__main__.TestSignal.test_good_and_wrong_agreement) ... ok
+test_origin_stale_and_unverified (__main__.TestSignal.test_origin_stale_and_unverified) ... ok
+test_scope_and_binary_domain (__main__.TestSignal.test_scope_and_binary_domain) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.020s
+
+OK
+CONFLICT raw_predicted=9 raw_realized=-9 corrected=3 no_probe
+ENUM 36 28 outside_hypothesis_counterexamples 6
+COUNTEREXAMPLE unanimous_distinct_wrong=-9; no truth guarantee
+PIN helpers.part 255 aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN fits.part 358 9aef856069c49b918a21ca397510c40e4c308f1b
+PIN frontier.part 1304 4a16bcdf9e9f1130f099b506c0a7a401d07b8600
+PIN claim.part 1956 f69ed0e52eb2e83efac8e9129be25c50ef8db44a
+PIN known.part 149 ea685852d99a940337025bc0c219a479d67d76ac
+PIN corroborate.part 1732 5d1770257bb524c20c2a13a1e0b7376dee610306
+PIN advise.part 3153 b3b8d85f997850d3cd2a18e8b76b035e40b7fd20
+PIN allocation.py 7161 5795b50a376c60c7147ca0478fb3d7b0c7f659f7
+PIPE_EXIT=0
