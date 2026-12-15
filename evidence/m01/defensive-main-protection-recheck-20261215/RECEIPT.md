@@ -44,3 +44,18 @@ Périmètre : lecture seule de l'état GitHub ; aucune modification de droits, p
 ## Reprise
 
 Conserver le constat comme evidence-only. Ne changer aucune politique ou permission sans décision OWNER distincte et accès effectif aux paramètres concernés. Les règlesets restent `UNKNOWN` ; ne pas convertir ce résultat en affirmation d'absence de règles.
+
+
+## Addendum — recontrôle après avancement de main
+
+Main a ensuite avancé de `914ed5aa914c1c3f85d87f5ec6999484d49f43f7` à `8e116f53d2c149acfb7e384b2e7a4f5afac99a83` par un commit M06 limité à `ETAT.md` ; le blob ETAT courant observé est `82bdb728b3b687d3b45e9ccb5deec1bf8d6925e8`.
+
+Nouveau contrôle GET sur ce HEAD :
+- Branche main : `protected=false`, `protection.enabled=false`.
+- Commit `8e116f53d2c149acfb7e384b2e7a4f5afac99a83` : `verification.verified=false`, `reason=unsigned`.
+- `.github/workflows` : HTTP 404.
+- Actions runs : `total_count=0`.
+
+Les rulesets restent `UNKNOWN` : la dernière requête directe à l'endpoint a retourné 403 pour restriction de plan ; cet endpoint n'a pas été réessayé dans cet addendum. Le nouveau commit M06 ne change que ETAT.md ; aucune preuve de changement des règles de dépôt n'est disponible.
+
+Aucun droit, paramètre de protection, signature, workflow, service, runtime, ressource Oracle ou état Quant n'a été modifié. Ce reçu reste evidence-only ; main et ETAT ne sont pas modifiés par M01.
