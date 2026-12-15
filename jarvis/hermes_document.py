@@ -137,6 +137,27 @@ def _checked_projection(grant,args,row):
         queries=[args["find"]] if key=="search" else args["find_many"]
         searches=[row[key]] if key=="search" else row[key]
         need(type(searches) is list and len(searches)==len(queries))
+        # All witnesses of one projection must permit common observed UTF-8 cuts.
+        # These local intersections do not reconstruct unseen segmentation.
+        cuts={}
+        def min_tail(n):
+            return 0 if n==0 else 1 if n==1 else (n-2)*minimum+DOCUMENT_SEGMENT_BYTES+1
+        def min_cut(k):
+            return size if k==count else max(k*minimum,size-(count-k)*DOCUMENT_SEGMENT_BYTES)
+        def max_cut(k):
+            return size if k==count else min(k*DOCUMENT_SEGMENT_BYTES,size-min_tail(count-k))
+        def constrain(k,lower,upper,allowed=None):
+            prior_lo,prior_hi,prior_set=cuts.get(k,(min_cut(k),max_cut(k),None))
+            lower,upper=max(lower,prior_lo),min(upper,prior_hi)
+            need(lower<=upper)
+            if allowed is not None and prior_set is not None:
+                allowed=allowed & prior_set
+            elif allowed is None:
+                allowed=prior_set
+            if allowed is not None:
+                allowed={pos for pos in allowed if lower<=pos<=upper}
+                need(bool(allowed))
+            cuts[k]=(lower,upper,allowed)
         observed=[]
         for query,search in zip(queries,searches):
             need(type(search) is dict and set(search)=={"query","matching_lines","shown","omitted","selection","matches"})
@@ -175,15 +196,16 @@ def _checked_projection(grant,args,row):
                 need(lo>previous_end and pg[-1]-pg[0]+1==len(pg)
                      and pg[0]*minimum<=lo<(pg[0]+1)*DOCUMENT_SEGMENT_BYTES
                      and pg[-1]*minimum<=hi-1<(pg[-1]+1)*DOCUMENT_SEGMENT_BYTES)
+                constrain(pg[0],min_cut(pg[0]),lo)
+                constrain(pg[-1]+1,hi,max_cut(pg[-1]+1))
                 if len(pg)==2:
                     cut=lo
-                    possible=False
+                    possible=set()
                     for left,right in zip(txt,txt[1:]):
                         cut+=len(left.encode("utf-8"))
                         if (pg[1]-1)*minimum+DOCUMENT_SEGMENT_BYTES-len(right.encode("utf-8"))+1<=cut<=pg[1]*DOCUMENT_SEGMENT_BYTES:
-                            possible=True
-                            break
-                    need(possible)
+                            possible.add(cut)
+                    constrain(pg[1],min_cut(pg[1]),max_cut(pg[1]),possible)
                 # Overlapping coordinates in one response must agree, even across queries.
                 complete=not hit["excerpt_truncated"]
                 end_known=complete or len(txt)<240
