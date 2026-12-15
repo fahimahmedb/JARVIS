@@ -1,0 +1,18 @@
+helpers.part aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+mutate.part 537ced210f66dfe938a76a76bdb76458e482cbfa
+refutation_budget.py df47eeef09203e8a44d06c363cf0c278998ad8aa
+test_consumer_witness (__main__.Test.test_consumer_witness) ... ok
+test_oracle (__main__.Test.test_oracle) ... ok
+test_residual_and_critical (__main__.Test.test_residual_and_critical) ... ok
+test_validation (__main__.Test.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.025s
+
+OK
+M06 witness: old ('N',) mandatory budget1 BLOCK, budget2 ('N', 'P')
+oracle 256/256 {'BLOCK': 96, 'INCOMPLETE_CRITICAL': 52, 'DEV_DESIGN': 108}
+helpers.part aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+mutate.part 537ced210f66dfe938a76a76bdb76458e482cbfa
+refutation_budget.py df47eeef09203e8a44d06c363cf0c278998ad8aa
+PIPE_EXIT=0

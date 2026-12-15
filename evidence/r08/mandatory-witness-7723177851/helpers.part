@@ -1,0 +1,13 @@
+def require(condition, reason="unrepresentable"):
+    if not condition:
+        raise ValueError(reason)
+
+
+def natural(x):
+    return type(x) is int and 0 <= x <= 10**9
+
+
+def label(x):
+    return type(x) is str and 0 < len(x) <= 256 and bool(x.strip())
+
+

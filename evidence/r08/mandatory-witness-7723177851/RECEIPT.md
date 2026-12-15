@@ -1,0 +1,11 @@
+# R08 — Réserver les témoins non substituables (DEV)
+
+Claim #7723177851, retour M06 #7723122820. Base support cf206df439cff71773c270fde57ac1e353a3e088. Main 03549909144c30fbf7551e6e5c5078b7496fa24f, Astra III 44661d5efa3892cd41492a4eeab87c9da9242ea4. Distinct de la recette T13 et des opérations sous STOP.
+
+Réemploi du candidat exact df47eeef09203e8a44d06c363cf0c278998ad8aa. Les témoins obligatoires sont fixés par le consommateur, jamais déduits de la table des mutants. Le coût obligatoire est prélevé avant optimisation. Couverture acquise supprimée de la table résiduelle, réserves préservées, coûts non négatifs. BLOCK si budget insuffisant pour les témoins. INCOMPLETE_CRITICAL si des variantes critiques restent non couvertes. DEV_DESIGN ne vaut pas exécution ou PASS recette.
+
+Python 3.13.5 Linux Chat, commande python -I -B probe.py, pipe exit0, 4/4 méthodes. Trois pins Git vérifiés avant/après. Retour M06 concrétisé: référence sélectionne N seul au budget1 avec seul mutant inversion; candidat BLOCK au budget1, N+P au budget2. 256 matrices (graine 772317) confrontées à oracle exhaustif bitmask: 96 BLOCK, 52 INCOMPLETE_CRITICAL, 108 DEV_DESIGN, toutes concordantes. Oracle distinct, même auteur. Critères obligatoires/critique, réserve, variante non détectée, plan invalide, STOP testés. Aucun vrai test de permissions exécuté.
+
+Reproducteur: copier ces sept fichiers hors reçu dans scratch privé, python -I -B probe.py. Blobs locaux: mandatory.py 10efb5a97e054cb31a3b668dc5f1bf0b58a8fb7c; test_mandatory.py d8afe85daf35856d93fc6bf60fe1d32e1636432a; probe.py 64a11826b89c3faee42857b59a29cb82f531f6bc; terminal.log e6fef474d446949783ec9934db2017d144e7b726. Dépendances locales constituées de deux extraits exacts Astra et du candidat antérieur intégral; pas imports complets produit.
+
+Limites: l'exhaustivité de la liste obligatoire, le coût des contrôles et la provenance des tables restent externes; pas un nouveau gate ni un substitut à la recette. Une absence de mutant détectable ne valide pas un témoin. Coûts synthétiques, aucune mesure mission ou qualification réelle. CANDIDATE_DEV_ONLY / PARK_ADOPTION. M06/M02, revue distincte nécessaire. Aucun Oracle/Mac/Quant/projet réel/modèle/droit/coût ajouté, activation, merge/main/ETAT, Work/Codex/automation.
