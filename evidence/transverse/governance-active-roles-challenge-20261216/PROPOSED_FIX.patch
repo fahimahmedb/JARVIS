@@ -31,6 +31,8 @@
      rows = re.findall(
          r"(?m)^\|\s*((M\d{2}|R\d{2})(?:\s*—[^|]*)?)\s*\|\s*([^|]+?)\s*\|",
          text,
+--- a/tests/test_governance_active_roles.py
++++ b/tests/test_governance_active_roles.py
 @@ -121,6 +143,29 @@
          duplicate = self.roles_text + "\nRotation exacte : " + ", ".join(ACTIVE_ROTATION) + "."
          self.assertIn("exact role rotation duplicated", validate_active_roles(duplicate))
@@ -58,3 +60,6 @@
 +    def test_tilde_fenced_rotation_example_is_ignored(self):
 +        fake = "\n~~~markdown\nRotation exacte : M01.\n~~~\n"
 +        self.assertEqual(validate_active_roles(self.roles_text + fake), [])
+ 
+ 
+ if __name__ == "__main__":
