@@ -32,3 +32,8 @@ CPython 3.13.5; command: python3 -I -B -S witness.py.
 NO_CHANGE_REQUIRED: no counterexample in the tested domain. This does not cover dependencies, joint bonuses, deadlines, reserves, already completed commitments or scheduling effects outside best_value's contract.
 
 DEV-only. No model, network, host, Oracle, Quant, real project, product source, main, ETAT, permission, cost or activation changed. No intelligence or production gain claimed.
+
+
+## Reconciliation with pre-existing R08 evidence (15 Dec 2026)
+
+The branch `support/r08-learning-value-parity-20261215` already exercises the same `astra3.value.best_value` capacity and general-fallback paths against an independent brute-force oracle, with 95,940 exhaustive instances. This 40,312-instance run is therefore **supplemental evidence, not a new independent workstream**. It adds a second bounded check but does not change the decision, justify a source patch, or warrant further value-solver work. Keep both receipts for provenance; the earlier learning-value-parity receipt remains the broader qualification.
