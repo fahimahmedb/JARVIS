@@ -1,72 +1,98 @@
 {
-  "source": {
-    "branch": "support/r08-family-identity-normalization-challenge-20261216",
-    "head": "fffe154dfeac8383e2f82cf1f6aea53679961520",
-    "preregistration_path": "evidence/r08/family-identity-normalization-20261216/PRE_REGISTERED.md",
-    "preregistration_git_blob_sha1": "3c1eeeddaff6f745bfe8d92f895bdcf3e0ce4d47",
-    "preregistration_sha256": "4a39c2183ad1fe3a2f8482465cbf56c3d812df9dfc25582e73acdb01ac43630c",
-    "preregistration_bytes": 4378,
-    "historical_runner_path": "evidence/r08/family-identity-normalization-20261216/family_identity_challenge.py",
-    "historical_runner_git_blob_sha1": "a404cfec44a17f29ac5d61eeca6e2fcecdd86a5f",
-    "historical_runner_sha256": "bdbe476d7c7df769db065dee6d8cdee552d1585e2cf1a417391e8703382de897",
-    "historical_runner_bytes": 4770
-  },
   "consumer_review": {
     "branch": "m06/r08-family-identity-correction-consumer-recheck-20261216",
+    "finding": "FINDING_N5_PRE_REGISTRATION_RUNNER_MISMATCH_REMAINS",
     "head": "637ee94ebef5bedb5b129249fc88013b4719a22f",
-    "receipt_blob": "3e810eeb53a87cf2d2de45b8de37f3aa9872eb7e",
-    "finding": "FINDING_N5_PRE_REGISTRATION_RUNNER_MISMATCH_REMAINS"
+    "receipt_blob": "3e810eeb53a87cf2d2de45b8de37f3aa9872eb7e"
   },
-  "pre_run_plan": {
-    "branch": "support/r08-family-identity-n5-corrected-rerun-20261216",
-    "commit": "213c99ce2237cb3f0207b96c9869d09c0a9f87c5",
-    "blob": "43a23592caa86e8d5aeed0e00d756bb379d0bde2",
-    "commit_timestamp_utc": "2026-12-16T04:14:31Z"
-  },
-  "plan_amendment_history": {
-    "initial_commit": "18fe9ca895ad3bf9a140724177dc18ba4770731f",
-    "initial_blob_retracted": "c304db571a52274462bd0cab6568a06da40cb7fb",
-    "correction_commit": "2277a5e065c2b01446c231b441ad691058651b20",
-    "current_blob": "5cf0b8ce03dcba58e933840f8c07a837fd304b8f",
-    "correction": "initial test-loop-bug claim was a faulty local transcription; exact original source has the correct loop; current file retracts the claim"
-  },
-  "corrected_witness": {
-    "path": "family_identity_challenge_n5_corrected.py",
-    "git_blob_sha1": "5bbf82f0caf1a414cd341e2c7bba5c69721eb872",
-    "sha256": "8189daca708f1d85d06742a7f833406909a87494b435499dd8bd96d439158825",
-    "bytes": 8925,
-    "algorithmic_change": "N5 uses N3 + registry namespace instead of N4 + registry namespace"
+  "executed_witness": {
+    "local_bytes": 8925,
+    "local_git_blob_sha1": "5bbf82f0caf1a414cd341e2c7bba5c69721eb872",
+    "local_sha256": "8189daca708f1d85d06742a7f833406909a87494b435499dd8bd96d439158825",
+    "no_reexecution": true,
+    "nonmatching_uploaded_transcription_blob_removed": "bebd22ffa4b3c32c1cb48ab9f673296c14fc539f",
+    "reconstruction": [
+      "original_runner.py",
+      "DIFF.patch"
+    ],
+    "reconstruction_document": {
+      "bytes": 1767,
+      "git_blob_sha1": "3b1285a2acc3b494e57282632c8657b84daab906",
+      "path": "EXECUTED_WITNESS_RECONSTRUCTION.md",
+      "sha256": "caa40cf5ebaa3bf73663ea3ea73f594c372969a0ca73846a52f80f4220c6723c"
+    },
+    "removal_commit": "f778c94424ca17828e6cd30b452e356fbadc95f2",
+    "standalone_file_committed": false
   },
   "execution": {
-    "command": "python3 -I -B -S family_identity_challenge_n5_corrected.py",
-    "python": "3.13.5",
-    "unicode": "15.1.0",
     "child_exit_code": 0,
-    "tests_passed": 8,
-    "tests_failed": 0,
-    "historical_n5": {"false_negatives": 2, "false_positives": 1},
-    "corrected_n5": {"false_negatives": 3, "false_positives": 1},
+    "command": "python3 -I -B -S family_identity_challenge_n5_corrected.py",
+    "corrected_n5": {
+      "false_negatives": 3,
+      "false_positives": 1
+    },
     "decision": "REJECT_TEXT_NORMALIZATION_AS_FAMILY_IDENTITY",
-    "wrapper_exit_code": 1,
-    "wrapper_failure": "assert proc.stderr == ''; unittest.TextTestRunner writes normal progress and OK summary to stderr",
-    "wrapper_failed_after_child_success_and_source_hash_equality_assertions": true,
     "execution_timestamp": "UNKNOWN_WRAPPER_DID_NOT_PERSIST_START_OR_END",
-    "results_file_mtime_observed_utc": "2026-12-16T04:17:11.272079093Z",
+    "historical_n5": {
+      "false_negatives": 2,
+      "false_positives": 1
+    },
     "mtime_is_execution_timestamp": false,
+    "python": "3.13.5",
+    "rerun_attempts": 1,
+    "results_file_mtime_observed_utc": "2026-12-16T04:17:11.272079093Z",
+    "tests_failed": 0,
+    "tests_passed": 8,
     "trusted_clock_attestation": "UNKNOWN_HOST_CLOCK_ONLY",
-    "rerun_attempts": 1
+    "unicode": "15.1.0",
+    "wrapper_exit_code": 1,
+    "wrapper_failed_after_child_success_and_source_hash_equality_assertions": true,
+    "wrapper_failure": "assert proc.stderr == ''; unittest.TextTestRunner writes normal progress and OK summary to stderr"
   },
+  "execution_authorized": false,
   "execution_payload": {
+    "diff_git_blob_sha1": "943e2edd803668372a86dba803c30fd4cd675501",
+    "diff_sha256": "26d81708870549b495e877f123894282d3a41a05f85c8e96d2570aef1435b1fa",
     "results_git_blob_sha1": "863e19f9b78cbd532c1b71b23791b8f387038be7",
     "results_sha256": "e712a5265f5ef27820896e8e5024e463fbff399e20e5761393669669b8689902",
     "terminal_git_blob_sha1": "38ff1f550f9c2687f1dfb6e13b70276c4f19c3e5",
     "terminal_sha256": "008dc2966b19a1e6fb4d433b5a9e24dd43855fe18e7224aad8703876d8281484",
-    "diff_git_blob_sha1": "943e2edd803668372a86dba803c30fd4cd675501",
-    "diff_sha256": "26d81708870549b495e877f123894282d3a41a05f85c8e96d2570aef1435b1fa",
     "wrapper_git_blob_sha1": "73ecf42239be8f44150cba60fd39d0d6e3b45723",
     "wrapper_sha256": "9b349489f7772940a0247b643b2978faba6638233a55a4225afb23840a32065e"
   },
-  "timestamp_attestation": "UNKNOWN_HOST_CLOCK_ONLY_NO_EXTERNAL_TRUSTED_ATTESTATION",
-  "execution_authorized": false,
-  "promotion": false
+  "plan_amendment_history": {
+    "correction": "the earlier test-loop-bug claim came from a faulty local transcription; exact original source uses m correctly; current amendment retracts the claim",
+    "correction_commit": "2277a5e065c2b01446c231b441ad691058651b20",
+    "current_blob": "5cf0b8ce03dcba58e933840f8c07a837fd304b8f",
+    "initial_blob_retracted": "c304db571a52274462bd0cab6568a06da40cb7fb",
+    "initial_commit": "18fe9ca895ad3bf9a140724177dc18ba4770731f"
+  },
+  "pre_run_plan": {
+    "blob": "43a23592caa86e8d5aeed0e00d756bb379d0bde2",
+    "branch": "support/r08-family-identity-n5-corrected-rerun-20261216",
+    "commit": "213c99ce2237cb3f0207b96c9869d09c0a9f87c5",
+    "commit_timestamp_utc": "2026-12-16T04:14:31Z"
+  },
+  "promotion": false,
+  "publication_reconciliation": {
+    "exact_patch_and_original_runner_retained": true,
+    "final_exact_results_blob": "863e19f9b78cbd532c1b71b23791b8f387038be7",
+    "final_exact_terminal_blob": "38ff1f550f9c2687f1dfb6e13b70276c4f19c3e5",
+    "initial_nonmatching_witness_blob_removed": "bebd22ffa4b3c32c1cb48ab9f673296c14fc539f",
+    "initial_results_transcription_blob": "f8b0ca32a541bf5ee21caa31a6c1a396ebe718bb",
+    "initial_terminal_transcription_blob": "b9dbf764e6f4ad34b3d6a4899016f04b86af9aba",
+    "no_reexecution": true,
+    "witness_removal_commit": "f778c94424ca17828e6cd30b452e356fbadc95f2"
+  },
+  "source": {
+    "branch": "support/r08-family-identity-normalization-challenge-20261216",
+    "head": "fffe154dfeac8383e2f82cf1f6aea53679961520",
+    "historical_runner_git_blob_sha1": "a404cfec44a17f29ac5d61eeca6e2fcecdd86a5f",
+    "historical_runner_path": "evidence/r08/family-identity-normalization-20261216/family_identity_challenge.py",
+    "historical_runner_sha256": "bdbe476d7c7df769db065dee6d8cdee552d1585e2cf1a417391e8703382de897",
+    "preregistration_git_blob_sha1": "3c1eeeddaff6f745bfe8d92f895bdcf3e0ce4d47",
+    "preregistration_path": "evidence/r08/family-identity-normalization-20261216/PRE_REGISTERED.md",
+    "preregistration_sha256": "4a39c2183ad1fe3a2f8482465cbf56c3d812df9dfc25582e73acdb01ac43630c"
+  },
+  "timestamp_attestation": "UNKNOWN_HOST_CLOCK_ONLY_NO_EXTERNAL_TRUSTED_ATTESTATION"
 }
