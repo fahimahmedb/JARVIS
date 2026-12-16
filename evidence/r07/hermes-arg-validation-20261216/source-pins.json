@@ -1,0 +1,151 @@
+{
+  "project": "fahimahmedb/JARVIS",
+  "base": {
+    "ref": "main",
+    "sha": "1bd73702ba8a622f3626773f309a7bc0490bb520",
+    "observed_latest_commit": "1bd73702ba8a622f3626773f309a7bc0490bb520"
+  },
+  "authority": {
+    "role": {
+      "path": "roles/r07-integration-fonctionnelle.md",
+      "blob": "0cf06cb40f7456ce5ca2d4ba09b0d61eb9e7addd"
+    },
+    "mandate": {
+      "path": "MANDAT.md",
+      "blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224"
+    },
+    "agents": {
+      "path": "AGENTS.md",
+      "blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc"
+    },
+    "etat": {
+      "path": "ETAT.md",
+      "blob": "b18f737d436a9249d0d9ef293cb5747251a6fde2"
+    },
+    "roadmap": {
+      "path": "ROADMAP.md",
+      "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80"
+    },
+    "roles_readme": {
+      "path": "roles/README.md",
+      "blob": "e52f1f183569cab448fa78afc4eb49ef93c5a4f9"
+    },
+    "skills": [
+      {
+        "path": "skills/development/SKILL.md",
+        "blob": "b33fb93f5ab4cd12d6f57a8d1fff6aa73adeaa73"
+      },
+      {
+        "path": "skills/testing/SKILL.md",
+        "blob": "367d240f8b387cf30373a43a514206d7c4d6fc39"
+      },
+      {
+        "path": "skills/delivery/SKILL.md",
+        "blob": "a0715e5cfbfb428af0b6846b4f65c72ce7d5c634"
+      },
+      {
+        "path": "skills/project-recovery/SKILL.md",
+        "blob": "b5b5f4f59aa571f608dcbfe17463d9213db35b93"
+      },
+      {
+        "path": "skills/security/SKILL.md",
+        "blob": "0725171b9e5cc59bcd9fc8a9f48c7c476831e837"
+      },
+      {
+        "path": "skills/autonomous-execution/SKILL.md",
+        "blob": "6526a7bc85715769e71dd272d4ef3f4222218a73"
+      }
+    ]
+  },
+  "prior_r07": {
+    "branch": "support/r07-m03-m04-m06-source-derived-bridge-20261216",
+    "head": "ccfe5f1e522f6e851546dd4545e2f1a81f74807f",
+    "receipt_blob": "e9295ad70b44cb61ad01be7edb3114c958ffb74d",
+    "issue_comment": 7755404459
+  },
+  "collision_check": {
+    "last_observed_r07_comment": 7755741162,
+    "subject": "M05 core reader -> parser -> disclosure state",
+    "created_at": "2026-12-16T01:24:43Z",
+    "same_lot": false,
+    "predecessor_chat_status": "UNKNOWN"
+  },
+  "hermes": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "files": [
+      {
+        "path": "tools/registry.py",
+        "git_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+        "executed_copy_sha256": "0c4a43375329ef0d6dcb4702376846e314fcd4a8189e668807ada4e2d9b824fc"
+      },
+      {
+        "path": "tools/arg_validation.py",
+        "git_blob": "d1084f91c1c7c5f24e129d0b8a407d164aa27288",
+        "executed_copy_sha256": "e3b7d42c69927fb93dad3025298be28ebb317f87ee0ea79fa3ff7f04e9ae3293"
+      },
+      {
+        "path": "tools/calls.py",
+        "git_blob": "79bf9a7733e2b3cb90a476aca730400671137bb8",
+        "inspected_lines": "353-354"
+      },
+      {
+        "path": "agent/tool_executor.py",
+        "git_blob": "e94cc397f6688253036b3d2935c7e59bc5f405b1",
+        "inspected_lines": "1715-1723"
+      }
+    ]
+  },
+  "jarvis_source_pins_rechecked_against_current_main": [
+    {
+      "path": "jarvis/core.py",
+      "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601"
+    },
+    {
+      "path": "jarvis/hermes_document.py",
+      "blob": "e77afaed5b0722eb708af82a577d1851cda19d8b"
+    },
+    {
+      "path": "jarvis/memory.py",
+      "blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
+    },
+    {
+      "path": "tools/m06_l10_native_find_dev.py",
+      "blob": "b378c99e4814f1982f9f681756fd27730f98653a"
+    },
+    {
+      "path": "tools/m06_l10_receipt_dev.py",
+      "blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8"
+    },
+    {
+      "path": "tools/m06_l10_transferred_receipt_dev.py",
+      "blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a"
+    },
+    {
+      "path": "tools/recovered_skill_guards.py",
+      "blob": "33bf7ffaeac5e7147f5584022d64919c3bed4c21"
+    }
+  ],
+  "execution": {
+    "device": "MacBook-Air.lan",
+    "python": "3.13.7",
+    "command": "python3 -I -B -S /tmp/jarvis-r07-hermes-arg-validation-20261216/run_tests.py",
+    "process_id": 85938,
+    "tests": 14,
+    "result": "PASS",
+    "numeric_exit_code": "not exposed by process tool",
+    "script_sha256": "8d9bc76d6d921a38f2b002ff06e2fa08d11eb19818807e7a5617e90e7f4dace2",
+    "terminal_sha256": "6f5458574e1a4988dad0d5441a281855e97f3170c104638006c509fa94dbe431",
+    "local_scratch_only": true
+  },
+  "findings": [
+    "dynamic_schema_overrides exception bypasses generic refusal and reaches handler"
+  ],
+  "non_actions": [
+    "no product code changed",
+    "no ETAT/main/consumer branch changed",
+    "no PR or merge",
+    "no permission/STOP/admission/activation/cost change",
+    "no live plugin/model/network/project/Oracle/Quant/iPhone"
+  ]
+}
