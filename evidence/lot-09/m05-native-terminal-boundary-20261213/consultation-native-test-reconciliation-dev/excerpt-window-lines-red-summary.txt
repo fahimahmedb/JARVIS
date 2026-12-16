@@ -1,0 +1,9 @@
+M05 excerpt-window / line geometry / cross-query challenge — RED before correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Pre-fix parser source pin: m05-consultation-summary.ts blob c529f210a6f2e81a8816dcaa30ce305a4aea7eb2.
+Behavioral harness source SHA-256: c6cc21d03d010ebf1d60a33fb1206a731701d46ad1f0770e3087ff587d5cb47a.
+Test harness SHA-256: 7ccddc143a0945d47e89827924cb32752c8f4b32c490f7f1061cc93b88a0e5fd.
+Command: node --test contract-gap-red.test.mjs
+Exit: 1; 12 tests, 4 pass / 8 fail.
+The eight invalid projections were reported as kind='reported' and raw-detail disclosable; positive fixture and consistent same-line overlap controls passed.
+Full stdout SHA-256: 1b3ee60bc95f61b06b5799cde8e4c6016feba9d3c8c827579284670a0643024f.

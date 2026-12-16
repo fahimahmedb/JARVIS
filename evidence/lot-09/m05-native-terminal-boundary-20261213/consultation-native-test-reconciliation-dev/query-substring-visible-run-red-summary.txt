@@ -1,0 +1,9 @@
+M05 query-substring inclusion and visible-run consistency — RED before correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Pre-fix parser source pin: m05-consultation-summary.ts blob dedaa5cf928530a9013bafcc7ae905b76a518272.
+Behavioral harness source SHA-256: 7d10412882eacab0515d466e8e0e8d74b2d10257173fa7adf1565dfe15005cf6.
+Test harness SHA-256: 2cb30c8e98fb74cf5665d7e1c191c184bac723a732d29557fea305e3dc5f3a8e.
+Command: node --test contract-gap-red5.test.mjs
+Exit: 1; 30 tests, 26 pass / 4 fail.
+Invalid shapes: a substring query omitted a longer literal's matched lines; a visible substring line was omitted; an unrelated query appeared in another excerpt but was absent from its own result; and a short substring count ignored an unseen omitted long-query line.
+Full stdout SHA-256: e454b4211090aa47966b003c62607938dbead430784b003f279d1875e79f0974.

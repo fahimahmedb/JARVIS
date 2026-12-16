@@ -1,0 +1,10 @@
+M05 query-substring inclusion and visible-run consistency — GREEN after correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Patched parser source pin (GitHub blob): 52156f72205aaaef1169de61ca4f3ed3678b8958.
+Behavioral harness source SHA-256: ae26c6f420e718bc29fae08fa5182864e0cd2840205ce38529880c8e7c7758e2.
+Test harness SHA-256: 532422eed96b6e27399e91c2c7aa9991400cd006995a8e25b2ab915aca99b23a.
+Command: node --test contract-gap.test.mjs
+Exit: 0; 30 tests, 30 pass, 0 fail.
+The four invalid shapes now fail closed; positive controls confirm that legitimate extra substring matches and visible hits within the omitted prefix remain reportable.
+Full stdout SHA-256: c92b30a2d3c77bf47da6b2a53ce136a6440d059467d2a42c133633b31d2e59bd.
+Scope limit: reduced behavioral harness only. The permanent .mjs suite imports the actual TypeScript parser and fixture; the full TypeScript module and complete M05 suite were not executed in this batch. No TypeScript strict check is claimed for this parser blob.

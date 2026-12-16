@@ -1,0 +1,9 @@
+M05 shared segment-cut and UTF-8 page-boundary consistency — RED before correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Pre-fix parser source pin: m05-consultation-summary.ts blob 52156f72205aaaef1169de61ca4f3ed3678b8958.
+Behavioral harness source SHA-256: ae26c6f420e718bc29fae08fa5182864e0cd2840205ce38529880c8e7c7758e2.
+Test harness SHA-256: 22884000dbdd37a16b9b0992c25b06a803e0cc4ce5aef79fe68a0197dc4bad30.
+Command: node --test contract-gap-red6.test.mjs
+Exit: 1; 34 tests, 32 pass / 2 fail.
+Invalid projections: a page-1 match started before the only feasible cut for a full 32,768-byte / 2-segment source; a two-page excerpt crossed that cut inside a four-byte UTF-8 code point.
+Full stdout SHA-256: 4ee968057fa3cb0340ef2a7105a43e899fca43884d89177cd673635e6dc2e609.

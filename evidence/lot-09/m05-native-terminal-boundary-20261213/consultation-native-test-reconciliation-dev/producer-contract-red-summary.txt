@@ -1,0 +1,7 @@
+M05 producer-contract bounds — expanded RED summary
+Environment: Node.js v22.16.0
+Command: node --experimental-strip-types --test producer-contract.red.test.mjs
+Source under test: first 4-search/3-hit patch, before the remaining M04 bounds were added.
+Exit: 1; TAP totals: 10 tests, 3 pass, 7 fail.
+Failures exposed: 129-character/control/surrogate queries; 241-character excerpts; invalid page spans; source over 1 MiB or >65 segments; inconsistent zero dimensions; query/excerpt mismatch.
+Full stdout SHA-256: 58b5a8791a17de9dbb2fa002cadef12ed37ec3e24529cc26dd6d22b3b2864a74

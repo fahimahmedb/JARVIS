@@ -1,0 +1,9 @@
+M05 complete same-line excerpt containment — RED before correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Pre-fix parser source pin: m05-consultation-summary.ts blob 8dcddcb5b15142b7e2acb03a1620a898e5090504.
+Behavioral harness source SHA-256: 9d497ba84790eadf7ed0f0dc9e506529d504589d656e0841b12769057dcca8c8.
+Test harness SHA-256: f32d3e26caf245e47fe66c95ecce95fbe044c3c57cebee96d2488db3105ff905.
+Command: node --test contract-gap-red3.test.mjs
+Exit: 1; 21 tests, 20 pass / 1 fail.
+Counterexample: two same-line excerpts both claimed complete, began at the same byte, agreed over the first 100 characters, but had different lengths (100 versus 120); the prior parser reported the projection and allowed detail disclosure.
+Full stdout SHA-256: 99c21238f63dca6fbe17c0323cecd0dabd1745781bf5a49a47f2215e71ab5f04.

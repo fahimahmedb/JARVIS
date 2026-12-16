@@ -1,0 +1,13 @@
+M05 projection byte-span/page-interval correction — final GREEN
+Environment: Node.js v22.16.0; TypeScript 5.8.3; local isolated scratch; no package installation or external service.
+Exact parser under test: patched m05-consultation-summary.ts Git blob c529f210a6f2e81a8816dcaa30ce305a4aea7eb2.
+Unchanged exact core: blob 3199bb1029367c2a2d446aaf3c827e304f358c06.
+Existing test blobs: summary de618301e577cae837b9857fb9e57ea4a79ea9ad; bounds e0f38cef6163f52fba709ffb5fa17ad0ae3dd828; producer-contract 6815e9bc4d076b4642914da38b3ef1b7bfadc4ba; segment-geometry e52522c7fe4de47d22d1c492994cbfcffa690e7e.
+Exact fixtures: original M04 fixture 979100eaf07db4b9183ea510e83e01c0e26cbf1e; R07 M04 projection 23ceecb840435bb2d10b76d58b74192d1b6ac917.
+Command: node --experimental-strip-types --test summary.test.mjs bounds.test.mjs producer-contract.test.mjs segment-geometry.test.mjs
+Exit: 0; 29 tests, 29 pass, 0 fail.
+Full stdout SHA-256: 883dff832cc7e6d99bc4ff5a0c36e0308c62df24700b83611f09290cefff7305
+Strict TypeScript command: tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --strict --skipLibCheck m05-consultation-core.ts m05-consultation-summary.ts
+Exit: 0; no diagnostics, using the exact M05 core source blob above.
+New checks require the UTF-8 byte length of excerpt to equal end_byte-start_byte, reject unpaired surrogate excerpts, and ensure the first/last page indices contain the reported byte interval under the M04 necessary segment bounds. A 240-code-point multibyte excerpt remains accepted when its UTF-8 byte interval and page span are valid.
+Both earlier corrections remain covered: non-empty search list and producer-consistent segment geometry. The exact R07 projection remains reportable and detail-disclosable.

@@ -1,0 +1,10 @@
+M05 complete same-line excerpt containment — GREEN after correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Patched parser source pin (GitHub blob): 5a10f54a1e4072335e710360d0d10eda6a5c823a.
+Behavioral harness source SHA-256: 226fc5fa41063004e160c09e0866056e9de3236c8682d074f9196f628162497f.
+Test harness SHA-256: b5fab5bbb60b3ecf9bf06a7c3d6d60000a973bbc49ffe6a5821d2ccfe53d6181.
+Command: node --test contract-gap.test.mjs
+Exit: 0; 21 tests, 21 pass, 0 fail.
+The inconsistent complete-excerpt pair now fails closed. Identical complete excerpts and all prior positive controls, including the exact R07 projection, remain accepted in the reduced harness.
+Full stdout SHA-256: 9dd4526e131bd97573a0608c20e075c09f41d4879f4c8095c41ca8dbb654ee55.
+Scope limit: reduced behavioral harness only. The permanent .mjs suite imports the actual TypeScript parser and exact fixture; the full TypeScript module and complete M05 suite were not executed in this batch. No TypeScript strict check is claimed for this parser blob.

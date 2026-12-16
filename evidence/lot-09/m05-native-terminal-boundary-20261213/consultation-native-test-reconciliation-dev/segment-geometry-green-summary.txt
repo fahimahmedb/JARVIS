@@ -1,0 +1,14 @@
+M05 projection segment-geometry correction — final GREEN
+Environment: Node.js v22.16.0; TypeScript 5.8.3; local isolated scratch; no package installation or external service.
+Exact parser under test: patched m05-consultation-summary.ts Git blob 3ea583c7b8359c851c5e843c3b935ed8a1dac6da.
+Unchanged exact core: blob 3199bb1029367c2a2d446aaf3c827e304f358c06.
+Existing exact test blobs: summary afd019df308c260e494e07300e5ffa0a37400080; bounds e0f38cef6163f52fba709ffb5fa17ad0ae3dd828; producer-contract 4911639025021267c18cfd557072bd9c8975e0e8.
+Exact fixtures: original M04 fixture 979100eaf07db4b9183ea510e83e01c0e26cbf1e; R07 M04 projection 23ceecb840435bb2d10b76d58b74192d1b6ac917.
+New regression suite: segment-geometry.test.mjs blob e52522c7fe4de47d22d1c492994cbfcffa690e7e.
+Command: node --experimental-strip-types --test summary.test.mjs bounds.test.mjs producer-contract.test.mjs segment-geometry.test.mjs
+Exit: 0; 28 tests, 28 pass, 0 fail.
+Full stdout SHA-256: 020ae18265a6fcfd5a621244852c79c3c82b9a6017f95c4c8f08eb284dec0109
+Strict TypeScript command: tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --strict --skipLibCheck m05-consultation-core.ts m05-consultation-summary.ts
+Exit: 0; no diagnostics, using the exact M05 core source blob above.
+New guard mirrors the M04 producer's necessary size/count constraints: for count>0, (count-1)*16381+1 <= source_bytes <= count*16384; for count>1, source_bytes >= (count-2)*16381+16385. Empty source remains count=0; a valid empty source with one zero-result query remains reportable.
+The existing R07 four-segment projection (52,412 bytes) remains accepted and detail-disclosable. Impossible source/count pairs fail closed in both summary and raw-detail disclosure.

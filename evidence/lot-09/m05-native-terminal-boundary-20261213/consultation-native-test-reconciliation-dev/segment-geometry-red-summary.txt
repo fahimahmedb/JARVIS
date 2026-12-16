@@ -1,0 +1,8 @@
+M05 projection segment-geometry regression — RED before correction
+Environment: Node.js v22.16.0; exact M05 summary parser blob b573c1cc569bee5861a7efadec955a1d95e93c02; exact fixture blob 979100eaf07db4b9183ea510e83e01c0e26cbf1e; isolated local scratch.
+M04 producer source: hermes_document.py blob e77afaed5b0722eb708af82a577d1851cda19d8b lines 127-130; memory.py blob 74fe8113f3512d58450d3342d33ed8cdaebd8d56 (DOCUMENT_SEGMENT_BYTES=16384; maximum segments derived from 1 MiB and 16,381-byte minimum).
+Command: node --experimental-strip-types --test segment-geometry.test.mjs
+Result: exit 1; 4 tests, 2 pass / 2 fail.
+Counterexample: source_bytes=16442, segment_count=3 is not a producer-feasible segment geometry, yet summarizeProjection returned kind='reported' and canDiscloseProjection returned true. The same test also rejects the producer-infeasible boundary pairs 16442/1 and others; exact detail appears in stdout.
+Positive controls: the R07 four-segment projection and valid producer geometry boundary pairs passed before the fix.
+Full stdout SHA-256: dbdf72ebda2853a2c46b375354f5679aeec6326eb70208f7a78f135af36a5336

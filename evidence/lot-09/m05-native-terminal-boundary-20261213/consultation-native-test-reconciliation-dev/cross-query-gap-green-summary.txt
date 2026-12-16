@@ -1,0 +1,10 @@
+M05 cross-query byte-gap and line-spacing challenge — GREEN after correction
+Date: 2026-12-15. Node.js v22.16.0. Local isolated behavioral harness, not a byte-identical build of the full TypeScript module.
+Patched parser source pin (GitHub blob): 8dcddcb5b15142b7e2acb03a1620a898e5090504.
+Behavioral harness source SHA-256: 9d497ba84790eadf7ed0f0dc9e506529d504589d656e0841b12769057dcca8c8.
+Test harness SHA-256: c2e5aa27c929350573ffe1ec7379e2038a50a2ae27b1ec481909d3b5d3726ee4.
+Command: node --test contract-gap.test.mjs
+Exit: 0; 20 tests, 20 pass, 0 fail.
+Four new invalid cases fail closed; positive controls accept exact disjoint-gap boundaries, cross-query line-gap boundaries, adjacent-line upper bounds, and the exact R07 M04 projection (52,412 bytes / 4 segments).
+Full stdout SHA-256: 86e114b9eeb49a21b72d4935386eae5551a194a6fb750669651ed706a606da96.
+Scope limit: reduced behavioral harness only. The permanent .mjs suite imports the actual TypeScript parser and exact R07 projection, but the full TypeScript module and complete M05 suite were not executed in this batch. No TypeScript strict check is claimed for this parser blob.
