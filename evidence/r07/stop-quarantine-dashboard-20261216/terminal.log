@@ -1,0 +1,11 @@
+3.13.5 SQLite 3.46.1
+stop 27ae04fed3e86e8fe4929c9104bb3f58d7f34bcda0da7252ea45ba3382bb48c2
+_utc_timestamp 5beaff17360d719966b6ecfbe1c7033602fd06c4ce86c84ec9280b738bf5d492
+_lease_text 2dc85e28313b825c37ba3cedaae75ae7cb82ddf8b802b36cc1b6c2904f0f14a0
+render d4b0a1671dca877d961f7f47ba8249ee0addc83542d4acb58a998eff8c5de478
+PASS initial consumer count
+PASS project quarantine rendered, other project leased
+PASS resume preserves visible block, reason present in JSON snapshot
+FINDING distinct BLOCK reasons yield identical HTML after resume
+PASS candidate distinguishes reasons, preserves count, escapes HTML
+EXIT=0
