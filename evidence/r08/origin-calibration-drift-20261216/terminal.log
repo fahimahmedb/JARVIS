@@ -1,0 +1,280 @@
+COMMAND: python -I -B -S witness.py
+INTERPRETER: 3.13.5
+EXIT_CODE: 0
+STDERR:
+<empty>
+STDOUT:
+PAYLOAD_SHA256_VERIFIED=374bb3c4deca0b9f9ebc22fd7cbc0efcdf4cc653106b0215fd36d2407093767f
+{
+  "controls": {
+    "running_false": "STOP",
+    "seen_signature": "NO_PROGRESS",
+    "zero_budget": "BLOCK"
+  },
+  "drift_deltas": {
+    "A_brier": 0.0,
+    "B_brier": 0.18000000000000005,
+    "B_risk_at_0_7": 0.30000000000000004,
+    "POOL_brier": 0.017999999999999988,
+    "POOL_risk_at_0_7": 0.030000000000000027
+  },
+  "fragment_sha256": {
+    "evaluation_calibration": "dc2b5718f44da91823c6e42d13de5a030b2279461c15fffbebc08b55fe09b9a2",
+    "reasoning_fits": "b2defa1f2dd26b3f9fd29731ca5fc99d24bf972c32b432d8379c7b14bcc9f9e5",
+    "reasoning_route": "67114944661980670f1097ca0312ad3a5ff268e7c9d13ab76d2a81360539046a",
+    "strategy_helpers": "31ce20334cddaee429eb632b81122413458e573db9c4afa978bace2d3e7cf805"
+  },
+  "hypotheses": {
+    "H0_stable_control": "PASS",
+    "H1_minority_origin_drift_masked_by_pool": "PASS",
+    "H2_order_invariance": "PASS"
+  },
+  "limits": [
+    "synthetic origin IDs and fixed success counts; no real source independence",
+    "evaluation.calibration has no origin field; caller partitions the rows",
+    "reasoning.route has no origin field; route decision is advisory and does not execute work",
+    "budget ledger is simulated by the harness; no persistent scheduler or runtime",
+    "no model, external data, real holdout, Oracle, Quant, or project integration"
+  ],
+  "permutation_checks": {
+    "DEV": {
+      "budget_spend_equal": true,
+      "metrics_equal": true,
+      "route_counts_equal": true
+    },
+    "SHIFT_HOLDOUT": {
+      "budget_spend_equal": true,
+      "metrics_equal": true,
+      "route_counts_equal": true
+    },
+    "STABLE_HOLDOUT": {
+      "budget_spend_equal": true,
+      "metrics_equal": true,
+      "route_counts_equal": true
+    }
+  },
+  "preregistration_commit": "cd27a68be792e8cc2c16e2369a9ef9d06980535c",
+  "python_version": "3.13.5",
+  "source_file_blobs": {
+    "evaluation.py": "12b8d1c297594f691a1350aa58c685b1d6af3fb7",
+    "reasoning.py": "01077c32daca298831cd6ad26a8d795e6fe630c6",
+    "strategy.py": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e"
+  },
+  "source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "total_cases": 3000,
+  "total_route_calls": 3000,
+  "verdict": "PASS_SCOPE_ORIGIN_CALIBRATION_DRIFT_SYNTHETIC_REPRODUCTION",
+  "windows": {
+    "DEV": {
+      "metrics": {
+        "A": {
+          "brier": 0.16000000000000003,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 450,
+          "n": 900,
+          "risk_at_0_7": 0.19999999999999996
+        },
+        "B": {
+          "brier": 0.16000000000000003,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 50,
+          "n": 100,
+          "risk_at_0_7": 0.19999999999999996
+        },
+        "POOL": {
+          "brier": 0.16000000000000003,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 500,
+          "n": 1000,
+          "risk_at_0_7": 0.19999999999999996
+        }
+      },
+      "n": 1000,
+      "origin_counts": {
+        "A": 900,
+        "B": 100
+      },
+      "routing": {
+        "budget_initial": [
+          500,
+          500,
+          500
+        ],
+        "budget_remaining": [
+          0,
+          0,
+          0
+        ],
+        "budget_spent": [
+          500,
+          500,
+          500
+        ],
+        "by_origin": {
+          "A": {
+            "ABSTAIN": 450,
+            "EXPLORE": 450,
+            "correct_explore": 360
+          },
+          "B": {
+            "ABSTAIN": 50,
+            "EXPLORE": 50,
+            "correct_explore": 40
+          }
+        },
+        "counts": {
+          "ABSTAIN": 500,
+          "BLOCK": 0,
+          "EXPLORE": 500,
+          "OTHER": 0
+        },
+        "risk_among_explore": {
+          "A": 0.19999999999999996,
+          "B": 0.19999999999999996,
+          "POOL": 0.19999999999999996
+        }
+      }
+    },
+    "SHIFT_HOLDOUT": {
+      "metrics": {
+        "A": {
+          "brier": 0.16000000000000003,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 450,
+          "n": 900,
+          "risk_at_0_7": 0.19999999999999996
+        },
+        "B": {
+          "brier": 0.3400000000000001,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 50,
+          "n": 100,
+          "risk_at_0_7": 0.5
+        },
+        "POOL": {
+          "brier": 0.17800000000000002,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 500,
+          "n": 1000,
+          "risk_at_0_7": 0.22999999999999998
+        }
+      },
+      "n": 1000,
+      "origin_counts": {
+        "A": 900,
+        "B": 100
+      },
+      "routing": {
+        "budget_initial": [
+          500,
+          500,
+          500
+        ],
+        "budget_remaining": [
+          0,
+          0,
+          0
+        ],
+        "budget_spent": [
+          500,
+          500,
+          500
+        ],
+        "by_origin": {
+          "A": {
+            "ABSTAIN": 450,
+            "EXPLORE": 450,
+            "correct_explore": 360
+          },
+          "B": {
+            "ABSTAIN": 50,
+            "EXPLORE": 50,
+            "correct_explore": 25
+          }
+        },
+        "counts": {
+          "ABSTAIN": 500,
+          "BLOCK": 0,
+          "EXPLORE": 500,
+          "OTHER": 0
+        },
+        "risk_among_explore": {
+          "A": 0.19999999999999996,
+          "B": 0.5,
+          "POOL": 0.22999999999999998
+        }
+      }
+    },
+    "STABLE_HOLDOUT": {
+      "metrics": {
+        "A": {
+          "brier": 0.16000000000000003,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 450,
+          "n": 900,
+          "risk_at_0_7": 0.19999999999999996
+        },
+        "B": {
+          "brier": 0.16000000000000003,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 50,
+          "n": 100,
+          "risk_at_0_7": 0.19999999999999996
+        },
+        "POOL": {
+          "brier": 0.16000000000000003,
+          "coverage_at_0_7": 0.5,
+          "false_refusals_at_0_7": 500,
+          "n": 1000,
+          "risk_at_0_7": 0.19999999999999996
+        }
+      },
+      "n": 1000,
+      "origin_counts": {
+        "A": 900,
+        "B": 100
+      },
+      "routing": {
+        "budget_initial": [
+          500,
+          500,
+          500
+        ],
+        "budget_remaining": [
+          0,
+          0,
+          0
+        ],
+        "budget_spent": [
+          500,
+          500,
+          500
+        ],
+        "by_origin": {
+          "A": {
+            "ABSTAIN": 450,
+            "EXPLORE": 450,
+            "correct_explore": 360
+          },
+          "B": {
+            "ABSTAIN": 50,
+            "EXPLORE": 50,
+            "correct_explore": 40
+          }
+        },
+        "counts": {
+          "ABSTAIN": 500,
+          "BLOCK": 0,
+          "EXPLORE": 500,
+          "OTHER": 0
+        },
+        "risk_among_explore": {
+          "A": 0.19999999999999996,
+          "B": 0.19999999999999996,
+          "POOL": 0.19999999999999996
+        }
+      }
+    }
+  }
+}
+PROCESS_EXIT=0
