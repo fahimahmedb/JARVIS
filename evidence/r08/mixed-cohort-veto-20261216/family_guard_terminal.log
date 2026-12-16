@@ -1,0 +1,23 @@
+test_baseline_counterexample_reproduces_duplicate_family_acceptance (__main__.FamilyGuardRegression.test_baseline_counterexample_reproduces_duplicate_family_acceptance) ... ok
+test_candidate_accepts_unique_families (__main__.FamilyGuardRegression.test_candidate_accepts_unique_families) ... ok
+test_candidate_rejects_duplicate_family (__main__.FamilyGuardRegression.test_candidate_rejects_duplicate_family) ... ok
+test_critical_veto_suppresses_conditional_p (__main__.FamilyGuardRegression.test_critical_veto_suppresses_conditional_p) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK
+PYTHON 3.13.5
+PIN learning.pyfrag b309c414a7574c3353586c3f979a07d4dd4b4063
+PIN evidence.pyfrag 2017400e576fdba875828985c008c2f082e07ab8
+PIN strategy.pyfrag b87b73c18389157c0b8dd3d2f1ace903921c953e
+PIN evidence_family_guard.pyfrag 84131a1a887c6a8a907b7507bde96bb96c4a60a0
+CANDIDATE_EVIDENCE_GIT_BLOB 84131a1a887c6a8a907b7507bde96bb96c4a60a0
+PATCH_SCOPE=transfer_only; validate_and_learning_fragments_unchanged
+BASELINE_DUPLICATE_FAMILY_ACCEPTED CONFIRMED
+CANDIDATE_UNIQUE_FAMILY_POSITIVE_CONTROL PASS
+CANDIDATE_DUPLICATE_FAMILY_REJECTED PASS
+CRITICAL_VETO_NO_P_VALUE PASS
+SUMMARY family_guard=4/4 critical_veto=PASS baseline_counterexample=REPRODUCED
+LIMITATION=synthetic DEV only; family-label uniqueness does not prove true independence
+EXIT_CODE=0
