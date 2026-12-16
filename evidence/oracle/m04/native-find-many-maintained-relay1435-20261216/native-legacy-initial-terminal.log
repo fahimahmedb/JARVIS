@@ -1,0 +1,45 @@
+PYTHON 3.13.7 Darwin RUNNER 6dbf9b2c9d02659cad73f7191f875c3b5640b809
+PRE_PINS 17
+test_collision_and_exception_cleanup (test_m04_hermes_bridge.NativeDocumentTests.test_collision_and_exception_cleanup) ... ok
+test_native_dispatch_exact_pages_and_cleanup (test_m04_hermes_bridge.NativeDocumentTests.test_native_dispatch_exact_pages_and_cleanup) ... ERROR
+test_native_dispatch_with_github_object_reader (test_m04_hermes_bridge.NativeDocumentTests.test_native_dispatch_with_github_object_reader) ... ok
+test_refusal_no_secret_and_head_drift (test_m04_hermes_bridge.NativeDocumentTests.test_refusal_no_secret_and_head_drift) ... ok
+test_scope_and_bad_arguments_refuse_before_reader (test_m04_hermes_bridge.NativeDocumentTests.test_scope_and_bad_arguments_refuse_before_reader) ... ok
+test_stop_before_and_during_read (test_m04_hermes_bridge.NativeDocumentTests.test_stop_before_and_during_read) ... ok
+test_targeted_cross_page_and_guard (test_m04_hermes_bridge.NativeDocumentTests.test_targeted_cross_page_and_guard) ... ERROR
+test_targeted_refuses_forged_document (test_m04_hermes_bridge.NativeDocumentTests.test_targeted_refuses_forged_document) ... ok
+test_targeted_search_smaller_and_late_evidence (test_m04_hermes_bridge.NativeDocumentTests.test_targeted_search_smaller_and_late_evidence) ... M04_TARGETED_COMPARISON 28 7 53966 679
+ok
+
+======================================================================
+ERROR: test_native_dispatch_exact_pages_and_cleanup (test_m04_hermes_bridge.NativeDocumentTests.test_native_dispatch_exact_pages_and_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/tests/test_m04_hermes_bridge.py", line 72, in test_native_dispatch_exact_pages_and_cleanup
+    if len(pages)==max(1,p["segment_count"]):break
+                         ~^^^^^^^^^^^^^^^^^
+KeyError: 'segment_count'
+
+======================================================================
+ERROR: test_targeted_cross_page_and_guard (test_m04_hermes_bridge.NativeDocumentTests.test_targeted_cross_page_and_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>/tests/test_m04_hermes_bridge.py", line 213, in test_targeted_cross_page_and_guard
+    self.assertEqual(result["search"]["matches"][0]["pages"],[0,1])
+                     ~~~~~~^^^^^^^^^^
+KeyError: 'search'
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.878s
+
+FAILED (errors=2)
+POST_PINS 17
+SCRATCH_REMOVED=True
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "<scratch>/native_legacy_run.py", line 73, in <module>
+AssertionError
+PID19382 completed with exit code 1 (runtime: 8.57s)
