@@ -1,0 +1,13 @@
+# M01 — offline preamble count consistency (DEV only)
+
+Date: 2026-12-16. PASS_SCOPE_M01_SYNTHETIC_PREAMBLE_COUNT_STABILITY; PARK_MAIN_INTEGRATION_PENDING_REVIEW.
+
+Base: main 750e573d2d42a0fa229253eb722f3e03333820ee; source blob 94da930fb3309f0c519a1ac98956c6e187deac37. New candidate source blob 5644f30bf01035754a88a698aa74c5a73f9d02b5. Prior exact-preamble receipt and existing test reused; no prior lot replayed. M01 open drafts #83, #84, #85, #89, #100 and #101 do not modify this source path. Branch search for preamble returned the historical exact-preamble branch; no open preamble PR was found at the checked main. Old chat physical activity remains UNKNOWN.
+
+Finding: identical canonical chat bodies with inconsistent synthetic count responses were reported as a signed token saving/loss. A difference for identical inputs is not evidence of savings. Add two lines to compare_chat_preambles to reject unequal counts when both canonical body SHA256 values match. Distinct preamble behavior and qualified=false unchanged. No change to native transport or model, budgets, authorization, thresholds or STOP.
+
+Actual scratch tests: CPython 3.13.5, no network/HTTP/native runtime/Oracle/Quant. Executed ONLY the exact extracted constants, _chat_body and compare_chat_preambles from the source with standard-library imports. Baseline extract 4810 ASCII bytes, CRC32 e09514ef matched GitHub extraction, local SHA256 f1cd2b8bc7732a57b63ac39bd1c748eaee22b855597791598ed94bc12838a8c4. Candidate extract 4956 bytes, CRC32 0843b1d3 matched the transformed full GitHub source. Full module was NOT executed. Prior test blob bc181c9ecbde5984b31d8b6e51889d69ff9b718d locally verified by git hash-object.
+
+New test blob ca49d3f0e90e8bd448e6f457b8c8fe5e505dd04e, SHA256 bcf5fb43d324b85cc3d7b6a182da868a5fa92eff1a466847d8795a41eeba3ad4. RED: 3 methods, 2 failing subcases, exit 1; raw RED.log blob 265c977f4bac0da1ab267b959a2e0ddbe99945c8, SHA256 0ce53d0994354e578e8658bfe138641832509c006dfb63da73f5872f6759ee6d. Corrected targeted run 3/3 PASS, then regression including prior exact-preamble tests 7/7 PASS, exit 0; REGRESSION.log blob 5474cde035974dd56368f72fba788ee301acafff, SHA256 2d3359cd6ad30de9021e322213d4c112f5bacca5290a8daca167e60546b91616. Equal counts on identical body return zero; distinct bodies preserve positive/negative/zero differences. No full module/suite, native counting, quality, T-CU03, or independent review claimed.
+
+Decision: isolated DEV candidate only; no merge/activation. Next: distinct reviewer runs relevant tests on complete exact candidate module and checks minimal diff before integration. No physical resource, service, privilege, token, project data, cost, or ETAT modified. No C2 or previously blocked action replayed.
