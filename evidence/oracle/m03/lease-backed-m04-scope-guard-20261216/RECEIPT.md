@@ -6,8 +6,9 @@ Base: main@d2f0235f8e636a1106008ac59e32316682d63e48
 
 ## Verdict
 
-- PASS_SCOPE_M03_LEASE_TO_M04_CALLBACK_SOURCE_WITNESS_11_OF_11
+- PASS_SCOPE_M03_LEASE_TO_M04_CALLBACK_SOURCE_WITNESS_12_OF_12
 - FINDING_STORE_ACTIVE_DOES_NOT_BIND_LEASE_PROJECT_FIELD
+- FINDING_MUTABLE_LEASE_IDENTITY_REQUIRES_IMMUTABLE_CAPTURE
 - LIMIT_OBJECTIVE_VERSION_AND_REQUEST_ORIGIN_NOT_BOUND
 - PARK_M03_M04_SCOPE_HANDOFF_PENDING_PUBLIC_PRODUCER_API_AND_M04_ACCEPTANCE
 
@@ -47,27 +48,33 @@ All source files below were re-fetched from main at d2f0235f8e636a1106008ac59e32
 1. Store.claim() returns the actual claimed task row, including id, project, owner, generation, status and lease_until. This is a better M03 origin than Store.status() or Supervisor.admit_next() because it identifies one active claim.
 2. Store._active(lease, now) reads the task and current project/global STOP state from SQLite. It checks status, owner, generation, expiry, project STOP and global STOP.
 3. **Important counterexample:** _active() does not compare the database row's project with the mutable lease["project"] field. A consumer that trusts only the dictionary field can bind a lease for p1 to a grant for p2. The adapter must compare the project read back from _active() with DocumentGrant.project at bind time and on each poll.
-4. The canonical M04 guarded_document_controller() already accepts a trusted is_running callback. Its running() wrapper treats false, unknown or exceptions as terminal and latches revocation for that context. The M04 controller documentation explicitly says this helper does not establish atomicity with remote effects, credential isolation or OS STOP.
-5. Supervisor.admit_next() returns admission status, task ID, origin and blocks; it does not return a lease or m03_scope. Supervisor.cycle() calls Store.run_once() and does not currently pass the claimed lease to M04. Therefore the producer interface is **not exported or integrated** today.
-6. The non-main M04 candidate tested by R07 expects a tuple/list m03_scope; that candidate is not the canonical main controller. This receipt does not endorse or modify that candidate. M03 should not manufacture a tuple to satisfy a divergent consumer.
-7. The lease callback below proves only active-claim freshness (owner, generation, expiry and STOP). It does **not** bind a trusted user-request origin or an objective version. The current task schema has no objective_version; T5's objective-withdrawal finding remains separate and open.
+4. **Second counterexample:** a callback that closes over the mutable lease dictionary can be retargeted if id, owner and generation are changed to another valid lease in the same project. The witness reproduces this with an intentionally naive control. The corrected candidate captures the immutable tuple (task_id, owner, generation) at bind time and reconstructs a private key for each _active() poll.
+5. The canonical M04 guarded_document_controller() already accepts a trusted is_running callback. Its running() wrapper treats false, unknown or exceptions as terminal and latches revocation for that context. The M04 controller documentation explicitly says this helper does not establish atomicity with remote effects, credential isolation or OS STOP.
+6. Supervisor.admit_next() returns admission status, task ID, origin and blocks; it does not return a lease or m03_scope. Supervisor.cycle() calls Store.run_once() and does not currently pass the claimed lease to M04. Therefore the producer interface is **not exported or integrated** today.
+7. The non-main M04 candidate tested by R07 expects a tuple/list m03_scope; that candidate is not the canonical main controller. This receipt does not endorse or modify that candidate. M03 should not manufacture a tuple to satisfy a divergent consumer.
+8. The lease callback below proves only active-claim freshness (owner, generation, expiry and STOP). It does **not** bind a trusted user-request origin or an objective version. The current task schema has no objective_version; T5's objective-withdrawal finding remains separate and open.
 
 ## Minimal M03-side contract proposal
 
-At the trusted M03 controller boundary, retain the exact object returned by Store.claim() privately. Before opening the M04 controller, read the active row and require its database-backed project to equal the immutable DocumentGrant.project. Pass a closure as M04's existing is_running argument:
+At the trusted M03 controller boundary, capture an immutable identity tuple from the exact object returned by Store.claim(): task ID, owner and generation. Do not retain or close over the mutable lease dictionary. On each poll, reconstruct a private lookup key from that tuple, read the active row and require its database-backed project to equal the immutable DocumentGrant.project. Pass a closure as M04's existing is_running argument:
 
-    row = store._active(lease, now())
+    identity = (lease["id"], lease["owner"], lease["generation"])
+
+    def current_row():
+        key = {"id": identity[0], "owner": identity[1], "generation": identity[2]}
+        return store._active(key, now())
+
+    row = current_row()
     if row["project"] != grant.project:
         raise Refusal("M03_SCOPE_GRANT_MISMATCH")
 
     def is_running():
         try:
-            current = store._active(lease, now())
-            return current["project"] == grant.project
+            return current_row()["project"] == grant.project
         except Refusal:
             return False
 
-The lease and closure remain inside the trusted controller; neither is derived from the model, client/mobile input or grant alone, and neither is exposed as tool arguments. M04's existing sticky latch closes the context after the first false/exception. A future public M03 wrapper may replace direct use of the private _active() method, but that is a product API decision and was not implemented in this evidence-only lot.
+The immutable identity tuple and closure remain inside the trusted controller; neither is derived from the model, client/mobile input or grant alone, and neither is exposed as tool arguments. The mutable lease dictionary is not retained. M04's existing sticky latch closes the context after the first false/exception. A future public M03 wrapper may replace direct use of the private _active() method, but that is a product API decision and was not implemented in this evidence-only lot.
 
 This is a proposal for the canonical M04 callback signature only. It requires M04 owner acceptance and a real producer wiring change before it can be called an exported interface.
 
@@ -75,7 +82,7 @@ This is a proposal for the canonical M04 callback signature only. It requires M0
 
 Environment: CPython 3.13.5.  
 Command: python3 -I -S -B m03_lease_scope_witness.py  
-Result: Ran 11 tests; 11/11 PASS; exit 0.
+Result: Ran 12 tests; 12/12 PASS; exit 0. The earlier 11/11 witness was superseded after the mutable-identity challenge; this 12/12 run is authoritative for the corrected candidate.
 
 The witness uses the exact source bodies of M03 Store.claim, Store.stop, Store._active, and M04's running() latch in a minimal in-memory SQLite fixture. It is a source-slice witness, not a full package import.
 
@@ -83,14 +90,15 @@ Cases:
 1. Exact claim lease admitted for the matching project.
 2. Cross-project grant refused at bind.
 3. Mutable lease["project"] counterexample rejected using the actual Store row.
-4. Exact project STOP/RESUME revokes the old context; a new claim has a different generation.
-5. Exact global STOP revokes.
-6. Lease expiry fails closed at the exact boundary.
-7. Stale generation/owner fails closed.
-8. Live project-row drift revokes.
-9. M04 revocation latch remains closed after a later true callback.
-10. Callback exception fails closed.
-11. Missing task row fails closed.
+4. Naive callback retargets to a second active lease after dictionary mutation; corrected immutable-identity callback remains bound to the original task.
+5. Exact project STOP/RESUME revokes the old context; a new claim has a different generation.
+6. Exact global STOP revokes.
+7. Lease expiry fails closed at the exact boundary.
+8. Stale generation/owner fails closed.
+9. Live project-row drift revokes.
+10. M04 revocation latch remains closed after a later true callback.
+11. Callback exception fails closed.
+12. Missing task row fails closed.
 
 Harness corrections: an initial fixture incorrectly made nullable lease_until NOT NULL; this was corrected to match the M03 schema. A second setup attempt had an over-escaped SAFE_NAME terminator; it was corrected. Neither was a product failure. The final script and terminal are pinned in SHA256SUMS.
 
@@ -105,7 +113,7 @@ Harness corrections: an initial fixture incorrectly made nullable lease_until NO
 
 ## Decision and next action
 
-PASS_SCOPE_M03_LEASE_TO_M04_CALLBACK_SOURCE_WITNESS_11_OF_11 is limited to the source-slice contract above. The mutable-project-field counterexample is real in the inspected method body; the proposed adapter rejects it by reading the active database row.
+PASS_SCOPE_M03_LEASE_TO_M04_CALLBACK_SOURCE_WITNESS_12_OF_12 is limited to the source-slice contract above. The mutable-project-field counterexample is real in the inspected method body; the mutable-identity retarget is reproduced by the naive control and rejected by the corrected immutable tuple. The proposed adapter compares the active database row's project with the grant.
 
 Keep BLOCK_M03_SCOPE_INTERFACE_NOT_EXPORTED until:
 1. M04 owner accepts this callback contract or supplies a typed alternative;
