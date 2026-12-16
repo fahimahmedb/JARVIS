@@ -7,9 +7,11 @@ Date : 2026-12-16
 ## Réconciliation et pins
 
 - Base de cette revue : `main` @ `b06c5282e546cf0c12e9e2ca3e0f1c6eda610bf6`.
-- Source relue sur `main` : `jarvis/owner_document.py`, blob `d799b845013d5b5e3c98d4a777f6da9523e5ee24`, fonction `_trusted_live_gh()`, lignes 134–150. Le blob est identique à celui précédemment examiné ; le HEAD main a avancé par documentation M05 uniquement.
+- Relecture postérieure : `main` @ `fb68907c5fe2e55491812677236d8eb3699be578`; `jarvis/owner_document.py` reste au blob `d799b845013d5b5e3c98d4a777f6da9523e5ee24`, donc la fonction examinée n'a pas changé.
+- Source relue : `jarvis/owner_document.py`, fonction `_trusted_live_gh()`, lignes 134–150.
 - Sujet M04 : branche `m04/owner-live-setid-guard-20261216` @ `4244b9a2a208785141e022cf44fdcc242599484b`; reçu blob `5b3d2b41531ce02b39b2d71261994aa879863ff7`, witness blob `472716a05c4af00ba73b5acff7338ced10501c03`, terminal blob `be63ad4e356f0386636ca0bb33a140e45cc3ad72`, patch blob `9226001278d5a14d568612c0d9bff09957885b4a`.
 - Comparaison de cette branche au main `b06c5282e546cf0c12e9e2ca3e0f1c6eda610bf6` : 5 commits ahead / 5 behind, merge-base `e39d028587001fe3d127dddc77b7f9c504c0f224`; les cinq chemins divergents sont exclusivement sous `evidence/oracle/m04/owner-live-setid-guard-20261216/`. Aucun fichier produit ou PR n'est modifié par cette branche.
+- Notre branche de revue reste evidence-only : `support/transverse-m04-setid-witness-review-20261216`, commit initial `4d475bbd1973eeed6e5ed919130b9377ee1461b1`, parent `b06c5282e546cf0c12e9e2ca3e0f1c6eda610bf6`. Recomparaison au main postérieur `fb68907c5fe2e55491812677236d8eb3699be578` : 1 commit ahead / 5 behind ; les quatre seuls chemins divergents sont les artefacts de cette revue.
 
 ## Challenge indépendant exécuté
 
