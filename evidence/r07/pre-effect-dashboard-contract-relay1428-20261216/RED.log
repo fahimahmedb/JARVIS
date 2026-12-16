@@ -1,0 +1,22 @@
+PID 15060 (MacBook-Air.lan)
+WITNESS da3286107bbd5bc924530c494d23bf8b28938dc0
+RUNTIME 3.13.7 3.50.4
+PIN __init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN __main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+PIN core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+PIN memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+PIN pilot.py 9f36c0d420620c9ff4ff3a883047d98063b44ff0
+PIN dashboard.py 16e0a5936aa4ea11d6480c5ef1357499484be2dd
+PIN M03 witness 82040a6f8c34bf3aa9b4c88099ada47016722003
+PASS 1 distinct persisted terminal reasons survive Store -> Workspace snapshot
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/r07-pre-effect-dashboard-relay1428-heuezaw9/witness.py", line 92, in <module>
+    assert "STOP_EFFECT_OUTCOME_UNKNOWN" in ab and "issue de l'effet non établie" in ab
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+WRAPPER_EXIT 1
+SCRATCH_REMOVED True
+Process finished (connector).
