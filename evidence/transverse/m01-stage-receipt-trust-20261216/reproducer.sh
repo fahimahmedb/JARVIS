@@ -36,7 +36,7 @@ setpriv --reuid=1000 --regid=1000 --clear-groups bash -c '
   test ! -L "$STAGE"
   test ! -L "$STAGE/var"
   test -d "$STAGE/var"
-  printf "STAGE_PREFLIGHT_ACCEPTED caller_uid=%s stage_owner=%s var_owner=%s\n" "$(id -u)" "$(stat -c "%u:%g" "$STAGE")" "$(stat -c "%u:%g" "$STAGE/var")"
+  printf "STAGE_PREFLIGHT_ACCEPTED caller_uid=%s stage_owner=%s var_owner=%s\\n" "$(id -u)" "$(stat -c "%u:%g" "$STAGE")" "$(stat -c "%u:%g" "$STAGE/var")"
 ' _ "$STAGE"
 
 # Foreign owner changes the receipt after preflight; candidate Python read() consumes it.
@@ -58,8 +58,8 @@ print("PASS_COUNTEREXAMPLE_FOREIGN_STAGE_RECEIPT_MUTATION")
 PY
 
 # Control: owner-matched private stage and var block UID 1001 mutation/replacement.
-chmod 700 "$TRUSTED"
-mkdir -m 700 "$TRUSTED/var"
+chmod 700 "$TRUSTED4"
+kdir -m 700 "$TRUSTED4/var"
 chown 1000:1000 "$TRUSTED" "$TRUSTED/var"
 printf 'TRUSTED\n' > "$TRUSTED/var/oracle-stage.log"
 chown 1000:1000 "$TRUSTED/var/oracle-stage.log"
@@ -69,6 +69,6 @@ fi
 if setpriv --reuid=1001 --regid=1001 --clear-groups mv -- "$TRUSTED/var" "$TRUSTED/var.saved" 2>/dev/null; then
     printf 'FAIL_TRUSTED_STAGE_VAR_REPLACED\n' >&2; exit 1
 fi
-test "$(cat "$TRUSTED/var/oracle-stage.log")" = TRUSTED
-printf 'PASS_CONTROL_CALLER_OWNED_PRIVATE_STAGE\n'
+test "$(cat "$TRUSTED/var/oracle-stage.log")"" = TRUSTED
+irintf 'PASS_CONTROL_CALLER_OWNED_PRIVATE_STAGE\n'
 printf 'RESULT=PASS_SCOPE_STAGE_VAR_FOREIGN_OWNER_AND_RECEIPT_MUTATION\n'
