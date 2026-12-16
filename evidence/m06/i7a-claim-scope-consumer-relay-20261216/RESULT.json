@@ -1,0 +1,144 @@
+{
+  "status": "PASS_SCOPE_DEV",
+  "pass": 9,
+  "total": 9,
+  "results": [
+    {
+      "name": "historical_positive",
+      "actual": {
+        "evidence": "SUPPORT",
+        "truth": "TRUE",
+        "joint": true
+      },
+      "expected": {
+        "evidence": "SUPPORT",
+        "truth": "TRUE",
+        "joint": true
+      },
+      "pass": true
+    },
+    {
+      "name": "current_unknown_same_receipt",
+      "actual": {
+        "evidence": "MISSING",
+        "truth": "UNKNOWN",
+        "joint": false
+      },
+      "expected": {
+        "evidence": "MISSING",
+        "truth": "UNKNOWN",
+        "joint": false
+      },
+      "pass": true
+    },
+    {
+      "name": "current_true_same_historical_receipt",
+      "actual": {
+        "evidence": "MISSING",
+        "truth": "TRUE",
+        "joint": false
+      },
+      "expected": {
+        "evidence": "MISSING",
+        "truth": "TRUE",
+        "joint": false
+      },
+      "pass": true
+    },
+    {
+      "name": "current_false_same_historical_receipt",
+      "actual": {
+        "evidence": "MISSING",
+        "truth": "FALSE",
+        "joint": false
+      },
+      "expected": {
+        "evidence": "MISSING",
+        "truth": "FALSE",
+        "joint": false
+      },
+      "pass": true
+    },
+    {
+      "name": "current_positive_new_scope_same_document",
+      "actual": {
+        "evidence": "SUPPORT",
+        "truth": "TRUE",
+        "joint": true
+      },
+      "expected": {
+        "evidence": "SUPPORT",
+        "truth": "TRUE",
+        "joint": true
+      },
+      "pass": true
+    },
+    {
+      "name": "other_project_same_version",
+      "actual": {
+        "evidence": "MISSING",
+        "truth": "UNKNOWN",
+        "joint": false
+      },
+      "expected": {
+        "evidence": "MISSING",
+        "truth": "UNKNOWN",
+        "joint": false
+      },
+      "pass": true
+    },
+    {
+      "name": "same_context_conflict",
+      "actual": {
+        "evidence": "CONFLICT",
+        "truth": "TRUE",
+        "joint": false
+      },
+      "expected": {
+        "evidence": "CONFLICT",
+        "truth": "TRUE",
+        "joint": false
+      },
+      "pass": true
+    },
+    {
+      "name": "different_verified_context_not_current_conflict",
+      "actual": {
+        "evidence": "SUPPORT",
+        "truth": "TRUE",
+        "joint": true
+      },
+      "expected": {
+        "evidence": "SUPPORT",
+        "truth": "TRUE",
+        "joint": true
+      },
+      "pass": true
+    },
+    {
+      "name": "unestablished_context_possible_conflict",
+      "actual": {
+        "evidence": "UNKNOWN_SCOPE",
+        "truth": "TRUE",
+        "joint": false
+      },
+      "expected": {
+        "evidence": "UNKNOWN_SCOPE",
+        "truth": "TRUE",
+        "joint": false
+      },
+      "pass": true
+    }
+  ],
+  "extra": {
+    "identicalEvidenceOppositeTruth": true,
+    "sameDocumentNewScope": true,
+    "inputsPreserved": true
+  },
+  "scope": "finite stipulated project/version-specific propositions; no general semantic oracle, no actual source, access, learning or product qualification",
+  "sourceCommit": "e0d71d6b7de5858a8666f842ef2a9a089b971239",
+  "sourceBlob": "0f2c32032577ce5c15da5a54e0eac87275d12a31",
+  "planCommit": "bbe0df3d644d3fc4f432696b2b86fce271fc29cc",
+  "planBlob": "a4a6d88a309ab4fc14522fd1971be30b699d52b1",
+  "execution": "Synchronous ECMAScript isolate, function.toString exact Git readback before invocation; normal return; no independently attested timestamp or OS exit code."
+}
