@@ -65,3 +65,10 @@ The existing M04 synthetic challenge receipt `58a2107d802df79d7771618a4630534ce3
 - Latest observed main: a3fa4dc756695652ee994d4f04acfcd550f8cde6; ETAT blob e18e86aa264869b494f7cd289f9f7909bd223116.
 - Composition branch HEAD: 374936a17ba3b9fad6034acd16e0df8ef8d30469; 5 ahead / 1 behind; merge-base 4f6d9c5ca38447491736fcdb12749a210909ad8d. No rebase or merge.
 - Current main source blobs remain unchanged for this subject: jarvis/github_document.py 13b895e77c469aac565068a063cf4ee0d8c9cd27; current main still lacks both _trusted_private_directory_chain and _trusted_executable. This candidate remains isolated.
+
+
+## Latest canonical reconciliation
+
+- Main: 881833bdc61f3c2ba280eb3d455889241faa8d4d; ETAT blob 44b2b3a369911e146c2d50186f1a567b0c45b3c0.
+- Branch snapshot before this receipt update: b80c9a42c739887c6cf56fb7df25e132d23c1dc4; 6 ahead / 3 behind; merge-base 4f6d9c5ca38447491736fcdb12749a210909ad8d. No rebase or merge.
+- Current main source remains unchanged for this subject: jarvis/github_document.py blob 13b895e77c469aac565068a063cf4ee0d8c9cd27; both guards remain candidate-only.
