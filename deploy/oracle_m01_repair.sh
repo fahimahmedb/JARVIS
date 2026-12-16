@@ -37,7 +37,7 @@ validate_stage_receipts() {
             printf 'BLOCK_M01R_STAGE_DIRECTORY_STAT\n' >&2
             return 2
         fi
-        if [[ "$owner" != 0 && "$owner" != "$EUID" ]]; then
+        if [[ "$owner" != "$EUID" ]]; then
             printf 'BLOCK_M01R_STAGE_DIRECTORY_OWNER\n' >&2
             return 2
         fi
@@ -58,7 +58,7 @@ validate_stage_receipts() {
             printf 'BLOCK_M01R_STAGE_RECEIPT_STAT:%s\n' "$name" >&2
             return 2
         fi
-        if [[ "$owner" != 0 && "$owner" != "$EUID" ]]; then
+        if [[ "$owner" != "$EUID" ]]; then
             printf 'BLOCK_M01R_STAGE_RECEIPT_OWNER:%s\n' "$name" >&2
             return 2
         fi
@@ -169,7 +169,7 @@ def trusted_dir(path,label):
         st=path.lstat()
     except OSError:
         raise SystemExit("BLOCK_ORIGINAL_STAGE_DIRECTORY:"+label)
-    if not stat.S_ISDIR(st.st_mode) or st.st_uid not in (0,os.geteuid()) or (st.st_mode & 0o022):
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.geteuid() or (st.st_mode & 0o022):
         raise SystemExit("BLOCK_ORIGINAL_STAGE_DIRECTORY:"+label)
 trusted_parent(stage.parent)
 trusted_dir(stage,"STAGE")
@@ -181,7 +181,7 @@ def read(name):
         st=f.lstat()
     except OSError:
         raise SystemExit("BLOCK_ORIGINAL_RECEIPT:"+name)
-    if not stat.S_ISREG(st.st_mode) or st.st_uid not in (0,os.geteuid()) or (st.st_mode & 0o022) or st.st_size>4*1024*1024:
+    if not stat.S_ISREG(st.st_mode) or st.st_uid != os.geteuid() or (st.st_mode & 0o022) or st.st_size>4*1024*1024:
         raise SystemExit("BLOCK_ORIGINAL_RECEIPT:"+name)
     return f.read_text()
 # M01_STAGE_RECEIPT_READER_END
