@@ -1,0 +1,13 @@
+# M05 — STOP global / projet : présentation du dashboard synthétique
+
+16 décembre 2026 — relais High 14h44 CET. Contrat M05-R03/R06/R07 : STOP global domine les projets, aucune affirmation de quiescence à partir d'un flag.
+
+## Preuves et décision
+
+Base main `ac0f098d81e931ec647296857dd318aac7a87965`, dashboard blob `f98d86959471532eaa6b1e2e0c7d3be8b6b719ce`, core `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601` (Store._snapshot: global_stop bool, projets stopped entier ; claim/submit refus sous STOP global). Le rendu historique affiche « Non arrêté » à côté d'un projet sans STOP propre, même lorsque le STOP global est actif. La bannière globale existe déjà : écart de clarté, pas contournement de STOP ni preuve d'effet réel. Les tests de fraîcheur existants vérifient les deux libellés, mais pas les quatre combinaisons.
+
+Correction ciblée : distinguer flag local enregistré et STOP global applicable dans chaque section ; indiquer que la quiescence n'est pas attestée. Conserver données, route, stockage, tests historiques et autorité. Candidat blob `c9367d696392203186067c663c531643806ee10e`, test maintenu blob `477ae066f07c0aa98a1c38a2c6c382493c586041`.
+
+Critères fixés avant essai : quatre combinaisons global/projet, deux projets simultanés, libellés distincts et état non muté, aucune prétention de quiescence. Mac CPython 3.13.7 PID 19819, python3 -I -B -c (sources exactes fournies en mémoire, runner.py avec BASE/CAND/TEST/PIN injectés). Rehash Git base exact. RED 2 méthodes, 5 failures (4 sous-tests + méthode multi-projet), 0 error ; GREEN 2/2 méthodes, 0 échec/erreur, terminal fini et marqueur PASS_EXIT_0. Le journal est la transcription de la sortie du connecteur, volontairement résumée par le runner en RED ; pas un RED brut complet. Module dashboard entier exécuté en mémoire ; Store/Workspace sont stubs qui interdisent construction. Aucun serveur, HTTP, navigateur, DOM, iPhone, auth ou STOP réel. Pas de test intégral package.
+
+PASS_SCOPE_M05_REGISTERED_STOP_SCOPE_RENDER_2_OF_2 / PARK_DISTINCT_REVIEW_AND_NATIVE_ADMISSION. Branche DEV distincte depuis main, ne pas intégrer implicitement avec le candidat quarantaine b3ccd63e970f0e6541444d7a23cf487147bedbd7 : diff distinct, composition non testée. Les deux méthodes supplémentaires seront découvertes par unittest si adoption ; prévenir M01 du couplage aux gardes de nombre exact. Aucun changement de main/ETAT, autres branches, permissions, Oracle/Quant, projet réel, service, coût, STOP, activation. C2 STOP/NON_EXECUTED et quatre BLOCK M05 inchangés. Cessation physique des anciens fils UNKNOWN. Revue indépendante due avant intégration.

@@ -1,0 +1,20 @@
+PYTHON 3.13.7 PID 19819
+BASE f98d86959471532eaa6b1e2e0c7d3be8b6b719ce CANDIDATE c9367d696392203186067c663c531643806ee10e TEST 477ae066f07c0aa98a1c38a2c6c382493c586041
+RED methods 2 failures 5 errors 0
+FAIL: test_four_registered_stop_combinations (test_dashboard_stop_scope.DashboardStopScopeTests.test_four_registered_stop_combinations) (global_stop=False, project_stop=0)
+FAIL: test_four_registered_stop_combinations (test_dashboard_stop_scope.DashboardStopScopeTests.test_four_registered_stop_combinations) (global_stop=False, project_stop=1)
+FAIL: test_four_registered_stop_combinations (test_dashboard_stop_scope.DashboardStopScopeTests.test_four_registered_stop_combinations) (global_stop=True, project_stop=0)
+FAIL: test_four_registered_stop_combinations (test_dashboard_stop_scope.DashboardStopScopeTests.test_four_registered_stop_combinations) (global_stop=True, project_stop=1)
+FAIL: test_global_stop_applies_to_both_projects_without_changing_local_flags (test_dashboard_stop_scope.DashboardStopScopeTests.test_global_stop_applies_to_both_projects_without_changing_local_flags)
+Ran 2 tests in 0.005s
+FAILED (failures=5)
+GREEN methods 2 failures 0 errors 0
+test_four_registered_stop_combinations (test_dashboard_stop_scope.DashboardStopScopeTests.test_four_registered_stop_combinations) ... ok
+test_global_stop_applies_to_both_projects_without_changing_local_flags (test_dashboard_stop_scope.DashboardStopScopeTests.test_global_stop_applies_to_both_projects_without_changing_local_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+PASS_EXIT_0

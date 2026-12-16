@@ -50,7 +50,10 @@ def render(snapshot, *, read_at=None):
     for p in snapshot["projects"]:
         project=p["id"]
         pt=[t for t in tasks if t["project"]==project]
-        rows.append(f'<section><h2>{esc(project)}</h2><p>{"STOP projet" if p["stopped"] else "Non arrêté"} · {len(pt)} tâche(s)</p>')
+        project_stop = "STOP projet enregistré" if p["stopped"] else "aucun STOP projet enregistré"
+        stop_scope = ("STOP global applicable · " + project_stop
+                      if snapshot["global_stop"] else project_stop)
+        rows.append(f'<section><h2>{esc(project)}</h2><p>{esc(stop_scope)} · {len(pt)} tâche(s)</p>')
         for t in pt:
             origin=snapshot["origins"].get(t["id"]) or {}
             rows.append(f'<article><div class="status">Statut enregistré : {esc(t["status"])}</div><b>{esc(t["label"] or t["op"])}</b><p>Opération : {esc(t["op"])} · Génération {esc(t["generation"])}</p><p>Échéance du bail : {esc(_lease_text(t,read_at))}</p><small>Commit : {esc(origin.get("commit","non lié à Git"))}<br>Source SHA-256 : {esc(t["source_sha"])}</small></article>')
@@ -73,7 +76,7 @@ def render(snapshot, *, read_at=None):
 <style>body{background:#10141e;color:#edf2f7;font:15px system-ui,sans-serif;margin:0;padding:24px}main{max-width:900px;margin:auto}h1{font-size:28px;margin:4px 0}h2{font-size:18px}p,small{color:#aebbd0}small{overflow-wrap:anywhere;display:block}section,.tile,article{background:#1b2232;border:1px solid #33425a;border-radius:12px;padding:14px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.tile{margin:0}.num{font-size:26px;font-weight:650}.status{color:#83c9e6;font-size:12px;margin-bottom:8px}article{background:#141a26}.hint{border-left:3px solid #dcb36b;padding-left:12px}a{color:#9ed8ff}</style></head><body><main>
 <header><small>JARVIS / PILOTE SYNTHÉTIQUE LOCAL</small><h1>Centre de supervision</h1><p>Lecture seule · aucune IA réelle ni accès aux projets privés</p></header>"""+f"""
 <div class="grid"><div class="tile">Projets<div class="num">{len(snapshot["projects"])}</div></div><div class="tile">Tâches vérifiées<div class="num">{count("DONE_VERIFIED")}</div></div><div class="tile">Reçus<div class="num">{len(receipts)}</div></div><div class="tile">Blocages/PARK<div class="num">{count("BLOCK")+count("PARK")}</div></div></div>
-<p class="hint">STOP global : {"ACTIF" if snapshot["global_stop"] else "INACTIF"}</p>
+<p class="hint">STOP global : {"ACTIF" if snapshot["global_stop"] else "INACTIF"} · état enregistré, quiescence non attestée</p>
 <p class="hint">Dernière lecture réussie : {esc(read_stamp)}<br>Statut scheduler enregistré : {esc(beat.get("phase","UNKNOWN"))} / {esc(beat.get("reason") or beat.get("last_result") or "UNKNOWN")}<br>Dernier observed_at : {esc(stamp)}<br>Ancienneté à la lecture : {esc(age)}<br>Présence réelle du processus : UNKNOWN (présence du processus non affirmée).</p>
 <p>Rafraîchir la page pour relire l'état actuel. <a href="/api/status">État JSON</a></p>"""+("".join(rows) or "<p>Aucune tâche admise.</p>")+"</main></body></html>"
 
