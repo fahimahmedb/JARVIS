@@ -8,6 +8,7 @@ import re
 import sqlite3
 import time
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -44,6 +45,27 @@ def digest(data: bytes) -> str:
 
 class Refusal(RuntimeError):
     pass
+
+
+@dataclass(frozen=True)
+class LeaseScope:
+    """Typed, in-process project scope backed by one exact active lease."""
+
+    _store: Any
+    task_id: str
+    project: str
+    _owner: str
+    _generation: int
+
+    def is_running(self) -> bool:
+        try:
+            row = self._store._active(
+                {"id": self.task_id, "owner": self._owner, "generation": self._generation},
+                time.time(),
+            )
+        except Refusal:
+            return False
+        return row["project"] == self.project
 
 
 def read_fixture(root: Path, name: str) -> bytes:
@@ -296,6 +318,27 @@ class Store:
                 or row["project_stop"] or row["global_stop"]):
             raise Refusal("STALE_OR_STOPPED_LEASE")
         return row
+
+    def scope_for_lease(self, lease, expected_project: str) -> LeaseScope:
+        """Bind an active claim to a trusted expected project and expose a fail-closed poll."""
+        if (
+            type(lease) is not dict
+            or not isinstance(lease.get("id"), str)
+            or not re.fullmatch(r"[a-f0-9]{64}", lease["id"])
+            or not isinstance(lease.get("project"), str)
+            or not SAFE_NAME.fullmatch(lease["project"])
+            or not isinstance(lease.get("owner"), str)
+            or not SAFE_NAME.fullmatch(lease["owner"])
+            or type(lease.get("generation")) is not int
+            or lease["generation"] < 1
+            or not isinstance(expected_project, str)
+            or not SAFE_NAME.fullmatch(expected_project)
+        ):
+            raise Refusal("INVALID_LEASE_SCOPE")
+        row = self._active(lease, time.time())
+        if row["project"] != lease["project"] or row["project"] != expected_project:
+            raise Refusal("M03_SCOPE_GRANT_MISMATCH")
+        return LeaseScope(self, row["id"], row["project"], row["owner"], row["generation"])
 
     def renew(self, lease, seconds=30.0, *, now=None):
         if not 0 < seconds <= 3600:
