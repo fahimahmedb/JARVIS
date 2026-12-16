@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
 from collections import deque
 from pathlib import Path
+from unittest.mock import patch
 
 TARGET = "quant-local-model.service"
 
@@ -85,13 +87,16 @@ def resolve_unit(root: Path, unit: str, paths: list[str]) -> Path | None:
     for name in names:
         for unit_path in paths:
             candidate = root / unit_path.lstrip("/") / name
-            if not (candidate.exists() or candidate.is_symlink()):
-                continue
             try:
-                resolved = resolve_root_path(root, candidate)
-            except (OSError, ValueError):
+                candidate.lstat()
+            except FileNotFoundError:
                 continue
-            if resolved.is_file():
+            resolved = resolve_root_path(root, candidate)
+            try:
+                info = resolved.stat()
+            except FileNotFoundError:
+                continue
+            if stat.S_ISREG(info.st_mode):
                 return resolved
     return None
 
@@ -101,36 +106,38 @@ def unit_dropins(root: Path, unit: str, paths: list[str]) -> list[Path]:
     seen: set[Path] = set()
     for unit_path in paths:
         candidate = root / unit_path.lstrip("/") / f"{unit}.d"
-        if not (candidate.exists() or candidate.is_symlink()):
-            continue
         try:
-            directory = resolve_root_path(root, candidate)
-        except (OSError, ValueError):
+            candidate.lstat()
+        except FileNotFoundError:
             continue
-        if not directory.is_dir():
-            continue
+        directory = resolve_root_path(root, candidate)
         try:
-            entries = sorted(directory.iterdir(), key=lambda p: p.name)
-        except OSError:
+            dir_info = directory.stat()
+        except FileNotFoundError:
             continue
+        if not stat.S_ISDIR(dir_info.st_mode):
+            continue
+        # Permission and traversal errors must propagate; silently skipping a
+        # drop-in directory can hide an effective systemd [Install] Also edge.
+        entries = sorted(directory.iterdir(), key=lambda p: p.name)
         for entry in entries:
             if not entry.name.endswith(".conf"):
                 continue
+            resolved = resolve_root_path(root, entry)
             try:
-                resolved = resolve_root_path(root, entry)
-            except (OSError, ValueError):
+                file_info = resolved.stat()
+            except FileNotFoundError:
                 continue
-            if resolved.is_file() and resolved not in seen:
+            if stat.S_ISREG(file_info.st_mode) and resolved not in seen:
                 seen.add(resolved)
                 found.append(resolved)
     return found
 
 
 def install_also_values(path: Path) -> list[str]:
-    try:
-        lines = path.read_text(encoding="utf-8").splitlines()
-    except (OSError, UnicodeError):
-        return []
+    # An unreadable or undecodable unit/drop-in is UNKNOWN, never an empty
+    # dependency list. Let the caller fail closed.
+    lines = path.read_text(encoding="utf-8").splitlines()
     section = ""
     logical = ""
     continued = False
@@ -260,6 +267,33 @@ def self_test(candidate: Path) -> int:
         cases += 1
         print("CANDIDATE_WITHOUT_DROPINS_OR_ALIASES=PASS")
 
+        # An unreadable drop-in directory or file is not equivalent to no
+        # dependency. The check must return an error (exit 2), not a safe NO.
+        for unreadable_kind in ("directory", "file"):
+            root = base / f"unreadable-{unreadable_kind}"
+            make_base(root, candidate)
+            dropin = root / "usr/lib/systemd/system/jarvis-oracle.service.d/10-install.conf"
+            write(dropin, "[Install]\\nAlso=quant-local-model.service\\n")
+            if unreadable_kind == "directory":
+                original_iterdir = Path.iterdir
+                def deny_dropin_iterdir(path: Path):
+                    if path.name == "jarvis-oracle.service.d":
+                        raise PermissionError("synthetic unreadable drop-in directory")
+                    return original_iterdir(path)
+                with patch.object(Path, "iterdir", deny_dropin_iterdir):
+                    status = main(["guard", "--check", str(root), "jarvis-oracle.service", TARGET])
+            else:
+                original_read_text = Path.read_text
+                def deny_dropin_read(path: Path, *args, **kwargs):
+                    if path.name == "10-install.conf":
+                        raise PermissionError("synthetic unreadable drop-in file")
+                    return original_read_text(path, *args, **kwargs)
+                with patch.object(Path, "read_text", deny_dropin_read):
+                    status = main(["guard", "--check", str(root), "jarvis-oracle.service", TARGET])
+            assert status == 2, f"unreadable {unreadable_kind} was not fail-closed"
+            cases += 1
+            print(f"UNREADABLE_INSTALL_DROPIN_{unreadable_kind.upper()}_FAIL_CLOSED=PASS")
+
         # Every standard persistent/runtime unit search path can supply the Install section.
         for unit_path in (
             "/etc/systemd/system",
@@ -370,7 +404,11 @@ def main(argv: list[str]) -> int:
         return self_test(Path(argv[2]))
     if len(argv) == 5 and argv[1] == "--check":
         root, unit, target = Path(argv[2]), argv[3], argv[4]
-        result = reaches_target(root, unit, target)
+        try:
+            result = reaches_target(root, unit, target)
+        except (OSError, UnicodeError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"INSTALL_ALSO_GRAPH_CHECK_ERROR={type(exc).__name__}: {exc}", file=sys.stderr)
+            return 2
         print(f"INSTALL_ALSO_REACHES_{target}={'YES' if result else 'NO'}")
         return 0 if result else 1
     print("usage: helper --self-test CANDIDATE_UNIT | --check ROOT UNIT TARGET", file=sys.stderr)
