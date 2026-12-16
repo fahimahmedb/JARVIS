@@ -45,8 +45,13 @@ M06's latest consumer review required a combined candidate review, trusted famil
 
 **Decision:** `PASS_SCOPE_R08_COMBINED_SYNTHETIC_PRODUCER`; `UNKNOWN_CANONICAL_FAMILY_IDENTITY_AND_TRUE_INDEPENDENCE`; `BLOCK_CONSUMER_STATUS_FIRST_INTEGRATION`; `PARK_SOURCE_INTEGRATION_AND_ADOPTION` pending M02/M03 consumer contract, trusted family-unit semantics, and distinct M06 review.
 
+## Post-publication exact-harness verification
+
+After the corrected `combined_regression.py` was committed, the branch was fetched at pre-run HEAD `3decad81644b7a81b84af14bbef7fe82922a19c1`. The fetched script Git blob was `ee260230590870b1ba6f9e0706615378f02e3c8e`, matching the local script bytes; its SHA-256 was `c1b81b2422934e3283c5727dd9b88bf9756c7ba1d47f0776a12da7d168a4269d` both before and after execution. All five source fragment Git blob pins were also rechecked and matched.
+
+The exact command `python3 -I -B -S combined_regression.py` was then executed against those byte-identical script and source files: CPython 3.13.5, exit 0, 8/8 PASS. The refreshed `terminal.log` records the script SHA-256 before/after, all source Git blob pins, test names, and exit code. This supersedes the earlier terminal's weaker linkage to the corrected script and closes the `UNKNOWN` test-status caveat noted during cross-role review. No source or consumer integration was performed.
 ## Artifact SHA-256
 
 - `combined_regression.py`: `c1b81b2422934e3283c5727dd9b88bf9756c7ba1d47f0776a12da7d168a4269d`.
-- `terminal.log`: `06e9a6364b67027b50827d22afd1f8c743b954a476affd750ee564dd5fb33c9d`.
-- `SHA256SUMS`: `61b1267785a760922edff309a32a579abadedaac244e3d667ad85500ed3ad764`.
+- `terminal.log`: `0aaca51b56d4f997b2ee0435b38308b693511f3cb0b9d11d761667b04938253c`.
+- `SHA256SUMS`: `5ace9526bf3c2618c368294a73c9dbdd6d62ee56de5df4ca668fe117a80c8de4`.
