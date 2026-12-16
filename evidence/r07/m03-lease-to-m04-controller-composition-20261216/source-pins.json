@@ -1,0 +1,74 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "evidence_branch": "support/r07-m03-lease-to-m04-controller-composition-20261216",
+  "base_main": {
+    "head_at_branch_creation": "f9a792a5ac00c070567f9a5b0931697c4ddd90b5",
+    "etat_blob": "dbed19dee2ed50e5a3a69e316d53dd7374cc8aa3",
+    "delta_from_prior_checked_main": {
+      "from": "dae4d04ce7477f09ac9bedf769cd03596c3a86c9",
+      "ahead": 9,
+      "behind": 0,
+      "changed_paths": ["ETAT.md"]
+    }
+  },
+  "m03_candidate": {
+    "branch": "m03/lease-backed-scope-producer-dev-20261216",
+    "head": "73450f14da91adb7702b5e2f5f8009498d220235",
+    "path": "jarvis/core.py",
+    "git_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+    "source_ranges": {
+      "LeaseScope": "50-68",
+      "Store._active": "311-320",
+      "Store.scope_for_lease": "322-341"
+    },
+    "execution_mode": "exact source-derived method bodies; in-memory SQLite fixture"
+  },
+  "m04_candidate": {
+    "branch": "m04/controller-owned-registry-scope-20261216",
+    "head": "21f71a58bce9416c61afd181b92023476bfe75c3",
+    "path": "jarvis/m04_controller.py",
+    "git_blob": "be9c32b853a01f267f4903a2d2ca3217d53083fa",
+    "source_ranges": "1-102",
+    "execution_mode": "exact controller source file executed; dependencies and binder stubbed"
+  },
+  "m04_callback_acceptance": {
+    "branch": "m04/lease-scope-callback-contract-acceptance-20261216",
+    "head": "f6f7904d7669690a640ef3e7fca97cd53604ed3d",
+    "receipt_blob": "5e7cafff7832051485b677a0a80b6b0a90bcc6f0",
+    "status": "M04 accepted bound LeaseScope.is_running callback contract; no Supervisor wiring"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "command": "python3 -I -S -B witness.py",
+    "exit_code": 0,
+    "tests_passed": 8,
+    "tests_failed": 0
+  },
+  "observed_composition": {
+    "transport_stub_instances": 1,
+    "reader_stub_instances": 1,
+    "document_reads": 1,
+    "native_binder": "stubbed",
+    "temporary_scope_mode": "0700",
+    "temporary_scope_cleanup": "verified"
+  },
+  "limits": [
+    "Supervisor.admit_next/cycle still do not export or transmit the exact lease to M04.",
+    "No trusted request origin or objective_version is bound.",
+    "LeaseScope is an in-process handle, not a cryptographic capability.",
+    "DocumentGrant, GitHub transport, reader, document_result and Hermes binder are test doubles.",
+    "No full JARVIS/Hermes package import or maintained package suite.",
+    "No native Hermes registry, real HTTP/GET, credential, service, Oracle, Quant, iPhone, real project or production runtime.",
+    "No atomicity between a final lease poll and a remote effect is established."
+  ],
+  "changes": {
+    "product_source": false,
+    "ETAT": false,
+    "permissions": false,
+    "STOP_or_C2": false,
+    "runtime_or_service": false,
+    "merge_or_promotion": false
+  },
+  "old_r07_chat_activity": "UNKNOWN; no physical quiescence inferred"
+}
