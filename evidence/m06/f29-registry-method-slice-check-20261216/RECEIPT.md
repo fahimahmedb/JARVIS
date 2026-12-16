@@ -17,11 +17,13 @@ Date: 2026-12-16
 
 ## Test actually executed
 
-- Command: `/opt/pyvenv/bin/python -I -B -S m06_f29_registry_method_slice.py`.
+- Command: `/opt/pyvenv/bin/python -I -B -S m06_f29_registry_method_slice_verified.py`.
 - Environment: CPython 3.13.5, Linux.
-- Script SHA-256: `ae799278d49233a61db840613b98ee52e98dcbafda8602b77d68ff6cad4b0023`.
-- Run log SHA-256: `0560a68cb004645ceea125f4b45e7a5c2980c9a97e7aa0f9f94dfd46b7053c8c`.
+- Executed local script SHA-256: `3397df448358479e1cae0575a2292c14757e882b8c89ed570dad11ecd5754641`.
+- Run log SHA-256: `bf1f42e354281bd54eade1c533ab3b28635ae9bccfcbd21df54a2c566e2cb645`.
 - Result: exit 0; 6 tests; 0 failures; 0 errors.
+
+The exact local execution script is delivered with the ChatGPT handoff as `m06_f29_registry_method_slice_verified.py`; it is not stored in this branch. A separate attempted GitHub copy was removed because it was not byte-identical to the executed script. The run log and source pins are committed here.
 
 The harness exercises the exact pinned candidate binder function after its SHA check, against a source-extracted slice of the pinned Hermes registry API: `ToolEntry`, session `ContextVar`, slot/lookup/snapshot, `register`, and identity-CAS `restore_registration`. The synthetic profile/scope helpers and unrelated plugin-policy paths are stubbed or narrowed to the non-plugin path.
 
