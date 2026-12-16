@@ -40,7 +40,7 @@ def summarize_stratified_binary_risk(target_weights, population_sizes, observati
         unit_id, origin, outcome, pi = item
         if type(unit_id) is not str or not unit_id or unit_id in seen:
             raise ValueError("unit identifiers must be unique non-empty strings")
-        if origin not in target_weights:
+        if type(origin) is not str or not origin or origin not in target_weights:
             raise ValueError("observation origin is outside the target estimand")
         if type(outcome) is not int or outcome not in (0, 1):
             raise ValueError("binary outcome must be integer 0 or 1, not bool")
@@ -54,6 +54,8 @@ def summarize_stratified_binary_risk(target_weights, population_sizes, observati
     for _, origin, outcome, _ in normalized:
         counts[origin] += 1
         outcomes[origin] += outcome
+    if any(counts[origin] > population_sizes[origin] for origin in counts):
+        raise ValueError("sample count cannot exceed target population size")
 
     raw_by_origin = {
         origin: (Fraction(outcomes[origin], counts[origin]) if counts[origin] else None)
@@ -78,11 +80,14 @@ def summarize_stratified_binary_risk(target_weights, population_sizes, observati
         "allocation": allocation,
         "raw": {"pooled_rate": raw_pooled, "by_origin": raw_by_origin},
         "inclusion": {
-            "first_order_complete": all(item[3] is not None for item in normalized),
-            "pairwise_complete": False,
+            "first_order_complete_for_observed_units": all(item[3] is not None for item in normalized),
+            "sample_pairwise_complete": False,
+            "probability_source_attested": False,
+            "population_pairwise_positivity_attested": False,
+            "design_adherence_attested": False,
         },
         "weighted_estimate": None,
-        "variance_estimate": None,
+        "pairwise_formula_value": None,
         "uncertainty_status": "UNKNOWN",
     }
 
@@ -90,7 +95,7 @@ def summarize_stratified_binary_risk(target_weights, population_sizes, observati
         base["status"] = "UNKNOWN_NO_TARGET_STRATUM_COVERAGE"
         return base
 
-    if not base["inclusion"]["first_order_complete"]:
+    if not base["inclusion"]["first_order_complete_for_observed_units"]:
         base["status"] = "UNKNOWN_FIRST_ORDER_INCLUSION_PROBABILITIES"
         return base
 
@@ -155,7 +160,7 @@ def summarize_stratified_binary_risk(target_weights, population_sizes, observati
         base["uncertainty_status"] = "UNKNOWN_INVALID_PAIRWISE_INCLUSION_PROBABILITIES"
         return base
 
-    variance = Fraction(0, 1)
+    formula_value = Fraction(0, 1)
     for left, right in combinations_with_replacement(ids, 2):
         left_item = by_id[left]
         right_item = by_id[right]
@@ -166,14 +171,14 @@ def summarize_stratified_binary_risk(target_weights, population_sizes, observati
         right_term = coefficients[right] * right_item[2] / pi_right
         factor = (pij - pi_left * pi_right) / pij
         term = factor * left_term * right_term
-        variance += term if left == right else 2 * term
+        formula_value += term if left == right else 2 * term
 
-    base["inclusion"]["pairwise_complete"] = True
-    base["variance_estimate"] = variance
-    if variance < 0:
-        base["uncertainty_status"] = "UNUSABLE_NEGATIVE_VARIANCE_ESTIMATE"
+    base["inclusion"]["sample_pairwise_complete"] = True
+    base["pairwise_formula_value"] = formula_value
+    if formula_value < 0:
+        base["uncertainty_status"] = "UNUSABLE_NEGATIVE_PAIRWISE_FORMULA_VALUE"
     else:
-        base["uncertainty_status"] = "DESIGN_VARIANCE_ESTIMATE_CONDITIONAL_ON_SUPPLIED_PROBABILITIES"
+        base["uncertainty_status"] = "CONDITIONAL_PAIRWISE_FORMULA_VALUE_NOT_QUALIFIED"
     return base
 
 
@@ -203,17 +208,17 @@ class ReportingContractTests(unittest.TestCase):
         self.assertEqual(result["status"], "CONDITIONAL_ESTIMATE_ONLY")
         self.assertEqual(result["raw"]["pooled_rate"], Fraction(1, 3))
         self.assertEqual(result["weighted_estimate"], Fraction(1, 2))
-        self.assertEqual(result["variance_estimate"], Fraction(3, 16))
-        self.assertEqual(
-            result["uncertainty_status"],
-            "DESIGN_VARIANCE_ESTIMATE_CONDITIONAL_ON_SUPPLIED_PROBABILITIES",
-        )
+        self.assertEqual(result["pairwise_formula_value"], Fraction(3, 16))
+        self.assertEqual(result["uncertainty_status"], "CONDITIONAL_PAIRWISE_FORMULA_VALUE_NOT_QUALIFIED")
+        self.assertFalse(result["inclusion"]["probability_source_attested"])
+        self.assertFalse(result["inclusion"]["population_pairwise_positivity_attested"])
+        self.assertFalse(result["inclusion"]["design_adherence_attested"])
 
     def test_missing_pairwise_keeps_point_estimate_but_not_uncertainty(self):
         weights, sizes, observations, _ = _main_fixture()
         result = summarize_stratified_binary_risk(weights, sizes, observations, None)
         self.assertEqual(result["weighted_estimate"], Fraction(1, 2))
-        self.assertIsNone(result["variance_estimate"])
+        self.assertIsNone(result["pairwise_formula_value"])
         self.assertEqual(result["uncertainty_status"], "UNKNOWN_PAIRWISE_INCLUSION_PROBABILITIES")
 
     def test_zero_target_stratum_coverage_is_unknown(self):
@@ -221,7 +226,7 @@ class ReportingContractTests(unittest.TestCase):
         result = summarize_stratified_binary_risk(weights, sizes, observations[:2], None)
         self.assertEqual(result["status"], "UNKNOWN_NO_TARGET_STRATUM_COVERAGE")
         self.assertIsNone(result["weighted_estimate"])
-        self.assertEqual(result["raw"]["by_origin"]["B"], None)
+        self.assertIsNone(result["raw"]["by_origin"]["B"])
 
     def test_missing_first_order_probability_blocks_weighted_estimate(self):
         weights, sizes, observations, pairwise = _main_fixture()
@@ -230,12 +235,12 @@ class ReportingContractTests(unittest.TestCase):
         self.assertEqual(result["status"], "UNKNOWN_FIRST_ORDER_INCLUSION_PROBABILITIES")
         self.assertIsNone(result["weighted_estimate"])
 
-    def test_invalid_pairwise_probability_blocks_variance_only(self):
+    def test_invalid_pairwise_probability_blocks_formula_only(self):
         weights, sizes, observations, pairwise = _main_fixture()
         pairwise[("A1", "A2")] = Fraction(1, 2)
         result = summarize_stratified_binary_risk(weights, sizes, observations, pairwise)
         self.assertEqual(result["weighted_estimate"], Fraction(1, 2))
-        self.assertIsNone(result["variance_estimate"])
+        self.assertIsNone(result["pairwise_formula_value"])
         self.assertEqual(
             result["uncertainty_status"],
             "UNKNOWN_INVALID_PAIRWISE_INCLUSION_PROBABILITIES",
@@ -247,7 +252,7 @@ class ReportingContractTests(unittest.TestCase):
         reverse = summarize_stratified_binary_risk(weights, sizes, list(reversed(observations)), pairwise)
         self.assertEqual(forward, reverse)
 
-    def test_negative_variance_is_not_clamped(self):
+    def test_negative_pairwise_formula_is_not_clamped(self):
         weights = {"A": Fraction(1, 2), "B": Fraction(1, 2)}
         sizes = {"A": 1, "B": 1}
         observations = [
@@ -260,8 +265,8 @@ class ReportingContractTests(unittest.TestCase):
             ("B1", "B1"): Fraction(1, 2),
         }
         result = summarize_stratified_binary_risk(weights, sizes, observations, pairwise)
-        self.assertEqual(result["variance_estimate"], Fraction(-2, 1))
-        self.assertEqual(result["uncertainty_status"], "UNUSABLE_NEGATIVE_VARIANCE_ESTIMATE")
+        self.assertEqual(result["pairwise_formula_value"], Fraction(-2, 1))
+        self.assertEqual(result["uncertainty_status"], "UNUSABLE_NEGATIVE_PAIRWISE_FORMULA_VALUE")
 
     def test_boolean_outcome_is_rejected(self):
         weights, sizes, observations, pairwise = _main_fixture()
@@ -280,6 +285,17 @@ class ReportingContractTests(unittest.TestCase):
         weights["B"] = Fraction(2, 3)
         with self.assertRaises(ValueError):
             summarize_stratified_binary_risk(weights, sizes, observations, pairwise)
+
+    def test_sample_cannot_exceed_population_size(self):
+        weights = {"A": Fraction(1, 2), "B": Fraction(1, 2)}
+        sizes = {"A": 1, "B": 1}
+        observations = [
+            ("A1", "A", 1, Fraction(1, 2)),
+            ("A2", "A", 0, Fraction(1, 2)),
+            ("B1", "B", 0, Fraction(1, 2)),
+        ]
+        with self.assertRaises(ValueError):
+            summarize_stratified_binary_risk(weights, sizes, observations, None)
 
 
 def _jsonable(value):
