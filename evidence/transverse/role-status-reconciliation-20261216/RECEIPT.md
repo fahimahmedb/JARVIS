@@ -16,5 +16,8 @@ The role file still described its documentation branch as “candidat à l'inté
 ## Boundaries
 One existing role file only; no code, product behavior, owner mandate, other role, ETAT, access, permission, STOP, cost, service or runtime changed. This is a support-branch candidate, not a merge or promotion.
 
-## Verification to be recorded after readback
-Exact branch readback, diff path count and cross-file status checks.
+## Verification actually executed
+- Exact branch readback: role file blob `c8ada4ba7327b0a5ec2499217519e3c13a461776`; receipt read from the same support branch.
+- Cross-file static readback: 5/5 checks PASS — integrated-status wording present; stale “candidat à l'intégration” absent; chat activation/technical permission explicitly remain unproven; AGENTS extension retained; roles registry extension retained.
+- Git compare from base `d2f0235f8e636a1106008ac59e32316682d63e48` to pre-receipt branch head `1a63f8d36fb7a1d38a59fec37f5ee6fd01ec86aa`: 2 ahead / 0 behind, exactly two paths — this receipt (added) and `roles/ingenieur-transverse.md` (one-line change). No other file changed.
+- Current `main` at readback remained `d2f0235f8e636a1106008ac59e32316682d63e48`; no merge, PR, or main write.
