@@ -1,7 +1,7 @@
 # M02 — Hermes dynamic schema exception review
 
 Date: 2026-12-16  
-Status: `PASS_SCOPE_M02_STATIC_SOURCE_REVIEW` / `FINDING_DYNAMIC_SCHEMA_EXCEPTION_FAIL_OPEN` / `NO_CURRENT_STOCK_MCP_PLUGIN_CALLOUT_FOUND` / `PARK_UPSTREAM_FIX_AND_REGRESSION_TEST` / `UNKNOWN_PROVIDER_RUNTIME_ENFORCEMENT`
+Status: `PASS_SCOPE_M02_STATIC_SOURCE_REVIEW` / `FINDING_DYNAMIC_SCHEMA_EXCEPTION_FAIL_OPEN` / `NO_CURRENT_STOCK_MCP_PLUGIN_CALLSITE_FOUND` / `PARK_UPSTREAM_FIX_AND_REGRESSION_TEST` / `UNKNOWN_PROVIDER_RUNTIME_ENFORCEMENT`
 
 ## Scope and authority
 
@@ -48,7 +48,7 @@ Therefore a raising callback can suppress the generic required/unknown argument 
 
 The upstream code-search index returned 21 matches for `dynamic_schema_overrides`; the matches were in `tools/` and tests, with no `mcp/` or `plugins/` registration path. Seven exact pinned built-in registration modules were inspected (delegate, memory, TTS, browser, skill management, video, image). The search-only `tools/builtin/files/tool.py` result was not present at this exact pin (fetch returned 404), so it is not counted as a pinned callsite.
 
-Conclusion: the specific third-party closed-schema case in the R07 handoff is not demonstrated for a current stock MCP/plugin registration. The public registration API still permits a future plugin handler to supply such a callback, so the branch remains a latent extension-contract weakness.
+Conclusion: the specific third-party closed-schema case in the R07 handoff is not demonstrated for a current stock MCP/plugin registration. The public registration API exposes this field to callers of `register()`; a future plugin that is otherwise permitted to register a handler could supply such a callback, so the branch remains a latent extension-contract weakness. Plugin registration authority is a separate permission question.
 
 ### 3. Handler-side checks are heterogeneous
 
@@ -73,7 +73,7 @@ The R07 exact-registry integration witness (branch `support/r07-hermes-arg-valid
 - `NO_CURRENT_STOCK_MCP_PLUGIN_CALLOUT_FOUND`: no current stock third-party registration using the callback was found in the inspected source/search.
 - `PARK_UPSTREAM_FIX_AND_REGRESSION_TEST`: no Hermes upstream patch or JARVIS adapter patch is made in this M02 evaluation-only lot. If a current external registration adopts the callback, require a regression that proves a raising override falls back to the static closed schema or refuses before handler invocation.
 - `UNKNOWN_PROVIDER_RUNTIME_ENFORCEMENT`: image/video provider enforcement remains outside this static review.
-- `C2 NON_EXECUTED`: unchanged. No masked work, model, runtime, provider API, network call, credential, Oracle, Quant, or real project was accessed or executed.
+- `C2 NON_EXECUTED`: unchanged. No masked work, model, Hermes runtime, provider/model API, credential, Oracle, Quant, or real project was accessed or executed. GitHub source and metadata reads were the only external access.
 
 Test planned: a synthetic non-built-in handler with `additionalProperties: false` and a raising override; assert the handler is not called.  
 Test executed in this lot: none. This receipt is a static exact-source review only.
