@@ -101,17 +101,17 @@ def guarded_native_document_controller(native, *, repo, grant, gh, home,
                 yield tool_name, running
 
 
+
 @contextmanager
 def guarded_native_document_controller_from_claim(
         supervisor, native, *, repo, grant, claim, gh, home, token,
         max_calls, wall_seconds, timeout=12.0):
-    """Consume a Supervisor claim bound to this exact DocumentGrant.
+    """Consume only a real M03 LeaseScope claim bound to this DocumentGrant.
 
     The trusted caller obtains claim = supervisor.claim_document_scope(grant)
     and retains the lease for its existing renew/finish lifecycle. This adapter
-    verifies that the callback is the bound LeaseScope poll for that exact
-    lease, project and Store before opening the native M04 reader. The lease is
-    never passed to model/tool arguments and is not renewed or finished here.
+    verifies the exact LeaseScope type, Store, project, task, owner and generation
+    before opening the native M04 reader. The lease is never a model/tool argument.
     """
     if type(grant) is not DocumentGrant:
         raise Refusal("DOCUMENT_CONTROLLER_CONFIG_INVALID")
@@ -125,7 +125,12 @@ def guarded_native_document_controller_from_claim(
     if (type(lease) is not dict or store is None or scope is None
             or not callable(is_running)):
         raise Refusal("DOCUMENT_CONTROLLER_SCOPE_INVALID")
-    if (getattr(scope, "_store", None) is not store
+    try:
+        from .core import LeaseScope
+    except ImportError:
+        raise Refusal("DOCUMENT_SCOPE_TYPE_UNAVAILABLE") from None
+    if (type(scope) is not LeaseScope
+            or getattr(scope, "_store", None) is not store
             or getattr(scope, "project", None) != grant.project
             or getattr(scope, "task_id", None) != lease.get("id")
             or getattr(scope, "_owner", None) != lease.get("owner")
@@ -134,7 +139,7 @@ def guarded_native_document_controller_from_claim(
             or not isinstance(lease.get("id"), str)
             or not isinstance(lease.get("owner"), str)
             or type(lease.get("generation")) is not int
-            or getattr(is_running, "__func__", None) is not getattr(type(scope), "is_running", None)):
+            or getattr(is_running, "__func__", None) is not LeaseScope.is_running):
         raise Refusal("DOCUMENT_CONTROLLER_SCOPE_INVALID")
     with guarded_native_document_controller(
             native, repo=repo, grant=grant, gh=gh, home=home, token=token,
