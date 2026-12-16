@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from jarvis.core import Refusal,digest
@@ -142,6 +143,71 @@ class GitHubReaderTests(unittest.TestCase):
             if "/commits/" in endpoint:v["sha"]="0"*40
             return v
         with self.assertRaisesRegex(Refusal,"GITHUB_COMMIT_INVALID"):self.read_with(hook)
+
+    def test_verified_document_cache_reuses_blob_and_rechecks_head(self):
+        reader=GitHubDocumentReader("fixture/project","synthetic-p",self.get,
+                                    cache_verified_trees=True,
+                                    cache_verified_documents=True)
+        first=reader.read_document(self.grant,self.path)
+        self.calls.clear()
+        second=reader.read_document(self.grant,self.path)
+        self.assertIs(second,first)
+        self.assertEqual(self.calls,[self.prefix+"ref/heads/main",
+                                     self.prefix+"ref/heads/main"])
+
+    def test_verified_document_cache_refuses_head_drift_on_hit(self):
+        reader=GitHubDocumentReader("fixture/project","synthetic-p",self.get,
+                                    cache_verified_trees=True,
+                                    cache_verified_documents=True)
+        reader.read_document(self.grant,self.path)
+        self.calls.clear()
+        seen=0
+        def drift(endpoint):
+            nonlocal seen
+            value=self.get(endpoint)
+            if endpoint.endswith("ref/heads/main"):
+                seen+=1
+                if seen==2:
+                    value["object"]["sha"]="0"*40
+            return value
+        reader._get=drift
+        with self.assertRaisesRegex(Refusal,"CANONICAL_HEAD_DRIFT"):
+            reader.read_document(self.grant,self.path)
+        self.assertEqual(seen,2)
+        self.assertEqual(len(self.calls),2)
+        self.assertFalse(any("/blobs/" in endpoint for endpoint in self.calls))
+
+    def test_verified_document_cache_is_lru_byte_bounded(self):
+        other_blob=self.git("rev-parse","HEAD:other.md").decode().strip()
+        other_grant=DocumentGrant("synthetic-p",self.commit,(("other.md",other_blob),))
+        with patch("jarvis.github_document.MAX_CACHED_DOCUMENT_BYTES",len(self.raw)):
+            reader=GitHubDocumentReader("fixture/project","synthetic-p",self.get,
+                                        cache_verified_trees=True,
+                                        cache_verified_documents=True)
+            reader.read_document(self.grant,self.path)
+            reader.read_document(other_grant,"other.md")
+            self.calls.clear()
+            reader.read_document(self.grant,self.path)
+        self.assertEqual(len([x for x in self.calls if "/blobs/" in x]),1)
+        self.assertLessEqual(reader._cached_document_bytes,len(self.raw))
+
+    def test_verified_document_cache_is_disabled_by_default(self):
+        reader=GitHubDocumentReader("fixture/project","synthetic-p",self.get)
+        reader.read_document(self.grant,self.path)
+        reader.read_document(self.grant,self.path)
+        self.assertEqual(len([x for x in self.calls if "/blobs/" in x]),2)
+
+    def test_verified_document_cache_key_includes_blob_pin(self):
+        reader=GitHubDocumentReader("fixture/project","synthetic-p",self.get,
+                                    cache_verified_trees=True,
+                                    cache_verified_documents=True)
+        reader.read_document(self.grant,self.path)
+        self.calls.clear()
+        bad=DocumentGrant("synthetic-p",self.commit,((self.path,"0"*40),))
+        with self.assertRaisesRegex(Refusal,"DOCUMENT_BLOB_MISMATCH"):
+            reader.read_document(bad,self.path)
+        self.assertFalse(any("/blobs/" in endpoint for endpoint in self.calls))
+
 
 class GhGetTests(unittest.TestCase):
     def setUp(self):

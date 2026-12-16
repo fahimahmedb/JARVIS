@@ -1,0 +1,63 @@
+# M04 — bounded verified-document cache for page-budget feasibility
+
+**Verdict:** `FINDING_PAGE_REPLAY_EXCEEDS_128_GET_BUDGET_BY_SOURCE_ANALYSIS` / `PASS_BOUNDED_CACHE_DESIGN_STATIC_REVIEW` / `PARK_PACKAGE_TESTS_PENDING_EXACT_CHECKOUT` / `BLOCK_REAL_ADMISSION_AND_CREDENTIAL_HANDOFF`.
+
+## Pins
+
+- Candidate branch: `m04/document-page-cache-budget-20261216`, created directly from the existing M04 strict-adapter candidate `04d7a8be4997b21ea7089a701b9daa876bc66405`; no rebase, merge or PR.
+- Source base: `jarvis/github_document.py` blob `13b895e77c469aac565068a063cf4ee0d8c9cd27`.
+- Controller base: `jarvis/m04_controller.py` blob `066ddd668232ce908fad63fd4a716c544bed9034`.
+- Test base: `tests/test_m04_github_reader.py` blob `a9bc739cba5fba73f6582f46c9c63b0e000487d9`.
+- New source blob: `jarvis/github_document.py` `980659e1cdd768051cdc13207a18dd39356131b3`.
+- New controller blob: `jarvis/m04_controller.py` `b0c5134c6f6ba021173e894953e874b3056a29ab`.
+- New maintained test blob: `tests/test_m04_github_reader.py` `bc2d58cbac439da873112bc198143ee1f226c257`.
+- Feasibility inventory pinned to main `23c222c0f35469c5dc1853d95865d6403aeaaad7`; all seven source blob SHAs below match the exact commit tree.
+
+## Finding: full page retrieval exceeds the current GET cap
+
+The current M04 reader uses `DOCUMENT_SEGMENT_BYTES=16384`; the M04 transport caps `max_calls` at 128. The controller creates one `GitHubDocumentReader` for the whole bound session and enables verified tree caching, but `read_document()` still re-fetches the commit and blob on every page request. It also checks `refs/heads/main` before and after each read.
+
+The BA preparation source set at the pinned main commit is:
+
+| Source | Blob | UTF-8 bytes | Pages |
+|---|---|---:|---:|
+| `MANDAT.md` | `7e70cc8ad2c11bf31135ba49f27c8f24862b2224` | 9,306 | 1 |
+| `ROADMAP.md` | `5acf037462fd33c29af5c11c6bb14769a6a65a80` | 9,702 | 1 |
+| `ETAT.md` | `2afbb5b463d91fa7fdb0546790891c7b36bc1294` | 573,712 | 36 |
+| `docs/oracle/reuse/CAPABILITES.md` | `292b90a097f14dd2f5811b6e38d1507a2f32f4c2` | 13,688 | 1 |
+| `docs/lot-06/03_SFD.md` | `a870ee27a87c52ef059841e33320a7b4b483a857` | 1,219 | 1 |
+| `evidence/lot-06/DELIVERY.md` | `01998dc3f3549690076524bd1a617465b5f13f19` | 559 | 1 |
+| `evidence/lot-06/tests-focused.log` | `2dba354fc995cfc58b8f44f3fd752fc71442d236` | 565 | 1 |
+| **Total** |  | **608,751** | **42** |
+
+All seven file blobs matched the recursive Git tree for the pinned commit. The 42-page count is within the per-document 65-segment bound and the aggregate raw source bytes fit within a 1 MiB session cache.
+
+Each uncached page read costs four base GETs (HEAD before, commit, blob, HEAD after) plus any not-yet-cached tree lookup. The seven paths require seven unique tree objects with the current tree cache. Therefore a complete 42-page pass costs at least `42*4+7=175` GETs, above the 128 cap. `ETAT.md` alone costs `36*4+1=145` GETs. Page responses include `segment_count`, so this calculation does not add separate search calls to discover page counts.
+
+## Minimal correction candidate
+
+- Add opt-in `cache_verified_documents` to `GitHubDocumentReader`.
+- Cache only already hash-verified immutable `PinnedDocument` objects, keyed by `(project, commit, path, blob)`.
+- Bound the LRU to 20 documents and 1 MiB of verified source bytes; no disk persistence.
+- Keep both HEAD checks on every cache hit. If HEAD drift is observed, clear the document cache and refuse.
+- Enable the cache only in the controller-owned M04 context. Its reader instance is already retained for the bound session and released when that context closes.
+- Preserve the existing request and page response schema; search results still honestly report `model_coverage=EXCERPTS_ONLY`.
+
+With the cache, first access to each of the seven sources costs four base GETs plus seven unique tree GETs; the remaining 35 page requests cost two HEAD GETs each: `7*4+7+35*2=105` GETs. This leaves 23 calls under the hard cap. This is a static call-graph calculation, not an observed transport run.
+
+## Tests and verification status
+
+Five maintained tests were added:
+1. cache hit reuses the same verified document and still performs two HEAD checks;
+2. HEAD drift on a cache hit refuses and clears the cache;
+3. byte-bounded LRU eviction;
+4. default-disabled compatibility;
+5. cache key includes the exact blob pin.
+
+**Not executed:** package unittest, controller suite, full M04 suite, native Hermes session, live transport or end-to-end page walk. The current container has no JARVIS checkout, `.git` or `pyproject.toml`; only the project reference and prior witness artifacts are present. No claim of test PASS is made.
+
+## Limits and next action
+
+This candidate addresses a source-derived GET-budget shortfall only. It does not prove native runtime/model coverage, the real `Supervisor.cycle()` callsite, request origin, `objective_version`, runtime thread affinity, credential scope, executable loader closure or real-project admission. The strict LeaseScope adapter remains a separate DEV candidate. The full ELF dependency closure finding remains open.
+
+Next: on the exact authorized DEV checkout, run `tests/test_m04_github_reader.py` and the controller/M04 regressions; verify actual GET counts with the same reader instance and a pinned synthetic source set; obtain a distinct review before any integration. Keep C2 STOP, T03 NON_EXECUTED, T04 BLOCK_REAL_M04_ADMISSION and N4/N5 BLOCK. No real token, gh binary, network, Oracle, Quant, project, service, permission, cost or activation was used.

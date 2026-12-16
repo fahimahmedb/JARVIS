@@ -67,7 +67,8 @@ def guarded_document_controller(*, repo, grant, gh, home, token,
                                  wall_seconds=wall_seconds, timeout=timeout,
                                  is_running=running)
         reader = GitHubDocumentReader(repo, grant.project, transport,
-                                      cache_verified_trees=True)
+                                      cache_verified_trees=True,
+                                      cache_verified_documents=True)
         yield result_reader, running
     finally:
         revoked.set()

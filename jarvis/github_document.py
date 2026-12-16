@@ -30,6 +30,8 @@ MAX_RESPONSE_BYTES=2*1024*1024
 MAX_CACHED_TREES=16
 MAX_CACHED_TREE_ENTRIES=4096
 MAX_CACHED_TREE_BYTES=1024*1024
+MAX_CACHED_DOCUMENTS=20
+MAX_CACHED_DOCUMENT_BYTES=MAX_BYTES
 MODES={"040000":"tree","100644":"blob","100755":"blob","120000":"blob","160000":"commit"}
 
 def _repo_valid(repo):
@@ -40,15 +42,20 @@ def _sha(value):
 
 class GitHubDocumentReader:
     """Controller-injected GET transport; scope is fixed to one repository and main."""
-    def __init__(self,repo,project,get_json,*,cache_verified_trees=False):
+    def __init__(self,repo,project,get_json,*,cache_verified_trees=False,cache_verified_documents=False):
         if (not _repo_valid(repo) or not isinstance(project,str) or not callable(get_json)
-                or type(cache_verified_trees) is not bool):
+                or type(cache_verified_trees) is not bool
+                or type(cache_verified_documents) is not bool):
             raise Refusal("GITHUB_READER_SCOPE")
         self.repo,self.project,self._get=repo,project,get_json
         self._cache_verified_trees=cache_verified_trees
         self._tree_cache=OrderedDict()
         self._tree_lock=threading.Lock()
         self._cached_entries=self._cached_bytes=0
+        self._cache_verified_documents=cache_verified_documents
+        self._document_cache=OrderedDict()
+        self._document_lock=threading.Lock()
+        self._cached_document_bytes=0
 
     def _object(self,suffix):
         obj=self._get("repos/"+self.repo+"/git/"+suffix)
@@ -136,13 +143,53 @@ class GitHubDocumentReader:
                     self._cached_entries-=count
                     self._cached_bytes-=nbytes
 
+    def _cached_document(self,key):
+        if not self._cache_verified_documents:
+            return None
+        with self._document_lock:
+            doc=self._document_cache.get(key)
+            if doc is not None:
+                self._document_cache.move_to_end(key)
+            return doc
+
+    def _remember_document(self,key,doc):
+        if (not self._cache_verified_documents
+                or doc.size>MAX_CACHED_DOCUMENT_BYTES):
+            return
+        with self._document_lock:
+            previous=self._document_cache.pop(key,None)
+            if previous is not None:
+                self._cached_document_bytes-=previous.size
+            while self._document_cache and (
+                    len(self._document_cache)>=MAX_CACHED_DOCUMENTS
+                    or self._cached_document_bytes+doc.size>MAX_CACHED_DOCUMENT_BYTES):
+                _,evicted=self._document_cache.popitem(last=False)
+                self._cached_document_bytes-=evicted.size
+            self._document_cache[key]=doc
+            self._cached_document_bytes+=doc.size
+
+    def _clear_document_cache(self):
+        if not self._cache_verified_documents:
+            return
+        with self._document_lock:
+            self._document_cache.clear()
+            self._cached_document_bytes=0
+
     def read_document(self,grant: DocumentGrant,path: str):
         if (type(grant) is not DocumentGrant or grant.project!=self.project
                 or not _document_path(path) or path not in dict(grant.sources)
                 or len(path.split("/"))>MAX_TREE_DEPTH):
             raise Refusal("GITHUB_DOCUMENT_SCOPE")
         if self.head()!=grant.commit:
+            self._clear_document_cache()
             raise Refusal("CANONICAL_HEAD_DRIFT")
+        cache_key=(grant.project,grant.commit,path,dict(grant.sources)[path])
+        cached=self._cached_document(cache_key)
+        if cached is not None:
+            if self.head()!=grant.commit:
+                self._clear_document_cache()
+                raise Refusal("CANONICAL_HEAD_DRIFT")
+            return cached
         commit=self._object("commits/"+grant.commit)
         tree=commit.get("tree")
         if commit.get("sha")!=grant.commit or type(tree) is not dict or not _sha(tree.get("sha")):
@@ -184,7 +231,9 @@ class GitHubDocumentReader:
             raise Refusal("GITHUB_BLOB_INVALID")
         doc=pinned_document_from_bytes(grant,path,oid,data)
         if self.head()!=grant.commit:
+            self._clear_document_cache()
             raise Refusal("CANONICAL_HEAD_DRIFT")
+        self._remember_document(cache_key,doc)
         return doc
 
 class GhReadOnlyGet:
