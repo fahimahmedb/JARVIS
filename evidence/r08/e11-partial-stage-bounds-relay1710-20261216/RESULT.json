@@ -1,0 +1,181 @@
+{
+  "sourceCommit": "dffd0f661ef869541103ae744185fbe218bf16db",
+  "sourceBlob": "f94792ecd3e46c59656e662032f1faa662218fad",
+  "planCommit": "5dd6aee4ec91f19bb8c947f737510240246165b5",
+  "planBlob": "f02c17ec22609860690ea63f14ad8d7f6784db28",
+  "execution": "V8 functions scratch, exact fetched text, synchronous new Function, returned normally if PASS; wall clock not attested",
+  "status": "PASS_SCOPE_DEV",
+  "patterns": 27,
+  "cohorts": 729,
+  "assertions": 4549,
+  "invalidCases": 10,
+  "examples": {
+    "knownEarlyFailure": {
+      "stage": [
+        {
+          "p": 0,
+          "f": 1,
+          "u": 0,
+          "lower": 0,
+          "upper": 0,
+          "n": 1
+        },
+        {
+          "p": 0,
+          "f": 0,
+          "u": 1,
+          "lower": 0,
+          "upper": 1,
+          "n": 1
+        },
+        {
+          "p": 0,
+          "f": 0,
+          "u": 1,
+          "lower": 0,
+          "upper": 1,
+          "n": 1
+        }
+      ],
+      "choices": [
+        [
+          0
+        ]
+      ],
+      "vectors": [
+        "1,0,0,0"
+      ],
+      "bounds": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "unknownPrefix": {
+      "stage": [
+        {
+          "p": 0,
+          "f": 0,
+          "u": 1,
+          "lower": 0,
+          "upper": 1,
+          "n": 1
+        },
+        {
+          "p": 0,
+          "f": 1,
+          "u": 0,
+          "lower": 0,
+          "upper": 0,
+          "n": 1
+        },
+        {
+          "p": 0,
+          "f": 0,
+          "u": 1,
+          "lower": 0,
+          "upper": 1,
+          "n": 1
+        }
+      ],
+      "choices": [
+        [
+          0,
+          1
+        ]
+      ],
+      "vectors": [
+        "0,1,0,0",
+        "1,0,0,0"
+      ],
+      "bounds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "joint": {
+      "stage": [
+        {
+          "p": 1,
+          "f": 0,
+          "u": 0,
+          "lower": 1,
+          "upper": 1,
+          "n": 1
+        },
+        {
+          "p": 1,
+          "f": 0,
+          "u": 0,
+          "lower": 1,
+          "upper": 1,
+          "n": 1
+        },
+        {
+          "p": 0,
+          "f": 0,
+          "u": 1,
+          "lower": 0,
+          "upper": 1,
+          "n": 1
+        }
+      ],
+      "choices": [
+        [
+          2,
+          3
+        ]
+      ],
+      "vectors": [
+        "0,0,0,1",
+        "0,0,1,0"
+      ],
+      "bounds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "scope": "synthetic relaxed completion model; descriptive only; no real roster custody, model, causal or statistical inference"
+}
