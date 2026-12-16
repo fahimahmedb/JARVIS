@@ -13,36 +13,40 @@
         "PR",
         "issue #21"
       ],
-      "observed": "read PASS; push permission indicated; role-specific grant UNKNOWN",
-      "gate": "no overwrite other branches, no self-approval"
+      "observed": "read canon PASS; support-branch create/commit/readback PASS in this session (3 evidence-only branches, 9 files); diff PASS; issue #21 read/comment PASS; PR metadata read PASS; main write/merge/formal approval not exercised",
+      "gate": "no overwrite other branches, no self-approval, no main/merge without authorized integration"
     },
     {
       "id": "desktop_commander_mac",
       "device": "MacBook-Air.lan",
-      "status": "READ_PROBE_PASS_CURRENT_CHAT_ONLY",
-      "evidence": "PID 85016; Darwin UID 501; PID 85037 gh read",
+      "status": "PRIOR_CHAT_ONLY_NOT_RECONFIRMED_THIS_SESSION",
+      "evidence": "Prior observation only: PID 85016 (Darwin UID 501) and PID 85037 (gh read); not revalidated in this session; no remote command executed.",
       "gate": "no personal file changes without specific authority"
     },
     {
       "id": "desktop_commander_arm",
       "device": "quant-p0-targer",
-      "status": "OFFLINE_OBSERVED",
-      "gate": "no reconnect or restriction bypass"
+      "status": "PRIOR_OFFLINE_OBSERVED_NOT_RECONFIRMED_THIS_SESSION",
+      "gate": "no reconnect or restriction bypass",
+      "evidence": "Prior OFFLINE observation only; not revalidated in this session; no reconnect attempted."
     },
     {
       "id": "ssh",
-      "status": "BINARY_PRESENT_MAC_REMOTE_UNTESTED",
-      "gate": "existing admitted target/profile; host key and refusal respected"
+      "status": "PRIOR_BINARY_PRESENT_MAC_REMOTE_UNTESTED_NOT_RECONFIRMED_THIS_SESSION",
+      "gate": "existing admitted target/profile; host key and refusal respected",
+      "evidence": "Prior Mac command -v ssh observation only; not revalidated; no remote SSH attempted."
     },
     {
       "id": "oci_cli",
-      "status": "ABSENT_FROM_MAC_PATH",
-      "gate": "existing authorized API/console; exact budget and mutation admission; no implicit install"
+      "status": "PRIOR_ABSENT_FROM_MAC_PATH_NOT_RECONFIRMED_THIS_SESSION",
+      "gate": "existing authorized API/console; exact budget and mutation admission; no implicit install",
+      "evidence": "Prior Mac PATH absence observation only; not revalidated; no install or OCI access attempted."
     },
     {
       "id": "git_gh_python_shell",
-      "status": "PRESENT_MAC; gh read PASS",
-      "gate": "scope, reversible effects, test and rollback"
+      "status": "MAC_TOOLCHAIN_PRIOR_CHAT_ONLY_NOT_RECONFIRMED; GITHUB_CONNECTOR_READ_WRITE_VERIFIED_CURRENT_SESSION",
+      "gate": "scope, reversible effects, test and rollback",
+      "evidence": "Current session used GitHub connector read/write and isolated Python scratch; Mac git/gh/python shell tooling not revalidated."
     },
     {
       "id": "oracle_console",
@@ -70,8 +74,9 @@
     },
     {
       "id": "coordination",
-      "status": "GITHUB_ISSUE_21_READ",
-      "gate": "publication is not reception; Dott owns rotation"
+      "status": "GITHUB_ISSUE_21_READ_AND_COMMENT_PASS_CURRENT_SESSION",
+      "gate": "publication is not reception; Dott owns rotation",
+      "evidence": "Issue #21 read and four scoped comments published this session; publication is not reception; Dott retains rotation."
     }
   ],
   "forbidden": [
