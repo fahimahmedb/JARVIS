@@ -1,0 +1,13 @@
+Python 3.13.5
+DEFAULT_DISCOVERY_BEFORE=3
+DEFAULT_DISCOVERY_AFTER=0
+afd0f93f147eaecac6fab6490d0294d8caa3127d
+test_log_guard_wiring (__main__.StageCallsiteContractTests.test_log_guard_wiring) ... ok
+test_quant_guard_wiring (__main__.StageCallsiteContractTests.test_quant_guard_wiring) ... ok
+test_text_helper_rejects_missing_duplicate_or_reordered_labels (__main__.StageCallsiteContractTests.test_text_helper_rejects_missing_duplicate_or_reordered_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0
