@@ -20,11 +20,13 @@ Date : 2026-12-16. Revue de preuves seulement ; aucun rejeu de `witness.py`.
 - Nouvel addendum producteur horodaté : `support/r08-origin-budget-timed-rerun-20261216` @ `c1d35de9fd9bd1cbcd575ddb9ac2899260783c5f`.
 - La nouvelle branche R08 compare au main observé à sa publication : 1 ahead / 6 behind, merge-base `6f1d6b37be4363049512345cc4faa652f3cef834`, quatre chemins ajoutés uniquement sous `evidence/r08/origin-budget-timed-rerun-20261216/`. Aucun rebase, merge ou intégration.
 
-## Correction d'intégrité du précédent reçu M06
+## Réconciliation du précédent reçu M06
 
-Le reçu M06 antérieur affirme un mismatch sur un fichier `run.log` (blob `ba8d312d6f53234214a664e228ceab3c6fc106ce`, SHA-256 recalculé `b11ef3a359d6331e5b23974fe76b4144007d28e68939c8703d7a819f7666d2c5`). Ce fichier/blob n'existe pas dans l'arbre de la branche productrice canonique ; celle-ci ne contient que `terminal.log`.
+Le reçu M06 antérieur R08 (`m06/r08-origin-budget-oversubscription-consumer-review-20261216`, blob `c103a520eadb50a334acb5f8cdc79ae81475c6aa`) conserve `UNKNOWN_EXECUTION_TIMESTAMP` et indique que M06 n'avait pas rehashé le manifeste complet. Il ne déclare pas de mismatch `run.log`.
 
-Le `SOURCE_PINS.json` du même reçu M06 identifie déjà le bon chemin : `terminal.log`, blob Git `e756870dcf5cea2ef12f8c6199add8da165b779c`, SHA-256 attendu `6a3dfe46ad09e52851de2fff0635c6495bca1482f491b824ed8f5d0e30af5fce`. M06 a recalculé ce SHA-256 sur les octets exacts du `terminal.log` canonique : il correspond. Le précédent finding `FINDING_I7F_RUN_LOG_SHA256_MISMATCH` était donc un mismatch de chemin/artefact dans le reçu M06, pas une corruption du manifeste R08. Le reçu historique n'est pas réécrit ; cette correction le supersède.
+Le mismatch `run.log` (blob `ba8d312d6f53234214a664e228ceab3c6fc106ce`, SHA-256 recalculé `b11ef3a359d6331e5b23974fe76b4144007d28e68939c8703d7a819f7666d2c5`) appartient au sujet distinct I7.f, branche `m06/i7f-synthetic-profile-guard-check-20261216`, et non au diagnostic R08 de budget par origine. Il est traité dans le reçu consommateur I7.f séparé (`m06/i7f-synthetic-profile-consumer-reconciliation-20261216`, blob `dccc6207f574655ede2ac2b3d63760e8b7dd9e79)) et dans son nouveau reproducer.
+
+Pour R08, M06 a maintenant rehashé indépendamment les sept fichiers du manifeste original, dont le `terminal.log` canonique (blob `e756870dcf5cea2ef12f8c6199add8da165b779c`, SHA-256 `6a3dfe46ad09e52851de2fff0635c6495bca1482f491b824ed8f5d0e30af5fce)), tous concordants. Le finding d'intégrité restant dans l'ancien reçu R08 est donc fermé ; seule l'absence d'horodatage de l'exécution initiale demeure.
 
 ## Réconciliation d'intégrité
 
