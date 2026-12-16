@@ -68,3 +68,18 @@ Ce candidat ajoute un préflight Bash et un lecteur Python alignés ; il exige d
 Décision sur la présente branche : PARK_SUPERSEDED_BY_M01_CANDIDATE. Ne pas cherry-pick, recopier, merger ni intégrer proposed.patch. Le 10/10 PASS de ce reçu reste limité au helper autonome et au fragment source ; il ne qualifie pas le candidat M01.
 
 À la dernière lecture, le reçu et TEST.log M01 étaient encore épinglés aux anciens blobs et à l'ancienne règle root-or-caller ; finding transmis dans le commentaire #7757069567. M01 doit actualiser son reçu/log et exécuter son test maintenu sur le HEAD exact. Aucun code M01, PR105, main, ETAT, permission, STOP, service, Oracle ou Quant modifié par ce relais.
+
+## Addendum — exécution indépendante du harness M01 sur le source exact
+
+Le 16 décembre, Transverse a exécuté le fichier de test maintenu courant du candidat M01, sans exécuter le script de réparation :
+- source exact : blob 0b0f9df85358e13f1c2345301c7737cccec4d261 ;
+- test exact : blob 107f1154ad149661b7e248106378602973be2427 ;
+- commande : bash tests/test_m01_stage_receipt_trust.sh deploy/oracle_m01_repair.sh ;
+- environnement scratch : Linux x86_64, UID 0, Bash 5.2.37, Python 3.13.5, setpriv ;
+- résultat : 33 PASS, 0 FAIL, exit 0.
+
+Le harness exécute bash -n sur le script complet, puis extrait uniquement validate_stage_receipts et le lecteur Python pour les tests synthétiques cross-UID. Il n'appelle pas le script de réparation, sudo, systemctl, le service modèle, Oracle, ni Quant. Le log exact est M01-TEST-REVIEW.log, SHA-256 d97a2f956e7e467d0d20cc655d19628d20bb58d2468edac7be5985b3fce4f9bd.
+
+Cela ferme, dans cette portée seulement, l'absence d'exécution du test maintenu sur le source exact et l'absence de bash -n complet. Cela ne qualifie ni l'exécution du script, ni le producteur EUID réel, ni les métadonnées du stage Oracle, ni la course same-UID/root. Le résultat doit être consommé par M01 dans son reçu canonique ; aucune promotion ou admission n'est déduite.
+
+La proposition de patch de cette branche reste PARK/SUPERSEDED par le candidat M01.
