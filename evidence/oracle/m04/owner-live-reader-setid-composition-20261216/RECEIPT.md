@@ -6,8 +6,8 @@
 
 - Composition branch: m04/owner-live-reader-setid-composition-20261216.
 - Base main: 8ffb830f906ddb19cf59442064e5e647ea2cf1fb.
-- Final observed main: 085c995fa1822bfa2b72cf0cde241f7758e838f5.
-- Branch HEAD: 41f5fa3d4a78efd0a5be3c9fa18982d86d3ac521; 5 ahead / 2 behind; merge-base 8ffb830f906ddb19cf59442064e5e647ea2cf1fb. The main-side change is separate documentation; no rebase or merge.
+- Final observed main: a3fa4dc756695652ee994d4f04acfcd550f8cde6. ETAT blob e18e86aa264869b494f7cd289f9f7909bd223116.
+- Branch HEAD: d52de9e26d7bd233ca807bb41484cb6bc8531811; 6 ahead / 5 behind; merge-base 8ffb830f906ddb19cf59442064e5e647ea2cf1fb. The main-side change is separate documentation; no rebase or merge.
 - Combined `jarvis/owner_document.py` blob: ce58cb45c8bbefe46ec715e31c877071110b5c6f.
 - Reader candidate source reused: m04/owner-live-controller-owned-reader-20261216, blob 3095efa5ef5fa121057dfbabe309d3132fda527e.
 - Setid candidate source reused: m04/owner-live-setid-guard-code-20261216, blob 6ebff6339bb59fda3ecba4135fe7afee4d71d305.
