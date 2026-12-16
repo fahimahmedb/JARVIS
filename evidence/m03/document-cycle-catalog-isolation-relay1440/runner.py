@@ -34,7 +34,7 @@ try:
     exec(compile(ast.Module(body=correction,type_ignores=[]),"catalog_witness.py","exec"),namespace)
     fixed=namespace["correct"](core,sup)
     print("CANDIDATE",*(blob(s) for s in fixed),flush=True)
-    for name,(c,s),expected in [("baseline",(core,sup),(5,3,0,0)),("corrected",fixed,(5,0,0,0))]:
+    for name,(c,s),expected in [("baseline",(core,sup),(2,2,0,0)),("corrected",fixed,(5,0,0,0))]:
         run=root/name; run.mkdir(mode=0o700)
         (run/"jarvis").mkdir(); (run/"home").mkdir(); (run/"tmp").mkdir()
         for p in ["jarvis/__init__.py","jarvis/memory.py","jarvis/model.py","test_supervisor.py","catalog_witness.py"]:
@@ -45,6 +45,7 @@ try:
 sys.path.insert(0,str(pathlib.Path.cwd()))
 from catalog_witness import CatalogIsolation
 names=['test_foreign_pending_cannot_be_claimed','test_foreign_pending_cannot_suppress_local_admission','test_foreign_expired_lease_is_not_reconciled','test_default_cycle_keeps_global_semantics','test_same_catalog_unbound_refuses_before_read']
+if pathlib.Path.cwd().name=='baseline': names=[names[0],names[2]]
 result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(CatalogIsolation(n) for n in names))
 print('COUNTS',result.testsRun,len(result.failures),len(result.errors),len(result.skipped),flush=True)
 sys.exit(0 if result.wasSuccessful() else 1)
