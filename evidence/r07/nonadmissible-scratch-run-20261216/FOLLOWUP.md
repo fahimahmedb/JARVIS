@@ -3,7 +3,7 @@
 ## Snapshot canonique consommé
 
 - Main observé : a32db774839f4cb0a0327e1a579b4b2f4b529d00.
-- ETAT.md : blob 2f1eaa6bb7c2d7a11c00c.
+- ETAT.md : blob e5eded30cbacaf6477d94f2e60246918dfa3ca6f.
 - Le commit main observé ne modifie que ETAT.md. Les sources M03/M04/M06 pertinentes restent inchangées.
 - Les gates main demeurent : BLOCK_F29_TRUSTED_SCOPE_SOURCE_NOT_EXPORTED, BLOCK_M03_SUPERVISOR_WIRING_NOT_PRESENT, BLOCK_M04_UNIQUE_REGISTRY_SCOPE_NOT_PROVIDED, PARK_NATIVE_BINDER_EXECUTION, PARK_TRUSTED_M03_SCOPE_INTERFACE_AND_FULL_PACKAGE. C2 reste STOP/NON_EXECUTED.
 
