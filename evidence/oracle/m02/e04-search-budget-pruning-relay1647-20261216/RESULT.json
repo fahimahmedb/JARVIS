@@ -1,0 +1,545 @@
+{
+  "sourceCommit": "7a32d7482eaed6b046d79b4962f8be0ff6e398bb",
+  "sourceBlob": "f61570a3d885afa0eb5b5ccc2223b86d47cc089c",
+  "engine": "V8 functions scratch",
+  "normalReturn": true,
+  "assertions": [
+    {
+      "name": "nominal 2 checks and 8 credits",
+      "pass": true
+    },
+    {
+      "name": "P winner pruned",
+      "pass": true
+    },
+    {
+      "name": "R reuse improves search coverage",
+      "pass": true
+    },
+    {
+      "name": "Z both fail",
+      "pass": true
+    },
+    {
+      "name": "budget respected",
+      "pass": true
+    },
+    {
+      "name": "tree charges rejected prefix",
+      "pass": true
+    },
+    {
+      "name": "ledger reconstructs spend",
+      "pass": true
+    },
+    {
+      "name": "choices outcome invariant",
+      "pass": true
+    },
+    {
+      "name": "tight budget stop",
+      "pass": true
+    },
+    {
+      "name": "equal checks unequal spend",
+      "pass": true
+    },
+    {
+      "name": "unique leaf checks",
+      "pass": true
+    }
+  ],
+  "scenarios": {
+    "P": {
+      "flat": {
+        "mode": "flat",
+        "budget": 10,
+        "spent": 8,
+        "ledger": [
+          {
+            "kind": "prefix",
+            "id": "A",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "prefix",
+            "id": "B",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "B1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "B1",
+            "cost": 1
+          }
+        ],
+        "choices": [
+          "A1",
+          "B1"
+        ],
+        "checked": [
+          {
+            "leaf": "A1",
+            "success": false
+          },
+          {
+            "leaf": "B1",
+            "success": true
+          }
+        ],
+        "success": true
+      },
+      "tree": {
+        "mode": "tree",
+        "budget": 10,
+        "spent": 8,
+        "ledger": [
+          {
+            "kind": "prefix",
+            "id": "A",
+            "cost": 2
+          },
+          {
+            "kind": "prefix",
+            "id": "B",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "leaf",
+            "id": "A2",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A2",
+            "cost": 1
+          }
+        ],
+        "choices": [
+          "A"
+        ],
+        "checked": [
+          {
+            "leaf": "A1",
+            "success": false
+          },
+          {
+            "leaf": "A2",
+            "success": false
+          }
+        ],
+        "success": false
+      }
+    },
+    "R": {
+      "flat": {
+        "mode": "flat",
+        "budget": 10,
+        "spent": 8,
+        "ledger": [
+          {
+            "kind": "prefix",
+            "id": "A",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "prefix",
+            "id": "B",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "B1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "B1",
+            "cost": 1
+          }
+        ],
+        "choices": [
+          "A1",
+          "B1"
+        ],
+        "checked": [
+          {
+            "leaf": "A1",
+            "success": false
+          },
+          {
+            "leaf": "B1",
+            "success": false
+          }
+        ],
+        "success": false
+      },
+      "tree": {
+        "mode": "tree",
+        "budget": 10,
+        "spent": 8,
+        "ledger": [
+          {
+            "kind": "prefix",
+            "id": "A",
+            "cost": 2
+          },
+          {
+            "kind": "prefix",
+            "id": "B",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "leaf",
+            "id": "A2",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A2",
+            "cost": 1
+          }
+        ],
+        "choices": [
+          "A"
+        ],
+        "checked": [
+          {
+            "leaf": "A1",
+            "success": false
+          },
+          {
+            "leaf": "A2",
+            "success": true
+          }
+        ],
+        "success": true
+      }
+    },
+    "Z": {
+      "flat": {
+        "mode": "flat",
+        "budget": 10,
+        "spent": 8,
+        "ledger": [
+          {
+            "kind": "prefix",
+            "id": "A",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "prefix",
+            "id": "B",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "B1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "B1",
+            "cost": 1
+          }
+        ],
+        "choices": [
+          "A1",
+          "B1"
+        ],
+        "checked": [
+          {
+            "leaf": "A1",
+            "success": false
+          },
+          {
+            "leaf": "B1",
+            "success": false
+          }
+        ],
+        "success": false
+      },
+      "tree": {
+        "mode": "tree",
+        "budget": 10,
+        "spent": 8,
+        "ledger": [
+          {
+            "kind": "prefix",
+            "id": "A",
+            "cost": 2
+          },
+          {
+            "kind": "prefix",
+            "id": "B",
+            "cost": 2
+          },
+          {
+            "kind": "leaf",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A1",
+            "cost": 1
+          },
+          {
+            "kind": "leaf",
+            "id": "A2",
+            "cost": 1
+          },
+          {
+            "kind": "check",
+            "id": "A2",
+            "cost": 1
+          }
+        ],
+        "choices": [
+          "A"
+        ],
+        "checked": [
+          {
+            "leaf": "A1",
+            "success": false
+          },
+          {
+            "leaf": "A2",
+            "success": false
+          }
+        ],
+        "success": false
+      }
+    }
+  },
+  "tight": [
+    {
+      "mode": "flat",
+      "budget": 7,
+      "spent": 4,
+      "ledger": [
+        {
+          "kind": "prefix",
+          "id": "A",
+          "cost": 2
+        },
+        {
+          "kind": "leaf",
+          "id": "A1",
+          "cost": 1
+        },
+        {
+          "kind": "check",
+          "id": "A1",
+          "cost": 1
+        }
+      ],
+      "choices": [
+        "A1"
+      ],
+      "checked": [
+        {
+          "leaf": "A1",
+          "success": false
+        }
+      ],
+      "success": false
+    },
+    {
+      "mode": "tree",
+      "budget": 7,
+      "spent": 6,
+      "ledger": [
+        {
+          "kind": "prefix",
+          "id": "A",
+          "cost": 2
+        },
+        {
+          "kind": "prefix",
+          "id": "B",
+          "cost": 2
+        },
+        {
+          "kind": "leaf",
+          "id": "A1",
+          "cost": 1
+        },
+        {
+          "kind": "check",
+          "id": "A1",
+          "cost": 1
+        }
+      ],
+      "choices": [
+        "A"
+      ],
+      "checked": [
+        {
+          "leaf": "A1",
+          "success": false
+        }
+      ],
+      "success": false
+    }
+  ],
+  "unequal": [
+    {
+      "mode": "flat",
+      "budget": 10,
+      "spent": 10,
+      "ledger": [
+        {
+          "kind": "prefix",
+          "id": "A",
+          "cost": 3
+        },
+        {
+          "kind": "leaf",
+          "id": "A1",
+          "cost": 1
+        },
+        {
+          "kind": "check",
+          "id": "A1",
+          "cost": 1
+        },
+        {
+          "kind": "prefix",
+          "id": "B",
+          "cost": 3
+        },
+        {
+          "kind": "leaf",
+          "id": "B1",
+          "cost": 1
+        },
+        {
+          "kind": "check",
+          "id": "B1",
+          "cost": 1
+        }
+      ],
+      "choices": [
+        "A1",
+        "B1"
+      ],
+      "checked": [
+        {
+          "leaf": "A1",
+          "success": false
+        },
+        {
+          "leaf": "B1",
+          "success": true
+        }
+      ],
+      "success": true
+    },
+    {
+      "mode": "tree",
+      "budget": 10,
+      "spent": 8,
+      "ledger": [
+        {
+          "kind": "prefix",
+          "id": "A",
+          "cost": 2
+        },
+        {
+          "kind": "prefix",
+          "id": "B",
+          "cost": 2
+        },
+        {
+          "kind": "leaf",
+          "id": "A1",
+          "cost": 1
+        },
+        {
+          "kind": "check",
+          "id": "A1",
+          "cost": 1
+        },
+        {
+          "kind": "leaf",
+          "id": "A2",
+          "cost": 1
+        },
+        {
+          "kind": "check",
+          "id": "A2",
+          "cost": 1
+        }
+      ],
+      "choices": [
+        "A"
+      ],
+      "checked": [
+        {
+          "leaf": "A1",
+          "success": false
+        },
+        {
+          "leaf": "A2",
+          "success": false
+        }
+      ],
+      "success": false
+    }
+  ]
+}
