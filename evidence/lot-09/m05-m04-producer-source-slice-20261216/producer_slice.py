@@ -90,7 +90,7 @@ def pinned_document_from_bytes(grant: DocumentGrant, path: str, oid: str, data: 
                           len(data),tuple(segments))
 
 def document_page(doc: PinnedDocument, index: int) -> dict:
-    """Return one verified bounded page for an already pinned document."""
+    """Exact M04 memory.py source slice."""
     if type(doc) is not PinnedDocument or type(index) is not int or index < 0:
         raise Refusal("DOCUMENT_SCOPE_OR_INDEX_MISMATCH")
     count = len(doc.segments)
@@ -107,7 +107,7 @@ def document_page(doc: PinnedDocument, index: int) -> dict:
             "segment_sha256":digest(content.encode("utf-8")),"text":content}
 
 def verify_document_pages(grant: DocumentGrant, path: str, pages) -> PinnedDocument:
-    """Reconstruct a pinned document only from a complete, contiguous verified page set."""
+    """Exact M04 memory.py source slice."""
     if (type(grant) is not DocumentGrant or not _document_path(path)
             or path not in dict(grant.sources)):
         raise Refusal("DOCUMENT_COVERAGE_SCOPE")
@@ -161,7 +161,7 @@ def valid_document_query(query):
             and not any(0xd800<=ord(c)<=0xdfff for c in query))
 
 def document_matches(doc: PinnedDocument, query: str, limit: int = 3) -> dict:
-    """Return bounded literal matches, retaining the last lines in file order."""
+    """Exact M04 memory.py source slice."""
     if (type(doc) is not PinnedDocument or not valid_document_query(query)
             or type(limit) is not int or not 1<=limit<=20):
         raise Refusal("DOCUMENT_SEARCH_INVALID")
@@ -216,7 +216,7 @@ def _request(grant, args):
     return path
 
 def document_result(grant, args, reader, is_running):
-    """Build the verified document projection returned to the mobile consumer."""
+    """Exact M04 hermes_document.py source slice."""
     path=_request(grant,args)
     if is_running() is not True:
         raise Refusal("DOCUMENT_REVOKED")
@@ -252,7 +252,7 @@ def document_result(grant, args, reader, is_running):
         raise Refusal("DOCUMENT_REVOKED")
     return result
 
-def make_projection(source: bytes, queries: list[str]):
+def make_projection(source: bytes, queries: list[str], label: str):
     commit = "a" * 40
     path = "fixture.md"
     oid = hashlib.sha1(("blob " + str(len(source)) + chr(0)).encode() + source).hexdigest()
@@ -267,10 +267,11 @@ def make_projection(source: bytes, queries: list[str]):
     return projection, calls, oid
 
 if __name__ == "__main__":
+    # ASCII fixture: excerpt crosses the canonical 16 KiB page boundary.
     line2 = "x" * 16341 + "z" * 59 + " " + "BLOCK_LATE"
     source = ("0123456789\n" + line2 + "\n" + "FINAL PASS_FIXTURE" + "\n").encode("utf-8")
     assert len(source) == 16442, len(source)
-    projection, calls, oid = make_projection(source, ["BLOCK_LATE", "PASS_FIXTURE", "ABSENT"])
+    projection, calls, oid = make_projection(source, ["BLOCK_LATE", "PASS_FIXTURE", "ABSENT"], "ascii")
     assert projection["source_bytes"] == 16442
     assert projection["segment_count"] == 2
     assert projection["searches"][0]["matches"][0]["line"] == 2
@@ -285,6 +286,7 @@ if __name__ == "__main__":
     assert projection["searches"][2]["matching_lines"] == 0
     assert calls == 6, calls
 
+    # Legacy single-find response is deliberately distinct and has no searches list.
     commit = "a" * 40
     path = "fixture.md"
     legacy_oid = hashlib.sha1(("blob " + str(len(source)) + chr(0)).encode() + source).hexdigest()
@@ -293,6 +295,7 @@ if __name__ == "__main__":
     legacy = document_result(grant, {"path":path,"commit":commit,"find":"BLOCK_LATE"}, reader, lambda:True)
     assert "search" in legacy and "searches" not in legacy
 
+    # Duplicate find_many requests are refused before any reader call.
     reads = 0
     def forbidden_reader(g,p):
         global reads
