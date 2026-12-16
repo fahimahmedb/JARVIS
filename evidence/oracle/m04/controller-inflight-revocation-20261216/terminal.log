@@ -1,0 +1,13 @@
+RUNTIME CPython 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+PLATFORM Linux-6.18.64-x86_64-with-glibc2.41
+controller_blob_sha1 77450c3f3bdbb204b610fe25c7c974a6814b2a56
+hermes_document_source_blob e77afaed5b0722eb708af82a577d1851cda19d8b
+projection_fragment_sha256 c3164bae58da95873f6fd8ce2d0534799c57aa6fe1eb8e78ed8445efdaa55c4e
+case_results [{'mode': 'transport', 'outcome': {'error': ('Refusal', 'DOCUMENT_REVOKED')}, 'transport_attempts': 1, 'reader_released': True, 'transport_released': True}, {'mode': 'local-return', 'outcome': {'error': ('Refusal', 'DOCUMENT_REVOKED')}, 'transport_attempts': 0, 'reader_released': True, 'transport_released': True}]
+PASS_INFLIGHT_REVOKED_AT_TRANSPORT_BOUNDARY
+PASS_INFLIGHT_LOCAL_RESULT_REVOKED_BEFORE_PROJECTION
+PASS_CLOSURE_READER_REFERENCE_CLEARED_AT_CONTEXT_EXIT
+PASS_ACTIVE_READER_RETAINED_ONLY_UNTIL_CALLBACK_UNWINDS
+PASS_ESCAPED_CALLBACK_FAILS_CLOSED_AFTER_EXIT
+MUTATION_CONTROL_REVOKED_LATCH_REMOVED f54071217d305b76ceaf8603ef4f07171a84bcf0
+EXPECTED_COUNTEREXAMPLE_INFLIGHT_CALLBACK_RETURNED_AFTER_CONTEXT_EXIT {'index': 0, 'text': 'safe'}
