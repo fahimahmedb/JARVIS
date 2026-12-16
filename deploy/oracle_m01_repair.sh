@@ -140,11 +140,11 @@ assert_quant_units_inactive() {
     local unit state
     for unit in "$TIMER" quant-research-worker.timer quant-research-worker.service quant-research-worker-v2.service; do
         if ! state="$(systemctl show "$unit" -p ActiveState --value)"; then
-            printf 'BLOCK_QUANT_UNIT_STATE_UNKNOWN:%s\\n' "$unit" >&2
+            printf 'BLOCK_QUANT_UNIT_STATE_UNKNOWN:%s\n' "$unit" >&2
             return 2
         fi
         if [[ "$state" != "inactive" ]]; then
-            printf 'BLOCK_QUANT_UNIT_NOT_INACTIVE:%s:%s\\n' "$unit" "$state" >&2
+            printf 'BLOCK_QUANT_UNIT_NOT_INACTIVE:%s:%s\n' "$unit" "$state" >&2
             return 2
         fi
     done
