@@ -2,7 +2,7 @@
   "schema_version": 1,
   "role": "Ingénieur transverse",
   "scope": "maintenance JARVIS et raccords ciblés; aucun grant conféré",
-  "observation": "2026-12-16",
+  "observation": "2026-12-16 — relais High courant",
   "tools": [
     {
       "id": "github",
@@ -13,36 +13,40 @@
         "PR",
         "issue #21"
       ],
-      "observed": "read PASS; push permission indicated; role-specific grant UNKNOWN",
+      "observed": "read canon PASS; support-branch create/commit/readback PASS current chat (support/transverse-m01-systemd-consumption-recheck-20261216 @ 23e372217e562d2d4defe0a63df3eea1187dc50f; receipt blob 926f3da45f0573776ec349fef50dd5002743b6fb); main write/merge/formal approval NOT_EXECUTED; issue #21 comment NOT_EXECUTED",
       "gate": "no overwrite other branches, no self-approval"
     },
     {
       "id": "desktop_commander_mac",
       "device": "MacBook-Air.lan",
       "status": "READ_PROBE_PASS_CURRENT_CHAT_ONLY",
-      "evidence": "PID 85016; Darwin UID 501; PID 85037 gh read",
+      "evidence": "PID 96818 completed exit 0 in 121 ms; Darwin, UID 501; ssh/git/python3/gh present; Python 3.13.7; Git 2.37.1; no active terminal sessions before probe; allowedDirectories=[] so no file access; no file changes.",
       "gate": "no personal file changes without specific authority"
     },
     {
       "id": "desktop_commander_arm",
       "device": "quant-p0-targer",
-      "status": "OFFLINE_OBSERVED",
-      "gate": "no reconnect or restriction bypass"
+      "status": "OFFLINE_OBSERVED_CURRENT_CHAT",
+      "gate": "no reconnect or restriction bypass",
+      "evidence": "list_devices current chat: quant-p0-targer OFFLINE, last seen 5h ago; no reconnect attempted."
     },
     {
       "id": "ssh",
-      "status": "BINARY_PRESENT_MAC_REMOTE_UNTESTED",
-      "gate": "existing admitted target/profile; host key and refusal respected"
+      "status": "BINARY_PRESENT_MAC_REMOTE_UNTESTED_CURRENT_CHAT",
+      "gate": "existing admitted target/profile; host key and refusal respected",
+      "evidence": "command -v ssh => /usr/bin/ssh; no remote SSH attempted."
     },
     {
       "id": "oci_cli",
-      "status": "ABSENT_FROM_MAC_PATH",
-      "gate": "existing authorized API/console; exact budget and mutation admission; no implicit install"
+      "status": "ABSENT_FROM_MAC_PATH_CURRENT_CHAT",
+      "gate": "existing authorized API/console; exact budget and mutation admission; no implicit install",
+      "evidence": "command -v oci returned no path; no install or OCI access attempted."
     },
     {
       "id": "git_gh_python_shell",
-      "status": "PRESENT_MAC; gh read PASS",
-      "gate": "scope, reversible effects, test and rollback"
+      "status": "GIT_PYTHON_GH_PRESENT_MAC_CURRENT_CHAT; GITHUB_CONNECTOR_SUPPORT_BRANCH_WRITE_PASS",
+      "gate": "scope, reversible effects, test and rollback",
+      "evidence": "Mac probe: /usr/bin/git, /usr/local/bin/python3, /usr/local/bin/gh; Git 2.37.1, Python 3.13.7. GitHub connector read and one isolated support-branch write/readback verified; no gh API or local project command executed."
     },
     {
       "id": "oracle_console",
@@ -70,8 +74,9 @@
     },
     {
       "id": "coordination",
-      "status": "GITHUB_ISSUE_21_READ",
-      "gate": "publication is not reception; Dott owns rotation"
+      "status": "GITHUB_ISSUE_21_READ_CURRENT_CHAT; COMMENT_NOT_EXECUTED",
+      "gate": "publication is not reception; Dott owns rotation",
+      "evidence": "Issue #21 and recent comments read; no issue-comment write performed in this chat."
     }
   ],
   "forbidden": [
