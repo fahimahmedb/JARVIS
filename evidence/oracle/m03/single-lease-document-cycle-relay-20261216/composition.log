@@ -1,0 +1,8 @@
+test_composition_nominal (__main__.CompositionTests.test_composition_nominal) ... ok
+test_composition_corrupted_generation (__main__.CompositionTests.test_composition_corrupted_generation) ... ok
+test_composition_stop_fences_finish (__main__.CompositionTests.test_composition_stop_fences_finish) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.508s
+
+OK
