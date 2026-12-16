@@ -26,7 +26,7 @@ if run_dir=$(prepare_run_dir "$tmp/var-link" 2>/dev/null); then
     echo "FAIL_SYMLINK_BASE_ACCEPTED" >&2
     exit 1
 fi
-[[ ! -e "$outside/oracle-m01r."* ]]
+[[ -z "$(find "$outside" -mindepth 1 -maxdepth 1 -name 'oracle-m01r.*' -print -quit)" ]]
 [[ "$(cat "$outside/sentinel")" == "sentinel" ]]
 printf 'PASS_SYMLINK_BASE_REFUSED\n'
 
