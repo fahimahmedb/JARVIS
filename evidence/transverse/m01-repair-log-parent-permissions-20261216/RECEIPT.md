@@ -12,8 +12,8 @@ Date : 16 décembre 2026
 - Sujet : PR #105, OPEN/DRAFT, branche m01/oracle-repair-log-isolation-20261216, HEAD 314c0503f2227571432f6c7f342ab8c9efc0fd82, base PR 1bd73702ba8a622f3626773f309a7bc0490bb520.
 - Source candidate : deploy/oracle_m01_repair.sh, blob 298ec2175a0d3b7aa926d9f57f80079af1cca40c.
 - Test M01 existant : tests/test_m01_repair_log_paths.sh, blob 1227924e48df5b07302cb355a877b7bda5c1deba.
-- Reproducer local : SHA-256 e2d7cb6a13e4068d503add69afb7ffacb123bbb3ea5db3f5f8770e55c0adc5a3 ; Git blob be89298dd150377dc985be79e09ada535ab40b6b.
-- Terminal : SHA-256 4dd2758ee65095d0419cf77e348a5442184ee8dd208c8d40dc67230e0e1d2ab9 ; Git blob 2d829f29c07cb8dd117a8ace0cf775a1f7f5f9e8.
+- Reproducer local : SHA-256 4674a218fa5b03b0c12ea075112c20d86b8278292779bcee88660966dff57bf2 ; Git blob 55dea2c8a8259261b3b3812125d9d395e1aaf948.
+- Terminal : SHA-256 76a59e1041ad7081ba3e45310107db5351837550d1f0c1e68b44961bf6bef9c1 ; Git blob 3813d0b60d874ceec120bccfee17bc07d8657e42.
 
 ## Observation et preuve exécutée
 
@@ -24,7 +24,7 @@ Reproduction locale du helper exact, dans une fixture Linux isolée, exécutée 
 1. Une base existante mode 0777 sans sticky bit est acceptée.
 2. Le sous-répertoire créé par mktemp est bien mode 0700.
 3. Un UID étranger peut néanmoins renommer ce sous-répertoire via les droits du parent, puis remplacer son chemin par un lien symbolique vers un répertoire externe.
-4. L'ouverture ultérieure du chemin de journal écrit alors dans la cible externe.
+4. La commande tee ouvre ensuite ce chemin et écrit effectivement dans la cible externe, comme dans le script candidat.
 
 Sortie observée :
 - NEGATIVE_PARENT_ACCEPTED=1
