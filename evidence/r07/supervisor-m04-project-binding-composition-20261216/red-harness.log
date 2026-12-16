@@ -1,0 +1,10 @@
+INITIAL HARNESS ATTEMPT (not counted as a product failure)
+COMMAND: python3 -I -S -B witness.py
+RESULT: FAIL before scenario assertions
+TRACEBACK:
+  File "witness.py", line 223, in <module>
+    supervisor = Supervisor(store, [GitMemory("p1"), GitMemory("p2")])
+TypeError: Supervisor() takes no arguments
+CAUSE: the scratch wrapper omitted __init__ while attaching the source-derived method.
+CORRECTION: added a minimal fixture constructor matching the candidate's store/memories initialization; the M03 method and M04 source were unchanged.
+FINAL EXECUTION: see terminal.log; exit code 0, 6/6 assertions PASS.
