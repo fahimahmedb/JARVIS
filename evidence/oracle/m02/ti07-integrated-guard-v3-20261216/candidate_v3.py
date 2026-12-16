@@ -30,9 +30,11 @@ def packet(level="N4", role=None):
         "raters": [
             {"id": "blind-rater-1", "blind": True, "independent": True,
              "identity_hidden": True, "variant_order_hidden": True, "human": True,
+             "other_rater_notes_hidden": True,
              "qualified": True, "qualification_receipt_sha256": h("4")},
             {"id": "blind-rater-2", "blind": True, "independent": True,
              "identity_hidden": True, "variant_order_hidden": True, "human": True,
+             "other_rater_notes_hidden": True,
              "qualified": True, "qualification_receipt_sha256": h("5")}
         ],
         "adjudication": {"disagreement": False, "third_rater": None},
@@ -198,6 +200,7 @@ def precheck(p):
     if any(r.get("blind") is not True or r.get("independent") is not True
            or r.get("identity_hidden") is not True or r.get("variant_order_hidden") is not True
            or r.get("human") is not True or r.get("qualified") is not True
+           or r.get("other_rater_notes_hidden") is not True
            or not good(r.get("qualification_receipt_sha256")) for r in raters):
         return "UNKNOWN_INDEPENDENT_BLIND_RATERS"
 
