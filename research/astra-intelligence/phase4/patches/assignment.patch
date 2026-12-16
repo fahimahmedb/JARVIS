@@ -10,7 +10,7 @@
      alternatives = {}
      for team in product(*choices):
          people = tuple(b.producer for b in team)
-@@ -201,19 +204,20 @@
+@@ -201,18 +204,19 @@
          if fits(envelope, reserve, cost):
              # Quality is compared for each deliverable, not averaged.
              score = tuple(b.quality_floor for b in team) + tuple(-x for x in cost)
@@ -34,4 +34,3 @@
 +        feasible_witnesses=sum(map(len, alternatives.values())),
          feasible_vectors=len(scores),
      )
- 
