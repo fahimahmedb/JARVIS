@@ -311,6 +311,8 @@ def bind_document_tool(native, *, scope: str, grant: DocumentGrant,
         raise Refusal("NATIVE_DOCUMENT_SCOPE_NOT_SESSION")
     paths = dict(grant.sources)
     active = False
+    owned_entry = None
+    owns_entry = False
 
     def allowed():
         return (active and native.current_session_tool_scope() == scope
@@ -360,13 +362,14 @@ def bind_document_tool(native, *, scope: str, grant: DocumentGrant,
             owned_entry=registry.snapshot_registration(TOOL_NAME,scope=scope)
             if owned_entry is None or owned_entry.handler is not handler:
                 raise Refusal("NATIVE_DOCUMENT_REGISTRATION_REFUSED")
+            owns_entry=True
             active=True
             yield TOOL_NAME
         finally:
             active=False
             current_entry=registry.snapshot_registration(TOOL_NAME,scope=scope)
             if current_entry is not None:
-                if current_entry is not owned_entry:
+                if not owns_entry or current_entry is not owned_entry:
                     raise Refusal("NATIVE_DOCUMENT_CLEANUP_CONFLICT")
                 # CAS only the exact ToolEntry originally registered by this binder.
                 if registry.restore_registration(
