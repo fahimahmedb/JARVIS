@@ -1,0 +1,21 @@
+PYTHON_VERSION=3.13.5
+COMMAND=python /tmp/m03_t7_stop_resume_witness.py
+test_stop_after_effect_requeues_ambiguous_lease_and_resume_reexecutes (__main__.T7StopResumeWitness.test_stop_after_effect_requeues_ambiguous_lease_and_resume_reexecutes) ... ok
+test_stop_blocks_claim_while_set_but_does_not_quarantine_ambiguous_task (__main__.T7StopResumeWitness.test_stop_blocks_claim_while_set_but_does_not_quarantine_ambiguous_task) ... ok
+test_stop_preserves_prior_verified_receipt_and_keeps_B_pending (__main__.T7StopResumeWitness.test_stop_preserves_prior_verified_receipt_and_keeps_B_pending) ... ok
+test_store_state_after_stop_is_identical_before_or_after_external_effect (__main__.T7StopResumeWitness.test_store_state_after_stop_is_identical_before_or_after_external_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.029s
+
+OK
+PYTHON_VERSION=3.13.5
+MAIN_SHA=ba0e05b868fd31e590a2e0458db3c1aee9e4152f
+PR99_SHA=a1b8c0c180a0661059223985c967eef91091ef9b
+MAIN_CORE_BLOB=c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+PR99_CORE_BLOB=287a1b9677028362e1f81f05ed6c474952ae3080
+PRIOR_T7_RECEIPT_BLOB=bd1e3166d10c8fda2f5d0bed017e0dde829fbc1e
+PRIOR_T7_WITNESS_BLOB=cfee88d4f71927101ef82c279f4eb7be6caa18e4
+RESULT=STOP_RESUME_AMBIGUOUS_EFFECT_REPLAY_REPRODUCED
+SCOPE=reduced SQLite using exact Store.stop and claim SQL; synthetic external ledger; no product package/runtime/external effect
+EXIT=0
