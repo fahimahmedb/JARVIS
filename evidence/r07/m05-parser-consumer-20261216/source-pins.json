@@ -1,0 +1,97 @@
+{
+  "base": {
+    "branch": "main",
+    "commit": "3db2af768b15cf68b9a52549ce35c0429a7872cc",
+    "commit_date": "2026-12-16T01:14:10Z",
+    "commit_message": "docs(M02): qualify PR5 status as source-reported",
+    "ETAT_blob": "1583fa714b1a9743ab4977b77f07528aafd7c9b4",
+    "delta_from_previous_observation": {
+      "base": "7ac577515c5253335830ac8ef2fad47f023c622f",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "changed_files": ["ETAT.md"]
+    }
+  },
+  "M05_PR94": {
+    "number": 94,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head_branch": "support/m05-projection-contract-bounds-20261215",
+    "head_sha": "a3ad687f4aa13044a0423ad173d0680d9429dc24",
+    "base_branch": "dev/m05-native-terminal-boundary-20261213",
+    "base_sha": "cd93b92726967176acaf8b21e164db1eb5bcfa2e",
+    "reviews": [],
+    "parser_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "parser_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "parser_bytes": 18900,
+    "parser_sha256": "0a7a23de6ffa0522625b004e76d13ba1d7ee4632bdc7e6aa5c8fdeca470285f3",
+    "core_type_only_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+    "summary_test_blob_inspected_not_run": "de618301e577cae837b9857fb9e57ea4a79ea9ad",
+    "producer_contract_test_blob_inspected_not_run": "6815e9bc4d076b4642914da38b3ef1b7bfadc4ba"
+  },
+  "M05_nested_disclosure_candidate": {
+    "branch": "dev/m05-nested-disclosure-guards-20261216",
+    "head": "dbe365fcf97bb5cfdb3e628881709d1f4432d82f",
+    "test_only_commit": "1ca08049a21ea390c7c03eb5b795e641fc028c6b",
+    "view_test_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-view.test.tsx",
+    "view_test_blob": "b18e9cbed061e8b9dd2af21a575239427af1b141",
+    "view_test_executed_by_this_lot": false
+  },
+  "fixtures": {
+    "prior_R07_M04_projection": {
+      "source_branch": "support/r07-m04-m05-document-projection-20261215",
+      "source_commit": "88a0f1ab3cddf0596ca236eaa59bcb4347ea0098",
+      "path": "evidence/r07/m04-m05-document-projection-20261215/m04-projection.json",
+      "blob": "23ceecb840435bb2d10b76d58b74192d1b6ac917",
+      "bytes": 1150
+    },
+    "current_M05_two_segment_fixture": {
+      "source_branch": "dev/m05-nested-disclosure-guards-20261216",
+      "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/fixture.json",
+      "blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+      "bytes": 1141
+    },
+    "current_R07_synthetic_binder_projection": {
+      "source": "synthetic output from preceding R07 source-derived binder witness; not a canonical project file",
+      "blob": "625dff75b6504ee2163019c08ede64de42f892dc",
+      "bytes": 1569
+    }
+  },
+  "execution": {
+    "runtime": "Node.js v22.16.0",
+    "command": "node --experimental-strip-types --test r07-m05-bridge.test.mjs",
+    "exit_code": 0,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "experimental_warning": "Node Type Stripping is experimental",
+    "test_path": "r07-m05-bridge.test.mjs",
+    "test_blob": "b6477766190615a387c805901fabe0ea4b81242d",
+    "test_sha256": "dbb045355d77706363309ef770f75e1a50a1e7d6a7dee69341d6d0c355c63ca4",
+    "terminal_blob": "a383cd350325311853f2cdb70ef171dca5387db8",
+    "terminal_sha256": "008834538f2c00357e42fbc3b2ef1f0f9ae32ff17fcf5aae47f06939be72aa4c",
+    "parser_snapshot": "m05-consultation-summary.ts.gz.b64",
+    "parser_snapshot_blob": "a39d6329b4fb227ff7a872b71e46146463c840eb",
+    "parser_snapshot_sha256": "60a8e227d87386f7a4ea61f4817ff69fe4233963d453009a67bf91c739169c33"
+  },
+  "limits": {
+    "executed": [
+      "summarizeProjection",
+      "canDiscloseProjection"
+    ],
+    "not_executed": [
+      "React/Vitest m05-consultation-view.test.tsx",
+      "native M05 app/renderer",
+      "WebKit/Safari/iPhone route",
+      "receiveConsultation/isProofOpen/toggleProof UI state",
+      "full M05 package suite",
+      "TypeScript strict typecheck"
+    ],
+    "type_import": "m05-consultation-core.ts is imported type-only; Node stripped it, no runtime dependency",
+    "parser_source": "byte-for-byte snapshot of PR94 parser; decompressed Git blob matches 52728b0d74aa43760636970346a125f04741cfd2",
+    "no_change": "No changes to main, PR94, M05 nested-disclosure branch, permissions, STOPs, admission, activation, real projects or services"
+  }
+}
