@@ -1,0 +1,11 @@
+test_done_negative_precondition_and_joint_gain (test_planes.PlaneTests.test_done_negative_precondition_and_joint_gain) ... ok
+test_first_discovered_predecessor_and_deadline (test_planes.PlaneTests.test_first_discovered_predecessor_and_deadline) ... ok
+test_guard_before_reduction (test_planes.PlaneTests.test_guard_before_reduction) ... ok
+test_low_level_signed_addition (test_planes.PlaneTests.test_low_level_signed_addition) ... ok
+test_many_equal_orders (test_planes.PlaneTests.test_many_equal_orders) ... ok
+test_patch_generation (test_planes.PlaneTests.test_patch_generation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.164s
+
+OK

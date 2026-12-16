@@ -1,0 +1,62 @@
+{
+  "synthetic": true,
+  "native": false,
+  "paired_batches": 4,
+  "identical": true,
+  "replies": [
+    {
+      "status": "ACCEPT",
+      "message": null,
+      "execution_authorized": false
+    },
+    {
+      "status": "REVISE",
+      "message": {
+        "status": "REVISE",
+        "codes": [
+          "VALUE_BELOW_REFERENCE"
+        ]
+      },
+      "execution_authorized": false
+    },
+    {
+      "status": "REVISE",
+      "message": {
+        "status": "REVISE"
+      },
+      "execution_authorized": false
+    },
+    {
+      "status": "FAILED",
+      "message": null,
+      "execution_authorized": false
+    },
+    {
+      "status": "UNKNOWN",
+      "message": null,
+      "execution_authorized": false
+    }
+  ],
+  "summary": {
+    "original": {
+      "review_median_ns": [
+        66611982.5,
+        93502707.0,
+        59336167.5,
+        60210509.5,
+        57290373.5
+      ],
+      "external_oracle_median_ns": 271246929.5
+    },
+    "patched": {
+      "review_median_ns": [
+        5768450.5,
+        4927605.0,
+        4665529.0,
+        3340798.0,
+        949694.5
+      ],
+      "external_oracle_median_ns": 250439565.0
+    }
+  }
+}

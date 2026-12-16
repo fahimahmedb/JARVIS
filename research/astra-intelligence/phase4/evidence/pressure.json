@@ -1,0 +1,209 @@
+{
+  "synthetic": true,
+  "profiles": {
+    "3432_ties": {
+      "states": 9908,
+      "tied": 3432,
+      "identical": true,
+      "median_ns": {
+        "ranked": 22567116.5,
+        "first": 49047340.5,
+        "always": 680428.5,
+        "hybrid": 611794.0
+      },
+      "peak_bytes": {
+        "ranked": 2348153,
+        "first": 106717,
+        "always": 113673,
+        "hybrid": 113913
+      }
+    },
+    "fan": {
+      "states": 7815,
+      "tied": 1,
+      "identical": true,
+      "median_ns": {
+        "ranked": 17086877.0,
+        "first": 758381.0,
+        "always": 778256.0,
+        "hybrid": 17470841.0
+      },
+      "peak_bytes": {
+        "ranked": 2003881,
+        "first": 113145,
+        "always": 113145,
+        "hybrid": 2004041
+      }
+    },
+    "two_chains": {
+      "states": 61,
+      "tied": 1,
+      "identical": true,
+      "median_ns": {
+        "ranked": 741996.0,
+        "first": 686437.0,
+        "always": 807475.0,
+        "hybrid": 698059.5
+      },
+      "peak_bytes": {
+        "ranked": 19381,
+        "first": 99629,
+        "always": 99629,
+        "hybrid": 19541
+      }
+    },
+    "late": {
+      "states": 803,
+      "tied": 431,
+      "identical": true,
+      "median_ns": {
+        "ranked": 2901634.5,
+        "first": 5176807.0,
+        "always": 780139.0,
+        "hybrid": 742642.0
+      },
+      "peak_bytes": {
+        "ranked": 190617,
+        "first": 101445,
+        "always": 117613,
+        "hybrid": 117853
+      }
+    },
+    "cross": {
+      "states": 536,
+      "tied": 237,
+      "identical": true,
+      "median_ns": {
+        "ranked": 2434854.0,
+        "first": 3067845.5,
+        "always": 765942.0,
+        "hybrid": 814846.0
+      },
+      "peak_bytes": {
+        "ranked": 122449,
+        "first": 100821,
+        "always": 115317,
+        "hybrid": 115557
+      }
+    },
+    "signed": {
+      "states": 16369,
+      "tied": 1,
+      "identical": true,
+      "median_ns": {
+        "ranked": 50234796.5,
+        "first": 2095020.5,
+        "always": 2065255.5,
+        "hybrid": 2199853.5
+      },
+      "peak_bytes": {
+        "ranked": 4627937,
+        "first": 202845,
+        "always": 202845,
+        "hybrid": 203085
+      }
+    },
+    "giant_clock": {
+      "states": 14913,
+      "tied": 2,
+      "identical": true,
+      "median_ns": {
+        "ranked": 29188001.0,
+        "first": 1178891.0,
+        "always": 1085645.0,
+        "hybrid": 1127704.0
+      },
+      "peak_bytes": {
+        "ranked": 4300729,
+        "first": 162105,
+        "always": 162105,
+        "hybrid": 162345
+      }
+    },
+    "narrow": {
+      "states": 15,
+      "tied": 14,
+      "identical": true,
+      "median_ns": {
+        "ranked": 652876.5,
+        "first": 603702.5,
+        "always": 642886.5,
+        "hybrid": 583957.5
+      },
+      "peak_bytes": {
+        "ranked": 8909,
+        "first": 72593,
+        "always": 76653,
+        "hybrid": 76893
+      }
+    },
+    "empty": {
+      "states": 1,
+      "tied": 1,
+      "identical": true,
+      "median_ns": {
+        "ranked": 411401.5,
+        "first": 536796.5,
+        "always": 465233.0,
+        "hybrid": 509995.5
+      },
+      "peak_bytes": {
+        "ranked": 6629,
+        "first": 64629,
+        "always": 64629,
+        "hybrid": 6789
+      }
+    },
+    "committed": {
+      "states": 256,
+      "tied": 56,
+      "identical": true,
+      "median_ns": {
+        "ranked": 941853.0,
+        "first": 1175491.5,
+        "always": 505989.0,
+        "hybrid": 526185.0
+      },
+      "peak_bytes": {
+        "ranked": 61161,
+        "first": 94381,
+        "always": 105273,
+        "hybrid": 105513
+      }
+    },
+    "medium": {
+      "states": 219,
+      "tied": 56,
+      "identical": true,
+      "median_ns": {
+        "ranked": 316754.0,
+        "first": 343594.5,
+        "always": 104563.0,
+        "hybrid": 104397.5
+      },
+      "peak_bytes": {
+        "ranked": 46025,
+        "first": 9081,
+        "always": 9605,
+        "hybrid": 9765
+      }
+    },
+    "branch": {
+      "states": 8070,
+      "tied": 1,
+      "identical": true,
+      "median_ns": {
+        "ranked": 16806033.0,
+        "first": 742817.5,
+        "always": 658955.5,
+        "hybrid": 715035.0
+      },
+      "peak_bytes": {
+        "ranked": 2049149,
+        "first": 115541,
+        "always": 115541,
+        "hybrid": 115781
+      }
+    }
+  }
+}

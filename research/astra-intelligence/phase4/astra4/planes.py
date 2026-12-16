@@ -122,13 +122,36 @@ def _sliced(bit, eligible, done, conflicts, bonus, need, due, start, available, 
                 raise ValueError("unreachable predecessor")
         return tuple(reversed(backwards))
 
-    plan=None
-    while shortest:
-        single = shortest & -shortest
-        current = witness(single.bit_length()-1)
-        if plan is None or current < plan:
-            plan = current
-        shortest ^= single
+    if shortest.bit_count() == 1:
+        plan = witness(shortest.bit_length()-1)
+    else:
+        # Project the canonical predecessor forest backwards once. This shares
+        # ancestors even when thousands of equally short plans tie for first.
+        unclaimed = reachable
+        arcs = {}
+        for b,valid in reversed(arrivals):
+            mask = unclaimed & valid & (reachable << b)
+            arcs[b] = mask
+            unclaimed ^= mask
+        ancestors = layer = shortest
+        while layer:
+            previous=0
+            for b,arc in arcs.items():
+                previous |= (layer & arc) >> b
+            layer = previous & ~ancestors
+            ancestors |= previous
+        node = 1 << done
+        chosen = []
+        while not node & shortest:
+            for name,b,*_ in eligible:
+                child = (node << b) & ancestors & arcs[b]
+                if child:
+                    chosen.append(name)
+                    node = child
+                    break
+            else:
+                raise ValueError("unreachable shortest plan")
+        plan = tuple(chosen)
 
     def loss(group):
         if not group:

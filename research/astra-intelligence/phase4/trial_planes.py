@@ -41,6 +41,8 @@ def example(rng,n):
 
 
 def independent(config, got):
+    config = dict({"benefits": (), "exclusions": (), "required": (), "due": {},
+                   "start": 0, "reserve": 0}, **config)
     rows=config["rows"]
     done={k for k,r in rows.items() if all(r[3:])}
     pool=[k for k,r in rows.items() if r[3] and r[4] and not r[5]]

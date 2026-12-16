@@ -30,35 +30,44 @@ def r08_stress():
         "8ee359e216fbddbac01e5861c23badcf6f3a1a87"))
 
 
-@contextmanager
 def assignment_copy(patched):
+    verify((III/"astra3/team.py").read_bytes(), "e473156d8d909c3ccc307eb9da928b2ab7ab143e")
+    return package_copy(("assignment",) if patched else ())
+
+
+@contextmanager
+def package_copy(changes):
     """Call once per process before loading the real Astra and R08 modules."""
     if any(n.split('.')[0] in ('astra2', 'astra3') for n in sys.modules):
         raise RuntimeError("fresh interpreter required")
     target = Path("research/astra-intelligence/phase2/astra2")
-    original = verify((II/"astra2/resources.py").read_bytes(),
-                      "f73922d7ad2033780583259e5c3887067f3775cd")
-    verify((III/"astra3/team.py").read_bytes(), "e473156d8d909c3ccc307eb9da928b2ab7ab143e")
-    if not patched:
+    pins = {"assignment": ("resources.py", "f73922d7ad2033780583259e5c3887067f3775cd"),
+            "portfolio": ("strategy.py", "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e")}
+    original = {file:verify((II/"astra2"/file).read_bytes(),pin)
+                for file,pin in pins.values()}
+    if not changes:
         yield
         return
-    with tempfile.TemporaryDirectory(prefix="astra-g01-") as work:
+    with tempfile.TemporaryDirectory(prefix="astra-stage-") as work:
         source_dir = Path(work) / target
         shutil.copytree(II/"astra2", source_dir)
         args = ["git", "apply", "--no-index", "--whitespace=error"]
-        patch = str(ROOT/"patches/assignment.patch")
-        subprocess.run([*args, "--check", patch], check=True, cwd=work)
-        subprocess.run([*args, patch], check=True, cwd=work)
+        patches = [str(ROOT/"patches"/(change+".patch")) for change in changes]
+        subprocess.run([*args, "--check", *patches], check=True, cwd=work)
+        subprocess.run([*args, *patches], check=True, cwd=work)
         sys.path.insert(0, str(source_dir.parent))
         try:
             from astra2 import resources
             assert Path(resources.__file__).resolve() == (source_dir/"resources.py").resolve()
-            assert (source_dir/"resources.py").read_bytes() != original
+            for change in changes:
+                file=pins[change][0]
+                assert (source_dir/file).read_bytes() != original[file]
             yield
         finally:
             sys.path.pop(0)
-            subprocess.run([*args, "-R", patch], check=True, cwd=work)
-            assert (source_dir/"resources.py").read_bytes() == original
+            subprocess.run([*args, "-R", *patches], check=True, cwd=work)
+            for file,raw in original.items():
+                assert (source_dir/file).read_bytes() == raw
 
 
 CANON = "c40178fcf47db9aa1344ee78046975927d12654a"

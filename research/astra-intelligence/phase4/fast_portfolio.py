@@ -11,7 +11,13 @@ import lab
 import opportunity as prior
 
 
-def build(condition="len(eligible) >= 8"):
+ROUTE = ("(len(eligible) >= 8 and budget > reserve and\n"
+         "            sum(not (deps & ~done) and d <= budget - reserve and\n"
+         "                (x not in due or start + d <= due[x])\n"
+         "                for x, _, d, _, deps in eligible) >= 8)")
+
+
+def build(condition=ROUTE, *, historical=False):
     original, src = prior.build(True,True)
     lo = src.index("    # This additional digest")
     hi = src.index("    result = dict(scope=identity",lo)
@@ -22,7 +28,12 @@ def build(condition="len(eligible) >= 8"):
               "        return _sliced(bit, eligible, done, conflicts, bonus, need, due, start,\n"
               "                       budget - reserve, identity)\n")
     src=prior.change(src,anchor,branch+anchor)
-    helpers=(lab.ROOT/"astra4/planes.py").read_text()
+    if historical:
+        helpers = lab.source("2cbefc271885fa83f6db8cb259eccb335ed0e1ab",
+                             "research/astra-intelligence/phase4/astra4/planes.py",
+                             "5696c8e1b04befb344f253d185c978ca902c1d93").decode()
+    else:
+        helpers=(lab.ROOT/"astra4/planes.py").read_text()
     return original,src+"\n\n"+helpers[helpers.index("def _columns"):]
 
 
@@ -31,13 +42,13 @@ def variant(mode="hybrid"):
         return prior.variant(False,False)
     if mode=="ranked":
         return prior.variant(True,True)
-    condition={"always":"True","hybrid":"len(eligible) >= 8"}[mode]
+    condition={"always":"True", "hybrid":ROUTE, "first":"len(eligible) >= 8"}[mode]
     name="planes_"+mode
     if name not in sys.modules:
         package=types.ModuleType(name)
         package.__path__=[]
         sys.modules[name]=package
-        package.strategy=lab.module(name+".strategy",build(condition)[1].encode())
+        package.strategy=lab.module(name+".strategy",build(condition,historical=mode=="first")[1].encode())
         package.board=lab.module(name+".board",lab.verify((prior.ROOT/"board.py").read_bytes(),
                                                          prior.BOARD))
     return sys.modules[name]

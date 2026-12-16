@@ -1,6 +1,6 @@
 False
---- 
-+++ 
+--- original
++++ candidate
 @@ -13,9 +13,9 @@
    "basis": "DEV_ADVICE",
    "pin": "32815b947b79f04c910dd2b482a78c67a4c3f3cbc9919e8fa24b589cd0ec5852",
@@ -25,4 +25,3 @@ False
    ],
    "conditional_difference": 0,
    "missing": [],
-

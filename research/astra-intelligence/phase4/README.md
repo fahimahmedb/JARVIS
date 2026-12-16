@@ -95,3 +95,35 @@ python3 -I -B check.py test_assignment
 Médianes locales d’environ 50 µs par certificat, 60 µs pour les calculs S10 séparés et 33 µs pour l’enveloppe sur ces petits graphes. Appel conditionnel complet environ 429 µs par table. [Premier échec du banc](evidence/contingent-red.log), réserve supérieure au budget hors domaine de S10. Le banc écarte désormais ce cas impossible avant de lancer S10. Aucun changement de S10. [8 tests](evidence/contingent-tests.log) par `python3 -I -B check.py test_contingent` et [comparaisons](trial_contingent.py) par `python3 -I -B trial_contingent.py`.
 
 **Raccord.** M03 fournit l’objectif versionné, la même unité pour toutes les utilités terminales et les pertes irrécupérables, les acquis certifiés et le temps réellement restant **après** acquisition du signal. `Move.after` couvre chaque observation possible avec un `Window` par monde compatible ou une interdiction explicite. Les fenêtres ne chiffrent pas l’utilité. Le maintien de chaque engagement doit être attesté. En cas d’information manquante, de refus de maintien ou de topologie divergente, conserver UNKNOWN. Ne déduire aucun droit de la faisabilité temporelle. Relever à nouveau objectifs, conditions, droits et échéances avant tout usage. Pour le retrait, conserver S08 et son filtrage conservateur. L’intégration opérationnelle et les gains de mission restent inconnus.
+
+## B02/C02/H/F01 · M03 et M02 avec R09 et M01 · REPAIR READY_FOR_INTEGRATION en DEV
+
+Le [recadrage OWNER](https://github.com/fahimahmedb/JARVIS/commit/f4c015a3) renforce la livraison du cerveau M02 et la restauration transverse. C1 reste leur priorité. Ce lot prépare un incrément utilisable en copie par les titulaires. Aucun accès aux services et aucun changement de C2. [Plan](PLAN.md) antérieur `ceadcffb`, essai initial et extension `2cbefc27`.
+
+**Livrable.** [Diff autonome](patches/portfolio.patch) sur le blob Astra II `37b5a6e3e5b631ede7cb9b7160a07f8571165e9e`. Il incorpore les changements M03/R09 de [la variante III](../phase3/opportunity.py) comme repli. Ne pas empiler les deux patches. Le [générateur](fast_portfolio.py) injecte [les fonctions calculatoires](astra4/planes.py) après les validations existantes. Aucune nouvelle dépendance en exécution. Les résultats restent des avis sans autorisation. Préserver la limite de quatorze lignes.
+
+**Principe.** [Rinfret, O’Neil et O’Neil 2001](https://doi.org/10.1145/375663.375669) motivent le calcul par plans de bits. Chaque bit d’un entier représente un sous-ensemble de travaux. Les retenues arithmétiques ne mélangent jamais deux sous-ensembles. Une récompense négative est transformée en gain sur le complément avec décalage constant. Sans échéance, toute sélection de tâches admissibles fermée pour les prérequis, conflits exclus et budget respecté, peut être ordonnée sur le graphe acyclique. Avec échéances, propager les ensembles accessibles par ajout d’une seule tâche terminée avant sa date. L’état vide de travaux nouveaux contient les acquis. Les masques du meilleur score donnent tous les optimums et les coûts d’opportunité sans refaire l’optimisation.
+
+**Challenge.** [Premier échec, ordre inversé](evidence/planes-order-red.log). Le programme d’origine garde le premier prédécesseur atteint, donc la ligne de plus grand indice comme dernier ajout admissible. Après correction, [4 128 sorties sérialisées identiques](evidence/planes-cases.json), dont 200 contrôles indépendants par permutations. [Première règle de sélection](evidence/planes-bench.json), régression sur la chaîne. [Douze profils complémentaires](evidence/pressure.json), dont le budget 7 à 14 tâches identiques. Les 3 432 optimums de même durée coûtaient 49,05 ms en reconstruisant séparément chaque plan contre 22,57 ms pour R09. La variante finale remonte en commun les prédécesseurs canoniques des gagnants, puis descend par ordre lexical, 0,61 ms sur ce cas. Le sélecteur exploratoire privilégie cette variante à partir de huit tâches immédiatement possibles. Il manque le gain de l’éventail à racine unique, environ 17,47 contre 0,78 ms si la variante était forcée. Aucune prétention de routage optimal. Deux tests additionnels avaient aussi omis les champs optionnels dans l’oracle par permutations. Le banc leur applique désormais les valeurs par défaut de II.
+
+**[Lecteur M03 complet](evidence/planes-wal.json).** Même graphe Hermes et tables épinglés sur SQLite WAL en copie, huit rotations, deux mesures de pic Python séparées. 00 désigne la référence sans réduction R09, 01 la variante R09 avec partage d’états, 11 les plans de bits forcés, 10 le choix conditionnel final.
+
+| Profil | III 01 ms | IV 10 ms | Pic Python 01 → 10, octets |
+|---|---:|---:|---:|
+| Petit | 0,344 | 0,354 | 15 666 → 14 930 |
+| Chaîne | 1,143 | 1,128 | 26 042 → 27 426 |
+| Dense | 31,313 | 1,220 | 4 138 742 → 127 558 |
+| Égalités | 26,714 | 0,950 | 4 144 022 → 107 550 |
+| Obligations | 33,369 | 1,246 | 3 991 394 → 127 650 |
+
+**D01.** [Même échange M02 et mêmes cinq réponses](evidence/consumption.json) sur le double SQLite de III, dont ACCEPT, révision avec et sans codes, manque de place et référence incohérente. Temps de revue seul pour ACCEPT 66,61 → 5,77 ms. Le calcul préalable de référence par énumération coûte encore environ 250 à 271 ms, séparément. Ne pas assimiler cette durée à l’inférence. [34 tests II et III](evidence/consumption-tests.log) avec les deux patches appliqués ensemble puis retirés, [6 tests nouveaux](evidence/planes-tests.log). M03 peut confirmer la fréquence des profils, et M02 tester les deux bras sur une transaction admissible. Aucune activation. Retrait dans la copie par `git apply -R`, toujours vérifié par [lab.py](lab.py).
+
+```sh
+python3 -I -B fast_portfolio.py | cmp - patches/portfolio.patch
+python3 -I -B trial_planes.py
+python3 -I -B cost_planes.py
+python3 -I -B pressure.py
+python3 -I -B consume.py regression
+python3 -I -B consume.py
+python3 -I -B check.py test_planes
+```
