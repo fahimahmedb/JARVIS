@@ -1,0 +1,61 @@
+{
+  "status": "PRE_REGISTERED_NOT_RUN",
+  "type": "synthetic_astra_calibration_metric_denominator_test",
+  "question": "With unequal origin coverage, can one weight vector aggregate Brier, coverage and conditional risk correctly?",
+  "hypotheses": {
+    "H0": "population weights are sufficient for Brier, coverage and conditional risk after abstention",
+    "H1": "Brier and coverage use all assigned rows, while conditional risk uses answered rows; unequal coverage makes one common weight vector incorrect"
+  },
+  "source_pins": {
+    "main": "a4b6477765ea68a582e26a22e2b3890a1314e4f9",
+    "etat_blob": "4ee89cbb86fa01b08664764aacec07760607f005",
+    "astra_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+    "evaluation_py_blob": "12b8d1c297594f691a1350aa58c685b1d6af3fb7",
+    "calibration_function_sha256": "dc2b5718f44da91823c6e42d13de5a030b2279461c15fffbebc08b55fe09b9a2",
+    "strategy_py_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+    "require_function_sha256": "e8266987203d9b2be14a7bc4976d55795744d149748b4f8d27ebf9c148b9cabe",
+    "prior_r08_origin_calibration_branch": "support/r08-origin-calibration-provenance-repair-20261216",
+    "prior_r08_origin_calibration_head": "5c321e45883c99f7b9fe1117f91ee6e3899975de",
+    "prior_r08_origin_calibration_receipt_blob": "44832716ffe7f437a7e0ab4c6e2733bc769b6783",
+    "prior_r08_origin_calibration_results_blob": "7ae0bc1d23fe2a2bbeedab38f5d2bab10fc0b4e2",
+    "prior_m06_review_head": "0e7b84909cedf1a5f936b42ea8fc82bb465a482e",
+    "prior_m06_recheck_head": "76222aea6306033ca9364fe9e49566a228f35aac"
+  },
+  "threshold": [7, 10],
+  "origins": {
+    "A": {"n": 900, "answered": 810, "correct_answered": 729, "errors_answered": 81, "abstained": 90, "brier_sum": [423, 5]},
+    "B": {"n": 100, "answered": 20, "correct_answered": 10, "errors_answered": 10, "abstained": 80, "brier_sum": [10, 1]}
+  },
+  "target": {
+    "brier_denominator": "all_assigned_rows",
+    "coverage_denominator": "all_assigned_rows",
+    "risk_denominator": "answered_rows_only",
+    "population_weights": {"A": [9, 10], "B": [1, 10]},
+    "answered_weights": {"A": [81, 83], "B": [2, 83]}
+  },
+  "expected": {
+    "A_brier": [47, 500],
+    "B_brier": [1, 10],
+    "pooled_brier": [473, 5000],
+    "A_risk": [1, 10],
+    "B_risk": [1, 2],
+    "pooled_risk": [91, 830],
+    "pooled_coverage": [83, 100],
+    "population_weighted_naive_risk": [7, 50],
+    "naive_risk_minus_pooled_risk": [63, 2075],
+    "answered_weighted_naive_brier": [3907, 41500],
+    "pooled_brier_minus_answered_weighted_brier": [189, 415000],
+    "equal_coverage_control_risk": [7, 50]
+  },
+  "criteria": {
+    "naive_risk_difference_at_least": [1, 50],
+    "wrong_brier_weight_difference_at_least": [1, 2500],
+    "equal_coverage_control_matches": true,
+    "all_answered_zero_returns_unknown": true,
+    "permutation_invariance": true,
+    "source_sha256_verified": true,
+    "promotion": false
+  },
+  "execution_authorized": false,
+  "promotion": false
+}
