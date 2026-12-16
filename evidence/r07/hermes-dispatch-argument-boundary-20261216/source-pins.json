@@ -1,0 +1,67 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "role": "R07",
+  "branch": "support/r07-hermes-dispatch-argument-boundary-20261216",
+  "base": {
+    "branch": "main",
+    "commit": "1bd73702ba8a622f3626773f309a7bc0490bb520",
+    "message": "docs(M05): record projection fixture reconciliation receipt",
+    "ETAT_blob": "e49f69f6700e36824c2325c8f4bee82e36e79f06",
+    "MANDAT_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "AGENTS_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
+    "ROADMAP_blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+    "R07_role_blob": "0cf06cb40f7456ce5ca2d4ba09b0d61eb9e7addd"
+  },
+  "sources": {
+    "hermes_agent": {
+      "repository": "NousResearch/hermes-agent",
+      "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+      "files": {
+        "tools/registry.py": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+        "tools/arg_validation.py": "d1084f91c1c7c5f24e129d0b8a407d164aa27288"
+      }
+    },
+    "jarvis": {
+      "files": {
+        "jarvis/hermes_document.py": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+        "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
+      }
+    }
+  },
+  "prior_R07_receipts_reused_without_replay": [
+    "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755404459",
+    "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755618198"
+  ],
+  "execution": {
+    "command": "/opt/pyvenv/bin/python -I -B -S witness.py",
+    "runtime": "CPython 3.13.5",
+    "platform": "Linux-6.18.64-x86_64-glibc2.41",
+    "exit_code": 0,
+    "stderr": "empty",
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "nominal_reads": 5,
+    "refused_before_read": 21,
+    "handler_calls": 25,
+    "reader_callbacks": 5,
+    "witness_bytes": 14858,
+    "witness_sha256": "fe702a8da46c4780ae4effcf684b68f21a05a6d6f7daccfe64132b341c616aa9",
+    "witness_git_blob_sha1": "4e7647b437b3c390c0c9a0585f0d352cc2b07743",
+    "gzip_bytes": 4143,
+    "gzip_sha256": "00c7a6d122b95db8e62a3b997d272856a0d9f28fe32807fe994d32b64bf8f0f7",
+    "base64_bytes": 5524,
+    "base64_sha256": "ef0ff276404ba70832c723fb2194de8821d0da5db20d22fed44f180bd0382220",
+    "base64_git_blob_sha1": "aba9b522527cd254c49e5f3c8a1b05d39488d571"
+  },
+  "scope": {
+    "witness_kind": "source-derived function slices",
+    "full_hermes_import": false,
+    "full_jarvis_import": false,
+    "controller_or_transport_executed": false,
+    "network_or_credentials_used": false,
+    "real_project_or_model_used": false,
+    "oracle_quant_or_iphone_used": false,
+    "provider_schema_enforcement_proven": false
+  }
+}
