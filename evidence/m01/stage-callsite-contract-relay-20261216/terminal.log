@@ -1,0 +1,12 @@
+Python 3.13.5
+2f3428b761e0d488baba1c89fcc433bb1a407d6b
+afd0f93f147eaecac6fab6490d0294d8caa3127d
+test_log_guard_wiring (test_oracle_stage_callsite_contract.StageCallsiteContractTests.test_log_guard_wiring) ... ok
+test_quant_guard_wiring (test_oracle_stage_callsite_contract.StageCallsiteContractTests.test_quant_guard_wiring) ... ok
+test_text_helper_rejects_missing_duplicate_or_reordered_labels (test_oracle_stage_callsite_contract.StageCallsiteContractTests.test_text_helper_rejects_missing_duplicate_or_reordered_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+EXIT=0
