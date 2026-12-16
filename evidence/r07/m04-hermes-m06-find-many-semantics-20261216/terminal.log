@@ -1,0 +1,101 @@
+Process started with PID 88566 (shell: /bin/zsh)
+Initial output:
+{
+  "status": "PASS_SCOPE_EXACT_M04_HERMES_M06_MODULES",
+  "exact_modules": [
+    "jarvis.core",
+    "jarvis.model",
+    "jarvis.memory",
+    "jarvis.github_document",
+    "jarvis.hermes_document",
+    "jarvis.m04_controller",
+    "tools.recovered_skill_guards",
+    "tools.m06_l10_receipt_dev",
+    "tools.m06_l10_transferred_receipt_dev",
+    "tools.m06_l10_native_find_dev",
+    "tools.registry",
+    "tools.arg_validation"
+  ],
+  "manifest_pinned_citations_loaded": true,
+  "nominal_receipt": {
+    "source_id": 1,
+    "url": "https://fixture.invalid/synthetic/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/fixture.md",
+    "text_sha256": "41a796bae2460cfc7cc0e6e86e3b95b9e9617408c20a72e4ed7dd02f2adee3e9",
+    "quote": "alpha alpha beta",
+    "scope": "BOUND_TEXT_ONLY",
+    "project": "synthetic",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "path": "fixture.md",
+    "blob": "8f0f628d714c9218b3527050051b15d840285ce1",
+    "line": 7,
+    "context": "alpha alpha beta beta gamma delta.",
+    "claim_status": "UNKNOWN",
+    "authority_granted": false,
+    "controller_coverage": "COMPLETE_VERIFIED",
+    "model_coverage": "EXCERPTS_ONLY",
+    "quote_visible_in_verified_excerpt": true,
+    "verified_search_query": "alpha",
+    "verified_batch_query_count": 2
+  },
+  "find_many_semantics": {
+    "alpha": {
+      "matching_lines": 5,
+      "shown": 3,
+      "omitted": 2,
+      "lines": [
+        4,
+        5,
+        7
+      ]
+    },
+    "beta": {
+      "matching_lines": 2,
+      "shown": 2,
+      "omitted": 0,
+      "lines": [
+        6,
+        7
+      ]
+    },
+    "beta_occurrences_in_returned_excerpts": 4,
+    "beta_match_records": 2,
+    "omitted_zero_is_occurrence_exhaustiveness": false
+  },
+  "unknown_arg": "REFUSED_BEFORE_TRANSPORT",
+  "duplicate_find_many": "REFUSED_BEFORE_TRANSPORT",
+  "bool_index": "REFUSED_BEFORE_TRANSPORT",
+  "bare_thread": "REFUSED_WITHOUT_SESSION_CONTEXT",
+  "propagated_thread": "PASS_WITH_SESSION_CONTEXT",
+  "escaped_callback": "DOCUMENT_REVOKED",
+  "project_mismatch": "DOCUMENT_CONTROLLER_PROJECT_SCOPE",
+  "entry_revocation": "DOCUMENT_REVOKED",
+  "revocation_during_read": "REFUSED_NO_PROJECTION",
+  "m06_final_revocation": "TRANSFER_AUTHORITY_NOT_CURRENT",
+  "m06_final_current_checks": 8,
+  "transport_constructions": 2,
+  "synthetic_get_calls": 13,
+  "synthetic_blob_reads": 3,
+  "m03_authority": "SYNTHETIC_FIXTURE_ONLY",
+  "transport": "SYNTHETIC_GET_JSON_DOUBLE; actual GitHubDocumentReader",
+  "claim_status": "UNKNOWN",
+  "authority_granted": false,
+  "limits": [
+    "No full package import, no actual GhReadOnlyGet, no network or credential",
+    "M03 scope is a synthetic tuple, not trusted origin proof",
+    "No real project, Oracle, Quant, model, or iPhone path"
+  ]
+}
+
+✅ Process 88566 has finished execution
+
+📊 Timing Information:
+  Exit Reason: process_exit
+  Total Duration: 332ms
+  Time to First Output: 307ms
+  Output Window: 0ms
+
+  Output Events (1 total):
+    [1] +307ms | stdout | 2755b
+       "{\n  "status": "PASS_SCOPE_EXACT_M04_HERMES_M06_MOD"
+
+NUMERIC_EXIT_CODE=NOT_EXPOSED_BY_TOOL

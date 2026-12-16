@@ -1,0 +1,136 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "branch": "support/r07-m04-hermes-m06-find-many-semantics-20261216",
+  "base_main": {
+    "sha": "104bf80989f5a0ff3a34e543c6d7324dd1494bfb",
+    "etat_blob": "84ffb9c9b0a7f3e39b2d8e9e9d8b8bfbdbb4d1f4"
+  },
+  "current_main_at_reconciliation": {
+    "sha": "295c7fdeb27115f677236290044d326201dc8fb4",
+    "etat_blob": "98e78d54e31bc81ad564b78e8be47fb484548482"
+  },
+  "main_delta_after_branch_base": {
+    "ahead_by": 2,
+    "changed_paths": [
+      "ETAT.md",
+      "evidence/m06/f29-unique-registry-scope-consumer-review-20261216/RECEIPT.md"
+    ],
+    "product_source_changes": 0,
+    "action": "No rebase; evidence-only branch; tested source pins unchanged."
+  },
+  "test_source_snapshot_main": "0c5d81ee1cedcb9c89017825e8e235b725b1bd4a",
+  "source_delta_since_test_snapshot": {
+    "changed_paths": [
+      "ETAT.md",
+      "evidence/m06/r07-source-derived-bridge-reconciliation-20261216/RECEIPT.md",
+      "evidence/m06/f29-unique-registry-scope-consumer-review-20261216/RECEIPT.md"
+    ],
+    "product_source_changes": 0
+  },
+  "execution": {
+    "timestamp_local": "2026-12-16 03:23:24 CET",
+    "timestamp_utc": "2026-12-16T02:23:24Z",
+    "pid": 88566,
+    "command": "python3 -I -B -S integrated_exact_m04_m06_find_many.py",
+    "runtime": "CPython 3.13.7",
+    "os": "macOS / Darwin",
+    "uid": 501,
+    "duration_ms": 335,
+    "process_status": "process_exit",
+    "numeric_exit_code": "NOT_EXPOSED_BY_TOOL",
+    "output_text_bytes": 3108,
+    "observed_result": "PASS_SCOPE_EXACT_M04_HERMES_M06_FIND_MANY_SEMANTICS",
+    "qualification_status": "NOT_ADMITTED_CURRENT_GATE; DO_NOT_COUNT_AS_PASS"
+  },
+  "witness": {
+    "path": "evidence/r07/m04-hermes-m06-find-many-semantics-20261216/integrated_exact_m04_m06_find_many.py",
+    "git_blob": "c6d3877f7916eac5ac7332530fd95145273d3a74",
+    "sha256": "458d9f31c5a41fe005cc7ba8d697992e9e5fc246e77a9653db73c5eca255eea3",
+    "bytes": 17427
+  },
+  "terminal": {
+    "path": "evidence/r07/m04-hermes-m06-find-many-semantics-20261216/terminal.log",
+    "git_blob": "4cf372195785b42f49811d35adf9bf7d513b84cb",
+    "encoding": "UTF-8 tool-history transcript",
+    "bytes": 3147,
+    "source": "Prior run output captured from remote tool history; numeric exit code not exposed."
+  },
+  "sources": {
+    "m04_controller_candidate": {
+      "branch": "m04/controller-m03-project-binding-20261216",
+      "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+      "blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+      "sha256": "27effdd6298bcac41bd3b8f6982b3d250e2a5e44d6b6e5c0318777884ef91ed9"
+    },
+    "m04_binder_main_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "hermes_upstream_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "hermes_registry_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+    "hermes_arg_validation_blob": "d1084f91c1c7c5f24e129d0b8a407d164aa27288",
+    "m06_native_find_blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+    "all_14_source_files_checked_by_witness": true
+  },
+  "m06_reviews": {
+    "f29_find_many": {
+      "main": "0c5d81ee1cedcb9c89017825e8e235b725b1bd4a",
+      "receipt_blob": "ebe028bf6b9b7d2cb4d8c5c1a17f0b3f8e9c2a15"
+    },
+    "trusted_scope": {
+      "main": "fe6487e60e85ff9986e81048d48b505b9722acd1",
+      "receipt_blob": "2fa6e98fca16c8d1e8625b7c21a9549bddc69de9"
+    },
+    "unique_registry_scope": {
+      "main": "295c7fdeb27115f677236290044d326201dc8fb4",
+      "commit": "295c7fdeb27115f677236290044d326201dc8fb4",
+      "commit_date_utc": "2026-12-16T02:24:20Z",
+      "receipt_blob": "58eb4ebacbd17b7f529c5c7ebd616925b186696c",
+      "decision": "BLOCK_M04_UNIQUE_REGISTRY_SCOPE_NOT_PROVIDED / PARK_NATIVE_BINDER_EXECUTION"
+    }
+  },
+  "m06_cas_candidate": {
+    "branch": "m06/f29-owned-entry-cas-fix-20261216",
+    "commit": "2101663bb80de57fbfdabaffd86a992ddd7ced3f",
+    "receipt_blob": "e83c00bf331d6d45978d60a8155d7594b480f09a",
+    "candidate_binder_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a"
+  },
+  "observed_find_many": {
+    "alpha": {
+      "matching_lines": 5,
+      "shown": 3,
+      "omitted": 2,
+      "returned_lines": [
+        4,
+        5,
+        7
+      ]
+    },
+    "beta": {
+      "matching_lines": 2,
+      "shown": 2,
+      "omitted": 0,
+      "returned_lines": [
+        6,
+        7
+      ]
+    },
+    "beta_occurrences_in_returned_excerpts": 4,
+    "beta_match_records": 2,
+    "interpretation": "One first match per line; omitted counts matching lines not shown, not occurrences."
+  },
+  "qualification": {
+    "result": "OBSERVED_ONLY_NOT_ADMITTED",
+    "reason": "The native binder was invoked with caller-supplied synthetic scope; M04 candidate does not own/provide a unique registry scope.",
+    "no_trusted_m03_scope": true,
+    "no_scope_exclusivity_or_same_scope_re_registration_test": true,
+    "no_live_network_or_credentials": true,
+    "no_real_project_or_oracle_or_quant": true
+  },
+  "concurrency_observation": {
+    "separate_process_path": "/tmp/jarvis-r07-hermes-exact-callback-20261216",
+    "observed_runs_local": [
+      "2026-12-16 03:23:23 CET",
+      "2026-12-16 03:23:42 CET"
+    ],
+    "old_chat_activity": "UNKNOWN",
+    "no_shared_scratch_modified": true
+  }
+}
