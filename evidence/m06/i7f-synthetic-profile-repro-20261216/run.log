@@ -1,0 +1,18 @@
+test_agents_default_protected_mandat_needs_extra_pattern (__main__.I7FReproTests.test_agents_default_protected_mandat_needs_extra_pattern) ... ok
+test_corrupt_usage_sidecar_foreground_open_background_closed (__main__.I7FReproTests.test_corrupt_usage_sidecar_foreground_open_background_closed) ... ok
+test_posix_mode_0400_blocks_0600_allows_same_uid_write (__main__.I7FReproTests.test_posix_mode_0400_blocks_0600_allows_same_uid_write) ... ok
+test_protected_instruction_config_defaults_on_and_fails_safe (__main__.I7FReproTests.test_protected_instruction_config_defaults_on_and_fails_safe) ... ok
+test_terminal_guard_misses_dynamic_target_and_synthetic_write_succeeds (__main__.I7FReproTests.test_terminal_guard_misses_dynamic_target_and_synthetic_write_succeeds) ... ok
+test_terminal_guard_refuses_literal_locked_skill_path (__main__.I7FReproTests.test_terminal_guard_refuses_literal_locked_skill_path) ... ok
+test_write_approval_gate_defaults_off_and_fails_off_on_error (__main__.I7FReproTests.test_write_approval_gate_defaults_off_and_fails_off_on_error) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.016s
+
+OK
+PYTHON=3.13.5
+PLATFORM=linux
+EUID=65534
+SCOPE=SOURCE_SLICED_SYNTHETIC_PROFILE_ONLY
+
+EXIT=0
