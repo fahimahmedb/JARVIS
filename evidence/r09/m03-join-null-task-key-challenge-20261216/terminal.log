@@ -1,0 +1,13 @@
+ENV python=3.13.5 sqlite=3.46.1
+SUBJECT_GIT_BLOB_SHA1=b26f4456b904b5b249bda7d2eb5d4aed7572ba15
+SCHEMA: exact DDL copied from jarvis/core.py blob c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+CASE valid_task null_task_rows=0 integrity=ok fk_violations=0 baseline=PASS current_join=PASS sentinel_fix=PASS EXPECTED=PASS RESULT=PASS
+CASE single_null_task null_task_rows=1 integrity=ok fk_violations=0 baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE current_join=PASS sentinel_fix=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE EXPECTED=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE RESULT=PASS
+CASE single_null_task_with_null_event null_task_rows=1 integrity=ok fk_violations=0 baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE current_join=PASS sentinel_fix=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE EXPECTED=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE RESULT=PASS
+CASE valid_plus_null_task null_task_rows=1 integrity=ok fk_violations=0 baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE current_join=PASS sentinel_fix=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE EXPECTED=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE RESULT=PASS
+CASE two_null_task_rows null_task_rows=2 integrity=ok fk_violations=0 baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE current_join=PASS sentinel_fix=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE EXPECTED=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE RESULT=PASS
+CASE empty_tasks null_task_rows=0 integrity=ok fk_violations=0 baseline=PASS current_join=PASS sentinel_fix=PASS EXPECTED=PASS RESULT=PASS
+PASS_SCOPE_R09_JOIN_NULL_PRIMARY_KEY_CHALLENGE=6/6
+FINDING_CURRENT_JOIN_SKIPS_NULL_TASK_ID=CONFIRMED
+FIX_SENTINEL_RESTORES_BASELINE_REFUSAL=CONFIRMED
+PRODUCT_SOURCE_CHANGED=NO PRODUCT_TESTS=NOT_RUN ORACLE=NOT_ACCESSED QUANT=NOT_ACCESSED
