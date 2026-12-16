@@ -1,7 +1,7 @@
-COMMAND: /opt/pyvenv/bin/python -I -B -S m06_f29_registry_method_slice.py
+COMMAND: /opt/pyvenv/bin/python -I -B -S m06_f29_registry_method_slice_verified.py
 PYTHON: 3.13.5
 PLATFORM: linux
-SCRIPT_SHA256: ae799278d49233a61db840613b98ee52e98dcbafda8602b77d68ff6cad4b0023
+SCRIPT_SHA256: 3397df448358479e1cae0575a2292c14757e882b8c89ed570dad11ecd5754641
 CANDIDATE_FUNCTION_SHA256: e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80
 EXIT: 0
 STDOUT:
@@ -17,6 +17,6 @@ test_replacement_between_cleanup_snapshot_and_cas_is_preserved (__main__.PinnedR
 test_same_handler_same_schema_replacement_before_first_snapshot_exposes_residual (__main__.PinnedRegistryMethodSliceTests.test_same_handler_same_schema_replacement_before_first_snapshot_exposes_residual) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.003s
+Ran 6 tests in 0.004s
 
 OK
