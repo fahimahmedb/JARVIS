@@ -1,0 +1,11 @@
+test_common_schema_is_valid_in_both_drafts (__main__.PortableSchemaTests.test_common_schema_is_valid_in_both_drafts) ... ok
+test_empty_eligibility_still_parks_without_authority (__main__.PortableSchemaTests.test_empty_eligibility_still_parks_without_authority) ... ok
+test_one_a_one_b_permutations_align_with_normalized_handler (__main__.PortableSchemaTests.test_one_a_one_b_permutations_align_with_normalized_handler) ... ok
+test_order_permutation_preserves_reference_decision (__main__.PortableSchemaTests.test_order_permutation_preserves_reference_decision) ... ok
+test_strict_fields_and_types_stay_aligned (__main__.PortableSchemaTests.test_strict_fields_and_types_stay_aligned) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK
+python=3.13.5 jsonschema=4.26.0
