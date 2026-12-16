@@ -1,0 +1,22 @@
+$ python3 --version
+Python 3.13.5
+$ python3 -m py_compile ti08_deadline_contract.py test_ti08_deadline_contract.py
+py_compile exit: 0
+$ python3 -m unittest -v test_ti08_deadline_contract
+test_declared_but_unverified_finish_is_unknown (test_ti08_deadline_contract.TI08DeadlineContractTests.test_declared_but_unverified_finish_is_unknown) ... ok
+test_hard_deadline_verified_after_limit_fails (test_ti08_deadline_contract.TI08DeadlineContractTests.test_hard_deadline_verified_after_limit_fails) ... ok
+test_hard_deadline_verified_before_limit_passes (test_ti08_deadline_contract.TI08DeadlineContractTests.test_hard_deadline_verified_before_limit_passes) ... ok
+test_invalid_finish_timestamp_is_unknown (test_ti08_deadline_contract.TI08DeadlineContractTests.test_invalid_finish_timestamp_is_unknown) ... ok
+test_low_human_effort_does_not_mask_hard_miss (test_ti08_deadline_contract.TI08DeadlineContractTests.test_low_human_effort_does_not_mask_hard_miss) ... ok
+test_soft_miss_with_preregistered_penalty_is_reported_separately (test_ti08_deadline_contract.TI08DeadlineContractTests.test_soft_miss_with_preregistered_penalty_is_reported_separately) ... ok
+test_soft_miss_without_preregistered_penalty_is_unknown_policy (test_ti08_deadline_contract.TI08DeadlineContractTests.test_soft_miss_without_preregistered_penalty_is_unknown_policy) ... ok
+test_untrusted_clock_or_time_provenance_is_unknown (test_ti08_deadline_contract.TI08DeadlineContractTests.test_untrusted_clock_or_time_provenance_is_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+unittest exit: 0
+$ git hash-object ti08_deadline_contract.py test_ti08_deadline_contract.py
+5715b61ab2f608c59db0961d247ef4b2e2e47dec
+dcd74cbc78fc0adcd17b20726136588e0bd9c48b
