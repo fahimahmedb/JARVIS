@@ -1,0 +1,41 @@
+def _known(groups, principal):
+    deps = groups[principal]
+    require(type(deps) is frozenset and deps and all(map(label,deps)))
+    return deps
+
+
+def corroborate(key, claims, versions, *, now, minimum, roots, verified):
+    """Primary evidence may share upstream dependencies. A partial overlap
+    cannot be counted as two independent corroborations. No majority vote.
+    """
+    base=dict(execution_authorized=False, promotion=False)
+    try:
+        require(type(verified) is frozenset and type(roots) is dict)
+        initial=reconcile(key,claims,versions,now,minimum)
+        if initial["status"]!="SUPPORTED":
+            return dict(base,status=initial["status"])
+        valid=tuple(c for c in claims if c.key==key and c.visible and c.valid_until>now
+                    and versions.get(c.source)==c.version)
+        require(all(c.source in verified for c in valid))
+        families={c.basis:_known(roots,c.basis) for c in valid}
+        # Find a fully disjoint witness rather than grouping transitively:
+        # A intersects B and B intersects C does not imply A intersects C.
+        if len(families)>14:
+            return dict(base,status="UNKNOWN")
+        groups=sorted(families)
+
+        def find(start, used, remaining):
+            if not remaining:
+                return ()
+            for j in range(start,len(groups)-remaining+1):
+                g=groups[j]
+                if not used.isdisjoint(families[g]):
+                    continue
+                other=find(j+1,used|families[g],remaining-1)
+                if other is not None:
+                    return (g,)+other
+            return None
+        witness=find(0,frozenset(),minimum)
+        return dict(base,status="SUPPORTED" if witness else "SHARED_ORIGIN",witness=witness)
+    except (ValueError,TypeError,KeyError,IndexError,AttributeError):
+        return dict(base,status="UNKNOWN")

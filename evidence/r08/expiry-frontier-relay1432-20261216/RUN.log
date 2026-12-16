@@ -1,0 +1,9 @@
+Python 3.13.5
+PIN strategy.part aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN evidence.part f69ed0e52eb2e83efac8e9129be25c50ef8db44a
+PIN team.part 92dc437d382e02aaa49f6432d224ebdc920e6118
+GRID 26244 nominal_supported 10611 alternative_witness_extends 4383 oracle_ticks 104976
+ALTERNATE_WITNESS first=1 frontier=3
+TARGETED 11/11 assertions groups PASS
+PASS_SCOPE_FIXED_SNAPSHOT_EXPIRY_FRONTIER_DEV; elapsed_test_seconds=0.804
+EXIT=0
