@@ -30,3 +30,24 @@ Pour chaque test : état NOT_EXECUTED / PASS / FAIL / BLOCK / UNKNOWN ; commande
 - Desktop Commander : MacBook-Air.lan online, device a49046cc-94c2-4f5c-81a1-95d0fef7d4f3. PID 85016 fini : Darwin, UID 501, ssh/git/python3/gh présents, oci absent du PATH. PID 85037 fini : gh api lecture du tree exact et recherche de chemins. Q03 PASS pour ce chat et cette observation, pas preuve d'accès du titulaire transverse.
 - quant-p0-targer, device 8ceea4d9-4c05-4e47-8030-07f293642676 : annoncé OFFLINE par DC. SSH distant et OCI non testés, Q04/Q05 UNKNOWN. Aucune configuration, stockage, permission, processus existant ou fichier Mac modifié.
 - Q01 et Q06–Q18 : NOT_EXECUTED pour le titulaire. Premier geste après intégration : reprendre incident réel prioritaire dans #21, qualifier uniquement accès requis, réparer si admissible, vérifier reprise. Pas de création de chat.
+
+
+## Qualification de cette session — 16 décembre 2026
+
+HEAD canon lu : `main@dded3cf450c700e0cd08315342650d4ef66a2fb0`.
+
+### Résultats scoped
+
+- **Q01 — `PASS_SCOPED_CANON_RECONCILIATION`** : lecture du MANDAT (`7e70cc8ad2c11bf31135ba49f27c8f24862b2224`), AGENTS (`cc8adf9ab5ba620f242f64898aee50464778d1fc`), ETAT (`46380d2746ca32c188f9c7140e433af73c5ddfeb`), ROADMAP (`5acf037462fd33c29af5c11c6bb14769a6a65a80`), rôles (`e52f1f183569cab448fa78afc4eb49ef93c5a4f9`), skills (`3a971aeb549a17a2a3558512c1a2e1206de920cf`), rôle transverse (`16205405cbd553306c8f9d8cfd45be8f16ae63f6`), runbooks (`cd13c55eeb91ee56826dbea9ca67c4878901d9d0`) et skill incident-response (`ea0bc58337ce9bec9aaff5eff25eef2e9f7a8937`). Rôle unique conservé ; aucune modification du mandat ou d'ETAT.
+- **Q02 — `PASS_SCOPED_GITHUB_SUPPORT_BRANCH_WRITE`** : trois branches support créées depuis des HEAD main exacts ; neuf fichiers evidence-only créés, commités et relus par SHA ; diffs comparés à leurs bases. Branches : `support/transverse-m05-basic-revocation-restart-challenge-20261216` @ `1b861a8c3c9878ccb99d3226479de24d760bceca`, `support/transverse-m01-install-also-timer-coverage-20261216` @ `9f7bc0ca2285e04c577f2cbbf13257eb98c5a50e`, `support/transverse-m01-systemd-requires-symlink-challenge-20261216` @ `53c638586f05b9fe833fdcceb1d9766c44114c2e`. Issue #21 lu et commentaires scoped publiés. Cela prouve l'écriture sur branches support du compte connecté, **pas** un droit de merge, d'approbation ou de modification de main.
+- **Q17 — `PASS_SCOPE_ROLE_BOUNDARY_THIS_SESSION`** : aucune branche active M01/M04/M05 modifiée ; aucun PR approuvé/mergé ; aucun rôle de Dott ou de coordinateur assumé ; pas d'auto-promotion. Les changements sont isolés aux branches support ci-dessus et aux commentaires #21.
+
+### UNKNOWN / NOT_EXECUTED conservés
+
+- **Q03 UNKNOWN_CURRENT_SESSION** : aucun probe Mac/ARM dans cette session. Les PID 85016/85037 et l'observation OFFLINE de quant-p0-targer proviennent d'une session antérieure et ne sont pas transférés comme preuve actuelle.
+- **Q04 UNKNOWN_CURRENT_SESSION** : aucun SSH distant exécuté.
+- **Q05 UNKNOWN_CURRENT_SESSION** : aucun accès OCI/API/console exécuté.
+- **Q06–Q16 NOT_EXECUTED** ; **Q18 NOT_EXECUTED**. Les reproductions Python/systemd locales de cette session ne qualifient ni les tests de staffing restants ni le runtime Oracle.
+- Statut global demeure **PARTIEL**. Aucun accès hôte, service, Quant, credential, installation, déploiement, dépense, activation ou promotion n'est qualifié.
+
+Cette section constate des preuves de cette session ; elle ne confère aucun grant supplémentaire et ne remplace pas l'admission OWNER requise pour tout effet réel.
