@@ -22,7 +22,7 @@
         "semantic"
       ],
       "false_positives": [
-        "case-sensitive-distinct"
+        "namespace-distinct"
       ],
       "fn": 6,
       "fp": 1
@@ -93,6 +93,11 @@
       "fn": 3,
       "fp": 1
     }
+  },
+  "criteria": {
+    "candidate_passes": false,
+    "zero_false_negatives": false,
+    "zero_false_positives": false
   },
   "decision": "REJECT_TEXT_NORMALIZATION_AS_FAMILY_IDENTITY",
   "execution_authorized": false,
