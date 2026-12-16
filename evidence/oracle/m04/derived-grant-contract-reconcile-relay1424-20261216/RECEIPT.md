@@ -1,0 +1,13 @@
+# M04 — single-lease contract reconciliation, 16 Dec 2026 relay 14:24 CET
+
+**PASS_SCOPE_M04_DOCSTRING_ONLY_RECONCILIATION / PARK_DISTINCT_REVIEW_AND_INTEGRATION.**
+
+The cache/transport candidate at `34cd804f545d67f2fe747eeec676c9ff69fe29d8` retains an obsolete docstring in `guarded_native_document_controller_from_claim` (controller blob `b0c5134c6f6ba021173e894953e874b3056a29ab`) prescribing `supervisor.claim_document_scope(grant)`, which can acquire an additional lease. Prior M04 correction `b4c5439e80d24cf275572865b45d49ea4310e940` / controller blob `de0d668b85daef6db8ce9d16c974874a0a70fe00` and #7759121377 already fixed the instruction in a separate candidate; do not redo its tests. The latest candidate is not that earlier blob.
+
+REUSE: transfer the exact previously corrected docstring, with four lines clarifying the new M03 synthetic producer `grant, claim = supervisor.document_scope_for_lease(lease)` (M03 #7772157089, supervisor candidate `463a3c73d102f26c35d958deac1e64f4b396d72e`). Pass the exact pair unchanged; the M04 consumer checks lease identity/project, not independent source-grant origin. This is a trusted caller precondition, not new authorization or authenticated binding. The producer's method is not asserted present on main or in this M04-only branch.
+
+Candidate commit `3a2205e202151fa8be93067fd9064166921897ce`, controller blob `e889241d713dd20ecf318f9bae331b2a0afd3cd5`. Executed V8 verification: old and prior corrected sources read at exact refs, pins compared, unique function docstring replaced, removal of just the selected docstring from each version yields byte-for-byte identical remaining text, new file readback exactly equals candidate text/blob. Compare base→subject +1/-0, one changed file, +12/-5 lines, all in docstring. No new runtime or maintained-suite execution, no reinterpretation of prior test pins as tested new blob; no executable logic change. Existing new functional result `604ba83f3fee145b56a862a2f57a2fe75a6aad29` / #7772403035 remains on the original blob and is not replayed.
+
+No integration, PR, rebase, merge, main/ETAT, M03 source, permissions, real STOP, credential, service, cost, project, model, Oracle/Quant or activation modified. Old chat physical cessation UNKNOWN; isolated candidate only. No independent review claimed. C2 STOP/NON_EXECUTED; T03 NON_EXECUTED; T04 BLOCK_REAL_M04_ADMISSION; N4/N5 BLOCK; source-reader and credential-handoff gates unchanged.
+
+Next: M03 consumes the exact already-held lease and derived pair in its actual cycle seam; this docstring correction is a candidate delta for reconciliation, not a new task/claim path. Require distinct review, compatible code pins and admitted native runner before promotion.
