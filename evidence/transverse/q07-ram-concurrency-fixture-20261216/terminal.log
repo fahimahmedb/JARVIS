@@ -1,0 +1,17 @@
+$ uname -s; uname -m
+Linux
+x86_64
+$ python3 --version
+Python 3.13.5
+$ python3 -I -S -B - << counterexample_probe
+list resource group => BLOCK_INVALID_ACTIVE_LEDGER
+list job id => BLOCK_INVALID_ACTIVE_LEDGER
+$ python3 -I -S -B witness.py
+Q07 synthetic RAM concurrency scenarios: 26/26
+Assertions: 107/107 PASS
+Second incompatible heavy job refused: PASS
+Disjoint small fixture test admitted: PASS
+Unknown/malformed usage and boolean/negative values fail closed: PASS
+No process launched and no memory stress performed: PASS
+$ echo EXIT=$?
+EXIT=0
