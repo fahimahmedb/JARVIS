@@ -1,0 +1,36 @@
+TAP version 13
+# (node:705) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current M05 parser rejects impossible 16,442-byte / 3-segment projection
+ok 1 - current M05 parser rejects impossible 16,442-byte / 3-segment projection
+  ---
+  duration_ms: 2.687655
+  type: 'test'
+  ...
+# Subtest: existing R07 four-segment M04 projection remains reportable and detail-disclosable
+ok 2 - existing R07 four-segment M04 projection remains reportable and detail-disclosable
+  ---
+  duration_ms: 1.5445
+  type: 'test'
+  ...
+# Subtest: valid producer geometry boundaries remain accepted
+ok 3 - valid producer geometry boundaries remain accepted
+  ---
+  duration_ms: 6.852838
+  type: 'test'
+  ...
+# Subtest: producer-infeasible segment dimensions fail closed in summary and raw detail
+ok 4 - producer-infeasible segment dimensions fail closed in summary and raw detail
+  ---
+  duration_ms: 0.823443
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 285.78663
