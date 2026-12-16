@@ -1,0 +1,10 @@
+CPython 3.13.5; local isolated scratch; python3 -B test_five.py
+Pinned allocation and information full sources verified; helper fragments checked against remote extracted blob IDs; test runner checks all six input files.
+PARITY: budget=(6, 7, 9, 10, 9) reserve=(1, 2, 3, 4, 5) rectangle=0 joint=8; all 5 one-unit shortages remove gain
+GRID: 384 resource/history/depth settings; 768 exact policy comparisons; 1 strict parity gains; 0 BLOCK
+GUARDS: 2 BLOCK budgets, 4 status guards, 3 scalar smoke cases, 1 probe-order invariance PASS
+PASS_SCOPE_JOINT_SUPPORT_FIVE_RESOURCE_DEV
+EXIT=0
+joint_five.py git blob 3e126c9549a4f39d3366b68fab797215427092a9 sha256 6f1fc2aac03c3528fd215616eedee4889b517d13ce68e5fdf51d5974088fde4d
+test_five.py git blob 7fcc86a2850cb6e34c1877003ba93c21721662ea sha256 974609863afa9a085d6791ccf534f4f99f47d11ce14c03fcd72def66c901c3ba
+Clock not independently attested; author and oracle author identical.
