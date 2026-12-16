@@ -1,0 +1,31 @@
+WORK=/tmp/jarvis-m04-dtaudit.d1eR80
+UID=0
+ARCH=x86_64
+CC=cc (Debian 14.2.0-19) 14.2.0
+LD=GNU ld (GNU Binutils for Debian) 2.44
+READELF=GNU readelf (GNU Binutils for Debian) 2.44
+--- FILE METADATA ---
+/tmp/jarvis-m04-dtaudit.d1eR80/target-audit uid=0 gid=0 mode=700 type=regular file
+/tmp/jarvis-m04-dtaudit.d1eR80/target-depaudit uid=0 gid=0 mode=700 type=regular file
+/tmp/jarvis-m04-dtaudit.d1eR80/target-control uid=0 gid=0 mode=700 type=regular file
+/tmp/jarvis-m04-dtaudit.d1eR80/audit.so uid=65534 gid=65534 mode=644 type=regular file
+--- DT_AUDIT ---
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000006ffffefc (AUDIT)              Audit library: [/tmp/jarvis-m04-dtaudit.d1eR80/audit.so]
+PASS_DT_AUDIT_CAPTURE
+--- DT_DEPAUDIT ---
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000006ffffefb (DEPAUDIT)           Dependency audit library: [/tmp/jarvis-m04-dtaudit.d1eR80/audit.so]
+PASS_DT_DEPAUDIT_CAPTURE
+--- NEGATIVE CONTROL ---
+PASS_CONTROL_NO_CAPTURE
+--- ENVIRONMENT ---
+CHILD_ENV=env -i PATH HOME GH_CONFIG_DIR GH_TOKEN; LD_PRELOAD/LD_AUDIT/LD_LIBRARY_PATH absent
+RESULT=PASS_SCOPE_M04_DTAUDIT_DEPAUDIT_SYNTHETIC_CHALLENGE
+--- GENERATED ARTIFACT SHA256 ---
+af1f6a515713312aaab5c0f440b74aeaf0c1f41900cf5ac6455aa0a54454b9ae  /tmp/jarvis-m04-dtaudit.d1eR80/audit.c
+559074a5a85eeae6e54e824ef3c6622f5d30a6dab0e3b0511a292f710c58a32a  /tmp/jarvis-m04-dtaudit.d1eR80/audit.so
+2ad75d95660563887d8d3f1d0ae1dcf18c2379cbd83a5c72f5ab276351ee6949  /tmp/jarvis-m04-dtaudit.d1eR80/main.c
+b8de7a2de660b744f52f3de2318b372a5099a3e8a4372c7e5a90ac63bcf9c537  /tmp/jarvis-m04-dtaudit.d1eR80/target-audit
+bfd3e8ec50c3cada8118310a03fc039ba9870749ddbc7b62ca601f1dbd36589c  /tmp/jarvis-m04-dtaudit.d1eR80/target-depaudit
+9b8b6602e2001b8aa49a863ab6bccc7cfa0e15d4a95399fc0d2258d9a0a958e2  /tmp/jarvis-m04-dtaudit.d1eR80/target-control
