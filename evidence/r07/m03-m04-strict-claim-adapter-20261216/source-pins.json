@@ -1,0 +1,92 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "evidence_branch": "support/r07-m03-m04-strict-claim-adapter-20261216",
+  "base_main": {
+    "head": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
+    "etat_blob": "2afbb5b463d91fa7fdb0546790891c7b36bc1294"
+  },
+  "m03_scope_producer": {
+    "branch": "m03/lease-backed-scope-producer-dev-20261216",
+    "head": "73450f14da91adb7702b5e2f5f8009498d220235",
+    "path": "jarvis/core.py",
+    "git_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+    "executed_fragments": [
+      {
+        "name": "LeaseScope",
+        "source_lines": "50-67",
+        "embedded_sha256": "73a54e03f1ee392be718dfcf86bc8e571e70fd0151f350d57691da99bffd72b8"
+      },
+      {
+        "name": "Store.scope_for_lease",
+        "source_lines": "323-341",
+        "embedded_sha256": "446cc790eb2a2d2303dc2ee39ac72aa66972bcd3d42414bd09e567d2ab7937e9"
+      }
+    ],
+    "branch_compare_to_main_at_test_start": {
+      "status": "diverged",
+      "ahead": 23,
+      "behind": 70,
+      "merge_base": "b9c46a2903f9486bf77e11f99ee4ca429df0eeb8"
+    }
+  },
+  "m03_supervisor_bridge": {
+    "branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
+    "head": "5265c8c3e520ba7b9d5639aeebe05503b97afee4",
+    "path": "jarvis/supervisor.py",
+    "git_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+    "executed_method": "Supervisor.claim_document_scope",
+    "source_lines": "58-74",
+    "embedded_sha256": "48fd20ef7a26483136874f9dd3ecacfdcc96404d111f62ff972dd22bb37dbafe",
+    "existing_receipt_blob": "60d0b318d707a6a00cf9e16cd8d1df8299a46eba",
+    "existing_sqlite_source_slice": "18/18; reused, not rerun"
+  },
+  "m04_strict_claim_adapter": {
+    "branch": "m04/controller-owned-registry-cas-composition-20261216",
+    "head": "04d7a8be4997b21ea7089a701b9daa876bc66405",
+    "path": "jarvis/m04_controller.py",
+    "git_blob": "066ddd668232ce908fad63fd4a716c544bed9034",
+    "sha256": "74a09a470133a10fb94ecddeb5d989b6ebe97153dc90bffeead3f678e9a71d42",
+    "tested_function": "guarded_native_document_controller_from_claim",
+    "maintained_test_blob": "3f69ac128909f9af09475f331a3a9ebdf8a8c971",
+    "receipt_blob": "73d7c1781aa2ff52ebcaede7f1eb730dc3a1f8f7",
+    "branch_compare_to_main_at_test_start": {
+      "status": "diverged",
+      "ahead": 30,
+      "behind": 33,
+      "merge_base": "a40c9a76508f0b7defc8661a3606370dad1afe4b"
+    }
+  },
+  "execution": {
+    "command": "python3 -I -S -B witness.py",
+    "python": "3.13.5",
+    "platform": "linux",
+    "exit_code": 0,
+    "assertions_passed": 11,
+    "m03_lease_scope_and_scope_for_lease": "exact source fragments",
+    "m03_supervisor_claim_document_scope": "exact source method",
+    "m04_controller": "exact full source file; Git blob verified by witness",
+    "store_claim_and_active_row": "synthetic Store fixture",
+    "document_grant_and_git_memory": "typed fixtures",
+    "m04_native_wrapper": "stub; not executed",
+    "m06_cas_binder": "not executed",
+    "full_package_regression": "NOT_EXECUTED",
+    "supervisor_cycle": "NOT_EXECUTED",
+    "real_project_or_runtime": "NOT_USED"
+  },
+  "prior_work_reused_not_replayed": [
+    "R07 bound-lease project guard 11/11, issue comment 7758451576",
+    "R07 M04-M06 controller CAS composition 7/7, prior branch receipt",
+    "M03 SQLite source-slice 18/18, receipt blob 60d0b318d707a6a00cf9e16cd8d1df8299a46eba",
+    "M04 candidate 25/25 report not relied on because witness custody mismatch is recorded in issue comment 7758518837"
+  ],
+  "changes": {
+    "product_source": false,
+    "consumer_branch": false,
+    "main_or_etat": false,
+    "permissions_or_stop_c2": false,
+    "service_or_runtime": false,
+    "network_or_credentials": false,
+    "oracle_or_quant": false,
+    "cost_install_deployment_activation_merge_rebase": false
+  }
+}
