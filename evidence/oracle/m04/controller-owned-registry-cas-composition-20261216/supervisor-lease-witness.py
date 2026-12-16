@@ -368,12 +368,33 @@ def test_unadmitted_memory_and_none_claim_do_not_create_scope():
     check("no_registry_scope_for_none_claim", native.registry._scoped_tools == {})
 
 
+
+def test_missing_m03_lease_scope_type_refuses_before_binder():
+    store = FakeStore("alpha")
+    supervisor = SupervisorSlice(store, [GitMemory("alpha")])
+    grant = DocumentGrant("alpha")
+    claim = supervisor.claim_document_scope(grant)
+    native = m.FakeNative()
+    saved = jarvis_core.LeaseScope
+    delattr(jarvis_core, "LeaseScope")
+    try:
+        try:
+            with guarded_native_document_controller_from_claim(**opts(native, supervisor, grant, claim)):
+                raise AssertionError("missing M03 LeaseScope type must refuse")
+        except Refusal as exc:
+            check("missing_M03_LeaseScope_type_refused", str(exc) == "DOCUMENT_SCOPE_TYPE_UNAVAILABLE")
+    finally:
+        jarvis_core.LeaseScope = saved
+    check("missing_type_refuses_before_registry", native.registry._scoped_tools == {})
+
+
 def main():
     test_nominal_supervisor_to_m04_to_cas_and_sticky_stop()
     test_project_mismatch_and_wrong_store_refuse_before_binder()
     test_arbitrary_callback_and_mutated_lease_refuse()
     test_unadmitted_memory_and_none_claim_do_not_create_scope()
-    print("PASS_TOTAL 23/23")
+    test_missing_m03_lease_scope_type_refuses_before_binder()
+    print("PASS_TOTAL 25/25")
 
 
 if __name__ == "__main__":
