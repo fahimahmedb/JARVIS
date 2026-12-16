@@ -1,0 +1,20 @@
+PYTHON 3.13.7
+PIN m05-build-native-tmpfs-r3.py aefe4821baa340620edb6049d60aef9b656832ce bytes 33848
+COMPILE_PASS m05-build-native-tmpfs-r3.py
+PIN m05-stage-native-tmpfs.py 4d7f4fbf94e70cdee617ae8bd19c45c852b845a3 bytes 137221
+COMPILE_PASS m05-stage-native-tmpfs.py
+PIN m05_source_slice.py 351bb615e620c1f4a6a769751c452bb48aa1bded bytes 6326
+COMPILE_PASS m05_source_slice.py
+PIN m05_prepare_source_only.py 574174b52b381990187a7c6c4e500ccccd1e4399 bytes 5668
+COMPILE_PASS m05_prepare_source_only.py
+PIN m05_archive_budget.py e1c7452e090188b2b662d9f181ef22aa2202ee5e bytes 9001
+COMPILE_PASS m05_archive_budget.py
+PIN m05-native-consultation-source-overlay.patch 0ec595fab46f95e6205326d84627664e40d3f987 bytes 83739
+EMBEDDED stage-runner.py 783b208998e4b16b1292051af5fc35f54e6a10f7
+COMPILE_PASS stage-runner.py
+EMBEDDED build-runner.py 3732e94a9b8d7a7588f8e557a68ce22e2d49e0e1
+COMPILE_PASS build-runner.py
+NEGATIVE_SYNTAX_CONTROL_PASS
+RESULT 7/7 Python compilation; 6/6 published pins; 1/1 negative syntax control
+NO_CANDIDATE_IMPORT_OR_EXECUTION
+EXIT=0
