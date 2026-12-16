@@ -7,12 +7,13 @@ Disposition: `FINDING_QWEN_TOOL_GATE_ACCEPTS_BUSY_SLOT` / `BLOCK_SLOT_BUSY_STATE
 ## Exact subject and reconciliation
 
 - Evidence branch base: `main@d74c6419e160170af6c64847ea28f0296b097237`.
-- Current main at final reconciliation, confirmed by the repository commit list: `894ee86dda7fe4d1d0f1e86893a7b74f097da100`.
-- Main advanced five commits after the evidence branch base; compare shows only `ETAT.md` changed (+36 / -1). Current main `ETAT.md` blob: `eecdd2bac1930f16322747f3c2f1d73649492eec`.
+- Current main at final reconciliation, confirmed by the repository commit list: `a4b6477765ea68a582e26a22e2b3890a1314e4f9`.
+- Main advanced eight commits after the evidence branch base; compare shows changes confined to `ETAT.md` (+44 / -1) and one separate M05 evidence receipt. Neither overlaps this branch's four files under `evidence/transverse/m02-qwen-slot-idle-check-20261216/`.
+- Current main `ETAT.md` blob: `4ee89cbb86fa01b08664764aacec07760607f005`.
 - Current main `tools/qwen_tool_gate.py` remains blob `2af1b1073dba519e8b8397772f849052c594fd7d`.
 - M02 candidate: `m02/qwen-current-main-reconciled-guard-20261216` @ `59e965afa5d1cf06c60555d3804304b017b27295`.
 - Candidate source blob: `9bdafafe0aae5e95a4bcf35544f2454ac0a04842`; exact `check_slots` source function fetched at lines 69–74.
-- The evidence branch contains four files only under its own `evidence/transverse/...` path. Main's five commits since the base touch only ETAT; no path overlap exists. No rebase, PR, merge, or main write was performed.
+- No rebase, PR, merge, or main write was performed.
 - M02's candidate review comment #7758601850 is scoped to the four-addition/one-deletion patch; this finding concerns an unchanged helper behavior outside that diff.
 
 ## Finding
