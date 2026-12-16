@@ -1,0 +1,53 @@
+M01_SYSTEMD_DROPIN_READ_FAIL_CLOSED=PASS_SCOPED
+
+SOURCE
+- Parent PR #114 branch: m01/systemd-install-also-dropin-guard-20261216
+- Parent commit: de1d8d61341b4c1acd170747372fac28f4c0b7bc
+- Original helper blob: 721027fdc9f81e75dcc0ea79833cd758163cc41b
+- Corrected helper blob: da1aea3c7906587d6f2872e7fd963a47059201c6
+
+ENVIRONMENT
+- Linux x86_64 container scratch
+- systemd 257.9-1~deb13u1
+- Python 3.13.5
+- GNU Bash 5.2.37
+- UID root for systemctl --root fixture operations; UID nobody (65534) for unreadable-source observations
+
+ORIGINAL COUNTEREXAMPLE — UNREADABLE DROP-IN DIRECTORY
+- Synthetic root-owned directory: usr/lib/systemd/system/jarvis-oracle.service.d, mode 000.
+- Original source-slice (exact unit_dropins and install_also_values functions from original blob; no symlinks in this fixture) executed as nobody returned DROPIN_COUNT=0 because PermissionError from iterdir was swallowed.
+- systemctl --root=<same temporary root> enable jarvis-oracle.service, executed as root, created both:
+  multi-user.target.wants/jarvis-oracle.service
+  multi-user.target.wants/quant-local-model.service
+- No service was started and no live manager was contacted.
+
+ORIGINAL COUNTEREXAMPLE — UNREADABLE DROP-IN FILE
+- Synthetic root-owned override.conf mode 000 inside a readable unit drop-in directory.
+- Original source-slice executed as nobody discovered the file but returned ALSO_VALUES=[] because read_text PermissionError was converted to an empty dependency list.
+- systemctl --root=<same temporary root> enable jarvis-oracle.service, executed as root, created the Quant enablement link.
+- No service was started and no live manager was contacted.
+
+MINIMAL CORRECTION
+- resolve_unit and unit_dropins now distinguish genuinely missing paths (FileNotFoundError) from unreadable or unresolvable paths; PermissionError and resolution errors propagate.
+- install_also_values no longer converts OSError/UnicodeError into an empty list.
+- --check catches these errors, prints INSTALL_ALSO_GRAPH_CHECK_ERROR, and returns exit 2. Exit 1 remains reserved for a successfully inspected graph with no target path.
+- Two permanent mocked error-path assertions were added to the helper self-test.
+
+POST-CORRECTION SOURCE-SLICE TESTS
+- Python compile on the local source-slice harness: PASS.
+- Unreadable drop-in directory: exit 2, fail-closed — PASS.
+- Unreadable drop-in file: exit 2, fail-closed — PASS.
+- Readable target-positive control: YES / exit 0 — PASS.
+- Readable safe-negative control: NO / exit 1 — PASS.
+- Result: 4/4 source-slice assertions PASS.
+- The exact full helper --self-test (now 13 cases) was NOT executed in this lot. The earlier PR #114 11/11 result is reused without replay; it is not represented as a new 13/13 pass.
+
+LIMITS
+- This is a source-slice reproduction and correction check, not execution of the complete helper file or a live-host admission.
+- No Oracle host, installed unit, live drop-in, systemd manager, Quant service/process, runtime, network, token, secret, permission, STOP, deployment, merge, or activation was touched.
+- The helper remains a DEV/fixture checker, not production enforcement.
+- No additional cost.
+
+DECISION
+PASS_SCOPE_M01_UNREADABLE_SYSTEMD_DROPIN_FAIL_CLOSED_SOURCE_SLICE
+PARK_FULL_HELPER_SELF_TEST_AND_PR114_REVIEW
