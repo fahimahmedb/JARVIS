@@ -1,0 +1,147 @@
+{
+  "plan_commit": "ece57d696656ce38681f2118000fc3ddc8b61ab9",
+  "plan_blob": "cdcd52e42775de7107dfa2d35dfa52632d51e458",
+  "source_commit": "9cf435b852ee4e72c69986de170c50f36b9a1cf8",
+  "source_blob": "5d451b9fbbc5aedb1b940f3b94fae024dbdac372",
+  "runtime": "isolated ECMAScript V8 scratch; authored source read back; integer enumeration; no OS process",
+  "rows": [
+    {
+      "k": 2,
+      "mode": "independent",
+      "n": 1600,
+      "a": 80,
+      "b": 80,
+      "both": 4,
+      "either": 156
+    },
+    {
+      "k": 2,
+      "mode": "identical",
+      "n": 1600,
+      "a": 80,
+      "b": 80,
+      "both": 80,
+      "either": 80
+    },
+    {
+      "k": 2,
+      "mode": "disjoint",
+      "n": 1600,
+      "a": 80,
+      "b": 80,
+      "both": 0,
+      "either": 160
+    },
+    {
+      "k": 1,
+      "mode": "independent",
+      "n": 1600,
+      "a": 40,
+      "b": 40,
+      "both": 1,
+      "either": 79
+    },
+    {
+      "k": 1,
+      "mode": "identical",
+      "n": 1600,
+      "a": 40,
+      "b": 40,
+      "both": 40,
+      "either": 40
+    },
+    {
+      "k": 1,
+      "mode": "disjoint",
+      "n": 1600,
+      "a": 40,
+      "b": 40,
+      "both": 0,
+      "either": 80
+    }
+  ],
+  "checks": [
+    {
+      "name": "margins_2_independent",
+      "pass": true
+    },
+    {
+      "name": "union_2_independent",
+      "pass": true
+    },
+    {
+      "name": "intersection_2_independent",
+      "pass": true
+    },
+    {
+      "name": "margins_2_identical",
+      "pass": true
+    },
+    {
+      "name": "union_2_identical",
+      "pass": true
+    },
+    {
+      "name": "intersection_2_identical",
+      "pass": true
+    },
+    {
+      "name": "margins_2_disjoint",
+      "pass": true
+    },
+    {
+      "name": "union_2_disjoint",
+      "pass": true
+    },
+    {
+      "name": "intersection_2_disjoint",
+      "pass": true
+    },
+    {
+      "name": "margins_1_independent",
+      "pass": true
+    },
+    {
+      "name": "union_1_independent",
+      "pass": true
+    },
+    {
+      "name": "intersection_1_independent",
+      "pass": true
+    },
+    {
+      "name": "margins_1_identical",
+      "pass": true
+    },
+    {
+      "name": "union_1_identical",
+      "pass": true
+    },
+    {
+      "name": "intersection_1_identical",
+      "pass": true
+    },
+    {
+      "name": "margins_1_disjoint",
+      "pass": true
+    },
+    {
+      "name": "union_1_disjoint",
+      "pass": true
+    },
+    {
+      "name": "intersection_1_disjoint",
+      "pass": true
+    },
+    {
+      "name": "split_budget_all_modes",
+      "pass": true
+    },
+    {
+      "name": "nominal_route_level_insufficient_in_two_modes",
+      "pass": true
+    }
+  ],
+  "passed": 20,
+  "total": 20
+}
