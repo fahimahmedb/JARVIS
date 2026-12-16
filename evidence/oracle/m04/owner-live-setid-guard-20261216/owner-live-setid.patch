@@ -1,0 +1,9 @@
+diff --git a/jarvis/owner_document.py b/jarvis/owner_document.py
+--- a/jarvis/owner_document.py
++++ b/jarvis/owner_document.py
+@@ -147,3 +147,4 @@ def _trusted_live_gh():
+     info = gh.stat()
+-    if info.st_uid != 0 or stat.S_IMODE(info.st_mode) & 0o022:
++    if (info.st_uid != 0 or stat.S_IMODE(info.st_mode) & 0o022
++            or info.st_mode & (stat.S_ISUID | stat.S_ISGID)):
+         raise Refusal("GH_EXECUTABLE_NOT_TRUSTED")
