@@ -380,12 +380,17 @@ class Store:
             evidence = {"op": row["op"], "input": row["input"], "expected": json.loads(row["expected"]), **actual}
             return self._terminal(row, "DONE_VERIFIED", None, evidence)
 
-    def run_once(self, owner="local-worker", available=("local",)):
+    def run_once(self, owner="local-worker", available=("local",), *, _observe_claim=None):
+        # Private trusted-controller seam for synthetic observations only.
+        # The callback cannot replace the Store's independent fixture verification.
+        if _observe_claim is not None and not callable(_observe_claim):
+            raise Refusal("DOCUMENT_OBSERVER_INVALID")
         lease = self.claim(owner, available=available)
         if lease is None:
             return {"status": "STOP" if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0] else "IDLE_NO_ADMISSIBLE_WORK"}
         try:
-            proposal = observe(self.fixtures, lease["op"], lease["input"])
+            proposal = (observe(self.fixtures, lease["op"], lease["input"])
+                        if _observe_claim is None else _observe_claim(dict(lease)))
         except (Refusal, OSError):
             proposal = None
         return self.finish(lease, proposal)

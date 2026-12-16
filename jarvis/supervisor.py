@@ -4,7 +4,7 @@ import os
 import tempfile
 from pathlib import Path
 from .core import Store, Refusal, digest, canonical, read_fixture
-from .memory import DocumentGrant, GitMemory
+from .memory import DocumentGrant, GitMemory, verify_document_pages
 from .model import DeterministicBackend, validate_proposal
 
 def cache_name(spec):
@@ -130,8 +130,74 @@ class Supervisor:
             raise Refusal("TASK_ID_MISMATCH")
         return {"status":"ADMITTED" if result["status"]=="PENDING" else result["status"],"task_id":ident,"origin":origin_for(snap,source),"blocks":blocks}
 
-    def cycle(self):
+    def _observe_document_claim(self, lease, observer):
+        """Derive a single-source synthetic grant from the existing active claim.
+
+        This does not admit a real project or create a credential or new lease.
+        The observer is trusted in-process DEV code, not a model/tool argument.
+        """
+        memory = next((m for m in self.memories
+                       if isinstance(m, GitMemory) and m.project == lease["project"]), None)
+        if memory is None:
+            raise Refusal("DOCUMENT_PROJECT_NOT_ADMITTED")
+        scope = self.store.scope_for_lease(lease, expected_project=memory.project)
+        origin = self.store.provenance(lease["id"])
+        if type(origin) is not dict or origin.get("kind") != "git-synthetic":
+            raise Refusal("DOCUMENT_ORIGIN_NOT_BOUND")
+        snap = memory.snapshot()
+        if (snap.commit, snap.manifest_blob) != (origin.get("commit"), origin.get("manifest_blob")):
+            raise Refusal("CANONICAL_HEAD_DRIFT")
+        matches = [source for source in snap.tasks
+                   if task_id(snap.project, source.spec) == lease["id"]
+                   and origin_for(snap, source) == origin]
+        if len(matches) != 1:
+            raise Refusal("DOCUMENT_ORIGIN_NOT_BOUND")
+        source = matches[0]
+        grant = DocumentGrant(snap.project, snap.commit,
+                              ((source.spec["name"], source.blob),))
+        memory.assert_current(snap)
+        if scope.is_running() is not True:
+            raise Refusal("DOCUMENT_SCOPE_REVOKED")
+        pages = observer(grant, (dict(lease), scope.is_running))
+        if scope.is_running() is not True:
+            raise Refusal("DOCUMENT_SCOPE_REVOKED")
+        doc = verify_document_pages(grant, source.spec["name"], pages)
+        raw = b"".join(segment.text.encode("utf-8") for segment in doc.segments)
+        if doc.sha256 != lease["source_sha"]:
+            raise Refusal("DOCUMENT_SOURCE_HASH_MISMATCH")
+        memory.assert_current(snap)
+        if scope.is_running() is not True:
+            raise Refusal("DOCUMENT_SCOPE_REVOKED")
+        result = doc.sha256 if lease["op"] == "sha256" else len(raw.splitlines())
+        return {"result": result, "source_sha256": doc.sha256, "source_bytes": doc.size}
+
+    def cycle(self, *, document_observer=None):
+        """Bounded synthetic cycle; optional trusted document observation.
+
+        No document observer is configured by the default/native runtime path.
+        The observer returns complete ordered document pages, not an asserted
+        result. Existing coverage verification reconstructs the pinned bytes;
+        Store.finish independently reobserves the local fixture. Neither proves
+        native transport authenticity or a real document mission.
+        """
+        if document_observer is not None and not callable(document_observer):
+            raise Refusal("DOCUMENT_OBSERVER_INVALID")
         admission=self.admit_next()
         # A failed plan never creates work. Already-admitted work stays under Store control.
-        execution=self.store.run_once(owner="supervisor-worker")
-        return {"admission":admission,"execution":execution}
+        if document_observer is None:
+            execution=self.store.run_once(owner="supervisor-worker")
+            return {"admission":admission,"execution":execution}
+        detail = {"status": "NOT_EXECUTED"}
+        def observe_claim(lease):
+            try:
+                proposal = self._observe_document_claim(lease, document_observer)
+            except Refusal as exc:
+                detail.update(status="REFUSED", reason=str(exc))
+                raise
+            except (OSError, ValueError, TypeError) as exc:
+                detail.update(status="REFUSED", reason="DOCUMENT_OBSERVATION_REFUSED")
+                raise Refusal("DOCUMENT_OBSERVATION_REFUSED") from exc
+            detail.update(status="PAGES_VERIFIED")
+            return proposal
+        execution = self.store.run_once(owner="supervisor-worker", _observe_claim=observe_claim)
+        return {"admission":admission,"execution":execution,"document_observation":detail}

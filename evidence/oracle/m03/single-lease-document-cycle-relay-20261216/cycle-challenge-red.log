@@ -1,0 +1,20 @@
+1cbad8ed54897ea6503511bbf90b2ff801c97e76
+test_cycle_document_plain_proposal_without_read_refused (test_supervisor.SupervisorTests.test_cycle_document_plain_proposal_without_read_refused) ... FAIL
+
+======================================================================
+FAIL: test_cycle_document_plain_proposal_without_read_refused (test_supervisor.SupervisorTests.test_cycle_document_plain_proposal_without_read_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 356, in test_cycle_document_plain_proposal_without_read_refused
+    self.assertEqual(result["execution"]["status"], "BLOCK")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DONE_VERIFIED' != 'BLOCK'
+- DONE_VERIFIED
++ BLOCK
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.043s
+
+FAILED (failures=1)
+CHALLENGE_EXIT=1

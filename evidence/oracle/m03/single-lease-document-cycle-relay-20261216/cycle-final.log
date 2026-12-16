@@ -1,0 +1,23 @@
+6ee851cedb498dce873345b23a62550961ce6610
+a2d1f7049a74037612a70315e46b7fba0257bb63
+32065d1261db066994b594afd66f85fdc8238181
+test_cycle_document_both_existing_fixture_operations (test_supervisor.SupervisorTests.test_cycle_document_both_existing_fixture_operations) ... ok
+test_cycle_document_global_stop_prevents_observer (test_supervisor.SupervisorTests.test_cycle_document_global_stop_prevents_observer) ... ok
+test_cycle_document_head_drift_after_observation_blocks (test_supervisor.SupervisorTests.test_cycle_document_head_drift_after_observation_blocks) ... ok
+test_cycle_document_incomplete_pages_refused (test_supervisor.SupervisorTests.test_cycle_document_incomplete_pages_refused) ... ok
+test_cycle_document_invalid_observer_does_not_admit (test_supervisor.SupervisorTests.test_cycle_document_invalid_observer_does_not_admit) ... ok
+test_cycle_document_observer_cannot_retarget_finish_lease (test_supervisor.SupervisorTests.test_cycle_document_observer_cannot_retarget_finish_lease) ... ok
+test_cycle_document_plain_proposal_without_read_refused (test_supervisor.SupervisorTests.test_cycle_document_plain_proposal_without_read_refused) ... ok
+test_cycle_document_refuses_unbound_origin (test_supervisor.SupervisorTests.test_cycle_document_refuses_unbound_origin) ... ok
+test_cycle_document_refuses_withdrawn_manifest (test_supervisor.SupervisorTests.test_cycle_document_refuses_withdrawn_manifest) ... ok
+test_cycle_document_single_claim_same_fence_and_fixture_receipt (test_supervisor.SupervisorTests.test_cycle_document_single_claim_same_fence_and_fixture_receipt) ... ok
+test_cycle_document_stop_during_observation_fences_finish (test_supervisor.SupervisorTests.test_cycle_document_stop_during_observation_fences_finish) ... ok
+test_cycle_document_valid_pages_do_not_bypass_fixture_verification (test_supervisor.SupervisorTests.test_cycle_document_valid_pages_do_not_bypass_fixture_verification) ... ok
+test_cycle_document_wrong_blob_refused (test_supervisor.SupervisorTests.test_cycle_document_wrong_blob_refused) ... ok
+test_cycle_document_wrong_page_cannot_credit_fixture (test_supervisor.SupervisorTests.test_cycle_document_wrong_page_cannot_credit_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 11.285s
+
+OK
+FINAL_CYCLE_EXIT=0

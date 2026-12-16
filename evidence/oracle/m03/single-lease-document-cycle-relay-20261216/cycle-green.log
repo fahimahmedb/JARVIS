@@ -1,0 +1,18 @@
+6ee851cedb498dce873345b23a62550961ce6610
+3b3c038f71fadd1ad7d1f27644bec0e6a2f80832
+03a9299c43fa64cf84b53efbac93c06a273b5df8
+test_cycle_document_global_stop_prevents_observer (test_supervisor.SupervisorTests.test_cycle_document_global_stop_prevents_observer) ... ok
+test_cycle_document_head_drift_after_observation_blocks (test_supervisor.SupervisorTests.test_cycle_document_head_drift_after_observation_blocks) ... ok
+test_cycle_document_invalid_observer_does_not_admit (test_supervisor.SupervisorTests.test_cycle_document_invalid_observer_does_not_admit) ... ok
+test_cycle_document_observer_cannot_retarget_finish_lease (test_supervisor.SupervisorTests.test_cycle_document_observer_cannot_retarget_finish_lease) ... ok
+test_cycle_document_refuses_unbound_origin (test_supervisor.SupervisorTests.test_cycle_document_refuses_unbound_origin) ... ok
+test_cycle_document_refuses_withdrawn_manifest (test_supervisor.SupervisorTests.test_cycle_document_refuses_withdrawn_manifest) ... ok
+test_cycle_document_single_claim_same_fence_and_fixture_receipt (test_supervisor.SupervisorTests.test_cycle_document_single_claim_same_fence_and_fixture_receipt) ... ok
+test_cycle_document_stop_during_observation_fences_finish (test_supervisor.SupervisorTests.test_cycle_document_stop_during_observation_fences_finish) ... ok
+test_cycle_document_wrong_proposal_cannot_credit_fixture (test_supervisor.SupervisorTests.test_cycle_document_wrong_proposal_cannot_credit_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.406s
+
+OK
+GREEN_EXIT=0

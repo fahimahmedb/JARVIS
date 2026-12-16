@@ -1,0 +1,90 @@
+03a9299c43fa64cf84b53efbac93c06a273b5df8
+test_cycle_document_global_stop_prevents_observer (test_supervisor.SupervisorTests.test_cycle_document_global_stop_prevents_observer) ... ERROR
+test_cycle_document_head_drift_after_observation_blocks (test_supervisor.SupervisorTests.test_cycle_document_head_drift_after_observation_blocks) ... ERROR
+test_cycle_document_invalid_observer_does_not_admit (test_supervisor.SupervisorTests.test_cycle_document_invalid_observer_does_not_admit) ... ERROR
+test_cycle_document_observer_cannot_retarget_finish_lease (test_supervisor.SupervisorTests.test_cycle_document_observer_cannot_retarget_finish_lease) ... ERROR
+test_cycle_document_refuses_unbound_origin (test_supervisor.SupervisorTests.test_cycle_document_refuses_unbound_origin) ... ERROR
+test_cycle_document_refuses_withdrawn_manifest (test_supervisor.SupervisorTests.test_cycle_document_refuses_withdrawn_manifest) ... ERROR
+test_cycle_document_single_claim_same_fence_and_fixture_receipt (test_supervisor.SupervisorTests.test_cycle_document_single_claim_same_fence_and_fixture_receipt) ... ERROR
+test_cycle_document_stop_during_observation_fences_finish (test_supervisor.SupervisorTests.test_cycle_document_stop_during_observation_fences_finish) ... ERROR
+test_cycle_document_wrong_proposal_cannot_credit_fixture (test_supervisor.SupervisorTests.test_cycle_document_wrong_proposal_cannot_credit_fixture) ... ERROR
+
+======================================================================
+ERROR: test_cycle_document_global_stop_prevents_observer (test_supervisor.SupervisorTests.test_cycle_document_global_stop_prevents_observer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 301, in test_cycle_document_global_stop_prevents_observer
+    result = Supervisor(self.store, [memory]).cycle(document_observer=lambda *args: seen.append(args))
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+======================================================================
+ERROR: test_cycle_document_head_drift_after_observation_blocks (test_supervisor.SupervisorTests.test_cycle_document_head_drift_after_observation_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 328, in test_cycle_document_head_drift_after_observation_blocks
+    result = Supervisor(self.store, [memory]).cycle(document_observer=drift)
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+======================================================================
+ERROR: test_cycle_document_invalid_observer_does_not_admit (test_supervisor.SupervisorTests.test_cycle_document_invalid_observer_does_not_admit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 336, in test_cycle_document_invalid_observer_does_not_admit
+    Supervisor(self.store, [memory]).cycle(document_observer=object())
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+======================================================================
+ERROR: test_cycle_document_observer_cannot_retarget_finish_lease (test_supervisor.SupervisorTests.test_cycle_document_observer_cannot_retarget_finish_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 346, in test_cycle_document_observer_cannot_retarget_finish_lease
+    result = Supervisor(self.store, [memory]).cycle(document_observer=mutate)
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+======================================================================
+ERROR: test_cycle_document_refuses_unbound_origin (test_supervisor.SupervisorTests.test_cycle_document_refuses_unbound_origin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 267, in test_cycle_document_refuses_unbound_origin
+    result = Supervisor(self.store, [memory]).cycle(document_observer=lambda grant, claim: read(grant, grant.sources[0][0]))
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+======================================================================
+ERROR: test_cycle_document_refuses_withdrawn_manifest (test_supervisor.SupervisorTests.test_cycle_document_refuses_withdrawn_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 279, in test_cycle_document_refuses_withdrawn_manifest
+    result = supervisor.cycle(document_observer=lambda *args: seen.append(args))
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+======================================================================
+ERROR: test_cycle_document_single_claim_same_fence_and_fixture_receipt (test_supervisor.SupervisorTests.test_cycle_document_single_claim_same_fence_and_fixture_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 247, in test_cycle_document_single_claim_same_fence_and_fixture_receipt
+    result = supervisor.cycle(document_observer=read)
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+======================================================================
+ERROR: test_cycle_document_stop_during_observation_fences_finish (test_supervisor.SupervisorTests.test_cycle_document_stop_during_observation_fences_finish)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 317, in test_cycle_document_stop_during_observation_fences_finish
+    Supervisor(self.store, [memory]).cycle(document_observer=stop_after_read)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+======================================================================
+ERROR: test_cycle_document_wrong_proposal_cannot_credit_fixture (test_supervisor.SupervisorTests.test_cycle_document_wrong_proposal_cannot_credit_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 291, in test_cycle_document_wrong_proposal_cannot_credit_fixture
+    result = Supervisor(self.store, [memory]).cycle(document_observer=wrong)
+TypeError: Supervisor.cycle() got an unexpected keyword argument 'document_observer'
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.974s
+
+FAILED (errors=9)
+RED_EXIT=1

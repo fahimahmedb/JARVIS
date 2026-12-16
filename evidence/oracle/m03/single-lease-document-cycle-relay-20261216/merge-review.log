@@ -1,0 +1,23 @@
+PIN base/jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+PIN base/jarvis/supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+PIN base/tests/test_supervisor.py 8ff2f7673efe28be32c85a1069fddba304b82c66
+PIN pr99/jarvis/core.py 287a1b9677028362e1f81f05ed6c474952ae3080
+PIN pr99/jarvis/supervisor.py 6edd1cd59e49543017f0b1bbe549cd4fc2d7c4de
+PIN pr99/tests/test_supervisor.py 5de086d0a2a88b1ff8a2855fd8d571ed348b704e
+PIN main/jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+PIN main/jarvis/supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+PIN main/tests/test_supervisor.py 8ff2f7673efe28be32c85a1069fddba304b82c66
+PIN_CHECK=9/9
+DRY_MERGE jarvis/core.py EXIT 1
+MARKER 50 <<<<<<< BRIDGE_FIXED
+MARKER 72 ||||||| COMMON_BASE
+MARKER 73 =======
+MARKER 97 >>>>>>> PR99
+DRY_MERGE jarvis/supervisor.py EXIT 0
+COMPILE_ONLY=PASS
+DRY_MERGE tests/test_supervisor.py EXIT 1
+MARKER 167 <<<<<<< BRIDGE_FIXED
+MARKER 226 ||||||| COMMON_BASE
+MARKER 227 =======
+MARKER 300 >>>>>>> PR99
+NO_MERGE_OR_ADOPTION
