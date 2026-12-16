@@ -1,0 +1,51 @@
+{
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_core_blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+  "source_pilot_blob": "9f36c0d420620c9ff4ff3a883047d98063b44ff0",
+  "measurement": "tracemalloc peak Python allocations, constructor provenance-validation subphase only",
+  "results": [
+    {
+      "tasks": 1,
+      "baseline_peak_bytes": 5591,
+      "batch_peak_bytes": 5503,
+      "delta_bytes": -88,
+      "ratio": 0.98
+    },
+    {
+      "tasks": 10,
+      "baseline_peak_bytes": 6272,
+      "batch_peak_bytes": 15357,
+      "delta_bytes": 9085,
+      "ratio": 2.45
+    },
+    {
+      "tasks": 100,
+      "baseline_peak_bytes": 14176,
+      "batch_peak_bytes": 117823,
+      "delta_bytes": 103647,
+      "ratio": 8.31
+    },
+    {
+      "tasks": 500,
+      "baseline_peak_bytes": 23248,
+      "batch_peak_bytes": 564847,
+      "delta_bytes": 541599,
+      "ratio": 24.3
+    },
+    {
+      "tasks": 1000,
+      "baseline_peak_bytes": 23248,
+      "batch_peak_bytes": 1123939,
+      "delta_bytes": 1100691,
+      "ratio": 48.35
+    }
+  ],
+  "decision": "PARK constructor batching; retain candidate evaluation only for Workspace.status",
+  "limits": [
+    "source-slice harness, not full Store.__init__ package runtime",
+    "synthetic tasks/events; no product DB or project",
+    "tracemalloc is not RSS"
+  ]
+}
