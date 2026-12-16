@@ -9,7 +9,13 @@
     "preregistration_git_blob": "8598701c49ea327b1fed9840fc8c2aa95d612c17",
     "runner_initial_commit_superseded_before_execution": "bb1738fa6064bb3ddbc09105ce0e6045a9a18911",
     "runner_corrected_commit": "b222cfac42b78d973b850fae1e8c9989f0a87b54",
-    "preregistration_commit": "a1d82cbcb2b89cc16cf0b152a260c60c5d2689ec"
+    "preregistration_commit": "a1d82cbcb2b89cc16cf0b152a260c60c5d2689ec",
+    "terminal_path": "evidence/r08/origin-inclusion-reporting-contract-20261216/terminal.log",
+    "terminal_git_blob": "e97f6ae680b980af505c9eabd3358d48dc6d838e",
+    "terminal_sha256": "c8952dfaa2866dc6fd3a7fcc3c894edfd0ac1c42f4a67fbb494d830ee64ed80e",
+    "results_path": "evidence/r08/origin-inclusion-reporting-contract-20261216/RESULTS.json",
+    "results_git_blob": "6a33d16add71cef0711b1fd23725ef181e35964c",
+    "results_sha256": "634cf42c5958b004623548d8d8d06f781b4529aaa5544eeb3186e4093ed9320a"
   },
   "canonical_sources": {
     "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
