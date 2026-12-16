@@ -71,7 +71,8 @@
     "test_blob": "a0b3e52f754af05a0dcbe2bbc6c2971c50ccf337",
     "test_sha256": "04651234475fc086fc146a2ab1011d536d0db23f1b5ff172deb69656d844069f",
     "terminal_blob": "9b38f7873e679b5d40e9683a1ba31882e010779f",
-    "terminal_sha256": "bdd6e70efdcf9f9a445dfaf620d554d00abe51086f53aec102ee12c3a9a0cdd6"
+    "terminal_sha256": "bdd6e70efdcf9f9a445dfaf620d554d00abe51086f53aec102ee12c3a9a0cdd6",
+    "provenance_reconstruction_status": "REUSED_PRIOR_R07_EVIDENCE; current lot rechecks the exact blob identity as a fixture and tests it against current PR94 parser"
   },
   "limits": {
     "qualified": [
@@ -88,5 +89,46 @@
       "full application E2E, auth, runtime, model, real project, Oracle or Quant"
     ],
     "no_change": "No parser/core/product source, PR94, main, ETAT, permission, STOP, service, runtime, cost, activation or real project changed"
+  },
+  "prior_R07_projection_reconstruction": {
+    "branch": "support/r07-m05-projection-newline-recheck-20261216",
+    "commit": "02caf5a884f8d9f5f28ece9f3c1f52270aa46e7c",
+    "receipt_blob": "fdaae5fb535b2e77a71f44183059daaa66093503",
+    "reconstructed_projection_blob": "625dff75b6504ee2163019c08ede64de42f892dc",
+    "prior_test_parser_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "prior_test_result": "10/10 PASS on historical parser; reused, not repeated in this lot"
+  },
+  "reconciliation": {
+    "current_main_head": "d74c6419e160170af6c64847ea28f0296b097237",
+    "current_main_etat_blob": "d343243c157865a736eb650a199838c7601a3bec",
+    "existing_current_parser_only_receipt": {
+      "branch": "support/r07-m05-current-parser-projection-compatibility-20261216",
+      "head": "9b6e548381994415449cf7b3361af01e5142b846",
+      "receipt_blob": "653822299d9386f1bdd14a110e3eb8ab8cac9d50",
+      "parser_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+      "test_blob": "b6477766190615a387c805901fabe0ea4b81242d",
+      "result": "10/10 PASS on current PR94 parser; includes the same functional fixtures and negative cases"
+    },
+    "existing_current_parser_core_ui_receipt": {
+      "branch": "dev/m05-r07-current-parser-compat-20261216",
+      "head": "4c3b72018999ebd5a7157d29a5cf867daab14001",
+      "receipt_blob": "410554288fb3f7f51b591bbe7125ff8ed0ed46d0",
+      "parser_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+      "core_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+      "parser_test_blob": "87eeff456b65ba947de42e69d89d933d39cbb021",
+      "ui_state_test_blob": "dad26b5f77f4c055d5fe460c73ab4d282a369a25",
+      "result": "9/9 PASS including current core parser and disclosure-state transitions"
+    },
+    "this_branch": {
+      "head": "080452bad771b5d0498f50c946fd288b5a716105",
+      "base_at_creation": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
+      "compare_to_current_main": {
+        "ahead_by": 2,
+        "behind_by": 3,
+        "merge_base": "23c222c0f35469c5dc1853d95865d6403aeaaad7"
+      },
+      "rebase_or_merge": "NOT_PERFORMED"
+    },
+    "decision": "NO_NEW_QUALIFICATION; preserve this 14/14 local cross-check as redundant evidence only; do not promote or consume as a separate PASS"
   }
 }

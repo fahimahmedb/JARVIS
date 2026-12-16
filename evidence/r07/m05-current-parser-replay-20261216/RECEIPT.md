@@ -1,12 +1,12 @@
-# R07 — M05 current-parser consumer replay and projection identity
+# R07 — M05 parser multi-fixture cross-check (redundant / no new qualification)
 
-**Verdict:** `PASS_SCOPE_R07_M05_CURRENT_PARSER_CONSUMER_14_14` / `PASS_RECONSTRUCTED_GIT_BLOB_IDENTITY_625DFF` / `UNKNOWN_ORIGINAL_PATH_AND_COMMIT` / `PARK_M05_REACT_NATIVE_RUNTIME`
+**Disposition:** `PASS_LOCAL_CROSSCHECK_14_14` / `NO_NEW_QUALIFICATION_EXISTING_R07_COVERAGE` / `PARK_REDUNDANT_EVIDENCE_BRANCH`
 
 ## Question and scope
 
 Does the current M05 parser on PR94 accept the R07 M04 projections already used in the prior parser-consumer lot, and can the 1,569-byte projection named by the previous source pins be identified from primary content evidence?
 
-This is an evidence-only R07 composition slice from M04 projection JSON into the current M05 parser. It is not a full mobile/UI or application E2E qualification.
+This is an evidence-only local R07 cross-check from M04 projection JSON into the current M05 parser. Reconciliation against newer R07 receipts shows that the functional current-parser and disclosure-state qualification was already completed elsewhere. This branch is therefore retained only as a redundant cross-check, not as a new independent PASS or a consumer handoff.
 
 ## Exact source pins
 
@@ -16,7 +16,7 @@ This is an evidence-only R07 composition slice from M04 projection JSON into the
 - Prior R07 evidence branch: `support/r07-m05-parser-consumer-20261216` @ `18870a98bd0ff1e913357c06321a940d92503de6`; its source pins blob is `53c05074467bbaa5af400866ccaba86a6daff697`.
 - Exact fixtures: prior R07 M04 projection blob `23ceecb840435bb2d10b76d58b74192d1b6ac917` (1,150 bytes); previously tested binder copy blob `2a2c6d24e9addab625fb6e48e0ee76c2543ef324` (1,568 bytes); M05 two-segment fixture blob `979100eaf07db4b9183ea510e83e01c0e26cbf1e` (1,141 bytes).
 
-## Provenance resolution
+## Provenance resolution (reused, not newly discovered)
 
 The prior source-pins file claims `current_R07_synthetic_binder_projection` has Git blob `625dff75b6504ee2163019c08ede64de42f892dc` and size 1,569 bytes, but gives no source path or commit. The prior R07 receipt reports that a direct fetch of that blob returned 404.
 
@@ -47,10 +47,12 @@ The tests verify:
 
 The test is a new R07 harness derived from the prior test logic; it does not claim to execute the old test blob `b6477766190615a387c805901fabe0ea4b81242d` byte-for-byte. The exact current parser and fixture blobs are pinned and verified. The historical 10/10 test on parser blob `52728...` is reused from the prior R07 receipt, not repeated.
 
-## Limits and decision
+## Post-run reconciliation — no new qualification
 
-This PASS is restricted to M04 JSON projection → current M05 parser compatibility. It does not qualify `receiveConsultation`, `isProofOpen`, `toggleProof`, React/Vitest, DOM, renderer, browser/WebKit/Safari/iPhone, app build, authentication, runtime, model, real project, Oracle, Quant, endurance, activation or production. M05's separately published parser/source suite and strict TypeScript results are not re-run or substituted by this R07 receipt.
+The 14/14 run is a local cross-check only. Two earlier R07 receipts already cover the same functional current-parser scope: (1) `support/r07-m05-current-parser-projection-compatibility-20261216` @ `9b6e548381994415449cf7b3361af01e5142b846`, receipt blob `653822299d9386f1bdd14a110e3eb8ab8cac9d50`, ran the existing test blob `b6477766190615a387c805901fabe0ea4b81242d` against current parser blob `3731...` and the same 1,569-byte projection, 10/10 PASS; (2) `dev/m05-r07-current-parser-compat-20261216` @ `4c3b72018999ebd5a7157d29a5cf867daab14001`, receipt blob `410554288fb3f7f51b591bbe7125ff8ed0ed46d0`, ran current parser/core and disclosure-state tests 9/9 PASS. Those receipts cover the material functional result; this branch adds only redundant hash assertions and a second copy-form check. It does not change the decision and must not be consumed as a separate qualification. The existing receipts still do not qualify React/Vitest component tests, DOM, renderer, browser/WebKit/Safari/iPhone, app build, authentication, runtime, model, real project, Oracle, Quant, endurance, activation or production.
 
-No product source, parser, core, PR94, main, ETAT, permission, STOP, service, runtime, cost, activation or real project was changed. C2 remains `STOP / NON_EXECUTED`.
+Current main at reconciliation is `d74c6419e160170af6c64847ea28f0296b097237` with ETAT blob `d343243c157865a736eb650a199838c7601a3bec`. This branch remains based on `23c222c0f35469c5dc1853d95865d6403aeaaad7`; compare to current main is 2 ahead / 3 behind with merge-base at its creation base. No rebase or merge was performed.
 
-**Next consumer action:** M05 may reuse this exact parser-consumer result and the reconstructed 1,569-byte fixture; M05 retains ownership of React/Vitest, renderer and mobile qualification. R07 must not modify PR94 or claim native/mobile E2E.
+No product source, parser, core, PR94, main, ETAT, permission, STOP, service, runtime, cost, activation or real project was changed. C2 remains `STOP / NON_EXECUTED`. No issue #21 handoff is needed because the current-parser and UI results are already recorded there and in ETAT.
+
+**Decision:** `NO_CHANGE_REQUIRED` for the M05 parser consumer; `PARK` this redundant branch. R07 resumes only when M03/M04 publish a real cycle/controller callsite or a newly admitted integration surface changes the evidence. M05 retains ownership of React/Vitest, renderer and mobile qualification.
