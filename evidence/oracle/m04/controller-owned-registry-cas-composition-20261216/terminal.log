@@ -1,0 +1,16 @@
+PASS nominal_entry_owned_and_scoped
+PASS nominal_handler_projection
+PASS nominal_running_true
+PASS nominal_cas_cleanup_removes_exact_entry
+PASS nominal_scope_directory_removed_after_cleanup
+PASS escaped_handler_closed
+PASS outer_scope_registered
+PASS nested_scope_distinct
+PASS both_scope_entries_coexist
+PASS inner_scope_cleaned_outer_retained
+PASS outer_scope_cleaned
+PASS foreign_replacement_reports_cleanup_conflict
+PASS foreign_replacement_preserved
+PASS missing_cas_refused
+PASS missing_cas_no_registry_entry
+PASS_TOTAL 15/15
