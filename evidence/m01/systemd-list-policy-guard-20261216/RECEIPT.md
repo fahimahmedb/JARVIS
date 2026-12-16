@@ -16,17 +16,18 @@ Status: `PASS_SCOPE_M01_SYSTEMD_LIST_POLICY_FIXTURE` / `PARK_PR101_SHARED_BRANCH
 
 This is an isolated evidence fixture on a new M01 branch. It does not modify `main`, PR #101, either systemd unit, the timer, or the shared PR branch.
 
-`test_systemd_dependency_policy.py` defines a small static regression-test oracle. It checks all list members for `Requires=`, `Wants=`, `BindsTo=`, and `Upholds=`, including space/tab separators, backslash continuations, repeated directives, and a conservative leading `-` marker. It ignores whole-line comments and confirms that the PR #101 candidate's `After=` + `Requisite=` dependency shape is not treated as a pull-in directive. An empty later assignment does not mask an earlier forbidden occurrence; this is intentionally conservative.
+`test_systemd_dependency_policy.py` defines a small static regression-test oracle. It checks all list members for `Requires=`, `Wants=`, `BindsTo=`, `Upholds=`, `OnFailure=`, and `OnSuccess=`, including space/tab separators, backslash continuations, repeated directives, and a conservative leading `-` marker. It ignores whole-line comments and confirms that the PR #101 candidate's `After=` + `Requisite=` dependency shape is not treated as a pull-in directive. An empty later assignment does not mask an earlier forbidden occurrence; this is intentionally conservative.
 
 ## Tests actually executed
 
 Command: `python3 test_systemd_dependency_policy.py`  
 Environment: CPython 3.13.5; systemd 257 (`257.9-1~deb13u1`).
 
-- 15/15 tests PASS; 0 failures/errors; exit code 0.
+- 16/16 tests PASS; 0 failures/errors; exit code 0.
 - A parser-only `systemd-analyze verify` test used a temporary alternate root containing synthetic `jarvis-oracle.service`, `telemetry.service`, `quant-local-model.service`, and a placeholder executable. The continued list-valued `Requires=` syntax was accepted (exit 0).
-- A second alternate-root parser check verified list-valued `Requires=`, `Wants=`, `BindsTo=`, and `Upholds=` together; systemd 257 accepted the synthetic unit (exit 0).
+- A second alternate-root parser check verified list-valued `Requires=`, `Wants=`, `BindsTo=`, `Upholds=`, `OnFailure=`, and `OnSuccess=` together; systemd 257 accepted the synthetic unit (exit 0).
 - No systemd manager or `systemctl` command was invoked; no host unit was started, stopped, enabled, disabled, or queried.
+- A targeted challenge against the initial four-directive scope found that systemd 257 also activates units listed in `OnFailure=` on failure and `OnSuccess=` on transition to inactive. Both directives were added to the guard and parser fixture. The exact current-main unit blob `e51f3c0b0c79c14136cf5a3c15171c80fdeea22b` and PR #101 candidate unit blob `b3f65fccc6a8e5fd0e68586d4ad6d53a6ac86187` contain neither directive at recheck; this is a regression-guard expansion, not an observed current activation. Official reference: https://www.freedesktop.org/software/systemd/man/257/systemd.unit.html
 
 Artifacts:
 
@@ -35,7 +36,7 @@ Artifacts:
 
 ## Challenge, limits and decision
 
-The known PR #101 list-valued bypass was reused from its existing receipt, not rerun. The new fixture covers the missing list-member and line-continuation cases. This does not constitute a complete systemd parser, a product test, an independent review, or proof that no other activation path exists. The guard is scoped to the four dependency directives above; `OnFailure=`, `OnSuccess=`, aliases, symlinks, `.requires/`/`.wants/` directories, drop-ins, external scripts, and live host state are outside this fixture. Oracle host state remains `UNKNOWN`.
+The known PR #101 list-valued bypass was reused from its existing receipt, not rerun. The new fixture covers the missing list-member and line-continuation cases. This does not constitute a complete systemd parser, a product test, an independent review, or proof that no other activation path exists. The guard is scoped to the six unit-level activation directives above. Aliases, symlinks, `.requires/`/`.wants/` directories, drop-ins, external scripts, and live host state remain outside this fixture. Oracle host state remains `UNKNOWN`.
 
 No PR branch, `main`, runtime, Oracle, Quant, service, process, permission, token, secret, quota, STOP, deployment, installation, activation, or cost was changed. No new access was used.
 

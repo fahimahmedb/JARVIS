@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 TARGET = "quant-local-model.service"
-ACTIVATING_DIRECTIVES = frozenset({"Requires", "Wants", "BindsTo", "Upholds"})
+ACTIVATING_DIRECTIVES = frozenset({"Requires", "Wants", "BindsTo", "Upholds", "OnFailure", "OnSuccess"})
 
 
 def logical_lines(text: str):
@@ -43,7 +43,7 @@ def logical_lines(text: str):
 
 
 def has_forbidden_pull_in(unit_text: str) -> bool:
-    """Return true if an activating dependency directive lists the Quant unit."""
+    """Return true if an activating directive lists the Quant unit."""
     for line in logical_lines(unit_text):
         match = re.match(r"^\s*([A-Za-z][A-Za-z0-9]*)\s*=(.*)$", line)
         if not match or match.group(1) not in ACTIVATING_DIRECTIVES:
@@ -84,6 +84,13 @@ class DependencyPolicyTests(unittest.TestCase):
 
     def test_all_activating_directives_are_checked(self):
         for directive in sorted(ACTIVATING_DIRECTIVES):
+            with self.subTest(directive=directive):
+                self.assertTrue(has_forbidden_pull_in(
+                    f"{directive}=telemetry.service quant-local-model.service\n"
+                ))
+
+    def test_failure_and_success_event_triggers_are_checked(self):
+        for directive in ("OnFailure", "OnSuccess"):
             with self.subTest(directive=directive):
                 self.assertTrue(has_forbidden_pull_in(
                     f"{directive}=telemetry.service quant-local-model.service\n"
@@ -160,7 +167,7 @@ class DependencyPolicyTests(unittest.TestCase):
 
 
     @unittest.skipUnless(shutil.which("systemd-analyze"), "systemd-analyze unavailable")
-    def test_systemd_257_accepts_all_four_list_valued_directives(self):
+    def test_systemd_257_accepts_all_six_list_valued_activation_directives(self):
         # Parser-only validation under an alternate root; no unit manager is contacted.
         with tempfile.TemporaryDirectory(prefix="m01-systemd-policy-all-") as temp:
             root = Path(temp)
@@ -181,6 +188,8 @@ class DependencyPolicyTests(unittest.TestCase):
                 "Wants=telemetry.service quant-local-model.service\n"
                 "BindsTo=telemetry.service quant-local-model.service\n"
                 "Upholds=telemetry.service quant-local-model.service\n"
+                "OnFailure=telemetry.service quant-local-model.service\n"
+                "OnSuccess=telemetry.service quant-local-model.service\n"
                 "[Service]\nType=oneshot\nExecStart=/usr/bin/true\n",
                 encoding="utf-8",
             )
