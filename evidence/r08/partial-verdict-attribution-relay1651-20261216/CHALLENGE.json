@@ -1,0 +1,23 @@
+{
+  "status": "FAIL_SCOPE_V1_SPARSE_ROSTER",
+  "witness_commit": "f1b8120d2092a3f14c4e4008a632efe9625ad763",
+  "witness_blob": "ee967457810ffad5691bcb5f1c130e915306a454",
+  "parallel_receipt": "5a6c63c9e3e689f12414642eee1d1fc73a3d1b5b",
+  "input": "Array(1) with missing index 0 and a row without id; outside valid JSON, within callable JS",
+  "expected": "UNKNOWN",
+  "actual": {
+    "status": "BOUNDS",
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "executed": "exact pinned function in V8 Chat",
+  "planned_minimal_fix": "Array.from(roster).every(validId) instead of roster.every(validId); retain prior suite and add sparse roster, missing id, explicit undefined, sparse rows guards"
+}
