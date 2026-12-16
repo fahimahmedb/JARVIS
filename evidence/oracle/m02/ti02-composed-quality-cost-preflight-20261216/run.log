@@ -1,0 +1,25 @@
+test_bad_baseline_is_checked_too (__main__.ComposedQualityCostPreflightTests.test_bad_baseline_is_checked_too) ... ok
+test_bad_baseline_quality_is_checked_too (__main__.ComposedQualityCostPreflightTests.test_bad_baseline_quality_is_checked_too) ... ok
+test_bad_pair_shape_is_unknown (__main__.ComposedQualityCostPreflightTests.test_bad_pair_shape_is_unknown) ... ok
+test_infinite_budget_cost_is_unknown (__main__.ComposedQualityCostPreflightTests.test_infinite_budget_cost_is_unknown) ... ok
+test_missing_budget_cost_is_unknown (__main__.ComposedQualityCostPreflightTests.test_missing_budget_cost_is_unknown) ... ok
+test_nan_budget_cost_is_unknown (__main__.ComposedQualityCostPreflightTests.test_nan_budget_cost_is_unknown) ... ok
+test_numeric_negative_budget_preserves_block (__main__.ComposedQualityCostPreflightTests.test_numeric_negative_budget_preserves_block) ... ok
+test_numeric_nonzero_budget_preserves_block (__main__.ComposedQualityCostPreflightTests.test_numeric_nonzero_budget_preserves_block) ... ok
+test_source_false_pass_on_boolean_budget_is_blocked (__main__.ComposedQualityCostPreflightTests.test_source_false_pass_on_boolean_budget_is_blocked) ... ok
+test_string_budget_cost_is_unknown (__main__.ComposedQualityCostPreflightTests.test_string_budget_cost_is_unknown) ... ok
+test_true_boolean_budget_is_unknown (__main__.ComposedQualityCostPreflightTests.test_true_boolean_budget_is_unknown) ... ok
+test_unhashable_oracle_dict_becomes_unknown (__main__.ComposedQualityCostPreflightTests.test_unhashable_oracle_dict_becomes_unknown) ... ok
+test_unhashable_oracle_list_becomes_unknown (__main__.ComposedQualityCostPreflightTests.test_unhashable_oracle_list_becomes_unknown) ... ok
+test_unhashable_verdict_dict_becomes_unknown (__main__.ComposedQualityCostPreflightTests.test_unhashable_verdict_dict_becomes_unknown) ... ok
+test_unhashable_verdict_list_becomes_unknown (__main__.ComposedQualityCostPreflightTests.test_unhashable_verdict_list_becomes_unknown) ... ok
+test_unknown_oracle_string_is_unknown (__main__.ComposedQualityCostPreflightTests.test_unknown_oracle_string_is_unknown) ... ok
+test_unknown_verdict_string_is_unknown (__main__.ComposedQualityCostPreflightTests.test_unknown_verdict_string_is_unknown) ... ok
+test_valid_oracle_kinds_preserved (__main__.ComposedQualityCostPreflightTests.test_valid_oracle_kinds_preserved) ... ok
+test_valid_pair_passes (__main__.ComposedQualityCostPreflightTests.test_valid_pair_passes) ... ok
+test_valid_verdicts_preserved (__main__.ComposedQualityCostPreflightTests.test_valid_verdicts_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.001s
+
+OK
