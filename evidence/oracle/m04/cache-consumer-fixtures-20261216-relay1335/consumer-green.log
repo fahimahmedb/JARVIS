@@ -1,0 +1,19 @@
+ENV macOS-12.7.6-x86_64-i386-64bit-Mach-O 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+SCOPE=ProjectionTests, ControllerProjectionTests, MissionBudgetRegression; local synthetic Git and synthetic executable only
+COUNT 8
+test_double_cas_requires_exact_entry_identity (test_m04_projection_controller.ProjectionTests.test_double_cas_requires_exact_entry_identity) ... ok
+test_full_blob_checked_even_when_requested_page_is_unmodified (test_m04_projection_controller.ProjectionTests.test_full_blob_checked_even_when_requested_page_is_unmodified) ... ok
+test_invalid_args_and_foreign_scope_never_call_projection (test_m04_projection_controller.ProjectionTests.test_invalid_args_and_foreign_scope_never_call_projection) ... ok
+test_legacy_reader_pages_find_and_find_many (test_m04_projection_controller.ProjectionTests.test_legacy_reader_pages_find_and_find_many) ... ok
+test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) ... ok
+test_missing_cas_refuses_before_registration (test_m04_projection_controller.ProjectionTests.test_missing_cas_refuses_before_registration) ... ok
+test_actual_local_children_current_projection_and_latch (test_m04_projection_controller.ControllerProjectionTests.test_actual_local_children_current_projection_and_latch) ... PASS_CURRENT_COMPOSITION_CHILDREN=9 HEAD=4 COMMIT=1 BLOB=1 TREE=3 ZERO_EXTRA_AFTER_REVOKE
+ok
+test_exact_current_composition_25_independent_expected_rows (test_m04_mission_budget.MissionBudgetRegression.test_exact_current_composition_25_independent_expected_rows) ... PASS_CURRENT_BUDGET independent_rows=25/25 children=71 head=50 commit=7 blob=7 tree=7 remaining=57 warm_stop=PASS
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 13.416s
+
+OK
+TERMINAL 8 failures 0 errors 0 skipped 0
