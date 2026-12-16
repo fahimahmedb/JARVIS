@@ -15,7 +15,7 @@ Ces branches ne contenaient que les reçus/addenda, sans script de test ni journ
 ## Identités exactes
 
 - Base main : 74dd4df951aa37bf465f88aa1c61d8dc70976922.
-- Branche evidence-only : m02/ti-estimand-primary-recheck-20261216, HEAD 0ed4b05bf2326691c1d87e785bfe0fd921a27ad3.
+- Branche evidence-only : m02/ti-estimand-primary-recheck-20261216, créée depuis main au SHA 74dd4df951aa37bf465f88aa1c61d8dc70976922 ; commits de preuve listés séparément ci-dessus.
 - Script recheck.py : blob Git 7544e61e89af186acf013c6b25d16257dee8e2d9, 2 606 octets, SHA-256 b6b137a9e174a2080336c8b9f8e536051ddbd4f349d633da3d2bfc33e6d876c4, commit a391336b37f4fb20c4b5b1df0318de6c8047efcd.
 - Journal recheck.log : blob Git faac060e176c65f1c355f0a59a849fc461764a18, 777 octets, SHA-256 5489b5271b679481c0dabb71841c32a9be5f7c211fe147de6b0671b3f1e88dad, commit 0ed4b05bf2326691c1d87e785bfe0fd921a27ad3.
 
