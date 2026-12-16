@@ -41,3 +41,10 @@ PR99's `ESCALATE` can select an alternative only inside the highest-ranked tier 
 Keep T9's existing `PARK_CONTROLLER_PATCH`. Do not reinterpret global PARK/STOP, widen authority, add a queue/controller/retry loop, or modify PR99. Next step only after PR99 semantic reconciliation and distinct BA/QA review: decide the bounded catalog/continuation rule, then a minimal candidate and full-package tests with independent oracle. Full T9 qualification remains UNKNOWN.
 
 No product source, PR99, main, ETAT, permission, quota, STOP, runtime, Oracle, Quant, project, cost, or activation changed by this challenge.
+
+
+## Publication readback correction (16 December 2026)
+
+The first witness-file publication commit `852ce747a0937f0e3cb790c9276bb80333456e7f` contained an over-escaped regex anchor (`\\Z`) and was not treated as executable evidence. Immediate readback caught the discrepancy before finalization. The stored script was corrected in commit `90e04e94659ace9e06431d89060ab986a458f709`; current script blob is `8ad8e91912eb05670e898dfa47f9d28cf6998234`, 5,937 characters, with the intended single-anchor line `ID = re.compile(r"[0-9a-f]{64}\Z")`.
+
+The corrected script was re-executed in CPython 3.13.5: 6/6 assertions PASS. Its terminal output is byte-identical to the already published terminal log (SHA-256 `34206aca32e552349d7012762444f48a68dcc06a734f8a357bcb3c27ec60e263`); the script SHA-256 is `4b38eac32c4bc29b1df9cc1ad4ff9fada54c33728cf4a56a6e6ad7aeec046bc2`. The original erroneous file was superseded, not executed or relied upon. This correction changes evidence only, not product code or PR99.
