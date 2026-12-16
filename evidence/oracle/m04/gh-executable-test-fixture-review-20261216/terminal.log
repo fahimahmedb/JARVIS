@@ -1,0 +1,19 @@
+CPython 3.13.5
+
+Command:
+python3 - <<'PY'
+import ast
+plain = ast.literal_eval('"#!/bin/sh\\\\nexit 0\\\\n"')
+assert plain.count('\\n') == 0 and plain.count('\\\\n') == 2
+fexpr = ast.parse('f"#!{interpreter}\\\\n"', mode='eval').body
+suffix = fexpr.values[-1].value
+assert suffix == '\\\\n' and suffix != '\\n'
+print('PASS_PYTHON_LITERAL_SEMANTICS')
+print({'plain_repr': repr(plain), 'plain_lf_count': plain.count('\\n'), 'plain_backslash_n_count': plain.count('\\\\n'), 'fstring_suffix_repr': repr(suffix)})
+PY
+
+Output:
+PASS_PYTHON_LITERAL_SEMANTICS
+{'plain_repr': "'#!/bin/sh\\\\nexit 0\\\\n'", 'plain_lf_count': 0, 'plain_backslash_n_count': 2, 'fstring_suffix_repr': "'\\\\n'"}
+
+Scope: isolated literal semantics only; no JARVIS package import or repository test execution.
