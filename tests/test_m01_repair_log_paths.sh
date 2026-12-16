@@ -8,6 +8,7 @@ tmp=$(mktemp -d)
 chmod 755 "$tmp"
 trap 'rm -f -- "$HELPER_PATH"; rm -rf -- "$tmp"' EXIT
 sed -n '/^prepare_run_dir()/,/^}/p' "$SCRIPT_PATH" > "$HELPER_PATH"
+chmod 644 "$HELPER_PATH"
 source "$HELPER_PATH"
 
 # Safe owner-only parent: creates a private var and unique run directories.
