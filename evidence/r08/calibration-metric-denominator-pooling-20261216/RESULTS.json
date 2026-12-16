@@ -1,0 +1,157 @@
+{
+  "decision": {
+    "candidate_helper_only": true,
+    "integration": false,
+    "minimal_candidate": "Brier and coverage use all-assigned denominator N; conditional risk uses answered denominator; pool raw rows and call calibration once or pool exact sufficient statistics with metric-specific denominators",
+    "promotion": false,
+    "source_change": false
+  },
+  "equal_coverage_negative_control": {
+    "A_coverage": 0.5,
+    "B_coverage": 0.5,
+    "matches": true,
+    "pooled_risk": 0.14,
+    "population_weighted_risk": [
+      7,
+      50
+    ]
+  },
+  "execution_authorized": false,
+  "fixture": {
+    "A": {
+      "answered": 810,
+      "brier": [
+        47,
+        500
+      ],
+      "correct_answered": 729,
+      "coverage": [
+        9,
+        10
+      ],
+      "errors_answered": 81,
+      "n": 900,
+      "risk": [
+        1,
+        10
+      ]
+    },
+    "B": {
+      "answered": 20,
+      "brier": [
+        1,
+        10
+      ],
+      "correct_answered": 10,
+      "coverage": [
+        1,
+        5
+      ],
+      "errors_answered": 10,
+      "n": 100,
+      "risk": [
+        1,
+        2
+      ]
+    }
+  },
+  "hypotheses": {
+    "H0_single_population_weight_vector": "REFUTED_FOR_CONDITIONAL_RISK",
+    "H1_metric_denominators_differ": "SUPPORTED"
+  },
+  "limits": [
+    "synthetic rows only; no model, real corpus, real holdout, Oracle, Quant, runtime, scheduler, service, or project integration",
+    "source calibration fragment is pinned and executed, not a full package import or current-main product test",
+    "candidate helper is evidence-only and does not establish origin identity, source independence, or production caller behavior",
+    "no threshold, policy, schema, product code, permission, cost, STOP, or activation changed"
+  ],
+  "naive_aggregation": {
+    "answered_weighted_brier": [
+      3907,
+      41500
+    ],
+    "brier_understatement": [
+      189,
+      415000
+    ],
+    "pooled_brier": [
+      473,
+      5000
+    ],
+    "pooled_risk": [
+      91,
+      830
+    ],
+    "population_weighted_risk": [
+      7,
+      50
+    ],
+    "risk_overstatement": [
+      63,
+      2075
+    ]
+  },
+  "pooled": {
+    "answered": 830,
+    "brier": [
+      473,
+      5000
+    ],
+    "coverage": [
+      83,
+      100
+    ],
+    "errors": 91,
+    "exact_source_brier": 0.0946,
+    "exact_source_coverage": 0.83,
+    "exact_source_risk": 0.10963855421686752,
+    "n": 1000,
+    "risk": [
+      91,
+      830
+    ]
+  },
+  "pre_registration": {
+    "git_blob": "6c160eaf335b277fb09bd0c939aed37496c2cbb0",
+    "sha256": "cbe5502dfae50680499cbbc2464386439833c038cb759d7dfde474e2ac32137f",
+    "status_before_run": "PRE_REGISTERED_NOT_RUN"
+  },
+  "promotion": false,
+  "source": {
+    "calibration_function_sha256": "dc2b5718f44da91823c6e42d13de5a030b2279461c15fffbebc08b55fe09b9a2",
+    "candidate_pool_helper_sha256": "42adfbc4053fa81da05785ef4ec20e7146d042c243490c4bb02d049d4c1406b1",
+    "evaluation_py_blob": "12b8d1c297594f691a1350aa58c685b1d6af3fb7",
+    "require_function_sha256": "e8266987203d9b2be14a7bc4976d55795744d149748b4f8d27ebf9c148b9cabe",
+    "snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+    "strategy_py_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e"
+  },
+  "tests": {
+    "failed": 0,
+    "names": [
+      "preregistration_blob_and_sha256",
+      "pinned_calibration_and_require_source_hashes",
+      "candidate_pool_helper_hash",
+      "origin_A_exact_source_metrics",
+      "origin_B_exact_source_metrics",
+      "pooled_exact_source_metrics",
+      "candidate_helper_matches_exact_source_pool",
+      "population_weights_are_correct_for_brier",
+      "population_weights_are_correct_for_coverage",
+      "answered_weights_are_correct_for_conditional_risk",
+      "naive_population_weighted_risk_is_wrong",
+      "answered_weighted_brier_is_wrong",
+      "equal_coverage_negative_control",
+      "candidate_helper_permutation_invariance",
+      "source_function_permutation_invariance",
+      "zero_answered_returns_unknown",
+      "invalid_candidate_input_1_rejected",
+      "invalid_candidate_input_2_rejected",
+      "invalid_candidate_input_3_rejected",
+      "invalid_candidate_input_4_rejected",
+      "source_rejects_non_tuple_rows",
+      "source_rejects_correct_unanswerable_row"
+    ],
+    "passed": 22
+  },
+  "verdict": "PASS_SCOPE_METRIC_SPECIFIC_DENOMINATORS_REQUIRED"
+}
