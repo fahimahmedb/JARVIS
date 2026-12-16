@@ -1,0 +1,20 @@
+ENV Darwin 21.6.0 x86_64 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+SCOPE=ControllerScopeTests, ControllerClaimAdapterTests; mocked binder and LeaseScope fixture; no real transport or native registry
+COUNT 11
+test_binder_failure_releases_controller_scope (test_m04_controller_scope.ControllerScopeTests.test_binder_failure_releases_controller_scope) ... ok
+test_guard_refusal_prevents_scope_creation_and_binding (test_m04_controller_scope.ControllerScopeTests.test_guard_refusal_prevents_scope_creation_and_binding) ... ok
+test_overlapping_contexts_get_distinct_scopes_and_cleanup_in_order (test_m04_controller_scope.ControllerScopeTests.test_overlapping_contexts_get_distinct_scopes_and_cleanup_in_order) ... ok
+test_scope_is_not_a_caller_parameter (test_m04_controller_scope.ControllerScopeTests.test_scope_is_not_a_caller_parameter) ... ok
+test_callback_from_another_store_refuses (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_callback_from_another_store_refuses) ... ok
+test_caller_owned_lambda_refuses (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_caller_owned_lambda_refuses) ... ok
+test_exact_supervisor_lease_callback_is_forwarded (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_exact_supervisor_lease_callback_is_forwarded) ... ok
+test_missing_core_LeaseScope_type_refuses_before_native_binder (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_missing_core_LeaseScope_type_refuses_before_native_binder) ... ok
+test_mutated_lease_generation_refuses (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_mutated_lease_generation_refuses) ... ok
+test_none_claim_refuses_without_native_binder (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_none_claim_refuses_without_native_binder) ... ok
+test_wrong_project_refuses_before_native_binder (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_wrong_project_refuses_before_native_binder) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.009s
+
+OK
+TERMINAL 11 failures 0 errors 0 skipped 0 blocked_external_attempts 0

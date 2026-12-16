@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-scope-relay1355.8WKdcfDz/materialize.py", line 17, in <module>
+    data=base64.b64decode(x['base64'], validate=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/base64.py", line 88, in b64decode
+    return binascii.a2b_base64(s, strict_mode=validate)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+binascii.Error: Only base64 data is allowed
