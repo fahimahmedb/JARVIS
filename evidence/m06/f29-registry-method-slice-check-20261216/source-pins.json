@@ -1,0 +1,29 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "base_main": "2f38bd8fae5df72f72762cd2aba13ad2afb2514e",
+  "candidate": {
+    "branch": "m06/f29-owned-entry-cas-fix-20261216",
+    "path": "jarvis/hermes_document.py",
+    "blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
+    "function_sha256": "e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80"
+  },
+  "hermes": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "registry_path": "tools/registry.py",
+    "registry_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+    "constants_path": "hermes_constants.py",
+    "constants_blob": "6440f9a8d3b7b474a4adb17c48a1272b184ee1ac"
+  },
+  "test": {
+    "kind": "source-extracted registry method slice; not full native import",
+    "script_sha256": "ae799278d49233a61db840613b98ee52e98dcbafda8602b77d68ff6cad4b0023",
+    "run_log_sha256": "0560a68cb004645ceea125f4b45e7a5c2980c9a97e7aa0f9f94dfd46b7053c8c",
+    "python": "3.13.5",
+    "platform": "linux",
+    "exit": 0,
+    "tests": 6,
+    "failures": 0,
+    "errors": 0
+  }
+}
