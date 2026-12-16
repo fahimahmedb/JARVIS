@@ -45,7 +45,6 @@ ok 7 - segment-cut guard accepts the page-1 hit at the exact feasible cut
   ...
 # Subtest: segment-cut guard rejects a cross-page split inside a four-byte UTF-8 code point
 ok 8 - segment-cut guard rejects a cross-page split inside a four-byte UTF-8 code point
-ok 8 - segment-cut guard rejects a cross-page split inside a four-byte UTF-8 code point
   ---
   duration_ms: 1.358114
   type: 'test'
