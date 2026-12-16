@@ -63,7 +63,7 @@ C
   else
     test -f "$CAPTURE"
     test "$(cat "$CAPTURE")" = "SYNTHETIC-ONLY-M04-$NAME"
-    echo "RESULT=PASS_$NAME_CAPTURE"
+    echo "RESULT=PASS_$NAME"_CAPTURE
   fi
 }
 run_case FILTER
