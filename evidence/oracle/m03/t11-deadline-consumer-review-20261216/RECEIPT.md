@@ -34,6 +34,14 @@ Le contrat déclaré par le reçu M02 TI08 indique : échéance dure prouvée ma
 
 **Prochaine action admissible :** obtenir un témoin/terminal M02 TI08 vérifiable ou faire geler par BA/QA l'oracle T11 exact ; ensuite raccorder cette classification au comparateur T11 existant et tester les trois issues, sans assouplir les critères.
 
+## Reuse check — S10 residual deadlines
+
+- S10 receipt: `evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/s10-residual-deadline-dev/RECEIPT.md`, blob `db3e3e4deaba39767606cd874c5e30caed873f3a`.
+- Exact candidate patch: `astra-residual-deadlines.patch`, blob `eb428766e40d33d2b05744d40145332c5acc438c`. Archive `deadline-evidence.json.gz.b64`, blob `f74b33388c7603229e5ebb2002f4fb0aa7741563`, gzip SHA-256 `a7bd29264b62488808c8097a3085a5148dbc06281053221957e1b7e20ee6d2d2`. Extracted pins recalculated: `residual_excerpt_deadline.py` `7ec29b3335139357519f913645504bc477dcd15b`, `test_deadline_residual.py` `5a25f998d1043a7a725b8dd61ae87b45ae7a767b`, `terminal.log` `1ecb366dfe3371f22a17dce37450535578f7449b`.
+- Scope observed in the exact source/test: advisory portfolio feasibility under externally supplied absolute `start` and per-task `due`; dependencies consume elapsed serial time, invalid/unattested clock context fails closed, and output keeps `execution_authorized=False`. It returns a feasible advisory plan or an empty/infeasible plan; it does not observe a task's actual completion event, bind `finished_at` to an external receipt, or emit `FAIL_DEADLINE` / `UNKNOWN_SOFT_POLICY`.
+- Related S08–S10 recourse seam receipt, blob `eebe3f9b9524c43a99a0f4c1a1b9d0ac1dc6e6b0`, also reuses S10 portfolio feasibility for hard transition constraints; it explicitly says caller must supply independently attested current budget, clock, deadlines and dependencies. It is not an observed-completion classifier either.
+- **REUSE decision:** retain S10 for planning feasibility only. It cannot replace the missing T11 post-hoc deadline oracle. No S10 tests were re-run in this review; the archived source and receipt were inspected. Do not map an empty advisory plan to a measured deadline failure without an attested completion event and pre-registered hard/soft policy.
+
 ## Limites
 
 - Le test exécuté porte uniquement sur le comparateur synthétique T11 épinglé et deux contre-exemples ; il ne qualifie ni le produit, ni un horloge/runtime, ni une échéance réelle.
