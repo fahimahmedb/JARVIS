@@ -1,0 +1,100 @@
+{
+  "sourceCommit": "d2e3d51d161b9aa091d6dca5c4deb465c630d236",
+  "sourceBlob": "499a915b287ae610705c796f753ec75ce66bf410",
+  "execution": "ECMAScript V8 scratch via Chat classique; new Function(pinned source + return witness())",
+  "outcome": "normal return",
+  "scope": "synthetic zero-event bound reference; not qualification",
+  "passed": 17,
+  "checks": [
+    [
+      "n=1 upper is 1-alpha",
+      true
+    ],
+    [
+      "bound inverts zero probability",
+      true
+    ],
+    [
+      "more independent units lower bound",
+      true
+    ],
+    [
+      "simultaneous family bounds wider",
+      true
+    ],
+    [
+      "family bound inverts adjusted alpha",
+      true
+    ],
+    [
+      "minimum n illustrative 1% is 299",
+      true
+    ],
+    [
+      "minimum n boundary",
+      true
+    ],
+    [
+      "simultaneous minimum n boundary",
+      true
+    ],
+    [
+      "exact heterogeneous grid AMGM",
+      true
+    ],
+    [
+      "exact heterogeneous coverage grid",
+      true
+    ],
+    [
+      "IID p=.1 would seldom give zero",
+      true
+    ],
+    [
+      "shared shock invalidates IID bound",
+      true
+    ],
+    [
+      "pooled mean not worst family",
+      true
+    ],
+    [
+      "missing labels not zero",
+      true
+    ],
+    [
+      "boolean labels not zero",
+      true
+    ],
+    [
+      "observed critical event preserved",
+      true
+    ],
+    [
+      "empty or invalid design no bound",
+      true
+    ]
+  ],
+  "illustrative": {
+    "alpha": 0.05,
+    "n": 72,
+    "families": 6,
+    "perFamily": 12,
+    "pooledUpper": 0.04075368623063993,
+    "singleFamilyUpper": 0.2209221919455559,
+    "simultaneousBonferroniFamilyUpper": 0.3289808783890964,
+    "minimumNAtOnePercent": 299,
+    "minimumNPerFamilyAtOnePercentSimultaneous": 477,
+    "iidP0AtP10Percent": 0.0005075287860564165,
+    "sharedShockP0AtP10Percent": 0.9,
+    "hotFamilyP": 0.2,
+    "pooledMeanRisk": 0.03333333333333333,
+    "hotFamilyZeroProbability": 0.06871947673600004
+  },
+  "grid": {
+    "vectors": 625,
+    "amgmViolations": 0,
+    "strictNullVectors": 270,
+    "coverageViolations": 0
+  }
+}
