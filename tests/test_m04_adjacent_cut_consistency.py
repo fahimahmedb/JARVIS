@@ -4,7 +4,8 @@ import unittest
 from jarvis.core import Refusal
 from jarvis.hermes_document import _checked_projection
 from jarvis.memory import DOCUMENT_SEGMENT_BYTES as B, MAX_BYTES
-from tests.test_m04_find_intervals import fixture, FindIntervalTests
+from tests import test_m04_find_intervals as interval_oracle
+from tests.test_m04_find_intervals import fixture
 
 
 def hit(row, query):
@@ -14,7 +15,7 @@ def hit(row, query):
 class AdjacentCutTests(unittest.TestCase):
     def contrast(self, raw, k, backoff, direction, query):
         g,a,r,d=fixture(raw,**query)
-        FindIntervalTests().accept(g,a,r,d)
+        interval_oracle.FindIntervalTests().accept(g,a,r,d)
         if "find" in query:
             first,second=r["search"]["matches"]
         else:
@@ -65,4 +66,4 @@ class AdjacentCutTests(unittest.TestCase):
         for raw in (b"",b"x"*(MAX_BYTES-5)+"\nQé\n".encode()):
             for query in ({"find":"Q"},{"find_many":["Q","absent"]}):
                 with self.subTest(size=len(raw),query=query):
-                    FindIntervalTests().accept(*fixture(raw,**query))
+                    interval_oracle.FindIntervalTests().accept(*fixture(raw,**query))
