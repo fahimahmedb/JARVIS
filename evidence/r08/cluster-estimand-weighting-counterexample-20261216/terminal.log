@@ -1,0 +1,18 @@
+PYTHON=3.13.5
+SYNTHETIC_ONLY=True
+INDEPENDENCE_ATTESTED=False; P_VALUE=NOT_COMPUTED
+ORIGINS=2; TRANSFER_FAMILIES=1
+CLUSTER_SIZES=1,9; ERRORS=0,9
+PARTICIPANT_AVERAGE=9/10
+CLUSTER_AVERAGE=1/2
+ABSOLUTE_DIFFERENCE=2/5
+ASSERTIONS=4 TESTS; FAILURES=0; ERRORS=0
+test_duplicate_origin_label_is_rejected (__main__.EstimandWeightingCounterexample.test_duplicate_origin_label_is_rejected) ... ok
+test_equal_cluster_sizes_positive_control (__main__.EstimandWeightingCounterexample.test_equal_cluster_sizes_positive_control) ... ok
+test_informative_cluster_size_changes_target_average (__main__.EstimandWeightingCounterexample.test_informative_cluster_size_changes_target_average) ... ok
+test_origin_and_transfer_family_are_separate_axes (__main__.EstimandWeightingCounterexample.test_origin_and_transfer_family_are_separate_axes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
