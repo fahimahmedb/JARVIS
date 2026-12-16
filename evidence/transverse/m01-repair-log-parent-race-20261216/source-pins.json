@@ -1,6 +1,6 @@
 {
   "repository": "fahimahmedb/JARVIS",
-  "review_scope": "M01 PR #105 prepare_run_dir() and subsequent tee path resolution; synthetic-only",
+  "review_scope": "Supplemental consequence reproduction for the already-published M01 parent-permissions finding; not a distinct finding or owner action",
   "review_base_main": "b66be872df2174551088c222c44baf74231ac175",
   "candidate_pr": 105,
   "candidate_branch": "m01/oracle-repair-log-isolation-20261216",
@@ -39,5 +39,13 @@
     "negative_control_parent_mode": "1770, owner=victim; attacker rename refused",
     "attacker_controlled_log_symlink_to_victim_owned_mode_600_file": true
   },
-  "status": "EVIDENCE_ONLY_NO_PRODUCT_CHANGE"
+  "status": "SUPPLEMENTAL_EVIDENCE_ONLY_NO_NEW_OWNER_ACTION",
+  "supplemental_to": {
+    "branch": "support/transverse-m01-repair-log-parent-permissions-20261216",
+    "receipt_blob": "6900b14705de501c1d2f748b061c62b8259c1be2",
+    "canonical_issue_comment": "7755912661",
+    "no_replay_reconciliation_comment": "7755966687",
+    "same_root_cause": true,
+    "incremental_observation": "attacker-controlled log-name symlink redirects tee to truncate a victim-owned 0600 sentinel"
+  }
 }
