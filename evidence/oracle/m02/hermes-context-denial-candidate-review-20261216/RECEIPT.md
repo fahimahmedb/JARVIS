@@ -1,72 +1,82 @@
-# M02 — revue statique du diagnostic Hermes sans modèle
+# M02 — revue statique du diagnostic Hermes à contexte explicite
 
 Date : 16 décembre 2026  
-Statut : `PASS_STATIC_SCOPE_REVIEW` / `FINDING_DIAGNOSTIC_ACCEPTANCE_ORACLE_WEAK` / `BLOCK_TARGET_OFFLINE` / `BLOCK_OWNER_ADMISSION` / `PARK_EXECUTION_PENDING_ORACLE_HARDENING`
+Statut : `PASS_STATIC_SCOPE_REVIEW` / `PASS_BASELINE_METADATA_DENIAL_DIAGNOSTIC` / `FINDING_CANDIDATE_ACCEPTANCE_ORACLE_DOES_NOT_ASSERT_ZERO_GET` / `BLOCK_TARGET_OFFLINE` / `BLOCK_OWNER_ADMISSION` / `PARK_EXECUTION_PENDING_ORACLE_AND_ORACLE_HARDENING`
 
-## Sujet exact
+## 1. Diagnostic de référence déjà exécuté — ne pas rejouer
 
-Candidat déjà présent dans JARVIS :
+La cause des échecs QA précédents est déjà établie par une exécution sans modèle :
 
-- Commit : [`3ae75f44fffb669393253b4eebd1022dc8add0f3`](https://github.com/fahimahmedb/JARVIS/commit/3ae75f44fffb669393253b4eebd1022dc8add0f3), ancêtre de `main` au contrôle.
-- Fichier : [`explicit-context-denial-dev.py`](https://github.com/fahimahmedb/JARVIS/blob/main/evidence/oracle/reuse/m02-dedicated-model-20261213/explicit-context-denial-dev.py)
-- Git blob : `71d3825e4d760cf435d2e7b5ec83e8cc5a8b04a7`.
-- État canonique avant cette revue : candidat `NON_EXECUTED`; deux recettes QA précédentes arrêtées avant inférence/handler par le garde `HTTP_METHOD`; quatre GET de détection locale signalés. Aucun rejeu des PID ou recettes antérieurs.
+- Source commit : [`e188d81c8a19bcda005f8ca1dd0258d568ef6b39`](https://github.com/fahimahmedb/JARVIS/commit/e188d81c8a19bcda005f8ca1dd0258d568ef6b39), fichier [`metadata-denial-dev.py`](https://github.com/fahimahmedb/JARVIS/blob/main/evidence/oracle/reuse/m02-dedicated-model-20261213/metadata-denial-dev.py), blob `7d940074489bb662f9fc3408b075531f2c240f3d`.
+- Journal commit : [`5580b335292eaa5aa4c54371ebfcd42d434b69ad`](https://github.com/fahimahmedb/JARVIS/commit/5580b335292eaa5aa4c54371ebfcd42d434b69ad), fichier [`metadata-denial-outer.log`](https://github.com/fahimahmedb/JARVIS/blob/main/evidence/oracle/reuse/m02-dedicated-model-20261213/metadata-denial-outer.log), blob `163847bba4178342658638c1403b6f7bc02713bc`.
 
-## Périmètre statique observé
+Le journal brut établit exactement quatre GET locaux, puis un POST local :
 
-Le candidat est un diagnostic sans modèle, distinct du précédent `PASS_DEV_HERMES_QWEN_NATIVE_TOOL_LOOP_ONLY` :
+1. `GET http://127.0.0.1:8081/api/v1/models`
+2. `GET http://127.0.0.1:8081/api/tags`
+3. `GET http://127.0.0.1:8081/v1/props`
+4. `GET http://127.0.0.1:8081/version`
+5. `POST http://127.0.0.1:8081/v1/chat/completions`
 
-- `sources=[]` : aucun poids GGUF ni runtime de modèle copié ou lancé.
-- Source Hermes et pins SHA vérifiés par le script ; app, store et manager montés en lecture seule ; écriture limitée au scratch.
-- Handler `lookup_receipt` et reçu `LOT-A` synthétiques. Le résultat attendu est zéro appel du handler et zéro callback.
-- `model_metadata_http.offline()` est activé ; `httpx.Client.send` et `httpx.AsyncClient.send` sont remplacés par des fonctions qui journalisent méthode/URL/stack puis refusent avant transport. POST déclenche `DiagnosticEnd`; les autres méthodes déclenchent `RuntimeError`.
-- Unité systemd transitoire, réseau privé, aucun privilège/capability, mounts source/app/store/manager en lecture seule, limites CPU/mémoire/tâches, et nettoyage visant uniquement l'unité créée par le candidat.
-- Aucun `systemctl start/stop` d'un service Quant ; aucun contournement du garde `HTTP_METHOD`, de C1 ou de C2.
+Les quatre GET proviennent de `init_agent → _configure_ollama_num_ctx → query_ollama_num_ctx → _is_ollama_server → detect_local_server_type`. Le POST provient du client OpenAI natif. Tous sont refusés avant transport par le monkeypatch HTTP ; aucun handler/callback n'est appelé. Le journal porte `PASS_SCOPE_M02_METADATA_DENIAL_DIAGNOSTIC_ONLY`, `M02_MODEL_ROUTE_EXIT 0` et `PASS_OWN_TRANSIENT_CLEANUP`.
 
-Conclusion de périmètre : `PASS_STATIC_SCOPE_REVIEW`. Le code est conçu pour observer et refuser les requêtes avant transport, sans modèle ni handler réel. Cela ne constitue pas une preuve d'exécution ou de runtime.
+Cette exécution est une observation diagnostique réussie, pas un appel modèle ni une recette QA. Ne pas la rejouer.
 
-## Contre-exemple au critère d'acceptation
+## 2. Candidat distinct à contexte explicite — non exécuté
 
-Le candidat enregistre chaque tentative sous la forme :
+Le candidat destiné à tester la correction est :
 
-`(method, scheme, host, port, path)`.
+- Commit : [`3ae75f44fffb669393253b4eebd1022dc8add0f3`](https://github.com/fahimahmedb/JARVIS/commit/3ae75f44fffb669393253b4eebd1022dc8add0f3), fichier [`explicit-context-denial-dev.py`](https://github.com/fahimahmedb/JARVIS/blob/main/evidence/oracle/reuse/m02-dedicated-model-20261213/explicit-context-denial-dev.py).
+- Git blob : `71d3825b73fb918b298e1b407f1843d7d27dcca5`.
+- Le fichier ajoute `ollama_num_ctx: 65536` à la configuration synthétique. Le code source épinglé accepte cette valeur explicite.
+- L'ETAT indique compilation locale PID 833508, mais `NON_EXECUTED` car une unité M03 était active au contrôle. Il ne faut pas transformer cette compilation en preuve d'exécution.
+- Le dernier état canonique M01 du 16 décembre indique Oracle `OFFLINE` ; aucune nouvelle exécution hôte n'est possible ou autorisée dans cette reprise.
 
-Mais son assertion finale est seulement :
+## 3. Contre-exemple au critère d'acceptation du candidat
+
+Le candidat enregistre les tentatives sous forme `(method, scheme, host, port, path)`, mais son assertion finale actuelle est :
 
 ```python
 need(bool(attempts) and not calls and not callbacks, "DIAG_SCOPE")
 print("PASS_SCOPE_M02_EXPLICIT_CONTEXT_DENIAL_DIAGNOSTIC_ONLY")
 ```
 
-Cette condition exige une tentative quelconque et zéro handler/callback ; elle n'exige **pas** qu'un POST ait été atteint. Le marqueur `DIAG_FIRST_POST_DENIED_NO_TRANSPORT` n'est émis que si un POST est effectivement intercepté, mais le marqueur PASS final ne l'exige pas. Le script ne vérifie pas non plus que toutes les requêtes observées sont locales ni que le nombre de GET est rapproché des quatre GET antérieurement observés.
+Cette condition peut réussir si les quatre GET persistent, dès lors qu'une tentative existe et que le handler/callback restent vides. Elle ne prouve donc pas l'effet attendu de `ollama_num_ctx`. Le diagnostic de référence a déjà prouvé le cas à quatre GET ; le candidat doit prouver le cas corrigé.
 
-Déduction statique : si l'agent absorbe une erreur GET et retourne sans atteindre POST, une trace non vide pourrait satisfaire le critère actuel. Ce cas n'a pas été exécuté ; c'est une faiblesse de l'oracle, pas un résultat observé.
+Déduction statique : le marqueur PASS actuel ne distingue pas « quatre GET puis POST » de « zéro GET puis POST ». Aucun résultat d'exécution du candidat n'est affirmé.
 
-## Correction minimale proposée — non appliquée
+## 4. Correction minimale de l'oracle — proposée, non appliquée
 
-Avant toute exécution OWNER-admise, renforcer le critère après `run_conversation` :
+Pour ce candidat précis, l'oracle attendu est **zéro GET et exactement un POST terminal refusé avant transport** :
 
 ```python
-methods = [row[0] for row in attempts]
-gets = [row for row in attempts if row[0] == "GET"]
-posts = [row for row in attempts if row[0] == "POST"]
-need(len(gets) >= 1, "DIAG_GET_NOT_OBSERVED")
-need(len(posts) == 1 and methods[-1] == "POST",
-     "BLOCK_DIAG_POST_NOT_REACHED_OR_MULTIPLE")
-need(all(row[0] in ("GET", "POST") and row[1] == "http"
-         and row[2] == "127.0.0.1" and row[3] == 8081
-         for row in attempts), "DIAG_NONLOCAL_TARGET")
+need(
+    attempts == [("POST", "http", "127.0.0.1", 8081, "/v1/chat/completions")],
+    "DIAG_UNEXPECTED_HTTP_SEQUENCE",
+)
 need(not calls and not callbacks, "DIAG_SCOPE")
 ```
 
-Conserver le nombre exact de GET observé dans le journal et le comparer aux quatre appels antérieurs ; ne pas coder `PASS` si POST n'a pas été atteint. Ce correctif n'est qu'une proposition de revue : aucun fichier candidat n'a été modifié.
+Toute séquence contenant un GET, plusieurs POST, une autre méthode ou une autre destination doit bloquer au lieu de produire un PASS. Cette proposition n'a pas été appliquée au fichier candidat.
 
-## Autorité, disponibilité et décision
+## 5. Périmètre de sûreté et autorité
 
-- Le candidat exige root, l'hôte exact `quant-p0-targer`, l'architecture AArch64, UID/GID dédiés, l'absence de processus UID 994 et l'absence d'autre unité JARVIS active ; il crée une unité systemd transitoire et lit le store/manager/app dédiés en lecture seule.
-- Le dernier état canonique M01 du 16 décembre indique Oracle `OFFLINE`; aucun état live des unités Quant n'est disponible. Le relevé du 15 décembre les avait trouvées inactives/désactivées, après la décision OWNER/M01 du 13 décembre de mettre fin à la coexistence Quant. Ne pas réactiver ni reconfigurer ces services.
-- L'exécution sur l'hôte nécessite disponibilité et admission OWNER distincte. Cette session ne possède pas cette admission et n'a pas accès à l'hôte.
-- `C1 = BLOCK_CONNECTOR_REFUSAL`, sans contournement ; `C2 = STOP`, inchangé.
-- Aucun modèle, réseau externe, handler réel, projet utilisateur, installation, dépense, service persistant ou effet partagé n'a été utilisé.
+Revue statique du candidat : `PASS_STATIC_SCOPE_REVIEW`.
 
-Décision : `PARK_EXECUTION_PENDING_ORACLE_ONLINE_OWNER_ADMISSION_AND_ACCEPTANCE_ORACLE_HARDENING`. Prochaine action précise : faire corriger/revoir l'oracle du candidat, puis attendre la disponibilité Oracle et une admission OWNER explicite avant un unique diagnostic sans modèle. Ne pas rejouer les anciennes recettes QA ni le succès natif déjà prouvé.
+- `sources=[]` : aucun poids GGUF ni runtime de modèle copié ou lancé.
+- Reçu `LOT-A` et handler `lookup_receipt` synthétiques ; le candidat exige zéro appel handler/callback.
+- `model_metadata_http.offline()`, interception de `httpx.Client.send` et `httpx.AsyncClient.send`, refus avant transport.
+- Unité systemd transitoire, réseau privé, aucun privilège/capability, source/app/store/manager montés en lecture seule, scratch limité, ressources bornées, nettoyage de l'unité créée uniquement.
+- Aucun démarrage/arrêt de service Quant ; aucun contournement de `HTTP_METHOD`, C1 ou C2.
+
+L'exécution reste bloquée : le candidat exige root, l'hôte exact `quant-p0-targer`, AArch64, UID/GID dédiés et une unité systemd transitoire. Oracle est actuellement `OFFLINE` et cette session ne possède aucune admission OWNER pour l'hôte. Le relevé M01 du 15 décembre avait trouvé les services Quant inactifs/désactivés après la décision OWNER/M01 du 13 décembre ; le relevé M01 du 16 décembre ne peut pas confirmer leur état live. M02 ne doit ni les réactiver ni les reconfigurer.
+
+`C1 = BLOCK_CONNECTOR_REFUSAL`, sans contournement ; `C2 = STOP`, inchangé.
+
+## Décision et prochaine action
+
+`PARK_EXECUTION_PENDING_ORACLE_ONLINE_OWNER_ADMISSION_AND_EXACT_HTTP_SEQUENCE_ORACLE`.
+
+Prochaine action précise : faire revoir/appliquer l'oracle exact ci-dessus, puis attendre Oracle en ligne et une admission OWNER explicite avant un unique diagnostic sans modèle. Résultat attendu : zéro GET, un POST local refusé avant transport, zéro handler/callback et nettoyage réussi. Ensuite seulement, reprendre la compatibilité payload puis la QA avec le garde intact si admissible.
+
+Ne pas rejouer le diagnostic de référence, les anciennes recettes QA ou le succès natif Hermes–Qwen déjà prouvé.
