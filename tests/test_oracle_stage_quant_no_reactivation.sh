@@ -18,6 +18,7 @@ mkdir -p "$work/bin"
 
 sed -n '/^# M01_QUANT_NO_REACTIVATION_BEGIN$/,/^# M01_QUANT_NO_REACTIVATION_END$/p' "$SCRIPT_PATH" | sed '1d;$d' > "$work/helper.sh"
 grep -q '^assert_quant_units_inactive()' "$work/helper.sh"
+export HELPER="$work/helper.sh"
 source "$work/helper.sh"
 
 cat > "$work/bin/systemctl" <<'SH'
@@ -33,6 +34,7 @@ case "$unit" in
   quant-research-worker-v2.service) state=${STATE_WORKER_V2:-inactive} ;;
   *) exit 1 ;;
 esac
+[ "${EMPTY_UNIT:-}" != "$unit" ] || state=""
 printf '%s\n' "$state"
 SH
 chmod +x "$work/bin/systemctl"
@@ -48,6 +50,50 @@ if grep -Ev '^show ' "$CALLS" >/dev/null; then
     exit 1
 fi
 echo "PASS_ALL_INACTIVE_READ_ONLY"
+
+# Assert the exact four-unit read set, not just its cardinality.
+printf '%s\n' \
+  "show quant-research-worker-v2.timer -p ActiveState --value" \
+  "show quant-research-worker.timer -p ActiveState --value" \
+  "show quant-research-worker.service -p ActiveState --value" \
+  "show quant-research-worker-v2.service -p ActiveState --value" | diff -u - "$CALLS"
+echo "PASS_EXACT_FOUR_UNIT_READ_SET"
+
+# Each unit must independently block if active, including later positions.
+for item in \
+  "STATE_TIMER:quant-research-worker-v2.timer" \
+  "STATE_TIMER_V1:quant-research-worker.timer" \
+  "STATE_WORKER_V1:quant-research-worker.service" \
+  "STATE_WORKER_V2:quant-research-worker-v2.service"; do
+    state_var=${item%%:*}
+    unit=${item#*:}
+    : > "$CALLS"
+    if env "$state_var=active" bash -c 'source "$HELPER"; assert_quant_units_inactive' 2> "$work/active-$state_var.err"; then
+        echo "FAIL_ACTIVE_UNIT_ACCEPTED:$unit" >&2
+        exit 1
+    else
+        rc=$?
+    fi
+    test "$rc" -eq 2
+    grep -q "BLOCK_QUANT_UNIT_NOT_INACTIVE:$unit:active" "$work/active-$state_var.err"
+    if grep -Ev '^show ' "$CALLS" >/dev/null; then
+        echo "FAIL_ACTIVE_UNIT_MUTATION:$unit" >&2
+        exit 1
+    fi
+done
+echo "PASS_ALL_FOUR_ACTIVE_UNITS_BLOCKED"
+
+# An empty state is UNKNOWN, not inactive.
+: > "$CALLS"
+if EMPTY_UNIT=quant-research-worker.timer assert_quant_units_inactive 2> "$work/empty.err"; then
+    echo "FAIL_EMPTY_STATE_ACCEPTED" >&2
+    exit 1
+else
+    rc=$?
+fi
+test "$rc" -eq 2
+grep -q 'BLOCK_QUANT_UNIT_NOT_INACTIVE:quant-research-worker.timer:' "$work/empty.err"
+echo "PASS_EMPTY_STATE_BLOCKED"
 
 # Counterexample: an active Quant timer blocks without stopping or restoring it.
 : > "$CALLS"
