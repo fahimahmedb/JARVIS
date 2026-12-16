@@ -1,0 +1,51 @@
+{
+  "base_main": {
+    "commit": "3a151ae8f0a443856cd196977e95da43531126d8",
+    "ETAT_blob": "d1dfec85abfdfdbcb85b4b66a3a20f21042f78f0",
+    "MANDAT_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "AGENTS_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc"
+  },
+  "M03_T11_metric_domain_challenge": {
+    "branch": "m03/t11-metric-domain-challenge-20261216",
+    "commit": "a6512db559870642495cbd7612d6aef097844b55",
+    "receipt_blob": "6b24e335736e1d9d1435b83e36383578442458cb",
+    "challenge_witness_blob": "b3a3be4091e2ce26996c38e117076acaf606ab1d",
+    "terminal_blob": "1a8372d315c7bb2022dc6e7ce085e35d4c715822"
+  },
+  "M03_T11_original_fixture": {
+    "branch": "m03/t11-human-cost-comparability-dev-20261216",
+    "commit": "461557c6e609a067480b01bae1720b6128f53a4b",
+    "archive_git_blob": "c7c90dc8dec4714935b9e89415fb5898eabd59eb",
+    "archive_text_sha256": "546fe7ceee83f6e07e8ca1fee87ad7921391e6f2f6e3492ed7934777776ea281",
+    "archive_gzip_sha256": "674dbb53ae35704a6d7caab57e9795dbf89476035c26a9b4a84dd2f72361a462",
+    "original_witness_git_blob": "a24728c419e7070f6c0207279f939b0cf73715b6",
+    "frontier_source_git_blob": "41a1fb9d1ff1b0a319763213aed83fd7343ce853"
+  },
+  "M02_T11_consumer": {
+    "commit": "54b2af3e26177f92596254eaf8e2c307b68b2f7f",
+    "receipt_blob": "8bd368cffafbda6688eb36ef3384caa9d5dbd08f"
+  },
+  "M06_I7h_reference": {
+    "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+    "blob": "1813c4fd3fd009ad108883f30754d21f74f4b8b8"
+  },
+  "M02_strategy_blob": "c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0",
+  "M03_SFD_blob": "99a8fec59204f49cb4bcb69516afae1b39f4db23",
+  "M03_strategy_blob": "e03be74f55af497bd16dfaa9f65863d69dd3bea7",
+  "M06_witness": {
+    "path": "witness.py",
+    "sha256": "a2891ab748fed6d47c2e0e93b266030f87aee64a875905633ae0e3464ec88ce8",
+    "git_blob": "a49c28190942de8d2fc620b48b2583a87910c8fb"
+  },
+  "M06_terminal": {
+    "path": "terminal.log",
+    "sha256": "f24235aa079ad68a36f0f131f01939195c3ec1267c136ffaeec2216f3e2d274d",
+    "git_blob": "22e49207f0bc939ece514091197c8f6d47678ce9"
+  },
+  "execution": {
+    "runtime": "CPython 3.13.5",
+    "command": "python3 -I -S -B witness.py",
+    "exit_code": 0,
+    "scope": "isolated synthetic source-slice challenge; no product code or real human data"
+  }
+}
