@@ -1,0 +1,7 @@
+SYSTEMD_VERSION=systemd 257 (257.9-1~deb13u1)
+WITHOUT_ALSO_LINKS=multi-user.target.wants/jarvis-oracle.service
+WITH_ALSO_LINKS=multi-user.target.wants/jarvis-oracle.service,multi-user.target.wants/quant-local-model.service
+PASS_NO_ALSO_CONTROL=1/1
+PASS_ALSO_ENABLES_QUANT=1/1
+PASS_TEMP_ROOT_SYMLINK_TARGET=1/1
+SCOPE=systemctl --root temporary trees only; no start/stop/daemon-reload on live host
