@@ -1,0 +1,15 @@
+test_different_handler_replacement_is_preserved (__main__.OwnedEntryCASTests.test_different_handler_replacement_is_preserved) ... ok
+test_escaped_handler_fails_closed_after_exit (__main__.OwnedEntryCASTests.test_escaped_handler_fails_closed_after_exit) ... ok
+test_exceptional_exit_removes_original_entry (__main__.OwnedEntryCASTests.test_exceptional_exit_removes_original_entry) ... ok
+test_failed_registration_does_not_remove_foreign_same_handler_entry (__main__.OwnedEntryCASTests.test_failed_registration_does_not_remove_foreign_same_handler_entry) ... ok
+test_missing_cas_refuses_before_registration (__main__.OwnedEntryCASTests.test_missing_cas_refuses_before_registration) ... ok
+test_normal_exit_removes_original_entry (__main__.OwnedEntryCASTests.test_normal_exit_removes_original_entry) ... ok
+test_replacement_after_cas_is_not_deleted (__main__.OwnedEntryCASTests.test_replacement_after_cas_is_not_deleted) ... ok
+test_same_handler_replacement_before_cleanup_is_preserved (__main__.OwnedEntryCASTests.test_same_handler_replacement_before_cleanup_is_preserved) ... ok
+test_same_handler_replacement_between_cleanup_snapshot_and_cas_is_preserved (__main__.OwnedEntryCASTests.test_same_handler_replacement_between_cleanup_snapshot_and_cas_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+source_fragment_sha256=e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80
