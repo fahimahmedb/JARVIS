@@ -18,7 +18,7 @@ Verdict : `PASS_SCOPE_Q01_CANON_AND_ROLE_READ` / `PASS_SCOPE_Q02_GITHUB_READ_AND
 - `docs/transverse/CAPABILITIES.json` blob : `678967d23418e243df96d21d02b652ddc4dd4b04`.
 - `docs/transverse/QUALIFICATION.md` blob : `623337dd2526fb1801330bbc57073638483f99c1`.
 
-La progression main depuis le HEAD antérieur `93962b97c1d6c9615405db6843d34963a36c891d` est documentaire et limitée à `ETAT.md) : ajout de la vérification TypeScript stricte M05/PR94 et mise à jour de la couverture de tests imbriqués. Aucun changement de mandat ou de permission constaté. Le reçu transverse précédent M02/PR98 a été relu sans rejeu : commit `d1c8d08df35873795f006cb28f71ebfd851c46cb`, reçu blob `8c440b5798457a0435298c14c080fa200ba944d3`. PR98 reste OPEN/DRAFT, HEAD `2744335c606b4fc215f32ecb081bf0d2f8f60505`, propriété M02 ; aucune action sur ce lot dans ce reçu.
+La progression main depuis le HEAD antérieur `93962b97c1d6c9615405db6843d34963a36c891d` est documentaire et limitée à `ETAT.md` : ajout de la vérification TypeScript stricte M05/PR94 et mise à jour de la couverture de tests imbriqués. Aucun changement de mandat ou de permission constaté. Le reçu transverse précédent M02/PR98 a été relu sans rejeu : commit `d1c8d08df35873795f006cb28f71ebfd851c46cb`, reçu blob `8c440b5798457a0435298c14c080fa200ba944d3`. PR98 reste OPEN/DRAFT, HEAD `2744335c606b4fc215f32ecb081bf0d2f8f60505`, propriété M02 ; aucune action sur ce lot dans ce reçu.
 
 ## Triage incident
 
@@ -34,7 +34,7 @@ La progression main depuis le HEAD antérieur `93962b97c1d6c9615405db6843d34963a
 - Lecture actuelle du dépôt privé, du HEAD `main`, des blobs canoniques, de l'issue #21 et des reçus exacts : réussie.
 - Métadonnées du dépôt : permission GitHub `push=true` et `admin=true` affichée par l'API ; ces droits techniques ne constituent pas une autorité générale et ne lèvent aucune limite du mandat.
 - Branche support dédiée créée depuis le SHA exact ci-dessus : `support/transverse-access-qualification-20261216`.
-- Ce lot ne modifie que ce reçu evidence-only sur cette branche. Aucun fichier produit, branche d'un autre titulaire, PR ou `main` modifié. Relecture post-commit du HEAD de branche et du blob du reçu à effectuer avant de déclarer Q02 PASS final.
+- Ce lot ne modifie que ce reçu evidence-only sur cette branche. Aucun fichier produit, branche d'un autre titulaire, PR ou `main` modifié. La relecture post-commit du HEAD de branche et du blob exact du reçu a été effectuée ; Q02 PASS est limité à cette capacité de branche support et de lecture, sans autorité d'intégration.
 
 ### Desktop Commander / Mac — Q03
 
@@ -50,7 +50,7 @@ La progression main depuis le HEAD antérieur `93962b97c1d6c9615405db6843d34963a
 ## Inconnues et limites
 
 - Q01 : lecture canonique et rôle courant PASS ; unicité globale et activité du prédécesseur UNKNOWN.
-- Q02 : lecture GitHub PASS ; branche support créée. Le statut final dépend de la relecture du commit et du blob de ce reçu.
+- Q02 : PASS pour la lecture GitHub, la création d'une branche support depuis le SHA exact et la relecture post-commit du HEAD/blob. Aucune fusion, approbation ou modification de main.
 - Q03 : PASS pour le probe Mac ci-dessus, pas une preuve d'accès Oracle.
 - Q04 : SSH binaire présent, mais aucune destination/profil distant déjà admis n'a été fourni ou identifié ; aucun probe distant tenté. Accès SSH distant UNKNOWN.
 - Q05 : CLI OCI absente du PATH ; aucune API/console OCI existante et autorisée n'est établie dans cette session. Probe OCI BLOCK faute de voie admise ; accès réel UNKNOWN. Aucune installation ni création de clé.
@@ -61,4 +61,4 @@ La progression main depuis le HEAD antérieur `93962b97c1d6c9615405db6843d34963a
 
 Aucun code produit, `ETAT.md`, `MANDAT.md`, permission, secret, compte, clé, service, runtime, ressource Oracle, donnée Quant-Trade, STOP, coût, déploiement ou activation modifié. Aucun contenu refusé ou masqué consulté ou rejoué. Aucun test de modèle ou test runtime exécuté.
 
-Suite : après relecture du commit support et du blob exact, publier ce reçu dans #21 ; Q04/Q05 restent isolés jusqu'à l'existence d'une destination/profil SSH ou d'une voie OCI déjà admise. En l'absence d'incident critique identifié, reprendre uniquement un raccord/correctif transverse réellement indépendant ; ne pas inventer d'incident ni reprendre un lot actif d'un autre titulaire.
+Suite : publier le résultat et les identités Git exactes dans #21 ; Q04/Q05 restent isolés jusqu'à l'existence d'une destination/profil SSH ou d'une voie OCI déjà admise. En l'absence d'incident critique identifié, reprendre uniquement un raccord/correctif transverse réellement indépendant ; ne pas inventer d'incident ni reprendre un lot actif d'un autre titulaire.
