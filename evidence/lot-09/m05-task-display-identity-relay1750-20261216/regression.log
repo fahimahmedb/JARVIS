@@ -1,0 +1,25 @@
+PYTHON 3.13.5
+PIN source.py 6bf6902e16b14b6b94a9c4dcc0a47bae443e51c2
+PIN witness.py 9b37e3fefc44f2b6a0e42d06fa2671a80067828a
+PIN test_stop.py be4f9f59b5f44752aa8d796d6540545d7379c7e1
+PIN test_quarantine.py fe42ebff7d12846af89967231f5f042af580fd2c
+CANDIDATE_SLICE 53209b674894a8af2058e37925399ec6a71efdd4
+test_four_registered_stop_combinations (test_stop.DashboardStopScopeTests.test_four_registered_stop_combinations) ... ok
+test_global_stop_applies_to_both_projects_without_changing_local_flags (test_stop.DashboardStopScopeTests.test_global_stop_applies_to_both_projects_without_changing_local_flags) ... ok
+test_existing_escaping_unchanged (test_quarantine.DashboardQuarantineReasonTests.test_existing_escaping_unchanged) ... ok
+test_park_unknown_and_non_blocked_task_do_not_claim_quarantine (test_quarantine.DashboardQuarantineReasonTests.test_park_unknown_and_non_blocked_task_do_not_claim_quarantine) ... ok
+test_quarantine_reason_survives_resume_without_claiming_completion (test_quarantine.DashboardQuarantineReasonTests.test_quarantine_reason_survives_resume_without_claiming_completion) ... ok
+test_render_preserves_snapshot_and_independent_project (test_quarantine.DashboardQuarantineReasonTests.test_render_preserves_snapshot_and_independent_project) ... ok
+test_unknown_missing_and_untrusted_reasons_are_not_disclosed (test_quarantine.DashboardQuarantineReasonTests.test_unknown_missing_and_untrusted_reasons_are_not_disclosed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+PIN source.py 6bf6902e16b14b6b94a9c4dcc0a47bae443e51c2
+PIN witness.py 9b37e3fefc44f2b6a0e42d06fa2671a80067828a
+PIN test_stop.py be4f9f59b5f44752aa8d796d6540545d7379c7e1
+PIN test_quarantine.py fe42ebff7d12846af89967231f5f042af580fd2c
+RESULT 7/7 maintained methods PASS; original test blobs unchanged
+SCOPE exact render source slice only; no server, Store, browser, network or native module
+PYTHON_EXIT=0
