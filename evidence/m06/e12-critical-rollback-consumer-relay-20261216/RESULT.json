@@ -1,0 +1,211 @@
+{
+  "status": "PASS_SCOPE_DEV",
+  "pass": 7,
+  "total": 7,
+  "results": [
+    {
+      "name": "critical_loss_partial_offset",
+      "actual": {
+        "net": [
+          -1,
+          1
+        ],
+        "critical": [
+          1,
+          1
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "UNKNOWN",
+        "state": "MATCH"
+      },
+      "expected": {
+        "net": [
+          -1,
+          1
+        ],
+        "critical": [
+          1,
+          1
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "UNKNOWN",
+        "state": "MATCH"
+      },
+      "pass": true
+    },
+    {
+      "name": "critical_loss_complete_offset",
+      "actual": {
+        "net": [
+          1,
+          1
+        ],
+        "critical": [
+          1,
+          1
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "DIFFERENT",
+        "state": "MATCH"
+      },
+      "expected": {
+        "net": [
+          1,
+          1
+        ],
+        "critical": [
+          1,
+          1
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "DIFFERENT",
+        "state": "MATCH"
+      },
+      "pass": true
+    },
+    {
+      "name": "reverse_direction",
+      "actual": {
+        "net": [
+          -1,
+          -1
+        ],
+        "critical": [
+          0,
+          0
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "DIFFERENT",
+        "state": "MATCH"
+      },
+      "expected": {
+        "net": [
+          -1,
+          -1
+        ],
+        "critical": [
+          0,
+          0
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "DIFFERENT",
+        "state": "MATCH"
+      },
+      "pass": true
+    },
+    {
+      "name": "behavior_match_state_different",
+      "actual": {
+        "net": [
+          0,
+          0
+        ],
+        "critical": [
+          0,
+          0
+        ],
+        "equality": "PROVED_IN_FIXTURE",
+        "full": "MATCH",
+        "state": "DIFFERENT"
+      },
+      "expected": {
+        "net": [
+          0,
+          0
+        ],
+        "critical": [
+          0,
+          0
+        ],
+        "equality": "PROVED_IN_FIXTURE",
+        "full": "MATCH",
+        "state": "DIFFERENT"
+      },
+      "pass": true
+    },
+    {
+      "name": "possible_critical_loss",
+      "actual": {
+        "net": [
+          0,
+          1
+        ],
+        "critical": [
+          0,
+          1
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "UNKNOWN",
+        "state": "MATCH"
+      },
+      "expected": {
+        "net": [
+          0,
+          1
+        ],
+        "critical": [
+          0,
+          1
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "UNKNOWN",
+        "state": "MATCH"
+      },
+      "pass": true
+    },
+    {
+      "name": "ordinary_mismatch",
+      "actual": {
+        "net": [
+          -1,
+          -1
+        ],
+        "critical": [
+          0,
+          0
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "DIFFERENT",
+        "state": "MATCH"
+      },
+      "expected": {
+        "net": [
+          -1,
+          -1
+        ],
+        "critical": [
+          0,
+          0
+        ],
+        "equality": "IMPOSSIBLE",
+        "full": "DIFFERENT",
+        "state": "MATCH"
+      },
+      "pass": true
+    },
+    {
+      "name": "untrusted_comparability",
+      "actual": {
+        "net": null,
+        "critical": null,
+        "equality": "UNKNOWN",
+        "full": "UNKNOWN",
+        "state": "MATCH"
+      },
+      "expected": {
+        "net": null,
+        "critical": null,
+        "equality": "UNKNOWN",
+        "full": "UNKNOWN",
+        "state": "MATCH"
+      },
+      "pass": true
+    }
+  ],
+  "scope": "stipulated synthetic rows, descriptive consequences only; not a product comparator or actual rollback",
+  "sourceCommit": "ab9e1df02c8c0ce2dc88423157ccb7d3ef07c5f9",
+  "sourceBlob": "d9fdc1c7dcfaa34540f3718959024383af799a55",
+  "planCommit": "9b4d029c040988fba36a8e15ac3f05f5399002d1",
+  "planBlob": "6207a1115e105411b6d27fb0045a8f5b9361d94a",
+  "execution": "Synchronous ECMAScript isolate, function.toString exact Git readback before invocation; normal return; no independently attested timestamp or OS exit code."
+}
