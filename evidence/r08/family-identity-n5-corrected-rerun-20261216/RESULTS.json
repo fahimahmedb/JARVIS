@@ -1,0 +1,138 @@
+{
+  "corrected_n5": {
+    "false_negatives": [
+      "zero-width",
+      "homoglyph",
+      "semantic"
+    ],
+    "false_positives": [
+      "case-sensitive-distinct"
+    ],
+    "fn": 3,
+    "fp": 1
+  },
+  "corrected_scores": {
+    "N0": {
+      "false_negatives": [
+        "case",
+        "nfc",
+        "nfkc",
+        "zero-width",
+        "homoglyph",
+        "semantic"
+      ],
+      "false_positives": [
+        "case-sensitive-distinct"
+      ],
+      "fn": 6,
+      "fp": 1
+    },
+    "N1": {
+      "false_negatives": [
+        "nfc",
+        "nfkc",
+        "zero-width",
+        "homoglyph",
+        "semantic"
+      ],
+      "false_positives": [
+        "case-sensitive-distinct",
+        "namespace-distinct"
+      ],
+      "fn": 5,
+      "fp": 2
+    },
+    "N2": {
+      "false_negatives": [
+        "nfkc",
+        "zero-width",
+        "homoglyph",
+        "semantic"
+      ],
+      "false_positives": [
+        "case-sensitive-distinct",
+        "namespace-distinct"
+      ],
+      "fn": 4,
+      "fp": 2
+    },
+    "N3": {
+      "false_negatives": [
+        "zero-width",
+        "homoglyph",
+        "semantic"
+      ],
+      "false_positives": [
+        "case-sensitive-distinct",
+        "namespace-distinct"
+      ],
+      "fn": 3,
+      "fp": 2
+    },
+    "N4": {
+      "false_negatives": [
+        "homoglyph",
+        "semantic"
+      ],
+      "false_positives": [
+        "case-sensitive-distinct",
+        "namespace-distinct"
+      ],
+      "fn": 2,
+      "fp": 2
+    },
+    "N5": {
+      "false_negatives": [
+        "zero-width",
+        "homoglyph",
+        "semantic"
+      ],
+      "false_positives": [
+        "case-sensitive-distinct"
+      ],
+      "fn": 3,
+      "fp": 1
+    }
+  },
+  "decision": "REJECT_TEXT_NORMALIZATION_AS_FAMILY_IDENTITY",
+  "execution_authorized": false,
+  "historical_n5": {
+    "false_negatives": [
+      "homoglyph",
+      "semantic"
+    ],
+    "false_positives": [
+      "case-sensitive-distinct"
+    ],
+    "fn": 2,
+    "fp": 1
+  },
+  "historical_runner": {
+    "bytes": 4770,
+    "git_blob_sha1": "a404cfec44a17f29ac5d61eeca6e2fcecdd86a5f",
+    "sha256": "bdbe476d7c7df769db065dee6d8cdee552d1585e2cf1a417391e8703382de897"
+  },
+  "limits": [
+    "nine synthetic pairs only",
+    "no real family identity or registry custody tested",
+    "no real corpus or holdout",
+    "no product or contract integration"
+  ],
+  "pre_registration": {
+    "bytes": 4378,
+    "commit": "1fd89b6db0d78d492adec4cadce15b3eb1812997",
+    "git_blob_sha1": "3c1eeeddaff6f745bfe8d92f895bdcf3e0ce4d47",
+    "sha256": "4a39c2183ad1fe3a2f8482465cbf56c3d812df9dfc25582e73acdb01ac43630c"
+  },
+  "promotion": false,
+  "runtime": {
+    "implementation": "CPython",
+    "python": "3.13.5",
+    "unicode": "15.1.0"
+  },
+  "tests": {
+    "failed": 0,
+    "passed": 8
+  },
+  "verdict": "PASS_SCOPE_N5_PRE_REGISTRATION_ALIGNMENT_REPRODUCED"
+}
