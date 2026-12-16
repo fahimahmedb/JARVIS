@@ -1,0 +1,15 @@
+ENV Darwin 21.6.0 x86_64 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+SCOPE=GuardTests only; synthetic process fixture; no real token
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_transport_boundaries.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... STOP_CHILD_REAPED False 0.63308
+STOP_CHILD_REAPED True 0.216538
+ok
+test_nominal_guard_and_timeout_not_extended (test_m04_transport_boundaries.GuardTests.test_nominal_guard_and_timeout_not_extended) ... ok
+test_observed_deadline_before_spawn_keeps_call_debited (test_m04_transport_boundaries.GuardTests.test_observed_deadline_before_spawn_keeps_call_debited) ... ok
+test_result_cutoff_after_parser_even_without_optional_guard (test_m04_transport_boundaries.GuardTests.test_result_cutoff_after_parser_even_without_optional_guard) ... ok
+test_strict_false_exception_and_sticky_refusal_before_spawn (test_m04_transport_boundaries.GuardTests.test_strict_false_exception_and_sticky_refusal_before_spawn) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.289s
+
+OK
+TERMINAL 5 failures 0 errors 0 skipped 0 subprocess_counts {'synthetic': 6, 'blocked': 0}

@@ -1,0 +1,15 @@
+# M04 — remaining maintained transport guard methods (DEV_SYNTHETIC)
+Date: 16 December 2026, relay 14:10 CET. PASS_SCOPE_M04_MAINTAINED_TRANSPORT_GUARD_5_OF_5 / NO_CHANGE_REQUIRED / PARK_NATIVE_AND_SHARED_INTEGRATION.
+
+Predecessor c7a15b1c19285cbc0277cb1aa70b2e3011537bd7 (latest relay 14:03 receipt, actual commit 13:09:51 UTC); main observed ac0f098d81e931ec647296857dd318aac7a87965, ETAT b90ba54543e43a473ffb9950f8fc3514ed8bbd03. Physical cessation of predecessor UNKNOWN. No new claim on predecessor's artifacts; distinct private scratch. Reuse 63 distinct passing methods without replay. Exact candidate aa9efd3e03d226e6ff78ee88270ecd0d8b41492b; reader blob 2f217d42895268b0c5db85541fe0c1342349d387, maintained transport boundaries test 9403c5426c54dcf934203cf04a8487764fc3e7a4. Prior receipt explicitly leaves GuardTests due. Seven source/test pins rehashed 7/7; see pin.log.
+
+MacBook-Air optional DEV resource, Darwin 21.6.0 x86_64, CPython 3.13.7. Private scratch mode 0700 /tmp/jarvis-m04-guard-relay1410-OOVZKz. env -i, scratch HOME/TMPDIR, no real token; command python3 -I -S -B run_guard.py, PID 8530 finished, GUARD_EXIT=0. Five maintained methods in 2.289 s, 0 failures/errors/skips. Actual audit counts six synthetic gh-fixture children, zero blocked; exact fixture endpoint and literal synthetic-only token permitted, socket and other parent process calls refused. This is not an OS sandbox. Counterexamples tested: observed STOP with/without stdout EOF reaps child (0.63308s/0.216538s); strict false/exception sticky refusal, nominal GET/timeout, deadline before spawn debits call, result cutoff after parser. No real process other than synthetic test children targeted. No old methods replayed: 68 distinct passing methods across scoped executions, not a simultaneous 68-test run.
+
+## Primary artifacts
+- materialize.py: Git blob 6606732654ffd5afef6d9ba8df4769c6e249f187, SHA-256 8c869e60dbfb57b2bcd87db19086df0d3ebf78f532b35b8acc2a7b46aeee69b3
+- run_guard.py: Git blob b5df12a29db5535beb8975756e03ee12b395d57b, SHA-256 07cc9dd79831916f82b658abbfabdf86f7cea33e89ba43e9447bbc424303f74a
+- pin.log: Git blob 7d87b2a9db838a8be5d36793eada8a93ae672e7c, SHA-256 0a53da3f1ef2818fdc72308499c23355dfc5a0e0e1441c1b4b354f7d7005dec4
+- terminal.log: Git blob 3c72d2411997ec1b77cbcfa3fdf95f06c4ffcc6e, SHA-256 66a3247470442623ab0b79ddfe9b858bf7ca5734750c31b2039ff852a1781959
+All four uploaded blobs matched locally calculated Git SHA-1.
+
+No source or test edits, main/ETAT, PR, rebase/merge, real credential, real transport, native registry, M03 cycle, Oracle/Quant, project, permissions, service, expense, activation or real STOP change. C2 STOP/NON_EXECUTED; T03 NON_EXECUTED; T04 BLOCK_REAL_M04_ADMISSION; N4/N5 BLOCK; BLOCK_M04_SOURCE_READER_COMPATIBILITY and BLOCK_CREDENTIAL_HANDOFF_WITHOUT_DEPENDENCY_CLOSURE preserved. No production or independent approval. Next: reconcile coverage of EnabledReaderRegression (tree cache on) versus exact existing receipts, only execute uncovered scope if materially distinct; native and shared effects remain PARK.
