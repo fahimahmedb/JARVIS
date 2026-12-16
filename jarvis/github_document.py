@@ -12,6 +12,8 @@ import os
 import re
 import selectors
 import stat
+import struct
+import sys
 import subprocess
 import time
 import threading
@@ -37,6 +39,166 @@ def _repo_valid(repo):
 
 def _sha(value):
     return isinstance(value,str) and HEX40.fullmatch(value) is not None
+
+
+def _trusted_private_directory_chain(path, owner_uid):
+    """Require a private HOME path beneath trusted, non-replaceable ancestors."""
+    try:
+        if (not isinstance(path,Path) or not path.is_absolute()
+                or path.resolve(strict=True)!=path):
+            return False
+        current=path
+        while True:
+            info=current.lstat()
+            if (not stat.S_ISDIR(info.st_mode)
+                    or info.st_uid not in (0,owner_uid)):
+                return False
+            mode=stat.S_IMODE(info.st_mode)
+            if mode & 0o022:
+                if info.st_uid!=0 or not info.st_mode & stat.S_ISVTX:
+                    return False
+            if current.parent==current:
+                return True
+            current=current.parent
+    except (OSError,RuntimeError):
+        return False
+
+
+_ELF_MAX_PROGRAM_HEADERS = 4096
+_ELF_MAX_INTERPRETER_BYTES = 4096
+_ELF_MAX_INTERPRETER_DEPTH = 4
+
+
+def _pread_exact(fd, size, offset):
+    if (type(size) is not int or type(offset) is not int
+            or size < 0 or offset < 0):
+        raise ValueError("invalid ELF read span")
+    data = os.pread(fd, size, offset)
+    if len(data) != size:
+        raise ValueError("short ELF read")
+    return data
+
+
+def _elf_interpreter(fd, file_size):
+    """Return the single bounded Linux ELF64 little-endian PT_INTERP path."""
+    ident = _pread_exact(fd, 16, 0)
+    if ident[:4] != b"\x7fELF" or ident[4] != 2 or ident[5] != 1 or ident[6] != 1:
+        raise ValueError("unsupported executable format")
+    ehsize, phsize = 64, 56
+    header = _pread_exact(fd, ehsize, 0)
+    e_type = struct.unpack_from("<H", header, 16)[0]
+    e_version = struct.unpack_from("<I", header, 20)[0]
+    phoff = struct.unpack_from("<Q", header, 32)[0]
+    got_ehsize, phentsize, phnum = struct.unpack_from("<HHH", header, 52)
+
+    if (e_type not in (2, 3) or e_version != 1
+            or got_ehsize != ehsize or phentsize != phsize):
+        raise ValueError("invalid ELF header")
+    if phnum == 0 or phnum == 0xffff or phnum > _ELF_MAX_PROGRAM_HEADERS:
+        raise ValueError("unsupported ELF program-header count")
+    table_size = phentsize * phnum
+    if (phoff < ehsize or phoff > file_size
+            or table_size > file_size - phoff):
+        raise ValueError("invalid ELF program-header span")
+    table = _pread_exact(fd, table_size, phoff)
+
+    interpreter = None
+    for index in range(phnum):
+        offset = index * phentsize
+        p_type = struct.unpack_from("<I", table, offset)[0]
+        if p_type != 3:  # PT_INTERP
+            continue
+        p_offset = struct.unpack_from("<Q", table, offset + 8)[0]
+        p_filesz = struct.unpack_from("<Q", table, offset + 32)[0]
+        if (not 2 <= p_filesz <= _ELF_MAX_INTERPRETER_BYTES
+                or p_offset > file_size or p_filesz > file_size - p_offset):
+            raise ValueError("invalid ELF PT_INTERP span")
+        raw = _pread_exact(fd, p_filesz, p_offset)
+        terminator = raw.find(b"\0")
+        if terminator < 1 or any(raw[terminator:]):
+            raise ValueError("invalid ELF PT_INTERP string")
+        path = os.fsdecode(raw[:terminator])
+        if not Path(path).is_absolute() or interpreter is not None:
+            raise ValueError("invalid or duplicate ELF PT_INTERP")
+        interpreter = path
+    return interpreter
+
+
+def _trusted_executable(exe, _seen=None, _depth=0):
+    """Resolve a trusted Linux ELF64 little-endian executable and its PT_INTERP chain."""
+    try:
+        if (not sys.platform.startswith("linux") or not hasattr(os, "pread")
+                or not hasattr(os, "O_NOFOLLOW") or not exe.is_absolute()
+                or _depth > _ELF_MAX_INTERPRETER_DEPTH):
+            return None
+        seen = set() if _seen is None else _seen
+        trusted_uids = {0, os.getuid()}
+        resolved = Path("/")
+        root_stat = resolved.stat()
+        if (not stat.S_ISDIR(root_stat.st_mode) or root_stat.st_uid not in trusted_uids
+                or root_stat.st_mode & (stat.S_IWGRP | stat.S_IWOTH)):
+            return None
+        pending = list(exe.parts[1:])
+        symlink_count = 0
+        while pending:
+            part = pending.pop(0)
+            if part in {"", "."}:
+                continue
+            if part == "..":
+                resolved = resolved.parent
+                continue
+            candidate = resolved / part
+            s = candidate.lstat()
+            if stat.S_ISLNK(s.st_mode):
+                if s.st_uid not in trusted_uids:
+                    return None
+                symlink_count += 1
+                if symlink_count > 40:
+                    return None
+                target = Path(os.readlink(candidate))
+                if target.is_absolute():
+                    resolved = Path("/")
+                    pending = list(target.parts[1:]) + pending
+                else:
+                    pending = list(target.parts) + pending
+                continue
+            if pending:
+                if (not stat.S_ISDIR(s.st_mode) or s.st_uid not in trusted_uids
+                        or ((s.st_mode & (stat.S_IWGRP | stat.S_IWOTH))
+                            and not (s.st_mode & stat.S_ISVTX))):
+                    return None
+                resolved = candidate
+                continue
+            if (not stat.S_ISREG(s.st_mode) or not os.access(candidate, os.X_OK)
+                    or s.st_uid not in trusted_uids
+                    or s.st_mode & (stat.S_IWGRP | stat.S_IWOTH | stat.S_ISUID | stat.S_ISGID)):
+                return None
+
+            identity = (s.st_dev, s.st_ino)
+            if identity in seen:
+                return None
+            flags = os.O_RDONLY | getattr(os, "O_CLOEXEC", 0) | os.O_NOFOLLOW
+            fd = os.open(candidate, flags)
+            try:
+                opened = os.fstat(fd)
+                if ((opened.st_dev, opened.st_ino) != identity
+                        or not stat.S_ISREG(opened.st_mode)
+                        or opened.st_uid not in trusted_uids
+                        or opened.st_mode & (stat.S_IWGRP | stat.S_IWOTH
+                                             | stat.S_ISUID | stat.S_ISGID)):
+                    return None
+                interpreter = _elf_interpreter(fd, opened.st_size)
+            finally:
+                os.close(fd)
+
+            seen.add(identity)
+            if (interpreter is not None
+                    and _trusted_executable(Path(interpreter), seen, _depth + 1) is None):
+                return None
+            return candidate
+        return None
+    except (OSError, RuntimeError, ValueError, struct.error):
+        return None
 
 class GitHubDocumentReader:
     """Controller-injected GET transport; scope is fixed to one repository and main."""
@@ -190,9 +352,10 @@ class GitHubDocumentReader:
 class GhReadOnlyGet:
     """Explicit controller-side gh api adapter. No inherited auth or URL input.
 
-    Requires a private scratch HOME and config directory already created by owner,
-    an explicit token whose read-only scope is verified OUTSIDE this code, and
-    an admitted network path. Does not expose a credential to tool arguments.
+    Requires a trusted private HOME/config ancestor chain, a trusted Linux ELF
+    executable and its bounded PT_INTERP chain, an explicit token whose read-only
+    scope is verified OUTSIDE this code, and an admitted network path.
+    Does not expose a credential to tool arguments.
     """
     def __init__(self,repo,gh,home,token,*,max_calls,wall_seconds,timeout=12.0,is_running=None):
         if (not _repo_valid(repo) or not isinstance(token,str) or not token
@@ -205,8 +368,14 @@ class GhReadOnlyGet:
         exe=Path(gh)
         root=Path(home)
         cfg=root/"gh"
+        if not _trusted_private_directory_chain(root,os.getuid()):
+            raise Refusal("GH_PRIVATE_HOME_REQUIRED")
         if not exe.is_absolute() or not exe.is_file() or not os.access(exe,os.X_OK):
             raise Refusal("GH_EXECUTABLE_UNAVAILABLE")
+        trusted_exe = _trusted_executable(exe)
+        if trusted_exe is None:
+            raise Refusal("GH_EXECUTABLE_UNTRUSTED")
+        exe = trusted_exe
         for p in (root,cfg):
             if (not p.is_absolute() or p.is_symlink() or not p.is_dir()
                     or p.resolve()!=p):
