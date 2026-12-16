@@ -4,6 +4,14 @@ set -Eeuo pipefail
 
 SCRIPT_PATH=${1:-deploy/oracle_stage.sh}
 test -f "$SCRIPT_PATH"
+if grep -Eq 'systemctl[[:space:]]+(start|stop|restart|enable|disable|mask|unmask)([[:space:]]|$)' "$SCRIPT_PATH"; then
+    echo "FAIL_MUTATING_SYSTEMCTL_IN_STAGE_SCRIPT" >&2
+    exit 1
+fi
+if grep -Eq 'restore_timer|WAS_ACTIVE' "$SCRIPT_PATH"; then
+    echo "FAIL_LEGACY_TIMER_RESTORE_PATH" >&2
+    exit 1
+fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/bin"
