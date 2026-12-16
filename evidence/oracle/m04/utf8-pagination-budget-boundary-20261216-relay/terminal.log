@@ -1,0 +1,10 @@
+SOURCE_SLICE_TRANSFER_OK len=2961 fnv64=abd051d1b9202b7b sha256=0e2f768df3568bbf23a7bad379829529b1ed26b5f32992616d59ed1399ebc909
+Python 3.13.5 Linux 6.18.64 x86_64
+PASS ascii_at_limit bytes=770048 pages=47 total_pages=53 modeled_GET=127 budget_ok=True reassembly=exact
+PASS utf8_same_bytes bytes=770048 pages=48 total_pages=54 modeled_GET=129 budget_ok=False reassembly=exact
+PASS utf8_guaranteed_limit bytes=769910 pages=47 total_pages=53 modeled_GET=127 budget_ok=True reassembly=exact
+PASS utf8_guaranteed_limit_plus_one bytes=769911 pages=48 total_pages=54 modeled_GET=129 budget_ok=False reassembly=exact
+PASS ascii_limit_plus_one bytes=770049 pages=48 total_pages=54 modeled_GET=129 budget_ok=False reassembly=exact
+PASS utf8_current_size_fixture bytes=661023 pages=41 total_pages=47 modeled_GET=115 budget_ok=True reassembly=exact
+PASS_SCOPE_UTF8_PAGINATION_BUDGET_BOUNDARY 6/6; modeled GET only, no transport/cache execution
+exit=0
