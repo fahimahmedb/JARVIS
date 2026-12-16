@@ -1,0 +1,21 @@
+PASS snapshot_matches_source_manifest
+PASS snapshot_manifest_matches_snapshot
+PASS restore_target_created_only_inside_scratch
+PASS restored_tree_matches_manifest
+PASS restored_payload_and_state_match_source
+PASS source_tree_unchanged_after_restore
+PASS existing_destination_refused
+PASS existing_destination_marker_preserved
+PASS corrupt_snapshot_refused_before_publish
+PASS corrupt_restore_target_not_created
+PASS corrupt_restore_staging_cleaned
+PASS symlink_snapshot_refused
+PASS symlink_restore_target_not_created
+PASS outside_sentinel_unchanged
+PASS nonregular_snapshot_object_refused
+PASS nonregular_restore_target_not_created
+PASS traversal_manifest_refused
+PASS temporary_scratch_removed_after_test
+RESULT=PASS_SCOPE_Q14_SYNTHETIC_ISOLATED_RESTORE_18_ASSERTIONS
+RUNTIME=CPython 3.13.5 Linux x86_64
+SCOPE=temporary scratch only; no real backup, target, service, host, Oracle, Quant, or network
