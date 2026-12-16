@@ -11,7 +11,7 @@ Statut : `PASS_SCOPE_M03_T2_DYNAMIC_HEAD_SOURCE_CHALLENGE` / `FINDING_T2_NEW_PRE
 - SFD M03 : blob `99a8fec59204f49cb4bcb69516afae1b39f4db23`.
 - Stratégie T1–T8 : blob `e03be74f55af497bd16dfaa9f65863d69dd3bea7`.
 - Sources main relues : `jarvis/memory.py` blob `74fe8113f3512d58450d3342d33ed8cdaebd8d56`; `jarvis/supervisor.py` blob `d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea`; `jarvis/core.py` blob `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`.
-- PR99 candidate : branche `m03/t8-escalation-protocol-dev-20261215`, HEAD `a1b8c0c180a0661059223985c967eef91091ef9b`, `jarvis/supervisor.py` blob `6edd1cd59e49543017f0b1bbe549cd4fc2d7c4de`, OPEN/DRAFT, 5 ahead / 116 behind main courant (merge-base `d8197626e673ef9f0b0f`).
+- PR99 candidate : branche `m03/t8-escalation-protocol-dev-20261215`, HEAD `a1b8c0c180a0661059223985c967eef91091ef9b`, `jarvis/supervisor.py` blob `6edd1cd59e49543017f0b1bbe549cd4fc2d7c4de`, OPEN/DRAFT, 5 ahead / 116 behind main courant (merge-base `d8197626e673ef6f91d9372c87bdf6d221765bf8`).
 - PR106 candidate : branche `m03/t7-stop-resume-quarantine-dev-20261216`, HEAD `3add8f8a86ec2ad7b18ee02ab03a54b97b07213f`, `jarvis/core.py` blob `4d34003bc6218bf993a6ebe2a93743733f6a1cf5`, OPEN/DRAFT, 8 ahead / 3 behind main courant (merge-base `145d75fae0bf186dba8513878f3a77cf1e903da2`).
 
 ## Preuves T2 réutilisées sans rejeu
