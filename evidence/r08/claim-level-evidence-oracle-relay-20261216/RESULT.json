@@ -1,0 +1,205 @@
+{
+  "status": "PASS_SCOPE_DEV",
+  "cases": 1152,
+  "assertions": 5208,
+  "boundCases": 576,
+  "quoteOnlyFalsePositives": 528,
+  "pairCases": 576,
+  "pairSuccess": 1,
+  "invalidCases": 12,
+  "counts": {
+    "UNBOUND/MISSING/TRUE": 48,
+    "BOUND/MISSING/TRUE": 48,
+    "UNBOUND/SUPPORT/TRUE": 48,
+    "BOUND/SUPPORT/TRUE": 48,
+    "UNBOUND/CONTRADICT/TRUE": 48,
+    "BOUND/CONTRADICT/TRUE": 48,
+    "UNBOUND/CONFLICT/TRUE": 48,
+    "BOUND/CONFLICT/TRUE": 48,
+    "UNBOUND/MISSING/FALSE": 48,
+    "BOUND/MISSING/FALSE": 48,
+    "UNBOUND/SUPPORT/FALSE": 48,
+    "BOUND/SUPPORT/FALSE": 48,
+    "UNBOUND/CONTRADICT/FALSE": 48,
+    "BOUND/CONTRADICT/FALSE": 48,
+    "UNBOUND/CONFLICT/FALSE": 48,
+    "BOUND/CONFLICT/FALSE": 48,
+    "UNBOUND/MISSING/UNKNOWN": 48,
+    "BOUND/MISSING/UNKNOWN": 48,
+    "UNBOUND/SUPPORT/UNKNOWN": 48,
+    "BOUND/SUPPORT/UNKNOWN": 48,
+    "UNBOUND/CONTRADICT/UNKNOWN": 48,
+    "BOUND/CONTRADICT/UNKNOWN": 48,
+    "UNBOUND/CONFLICT/UNKNOWN": 48,
+    "BOUND/CONFLICT/UNKNOWN": 48
+  },
+  "samples": {
+    "bound_irrelevant": {
+      "claim": {
+        "key": "a",
+        "value": 1
+      },
+      "world": {
+        "a": null,
+        "b": 1
+      },
+      "rows": [
+        {
+          "key": "b",
+          "value": 1
+        }
+      ],
+      "bound": true,
+      "result": {
+        "binding": "BOUND",
+        "evidence": "MISSING",
+        "truth": "UNKNOWN",
+        "joint": false
+      }
+    },
+    "bound_false_with_support": {
+      "claim": {
+        "key": "a",
+        "value": 1
+      },
+      "world": {
+        "a": 0,
+        "b": null
+      },
+      "rows": [
+        {
+          "key": "a",
+          "value": 1
+        }
+      ],
+      "bound": true,
+      "result": {
+        "binding": "BOUND",
+        "evidence": "SUPPORT",
+        "truth": "FALSE",
+        "joint": false
+      }
+    },
+    "bound_conflict_true": {
+      "claim": {
+        "key": "a",
+        "value": 1
+      },
+      "world": {
+        "a": 1,
+        "b": null
+      },
+      "rows": [
+        {
+          "key": "a",
+          "value": 0
+        },
+        {
+          "key": "a",
+          "value": 1
+        }
+      ],
+      "bound": true,
+      "result": {
+        "binding": "BOUND",
+        "evidence": "CONFLICT",
+        "truth": "TRUE",
+        "joint": false
+      }
+    },
+    "true_missing_evidence": {
+      "claim": {
+        "key": "a",
+        "value": 1
+      },
+      "world": {
+        "a": 1,
+        "b": null
+      },
+      "rows": [],
+      "bound": true,
+      "result": {
+        "binding": "BOUND",
+        "evidence": "MISSING",
+        "truth": "TRUE",
+        "joint": false
+      }
+    },
+    "positive": {
+      "claim": {
+        "key": "a",
+        "value": 1
+      },
+      "world": {
+        "a": 1,
+        "b": null
+      },
+      "rows": [
+        {
+          "key": "a",
+          "value": 1
+        }
+      ],
+      "bound": true,
+      "result": {
+        "binding": "BOUND",
+        "evidence": "SUPPORT",
+        "truth": "TRUE",
+        "joint": true
+      }
+    },
+    "unbound_true_support": {
+      "claim": {
+        "key": "a",
+        "value": 1
+      },
+      "world": {
+        "a": 1,
+        "b": null
+      },
+      "rows": [
+        {
+          "key": "a",
+          "value": 1
+        }
+      ],
+      "bound": false,
+      "result": {
+        "binding": "UNBOUND",
+        "evidence": "SUPPORT",
+        "truth": "TRUE",
+        "joint": false
+      }
+    },
+    "bound_unknown_with_support": {
+      "claim": {
+        "key": "a",
+        "value": 1
+      },
+      "world": {
+        "a": null,
+        "b": null
+      },
+      "rows": [
+        {
+          "key": "a",
+          "value": 1
+        }
+      ],
+      "bound": true,
+      "result": {
+        "binding": "BOUND",
+        "evidence": "SUPPORT",
+        "truth": "UNKNOWN",
+        "joint": false
+      }
+    }
+  },
+  "scope": "stipulated finite typed facts; same-author different-method oracle; no actual quote proof, semantics, model or E11 promotion",
+  "source_commit": "c007477484544b6ebf622cfea13dbae636e346b4",
+  "source_blob": "9eed9535a06843fd4f3450278c40bd2a6ffa74ec",
+  "recorded_start": "2026-12-16T16:26:23.698Z",
+  "recorded_finish": "2026-12-16T16:26:23.732Z",
+  "execution": "V8 synchronous Chat scratch; no OS process or model",
+  "clock": "local tool clock, not independently attested"
+}
