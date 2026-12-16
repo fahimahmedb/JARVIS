@@ -27,6 +27,5 @@ def main():
     print('ELIGIBLE_SUBSET_FRONTIER=D,F; COMPLETE_FRONTIER=UNKNOWN')
     print('COMPATIBLE_COMPLETION_CONTROLS=4/4; MODEL_AND_RUNTIME=NOT_EXECUTED; C2=STOP')
 
-
 if __name__ == '__main__':
     main()
