@@ -1,0 +1,131 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "passed": 10,
+  "total": 10,
+  "baseline_rate": 0.5,
+  "swapped_rate": 0.5,
+  "same_rate_different_pairs": true,
+  "cases": [
+    {
+      "case": "nominal",
+      "actual": [
+        "MATCH",
+        "MATCH"
+      ],
+      "expected": [
+        "MATCH",
+        "MATCH"
+      ],
+      "pass": true
+    },
+    {
+      "case": "different_state_same_behavior",
+      "actual": [
+        "DIFFERENT",
+        "MATCH"
+      ],
+      "expected": [
+        "DIFFERENT",
+        "MATCH"
+      ],
+      "pass": true
+    },
+    {
+      "case": "same_state_swapped_verdicts",
+      "actual": [
+        "MATCH",
+        "DIFFERENT"
+      ],
+      "expected": [
+        "MATCH",
+        "DIFFERENT"
+      ],
+      "pass": true
+    },
+    {
+      "case": "missing_state",
+      "actual": [
+        "UNKNOWN",
+        "MATCH"
+      ],
+      "expected": [
+        "UNKNOWN",
+        "MATCH"
+      ],
+      "pass": true
+    },
+    {
+      "case": "substituted_mission",
+      "actual": [
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "expected": [
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "pass": true
+    },
+    {
+      "case": "different_seed",
+      "actual": [
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "expected": [
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "pass": true
+    },
+    {
+      "case": "unknown_terminal",
+      "actual": [
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "expected": [
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "pass": true
+    },
+    {
+      "case": "duplicate",
+      "actual": [
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "expected": [
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "pass": true
+    },
+    {
+      "case": "permuted_rows",
+      "actual": [
+        "MATCH",
+        "MATCH"
+      ],
+      "expected": [
+        "MATCH",
+        "MATCH"
+      ],
+      "pass": true
+    },
+    {
+      "case": "both_different",
+      "actual": [
+        "DIFFERENT",
+        "DIFFERENT"
+      ],
+      "expected": [
+        "DIFFERENT",
+        "DIFFERENT"
+      ],
+      "pass": true
+    }
+  ]
+}
