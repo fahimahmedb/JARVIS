@@ -35,3 +35,22 @@ Assertions : commit upstream épinglé ; blob de vue exact ; trois boutons avec 
 ## Prochain geste
 
 À l'admission du renderer/fixture et de l'environnement mobile, vérifier le code backend exact du serveur utilisé pour le pilote (route, middleware, policy) avant de qualifier le bouton de déconnexion ; exécuter ensuite la recette DOM/navigateur/Safari sur les pins exacts. Ne pas contourner les blocages actuels.
+
+
+## Addendum — viewport et accessibilité statique
+
+Sources exactes, toujours au commit upstream `750c82d8c6ea29fe0d431cd71d4baef86692eb64` et dans le tree `apps/desktop` épinglé par le source-slice :
+- Vue candidate blob `79d24a044cc6791640375236f1c10d30be5fd625`.
+- `apps/desktop/index.html` blob `1c78f459dee3b22cf7471d8da2d882d287d19727`.
+- `apps/desktop/src/styles.css` blob `cc6b8575015ddf33ceca2340a7818066b8fb0905`.
+
+**5/5 assertions statiques supplémentaires PASS** :
+1. Vue scrollable en hauteur dynamique : `h-dvh overflow-y-auto`.
+2. Viewport mobile déclaré : `width=device-width, initial-scale=1.0, interactive-widget=resizes-content`.
+3. Détail JSON long enveloppé : `whitespace-pre-wrap break-all`, sans dépendre d'un scroll horizontal.
+4. États réseau/source annoncés par `aria-live="polite"` ; états d'erreur par `role="status"`.
+5. CSS existant avec plusieurs règles `prefers-reduced-motion: reduce`.
+
+**Limites d'accessibilité** : aucun VoiceOver, DOM ou appareil exécuté. Le bouton de divulgation expose `aria-expanded` et un libellé qui change ; `aria-controls` n'est pas présent (amélioration facultative, PARK, pas un défaut bloquant démontré). Pas de CSS explicite `safe-area-inset` ; le viewport n'active pas `viewport-fit=cover`, donc aucune disposition edge-to-edge n'est revendiquée.
+
+Ces assertions complètent les 10 précédentes : **15/15 contrôles source positifs PASS** sur les blobs épinglés. La qualification native demeure BLOCK.
