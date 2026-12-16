@@ -1,0 +1,36 @@
+TAP version 13
+# (node:807) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: M04-bound synthetic payload is accepted by the exact M05 core parser
+ok 1 - M04-bound synthetic payload is accepted by the exact M05 core parser
+  ---
+  duration_ms: 3.106528
+  type: 'test'
+  ...
+# Subtest: M05 parser cannot infer a DocumentGrant project mismatch when M04 binding is bypassed
+ok 2 - M05 parser cannot infer a DocumentGrant project mismatch when M04 binding is bypassed
+  ---
+  duration_ms: 0.270656
+  type: 'test'
+  ...
+# Subtest: outer scope mismatch is rejected
+ok 3 - outer scope mismatch is rejected
+  ---
+  duration_ms: 0.361232
+  type: 'test'
+  ...
+# Subtest: a claimed STOP/quiescence/completion value is rejected rather than promoted
+ok 4 - a claimed STOP/quiescence/completion value is rejected rather than promoted
+  ---
+  duration_ms: 0.526336
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 242.37622

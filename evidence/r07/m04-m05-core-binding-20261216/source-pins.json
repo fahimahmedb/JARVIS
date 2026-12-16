@@ -1,0 +1,89 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "base": {
+    "branch": "main",
+    "commit": "4119bcd6fbb24c4dc4875b6df54a8be217ac3934",
+    "tree": "82a7a35966039ab0dddbe364dd5548317c05fb4f",
+    "ETAT_blob": "943620532b8b42762823e78c75fcd1a33a934365"
+  },
+  "M04_main": {
+    "path": "jarvis/m04_controller.py",
+    "blob": "044a820bccb84ff87db9744c21e6953feddf1538",
+    "scope_binding_parameter": false
+  },
+  "M04_candidate": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "path": "jarvis/m04_controller.py",
+    "blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+    "merged": false,
+    "rebased": false,
+    "compare_branch_base_main": {
+      "ahead_by": 16,
+      "behind_by": 67,
+      "merge_base": "8066db88b244ffcc6cfc25a9bd2bf96dd130f06a"
+    }
+  },
+  "M05_PR94": {
+    "number": 94,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "reviews": [],
+    "head_branch": "support/m05-projection-contract-bounds-20261215",
+    "head": "a3ad687f4aa13044a0423ad173d0680d9429dc24",
+    "core_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-core.ts",
+    "core_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+    "parser_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "parser_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "parser_executed_in_this_lot": false
+  },
+  "fixture": {
+    "path": "evidence/r07/m05-core-state-20261216/m05-fixture.json",
+    "blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+    "bytes": 1141
+  },
+  "execution": {
+    "python": {
+      "runtime": "CPython 3.13.5",
+      "command": "python3 -S -B witness.py",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0,
+      "log_sha256": "21ec39d4297c9027fd6805c768cf5c27bcd65dcd9785265d79ddc7509496f6b4",
+      "checks": 4,
+      "passed_checks": 4,
+      "witness_sha256": "fea201a30fa0676c15f99e2963937dc203bc0a4b88c727ede4e5f31b7a40bfde"
+    },
+    "node": {
+      "runtime": "Node.js v22.16.0",
+      "command": "node --experimental-strip-types --test m05-compose.test.mjs",
+      "exit_code": 0,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "log_sha256": "f7690c58cf66fda3051d17c6bd9325276af29837ec8476f05508397ada4622da",
+      "test_script_sha256": "cc35b48da220bfe784aa39d3aced9c475b3e9d6a0f0002467279fe53b0573891"
+    },
+    "fixture_sha256": "f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61",
+    "README_sha256": "328b725cfefc782cbcc55a459ee260812d77f625834a134a32dddcb6ef540702"
+  },
+  "limitations": {
+    "M03_status": "synthetic scope fixture; no trusted request-origin proof",
+    "M04_transport_reader_document_result": "synthetic stubs; only exact candidate controller source executed",
+    "M05": "exact core parser executed; React/HTTP route and projection summary parser not executed in this lot",
+    "M06": "prior R07 source-derived bridge receipt reused; not executed in this lot",
+    "production": "no network, credentials, real project, Oracle, Quant, runtime, permission or activation"
+  },
+  "prior_R07_evidence_reused_without_replay": {
+    "M05_parser_consumer": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755618198",
+    "M05_core_state": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755741162",
+    "M03_M04_Hermes_M06_source_bridge": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755404459"
+  },
+  "M06_reused": {
+    "path": "tools/m06_l10_native_find_dev.py",
+    "blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+    "executed_in_this_lot": false,
+    "prior_receipt": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755404459"
+  }
+}
