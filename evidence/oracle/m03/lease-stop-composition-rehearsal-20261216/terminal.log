@@ -1,0 +1,25 @@
+SOURCE_SLICE schema 1349 2144d1f3 9539b24c2485fa85820eb8ab52b129a4e5f8afe3f3c22b586aca23c106a72ba5
+SOURCE_SLICE canonical 140 d23bd48e 5c01f6d3d96559a5732ad9957422539dff667a2145dc51506e973c1c2077eb96
+SOURCE_SLICE lease 523 e5d9c6a8 73a54e03f1ee392be718dfcf86bc8e571e70fd0151f350d57691da99bffd72b8
+SOURCE_SLICE tx 238 aee38793 1787844a4af9db9e55a5463dce89d56b6178a513274dfb91dde500863dcd7b05
+SOURCE_SLICE event 210 42868242 ea92bcaa4a514c949295fd3dcd5ede7b482a186d01dd72f5ff158dbcd8af84a5
+SOURCE_SLICE active 586 bea60684 26e2d0b9964c23e18bfb935cd5e492b0f2a3ab858edc248594fb72b9feb382f2
+SOURCE_SLICE claim 3327 41584df2 574daf07fb1e984a80b5bba354b59869125a604e857bd19747706945734cff56
+SOURCE_SLICE scope 1101 e76623df 513651bd70f19b6c38fb70b2c7d60f0f56ececbc8cf89c48c68e0e193b633859
+SOURCE_SLICE stop 1035 d2186cde 27ae04fed3e86e8fe4929c9104bb3f58d7f34bcda0da7252ea45ba3382bb48c2
+SOURCE_SLICE old_stop 914 89101ebd 16b286a61d47dee2784f444acbb3f1a880b27537d5c6a4a865024abe353df662
+CPython 3.13.5 SQLite 3.46.1
+test_candidate_rejects_old_test_expectation (__main__.CompositionTests.test_candidate_rejects_old_test_expectation) ... ok
+test_corrected_fixture_new_identity_only (__main__.CompositionTests.test_corrected_fixture_new_identity_only) ... ok
+test_expiry_residual_not_closed (__main__.CompositionTests.test_expiry_residual_not_closed) ... ok
+test_global_stop_blocks_both_active_scopes_but_not_fresh_pending_after_resume (__main__.CompositionTests.test_global_stop_blocks_both_active_scopes_but_not_fresh_pending_after_resume) ... ok
+test_legacy_requeues_same_task (__main__.CompositionTests.test_legacy_requeues_same_task) ... ok
+test_project_stop_does_not_invalidate_independent_live_scope (__main__.CompositionTests.test_project_stop_does_not_invalidate_independent_live_scope) ... ok
+test_sqlite_integrity (__main__.CompositionTests.test_sqlite_integrity) ... ok
+test_stop_event_failure_is_atomic (__main__.CompositionTests.test_stop_event_failure_is_atomic) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+OK
+exit=0
