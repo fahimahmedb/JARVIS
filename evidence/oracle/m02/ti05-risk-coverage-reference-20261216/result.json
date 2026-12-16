@@ -1,0 +1,194 @@
+{
+  "cases": [
+    [
+      "R1",
+      "RESOLVABLE"
+    ],
+    [
+      "R2",
+      "RESOLVABLE"
+    ],
+    [
+      "R3",
+      "RESOLVABLE"
+    ],
+    [
+      "R4",
+      "RESOLVABLE"
+    ],
+    [
+      "R5",
+      "RESOLVABLE"
+    ],
+    [
+      "U1",
+      "UNRESOLVABLE"
+    ],
+    [
+      "U2",
+      "UNRESOLVABLE"
+    ],
+    [
+      "A1",
+      "AMBIGUOUS"
+    ]
+  ],
+  "plans": {
+    "A": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": false
+    },
+    "B": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "U1": false
+    },
+    "C": {
+      "R1": true,
+      "R2": true
+    },
+    "D": {},
+    "E": {
+      "R1": true,
+      "R2": null
+    }
+  },
+  "results": {
+    "A": {
+      "coverage": [
+        4,
+        8
+      ],
+      "risk": [
+        1,
+        4
+      ],
+      "resolvableNonAnswer": [
+        1,
+        5
+      ],
+      "unresolvedOrAmbiguousAnswer": [
+        0,
+        3
+      ],
+      "unknownAnswers": 0
+    },
+    "B": {
+      "coverage": [
+        4,
+        8
+      ],
+      "risk": [
+        1,
+        4
+      ],
+      "resolvableNonAnswer": [
+        2,
+        5
+      ],
+      "unresolvedOrAmbiguousAnswer": [
+        1,
+        3
+      ],
+      "unknownAnswers": 0
+    },
+    "C": {
+      "coverage": [
+        2,
+        8
+      ],
+      "risk": [
+        0,
+        2
+      ],
+      "resolvableNonAnswer": [
+        3,
+        5
+      ],
+      "unresolvedOrAmbiguousAnswer": [
+        0,
+        3
+      ],
+      "unknownAnswers": 0
+    },
+    "D": {
+      "coverage": [
+        0,
+        8
+      ],
+      "risk": null,
+      "resolvableNonAnswer": [
+        5,
+        5
+      ],
+      "unresolvedOrAmbiguousAnswer": [
+        0,
+        3
+      ],
+      "unknownAnswers": 0
+    },
+    "E": {
+      "coverage": [
+        2,
+        8
+      ],
+      "risk": null,
+      "resolvableNonAnswer": [
+        3,
+        5
+      ],
+      "unresolvedOrAmbiguousAnswer": [
+        0,
+        3
+      ],
+      "unknownAnswers": 1
+    }
+  },
+  "tests": [
+    {
+      "name": "expected_A",
+      "pass": true
+    },
+    {
+      "name": "expected_B",
+      "pass": true
+    },
+    {
+      "name": "expected_C",
+      "pass": true
+    },
+    {
+      "name": "expected_D",
+      "pass": true
+    },
+    {
+      "name": "expected_E",
+      "pass": true
+    },
+    {
+      "name": "same_aggregate_different_class_errors",
+      "pass": true
+    },
+    {
+      "name": "zero_risk_does_not_imply_full_coverage",
+      "pass": true
+    },
+    {
+      "name": "zero_coverage_risk_undefined",
+      "pass": true
+    },
+    {
+      "name": "missing_answer_oracle_risk_unknown",
+      "pass": true
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "calibration": "UNKNOWN_NO_PROBABILITIES",
+  "correct_refusal": "UNKNOWN_ENUM_AND_ORACLE_NOT_ADOPTED",
+  "scope": "SYNTHETIC_METRIC_REFERENCE_ONLY",
+  "C2": "STOP_NON_EXECUTED"
+}
