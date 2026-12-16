@@ -1,0 +1,11 @@
+test_existing_escaping_unchanged (test_dashboard_quarantine_reason.DashboardQuarantineReasonTests.test_existing_escaping_unchanged) ... ok
+test_park_unknown_and_non_blocked_task_do_not_claim_quarantine (test_dashboard_quarantine_reason.DashboardQuarantineReasonTests.test_park_unknown_and_non_blocked_task_do_not_claim_quarantine) ... ok
+test_quarantine_reason_survives_resume_without_claiming_completion (test_dashboard_quarantine_reason.DashboardQuarantineReasonTests.test_quarantine_reason_survives_resume_without_claiming_completion) ... ok
+test_render_preserves_snapshot_and_independent_project (test_dashboard_quarantine_reason.DashboardQuarantineReasonTests.test_render_preserves_snapshot_and_independent_project) ... ok
+test_unknown_missing_and_untrusted_reasons_are_not_disclosed (test_dashboard_quarantine_reason.DashboardQuarantineReasonTests.test_unknown_missing_and_untrusted_reasons_are_not_disclosed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+EXIT=0

@@ -53,7 +53,13 @@ def render(snapshot, *, read_at=None):
         rows.append(f'<section><h2>{esc(project)}</h2><p>{"STOP projet" if p["stopped"] else "Non arrêté"} · {len(pt)} tâche(s)</p>')
         for t in pt:
             origin=snapshot["origins"].get(t["id"]) or {}
-            rows.append(f'<article><div class="status">Statut enregistré : {esc(t["status"])}</div><b>{esc(t["label"] or t["op"])}</b><p>Opération : {esc(t["op"])} · Génération {esc(t["generation"])}</p><p>Échéance du bail : {esc(_lease_text(t,read_at))}</p><small>Commit : {esc(origin.get("commit","non lié à Git"))}<br>Source SHA-256 : {esc(t["source_sha"])}</small></article>')
+            reason_html=""
+            if t["status"] in ("BLOCK","PARK"):
+                detail=("STOP_EFFECT_OUTCOME_UNKNOWN — issue de l'effet non établie"
+                        if t["status"]=="BLOCK" and t.get("reason")=="STOP_EFFECT_OUTCOME_UNKNOWN"
+                        else "UNKNOWN (motif absent ou non reconnu)")
+                reason_html=f'<p>Motif enregistré : {esc(detail)}</p>'
+            rows.append(f'<article><div class="status">Statut enregistré : {esc(t["status"])}</div><b>{esc(t["label"] or t["op"])}</b><p>Opération : {esc(t["op"])} · Génération {esc(t["generation"])}</p><p>Échéance du bail : {esc(_lease_text(t,read_at))}</p>{reason_html}<small>Commit : {esc(origin.get("commit","non lié à Git"))}<br>Source SHA-256 : {esc(t["source_sha"])}</small></article>')
         rows.append("</section>")
     beat=snapshot.get("scheduler_last_observation")
     beat=beat if isinstance(beat,dict) else {}
