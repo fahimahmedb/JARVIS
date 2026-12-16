@@ -1,0 +1,19 @@
+python=3.13.5 platform=Linux x86_64
+command=/opt/pyvenv/bin/python3 -I -B -S witness.py
+start_utc=2026-12-16T12:30:48.235476+00:00
+end_utc=2026-12-16T12:30:48.281245+00:00
+duration_ns=45757652
+exit=0
+stdout:
+1/7 local summary collision and source confirmation
+2/7 mixed pools identical: (Fraction(133, 1024), Fraction(3, 4), Fraction(1, 3))
+3/7 target source separates worlds: (Fraction(133, 1024), Fraction(1, 2), Fraction(0, 1)) (Fraction(133, 1024), Fraction(3, 4), Fraction(1, 3))
+4/7 common-threshold pool agrees with exact source
+5/7 Brier invariant under threshold in both worlds
+6/7 inclusive p=t boundary confirmed by oracle and source
+7/7 non-identifiability: same input, target coverage delta 1/4, risk delta 1/3
+PASS_SCOPE_THRESHOLD_POOLING_NON_IDENTIFIABILITY_DEV
+stderr:
+before={'calibration_source.py': 'dc2b5718f44da91823c6e42d13de5a030b2279461c15fffbebc08b55fe09b9a2', 'require_source.py': 'e8266987203d9b2be14a7bc4976d55795744d149748b4f8d27ebf9c148b9cabe', 'pool_metrics.py': '42adfbc4053fa81da05785ef4ec20e7146d042c243490c4bb02d049d4c1406b1', 'witness.py': '4da86bc2abf13d8c90f50e312fbdad0a0e4228f57480900cd76e461a5d7da636'}
+after={'calibration_source.py': 'dc2b5718f44da91823c6e42d13de5a030b2279461c15fffbebc08b55fe09b9a2', 'require_source.py': 'e8266987203d9b2be14a7bc4976d55795744d149748b4f8d27ebf9c148b9cabe', 'pool_metrics.py': '42adfbc4053fa81da05785ef4ec20e7146d042c243490c4bb02d049d4c1406b1', 'witness.py': '4da86bc2abf13d8c90f50e312fbdad0a0e4228f57480900cd76e461a5d7da636'}
+hashes_equal=True
