@@ -140,7 +140,9 @@ def unit_dropins(root: Path, unit: str, paths: list[str]) -> list[Path]:
     seen: set[Path] = set()
     for unit_path in paths:
         candidate = root / unit_path.lstrip("/") / f"{unit}.d"
-        if not (candidate.exists() or candidate.is_symlink()):
+        # systemd does not load a symlinked unit.d directory.
+        # Symlinked .conf files inside a real directory are still resolved below.
+        if candidate.is_symlink() or not candidate.is_dir():
             continue
         try:
             directory = resolve_root_path(root, candidate)
@@ -271,6 +273,31 @@ def run_case(name: str, dropin_name: str, also_value: str) -> tuple[bool, bool]:
         pulled=(root/"etc/systemd/system/multi-user.target.wants/quant-local-model.service").is_symlink()
         return guard,pulled
 
+def run_symlinked_dropin_directory_case() -> tuple[bool, bool]:
+    with tempfile.TemporaryDirectory(prefix="m01-symlinked-dropin-dir-") as td:
+        root = Path(td)
+        unit_dir = root / "usr/lib/systemd/system"
+        unit_dir.mkdir(parents=True, exist_ok=True)
+        (root / "etc/systemd/system").mkdir(parents=True, exist_ok=True)
+        (unit_dir / "multi-user.target").write_text("[Unit]\nDescription=synthetic target\n")
+        (unit_dir / "jarvis-oracle.service").write_text("[Unit]\nDescription=synthetic JARVIS\n[Install]\nWantedBy=multi-user.target\nAlso=alias-one.service\n")
+        (unit_dir / "telemetry.service").write_text("[Unit]\nDescription=synthetic alias target\n[Install]\nWantedBy=multi-user.target\n")
+        (unit_dir / "quant-local-model.service").write_text("[Unit]\nDescription=synthetic protected dependency\n[Install]\nWantedBy=multi-user.target\n")
+        (unit_dir / "alias-one.service").symlink_to("alias-two.service")
+        (unit_dir / "alias-two.service").symlink_to("/usr/lib/systemd/system/telemetry.service")
+        outside_dropins = root / "usr/share/jarvis/alias-two.service.d"
+        outside_dropins.mkdir(parents=True, exist_ok=True)
+        (outside_dropins / "10-install.conf").write_text("[Install]\nAlso=quant-local-model.service\n")
+        (unit_dir / "alias-two.service.d").symlink_to("/usr/share/jarvis/alias-two.service.d")
+        root_etc = root / "etc/systemd/system/jarvis-oracle.service.d"
+        root_etc.mkdir(parents=True, exist_ok=True)
+        (root_etc / "10-install.conf").write_text("[Install]\nWantedBy=multi-user.target\nAlso=alias-one.service\n")
+        guard = reaches_target(root, "jarvis-oracle.service")
+        subprocess.run(["systemctl", f"--root={root}", "enable", "jarvis-oracle.service"], check=True, capture_output=True, text=True)
+        pulled = (root / "etc/systemd/system/multi-user.target.wants/quant-local-model.service").is_symlink()
+        return guard, pulled
+
+
 if __name__ == "__main__":
     print("SYSTEMD_VERSION="+subprocess.run(["systemd-analyze","--version"],check=True,capture_output=True,text=True).stdout.splitlines()[0])
     guard,pulled=run_case("intermediate-alias","alias-two","quant-local-model.service")
@@ -282,3 +309,6 @@ if __name__ == "__main__":
     guard3,pulled3=run_case("unrelated","alias-two","telemetry.service")
     print(f"UNRELATED_INTERMEDIATE_DROPIN_GUARD={guard3}")
     print(f"UNRELATED_SYSTEMCTL_ROOT_ENABLE_PULLED_QUANT={pulled3}")
+    guard4,pulled4=run_symlinked_dropin_directory_case()
+    print(f"SYMLINKED_DROPIN_DIRECTORY_GUARD={guard4}")
+    print(f"SYMLINKED_DROPIN_DIRECTORY_SYSTEMCTL_ROOT_ENABLE_PULLED_QUANT={pulled4}")

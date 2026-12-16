@@ -157,7 +157,9 @@ def unit_dropins(root: Path, unit: str, paths: list[str]) -> list[Path]:
     seen: set[Path] = set()
     for unit_path in paths:
         candidate = root / unit_path.lstrip("/") / f"{unit}.d"
-        if not (candidate.exists() or candidate.is_symlink()):
+        # systemd does not load a symlinked unit.d directory.
+        # Symlinked .conf files inside a real directory are still resolved below.
+        if candidate.is_symlink() or not candidate.is_dir():
             continue
         try:
             directory = resolve_root_path(root, candidate)
@@ -349,6 +351,26 @@ def self_test(candidate: Path) -> int:
         assert semantic_enable(root)
         cases += 1
         print("SYMLINKED_DROPIN_PULL_IN_AND_GUARD=PASS")
+
+        # A symlinked .service.d directory is not loaded by systemd.
+        root = base / "symlinked-dropin-directory"
+        make_base(root, candidate)
+        (root / "usr/lib/systemd/system/alias-one.service").symlink_to("alias-two.service")
+        (root / "usr/lib/systemd/system/alias-two.service").symlink_to(
+            "/usr/lib/systemd/system/telemetry.service"
+        )
+        write(root / "usr/share/jarvis/alias-two.service.d/10-install.conf",
+              "[Install]\nAlso=quant-local-model.service\n")
+        (root / "usr/lib/systemd/system/alias-two.service.d").symlink_to(
+            "/usr/share/jarvis/alias-two.service.d"
+        )
+        write(root / "etc/systemd/system/jarvis-oracle.service.d/10-install.conf",
+              "[Install]\nWantedBy=multi-user.target\nAlso=alias-one.service\n")
+        assert not reaches_target(root, "jarvis-oracle.service")
+        assert not semantic_enable(root)
+        cases += 1
+        print("SYMLINKED_DROPIN_DIRECTORY_NEGATIVE_CONTROL=PASS")
+
 
         # An alias symlink to the protected unit is equivalent to the target name.
         root = base / "alias"
