@@ -1,0 +1,49 @@
+{
+  "source_blobs": {
+    "m04_hermes_document.py": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "m04_memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "m04_core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "m04_model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "m05_parser.ts": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+    "m05_core.ts": "3199bb1029367c2a2d446aaf3c827e304f358c06"
+  },
+  "producer": "document_result + _checked_projection from exact main source",
+  "reader": "synthetic PinnedDocument created by exact pinned_document_from_bytes; no Git/network/project access",
+  "one_segment": {
+    "bytes": 177,
+    "blob": "24e6b3dd4670ca29c18bf97bd1d7ffe8b4c15368",
+    "source_sha256": "fd78947386fdcd548a583f9125f148fbfd281df0ab30b1c8354506c85ae46fbe",
+    "segments": 1,
+    "queries": [
+      "alpha",
+      "bravo",
+      "charlie",
+      "delta"
+    ]
+  },
+  "two_segment": {
+    "bytes": 16442,
+    "blob": "bfca54bbb58262076490ef153d85695d350a5316",
+    "source_sha256": "c66549d449574e3365a614c46e6cc6275a109a5ed6f88cfb964405b42ff3f201",
+    "segments": 2,
+    "queries": [
+      "BLOCK_LATE",
+      "PASS_FIXTURE",
+      "ABSENT"
+    ],
+    "cross_page_pages": [
+      0,
+      1
+    ]
+  },
+  "guards": {
+    "duplicate_queries": "DOCUMENT_REQUEST_INVALID",
+    "revoked_before_read": "DOCUMENT_REVOKED",
+    "scope_mismatch": "DOCUMENT_REQUEST_SCOPE",
+    "revoked_between_queries": "DOCUMENT_REVOKED",
+    "unknown_extension": "DOCUMENT_PROJECTION_INVALID",
+    "altered_source_identity": "DOCUMENT_PROJECTION_INVALID",
+    "reader_calls_after_guards": 0,
+    "reader_calls_during_revocation": 1
+  }
+}

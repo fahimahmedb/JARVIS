@@ -1,0 +1,49 @@
+{
+  "base": {
+    "branch": "main",
+    "commit": "097fa35c2c1c24d3f07c9ee7faf857b186009b5a",
+    "etat_blob": "8dbca6deb6e37e939c2cd754cd3de63955a7e0c7"
+  },
+  "m04_main_sources": {
+    "jarvis/hermes_document.py": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4"
+  },
+  "m05_consumer": {
+    "pr": 94,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_commit": "5c10589d4ce4f1b090fd0d11d3ca7a5db040137c",
+    "parser_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+    "core_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06"
+  },
+  "prior_R07_composition": {
+    "branch": "support/r07-m04-m05-m06-ts-composition-20261216",
+    "head": "6cf1876800997dc9fec56ea0d3098064af949f84",
+    "compose_m04_blob": "f08edfb62077d342cf434aa0c86e5abdf7a97aa0",
+    "compose_m04_calls_checked_projection": false,
+    "scope": "M04 document_result → M05 parser/core → M06 transfer; native binder parked"
+  },
+  "execution": {
+    "python": "CPython 3.13.5",
+    "node": "v22.16.0",
+    "python_result": "PASS; producer and six guard conditions asserted",
+    "node_tests": 7,
+    "node_passed": 7,
+    "node_failed": 0,
+    "one_segment_bytes": 177,
+    "two_segment_bytes": 16442,
+    "cross_page_match_pages": [0, 1]
+  },
+  "limits": {
+    "reader": "synthetic PinnedDocument; no network or GitHub read",
+    "native_bind_document_tool_registry": "NOT_EXECUTED",
+    "live_github_reader": "NOT_EXECUTED",
+    "real_project": "NOT_ADMITTED",
+    "product_changes": "NONE",
+    "PR94_promotion": "NONE",
+    "ETAT_update": "NOT_PERFORMED; coordinator-only"
+  }
+}

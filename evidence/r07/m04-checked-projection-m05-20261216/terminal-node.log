@@ -1,0 +1,54 @@
+TAP version 13
+# (node:1891) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact M04 one-segment find_many producer output is accepted by the current M05 projection parser
+ok 1 - exact M04 one-segment find_many producer output is accepted by the current M05 projection parser
+  ---
+  duration_ms: 9.691065
+  type: 'test'
+  ...
+# Subtest: M05 core parseConsultation accepts the exact M04 one-segment producer projection
+ok 2 - M05 core parseConsultation accepts the exact M04 one-segment producer projection
+  ---
+  duration_ms: 3.33783
+  type: 'test'
+  ...
+# Subtest: exact M04 two-segment producer output preserves a cross-page match for M05
+ok 3 - exact M04 two-segment producer output preserves a cross-page match for M05
+  ---
+  duration_ms: 0.773697
+  type: 'test'
+  ...
+# Subtest: M05 core parseConsultation accepts the exact M04 two-segment producer projection
+ok 4 - M05 core parseConsultation accepts the exact M04 two-segment producer projection
+  ---
+  duration_ms: 0.33347
+  type: 'test'
+  ...
+# Subtest: M04 find_many duplicate-query guard and revoked-before-read guard fail closed before reader access
+ok 5 - M04 find_many duplicate-query guard and revoked-before-read guard fail closed before reader access
+  ---
+  duration_ms: 0.184611
+  type: 'test'
+  ...
+# Subtest: M04 projection is searches-shaped, not the legacy singular-search shape
+ok 6 - M04 projection is searches-shaped, not the legacy singular-search shape
+  ---
+  duration_ms: 0.485928
+  type: 'test'
+  ...
+# Subtest: unknown evaluator extension remains summarized but closes M05 raw-detail disclosure
+ok 7 - unknown evaluator extension remains summarized but closes M05 raw-detail disclosure
+  ---
+  duration_ms: 0.427239
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 355.143114

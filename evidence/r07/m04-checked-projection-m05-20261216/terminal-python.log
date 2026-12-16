@@ -1,0 +1,4 @@
+M04 producer source-slice execution PASS
+one_segment 177 1 ['alpha', 'bravo', 'charlie', 'delta']
+two_segment 16442 2 ['BLOCK_LATE', 'PASS_FIXTURE', 'ABSENT'] cross_page [0, 1]
+guards DOCUMENT_REQUEST_INVALID DOCUMENT_REVOKED DOCUMENT_REQUEST_SCOPE DOCUMENT_REVOKED DOCUMENT_PROJECTION_INVALID DOCUMENT_PROJECTION_INVALID reader_calls_after_pre-read_guards 0 reader_calls_for_projection_guard 1 mid_calls 1

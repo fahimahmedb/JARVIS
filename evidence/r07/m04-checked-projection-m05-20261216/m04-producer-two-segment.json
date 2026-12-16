@@ -1,0 +1,64 @@
+{
+  "commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "path": "fixture-two.md",
+  "source_blob": "bfca54bbb58262076490ef153d85695d350a5316",
+  "source_sha256": "c66549d449574e3365a614c46e6cc6275a109a5ed6f88cfb964405b42ff3f201",
+  "source_bytes": 16442,
+  "segment_count": 2,
+  "controller_coverage": "COMPLETE_VERIFIED",
+  "model_coverage": "EXCERPTS_ONLY",
+  "search_semantics": "CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE",
+  "searches": [
+    {
+      "query": "BLOCK_LATE",
+      "matching_lines": 1,
+      "shown": 1,
+      "omitted": 0,
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "matches": [
+        {
+          "line": 1,
+          "column": 16381,
+          "excerpt_start_column": 16321,
+          "excerpt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxBLOCK_LATEzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+          "excerpt_truncated": true,
+          "start_byte": 16320,
+          "end_byte": 16422,
+          "pages": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "query": "PASS_FIXTURE",
+      "matching_lines": 1,
+      "shown": 1,
+      "omitted": 0,
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "matches": [
+        {
+          "line": 2,
+          "column": 7,
+          "excerpt_start_column": 1,
+          "excerpt": "FINAL PASS_FIXTURE",
+          "excerpt_truncated": false,
+          "start_byte": 16423,
+          "end_byte": 16441,
+          "pages": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "query": "ABSENT",
+      "matching_lines": 0,
+      "shown": 0,
+      "omitted": 0,
+      "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+      "matches": []
+    }
+  ]
+}
