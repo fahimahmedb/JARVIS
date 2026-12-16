@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "role": "Ingénieur transverse",
+  "classification": "SUPPLEMENTAL_STAGE_RECEIPT_TRUST_GAP_SAME_OWNER_TRUST_FAMILY",
+  "main_base": {
+    "ref": "main",
+    "sha": "e39d028587001fe3d127dddc77b7f9c504c0f224",
+    "tree": "eb564e4de5cf881fcc9a3af9ca421a6584d0e8f5"
+  },
+  "m01_candidate": {
+    "branch": "m01/oracle-repair-parent-trust-20261216",
+    "head": "bf8700dd294a21607f097d2582e10ad04cd87556",
+    "script_path": "deploy/oracle_m01_repair.sh",
+    "script_blob": "cfdbb0ccec6bb735aeefd1609da2814c05a949ed",
+    "receipt_blob": "a47b56d72f461f6caaeb9fb449d19d123bae7617"
+  },
+  "local_execution": {
+    "caller_uid": 1000,
+    "foreign_owner_uid": 1001,
+    "os": "Linux x86_64",
+    "shell": "GNU Bash 5.2.37",
+    "python": "3.13.5",
+    "helper_copy_git_blob": "7944e0b63c3a8dab770f24796df5ccede107a4a9",
+    "helper_copy_sha256": "504c26a7fd7338f44dd5f72ecc76a8020bb3c6e9bd2e3799ed86f098091acef6",
+    "reproducer_git_blob": "1e7871c5f2550c57c94fe6683d9a204758ab9cf7",
+    "reproducer_sha256": "04a491db75b9ab9d3554a8cd6410eb689c51cd346f781fac349915966d507fea",
+    "terminal_git_blob": "b49269b9b1d3b5fc1c0f888098ec1aac139bc95e",
+    "terminal_sha256": "81a52b42d8d25a48837ecd659f6f25fae982328b1f0a2cc669e1547509085077",
+    "syntax_check": "bash -n reproducer.sh; exit 0",
+    "reproducer_exit": 0,
+    "result": "PASS_SCOPE_STAGE_VAR_FOREIGN_OWNER_AND_RECEIPT_MUTATION"
+  },
+  "prior_coordination": {
+    "root_parent_finding": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755912661",
+    "stage_path_mismatch_note": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7756014282",
+    "no_issue_comment_posted_from_this_session": true
+  }
+}
