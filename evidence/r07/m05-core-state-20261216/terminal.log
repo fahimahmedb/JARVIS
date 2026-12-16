@@ -1,0 +1,110 @@
+TAP version 13
+# (node:1758) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: core parser accepts only the pinned synthetic DEV status envelope
+ok 1 - core parser accepts only the pinned synthetic DEV status envelope
+  ---
+  duration_ms: 6.001593
+  type: 'test'
+  ...
+# Subtest: fake GET /api/status produces a fingerprinted ready view consumed by the exact M05 projection parser
+ok 2 - fake GET /api/status produces a fingerprinted ready view consumed by the exact M05 projection parser
+  ---
+  duration_ms: 9.785187
+  type: 'test'
+  ...
+# Subtest: 401 is surfaced as signed-out and is not retried
+ok 3 - 401 is surfaced as signed-out and is not retried
+  ---
+  duration_ms: 0.788161
+  type: 'test'
+  ...
+# Subtest: non-200 response is unavailable and is not retried
+ok 4 - non-200 response is unavailable and is not retried
+  ---
+  duration_ms: 0.471017
+  type: 'test'
+  ...
+# Subtest: malformed scope payload fails closed to unavailable
+ok 5 - malformed scope payload fails closed to unavailable
+  ---
+  duration_ms: 0.594385
+  type: 'test'
+  ...
+# Subtest: suspend aborts an in-flight read and ignores its late success
+ok 6 - suspend aborts an in-flight read and ignores its late success
+  ---
+  duration_ms: 0.434132
+  type: 'test'
+  ...
+# Subtest: dispose aborts an in-flight read and prevents any late publication
+ok 7 - dispose aborts an in-flight read and prevents any late publication
+  ---
+  duration_ms: 0.603269
+  type: 'test'
+  ...
+# (node:1759) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current ready document can open its local proof disclosure
+ok 8 - current ready document can open its local proof disclosure
+  ---
+  duration_ms: 11.22401
+  type: 'test'
+  ...
+# Subtest: stale event handler cannot toggle a newer snapshot
+ok 9 - stale event handler cannot toggle a newer snapshot
+  ---
+  duration_ms: 1.20123
+  type: 'test'
+  ...
+# Subtest: same scope and fingerprint preserve the disclosure preference across a ready refresh
+ok 10 - same scope and fingerprint preserve the disclosure preference across a ready refresh
+  ---
+  duration_ms: 1.063991
+  type: 'test'
+  ...
+# Subtest: scope change closes disclosure even when document fingerprint is unchanged
+ok 11 - scope change closes disclosure even when document fingerprint is unchanged
+  ---
+  duration_ms: 0.908765
+  type: 'test'
+  ...
+# Subtest: snapshot document hash change closes disclosure
+ok 12 - snapshot document hash change closes disclosure
+  ---
+  duration_ms: 3.024468
+  type: 'test'
+  ...
+# Subtest: loading hides disclosure but retains identity for the same returned snapshot
+ok 13 - loading hides disclosure but retains identity for the same returned snapshot
+  ---
+  duration_ms: 0.954814
+  type: 'test'
+  ...
+# Subtest: null fingerprint is view-only and does not auto-reopen on the next receive
+ok 14 - null fingerprint is view-only and does not auto-reopen on the next receive
+  ---
+  duration_ms: 0.688679
+  type: 'test'
+  ...
+# Subtest: unknown nested disclosure field prevents proof panel opening
+ok 15 - unknown nested disclosure field prevents proof panel opening
+  ---
+  duration_ms: 0.642379
+  type: 'test'
+  ...
+# Subtest: unavailable transition closes a previously open proof panel
+ok 16 - unavailable transition closes a previously open proof panel
+  ---
+  duration_ms: 1.251857
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 402.735369
