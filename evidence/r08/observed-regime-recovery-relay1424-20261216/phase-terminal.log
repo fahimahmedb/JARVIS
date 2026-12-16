@@ -1,0 +1,59 @@
+test_original (__main__.PhaseDiagnostic.test_original) ... steady: fixed=48/24 diverse=48/24 active=48/24 abstain=0/0
+adverse: fixed=1/13 diverse=-2/14 active=-32/24 abstain=0/0
+recovery: fixed=21/18 diverse=23/19 active=8/24 abstain=0/0
+intermittent: fixed=-22/9 diverse=-14/14 active=-12/24 abstain=0/0
+late_recovery: fixed=-22/9 diverse=-18/11 active=-52/24 abstain=0/0
+zero: fixed=0/9 diverse=0/9 active=0/24 abstain=0/0
+ok
+test_prefix (__main__.PhaseDiagnostic.test_prefix) ... prefix_invariance=3730/3730
+ok
+test_protocol_and_cadence (__main__.PhaseDiagnostic.test_protocol_and_cadence) ... ok
+test_rotations (__main__.PhaseDiagnostic.test_rotations) ... p=2 phase=0: fixed=-46/15 diverse=-30/25 active=-24/48 abstain=0/0
+p=2 phase=1: fixed=-40/17 diverse=-23/25 active=-24/48 abstain=0/0
+p=3 phase=0: fixed=-35/21 diverse=-38/20 active=-80/48 abstain=0/0
+p=3 phase=1: fixed=-35/21 diverse=-45/20 active=-80/48 abstain=0/0
+p=3 phase=2: fixed=-35/21 diverse=-45/20 active=-80/48 abstain=0/0
+p=4 phase=0: fixed=-53/15 diverse=-58/18 active=-108/48 abstain=0/0
+p=4 phase=1: fixed=-54/17 diverse=-59/20 active=-108/48 abstain=0/0
+p=4 phase=2: fixed=-53/15 diverse=-59/20 active=-108/48 abstain=0/0
+p=4 phase=3: fixed=-53/15 diverse=-59/20 active=-108/48 abstain=0/0
+p=5 phase=0: fixed=-56/21 diverse=-65/25 active=-122/48 abstain=0/0
+p=5 phase=1: fixed=-62/19 diverse=-72/25 active=-129/48 abstain=0/0
+p=5 phase=2: fixed=-55/19 diverse=-59/20 active=-129/48 abstain=0/0
+p=5 phase=3: fixed=-56/21 diverse=-58/25 active=-122/48 abstain=0/0
+p=5 phase=4: fixed=-56/21 diverse=-60/22 active=-122/48 abstain=0/0
+p=6 phase=0: fixed=-53/15 diverse=-58/18 active=-136/48 abstain=0/0
+p=6 phase=1: fixed=-61/17 diverse=-66/20 active=-136/48 abstain=0/0
+p=6 phase=2: fixed=-60/15 diverse=-66/20 active=-136/48 abstain=0/0
+p=6 phase=3: fixed=-54/17 diverse=-59/20 active=-136/48 abstain=0/0
+p=6 phase=4: fixed=-53/15 diverse=-59/20 active=-136/48 abstain=0/0
+p=6 phase=5: fixed=-54/17 diverse=-59/20 active=-136/48 abstain=0/0
+p=7 phase=0: fixed=-63/28 diverse=-63/28 active=-143/48 abstain=0/0
+p=7 phase=1: fixed=-63/21 diverse=-64/16 active=-150/48 abstain=0/0
+p=7 phase=2: fixed=-61/24 diverse=-64/16 active=-143/48 abstain=0/0
+p=7 phase=3: fixed=-66/27 diverse=-64/16 active=-143/48 abstain=0/0
+p=7 phase=4: fixed=-56/21 diverse=-63/28 active=-143/48 abstain=0/0
+p=7 phase=5: fixed=-61/24 diverse=-57/16 active=-143/48 abstain=0/0
+p=7 phase=6: fixed=-62/26 diverse=-57/16 active=-143/48 abstain=0/0
+p=8 phase=0: fixed=-53/15 diverse=-58/18 active=-150/48 abstain=0/0
+p=8 phase=1: fixed=-61/17 diverse=-66/20 active=-150/48 abstain=0/0
+p=8 phase=2: fixed=-60/15 diverse=-66/20 active=-150/48 abstain=0/0
+p=8 phase=3: fixed=-60/15 diverse=-66/20 active=-150/48 abstain=0/0
+p=8 phase=4: fixed=-60/15 diverse=-65/18 active=-150/48 abstain=0/0
+p=8 phase=5: fixed=-54/17 diverse=-58/18 active=-150/48 abstain=0/0
+p=8 phase=6: fixed=-53/15 diverse=-59/20 active=-150/48 abstain=0/0
+p=8 phase=7: fixed=-53/15 diverse=-59/20 active=-150/48 abstain=0/0
+p=2: fixed_min/max/sum=-46/-40/-86 diverse_min/max/sum=-30/-23/-53 actions=32/50 improved/equal/worse=[2, 0, 0]
+p=3: fixed_min/max/sum=-35/-35/-105 diverse_min/max/sum=-45/-38/-128 actions=63/60 improved/equal/worse=[0, 0, 3]
+p=4: fixed_min/max/sum=-54/-53/-213 diverse_min/max/sum=-59/-58/-235 actions=62/78 improved/equal/worse=[0, 0, 4]
+p=5: fixed_min/max/sum=-62/-55/-285 diverse_min/max/sum=-72/-58/-314 actions=101/117 improved/equal/worse=[0, 0, 5]
+p=6: fixed_min/max/sum=-61/-53/-335 diverse_min/max/sum=-66/-58/-367 actions=96/118 improved/equal/worse=[0, 0, 6]
+p=7: fixed_min/max/sum=-66/-56/-432 diverse_min/max/sum=-64/-57/-432 actions=171/136 improved/equal/worse=[3, 1, 3]
+p=8: fixed_min/max/sum=-61/-53/-454 diverse_min/max/sum=-66/-58/-497 actions=124/154 improved/equal/worse=[0, 0, 8]
+rotation_total improved/equal/worse=[5, 1, 29]
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.065s
+
+OK
