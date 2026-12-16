@@ -14,7 +14,10 @@ m06pins={
 "tools/m06_l10_native_find_dev.py":"b378c99e4814f1982f9f681756fd27730f98653a",
 "tools/m06_l10_transferred_receipt_dev.py":"e494599e204e6dbd5f1a30ae8210a467f2412a6a",
 "tools/m06_l10_receipt_dev.py":"c6dad37397d7aa2853b3b05822baff6bb5d619f8",
-"tools/recovered_skill_guards.py":"33bf7ffaeac5e7147f5584022d64919c3bed4c21"}
+"tools/recovered_skill_guards.py":"33bf7ffaeac5e7147f5584022d64919c3bed4c21",
+"deploy/hermes/upstream-reference/MANIFEST.json":"f74b68036915ae1d359068860e4eebada03d9fe6",
+"deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py":"e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+"deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py":"072f4680c4fdf8059ca68c7930f303023ee92411"}
 for p,h in m06pins.items():
     d=(ROOT/p).read_bytes()
     assert blob(d)==h,(p,blob(d),h)
@@ -33,8 +36,8 @@ try:
     oid=f.git("rev-parse","HEAD:"+f.path).decode().strip()
     grant=DocumentGrant("synthetic-p",commit,((f.path,oid),))
     queries=["alpha","beta","gamma","absent"]
-    selected=[("alpha","BOUND-ALPHA",2),("beta","BOUND-BETA",3),
-              ("gamma","BOUND-GAMMA",5),("beta","SHARED-WITNESS",4)]
+    selected=[("alpha","alpha BOUND-ALPHA unique",2),("beta","beta BOUND-BETA unique",3),
+              ("gamma","gamma BOUND-GAMMA unique",5),("beta","alpha beta SHARED-WITNESS",4)]
     class LocalGet:
         def __init__(self,repo,gh,home,token,*,max_calls,wall_seconds,timeout,is_running):
             assert repo=="fixture/project" and token=="fixture-not-a-credential" and max_calls==16
@@ -73,7 +76,7 @@ try:
             # Ordinary functional challenge: a real quote from alpha must not be
             # attributed to the absent query in this unchanged batch.
             try:
-                verify_find_many_receipt(grant,f.path,queries,"absent","BOUND-ALPHA",pages,row,current)
+                verify_find_many_receipt(grant,f.path,queries,"absent","alpha BOUND-ALPHA unique",pages,row,current)
             except Refusal as exc:
                 assert str(exc)=="QUOTE_NOT_IN_RETURNED_EXCERPTS",str(exc)
                 print("ABSENT_QUERY_QUOTE_REFUSED",flush=True)
