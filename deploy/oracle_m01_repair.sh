@@ -9,26 +9,35 @@ test "$(hostname)" = quant-p0-targer
 test "$(uname -m)" = aarch64
 [[ "$RELEASE" =~ ^[a-f0-9]{40}$ ]]
 [[ "$STAGE" =~ ^/home/ubuntu/jarvis-stage\.[A-Za-z0-9]+$ ]]
-test ! -L "$STAGE"
-test ! -L "$STAGE/var"
-test -d "$STAGE/var"
+
+require_private_dir() {
+    local dir=$1 owner mode
+    if [[ -L "$dir" || ! -d "$dir" ]]; then
+        printf 'BLOCK_M01R_PRIVATE_DIRECTORY_TYPE\n' >&2
+        return 2
+    fi
+    if ! read -r owner mode < <(stat -c '%u %a' -- "$dir"); then
+        printf 'BLOCK_M01R_PRIVATE_DIRECTORY_STAT\n' >&2
+        return 2
+    fi
+    if [[ -L "$dir" || "$owner" != "$EUID" ]] || (( (8#$mode & 8#022) != 0 )); then
+        printf 'BLOCK_M01R_PRIVATE_DIRECTORY_MODE\n' >&2
+        return 2
+    fi
+}
+
+require_private_dir "$STAGE"
+require_private_dir "$STAGE/var"
 
 prepare_run_dir() {
     local base=$1
-    if [[ -L "$base" || ( -e "$base" && ! -d "$base" ) ]]; then
-        printf 'BLOCK_M01R_RUN_DIR_BASE_UNSAFE\n' >&2
-        return 2
-    fi
     if [[ ! -e "$base" ]]; then
         mkdir -m 700 -- "$base" || {
             printf 'BLOCK_M01R_RUN_DIR_BASE_CREATE\n' >&2
             return 2
         }
     fi
-    if [[ -L "$base" || ! -d "$base" ]]; then
-        printf 'BLOCK_M01R_RUN_DIR_BASE_CHANGED\n' >&2
-        return 2
-    fi
+    require_private_dir "$base" || return 2
     mktemp -d "$base/oracle-m01r.XXXXXXXX"
 }
 
