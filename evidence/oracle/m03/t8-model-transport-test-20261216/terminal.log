@@ -1,0 +1,52 @@
+$ python3 -I -B -S -m unittest discover -s tests -t . -v
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.13/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+  File "/usr/lib/python3.13/unittest/main.py", line 103, in __init__
+    self.parseArgs(argv)
+  File "/usr/lib/python3.13/unittest/main.py", line 119, in parseArgs
+    self._do_discovery(argv[2:])
+  File "/usr/lib/python3.13/unittest/main.py", line 242, in _do_discovery
+    self.createTests(from_discovery=True, Loader=Loader)
+  File "/usr/lib/python3.13/unittest/main.py", line 149, in createTests
+    self.test = loader.discover(self.start, self.pattern, self.top)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/loader.py", line 308, in discover
+    raise ImportError('Start directory is not importable: %r' % start_dir)
+ImportError: Start directory is not importable: '/tmp/jarvis_m03_t8_model_test/tests'
+
+Scratch harness correction only: create empty tests/__init__.py; no candidate source changed.
+
+$ touch tests/__init__.py
+$ python3 -I -B -S -m unittest discover -s tests -t . -v
+test_duplicate_keys (tests.test_model.ModelTests.test_duplicate_keys) ... ok
+test_empty_no_request_and_deterministic (tests.test_model.ModelTests.test_empty_no_request_and_deterministic) ... ok
+test_gpt_oss_cannot_escalate_to_park_or_invent_b (tests.test_model.ModelTests.test_gpt_oss_cannot_escalate_to_park_or_invent_b) ... ok
+test_gpt_oss_structured_mapping_supports_select_park_and_escalate (tests.test_model.ModelTests.test_gpt_oss_structured_mapping_supports_select_park_and_escalate) ... ok
+test_invalid_configuration_and_candidates (tests.test_model.ModelTests.test_invalid_configuration_and_candidates) ... ok
+test_model_identity_and_finish_reason (tests.test_model.ModelTests.test_model_identity_and_finish_reason) ... ok
+test_outside_catalog_and_extra_fields (tests.test_model.ModelTests.test_outside_catalog_and_extra_fields) ... ok
+test_oversized_and_timeout (tests.test_model.ModelTests.test_oversized_and_timeout) ... ok
+test_real_loopback_contract (tests.test_model.ModelTests.test_real_loopback_contract) ... ok
+test_redirect_not_followed (tests.test_model.ModelTests.test_redirect_not_followed) ... ok
+test_tool_call_refusal (tests.test_model.ModelTests.test_tool_call_refusal) ... ok
+test_valid_park (tests.test_model.ModelTests.test_valid_park) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.778s
+
+OK
+
+$ python3 --version
+Python 3.13.5
+
+$ git hash-object jarvis/model.py
+2e63ce8b891702331a06efe917f0c867a26dc73c
+$ git hash-object jarvis/model_transport.py
+5f983cca66650e0220566db8828c92eacc3e0a54
+$ git hash-object tests/test_model.py
+2df872b7ab35d0fa73ab312622e9e7021d9310f2
+$ git hash-object jarvis/core.py (reduced exact Refusal + validate_escalation fragment)
+8639d09429ce86604978907705f947574a19a9c4
