@@ -1,0 +1,10 @@
+ENV macOS-12.7.6-x86_64-i386-64bit-Mach-O 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+SCOPE=only previously failing maintained recovery method; unchanged 15 methods not replayed
+test_explicit_recovery_page_and_search_same_controller (test_m04_controller_size_recovery.ControllerRecoveryTests.test_explicit_recovery_page_and_search_same_controller) ... CONTROLLER_RECOVERY refused=6 page=5 warm_search=2 final_warm_page=2 budget=15 no_extra=PASS
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.733s
+
+OK
+TERMINAL 1 failures 0 errors 0 skipped 0
