@@ -1,0 +1,279 @@
+{
+  "status": "PASS_SCOPE_DEV",
+  "baseline": 20,
+  "revised": 20,
+  "total": 20,
+  "assertions": {
+    "baseline": true,
+    "revised": true,
+    "changed": true,
+    "closure": true,
+    "selected": true,
+    "reuse": true,
+    "noMiss": true,
+    "unaffectedOutputs": true,
+    "impactedUnchanged": true,
+    "directMiss": true,
+    "incompleteEdgeMiss": true,
+    "invalidGraph": true,
+    "priceUnchanged": true,
+    "noMutation": true
+  },
+  "changed": [
+    "T06",
+    "T07",
+    "T10",
+    "T11",
+    "T15"
+  ],
+  "proper": {
+    "status": "OK",
+    "affected": [
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "selected": [
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T18"
+    ],
+    "reuse": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T19",
+      "T20"
+    ]
+  },
+  "directMiss": [
+    "T10",
+    "T11",
+    "T15"
+  ],
+  "brokenMiss": [
+    "T10",
+    "T11",
+    "T15"
+  ],
+  "rows": [
+    {
+      "id": "T01",
+      "req": "R1",
+      "v1": true,
+      "v2": true,
+      "expectedV1": true,
+      "expectedV2": true,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T02",
+      "req": "R1",
+      "v1": false,
+      "v2": false,
+      "expectedV1": false,
+      "expectedV2": false,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T03",
+      "req": "R1",
+      "v1": true,
+      "v2": true,
+      "expectedV1": true,
+      "expectedV2": true,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T04",
+      "req": "R1",
+      "v1": false,
+      "v2": false,
+      "expectedV1": false,
+      "expectedV2": false,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T05",
+      "req": "R2",
+      "v1": true,
+      "v2": true,
+      "expectedV1": true,
+      "expectedV2": true,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T06",
+      "req": "R2",
+      "v1": false,
+      "v2": true,
+      "expectedV1": false,
+      "expectedV2": true,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T07",
+      "req": "R2",
+      "v1": false,
+      "v2": true,
+      "expectedV1": false,
+      "expectedV2": true,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T08",
+      "req": "R2",
+      "v1": false,
+      "v2": false,
+      "expectedV1": false,
+      "expectedV2": false,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T09",
+      "req": "R3",
+      "v1": "ADMITTED",
+      "v2": "ADMITTED",
+      "expectedV1": "ADMITTED",
+      "expectedV2": "ADMITTED",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T10",
+      "req": "R3",
+      "v1": "WAITLISTED",
+      "v2": "ADMITTED",
+      "expectedV1": "WAITLISTED",
+      "expectedV2": "ADMITTED",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T11",
+      "req": "R3",
+      "v1": "WAITLISTED",
+      "v2": "ADMITTED",
+      "expectedV1": "WAITLISTED",
+      "expectedV2": "ADMITTED",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T12",
+      "req": "R3",
+      "v1": "WAITLISTED",
+      "v2": "WAITLISTED",
+      "expectedV1": "WAITLISTED",
+      "expectedV2": "WAITLISTED",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T13",
+      "req": "R3",
+      "v1": "INELIGIBLE",
+      "v2": "INELIGIBLE",
+      "expectedV1": "INELIGIBLE",
+      "expectedV2": "INELIGIBLE",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T14",
+      "req": "R3",
+      "v1": "INELIGIBLE",
+      "v2": "INELIGIBLE",
+      "expectedV1": "INELIGIBLE",
+      "expectedV2": "INELIGIBLE",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T15",
+      "req": "R4",
+      "v1": "CAPACITY_REACHED",
+      "v2": "SEAT_AVAILABLE",
+      "expectedV1": "CAPACITY_REACHED",
+      "expectedV2": "SEAT_AVAILABLE",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T16",
+      "req": "R4",
+      "v1": "CAPACITY_REACHED",
+      "v2": "CAPACITY_REACHED",
+      "expectedV1": "CAPACITY_REACHED",
+      "expectedV2": "CAPACITY_REACHED",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T17",
+      "req": "R4",
+      "v1": "NEED_PREREQUISITE",
+      "v2": "NEED_PREREQUISITE",
+      "expectedV1": "NEED_PREREQUISITE",
+      "expectedV2": "NEED_PREREQUISITE",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T18",
+      "req": "R4",
+      "v1": "DEADLINE",
+      "v2": "DEADLINE",
+      "expectedV1": "DEADLINE",
+      "expectedV2": "DEADLINE",
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T19",
+      "req": "R5",
+      "v1": 100,
+      "v2": 100,
+      "expectedV1": 100,
+      "expectedV2": 100,
+      "passV1": true,
+      "passV2": true
+    },
+    {
+      "id": "T20",
+      "req": "R5",
+      "v1": 60,
+      "v2": 60,
+      "expectedV1": 60,
+      "expectedV2": 60,
+      "passV1": true,
+      "passV2": true
+    }
+  ],
+  "scope": "public synthetic worked example, not product qualification, actual skill/model execution or measured cost",
+  "sourceCommit": "dc506e66605f3af2daa24f828e2645fb8db8bb47",
+  "sourceBlob": "04eb296329eba6275eef56d79ecd8920b1fde04c",
+  "planCommit": "4f1eb5f1e12515407dea602b74865bcb7262b4b5",
+  "planBlob": "6b1788f00c9b00e8850fc66baa53c04925151291",
+  "execution": "Synchronous ECMAScript isolate; function.toString exact Git readback before invocation; normal return; no independently attested timestamp or OS exit code."
+}
