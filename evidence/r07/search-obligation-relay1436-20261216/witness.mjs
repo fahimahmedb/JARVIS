@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {summarizeProjection} from './m05-consultation-summary.ts';
+const archive=JSON.parse(readFileSync('bundle.json','utf8'));
+const original=JSON.parse(archive.wire);
+const requested=archive.queries;
+const subset=(query)=>({...original,searches:original.searches.filter(q=>q.query!==query)});
+const full=summarizeProjection(original), missingZero=summarizeProjection(subset('absent')), missingHit=summarizeProjection(subset('gamma'));
+const sameSet=s=>s.kind==='reported'&&s.searches.length===requested.length&&requested.every(q=>s.searches.some(r=>r.query===q));
+assert.equal(full.kind,'reported'); assert.equal(full.searches.find(q=>q.query==='absent').matchingLines,0); assert(sameSet(full)); console.log('PASS explicit-returned-zero');
+assert.equal(missingZero.kind,'reported'); assert.equal(missingZero.searches.find(q=>q.query==='absent'),undefined); assert.equal(missingZero.controllerCoverage,'COMPLETE_VERIFIED'); console.log('PASS missing-zero-is-no-entry');
+assert.equal(missingHit.kind,'reported'); assert.equal(missingHit.searches.find(q=>q.query==='gamma'),undefined); assert.equal(missingHit.controllerCoverage,'COMPLETE_VERIFIED'); console.log('PASS missing-positive-is-no-entry');
+assert.deepEqual(summarizeProjection({...original,searches:[]}),{kind:'unknown'}); console.log('PASS empty-unknown');
+assert.deepEqual(summarizeProjection({error:'DOCUMENT_READ_REFUSED'}),{kind:'unknown'}); console.log('PASS refusal-unknown');
+assert(!sameSet(missingZero)); assert(!sameSet(missingHit)); for(const s of [full,missingZero,missingHit]) assert.equal(s.businessVerdict,'UNKNOWN'); console.log('PASS external-set-not-document-coverage');
+console.log('RESULT 6/6 PASS; request set comparison is test oracle, not existing product gate');
