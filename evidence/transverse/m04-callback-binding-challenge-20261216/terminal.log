@@ -1,0 +1,9 @@
+COMMAND: python3 /tmp/m04_callback_scope_misbinding.py
+PYTHON: Python 3.13.5
+SOURCE: source-derived copy of guarded_document_controller logic from M04 candidate blob 77450c3f3bdbb204b610fe25c7c974a6814b2a56
+RESULT:
+PASS_SCOPE_TUPLE_MISMATCH_REJECTED_BEFORE_TRANSPORT {'transport': 0, 'reader': 0, 'read': 0}
+FINDING_CALLBACK_NOT_BOUND_TO_M03_SCOPE {'callback_project': 'p1', 'm03_scope_project': 'p2', 'grant_project': 'p2', 'outcome': {'grant_project': 'p2', 'project_read': 'p2'}, 'counts': {'transport': 1, 'reader': 1, 'read': 1}}
+EXIT_CODE: 0
+SCRIPT_SHA256: 5dac898a4e8419f02bcdba24307a4e17e915a60289fc35369f10f2119b811b2b
+LOG_SHA256: 63200bc4304fae2eb4c42124e81d34d148e57dd874f5accffd43a3c470dfc634
