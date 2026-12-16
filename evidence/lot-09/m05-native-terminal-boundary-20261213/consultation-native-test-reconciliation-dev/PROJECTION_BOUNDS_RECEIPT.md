@@ -234,3 +234,15 @@ GREEN on the reduced behavioral harness: 34/34 PASS, exit 0. Exact page-1 cut an
 Updated parser blob: `52728b0d74aa43760636970346a125f04741cfd2`. Updated permanent regression suite blob: `74e71ae6dbc3700212dfa94b749969d059b0b238`. RED summary blob `f464d79326fbebdfe38da6a9bc6c6c6e33fdd055`; GREEN summary blob `e0126121e58e596b9808e1e02880f5480f7f4b06`. Full TypeScript module and complete M05 suite were not executed in this batch; no strict TypeScript pass is claimed.
 
 No M04 producer, M05 core, transport, auth, runtime, renderer, browser, Safari, simulator, physical iPhone, project data, permission, service, workflow, deployment, cost, activation or Quant-Trade state was touched. PR94 remains OPEN/DRAFT on its historical base; independent review and any rebase/integration remain separate.
+
+
+## M05 path contract parity correction (16 December 2026)
+
+The M04 producer contract requires a non-empty path of at most 512 characters and every slash-delimited segment to match `SAFE_NAME = [A-Za-z0-9][A-Za-z0-9_.-]{0,100}`. The prior consumer checked only non-empty string. The DEV candidate now calls `validDocumentPath` before summary generation; `canDiscloseProjection` consequently fails closed through `summarizeProjection`.
+
+- Updated parser blob: `3731b4306767f8c4592f65c8c0a6f54d77aedb56`.
+- New integration test: `path-contract.test.mjs`, blob `b987bf081fc69e0f15547f0f7fac106290346374`. It covers a nominal path, the valid 512-character maximum, a 513-character path built from individually valid segments, 102-character segments, traversal, empty/absolute segments and non-ASCII.
+- The integration test was **added but not executed** against the full parser module. `node --check path-contract.test.mjs` exited 0 (syntax only).
+- Separate extracted-helper test on Node.js 22.16.0: `node --experimental-strip-types --test path-guard-helper.test.mjs`, 3/3 PASS. TypeScript 5.8.3 helper check `tsc --noEmit --strict --target ES2022 path-guard-helper.ts` exited 0. Python predicate comparison remains 6/6 PASS.
+- Reproducible helper and logs: [M05 path-guard receipt branch](https://github.com/fahimahmedb/JARVIS/tree/dev/m05-path-contract-guard-review-20261216/evidence/lot-09/m05-path-contract-guard-review-20261216), HEAD `7267c6b263fe907c1076352d1c8485e5bcdb7b66`.
+- Full TypeScript module suite, React/Vitest, DOM, renderer, WebKit/Safari, simulator and physical iPhone remain unqualified. PR #94 remains OPEN/DRAFT and unmerged. No grant membership or filesystem opening is implemented client-side.
