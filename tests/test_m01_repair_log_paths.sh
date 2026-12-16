@@ -116,12 +116,15 @@ if [[ "$EUID" == 0 ]] && command -v setpriv >/dev/null 2>&1; then
   mkdir "$foreign_nonwritable_parent"
   chown 1001:1001 "$foreign_nonwritable_parent"
   chmod 755 "$foreign_nonwritable_parent"
+  mkdir "$foreign_nonwritable_parent/var"
+  chown 1000:1000 "$foreign_nonwritable_parent/var"
+  chmod 700 "$foreign_nonwritable_parent/var"
   if setpriv --reuid=1000 --regid=1000 --clear-groups bash -c 'source "$1"; cd "$2"; prepare_run_dir var' _ "$HELPER_PATH" "$foreign_nonwritable_parent" >/dev/null 2>&1; then
     printf 'FAIL_FOREIGN_NONWRITABLE_PARENT_ACCEPTED\n' >&2
     exit 1
   fi
-  [[ ! -e "$foreign_nonwritable_parent/var" ]]
-  printf 'PASS_FOREIGN_NONWRITABLE_PARENT_REFUSED\n'
+  [[ -d "$foreign_nonwritable_parent/var" && "$(stat -c '%u' "$foreign_nonwritable_parent/var")" == 1000 ]]
+  printf 'PASS_FOREIGN_NONWRITABLE_PARENT_REFUSED_WITH_CALLER_OWNED_VAR\n'
 
   # A root-owned sticky parent is safe for an unprivileged owner to create var in.
   root_sticky_for_user="$tmp/root-sticky-for-user"
