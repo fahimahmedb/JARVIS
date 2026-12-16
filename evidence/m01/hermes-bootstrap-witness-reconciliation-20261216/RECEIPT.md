@@ -2,9 +2,9 @@
 
 **Verdict:** `PASS_SCOPE_HISTORICAL_ACCOUNT_SOURCE_PREPARATION` / `BLOCK_FULL_ISOLATED_BOOTSTRAP_WITNESS_MISSING` / `PARK_ORACLE_LIVE_RECHECK_OFFLINE`.
 
-## Sources pinned and read
+## Historical source pins and relay verification
 
-- Main base: `d74c6419e160170af6c64847ea28f0296b097237`.
+- Original reconciliation base: `d74c6419e160170af6c64847ea28f0296b097237`.
 - `HERMES_BOOTSTRAP_PRECONDITIONS_20261212.md` blob `26affa6eeb3c9a11aee08494dba85422b5fb3b08`.
 - `HERMES_BOOTSTRAP_STAGE_20261212.md` blob `8c97d36b14e0c5e271e397efdee92087abecb0f8`.
 - `HERMES_BOOTSTRAP_ACCOUNT_20261212.md` blob `9dbb04ed51bc40f51180f640a57098563cfe5eac`.
@@ -23,7 +23,7 @@
 4. **Full bootstrap remains unproven:** the later verification receipt explicitly states that `PASS_HERMES_ISOLATED_SOURCE_BOOTSTRAP` and the offline `--help` witness were not executed in that command. It retains `BLOCK_BOOTSTRAP_NOT_DEMONSTRATED` for the complete historical witness and `BLOCK_TOOLCHAIN_PINNED_NOT_DEMONSTRATED` for Python 3.14.9+20261021 / uv 0.13.5. The expected pinned toolchain was absent from the dedicated account's PATH; no download or installation was authorized.
 5. **Separate M02 evidence is not substituted:** the 12/13 M02 receipt reports `PASS_HERMES_NATIVE_CLI_HELP`, `PASS_SCOPE_M02_HERMES_NATIVE_CONFIG_PATH_OFFLINE` and `M02_HERMES_NATIVE_EXIT 0` under a separate transient runtime. It is not the missing 12/12 isolated-source-bootstrap marker, does not prove the pinned Python/uv toolchain, and is not replayed or re-attributed to M01.
 
-GitHub code search for the exact marker `PASS_HERMES_ISOLATED_SOURCE_BOOTSTRAP` returned no results. This is a bounded search result, not proof that no unindexed private log exists.
+The original reconciliation's GitHub code search for the exact marker `PASS_HERMES_ISOLATED_SOURCE_BOOTSTRAP` returned no results. This is a bounded search result, not proof that no unindexed private log exists.
 
 ## Quant and current-state boundary
 
@@ -31,7 +31,7 @@ The original reconciliation recorded `quant-p0-targer` OFFLINE (04:22 CET). The 
 
 ## Correction scope and verification
 
-Evidence-only successor to PR #117 for this receipt; no old ETAT delta carried forward. The finding is a missing historical observation, not a change to the bootstrap verdict. Historical sources and the 15/12 receipt were read via GitHub; no historical commands or software tests were replayed. Software tests: NON_APPLICABLE (document-only correction). No independent review of this corrected document claimed. No merge, activation, admission or STOP change.
+Evidence-only successor to PR #117 for this receipt; no old ETAT delta carried forward. The finding is a missing historical observation, not a change to the bootstrap verdict. The earlier source pins and conclusions are inherited from the original receipt, not re-tested by this relay. This relay read the original receipt, the pinned 15/12 receipt and canonical mandate via GitHub, and checked the device listing; no historical commands or software tests were replayed. Software tests: NON_APPLICABLE (document-only correction). No independent review of this corrected document claimed. No merge, activation, admission or STOP change.
 
 ## Decision and next action
 
