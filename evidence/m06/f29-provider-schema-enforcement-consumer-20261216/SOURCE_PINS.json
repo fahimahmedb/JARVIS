@@ -1,0 +1,57 @@
+{
+  "review_base": {
+    "main_commit": "ea50109e16a2272dd3bb706d48681b96d25426d3",
+    "ETAT_blob": "8927fa8fc97526cd7783058b21baeab2a180fe9a",
+    "main_m04_controller_blob": "044a820bccb84ff87db9744c21e6953feddf1538"
+  },
+  "m02_pr98": {
+    "branch": "m02-review-hermes-schema-portability-20261216",
+    "head": "f7c491720b985e2ab395ac95418b0c70fc94d6be",
+    "receipt_blob": "ba5d310945a56fbbade0d16e51713500839fb8fc",
+    "adapter_blob": "9915f0166dcf2ce071934efd09fc3cf40903a6bc",
+    "reference_blob": "1b3de15cbc139af4231f41b84dd816100250bad7",
+    "probe_blob": "7a77d7662564b28571d76c17f7b47ff29515530c",
+    "terminal_blob": "8e77ce46d78046b87c686b98ed6788e13224da54",
+    "test_result": "5/5 local jsonschema 4.26.0 tests; Draft7 and 2020-12"
+  },
+  "provider_boundary": {
+    "comment_id": "7755282474",
+    "verdict": "PASS_SCOPE_LLAMA_TOOL_SCHEMA_TRANSMISSION_ONLY / FINDING_NO_SERVER_SIDE_TOOL_ARGUMENT_SCHEMA_VALIDATION / UNKNOWN_QWEN_TEMPLATE_COMPLIANCE / PARK_PROVIDER_BEHAVIOR_TEST",
+    "upstream_commit": "4c3c5810f87efe177949f1b85ae509d38a2a311f",
+    "server-common.cpp": "5577c339dbc02c8fc33234f575797656f3709b19",
+    "common/chat.cpp": "99ed74faf7a9f0c6ec14ef3cd5471b271aa2f151",
+    "server-task.cpp": "3f30da2cd6f5007ec038dfcc84064cfcd2834a35",
+    "server-schema.cpp": "54e126aa0c3572895042cd0a8c4faf4a0eb0b9f7",
+    "note": "function.parameters are passed to template; generated tool arguments are parsed but not validated against tool JSON Schema; json_schema/response_format is a separate path"
+  },
+  "m04_candidate": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "controller_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+    "test_blob": "4aca563e93969bab07b9b9713072bf7b6648f237",
+    "status": "function-level scope guard candidate; no full checkout regression executed"
+  },
+  "m06_static_crosswalk": {
+    "commit": "f2c1b44a0b9cdfdbf8059e079a21230c0c14b68f",
+    "review_blob": "3a2ca97e6ec4ca6fd5ec244aefdd5153e367511d"
+  },
+  "coordination": {
+    "last_visible_m06_comment": "7755491589",
+    "prior_lot": "F01/C11 pre-registration chronology addendum",
+    "prior_chat_physical_activity": "UNKNOWN",
+    "current_scope": "F29 provider schema enforcement boundary"
+  },
+  "limits": {
+    "provider_runtime_tested": false,
+    "Qwen_template_compliance": "UNKNOWN",
+    "PR98_merged": false,
+    "M04_binder_dispatch_tested": false,
+    "M06_native_handler_tested": false,
+    "model": false,
+    "Oracle": false,
+    "Quant": false,
+    "live_project": false,
+    "permission_changed": false,
+    "STOP_changed": false
+  }
+}
