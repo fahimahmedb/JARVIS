@@ -37,7 +37,7 @@ def child_replace(home: Path) -> int:
         home.mkdir(mode=0o700)
         cfg = home / "gh"
         cfg.mkdir(mode=0o700)
-        (cfg / "hosts.yml").write_text("attacker-controlled-config\\n", encoding="utf-8")
+        (cfg / "hosts.yml").write_text("attacker-controlled-config\n", encoding="utf-8")
         os._exit(0)
     except BaseException:
         os._exit(1)
