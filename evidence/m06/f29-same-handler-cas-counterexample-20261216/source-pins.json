@@ -1,0 +1,14 @@
+{
+  "base_main_commit": "f0c27834ae63bc7f685e2bde8942ed03d61c0b6e",
+  "base_main_etat_blob": "0d623700e2e41e6c0e614b9c7da96c9fe708ac11",
+  "candidate_branch": "m06/f29-registry-cleanup-cas-dev-20261216",
+  "candidate_source_blob": "738cbe954f2a28173828926a903860081f22e3de",
+  "candidate_function_sha256": "78fb4783216a7617f5d6e137bbeb50f6ff591c36ddecf9e16f2523a7de6b5915",
+  "candidate_test_harness_blob": "700bcc642c2fe355678d2bdd8d627c0e7f204108",
+  "pinned_hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "pinned_registry_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+  "registry_register_lines": [778, 822, 837, 845],
+  "registry_restore_registration_lines": [922, 931, 934],
+  "counterexample_script_sha256": "2316d6f527cdbd14753de1734bd7cd3048de31f12bd87090ae24be6e9146a904",
+  "run_log_sha256": "deb5f760628f1db134076befe84fe4c7d6a1d92fcb5f866817c3b161394b4f47"
+}
