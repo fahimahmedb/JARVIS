@@ -1,0 +1,11 @@
+WITNESS_BLOB=a57874d6ace1c576b1b87619563e1a526e5e375d
+PYTHON=3.13.7
+PIN probe.py 3e83d2040b0957cea8dd1c8a9e6410a5281accde
+PIN report.py c11ad46e069f4a86eb1503bdb037d0ad9f0396b2
+PASS_A_COMPLETE {"events": {"max": 0, "oom": 0, "oom_kill": 0}, "first_monotonic_ns": 10, "identity": [32, 1000], "invocation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "last_monotonic_ns": 20, "latest_interval": {"cpu_full_usec": null, "elapsed_ns": 10, "io_full_usec": null, "memory_full_usec": null, "pgmajfault": null, "read_bytes": 30, "throttled_usec": 0, "usage_usec": 25, "workingset_refault_file": null, "write_bytes": 60}, "memory_max_bytes": 1024, "observed_interval": {"cpu_full_usec": null, "elapsed_ns": 10, "io_full_usec": null, "memory_full_usec": null, "pgmajfault": null, "read_bytes": 30, "throttled_usec": 0, "usage_usec": 25, "workingset_refault_file": null, "write_bytes": 60}, "observed_peak_bytes": 220, "remaining_bytes": 804, "samples": 2, "status": "NO_LIMIT_EVENT_OBSERVED", "swap_observations": {"current_samples": 2, "limit_samples": 2, "limits_observed": [64], "max_sampled_current_bytes": 5}, "unit": "jarvis-m02-model-fixture.service"}
+PASS_B_MISSING_OPTIONAL {"events": {"max": 0, "oom": 0, "oom_kill": 0}, "first_monotonic_ns": 15, "identity": [32, 1001], "invocation_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "last_monotonic_ns": 35, "latest_interval": {"cpu_full_usec": null, "elapsed_ns": 10, "io_full_usec": null, "memory_full_usec": null, "pgmajfault": null, "read_bytes": 30, "throttled_usec": 0, "usage_usec": 30, "workingset_refault_file": null, "write_bytes": null}, "memory_max_bytes": 1024, "observed_interval": {"cpu_full_usec": null, "elapsed_ns": 20, "io_full_usec": null, "memory_full_usec": null, "pgmajfault": null, "read_bytes": 50, "throttled_usec": 0, "usage_usec": 50, "workingset_refault_file": null, "write_bytes": null}, "observed_peak_bytes": 320, "remaining_bytes": 704, "samples": 3, "status": "NO_LIMIT_EVENT_OBSERVED", "swap_observations": {"current_samples": 0, "limit_samples": 0, "limits_observed": [], "max_sampled_current_bytes": null}, "unit": "jarvis-m02-model-fixture.service"}
+PASS_C_SCOPE_DEFAULT_AND_IDENTITY snapshots=5 mocked_show_calls=10
+RESULT=PASS_SCOPE_M01_SYNTHETIC_PROBE_REPORT_CONTRACT_3_OF_3
+CHILD_EXIT=0
+SCRATCH_REMOVED=True
+WRAPPER_EXIT=0
