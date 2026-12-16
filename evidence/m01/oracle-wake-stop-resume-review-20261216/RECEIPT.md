@@ -1,8 +1,8 @@
-# M01 — revue statique du chemin CLI de reprise STOP (DEV only)
+# M01 — revue statique du chemin CLI de reprise STOP du canari Oracle (DEV only)
 
 Date : 16 décembre 2026
 
-**Statut :** `FINDING_CODE_PATH_CAN_CLEAR_GLOBAL_STOP` / `UNKNOWN_EFFECTIVE_REACHABILITY` / `PARK_NO_STOP_CHANGE`
+**Statut :** `FINDING_SYNTHETIC_WORKSPACE_RESUME_ENTRYPOINT` / `UNKNOWN_EFFECTIVE_REACHABILITY` / `PARK_NO_STOP_CHANGE`
 
 ## Sujet exact et pins
 
@@ -16,22 +16,24 @@ Date : 16 décembre 2026
 
 ## Faits observés dans les sources
 
-1. `jarvis/oracle_wake.py` accepte les sous-commandes `init`, `wake`, `status`, `stop` et `resume`. Après `require_target()`, la branche `resume` atteint le même appel que `stop` avec `value=False` : `store.stop(value=args.command=="stop")`.
-2. `require_target()` borne l'exécution à l'hôte `quant-p0-targer`, architecture `aarch64`, UID non-root nommé `jarvis`, release exacte root-owned non inscriptible et répertoire `/var/lib/jarvis` possédé par cet UID avec permissions privées. Cette fonction ne vérifie pas une approbation OWNER distincte pour `resume`.
-3. Dans `jarvis/core.py`, `Store.stop(project=None, value=True)` écrit `control.stopped=int(value)` et émet l'événement `RESUME` quand `value=False`. Aucun contrôle d'identité OWNER n'est effectué dans cette méthode.
-4. L'unité systemd fixe `ExecStart` à la sous-commande `wake`, pas `resume`. Elle utilise `User=jarvis`, `StateDirectoryMode=0700`, `NoNewPrivileges=yes`, `CapabilityBoundingSet=` et les restrictions de sandbox présentes dans le fichier.
-5. Le `ToolBroker` ne publie que des outils de lecture/vérification ; `stop` et `resume` ne figurent pas dans `TOOL_NAMES` ni `SUPPORTED_TOOLS`.
+1. `jarvis/oracle_wake.py` fixe `WORKSPACE="synthetic-oracle-canary"` et `STATE=Path("/var/lib/jarvis")`. Le `Store` ouvert par cette entrée appartient donc au workspace du canari synthétique.
+2. Le parseur CLI accepte `init`, `wake`, `status`, `stop` et `resume`. Après `require_target()`, la branche `resume` atteint le même appel que `stop` avec `value=False` : `store.stop(value=args.command=="stop")`.
+3. `require_target()` borne l'exécution à l'hôte `quant-p0-targer`, architecture `aarch64`, UID non-root nommé `jarvis`, release exacte root-owned non inscriptible et répertoire `/var/lib/jarvis` possédé par cet UID avec permissions privées. Cette fonction ne vérifie pas une approbation OWNER distincte pour `resume`.
+4. Dans `jarvis/core.py`, `Store.stop(project=None, value=True)` écrit `control.stopped=int(value)` dans la base du workspace et émet l'événement `RESUME` quand `value=False`. Aucun contrôle d'identité OWNER n'est effectué dans cette méthode.
+5. L'unité systemd fixe `ExecStart` à la sous-commande `wake`, pas `resume`. Elle utilise `User=jarvis`, `StateDirectoryMode=0700`, `NoNewPrivileges=yes`, `CapabilityBoundingSet=` et les restrictions de sandbox présentes dans le fichier.
+6. Le `ToolBroker` ne publie que des outils de lecture/vérification ; `stop` et `resume` ne figurent pas dans `TOOL_NAMES` ni `SUPPORTED_TOOLS`.
 
 ## Challenge et contre-indices
 
 - Le timer et l'unité systemd actuellement versionnés ne déclenchent pas eux-mêmes `resume` : leur `ExecStart` est épinglé à `wake`.
 - Le modèle ne dispose pas d'un outil `resume` via le `ToolBroker`.
-- Le chemin CLI reste néanmoins présent. Son invocation exige le contexte d'exécution `jarvis` décrit plus haut. L'accès effectif à ce compte (shell/login, SSH, sudo ou autre appelant local) n'a pas été inspecté ; aucun accès non-OWNER n'est démontré.
+- Le chemin CLI permet de remettre à zéro le STOP de la base du canari synthétique si `resume` est exécuté sous l'identité `jarvis`. L'accès effectif à ce compte (shell/login, SSH, sudo ou autre appelant local) n'a pas été inspecté ; aucun accès non-OWNER n'est démontré.
+- Ce finding **ne prouve pas** la levée, le contournement ou l'accessibilité d'un STOP de projet réel, de Quant-Trade, ou d'un STOP distribué/global de JARVIS.
 - Aucune conclusion n'est faite sur l'état live de l'hôte ou sur l'existence d'un processus capable d'appeler cette sous-commande.
 
 ## Conclusion bornée
 
-Un chemin de code peut effacer le STOP global si `oracle_wake resume` est exécuté sous l'identité `jarvis`. La séparation d'autorité OWNER n'est pas implémentée dans ce chemin applicatif. En revanche, la voie systemd configurée et le ToolBroker n'exposent pas cette commande. La possibilité qu'un acteur non-OWNER puisse l'invoquer reste donc **UNKNOWN** : ce lot ne démontre pas un contournement effectif.
+Un chemin de code peut effacer le STOP du **workspace synthétique `synthetic-oracle-canary`** si `oracle_wake resume` est exécuté sous l'identité `jarvis`. La séparation d'autorité OWNER n'est pas implémentée dans ce chemin applicatif. En revanche, la voie systemd configurée et le ToolBroker n'exposent pas cette commande. La possibilité qu'un acteur non-OWNER puisse l'invoquer reste **UNKNOWN**. Il ne s'agit pas d'un contournement de STOP projet/Quant démontré.
 
 ## Décision et effets
 
