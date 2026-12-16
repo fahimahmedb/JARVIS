@@ -1,0 +1,5 @@
+# Git blob IDs
+
+6285803d980a273d8ce57565e8fc03ecbda21eab  RECEIPT.md
+4697d99bf28c14ad6628c0206faa823997238d7f  autoindex-challenge.py
+a489bec8cdf91d70c746c6604b1a62ce407aeeeb  terminal.log
