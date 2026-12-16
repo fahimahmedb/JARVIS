@@ -1,0 +1,6 @@
+nominal: M05=True M04=True length=14
+path-length-513: M05=True M04=False length=513
+segment-length-102: M05=True M04=False length=102
+traversal: M05=True M04=False length=9
+empty-segment: M05=True M04=False length=4
+RESULT: 5/5 predicate cases passed
