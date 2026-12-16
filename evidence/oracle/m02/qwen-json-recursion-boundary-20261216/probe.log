@@ -1,6 +1,6 @@
 $ python3 --version
 Python 3.13.5
-$ python3 qwen_pr95_deep_json_recursion_probe.py --candidate /path/to/PR95-checkout/tools/qwen_tool_gate.py
+$ python3 /mnt/data/qwen_pr95_deep_json_recursion_probe_compact.py --candidate /mnt/data/qwen_tool_gate_pr95_candidate.py
 {
   "assertions": "PASS 2/2",
   "candidate_git_blob": "91402a43d730c80a4c4a4aa6f157898a72b75329",
