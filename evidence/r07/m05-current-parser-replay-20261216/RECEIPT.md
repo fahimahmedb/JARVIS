@@ -20,7 +20,7 @@ This is an evidence-only R07 composition slice from M04 projection JSON into the
 
 The prior source-pins file claims `current_R07_synthetic_binder_projection` has Git blob `625dff75b6504ee2163019c08ede64de42f892dc` and size 1,569 bytes, but gives no source path or commit. The prior R07 receipt reports that a direct fetch of that blob returned 404.
 
-The exact 1,568-byte tested copy was reconstructed with one terminal LF. The resulting 1,569-byte file hashes to Git blob `625dff75b6504ee2163019c08ede64de42f892dc`, exactly matching the source-pins claim. Parsing both files yields identical JSON values. Thus the content and semantic JSON equivalence are resolved by Git blob identity; the original path and source commit remain UNKNOWN. The two byte sequences are not identical: the reconstructed pinned form has one terminal LF.
+The reconstruction is already published by the preceding R07 evidence branch `support/r07-m05-projection-newline-recheck-20261216` @ `02caf5a884f8d9f5f28ece9f3c1f52270aa46e7c`, receipt blob `fdaae5fb535b2e77a71f44183059daaa66093503`. That receipt proves that appending one terminal LF to the 1,568-byte tested copy yields the exact 1,569-byte Git blob `625dff75b6504ee2163019c08ede64de42f892dc`, with equal parsed JSON values, and reports a 10/10 test on the historical parser blob `52728b0d74aa43760636970346a125f04741cfd2`. This lot reuses that reconstruction and rechecks its blob identity as a fixture; it does not claim a new provenance discovery or repeat the historical-parser suite. The original source path and source commit remain UNKNOWN; the two byte sequences differ only by the terminal LF.
 
 ## Executed test
 
@@ -37,7 +37,7 @@ Result: exit 0; **14/14 tests passed**, 0 failed, 407.468641 ms. The Node type-s
 The tests verify:
 
 1. exact current PR94 parser Git blob identity;
-2. exact Git blob identities of all pinned fixtures and the reconstructed 1,569-byte projection;
+2. exact Git blob identities of all pinned fixtures, including the reconstructed projection already published by the prior R07 branch;
 3. acceptance of the prior 52,412-byte / four-segment R07 projection;
 4. equality of JSON values between the 1,569-byte pinned reconstruction and 1,568-byte tested copy;
 5. parser acceptance of both binder-projection byte forms;
@@ -45,7 +45,7 @@ The tests verify:
 7. unknown-field closure for search, match and top-level evaluator extensions;
 8. fail-closed handling of oversized source, duplicate query, omitted shorter query and out-of-range page.
 
-The test is a new R07 harness derived from the prior test logic; it does not claim to execute the old test blob `b6477766190615a387c805901fabe0ea4b81242d` byte-for-byte. The exact parser and fixture blobs are pinned and verified.
+The test is a new R07 harness derived from the prior test logic; it does not claim to execute the old test blob `b6477766190615a387c805901fabe0ea4b81242d` byte-for-byte. The exact current parser and fixture blobs are pinned and verified. The historical 10/10 test on parser blob `52728...` is reused from the prior R07 receipt, not repeated.
 
 ## Limits and decision
 
