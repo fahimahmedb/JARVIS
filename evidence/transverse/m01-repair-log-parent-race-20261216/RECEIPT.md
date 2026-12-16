@@ -2,7 +2,13 @@
 
 Date : 16 décembre 2026
 
-**Verdict :** `PASS_SCOPE_SYNTHETIC_CROSS_UID_REPRODUCTION` / `FINDING_CROSS_UID_PARENT_ENTRY_RENAME_LOG_TARGET_OVERWRITE` / `BLOCK_RUN_DIR_PARENT_TRUST_GUARANTEE` / `PARK_ORACLE_REPAIR_EXECUTION`.
+**Verdict :** `SUPPLEMENTAL_CROSS_UID_LOG_TARGET_OVERWRITE_REPRODUCTION` / `SAME_ROOT_FINDING_AS_EXISTING_PARENT_PERMISSIONS_REVIEW` / `NO_NEW_OWNER_ACTION` / `PARK_ORACLE_REPAIR_EXECUTION`.
+
+## Relation avec le finding déjà publié
+
+Ce reçu est un **complément**, pas un lot indépendant ni un second finding. Le même défaut de confiance du parent `var` a déjà été reproduit et publié dans `support/transverse-m01-repair-log-parent-permissions-20261216`, reçu blob `6900b14705de501c1d2f748b061c62b8259c1be2`, commentaire #7755912661, puis réconcilié sans rejeu dans #7755966687. Ce reçu antérieur démontre déjà le renommage inter-UID et la redirection de `tee` vers une cible externe.
+
+L'apport supplémentaire de ce reçu est uniquement un cas de conséquence plus précis : après substitution du chemin du run-dir, un second lien de nom de journal conduit `tee` à tronquer un fichier témoin 0600 appartenant au consommateur. Il renforce la gravité possible du même défaut, sans créer une nouvelle action corrective. Le finding canonique, le BLOCK conditionnel et la prochaine action M01 restent ceux du reçu antérieur.
 
 ## Identités et sources épinglées
 
