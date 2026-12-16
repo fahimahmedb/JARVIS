@@ -1,0 +1,8 @@
+# M03 — transactional receipt integrity and rollback, complementary maintained tests
+
+PREDECLARED / NOT_EXECUTED. Separate local SQLite fixture regression on selected Core, not T7 external effect recovery, not native runtime, not a replay of a refused effect. Prior 81+18 distinct maintained methods remain unchanged and do not include test_challenge. R07 new terminal 1dca0f52c55ffb764fc20b9275fff031d0652ba4 shows one fixture receipt and citation refusal; it does not exercise DB rollback after receipt insert before COMMIT or receipt invariant on reopen. Reuse existing maintained test_challenge.py, no changed expectations or new test. Exact two methods: test_receipt_content_corruption_refused; test_T14_crash_after_receipt_insert_before_commit. Must execute both, no skips/errors/failures. The latter uses a child process on synthetic local DB with deliberate exit 74 in the open transaction; parent must observe zero persisted receipt, generation change, stale finish refusal, one receipt after replacement claim. This is only internal transaction atomicity, not a real external effect, real STOP change, T7 admission, C2 or production. Use fresh private scratch, original stock read-only, isolated HOME/TMPDIR, no model/network or real project. 3 source pins verified before and after, child timeout 120s, cleanup own scratch. No matching active run/terminal observed; abort on mismatch/refusal. Old chat physical state UNKNOWN. All real gates and PARK unchanged.
+
+## Pins
+- jarvis/__init__.py: 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+- jarvis/core.py: b9b480dbcf5847aefcf73803223a67473f65b57d
+- tests/test_challenge.py: 8f53c8908487fbd5ffb321836c8b479d083fe30e
