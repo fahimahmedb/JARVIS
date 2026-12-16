@@ -1,0 +1,206 @@
+ENV macOS-12.7.6-x86_64-i386-64bit-Mach-O 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+SCOPE=ProjectionTests, ControllerProjectionTests, MissionBudgetRegression; local synthetic Git and synthetic executable only
+COUNT 6
+test_full_blob_checked_even_when_requested_page_is_unmodified (test_m04_projection_controller.ProjectionTests.test_full_blob_checked_even_when_requested_page_is_unmodified) ... ERROR
+test_invalid_args_and_foreign_scope_never_call_projection (test_m04_projection_controller.ProjectionTests.test_invalid_args_and_foreign_scope_never_call_projection) ... ERROR
+test_legacy_reader_pages_find_and_find_many (test_m04_projection_controller.ProjectionTests.test_legacy_reader_pages_find_and_find_many) ... ERROR
+test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) ... 
+  test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'index': 0}, row_keys=['commit', 'end', 'index', 'path', 'segment_count', 'segment_sha256', 'source_blob', 'source_bytes', 'source_sha256', 'start', 'text']) ... ERROR
+  test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'index': 0}, row_keys=['commit', 'end', 'index', 'path', 'segment_count', 'segment_sha256', 'source_blob', 'source_bytes', 'source_sha256', 'start', 'text']) ... ERROR
+  test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'index': 0}, row_keys=['commit', 'end', 'index', 'path', 'segment_count', 'segment_sha256', 'source_blob', 'source_bytes', 'source_sha256', 'start', 'text']) ... ERROR
+  test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'index': 0}, row_keys=['commit', 'end', 'index', 'path', 'segment_count', 'segment_sha256', 'source_blob', 'source_bytes', 'source_sha256', 'start', 'text', 'unexpected']) ... ERROR
+  test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'find_many': ['BLOCK_LATE', 'absent']}, row_keys=['commit', 'controller_coverage', 'model_coverage', 'path', 'search_semantics', 'searches', 'segment_count', 'source_blob', 'source_bytes', 'source_sha256']) ... ERROR
+  test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'find_many': ['BLOCK_LATE', 'absent']}, row_keys=['commit', 'controller_coverage', 'model_coverage', 'path', 'search_semantics', 'searches', 'segment_count', 'source_blob', 'source_bytes', 'source_sha256']) ... ERROR
+  test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'find_many': ['BLOCK_LATE', 'absent']}, row_keys=['commit', 'controller_coverage', 'model_coverage', 'path', 'search_semantics', 'searches', 'segment_count', 'source_blob', 'source_bytes', 'source_sha256']) ... ERROR
+  test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'find_many': ['BLOCK_LATE', 'absent']}, row_keys=['commit', 'controller_coverage', 'model_coverage', 'path', 'search_semantics', 'searches', 'segment_count', 'source_blob', 'source_bytes', 'source_sha256']) ... ERROR
+test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) ... ERROR
+test_actual_local_children_current_projection_and_latch (test_m04_projection_controller.ControllerProjectionTests.test_actual_local_children_current_projection_and_latch) ... ERROR
+test_exact_current_composition_25_independent_expected_rows (test_m04_mission_budget.MissionBudgetRegression.test_exact_current_composition_25_independent_expected_rows) ... ERROR
+
+======================================================================
+ERROR: test_full_blob_checked_even_when_requested_page_is_unmodified (test_m04_projection_controller.ProjectionTests.test_full_blob_checked_even_when_requested_page_is_unmodified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 106, in test_full_blob_checked_even_when_requested_page_is_unmodified
+    with self.bind(reader=self.forged_tail):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_invalid_args_and_foreign_scope_never_call_projection (test_m04_projection_controller.ProjectionTests.test_invalid_args_and_foreign_scope_never_call_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 116, in test_invalid_args_and_foreign_scope_never_call_projection
+    with self.bind(result_reader=result_reader):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_legacy_reader_pages_find_and_find_many (test_m04_projection_controller.ProjectionTests.test_legacy_reader_pages_find_and_find_many)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 84, in test_legacy_reader_pages_find_and_find_many
+    with self.bind(reader=self.memory.read_document):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'index': 0}, row_keys=['commit', 'end', 'index', 'path', 'segment_count', 'segment_sha256', 'source_blob', 'source_bytes', 'source_sha256', 'start', 'text'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 144, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:row):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'index': 0}, row_keys=['commit', 'end', 'index', 'path', 'segment_count', 'segment_sha256', 'source_blob', 'source_bytes', 'source_sha256', 'start', 'text'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 144, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:row):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'index': 0}, row_keys=['commit', 'end', 'index', 'path', 'segment_count', 'segment_sha256', 'source_blob', 'source_bytes', 'source_sha256', 'start', 'text'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 144, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:row):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'index': 0}, row_keys=['commit', 'end', 'index', 'path', 'segment_count', 'segment_sha256', 'source_blob', 'source_bytes', 'source_sha256', 'start', 'text', 'unexpected'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 144, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:row):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'find_many': ['BLOCK_LATE', 'absent']}, row_keys=['commit', 'controller_coverage', 'model_coverage', 'path', 'search_semantics', 'searches', 'segment_count', 'source_blob', 'source_bytes', 'source_sha256'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 144, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:row):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'find_many': ['BLOCK_LATE', 'absent']}, row_keys=['commit', 'controller_coverage', 'model_coverage', 'path', 'search_semantics', 'searches', 'segment_count', 'source_blob', 'source_bytes', 'source_sha256'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 144, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:row):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'find_many': ['BLOCK_LATE', 'absent']}, row_keys=['commit', 'controller_coverage', 'model_coverage', 'path', 'search_semantics', 'searches', 'segment_count', 'source_blob', 'source_bytes', 'source_sha256'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 144, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:row):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed) (args={'path': 'docs/project/etat.md', 'commit': 'd66cb56e5ed409b259f6dfad9e932d26a3f14296', 'find_many': ['BLOCK_LATE', 'absent']}, row_keys=['commit', 'controller_coverage', 'model_coverage', 'path', 'search_semantics', 'searches', 'segment_count', 'source_blob', 'source_bytes', 'source_sha256'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 144, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:row):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_malformed_projected_results_fail_closed (test_m04_projection_controller.ProjectionTests.test_malformed_projected_results_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 147, in test_malformed_projected_results_fail_closed
+    with self.bind(result_reader=lambda *_:found):
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_actual_local_children_current_projection_and_latch (test_m04_projection_controller.ControllerProjectionTests.test_actual_local_children_current_projection_and_latch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_projection_controller.py", line 164, in test_actual_local_children_current_projection_and_latch
+    with bind_document_tool(native,scope=scope,grant=f.grant,result_reader=read,is_running=running):
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+======================================================================
+ERROR: test_exact_current_composition_25_independent_expected_rows (test_m04_mission_budget.MissionBudgetRegression.test_exact_current_composition_25_independent_expected_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_mission_budget.py", line 107, in test_exact_current_composition_25_independent_expected_rows
+    with bind_document_tool(n,scope=scope,grant=self.grant,result_reader=read,is_running=running):
+         ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/jarvis/hermes_document.py", line 309, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.011s
+
+FAILED (errors=14)
+TERMINAL 6 failures 0 errors 14 skipped 0
