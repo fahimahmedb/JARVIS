@@ -41,6 +41,7 @@ let browserOnline = true
 const projectionLabel = 'Projection complète reçue'
 const summaryLabel = 'Synthèse documentaire'
 const visible = () => expect(screen.queryByLabelText(summaryLabel)).not.toBeNull()
+const summaryText = () => screen.getByLabelText(summaryLabel).textContent ?? ''
 const rawHidden = () => expect(screen.queryByLabelText(projectionLabel)).toBeNull()
 const cleared = () => { expect(screen.queryByLabelText(summaryLabel)).toBeNull(); rawHidden() }
 const openRaw = () => {
@@ -189,6 +190,8 @@ describe('M05 native consultation view — synthetic DEV only', () => {
 
   it('keeps reported summary but hides raw detail containing unrecognized evaluator-only fields', async () => {
     await mountReady()
+    const summaryBefore = summaryText()
+    expect(summaryBefore.length).toBeGreaterThan(0)
     openRaw()
     const extended = { ...structuredClone(sample), document: { ...structuredClone(projection), capture: 'EVAL_ONLY_SENTINEL' } }
     fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
@@ -196,6 +199,7 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     cleared()
     await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
     visible()
+    expect(summaryText()).toBe(summaryBefore)
     rawHidden()
     expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
     expect(host.textContent).not.toContain('EVAL_ONLY_SENTINEL')
@@ -203,6 +207,8 @@ describe('M05 native consultation view — synthetic DEV only', () => {
 
   it('keeps the summary but hides raw detail when a search has an unrecognized evaluator-only field', async () => {
     await mountReady()
+    const summaryBefore = summaryText()
+    expect(summaryBefore.length).toBeGreaterThan(0)
     openRaw()
     const extended = structuredClone(sample)
     Object.assign(extended.document.searches[0], { capture: 'EVAL_ONLY_SEARCH_SENTINEL' })
@@ -211,6 +217,7 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     cleared()
     await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
     visible()
+    expect(summaryText()).toBe(summaryBefore)
     rawHidden()
     expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
     expect(host.textContent).not.toContain('EVAL_ONLY_SEARCH_SENTINEL')
@@ -218,6 +225,8 @@ describe('M05 native consultation view — synthetic DEV only', () => {
 
   it('keeps the summary but hides raw detail when a match has an unrecognized evaluator-only field', async () => {
     await mountReady()
+    const summaryBefore = summaryText()
+    expect(summaryBefore.length).toBeGreaterThan(0)
     openRaw()
     const extended = structuredClone(sample)
     Object.assign(extended.document.searches[0].matches[0], { capture: 'EVAL_ONLY_MATCH_SENTINEL' })
@@ -226,6 +235,7 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     cleared()
     await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
     visible()
+    expect(summaryText()).toBe(summaryBefore)
     rawHidden()
     expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
     expect(host.textContent).not.toContain('EVAL_ONLY_MATCH_SENTINEL')
