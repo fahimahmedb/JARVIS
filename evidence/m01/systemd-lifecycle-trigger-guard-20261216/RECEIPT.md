@@ -1,4 +1,4 @@
-# M01 â systemd lifecycle-trigger guard challenge
+# M01 -- systemd lifecycle-trigger guard challenge
 
 Date: 2026-12-16
 Status: `FINDING_SYSTEMD_LIFECYCLE_TRIGGER_POLICY_GAP / PASS_SCOPE_M01_SYNTHETIC_LIFECYCLE_TRIGGER_CHALLENGE / PARK_PR101_TEST_UPDATE_AND_INTEGRATION`
@@ -29,8 +29,8 @@ This is a policy-test coverage gap, not evidence that the current PR #101 candid
 Scratch-only on x86_64, UID 0, CPython 3.13.5, GNU Bash 5.2.37, mawk 1.3.4, systemd 257.9-1~deb13u1.
 
 Command sequence:
-- `bash -n test_lifecycle_trigger_guard.sh` â PASS.
-- `test_lifecycle_trigger_guard.sh jarvis-oracle.service jarvis-oracle.timer` â exit 0.
+- `bash -n test_lifecycle_trigger_guard.sh` -- PASS.
+- `test_lifecycle_trigger_guard.sh jarvis-oracle.service jarvis-oracle.timer` -- exit 0.
 
 Observed output:
 - `CANDIDATE_NO_EXPLICIT_QUANT_ACTIVATION_REFERENCE=PASS`
