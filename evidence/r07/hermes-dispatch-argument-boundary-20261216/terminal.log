@@ -1,0 +1,21 @@
+R07 Hermes dispatch / M04 request-boundary source-derived witness
+Command: /opt/pyvenv/bin/python -I -B -S witness.py
+Runtime: CPython 3.13.5
+Platform: Linux-6.18.64-x86_64-glibc2.41
+Isolation: fresh subprocess, -I -B -S, standard library only, private temporary scratch
+Exit code: 0
+Stderr: empty
+Witness bytes: 14858
+Witness SHA256: fe702a8da46c4780ae4effcf684b68f21a05a6d6f7daccfe64132b341c616aa9
+Witness Git blob SHA1: 4e7647b437b3c390c0c9a0585f0d352cc2b07743
+Compressed gzip bytes: 4143
+Compressed gzip SHA256: 00c7a6d122b95db8e62a3b997d272856a0d9f28fe32807fe994d32b64bf8f0f7
+Base64 artifact bytes: 5524
+Base64 artifact SHA256: ef0ff276404ba70832c723fb2194de8821d0da5db20d22fed44f180bd0382220
+Base64 artifact Git blob SHA1: aba9b522527cd254c49e5f3c8a1b05d39488d571
+
+--- STDOUT ---
+{'test_count': 26, 'pass_count': 26, 'reader_callbacks': 5, 'handler_calls': 25, 'nominal': ['index_zero', 'index_last_valid', 'find_one', 'find_many_four_unique', 'find_max_128_chars'], 'refused': ['index_bool', 'index_negative', 'index_too_large', 'index_float', 'find_wrong_type', 'find_empty', 'find_too_long', 'find_control_char', 'find_many_not_list', 'find_many_empty', 'find_many_five', 'find_many_duplicate', 'find_many_bad_item', 'wrong_path_type', 'unknown_path', 'wrong_commit', 'missing_path', 'missing_commit', 'multiple_modes', 'non_dict_args', 'unknown_extra_field'], 'all_pass': True, 'scope': 'SOURCE_DERIVED_FUNCTION_SLICES_ONLY', 'limits': ['full Hermes ToolRegistry module not imported', 'full JARVIS package not imported', 'controller, GitHub transport, credentials, network and model not executed', 'result_reader is a counter double; no actual GET occurred', 'this does not prove provider-side JSON Schema enforcement']}
+
+--- STDERR ---
+<empty>
