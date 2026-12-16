@@ -1,13 +1,15 @@
+test_post_registration_exact_duplicate_options (__main__.G01.test_post_registration_exact_duplicate_options) ... ok
 test_post_registration_score_vector_guard (__main__.G01.test_post_registration_score_vector_guard) ... ok
 test_preregistered_composition (__main__.G01.test_preregistered_composition) ... ok
 test_preregistered_maximum_and_order (__main__.G01.test_preregistered_maximum_and_order) ... ok
 test_preregistered_outside_contract (__main__.G01.test_preregistered_outside_contract) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.237s
+Ran 5 tests in 0.266s
 
 OK
 PYTHON=3.13.5 ISOLATED=python3 -I -B -S
+POST_REG_CHALLENGE duplicate_options=4 exact_witnesses=2 assign=2 choose=UNKNOWN
 POST_REG_CHALLENGE vectors=4096 cap=256 assign=UNKNOWN choose=UNKNOWN
 PAIR feasible=64 top=27 baseline=1 candidate=27 choose=PREFERENCE_REQUIRED/27
 MAX assignments=4096 retained=4096 order_invariant=True

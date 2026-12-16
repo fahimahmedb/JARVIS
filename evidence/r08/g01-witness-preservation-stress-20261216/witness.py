@@ -179,6 +179,14 @@ class G01(unittest.TestCase):
         self.assertEqual(chosen["status"],"UNKNOWN"); self.assertIs(chosen["execution_authorized"],False)
         print("POST_REG_CHALLENGE vectors=4096 cap=256 assign=UNKNOWN choose=UNKNOWN")
 
+    def test_post_registration_exact_duplicate_options(self):
+        w={"t0":("o0",())}; a=bid("a",5); b=bid("b",5); bids={"t0":(a,a,b,b)}
+        out=assign_candidate(w,bids,envelope=E,reserve=Z,handoff=Z,capacities={"a":1,"b":1},reviewer=R)
+        self.assertEqual((out["status"],out["feasible_witnesses"],len(out["options"])),("DEV_ADVICE",2,2))
+        chosen=choose(assign_candidate,w,bids,envelope=E,reserve=Z,handoff=Z,capacities={"a":1,"b":1},reviewer=R,lineage=lineage({"a","b"}),evidence=None,running=True,current=True)
+        self.assertEqual(chosen["status"],"UNKNOWN"); self.assertIs(chosen["execution_authorized"],False)
+        print("POST_REG_CHALLENGE duplicate_options=4 exact_witnesses=2 assign=2 choose=UNKNOWN")
+
 if __name__=="__main__":
     print("PYTHON=3.13.5 ISOLATED=python3 -I -B -S")
     unittest.main(verbosity=2)
