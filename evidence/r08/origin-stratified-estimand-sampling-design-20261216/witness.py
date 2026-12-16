@@ -61,7 +61,6 @@ def fraction_decimal(value, digits=12):
         return None
     return round(float(value), digits)
 
-
 D = {name: summarize(design) for name, design in pre["designs"].items()}
 
 # Exact expectation and variance under independent SRS without replacement in each stratum.
