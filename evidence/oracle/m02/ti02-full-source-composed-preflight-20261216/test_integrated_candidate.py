@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests for composing TI02 preflight with the exact full-source check_pair()."""
+import hashlib
 import importlib.util
 import math
 import unittest
@@ -16,6 +17,14 @@ def pair():
 
 
 class TestFullSourceComposition(unittest.TestCase):
+    def test_exact_source_module_path_is_loaded(self):
+        self.assertEqual(Path(source.__file__).resolve(), Path(module.SOURCE_PATH).resolve())
+
+    def test_exact_source_module_blob_matches_pin(self):
+        data = Path(source.__file__).read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        self.assertEqual(blob, module.SOURCE_BLOB)
+
     def test_nominal_pair_passes_through_full_source(self):
         p = pair()
         self.assertEqual(source.check_pair(p), "PASS_LEDGER_COMPLETE_NO_NET_VALUE_CLAIM")
