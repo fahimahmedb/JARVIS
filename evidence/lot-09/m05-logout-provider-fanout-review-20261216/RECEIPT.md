@@ -21,7 +21,7 @@ Le constat porte sur le source upstream Hermes épinglé au commit exact `750c82
 
 ## Finding et contre-exemple conditionnel
 
-Si Basic et Self-hosted OIDC sont tous deux configurés dans le même scope effectif, un logout portant le refresh token d'une session Basic parcourt les deux providers. Le provider Basic tente sa révocation locale ; le provider Self-hosted OIDC reçoit ensuite le même jeton et le transmet au endpoint de révocation de son issuer configuré.
+Si Basic et Self-hosted OIDC sont tous deux configurés dans le même scope effectif, et si la discovery OIDC réussit avec un `revocation_endpoint` non vide, un logout portant le refresh token d'une session Basic parcourt les deux providers. Le provider Basic tente sa révocation locale ; le provider Self-hosted OIDC reçoit ensuite le même RT. **Seulement si** la discovery réussit et annonce un `revocation_endpoint` non vide, il transmet ce RT à cet endpoint ; sinon il retourne sans POST. `revoke_access_session` reste le no-op par défaut hérité du protocole : la transmission externe démontrée ici concerne le RT, pas l'AT.
 
 Même si l'IdP rejette un jeton étranger, la transmission a déjà eu lieu. Le problème est donc une divulgation inter-provider conditionnelle, pas seulement un échec de révocation. Le même dispatch expose aussi les jetons aux autres providers enregistrés qui implémenteraient une révocation distante.
 
