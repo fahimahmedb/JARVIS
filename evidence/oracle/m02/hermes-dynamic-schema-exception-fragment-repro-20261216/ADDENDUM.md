@@ -62,8 +62,10 @@ Scratch-only candidate:
 | Artifact | Git blob | SHA-256 |
 |---|---|---|
 | `probe.py` | `acedc75af810ff7991e530b36f341c44804a603e` | `958b84c82aa412a842ecc76e1dfec69175188e460056ec2c578e02f5e4fa05f7` |
-| `extended-run.log` | pending fetch verification | `caa10d798289ad3cd15cd0d1d24c7bd55e9fac6739124a39742ca7cbeb2624eb` |
+| `extended-run.log` | `eee5891e913c86a03df28f4b25e04a8a08538def` | `bfe1ae9d035a02a7f9aa9a81c83fcbad6f1dd6416211789e1eb8feb922aa3433` |
 
 ## Decision
 
 `PASS_SCOPE_M02_HERMES_DYNAMIC_SCHEMA_EXTENDED_FRAGMENT_CHALLENGE` is limited to these source-derived synthetic cases. Preserve the findings for upstream review, but `PARK_UPSTREAM_PATCH_AND_RUNTIME_QUALIFICATION`. No Hermes source, PR95, PR98, JARVIS product adapter, main branch, ETAT.md, C2, model, runtime, permission, service, Oracle, Quant state, cost, or activation was changed. C2 remains `STOP / NON_EXECUTED`.
+
+The pre-existing `SHA256SUMS` remains unchanged and covers only the original `repro.py` and `run.log`; this addendum records its own extended artifact hashes above.
