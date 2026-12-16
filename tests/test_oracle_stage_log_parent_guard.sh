@@ -42,6 +42,23 @@ chmod 600 "$work/private-existing/var/oracle-stage.log"
 expect_pass "$work/private-existing"
 echo "PASS_REUSE_PRIVATE_VAR_AND_LOG"
 
+# Exercise the exact tee process-substitution path after the guard succeeds.
+mkdir -m 700 "$work/guarded-tee"
+(
+    cd "$work/guarded-tee"
+    umask 077
+    prepare_stage_var_dir
+    exec > >(tee var/oracle-stage.log) 2>&1
+    tee_pid=$!
+    printf 'GUARDED_TEE_OUTPUT\\n'
+    exec 1>&- 2>&-
+    wait "$tee_pid"
+)
+test -f "$work/guarded-tee/var/oracle-stage.log"
+test "$(cat "$work/guarded-tee/var/oracle-stage.log")" = GUARDED_TEE_OUTPUT
+test "$(stat -c '%a' "$work/guarded-tee/var/oracle-stage.log")" = 600
+echo "PASS_GUARDED_TEE_PROCESS_SUBSTITUTION"
+
 # A symlinked var directory is rejected before any log can be opened.
 mkdir -m 700 "$work/symlink-var"
 mkdir -m 700 "$work/symlink-var/outside"
