@@ -1,0 +1,23 @@
+Process started with PID 21018 (shell: /bin/zsh)
+Initial output:
+WITNESS 501a6b6a0036177bd422ced749731824527b9795 PID 21032 PYTHON 3.13.7 SQLITE 3.50.4
+PIN __init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN __main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+PIN core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+PIN memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+PIN pilot.py 9f36c0d420620c9ff4ff3a883047d98063b44ff0
+PIN dashboard.py 6e94dd4620dd80697ead93c5fe604c7777a07981
+PASS 1 pre-existing project STOP distinct from global state, prior receipt
+PASS 2 global STOP applies to all, quarantines prior lease, no extra success
+PASS 3 global resume does not clear recorded project STOP or quarantine
+PASS 4 explicit synthetic project resume permits A, never retries B
+RESULT 4/4 CHECKPOINTS PASS; one new composed scenario; fixture cleaned
+CHILD_EXIT 0
+STAGE_CLEANED True
+
+✅ Process 21018 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
