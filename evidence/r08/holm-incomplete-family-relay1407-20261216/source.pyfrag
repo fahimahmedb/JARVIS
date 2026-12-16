@@ -1,0 +1,20 @@
+def require(condition, reason="unrepresentable"):
+    if not condition:
+        raise ValueError(reason)
+
+def label(x):
+    return type(x) is str and 0 < len(x) <= 256 and bool(x.strip())
+
+def holm(pvalues):
+    """Step-down family-wise multiplicity adjustment. Valid marginal p's required."""
+    require(
+        type(pvalues) is dict
+        and pvalues
+        and all(label(k) and type(p) in (float, int) and 0 <= p <= 1 for k, p in pvalues.items())
+    )
+    adjusted, bound = {}, 0
+    for i, (k, p) in enumerate(sorted(pvalues.items(), key=lambda x: x[1])):
+        bound = max(bound, min(1, p * (len(pvalues) - i)))
+        adjusted[k] = bound
+    return adjusted
+
