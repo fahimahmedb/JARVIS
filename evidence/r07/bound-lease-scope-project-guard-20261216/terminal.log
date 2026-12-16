@@ -1,0 +1,13 @@
+PASS M03 Supervisor returns a bound LeaseScope method
+PASS bound LeaseScope project equals the grant project
+PASS same-grant path passes and creates transport once
+PASS p1 callback plus p2 grant is refused before transport
+PASS separate m03_scope tuple alone would pass its project comparison while callback is p1
+PASS caller-owned lambda is refused before transport
+PASS lookalike callable is refused by exact LeaseScope type check
+PASS stopped M03 lease is refused before transport
+PASS forged in-process LeaseScope can pass: proposed guard is not an authenticity proof
+PASS same-project different snapshot still passes (explicit limit)
+PASS LeaseScope project is frozen against accidental mutation
+RESULT 11/11 PASS
+LIMIT proposed M04 check only; Store/Grant/GitMemory are fixtures; no package or transport execution

@@ -1,0 +1,77 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "evidence_only": true,
+  "base_main": {
+    "head": "4f6d9c5ca38447491736fcdb12749a210909ad8d",
+    "etat_blob": "896499e43eb6292632ba403c8181e7bc0289613b"
+  },
+  "r07_misbinding_finding": {
+    "branch": "support/r07-supervisor-m04-source-slice-composition-20261216",
+    "head": "9470b00fe6d8717d674b31036806b296b2aab013",
+    "receipt_blob": "4eaa173d92ad7cd0250645e6371105b710f0a296",
+    "witness_blob": "86726b6048630899f9cbf89492115e334da4f947",
+    "terminal_blob": "f7ec0df7740f710525e4a6d7f92902ef2b7974088",
+    "counterexample": "M03 callback from p1 paired with M04 DocumentGrant p2 was accepted by the current source-slice controller and produced one synthetic p2 read"
+  },
+  "producer": {
+    "branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
+    "head": "5265c8c3e520ba7b9d5639aeebe05503b97afee4",
+    "supervisor_path": "jarvis/supervisor.py",
+    "supervisor_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+    "supervisor_method_lines": "56-74",
+    "core_path": "jarvis/core.py",
+    "core_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+    "lease_scope_lines": "50-68"
+  },
+  "consumer": {
+    "branch": "m04/controller-owned-registry-scope-20261216",
+    "head": "21f71a58bce9416c61afd181b92023476bfe75c3",
+    "path": "jarvis/m04_controller.py",
+    "blob": "be9c32b853a01f267f4903a2d2ca3217d53083fa",
+    "guarded_document_controller_lines": "18-67"
+  },
+  "existing_project_binding_candidate": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "path": "jarvis/m04_controller.py",
+    "blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+    "test_path": "tests/test_m04_controller.py",
+    "test_blob": "4aca563e93969bab07b9b9713072bf7b6648f237",
+    "receipt_blob": "1c99ad518d92404ac68631d6b9a8078bc75ca69f",
+    "behavior": "requires m03_scope tuple/list and checks m03_scope[1] == grant.project before transport; this separate value does not prove that is_running is bound to the same LeaseScope"
+  },
+  "m04_callback_acceptance": {
+    "branch": "m04/lease-scope-callback-contract-acceptance-20261216",
+    "head": "f6f7904d7669690a640ef3e7fca97cd53604ed3d",
+    "receipt_blob": "5e7cafff7832051485b677a0a80b6b0a90bcc6f0",
+    "accepted_contract": "trusted M03 LeaseScope.is_running bound method; M04 checks callable and exact True"
+  },
+  "related_m06_review": {
+    "branch": "m06/m04-project-binding-consumer-review-20261216",
+    "commit": "4dddb50fd451605b142c20adbe0e2bd153ad1f27",
+    "scope": "consumes the tuple-based project-binding guard; full checkout and native route remain blocked"
+  },
+  "proposed_minimal_check_not_product_code": {
+    "target": "m04/controller-owned-registry-scope-20261216:jarvis/m04_controller.py",
+    "placement": "after grant/callable validation and before GhReadOnlyGet construction",
+    "snippet": "scope = getattr(is_running, '__self__', None)\nif type(scope) is not LeaseScope or scope.project != grant.project:\n    raise Refusal('DOCUMENT_CONTROLLER_PROJECT_SCOPE')",
+    "required_import": "from .core import LeaseScope",
+    "purpose": "reject accidental p1 callback / p2 grant misbinding before transport construction",
+    "not_claimed": "not cryptographic provenance, not caller authentication, not grant-origin or objective_version validation"
+  },
+  "execution": {
+    "environment": "CPython 3.13.5; Linux 6.18.64 x86_64",
+    "command": "python3 -I -S -B witness.py",
+    "result": "11/11 PASS; exit 0",
+    "transport_constructions": "stub counter only; no actual transport/network",
+    "kind": "source-derived contract prototype; proposed M04 guard, not current product code"
+  },
+  "limits": [
+    "Store, DocumentGrant and GitMemory are fixtures; LeaseScope and Supervisor method are source-derived from pinned M03 blobs.",
+    "The current M04 controller is not imported or modified; the proposed guard function is a prototype only.",
+    "A deliberately forged LeaseScope with a custom always-active Store can pass; the check prevents accidental callback/grant project misbinding, not malicious trusted in-process construction.",
+    "The guard binds project only; a different commit/source grant in the same project still passes. Grant origin, freshness and objective_version remain separate UNKNOWNs.",
+    "No maintained package tests, full checkout, native Hermes binder, real transport, network, credential, model, runtime, Oracle, Quant, iPhone, real project or activation was used.",
+    "No M03/M04 source, PR, ETAT, permission, STOP/C2, service, runtime or deployment was modified."
+  ]
+}
