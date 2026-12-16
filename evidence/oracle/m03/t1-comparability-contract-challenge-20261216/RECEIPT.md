@@ -57,3 +57,18 @@ Aucune modification de la proposition existante n'est faite ici. Le titulaire QA
 - `PARK_T1_QA_FREEZE` jusqu'à prise en compte du contrat de comparabilité complet et gel QA distinct. `BLOCK_RUNTIME_ACCESS` demeure inchangé.
 
 **Prochaine action précise :** faire intégrer ces quatre dimensions à la préparation T1 par son titulaire, puis demander le gel par la surface QA/OWNER déjà autorisée ; ne pas lancer la campagne avant ce gel et l'admission propre au lot.
+
+
+## Addendum — correction documentaire appliquée
+
+Le titulaire M03 a appliqué la correction minimale à la proposition existante, sans toucher à la stratégie ni aux critères :
+
+- Branche proposition : `support/m03-t1-qa-freeze-prep-20261216`.
+- Commit de correction : `a9342c31eb9807fb2dea3cc62f603dccb8a48133`.
+- Nouveau blob `PROPOSAL.md` : `2d0af685e75c808f4f34bed78daead2ee7c7206b`.
+- Ancien blob : `92601ed2e039995d5230d3d3e65499ca1c14d290`.
+- Comparaison exacte : 1 commit ahead / 0 behind par rapport au commit de préparation `98c8a5fd523b36537bd954d000efed133fffbff4` ; un seul fichier modifié, `PROPOSAL.md`, avec 3 additions / 2 suppressions.
+
+Contrôle statique post-correction, exécuté sur le blob exact récupéré : seed/paramètres, plafond tokens entrée+sortie, plafond d'appels outils, CPU-seconds/temps mural, runtime/outils/fixtures, capacité 1, politique de preuve et stratégie de randomisation de repli sont tous explicités. Les mesures distinguent maintenant tokens, appels outils, CPU-seconds, temps mural et temps logique.
+
+**Résultat :** `PASS_SCOPE_M03_T1_SOURCE_CONSISTENCY_CORRECTION`. Le finding documentaire est corrigé dans la préparation T1. Cela ne constitue toujours pas un gel QA, une recette, une campagne, une qualification runtime ou une admission : `PREPARATION_ONLY / NOT_FROZEN / PARK_T1_QA_FREEZE` demeure. Aucun seuil, corpus, holdout, résultat, droit ou permission n'a été ajouté. Aucun test T1 antérieur rejoué ; aucun code, modèle, Oracle, Quant, ETAT, PR, service, STOP, coût, installation, déploiement ou activation modifié par cette correction.
