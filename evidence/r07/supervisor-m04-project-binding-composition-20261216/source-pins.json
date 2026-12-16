@@ -1,0 +1,76 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "evidence_branch": "support/r07-supervisor-m04-project-binding-composition-20261216",
+  "base_main": {
+    "head": "a3fa4dc756695652ee994d4f04acfcd550f8cde6",
+    "etat_blob": "e18e86aa264869b494f7cd289f9f7909bd223116"
+  },
+  "role_and_governance": {
+    "r07_role_path": "roles/r07-integration-fonctionnelle.md",
+    "r07_role_blob": "0cf06cb40f7456ce5ca2d4ba09b0d61eb9e7addd",
+    "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "agents_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
+    "roadmap_blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80"
+  },
+  "m03_candidate": {
+    "branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
+    "head": "9ca7af6c5d13c9d582fc8afbf5f77a0c028e1d44",
+    "path": "jarvis/supervisor.py",
+    "git_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+    "executed_method": "Supervisor.claim_document_scope",
+    "source_lines": "56-74",
+    "method_slice_sha256": "48fd20ef7a26483136874f9dd3ecacfdcc96404d111f62ff972dd22bb37dbafe",
+    "branch_compare_to_main": {
+      "status": "diverged",
+      "ahead": 23,
+      "behind": 55,
+      "merge_base": "b9c46a2903f9486bf77e11f99ee4ca429df0eeb8"
+    }
+  },
+  "m04_candidate": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "path": "jarvis/m04_controller.py",
+    "git_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+    "sha256": "27effdd6298bcac41bd3b8f6982b3d250e2a5e44d6b6e5c0318777884ef91ed9",
+    "executed_surface": "exact full guarded_document_controller source file",
+    "branch_compare_to_main": {
+      "status": "diverged",
+      "ahead": 16,
+      "behind": 190,
+      "merge_base": "8066db88b244ffcc6cfc25a9bd2bf96dd130f06a"
+    }
+  },
+  "execution": {
+    "command": "python3 -I -S -B witness.py",
+    "python": "3.13.5",
+    "platform": "linux",
+    "exit_code": 0,
+    "assertions_passed": 6,
+    "m03_supervisor_method": "exact source slice",
+    "m04_controller": "exact full source file; Git blob verified by witness",
+    "store_claim_and_scope": "synthetic fixture",
+    "document_grant_and_git_memory": "typed fixtures",
+    "gh_transport_reader_document_result": "stubs; no real gh, network, token or credential",
+    "supervisor_cycle": "NOT_EXECUTED",
+    "full_package_regression": "NOT_EXECUTED",
+    "native_hermes_registry_and_m06_verifier": "NOT_EXECUTED",
+    "real_project_or_runtime": "NOT_USED"
+  },
+  "interface_adapter": {
+    "m03_return": "(lease_dict, lease_scope.is_running)",
+    "m04_expected": "m03_scope list/tuple whose element 1 is project",
+    "test_adapter": "(lease_dict['id'], lease_dict['project']) from the same exact lease",
+    "status": "source-slice adapter only; no production callsite demonstrated"
+  },
+  "changes": {
+    "product_source": false,
+    "consumer_branch": false,
+    "main_or_etat": false,
+    "permissions_or_stop_c2": false,
+    "service_or_runtime": false,
+    "network_or_credentials": false,
+    "oracle_or_quant": false,
+    "cost_install_deployment_activation_merge_rebase": false
+  }
+}
