@@ -1,0 +1,31 @@
+[Reading last 26 lines (total: 26 lines)]
+
+PIN bridge_core 8d94f837c7c40f39e9478fda6715012883c5c6fe
+PIN f84936e590f625d967c75014aff4b6e45da11db9 f84936e590f625d967c75014aff4b6e45da11db9
+PIN a389aeecdaad23733a5ddaa9943ddff1d6a85b2b a389aeecdaad23733a5ddaa9943ddff1d6a85b2b
+PIN 1743b468295663196943b0d060c203e34d951845 1743b468295663196943b0d060c203e34d951845
+PIN bridge_supervisor 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN f62bcbd7a21a8be9183f8d1cb02586f0baa77017 f62bcbd7a21a8be9183f8d1cb02586f0baa77017
+PIN cycle_core 6ee851cedb498dce873345b23a62550961ce6610
+PIN cycle_supervisor a2d1f7049a74037612a70315e46b7fba0257bb63
+PIN reconcile.py c284d502fbf73302a442cb6ccb480a7c0fc4cad1
+PIN challenge.py 1504ae4149d10570bc157768b614987b2c265ee1
+PIN __init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN __main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+PIN daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+PIN memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN pilot.py 9f36c0d420620c9ff4ff3a883047d98063b44ff0
+PIN dashboard.py 16e0a5936aa4ea11d6480c5ef1357499484be2dd
+WITNESS bbe7c53a785809ee8d01f857fd6481bc12ca6cfa PID 19190 PYTHON 3.13.7 SQLITE 3.50.4
+INPUT_BLOBS_VERIFIED 8
+RECONSTRUCTED cdb44c1bc49caad04ea0dced00fd09ca143c688e 019d1394bb5ce0b2bfd39ee0a80a2475bdf6604d
+PASS 1 real independent beta verification and one receipt
+PASS 2 exact cycle propagates persistence failure; alpha still LEASED; beta receipt preserved
+PASS 3 two real consultation reads preserve distinct statuses; no fabricated terminal or extra claim
+RESULT 3/3 CHECKPOINTS; ONE COMPOSED SCENARIO; FIXTURE CLEANED
+WITNESS_EXIT 0
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 1.97s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
