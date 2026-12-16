@@ -20,7 +20,6 @@ Updated regression harness blob: `34eb036fcb6353071a3349d6e5345b19b763e872`
 - Backslash continuation with and without whitespace before the continuation — 2/2 BLOCKED.
 - Unrelated `Requires=telemetry.service` control — PASS.
 - Comment-only line control — PASS.
-- Scratch policy harness `bash -n` — PASS.
 - Scratch policy harness containing the updated AWK parser and continuation fixtures: `bash -n` — PASS.
 - The complete updated regression harness was not run or syntax-checked as a whole.
 
