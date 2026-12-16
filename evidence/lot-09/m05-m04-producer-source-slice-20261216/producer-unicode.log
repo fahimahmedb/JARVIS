@@ -1,0 +1,9 @@
+{
+  "result": "PASS_M04_UTF8_SOURCE_SLICE",
+  "source_bytes": 16391,
+  "source_blob": "6b4a13bf56eb440cff708b5d19ddc70ed15321e5",
+  "source_sha256": "3910f2bc51e65b31f3954823182aab55289415c24e6254e4d9ddae81bd462902",
+  "segment_lengths": [16383, 8],
+  "hit": {"line":2,"column":16373,"excerpt_start_column":16313,"excerpt":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaéQUERY","excerpt_truncated":true,"start_byte":16323,"end_byte":16390,"pages":[0,1]},
+  "running_checks": 4
+}
