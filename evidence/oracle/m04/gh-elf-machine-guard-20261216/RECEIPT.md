@@ -39,3 +39,10 @@ Date : 16 décembre 2026.
 - C2 reste STOP/NON_EXECUTED, T03 NON_EXECUTED, T04 BLOCK_REAL_M04_ADMISSION, N4/N5 BLOCK.
 
 **Prochaine action :** sur checkout Linux exact autorisé, exécuter les deux nouveaux tests et la suite M04 maintenue ; valider sur la cible ARM64 ; fermer ensuite la dépendance ELF dynamique et obtenir une revue distincte avant toute intégration ou handoff. Aucun credential ni accès réel n'est admis par ce reçu.
+
+## Reconciliation after publication
+
+- Current main observed: fb2c30f762d9b6ab4557cb6d02da0201aacf8c9c; ETAT blob 76f83ffdced626520aba715f192560ac28eb208b; main jarvis/github_document.py remains blob 13b895e77c469aac565068a063cf4ee0d8c9cd27.
+- Current branch HEAD before this addendum: fd71b3a15b115cdcf0d231ca322032f2a5d15751. Compare main → branch: 17 ahead / 196 behind, diverged; merge-base 715342880a4d19e0a11e8ceb84bdecfac326f963. No rebase, PR, merge or promotion.
+- The separate M04 30/30 maintained-test result recorded in ETAT used the OWNER reader/setid composition and the main github_document.py blob 13b895e77c469aac565068a063cf4ee0d8c9cd27; it did not execute this candidate ELF parser or the new ELF tests. It is not reused as evidence for this branch.
+- PR93 remains OPEN/DRAFT, unmerged, HEAD 6f42db654c533fe81f876b175b77271d8364305e. No change to PR93.
