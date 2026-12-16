@@ -57,7 +57,10 @@ RUN_DIR=$(setpriv --reuid="$VICTIM_UID" --regid="$SHARED_GID" --clear-groups \
 printf 'PASS_PRIVATE_RUN_DIR_CREATED uid=%s mode=700\n' "$VICTIM_UID"
 
 # Victim-owned sentinel is writable by the victim but unreadable to the attacker.
-SENTINEL="$ROOT/victim-owned-sentinel"
+VICTIM_HOME="$ROOT/victim-owned"
+mkdir -m 0700 "$VICTIM_HOME"
+chown "$VICTIM_UID:$SHARED_GID" "$VICTIM_HOME"
+SENTINEL="$VICTIM_HOME/sentinel"
 printf 'preserve-me\n' | \
     setpriv --reuid="$VICTIM_UID" --regid="$SHARED_GID" --clear-groups \
     tee "$SENTINEL" >/dev/null
