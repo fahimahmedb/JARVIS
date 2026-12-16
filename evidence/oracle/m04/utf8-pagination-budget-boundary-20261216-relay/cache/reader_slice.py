@@ -1,0 +1,223 @@
+
+REPO=re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}\Z")
+MAX_TREE_ENTRIES=4096
+MAX_TREE_DEPTH=16
+MAX_RESPONSE_BYTES=2*1024*1024
+# Per-controller, non-persistent cache of content-addressed tree metadata only.
+MAX_CACHED_TREES=16
+MAX_CACHED_TREE_ENTRIES=4096
+MAX_CACHED_TREE_BYTES=1024*1024
+MAX_CACHED_DOCUMENTS=20
+MAX_CACHED_DOCUMENT_BYTES=MAX_BYTES
+MODES={"040000":"tree","100644":"blob","100755":"blob","120000":"blob","160000":"commit"}
+
+def _repo_valid(repo):
+    return isinstance(repo,str) and REPO.fullmatch(repo) and repo.split("/")[1] not in {".",".."}
+
+def _sha(value):
+    return isinstance(value,str) and HEX40.fullmatch(value) is not None
+
+class GitHubDocumentReader:
+    """Controller-injected GET transport; scope is fixed to one repository and main."""
+    def __init__(self,repo,project,get_json,*,cache_verified_trees=False,cache_verified_documents=False):
+        if (not _repo_valid(repo) or not isinstance(project,str) or not callable(get_json)
+                or type(cache_verified_trees) is not bool
+                or type(cache_verified_documents) is not bool):
+            raise Refusal("GITHUB_READER_SCOPE")
+        self.repo,self.project,self._get=repo,project,get_json
+        self._cache_verified_trees=cache_verified_trees
+        self._tree_cache=OrderedDict()
+        self._tree_lock=threading.Lock()
+        self._cached_entries=self._cached_bytes=0
+        self._cache_verified_documents=cache_verified_documents
+        self._document_cache=OrderedDict()
+        self._document_lock=threading.Lock()
+        self._document_read_lock=threading.Lock()
+        self._cached_document_bytes=0
+
+    def _object(self,suffix):
+        obj=self._get("repos/"+self.repo+"/git/"+suffix)
+        if type(obj) is not dict:
+            raise Refusal("GITHUB_OBJECT_INVALID")
+        return obj
+
+    def head(self):
+        ref=self._object("ref/heads/main")
+        obj=ref.get("object")
+        if (ref.get("ref")!="refs/heads/main" or type(obj) is not dict
+                or obj.get("type")!="commit" or not _sha(obj.get("sha"))):
+            raise Refusal("GITHUB_REF_INVALID")
+        return obj["sha"]
+
+    def _tree(self,oid):
+        if not _sha(oid):
+            raise Refusal("GITHUB_TREE_INVALID")
+        if self._cache_verified_trees:
+            with self._tree_lock:
+                cached=self._tree_cache.get(oid)
+                if cached is not None:
+                    return cached[0]
+        obj=self._object("trees/"+oid)
+        entries=obj.get("tree")
+        if (obj.get("sha")!=oid or obj.get("truncated") is not False
+                or type(entries) is not list or len(entries)>MAX_TREE_ENTRIES):
+            raise Refusal("GITHUB_TREE_INVALID")
+        result={}
+        raw=[]
+        for e in entries:
+            if type(e) is not dict:
+                raise Refusal("GITHUB_TREE_INVALID")
+            name,mode,kind,sha=e.get("path"),e.get("mode"),e.get("type"),e.get("sha")
+            if (not isinstance(name,str) or not name or name in {".",".."}
+                    or "/" in name or chr(0) in name or name in result
+                    or not isinstance(mode,str) or mode not in MODES
+                    or kind!=MODES[mode] or not _sha(sha)):
+                raise Refusal("GITHUB_TREE_INVALID")
+            try:
+                encoded=name.encode("utf-8")
+            except UnicodeError as exc:
+                raise Refusal("GITHUB_TREE_INVALID") from exc
+            key=encoded+(b"/" if kind=="tree" else b"")
+            part=mode.lstrip("0").encode()+b" "+encoded+bytes([0])+bytes.fromhex(sha)
+            raw.append((key,part))
+            result[name]=e
+        data=b"".join(part for _,part in sorted(raw))
+        actual=hashlib.sha1(("tree "+str(len(data))+chr(0)).encode()+data).hexdigest()
+        if actual!=oid:
+            raise Refusal("GITHUB_TREE_IDENTITY_MISMATCH")
+        if not self._cache_verified_trees:
+            return result
+        # Only the name, mode, type and object id are tree-hash bound. Size is
+        # untrusted metadata; the unchanged blob size and hash checks still apply.
+        frozen=MappingProxyType({name:MappingProxyType({
+            "mode":e["mode"],"type":e["type"],"sha":e["sha"],
+            "size":e.get("size") if (type(e.get("size")) is int
+                                      and 0<=e["size"]<=MAX_BYTES) else None,
+        }) for name,e in result.items()})
+        count,nbytes=len(frozen),len(data)
+        if count<=MAX_CACHED_TREE_ENTRIES and nbytes<=MAX_CACHED_TREE_BYTES:
+            with self._tree_lock:
+                if oid not in self._tree_cache:
+                    while self._tree_cache and (len(self._tree_cache)>=MAX_CACHED_TREES
+                            or self._cached_entries+count>MAX_CACHED_TREE_ENTRIES
+                            or self._cached_bytes+nbytes>MAX_CACHED_TREE_BYTES):
+                        _,(_,n,b)=self._tree_cache.popitem(last=False)
+                        self._cached_entries-=n
+                        self._cached_bytes-=b
+                    self._tree_cache[oid]=(frozen,count,nbytes)
+                    self._cached_entries+=count
+                    self._cached_bytes+=nbytes
+        return frozen
+
+    def _discard_size_metadata(self,oid,entries):
+        # Size is not bound by the Git tree hash. On a size refusal, discard
+        # only the observed cached mapping; a later explicit request may
+        # fetch fresh metadata. No retry or budget reset in this request.
+        if self._cache_verified_trees:
+            with self._tree_lock:
+                cached=self._tree_cache.get(oid)
+                if cached is not None and cached[0] is entries:
+                    _,count,nbytes=self._tree_cache.pop(oid)
+                    self._cached_entries-=count
+                    self._cached_bytes-=nbytes
+
+    def _cached_document(self,key):
+        if not self._cache_verified_documents:
+            return None
+        with self._document_lock:
+            doc=self._document_cache.get(key)
+            if doc is not None:
+                self._document_cache.move_to_end(key)
+            return doc
+
+    def _remember_document(self,key,doc):
+        if (not self._cache_verified_documents
+                or doc.size>MAX_CACHED_DOCUMENT_BYTES):
+            return
+        with self._document_lock:
+            previous=self._document_cache.pop(key,None)
+            if previous is not None:
+                self._cached_document_bytes-=previous.size
+            while self._document_cache and (
+                    len(self._document_cache)>=MAX_CACHED_DOCUMENTS
+                    or self._cached_document_bytes+doc.size>MAX_CACHED_DOCUMENT_BYTES):
+                _,evicted=self._document_cache.popitem(last=False)
+                self._cached_document_bytes-=evicted.size
+            self._document_cache[key]=doc
+            self._cached_document_bytes+=doc.size
+
+    def _clear_document_cache(self):
+        if not self._cache_verified_documents:
+            return
+        with self._document_lock:
+            self._document_cache.clear()
+            self._cached_document_bytes=0
+
+    def read_document(self,grant: DocumentGrant,path: str):
+        if self._cache_verified_documents:
+            # Serialize cache misses so parallel page requests do not refetch the same blob.
+            with self._document_read_lock:
+                return self._read_document(grant,path)
+        return self._read_document(grant,path)
+
+    def _read_document(self,grant: DocumentGrant,path: str):
+        if (type(grant) is not DocumentGrant or grant.project!=self.project
+                or not _document_path(path) or path not in dict(grant.sources)
+                or len(path.split("/"))>MAX_TREE_DEPTH):
+            raise Refusal("GITHUB_DOCUMENT_SCOPE")
+        if self.head()!=grant.commit:
+            self._clear_document_cache()
+            raise Refusal("CANONICAL_HEAD_DRIFT")
+        cache_key=(grant.project,grant.commit,path,dict(grant.sources)[path])
+        cached=self._cached_document(cache_key)
+        if cached is not None:
+            if self.head()!=grant.commit:
+                self._clear_document_cache()
+                raise Refusal("CANONICAL_HEAD_DRIFT")
+            return cached
+        commit=self._object("commits/"+grant.commit)
+        tree=commit.get("tree")
+        if commit.get("sha")!=grant.commit or type(tree) is not dict or not _sha(tree.get("sha")):
+            raise Refusal("GITHUB_COMMIT_INVALID")
+        oid=tree["sha"]
+        parts=path.split("/")
+        for i,name in enumerate(parts):
+            tree_oid=oid
+            entries=self._tree(tree_oid)
+            entry=entries.get(name)
+            if entry is None:
+                raise Refusal("GITHUB_DOCUMENT_MISSING")
+            oid=entry["sha"]
+            if i<len(parts)-1:
+                if entry["mode"]!="040000" or entry["type"]!="tree":
+                    raise Refusal("GITHUB_DOCUMENT_NONREGULAR")
+            elif entry["mode"] not in {"100644","100755"} or entry["type"]!="blob":
+                raise Refusal("GITHUB_DOCUMENT_NONREGULAR")
+        size=entry.get("size")
+        if oid!=dict(grant.sources)[path]:
+            raise Refusal("DOCUMENT_BLOB_MISMATCH")
+        if type(size) is not int or not 0<=size<=MAX_BYTES:
+            self._discard_size_metadata(tree_oid,entries)
+            raise Refusal("GIT_BLOB_TOO_LARGE")
+        blob=self._object("blobs/"+oid)
+        content=blob.get("content")
+        if blob.get("sha")==oid and type(blob.get("size")) is int and blob["size"]!=size:
+            self._discard_size_metadata(tree_oid,entries)
+        if (blob.get("sha")!=oid or type(blob.get("size")) is not int
+                or blob["size"]!=size or blob.get("encoding")!="base64"
+                or not isinstance(content,str) or len(content)>MAX_RESPONSE_BYTES):
+            raise Refusal("GITHUB_BLOB_INVALID")
+        try:
+            data=base64.b64decode(content.replace("\n","").replace("\r",""),validate=True)
+        except (ValueError,UnicodeError) as exc:
+            raise Refusal("GITHUB_BLOB_INVALID") from exc
+        if len(data)!=size:
+            self._discard_size_metadata(tree_oid,entries)
+            raise Refusal("GITHUB_BLOB_INVALID")
+        doc=pinned_document_from_bytes(grant,path,oid,data)
+        if self.head()!=grant.commit:
+            self._clear_document_cache()
+            raise Refusal("CANONICAL_HEAD_DRIFT")
+        self._remember_document(cache_key,doc)
+        return doc
+
