@@ -321,6 +321,12 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 - React/Vitest, WebKit/Safari, simulateur et iPhone physique NON_EXECUTED. `PARK_NATIVE_DOM_EXECUTION` jusqu'au handoff renderer/fixture approuvé et à l'admission de l'environnement mobile. Aucun merge, intégration PR94, service, auth, permission, STOP, coût, runtime, déploiement ou activation. PR94 reste OPEN/DRAFT, HEAD `a3ad687f4aa13044a0423ad173d0680d9429dc24`.
 - Le test `.tsx` versionné est une copie d'évidence, non un checkout Vitest natif ; il importe `m05-consultation-projection.fixture.json`, tandis que le blob d'évidence est `fixture.json`. Le handoff natif doit matérialiser le même blob sous le nom importé, sans exécuter directement le dossier evidence ni renommer pour forcer un succès. Prochaine action : après admissions applicables, exécuter la suite native sur les pins exacts ; ne pas assimiler le correctif de fixture à une qualification React/DOM ou iPhone.
 
+## M05 — vérification TypeScript stricte de PR94 (16 décembre 2026, DEV)
+
+- Reçu evidence-only sur `m05/strict-typescript-pr94-20261216`, commit `0168056f835036b98f1692a7fd389e6a11ccaa82`, blob `a1944e47b667d82f6a4fc93b01cdf51b746d1878` : [RECEIPT](https://github.com/fahimahmedb/JARVIS/blob/m05/strict-typescript-pr94-20261216/evidence/lot-09/m05-typescript-strict-pr94-20261216/RECEIPT.md). Sujet PR94 HEAD `a3ad687f4aa13044a0423ad173d0680d9429dc24`, parser `52728b0d74aa43760636970346a125f04741cfd2`, core `3199bb1029367c2a2d446aaf3c827e304f358c06`.
+- Node.js 22.16.0 / TypeScript 5.8.3 : `tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --strict --skipLibCheck m05-consultation-core.ts m05-consultation-summary.ts` exécuté, exit 0, aucune sortie ni diagnostic ; aucune dépendance installée.
+- Portée limitée aux deux fichiers exacts ; aucun build complet, React/Vitest/DOM, renderer, navigateur, WebKit/Safari, simulateur ou iPhone physique. Aucun code source/test, runtime, service, auth, permission, STOP, coût, déploiement ou activation modifié. PR94 reste OPEN/DRAFT ; cette preuve ne lève ni la revue/intégration distincte ni le handoff renderer/fixture et l'admission mobile.
+
 ## M05 — nested disclosure allowlist test coverage (16 décembre 2026, DEV)
 
 - Branche evidence-only `dev/m05-nested-disclosure-guards-20261216`, base exacte `eec33891c45940cd40788aa853702975f872c0a2`, HEAD `dbe365fcf97bb5cfdb3e628881709d1f4432d82f`. Reçu `evidence/lot-09/m05-nested-disclosure-guards-20261216/RECEIPT.md`, blob `fa02d524b9e6a870a6a5470e3351010f65321af9`.
