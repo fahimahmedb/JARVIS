@@ -1,0 +1,158 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "passed": 10,
+  "total": 10,
+  "hash_only_counterexample": true,
+  "cases": [
+    {
+      "case": "nominal",
+      "events": [
+        "A",
+        "B",
+        "C"
+      ],
+      "coverage_fixture": true,
+      "terminal_fixture": "PASS",
+      "digest": "0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a",
+      "integrity_only": true,
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true
+    },
+    {
+      "case": "missing_covered",
+      "events": [
+        "A",
+        "C"
+      ],
+      "coverage_fixture": true,
+      "terminal_fixture": "PASS",
+      "digest": "7df5ddd7a143a57e2b69b6ac14d97e56a266db36b12596437f55aeeb7c4eae21",
+      "integrity_only": true,
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "case": "missing_unknown",
+      "events": [
+        "A",
+        "C"
+      ],
+      "coverage_fixture": null,
+      "terminal_fixture": "PASS",
+      "digest": "7df5ddd7a143a57e2b69b6ac14d97e56a266db36b12596437f55aeeb7c4eae21",
+      "integrity_only": true,
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "case": "negative_terminal",
+      "events": [
+        "A",
+        "B",
+        "C"
+      ],
+      "coverage_fixture": true,
+      "terminal_fixture": "FAIL",
+      "digest": "0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a",
+      "integrity_only": true,
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "case": "altered_digest",
+      "events": [
+        "A",
+        "C"
+      ],
+      "coverage_fixture": true,
+      "terminal_fixture": "PASS",
+      "digest": "0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a",
+      "integrity_only": false,
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "case": "duplicate",
+      "events": [
+        "A",
+        "B",
+        "B",
+        "C"
+      ],
+      "coverage_fixture": true,
+      "terminal_fixture": "PASS",
+      "digest": "3383f289fea3c87894231911d7f2a4759af0ef892358f3994850b169192c5429",
+      "integrity_only": true,
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "case": "outside_plan",
+      "events": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "coverage_fixture": true,
+      "terminal_fixture": "PASS",
+      "digest": "503f248273fbb6c6e85a2ff9ee75283178b009f3ca92b4c98a72958393bccd1a",
+      "integrity_only": true,
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    },
+    {
+      "case": "coverage_wrong_type",
+      "events": [
+        "A",
+        "B",
+        "C"
+      ],
+      "coverage_fixture": 1,
+      "terminal_fixture": "PASS",
+      "digest": "0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a",
+      "integrity_only": true,
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "case": "terminal_absent",
+      "events": [
+        "A",
+        "B",
+        "C"
+      ],
+      "coverage_fixture": true,
+      "terminal_fixture": null,
+      "digest": "0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a",
+      "integrity_only": true,
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "case": "order_wrong",
+      "events": [
+        "A",
+        "C",
+        "B"
+      ],
+      "coverage_fixture": true,
+      "terminal_fixture": "PASS",
+      "digest": "f97a829aeea27ef4e52f7f92b2bb4001a21021c20772e756444e3a4068fc1da4",
+      "integrity_only": true,
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "pass": true
+    }
+  ]
+}
