@@ -41,7 +41,7 @@ run_dir=$(prepare_run_dir "$base")
 # A foreign UID can rename the 0700 run directory via its writable parent,
 # then replace its pathname with a symlink before the caller opens the log.
 runuser -u nobody -- bash -c 'set -e; mv -- "$1" "$2/original-run-dir"; ln -s -- "$3" "$1"' _ "$run_dir" "$base" "$outside"
-printf 'transverse-race-witness\n' > "$run_dir/oracle-m01r-stage.log"
+printf 'transverse-race-witness\n' | tee "$run_dir/oracle-m01r-stage.log" >/dev/null
 [[ "$(cat "$outside/oracle-m01r-stage.log")" = 'transverse-race-witness' ]]
 printf 'NEGATIVE_PARENT_ACCEPTED=1\nRUN_DIR_MODE=700\nFOREIGN_UID_REPLACED_RUN_DIR=1\nTEE_REDIRECTED_OUTSIDE=1\n'
 
