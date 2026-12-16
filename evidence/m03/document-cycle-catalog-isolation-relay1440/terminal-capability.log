@@ -1,0 +1,121 @@
+[Reading 116 lines from line 1 (total: 117 lines, 0 remaining)]
+
+PIN bridge_supervisor 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN cycle_core 6ee851cedb498dce873345b23a62550961ce6610
+PIN cycle_supervisor a2d1f7049a74037612a70315e46b7fba0257bb63
+PIN f84936e590f625d967c75014aff4b6e45da11db9 f84936e590f625d967c75014aff4b6e45da11db9
+PIN a389aeecdaad23733a5ddaa9943ddff1d6a85b2b a389aeecdaad23733a5ddaa9943ddff1d6a85b2b
+PIN 1743b468295663196943b0d060c203e34d951845 1743b468295663196943b0d060c203e34d951845
+PIN f62bcbd7a21a8be9183f8d1cb02586f0baa77017 f62bcbd7a21a8be9183f8d1cb02586f0baa77017
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN test_supervisor.py 32065d1261db066994b594afd66f85fdc8238181
+PIN reconcile.py c284d502fbf73302a442cb6ccb480a7c0fc4cad1
+PIN challenge.py 1504ae4149d10570bc157768b614987b2c265ee1
+PIN catalog_witness.py 04db5f4220bba91cd5179a01fa47eb16856c68eb
+PIN capability_witness.py 830c6b2942188833febdb04a747da069c39bbd7a
+INPUT_BLOBS_VERIFIED 16
+BASELINE b9b480dbcf5847aefcf73803223a67473f65b57d 145b258cca67e900521bfe708d3bf7209aef7e48 PYTHON 3.13.7 SQLITE 3.50.4 PID 20124
+CANDIDATE b9b480dbcf5847aefcf73803223a67473f65b57d 4be0ec9cee0976e6d5ea779a7c73b6a48155864f
+baseline 1 test_existing_mac_pending_does_not_starve_local (capability_witness.CapabilityIsolation.test_existing_mac_pending_does_not_starve_local) ... CAPABILITY PENDING PENDING {'admission': {'status': 'EXISTING_WORK', 'blocks': []}, 'execution': {'status': 'IDLE_NO_ADMISSIBLE_WORK'}, 'document_observation': {'status': 'NOT_EXECUTED'}}
+FAIL
+test_high_priority_mac_not_admitted_by_local_route (capability_witness.CapabilityIsolation.test_high_priority_mac_not_admitted_by_local_route) ... CAPABILITY priority {'admission': {'status': 'ADMITTED', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'origin': {'kind': 'git-synthetic', 'commit': '71707ae7b52fc1291f92453a439c4f1ee853ab31', 'manifest_blob': '5c109d822c9e60a44997479dda3cd9cdaa4ae85b', 'source_blob': 'fbbee861521bd5355538b096fa3998541cd33909', 'source_name': 'evidence.txt', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'}, 'blocks': []}, 'execution': {'status': 'IDLE_NO_ADMISSIBLE_WORK'}, 'document_observation': {'status': 'NOT_EXECUTED'}} [{'id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'project': 'alpha', 'op': 'line_count', 'input': '621364b3bdbd9b0a80f678d3ce8a31d347f7b4f98d3abf94b812b9508e6d642a.fixture', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee', 'expected': '2', 'label': 'evidence lines', 'priority': 100, 'capability': 'mac', 'status': 'PENDING', 'owner': None, 'generation': 0, 'lease_until': None, 'attempts': 0, 'reason': None}]
+FAIL
+test_mac_only_returns_idle_without_mutation (capability_witness.CapabilityIsolation.test_mac_only_returns_idle_without_mutation) ... CAPABILITY only mac {'admission': {'status': 'ADMITTED', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'origin': {'kind': 'git-synthetic', 'commit': '736212663969d77d31a7befea26de766458a2d7b', 'manifest_blob': 'dd6f94fc964f219b01f5ca8248a9cb81a6550232', 'source_blob': 'fbbee861521bd5355538b096fa3998541cd33909', 'source_name': 'evidence.txt', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'}, 'blocks': []}, 'execution': {'status': 'IDLE_NO_ADMISSIBLE_WORK'}, 'document_observation': {'status': 'NOT_EXECUTED'}}
+FAIL
+test_expired_mac_lease_unchanged_local_progress (capability_witness.CapabilityIsolation.test_expired_mac_lease_unchanged_local_progress) ... CAPABILITY LEASED LEASED {'admission': {'status': 'EXISTING_WORK', 'blocks': []}, 'execution': {'status': 'IDLE_NO_ADMISSIBLE_WORK'}, 'document_observation': {'status': 'NOT_EXECUTED'}}
+FAIL
+test_legacy_global_cycle_still_parks_mac_and_then_progresses (capability_witness.CapabilityIsolation.test_legacy_global_cycle_still_parks_mac_and_then_progresses) ... ok
+
+======================================================================
+FAIL: test_existing_mac_pending_does_not_starve_local (capability_witness.CapabilityIsolation.test_existing_mac_pending_does_not_starve_local)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-capability-1440-1gav46ah/baseline/capability_witness.py", line 44, in test_existing_mac_pending_does_not_starve_local
+    self.local_progress(a,ident)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-capability-1440-1gav46ah/baseline/capability_witness.py", line 37, in local_progress
+    self.assertEqual(r["execution"]["status"],"DONE_VERIFIED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'IDLE_NO_ADMISSIBLE_WORK' != 'DONE_VERIFIED'
+- IDLE_NO_ADMISSIBLE_WORK
++ DONE_VERIFIED
+
+
+======================================================================
+FAIL: test_high_priority_mac_not_admitted_by_local_route (capability_witness.CapabilityIsolation.test_high_priority_mac_not_admitted_by_local_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-capability-1440-1gav46ah/baseline/capability_witness.py", line 50, in test_high_priority_mac_not_admitted_by_local_route
+    self.assertEqual(r["execution"]["status"],"DONE_VERIFIED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'IDLE_NO_ADMISSIBLE_WORK' != 'DONE_VERIFIED'
+- IDLE_NO_ADMISSIBLE_WORK
++ DONE_VERIFIED
+
+
+======================================================================
+FAIL: test_mac_only_returns_idle_without_mutation (capability_witness.CapabilityIsolation.test_mac_only_returns_idle_without_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-capability-1440-1gav46ah/baseline/capability_witness.py", line 58, in test_mac_only_returns_idle_without_mutation
+    self.assertEqual(r["admission"]["status"],"IDLE_NO_ADMISSIBLE_WORK")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ADMITTED' != 'IDLE_NO_ADMISSIBLE_WORK'
+- ADMITTED
++ IDLE_NO_ADMISSIBLE_WORK
+
+
+======================================================================
+FAIL: test_expired_mac_lease_unchanged_local_progress (capability_witness.CapabilityIsolation.test_expired_mac_lease_unchanged_local_progress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-capability-1440-1gav46ah/baseline/capability_witness.py", line 68, in test_expired_mac_lease_unchanged_local_progress
+    self.local_progress(a,ident)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-capability-1440-1gav46ah/baseline/capability_witness.py", line 37, in local_progress
+    self.assertEqual(r["execution"]["status"],"DONE_VERIFIED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'IDLE_NO_ADMISSIBLE_WORK' != 'DONE_VERIFIED'
+- IDLE_NO_ADMISSIBLE_WORK
++ DONE_VERIFIED
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.447s
+
+FAILED (failures=4)
+COUNTS 5 4 0 0
+
+TMP_RESIDUE baseline 0
+corrected 0 test_existing_mac_pending_does_not_starve_local (capability_witness.CapabilityIsolation.test_existing_mac_pending_does_not_starve_local) ... CAPABILITY PENDING PENDING {'admission': {'status': 'ADMITTED', 'task_id': '228447014da54b75b38a4c126b23afda21ae0b874a84bfae4a7a61518b12617c', 'origin': {'kind': 'git-synthetic', 'commit': 'a3af2aef5fd3f19787b9e6c4ebdff7b4c93bfe29', 'manifest_blob': '5c109d822c9e60a44997479dda3cd9cdaa4ae85b', 'source_blob': 'fbbee861521bd5355538b096fa3998541cd33909', 'source_name': 'evidence.txt', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'}, 'blocks': []}, 'execution': {'status': 'DONE_VERIFIED', 'task_id': '228447014da54b75b38a4c126b23afda21ae0b874a84bfae4a7a61518b12617c', 'reason': None}, 'document_observation': {'status': 'PAGES_VERIFIED'}}
+ok
+test_high_priority_mac_not_admitted_by_local_route (capability_witness.CapabilityIsolation.test_high_priority_mac_not_admitted_by_local_route) ... CAPABILITY priority {'admission': {'status': 'ADMITTED', 'task_id': '228447014da54b75b38a4c126b23afda21ae0b874a84bfae4a7a61518b12617c', 'origin': {'kind': 'git-synthetic', 'commit': '1cdf329ab5577503a8b811603704209b70cb019c', 'manifest_blob': '5c109d822c9e60a44997479dda3cd9cdaa4ae85b', 'source_blob': 'fbbee861521bd5355538b096fa3998541cd33909', 'source_name': 'evidence.txt', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'}, 'blocks': []}, 'execution': {'status': 'DONE_VERIFIED', 'task_id': '228447014da54b75b38a4c126b23afda21ae0b874a84bfae4a7a61518b12617c', 'reason': None}, 'document_observation': {'status': 'PAGES_VERIFIED'}} [{'id': '228447014da54b75b38a4c126b23afda21ae0b874a84bfae4a7a61518b12617c', 'project': 'alpha', 'op': 'sha256', 'input': '621364b3bdbd9b0a80f678d3ce8a31d347f7b4f98d3abf94b812b9508e6d642a.fixture', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee', 'expected': '"e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee"', 'label': 'hash evidence', 'priority': 10, 'capability': 'local', 'status': 'DONE_VERIFIED', 'owner': None, 'generation': 1, 'lease_until': None, 'attempts': 1, 'reason': None}]
+ok
+test_mac_only_returns_idle_without_mutation (capability_witness.CapabilityIsolation.test_mac_only_returns_idle_without_mutation) ... CAPABILITY only mac {'admission': {'status': 'IDLE_NO_ADMISSIBLE_WORK', 'blocks': []}, 'execution': {'status': 'IDLE_NO_ADMISSIBLE_WORK'}, 'document_observation': {'status': 'NOT_EXECUTED'}}
+ok
+test_expired_mac_lease_unchanged_local_progress (capability_witness.CapabilityIsolation.test_expired_mac_lease_unchanged_local_progress) ... CAPABILITY LEASED LEASED {'admission': {'status': 'ADMITTED', 'task_id': '228447014da54b75b38a4c126b23afda21ae0b874a84bfae4a7a61518b12617c', 'origin': {'kind': 'git-synthetic', 'commit': '008b5a8fda12b91781fc9dcded868709002ba9f5', 'manifest_blob': '5c109d822c9e60a44997479dda3cd9cdaa4ae85b', 'source_blob': 'fbbee861521bd5355538b096fa3998541cd33909', 'source_name': 'evidence.txt', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'}, 'blocks': []}, 'execution': {'status': 'DONE_VERIFIED', 'task_id': '228447014da54b75b38a4c126b23afda21ae0b874a84bfae4a7a61518b12617c', 'reason': None}, 'document_observation': {'status': 'PAGES_VERIFIED'}}
+ok
+test_legacy_global_cycle_still_parks_mac_and_then_progresses (capability_witness.CapabilityIsolation.test_legacy_global_cycle_still_parks_mac_and_then_progresses) ... ok
+test_foreign_pending_cannot_be_claimed (catalog_witness.CatalogIsolation.test_foreign_pending_cannot_be_claimed) ... CATALOG PENDING PENDING {'admission': {'status': 'EXISTING_WORK', 'blocks': []}, 'execution': {'status': 'DONE_VERIFIED', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'reason': None}, 'document_observation': {'status': 'PAGES_VERIFIED'}}
+ok
+test_foreign_pending_cannot_suppress_local_admission (catalog_witness.CatalogIsolation.test_foreign_pending_cannot_suppress_local_admission) ... CATALOG PENDING PENDING {'admission': {'status': 'ADMITTED', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'origin': {'kind': 'git-synthetic', 'commit': 'e33176df9973f8a78f23a24d90952e2104678d7c', 'manifest_blob': '7a3c2325a180333963fed4cd201af4743d7361da', 'source_blob': 'fbbee861521bd5355538b096fa3998541cd33909', 'source_name': 'evidence.txt', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'}, 'blocks': []}, 'execution': {'status': 'DONE_VERIFIED', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'reason': None}, 'document_observation': {'status': 'PAGES_VERIFIED'}}
+ok
+test_foreign_expired_lease_is_not_reconciled (catalog_witness.CatalogIsolation.test_foreign_expired_lease_is_not_reconciled) ... CATALOG LEASED LEASED {'admission': {'status': 'EXISTING_WORK', 'blocks': []}, 'execution': {'status': 'DONE_VERIFIED', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'reason': None}, 'document_observation': {'status': 'PAGES_VERIFIED'}}
+ok
+test_default_cycle_keeps_global_semantics (catalog_witness.CatalogIsolation.test_default_cycle_keeps_global_semantics) ... ok
+test_same_catalog_unbound_refuses_before_read (catalog_witness.CatalogIsolation.test_same_catalog_unbound_refuses_before_read) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 15.379s
+
+OK
+COUNTS 10 0 0 0
+
+TMP_RESIDUE corrected 0
+PASS_SCOPE_M03_CATALOG_AND_CAPABILITY_ISOLATION_10_OF_10
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 21.08s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
