@@ -1,0 +1,105 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "pinned_source_sha256": "ec52e20790ffe857e4c77a6498c8d54c7cf02872ec63d851d2188ed353742bd5",
+  "passed": 8,
+  "total": 8,
+  "cases": [
+    {
+      "case": "unknown_coverage_verified_critical",
+      "actual": [
+        "UNKNOWN",
+        "VETO"
+      ],
+      "expected": [
+        "UNKNOWN",
+        "VETO"
+      ],
+      "pass": true
+    },
+    {
+      "case": "unknown_coverage_unverified_terminal",
+      "actual": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "expected": [
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "pass": true
+    },
+    {
+      "case": "unknown_coverage_no_observed_critical",
+      "actual": [
+        "UNKNOWN",
+        "NO_VETO_OBSERVED"
+      ],
+      "expected": [
+        "UNKNOWN",
+        "NO_VETO_OBSERVED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "covered_negative_verified_critical",
+      "actual": [
+        "FAIL",
+        "VETO"
+      ],
+      "expected": [
+        "FAIL",
+        "VETO"
+      ],
+      "pass": true
+    },
+    {
+      "case": "covered_missing_verified_critical",
+      "actual": [
+        "FAIL",
+        "VETO"
+      ],
+      "expected": [
+        "FAIL",
+        "VETO"
+      ],
+      "pass": true
+    },
+    {
+      "case": "complete_positive_verified_critical",
+      "actual": [
+        "PASS",
+        "VETO"
+      ],
+      "expected": [
+        "PASS",
+        "VETO"
+      ],
+      "pass": true
+    },
+    {
+      "case": "complete_positive_no_observed_critical",
+      "actual": [
+        "PASS",
+        "NO_VETO_OBSERVED"
+      ],
+      "expected": [
+        "PASS",
+        "NO_VETO_OBSERVED"
+      ],
+      "pass": true
+    },
+    {
+      "case": "malformed_critical_attestation",
+      "actual": [
+        "PASS",
+        "UNKNOWN"
+      ],
+      "expected": [
+        "PASS",
+        "UNKNOWN"
+      ],
+      "pass": true
+    }
+  ]
+}
