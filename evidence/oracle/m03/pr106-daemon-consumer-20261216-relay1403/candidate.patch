@@ -1,0 +1,30 @@
+--- a/jarvis/core.py
++++ b/jarvis/core.py
+@@ -346,7 +346,26 @@
+             proposal = observe(self.fixtures, lease["op"], lease["input"])
+         except (Refusal, OSError):
+             proposal = None
+-        return self.finish(lease, proposal)
++        try:
++            return self.finish(lease, proposal)
++        except Refusal as exc:
++            if str(exc) != "STALE_OR_STOPPED_LEASE":
++                raise
++            # STOP may have quarantined this exact lease after observation.
++            # Report only the already-persisted outcome; never finish or retry it.
++            row = self.db.execute("""
++                SELECT t.status,t.reason,t.generation,t.owner,t.lease_until,
++                       c.stopped AS global_stop
++                FROM tasks t CROSS JOIN control c
++                WHERE t.id=? AND c.id=1
++            """, (lease["id"],)).fetchone()
++            if (row is None or row["status"] != "BLOCK"
++                    or row["reason"] != "STOP_EFFECT_OUTCOME_UNKNOWN"
++                    or row["generation"] != lease["generation"] + 1
++                    or row["owner"] is not None or row["lease_until"] is not None):
++                raise
++            return {"status": "STOP" if row["global_stop"] else "BLOCK",
++                    "task_id": lease["id"], "reason": row["reason"]}
+ 
+     def simulate_quota(self, units):
+         # Test-only accounting. This does not grant network access.

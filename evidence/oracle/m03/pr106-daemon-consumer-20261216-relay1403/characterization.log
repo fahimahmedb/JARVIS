@@ -1,0 +1,23 @@
+SUBJECT 146085b8dd14e7615c3d11513d5d74e46ef8b8a1
+ENV 3.13.7 3.50.4 Darwin x86_64
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN jarvis/__main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+PIN jarvis/daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+PIN tests/test_daemon.py 25332a4771cedabe52c616ff0f85a013097915fb
+WITNESS_BLOB 33e3988ef4bf6888ff02d9ee2b81deaa709257bc
+OBSERVED_PROJECT_STOP_IN_FLIGHT: A=BLOCK B=PENDING receipts=0 daemon=ERROR global_stop=false
+OBSERVED_SEPARATE_FIXTURE_INVOCATION: A=BLOCK B=DONE_VERIFIED
+test_singleton_and_global_stop (test_daemon.DaemonTests.test_singleton_and_global_stop) ... ok
+test_project_stop_other_progress_and_signal (test_daemon.DaemonTests.test_project_stop_other_progress_and_signal) ... ok
+test_empty_queue_bounded_no_mutation (test_daemon.DaemonTests.test_empty_queue_bounded_no_mutation) ... ok
+test_invalid_database_fails_closed (test_daemon.DaemonTests.test_invalid_database_fails_closed) ... ok
+test_project_stop_during_observe_characterization (inflight_stop_consumer.InFlightStopConsumerTests.test_project_stop_during_observe_characterization) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.771s
+
+OK
+EXIT 0
+FIXTURE_REMAINDERS 0
+SCRATCH_REMOVED True

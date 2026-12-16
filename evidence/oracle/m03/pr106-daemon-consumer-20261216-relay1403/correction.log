@@ -1,0 +1,60 @@
+SUBJECT 146085b8dd14e7615c3d11513d5d74e46ef8b8a1
+ENV 3.13.7 3.50.4 Darwin x86_64
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN jarvis/__main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+PIN jarvis/daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+PIN tests/test_daemon.py 25332a4771cedabe52c616ff0f85a013097915fb
+CANDIDATE_BLOB 2497a4861989de5a7b4559479fd63d028acb592b
+PATCH_BLOB 1743b468295663196943b0d060c203e34d951845
+PATCH_BEGIN
+--- a/jarvis/core.py
++++ b/jarvis/core.py
+@@ -346,7 +346,26 @@
+             proposal = observe(self.fixtures, lease["op"], lease["input"])
+         except (Refusal, OSError):
+             proposal = None
+-        return self.finish(lease, proposal)
++        try:
++            return self.finish(lease, proposal)
++        except Refusal as exc:
++            if str(exc) != "STALE_OR_STOPPED_LEASE":
++                raise
++            # STOP may have quarantined this exact lease after observation.
++            # Report only the already-persisted outcome; never finish or retry it.
++            row = self.db.execute("""
++                SELECT t.status,t.reason,t.generation,t.owner,t.lease_until,
++                       c.stopped AS global_stop
++                FROM tasks t CROSS JOIN control c
++                WHERE t.id=? AND c.id=1
++            """, (lease["id"],)).fetchone()
++            if (row is None or row["status"] != "BLOCK"
++                    or row["reason"] != "STOP_EFFECT_OUTCOME_UNKNOWN"
++                    or row["generation"] != lease["generation"] + 1
++                    or row["owner"] is not None or row["lease_until"] is not None):
++                raise
++            return {"status": "STOP" if row["global_stop"] else "BLOCK",
++                    "task_id": lease["id"], "reason": row["reason"]}
+ 
+     def simulate_quota(self, units):
+         # Test-only accounting. This does not grant network access.
+PATCH_END
+WITNESS_BLOB 1f1a32f00136ad88f73b6009070efe69dd0b37ff
+test_singleton_and_global_stop (test_daemon.DaemonTests.test_singleton_and_global_stop) ... ok
+test_project_stop_other_progress_and_signal (test_daemon.DaemonTests.test_project_stop_other_progress_and_signal) ... ok
+test_empty_queue_bounded_no_mutation (test_daemon.DaemonTests.test_empty_queue_bounded_no_mutation) ... ok
+test_invalid_database_fails_closed (test_daemon.DaemonTests.test_invalid_database_fails_closed) ... ok
+test_project_stop_continues_same_bounded_invocation (inflight_stop_correction.InFlightStopCorrectionTests.test_project_stop_continues_same_bounded_invocation) ... ok
+test_global_stop_never_continues (inflight_stop_correction.InFlightStopCorrectionTests.test_global_stop_never_continues) ... ok
+test_fixture_resume_does_not_readmit_quarantined_task (inflight_stop_correction.InFlightStopCorrectionTests.test_fixture_resume_does_not_readmit_quarantined_task) ... ok
+test_stale_refusal_without_persisted_quarantine_remains_error (inflight_stop_correction.InFlightStopCorrectionTests.test_stale_refusal_without_persisted_quarantine_remains_error) ... ok
+test_wrong_quarantine_generation_remains_error (inflight_stop_correction.InFlightStopCorrectionTests.test_wrong_quarantine_generation_remains_error) ... ok
+test_unrelated_refusal_remains_error (inflight_stop_correction.InFlightStopCorrectionTests.test_unrelated_refusal_remains_error) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.195s
+
+OK
+EXIT 0
+FIXTURE_REMAINDERS 0
+SCRATCH_REMOVED True
