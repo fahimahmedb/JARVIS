@@ -63,3 +63,16 @@ Six maintained tests were added:
 This candidate addresses a source-derived GET-budget shortfall only. It does not prove native runtime/model coverage, the real `Supervisor.cycle()` callsite, request origin, `objective_version`, runtime thread affinity, credential scope, executable loader closure or real-project admission. The strict LeaseScope adapter remains a separate DEV candidate. The full ELF dependency closure finding remains open.
 
 Next: on the exact authorized DEV checkout, run `tests/test_m04_github_reader.py` and the controller/M04 regressions; verify actual GET counts with the same reader instance and a pinned synthetic source set; obtain a distinct review before any integration. Keep C2 STOP, T03 NON_EXECUTED, T04 BLOCK_REAL_M04_ADMISSION and N4/N5 BLOCK. No real token, gh binary, network, Oracle, Quant, project, service, permission, cost or activation was used.
+
+
+## Addendum — revalidation against newer main
+
+A fresh reconciliation at main `894ee86dda7fe4d1d0f1e86893a7b74f097da100` shows eight commits since the original inventory snapshot `23c222c0f35469c5dc1853d95865d6403aeaaad7`; the compare changes only `ETAT.md`. The reader, controller and memory source blobs on main remain respectively `13b895e77c469aac565068a063cf4ee0d8c9cd27`, `044a820bccb84ff87db9744c21e6953feddf1538`, and `74fe8113f3512d58450d3342d33ed8cdaebd8d56`.
+
+The same seven-source inventory was re-fetched at the exact newer main and every blob again matched its recursive tree entry. Only ETAT changed:
+- ETAT blob: `eecdd2bac1930f16322747f3c2f1d73649492eec`, 590,443 UTF-8 bytes, 1,001 lines, 37 pages.
+- Seven-source total: 625,482 UTF-8 bytes, 43 pages; still below the 1 MiB content-cache bound.
+- Without content cache: `43*4+7=179` GETs; ETAT alone `37*4+1=149`.
+- With the bounded cache and serialized cache misses: `7*4+7+36*2=107` GETs, leaving 21 under the 128-call cap.
+
+The candidate branch remains isolated at `82ac5adf21e81ce8a5fabf81bf88b3554c75a7c3`; compare to main `894ee86dda7fe4d1d0f1e86893a7b74f097da100` is 32 ahead / 41 behind, diverged, merge-base `a40c9a76508f0b7defc8661a3606370dad1afe4b`. No rebase, merge or PR. This addendum refreshes the source-size and budget calculation only; it does not change the unexecuted package-test status or any admission gate.
