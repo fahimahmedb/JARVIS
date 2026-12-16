@@ -1,0 +1,1 @@
+{"model":"jarvis-qwen35-4b","stream":false,"tools":[],"tool_choice":"none","max_tokens":128,"n_predict":128,"messages":[{"role":"user","content":"fixture: X Y Z"}]}
