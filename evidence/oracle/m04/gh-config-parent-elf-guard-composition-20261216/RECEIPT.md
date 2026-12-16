@@ -58,3 +58,10 @@ On an exact authorized Linux DEV checkout, run both maintained tests plus the co
 ## Counterexample challenge retained — no superficial DT_FILTER/AUX patch
 
 The existing M04 synthetic challenge receipt `58a2107d802df79d7771618a4630534ce39f0ab4` demonstrates that `DT_FILTER` / `DT_AUXILIARY` were present on a root-owned shared object loaded through `DT_NEEDED`, not necessarily on the main executable. A parser that scans only the main ELF's `PT_DYNAMIC` tags would therefore miss the demonstrated path. Closing this requires the exact loaded-object dependency closure (including search-path semantics) or an explicitly admitted static-binary constraint. No main-executable-only tag filter was added because it would create false assurance without changing the credential-handoff BLOCK.
+
+
+## Post-publication reconciliation
+
+- Latest observed main: a3fa4dc756695652ee994d4f04acfcd550f8cde6; ETAT blob e18e86aa264869b494f7cd289f9f7909bd223116.
+- Composition branch HEAD: 374936a17ba3b9fad6034acd16e0df8ef8d30469; 5 ahead / 1 behind; merge-base 4f6d9c5ca38447491736fcdb12749a210909ad8d. No rebase or merge.
+- Current main source blobs remain unchanged for this subject: jarvis/github_document.py 13b895e77c469aac565068a063cf4ee0d8c9cd27; current main still lacks both _trusted_private_directory_chain and _trusted_executable. This candidate remains isolated.
