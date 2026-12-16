@@ -1,15 +1,19 @@
-# R08 — amendement pré-run : intégrité du harnais de test
+# R08 — correction du plan amendé (retrait d'une fausse alerte)
 
 Date : 2026-12-16  
-Statut : gelé avant exécution ; ne change ni la matrice ni les critères.
+Statut : RETRACTED / correction factuelle post-run ; ne change ni protocole, ni matrice, ni résultats.
 
-La lecture byte-exacte du runner historique révèle un défaut du harnais dans `test_casefold_can_merge_distinct_case_sensitive_ids` : la boucle parcourt N1–N5 mais l'assertion appelle N1 à chaque itération. Le test ne vérifie donc pas réellement N2–N5 pour ce cas.
+La version précédente de ce fichier affirmait que le test historique `test_casefold_can_merge_distinct_case_sensitive_ids` réutilisait N1 à chaque itération. Cette affirmation était erronée : elle provenait d'une première transcription locale manuelle fautive du runner.
 
-Correction de test autorisée dans le nouveau témoin :
-- utiliser la variable de boucle `m` dans l'assertion ;
-- ajouter une assertion que N5 est exactement N3 appliqué au libellé puis associé au namespace ;
-- ajouter une assertion qui compare le score N5 du runner historique épinglé (N4+namespace, 2 FN / 1 FP) au score corrigé attendu (N3+namespace, 3 FN / 1 FP).
+Vérification de la source canonique exacte :
+- runner historique : Git blob `a404cfec44a17f29ac5d61eeca6e2fcecdd86a5f`, SHA-256 `bdbe476d7c7df769db065dee6d8cdee552d1585e2cf1a417391e8703382de897` ;
+- dans ce blob, la boucle utilise bien la variable `m` dans l'assertion ; le test historique n'avait pas ce défaut ;
+- le témoin corrigé conserve ce test sans modification. Aucun correctif de cette boucle n'a été exécuté.
 
-Cette correction renforce le harnais sans modifier les neuf paires, leur vérité terrain, les six méthodes, les critères zéro-FN/zéro-FP, ni l'hypothèse pré-enregistrée. Le score N5 corrigé reste un échec du critère de compatibilité ; aucune normalisation textuelle n'est promue comme identité familiale.
+La correction réelle du témoin reste uniquement :
+`norm(value, "N4" if method == "N5" else method)`
+vers
+`norm(value, "N3" if method == "N5" else method)`
+dans le chemin N5, avec deux tests additionnels portant sur N5 pré-enregistré et la comparaison au score historique. Le diff exact est conservé dans `DIFF.patch`.
 
-Les hashes des fichiers historiques sont vérifiés dans le témoin et le terminal. Le runner historique, son pré-enregistrement et ses reçus restent inchangés.
+La version précédente de cet amendement reste visible dans l'historique Git ; ce fichier la rétracte explicitement. Le pré-enregistrement historique, les neuf paires, les vérités terrain, les six méthodes et les critères n'ont pas changé.
