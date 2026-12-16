@@ -2,13 +2,19 @@
 
 Date: 2026-12-16
 
-**Disposition:** PASS_SCOPE_M06_M04_CONTROLLER_GENERATED_SCOPE_FRAGMENT_CONSUMED / SUPERSEDE_BLOCK_M04_UNIQUE_REGISTRY_SCOPE_NOT_PROVIDED_FOR_GENERATION_SEAM_ONLY / UNKNOWN_PINNED_NATIVE_REGISTRY_IDENTITY / KEEP_BLOCK_M03_TRUSTED_SCOPE_SOURCE_NOT_EXPORTED / PARK_NATIVE_BINDER_CAS_EXECUTION_AND_F29_INTEGRATION.
+**Disposition:** NO_CHANGE_REQUIRED_DUPLICATE_OF_EXISTING_M06_M03_SCOPE_RECHECK / PARK_SUPPLEMENTAL_NATIVE_MODULE_IDENTITY_OBSERVATION / KEEP_BLOCK_F29_NATIVE_BINDER_AND_M03_SCOPE_INTEGRATION.
 
 ## Scope and anti-overlap
 
 Read-only M06 consumer review of the new M04 controller-owned registry-scope candidate. This is a follow-up to the existing M06 F29 receipt that found no controller-owned unique registry scope in the earlier M04 candidate. M06 consumed the new source, witness, and terminal; it did not rerun tests, modify M04, integrate the M06 CAS candidate, or access any real project, model, runtime, Oracle, Quant, credential, or service.
 
 Prior M06 receipt: evidence/m06/f29-unique-registry-scope-consumer-review-20261216/RECEIPT.md, blob 58eb4ebacbd17b7f529c5c7ebd616925b186696c. Its finding BLOCK_M04_UNIQUE_REGISTRY_SCOPE_NOT_PROVIDED applies to the older M04 candidate m04/controller-m03-project-binding-20261216, not automatically to this new helper.
+
+## Correction de déduplication
+
+Un reçu M06 antérieur a déjà consommé ce même candidat M04 avant la création de cette branche : m06/m03-lease-backed-scope-consumer-recheck-20261216, HEAD 58c0c84027cf9c59be0275940081fa23382b9d96, commit du 2026-12-16T02:35:08Z, reçu blob a0ed39e86440a93962aaed0b8fe2e76abb9fb3a. Il conclut que le candidat M04 peut traiter le sous-problème du scope unique, mais ne publie pas la lease M03, ne lie pas l'origine de requête ou objective_version, n'est pas sur main et n'a pas été testé contre le binder Hermes natif. Ce reçu M06 antérieur est l'autorité de consommation pour ce candidat.
+
+La présente branche est donc un doublon de revue, pas un nouveau lot et ne doit pas être comptée comme une seconde validation. Elle ne supersède aucun BLOCK sur main : BLOCK_M04_UNIQUE_REGISTRY_SCOPE_NOT_PROVIDED et BLOCK_F29_TRUSTED_SCOPE_SOURCE_NOT_EXPORTED restent applicables à l'état intégré. La seule observation supplémentaire est statique : le helper accepte native comme argument positionnel sans vérifier son identité contre le module Hermes épinglé. Cela ne change pas la décision actuelle puisque le helper reste non intégré et que le binder natif n'a pas été exécuté. PARK cette observation jusqu'à une intégration effectivement admise.
 
 ## Canon and exact objects
 
@@ -34,7 +40,7 @@ The new guarded_native_document_controller helper:
 
 The producer receipt reports CPython 3.13.5/Linux, python3 -I -S -B witness.py, exit 0, 4/4 PASS: scope is absent from the caller signature; nested contexts get distinct canonical absolute mode-0700 paths; cleanup order is checked; guard refusal prevents scope creation/binding; binder failure releases the scope. M06 consumed the exact terminal; it did not rerun these tests.
 
-This supersedes the earlier finding only for the existence of a controller-owned scope-generation helper. It is a meaningful candidate correction to the old scope-generation seam.
+The helper does contain a controller-owned scope-generation fragment, as already recorded by the prior M06 recheck. This receipt does not change the main-branch finding or the integrated F29 status.
 
 ## Challenge and remaining limits
 
@@ -48,7 +54,7 @@ This supersedes the earlier finding only for the existence of a controller-owned
 ## Decision and next action
 
 - PASS within the narrow source-derived scope: M04 now has a helper that generates a private, unique, controller-owned registry-scope path and maintains its lifetime around the binder context.
-- Supersede BLOCK_M04_UNIQUE_REGISTRY_SCOPE_NOT_PROVIDED only for this helper's scope-generation seam.
+- Do not supersede BLOCK_M04_UNIQUE_REGISTRY_SCOPE_NOT_PROVIDED on main; the helper remains a non-main candidate already consumed by the prior M06 recheck.
 - Keep UNKNOWN on exact pinned native registry identity and actual registry scope semantics.
 - Keep BLOCK on trusted M03 lease/scope source and native binder-plus-M06-CAS composition.
 - PARK native binder execution and F29 integration until the M03 trusted scope interface, M04 synthetic admission, exact pinned registry, and combined CAS/cleanup/concurrency witness are available.
