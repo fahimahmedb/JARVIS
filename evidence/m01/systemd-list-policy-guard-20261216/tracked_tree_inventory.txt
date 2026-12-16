@@ -1,0 +1,21 @@
+M01 — tracked systemd path inventory (read-only)
+
+Repository: fahimahmedb/JARVIS
+Main commit: 145d75fae0bf186dba8513878f3a77cf1e903da2
+Recursive Git tree: 60a31ca54448c959b82eb46f2a3efa9147de98dc
+API result: truncated=false; entries=1029; symlink entries (mode 120000)=0
+
+Tracked deployment unit files:
+- deploy/systemd/jarvis-oracle.service — blob e51f3c0b0c79c14136cf5a3c15171c80fdeea22b
+- deploy/systemd/jarvis-oracle.timer — blob 0e25a087894f8f706ddac059f0e830633ba0b5ed
+
+Tracked path matches in this complete tree:
+- *.wants/*: 0
+- *.requires/*: 0
+- *.service.d/*: 0
+- *.timer.d/*: 0
+- symlink entries: 0
+
+Interpretation: no tracked .wants/.requires links, systemd service/timer drop-in paths, or symlink aliases were found in this repository tree at the pinned main commit. This does not inspect Oracle's filesystem, generator output, external configuration, untracked files, or live host state. Those remain UNKNOWN.
+
+No checkout, host, service manager, process, permission, token, STOP, deployment, installation, or activation was touched.

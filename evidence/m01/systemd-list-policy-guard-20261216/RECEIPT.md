@@ -34,9 +34,14 @@ Artifacts:
 - Test source SHA-256: `b56717ce6ed59d54fe7a81f3751ed15a970a4ec24074c2adfffbe0df86172f26`; Git blob: `12efbde64fcb32593793d9d7d1248431b1a0ebb9`.
 - Test log SHA-256: `0faaff9081c39003f6b56f84b1561db73d4d8c362a6e13648db1a079a29adae3`; Git blob: `83e27017e489859a42f3cf1fbbd7959977ea9e79`.
 
+## Additional tracked-tree evidence
+
+- Inventory artifact: `tracked_tree_inventory.txt`, Git blob `4f70c00ab51349afc912e57414838946bcfa4000`, SHA-256 `f5cc47de1d13590ac3fcf79898a5961376454fbe5eaf12aaf80fa4d63477d136`.
+- Main advanced after branch creation; the evidence branch remains based on `e8239282b9079ddfd8e842b8fc21d8a1805751b3`. At the latest comparison, branch `fbe0b5835b55b937e31ea2a6715cebef7b9a27ac` was 3 commits ahead / 5 behind current main. No rebase or merge was performed.
+
 ## Challenge, limits and decision
 
-The known PR #101 list-valued bypass was reused from its existing receipt, not rerun. The new fixture covers the missing list-member and line-continuation cases. This does not constitute a complete systemd parser, a product test, an independent review, or proof that no other activation path exists. The guard is scoped to the six unit-level activation directives above. Aliases, symlinks, `.requires/`/`.wants/` directories, drop-ins, external scripts, and live host state remain outside this fixture. Oracle host state remains `UNKNOWN`.
+The known PR #101 list-valued bypass was reused from its existing receipt, not rerun. The new fixture covers the missing list-member and line-continuation cases. This does not constitute a complete systemd parser, a product test, an independent review, or proof that no other activation path exists. The guard is scoped to the six unit-level activation directives above. A complete tracked-tree scan at main `145d75fae0bf186dba8513878f3a77cf1e903da2` (tree `60a31ca54448c959b82eb46f2a3efa9147de98dc`, 1029 entries, not truncated) found zero symlinks, zero `.wants/`/`.requires/` paths, and zero `.service.d/`/`.timer.d/` drop-in paths; the only tracked deployment units are the pinned service and timer above. Oracle's filesystem, generator output, untracked files, external configuration, and live host state remain outside the scan and `UNKNOWN`. Oracle host state remains `UNKNOWN`.
 
 No PR branch, `main`, runtime, Oracle, Quant, service, process, permission, token, secret, quota, STOP, deployment, installation, activation, or cost was changed. No new access was used.
 
