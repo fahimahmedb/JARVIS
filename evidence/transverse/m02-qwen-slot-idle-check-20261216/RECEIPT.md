@@ -26,12 +26,13 @@ https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
 ## Test actually executed
 
 - Environment: CPython 3.13.5, Linux 6.18.64 x86_64.
-- Command: `python3 -I -S -B witness.py`; exact committed witness executed, its Git blob readback matches `149b55bc003fa7c21909e95177524544af3baf23`.
+- Command: `python3 -I -S -B witness.py`, run from the isolated directory containing the exact committed witness; Git blob readback matches `149b55bc003fa7c21909e95177524544af3baf23`.
 - Fixture A: one slot, `n_ctx=65536`, `is_processing=false` → ACCEPTED.
 - Fixture B: one slot, `n_ctx=65536`, `is_processing=true` → ACCEPTED.
 - Exit: 0. No HTTP, local model, Qwen inference, Hermes, process, service, Oracle, Quant, credential, or project runtime was touched.
 - Witness SHA-256: `cd8f9c9a7f813d81a618b8566b42ca8ab21f7892a69c8e482f9157ec932f9d9d`.
 - Terminal SHA-256: `afd5655f263ef9f8c506c5ff004fd25ffebe8d9c4f8a6a74e75b8f7c215125ad`.
+- `sha256sum -c SHA256SUMS`: 2/2 OK; local Git blob IDs for witness and terminal match the exact remote blob readback.
 
 ## Scope and limits
 
