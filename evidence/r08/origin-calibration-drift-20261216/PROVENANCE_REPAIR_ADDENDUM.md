@@ -19,7 +19,7 @@ Disposition : `PASS_SCOPE_ORIGIN_CALIBRATION_HASH_METADATA_RECONCILIATION` / `NO
 ## Correction minimale publiée
 
 - `source-pins.json` ne change que les deux métadonnées ci-dessus : SHA-256 réel de `PRE_REGISTERED.json`, taille et SHA-256 réels de l'archive base64. Les Git blobs du pré-enregistrement, du témoin et du loader restent identiques.
-- `SHA256SUMS` met à jour les entrées `PRE_REGISTERED.json`, `witness.py.gz.b64` et `source-pins.json), puis ajoute ce présent addendum. Les sept autres entrées antérieures restent inchangées.
+- `SHA256SUMS` met à jour les entrées `PRE_REGISTERED.json`, `witness.py.gz.b64` et `source-pins.json`, puis ajoute ce présent addendum. Les sept autres entrées antérieures restent inchangées.
 - Le terminal historique conserve le payload décompressé `374bb3c4deca0b9f9ebc22fd7cbc0efcdf4cc653106b0215fd36d2407093767f`. Le loader utilise `.strip()` avant le décodage base64. Cette réparation ne rejoue ni le loader ni le témoin scientifique et ne requalifie pas leur exécution.
 
 ## Limites et décision
