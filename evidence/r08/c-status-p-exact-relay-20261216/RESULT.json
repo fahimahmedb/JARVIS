@@ -1,0 +1,311 @@
+{
+  "pins": [
+    "db8279be911dbcf1dfa57540f765c552616f212d",
+    "a26484cd523157538ef7d4996d561165d7a48986",
+    "38ae7a10750f7ef116dfcd14f32eae221da7427d"
+  ],
+  "adapter": "ce9c660acaee49c25319e51682c1744c9d40066a",
+  "witness": "5d1b144643c5a1d88133fb265c483d90d18d6f47",
+  "oracle": "9bd33afb3af8e6f7b40d9e731ed372538d1b0f4c",
+  "engine": "ECMAScript V8 isolate",
+  "tests": [
+    {
+      "name": "CPython Fraction 1/0",
+      "pass": true,
+      "actual": {
+        "p": 0.95,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 1/1",
+      "pass": true,
+      "actual": {
+        "p": 1,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 2/1",
+      "pass": true,
+      "actual": {
+        "p": 0.9975,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 20/0",
+      "pass": true,
+      "actual": {
+        "p": 0.3584859224085422,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 58/0",
+      "pass": true,
+      "actual": {
+        "p": 0.051046868683603405,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 59/0",
+      "pass": true,
+      "actual": {
+        "p": 0.048494525249423236,
+        "below": true
+      }
+    },
+    {
+      "name": "CPython Fraction 64/1",
+      "pass": true,
+      "actual": {
+        "p": 0.16392123971171785,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 128/3",
+      "pass": true,
+      "actual": {
+        "p": 0.11267670131110887,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 256/7",
+      "pass": true,
+      "actual": {
+        "p": 0.055444273821664794,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 512/0",
+      "pass": true,
+      "actual": {
+        "p": 3.930844897840412e-12,
+        "below": true
+      }
+    },
+    {
+      "name": "CPython Fraction 512/15",
+      "pass": true,
+      "actual": {
+        "p": 0.01501254163700269,
+        "below": true
+      }
+    },
+    {
+      "name": "CPython Fraction 512/256",
+      "pass": true,
+      "actual": {
+        "p": 1,
+        "below": false
+      }
+    },
+    {
+      "name": "CPython Fraction 512/512",
+      "pass": true,
+      "actual": {
+        "p": 1,
+        "below": false
+      }
+    },
+    {
+      "name": "above exact threshold",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "below exact threshold",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "null descriptive",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "baseline accepts wrong status",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "wrong status",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "wrong p same side",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "missing p",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "no avoided null",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          0,
+          1
+        ],
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "no avoided numeric",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "critical null",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": true,
+        "coverage": [
+          0,
+          1
+        ],
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "critical numeric",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "loss numeric veto",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": true,
+        "coverage": [
+          59,
+          60
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "spurious veto",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    }
+  ],
+  "passed": 26,
+  "total": 26
+}
