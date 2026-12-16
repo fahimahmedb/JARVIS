@@ -1,0 +1,50 @@
+{
+  "protocol_id": "R08-G01-WITNESS-PRESERVATION-STRESS-20261216",
+  "status": "PRE_REGISTERED",
+  "source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "source_blobs": {
+    "astra2/resources.py": "f73922d7ad2033780583259e5c3887067f3775cd",
+    "astra3/team.py": "e473156d8d909c3ccc307eb9da928b2ab7ab143e",
+    "astra2/strategy.py": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+    "astra2/reasoning.py": "01077c32daca298831cd6ad26a8d795e6fe630c6",
+    "astra2/evidence.py": "137383196ff4c4dc61f27bf937859edf06decdf5"
+  },
+  "test_cases": [
+    {
+      "id": "composition-three-dependent-pairs",
+      "tasks": 6,
+      "feasible_assignments": 64,
+      "top_score_witnesses": 27,
+      "baseline_expected": "one-survivor",
+      "candidate_expected": "PREFERENCE_REQUIRED:27"
+    },
+    {
+      "id": "maximum-witness-bound",
+      "tasks": 6,
+      "bids_per_task": 4,
+      "feasible_assignments": 4096,
+      "candidate_expected": "4096-witnesses; order-invariant"
+    },
+    {
+      "id": "outside-contract",
+      "tasks": 7,
+      "candidate_expected": "UNKNOWN"
+    }
+  ],
+  "candidate_contract": {
+    "max_tasks": 6,
+    "max_bids_per_task": 4,
+    "max_witnesses": 4096,
+    "max_score_vectors": 256,
+    "overflow": "UNKNOWN",
+    "duplicate_witnesses": "deduplicate-exact-options",
+    "ordering": "deterministic-lexical"
+  },
+  "non_goals": [
+    "No change to team.choose",
+    "No M03 source modification",
+    "No main or ETAT update",
+    "No model/runtime/Oracle/Quant access",
+    "No integration, adoption or qualification"
+  ]
+}
