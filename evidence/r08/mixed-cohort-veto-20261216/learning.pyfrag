@@ -1,0 +1,49 @@
+CONTRACT="independent-positive-integer-value-v1"
+VOCAB=frozenset({"disagree","equal","slack","fills","tight","loose","single",
+                 "several","expensive","small_items","tie_ratio","no_tie","close","spread"})
+
+
+def digest(value):
+    return sha256(json.dumps(value,ensure_ascii=True,sort_keys=True,
+                             separators=(",",":"),allow_nan=False).encode()).hexdigest()
+
+
+def evidence_key(rows):
+    return digest([asdict(e) | {"features":sorted(e.features)} for e in rows])
+
+
+def learn(rows):
+    discovery=derive(rows,CONTRACT,VOCAB)
+    usable=sum(e.contract==CONTRACT and not e.human_hint and not e.exposed for e in rows)
+    eligible=[(-len(r["wins"]),r["support"],r["when"],i)
+              for i,r in enumerate(discovery["candidates"]) if 2*r["support"]<=usable]
+    if not eligible:
+        return dict(status="NO_RULE",promotion=False)
+    _,_,when,index=min(eligible)
+    seal_id=digest([CONTRACT,evidence_key(rows),when])
+    return dict(status="HYPOTHESIS_ONLY",discovery=discovery,index=index,when=when,
+                pin=seal_id,promotion=False)
+
+
+def tail(n, errors, tolerance):
+    """Exact lower tail for H0: error probability >= tolerance. Independent fixed cases."""
+    require(natural(n) and 0<n<=512 and natural(errors) and errors<=n
+            and type(tolerance) is Fraction and 0<tolerance<1)
+    a,b=tolerance.numerator,tolerance.denominator
+    return Fraction(sum(comb(n,k)*a**k*(b-a)**(n-k) for k in range(errors+1)),b**n)
+
+
+def validate(train,locked,holdout,*,independent,frozen):
+    require(type(locked) is dict and locked.get("status")=="HYPOTHESIS_ONLY")
+    require(learn(train)==locked,"unfrozen discovery")
+    metrics=transfer(locked["discovery"],locked["index"],holdout)
+    avoided=[e for e in holdout if not e.features.issuperset(locked["when"])]
+    errors=sum(not e.baseline or e.critical for e in avoided)
+    eligible=bool(avoided) and independent is True and frozen is True and not metrics["critical"]
+    p=tail(len(avoided),errors,Fraction(1,20)) if eligible else None
+    return dict(**metrics,avoided=len(avoided),unsafe_skips=errors,
+                conditional_p=float(p) if p is not None else None,
+                status="VETO" if metrics["critical"] or metrics["losses"] else
+                       "DESCRIPTIVE" if p is None else
+                       "BELOW_5PCT_ON_ASSUMPTIONS" if p<=Fraction(1,20) else "NOT_ESTABLISHED")
+

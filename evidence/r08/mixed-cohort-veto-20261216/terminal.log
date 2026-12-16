@@ -1,0 +1,8 @@
+Python 3.13.5
+PIN learning.pyfrag b309c414a7574c3353586c3f979a07d4dd4b4063
+PIN evidence.pyfrag 2017400e576fdba875828985c008c2f082e07ab8
+PIN strategy.pyfrag b87b73c18389157c0b8dd3d2f1ace903921c953e
+{"applied": 2, "avoided": 58, "case": "denominator_trap", "losses": 0, "n": 60, "p": 0.051046868683603405, "promotion": false, "status": "NOT_ESTABLISHED", "unsafe_skips": 0, "wrong_total_p": 0.04606979898695208}
+{"applied": 1, "avoided": 59, "case": "veto_over_p", "losses": 1, "n": 60, "p": 0.048494525249423236, "promotion": false, "status": "VETO", "unsafe_skips": 0, "wrong_total_p": 0.04606979898695208}
+{"applied": 1, "avoided": 59, "case": "positive_control", "losses": 0, "n": 60, "p": 0.048494525249423236, "promotion": false, "status": "BELOW_5PCT_ON_ASSUMPTIONS", "unsafe_skips": 0, "wrong_total_p": 0.04606979898695208}
+RESULT=PASS 3/3 mixed cohort cases; no promotion
