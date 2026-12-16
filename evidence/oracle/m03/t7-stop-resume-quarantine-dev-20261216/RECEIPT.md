@@ -45,7 +45,7 @@ Les deux tests STOP existants sont ajustés : le test global exige le refus du w
 - Terminal : blob `b412c9c231f1056e55f9f2bb09d2dba69f8526ba`, SHA-256 `e38519808cec5a1599000e93de55dc1a59cd32a9cd2881c01924814ef29a053d`.
 - Runtime : CPython 3.13.5.
 - Commande : `python -I -S -B m03_t7_stop_quarantine_witness.py`.
-- Résultat : 4/4 PASS, exit 0.
+- Résultat : 5/5 PASS, exit 0.
 - Cas : reproduction du double claim avec l'ancien SQL ; quarantaine globale ; quarantaine limitée au projet avec B encore sélectionnable ; refus de finalisation du worker périmé ; effet déjà en vol après STOP non rejoué après RESUME.
 
 Le témoin est un modèle SQLite réduit utilisant le SQL de transition STOP et une sélection PENDING simplifiée, avec un ledger d'effet synthétique et une garde de finalisation source-shaped. Il ne charge pas le package produit et ne constitue pas un test de bout en bout.
@@ -60,8 +60,17 @@ Le témoin est un modèle SQLite réduit utilisant le SQL de transition STOP et 
 
 ## Vérification du diff
 
-Au HEAD de main `145d75fae0bf186dba8513878f3a77cf1e903da2`, la branche est 4 commits ahead / 0 behind. Diff exact : `jarvis/core.py`, `tests/test_core.py`, `witness.py`, `terminal.log`, `RECEIPT.md`. Aucun `ETAT.md`, MANDAT, AGENTS, ROADMAP, modèle, dashboard ou configuration runtime modifié.
+À la base exacte main `145d75fae0bf186dba8513878f3a77cf1e903da2`, le compare GitHub donne 8 commits ahead / 0 behind au HEAD `3add8f8a86ec2ad7b18ee02ab03a54b97b07213f`. Diff exact : `jarvis/core.py`, `tests/test_core.py`, `witness.py`, `terminal.log`, `RECEIPT.md`. Aucun `ETAT.md`, MANDAT, AGENTS, ROADMAP, modèle, dashboard ou configuration runtime modifié.
 
 ## Prochaine action
 
 Faire exécuter `tests/test_core.py` puis la suite package dans un checkout isolé, challenger le chemin de lease-expiry et la frontière d'effet en vol, puis obtenir une revue indépendante. Ne pas merger ni promouvoir avant ces gates. Ne jamais réadmettre automatiquement une tâche BLOCK sans preuve de réconciliation de son effet.
+
+
+## Addendum — réconciliation du reçu et de la branche (16 décembre 2026)
+
+Correction documentaire, sans réexécution : le témoin exact blob `2b1a9427205b686d1bf9b194093302c29caa7328` contient cinq méthodes `test_*`, et le terminal exact blob `b412c9c231f1056e55f9f2bb09d2dba69f8526ba` rapporte `Ran 5 tests`, `OK`, `EXIT=0`. La ligne de résultat ci-dessus est corrigée de 4/4 à **5/5 PASS**. Les cinq méthodes sont : `test_legacy_stop_resume_reproduces_second_claim`, `test_fixed_global_stop_quarantines_ambiguous_task_and_preserves_B`, `test_fixed_project_stop_quarantines_only_project_A`, `test_stale_worker_cannot_finalize_after_quarantine`, `test_inflight_effect_after_stop_is_not_replayed`. Aucun test n'a été rejoué pour cet addendum.
+
+Réconciliation de fraîcheur au main courant observé `7371865f2f9809669865ebc14bfbd9c532bd1123` : le compare GitHub entre ce main et le HEAD PR106 `3add8f8a86ec2ad7b18ee02ab03a54b97b07213f` donne **8 commits ahead / 19 behind** ; chemins du delta : `evidence/oracle/m03/t7-stop-resume-quarantine-dev-20261216/RECEIPT.md`, `evidence/oracle/m03/t7-stop-resume-quarantine-dev-20261216/terminal.log`, `evidence/oracle/m03/t7-stop-resume-quarantine-dev-20261216/witness.py`, `jarvis/core.py`, `tests/test_core.py`. Le compare par rapport à la base historique `145d75fae0bf186dba8513878f3a77cf1e903da2` reste 8 ahead / 0 behind. PR106 est toujours OPEN/DRAFT, non fusionnée ; l'API renvoie `mergeable=null` / `unknown`, sans reviewer demandé. Cette propriété Git ne vaut ni revue, ni test complet, ni admission. Aucun rebase ni merge.
+
+Limites inchangées : `Store.claim` peut encore réadmettre un bail expiré ambigu ; `tests/test_core.py` et la suite package restent NON_EXECUTED ; l'effet déjà en vol n'est pas annulé par ce patch. `PARK_T7_FULL_ADOPTION_PENDING_LEASE_EXPIRY_AND_PROTECTED_EFFECT_RECONCILIATION` demeure. Cet addendum ne modifie que `RECEIPT.md`, aucun code, STOP, droit, service, runtime, Oracle, Quant ou activation.
