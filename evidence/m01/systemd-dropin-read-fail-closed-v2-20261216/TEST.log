@@ -1,0 +1,42 @@
+M01_SYSTEMD_DROPIN_READ_FAIL_CLOSED_V2=PASS_SCOPED
+
+SOURCE PINS
+- Parent PR #115 exact head: 7d9a9304d4dbeb8c54e2f1ed241a1f4fe40e1804
+- Parent helper blob (PR115): 4cd9473aedd25b2577fb3869e45054e106c1181c
+- Corrected helper blob: c24d01199b4e40a9521f8e0f29558f5cd44415ad
+- PR115 intermediate-alias and symlink-directory changes preserved.
+
+FINDING
+- PR115 still swallowed OSError/ValueError while resolving/enumerating unit/drop-in paths and converted OSError/UnicodeError from read_text into [].
+- The earlier root-vs-restricted-UID source-slice counterexample is reused, not replayed: an unreadable root-owned drop-in was invisible to the restricted checker while systemctl --root as root consumed Also= and created the Quant enablement link.
+- The PR115 source blob was read directly and the same fail-open handlers were confirmed present. No claim that the original counterexample was re-executed against PR115.
+
+MINIMAL CORRECTION
+- resolve_unit now skips only FileNotFoundError; other path/permission errors propagate.
+- unit_dropins now uses lstat/stat to distinguish missing paths, preserves the systemd rule that symlinked .service.d directories are ignored, and propagates traversal/read-path errors.
+- Symlinked .conf files in real drop-in directories remain resolved.
+- install_also_values propagates OSError/UnicodeError instead of returning an empty dependency list.
+- --check catches inspection errors, emits INSTALL_ALSO_GRAPH_CHECK_ERROR, and returns exit 2.
+- Two mocked unreadable-directory/file cases added to the existing helper self-test.
+
+POST-CORRECTION SOURCE-SLICE TESTS
+- Python compile on the local source-slice harness: PASS.
+- Unreadable drop-in directory -> exit 2: PASS.
+- Unreadable drop-in file -> exit 2: PASS.
+- Readable target-positive -> exit 0: PASS.
+- Readable safe-negative -> exit 1: PASS.
+- Symlinked .service.d directory ignored: PASS.
+- Symlinked .conf inside a real directory followed: PASS.
+- Result: 6/6 source-slice assertions PASS.
+- The existing PR115 intermediate-alias reproducer result 4/4 is reused without replay.
+- The exact full helper self-test (17 cases) and maintained test script were NOT executed against a byte-for-byte local copy of the complete helper. A reconstructed full-file copy with a Git blob mismatch is not accepted as exact-source evidence.
+
+LIMITS
+- DEV/fixture checker only; not production enforcement.
+- No live Oracle host, installed drop-in, systemd manager, service, timer, Quant process, network, token, secret, permission, deployment, merge, or activation touched.
+- No proof that the tested drop-in patterns exist on Oracle.
+- No additional cost.
+
+DECISION
+PASS_SCOPE_M01_SYSTEMD_DROPIN_READ_FAIL_CLOSED_SOURCE_SLICE_6_6
+PARK_FULL_HELPER_SELF_TEST_AND_PR115_REVIEW
