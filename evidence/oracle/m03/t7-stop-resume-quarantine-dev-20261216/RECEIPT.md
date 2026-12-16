@@ -41,18 +41,19 @@ Les deux tests STOP existants sont ajustés : le test global exige le refus du w
 
 ## Témoin ciblé exécuté
 
-- Script : blob `4c18dd7b5aea2046d32f5fd99a0e663a8921d5f7`, SHA-256 `1d275b0e8d31b7928186fb2bc1312451c893659b91164e526a93a7fae4f312db`.
-- Terminal : blob `6d739f81953c19f3883ed46a9493927939ad358d`, SHA-256 `5230044cc135118f6cd30aab2c1f637bda005078a660059541691ed4cce69e5e`.
+- Script : blob `2b1a9427205b686d1bf9b194093302c29caa7328`, SHA-256 `9fd435f1c4c1fda93fe677b5af11fedf69bed9c92689983a3fe5d8ca10dabf52`.
+- Terminal : blob `b412c9c231f1056e55f9f2bb09d2dba69f8526ba`, SHA-256 `e38519808cec5a1599000e93de55dc1a59cd32a9cd2881c01924814ef29a053d`.
 - Runtime : CPython 3.13.5.
 - Commande : `python -I -S -B m03_t7_stop_quarantine_witness.py`.
 - Résultat : 4/4 PASS, exit 0.
-- Cas : reproduction du double claim avec l'ancien SQL ; quarantaine globale ; quarantaine limitée au projet avec B encore sélectionnable ; invalidation du worker périmé et préservation d'un reçu antérieur.
+- Cas : reproduction du double claim avec l'ancien SQL ; quarantaine globale ; quarantaine limitée au projet avec B encore sélectionnable ; refus de finalisation du worker périmé ; effet déjà en vol après STOP non rejoué après RESUME.
 
-Le témoin est un modèle SQLite réduit utilisant le SQL de transition STOP et une sélection PENDING simplifiée, avec un ledger d'effet synthétique. Il ne charge pas le package produit et ne constitue pas un test de bout en bout.
+Le témoin est un modèle SQLite réduit utilisant le SQL de transition STOP et une sélection PENDING simplifiée, avec un ledger d'effet synthétique et une garde de finalisation source-shaped. Il ne charge pas le package produit et ne constitue pas un test de bout en bout.
 
 ## Challenge et limites
 
 - **Contre-exemple conservateur :** un bail LEASED peut être bloqué même si aucun effet n'a commencé. Le Store ne possède pas de preuve durable permettant de distinguer « effet non commencé » de « effet réalisé sans reçu ». Le choix fail-closed réduit donc la vivacité ; aucune réadmission automatique n'est autorisée.
+- **Limite d'arrêt en vol :** ce correctif ne peut pas annuler un effet externe déjà en cours après l'acquisition du bail. Il invalide la finalisation et empêche le rejeu après RESUME ; l'exécuteur réel doit aussi vérifier STOP à la frontière d'effet. Aucun mécanisme d'annulation ni ledger protégé n'est ajouté ici.
 - **Autre chemin T7 toujours ouvert :** `Store.claim` remet encore à `PENDING` un bail expiré lorsque le plafond de tentatives n'est pas atteint. Ce chemin peut également réadmettre un effet ambigu. Il n'est pas modifié ici ; le corriger proprement exige un contrat de réconciliation/idempotence ou une preuve durable que l'effet n'a pas commencé.
 - Le test `tests/test_core.py` modifié n'a pas été exécuté dans ce runtime ; le checkout complet et la suite package ne sont pas disponibles ici. Aucun `py_compile` du package ni test complet n'est revendiqué.
 - `PARK_T7_ADOPTION` reste donc en vigueur pour le jalon T7 complet, malgré la fermeture du seul chemin STOP/RESUME dans ce candidat DEV.
@@ -63,4 +64,4 @@ Au HEAD de main `145d75fae0bf186dba8513878f3a77cf1e903da2`, la branche est 4 com
 
 ## Prochaine action
 
-Faire exécuter `tests/test_core.py` puis la suite package dans un checkout isolé, challenger le chemin de lease-expiry et obtenir une revue indépendante. Ne pas merger ni promouvoir avant ces gates. Ne jamais réadmettre automatiquement une tâche BLOCK sans preuve de réconciliation de son effet.
+Faire exécuter `tests/test_core.py` puis la suite package dans un checkout isolé, challenger le chemin de lease-expiry et la frontière d'effet en vol, puis obtenir une revue indépendante. Ne pas merger ni promouvoir avant ces gates. Ne jamais réadmettre automatiquement une tâche BLOCK sans preuve de réconciliation de son effet.
