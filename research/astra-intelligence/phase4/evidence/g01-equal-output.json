@@ -1,0 +1,26 @@
+{
+  "pairs": {
+    "options": 27,
+    "identical": true,
+    "peak_python": {
+      "r08_excerpt": 231880,
+      "full_shared": 213664
+    },
+    "median_ns": {
+      "r08_excerpt": 12425981.5,
+      "full_shared": 10211014.5
+    }
+  },
+  "maximum": {
+    "options": 4096,
+    "identical": true,
+    "peak_python": {
+      "r08_excerpt": 2856266,
+      "full_shared": 1271546
+    },
+    "median_ns": {
+      "r08_excerpt": 39450208.5,
+      "full_shared": 40770080.5
+    }
+  }
+}

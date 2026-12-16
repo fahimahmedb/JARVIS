@@ -1,0 +1,14 @@
+test_cache (test_resources.Resources.test_cache) ... ok
+test_division (test_resources.Resources.test_division) ... ok
+test_host (test_resources.Resources.test_host) ... ok
+test_verbatim (test_resources.Resources.test_verbatim) ... ok
+test_calibration_inconclusive_adverse_or_unfrozen (test_team.Team.test_calibration_inconclusive_adverse_or_unfrozen) ... ok
+test_dependent_deliverables_and_capacity (test_team.Team.test_dependent_deliverables_and_capacity) ... ok
+test_new_names_do_not_supply_independence (test_team.Team.test_new_names_do_not_supply_independence) ... ok
+test_strongest_solo_joint_and_review_charges (test_team.Team.test_strongest_solo_joint_and_review_charges) ... ok
+test_two_independent_witnesses_despite_bridge (test_team.Team.test_two_independent_witnesses_despite_bridge) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK

@@ -20,3 +20,30 @@ Suite de la [passation III](../phase3/HANDOFF.md) sur la branche de recherche `r
 | R09 | [Cycle synthétique et temps partiels](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7777903106). Mesurer localement et distinguer coûts d’assemblage, de calcul et d’action. |
 
 **D01 · NEEDS_NATIVE_QUALIFICATION / PARK.** Le terminal attendu de #7720651137 est arrivé. [R08 a déjà réconcilié le transport](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7720704941). Ni le verrou par observateur ni le contrôle EXPECTED d’un canari ne démontrent la consommation transactionnelle d’une tentative et la remise indépendante du verdict à Hermes. Aucun changement de `jarvis/` ou `tools/` sur main entre les deux coupes. Aucun raccord attesté repéré dans les preuves du delta. Garder [turn.review](../phase3/astra3/turn.py) et son test de concurrence existants. Reprendre uniquement sur une primitive et une permission effectives. Aucune nouvelle file.
+
+## G01 · M03 avec M06, R08, M01 · REPAIR READY_FOR_INTEGRATION en DEV
+
+[Plan antérieur](PLAN.md) `394c59c0`. Sources S19–21, S37. Le [correctif réversible](patches/assignment.patch) pour `phase2/astra2/resources.py::assign` applique les groupes de solutions de R08 sur le module complet. Les identités d’une même offre sont partagées entre affectations. Le tri sert uniquement à reproduire la sortie. Chaque affectation distincte d’un profil non dominé reste disponible. Un nom ne tranche aucune préférence. La borne structurelle est 4⁶. Au-delà de 256 vecteurs distincts, UNKNOWN est maintenu.
+
+| Sortie DEV | [Référence](evidence/g01-before.json) | [Candidat](evidence/g01-after.json) |
+|---|---:|---:|
+| Affectations omises sur 2 213 attendues | 560 | 0 |
+| Tableaux sur 1 000 où l’inversion change l’ensemble | 290 | 0 |
+| Options erronées, dupliquées | 0, 0 | 0, 0 |
+| Tableaux sans solution | 96 | 96 |
+| Avis lié aux parents synthétiques favorables sur trois paires | CONSIDER_TEAM selon l’ordre | PREFERENCE_REQUIRED, 27 choix |
+| Cas maximal, options rendues | 1 | 4 096 |
+| Même cas, médiane locale et pic Python | 35,3 ms et 316 ko | 42,3 ms et 1 272 ko |
+
+Inverser les entrées recalcule ici la signature de chaque politique avant le test. Même correctement liée à ses 256 parents synthétiques, une politique ne justifie pas une préférence entre les 27 alternatives. Le cas unique conserve CONSIDER_TEAM. Perte de capacité face à la composition attendue, UNKNOWN. Origines partagées, revue requise. Aucune délégation. Le [contraste secondaire](evidence/g01-equal-output.json) rend les mêmes options que l’extrait R08. Pour 4 096, pic Python 1,27 contre 2,86 Mo, médiane 40,8 contre 39,5 ms. Huit mesures par variante en ordre alterné et deux pics séparés. Les chemins de validation de l’extrait et du module entier diffèrent. Aucune attribution causale du temps à la seule optimisation. Coûts Hermes et humains inconnus. Le cas extrême reste trop volumineux pour l’insérer tel quel dans le contexte du modèle.
+
+Depuis ce dossier, avec le dépôt complet, CPython 3.12 et Git, lancer séparément les commandes suivantes.
+
+```sh
+python3 -I -B trial_g01.py reference
+python3 -I -B trial_g01.py candidate
+python3 -I -B compare_g01.py
+python3 -I -B check.py test_assignment
+```
+
+[9 régressions II–III](evidence/g01-regression.log) sur copie corrigée et 4 contrôles de composition. [Harnais](lab.py) avec empreintes des modules R08, application puis inversion et comparaison octet par octet. M03 peut reprendre le diff sur une **copie** au blob `f73922d7ad2033780583259e5c3887067f3775cd` et vérifier la préférence du décideur avant toute intégration. Retrait avec `git apply -R` dans cette copie. L’avis de III et `bound_choose` restent inchangés. Adoption S03, effet comportemental et revue indépendante du correctif restent PARK.

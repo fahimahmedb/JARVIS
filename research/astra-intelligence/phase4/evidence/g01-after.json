@@ -1,0 +1,91 @@
+{
+  "variant": "candidate",
+  "synthetic": true,
+  "checks": {
+    "tied": {
+      "status": "PREFERENCE_REQUIRED",
+      "team": null,
+      "options": 27
+    },
+    "reversed": {
+      "status": "PREFERENCE_REQUIRED",
+      "team": null,
+      "options": 27
+    },
+    "unique": {
+      "status": "CONSIDER_TEAM",
+      "team": [
+        [
+          "t0",
+          "a",
+          "do"
+        ],
+        [
+          "t1",
+          "a",
+          "do"
+        ],
+        [
+          "t2",
+          "d",
+          "do"
+        ],
+        [
+          "t3",
+          "d",
+          "do"
+        ],
+        [
+          "t4",
+          "g",
+          "do"
+        ],
+        [
+          "t5",
+          "g",
+          "do"
+        ]
+      ],
+      "options": 0
+    },
+    "critical": "KEEP_SOLO",
+    "stale": "UNKNOWN",
+    "stopped": "STOP",
+    "alias": "RECONCILE_ORIGINS",
+    "no_solo": "NO_SOLO_COMPARISON",
+    "capacity": "UNKNOWN",
+    "repeat": "UNKNOWN",
+    "max_options": 4096,
+    "overflow": "UNKNOWN"
+  },
+  "sweep": {
+    "tables": 1000,
+    "missing": 0,
+    "extra": 0,
+    "duplicate": 0,
+    "reversed_diff": 0,
+    "lost_tables": 0,
+    "frontier": 2213,
+    "blocked": 96
+  },
+  "local_cost": {
+    "unique": {
+      "median_ns": 266242,
+      "samples": 31,
+      "python_peak": 24736,
+      "options": 1
+    },
+    "pairs": {
+      "median_ns": 9530950,
+      "samples": 13,
+      "python_peak": 213648,
+      "options": 27
+    },
+    "maximum": {
+      "median_ns": 42341402,
+      "samples": 9,
+      "python_peak": 1271530,
+      "options": 4096
+    }
+  }
+}

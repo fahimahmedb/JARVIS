@@ -1,0 +1,37 @@
+--- a/research/astra-intelligence/phase2/astra2/resources.py
++++ b/research/astra-intelligence/phase2/astra2/resources.py
+@@ -185,6 +185,9 @@
+             ):
+                 pool.append(b)
+         choices.append(pool)
++    # Keep one shared identity per bid. The hard domain caps witnesses at 4**6.
++    identities = {(k, b.producer, b.method): (k, b.producer, b.method)
++                  for k, pool in zip(keys, choices) for b in pool}
+     alternatives = {}
+     for team in product(*choices):
+         people = tuple(b.producer for b in team)
+@@ -201,19 +204,20 @@
+         if fits(envelope, reserve, cost):
+             # Quality is compared for each deliverable, not averaged.
+             score = tuple(b.quality_floor for b in team) + tuple(-x for x in cost)
+-            witness = tuple((k, b.producer, b.method) for k, b in zip(keys, team))
+-            alternatives.setdefault(score, (witness, cost, transfers))
++            witness = tuple(identities[k, b.producer, b.method] for k, b in zip(keys, team))
++            alternatives.setdefault(score, set()).add((witness, cost, transfers))
+     if not alternatives:
+         return dict(status="BLOCK", execution_authorized=False)
+     # Bound quadratic frontier work. Never silently truncate a comparison.
+     if len(alternatives) > 256:
+         return dict(status="UNKNOWN", execution_authorized=False)
+-    scores = {str(i): s for i, s in enumerate(alternatives)}
++    scores = {str(i): s for i, s in enumerate(sorted(alternatives))}
+     best = frontier(scores)
+     return dict(
+         status="DEV_ADVICE",
+         execution_authorized=False,
+-        options=[alternatives[scores[x]] for x in best],
++        options=[option for x in best for option in sorted(alternatives[scores[x]])],
++        feasible_witnesses=sum(map(len, alternatives.values())),
+         feasible_vectors=len(scores),
+     )
+ 
