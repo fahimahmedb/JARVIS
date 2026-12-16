@@ -953,6 +953,12 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 - Revue : A (origin) seulement avec provenance prouvant l'indépendance des parents même si family coïncide ; B (family/cluster) seulement avec agrégation intra-family, disjonction et poids cibles préenregistrés ; C (UNKNOWN/descriptif) est le seul statut défendable maintenant. Même si A ou B est prouvé, population cible, endpoint, résumé et pondération de l'estimand restent à fixer séparément. La proposition est un bon cadrage, pas un contrat complet ni une décision OWNER/M02.
 - M02/OWNER conserve la décision. Pas de p-value interprété comme inférence ni promotion tant que l'unité et sa base ne sont pas admises. Revue M06 de rôle, mais pas review GitHub par identité distincte. Aucun test, code, schéma, seuil, corpus, source, permission, service, projet, coût, credential, PR, merge, main ou activation modifié. C2 `STOP/NON_EXECUTED` ; N4/N5 `BLOCK` ; adoption/intégration `PARK`.
 
+### Delta M06 — F24 latest-main pin recheck (16 décembre 2026)
+
+- Reçu M06 evidence-only : branche `m06/f24-latest-main-pin-recheck-20261216` @ `7b519fd9f5ca778c58805f813c104e37520a70dd`, blob `33765a07c9c7fe3060e5737a55e4cbc8af5fb5b8`, addendum blob `f5ff700dd1e8b5bf19c8dcfa9749109320da8f3a` (commit `1d753bafec1e268b2aafddcd24a9902650a6d3ca`).
+- Recontrôle read-only 13/13 pins : 8/8 fichiers JARVIS concordants au snapshot `main@1bf40744586c71ad898ae80cb9637c730072f6c7`, et 5/5 fichiers Hermes au commit upstream épinglé `750c82d8c6ea29fe0d431cd71d4baef86692eb64`. Le précédent reçu avait déjà 13/13 à `main@097fa35c2c1c24d3f07c9ee7faf857b186009b5a`.
+- Aucun test, restauration, déchiffrement ou scénario rejoué ; terminal local antérieur réutilisé. La continuité est prouvée uniquement jusqu'au snapshot `1bf407`, pas aux commits ultérieurs non examinés. F24 réel/production reste `PARK` ; C2 `STOP/NON_EXECUTED` ; N4/N5 `BLOCK`.
+
 ### Delta M05 — consolidation des reçus interface mobile, auth et projection (16 décembre 2026)
 
 - Base de consolidation relue : main `9f7dcd29733f34daf8808497b659fef8d24d7008`, ETAT blob `d93f62fe3eab825f5385fd42d82ec131f1152978`, MANDAT `7e70cc8ad2c11bf31135ba49f27c8f24862b2224`, AGENTS `cc8adf9ab5ba620f242f64898aee50464778d1fc`, roles/README `e52f1f183569cab448fa78afc4eb49ef93c5a4f9`, ROADMAP `5acf037462fd33c29af5c11c6bb14769a6a65a80`. Delta limité au périmètre M05 ; aucune section d'un autre rôle réécrite.
