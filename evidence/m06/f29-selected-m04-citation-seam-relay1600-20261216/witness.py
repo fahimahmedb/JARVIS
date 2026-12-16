@@ -3,7 +3,7 @@ Selection changes the producer _checked_projection, not the current M06 verifier
 Only one ordinary three-page synthetic UTF-8 document, no geometry mutations,
 no historical runner, no actual lease or native registry. M04 94 methods reused.
 Oracle fixed before execution: canonical cut B-2, second cut 2B-2;
-literal Q on page 2 and A😀Z across pages 0/1; both quotes independently
+literal Q on page 2 and three-word A 😀 Z across pages 0/1; both quotes independently
 bound with UNKNOWN claim and no authority; wrong selected query refused.
 No source, policy, rights, model, real project, network or activation changes.
 """
@@ -36,9 +36,10 @@ from jarvis.memory import DocumentGrant, pinned_document_from_bytes, document_pa
 from jarvis.hermes_document import document_result, _checked_projection
 from tools.m06_l10_native_find_dev import verify_find_many_receipt
 q=["Q","A"]
-cross="A😀Z"
+cross="A 😀 Z"
+assert len(cross.split())==3
 after="Q second unique statement"
-prefix=b"x"*(B-4)+b"\n"+cross.encode()+b"\n"
+prefix=b"x"*(B-5)+b"\n"+cross.encode()+b"\n"
 target=2*B-1
 raw=prefix+b"x"*(target-len(prefix)-1)+b"\n"+after.encode()+b"\n"+b"x"*100
 g=DocumentGrant("fixture","a"*40,(("fixture.txt",blob(raw)),))
@@ -49,7 +50,7 @@ args={"commit":g.commit,"path":"fixture.txt","find_many":q}
 row=document_result(g,args,lambda grant,path:doc,lambda:True)
 wire=json.loads(_checked_projection(g,args,row))
 assert wire==row and [s["query"] for s in wire["searches"]]==q
-for search,quote,line,pg,lo in zip(wire["searches"],[after,cross],[4,2],[[2],[0,1]],[target,B-3]):
+for search,quote,line,pg,lo in zip(wire["searches"],[after,cross],[4,2],[[2],[0,1]],[target,B-4]):
     assert (search["matching_lines"],search["shown"],search["omitted"])==(1,1,0)
     hit=search["matches"][0]
     assert (hit["line"],hit["column"],hit["excerpt"],hit["pages"],hit["start_byte"],hit["end_byte"])==(line,1,quote,pg,lo,lo+len(quote.encode()))
