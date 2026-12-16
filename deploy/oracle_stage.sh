@@ -51,34 +51,28 @@ WEIGHT=/opt/quant-research-local-model/models/456fa90a60ea5249f26c0c2e5c69aab5a9
 test "$(sudo -n stat -c %s "$WEIGHT")" = 7723072288
 printf '%s  %s\n' f3a19b894d725229f57a80d28014ee6ad3543bcfcd5dd4496f7b3599e169d240 "$WEIGHT" | sudo -n sha256sum --check
 echo "MODEL_IDENTITY_PASS"
-TIMER=quant-research-worker-v2.timer
-WAS_ACTIVE=0
-restore_timer() {
-    rc=$?
-    trap - EXIT
-    if [[ "$WAS_ACTIVE" = 1 ]]; then
-        if sudo -n systemctl start "$TIMER" && systemctl is-active --quiet "$TIMER"; then
-            echo "QUANT_TIMER_RESTORED"
-        else
-            echo "BLOCK_QUANT_TIMER_RESTORE"
-            rc=1
+# M01_QUANT_NO_REACTIVATION_BEGIN
+# OWNER forbids Quant reactivation without a new decision. Never stop or restore it here.
+assert_quant_units_inactive() {
+    local unit state
+    for unit in \
+        quant-research-worker-v2.timer \
+        quant-research-worker.timer \
+        quant-research-worker.service \
+        quant-research-worker-v2.service
+    do
+        if ! state="$(systemctl show "$unit" -p ActiveState --value)"; then
+            printf 'BLOCK_QUANT_UNIT_STATE_UNKNOWN:%s\\n' "$unit" >&2
+            return 2
         fi
-    fi
-    echo "STAGE_EXIT=$rc"
-    exit "$rc"
+        if [[ "$state" != "inactive" ]]; then
+            printf 'BLOCK_QUANT_UNIT_NOT_INACTIVE:%s:%s\\n' "$unit" "$state" >&2
+            return 2
+        fi
+    done
 }
-trap restore_timer EXIT
-trap 'exit 130' INT
-trap 'exit 143' TERM HUP
-if systemctl is-active --quiet "$TIMER"; then
-    WAS_ACTIVE=1
-    sudo -n systemctl stop "$TIMER"
-fi
-for unit in "$TIMER" quant-research-worker.timer quant-research-worker.service quant-research-worker-v2.service; do
-    state="$(systemctl show "$unit" -p ActiveState --value)"
-    echo "$unit $state"
-    test "$state" = inactive
-done
+# M01_QUANT_NO_REACTIVATION_END
+assert_quant_units_inactive
 echo "QUANT_WORKERS_QUIESCENT"
 python3 -m unittest discover -s tests -v > var/oracle-tests.log 2>&1 || { tail -60 var/oracle-tests.log; exit 1; }
 tail -5 var/oracle-tests.log
