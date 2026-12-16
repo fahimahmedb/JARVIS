@@ -55,3 +55,9 @@ The latest ETAT keeps all four M05 BLOCKs unchanged and records C2 as `STOP / NO
 Main is now `c3683769ee88a2584a68eeabab6b7382f268b166`, ETAT blob `82f3b96ee2381cc44c48a4d0c6234e6e61ef48a0`. Since this branch's exact base `965fd532576aacb581225a3f67f13af385ddea27`, main is 6 commits ahead / 0 behind; the only changed path is `ETAT.md` (+24/-0). No M05 source, parser, fixture or test pin changed. The evidence-only branch remains unrebased by decision.
 
 Latest ETAT still records all four M05 BLOCKs unchanged and C2 as `STOP / NON_EXECUTED`; Quant state remains `UNKNOWN`. No host/service check or action was performed in this lot.
+
+## Latest canonical reconciliation
+
+Main is now `e4373a1986740002761918d61172fc97a9f10b08`, ETAT blob `6916379d4598845ad57ef650789ada15c0a07fb0`. Since this branch's exact base `965fd532576aacb581225a3f67f13af385ddea27`, main is 7 commits ahead / 0 behind; the only changed path is `ETAT.md` (24 additions / 0 deletions). No M05 source, parser, fixture or test pin changed. The evidence-only branch remains unrebased by decision.
+
+Latest ETAT still records all four M05 BLOCKs unchanged and C2 as `STOP / NON_EXECUTED`; Quant state remains `UNKNOWN`. No host/service check or action was performed in this lot.
