@@ -91,6 +91,11 @@ def _validate_request(grant, *, mode, queries=(), limit=5, pages=()):
 
 def inspect_documents(reader, grant, *, mode, queries=(), limit=5, pages=()):
     _validate_request(grant, mode=mode, queries=queries, limit=limit, pages=pages)
+    # A caller-selected label is not proof of a remote GET transport.
+    if mode == "LIVE_GITHUB_GET_ONLY" and (
+            not isinstance(reader, GitHubDocumentReader)
+            or not isinstance(getattr(reader, "_get", None), GhReadOnlyGet)):
+        raise Refusal("OWNER_LIVE_TRANSPORT_REQUIRED")
     if reader.head() != grant.commit:
         raise Refusal("CANONICAL_HEAD_DRIFT")
     results, total = [], 0
