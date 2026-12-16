@@ -297,7 +297,6 @@ def run_symlinked_dropin_directory_case() -> tuple[bool, bool]:
         pulled = (root / "etc/systemd/system/multi-user.target.wants/quant-local-model.service").is_symlink()
         return guard, pulled
 
-
 if __name__ == "__main__":
     print("SYSTEMD_VERSION="+subprocess.run(["systemd-analyze","--version"],check=True,capture_output=True,text=True).stdout.splitlines()[0])
     guard,pulled=run_case("intermediate-alias","alias-two","quant-local-model.service")

@@ -6,11 +6,11 @@ Date: 2026-12-16
 
 ## Exact subject and lineage
 
-- Parent: prior PR #115 branch HEAD `0bad3b481be4df44522eec90c9b2e4651ae3216e`.
+- Parent: prior PR #115 branch HEAD `ea0e3c1d2118cc760267b318edb30f27f3d41411`.
 - Base helper blob: `721027fdc9f81e75dcc0ea79833cd758163cc41b`.
 - Corrected helper blob: `4cd9473aedd25b2577fb3869e45054e106c1181c`.
-- Published reproducer blob: `eedb862aa9a34f958b9256489d16947845595c26`.
-- Test log blob: `a305d56b6f0071546001ff979f36d23a319fe857`.
+- Published reproducer blob: `7d97d420c780318bb25c358242bd7d939cb152e5`.
+- Test log blob: `44cb7d86051a25cb6a4c227bf2831365c1c20325`.
 - Branch: `m01/systemd-install-also-intermediate-alias-guard-20261216`.
 
 ## Finding 1 — intermediate alias
@@ -31,13 +31,14 @@ Minimal correction: skip a symlinked drop-in directory; continue resolving symli
 
 Environment: Linux scratch container, CPython 3.13.5, systemd 257.9-1~deb13u1.
 
-Exact published reproducer was fetched from this branch and copied byte-for-byte to `/tmp/REPRODUCER.py`; its Git hash-object matched the GitHub blob.
+The published `REPRODUCER.py` is a source-derived executable copy of the exact relevant PR #114 graph logic plus the corrections above. The local executed copy was hashed and matched its published Git blob.
 
 Commands:
-- `python3 /tmp/REPRODUCER.py`
-- `python3 -m py_compile /tmp/REPRODUCER.py`
+- `python3 /tmp/REPRODUCER-v2.py`
+- `python3 -m py_compile /tmp/REPRODUCER-v2.py`
+- `git hash-object /tmp/REPRODUCER-v2.py`
 
-Results: 4/4 targeted cases PASS — intermediate alias positive, direct alias positive, unrelated intermediate alias negative, and symlinked drop-in directory negative. The symlinked-directory pre-fix false positive was reproduced; after correction both the helper and systemd reported no Quant pull-in. Earlier relative-alias-escape and reverse-alias negative controls remain `NO_CHANGE_REQUIRED`.
+Results: 4/4 targeted cases PASS — intermediate alias positive, direct alias positive, unrelated intermediate alias negative, and symlinked drop-in directory negative. The symlinked-directory pre-fix false positive was reproduced; after correction both the source-derived checker and systemd reported no Quant pull-in. Earlier relative-alias-escape and reverse-alias negative controls remain `NO_CHANGE_REQUIRED`.
 
 The full updated helper `--dropin-only` suite was not executed; PR #114's prior 11 cases are reused, not replayed. The exact updated helper's full self-test remains unexecuted.
 
