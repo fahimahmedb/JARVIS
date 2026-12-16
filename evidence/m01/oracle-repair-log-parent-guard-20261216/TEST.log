@@ -4,7 +4,7 @@ Date: 2026-12-16
 Branch: `m01/oracle-repair-log-parent-guard-20261216`
 Base: PR #105 candidate HEAD `314c0503f2227571432f6c7f342ab8c9efc0fd82`
 Candidate script blob: `91d787f4657f43a09476ab83790abce4838fc738`
-Updated regression harness blob: `67b5433f99edc91e21c798e2f86d69615944f816`
+Updated regression harness blob: `2f07006cd81a93aef3eb8a63e71c7680905a41f5`
 
 ## Environment
 - Local scratch only: Linux 6.18.64 x86_64, UID 0.
@@ -15,10 +15,13 @@ Updated regression harness blob: `67b5433f99edc91e21c798e2f86d69615944f816`
 1. Private parent + private base: fresh run directory created with mode 0700 — PASS.
 2. Base directory mode 0777 (no sticky bit): refused; no run directory created — PASS.
 3. Immediate parent mode 0777 with private child base: refused; no run directory created — PASS.
-4. Scratch helper syntax check with `bash -n` — PASS.
-5. Syntax-only check with `bash -n` on a local copy of the updated regression harness — PASS.
+4. Immediate parent mode 0770 (group-writable) with private child base: refused; no run directory created — PASS.
+5. Scratch helper syntax check with `bash -n` — PASS.
+6. Syntax-only check with `bash -n` on a local copy of the updated regression harness — PASS.
 
-Functional fixture result: 3/3 PASS. Syntax-only checks: 2/2 PASS.
+Functional fixture result: 4/4 PASS. Syntax-only checks: 2/2 PASS.
+
+The 0770 case covers the same root finding as Transverse comment #7755912661. The more specific cross-UID/symlink-to-0600 consequence in #7756014282 is a supplement, not a second independent finding, as corrected by #7756190929. Those Transverse reproductions are reused, not replayed.
 
 ## Explicit non-execution
 - The previous five PR #105 fixture cases were not rerun.
@@ -26,5 +29,3 @@ Functional fixture result: 3/3 PASS. Syntax-only checks: 2/2 PASS.
 - The full repair script was not executed or syntax-checked as a whole.
 - No `systemctl`, `systemd-analyze`, Oracle host, model, Quant unit, timer, service, network, token, permission, or credential action was performed.
 - All fixtures were created under a temporary local scratch directory and removed by the command's cleanup lifecycle.
-
-The earlier PR #105 5/5 helper results and the Transverse counterexample in issue comment #7755912661 are reused, not replayed.
