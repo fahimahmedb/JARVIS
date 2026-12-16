@@ -1,0 +1,21 @@
+PASS historical-8
+PASS historical-rejects-11
+PASS candidate-11
+PASS candidate-rejects-8
+PASS reordered
+PASS duplicate-title
+PASS foreign-title
+PASS missing-case
+PASS extra-case
+PASS wrong-file
+PASS extra-file
+PASS failed-file
+PASS skipped-case
+PASS bad-count
+PASS boolean-zero
+PASS missing-count
+PASS false-success
+PASS pending
+historical git-blob 41778bfca9af2c467028b92474080b5a47823b9b sha256 5db6f4c542df348331cdd26096cb0d8a88fdd746036badbfea9010fa8b9fec8c
+candidate git-blob 2954305d00e38a7b83203a380ad860b5ec14a1ea sha256 95ad7293846c780de00a41d103550c887980c5738f3d8668ffcfed221c8bc181
+PASS 18/18 synthetic report assertions; no stage or DOM executed
