@@ -50,7 +50,7 @@ def render(snapshot, *, read_at=None):
     for p in snapshot["projects"]:
         project=p["id"]
         pt=[t for t in tasks if t["project"]==project]
-        project_stop = "STOP projet enregistré" if p["stopped"] else "aucun STOP projet enregistré"
+        project_stop = "STOP projet enregistré" if p["stopped"] else "aucun arrêt propre au projet enregistré"
         stop_scope = ("STOP global applicable · " + project_stop
                       if snapshot["global_stop"] else project_stop)
         rows.append(f'<section><h2>{esc(project)}</h2><p>{esc(stop_scope)} · {len(pt)} tâche(s)</p>')

@@ -1,0 +1,44 @@
+PYTHON 3.13.7 PID 20412
+PIN BASE f98d86959471532eaa6b1e2e0c7d3be8b6b719ce
+PIN STOP c9367d696392203186067c663c531643806ee10e
+PIN QUAR 16e0a5936aa4ea11d6480c5ef1357499484be2dd
+PIN STEST 477ae066f07c0aa98a1c38a2c6c382493c586041
+PIN QTEST fe42ebff7d12846af89967231f5f042af580fd2c
+DISJOINT_EDIT_RANGES [(52, 53), (75, 76)] [(55, 56)]
+COMPOSITION_RED methods 7 failures 1 errors 0
+test_four_registered_stop_combinations (test_stop.DashboardStopScopeTests.test_four_registered_stop_combinations) ... ok
+test_global_stop_applies_to_both_projects_without_changing_local_flags (test_stop.DashboardStopScopeTests.test_global_stop_applies_to_both_projects_without_changing_local_flags) ... ok
+test_existing_escaping_unchanged (test_quarantine.DashboardQuarantineReasonTests.test_existing_escaping_unchanged) ... ok
+test_park_unknown_and_non_blocked_task_do_not_claim_quarantine (test_quarantine.DashboardQuarantineReasonTests.test_park_unknown_and_non_blocked_task_do_not_claim_quarantine) ... ok
+test_quarantine_reason_survives_resume_without_claiming_completion (test_quarantine.DashboardQuarantineReasonTests.test_quarantine_reason_survives_resume_without_claiming_completion) ... FAIL
+test_render_preserves_snapshot_and_independent_project (test_quarantine.DashboardQuarantineReasonTests.test_render_preserves_snapshot_and_independent_project) ... ok
+test_unknown_missing_and_untrusted_reasons_are_not_disclosed (test_quarantine.DashboardQuarantineReasonTests.test_unknown_missing_and_untrusted_reasons_are_not_disclosed) ... ok
+
+======================================================================
+FAIL: test_quarantine_reason_survives_resume_without_claiming_completion (test_quarantine.DashboardQuarantineReasonTests.test_quarantine_reason_survives_resume_without_claiming_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_quarantine.py", line 26, in test_quarantine_reason_survives_resume_without_claiming_completion
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+FAILED (failures=1)
+
+COMPOSITION_GREEN methods 7 failures 0 errors 0
+test_four_registered_stop_combinations (test_stop.DashboardStopScopeTests.test_four_registered_stop_combinations) ... ok
+test_global_stop_applies_to_both_projects_without_changing_local_flags (test_stop.DashboardStopScopeTests.test_global_stop_applies_to_both_projects_without_changing_local_flags) ... ok
+test_existing_escaping_unchanged (test_quarantine.DashboardQuarantineReasonTests.test_existing_escaping_unchanged) ... ok
+test_park_unknown_and_non_blocked_task_do_not_claim_quarantine (test_quarantine.DashboardQuarantineReasonTests.test_park_unknown_and_non_blocked_task_do_not_claim_quarantine) ... ok
+test_quarantine_reason_survives_resume_without_claiming_completion (test_quarantine.DashboardQuarantineReasonTests.test_quarantine_reason_survives_resume_without_claiming_completion) ... ok
+test_render_preserves_snapshot_and_independent_project (test_quarantine.DashboardQuarantineReasonTests.test_render_preserves_snapshot_and_independent_project) ... ok
+test_unknown_missing_and_untrusted_reasons_are_not_disclosed (test_quarantine.DashboardQuarantineReasonTests.test_unknown_missing_and_untrusted_reasons_are_not_disclosed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+
+REVISED_STOP 17452c1317ae8a6bb8e8a9818a4d22c94e33a84f REVISED_TEST be4f9f59b5f44752aa8d796d6540545d7379c7e1 COMBINED 6e94dd4620dd80697ead93c5fe604c7777a07981 QTEST_UNCHANGED fe42ebff7d12846af89967231f5f042af580fd2c
+PASS_EXIT_0
