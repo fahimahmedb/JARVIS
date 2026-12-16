@@ -1,0 +1,8 @@
+// Synthetic single raw report adapter, not an aggregate validator or provenance proof.
+function singleRawReference(raw){
+ const r=reference(raw);
+ if(r.structurallyValid && raw.n>512){
+  return {...r,disposition:r.disposition==="VETO_REPORTED"?"VETO_REPORTED":"UNKNOWN",structurallyValid:false,coverage:null,conditionalRisk:null};
+ }
+ return r;
+}
