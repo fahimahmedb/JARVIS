@@ -1,0 +1,84 @@
+{
+  "sourceCommit": "1b2921eb82b76ba6816b06da42efd3eeadbb92bf",
+  "sourceBlob": "0bf869501e609ed09935c4e5b44675e309ddffa6",
+  "engine": "V8 functions scratch",
+  "result": {
+    "tests": [
+      "normalized 1,4,4,16,4,16,16,64",
+      "IID individual p=4/5",
+      "IID majority agrees with polynomial",
+      "normalized 0,3,3,0,3,0,0,21",
+      "normalized 0,0,0,6,0,6,6,12",
+      "same marginal low and high",
+      "different majority 7/10 and 1",
+      "normalized 1,0,0,0,0,0,0,4",
+      "perfect agreement majority equals individual",
+      "comparison sign changes",
+      "grid extrema attained",
+      "normalized 1,1,1,1,1,1,1,1",
+      "normalized 125,0,0,0,0,0,0,0",
+      "normalized 0,0,0,0,0,0,0,125",
+      "IID controls p=.5,0,1"
+    ],
+    "passed": 15,
+    "iid": {
+      "denominator": 125,
+      "margins": [
+        100,
+        100,
+        100
+      ],
+      "majority": 112
+    },
+    "low": {
+      "denominator": 30,
+      "margins": [
+        24,
+        24,
+        24
+      ],
+      "majority": 21
+    },
+    "high": {
+      "denominator": 30,
+      "margins": [
+        24,
+        24,
+        24
+      ],
+      "majority": 30
+    },
+    "perfectAgreement": {
+      "denominator": 5,
+      "margins": [
+        4,
+        4,
+        4
+      ],
+      "majority": 4
+    },
+    "differences": {
+      "individual": 0.05,
+      "iidMajority": -0.046,
+      "loMajority": 0.15,
+      "hiMajority": -0.15
+    },
+    "grid": {
+      "count": 7,
+      "minTenths": 7,
+      "maxTenths": 10,
+      "lowWitness": [
+        0,
+        3,
+        0,
+        7
+      ],
+      "highWitness": [
+        0,
+        0,
+        6,
+        4
+      ]
+    }
+  }
+}
