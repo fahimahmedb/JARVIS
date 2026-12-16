@@ -17,6 +17,8 @@ class ControllerScopeTests(unittest.TestCase):
 
     def test_scope_is_not_a_caller_parameter(self):
         self.assertNotIn("scope", signature(guarded_native_document_controller).parameters)
+        with self.assertRaises(TypeError):
+            guarded_native_document_controller(object(), **self.options(), scope="/tmp/caller-owned")
 
     def test_overlapping_contexts_get_distinct_scopes_and_cleanup_in_order(self):
         scopes, released = [], []
