@@ -1,0 +1,27 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "observed_main_head": "ff0c245efc52ba186ef590180c3d8ddd8d38bea1",
+  "pr105_head": "314c0503f2227571432f6c7f342ab8c9efc0fd82",
+  "candidate_branch": "m01/oracle-repair-log-parent-guard-20261216",
+  "candidate_head": "67d683e3e79b0b8c4e3b4e2c2638955867cab00a",
+  "candidate_main_compare": {
+    "ahead": 16,
+    "behind": 23,
+    "merge_base": "ba0e05b868fd31e590a2e0458db3c1aee9e4152f"
+  },
+  "source_script": {
+    "path": "deploy/oracle_m01_repair.sh",
+    "git_blob": "91d787f4657f43a09476ab83790abce4838fc738"
+  },
+  "versioned_harness": {
+    "path": "tests/test_m01_repair_log_paths.sh",
+    "git_blob": "2f07006cd81a93aef3eb8a63e71c7680905a41f5"
+  },
+  "candidate_receipt": {
+    "path": "evidence/m01/oracle-repair-log-parent-guard-20261216/RECEIPT.md",
+    "git_blob": "ed21a92ff1f510b4602b177de1a34cf781ff4dc5"
+  },
+  "extracted_helper_sha256": "2fc3b106cf12964ff322dfa1169c8164cbb06f891d1ee50447f11fd03c09e01b",
+  "exact_harness_git_blob_rechecked": "2f07006cd81a93aef3eb8a63e71c7680905a41f5",
+  "scope": "evidence-only; no product or shared-state changes"
+}
