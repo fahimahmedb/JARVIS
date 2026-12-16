@@ -1,0 +1,4 @@
+Python 3.13.5 scratch; exact PR #97 validator/patch fragments and current roles/README.md content.
+Current patch: visible registry PASS; fenced fake REJECTED; HTML comment, <pre>, <div> FALSE PASS.
+Extended scratch fix: visible registry PASS; all four non-authoritative forms REJECTED.
+10 assertions PASS; no full module or repository test suite executed.
