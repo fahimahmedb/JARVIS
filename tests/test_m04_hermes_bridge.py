@@ -230,4 +230,51 @@ class NativeDocumentTests(unittest.TestCase):
             self.assertEqual(json.loads(self.native.registry.dispatch(TOOL_NAME,args)),
                              {"error":"DOCUMENT_READ_REFUSED"})
 
+
+    def test_native_find_many_schema_dispatch_cache_and_cleanup(self):
+        # Native registry is required by this opt-in class; local Git object API only.
+        # The earlier synthetic permutations are not rerun here.
+        from test_m04_github_reader import GitHubReaderTests
+        from jarvis.github_document import GitHubDocumentReader
+        f=GitHubReaderTests("test_exact_membership_and_pagination")
+        self.addCleanup(f.doCleanups);f.setUp()
+        reader=GitHubDocumentReader("fixture/project","synthetic-p",f.get,
+                                    cache_verified_trees=True,
+                                    cache_verified_documents=True)
+        reg=self.native.registry
+        args={"path":f.path,"commit":f.commit}
+        queries=["BLOCK_LATE","€","NOT_PRESENT"]
+        with bind_document_tool(self.native,scope=self.scope,grant=f.grant,
+                                reader=reader.read_document,is_running=lambda:self.running):
+            definitions=reg.get_definitions({TOOL_NAME})
+            self.assertEqual(len(definitions),1)
+            properties=definitions[0]["function"]["parameters"]["properties"]
+            batch=properties["find_many"]
+            self.assertEqual((batch["type"],batch["minItems"],batch["maxItems"],
+                              batch["uniqueItems"]),("array",1,4,True))
+            for invalid in ([],["€","€"],["a","b","c","d","e"]):
+                result=json.loads(reg.dispatch(TOOL_NAME,{**args,"find_many":invalid}))
+                self.assertIn("error",result)
+            self.assertEqual(f.calls,[])
+            first=json.loads(reg.dispatch(TOOL_NAME,{**args,"find_many":queries}))
+            self.assertEqual(first["source_blob"],f.blob)
+            self.assertEqual(first["controller_coverage"],"COMPLETE_VERIFIED")
+            self.assertEqual(first["model_coverage"],"EXCERPTS_ONLY")
+            self.assertEqual([s["query"] for s in first["searches"]],queries)
+            self.assertEqual([s["matching_lines"] for s in first["searches"]],[1,1,0])
+            self.assertIn("BLOCK_LATE",first["searches"][0]["matches"][0]["excerpt"])
+            self.assertIn("€",first["searches"][1]["matches"][0]["excerpt"])
+            self.assertEqual(first["searches"][2]["matches"],[])
+            self.assertEqual(len(f.calls),7)
+            warm=json.loads(reg.dispatch(TOOL_NAME,{**args,"find_many":list(reversed(queries))}))
+            self.assertEqual(warm["searches"],list(reversed(first["searches"])))
+            self.assertEqual(len(f.calls),9)
+            self.assertEqual(len([s for s in f.calls if "/blobs/" in s]),1)
+            self.running=False
+            stopped=json.loads(reg.dispatch(TOOL_NAME,{**args,"find_many":queries}))
+            self.assertIn("error",stopped)
+            self.assertEqual(len(f.calls),9)
+        self.assertIsNone(reg.snapshot_registration(TOOL_NAME,scope=self.scope))
+        self.assertIsNone(reg.get_entry(TOOL_NAME))
+
 if __name__=="__main__":unittest.main()
