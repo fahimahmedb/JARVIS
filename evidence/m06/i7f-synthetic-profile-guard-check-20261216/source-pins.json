@@ -1,0 +1,34 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "base_main": "f9a792a5ac00c070567f9a5b0931697c4ddd90b5",
+  "prior_m06_i7f": {
+    "branch": "m06/i7f-skill-policy-write-boundary-20261216",
+    "receipt_blob": "50f54bf17b26f38177b67c40dd4bce2aafaf11d7"
+  },
+  "hermes": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "sources": {
+      "approval/write_approval.py": "76fb14d370c610664c522b2bdab23eafeff050a6",
+      "tools/file_tools_write_guards.py": "b8b7f23320ab7018514819f5af1090ab94e039c0",
+      "tools/skill_manager_guards.py": "cba3ea7e91b67652ea7b8a4d83710667182282d0",
+      "tools/skill_lock.py": "f410dfa141ae5dec0aee319fc945ebdd38ddac75",
+      "tools/skill_usage.py": "032c17eb0d0a53a83108d66e6ab25df4af208b06",
+      "hermes_cli/config.py": "68b365aa5374b030ce43abe93142a90231ad425a",
+      "hermes_constants.py": "6440f9a8d3b7b474a4adb17c48a1272b184ee1ac"
+    }
+  },
+  "test": {
+    "kind": "source-sliced synthetic profile; not full package import",
+    "script_delivery": "conversation handoff attachment; not committed",
+    "script_sha256": "7702106b3108b69922f8642aac90d0db7b711bcf74a3186ee74a4ff18c865e3e",
+    "run_log_sha256": "86f29c8584fcde7eadab29edbd74a31338c3d06acbdeee1d7f8f6bb62d23dfba",
+    "python": "3.13.5",
+    "platform": "linux",
+    "euid": 1000,
+    "exit": 0,
+    "tests": 10,
+    "failures": 0,
+    "errors": 0
+  }
+}
