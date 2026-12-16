@@ -1,0 +1,26 @@
+test_boolean_budget_false_is_unknown_before_source (__main__.TestFullSourceComposition.test_boolean_budget_false_is_unknown_before_source) ... ok
+test_full_source_rejects_bad_baseline_budget (__main__.TestFullSourceComposition.test_full_source_rejects_bad_baseline_budget) ... ok
+test_full_source_rejects_bad_baseline_total (__main__.TestFullSourceComposition.test_full_source_rejects_bad_baseline_total) ... ok
+test_full_source_rejects_bad_quality_receipt_hash (__main__.TestFullSourceComposition.test_full_source_rejects_bad_quality_receipt_hash) ... ok
+test_full_source_rejects_boolean_total_external_cost (__main__.TestFullSourceComposition.test_full_source_rejects_boolean_total_external_cost) ... ok
+test_full_source_rejects_component_provenance_shape (__main__.TestFullSourceComposition.test_full_source_rejects_component_provenance_shape) ... ok
+test_full_source_rejects_ledger_arithmetic_mismatch (__main__.TestFullSourceComposition.test_full_source_rejects_ledger_arithmetic_mismatch) ... ok
+test_full_source_rejects_missing_budget_cap (__main__.TestFullSourceComposition.test_full_source_rejects_missing_budget_cap) ... ok
+test_full_source_rejects_missing_cost_component (__main__.TestFullSourceComposition.test_full_source_rejects_missing_cost_component) ... ok
+test_full_source_rejects_missing_total_dictionary (__main__.TestFullSourceComposition.test_full_source_rejects_missing_total_dictionary) ... ok
+test_full_source_rejects_non_dictionary_total (__main__.TestFullSourceComposition.test_full_source_rejects_non_dictionary_total) ... ok
+test_full_source_rejects_nonfinite_total_external_cost (__main__.TestFullSourceComposition.test_full_source_rejects_nonfinite_total_external_cost) ... ok
+test_missing_total_external_cost_is_unknown (__main__.TestFullSourceComposition.test_missing_total_external_cost_is_unknown) ... ok
+test_negative_budget_cost_remains_blocked (__main__.TestFullSourceComposition.test_negative_budget_cost_remains_blocked) ... ok
+test_nominal_pair_passes_through_full_source (__main__.TestFullSourceComposition.test_nominal_pair_passes_through_full_source) ... ok
+test_nonfinite_budget_cost_is_unknown (__main__.TestFullSourceComposition.test_nonfinite_budget_cost_is_unknown) ... ok
+test_nonzero_numeric_budget_cost_remains_blocked (__main__.TestFullSourceComposition.test_nonzero_numeric_budget_cost_remains_blocked) ... ok
+test_pair_shape_guard_is_preserved (__main__.TestFullSourceComposition.test_pair_shape_guard_is_preserved) ... ok
+test_total_cost_component_mismatch_is_blocked (__main__.TestFullSourceComposition.test_total_cost_component_mismatch_is_blocked) ... ok
+test_unhashable_oracle_kind_is_unknown_before_source (__main__.TestFullSourceComposition.test_unhashable_oracle_kind_is_unknown_before_source) ... ok
+test_unhashable_verdict_is_unknown_before_source (__main__.TestFullSourceComposition.test_unhashable_verdict_is_unknown_before_source) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.003s
+
+OK
