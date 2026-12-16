@@ -64,9 +64,5 @@
     "actual_chat_status": "UNKNOWN",
     "takeover_claimed": false
   },
-  "reproduction_bundle": {
-    "git_blob": "5d8ef9f463c59bdb58ed30f69504a08457155bfa",
-    "size_bytes": 13893,
-    "sha256": "555abffff7e245165cc5f036bc4df5c37cd2255ed8c5d80fbaf79b0bee7f7665"
-  }
+  "bundle_identity_policy": "Recorded in separate RECONCILIATION.md to avoid self-referential hash inside the archive."
 }
