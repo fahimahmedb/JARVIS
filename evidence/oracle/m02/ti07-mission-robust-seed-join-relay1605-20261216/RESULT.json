@@ -1,0 +1,134 @@
+{
+  "sourceCommit": "1365f70edb5308842ec2b0caeb88d065ea2272a9",
+  "sourceBlob": "6cb9459b4243d7e552afb93e1eae7f3b5c3d6d75",
+  "engine": "V8 functions scratch",
+  "result": {
+    "passed": 15,
+    "tests": [
+      "216 assigned rows each",
+      "identical all 18 family/seed margins",
+      "same 65/72 each seed",
+      "same pooled 195/216",
+      "overlapping failures robust 65",
+      "disjoint failures robust 51",
+      "both sharp global bounds attained",
+      "all sharp family bounds attained",
+      "numeric draft robust count predicate differs",
+      "order permutation invariance",
+      "one missing row unknown",
+      "same length duplicate replaces missing row unknown",
+      "extra duplicate unknown",
+      "unexpected seed unknown",
+      "27/27 small oracle comparisons and extrema"
+    ],
+    "a": {
+      "status": "COMPLETE_FIXTURE",
+      "perFamilySeed": [
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11
+        ]
+      ],
+      "perSeed": [
+        65,
+        65,
+        65
+      ],
+      "totalRunsPass": 195,
+      "familyRobust": [
+        10,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "robust": 65
+    },
+    "b": {
+      "status": "COMPLETE_FIXTURE",
+      "perFamilySeed": [
+        [
+          10,
+          10,
+          10
+        ],
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11
+        ],
+        [
+          11,
+          11,
+          11
+        ]
+      ],
+      "perSeed": [
+        65,
+        65,
+        65
+      ],
+      "totalRunsPass": 195,
+      "familyRobust": [
+        6,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "robust": 51
+    },
+    "globalBounds": [
+      51,
+      65
+    ],
+    "small": {
+      "count": 27,
+      "min": 0,
+      "max": 2
+    }
+  }
+}
