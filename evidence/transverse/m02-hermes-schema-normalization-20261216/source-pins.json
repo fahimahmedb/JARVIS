@@ -1,0 +1,49 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "review_scope": "M02 Hermes schema portability proposal: verify adapter normalization is implemented by the adapter rather than only the test wrapper",
+  "review_base_main": "f3f1c4965eabdac48a66733b788e15cf46f271a7",
+  "proposal_branch": "m02-review-hermes-schema-portability-20261216",
+  "proposal_commit": "f7c491720b985e2ab395ac95418b0c70fc94d6be",
+  "proposal_base_main": "95fd80f21344ae825bf3ede04762ec0ef7a67ac0",
+  "proposal_compare_current_main": {
+    "ahead_by": 1,
+    "behind_by": 33,
+    "merge_base": "95fd80f21344ae825bf3ede04762ec0ef7a67ac0"
+  },
+  "proposal_receipt_blob": "ba5d310945a56fbbade0d16e51713500839fb8fc",
+  "adapter_source": {
+    "path": "tools/m02_pilot_hermes_tool.py",
+    "main_blob": "9915f0166dcf2ce071934efd09fc3cf40903a6bc",
+    "proposal_snapshot_blob": "9915f0166dcf2ce071934efd09fc3cf40903a6bc"
+  },
+  "reference_source": {
+    "path": "tools/m02_pilot_reference.py",
+    "main_blob": "1b3de15cbc139af4231f41b84dd816100250bad7",
+    "proposal_snapshot_blob": "1b3de15cbc139af4231f41b84dd816100250bad7"
+  },
+  "proposal_probe": {
+    "path": "schema_portability_probe.py",
+    "blob": "7a77d7662564b28571d76c17f7b47ff29515530c"
+  },
+  "existing_transverse_pr98_review": {
+    "branch": "support/transverse-m02-hermes-adapter-tests-review-20261216",
+    "receipt_blob": "8c440b5798457a0435298c14c080fa200ba944d3",
+    "scope": "PR98 current test diff; not this later normalization wrapper proposal"
+  },
+  "reproduction": {
+    "path": "evidence/transverse/m02-hermes-schema-normalization-20261216/repro.py",
+    "blob": "9bb6d9402aebe4d526ac7c4d77a5dd023958d34a",
+    "sha256": "00336efec18689cb4e52715c7c3009f82cd6ccdc3c0ce22314ead439d9a2704a",
+    "terminal_path": "evidence/transverse/m02-hermes-schema-normalization-20261216/terminal.log",
+    "terminal_sha256": "fd8f7b6d8f3510b3afbae94ef980e1df889dde76511ed4e24f32f1968f5c7d50"
+  },
+  "observed": {
+    "nominal_actual": "REFERENCE_ONLY",
+    "reversed_actual": "BLOCK_INVALID_INPUT",
+    "reversed_test_wrapper": "REFERENCE_ONLY",
+    "reversed_wrapper_decision": "B",
+    "execution_authorized": false,
+    "promotion": false
+  },
+  "status": "EVIDENCE_ONLY_NO_M02_SOURCE_OR_PR98_CHANGE"
+}
