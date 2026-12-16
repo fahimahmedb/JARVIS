@@ -1,0 +1,179 @@
+{
+  "runtime": "V8 isolate; exact candidate compiled twice; witness text readback before execution",
+  "witness_commit": "91b4da9ca8ecf78eac2a5f115aace4af71931829",
+  "witness_blob": "94618b7c9996f65d9d93c816ec12e1a9ac1a7d2b",
+  "candidate_blob": "db8279be911dbcf1dfa57540f765c552616f212d",
+  "source_cap_blob": "2017400e576fdba875828985c008c2f082e07ab8",
+  "groups": 6,
+  "results": [
+    {
+      "name": "max_512",
+      "before": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      },
+      "after": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      },
+      "pass": true
+    },
+    {
+      "name": "over_513",
+      "before": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      },
+      "after": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      },
+      "pass": true
+    },
+    {
+      "name": "over_513_veto",
+      "before": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      },
+      "after": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      },
+      "pass": true
+    },
+    {
+      "name": "over_513_loss",
+      "before": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": true,
+        "coverage": [
+          512,
+          513
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      },
+      "after": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      },
+      "pass": true
+    },
+    {
+      "name": "no_avoided_512",
+      "before": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          0,
+          1
+        ],
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      },
+      "after": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          0,
+          1
+        ],
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      },
+      "pass": true
+    },
+    {
+      "name": "min_1",
+      "before": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      },
+      "after": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      },
+      "pass": true
+    }
+  ],
+  "scope": "raw single source report only; no product execution; no OS exit or independent trusted clock"
+}
