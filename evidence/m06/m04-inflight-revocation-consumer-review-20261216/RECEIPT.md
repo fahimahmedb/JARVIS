@@ -25,7 +25,7 @@ Branche M04 evidence-only : `m04/controller-inflight-revocation-20261216`, HEAD 
 - Main courant : projection blob `e77afaed5b0722eb708af82a577d1851cda19d8b`, contrôleur main blob `044a820bccb84ff87db9744c21e6953feddf1538`. Le contrôleur candidat `77450c3f...` n'est pas intégré.
 
 Comparaison fraîche contre main courant :
-- Branche M04 in-flight : 3 commits ahead / 9 behind ; diff limité aux trois artefacts evidence-only.
+- Branche M04 in-flight : 3 commits ahead / 13 behind au dernier contrôle ; diff limité aux trois artefacts evidence-only. La première comparaison 3/9 correspondait au snapshot main e823 et est supersédée.
 - Candidate M04 controller : 16 ahead / 71 behind ; le diff inclut code contrôleur et tests ; candidate non intégrée.
 
 ## Résultat consommé — pas rejoué
@@ -65,3 +65,11 @@ C2 demeure `STOP/NON_EXECUTED` ; N4/N5 restent `BLOCK`. Aucun droit, STOP, servi
 ## Correction de publication
 
 La première écriture du reçu a omis le paramètre de branche et a créé ce seul fichier sur `main` au commit `31023f8ddf448fc22222b5a16a991926a0ac52c6`. L'erreur a été détectée à la vérification immédiate. Copie evidence-only sur la branche dédiée `m06/m04-inflight-revocation-consumer-review-20261216`; le fichier sera retiré de l'arbre `main` par un commit de correction. L'historique Git conserve l'ajout temporaire `31023f8ddf448fc22222b5a16a991926a0ac52c6`, la copie sur cette branche au commit `ea78665f688fbb65b0814afb6e0e276d3022f7dd`, puis le retrait du seul fichier de main au commit `f3f1c4965eabdac48a66733b788e15cf46f271a7`. Les deux commits main ne touchent que ce fichier ; l'arbre main ne le contient plus. Aucun code produit ni `ETAT.md` n'a été touché.
+
+
+## Réconciliation finale après publication
+
+- Main au dernier contrôle : `f3f1c4965eabdac48a66733b788e15cf46f271a7`; ETAT blob `a0892849511b4dda4d782327cd6ab8a9154a5446`.
+- Comparaison fraîche de `m04/controller-inflight-revocation-20261216@0566af4c41f988f278f0b5a13c21bd858258f3cd` contre ce main : 3 ahead / 13 behind ; seuls les trois fichiers evidence M04 diffèrent.
+- Les sources courantes restent `hermes_document.py@e77afaed5b0722eb708af82a577d1851cda19d8b` et `m04_controller.py@044a820bccb84ff87db9744c21e6953feddf1538`. La candidate `m04_controller.py@77450c3f3bdbb204b610fe25c7c974a6814b2a56` demeure distincte/non intégrée.
+- L'ajout temporaire sur main `31023f8ddf448fc22222b5a16a991926a0ac52c6` et son retrait `f3f1c4965eabdac48a66733b788e15cf46f271a7` ne touchent que ce reçu. Le chemin du reçu est absent de l'arbre main après nettoyage ; ETAT et sources sont inchangés par ces deux commits.
