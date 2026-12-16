@@ -78,3 +78,17 @@ Les décisions suivantes restent à fixer par BA/QA distincts avant tout patch ;
 ## Prochaine action
 
 Réutiliser le finding T5 existant comme cause racine ; faire couvrir par le gel BA/QA la variante T2 d'ajout tardif de P, le schéma de dépendance, le point de revalidation HEAD/claim et les données P/B ; réconcilier PR99 et PR106 ainsi que le résidu T7 lease-expiry ; ensuite seulement concevoir le patch minimal sur le chemin natif et ses tests, puis revue distincte avant adoption.
+
+
+## Addendum de fraîcheur et de concurrence — main courant 488a80de
+
+Observation ultérieure, sans rejeu ni modification des branches candidates :
+
+- Main courant : `488a80de47675f3c0417a439c7649a3936df4e3b`, ETAT blob `60a5cd4da04e7f121ec2d0b432bde04a0c236009`. Le commit 488a80de est un ajout documentaire M01 ; les sources SFD/stratégie M03 restent aux blobs épinglés ci-dessus.
+- La réconciliation de chemins PR99 est maintenant déjà consignée par main au commit `347b6ce6a09b31a526c1f728e9c06d02d37098cd` : depuis le merge-base `d8197626e673ef6f91d9372c87bdf6d221765bf8`, 18 chemins main contre 10 chemins PR99, intersection vide. Cela établit uniquement l'absence de conflit par chemin dans ce snapshot, pas l'absence de conflit sémantique.
+- PR99 : HEAD `a1b8c0c180a0661059223985c967eef91091ef9b`, OPEN/DRAFT, 5 ahead / 121 behind main courant ; l'API PR renvoie mergeable=true, mais aucune revue formelle ni status check/workflow n'est démontré. Le commentaire Transverse `#7756252609` relève un finding T5 supplémentaire sur le même chemin : le dernier `memory.assert_current(snap)` précède la construction du spec et `Store.submit`, tandis que le CAS natif compare `event_count`, pas le HEAD Git/manifeste ; une dérive après assertion peut donc encore être admise. Ce finding est un commentaire de challenge, pas une revue formelle ni un test T8 exécuté.
+- Conséquence T2 : le cas « P ajouté alors qu'A2 est PENDING » réutilise le court-circuit T5 déjà prouvé ; le raccord devra aussi lier la version du manifeste au submit et à la frontière claim/effet. Ne pas traiter la seule relecture du manifeste comme suffisante.
+- PR106 : HEAD `3add8f8a86ec2ad7b18ee02ab03a54b97b07213f`, OPEN/DRAFT, 8 ahead / 8 behind ; le corps de `Store.claim` reste byte-identique à main et l'expiration de bail peut toujours remettre un effet ambigu à PENDING. Le résidu T7 n'est pas résolu.
+- La branche de ce reçu T2 est maintenant 5 ahead / 5 behind main, uniquement ses deux fichiers evidence-only ; la branche T11 est 3 ahead / 3 behind, uniquement ses trois fichiers evidence-only. Aucun rebase/merge n'est justifié ou effectué.
+
+Mise à jour de la prochaine action : la réconciliation **par chemins** PR99 est acquise et ne doit pas être répétée. Restent la réconciliation sémantique du drift T5 dans PR99, le traitement du résidu T7 lease-expiry dans PR106, puis le gel BA/QA du schéma des prérequis et des données P/B ; seulement ensuite, patch minimal T2 et tests natifs sur branche rafraîchie.
