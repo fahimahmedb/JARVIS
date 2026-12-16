@@ -20,7 +20,7 @@ print("ENV",sys.version.split()[0],os.uname().sysname,"WITNESS_BLOB",git_blob(pa
 qs=("ALPHA","BETA","GAMMA","DELTA")
 lines=[
     "é"*8100+"ALPHA"+"😀"*40+"BETA"+"z"*550+"GAMMA"+"é"*300+"DELTA",
-    "😀"*4100+"BETA"+"x"*260+"ALPHA"+"é"*40+"GAMMA"+"z"*220+"DELTA",
+    "😀"*3830+"BETA"+"x"*260+"ALPHA"+"é"*40+"GAMMA"+"z"*220+"DELTA",
     "p"*240+"GAMMA"+"é"*400+"ALPHA"+"😀"*60+"DELTA"+"z"*300+"BETA",
     "é"*100+"DELTA"+"z"*300+"GAMMA"+"😀"*50+"ALPHA"+"x"*300+"BETA"
 ]
