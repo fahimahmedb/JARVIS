@@ -1,0 +1,17 @@
+Process started with PID 17274 (shell: /bin/zsh)
+MATERIALIZED 9 exact Git blobs
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN jarvis/github_document.py 2f217d42895268b0c5db85541fe0c1342349d387
+PIN jarvis/hermes_document.py c23e7d688a330862a7617a2e52765e6b1a83c19a
+PIN fixture_cache.py 4ebcb71b6127f3a4687125b3ef01bb47892de6da
+PIN fixture_pages.py d36d3d54ffd254d45b905cc1fb9a87806c782e5e
+Python 3.13.7 Darwin x86_64
+PASS mandatory_pages_first pages 47 searches 6 exact_docs 7 GET 128 refused 1 counts {'ref': 107, 'commits': 7, 'trees': 7, 'blobs': 7}
+PASS optional_search_first pages 46 searches 7 exact_docs 6 GET 128 refused 1 counts {'ref': 107, 'commits': 7, 'trees': 7, 'blobs': 7}
+PASS_SCOPE_MIXED_BUDGET_ORDER_2_OF_2; synthetic GET only; no live admission
+WRAPPER_EXIT=0
+SCRATCH_REMOVED=True
+Process 17274 has finished execution on MacBook-Air.lan.
