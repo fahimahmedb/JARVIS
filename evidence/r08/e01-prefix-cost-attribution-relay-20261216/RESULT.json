@@ -1,0 +1,218 @@
+{
+  "scope": "synthetic ledger labels only; authentic run/checkpoint, complete accounting and causal attribution not demonstrated",
+  "checks": [
+    {
+      "name": "nominal",
+      "got": {
+        "status": "PREFIX_FIXTURE_MATCH",
+        "reason": "EXACT_ORDERED_PREFIX_AND_CHECKPOINT_LABEL",
+        "A": 5,
+        "B": 9,
+        "rawDelta": 4,
+        "tail": 4
+      },
+      "want": {
+        "status": "PREFIX_FIXTURE_MATCH",
+        "reason": "EXACT_ORDERED_PREFIX_AND_CHECKPOINT_LABEL",
+        "A": 5,
+        "B": 9,
+        "rawDelta": 4,
+        "tail": 4
+      },
+      "pass": true
+    },
+    {
+      "name": "same_totals_distinct_run",
+      "got": [
+        4,
+        null,
+        "NOT_PREFIX"
+      ],
+      "want": [
+        4,
+        null,
+        "NOT_PREFIX"
+      ],
+      "pass": true
+    },
+    {
+      "name": "same_totals_changed_prefix",
+      "got": [
+        4,
+        null,
+        "NOT_PREFIX"
+      ],
+      "want": [
+        4,
+        null,
+        "NOT_PREFIX"
+      ],
+      "pass": true
+    },
+    {
+      "name": "reorder",
+      "got": "NOT_PREFIX",
+      "want": "NOT_PREFIX",
+      "pass": true
+    },
+    {
+      "name": "changed_artifact",
+      "got": "NOT_PREFIX",
+      "want": "NOT_PREFIX",
+      "pass": true
+    },
+    {
+      "name": "changed_cost_same_total",
+      "got": "NOT_PREFIX",
+      "want": "NOT_PREFIX",
+      "pass": true
+    },
+    {
+      "name": "duplicate",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "sparse",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "missing_event",
+      "got": "NOT_PREFIX",
+      "want": "NOT_PREFIX",
+      "pass": true
+    },
+    {
+      "name": "wrong_checkpoint",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "unknown_checkpoint",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "wrong_mission",
+      "got": "NOT_PREFIX",
+      "want": "NOT_PREFIX",
+      "pass": true
+    },
+    {
+      "name": "empty_prefix",
+      "got": "NOT_PREFIX",
+      "want": "NOT_PREFIX",
+      "pass": true
+    },
+    {
+      "name": "no_extension",
+      "got": "NOT_PREFIX",
+      "want": "NOT_PREFIX",
+      "pass": true
+    },
+    {
+      "name": "overflow",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "bad_cost",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "bad_artifact",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "bounded_family_exact",
+      "got": 0,
+      "want": 0,
+      "pass": true
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "prefixes": 625,
+  "mutated": 625,
+  "reordered": 625,
+  "independentRuns": 625,
+  "errors": [],
+  "example": {
+    "a": {
+      "events": [
+        {
+          "id": "x",
+          "cost": 2,
+          "artifact": "x-v1"
+        },
+        {
+          "id": "y",
+          "cost": 3,
+          "artifact": "y-v1"
+        }
+      ],
+      "run": "r",
+      "mission": "m"
+    },
+    "b": {
+      "events": [
+        {
+          "id": "x",
+          "cost": 2,
+          "artifact": "x-v1"
+        },
+        {
+          "id": "y",
+          "cost": 3,
+          "artifact": "y-v1"
+        },
+        {
+          "id": "z",
+          "cost": 4,
+          "artifact": "z-v1"
+        }
+      ],
+      "run": "r",
+      "mission": "m"
+    },
+    "checkpoint": {
+      "run": "r",
+      "mission": "m",
+      "lastEvent": "y"
+    },
+    "continued": {
+      "status": "PREFIX_FIXTURE_MATCH",
+      "reason": "EXACT_ORDERED_PREFIX_AND_CHECKPOINT_LABEL",
+      "A": 5,
+      "B": 9,
+      "rawDelta": 4,
+      "tail": 4
+    },
+    "independent": {
+      "status": "NOT_PREFIX",
+      "reason": "DISTINCT_RUN",
+      "A": 5,
+      "B": 9,
+      "rawDelta": 4,
+      "tail": null
+    },
+    "changed": {
+      "status": "NOT_PREFIX",
+      "reason": "PREFIX_MISMATCH",
+      "A": 5,
+      "B": 9,
+      "rawDelta": 4,
+      "tail": null
+    }
+  }
+}
