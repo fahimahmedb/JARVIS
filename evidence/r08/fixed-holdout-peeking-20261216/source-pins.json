@@ -1,0 +1,38 @@
+{
+  "snapshot_commit": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "main_base_at_publication": "a5126b37317daaf066ae5dfb632be0deaf2ae891",
+  "files": [
+    {
+      "path": "research/astra-intelligence/phase3/astra3/learning.py",
+      "blob_sha1": "01d6f0934e1c2d515c58b54c8775603e1eee2336",
+      "use": "exact module imported; Git blob SHA-1 recomputed"
+    },
+    {
+      "path": "research/astra-intelligence/phase2/astra2/evidence.py",
+      "blob_sha1": "137383196ff4c4dc61f27bf937859edf06decdf5",
+      "use": "Episode, derive, transfer source slices"
+    },
+    {
+      "path": "research/astra-intelligence/phase2/astra2/strategy.py",
+      "blob_sha1": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+      "use": "require, natural, label source helpers"
+    },
+    {
+      "path": "research/astra-intelligence/phase3/tests/test_learning.py",
+      "blob_sha1": "827c428ea9885c7d107eb1bbe186a7202a163d05",
+      "use": "minimal train fixture pattern"
+    },
+    {
+      "path": "research/astra-intelligence/phase3/LEARNING.md",
+      "blob_sha1": "b5f3148e1ada840e91f304f68c9958d967e27c85",
+      "use": "frozen experiment protocol"
+    }
+  ],
+  "claim_issue_comment": 7736426917,
+  "m06_intake_comment": 7738693665,
+  "m06_d04_review_comment_distinct": 7751960610,
+  "terminal_log": "terminal.log",
+  "main_etat_blob_at_publication": "1b52831ce67c2ef1f8e017af199a65b00282eb7f",
+  "witness_wrapper_sha256": "c7a07fae7b1bbfa3a98656121b2a8de0ce2a393c98f9a7adb863326e3d536edf",
+  "embedded_payload_sha256": "8298c8695822fb660db2ad92811b917eb0ddac25a38fc6d796ee85affc40fcba"
+}
