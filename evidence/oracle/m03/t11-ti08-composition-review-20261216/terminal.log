@@ -1,0 +1,18 @@
+COMMAND: python3 -I -S -B t11_ti08_composition_witness.py
+PYTHON_VERSION=3.13.5
+EXIT=0
+STDOUT:
+M03_SOURCE_BLOB=41a1fb9d1ff1b0a319763213aed83fd7343ce853
+M03_FUNCTIONS_BLOB=ad45737d237473f448c2d5d9ab92302e5897cc6f
+M02_MODULE_BLOB=5715b61ab2f608c59db0961d247ef4b2e2e47dec
+STDERR:
+test_hard_miss_as_critical_violation_loses_deadline_category (__main__.T11TI08Composition.test_hard_miss_as_critical_violation_loses_deadline_category) ... ok
+test_soft_penalty_has_no_lossless_boolean_encoding (__main__.T11TI08Composition.test_soft_penalty_has_no_lossless_boolean_encoding) ... ok
+test_unknown_clock_finish_can_be_ignored_when_boolean_is_true (__main__.T11TI08Composition.test_unknown_clock_finish_can_be_ignored_when_boolean_is_true) ... ok
+test_verified_hard_miss_collapses_to_unknown_not_fail_deadline (__main__.T11TI08Composition.test_verified_hard_miss_collapses_to_unknown_not_fail_deadline) ... ok
+test_verified_hard_pass_can_remain_eligible (__main__.T11TI08Composition.test_verified_hard_pass_can_remain_eligible) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
