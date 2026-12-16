@@ -55,3 +55,9 @@ Main `ETAT.md` was not written by this isolated lot because M04 is concurrently 
 - The current main source and test still match the exact baseline blobs `d799b845013d5b5e3c98d4a777f6da9523e5ee24` and `af91024a7d34d1575c4e4c9061585596451689e7`; the setid guard is not yet on main.
 - Compare main → branch before this addendum: 6 commits ahead / 4 behind, merge-base `e450ea4fa460cba3b3832d5e97e459f6f113ecf5`; exactly six paths (the two candidate code/test files and four evidence files). No rebase or merge performed.
 - The newer main commits do not modify either candidate source path. The branch remains isolated; no claim of integration or promotion.
+
+
+## Collision check against the active LIVE candidate
+
+- The branch ref `m04/owner-document-live-mode-binding-20261216` was read separately; its `jarvis/owner_document.py` blob is `10e6a0f0b7c88a60cfd190b66230a43121e104a7`. Its current `_trusted_live_gh()` still has the baseline owner/mode predicate and does not include `S_ISUID|S_ISGID`.
+- Both candidate branches therefore modify the same source path, `jarvis/owner_document.py`, for distinct findings (LIVE reader/transport ownership versus executable privilege bits). No cherry-pick, rebase, merge, or shared-branch write was attempted. Integration must reconcile both changes against the exact active candidate head after its owner completes.
