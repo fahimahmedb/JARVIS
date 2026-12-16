@@ -1,0 +1,10 @@
+PRE_RUN_SOURCE_BLOB=61f330e7a468530397235f7294f12fad61d9fbdf
+PRE_RUN_RUNNER_BLOB=2c5e23f10a8a28be6731a20b38c330dd8c1bef84
+COMMAND=python -I -B -S witness.py 61f330e7a468530397235f7294f12fad61d9fbdf
+contrast raw A->B, classes A->A
+oracle original=255 duplicated=1024 scope=1020
+5 explicit guard cases PASS
+{"contrast": "PASS", "dup": 1024, "guards": 5, "original": 255, "producer_utc": "2026-12-16T13:13:05.639848+00:00", "python": "3.13.5", "runner_blob": "2c5e23f10a8a28be6731a20b38c330dd8c1bef84", "runner_sha256": "41bb669d6bb5c097649069f51af119513228d1c13a9ad6db53819b587a816a64", "scoped": 1020, "source_blob": "61f330e7a468530397235f7294f12fad61d9fbdf", "status": "PASS_SCOPE_DEV"}
+EXIT=0
+POST_RUN_SOURCE_BLOB=61f330e7a468530397235f7294f12fad61d9fbdf
+POST_RUN_RUNNER_BLOB=2c5e23f10a8a28be6731a20b38c330dd8c1bef84
