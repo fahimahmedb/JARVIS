@@ -1,0 +1,19 @@
+PYTHON 3.13.5
+SCIENCE_GIT_BLOB 71a281f1179d338ce9fe873266b0b865b94824fa
+STRATEGY_FRAGMENT_SHA256 f5e90e835239566815972e37b94442d36b30ea5f3f5de8667df551732c5b0784
+PRE_REGISTERED_SHA256 96c684648811f3ea5f5e9f56de8aac752efe3f19e7625d7ccd650590e3705bd9
+test_incompatible_baseline_stops_before_falsifier_composition (__main__.LinkedFalsificationComposition.test_incompatible_baseline_stops_before_falsifier_composition) ... ok
+test_missing_primary_observation_is_unknown_and_never_a_winner (__main__.LinkedFalsificationComposition.test_missing_primary_observation_is_unknown_and_never_a_winner) ... ok
+test_non_discriminating_selected_design_does_not_create_a_winner (__main__.LinkedFalsificationComposition.test_non_discriminating_selected_design_does_not_create_a_winner) ... ok
+test_pinned_predict_matches_independent_truth_for_baseline_and_controls (__main__.LinkedFalsificationComposition.test_pinned_predict_matches_independent_truth_for_baseline_and_controls) ... ok
+test_placebo_failure_vetoes_apparent_primary_winner (__main__.LinkedFalsificationComposition.test_placebo_failure_vetoes_apparent_primary_winner) ... ok
+test_selected_design_flows_through_predict_to_falsifiers_common_cause (__main__.LinkedFalsificationComposition.test_selected_design_flows_through_predict_to_falsifiers_common_cause) ... ok
+test_selected_design_flows_through_predict_to_falsifiers_mediator (__main__.LinkedFalsificationComposition.test_selected_design_flows_through_predict_to_falsifiers_mediator) ... ok
+test_zero_budget_produces_no_design_and_no_execution_authority (__main__.LinkedFalsificationComposition.test_zero_budget_produces_no_design_and_no_execution_authority) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.006s
+
+OK
+SUMMARY tests=8 failures=0 errors=0
+[exit=0]
