@@ -1,0 +1,19 @@
+START_UTC=2026-12-16T03:13:41Z
+PYTHON=Python 3.13.5
+KERNEL=Linux
+test_ambiguous_enospc_fails_closed (__main__.Q06StorageFixtureTests.test_ambiguous_enospc_fails_closed) ... ok
+test_edquot_signal_without_quota_metadata_stays_quota_scoped (__main__.Q06StorageFixtureTests.test_edquot_signal_without_quota_metadata_stays_quota_scoped) ... ok
+test_filesystem_block_exhaustion_and_synthetic_recovery (__main__.Q06StorageFixtureTests.test_filesystem_block_exhaustion_and_synthetic_recovery) ... ok
+test_inode_exhaustion_and_synthetic_recovery (__main__.Q06StorageFixtureTests.test_inode_exhaustion_and_synthetic_recovery) ... ok
+test_multiple_constraints_require_multiple_actions (__main__.Q06StorageFixtureTests.test_multiple_constraints_require_multiple_actions) ... ok
+test_quota_bytes_with_filesystem_capacity_and_synthetic_recovery (__main__.Q06StorageFixtureTests.test_quota_bytes_with_filesystem_capacity_and_synthetic_recovery) ... ok
+test_quota_inodes_with_filesystem_capacity_and_synthetic_recovery (__main__.Q06StorageFixtureTests.test_quota_inodes_with_filesystem_capacity_and_synthetic_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+ACTUAL_READ_ONLY_STATVFS {"available_bytes": 32029925376, "f_bavail": 7819806, "f_blocks": 8244676, "f_favail": 2096997, "f_files": 2097152, "f_frsize": 4096, "path": "/tmp"}
+RESULT PASS tests 7 failures 0 errors 0
+EXIT=0
+END_UTC=2026-12-16T03:13:42Z
