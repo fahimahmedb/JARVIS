@@ -2,13 +2,19 @@
 
 Date: 2026-12-16
 
-**Disposition:** PASS_SCOPE_M06_R07_NATIVE_REGISTRY_CAS_HARNESS_CONSUMED / FINDING_CROSS_THREAD_SQLITE_AFFINITY_FAILS_CLOSED / KEEP_BLOCK_SUPERVISOR_TO_M04_CALLSITE_NOT_COMPOSED / UNKNOWN_ADMITTED_RUNTIME_THREADING / PARK_FULL_PACKAGE_AND_RUNTIME.
+**Disposition:** NO_CHANGE_REQUIRED_DUPLICATE_OF_EXISTING_M06_R07_PREDECESSOR_REVIEW / PARK_SUPPLEMENTAL_CONSUMER_NOTE / KEEP_BLOCK_NEW_SUPERVISOR_API_COMPOSITION_NOT_TESTED.
 
 ## Scope and anti-overlap
 
 Read-only M06 consumption of the new R07 source-pinned DEV composition. This receipt does not rerun the R07 witness, the M03 18-case Supervisor witness, the M04 4-case scope witness, or the M06 CAS tests. It does not claim an independent scientific replication or formal promotion review.
 
 The prior M06 Supervisor API consumer receipt is m06/m03-supervisor-claim-api-consumer-review-20261216, HEAD c621175d305cfe37e350c6c77128eec163405675, receipt blob bb93eb4ad5f7f162e527f68907b90fc974768a12. That receipt confirms a source-level Supervisor.claim_document_scope candidate but no M04 call site. The R07 composition reviewed here explicitly uses direct synthetic Store.claim, not Supervisor.claim_document_scope; it does not close that wiring gap.
+
+## Correction de déduplication
+
+Un reçu M06 antérieur avait déjà consommé le même R07 branch et les mêmes artefacts avant la création de cette branche : m06/r07-predecessor-composition-consumer-review-20261216, HEAD 2203f9d5d6969093b3847f10b7f01464f252dcc8, commit du 2026-12-16T03:20:11Z, reçu blob dd8e01ae034a810923d57a39a3ae2d21c44ced34. Il couvre le même résultat same-thread, le même échec fail-closed cross-thread, le fait que R07 utilise direct Store.claim et non Supervisor.claim_document_scope, ainsi que les mêmes limites runtime/package.
+
+La branche présente est donc un doublon de consommation, pas un nouveau lot ni une seconde validation. Le reçu M06 antérieur est l'autorité canonique. Aucun BLOCK n'est levé et aucune qualification supplémentaire ne doit être comptée à partir de cette branche. Cette copie est conservée uniquement avec ce marqueur de déduplication ; ne pas la fusionner ni la traiter comme preuve distincte.
 
 ## Canon and exact evidence
 
@@ -60,7 +66,7 @@ The second R07 branch support/r07-m03-lease-to-m04-controller-composition-202612
 ## Decision and next action
 
 - PASS within the narrow source-pinned harness scope: M03 LeaseScope, M04 controller-owned scope, actual pinned Hermes registry, M06 CAS cleanup, and synthetic document verification compose on the creating thread.
-- Supersede the prior absence of native registry/CAS harness evidence only for this isolated source-pinned DEV harness. Do not treat this as full package, native runtime, or integrated product qualification.
+- No new status change: the prior M06 receipt already records this source-pinned native registry/CAS harness. Keep its narrow scope and all of its limits; do not count this branch as another verification.
 - Keep BLOCK on the actual Supervisor-to-M04 call site: this witness uses direct Store.claim, not Supervisor.claim_document_scope. The Supervisor API candidate remains unintegrated.
 - Keep UNKNOWN on admitted runtime dispatch threading, trusted request origin, objective_version, and full-package behavior.
 - PARK full package/runtime and any promotion until M03 Supervisor.claim_document_scope is actually wired through a trusted M04 call site, the exact composition is run on an admitted synthetic checkout with maintained package regression, the cross-thread limitation is resolved or the admitted runtime's same-thread dispatch is evidenced, and a distinct review is recorded.
