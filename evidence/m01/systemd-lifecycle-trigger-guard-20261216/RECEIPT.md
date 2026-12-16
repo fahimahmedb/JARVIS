@@ -36,7 +36,7 @@ Observed output:
 - `CANDIDATE_NO_EXPLICIT_QUANT_ACTIVATION_REFERENCE=PASS`
 - `TRIGGER_LIST_VALUE_COUNTEREXAMPLES=4/4_PRIOR_GUARD_GAP_AND_EXPANDED_GUARD_BLOCKED`
 - `REPEATED_TRIGGER_NEGATIVES=2/2_BLOCKED`
-- `CONTINUED_TRIGGER_NEGATIVES=2/2_BLOCKED`
+- `CONTINUED_TRIGGER_NEGATIVES=2/2_BLOCKED(
 - `UNRELATED_TRIGGER_CONTROLS=2/2_PASS`
 - `SYSTEMD_ANALYZE_VERIFY_CANDIDATE_TIMER_AND_TRIGGER_FIXTURES=PASS`
 - `NO_SYSTEMCTL_NO_SERVICE_ACTION_NO_RUNTIME=PASS`
@@ -44,7 +44,7 @@ Observed output:
 The four direct counterexamples cover both token orders for both lifecycle directives. The repeated and continued cases verify the same parser behavior for both directives. The unrelated `telemetry.service` controls show the proposed extension is target-specific. `systemd-analyze verify` parsed the candidate, timer, and valid `[Unit]` trigger fixtures; it did not execute a service transition.
 
 Evidence artifacts:
-- Test script Git blob: `20d5eb5c037a6c6b51cddd3fec22ce2868ae5cb2`; SHA-256 `fecd1737e871de3090bcfe83cf36fda159b2ff51e9fb58fdb238838b847529f1`.
+- Test script Git blob: `a2bd53658c529c163bb9076a9d151f9145151d87`; SHA-256 `734c345659d4e7798d68920d1daf228f37c2094d8cecab04edd8247fdfd446b1`.
 - Test log Git blob: `4ace125bb17d6913b0ba7995b61e4429f7409589`; SHA-256 `031a8beffdfc8f0b9cf7ce1538e21550e406a0844b546549b8f98d448f4dd8c6`.
 - Candidate service SHA-256: `1b7921504bca875763835c557bba253e453f8b77113ffb6376a78c280d2fa626`.
 - Timer SHA-256: `5b2954be7a276c18351fae02db3781f09c75f4555c79974031f49327feb81970`.
