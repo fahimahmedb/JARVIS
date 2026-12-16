@@ -34,7 +34,7 @@ Comparaison directe des chaînes issues des trois blobs GitHub récupérés, san
 | État initial, tâches, événements, outils et capacités identiques | OUI |
 | Capacité 1 du scénario T1 | OUI dans les faits du scénario ; pas répétée dans le paragraphe D/F/A |
 
-Résultat des assertions textuelles exécutées : stratégie = 7/7 champs contractuels retrouvés ; proposition = seed/paramètres absent, budget tokens détaillé absent, appels outils absent, temps mural absent. Les valeurs de tâche et la capacité 1 existent dans la description factuelle T1 ; elles ne sont donc pas comptées comme finding indépendant.
+Résultat des assertions textuelles exécutées : les 7 champs sélectionnés dans la ligne de stratégie sont présents ; dans la proposition, seed/paramètres, budget tokens détaillé, appels outils et temps mural ne sont pas explicités. Les valeurs de tâche et la capacité 1 existent dans la description factuelle T1 ; elles ne sont donc pas comptées comme finding indépendant.
 
 ## Finding et correction minimale proposée
 
