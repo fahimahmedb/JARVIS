@@ -37,7 +37,7 @@ PR #101 est toujours `OPEN/DRAFT`, non fusionnée, sans revue enregistrée au re
 
 - Test exécuté : lecture statique de l’arbre Git récursif non tronqué et lecture des deux blobs exacts.
 - Aucun `systemctl`, service, timer, hôte Oracle, processus, modèle, réseau, token, permission, secret, configuration ou donnée Quant n’a été touché.
-- Aucun STOP n’a été lujusté ou effacé ; aucune activation, installation, promotion, fusion ou modification de code n’a eu lieu.
+- Aucun STOP n’a été levé ou effacé ; aucune activation, installation, promotion, fusion ou modification de code n’a eu lieu.
 - Aucun accès hôte n’a été tenté ; les drop-ins, unités externes, liens installés et états live restent inconnus.
 
 **Décision :** conserver le constat statique ; `PARK_NO_ACTIVATION`. Ne pas activer l’unité `main` qui contient encore `Requires=quant-local-model.service`. Réconcilier le travail M01 actif sur PR #101 avant toute action d’intégration ; aucune modification de protection ou de permission n’est demandée par ce reçu.
