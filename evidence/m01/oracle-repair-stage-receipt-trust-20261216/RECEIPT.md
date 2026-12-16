@@ -12,8 +12,9 @@ The reviewer demonstrated that a foreign-owned stage and `$STAGE/var` could allo
 
 - Branch: `m01/oracle-repair-stage-receipt-trust-20261216`
 - Parent reviewed candidate: `bf8700dd294a21607f097d2582e10ad04cd87556`
-- Current branch head at receipt creation: `9c5334863e203feb4ac52ee9094bc7bf2a284de4`
-- Current main at reconciliation: `da9c2fa1474981eb1f2ceae596a7e8f14683c876`; branch is 24 commits behind main.
+- Code/test snapshot commit before evidence files: `9c5334863e203feb4ac52ee9094bc7bf2a284de4`.
+- Branch head before this receipt correction: `f9cb2e62ac9ff2b9f8dfbb0a326caef87c8683c9`.
+- Current main at reconciliation: `d2f0235f8e636a1106008ac59e32316682d63e48`; compare main → branch: 26 commits ahead / 63 behind; merge base `ba0e05b868fd31e590a2e0458db3c1aee9e4152f`.
 - `deploy/oracle_m01_repair.sh` blob: `3168e059629acbfe4d36a09ba94da095307918f3`
 - `tests/test_m01_stage_receipt_trust.sh` blob: `daa036d63c80708602a3aeecabebf5598ec735e5`
 
