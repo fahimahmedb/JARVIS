@@ -1,4 +1,6 @@
 test_boolean_budget_false_is_unknown_before_source (__main__.TestFullSourceComposition.test_boolean_budget_false_is_unknown_before_source) ... ok
+test_exact_source_module_blob_matches_pin (__main__.TestFullSourceComposition.test_exact_source_module_blob_matches_pin) ... ok
+test_exact_source_module_path_is_loaded (__main__.TestFullSourceComposition.test_exact_source_module_path_is_loaded) ... ok
 test_full_source_rejects_bad_baseline_budget (__main__.TestFullSourceComposition.test_full_source_rejects_bad_baseline_budget) ... ok
 test_full_source_rejects_bad_baseline_total (__main__.TestFullSourceComposition.test_full_source_rejects_bad_baseline_total) ... ok
 test_full_source_rejects_bad_quality_receipt_hash (__main__.TestFullSourceComposition.test_full_source_rejects_bad_quality_receipt_hash) ... ok
@@ -21,6 +23,6 @@ test_unhashable_oracle_kind_is_unknown_before_source (__main__.TestFullSourceCom
 test_unhashable_verdict_is_unknown_before_source (__main__.TestFullSourceComposition.test_unhashable_verdict_is_unknown_before_source) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.003s
+Ran 23 tests in 0.002s
 
 OK
