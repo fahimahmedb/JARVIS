@@ -37,3 +37,10 @@ Hypothèse. L’indexation par plans de bits [Rinfret, O’Neil et O’Neil, SIG
 
 1. Comparer les dictionnaires complets avec le portefeuille d’origine et la meilleure référence candidate de III (réducteur R09 et partage d’états), sous les mêmes coûts et données. 4 000 graphes de 1 à 10 lignes et 128 de 14, graine 161204. Contrôle indépendant par énumération d’ordres sur 200 petits cas. Toute divergence empêche la recommandation. Conserver les contre-exemples minimaux.
 2. Sur les cinq profils du banc M03/Hermes de III, mesurer après huit rotations les médianes de temps et deux pics Python séparés. Aucune hypothèse de bénéfice sur chaîne ou petit graphe. Première règle prospective, utiliser le candidat si au moins huit lignes éligibles. Toute révision ultérieure est exploratoire et doit être confrontée à de nouveaux profils. Conserver l’implémentation de référence hors domaine. Aucun usage de modèle ou changement des seuils.
+
+### Extension exploratoire après le lot B02
+
+La règle « huit éligibles » a régressé sur la chaîne du lecteur M03. Conserver cette première comparaison. Vérifier deux risques nouveaux avant de recommander un raccord.
+
+- Une égalité massive à la plus petite durée peut rendre la reconstruction répétée plus coûteuse que la référence R09. Témoin de 14 tâches de durée et valeur unitaires sous budget 7. Essayer de partager la recherche du témoin en remontant l’arbre des prédécesseurs si nécessaire. Même résultat complet exigé.
+- Variante exploratoire de sélection fondée sur le nombre de tâches immédiatement disponibles et sur le temps restant, sans regarder le résultat. Essais distincts sur huit profils nouveaux au minimum, dont éventail, deux chaînes, forte concentration d’égalités, échéances, grands entiers signés et budget étroit. Comparer réponse et temps appariés avec la référence R09 de III. Conserver les régressions et mesurer séparément l’usage dans le chemin D01 de M02 en copie, avant toute recommandation.

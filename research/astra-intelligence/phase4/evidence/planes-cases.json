@@ -1,0 +1,20 @@
+{
+  "modes": [
+    "original",
+    "ranked",
+    "always",
+    "hybrid"
+  ],
+  "counts": {
+    "cases": 4128,
+    "ordered_oracle": 200,
+    "maximum": 128,
+    "states": 365466,
+    "signed_joint": 2606,
+    "due": 2618,
+    "tied": 236,
+    "infeasible": 1292
+  },
+  "full_output_mismatches": 0,
+  "synthetic": true
+}

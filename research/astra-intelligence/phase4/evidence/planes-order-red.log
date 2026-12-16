@@ -1,0 +1,28 @@
+False
+--- 
++++ 
+@@ -13,9 +13,9 @@
+   "basis": "DEV_ADVICE",
+   "pin": "32815b947b79f04c910dd2b482a78c67a4c3f3cbc9919e8fa24b589cd0ec5852",
+   "plan": [
+-    "dev-1",
++    "dev-3",
+     "dev-2",
+-    "dev-3"
++    "dev-1"
+   ],
+   "value": 24,
+   "completed": [],
+@@ -35,9 +35,9 @@
+     "dev-3": 0
+   },
+   "baseline": [
+-    "dev-1",
++    "dev-3",
+     "dev-2",
+-    "dev-3"
++    "dev-1"
+   ],
+   "conditional_difference": 0,
+   "missing": [],
+
