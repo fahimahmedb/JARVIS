@@ -1,0 +1,16 @@
+M04_FUNCTION_FRAGMENT_SHA256 5cffc54f446dac6c7b7835c1daa0686f7ea65efd6b1db62b8ff5ca5cee858073
+M06_FUNCTION_FRAGMENT_SHA256 e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80
+M06_SOURCE_PIN_HASH_CHECK=PASS
+test_exceptional_exit_cleans_owned_entry_and_scope (__main__.CompositionTests.test_exceptional_exit_cleans_owned_entry_and_scope) ... ok
+test_global_toolset_collision_refuses_before_registration (__main__.CompositionTests.test_global_toolset_collision_refuses_before_registration) ... ok
+test_guard_refusal_prevents_scope_creation_and_registration (__main__.CompositionTests.test_guard_refusal_prevents_scope_creation_and_registration) ... ok
+test_missing_cas_refuses_before_registration (__main__.CompositionTests.test_missing_cas_refuses_before_registration) ... ok
+test_nested_scopes_unique_and_cleanup_order (__main__.CompositionTests.test_nested_scopes_unique_and_cleanup_order) ... ok
+test_same_handler_replacement_is_preserved_and_conflicted (__main__.CompositionTests.test_same_handler_replacement_is_preserved_and_conflicted) ... ok
+test_scope_is_not_a_caller_parameter (__main__.CompositionTests.test_scope_is_not_a_caller_parameter) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+PROCESS_EXIT=0
