@@ -1,0 +1,20 @@
+CPython 3.13.5
+Linux-6.18.64-x86_64-with-glibc2.41
+
+Exact source-literal check:
+plain_source = 'interpreter.write_text("#!/bin/sh\\nexit 0\\n")'
+script_source = 'script.write_text(f"#!{interpreter}\\n")'
+
+PASS_EXACT_SOURCE_LITERAL_AST
+interpreter_lf_count=2
+interpreter_literal_backslash_n_count=0
+script_suffix_is_lf=True
+
+Filesystem fixture check:
+PASS_FIXTURE_VALID_LF
+interpreter_bytes=17
+lf_count=2
+literal_backslash_n_count=0
+
+Scope: Python AST/literal and temporary-file fixture semantics only.
+NOT EXECUTED: the maintained unittest, full M04 package suite, transport regression, native Hermes, Popen, real gh, network, token, real project, Oracle runtime, or credential handoff.
