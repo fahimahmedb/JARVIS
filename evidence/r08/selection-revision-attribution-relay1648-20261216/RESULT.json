@@ -1,0 +1,37 @@
+{
+  "plan_commit": "f4f939b44477a4e9e2434e54adfb79f576cbce77",
+  "plan_blob": "15824411cea38995e495d129ee17a1fbd5a63bd2",
+  "witness_commit": "2dc27e7b68a4bb942365b383444d8e871db5ddb1",
+  "witness_blob": "e3655c74480091bea808ab59185042e341c7095a",
+  "source_text_equal_before_execution": true,
+  "execution": "V8 functions isolated invocation; no OS process or model",
+  "status": "PASS",
+  "tables": 18563,
+  "classes": 10555,
+  "point_identified_classes": 5550,
+  "checks": 98922,
+  "twinA": {
+    "n": 8,
+    "s": 3,
+    "o": 5,
+    "f": 2,
+    "d": 1,
+    "r": 4,
+    "h": 0
+  },
+  "twinB": {
+    "n": 8,
+    "s": 3,
+    "o": 5,
+    "f": 2,
+    "d": 1,
+    "r": 4,
+    "h": 2
+  },
+  "example_bounds": [
+    0,
+    2
+  ],
+  "invalid_rejected": 9,
+  "scope": "synthetic complete binary statuses; no causal inference"
+}
