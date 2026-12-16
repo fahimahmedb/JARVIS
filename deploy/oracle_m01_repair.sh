@@ -11,9 +11,31 @@ test "$(uname -m)" = aarch64
 [[ "$STAGE" =~ ^/home/ubuntu/jarvis-stage\.[A-Za-z0-9]+$ ]]
 test ! -L "$STAGE"
 test ! -L "$STAGE/var"
-mkdir -p var
-exec > >(tee var/oracle-m01r-stage.log) 2>&1
+test -d "$STAGE/var"
+
+prepare_run_dir() {
+    local base=$1
+    if [[ -L "$base" || ( -e "$base" && ! -d "$base" ) ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_BASE_UNSAFE\n' >&2
+        return 2
+    fi
+    if [[ ! -e "$base" ]]; then
+        mkdir -m 700 -- "$base" || {
+            printf 'BLOCK_M01R_RUN_DIR_BASE_CREATE\n' >&2
+            return 2
+        }
+    fi
+    if [[ -L "$base" || ! -d "$base" ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_BASE_CHANGED\n' >&2
+        return 2
+    fi
+    mktemp -d "$base/oracle-m01r.XXXXXXXX"
+}
+
+RUN_DIR="$(prepare_run_dir var)" || exit 2
+exec > >(tee "$RUN_DIR/oracle-m01r-stage.log") 2>&1
 echo "M01R_STAGE=$PWD RELEASE=$RELEASE"
+echo "M01R_RUN_DIR=$RUN_DIR"
 python3 - "$STAGE" <<'PY'
 import json,re,sys
 from pathlib import Path
@@ -65,9 +87,9 @@ finally:c.close()
 print("PASS_CURRENT_MODEL_ALIAS")
 PY
 # Changes affect core transport/scheduler; requalify the new release once, before model calls.
-python3 -m unittest discover -s tests -v > var/m01r-arm-tests.log 2>&1 || { tail -60 var/m01r-arm-tests.log; exit 1; }
-tail -5 var/m01r-arm-tests.log
-grep -Eq '^Ran 87 tests\b' var/m01r-arm-tests.log
+python3 -m unittest discover -s tests -v > "$RUN_DIR/m01r-arm-tests.log" 2>&1 || { tail -60 "$RUN_DIR/m01r-arm-tests.log"; exit 1; }
+tail -5 "$RUN_DIR/m01r-arm-tests.log"
+grep -Eq '^Ran 87 tests\b' "$RUN_DIR/m01r-arm-tests.log"
 python3 tools/check_governance.py
 TIMER=quant-research-worker-v2.timer
 WAS_ACTIVE=0
@@ -104,15 +126,16 @@ DEMO="$(python3 tools/create_demo_workspace.py)"
 echo "WORKSPACE=$DEMO"
 python3 -m jarvis.pilot --workspace "$DEMO" init
 echo "M01R_REAL_MODEL_START"
-python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 4 --interval 0.1 --local-model gpt-oss-10.2b-q4-k-m --model-port 8080 > var/m01r-model-run.json 2> var/m01r-model-traces.log || { cat var/m01r-model-traces.log var/m01r-model-run.json; exit 2; }
-cat var/m01r-model-traces.log var/m01r-model-run.json
-python3 -m jarvis.pilot --workspace "$DEMO" status > var/m01r-model-status.json
-python3 - <<'PY'
-import json
+python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 4 --interval 0.1 --local-model gpt-oss-10.2b-q4-k-m --model-port 8080 > "$RUN_DIR/m01r-model-run.json" 2> "$RUN_DIR/m01r-model-traces.log" || { cat "$RUN_DIR/m01r-model-traces.log" "$RUN_DIR/m01r-model-run.json"; exit 2; }
+cat "$RUN_DIR/m01r-model-traces.log" "$RUN_DIR/m01r-model-run.json"
+python3 -m jarvis.pilot --workspace "$DEMO" status > "$RUN_DIR/m01r-model-status.json"
+python3 - "$RUN_DIR" <<'PY'
+import json,sys
 from pathlib import Path
-r=json.loads(Path("var/m01r-model-run.json").read_text())
-s=json.loads(Path("var/m01r-model-status.json").read_text())
-traces=[json.loads(x.removeprefix("REAL_MODEL_TRACE ")) for x in Path("var/m01r-model-traces.log").read_text().splitlines() if x.startswith("REAL_MODEL_TRACE ")]
+run_dir=Path(sys.argv[1])
+r=json.loads((run_dir/"m01r-model-run.json").read_text())
+s=json.loads((run_dir/"m01r-model-status.json").read_text())
+traces=[json.loads(x.removeprefix("REAL_MODEL_TRACE ")) for x in (run_dir/"m01r-model-traces.log").read_text().splitlines() if x.startswith("REAL_MODEL_TRACE ")]
 ids={t["id"] for t in s["tasks"]}
 assert r["verified"]==4 and len(ids)==len(s["tasks"])==len(s["receipts"])==len(s["origins"])==4, (r,len(s["receipts"]))
 assert all(t["status"]=="DONE_VERIFIED" for t in s["tasks"])
@@ -121,16 +144,17 @@ assert len(traces)==4 and all(t["model"]=="gpt-oss-10.2b-q4-k-m" and t["status"]
 assert {t["proposal"]["task_id"] for t in traces}==ids
 print("PASS_M01R_REAL_MODEL_SYNTHETIC_PIPELINE",len(ids))
 PY
-python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 1 --interval 0.1 --local-model gpt-oss-10.2b-q4-k-m --model-port 8080 > var/m01r-repeat.json 2> var/m01r-repeat-traces.log
-python3 - <<'PY'
-import json
+python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 1 --interval 0.1 --local-model gpt-oss-10.2b-q4-k-m --model-port 8080 > "$RUN_DIR/m01r-repeat.json" 2> "$RUN_DIR/m01r-repeat-traces.log"
+python3 - "$RUN_DIR" <<'PY'
+import json,sys
 from pathlib import Path
-r=json.loads(Path("var/m01r-repeat.json").read_text())
+run_dir=Path(sys.argv[1])
+r=json.loads((run_dir/"m01r-repeat.json").read_text())
 assert r["verified"]==0 and r["last_result"]=="IDLE_NO_ADMISSIBLE_WORK",r
-assert not any(x.startswith("REAL_MODEL_TRACE ") for x in Path("var/m01r-repeat-traces.log").read_text().splitlines())
+assert not any(x.startswith("REAL_MODEL_TRACE ") for x in (run_dir/"m01r-repeat-traces.log").read_text().splitlines())
 print("PASS_M01R_NO_DUPLICATE_OR_INFERENCE")
 PY
-sha256sum var/m01r-arm-tests.log var/m01r-model-run.json var/m01r-model-traces.log var/m01r-model-status.json var/m01r-repeat.json
+sha256sum "$RUN_DIR/m01r-arm-tests.log" "$RUN_DIR/m01r-model-run.json" "$RUN_DIR/m01r-model-traces.log" "$RUN_DIR/m01r-model-status.json" "$RUN_DIR/m01r-repeat.json"
 echo "M01R_PASS_NO_ACTIVATION"
 # The corpus and thresholds have not changed. Continue once, only on the repaired gate.
 M02_CLAIM="$STAGE/var/m02-decision-v1.claim"
