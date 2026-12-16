@@ -1,72 +1,8 @@
-TAP version 13
-# (node:623) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
-# (Use `node --trace-warnings ...` to show where the warning was created)
-# Subtest: exact pinned M04 fixture remains reportable and detail-disclosable
-ok 1 - exact pinned M04 fixture remains reportable and detail-disclosable
-  ---
-  duration_ms: 13.925568
-  type: 'test'
-  ...
-# Subtest: cross-query line gap rejects an impossible lower byte bound
-ok 2 - cross-query line gap rejects an impossible lower byte bound
-  ---
-  duration_ms: 2.933162
-  type: 'test'
-  ...
-# Subtest: cross-query line gap accepts the exact minimum byte bound
-ok 3 - cross-query line gap accepts the exact minimum byte bound
-  ---
-  duration_ms: 1.682785
-  type: 'test'
-  ...
-# Subtest: cross-query adjacent complete line rejects a byte gap above the producer upper bound
-ok 4 - cross-query adjacent complete line rejects a byte gap above the producer upper bound
-  ---
-  duration_ms: 1.107824
-  type: 'test'
-  ...
-# Subtest: cross-query adjacent complete line accepts the exact upper byte bound
-ok 5 - cross-query adjacent complete line accepts the exact upper byte bound
-  ---
-  duration_ms: 2.959415
-  type: 'test'
-  ...
-# Subtest: segment-cut guard rejects a page-1 hit before the only feasible cut
-ok 6 - segment-cut guard rejects a page-1 hit before the only feasible cut
-  ---
-  duration_ms: 0.631272
-  type: 'test'
-  ...
-# Subtest: segment-cut guard accepts the page-1 hit at the exact feasible cut
-ok 7 - segment-cut guard accepts the page-1 hit at the exact feasible cut
-  ---
-  duration_ms: 1.915641
-  type: 'test'
-  ...
-# Subtest: segment-cut guard rejects a cross-page split inside a four-byte UTF-8 code point
-ok 8 - segment-cut guard rejects a cross-page split inside a four-byte UTF-8 code point
-  ---
-  duration_ms: 1.358114
-  type: 'test'
-  ...
-# Subtest: segment-cut guard accepts a cross-page split at a UTF-8 character boundary
-ok 9 - segment-cut guard accepts a cross-page split at a UTF-8 character boundary
-  ---
-  duration_ms: 9.974048
-  type: 'test'
-  ...
-# Subtest: invalid segment geometry is rejected by both summary and raw disclosure
-ok 10 - invalid segment geometry is rejected by both summary and raw disclosure
-  ---
-  duration_ms: 2.318249
-  type: 'test'
-  ...
-1..10
-# tests 10
-# suites 0
-# pass 10
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 1430.010284
+M05 exact-source parser challenge
+Command: node --experimental-strip-types --test m05-current-parser.challenge.test.mjs
+Runtime: Node.js v22.16.0
+Exit: 0
+Tests: 10/10 PASS; 0 failed, 0 skipped.
+Full TAP stdout SHA-256: a50059d9dca4dc590f1b62da2a28fb6cebbf3cb67ed9ab55c2edc92c8a1f8ba1
+Source parser Git blob: 52728b0d74aa43760636970346a125f04741cfd2
+Fixture Git blob: 979100eaf07db4b9183ea510e83e01c0e26cbf1e
