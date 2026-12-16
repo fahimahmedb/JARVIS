@@ -34,7 +34,7 @@ test_group_or_other_writable_executable_is_refused (test_m04_owner_executable_pr
 test_non_root_owned_executable_is_refused (test_m04_owner_executable_privilege_bits.OwnerExecutablePrivilegeBitsTests.test_non_root_owned_executable_is_refused) ... ok
 test_root_owned_regular_executable_remains_accepted (test_m04_owner_executable_privilege_bits.OwnerExecutablePrivilegeBitsTests.test_root_owned_regular_executable_remains_accepted) ... ok
 test_setgid_executable_is_refused (test_m04_owner_executable_privilege_bits.OwnerExecutablePrivilegeBitsTests.test_setgid_executable_is_refused) ... ok
-test_setuid_executable_is_refused (test_m04_owner_executable_privilege_bits.OwnerExecutablePrivilegeBitsTest) ... ok
+test_setuid_executable_is_refused (test_m04_owner_executable_privilege_bits.OwnerExecutablePrivilegeBitsTests.test_setuid_executable_is_refused) ... ok
 
 ----------------------------------------------------------------------
 Ran 30 tests in 19.508s
