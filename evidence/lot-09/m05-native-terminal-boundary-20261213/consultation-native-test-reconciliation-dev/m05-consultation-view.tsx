@@ -92,6 +92,7 @@ function DocumentEvidence({ snapshot, detailOpen, onToggle }: ProofProps) {
 
 function Consultation() {
   const [presentation, setPresentation] = useState<ConsultationPresentation>({view:{kind:'unavailable'}, openKey:null})
+  const [networkOnline, setNetworkOnline] = useState(navigator.onLine !== false)
   const view = presentation.view
   const reader = useRef<ReturnType<typeof createConsultationReader> | null>(null)
   const signingOut = useRef(false)
@@ -102,10 +103,14 @@ function Consultation() {
     })
     reader.current = current
     const resume = () => {
+      setNetworkOnline(navigator.onLine !== false)
       if (!signingOut.current && visible()) void current.refresh()
       else current.suspend()
     }
-    const suspend = () => current.suspend()
+    const suspend = () => {
+      setNetworkOnline(navigator.onLine !== false)
+      current.suspend()
+    }
     document.addEventListener('visibilitychange', resume)
     window.addEventListener('focus', resume)
     window.addEventListener('online', resume)
@@ -131,6 +136,14 @@ function Consultation() {
       <div className="mx-auto max-w-3xl space-y-4 p-4 text-sm">
         <h1 className="text-xl font-semibold">JARVIS — Consultation DEV</h1>
         <p>Fixture synthétique. Aucun outil, modèle, commande ni accès projet réel.</p>
+        <p aria-label="Connectivité du navigateur" aria-live="polite">
+          Réseau navigateur : {networkOnline ? 'en ligne (indication locale uniquement ; disponibilité du service non garantie)' : 'hors ligne (indication locale)'}.
+        </p>
+        <p aria-label="Disponibilité de la source" aria-live="polite">
+          Source de consultation : {view.kind === 'ready' ? 'réponse reçue — instantané, fraîcheur UNKNOWN, pas live' :
+            view.kind === 'loading' ? 'lecture en cours' :
+            view.kind === 'signed-out' ? 'session non valide' : 'indisponible ou non vérifiée'}.
+        </p>
         <div className="flex flex-wrap gap-2">
           <Button size="touch" variant="outline" type="button" onClick={() => {
             if (!signingOut.current && visible()) void reader.current?.refresh()
