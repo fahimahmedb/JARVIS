@@ -1,0 +1,38 @@
+M01_REPAIR_NO_QUANT_REACTIVATION_EXACT_BLOB_TEST=PASS
+
+EXACT SOURCE PINS
+- deploy/oracle_m01_repair.sh blob: 65f17d19403439826d592f718d1c622aad336bb7
+- tests/test_m01_repair_no_quant_reactivation.sh blob: a8330535a9f6fb0008b13a6b19b0cbbb9fdc9078
+- Both files were fetched from the branch and reconstructed in a clean local scratch directory.
+- git hash-object matched both Git blob IDs byte-for-byte before execution.
+
+ENVIRONMENT
+- Linux x86_64 container
+- UID 0 in a disposable local scratch directory
+- Bash 5.2.37
+- Python 3.13.5
+- No checkout of the JARVIS package was required for this bounded regression.
+
+TESTS ACTUALLY EXECUTED
+1. bash -n on the exact corrected repair script: PASS.
+2. bash -n on the exact maintained regression test: PASS.
+3. Maintained regression executed against the exact corrected script blob: exit 0.
+4. All four Quant units inactive: PASS; exactly four expected read-only systemctl show invocations.
+5. Exact unit read set and order asserted: PASS.
+6. Each of the four units independently active: BLOCK exit 2, no mutating command: PASS (four positions exercised).
+7. Empty ActiveState output: BLOCK exit 2: PASS.
+8. Active worker-v2 timer: BLOCK exit 2: PASS.
+9. Failed worker-v2 service: BLOCK exit 2: PASS.
+10. Failed systemctl state read: UNKNOWN/BLOCK exit 2: PASS.
+11. Fake systemctl rejects every command except show; no start/stop/restart/enable/disable/mask/unmask observed: PASS.
+- Eight named maintained-test PASS markers emitted; all assertions completed; exit 0.
+
+EXECUTION BOUNDARY
+- Only the extracted M01R_QUANT_NO_REACTIVATION marker function was executed.
+- systemctl was a disposable fake placed first in PATH; it recorded calls and rejected every non-show invocation.
+- The full repair script was syntax-checked, not invoked.
+- No real systemctl, sudo, Oracle, SSH, stage path, claim, model, benchmark, Quant service/process, timer, permission, token, credential, deployment, merge or activation was touched.
+
+DECISION
+PASS_EXACT_BLOB_BASH_SYNTAX_AND_QUANT_NO_REACTIVATION_REGRESSION
+PARK_FULL_REPAIR_PIPELINE_AND_ORACLE_HOST_QUALIFICATION
