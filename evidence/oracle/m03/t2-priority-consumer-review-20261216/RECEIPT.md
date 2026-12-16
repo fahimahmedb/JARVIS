@@ -18,7 +18,7 @@ Statut : `PASS_SCOPE_M03_T2_NATIVE_CONSUMER_SOURCE_REVIEW` / `FINDING_T2_DEPENDE
 
 | Fichier | Git blob | Lignes examinées |
 |---|---|---|
-| `jarvis/memory.py` | `74fe8113f3512d58450b3342d33ed8cdaebd8d56` | 14, 277–303 |
+| `jarvis/memory.py` | `74fe8113f3512d58450d3342d33ed8cdaebd8d56` | 14, 277–303 |
 | `jarvis/supervisor.py` | `d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea` | 56–111 |
 | `jarvis/core.py` | `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601` | 18–24, 274–288 |
 | `tests/test_supervisor.py` | `8ff2f7673efe28be32c85a1069fddba304b82c66` | 124–131 |
