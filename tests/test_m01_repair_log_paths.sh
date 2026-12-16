@@ -44,6 +44,20 @@ fi
 [[ -z "$(find "$unsafe_child" -mindepth 1 -maxdepth 1 -name 'oracle-m01r.*' -print -quit)" ]]
 printf 'PASS_GROUP_WORLD_WRITABLE_PARENT_REFUSED\n'
 
+# A group-writable parent (0770) is also replaceable by another UID in the shared group.
+group_parent="$tmp/group-parent"
+mkdir -m 700 "$group_parent"
+chmod 0770 "$group_parent"
+group_child="$group_parent/private-base"
+mkdir -m 700 "$group_child"
+if run_dir=$(prepare_run_dir "$group_child" 2>/dev/null); then
+    echo "FAIL_GROUP_WRITABLE_PARENT_ACCEPTED" >&2
+    exit 1
+fi
+[[ -z "$(find "$group_child" -mindepth 1 -maxdepth 1 -name 'oracle-m01r.*' -print -quit)" ]]
+printf 'PASS_GROUP_WRITABLE_PARENT_REFUSED\n'
+
+
 
 # An existing directory symlink is rejected before a run directory is created.
 outside="$tmp/outside"
