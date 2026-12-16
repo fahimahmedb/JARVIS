@@ -1,0 +1,34 @@
+PYTHON 3.13.7 RUNNER 6e29fdd75130f6cc86a0aa26eab9601a9d80cf9c
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 58
+PIN jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601 21064
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4 7662
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56 15032
+PIN jarvis/github_document.py 2f217d42895268b0c5db85541fe0c1342349d387 17521
+PIN tests/test_m04_github_reader.py 2ef949d8ada1b226f8c357cbaad5feada4faac18 17286
+PIN jarvis/m04_controller.py b0c5134c6f6ba021173e894953e874b3056a29ab 6812
+PIN jarvis/hermes_document.py c23e7d688a330862a7617a2e52765e6b1a83c19a 21331
+PIN tests/test_m04_controller.py 43f6e9932978bd11615ab3aac63110edcd11d27c 5419
+PIN tests/test_m04_projection_controller.py a98b2df4a4f84367f0e97fc4d358eeb48ceea913 11108
+PIN tests/test_m04_mission_budget.py 7c2f522dad29ba7aa74f07b54816f2c66f6ae93c 7531
+PIN m06_reference.py bc9f6df3f5c2d26e4a70e15c484895aebf2ab0c5 28175
+FIXTURE 8773cbc019986185aeb55038395f9362db710b1e same_source_length 7531
+test_composed (__main__.Composition.test_composed) ... QUOTE_PASS MANDAT.md pages 1 blob 9a02d30f2830cfa870b7d8a0ea67babf5c07d943
+QUOTE_PASS ROADMAP.md pages 1 blob b69f7443b6ae5f4b31373ceff5cd153dd1d42cbd
+QUOTE_PASS ETAT.md pages 12 blob 787983758c4c9c9a33b340c5fbf9c90e84e6e963
+QUOTE_PASS docs/oracle/reuse/CAPABILITES.md pages 1 blob 71c32c92f646b42bee1ed17e15b5b0537840255c
+QUOTE_PASS docs/lot-06/03_SFD.md pages 1 blob e1d6a2281161261b5ab6feab3f98ef1fbb99a1ab
+QUOTE_PASS evidence/lot-06/DELIVERY.md pages 1 blob 7ffcc17d1b93866cc3c46d4686565f58e74c4619
+QUOTE_PASS evidence/lot-06/tests-focused.log pages 1 blob aeb35ffe9182f0303f913b22622d96fcb993bd67
+REFUSAL projection_changed FIND_RESULT_MISMATCH
+REFUSAL page_changed DOCUMENT_COVERAGE_SEGMENT_HASH
+REFUSAL absent_quote QUOTE_NOT_IN_RETURNED_EXCERPTS
+REFUSAL revoked TRANSFER_AUTHORITY_NOT_CURRENT
+PASS_COMPOSED 25_ROWS 18_PAGES 7_QUOTES 4_REFUSALS 71_OF_128_CALLS ZERO_AFTER_REVOKE
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.673s
+
+OK
+
+PROCESS_EXIT=0
