@@ -1,0 +1,1441 @@
+diff --git a/apps/desktop/src/app/chat/index.tsx b/apps/desktop/src/app/chat/index.tsx
+index fe0b30ebf55962c05ca29f1a8b80f9725fde60cc..4a0f70ceabe693a3181643c594d12cc9d3ff994d 100644
+--- a/apps/desktop/src/app/chat/index.tsx
++++ b/apps/desktop/src/app/chat/index.tsx
+@@ -318,50 +318,55 @@ export function ChatRuntimeBoundary({
+         return history.revealOlder(beforePrepend)
+       }
+ 
++      // The materialized window hides older store rows: reveal them, no I/O.
++      if (windowStateRef.current.get(runtimeIdRef.current ?? '')?.state.window.windowed) {
++        beforePrepend?.()
++        setWindowPages(pages => pages + 1)
++
++        return true
++      }
++
++      // Older rows exist only on the server. The REST tail arms Show earlier
++      // as soon as the first page lands, before session.resume binds the
++      // runtime that receives older pages. Growing the window then publishes
++      // nothing, and the list would wait for that commit forever, ignoring
++      // every later click. Report no growth; the next click retries.
++      if (!runtimeId || !storedId || !transcriptBackfillAvailable(storedId, tailProfile)) {
++        return false
++      }
++
+       // Network latency is not scroll intent. Capture at arrival, immediately
+       // before the store prepend, and only grow a window that has a page to show.
+-      if (
+-        !windowStateRef.current.get(runtimeIdRef.current ?? '')?.state.window.windowed &&
+-        runtimeId &&
+-        storedId &&
+-        transcriptBackfillAvailable(storedId, tailProfile)
+-      ) {
+-        let grew = false
+-        await backfillOlderTranscriptPage({
+-          storedSessionId: storedId,
+-          profile: tailProfile,
+-          // Stale-response guard: a session switch remounts/re-keys this view;
+-          // checking the live atoms (not captured props) discards a page that
+-          // resolves after the user moved on — same pattern as isCurrentResume.
+-          isCurrent: () => view.$storedId.get() === storedId && view.$runtimeId.get() === runtimeId,
+-          heldMessages: () => view.$messages.get(),
+-          applyOlderPage: olderPage => {
+-            const current = view.$messages.get()
+-
+-            if (mergeOlderTranscriptPage(current, olderPage) === current) {
+-              return false
+-            }
+-
+-            beforePrepend?.()
+-            setWindowPages(pages => pages + 1)
+-            sessionTileDelegate()?.updateSession(runtimeId, state => {
+-              const merged = mergeOlderTranscriptPage(state.messages, olderPage)
+-              grew = merged !== state.messages
+-
+-              return grew ? { ...state, messages: merged } : state
+-            })
++      let grew = false
++      await backfillOlderTranscriptPage({
++        storedSessionId: storedId,
++        profile: tailProfile,
++        // Stale-response guard: a session switch remounts/re-keys this view;
++        // checking the live atoms (not captured props) discards a page that
++        // resolves after the user moved on — same pattern as isCurrentResume.
++        isCurrent: () => view.$storedId.get() === storedId && view.$runtimeId.get() === runtimeId,
++        heldMessages: () => view.$messages.get(),
++        applyOlderPage: olderPage => {
++          const current = view.$messages.get()
++
++          if (mergeOlderTranscriptPage(current, olderPage) === current) {
++            return false
+           }
+-        })
+ 
+-        // Exhaustion and overlapping-only pages have no structural publication.
+-        // Do not leave the list waiting for a commit that will never arrive.
+-        return grew
+-      }
++          beforePrepend?.()
++          setWindowPages(pages => pages + 1)
++          sessionTileDelegate()?.updateSession(runtimeId, state => {
++            const merged = mergeOlderTranscriptPage(state.messages, olderPage)
++            grew = merged !== state.messages
+ 
+-      beforePrepend?.()
+-      setWindowPages(pages => pages + 1)
++            return grew ? { ...state, messages: merged } : state
++          })
++        }
++      })
+ 
+-      return true
++      // Exhaustion and overlapping-only pages have no structural publication.
++      // Do not leave the list waiting for a commit that will never arrive.
++      return grew
+     },
+     [runtimeId, storedId, tailProfile, view, history.page, history.revealOlder]
+   )
+diff --git a/apps/desktop/src/app/chat/runtime-backfill.test.tsx b/apps/desktop/src/app/chat/runtime-backfill.test.tsx
+index 1a04b502c9270ecaaeb9c5c569fe60ac0796ec49..214b2525012be5547284536d551f05f3594c5280 100644
+--- a/apps/desktop/src/app/chat/runtime-backfill.test.tsx
++++ b/apps/desktop/src/app/chat/runtime-backfill.test.tsx
+@@ -109,4 +109,72 @@ describe('runtime older-page expansion', () => {
+       expect($messages.get()).toHaveLength(addsRows ? 2 : 1)
+     }
+   )
++
++  // Show earlier is armed by the REST tail as soon as the first page lands,
++  // but session.resume binds the runtime later. A click in that gap has no
++  // runtime to receive a page and no materialized window to reveal: it must
++  // report no growth, or the list keeps waiting for a commit that never comes
++  // and every later click is ignored.
++  it('reports no growth before the runtime binds, then pages once it does', async () => {
++    const $messages = atom([message('tail')])
++    const $runtimeId = atom<string | null>(null)
++    const view = { ...PRIMARY_SESSION_VIEW, $messages, $runtimeId, $storedId: atom<string | null>('stored') }
++
++    recordTranscriptTail('stored', {
++      messages: Array.from({ length: 120 }, (_, index) => ({
++        id: index + 120,
++        role: 'user' as const,
++        content: 'tail',
++        timestamp: index + 2000
++      })),
++      pagination: { limit: 120, offset: 0, order: 'latest', returned: 120 }
++    })
++    vi.mocked(getOlderSessionMessages).mockResolvedValue({
++      session_id: 'stored',
++      messages: [{ id: 1, role: 'user', content: 'older', timestamp: 1000 }],
++      pagination: { limit: 120, offset: 120, order: 'latest', returned: 1 }
++    } as never)
++    vi.mocked(sessionTileDelegate).mockReturnValue({
++      updateSession: (_id: string, update: (state: { messages: ChatMessage[] }) => { messages: ChatMessage[] }) => {
++        $messages.set(update({ messages: $messages.get() }).messages)
++      }
++    } as never)
++    let window!: TranscriptWindowValue
++
++    function Observe() {
++      window = useTranscriptWindow()
++
++      return null
++    }
++
++    render(
++      <SessionViewProvider value={view}>
++        <ChatRuntimeBoundary
++          busy={false}
++          onCancel={() => {}}
++          onEdit={async () => {}}
++          onReload={async () => {}}
++          onThreadMessagesChange={() => {}}
++          suppressMessages={false}
++        >
++          <Observe />
++        </ChatRuntimeBoundary>
++      </SessionViewProvider>
++    )
++    expect(window.olderAvailable).toBe(true)
++
++    const anchors: string[] = []
++    await act(async () => {
++      expect(await window.expandWindow(() => anchors.push('early'))).toBe(false)
++    })
++    expect(anchors).toEqual([])
++
++    act(() => $runtimeId.set('runtime'))
++    await act(async () => {
++      expect(await window.expandWindow(() => anchors.push('bound'))).toBe(true)
++    })
++    expect(anchors).toEqual(['bound'])
++    expect(getOlderSessionMessages).toHaveBeenCalledTimes(1)
++    expect($messages.get()).toHaveLength(2)
++  })
+ })
+diff --git a/apps/desktop/src/entry.ts b/apps/desktop/src/entry.ts
+--- a/apps/desktop/src/entry.ts
++++ b/apps/desktop/src/entry.ts
+@@ -3,7 +3,14 @@
+ // read a shared preference before this machine's store hydrated it (#145213),
+ // in the production chunk graph and in dev's unbundled ESM alike. Keep this
+ // file's static imports free of app modules.
+-import { showBootFailure } from './lib/boot-failure'
+-import { bootRenderer } from './lib/ui-preferences/boot'
+-
+-void bootRenderer(() => import('./main')).catch(showBootFailure)
++const consultation = (window as Window & { __HERMES_M05_CONSULTATION__?: boolean }).__HERMES_M05_CONSULTATION__ === true
++if (consultation) {
++  void import('./app/shell/m05-consultation-view').then(m => m.mountConsultation()).catch(() => {
++    const root = document.getElementById('root')
++    if (root) root.textContent = 'Consultation indisponible — état UNKNOWN.'
++  })
++} else {
++  void import('./lib/boot-failure').then(({ showBootFailure }) =>
++    import('./lib/ui-preferences/boot').then(({ bootRenderer }) =>
++      bootRenderer(() => import('./main'))).catch(showBootFailure))
++}
+diff --git a/hermes_cli/web_server_dashboard.py b/hermes_cli/web_server_dashboard.py
+--- a/hermes_cli/web_server_dashboard.py
++++ b/hermes_cli/web_server_dashboard.py
+@@ -208,31 +208,33 @@
+         # Only a host that records its surface (the gateway's Webapp) names it to the page.
+         surface = getattr(application.state, "ui_surface", None)
+         surface_js = "" if surface is None else f"window.__HERMES_UI_SURFACE__={json.dumps(surface)};"
+-        # The session token must come from the operator (a launch link), never anonymous HTML: any
+-        # local account, or a sandbox reaching host loopback, can fetch this page. The
+-        # gateway-hosted listener (gateway/run_api.py) never publishes it either: local clients
+-        # use tickets.
+-        withheld = (gated or bool(getattr(_server().app.state, "withhold_session_token", False))
+-                    or not policy(application.state).html_token)
+-        token_js = "" if withheld else f'window.__HERMES_SESSION_TOKEN__="{_server()._SESSION_TOKEN}";'
+-        # Launcher-preselected profile (``--open-profile``): the SPA's fallback scope when the URL
+-        # omits ``?profile=`` (#73085). ``</`` escaped so a hostile name cannot close the script tag.
+-        initial_profile_js = json.dumps(str(getattr(application.state, "initial_profile", "") or "")).replace("</", "<\\/")
+-        # This backend's OWN profile name (empty when it cannot be named unambiguously). The SPA
+-        # falls back to it when neither the URL nor --open-profile names one, so requests carry an
+-        # explicit scope from the first paint: destructive routes 400 on an unnamed profile as soon
+-        # as the host serves more than one, and the switcher shows the same profile it writes. The
+-        # Webapp reads it as the profile its gateway socket and REST answer for when a request names
+-        # none, so a tab on any other profile names that profile on every request.
+-        from hermes_cli.web_server_profiles import serving_profile_name as _serving_profile_name
+-        serving_profile_js = json.dumps(_serving_profile_name()).replace("</", "<\\/")
+-        bootstrap_script = (
+-            f"<script>{token_js}"
+-            f"window.__HERMES_DASHBOARD_EMBEDDED_CHAT__={chat_js};"
+-            f'window.__HERMES_BASE_PATH__="{prefix}";'
+-            f"window.__HERMES_AUTH_REQUIRED__={'true' if gated else 'false'};"
+-            f"window.__HERMES_INITIAL_PROFILE__={initial_profile_js};"
+-            f"{surface_js}"
++        consultation_js = "window.__HERMES_M05_CONSULTATION__=true;" if getattr(application.state, "m05_consultation_dev", False) is True and surface == "webapp" and gated else ""
++        # The session token must come from the operator (a launch link), never anonymous HTML: any
++        # local account, or a sandbox reaching host loopback, can fetch this page. The
++        # gateway-hosted listener (gateway/run_api.py) never publishes it either: local clients
++        # use tickets.
++        withheld = (gated or bool(getattr(_server().app.state, "withhold_session_token", False))
++                    or not policy(application.state).html_token)
++        token_js = "" if withheld else f'window.__HERMES_SESSION_TOKEN__="{_server()._SESSION_TOKEN}";'
++        # Launcher-preselected profile (``--open-profile``): the SPA's fallback scope when the URL
++        # omits ``?profile=`` (#73085). ``</`` escaped so a hostile name cannot close the script tag.
++        initial_profile_js = json.dumps(str(getattr(application.state, "initial_profile", "") or "")).replace("</", "<\\/")
++        # This backend's OWN profile name (empty when it cannot be named unambiguously). The SPA
++        # falls back to it when neither the URL nor --open-profile names one, so requests carry an
++        # explicit scope from the first paint: destructive routes 400 on an unnamed profile as soon
++        # as the host serves more than one, and the switcher shows the same profile it writes. The
++        # Webapp reads it as the profile its gateway socket and REST answer for when a request names
++        # none, so a tab on any other profile names that profile on every request.
++        from hermes_cli.web_server_profiles import serving_profile_name as _serving_profile_name
++        serving_profile_js = json.dumps(_serving_profile_name()).replace("</", "<\\/")
++        bootstrap_script = (
++            f"<script>{token_js}"
++            f"window.__HERMES_DASHBOARD_EMBEDDED_CHAT__={chat_js};"
++            f'window.__HERMES_BASE_PATH__="{prefix}";'
++            f"window.__HERMES_AUTH_REQUIRED__={'true' if gated else 'false'};"
++            f"window.__HERMES_INITIAL_PROFILE__={initial_profile_js};"
++            f"{surface_js}"
++            f"{consultation_js}"
+             f"window.__HERMES_DASHBOARD_PROFILE__={serving_profile_js};"
+             f"</script>"
+         )
+diff --git a/apps/desktop/src/app/shell/m05-consultation-core.ts b/apps/desktop/src/app/shell/m05-consultation-core.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b98e569f635597d8f5cf5a63660de4f85ee58592
+--- /dev/null
++++ b/apps/desktop/src/app/shell/m05-consultation-core.ts
+@@ -0,0 +1,165 @@
++/** Dedicated DEV view of the existing /api/status read-only seam.
++ * No normal app boot, storage, cache, RPC, model, route selection or retry queue. */
++type Dict = Record<string, unknown>
++export type ConsultationSnapshot = {
++  scope: string[]
++  status: {
++    source: 'PINNED_CLOSED_DEV'
++    scope: string[]
++    source_sha256: string
++    captured_at: number
++    observed_at: number
++    freshness: 'UNKNOWN'
++    fleet_sentinel: string
++    profile_sentinel: string
++    raw_tasks: [string, string, number, string | null, number | null][]
++    execution: 'UNKNOWN'
++    stop_barrier: 'UNKNOWN'
++    quiescence: 'UNKNOWN'
++    verified_completion: 'UNKNOWN'
++  }
++  document: Dict
++  document_sha256: string
++  environment: 'SYNTHETIC_DEV_ONLY'
++  execution: 'UNKNOWN'
++  verified_completion: 'UNKNOWN'
++}
++export type ConsultationView =
++  | { kind: 'loading' | 'unavailable' | 'signed-out' }
++  | { kind: 'ready'; snapshot: ConsultationSnapshot; documentFingerprint: string | null }
++
++function record(x: unknown): x is Dict {
++  return typeof x === 'object' && x !== null && !Array.isArray(x)
++}
++const digest = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x)
++const timestamp = (x: unknown): x is number => typeof x === 'number' && Number.isSafeInteger(x) && x > 0 && x <= 8640000000000
++const scope = (x: unknown): x is string[] => Array.isArray(x) && x.length === 3 && x.every(y => typeof y === 'string' && y.length > 0)
++const sentinel = (x: unknown) => x === 'PRESENT_OBSERVED' || x === 'ABSENT_OBSERVED'
++export function parseConsultation(x: unknown): ConsultationSnapshot | null {
++  if (!record(x) || !record(x.status) || !record(x.document)) return null
++  const s = x.status
++  const d = x.document
++  if (x.environment !== 'SYNTHETIC_DEV_ONLY' || x.execution !== 'UNKNOWN' || x.verified_completion !== 'UNKNOWN'
++      || s.source !== 'PINNED_CLOSED_DEV' || !scope(x.scope) || !scope(s.scope)
++      || x.scope.some((v, i) => v !== (s.scope as string[])[i])
++      || !digest(s.source_sha256) || !digest(x.document_sha256)
++      || !timestamp(s.captured_at) || !timestamp(s.observed_at) || s.observed_at < s.captured_at
++      || !sentinel(s.fleet_sentinel) || !sentinel(s.profile_sentinel)
++      || ['freshness','execution','stop_barrier','quiescence','verified_completion'].some(k => s[k] !== 'UNKNOWN')
++      || !Array.isArray(s.raw_tasks) || s.raw_tasks.length > 100
++      || !s.raw_tasks.every(r => Array.isArray(r) && r.length === 5 && typeof r[0] === 'string'
++         && typeof r[1] === 'string' && Number.isSafeInteger(r[2])
++         && (r[3] === null || typeof r[3] === 'string') && (r[4] === null || Number.isSafeInteger(r[4])))
++      || d.controller_coverage !== 'COMPLETE_VERIFIED' || d.model_coverage !== 'EXCERPTS_ONLY'
++      || !digest(d.source_sha256) || typeof d.path !== 'string' || typeof d.source_blob !== 'string'
++      || typeof d.commit !== 'string' || !Array.isArray(d.searches)) return null
++  return x as unknown as ConsultationSnapshot
++}
++
++/** Local comparison of decoded content only, not a source or transport pin.
++ * If unavailable, too large or slow, disable automatic reopening, not consultation.
++ * The optional wait cap is a DEV presentation choice, not a recipe threshold. */
++const DEV_FINGERPRINT_WAIT_MS = 250
++async function fingerprintDocument(document: Dict, signal: AbortSignal): Promise<string | null> {
++  let timer: ReturnType<typeof setTimeout> | null = null
++  let abort: (() => void) | null = null
++  try {
++    const serialized = JSON.stringify(document)
++    if (serialized.length > 1048576) return null
++    const bytes = new TextEncoder().encode(serialized)
++    if (bytes.length > 1048576 || !globalThis.crypto?.subtle || signal.aborted) return null
++    const deadline = performance.now() + DEV_FINGERPRINT_WAIT_MS
++    const stop = new Promise<null>(resolve => {
++      abort = () => resolve(null)
++      signal.addEventListener('abort', abort, {once:true})
++      timer = setTimeout(abort, DEV_FINGERPRINT_WAIT_MS)
++    })
++    const result = await Promise.race([globalThis.crypto.subtle.digest('SHA-256', bytes), stop])
++    if (result === null || signal.aborted || performance.now() >= deadline) return null
++    const hash = new Uint8Array(result)
++    if (hash.length !== 32) return null
++    return Array.from(hash, b => b.toString(16).padStart(2, '0')).join('')
++  } catch { return null }
++  finally {
++    if (timer !== null) clearTimeout(timer)
++    if (abort !== null) signal.removeEventListener('abort', abort)
++  }
++}
++
++/** DEV read cadence, reusing the existing 8 s request bound. Not a source
++ * freshness, revocation latency or production qualification threshold. */
++const DEV_RECHECK_MS = 8000
++
++/** No old result survives refresh, failure, suspend, disposal or a late response. */
++export function createConsultationReader(fetcher: typeof fetch, publish: (view: ConsultationView) => void) {
++  let epoch = 0
++  let active: AbortController | null = null
++  let timer: ReturnType<typeof setTimeout> | null = null
++  let recheck: ReturnType<typeof setTimeout> | null = null
++  let disposed = false
++  function invalidate() {
++    epoch++
++    if (timer !== null) clearTimeout(timer)
++    timer = null
++    if (recheck !== null) clearTimeout(recheck)
++    recheck = null
++    active?.abort()
++    active = null
++  }
++  function suspend() {
++    invalidate()
++    if (!disposed) publish({kind:'unavailable'})
++  }
++  async function refresh(reason: 'explicit' | 'resume' = 'explicit') {
++    // Positive lifecycle events can arrive in a burst. Share the existing
++    // read and its original deadline; explicit refresh may still supersede.
++    if (disposed || (reason === 'resume' && active !== null)) return
++    invalidate()
++    const own = epoch
++    const controller = new AbortController()
++    active = controller
++    const deadline = performance.now() + 8000
++    function stillCurrent() {
++      if (own !== epoch || disposed) return false
++      if (performance.now() >= deadline) { suspend(); return false }
++      return true
++    }
++    publish({kind:'loading'})
++    timer = setTimeout(() => { if (own === epoch) suspend() }, 8000)
++    try {
++      const r = await fetcher('/api/status', {
++        method:'GET', credentials:'same-origin', cache:'no-store', redirect:'error', signal:controller.signal
++      })
++      if (!stillCurrent()) return
++      if (r.status !== 200) {
++        // Headers suffice for a rejected read. Release its unread body before
++        // finally drops the active controller; do not keep a background transfer.
++        controller.abort()
++        publish({kind:r.status === 401 ? 'signed-out' : 'unavailable'})
++        return
++      }
++      const result = parseConsultation(await r.json())
++      if (!stillCurrent()) return
++      const documentFingerprint = result ? await fingerprintDocument(result.document, controller.signal) : null
++      if (!stillCurrent()) return
++      publish(result ? {kind:'ready',snapshot:result,documentFingerprint} : {kind:'unavailable'})
++      // A server can close or revoke while Safari remains online and visible.
++      // Re-read through the same gate, clear the old view before the request,
++      // and stop on failure. No automatic retry of a failed read or mutation.
++      if (result && own === epoch && !disposed) {
++        recheck = setTimeout(() => {
++          if (own === epoch && !disposed) void refresh()
++        }, DEV_RECHECK_MS)
++      }
++    } catch {
++      if (stillCurrent()) publish({kind:'unavailable'})
++    } finally {
++      if (own === epoch) {
++        if (timer !== null) clearTimeout(timer)
++        timer = null
++        active = null
++      }
++    }
++  }
++  return {refresh, suspend, dispose() { disposed = true; invalidate() }}
++}
+diff --git a/apps/desktop/src/app/shell/m05-consultation-summary.ts b/apps/desktop/src/app/shell/m05-consultation-summary.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..3731b4306767f8c4592f65c8c0a6f54d77aedb56
+--- /dev/null
++++ b/apps/desktop/src/app/shell/m05-consultation-summary.ts
+@@ -0,0 +1,315 @@
++import type { ConsultationSnapshot, ConsultationView } from './m05-consultation-core'
++
++/** Read-only DEV presentation of an existing M04 projection. Never an admission,
++ * a signature check, a fresh observation, or a business verdict. */
++type Dict = Record<string, unknown>
++const record = (v: unknown): v is Dict => typeof v === 'object' && v !== null && !Array.isArray(v)
++const integer = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0
++const positive = (v: unknown): v is number => integer(v) && v > 0
++const hex = (v: unknown, length: number): v is string => typeof v === 'string' && v.length === length && /^[a-f0-9]+$/.test(v)
++// Keep the mobile reader aligned with the M04 tool contract: one to four
++// distinct literal queries and three last matching lines per query.
++const M04_MAX_SOURCE_BYTES = 1024 * 1024
++const M04_MAX_SEGMENTS = 65
++const M04_DOCUMENT_SEGMENT_BYTES = 16384
++const M04_MIN_SEGMENT_BYTES = M04_DOCUMENT_SEGMENT_BYTES - 3
++const M04_MIN_SEARCHES = 1
++const M04_MAX_SEARCHES = 4
++const M04_MAX_QUERY_CODEPOINTS = 128
++const M04_MAX_MATCHES_PER_SEARCH = 3
++const M04_MAX_EXCERPT_CODEPOINTS = 240
++const M04_MAX_PAGES_PER_MATCH = 2
++function validQuery(value: unknown): value is string {
++  if (typeof value !== 'string') return false
++  const chars = Array.from(value)
++  return chars.length >= 1 && chars.length <= M04_MAX_QUERY_CODEPOINTS && chars.every(ch => {
++    const cp = ch.codePointAt(0)!
++    return cp >= 32 && cp !== 127 && !(cp >= 0xd800 && cp <= 0xdfff)
++  })
++}
++function safeNameSegment(segment: string): boolean {
++  if (segment.length < 1 || segment.length > 101) return false
++  const isAlnum = (code: number): boolean =>
++    (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
++  if (!isAlnum(segment.charCodeAt(0))) return false
++  for (let i = 1; i < segment.length; i++) {
++    const code = segment.charCodeAt(i)
++    if (!isAlnum(code) && code !== 95 && code !== 46 && code !== 45) return false
++  }
++  return true
++}
++function validDocumentPath(value: unknown): value is string {
++  if (typeof value !== 'string' || value.length < 1 || value.length > 512) return false
++  return value.split('/').every(safeNameSegment)
++}
++
++function validSegmentGeometry(sourceBytes: unknown, segmentCount: unknown): boolean {
++  if (!integer(sourceBytes) || !integer(segmentCount)) return false
++  if (segmentCount === 0) return sourceBytes === 0
++  return (segmentCount - 1) * M04_MIN_SEGMENT_BYTES + 1 <= sourceBytes
++    && sourceBytes <= segmentCount * M04_DOCUMENT_SEGMENT_BYTES
++    && (segmentCount <= 1 || sourceBytes >= (segmentCount - 2) * M04_MIN_SEGMENT_BYTES + M04_DOCUMENT_SEGMENT_BYTES + 1)
++}
++function utf8ByteLength(value: string): number {
++  let bytes = 0
++  for (const ch of value) {
++    const cp = ch.codePointAt(0)!
++    if (cp >= 0xd800 && cp <= 0xdfff) return -1
++    bytes += cp <= 0x7f ? 1 : cp <= 0x7ff ? 2 : cp <= 0xffff ? 3 : 4
++  }
++  return bytes
++}
++function validByteSpan(start: unknown, end: unknown, excerpt: unknown): boolean {
++  return integer(start) && integer(end) && typeof excerpt === 'string'
++    && end > start && end - start === utf8ByteLength(excerpt)
++}
++function validPageByteInterval(start: unknown, end: unknown, pages: unknown): boolean {
++  if (!integer(start) || !integer(end) || !Array.isArray(pages) || pages.length === 0) return false
++  const first = pages[0], last = pages[pages.length - 1]
++  return integer(first) && integer(last)
++    && start >= first * M04_MIN_SEGMENT_BYTES
++    && start < (first + 1) * M04_DOCUMENT_SEGMENT_BYTES
++    && end - 1 >= last * M04_MIN_SEGMENT_BYTES
++    && end - 1 < (last + 1) * M04_DOCUMENT_SEGMENT_BYTES
++}
++function firstLiteralOffset(text: string, query: string): number {
++  const hay = Array.from(text), needle = Array.from(query)
++  for (let i = 0; i <= hay.length - needle.length; i++) {
++    let match = true
++    for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) { match = false; break }
++    if (match) return i
++  }
++  return -1
++}
++export type SearchSummary = { query: string; matchingLines: number; shown: number; omitted: number; truncated: number }
++export type DocumentSummary = { kind: 'unknown' } | {
++  kind: 'reported'; path: string; commit: string; sourceBlob: string; sourceSha256: string;
++  sourceBytes: number; segmentCount: number; searches: SearchSummary[];
++  controllerCoverage: 'COMPLETE_VERIFIED'; modelCoverage: 'EXCERPTS_ONLY'; modelReceipt: 'UNKNOWN'; ownerReading: 'UNKNOWN'; businessVerdict: 'UNKNOWN'
++}
++
++export function summarizeProjection(input: unknown): DocumentSummary {
++  const unknown = (): DocumentSummary => ({ kind: 'unknown' })
++  if (!record(input)) return unknown()
++  const d = input
++  if (!validDocumentPath(d.path) || !hex(d.commit, 40) || !hex(d.source_blob, 40)
++      || !hex(d.source_sha256, 64) || !integer(d.source_bytes) || d.source_bytes > M04_MAX_SOURCE_BYTES
++      || !integer(d.segment_count) || d.segment_count > M04_MAX_SEGMENTS
++      || ((d.source_bytes === 0) !== (d.segment_count === 0)) || d.segment_count > d.source_bytes
++      || !validSegmentGeometry(d.source_bytes, d.segment_count)
++      || d.controller_coverage !== 'COMPLETE_VERIFIED' || d.model_coverage !== 'EXCERPTS_ONLY'
++      || d.search_semantics !== 'CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE' || !Array.isArray(d.searches)
++      || d.searches.length < M04_MIN_SEARCHES || d.searches.length > M04_MAX_SEARCHES) return unknown()
++  const searches: SearchSummary[] = []
++  const queries = new Set<string>()
++  const observed: Array<{ line: number; first: number; excerpt: string; startByte: number; endByte: number; truncated: boolean; query: string; column: number }> = []
++  const cuts = new Map<number, {lo:number;hi:number;allowed:Set<number>|null}>()
++  const sourceBytes = d.source_bytes as number
++  const segmentCount = d.segment_count as number
++  const minTail = (n:number):number => n === 0 ? 0 : n === 1 ? 1 : (n - 2) * M04_MIN_SEGMENT_BYTES + M04_DOCUMENT_SEGMENT_BYTES + 1
++  const minCut = (k:number):number => k === segmentCount ? sourceBytes : Math.max(k * M04_MIN_SEGMENT_BYTES, sourceBytes - (segmentCount - k) * M04_DOCUMENT_SEGMENT_BYTES)
++  const maxCut = (k:number):number => k === segmentCount ? sourceBytes : Math.min(k * M04_DOCUMENT_SEGMENT_BYTES, sourceBytes - minTail(segmentCount - k))
++  const constrainCut = (k:number, lower:number, upper:number, allowed?:Set<number>):boolean => {
++    const prior = cuts.get(k) ?? {lo:minCut(k),hi:maxCut(k),allowed:null}
++    const lo = Math.max(prior.lo,lower), hi = Math.min(prior.hi,upper)
++    if (lo > hi) return false
++    let next = prior.allowed
++    if (allowed !== undefined) next = next === null ? new Set(allowed) : new Set([...next].filter(value=>allowed.has(value)))
++    if (next !== null) {
++      next = new Set([...next].filter(value=>lo<=value && value<=hi))
++      if (!next.size) return false
++    }
++    cuts.set(k,{lo,hi,allowed:next})
++    return true
++  }
++  for (const q of d.searches) {
++    if (!record(q) || !validQuery(q.query) || queries.has(q.query)
++        || q.selection !== 'LAST_MATCHING_LINES_IN_FILE_ORDER'
++        || !integer(q.matching_lines) || q.matching_lines > d.source_bytes + 1
++        || (q.matching_lines > 0 && q.matching_lines * utf8ByteLength(q.query) + q.matching_lines - 1 > d.source_bytes)
++        || !integer(q.shown) || !integer(q.omitted)
++        || q.shown !== Math.min(M04_MAX_MATCHES_PER_SEARCH, q.matching_lines)
++        || q.matching_lines - q.shown !== q.omitted
++        || !Array.isArray(q.matches) || q.matches.length !== q.shown
++        || q.matches.length > M04_MAX_MATCHES_PER_SEARCH) return unknown()
++    queries.add(q.query)
++    let truncated = 0, lastLine = 0, lastEnd = -1, lastComplete = false
++    for (const m of q.matches) {
++      if (!record(m)) return unknown()
++      const excerptLength = typeof m.excerpt === 'string' ? Array.from(m.excerpt).length : 0
++      if (!positive(m.line) || m.line <= lastLine || m.line <= q.omitted || m.line > d.source_bytes + 1
++          || !positive(m.column) || m.column > d.source_bytes + 1
++          || !positive(m.excerpt_start_column) || m.excerpt_start_column > m.column
++          || m.excerpt_start_column !== Math.max(1, m.column - 60)
++          || typeof m.excerpt !== 'string' || excerptLength < 1 || excerptLength > M04_MAX_EXCERPT_CODEPOINTS
++          || m.excerpt.includes('\n') || firstLiteralOffset(m.excerpt, q.query) !== m.column - m.excerpt_start_column
++          || typeof m.excerpt_truncated !== 'boolean'
++          || (m.excerpt_start_column > 1 ? !m.excerpt_truncated : (excerptLength < M04_MAX_EXCERPT_CODEPOINTS && m.excerpt_truncated))
++          || !integer(m.start_byte) || !integer(m.end_byte) || m.start_byte < lastEnd
++          || m.start_byte < lastEnd + (m.line - lastLine) + m.excerpt_start_column - 1
++          || (m.line === 1 && m.start_byte > 4 * (m.excerpt_start_column - 1))
++          || (lastComplete && m.line === lastLine + 1 && m.start_byte > lastEnd + 1 + 4 * (m.excerpt_start_column - 1))
++          || m.end_byte <= m.start_byte || m.end_byte > d.source_bytes
++          || !validByteSpan(m.start_byte, m.end_byte, m.excerpt)
++          || !Array.isArray(m.pages) || m.pages.length === 0 || m.pages.length > M04_MAX_PAGES_PER_MATCH
++          || !validPageByteInterval(m.start_byte, m.end_byte, m.pages)) return unknown()
++      let previous = -1
++      for (const page of m.pages) {
++        if (!integer(page) || page >= d.segment_count || page <= previous
++            || (previous !== -1 && page !== previous + 1)) return unknown()
++        previous = page
++      }
++      const firstPage = m.pages[0] as number, lastPage = m.pages[m.pages.length - 1] as number
++      if (!constrainCut(firstPage,minCut(firstPage),m.start_byte as number)
++          || !constrainCut(lastPage+1,m.end_byte as number,maxCut(lastPage+1))) return unknown()
++      const currentChars = Array.from(m.excerpt)
++      if (m.pages.length === 2) {
++        let cut = m.start_byte as number
++        const possible = new Set<number>()
++        for (let i=0;i<currentChars.length-1;i++) {
++          cut += utf8ByteLength(currentChars[i])
++          const rightBytes = utf8ByteLength(currentChars[i+1])
++          const lower = (m.pages[1] as number - 1) * M04_MIN_SEGMENT_BYTES + M04_DOCUMENT_SEGMENT_BYTES - rightBytes + 1
++          const upper = (m.pages[1] as number) * M04_DOCUMENT_SEGMENT_BYTES
++          if (lower <= cut && cut <= upper) possible.add(cut)
++        }
++        if (!constrainCut(m.pages[1] as number,minCut(m.pages[1] as number),maxCut(m.pages[1] as number),possible)) return unknown()
++      }
++      for (const other of observed) {
++        const otherChars = Array.from(other.excerpt)
++        if (other.line === m.line) {
++          const endKnown = !m.excerpt_truncated || currentChars.length < M04_MAX_EXCERPT_CODEPOINTS
++          const otherEndKnown = !other.truncated || otherChars.length < M04_MAX_EXCERPT_CODEPOINTS
++          if (endKnown && (other.first + otherChars.length > m.excerpt_start_column + currentChars.length || other.endByte > m.end_byte)) return unknown()
++          if (otherEndKnown && (m.excerpt_start_column + currentChars.length > other.first + otherChars.length || m.end_byte > other.endByte)) return unknown()
++          if (!m.excerpt_truncated) {
++            if (other.first + otherChars.length > m.excerpt_start_column + currentChars.length || other.endByte > m.end_byte) return unknown()
++            if ((!other.truncated) !== (other.first === 1 && otherChars.length === currentChars.length)) return unknown()
++            if (firstLiteralOffset(m.excerpt, other.query) + 1 !== other.column) return unknown()
++          }
++          if (!other.truncated) {
++            if (m.excerpt_start_column + currentChars.length > other.first + otherChars.length || m.end_byte > other.endByte) return unknown()
++            if ((!m.excerpt_truncated) !== (m.excerpt_start_column === 1 && currentChars.length === otherChars.length)) return unknown()
++            if (firstLiteralOffset(other.excerpt, q.query) + 1 !== m.column) return unknown()
++          }
++          const overlapStart = Math.max(m.excerpt_start_column, other.first)
++          const overlapEnd = Math.min(m.excerpt_start_column + currentChars.length, other.first + otherChars.length)
++          if (overlapStart < overlapEnd) {
++            if (currentChars.slice(overlapStart - m.excerpt_start_column, overlapEnd - m.excerpt_start_column).join('')
++                !== otherChars.slice(overlapStart - other.first, overlapEnd - other.first).join('')) return unknown()
++            const currentByte = m.start_byte + utf8ByteLength(currentChars.slice(0, overlapStart - m.excerpt_start_column).join(''))
++            const otherByte = other.startByte + utf8ByteLength(otherChars.slice(0, overlapStart - other.first).join(''))
++            if (currentByte !== otherByte) return unknown()
++          } else if (m.excerpt_start_column + currentChars.length <= other.first) {
++            const gap = other.first - m.excerpt_start_column - currentChars.length
++            const byteGap = other.startByte - m.end_byte
++            if (gap > byteGap || byteGap > 4 * gap) return unknown()
++          } else {
++            const gap = m.excerpt_start_column - other.first - otherChars.length
++            const byteGap = m.start_byte - other.endByte
++            if (gap > byteGap || byteGap > 4 * gap) return unknown()
++          }
++        } else if (m.line > other.line) {
++          const otherEndKnown = !other.truncated || otherChars.length < M04_MAX_EXCERPT_CODEPOINTS
++          if (m.start_byte < other.endByte + (m.line - other.line) + m.excerpt_start_column - 1) return unknown()
++          if (otherEndKnown && m.line === other.line + 1 && m.start_byte > other.endByte + 1 + 4 * (m.excerpt_start_column - 1)) return unknown()
++        } else {
++          const endKnown = !m.excerpt_truncated || currentChars.length < M04_MAX_EXCERPT_CODEPOINTS
++          if (other.startByte < m.end_byte + (other.line - m.line) + other.first - 1) return unknown()
++          if (endKnown && other.line === m.line + 1 && other.startByte > m.end_byte + 1 + 4 * (other.first - 1)) return unknown()
++        }
++      }
++      observed.push({line:m.line,first:m.excerpt_start_column,excerpt:m.excerpt,startByte:m.start_byte,endByte:m.end_byte,
++        truncated:m.excerpt_truncated,query:q.query,column:m.column})
++      lastLine = m.line; lastEnd = m.end_byte; lastComplete = !m.excerpt_truncated
++      if (m.excerpt_truncated) truncated++
++    }
++    searches.push({ query: q.query, matchingLines: q.matching_lines, shown: q.shown, omitted: q.omitted, truncated })
++  }
++  for (const short of d.searches) {
++    for (const long of d.searches) {
++      if (short.query !== long.query && long.query.includes(short.query)) {
++        const longShown = new Set<number>(long.matches.map((m: Dict) => m.line as number))
++        const minLongShown = longShown.size ? Math.min(...longShown) : Infinity
++        let exclusive = 0
++        for (const m of short.matches) {
++          if (!longShown.has(m.line) && (!long.omitted || m.line > minLongShown)) exclusive++
++        }
++        if (short.matching_lines < long.matching_lines + exclusive) return unknown()
++      }
++    }
++  }
++  const visibleRuns: Array<{line:number;first:number;text:string}> = []
++  for (const item of [...observed].sort((a,b)=>a.line-b.line || a.first-b.first)) {
++    const prior = visibleRuns[visibleRuns.length - 1]
++    if (prior && prior.line === item.line) {
++      const end = prior.first + Array.from(prior.text).length
++      if (item.first <= end) {
++        prior.text += Array.from(item.excerpt).slice(end - item.first).join('')
++        continue
++      }
++    }
++    visibleRuns.push({line:item.line,first:item.first,text:item.excerpt})
++  }
++  for (const q of d.searches) {
++    const shown = new Map<number,number>()
++    for (const m of q.matches) shown.set(m.line,m.column)
++    const visible = new Set<number>()
++    for (const run of visibleRuns) {
++      const at = firstLiteralOffset(run.text,q.query)
++      if (at >= 0) {
++        visible.add(run.line)
++        const reported = shown.get(run.line)
++        if (reported !== undefined && run.first + at < reported) return unknown()
++      }
++    }
++    const missing = [...visible].filter(line => !shown.has(line))
++    if (missing.length > q.omitted || (missing.length > 0
++        && (shown.size === 0 || Math.max(...missing) >= Math.min(...shown.keys())))) return unknown()
++  }
++  return { kind: 'reported', path: d.path, commit: d.commit, sourceBlob: d.source_blob, sourceSha256: d.source_sha256,
++    sourceBytes: d.source_bytes, segmentCount: d.segment_count, searches,
++    controllerCoverage: 'COMPLETE_VERIFIED', modelCoverage: 'EXCERPTS_ONLY', modelReceipt: 'UNKNOWN', ownerReading: 'UNKNOWN', businessVerdict: 'UNKNOWN' }
++}
++
++/** The existing fixture schema alone is eligible for the raw-detail view.
++ * Unknown extensions can contain evaluator-only captures; never display them
++ * as raw JSON. This is a presentation limit, not a server authorization gate. */
++function exactFields(value: unknown, fields: readonly string[]): value is Dict {
++  return record(value) && Object.keys(value).length === fields.length && fields.every(k => Object.hasOwn(value, k))
++}
++export function canDiscloseProjection(input: unknown): boolean {
++  if (summarizeProjection(input).kind !== 'reported' || !exactFields(input,
++    ['commit','path','source_blob','source_sha256','source_bytes','segment_count','controller_coverage','model_coverage','search_semantics','searches'])) return false
++  return Array.isArray(input.searches) && input.searches.every(q => exactFields(q,
++    ['query','matching_lines','shown','omitted','selection','matches']) && Array.isArray(q.matches) && q.matches.every(m => exactFields(m,
++    ['line','column','excerpt_start_column','excerpt','excerpt_truncated','start_byte','end_byte','pages'])))
++}
++
++/** Only an in-memory disclosure preference. Local fingerprint compares decoded
++ * content, not original file bytes, model receipt, freshness or authority. */
++export type ConsultationPresentation = { view: ConsultationView; openKey: string | null }
++const VIEW_ONLY = 'LOCAL_VIEW_ONLY'
++function disclosureIdentity(view: ConsultationView): string | null {
++  if (view.kind !== 'ready' || !canDiscloseProjection(view.snapshot.document)) return null
++  const {snapshot, documentFingerprint} = view
++  if (!hex(documentFingerprint, 64)) return VIEW_ONLY
++  const d = summarizeProjection(snapshot.document)
++  if (d.kind !== 'reported') return null
++  return JSON.stringify([snapshot.scope, snapshot.document_sha256, d.commit, d.sourceBlob, d.sourceSha256, documentFingerprint])
++}
++export function receiveConsultation(current: ConsultationPresentation, next: ConsultationView): ConsultationPresentation {
++  const openKey = current.openKey === VIEW_ONLY ? null : next.kind === 'loading' ? current.openKey
++    : next.kind === 'ready' && disclosureIdentity(next) === current.openKey ? current.openKey : null
++  return { view: next, openKey }
++}
++export function isProofOpen(current: ConsultationPresentation): boolean {
++  return current.view.kind === 'ready' && current.openKey !== null && current.openKey === disclosureIdentity(current.view)
++}
++export function toggleProof(current: ConsultationPresentation, expected: ConsultationView): ConsultationPresentation {
++  // An event handler from an older render cannot toggle a newer snapshot.
++  if (current.view !== expected || current.view.kind !== 'ready') return current
++  const key = disclosureIdentity(current.view)
++  if (key === null) return current
++  return { view: current.view, openKey: current.openKey === key ? null : key }
++}
+diff --git a/apps/desktop/src/app/shell/m05-consultation-view.tsx b/apps/desktop/src/app/shell/m05-consultation-view.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..17f0ba74e647e8b2afe6842d79a1cf873f842272
+--- /dev/null
++++ b/apps/desktop/src/app/shell/m05-consultation-view.tsx
+@@ -0,0 +1,185 @@
++/** Mounted inside the existing renderer only for the server-declared DEV consultation mode. */
++import '../../styles.css'
++import '../redesign/tokens/index.css'
++import { useEffect, useRef, useState } from 'react'
++import { createRoot } from 'react-dom/client'
++import { Button } from '../../components/ui/button'
++import { createConsultationReader, type ConsultationSnapshot } from './m05-consultation-core'
++import { summarizeProjection, canDiscloseProjection, receiveConsultation, isProofOpen, toggleProof, type ConsultationPresentation } from './m05-consultation-summary'
++
++type ProofProps = { snapshot: ConsultationSnapshot; detailOpen: boolean; onToggle: () => void }
++function Details({ snapshot, detailOpen, onToggle }: ProofProps) {
++  const s = snapshot.status
++  return (
++    <div className="space-y-5">
++      <section aria-label="État de la source" className="space-y-2 rounded-md border p-4">
++        <h2 className="font-semibold">Source scellée — {s.source}</h2>
++        <p>Portée : {snapshot.scope.join(' / ')}</p>
++        <p>Capturée : {new Date(s.captured_at * 1000).toISOString()}</p>
++        <p>Observée : {new Date(s.observed_at * 1000).toISOString()}</p>
++        <p>Fraîcheur : UNKNOWN — observation non live.</p>
++        <p className="break-all">SHA-256 : {s.source_sha256}</p>
++        <p>STOP flotte : {s.fleet_sentinel}</p>
++        <p>STOP profil : {s.profile_sentinel}</p>
++        <p>Barrière, quiescence, exécution et achèvement vérifié : UNKNOWN.</p>
++      </section>
++      <section aria-label="Tâches" className="space-y-2 rounded-md border p-4">
++        <h2 className="font-semibold">États bruts ({s.raw_tasks.length})</h2>
++        <p>Un état brut done ou running n'est pas une preuve de réussite ni d'activité réelle.</p>
++        <ul className="space-y-2">
++          {s.raw_tasks.map((row) => (
++            <li key={row[0]} className="whitespace-pre-wrap break-all rounded border p-2">
++              {JSON.stringify(row)} — achèvement vérifié : UNKNOWN
++            </li>
++          ))}
++        </ul>
++      </section>
++      <DocumentEvidence snapshot={snapshot} detailOpen={detailOpen} onToggle={onToggle} />
++    </div>
++  )
++}
++
++/** Presentation only: references and coverage are reported by the pinned DEV source. */
++function DocumentEvidence({ snapshot, detailOpen, onToggle }: ProofProps) {
++  const summary = summarizeProjection(snapshot.document)
++  const rawAllowed = canDiscloseProjection(snapshot.document)
++  return (
++    <section aria-label="Preuve documentaire" className="space-y-2 rounded-md border p-4">
++      <h2 className="font-semibold">Projection documentaire synthétique M04</h2>
++      <p className="break-all">Empreinte annoncée par la source : {snapshot.document_sha256}</p>
++      {summary.kind === 'unknown' ? (
++        <p role="status">Projection incohérente ou non reconnue — couverture et résultat UNKNOWN. Aucun détail présenté.</p>
++      ) : (
++        <>
++          <div aria-label="Synthèse documentaire" className="space-y-2">
++            <p>Couverture annoncée du contrôleur : COMPLETE_VERIFIED. Projection destinée au modèle : EXCERPTS_ONLY.</p>
++            <p>Résultat métier : UNKNOWN. Aucune décision ni qualification déduite des recherches.</p>
++            <p>Les termes PASS_FIXTURE et BLOCK_LATE sont des littéraux de recherche, non des verdicts métier.</p>
++            <p>Source : {summary.path} — {summary.sourceBytes} octets, {summary.segmentCount} segments.</p>
++            <p>Lignes LF correspondantes par recherche (ni occurrences ni total distinct entre recherches) :</p>
++            {summary.searches.length === 0 ? <p>Aucune recherche rapportée.</p> : (
++              <ul className="space-y-2">
++                {summary.searches.map(q => (
++                  <li key={q.query} className="break-all rounded border p-2">
++                    <p className="font-medium">{q.query}</p>
++                    <p>{q.matchingLines} ligne(s) correspondante(s), {q.shown} montrée(s), {q.omitted} omise(s), {q.truncated} extrait(s) tronqué(s).</p>
++                  </li>
++                ))}
++              </ul>
++            )}
++            <p>Réception effective par le modèle : {summary.modelReceipt}. Une absence de correspondance ne prouve pas une absence de fait.</p>
++            <p>Lecture par le propriétaire : non attestée par cette vue ({summary.ownerReading}).</p>
++          </div>
++          {rawAllowed ? (
++            <Button size="touch" variant="outline" type="button" aria-expanded={detailOpen}
++              onClick={onToggle}>{detailOpen ? 'Masquer la preuve brute' : 'Afficher la preuve brute'}</Button>
++          ) : <p role="status">Détail indisponible : champs non reconnus dans la projection reçue.</p>}
++          {rawAllowed && detailOpen && (
++            <div className="space-y-2" aria-label="Références annoncées">
++              <p className="break-all">Commit : {summary.commit}</p>
++              <p className="break-all">Blob : {summary.sourceBlob}</p>
++              <p className="break-all">SHA-256 source : {summary.sourceSha256}</p>
++              <section aria-label="Convention des coordonnées" className="space-y-1">
++                <p>Coordonnées annoncées : line, column et excerpt_start_column à partir de 1 (lignes séparées par LF, colonnes en points de code Unicode). start_byte inclus, end_byte exclu : intervalle de l’extrait dans les octets UTF-8 du blob annoncé ; pages : indices à partir de 0 des segments qui recouvrent cet intervalle.</p>
++                <p>Les lignes visuelles ne sont pas ces coordonnées. Concordance au blob non vérifiée par cette vue (UNKNOWN).</p>
++              </section>
++              <pre className="whitespace-pre-wrap break-all text-xs" aria-label="Projection complète reçue">
++                {JSON.stringify(snapshot.document, null, 2)}
++              </pre>
++            </div>
++          )}
++        </>
++      )}
++    </section>
++  )
++}
++
++function Consultation() {
++  const [presentation, setPresentation] = useState<ConsultationPresentation>({view:{kind:'unavailable'}, openKey:null})
++  const [networkOnline, setNetworkOnline] = useState(navigator.onLine !== false)
++  const view = presentation.view
++  const reader = useRef<ReturnType<typeof createConsultationReader> | null>(null)
++  const signingOut = useRef(false)
++  // A positive but unrelated event must not undo an observed pagehide or blur.
++  const foreground = useRef({ pageShown: true, focused: true })
++  const visible = () => foreground.current.pageShown && foreground.current.focused
++    && document.visibilityState === 'visible' && navigator.onLine !== false
++  useEffect(() => {
++    const current = createConsultationReader(window.fetch.bind(window), next => {
++      setPresentation(previous => receiveConsultation(previous, next))
++    })
++    reader.current = current
++    const resume = () => {
++      setNetworkOnline(navigator.onLine !== false)
++      if (!signingOut.current && visible()) void current.refresh('resume')
++      else current.suspend()
++    }
++    const suspend = () => {
++      setNetworkOnline(navigator.onLine !== false)
++      current.suspend()
++    }
++    const focus = () => { foreground.current.focused = true; resume() }
++    const blur = () => { foreground.current.focused = false; suspend() }
++    const pageshow = () => { foreground.current.pageShown = true; resume() }
++    const pagehide = () => { foreground.current.pageShown = false; suspend() }
++    document.addEventListener('visibilitychange', resume)
++    window.addEventListener('focus', focus)
++    window.addEventListener('online', resume)
++    window.addEventListener('pageshow', pageshow)
++    window.addEventListener('blur', blur)
++    window.addEventListener('offline', suspend)
++    window.addEventListener('pagehide', pagehide)
++    resume()
++    return () => {
++      current.dispose()
++      reader.current = null
++      document.removeEventListener('visibilitychange', resume)
++      window.removeEventListener('focus', focus)
++      window.removeEventListener('online', resume)
++      window.removeEventListener('pageshow', pageshow)
++      window.removeEventListener('blur', blur)
++      window.removeEventListener('offline', suspend)
++      window.removeEventListener('pagehide', pagehide)
++    }
++  }, [])
++  return (
++    <main className="h-dvh overflow-y-auto bg-background text-foreground">
++      <div className="mx-auto max-w-3xl space-y-4 p-4 text-sm">
++        <h1 className="text-xl font-semibold">JARVIS — Consultation DEV</h1>
++        <p>Fixture synthétique. Aucun outil, modèle, commande ni accès projet réel.</p>
++        <p aria-label="Connectivité du navigateur" aria-live="polite">
++          Réseau navigateur : {networkOnline ? 'en ligne (indication locale uniquement ; disponibilité du service non garantie)' : 'hors ligne (indication locale)'}.
++        </p>
++        <p aria-label="Disponibilité de la source" aria-live="polite">
++          Source de consultation : {view.kind === 'ready' ? 'réponse reçue — instantané, fraîcheur UNKNOWN, pas live' :
++            view.kind === 'loading' ? 'lecture en cours' :
++            view.kind === 'signed-out' ? 'session non valide' : 'indisponible ou non vérifiée'}.
++        </p>
++        <div className="flex flex-wrap gap-2">
++          <Button size="touch" variant="outline" type="button" onClick={() => {
++            if (!signingOut.current && visible()) void reader.current?.refresh()
++            else reader.current?.suspend()
++          }}>Actualiser</Button>
++          <form method="post" action="/auth/logout" onSubmit={() => {
++            signingOut.current = true
++            reader.current?.suspend()
++          }}>
++            <Button size="touch" variant="secondary" type="submit">Se déconnecter</Button>
++          </form>
++        </div>
++        {view.kind === 'ready' ? <Details snapshot={view.snapshot} detailOpen={isProofOpen(presentation)}
++          onToggle={() => setPresentation(previous => toggleProof(previous, view))} /> :
++          <p role="status">{view.kind === 'loading' ? 'Lecture en cours — état UNKNOWN.' :
++            view.kind === 'signed-out' ? 'Session non valide — aucune donnée affichée.' :
++            'Source indisponible — état UNKNOWN, aucune donnée affichée.'}</p>}
++        {view.kind === 'signed-out' && <a className="underline" href="/login">Se connecter</a>}
++      </div>
++    </main>
++  )
++}
++
++export function mountConsultation() {
++  const root = document.getElementById('root')
++  if (!root) throw new Error('Renderer root missing')
++  createRoot(root).render(<Consultation />)
++}
+diff --git a/apps/desktop/src/app/shell/m05-consultation-view.test.tsx b/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..ba42e9ff78b43a5c8866006ee41455c157b3e5db
+--- /dev/null
++++ b/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
+@@ -0,0 +1,485 @@
++// DEV candidate for the native Vitest ui project; no server or network is started.
++import { webcrypto } from 'node:crypto'
++import { TextEncoder } from 'node:util'
++import { act, fireEvent, screen, waitFor } from '@testing-library/react'
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
++import projection from './m05-consultation-projection.fixture.json'
++import { mountConsultation } from './m05-consultation-view'
++
++// Track the real React roots for cleanup; do not mock React rendering.
++const roots = vi.hoisted(() => [] as Array<{ unmount(): void }>)
++vi.mock('react-dom/client', async importOriginal => {
++  const actual = await importOriginal<typeof import('react-dom/client')>()
++  return { ...actual, createRoot: (...args: Parameters<typeof actual.createRoot>) => {
++    const root = actual.createRoot(...args)
++    roots.push(root)
++    return root
++  } }
++})
++
++const sample = {
++  scope: ['owned', 'p1', 't1'], environment: 'SYNTHETIC_DEV_ONLY',
++  execution: 'UNKNOWN', verified_completion: 'UNKNOWN', document: projection,
++  document_sha256: 'f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61',
++  status: {
++    source: 'PINNED_CLOSED_DEV', scope: ['owned', 'p1', 't1'],
++    source_sha256: 'a'.repeat(64), captured_at: 1760000000, observed_at: 1760000001,
++    freshness: 'UNKNOWN', fleet_sentinel: 'PRESENT_OBSERVED', profile_sentinel: 'ABSENT_OBSERVED',
++    raw_tasks: [['a', 'done', 1, null, null], ['b', 'running', 2, null, 7]],
++    execution: 'UNKNOWN', stop_barrier: 'UNKNOWN', quiescence: 'UNKNOWN', verified_completion: 'UNKNOWN'
++  }
++}
++const reply = (status = 200) => ({ status, json: async () => structuredClone(sample) }) as Response
++function deferred() {
++  let resolve!: (value: Response) => void
++  const promise = new Promise<Response>(r => { resolve = r })
++  return { promise, resolve }
++}
++const fetcher = vi.fn<typeof fetch>()
++let host: HTMLDivElement
++let browserOnline = true
++const projectionLabel = 'Projection complète reçue'
++const summaryLabel = 'Synthèse documentaire'
++const visible = () => expect(screen.queryByLabelText(summaryLabel)).not.toBeNull()
++const summaryText = () => screen.getByLabelText(summaryLabel).textContent ?? ''
++const coordinateLabel = 'Convention des coordonnées'
++const rawHidden = () => {
++  expect(screen.queryByLabelText(projectionLabel)).toBeNull()
++  expect(screen.queryByLabelText(coordinateLabel)).toBeNull()
++}
++const cleared = () => { expect(screen.queryByLabelText(summaryLabel)).toBeNull(); rawHidden() }
++const openRaw = () => {
++  rawHidden()
++  fireEvent.click(screen.getByRole('button', { name: 'Afficher la preuve brute' }))
++  expect(screen.queryByLabelText(projectionLabel)).not.toBeNull()
++}
++async function mountReady() {
++  fetcher.mockResolvedValueOnce(reply())
++  await act(async () => { mountConsultation() })
++  await waitFor(visible)
++}
++
++beforeEach(() => {
++  browserOnline = true
++  host = document.createElement('div')
++  host.id = 'root'
++  document.body.append(host)
++  fetcher.mockReset()
++  vi.stubGlobal('fetch', fetcher)
++  // Use real Node WebCrypto for this DOM witness; jsdom may not supply subtle.
++  vi.stubGlobal('crypto', webcrypto)
++  vi.stubGlobal('TextEncoder', TextEncoder)
++  vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
++  vi.spyOn(window.navigator, 'onLine', 'get').mockImplementation(() => browserOnline)
++})
++afterEach(async () => {
++  await act(async () => { while (roots.length) roots.pop()!.unmount() })
++  host.remove()
++  vi.unstubAllGlobals()
++  vi.restoreAllMocks()
++})
++
++describe('M05 native consultation view — synthetic DEV only', () => {
++  it('renders the reported M04 summary, exact proof on demand and UNKNOWN on observed raw states', async () => {
++    await mountReady()
++    expect(fetcher).toHaveBeenCalledTimes(1)
++    expect(fetcher).toHaveBeenCalledWith('/api/status', expect.objectContaining({
++      method: 'GET', cache: 'no-store', credentials: 'same-origin', redirect: 'error'
++    }))
++    rawHidden()
++    expect(screen.getByLabelText(summaryLabel).textContent).toContain('Résultat métier : UNKNOWN.')
++    expect(screen.getByLabelText(summaryLabel).textContent).toContain('Réception effective par le modèle : UNKNOWN')
++    expect(screen.getByLabelText(summaryLabel).textContent).toContain('Lecture par le propriétaire : non attestée par cette vue (UNKNOWN)')
++    expect(screen.getByLabelText(summaryLabel).textContent).not.toContain('Le modèle ne reçoit que')
++    expect(screen.getByLabelText(summaryLabel).textContent).toContain('1 extrait(s) tronqué(s)')
++    expect(screen.getByLabelText(summaryLabel).textContent).toContain('Lignes LF correspondantes par recherche (ni occurrences ni total distinct entre recherches)')
++    const callsBeforeDisclosure = fetcher.mock.calls.length
++    openRaw()
++    const coordinateText = screen.getByLabelText(coordinateLabel).textContent
++    expect(coordinateText).toContain('lignes séparées par LF, colonnes en points de code Unicode')
++    expect(coordinateText).toContain('line, column et excerpt_start_column à partir de 1')
++    expect(coordinateText).toContain('start_byte inclus, end_byte exclu')
++    expect(coordinateText).toContain('intervalle de l’extrait dans les octets UTF-8 du blob annoncé')
++    expect(coordinateText).toContain('pages : indices à partir de 0 des segments qui recouvrent cet intervalle')
++    expect(coordinateText).toContain('Les lignes visuelles ne sont pas ces coordonnées.')
++    expect(coordinateText).toContain('Concordance au blob non vérifiée par cette vue (UNKNOWN).')
++    expect(JSON.parse(screen.getByLabelText(projectionLabel).textContent!)).toEqual(projection)
++    expect(screen.getByRole('button', { name: 'Masquer la preuve brute' }).getAttribute('aria-expanded')).toBe('true')
++    fireEvent.click(screen.getByRole('button', { name: 'Masquer la preuve brute' }))
++    rawHidden()
++    expect(fetcher).toHaveBeenCalledTimes(callsBeforeDisclosure)
++    expect(host.textContent).toContain('STOP flotte : PRESENT_OBSERVED')
++    expect(host.textContent).toContain('Barrière, quiescence, exécution et achèvement vérifié : UNKNOWN.')
++    expect(host.textContent).toContain('["a","done",1,null,null] — achèvement vérifié : UNKNOWN')
++    expect(host.textContent).toContain('EXCERPTS_ONLY')
++    expect(screen.getAllByRole('button')).toHaveLength(3)
++    const logout = screen.getByRole('button', { name: 'Se déconnecter' }).closest('form')!
++    expect(logout.getAttribute('method')).toBe('post')
++    expect(logout.getAttribute('action')).toBe('/auth/logout')
++  })
++
++  it('clears immediately on refresh and does not restore an older response after 401', async () => {
++    await mountReady()
++    openRaw()
++    const old = deferred()
++    fetcher.mockReturnValueOnce(old.promise).mockResolvedValueOnce(reply(401))
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    cleared()
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    const rejectedSignal = fetcher.mock.calls.at(-1)?.[1]?.signal
++    await screen.findByText('Session non valide — aucune donnée affichée.')
++    expect(rejectedSignal?.aborted).toBe(true)
++    await act(async () => { old.resolve(reply()); await old.promise })
++    cleared()
++    expect(screen.getByText('Session non valide — aucune donnée affichée.')).not.toBeNull()
++    // A discarded non-200 body must be cancelled, without a new read or old disclosure.
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await waitFor(visible)
++    rawHidden()
++    openRaw()
++    const beforeUnavailable = fetcher.mock.calls.length
++    fetcher.mockResolvedValueOnce(reply(503))
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    const unavailableSignal = fetcher.mock.calls.at(-1)?.[1]?.signal
++    await screen.findByText('Source indisponible — état UNKNOWN, aucune donnée affichée.')
++    cleared()
++    expect(unavailableSignal?.aborted).toBe(true)
++    expect(fetcher).toHaveBeenCalledTimes(beforeUnavailable + 1)
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await waitFor(visible)
++    rawHidden()
++    expect(fetcher.mock.calls.at(-1)?.[1]?.signal?.aborted).toBe(false)
++  })
++
++  it('clears on pagehide, rejects late data, and does not refetch after logout submission', async () => {
++    await mountReady()
++    openRaw()
++    const old = deferred()
++    fetcher.mockReturnValueOnce(old.promise)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    fireEvent(window, new Event('pagehide'))
++    cleared()
++    const hiddenCalls = fetcher.mock.calls.length
++    fireEvent(window, new Event('online'))
++    fireEvent(window, new Event('focus'))
++    fireEvent(document, new Event('visibilitychange'))
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    expect(fetcher).toHaveBeenCalledTimes(hiddenCalls)
++    cleared()
++    await act(async () => { old.resolve(reply()); await old.promise })
++    cleared()
++    const restored = deferred()
++    fetcher.mockReturnValueOnce(restored.promise)
++    fireEvent(window, new Event('pageshow'))
++    expect(fetcher).toHaveBeenCalledTimes(hiddenCalls + 1)
++    fireEvent(window, new Event('online'))
++    fireEvent(window, new Event('focus'))
++    fireEvent(document, new Event('visibilitychange'))
++    expect(fetcher).toHaveBeenCalledTimes(hiddenCalls + 1)
++    cleared()
++    await act(async () => { restored.resolve(reply()); await restored.promise })
++    await waitFor(visible)
++    rawHidden()
++    openRaw()
++    const logout = screen.getByRole('button', { name: 'Se déconnecter' }).closest('form')!
++    // Prevent jsdom navigation; actual server logout is tested by the HTTP fixture.
++    logout.addEventListener('submit', event => event.preventDefault(), { once: true })
++    fireEvent.submit(logout)
++    cleared()
++    const calls = fetcher.mock.calls.length
++    fireEvent(window, new Event('focus'))
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    expect(fetcher).toHaveBeenCalledTimes(calls)
++    cleared()
++  })
++
++  it('refuses to present inconsistent reported counts, even though transport returned 200', async () => {
++    const bad = structuredClone(sample)
++    bad.document.searches[0].shown = 999
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => bad } as Response)
++    await act(async () => { mountConsultation() })
++    await screen.findByText('Projection incohérente ou non reconnue — couverture et résultat UNKNOWN. Aucun détail présenté.')
++    cleared()
++    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
++    expect(screen.getByText('STOP flotte : PRESENT_OBSERVED')).not.toBeNull()
++    // The integrated M04 producer also rejects coherent-looking counts and invalid excerpts.
++    for (const corrupt of [
++      (d: typeof sample) => { d.document.searches[0].matching_lines = 3; d.document.searches[0].omitted = 2 },
++      (d: typeof sample) => { d.document.searches[0].matches[0].excerpt = 'x'.repeat(70) },
++      (d: typeof sample) => { d.document.searches[0].matches[0].end_byte-- },
++      (d: typeof sample) => { d.document.searches[0].matches[0].pages = [0] },
++      (d: typeof sample) => { d.document.searches[0].matches[0].excerpt_truncated = false },
++      (d: typeof sample) => {
++        // A complete first line begins at byte zero, not at an arbitrary offset.
++        d.document.source_bytes = 22; d.document.segment_count = 1
++        const hit = { line: 1, column: 1, excerpt_start_column: 1, excerpt: 'Q', excerpt_truncated: false, start_byte: 5, end_byte: 6, pages: [0] }
++        d.document.searches = [{ query: 'Q', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [hit] }]
++      },
++      (d: typeof sample) => {
++        // A later visible literal is not the first occurrence of this LF line.
++        d.document.source_bytes = 3; d.document.segment_count = 1
++        const hit = { line: 1, column: 3, excerpt_start_column: 1, excerpt: 'Q Q', excerpt_truncated: false, start_byte: 0, end_byte: 3, pages: [0] }
++        d.document.searches = [{ query: 'Q', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [hit] }]
++      },
++      (d: typeof sample) => {
++        // Two separate LF lines must leave at least one byte between their excerpts.
++        d.document.source_bytes = 3; d.document.segment_count = 1
++        const first = { line: 1, column: 1, excerpt_start_column: 1, excerpt: 'Q', excerpt_truncated: false, start_byte: 0, end_byte: 1, pages: [0] }
++        d.document.searches = [{ query: 'Q', matching_lines: 2, shown: 2, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first, { ...first, line: 2, start_byte: 1, end_byte: 2 }] }]
++      },
++      (d: typeof sample) => {
++        // Two queries cannot report different visible bytes at the same coordinates.
++        const existing = d.document.searches[1], hit = existing.matches[0]
++        d.document.searches.push({ ...existing, query: 'FINAL', matches: [{ ...hit, column: 1, excerpt: hit.excerpt.replace('PASS_FIXTURE', 'PUSS_FIXTURE') }] })
++      },
++      (d: typeof sample) => {
++        // Identical visible coordinates cannot refer to shifted byte intervals.
++        const existing = d.document.searches[1], hit = existing.matches[0]
++        d.document.searches.push({ ...existing, query: 'FINAL', matches: [{ ...hit, column: 1, start_byte: hit.start_byte - 1, end_byte: hit.end_byte - 1 }] })
++      },
++      (d: typeof sample) => {
++        // Different queries on LF lines need the minimum number of separator bytes.
++        d.document.source_bytes = 100; d.document.segment_count = 1
++        const first = { line: 2, column: 1, excerpt_start_column: 1, excerpt: 'A', excerpt_truncated: false, start_byte: 10, end_byte: 11, pages: [0] }
++        const second = { ...first, line: 4, excerpt: 'B', start_byte: 12, end_byte: 13 }
++        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first] }, { query: 'B', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [second] }]
++      },
++      (d: typeof sample) => {
++        // Adjacent scalar windows on one line must have adjacent UTF-8 byte intervals.
++        d.document.source_bytes = 4000; d.document.segment_count = 1
++        const first = { line: 2, column: 1, excerpt_start_column: 1, excerpt: 'A' + '😀'.repeat(239), excerpt_truncated: true, start_byte: 1000, end_byte: 1957, pages: [0] }
++        const second = { ...first, column: 301, excerpt_start_column: 241, excerpt: 'x'.repeat(60) + 'B', start_byte: 1958, end_byte: 2019 }
++        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first] }, { query: 'B', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [second] }]
++      },
++      (d: typeof sample) => {
++        // A known complete line cannot have a disjoint continuation in another search.
++        d.document.source_bytes = 1000; d.document.segment_count = 1
++        const first = { line: 2, column: 1, excerpt_start_column: 1, excerpt: 'A', excerpt_truncated: false, start_byte: 10, end_byte: 11, pages: [0] }
++        const second = { ...first, column: 100, excerpt_start_column: 40, excerpt: 'x'.repeat(60) + 'B', excerpt_truncated: true, start_byte: 49, end_byte: 110 }
++        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first] }, { query: 'B', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [second] }]
++      },
++      (d: typeof sample) => {
++        // A visible literal cannot coexist with an absent-search claim.
++        d.document.source_bytes = 1000; d.document.segment_count = 1
++        const hit = { line: 2, column: 1, excerpt_start_column: 1, excerpt: 'A B', excerpt_truncated: false, start_byte: 10, end_byte: 13, pages: [0] }
++        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [hit] }, { query: 'B', matching_lines: 0, shown: 0, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [] }]
++      },
++      (d: typeof sample) => {
++        // A visible literal can cross two adjacent excerpts of one LF line.
++        d.document.source_bytes = 600; d.document.segment_count = 1
++        const first = { line: 1, column: 1, excerpt_start_column: 1, excerpt: 'A' + 'x'.repeat(238) + 'X', excerpt_truncated: true, start_byte: 0, end_byte: 240, pages: [0] }
++        const second = { ...first, column: 301, excerpt_start_column: 241, excerpt: 'Y' + 'x'.repeat(59) + 'B' + 'x'.repeat(179), start_byte: 240, end_byte: 480 }
++        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first] }, { query: 'B', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [second] }, { query: 'XY', matching_lines: 0, shown: 0, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [] }]
++      },
++      (d: typeof sample) => {
++        // Every line matching AB also matches A, including omitted lines.
++        d.document.source_bytes = 17; d.document.segment_count = 1
++        const hits = [4, 5, 6].map(line => ({ line, column: 1, excerpt_start_column: 1, excerpt: 'AB', excerpt_truncated: false, start_byte: (line - 1) * 3, end_byte: (line - 1) * 3 + 2, pages: [0] }))
++        d.document.searches = [{ query: 'A', matching_lines: 3, shown: 3, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: hits }, { query: 'AB', matching_lines: 6, shown: 3, omitted: 3, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: hits }]
++      },
++      (d: typeof sample) => {
++        // Two individually possible page claims cannot assign the same byte to different pages.
++        d.document.source_bytes = 16484; d.document.segment_count = 2
++        const first = { line: 1, column: 16204, excerpt_start_column: 16144, excerpt: 'x'.repeat(60) + 'A' + 'x'.repeat(179), excerpt_truncated: true, start_byte: 16143, end_byte: 16383, pages: [0] }
++        const second = { ...first, column: 16443, excerpt_start_column: 16383, excerpt: 'x'.repeat(60) + 'B' + 'x'.repeat(41), start_byte: 16382, end_byte: 16484, pages: [1] }
++        d.document.searches = [{ query: 'A', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [first] }, { query: 'B', matching_lines: 1, shown: 1, omitted: 0, selection: 'LAST_MATCHING_LINES_IN_FILE_ORDER', matches: [second] }]
++      },
++      (d: typeof sample) => { d.document.source_bytes = 32769; d.document.segment_count = 3; d.document.searches[0].matches[0].pages = [0, 2] },
++      (d: typeof sample) => { d.document.path = 'docs/file.md\u202e' },
++    ]) {
++      fetcher.mockResolvedValueOnce(reply())
++      fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++      await waitFor(visible)
++      rawHidden()
++      openRaw()
++      const malformed = structuredClone(sample)
++      corrupt(malformed)
++      fetcher.mockResolvedValueOnce({ status: 200, json: async () => malformed } as Response)
++      fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++      await screen.findByText('Projection incohérente ou non reconnue — couverture et résultat UNKNOWN. Aucun détail présenté.')
++      cleared()
++      expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
++      expect(screen.getByText('STOP flotte : PRESENT_OBSERVED')).not.toBeNull()
++    }
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await waitFor(visible)
++    rawHidden()
++  })
++
++  it('preserves disclosure preference only for a continuous successful read of the same proof', async () => {
++    await mountReady()
++    openRaw()
++    const pending = deferred()
++    fetcher.mockReturnValueOnce(pending.promise)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    cleared()
++    await act(async () => { pending.resolve(reply()); await pending.promise })
++    await waitFor(() => expect(screen.queryByLabelText(projectionLabel)).not.toBeNull())
++    expect(JSON.parse(screen.getByLabelText(projectionLabel).textContent!)).toEqual(projection)
++    // A delayed timer callback must not restore the previously opened proof.
++    const expired = deferred()
++    const realNow = performance.now.bind(performance)
++    let offset = 0
++    const clock = vi.spyOn(performance, 'now').mockImplementation(() => realNow() + offset)
++    try {
++      fetcher.mockReturnValueOnce(expired.promise)
++      fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++      cleared()
++      const signal = fetcher.mock.calls.at(-1)?.[1]?.signal
++      expect(signal?.aborted).toBe(false)
++      offset = 8001
++      await act(async () => { expired.resolve(reply()); await expired.promise })
++      cleared()
++      expect(signal?.aborted).toBe(true)
++      expect(screen.getByText('Source indisponible — état UNKNOWN, aucune donnée affichée.')).not.toBeNull()
++    } finally { clock.mockRestore() }
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await waitFor(visible)
++    rawHidden()
++    // A rejection after the monotone deadline must also cancel the signal.
++    openRaw()
++    let rejectExpired!: (reason: Error) => void
++    const expiredFailure = new Promise<Response>((_, reject) => { rejectExpired = reject })
++    let failureOffset = 0
++    const failureClock = vi.spyOn(performance, 'now').mockImplementation(() => realNow() + failureOffset)
++    try {
++      const beforeFailure = fetcher.mock.calls.length
++      fetcher.mockReturnValueOnce(expiredFailure)
++      fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++      cleared()
++      const failureSignal = fetcher.mock.calls.at(-1)?.[1]?.signal
++      expect(failureSignal?.aborted).toBe(false)
++      failureOffset = 8001
++      await act(async () => { rejectExpired(new Error('synthetic expired rejection')); await expiredFailure.catch(() => {}) })
++      cleared()
++      expect(failureSignal?.aborted).toBe(true)
++      expect(screen.getByText('Source indisponible — état UNKNOWN, aucune donnée affichée.')).not.toBeNull()
++      expect(fetcher).toHaveBeenCalledTimes(beforeFailure + 1)
++    } finally { failureClock.mockRestore() }
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await waitFor(visible)
++    rawHidden()
++    openRaw()
++    fireEvent(window, new Event('blur'))
++    cleared()
++    const blurredCalls = fetcher.mock.calls.length
++    fireEvent(window, new Event('online'))
++    fireEvent(document, new Event('visibilitychange'))
++    fireEvent(window, new Event('pageshow'))
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    expect(fetcher).toHaveBeenCalledTimes(blurredCalls)
++    cleared()
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent(window, new Event('focus'))
++    await waitFor(visible)
++    rawHidden()
++  })
++
++  it('does not reopen changed decoded proof under identical advertised pins', async () => {
++    await mountReady()
++    openRaw()
++    const changed = structuredClone(sample)
++    // Change content while preserving the M04 literal, column and UTF-8 byte interval.
++    changed.document.searches[0].matches[0].excerpt = changed.document.searches[0].matches[0].excerpt.replace(/^z/, 'y')
++    expect(changed.document.searches[0].matches[0].excerpt).not.toBe(projection.searches[0].matches[0].excerpt)
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => changed } as Response)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    cleared()
++    await waitFor(visible)
++    rawHidden()
++    openRaw()
++    expect(JSON.parse(screen.getByLabelText(projectionLabel).textContent!)).toEqual(changed.document)
++  })
++
++  it('keeps reported summary but hides raw detail containing unrecognized evaluator-only fields', async () => {
++    await mountReady()
++    const summaryBefore = summaryText()
++    expect(summaryBefore.length).toBeGreaterThan(0)
++    openRaw()
++    const extended = { ...structuredClone(sample), document: { ...structuredClone(projection), capture: 'EVAL_ONLY_SENTINEL' } }
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    cleared()
++    await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
++    visible()
++    expect(summaryText()).toBe(summaryBefore)
++    rawHidden()
++    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
++    expect(host.textContent).not.toContain('EVAL_ONLY_SENTINEL')
++  })
++
++  it('keeps the summary but hides raw detail when a search has an unrecognized evaluator-only field', async () => {
++    await mountReady()
++    const summaryBefore = summaryText()
++    expect(summaryBefore.length).toBeGreaterThan(0)
++    openRaw()
++    const extended = structuredClone(sample)
++    Object.assign(extended.document.searches[0], { capture: 'EVAL_ONLY_SEARCH_SENTINEL' })
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    cleared()
++    await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
++    visible()
++    expect(summaryText()).toBe(summaryBefore)
++    rawHidden()
++    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
++    expect(host.textContent).not.toContain('EVAL_ONLY_SEARCH_SENTINEL')
++  })
++
++  it('keeps the summary but hides raw detail when a match has an unrecognized evaluator-only field', async () => {
++    await mountReady()
++    const summaryBefore = summaryText()
++    expect(summaryBefore.length).toBeGreaterThan(0)
++    openRaw()
++    const extended = structuredClone(sample)
++    Object.assign(extended.document.searches[0].matches[0], { capture: 'EVAL_ONLY_MATCH_SENTINEL' })
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    cleared()
++    await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
++    visible()
++    expect(summaryText()).toBe(summaryBefore)
++    rawHidden()
++    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
++    expect(host.textContent).not.toContain('EVAL_ONLY_MATCH_SENTINEL')
++  })
++
++  it('consults without WebCrypto, but does not restore an earlier raw detail automatically', async () => {
++    vi.stubGlobal('crypto', undefined)
++    await mountReady()
++    openRaw()
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    cleared()
++    await waitFor(visible)
++    rawHidden()
++    openRaw()
++  })
++
++  it('distinguishes the browser network hint from actual source availability', async () => {
++    browserOnline = false
++    await act(async () => { mountConsultation() })
++    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('hors ligne')
++    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('indisponible ou non vérifiée')
++    expect(fetcher).not.toHaveBeenCalled()
++
++    browserOnline = true
++    fetcher.mockRejectedValueOnce(new Error('synthetic source unavailable'))
++    fireEvent(window, new Event('online'))
++    await screen.findByText('Source indisponible — état UNKNOWN, aucune donnée affichée.')
++    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('en ligne')
++    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('disponibilité du service non garantie')
++    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('indisponible ou non vérifiée')
++    expect(fetcher).toHaveBeenCalledTimes(1)
++
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await waitFor(visible)
++    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('réponse reçue')
++  })
++})
+diff --git a/apps/desktop/src/app/shell/m05-consultation-projection.fixture.json b/apps/desktop/src/app/shell/m05-consultation-projection.fixture.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..979100eaf07db4b9183ea510e83e01c0e26cbf1e
+--- /dev/null
++++ b/apps/desktop/src/app/shell/m05-consultation-projection.fixture.json
+@@ -0,0 +1,1 @@
++{"commit":"17461e89c0cce0f4f627ef2b8dfb975767d48e53","path":"fixture.md","source_blob":"265c11f15dc82598918a1cfc1aec702048281f12","source_sha256":"7d67946333b641f2d4053b331c1370aca82a804dfe50cb9da5391ced43065d9f","source_bytes":16442,"segment_count":2,"controller_coverage":"COMPLETE_VERIFIED","model_coverage":"EXCERPTS_ONLY","search_semantics":"CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE","searches":[{"query":"BLOCK_LATE","matching_lines":1,"shown":1,"omitted":0,"selection":"LAST_MATCHING_LINES_IN_FILE_ORDER","matches":[{"line":2,"column":16402,"excerpt_start_column":16342,"excerpt":"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz BLOCK_LATE","excerpt_truncated":true,"start_byte":16352,"end_byte":16422,"pages":[0,1]}]},{"query":"PASS_FIXTURE","matching_lines":1,"shown":1,"omitted":0,"selection":"LAST_MATCHING_LINES_IN_FILE_ORDER","matches":[{"line":3,"column":7,"excerpt_start_column":1,"excerpt":"FINAL PASS_FIXTURE","excerpt_truncated":false,"start_byte":16423,"end_byte":16441,"pages":[1]}]},{"query":"ABSENT","matching_lines":0,"shown":0,"omitted":0,"selection":"LAST_MATCHING_LINES_IN_FILE_ORDER","matches":[]}]}
+\ No newline at end of file
