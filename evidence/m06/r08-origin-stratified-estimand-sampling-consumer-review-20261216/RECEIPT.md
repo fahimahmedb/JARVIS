@@ -69,3 +69,12 @@ Exigence minimale candidate à M02/M06, sans adoption ici :
 Aucune politique d'allocation, quota, randomisation, schéma, code, registre, file, architecture, mémoire ou intégration n'est choisi. Aucun code Astra, seuil, corpus, holdout, modèle, runtime, Oracle, Quant, service, projet réel, credential, coût, permission, PR, merge, `main`, `ETAT.md` ou STOP modifié. C2 reste `STOP/NON_EXECUTED`, N4/N5 `BLOCK`, adoption produit `PARK`.
 
 **Prochaine action :** M02/M06 décident et pré-enregistrent le contrat de rapport/échantillonnage avant toute intégration. Le rôle M06 n'ajoute pas de nouveau moteur ni de quota.
+
+
+## Supplément après réconciliation M06 parallèle
+
+Après publication, une seconde branche M06 du même lot a été observée : `m06/r08-origin-stratified-estimand-consumer-review-20261216` @ `b998f848533e080cbadbafd89fab2ca4d5b21685`, reçu blob `4fb06efd7e3806a64a4b5c8d7fdbf9eadb0412d3`. Elle fournit la chronologie Git du pré-enregistrement, du premier témoin, du témoin republié, des résultats et du terminal. Ce reçu-ci n'est pas une seconde qualification : il est un supplément d'intégrité et de calcul, car sa contribution distincte est le recalcul SHA-256 des six artefacts (6/6) et le recalcul arithmétique.
+
+La revue parallèle identifie une limite importante que ce reçu ne doit pas masquer : le blob du premier témoin publié (`a7bbb80e1a7f97f3739253077b2c1bb33bda80ba`) diffère du blob final (`342fc0c811fc65cfc89efebf340f9bbeb7a7dd50`) par une ligne vide ; le terminal ne consigne pas le hash du fichier effectivement exécuté. La chaîne Git place le pré-enregistrement avant les commits de résultat, mais elle ne prouve pas si le processus a exécuté le premier ou le dernier blob. En conséquence, `UNKNOWN_RUNNER_CUSTODY` reste ouvert, même si les octets du témoin final et les six entrées du manifeste sont intègres.
+
+Référence de consommation principale : la branche M06 parallèle ci-dessus, qui porte la chronologie/custody. Ce reçu est à lire comme preuve complémentaire du manifeste 6/6 et du recalcul exact, sans promotion, sans auto-approbation et sans second cycle de tests.
