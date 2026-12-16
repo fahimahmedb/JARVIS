@@ -128,9 +128,8 @@ class StoreSlice:
         return row
 
 
-def m03_guard(store, lease, expected_project, now):
-    # Candidate contract: bind to the project read back from the active Store row,
-    # never to the mutable descriptive lease['project'] field.
+def m03_guard_naive(store, lease, expected_project, now):
+    # Deliberately unsafe control: closes over the mutable lease dictionary.
     row = store._active(lease, now())
     if row['project'] != expected_project:
         raise Refusal('M03_SCOPE_GRANT_MISMATCH')
@@ -138,6 +137,27 @@ def m03_guard(store, lease, expected_project, now):
     def is_running():
         try:
             current = store._active(lease, now())
+            return current['project'] == expected_project
+        except Refusal:
+            return False
+    return is_running
+
+
+def m03_guard(store, lease, expected_project, now):
+    # Corrected candidate: freeze the exact claim identity before creating the callback.
+    identity = (lease['id'], lease['owner'], lease['generation'])
+
+    def current_row():
+        key = {'id': identity[0], 'owner': identity[1], 'generation': identity[2]}
+        return store._active(key, now())
+
+    row = current_row()
+    if row['project'] != expected_project:
+        raise Refusal('M03_SCOPE_GRANT_MISMATCH')
+
+    def is_running():
+        try:
+            current = current_row()
             return current['project'] == expected_project
         except Refusal:
             return False
@@ -199,7 +219,21 @@ def run():
     else: raise AssertionError('tampered project accepted as scope')
     passed.append('mutable lease.project counterexample rejected using actual Store row')
 
-    # 4. Project STOP revokes and RESUME cannot revive the old context or generation.
+    # 4. A callback over the mutable dict can be retargeted to another active lease;
+    #    the corrected callback captures immutable (id, owner, generation).
+    s=make_store(); l=make_lease(s)
+    naive=m03_guard_naive(s,l,'p1',now)
+    safe=m03_guard(s,l,'p1',now)
+    s.db.execute("UPDATE tasks SET status='BLOCK',owner=NULL,lease_until=NULL WHERE id='t1'")
+    s.db.execute("INSERT INTO tasks VALUES('t2','p1','sha256','fixture2','cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc','\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\"','test2',1,'local','PENDING',NULL,0,NULL,0,NULL)")
+    l2=s.claim('worker-b',seconds=100.0,now=101.0,allowed_projects=('p1',))
+    assert l2 is not None and l2['id']=='t2'
+    l.update({k:l2[k] for k in ('id','project','owner','generation')})
+    assert naive() is True
+    assert safe() is False
+    passed.append('mutable lease identity retarget reproduced; immutable callback remains bound')
+
+    # 5. Project STOP revokes and RESUME cannot revive the old context or generation.
     s=make_store(); l=make_lease(s); g=m04_running_latch(m03_guard(s,l,'p1',now))
     assert g() is True
     s.stop(project='p1',value=True); assert g() is False
@@ -209,41 +243,41 @@ def run():
     assert g() is False
     passed.append('exact Store.stop STOP/RESUME revokes old context; fresh claim is distinct')
 
-    # 5. Global STOP revokes the active lease.
+    # 6. Global STOP revokes the active lease.
     s=make_store(); l=make_lease(s); g=m03_guard(s,l,'p1',now)
     s.stop(value=True); assert g() is False
     passed.append('exact global Store.stop revokes')
 
-    # 6. Lease expiry is fail-closed at the exact boundary.
+    # 7. Lease expiry is fail-closed at the exact boundary.
     s=make_store(); l=make_lease(s); g=m03_guard(s,l,'p1',now)
     now_value[0]=l['lease_until']; assert g() is False
     passed.append('lease expiry revokes at exact boundary')
     now_value[0]=100.0
 
-    # 7. A new claim generation/owner invalidates the old lease.
+    # 8. A new claim generation/owner invalidates the old lease.
     s=make_store(); l=make_lease(s); g=m03_guard(s,l,'p1',now)
     s.db.execute("UPDATE tasks SET generation=generation+1,owner='worker-b',lease_until=250 WHERE id='t1'")
     assert g() is False
     passed.append('stale generation and owner refused')
 
-    # 8. A live project-row change revokes an already bound context.
+    # 9. A live project-row change revokes an already bound context.
     s=make_store(); l=make_lease(s); g=m03_guard(s,l,'p1',now)
     s.db.execute("UPDATE tasks SET project='p2' WHERE id='t1'")
     assert g() is False
     passed.append('live Store project drift revokes')
 
-    # 9. M04 revocation latch remains closed if the external guard later returns true.
+    # 10. M04 revocation latch remains closed if the external guard later returns true.
     state=[False]
     g=m04_running_latch(lambda: state[0]); assert g() is False
     state[0]=True; assert g() is False
     passed.append('M04 revocation latch is sticky')
 
-    # 10. Exceptions from the trusted guard fail closed and remain revoked.
+    # 11. Exceptions from the trusted guard fail closed and remain revoked.
     def broken_guard(): raise RuntimeError('synthetic only')
     g=m04_running_latch(broken_guard); assert g() is False; assert g() is False
     passed.append('guard exception fails closed')
 
-    # 11. Missing task row fails closed.
+    # 12. Missing task row fails closed.
     s=make_store(); l=make_lease(s); g=m03_guard(s,l,'p1',now)
     s.db.execute("DELETE FROM tasks WHERE id='t1'")
     assert g() is False
