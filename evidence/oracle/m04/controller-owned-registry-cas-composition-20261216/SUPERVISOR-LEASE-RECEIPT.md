@@ -1,17 +1,17 @@
 # M04 — M03 Supervisor LeaseScope consumer composition
 
-**Verdict:** PASS_SCOPE_M03_TO_M04_TO_M06_FRAGMENT_COMPOSITION_23_23 / PARK_NATIVE_RUNTIME_AND_PACKAGE_REGRESSION / BLOCK_MAIN_SUPERVISOR_WIRING / UNKNOWN_ADMITTED_RUNTIME_THREAD_MODEL.
+**Verdict:** PASS_SCOPE_M03_TO_M04_TO_M06_FRAGMENT_COMPOSITION_25_25 / PARK_NATIVE_RUNTIME_AND_PACKAGE_REGRESSION / BLOCK_MAIN_SUPERVISOR_WIRING / UNKNOWN_ADMITTED_RUNTIME_THREAD_MODEL.
 
 ## Canonical pins
 
-- Current main at review: 480c7e7220920af33bbbbdb8556c2a4cda3770e9; ETAT blob f6fb9d20a38ae7acbf329556b4270449113d774b.
+- Current main at review: e3d24f655bdb141cc1ce22b7dcad832226e2c17e; ETAT blob f6fb9d20a38ae7acbf329556b4270449113d774b.
 - M03 bridge branch: m03/lease-backed-supervisor-bridge-dev-20261216 @ 5265c8c3e520ba7b9d5639aeebe05503b97afee4.
 - M03 LeaseScope producer: jarvis/core.py blob 8d94f837c7c40f39e9478fda6715012883c5c6fe.
 - M03 Supervisor producer: jarvis/supervisor.py blob 1abc6f00e0433c47b7ce999c20a2a374989b14cb; Supervisor.claim_document_scope returns the exact lease plus its bound scope.is_running callback after checking the exact DocumentGrant and a matching GitMemory.
 - M03 prior receipt: evidence/oracle/m03/lease-backed-supervisor-bridge-dev-20261216/RECEIPT.md blob 60d0b318d707a6a00cf9e16cd8d1df8299a46eba; 18/18 source-slice assertions. Reused, not rerun.
 - M04 consumer branch: m04/controller-owned-registry-cas-composition-20261216. M04 controller source blob before this adapter: be9c32b853a01f267f4903a2d2ca3217d53083fa; current branch controller blob after adapter: 066ddd668232ce908fad63fd4a716c544bed9034.
 - M06 CAS binder source: jarvis/hermes_document.py blob c23e7d688a330862a7617a2e52765e6b1a83c19a; pinned Hermes registry source already checked at NousResearch/hermes-agent @ 750c82d8c6ea29fe0d431cd71d4baef86692eb64, tools/registry.py blob cdb33762d9fdf370ddba65d7f7445e7403ab9d7f.
-- New maintained M04 adapter test: tests/test_m04_supervisor_scope_composition.py blob b2d0b8feef211854d3c61633b12c24bed3e851d9.
+- New maintained M04 adapter test: tests/test_m04_supervisor_scope_composition.py blob 3f69ac128909f9af09475f331a3a9ebdf8a8c971.
 
 ## M04 consumer change
 
@@ -32,13 +32,14 @@ It then forwards that callback unchanged to guarded_native_document_controller, 
 
 - Runtime: CPython 3.13.5, Linux 6.18.64 x86_64, UID/EUID 1000.
 - Command: python3 -I -S -B /mnt/data/m04-supervisor-lease-cas-composition-20261216.py.
-- Exit 0; 23/23 PASS.
+- Exit 0; 25/25 PASS.
 - Nominal path: SupervisorSlice claims only the grant project, produces a bound LeaseScope callback, M04 validates exact Store/project/task/owner/generation/type, the controller registers a scoped handler, projection succeeds, and M06 CAS removes the exact owned entry.
 - STOP path: a project STOP invalidates the lease; M04 latches revocation; the handler fails closed; resume does not revive the old context; no second source read occurs.
+- Additional fail-closed check: when the M03 LeaseScope type is absent from core, the adapter refuses with DOCUMENT_SCOPE_TYPE_UNAVAILABLE before registry creation.
 - Counterexamples: alpha claim cannot bind beta grant; claim from another Store refused; caller-owned lambda refused; mutated lease generation refused; unadmitted memory refuses before Store.claim; None claim refuses before native scope creation.
 - The witness imports the prior committed M04/M06 fragment witness from the same directory; that prior witness is the fake native registry harness. The Store and registry are synthetic fixtures, not the actual SQLite Store or native Hermes registry.
-- Witness SHA-256: 8ea15613e892a0761c978ed4bdf32d2c630317e400910f443434362fc0a1f333.
-- Terminal SHA-256: af474407688d8e403131957b71878728fb58629f87b7fc2b2134197b36501a51.
+- Witness SHA-256: 824f8a2bf78e171cf048c8b3f5d51854b7c5782b1fed7d691a802d7cd60523ad.
+- Terminal SHA-256: 7e2082649728943cc738f4ea77e24c7f99f7023f13e154fa8fe3667803acf52a.
 
 ## Limits and remaining blockers
 
