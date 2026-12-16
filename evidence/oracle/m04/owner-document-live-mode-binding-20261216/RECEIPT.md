@@ -35,3 +35,12 @@ Minimal candidate correction: when LIVE mode is selected, require a `GitHubDocum
 ## Next action
 
 Run the maintained owner-document test and relevant package regressions on the exact checkout when an authorized local DEV checkout is available; reconcile the candidate with current main before any integration decision. Do not run the live OWNER pilot or treat this receipt as admission.
+
+
+## Concurrency / current main reconciliation
+
+At the later read-only reconciliation:
+- Current `main`: `0b03292630b07324793accaf47f5e86b0f090f81`.
+- Since candidate base `b4e79f12dfe741778e3d834f93ed2b221efc1664`, six commits advanced `main`; the compare reports only `ETAT.md` changed. Current main still has the original owner-document source/test blobs `d799b845013d5b5e3c98d4a777f6da9523e5ee24` / `af06d721bf04eec34b2c72b150189f68d5e92118`. No source/test overlap was observed.
+- Separate M04 activity was observed at issue #21 comment [#7755531916](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755531916), 16 December 2026 01:14:08 UTC, reporting the distinct `m04/gh-elf-interpreter-guard-20261216` branch at HEAD `689c27f893aaf23ccb89f950914f4cc6edf76825`. This is a different file scope. The old M04 chat's current activity/cessation remains `UNKNOWN`; this work does not claim takeover.
+- `ETAT.md` was deliberately not changed, to avoid competing with the existing M04 thread. This branch is a separate DEV candidate and is not integrated.
