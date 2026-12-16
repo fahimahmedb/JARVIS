@@ -52,3 +52,11 @@ This does not show that Oracle's actual /usr/bin/gh or any production dependency
 
 - reproducer.sh Git blob a71c62bddca6c154db631ad57c4cde47095eb32e, SHA-256 30794985b143298723dc606c868996e862be2098235b4d75ff7c887ff2c50e02.
 - terminal.log Git blob 1ccb15c27ab3d979669d409c3d716c73828412b4, SHA-256 5798702660a17631cf4e69532c89f154b9761c13e6a82d484ce9e80a93feec5c.
+
+
+## Post-publication reconciliation
+
+- At the final read-only comparison, current main was eff2cf4c40ff88b32f75545bfcef0627fe662935. The evidence branch head before this addendum was 538e85b6d64d7a83bf82f55f31cc9b3dad1e3819: 8 commits ahead / 1 behind current main. Its complete diff against current main consisted only of the four files under this evidence directory; no product source, PR or permission was changed.
+- No rebase or merge was performed. The newer main commit records a separate OWNER setuid/setgid witness and is not included in this challenge branch.
+- PR93 remains OPEN/DRAFT at HEAD 6f42db654c533fe81f876b175b77271d8364305e; comparison to current main was 12 ahead / 147 behind, merge base 90fedf852c8f2b9677f9e91a3e204f635601d000.
+- The main ETAT.md was not edited by this lot because main received concurrent M04 updates during the session and the replaced chat's cessation remains UNKNOWN. This evidence-only branch is durable; consolidation into ETAT.md is intentionally left separate from the test result.
