@@ -1,0 +1,12 @@
+$ python3 -I -S -B - << counterexample_probe
+unknown STOP => UNKNOWN_STOP_STATE_NO_ESCALATION request_count= 0
+bool decision count => BLOCK_INVALID_DECISION_COUNT request_count= 0
+$ python3 -I -S -B witness.py
+Q15 synthetic escalation scenarios: 20/20
+Assertions: 163/163 PASS
+At most one exact OWNER decision, only after diagnostics/alternatives/rollback/cost: PASS
+No broad permission, STOP change, spend, or effect executed: PASS
+Independent work continues when the local effect is blocked: PASS
+No OWNER request sent; all service and cost values are synthetic: PASS
+$ echo EXIT=$?
+EXIT=0
