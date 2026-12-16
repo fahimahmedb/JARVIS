@@ -1,0 +1,22 @@
+COMMAND: /opt/pyvenv/bin/python -I -B -S m06_f29_registry_method_slice.py
+PYTHON: 3.13.5
+PLATFORM: linux
+SCRIPT_SHA256: ae799278d49233a61db840613b98ee52e98dcbafda8602b77d68ff6cad4b0023
+CANDIDATE_FUNCTION_SHA256: e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80
+EXIT: 0
+STDOUT:
+FUNCTION_SHA256 e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80
+TESTS 6 FAILURES 0 ERRORS 0
+
+STDERR:
+test_exceptional_exit_cleans_owned_entry (__main__.PinnedRegistryMethodSliceTests.test_exceptional_exit_cleans_owned_entry) ... ok
+test_normal_exit_and_session_overlay_are_cleaned (__main__.PinnedRegistryMethodSliceTests.test_normal_exit_and_session_overlay_are_cleaned) ... ok
+test_replacement_after_cas_is_preserved_and_reported (__main__.PinnedRegistryMethodSliceTests.test_replacement_after_cas_is_preserved_and_reported) ... ok
+test_replacement_after_initial_snapshot_is_preserved (__main__.PinnedRegistryMethodSliceTests.test_replacement_after_initial_snapshot_is_preserved) ... ok
+test_replacement_between_cleanup_snapshot_and_cas_is_preserved (__main__.PinnedRegistryMethodSliceTests.test_replacement_between_cleanup_snapshot_and_cas_is_preserved) ... ok
+test_same_handler_same_schema_replacement_before_first_snapshot_exposes_residual (__main__.PinnedRegistryMethodSliceTests.test_same_handler_same_schema_replacement_before_first_snapshot_exposes_residual) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
