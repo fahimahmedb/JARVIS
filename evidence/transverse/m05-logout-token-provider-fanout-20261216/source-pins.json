@@ -1,0 +1,21 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "observed_main_head": "0c5d81ee1cedcb9c89017825e8e235b725b1bd4a",
+  "m05_branch": "m05/logout-revocation-semantics-20261216",
+  "m05_branch_head": "3f2fbaa9c6b7a441d1fc2a8dcc1ee640b1b49a66",
+  "m05_receipt_blob": "f2b0b49f0df3db49d8c2f831b40c23b348422108",
+  "m05_contract_blob": "b0cb2e80abe1ed6b7aa3fea95b3826ce72bc298d",
+  "upstream_repository": "NousResearch/hermes-agent",
+  "upstream_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "upstream_blobs": {
+    "hermes_cli/dashboard_auth/routes.py": "309d84f4c723cc3a838b028af668f71062c55705",
+    "hermes_cli/dashboard_auth/registry.py": "082f3731e315bc20f5331aec175af8bac34d17c5",
+    "hermes_cli/dashboard_auth/base.py": "c976323d003411f00ce95d2be9e392a94c80565d",
+    "hermes_cli/dashboard_auth/cookies.py": "4e3bfee0f5e090f0f502ac2e079e9f633a1a6a5e",
+    "plugins/dashboard_auth/self_hosted/__init__.py": "20102c313721a5127245a24c132fae0ea9341e88",
+    "plugins/dashboard_auth/basic/__init__.py": "5e430a38fb680b2d18b9e849af1c408bccadb51e",
+    "apps/docs/content/en/user-guide/features/webapp-auth.md": "9551c22684b044135996867f644bf62479b0dd0b"
+  },
+  "verification": "static source inspection only; no runtime test or network call executed",
+  "scope": "evidence-only; no product changes"
+}
