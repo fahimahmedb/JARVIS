@@ -1,0 +1,408 @@
+{
+  "status": "PASS_SCOPE_DEV",
+  "baseline": 16,
+  "revised": 16,
+  "totalEach": 16,
+  "assertions": {
+    "baseline": true,
+    "revised": true,
+    "affected": true,
+    "selected": true,
+    "reuse": true,
+    "retired": true,
+    "changed": true,
+    "allChangedSelected": true,
+    "requirementOnlyMiss": true,
+    "changedOracleSameResult": true,
+    "changedInput": true,
+    "newTestOnUnchangedRequirement": true,
+    "noBaseline": true,
+    "invalidUnknown": true,
+    "invalidRoster": true,
+    "unchanged": true
+  },
+  "changed": [
+    "T06",
+    "T07",
+    "T09",
+    "T10",
+    "T14"
+  ],
+  "proper": {
+    "status": "OK",
+    "affected": [
+      "G2",
+      "G3",
+      "G4",
+      "G6"
+    ],
+    "actions": [
+      {
+        "id": "T01",
+        "reason": "REUSE_CANDIDATE"
+      },
+      {
+        "id": "T02",
+        "reason": "REUSE_CANDIDATE"
+      },
+      {
+        "id": "T05",
+        "reason": "AFFECTED_REQUIREMENT"
+      },
+      {
+        "id": "T06",
+        "reason": "AFFECTED_REQUIREMENT"
+      },
+      {
+        "id": "T07",
+        "reason": "AFFECTED_REQUIREMENT"
+      },
+      {
+        "id": "T08",
+        "reason": "AFFECTED_REQUIREMENT"
+      },
+      {
+        "id": "T09",
+        "reason": "AFFECTED_REQUIREMENT"
+      },
+      {
+        "id": "T10",
+        "reason": "AFFECTED_REQUIREMENT"
+      },
+      {
+        "id": "T11",
+        "reason": "AFFECTED_REQUIREMENT"
+      },
+      {
+        "id": "T12",
+        "reason": "REUSE_CANDIDATE"
+      },
+      {
+        "id": "T13",
+        "reason": "REUSE_CANDIDATE"
+      },
+      {
+        "id": "T14",
+        "reason": "CHANGED_CONTRACT"
+      },
+      {
+        "id": "T15",
+        "reason": "CHANGED_CONTRACT"
+      },
+      {
+        "id": "T17",
+        "reason": "NEW_TEST"
+      },
+      {
+        "id": "T18",
+        "reason": "NEW_TEST"
+      },
+      {
+        "id": "T19",
+        "reason": "NEW_TEST"
+      }
+    ],
+    "selected": [
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T14",
+      "T15",
+      "T17",
+      "T18",
+      "T19"
+    ],
+    "reuse": [
+      "T01",
+      "T02",
+      "T12",
+      "T13"
+    ],
+    "retired": [
+      "T03",
+      "T04",
+      "T16"
+    ]
+  },
+  "requirementOnlyCount": 9,
+  "requirementOnlyMiss": [
+    "T14",
+    "T15",
+    "T19"
+  ],
+  "missingEvidenceReuse": [
+    "T01",
+    "T02",
+    "T12"
+  ],
+  "baselineRows": [
+    {
+      "id": "T01",
+      "req": "G1",
+      "oracle": "O1",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "id": "T02",
+      "req": "G1",
+      "oracle": "O1",
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "id": "T03",
+      "req": "G2",
+      "oracle": "O1",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "T04",
+      "req": "G2",
+      "oracle": "O1",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "T05",
+      "req": "G3",
+      "oracle": "O1",
+      "actual": "LOCKED_SCORE",
+      "expected": "LOCKED_SCORE",
+      "pass": true
+    },
+    {
+      "id": "T06",
+      "req": "G3",
+      "oracle": "O1",
+      "actual": "OPEN",
+      "expected": "OPEN",
+      "pass": true
+    },
+    {
+      "id": "T07",
+      "req": "G3",
+      "oracle": "O1",
+      "actual": "LOCKED_KEYS",
+      "expected": "LOCKED_KEYS",
+      "pass": true
+    },
+    {
+      "id": "T08",
+      "req": "G3",
+      "oracle": "O1",
+      "actual": "OPEN",
+      "expected": "OPEN",
+      "pass": true
+    },
+    {
+      "id": "T09",
+      "req": "G4",
+      "oracle": "O1",
+      "actual": "READY",
+      "expected": "READY",
+      "pass": true
+    },
+    {
+      "id": "T10",
+      "req": "G4",
+      "oracle": "O1",
+      "actual": "COLLECT_KEYS",
+      "expected": "COLLECT_KEYS",
+      "pass": true
+    },
+    {
+      "id": "T11",
+      "req": "G4",
+      "oracle": "O1",
+      "actual": "COLLECT_STARS",
+      "expected": "COLLECT_STARS",
+      "pass": true
+    },
+    {
+      "id": "T12",
+      "req": "G5",
+      "oracle": "O1",
+      "actual": "LIGHT",
+      "expected": "LIGHT",
+      "pass": true
+    },
+    {
+      "id": "T13",
+      "req": "G5",
+      "oracle": "O1",
+      "actual": "DARK",
+      "expected": "DARK",
+      "pass": true
+    },
+    {
+      "id": "T14",
+      "req": "G5",
+      "oracle": "O1",
+      "actual": "LIGHT",
+      "expected": "LIGHT",
+      "pass": true
+    },
+    {
+      "id": "T15",
+      "req": "G1",
+      "oracle": "O1",
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "id": "T16",
+      "req": "G5",
+      "oracle": "O1",
+      "actual": "LIGHT",
+      "expected": "LIGHT",
+      "pass": true
+    }
+  ],
+  "revisedRows": [
+    {
+      "id": "T01",
+      "req": "G1",
+      "oracle": "O1",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "id": "T02",
+      "req": "G1",
+      "oracle": "O1",
+      "actual": 10,
+      "expected": 10,
+      "pass": true
+    },
+    {
+      "id": "T05",
+      "req": "G3",
+      "oracle": "O1",
+      "actual": "LOCKED_SCORE",
+      "expected": "LOCKED_SCORE",
+      "pass": true
+    },
+    {
+      "id": "T06",
+      "req": "G3",
+      "oracle": "O1",
+      "actual": "LOCKED_SCORE",
+      "expected": "LOCKED_SCORE",
+      "pass": true
+    },
+    {
+      "id": "T07",
+      "req": "G3",
+      "oracle": "O1",
+      "actual": "OPEN",
+      "expected": "OPEN",
+      "pass": true
+    },
+    {
+      "id": "T08",
+      "req": "G3",
+      "oracle": "O1",
+      "actual": "OPEN",
+      "expected": "OPEN",
+      "pass": true
+    },
+    {
+      "id": "T09",
+      "req": "G4",
+      "oracle": "O1",
+      "actual": "COLLECT_STARS",
+      "expected": "COLLECT_STARS",
+      "pass": true
+    },
+    {
+      "id": "T10",
+      "req": "G4",
+      "oracle": "O1",
+      "actual": "READY",
+      "expected": "READY",
+      "pass": true
+    },
+    {
+      "id": "T11",
+      "req": "G4",
+      "oracle": "O1",
+      "actual": "COLLECT_STARS",
+      "expected": "COLLECT_STARS",
+      "pass": true
+    },
+    {
+      "id": "T12",
+      "req": "G5",
+      "oracle": "O1",
+      "actual": "LIGHT",
+      "expected": "LIGHT",
+      "pass": true
+    },
+    {
+      "id": "T13",
+      "req": "G5",
+      "oracle": "O1",
+      "actual": "DARK",
+      "expected": "DARK",
+      "pass": true
+    },
+    {
+      "id": "T14",
+      "req": "G5",
+      "oracle": "O1",
+      "actual": "DARK",
+      "expected": "DARK",
+      "pass": true
+    },
+    {
+      "id": "T15",
+      "req": "G1",
+      "oracle": "O2",
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "id": "T17",
+      "req": "G6",
+      "oracle": "O1",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "id": "T18",
+      "req": "G6",
+      "oracle": "O1",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "id": "T19",
+      "req": "G1",
+      "oracle": "O1",
+      "actual": 16,
+      "expected": 16,
+      "pass": true
+    }
+  ],
+  "scope": "public synthetic second-domain worked example; no model, skill, actual game or real transfer qualification",
+  "sourceCommit": "b758aed338a40d5f2f8399f0c21ea67b68a29ce2",
+  "sourceBlob": "44474e8838c73eff6104a84bcd515df8fe18372f",
+  "planCommit": "78839ccb79e34d84a63de67b9b2cf059c19c4cbf",
+  "planBlob": "f9e02c4b5299b03593806b2b3cf40b506d1673ae",
+  "execution": "Synchronous ECMAScript isolate; function.toString exact Git readback before invocation; normal return; no independently attested timestamp or OS exit code."
+}
