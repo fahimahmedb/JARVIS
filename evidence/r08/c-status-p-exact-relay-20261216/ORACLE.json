@@ -1,0 +1,84 @@
+{
+  "engine": "CPython 3.13.5",
+  "method": "p=Fraction(sum(math.comb(n,k)*19**(n-k) for k in range(e+1)),20**n); float(p), p<=Fraction(1,20)",
+  "oracle": [
+    {
+      "n": 1,
+      "errors": 0,
+      "p": 0.95,
+      "below": false
+    },
+    {
+      "n": 1,
+      "errors": 1,
+      "p": 1,
+      "below": false
+    },
+    {
+      "n": 2,
+      "errors": 1,
+      "p": 0.9975,
+      "below": false
+    },
+    {
+      "n": 20,
+      "errors": 0,
+      "p": 0.3584859224085422,
+      "below": false
+    },
+    {
+      "n": 58,
+      "errors": 0,
+      "p": 0.051046868683603405,
+      "below": false
+    },
+    {
+      "n": 59,
+      "errors": 0,
+      "p": 0.048494525249423236,
+      "below": true
+    },
+    {
+      "n": 64,
+      "errors": 1,
+      "p": 0.16392123971171785,
+      "below": false
+    },
+    {
+      "n": 128,
+      "errors": 3,
+      "p": 0.11267670131110887,
+      "below": false
+    },
+    {
+      "n": 256,
+      "errors": 7,
+      "p": 0.055444273821664794,
+      "below": false
+    },
+    {
+      "n": 512,
+      "errors": 0,
+      "p": 3.930844897840412e-12,
+      "below": true
+    },
+    {
+      "n": 512,
+      "errors": 15,
+      "p": 0.01501254163700269,
+      "below": true
+    },
+    {
+      "n": 512,
+      "errors": 256,
+      "p": 1,
+      "below": false
+    },
+    {
+      "n": 512,
+      "errors": 512,
+      "p": 1,
+      "below": false
+    }
+  ]
+}
