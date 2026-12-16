@@ -1,0 +1,15 @@
+Final witness prepublished commit f06c20f0576700c912a1f86ba99afe06cd286e80, blob 2ee6f5aeea10b068efe349ea23176a7d79668c24.
+Desktop Commander MacBook-Air.lan, stage1 PID 22857 finished (6/6 materializations, 5 sources + witness); stage2 PID 22875 finished.
+STAGE2_PINS=7/7
+CHILD_STDOUT_BEGIN
+WITNESS 2ee6f5aeea10b068efe349ea23176a7d79668c24 PINS 12 PYTHON 3.13.7
+PASS_1_SELECTED_PRODUCER_CANONICAL_BATCH
+PASS_2_CROSS_CUT_RECEIPT
+PASS_3_ADJACENT_PAGE_RECEIPT
+PASS_4_SELECTED_QUERY_BOUNDARY
+RESULT=PASS_SCOPE_M06_SELECTED_M04_CITATION_SEAM_4_OF_4 PINS_AFTER=12
+CHILD_STDERR_BEGIN
+CHILD_EXIT=0
+WITNESS_AFTER=2ee6f5aeea10b068efe349ea23176a7d79668c24
+SCRATCH_REMOVED=True
+Child command: python3 -I -S -B witness.py (resolved sys.executable, private temporary cwd, env={} supplied, timeout=20s); interpreter/platform locale keys allowlisted as documented in SECOND.log. Parent materializers are inline, not separately frozen, numeric parent exit not reported. Both remote processes reported finished. No independent execution attestation or timestamp asserted. 4/4 refers to final corrected fixture only, no aggregation with failed attempts or prior tests.
