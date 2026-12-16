@@ -9,9 +9,9 @@ if [[ "$(id -u)" != 0 ]]; then
     exit 2
 fi
 command -v setpriv >/dev/null
-VICTIM_UID=\${VICTIM_UID:-1000}
-SHARED_GID=\${SHARED_GID:-1001}
-ATTACKER_UID=\${ATTACKER_UID:-1001}
+VICTIM_UID=${VICTIM_UID:-1000}
+SHARED_GID=${SHARED_GID:-1001}
+ATTACKER_UID=${ATTACKER_UID:-1001}
 if [[ "$VICTIM_UID" == "$ATTACKER_UID" ]]; then
     echo "BLOCK_TEST_REQUIRES_DISTINCT_UIDS" >&2
     exit 2
