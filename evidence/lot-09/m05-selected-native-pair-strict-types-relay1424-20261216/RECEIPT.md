@@ -1,0 +1,21 @@
+# M05 — exact selected native reader/parser TypeScript check (relay 14:24 CET, 2026-12-16)
+
+PASS_SCOPE_M05_SELECTED_NATIVE_PAIR_STRICT_TYPESCRIPT / NO_CHANGE_REQUIRED_IN_TESTED_SCOPE / PARK_FULL_NATIVE_BUILD_AND_ADMISSION.
+
+## Recovery and non-duplication
+
+Main observed and rechecked ac0f098d81e931ec647296857dd318aac7a87965, ETAT blob b90ba54543e43a473ffb9950f8fc3514ed8bbd03; MANDAT 7e70cc8ad2c11bf31135ba49f27c8f24862b2224, AGENTS cc8adf9ab5ba620f242f64898aee50464778d1fc, ROADMAP 5acf037462fd33c29af5c11c6bb14769a6a65a80, roles e52f1f183569cab448fa78afc4eb49ef93c5a4f9, M05 contract b0cb2e80abe1ed6b7aa3fea95b3826ce72bc298d read. GitHub repository pull/push reported true; role scope restricted. No ETAT or other role mutation. PR94 OPEN/DRAFT, head 5c10589d4ce4f1b090fd0d11d3ca7a5db040137c. Prior strict receipt abb46a710e591e4f3699e852787bf72da2ecfe14 checked parser with stale core 3199bb1029367c2a2d446aaf3c827e304f358c06, not the selected native core. Native differential 75d4fb81185f33f7e03f201c41270fd01505f36f, parser reconciliation 3e7c6525e19a3c7fb9c9a0351651d71300990ff6, native recheck 4cd847e9c4697bcdec92c3b44e66bf47d12de67b, presentation composition 1f0bce35a90b5d35d7c5ece925bd3c83b2b2a714 / #7772266444 consumed without replay. R3 composed candidate c604582c2da0775ef9ae162db14d9c618f748bd8 remains separate and in progress; no stage, edit, or review of that work. Former chat cessation UNKNOWN; another M05 receipt was actually published at 13:26:09Z during this relay. This lot is a private local scratch computation, no shared runtime.
+
+## Executed
+
+Two complete GitHub sources transcribed into private local scratch, Git blob and SHA-256 independently recalculated before compilation:
+- Core from dd8eeda88b8d786dbd979040a754cfd74d7266d0, evidence/lot-09/m05-native-ui-preserving-composition-relay-20261216/m05-consultation-core.ts: b98e569f635597d8f5cf5a63660de4f85ee58592, 7630 bytes, SHA-256 ecf441f55021c5971b8e66fba4f0ffeec4d5eb4f0d4b7df177e1046b39f714a1.
+- Parser from PR94 head 5c10589d4ce4f1b090fd0d11d3ca7a5db040137c, evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts: 3731b4306767f8c4592f65c8c0a6f54d77aedb56, 19570 bytes, SHA-256 81b44ddac543194c8194be7c7e6fc5a1cc080b2d4d954fdbb32fc7c2fd91d57a.
+
+Node v22.16.0 / TypeScript 5.8.3 / Linux 6.18.64 x86_64, no installation. Reuse prior exact compiler flags: tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --strict --skipLibCheck m05-consultation-core.ts m05-consultation-summary.ts. Exit 0; stdout and stderr each 0 bytes. This is a new compiler subject (selected core differs), not a rerun of the older pair. [terminal.log](terminal.log) blob 25735c0c663b3fb6e7b0d4ec23d469d436bd3835, SHA-256 b7b1a3bb5c04bfed019232e9b8ea127892586193c7e1f32c48d822993090950c.
+
+Challenge: add only a scratch negative consumer assigning ready without snapshot/fingerprint; same compiler flags and additional file. Actual exit 2 with expected TS2322 missing both properties, no change to the original two exact source blobs after the negative. [negative-type.ts](negative-type.ts) blob 6b4f8ca34f087394d1cbd7647b7800df61711053, SHA-256 84b3c19eee824738c5029037351be21a2e60f964b0066f65dae29418101e4e29; [negative.log](negative.log) blob 3033c60ef8614be2fcdd80ef419827fffbeb66ef, SHA-256 c8a7ed60a448ed1d519e752e8b6b1af632b512f8a7ca61bc23adae5f85a2e12e. The negative file is intentionally invalid evidence, never a maintained test or product input.
+
+## Disposition
+
+No product patch indicated by this compiler check. No full checkout/tsconfig, TSX, React/Vitest/DOM, renderer, native build, HTTP, Safari, iPhone, auth or runtime execution/qualification. No independent review claimed. Four M05 BLOCKs unchanged: BLOCK_M05_BUILD_AUTHORIZED_PATH, BLOCK_LOCAL_BROWSER_POLICY, BLOCK_APPROVED_RENDERER_FIXTURE_HANDOFF, BLOCK_MOBILE_ENVIRONMENT_ADMISSION. C2 STOP / NON_EXECUTED; F21/F22 PARK. No Oracle, Mac, Quant, real project, service, rights, cost, activation, merge or STOP change. Next: consume exact composed candidate after its own review and full admitted path; no duplicate stage or source test. Reproduce this scoped compiler check only with the two exact full files in a private scratch; no renderer or dependencies required.

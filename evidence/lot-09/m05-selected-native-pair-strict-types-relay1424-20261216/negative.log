@@ -1,0 +1,10 @@
+CONTROL=ready without snapshot or documentFingerprint
+NEGATIVE_FILE_BLOB=6b4f8ca34f087394d1cbd7647b7800df61711053
+COMMAND=tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --lib ES2022,DOM --strict --skipLibCheck m05-consultation-core.ts m05-consultation-summary.ts negative-type.ts
+NEGATIVE_EXIT=2
+negative-type.ts(2,7): error TS2322: Type '{ kind: "ready"; }' is not assignable to type 'ConsultationView'.
+  Type '{ kind: "ready"; }' is missing the following properties from type '{ kind: "ready"; snapshot: ConsultationSnapshot; documentFingerprint: string | null; }': snapshot, documentFingerprint
+EXPECTED_TYPE_REFUSAL=PASS
+SOURCE_BLOBS_AFTER
+b98e569f635597d8f5cf5a63660de4f85ee58592
+3731b4306767f8c4592f65c8c0a6f54d77aedb56
