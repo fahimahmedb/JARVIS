@@ -1,0 +1,15 @@
+Frozen witness commit 0b1b935ad84de49f01ce8be75d47cf2641b9e4bb, blob 95121815e6976c55b5e28e0bfa39dff079fc0a6c.
+Desktop Commander MacBook-Air.lan, stage1 PID 22760 finished, 6/6 materializations (5 sources + witness).
+Stage2 PID 22777 finished. Exact child stdout/stderr boundaries as returned:
+STAGE2_PINS=7/7
+CHILD_STDOUT_BEGIN
+CHILD_STDERR_BEGIN
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-1h4xcxoc/witness.py", line 30, in <module>
+    assert sys.flags.isolated and __debug__ and not os.environ
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+CHILD_EXIT=1
+WITNESS_AFTER=95121815e6976c55b5e28e0bfa39dff079fc0a6c
+SCRATCH_REMOVED=True
+The four frozen functional checkpoints were not reached. Child passed 12 source blob assertions before the failing environment assertion. No product import or effect. Parent process completion reported; outer numeric exit not reported. Do not count as functional test PASS.
