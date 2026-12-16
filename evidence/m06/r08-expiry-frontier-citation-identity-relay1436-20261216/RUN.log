@@ -1,0 +1,10 @@
+PYTHON 3.13.5
+PIN strategy.part aae75ad4c6de6f1ef23939e8dbdf1958967eb7b4
+PIN evidence.part f69ed0e52eb2e83efac8e9129be25c50ef8db44a
+PIN team.part 92dc437d382e02aaa49f6432d224ebdc920e6118
+PIN expiry_frontier.py 0b44d906631b39aa740fb6bba8ced8779c5ac67c
+A PASS same_full_result=True first_loss=3 expired=a-old active_after=a-long,b-long
+B PASS disjoint_source_version_sets=True same_full_result=True first_loss=3
+C PASS outer=UNKNOWN nested=SUPPORTED first_loss=None execution_authorized=False promotion=False
+PASS_SCOPE_M06_EXPIRY_CITATION_IDENTITY 3/3 groups; R08 grid not replayed
+EXIT=0
