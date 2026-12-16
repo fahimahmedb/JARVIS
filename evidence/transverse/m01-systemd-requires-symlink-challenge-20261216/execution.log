@@ -1,0 +1,16 @@
+Execution context: isolated Python analysis kernel
+Python: 3.13.5
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+systemd-analyze: systemd 257 (257.9-1~deb13u1)
+Process ID: 317
+
+6 assertions passed:
+1. Main-file matcher does not detect a direct Quant pull-in in the synthetic baseline.
+2. Baseline systemd-analyze verify succeeds.
+3. After adding jarvis-oracle.service.requires/quant-local-model.service symlink, the same main-file matcher still reports no pull-in.
+4. systemd-analyze verify without the Quant target fails with:
+   "Unit quant-local-model.service not found."
+5. Adding the synthetic Quant unit makes systemd-analyze verify succeed.
+6. No service start or live manager action occurred.
+
+Interpretation: systemd resolves the .requires symlink as a dependency, but the PR113 main-file matcher does not inspect that filesystem surface.
