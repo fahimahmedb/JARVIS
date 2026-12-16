@@ -1,0 +1,25 @@
+diff --git a/tests/test_m04_controller.py b/tests/test_m04_controller.py
+--- a/tests/test_m04_controller.py
++++ b/tests/test_m04_controller.py
+@@ -29,7 +29,7 @@
+             +"print(json.dumps(objects[sys.argv[-1]]))\n")
+         self.exe.chmod(0o700)
+         self.args={"path":f.path,"commit":f.commit,"find_many":["BLOCK_LATE","not-present"]}
+-        self.m03_scope=["fixture-root","fixture"]  # independent M03 status fixture, not derived from the grant
++        self.m03_scope=["fixture-root","synthetic-p"]  # independent M03 status fixture, not derived from the grant
+         self.options=dict(repo="fixture/project",grant=f.grant,
+                           m03_scope=self.m03_scope,
+                           gh=self.exe,home=self.home,token="synthetic-only",
+diff --git a/tests/test_m04_controller_size_recovery.py b/tests/test_m04_controller_size_recovery.py
+--- a/tests/test_m04_controller_size_recovery.py
++++ b/tests/test_m04_controller_size_recovery.py
+@@ -27,7 +27,8 @@
+         exe,home=unused_transport._gh,unused_transport._env["HOME"]
+         del unused_reader,unused_transport
+         self.assertEqual(calls(),[])
+-        return guarded_document_controller(repo="fixture/project",grant=self.f.grant,gh=exe,home=home,
++        return guarded_document_controller(repo="fixture/project",grant=self.f.grant,
++                  m03_scope=["fixture-root","synthetic-p"],gh=exe,home=home,
+                   token="synthetic-only",max_calls=max_calls,wall_seconds=20,timeout=4,
+                   is_running=lambda:self.state[0]),repair,calls
+ 
