@@ -1,0 +1,10 @@
+Process started with PID 21176 (shell: /bin/zsh)
+CASE 2 ['A', 'Q'] nominal=PASS contradiction=ACCEPTED
+CASE 2 ['Q', 'A'] nominal=PASS contradiction=ACCEPTED
+CASE 3 ['A', 'Q'] nominal=PASS contradiction=ACCEPTED
+CASE 3 ['Q', 'A'] nominal=PASS contradiction=ACCEPTED
+PYTHON 3.13.7 Darwin PID 21192 PINS 5 WITNESS 01c128fc6f93a130de03d665b8162691b426ecb1
+RESULT red cases 4 impossible_accepted 4
+SCRATCH_REMOVED=True
+WRAPPER_EXIT=0
+Process 21176 has finished execution.
