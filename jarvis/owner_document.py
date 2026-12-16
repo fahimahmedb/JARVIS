@@ -145,7 +145,8 @@ def _trusted_live_gh():
     if not gh.is_file() or gh.is_symlink() or not os.access(gh, os.X_OK):
         raise Refusal("GH_EXECUTABLE_UNAVAILABLE")
     info = gh.stat()
-    if info.st_uid != 0 or stat.S_IMODE(info.st_mode) & 0o022:
+    if (info.st_uid != 0 or stat.S_IMODE(info.st_mode) & 0o022
+            or info.st_mode & (stat.S_ISUID | stat.S_ISGID)):
         raise Refusal("GH_EXECUTABLE_NOT_TRUSTED")
     return gh
 
