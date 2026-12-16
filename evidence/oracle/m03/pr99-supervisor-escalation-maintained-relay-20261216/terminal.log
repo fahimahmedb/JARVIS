@@ -1,0 +1,24 @@
+[Reading last 19 lines (total: 19 lines)]
+
+SUBJECT=a1b8c0c180a0661059223985c967eef91091ef9b
+ENV macOS-12.7.6-x86_64-i386-64bit-Mach-O 3.13.7 3.50.4
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 7bc31157336cfc13b74850691b40743e52c562d9b44ef785c295d6e4a97611c2
+PIN jarvis/core.py 287a1b9677028362e1f81f05ed6c474952ae3080 174f16c24469e26bb1ba1d2e33a092157b661d06b671c66ec2a1e7245b1764f3
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56 58ce8fc047babfafd6eebfd9b65273600d0a4e2fc79929a1f0c89e6b63b9c673
+PIN jarvis/model.py 2e63ce8b891702331a06efe917f0c867a26dc73c 24e236ab43581966e5b29f8e559ca2d6d502f022ccae8c77e39ee130baaea212
+PIN jarvis/supervisor.py 6edd1cd59e49543017f0b1bbe549cd4fc2d7c4de 55fd3fe1ffd185ff5c7be6bbbfd7409ed7b4bfd718abfe2d196f48cc5bc98b25
+PIN tests/test_supervisor.py 5de086d0a2a88b1ff8a2855fd8d571ed348b704e 995c4f45a8275b5c774294af462fc89f9fce479f44f5118480c216b8d73ea84d
+test_escalation_event_failure_rolls_back_alternative_admission (test_supervisor.SupervisorTests.test_escalation_event_failure_rolls_back_alternative_admission) ... ok
+test_escalation_records_request_and_admits_only_catalogued_alternative (test_supervisor.SupervisorTests.test_escalation_records_request_and_admits_only_catalogued_alternative) ... ok
+test_escalation_rejects_out_of_catalog_alternative_and_bad_schema (test_supervisor.SupervisorTests.test_escalation_rejects_out_of_catalog_alternative_and_bad_schema) ... ok
+test_escalation_stop_during_proposal_prevents_cache_and_admission (test_supervisor.SupervisorTests.test_escalation_stop_during_proposal_prevents_cache_and_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.547s
+
+OK
+EXIT 0 FIXTURE_REMAINDERS 0
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 5.25s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
