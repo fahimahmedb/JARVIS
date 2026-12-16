@@ -1,0 +1,32 @@
+PYTHON 3.13.7 SQLITE 3.50.4 PID 10668
+PIN jarvis/core.py 8d94f837c7c40f39e9478fda6715012883c5c6fe
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/__main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+PIN jarvis/daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+PIN tests/test_daemon.py 25332a4771cedabe52c616ff0f85a013097915fb
+PIN tests/inflight_stop_correction.py 1f1a32f00136ad88f73b6009070efe69dd0b37ff
+PIN combined.patch f84936e590f625d967c75014aff4b6e45da11db9
+PIN correction.patch 1743b468295663196943b0d060c203e34d951845
+COMBINED_PRIOR c6aae2733e9ed87d83a8399b0289ae9362a8f5b2 CANDIDATE 664a3c8d905237bb9039612a3d60e382613ae6e3 TWO_ORDERS_EQUAL_AND_REVERSE_EXACT
+TOTAL 12
+test_detached_client_exits_before_new_work (test_daemon.DaemonTests.test_detached_client_exits_before_new_work) ... ok
+test_empty_queue_bounded_no_mutation (test_daemon.DaemonTests.test_empty_queue_bounded_no_mutation) ... ok
+test_invalid_database_fails_closed (test_daemon.DaemonTests.test_invalid_database_fails_closed) ... ok
+test_kill_with_active_lease_and_actual_expiry (test_daemon.DaemonTests.test_kill_with_active_lease_and_actual_expiry) ... ok
+test_project_stop_other_progress_and_signal (test_daemon.DaemonTests.test_project_stop_other_progress_and_signal) ... ok
+test_singleton_and_global_stop (test_daemon.DaemonTests.test_singleton_and_global_stop) ... ok
+test_fixture_resume_does_not_readmit_quarantined_task (inflight_stop_correction.InFlightStopCorrectionTests.test_fixture_resume_does_not_readmit_quarantined_task) ... ok
+test_global_stop_never_continues (inflight_stop_correction.InFlightStopCorrectionTests.test_global_stop_never_continues) ... ok
+test_project_stop_continues_same_bounded_invocation (inflight_stop_correction.InFlightStopCorrectionTests.test_project_stop_continues_same_bounded_invocation) ... ok
+test_stale_refusal_without_persisted_quarantine_remains_error (inflight_stop_correction.InFlightStopCorrectionTests.test_stale_refusal_without_persisted_quarantine_remains_error) ... ok
+test_unrelated_refusal_remains_error (inflight_stop_correction.InFlightStopCorrectionTests.test_unrelated_refusal_remains_error) ... ok
+test_wrong_quarantine_generation_remains_error (inflight_stop_correction.InFlightStopCorrectionTests.test_wrong_quarantine_generation_remains_error) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 11.095s
+
+OK
+TEST_EXIT 0
+TMP_RESIDUE 0
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 11.50s)
