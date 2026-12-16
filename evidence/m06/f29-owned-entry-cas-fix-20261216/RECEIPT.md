@@ -55,3 +55,12 @@ No native Hermes import, native session overlay, lock/alias behavior, real concu
 No main, ETAT, PR, active skill, permission, STOP, cost, service, runtime, activation, Oracle or Quant state was changed. C2 remains `STOP/NON_EXECUTED`; N4/N5 remain `BLOCK`. Prior M06 chat activity remains `UNKNOWN`; no quiescence is claimed and ETAT is not updated while a second shared M06 writer cannot be ruled out.
 
 **Next useful action:** test this corrected source through the exact pinned Hermes registry in an admitted synthetic DEV environment and prove the controller's unique-scope exclusivity. Keep native bridge execution and adoption PARK until then.
+
+
+## Final re-reconciliation
+
+At the final canonical probe, main HEAD was `ff0c245efc52ba186ef590180c3d8ddd8d38bea1` and ETAT blob was `568b31ee2e0a3c9aac78de2378b07b3bd6ddc49d`. The evidence branch HEAD before this addendum was `ab7db8254ad991e5447f37de68452fdeaeff3bf2`.
+
+Compare main HEAD → evidence branch: `diverged`, 7 commits ahead / 1 behind, merge base `f0c27834ae63bc7f685e2bde8942ed03d61c0b6e`. The single main-side commit after the branch base is the M05 R3 ingress-floor status update; the branch remains isolated. No rebase, merge, PR or main write was performed.
+
+The previous M06 chat's physical activity remains `UNKNOWN`. The branch receipts are durable evidence, but no global quiescence is claimed. ETAT was deliberately left unchanged to avoid a second shared M06 writer while the prior thread cannot be observed.
