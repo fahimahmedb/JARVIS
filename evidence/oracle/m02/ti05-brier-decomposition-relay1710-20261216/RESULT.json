@@ -1,0 +1,126 @@
+{
+  "sourceCommit": "207b6c63bbc17e9deac8f5e1a9f77cc6c948115c",
+  "sourceBlob": "f459c4f0a6aa32f15b49dc45ca0a5b7ecf7af38d",
+  "engine": "ECMAScript V8 chat scratch; no OS process",
+  "A": {
+    "brier": [
+      1,
+      4
+    ],
+    "reliability": [
+      0,
+      1
+    ],
+    "resolution": [
+      0,
+      1
+    ],
+    "uncertainty": [
+      1,
+      4
+    ],
+    "one_bin_reliability": [
+      0,
+      1
+    ],
+    "identity": true
+  },
+  "B": {
+    "brier": [
+      1,
+      4
+    ],
+    "reliability": [
+      1,
+      12
+    ],
+    "resolution": [
+      1,
+      12
+    ],
+    "uncertainty": [
+      1,
+      4
+    ],
+    "one_bin_reliability": [
+      1,
+      16
+    ],
+    "identity": true
+  },
+  "C": {
+    "brier": [
+      1,
+      16
+    ],
+    "reliability": [
+      1,
+      16
+    ],
+    "resolution": [
+      1,
+      4
+    ],
+    "uncertainty": [
+      1,
+      4
+    ],
+    "one_bin_reliability": [
+      0,
+      1
+    ],
+    "identity": true
+  },
+  "checked": 625,
+  "identities": 625,
+  "checks": [
+    {
+      "name": "A Brier 1/4",
+      "pass": true
+    },
+    {
+      "name": "B Brier 1/4",
+      "pass": true
+    },
+    {
+      "name": "A exact reliability zero",
+      "pass": true
+    },
+    {
+      "name": "B exact reliability 1/12",
+      "pass": true
+    },
+    {
+      "name": "B resolution 1/12",
+      "pass": true
+    },
+    {
+      "name": "C Brier 1/16",
+      "pass": true
+    },
+    {
+      "name": "C exact reliability 1/16",
+      "pass": true
+    },
+    {
+      "name": "C resolution 1/4",
+      "pass": true
+    },
+    {
+      "name": "C coarse one-bin reliability zero",
+      "pass": true
+    },
+    {
+      "name": "A/B/C exact decomposition",
+      "pass": true
+    },
+    {
+      "name": "all 625 forecast vectors satisfy exact decomposition",
+      "pass": true
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "all_pass": true,
+  "execution_authorized": false
+}
