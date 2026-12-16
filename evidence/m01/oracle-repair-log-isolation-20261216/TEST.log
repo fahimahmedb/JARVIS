@@ -1,0 +1,27 @@
+M01_REPAIR_LOG_PATH_GUARD_TEST
+Date: 2026-12-16
+Candidate script blob: 298ec2175a0d3b7aa926d9f57f80079af1cca40c
+Test file blob: 1227924e48df5b07302cb355a877b7bda5c1deba
+Local Git blob hash of copied test file: 1227924e48df5b07302cb355a877b7bda5c1deba
+Helper body: exact extracted prepare_run_dir() from candidate script blob
+
+OLD_PATH_FIXTURE:
+- var was a symlink to a separate existing temporary directory.
+- mkdir -p var returned success.
+- tee var/oracle-m01r-stage.log created the file in the external target.
+- Result: OLD_PATH_SYMLINK_REDIRECTION_REPRODUCED.
+
+NEW_HELPER_TEST:
+- bash -n on scratch helper stub: exit 0
+- bash -n on exact test harness copy: exit 0
+- bash test_m01_repair_log_paths.sh scratch helper stub: exit 0
+
+Output:
+PASS_NEW_BASE_PRIVATE_RUN_DIR_AND_UNIQUE_RUNS
+PASS_SYMLINK_BASE_REFUSED
+PASS_DANGLING_SYMLINK_REFUSED
+PASS_NON_DIRECTORY_REFUSED
+PASS_PREEXISTING_LOG_SYMLINK_NOT_FOLLOWED
+
+Result: 5/5 targeted cases PASS.
+Limit: scratch production-script path contained only the exact extracted helper function. The full repair script, Oracle host, systemd, Quant, and model were not executed.
