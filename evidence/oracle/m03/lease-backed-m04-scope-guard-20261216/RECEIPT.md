@@ -101,7 +101,7 @@ Harness corrections: an initial fixture incorrectly made nullable lease_until NO
 - No binder, reader, transport, HTTP, GitHub GET, model, Oracle, Quant or real project was used.
 - No remote effect atomicity or cancellation is established. An in-flight read/effect may outlive a polling boundary; the M04 helper itself documents this limit.
 - Request origin and objective-version freshness remain UNKNOWN; this callback must not be promoted as a complete trusted request scope.
-- The old M03 chat's physical activity remains UNKNOWN. The latest published M03 comment observed on issue #21 is #7756780991 at 2026-12-16T02:17:51Z; absence of a later comment is not proof that the chat stopped.
+- The old M03 chat's physical activity remains UNKNOWN. A later published M03 comment on issue #21 is #7756941028 at 2026-12-16T02:26:03Z (T9×PR99, a separate lot). This proves activity at that time, not current activity or quiescence; this M03→M04 scope lot is independent and does not touch T9/PR99.
 
 ## Decision and next action
 
