@@ -1,0 +1,22 @@
+--- a/tests/test_m04_controller_size_recovery.py
++++ b/tests/test_m04_controller_size_recovery.py
+@@ -54,13 +54,18 @@
+             offset=raw.index(b"BLOCK_LATE")
+             self.assertEqual((hit["line"],hit["column"],hit["start_byte"],hit["end_byte"],hit["excerpt"]),
+                              (3,1,offset,offset+len(b"BLOCK_LATE"),"BLOCK_LATE"))
++            # Warm search uses two HEAD checks, not a second commit/blob fetch.
++            self.assertEqual(len(calls()),13)
++            # Preserve the original 15-call cap and prove the last legal warm read.
++            self.assertEqual(read(self.f.grant,self.page),row)
+             observed=calls();self.assertEqual(len(observed),15)
++            self.assertEqual(observed[-2:],[self.f.prefix+"ref/heads/main"]*2)
+             with self.assertRaisesRegex(Refusal,"GH_CALL_BUDGET_EXHAUSTED"):read(self.f.grant,self.page)
+             self.assertEqual(calls(),observed)
+         self.assertFalse(running())
+         with self.assertRaisesRegex(Refusal,"DOCUMENT_REVOKED"):read(self.f.grant,self.page)
+         self.assertEqual(calls(),observed)
+-        print("CONTROLLER_RECOVERY refused=6 page=5 warm_search=4 budget=15 no_extra=PASS",flush=True)
++        print("CONTROLLER_RECOVERY refused=6 page=5 warm_search=2 final_warm_page=2 budget=15 no_extra=PASS",flush=True)
+ 
+     def test_repair_does_not_restore_revoked_controller(self):
+         context,repair,calls=self.controller(15)
