@@ -46,5 +46,6 @@ Environnement : conteneur local de scratch Linux, Bash disponible ; faux `system
 - Le test est synthétique et source-bound ; aucun test sur Oracle ni aucune inspection de l'état live n'a été possible. Le dernier relevé canonique disponible indiquait Oracle OFFLINE ; services et processus restent UNKNOWN.
 - Le script conserve son prérequis read-only `quant-local-model.service` actif ; ce lot ne l'active pas et ne l'assouplit pas.
 - Portée limitée à `deploy/oracle_stage.sh`. Les autres callers de restauration répertoriés dans ETAT.md, notamment `oracle_m01_repair`, `oracle_qwen_gate`, `oracle_qwen_repair` et `oracle_m02_stage`, ne sont pas modifiés ni qualifiés ici.
+- Cette garde est un préflight read-only ponctuel, pas un verrou inter-processus atomique : un autre acteur privilégié pourrait modifier l'état après la lecture. Les autres callers restent des voies distinctes non fermées par ce changement.
 - Aucun service, timer, processus, permission, token, STOP, donnée, ressource ou configuration hôte modifié. Aucun déploiement, activation, merge ou promotion.
 - Prochaine action : conserver le changement en DEV ; réconcilier séparément les autres callers sur leurs branches propriétaires avant toute admission runtime.
