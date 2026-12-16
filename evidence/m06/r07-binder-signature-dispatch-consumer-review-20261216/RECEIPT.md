@@ -9,7 +9,7 @@ Date : 2026-12-16
 Revue consommateur M06, read-only/evidence-only, des preuves R07 correctives. Aucun témoin R07 rejoué par M06 ; aucune modification du code source, du candidat M04 ou du skill M06.
 
 - Main courant à la reprise : `e8239282b9079ddfd8e842b8fc21d8a1805751b3`.
-- Main a avancé de deux commits depuis la base de publication R07 `1bd73702ba8a622f3626773f309a7bc0490bb520`; le delta est limité à `ETAT.md`.
+- Main a avancé de neuf commits depuis la base de publication R07 `1bd73702ba8a622f3626773f309a7bc0490bb520`; le delta est limité à `ETAT.md`.
 - Activité du précédent fil M06 : UNKNOWN. Aucun reçu M06 de consommation de la correction R07 n'a été trouvé dans les surfaces vérifiées au moment de cette revue ; aucun arrêt du fil n'est revendiqué.
 - La consolidation de `ETAT.md` reste réservée au coordinateur ; M06 ne modifie pas ce fichier.
 
@@ -54,9 +54,9 @@ Lecture source :
 
 ## Réconciliation au main courant
 
-- Correction R07 vs main courant : 5 commits ahead / 5 behind ; diff limité aux cinq artefacts evidence-only R07.
-- Dispatch R07 vs main courant : 6 ahead / 2 behind ; diff limité aux quatre artefacts evidence-only R07.
-- Candidate M04 vs main courant : 16 ahead / 64 behind ; diff inclut `jarvis/m04_controller.py`, ses tests et les artefacts M04. Elle reste non intégrée.
+- Correction R07 vs main courant : 5 commits ahead / 12 behind ; diff limité aux cinq artefacts evidence-only R07.
+- Dispatch R07 vs main courant : 6 ahead / 9 behind ; diff limité aux quatre artefacts evidence-only R07.
+- Candidate M04 vs main courant : 16 ahead / 71 behind ; diff inclut `jarvis/m04_controller.py`, ses tests et les artefacts M04. Elle reste non intégrée.
 - Les pins main de `jarvis/hermes_document.py`, `jarvis/memory.py`, `jarvis/core.py` et des trois outils M06 vérifiés restent identiques aux sources consommées.
 
 ## Décision M06
