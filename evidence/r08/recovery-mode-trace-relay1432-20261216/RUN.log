@@ -1,0 +1,7 @@
+Python 3.13.5
+PIN regime.py 8f01305b3d1399f5fe060abb5cfa037061e800b3
+GRID 88573 ticks 841449 episodes 21789 relapses 0 censored 21789 zero_followup 3483
+TARGET sustained ({'entry_tick': 7, 'probe_utility': 2, 'active_count': 4, 'active_net': 8, 'relapse_tick': None, 'right_censored': True},) probe_only_entries 0
+TARGETED sustained, probe-only, terminal-entry, relapse, second-entry, 3 invalid, hidden-wait parity PASS
+PASS_SCOPE_RECOVERY_MODE_TRACE_DEV; elapsed_test_seconds=1.007
+EXIT=0
