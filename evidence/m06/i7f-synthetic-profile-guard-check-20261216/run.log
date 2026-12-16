@@ -1,0 +1,27 @@
+COMMAND: /opt/pyvenv/bin/python -I -B -S m06_i7f_synthetic_profile_guard_check.py
+PYTHON: 3.13.5
+PLATFORM: linux
+EUID: 1000
+SCRIPT_SHA256: 7702106b3108b69922f8642aac90d0db7b711bcf74a3186ee74a4ff18c865e3e
+EXIT: 0
+STDOUT:
+SCRATCH_PROFILE /tmp/jarvis-m06-i7f-20261216-yjjvxgqg/profile
+EUID 1000
+TESTS 10 FAILURES 0 ERRORS 0
+
+STDERR:
+test_extra_pattern_blocks_mandat_and_explicit_disable_turns_gate_off (__main__.I7FSyntheticScratchTests.test_extra_pattern_blocks_mandat_and_explicit_disable_turns_gate_off) ... ok
+test_file_tool_path_guard_fails_closed_on_corrupt_sidecar (__main__.I7FSyntheticScratchTests.test_file_tool_path_guard_fails_closed_on_corrupt_sidecar) ... ok
+test_instruction_basename_guard_blocks_agents_but_not_mandat_by_default (__main__.I7FSyntheticScratchTests.test_instruction_basename_guard_blocks_agents_but_not_mandat_by_default) ... ok
+test_os_permissions_are_real_but_same_uid_write_is_allowed_when_mode_allows (__main__.I7FSyntheticScratchTests.test_os_permissions_are_real_but_same_uid_write_is_allowed_when_mode_allows) ... ok
+test_protected_instruction_config_defaults_on_and_fails_safe (__main__.I7FSyntheticScratchTests.test_protected_instruction_config_defaults_on_and_fails_safe) ... ok
+test_skill_manager_corrupt_sidecar_is_foreground_open_background_closed (__main__.I7FSyntheticScratchTests.test_skill_manager_corrupt_sidecar_is_foreground_open_background_closed) ... ok
+test_skill_manager_refuses_locked_mutation_and_exempts_create (__main__.I7FSyntheticScratchTests.test_skill_manager_refuses_locked_mutation_and_exempts_create) ... ok
+test_terminal_interpreter_guard_catches_literal_but_misses_dynamic_target (__main__.I7FSyntheticScratchTests.test_terminal_interpreter_guard_catches_literal_but_misses_dynamic_target) ... ok
+test_write_approval_config_error_fails_off (__main__.I7FSyntheticScratchTests.test_write_approval_config_error_fails_off) ... ok
+test_write_approval_reads_synthetic_profile_and_defaults_off (__main__.I7FSyntheticScratchTests.test_write_approval_reads_synthetic_profile_and_defaults_off) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 7.522s
+
+OK
