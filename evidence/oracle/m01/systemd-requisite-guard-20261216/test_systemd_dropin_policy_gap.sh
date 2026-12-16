@@ -46,7 +46,7 @@ fi
 echo 'PR101_CANDIDATE_MAIN_FILE_PULL_IN_SCAN=PASS'
 
 # Prove the main-file matcher itself catches a direct Requires negative control.
-sed '/^\\[Service\\]$/i Requires=quant-local-model.service' "$candidate" > "$tmp/direct-negative.service"
+sed '/^\[Service\]$/i Requires=quant-local-model.service' "$candidate" > "$tmp/direct-negative.service"
 if ! has_pull_in_dependency "$tmp/direct-negative.service"; then
     echo 'FAIL_MAIN_FILE_DIRECT_NEGATIVE_NOT_DETECTED'
     exit 1
