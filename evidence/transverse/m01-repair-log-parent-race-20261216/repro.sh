@@ -56,19 +56,28 @@ RUN_DIR=$(setpriv --reuid="$VICTIM_UID" --regid="$SHARED_GID" --clear-groups \
 [[ "$(stat -c '%a' "$RUN_DIR")" == 700 ]]
 printf 'PASS_PRIVATE_RUN_DIR_CREATED uid=%s mode=700\n' "$VICTIM_UID"
 
+# Victim-owned sentinel is writable by the victim but unreadable to the attacker.
+SENTINEL="$ROOT/victim-owned-sentinel"
+printf 'preserve-me\n' | \
+    setpriv --reuid="$VICTIM_UID" --regid="$SHARED_GID" --clear-groups \
+    tee "$SENTINEL" >/dev/null
+[[ "$(stat -c '%a' "$SENTINEL")" == 600 ]]
+printf 'PASS_VICTIM_SENTINEL_PRIVATE mode=600\n'
+
 # Distinct UID, same writable group: parent lacks sticky bit, so it can rename
 # the victim-owned 0700 run directory and replace its pathname with a symlink.
+# It then plants a log-name symlink to the victim-owned sentinel.
 setpriv --reuid="$ATTACKER_UID" --regid="$SHARED_GID" --clear-groups \
-    bash -c 'mv -- "$1" "$2/held-run"; ln -s -- "$3" "$1"' _ "$RUN_DIR" "$BASE" "$OUT"
-[[ -L "$RUN_DIR" ]]
-printf 'PASS_CROSS_UID_PARENT_REPLACEMENT uid=%s parent_mode=%s\n' \
+    bash -c 'mv -- "$1" "$2/held-run"; ln -s -- "$3" "$1"; ln -s -- "$4" "$3/oracle-m01r-stage.log"' _ "$RUN_DIR" "$BASE" "$OUT" "$SENTINEL"
+[[ -L "$RUN_DIR" && -L "$OUT/oracle-m01r-stage.log" ]]
+printf 'PASS_CROSS_UID_PARENT_AND_LOG_SYMLINKS uid=%s parent_mode=%s\n' \
     "$ATTACKER_UID" "$(stat -c '%a' "$BASE")"
 
 printf 'cross-uid-redirection\n' | \
     setpriv --reuid="$VICTIM_UID" --regid="$SHARED_GID" --clear-groups \
     tee "$RUN_DIR/oracle-m01r-stage.log" >/dev/null
-[[ "$(cat "$OUT/oracle-m01r-stage.log")" == "cross-uid-redirection" ]]
-printf 'PASS_CROSS_UID_LOG_REDIRECTION_REPRODUCED\n'
+[[ "$(cat "$SENTINEL")" == "cross-uid-redirection" ]]
+printf 'PASS_CROSS_UID_LOG_TARGET_OVERWRITE_REPRODUCED\n'
 
 # Negative control: sticky parent owned by the victim prevents the other UID
 # from renaming the victim-owned child directory.
