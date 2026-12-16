@@ -1,0 +1,36 @@
+SOURCE_PINS_19_OF_19
+PRIVATE_SCRATCH m03-consumer-regression-relay1714-0ts2vosb
+COPIED_PINS_19_OF_19
+PYTHON 3.13.7
+GROUP test_memory 11
+GROUP test_tools 5
+GROUP test_pilot 2
+test_duplicate_contract_refused (test_memory.MemoryTests.test_duplicate_contract_refused) ... ok
+test_duplicate_json_key_refused (test_memory.MemoryTests.test_duplicate_json_key_refused) ... ok
+test_exact_commit_blob_and_no_writes (test_memory.MemoryTests.test_exact_commit_blob_and_no_writes) ... ok
+test_external_object_and_config_refused (test_memory.MemoryTests.test_external_object_and_config_refused) ... ok
+test_invalid_operation_path_and_fields (test_memory.MemoryTests.test_invalid_operation_path_and_fields) ... ok
+test_missing_blob_refused (test_memory.MemoryTests.test_missing_blob_refused) ... ok
+test_repo_symlink_and_task_limit (test_memory.MemoryTests.test_repo_symlink_and_task_limit) ... ok
+test_source_size_limit (test_memory.MemoryTests.test_source_size_limit) ... ok
+test_symlink_blob_refused (test_memory.MemoryTests.test_symlink_blob_refused) ... ok
+test_working_tree_not_canonical_and_head_drift (test_memory.MemoryTests.test_working_tree_not_canonical_and_head_drift) ... ok
+test_wrong_project_refused (test_memory.MemoryTests.test_wrong_project_refused) ... ok
+test_exact_manifest_and_source (test_tools.ToolTests.test_exact_manifest_and_source) ... ok
+test_grants_and_schema (test_tools.ToolTests.test_grants_and_schema) ... ok
+test_status_and_verification_is_read_only (test_tools.ToolTests.test_status_and_verification_is_read_only) ... ok
+test_syntax_does_not_execute (test_tools.ToolTests.test_syntax_does_not_execute) ... ok
+test_undeclared_and_stale_commit (test_tools.ToolTests.test_undeclared_and_stale_commit) ... ok
+test_live_scheduler_discovers_new_git_commit_and_stop (test_pilot.PipelineTests.test_live_scheduler_discovers_new_git_commit_and_stop) ... ok
+test_workspace_scope_and_catalog_validation (test_pilot.PipelineTests.test_workspace_scope_and_catalog_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 36.433s
+
+OK
+RESULT 18 0 0 0 0 0
+CHILD_EXIT 0
+POST_PINS_19_OF_19
+SYNTHETIC_VAR_RESIDUE 0
+OWN_SCRATCH_CLEANED True
+✅ Process completed with exit code 0 (runtime: 37.36s)
