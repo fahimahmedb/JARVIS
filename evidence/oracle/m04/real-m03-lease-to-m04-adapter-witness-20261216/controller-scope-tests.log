@@ -1,0 +1,26 @@
+COMMAND: python3 -S -m unittest discover -s tests -p 'test_m04_*scope*.py' -v
+PLATFORM: macOS 12.7.6 / Darwin 21.6.0 x86_64
+PYTHON: Python 3.13.7
+GIT: git version 2.37.1 (Apple Git-137.1)
+SOURCE: m04/controller-owned-registry-cas-composition-20261216 @ 04d7a8be4997b21ea7089a701b9daa876bc66405
+EXECUTION: Remote Desktop Commander device MacBook-Air.lan, PID 98480
+
+test_binder_failure_releases_controller_scope (test_m04_controller_scope.ControllerScopeTests.test_binder_failure_releases_controller_scope) ... ok
+test_guard_refusal_prevents_scope_creation_and_binding (test_m04_controller_scope.ControllerScopeTests.test_guard_refusal_prevents_scope_creation_and_binding) ... ok
+test_overlapping_contexts_get_distinct_scopes_and_cleanup_in_order (test_m04_controller_scope.ControllerScopeTests.test_overlapping_contexts_get_distinct_scopes_and_cleanup_in_order) ... ok
+test_scope_is_not_a_caller_parameter (test_m04_controller_scope.ControllerScopeTests.test_scope_is_not_a_caller_parameter) ... ok
+test_callback_from_another_store_refuses (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_callback_from_another_store_refuses) ... ok
+test_caller_owned_lambda_refuses (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_caller_owned_lambda_refuses) ... ok
+test_exact_supervisor_lease_callback_is_forwarded (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_exact_supervisor_lease_callback_is_forwarded) ... ok
+test_missing_core_LeaseScope_type_refuses_before_native_binder (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_missing_core_LeaseScope_type_refuses_before_native_binder) ... ok
+test_mutated_lease_generation_refuses (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_mutated_lease_generation_refuses) ... ok
+test_none_claim_refuses_without_native_binder (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_none_claim_refuses_without_native_binder) ... ok
+test_wrong_project_refuses_before_native_binder (test_m04_supervisor_scope_composition.ControllerClaimAdapterTests.test_wrong_project_refuses_before_native_binder) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.009s
+
+OK
+EXIT=0
+
+NOTE: Transcript reconstructed from the Remote Desktop Commander start_process output for PID 98480; the test process itself was executed once.
