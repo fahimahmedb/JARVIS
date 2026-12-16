@@ -1,0 +1,53 @@
+{
+  "publication_base": {
+    "main_commit": "528c6ca1be91f5f0eca3da1a8bba093647d27aad",
+    "ETAT_blob": "c8655792d16af2b4afabbf0d677f7194a02fef3c",
+    "MANDAT_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "AGENTS_blob": "60aacdfab4617ce65fbb07360c2ab221e604d411",
+    "ROADMAP_blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+    "M06_BA_blob": "1813c4fd3fd009ad108883f30754d21f74f4b8b8"
+  },
+  "test_snapshot": {
+    "main_commit": "9b11db30c6cdfad5f8019d34d11f77419d1a3be0",
+    "ETAT_blob": "9523070959141fa030c5b9c36a78e3c83e09fdd6",
+    "note": "M06 role/source blobs were unchanged between this test snapshot and publication base; witness used the pinned memory/core/model blobs below."
+  },
+  "source_blobs": {
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "tests/test_memory.py": "73413a9eb44fe265b07621b4b6976cc39d6316d9"
+  },
+  "witness": {
+    "compressed_path": "witness.py.gz",
+    "compressed_git_blob": "068d71824369bf4f0906a77c8b3ae248155acdf9",
+    "compressed_sha256": "255b36261efed0c9d6c775945f56c6f53d44c60d791cef92f363e736c83dc426",
+    "decompressed_path": "witness.py",
+    "decompressed_sha256": "2ab1cdf2129f8ba08395a4e7994146212981e4b5240e41ec4cde1fbc46ad46d5",
+    "materializer_path": "materialize_witness.py",
+    "materializer_git_blob": "ccf120fd2b5a03cf5cce4fd53c855212357b3469",
+    "materializer_sha256": "3738c2062501641cd74ea617609fa483210dc952d61940119c7c07afd88489df",
+    "terminal_path": "terminal.log",
+    "terminal_git_blob": "7bf1dfb84425b695f0e5dff4e36f05c372e08fd6",
+    "terminal_sha256": "3d59d7c3c7743e7363c3d2136bfb9fe6fa82ce7f96dec0f4aebfc036b36ad886"
+  },
+  "coordination": {
+    "last_visible_M06_comment_before_I7a": "7755199515",
+    "last_M06_main_update": "528c6ca1be91f5f0eca3da1a8bba093647d27aad",
+    "prior_chat_physical_activity": "UNKNOWN",
+    "I7h_K0_duplicate_excluded": true,
+    "current_scope": "I7.a only"
+  },
+  "limits": {
+    "synthetic_projects_only": true,
+    "full_package": false,
+    "model": false,
+    "runtime": false,
+    "Oracle": false,
+    "Quant": false,
+    "live_projects": false,
+    "hidden_holdout": false,
+    "product_source_changed": false,
+    "main_changed_by_witness": false
+  }
+}
