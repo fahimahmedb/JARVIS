@@ -6,8 +6,8 @@ Date : 16 décembre 2026
 
 ## Identités et périmètre
 
-- Base de la branche : main 92d945d4f6153dcd3bdb30db10a28ef6f94c3106.
-- Producteur M04 actuel :
+- Base de la branche à sa création : main 92d945d4f6153dcd3bdb30db10a28ef6f94c3106.
+- Producteur M04 actuel, blobs vérifiés à la base puis re-vérifiés sur main au terme du lot :
   - jarvis/hermes_document.py blob e77afaed5b0722eb708af82a577d1851cda19d8b.
   - jarvis/memory.py blob 74fe8113f3512d58450d3342d33ed8cdaebd8d56.
   - jarvis/core.py blob c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601.
@@ -37,5 +37,11 @@ Le premier lancement du scratch a échoué sur une assertion de longueur de fixt
 - Aucun test React/Vitest/DOM/renderer/Safari/iPhone ; aucune qualification native.
 - Aucun accès au MacBook : sa configuration Remote Desktop indique allowedDirectories=[] (accès filesystem non restreint) ; ce périmètre large n'a pas été utilisé. L'appareil quant-p0-targer était offline lors du contrôle.
 - Aucun changement à main, PR94, producteur, parseur, fixture existante, permission, service, runtime, Oracle, Quant, coût ou activation.
+
+## Réconciliation après publication
+
+- Main ensuite observé à deb01f7ca1a07ab3e07c0f20fa186a9dabbdff67 (revert M06 d'une consolidation ETAT non autorisée), ETAT blob 3a5bb142b2c9267cc4b11757dfdab4375237d549.
+- Le tree main conserve les trois blobs M04 ci-dessus. L'ETAT courant conserve les quatre BLOCK M05 et C2 STOP / NON_EXECUTED ; les reçus M05 R3/R07 et nested-disclosure sont des lots séparés et ne démontrent pas ce test producteur→parseur.
+- Compare main courant → cette branche : diverged, 14 ahead / 7 behind ; les cinq chemins du delta sont exclusivement sous evidence/lot-09/m05-m04-producer-source-slice-20261216/. Aucune rebase, fusion ou consolidation ETAT ; le delta reste evidence-only. Activité du chat M05 précédent : UNKNOWN.
 
 **Décision :** conserver PASS_SCOPE_M04_PRODUCER_SOURCE_SLICE, mais UNKNOWN_M05_CONSUMER_EXECUTION. PARK la preuve producteur→consommateur exacte jusqu'à disponibilité d'un chemin scratch restreint permettant d'exécuter le blob parseur M05 exact contre ces sorties. Maintenir BLOCK_M05_BUILD_AUTHORIZED_PATH, BLOCK_LOCAL_BROWSER_POLICY, BLOCK_APPROVED_RENDERER_FIXTURE_HANDOFF, BLOCK_MOBILE_ENVIRONMENT_ADMISSION et C2 STOP / NON_EXECUTED.
