@@ -6,7 +6,7 @@ Date : 2026-12-16. Branche evidence-only : `support/r08-family-identity-normaliz
 
 - Base `main` relue avant création : `e3d24f655bdb141cc1ce22b7dcad832226e2c17e`.
 - Pré-enregistrement publié avant exécution : commit `1fd89b6db0d78d492adec4cadce15b3eb1812997`, blob `3c1eeeddaff6f745bfe8d92f895bdcf3e0ce4d47`.
-- Sources d'entrée relues sur leurs pins GitHub : Astra II `astra2/evidence.py` blob `137383196ff4c4dc61f27bf937859edf06decdf5` ; stratégie M02-TI blob `c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0` ; reçu R08 combiné blob `11ad50f321d828ed145747cf87531bb5846b1445` ; runner combiné blob `ee260230590870b1ba6f9e0706615378f02e3c8e`.
+- Sources d'entrée relues sur leurs pins GitHub : Astra II `astra2/evidence.py` blob `137383196ff4c4dc61f27bf937859edf06decdf5` ; stratégie M02-TI blob `c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0` ; reçu R08 combiné initial blob `11ad50f321d828ed145747cf87531bb5846b1445`, puis addendum final blob `63188f19695b01a5e2e89d9d67636b0eaf839576` (même runner) ; runner combiné blob `ee260230590870b1ba6f9e0706615378f02e3c8e`.
 
 ## Non-chevauchement vérifié après exécution
 
