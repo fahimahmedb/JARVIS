@@ -62,6 +62,16 @@ def stop_fixed(db, project=None, value=True):
         db.execute("UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_EFFECT_OUTCOME_UNKNOWN' WHERE status='LEASED'"+where,args)
     db.commit()
 
+class Refusal(RuntimeError):
+    pass
+
+def finish(db, lease):
+    row=db.execute("SELECT status,owner,generation FROM tasks WHERE id=?",(lease["id"],)).fetchone()
+    if (row is None or row["status"]!="LEASED" or row["owner"]!=lease["owner"]
+            or row["generation"]!=lease["generation"]):
+        raise Refusal("STALE_OR_STOPPED_LEASE")
+    return "DONE"
+
 class StopResumeQuarantineTests(unittest.TestCase):
     def test_legacy_stop_resume_reproduces_second_claim(self):
         db=make_db()
@@ -112,6 +122,23 @@ class StopResumeQuarantineTests(unittest.TestCase):
         self.assertNotEqual(row["status"],"LEASED")
         self.assertIsNone(row["owner"])
         self.assertGreater(row["generation"],first["generation"])
+        with self.assertRaisesRegex(Refusal,"STALE_OR_STOPPED_LEASE"):
+            finish(db,first)
+
+    def test_inflight_effect_after_stop_is_not_replayed(self):
+        db=make_db()
+        first=claim(db,"worker")
+        self.assertEqual(first["id"],"A2")
+        effects={"A2":0}
+        stop_fixed(db,value=True)
+        effects["A2"]+=1  # STOP cannot cancel an already-running external effect.
+        with self.assertRaisesRegex(Refusal,"STALE_OR_STOPPED_LEASE"):
+            finish(db,first)
+        stop_fixed(db,value=False)
+        second=claim(db,"worker2")
+        self.assertEqual(second["id"],"B1")
+        self.assertEqual(effects["A2"],1)
+        self.assertEqual(db.execute("SELECT status FROM tasks WHERE id='A2'").fetchone()[0],"BLOCK")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
