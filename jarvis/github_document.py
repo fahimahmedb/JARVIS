@@ -38,6 +38,29 @@ def _repo_valid(repo):
 def _sha(value):
     return isinstance(value,str) and HEX40.fullmatch(value) is not None
 
+def _trusted_private_directory_chain(path, owner_uid):
+    """Require a private HOME path beneath trusted, non-replaceable ancestors."""
+    try:
+        if (not isinstance(path,Path) or not path.is_absolute()
+                or path.resolve(strict=True)!=path):
+            return False
+        current=path
+        while True:
+            info=current.lstat()
+            if (not stat.S_ISDIR(info.st_mode)
+                    or info.st_uid not in (0,owner_uid)):
+                return False
+            mode=stat.S_IMODE(info.st_mode)
+            if mode & 0o022:
+                if info.st_uid!=0 or not info.st_mode & stat.S_ISVTX:
+                    return False
+            if current.parent==current:
+                return True
+            current=current.parent
+    except (OSError,RuntimeError):
+        return False
+
+
 class GitHubDocumentReader:
     """Controller-injected GET transport; scope is fixed to one repository and main."""
     def __init__(self,repo,project,get_json,*,cache_verified_trees=False):
@@ -204,6 +227,8 @@ class GhReadOnlyGet:
             raise Refusal("GH_CONTROLLER_CONFIG_INVALID")
         exe=Path(gh)
         root=Path(home)
+        if not _trusted_private_directory_chain(root,os.getuid()):
+            raise Refusal("GH_PRIVATE_HOME_REQUIRED")
         cfg=root/"gh"
         if not exe.is_absolute() or not exe.is_file() or not os.access(exe,os.X_OK):
             raise Refusal("GH_EXECUTABLE_UNAVAILABLE")
