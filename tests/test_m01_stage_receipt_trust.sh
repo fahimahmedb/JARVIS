@@ -65,6 +65,9 @@ echo "PASS_ROOT_OWNED_STAGE_PYTHON"
 
 foreign_stage="$tmp/parent-good/foreign-stage"
 make_stage "$foreign_stage" 1001 755 1001 700 1001 644
+setpriv --reuid=1001 --regid=1001 --clear-groups bash -c 'printf "FOREIGN_MUTATION\\n" >> "$1/var/oracle-stage.log"' _ "$foreign_stage"
+grep -q FOREIGN_MUTATION "$foreign_stage/var/oracle-stage.log"
+echo "PASS_FOREIGN_UID_MUTATED_STAGE_RECEIPT"
 expect_bash_refuse "$foreign_stage" foreign-stage-owner
 expect_python_refuse "$foreign_stage" foreign-stage-owner
 
