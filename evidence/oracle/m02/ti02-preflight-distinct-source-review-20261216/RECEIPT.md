@@ -26,8 +26,8 @@ Les contre-exemples source déjà consignés sont confirmés par lecture du pré
 ## Finding de portée du harnais
 
 Le script candidat ne copie pas les fonctions source complètes :
-- `source_check_run` est un fragment de 11 lignes ; le `check_run` source comporte 45 lignes et vérifie aussi fallback/network, identités et hashes, composants, total, budgets, arithmétique et scores compensatoires.
-- `source_check_pair` est un fragment de 7 lignes ; le `check_pair` source vérifie également conditions, stratégie, identité appariée et budgets égaux.
+- `source_check_run` est un fragment de 12 lignes ; le `check_run` source comporte 45 lignes et vérifie aussi fallback/network, identités et hashes, composants, total, budgets, arithmétique et scores compensatoires.
+- `source_check_pair` est un fragment de 6 lignes ; le `check_pair` source vérifie également conditions, stratégie, identité appariée et budgets égaux.
 - Comparaison des blocs après renommage : `source_check_run` ≠ `check_run` et `source_check_pair` ≠ `check_pair`.
 
 Le reçu indique bien que seuls deux fragments sont exercés et que le module complet n'est pas chargé byte-identiquement. Le résultat 20/20 est donc valide pour le préflight et ces fragments, mais ne constitue pas une qualification de l'intégration au contrôleur TI02 complet.
