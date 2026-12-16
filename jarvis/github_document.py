@@ -44,6 +44,7 @@ def _sha(value):
 _ELF_MAX_PROGRAM_HEADERS = 4096
 _ELF_MAX_INTERPRETER_BYTES = 4096
 _ELF_MAX_INTERPRETER_DEPTH = 4
+_ELF_MACHINE_BY_ARCH = {"x86_64": 62, "aarch64": 183}
 
 
 def _pread_exact(fd, size, offset):
@@ -64,10 +65,14 @@ def _elf_interpreter(fd, file_size):
     ehsize, phsize = 64, 56
     header = _pread_exact(fd, ehsize, 0)
     e_type = struct.unpack_from("<H", header, 16)[0]
+    e_machine = struct.unpack_from("<H", header, 18)[0]
     e_version = struct.unpack_from("<I", header, 20)[0]
     phoff = struct.unpack_from("<Q", header, 32)[0]
     got_ehsize, phentsize, phnum = struct.unpack_from("<HHH", header, 52)
 
+    expected_machine = _ELF_MACHINE_BY_ARCH.get(os.uname().machine)
+    if expected_machine is None or e_machine != expected_machine:
+        raise ValueError("unsupported ELF machine")
     if (e_type not in (2, 3) or e_version != 1
             or got_ehsize != ehsize or phentsize != phsize):
         raise ValueError("invalid ELF header")
