@@ -1,0 +1,27 @@
+PIN affinity a389aeecdaad23733a5ddaa9943ddff1d6a85b2b
+PIN core 8d94f837c7c40f39e9478fda6715012883c5c6fe
+PIN derived f62bcbd7a21a8be9183f8d1cb02586f0baa77017
+PIN fixture 5ee95fe0075f900a2ac626f638e7cb4040e69608
+PIN init 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN memory 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN model 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN prcore 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN supervisor 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN witness 82040a6f8c34bf3aa9b4c88099ada47016722003
+SUBJECT d15f2904097cacf778d1f7acc77739e145cb089e 463a3c73d102f26c35d958deac1e64f4b396d72e
+RUNTIME 3.13.7 3.50.4 PID 12240
+test_disposition_busy_no_false_terminal (__main__.DispositionTests.test_disposition_busy_no_false_terminal) ... ok
+test_disposition_expired_not_retried_or_declared_blocked (__main__.DispositionTests.test_disposition_expired_not_retried_or_declared_blocked) ... ok
+test_disposition_fixture_stop_quarantine_not_overwritten (__main__.DispositionTests.test_disposition_fixture_stop_quarantine_not_overwritten) ... ok
+test_disposition_independent_project_progress_and_reopen (__main__.DispositionTests.test_disposition_independent_project_progress_and_reopen) ... ok
+test_disposition_legacy_wrapper_loses_lease_on_reader_refusal (__main__.DispositionTests.test_disposition_legacy_wrapper_loses_lease_on_reader_refusal) ... ok
+test_disposition_pre_effect_failure_blocks_original_without_observe (__main__.DispositionTests.test_disposition_pre_effect_failure_blocks_original_without_observe) ... ok
+test_disposition_wrong_identity_no_mutation (__main__.DispositionTests.test_disposition_wrong_identity_no_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.601s
+
+OK
+TEST_EXIT 0 TMP_RESIDUE 0
+CLEANUP_PENDING
+SCRATCH_REMOVED True
