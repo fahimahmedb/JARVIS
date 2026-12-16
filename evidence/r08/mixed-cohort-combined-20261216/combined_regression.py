@@ -15,7 +15,7 @@ PINS={"learning.pyfrag":"b309c414a7574c3353586c3f979a07d4dd4b4063",
       "candidate_learning.pyfrag":"381a81fa8eada5d6c38cd30c004152b84f529ff2",
       "candidate_evidence.pyfrag":"84131a1a887c6a8a907b7507bde96bb96c4a60a0"}
 
-def git_blob(b): return sha1(b"blob "+str(len(b)).encode()+b"\\0"+b).hexdigest()
+def git_blob(b): return sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
 def load(n):
     b=(ROOT/n).read_bytes(); got=git_blob(b)
     if got!=PINS[n]: raise ValueError(f"{n}: {got} != {PINS[n]}")
@@ -57,11 +57,11 @@ class Combined(unittest.TestCase):
         c.bl=load("learning.pyfrag"); c.be=load("evidence.pyfrag"); c.st=load("strategy.pyfrag")
         c.cl=load("candidate_learning.pyfrag"); c.ce=load("candidate_evidence.pyfrag")
         expected_l=c.bl.replace(
-          '    eligible=bool(avoided) and independent is True and frozen is True and not metrics["critical"]\\n',
-          '    eligible=bool(avoided) and independent is True and frozen is True and not metrics["critical"] and not metrics["losses"]\\n',1)
-        expected_e=c.be.replace('    used = set(discovery["parents"])\\n','    used = set(discovery["parents"])\\n    holdout_families = set()\\n',1).replace(
-          '            and e.family not in discovery["families"]\\n','            and e.family not in discovery["families"]\\n            and e.family not in holdout_families\\n',1).replace(
-          '        used.add(e.origin)\\n','        used.add(e.origin)\\n        holdout_families.add(e.family)\\n',1)
+          '    eligible=bool(avoided) and independent is True and frozen is True and not metrics["critical"]\n',
+          '    eligible=bool(avoided) and independent is True and frozen is True and not metrics["critical"] and not metrics["losses"]\n',1)
+        expected_e=c.be.replace('    used = set(discovery["parents"])\n','    used = set(discovery["parents"])\n    holdout_families = set()\n',1).replace(
+          '            and e.family not in discovery["families"]\n','            and e.family not in discovery["families"]\n            and e.family not in holdout_families\n',1).replace(
+          '        used.add(e.origin)\n','        used.add(e.origin)\n        holdout_families.add(e.family)\n',1)
         assert c.cl==expected_l and c.ce==expected_e
         print("PATCH_CHECK=both_exact_minimal_deltas")
         c.base=module("r08_base",c.bl,c.be,c.st); c.cand=module("r08_combined",c.cl,c.ce,c.st)
