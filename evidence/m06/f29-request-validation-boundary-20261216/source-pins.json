@@ -1,0 +1,72 @@
+{
+  "base": {
+    "repository": "fahimahmedb/JARVIS",
+    "main_commit": "e4dda32fc9d2bedbcde99f43990dbcecc2aca6ec",
+    "ETAT_blob": "64f11dea8bfa3f154dd6bccd6d67fc31a3b00cb0",
+    "MANDAT_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "AGENTS_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
+    "roles_README_blob": "e52f1f183569cab448fa78afc4eb49ef93c5a4f9",
+    "M06_RECETTE_blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+  },
+  "JARVIS_sources": {
+    "jarvis/hermes_document.py": {
+      "blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+      "lines": "26-44 (_request), 317-322 (handler invokes _request before result_reader)"
+    },
+    "jarvis/memory.py": {
+      "blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+      "lines": "18-42 (_document_path and DocumentGrant), 156-159 (valid_document_query)"
+    },
+    "jarvis/core.py": {
+      "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "lines": "SAFE_NAME, MAX_BYTES, Refusal"
+    }
+  },
+  "candidate_identity": {
+    "branch": "m06/f29-owned-entry-cas-fix-20261216",
+    "head": "2101663bb80de57fbfdabaffd86a992ddd7ced3f",
+    "jarvis/hermes_document.py_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
+    "request_fragment": "lines 26-44 byte-for-byte identical to current main"
+  },
+  "upstream_Hermes": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "tools/arg_validation.py_blob": "d1084f91c1c7c5f24e129d0b8a407d164aa27288",
+    "arg_validation_lines": "70-128 (_closed_schema_refusal, check_tool_args, call_with_arg_checks)",
+    "tools/registry.py_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+    "registry_lines": "1014-1043 (dispatch calls check_tool_args before handler)"
+  },
+  "R07_native_composition": {
+    "branch": "support/r07-supervisor-live-gh-cas-composition-20261216",
+    "head": "624f5766637fd3d3934b7abb3ecb116d0bc46628",
+    "receipt_blob": "74e8ccce3bb9df9a724a626c64925eddb84c1f21",
+    "witness_blob": "884839ea5f2fc3e52c7f67c45e01e1fb4cac3876",
+    "terminal_blob": "aad9351839a42eaa7ef887d1f450714d594e4ca9",
+    "source_pins_blob": "6ad793f4d085805f6443f90607d5ae03aa45fd30",
+    "observed_tests": "unknown extra argument refused before fake gh Popen; duplicate find_many refused before fake gh Popen; actual pinned registry dispatch and M06 CAS binder candidate loaded; no full package import"
+  },
+  "prior_M06_reviews": {
+    "find_many_R07_consumer_branch": "m06/f29-find-many-r07-consumer-recheck-20261216",
+    "find_many_R07_receipt_blob": "440b917b3c443c2e6c7d1ab3569970d4fd69f6e3",
+    "registry_method_slice_branch": "m06/f29-registry-method-slice-check-20261216",
+    "registry_method_slice_receipt_blob": "f49c86c382f564f9c340637cf1b42f34eb8dc0ac",
+    "same_handler_CAS_counterexample_branch": "m06/f29-same-handler-cas-counterexample-20261216",
+    "same_handler_CAS_receipt_blob": "ed9339f1b392b4128769e8239aa54bb1933be0ab",
+    "controller_owned_scope_review_branch": "m06/f29-controller-owned-registry-scope-consumer-20261216",
+    "controller_owned_scope_receipt_blob": "40166c051743e961d0708269836d84a447c46146"
+  },
+  "execution": {
+    "command": "python3 -I -S -B witness.py",
+    "runtime": "CPython 3.13.5",
+    "host": "Linux x86_64",
+    "exit_code": 0,
+    "accepted": "7/7",
+    "refused": "25/25",
+    "MAX_DOCUMENT_SEGMENTS": 65,
+    "witness_sha256": "ea8fffea5d83730f547412fa4459c8d5198c19c5f45ca84ebecd644452cbf0d4",
+    "witness_bytes": 8123,
+    "terminal_sha256": "f672c1e26aed9cf9d053076bffba2c2f38b319199ce52e4fe151ed2e51648a5",
+    "terminal_bytes": 1973,
+    "scope": "exact copied _request/valid_document_query source slices with synthetic DocumentGrant; no registry, binder dispatch, Popen, network, model, or project"
+  }
+}
