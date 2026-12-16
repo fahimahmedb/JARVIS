@@ -1,0 +1,34 @@
+[Reading 29 lines from line 1 (total: 30 lines, 0 remaining)]
+
+PIN bridge_supervisor 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN cycle_core 6ee851cedb498dce873345b23a62550961ce6610
+PIN cycle_supervisor a2d1f7049a74037612a70315e46b7fba0257bb63
+PIN f84936e590f625d967c75014aff4b6e45da11db9 f84936e590f625d967c75014aff4b6e45da11db9
+PIN a389aeecdaad23733a5ddaa9943ddff1d6a85b2b a389aeecdaad23733a5ddaa9943ddff1d6a85b2b
+PIN 1743b468295663196943b0d060c203e34d951845 1743b468295663196943b0d060c203e34d951845
+PIN f62bcbd7a21a8be9183f8d1cb02586f0baa77017 f62bcbd7a21a8be9183f8d1cb02586f0baa77017
+PIN reconcile.py c284d502fbf73302a442cb6ccb480a7c0fc4cad1
+PIN challenge.py 1504ae4149d10570bc157768b614987b2c265ee1
+PIN init.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN test_supervisor.py 32065d1261db066994b594afd66f85fdc8238181
+PIN witness.py 297f523c6a0d3b133045cbf43d071819db1996fa
+PIN stale_witness.py cee0266f5ab62bd0915c592cf81e4306c7bcc176
+INPUT_BLOBS_VERIFIED 16
+SUBJECT cdb44c1bc49caad04ea0dced00fd09ca143c688e 019d1394bb5ce0b2bfd39ee0a80a2475bdf6604d PYTHON 3.13.7 SQLITE 3.50.4 PID 20820
+test_unchanged_source_after_head_drift (stale_witness.StaleOriginContinuation.test_unchanged_source_after_head_drift) ... FIRST {'admission': {'status': 'EXISTING_WORK', 'blocks': []}, 'execution': {'status': 'BLOCK', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'reason': 'DOCUMENT_SCOPE_PRE_EFFECT_REFUSED'}, 'document_observation': {'status': 'PRE_EFFECT_REFUSED', 'reason': 'DOCUMENT_LEASE_ORIGIN_MISMATCH'}} SECOND {'admission': {'status': 'IDLE_NO_ADMISSIBLE_WORK', 'blocks': []}, 'execution': {'status': 'IDLE_NO_ADMISSIBLE_WORK'}, 'document_observation': {'status': 'NOT_EXECUTED'}} ROW {'id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'project': 'alpha', 'op': 'line_count', 'input': '621364b3bdbd9b0a80f678d3ce8a31d347f7b4f98d3abf94b812b9508e6d642a.fixture', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee', 'expected': '2', 'label': 'evidence lines', 'priority': 20, 'capability': 'local', 'status': 'BLOCK', 'owner': None, 'generation': 1, 'lease_until': None, 'attempts': 1, 'reason': 'DOCUMENT_SCOPE_PRE_EFFECT_REFUSED'}
+FRESH_CONTROL {'admission': {'status': 'ADMITTED', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'origin': {'kind': 'git-synthetic', 'commit': '82e13960bacfe628daa90dda44da99dbfb59e34d', 'manifest_blob': '7a3c2325a180333963fed4cd201af4743d7361da', 'source_blob': 'fbbee861521bd5355538b096fa3998541cd33909', 'source_name': 'evidence.txt', 'source_sha': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee'}, 'blocks': []}, 'execution': {'status': 'DONE_VERIFIED', 'task_id': '9180bd585ceddb51ef016eacb517f57af29b9bccdaf6aa563746cd2acc8b16b3', 'reason': None}, 'document_observation': {'status': 'PAGES_VERIFIED'}}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.366s
+
+OK
+COUNTS 1 0 0 0
+TMP_RESIDUE 0
+STAGE_REMOVED_TRUE
+CHILD_EXIT=0
+✅ Process completed with exit code 0 (runtime: 2.76s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
