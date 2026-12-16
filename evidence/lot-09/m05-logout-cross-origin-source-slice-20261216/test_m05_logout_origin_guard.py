@@ -164,7 +164,7 @@ class LogoutOriginGuardSourceSliceTests(unittest.TestCase):
         self.assertAllowed(result("dashboard", {"origin":"http://dash.lan"}, public_url="http://dash.lan"))
 
     def test_dashboard_without_fetch_metadata_does_not_compare_other_origin(self):
-        # Intentional main-rule compatibility boundary: dashboard policy is not strict own-origin.
+        # Observed source behavior; whether this broader no-Fetch-Metadata admission is intended remains UNKNOWN.
         self.assertAllowed(result("dashboard", {"origin":"https://blog.example.com"}))
 
     def test_no_session_cookie_skips_cookie_write_refusal(self):
