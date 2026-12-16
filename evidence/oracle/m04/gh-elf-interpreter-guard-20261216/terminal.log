@@ -1,16 +1,15 @@
-M04 ELF PT_INTERP guard fragment witness
+M04 ELF PT_INTERP guard fragment witness — final ELF64 little-endian scope
 Environment: CPython 3.13.5; Linux x86_64; UID 0; /tmp sticky; cc available.
-Command: python3 -I -S -B /tmp/m04_elf_guard_exact.py
-Initial harness attempt: FAILED before the first case with NameError (missing tempfile import in witness harness).
-Harness-only correction: added tempfile import; product helper unchanged.
-Corrected run:
-PASS_NORMAL_DYNAMIC_ELF
+Command: python3 -I -S -B /tmp/m04_elf_guard_exact2.py
+Final helper run:
+PASS_NORMAL_DYNAMIC_ELF64_LE
 PASS_TRUSTED_SYMLINK_CANONICALIZED
 PASS_FOREIGN_PT_INTERP_REFUSED
 PASS_PT_INTERP_CYCLE_REFUSED
-PASS_STATIC_ELF_WITHOUT_PT_INTERP
+PASS_STATIC_ELF64_LE_WITHOUT_PT_INTERP
 PASS_TRUNCATED_ELF_REFUSED
 PASS_SHEBANG_REFUSED
-RESULT=7/7 PASS; Linux ELF helper fragment; no Popen/network/credential
-Separate syntax check: py_compile on the new maintained test method -> PASS_TEST_METHOD_SYNTAX.
+RESULT=7/7 PASS; Linux ELF64 LE helper fragment; no Popen/network/credential
+Separate syntax check: py_compile on the final maintained test method -> PASS_TEST_METHOD_SYNTAX.
+Harness history: the first v1 invocation failed before cases because the witness harness omitted tempfile; adding that harness import fixed the setup. The v1 fragment then passed 7/7. The final v2 ELF64-LE-only helper was independently rerun above and passed 7/7. No product code was changed to correct the harness failure.
 Limits: function-level fragment only; no full checkout/package test, no ARM64 runtime, no real GH CLI, no Popen, no network, no real credential.
