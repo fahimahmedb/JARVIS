@@ -1,0 +1,266 @@
+{
+ "utc": "2026-12-16T18:32Z/18:34Z",
+ "main": "c40178fcf47db9aa1344ee78046975927d12654a",
+ "since": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+ "blobs": {
+  "AGENTS.md": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
+  "MANDAT.md": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+  "ETAT.md": "b90ba54543e43a473ffb9950f8fc3514ed8bbd03",
+  "ROADMAP.md": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+  "roles/README.md": "e52f1f183569cab448fa78afc4eb49ef93c5a4f9",
+  "roles/r08-experimentation-intellectuelle.md": "dca4f3642864aa91672afc2a27b417a28858fcbd",
+  "docs/oracle/m02/04_STRATEGIE_TESTS.md": "c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0",
+  "docs/oracle/m06/BA_L10_EXPERTISE.md": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+ },
+ "refs": 949,
+ "heads_sha256": "9c2d1213a26714f7e28ce488c027dc94ff7fbf8f4b9163ffc9e0326f733b8c67",
+ "astra": {
+  "research/astra-intelligence-phase2": "53dfe5207c9c647bb63bbaa8db9f4cb520ea57cd",
+  "research/astra-intelligence-phase3": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "research/astra-intelligence-prebuild": "b29742e7f235d93474345e0c4c046704470565e0",
+  "support/astra-f29-wire-reconciliation-20261214": "b7b653a0f6adad0d94d9d70b5968dc8c0ba0f5a4",
+  "support/astra-native-first-body-20261214": "e764601a38930ad614ffed762cb324bfed3007f3",
+  "support/r09-astra-science-discriminate-cost-20261215": "c7d9e3927a25198c3a4ec0fc278859ff9152b08f"
+ },
+ "prs": {
+  "open": 48,
+  "closed": 73
+ },
+ "updated_since_cut": {
+  "124": [
+   "6f3398796c511a67d003cecadb15704742fe4cf6",
+   "open",
+   null
+  ],
+  "123": [
+   "6734ef9ec63df09d0cc42acb7802fc6a1aefe58f",
+   "open",
+   null
+  ],
+  "122": [
+   "b0ec767e0eb51c098b28aabf0042afac2e840829",
+   "open",
+   null
+  ],
+  "121": [
+   "9915960aa244d7acc0412faa25c4db380a7d7f1d",
+   "open",
+   null
+  ],
+  "120": [
+   "54d71d5d9dc20b63ffa0663bf9a9882ed448d95c",
+   "open",
+   null
+  ],
+  "119": [
+   "f4c36be91406a981f939616db12f42ad36a97f1a",
+   "open",
+   null
+  ],
+  "118": [
+   "0edad59950ced7a130398d347ca8e62a2f538ada",
+   "closed",
+   null
+  ],
+  "117": [
+   "17d6d5ef5559a8d05ed6c08d7392202616e6042c",
+   "open",
+   null
+  ],
+  "116": [
+   "dde5a516e4c880ddae68fec956998a06b04602cc",
+   "open",
+   null
+  ],
+  "115": [
+   "7d9a9304d4dbeb8c54e2f1ed241a1f4fe40e1804",
+   "open",
+   null
+  ],
+  "114": [
+   "de1d8d61341b4c1acd170747372fac28f4c0b7bc",
+   "open",
+   null
+  ],
+  "113": [
+   "39795c99dfa07f5ddf88b7c37ec209eef9a512dc",
+   "open",
+   null
+  ],
+  "112": [
+   "27e3d08a79e49aff0388b8054804522bb03d0af3",
+   "open",
+   null
+  ],
+  "111": [
+   "013af5e8b0c449b3969181cd1968c7f3a84afc15",
+   "open",
+   null
+  ],
+  "110": [
+   "bf8700dd294a21607f097d2582e10ad04cd87556",
+   "open",
+   null
+  ],
+  "109": [
+   "0f979e9d46c29e77a7cb4f785fe04c5378ad986c",
+   "open",
+   null
+  ],
+  "108": [
+   "e9b7e3687750458b90493cc4f4e5e5511c479fac",
+   "open",
+   null
+  ],
+  "107": [
+   "ca6c95974bf58a3a011b1a706b75abaae1574cb5",
+   "open",
+   null
+  ],
+  "106": [
+   "146085b8dd14e7615c3d11513d5d74e46ef8b8a1",
+   "open",
+   null
+  ],
+  "105": [
+   "314c0503f2227571432f6c7f342ab8c9efc0fd82",
+   "open",
+   null
+  ],
+  "104": [
+   "5bb5cd436082466f3efc6c2215c314f156365475",
+   "open",
+   null
+  ],
+  "103": [
+   "dd7e46ccfc726c063155238eb12d6d73e2a9b46c",
+   "closed",
+   "2026-12-16T01:05:32Z"
+  ],
+  "102": [
+   "75aaaad9798a11973b64c6e0f7c33611549e4fb8",
+   "open",
+   null
+  ],
+  "101": [
+   "bc6d8b8f2929a4e708b822c7e447108290ced89e",
+   "open",
+   null
+  ],
+  "100": [
+   "d9b5b550227e3ba997a874242c3986ebff73d04b",
+   "open",
+   null
+  ],
+  "99": [
+   "a1b8c0c180a0661059223985c967eef91091ef9b",
+   "open",
+   null
+  ],
+  "98": [
+   "2744335c606b4fc215f32ecb081bf0d2f8f60505",
+   "open",
+   null
+  ],
+  "97": [
+   "48313e31d3106094b906ce34e31dd162abc8937e",
+   "open",
+   null
+  ],
+  "96": [
+   "56ce8c28ee1e0bcf328ce6b5ad80d4cdbc806db6",
+   "open",
+   null
+  ],
+  "95": [
+   "cceaeacef4a6301d78befe49fd2704f9136dd24f",
+   "open",
+   null
+  ],
+  "94": [
+   "5c10589d4ce4f1b090fd0d11d3ca7a5db040137c",
+   "open",
+   null
+  ],
+  "93": [
+   "6f42db654c533fe81f876b175b77271d8364305e",
+   "open",
+   null
+  ],
+  "92": [
+   "3ae67cea5ea5218614e3df3cac8445793b407d90",
+   "open",
+   null
+  ],
+  "91": [
+   "1a51ee9c2786f04d2678e87fcb98c7c43df50489",
+   "closed",
+   null
+  ],
+  "90": [
+   "8ddf0d3ba70d98307261e0a2cbfb1931f16b682a",
+   "open",
+   null
+  ],
+  "89": [
+   "d0ccef1f2649ebd4e44247349061ff1f1c888284",
+   "open",
+   null
+  ],
+  "88": [
+   "01419ba9e17e12189ba73a9c87e459672d5c2d9f",
+   "open",
+   null
+  ],
+  "87": [
+   "303b12479888f693cbe3019afffbd6c982e8f35f",
+   "open",
+   null
+  ],
+  "86": [
+   "699d9ac25e26c405d2b886d114fb4a4bef89d42e",
+   "open",
+   null
+  ],
+  "85": [
+   "94a54c304fdd51b147c1aa514e17bd773e360edd",
+   "open",
+   null
+  ],
+  "28": [
+   "40f3b5b9136cbcce03728f99a74cb5ed9c11b103",
+   "open",
+   null
+  ],
+  "24": [
+   "8480f771924b92b7b098ba5fe3086d753c7c2e64",
+   "open",
+   null
+  ],
+  "23": [
+   "eea7ccae5f40f27f987d1b78acdf63cc254db49f",
+   "open",
+   null
+  ],
+  "20": [
+   "4ec8800c1a2054b80ae2b279cf378afd3f4218b7",
+   "open",
+   null
+  ],
+  "5": [
+   "bff2ee0cd8ada57276f949162111e1b838d908d3",
+   "open",
+   null
+  ]
+ },
+ "issue21": {
+  "since_id": 7720660760,
+  "latest": 7779499294,
+  "latest_updated_at": "2026-12-16T17:21:32Z",
+  "added": 1448,
+  "seen_total": 2500,
+  "transport_terminal": 7720678741,
+  "consumer": 7720704941,
+  "park": 7776222446
+ }
+}
