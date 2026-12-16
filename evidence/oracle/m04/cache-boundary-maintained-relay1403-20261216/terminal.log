@@ -1,0 +1,18 @@
+ENV Darwin 21.6.0 x86_64 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+SCOPE=CacheTests only; tree cache enabled, document cache default off; local Git, no gh, no network
+test_bounded_fifo_and_oversize_tree_not_retained (test_m04_transport_boundaries.CacheTests.test_bounded_fifo_and_oversize_tree_not_retained) ... ok
+test_cached_reads_preserve_main_search_projection (test_m04_transport_boundaries.CacheTests.test_cached_reads_preserve_main_search_projection) ... ok
+test_concurrent_reads_preserve_content_and_bounds (test_m04_transport_boundaries.CacheTests.test_concurrent_reads_preserve_content_and_bounds) ... ok
+test_failed_tree_verification_is_never_cached (test_m04_transport_boundaries.CacheTests.test_failed_tree_verification_is_never_cached) ... ok
+test_invalid_cache_configuration_refused (test_m04_transport_boundaries.CacheTests.test_invalid_cache_configuration_refused) ... ok
+test_tree_cache_is_immutable_and_detached_from_transport (test_m04_transport_boundaries.CacheTests.test_tree_cache_is_immutable_and_detached_from_transport) ... ok
+test_warm_cache_blob_still_hash_checked (test_m04_transport_boundaries.CacheTests.test_warm_cache_blob_still_hash_checked) ... ok
+test_warm_cache_head_drift_before_and_after (test_m04_transport_boundaries.CacheTests.test_warm_cache_head_drift_before_and_after) ... ok
+test_warm_cache_wrong_grant_rejected_before_get (test_m04_transport_boundaries.CacheTests.test_warm_cache_wrong_grant_rejected_before_get) ... ok
+test_warm_read_still_fetches_head_commit_blob_head (test_m04_transport_boundaries.CacheTests.test_warm_read_still_fetches_head_commit_blob_head) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 7.184s
+
+OK
+TERMINAL 10 failures 0 errors 0 skipped 0 subprocess_counts {'git': 277, 'blocked': 0}
