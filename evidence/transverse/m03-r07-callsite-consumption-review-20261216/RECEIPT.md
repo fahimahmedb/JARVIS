@@ -10,7 +10,7 @@ Evidence branch: `support/transverse-m03-r07-callsite-consumption-review-2026121
 
 - `PASS_SCOPE_TRANSVERSE_R07_M03_CALLSITE_CONSUMPTION_REVIEW`
 - `NO_CHANGE_REQUIRED_FOR_R07_METHOD_CALLBACK_SOURCE_SLICE`
-- `FINDING_ETAT_M03_R07_NEXT_STEP_STALE_AFTER_7758070235`
+- `FINDING_M03_R07_HANDOFF_NOT_YET_RECONCILED_WITH_7758070235`
 - `PARK_SUPERVISOR_CYCLE_PACKAGE_AND_TRUSTED_PROVENANCE`
 
 ## Exact subjects
@@ -63,7 +63,7 @@ It does not call `claim_document_scope()`, pass its callback to M04, or bind tha
 - no full JARVIS/Hermes package import or maintained package suite;
 - no real gh, network, credentials, runtime, Oracle, Quant, iPhone, activation or promotion.
 
-Therefore the direct method-to-M04 callback slice is now exercised, but the complete Supervisor cycle remains unintegrated/unqualified. The full package regression and distinct review remain due. The R07 receipt itself names the remaining M03 work as trusted grant provenance and full Supervisor cycle qualification.
+Therefore the direct method-to-M04 callback slice is now exercised, but the complete Supervisor.cycle/model lifecycle remains unqualified. The M03 test file also contains three maintained tests for claim_document_scope (lines 173–225, blob 5ee95fe0075f900a2ac626f638e7cb4040e69608); M03's receipt explicitly says those maintained tests and the package suite were not executed. The full package regression and distinct review remain due. The R07 receipt itself names the remaining M03 work as trusted grant provenance and full Supervisor cycle qualification.
 
 ## Stale handoff to reconcile
 
@@ -71,7 +71,7 @@ Therefore the direct method-to-M04 callback slice is now exercised, but the comp
 - M03 published comment #7758082032 at 03:25:46Z, but only names earlier R07 receipts #7757835868 and #7757885336 as predating the new call site, then says R07 must test the new call site.
 - Current `ETAT.md` blob `34ade4164c8fcf334b68569cce63738964906c9f` still states at lines 815–817 that R07 uses the old producer and does not use the new Supervisor API, then asks R07 to test the new call site.
 
-Those statements were accurate for the predecessor receipts, but are stale for R07 #7758070235. This is a documentation/handoff reconciliation, not a new product-code finding and not evidence that the full integration is complete.
+Those lines are a snapshot describing the predecessor receipts and remain accurate for them. The later R07 #7758070235 adds a source-pinned method-to-callback test. The handoff has not yet been reconciled with that new receipt: the action 'R07 must test this call site' is satisfied at the source-slice level, but full cycle/package/provenance remains unqualified. This is a status refresh, not a claim that the earlier snapshot was false. The code's current cycle() method does not call claim_document_scope(); whether the scope path should be invoked from cycle() or a separate trusted M04 caller is an owner design decision, not inferred by this review.
 
 ## Minimal handoff
 
