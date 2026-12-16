@@ -1,0 +1,15 @@
+PIN_OK 41a1fb9d1ff1b0a319763213aed83fd7343ce853
+PYTHON 3.13.5 SOURCE_BLOB 41a1fb9d1ff1b0a319763213aed83fd7343ce853 ORIGINAL_WITNESS_BLOB a24728c419e7070f6c0207279f939b0cf73715b6
+test_boolean_and_overflow_metrics_fail_closed (__main__.MetricDomainChallenge.test_boolean_and_overflow_metrics_fail_closed) ... ok
+test_missed_deadline_is_not_eligible (__main__.MetricDomainChallenge.test_missed_deadline_is_not_eligible) ... ok
+test_negative_avoidable_interventions_can_fabricate_a_dominant_arm (__main__.MetricDomainChallenge.test_negative_avoidable_interventions_can_fabricate_a_dominant_arm) ... FINDING_NEGATIVE_INTERVENTIONS_FALSE_DOMINANCE ['A'] GUARDED {'A': 'UNKNOWN_METRIC_DOMAIN'}
+ok
+test_negative_cpu_can_fabricate_a_dominant_arm (__main__.MetricDomainChallenge.test_negative_cpu_can_fabricate_a_dominant_arm) ... FINDING_NEGATIVE_CPU_FALSE_DOMINANCE ['A'] GUARDED {'A': 'UNKNOWN_METRIC_DOMAIN'}
+ok
+test_nominal_fixture_is_unchanged (__main__.MetricDomainChallenge.test_nominal_fixture_is_unchanged) ... ok
+test_non_integer_cpu_raises_in_original_but_becomes_unknown (__main__.MetricDomainChallenge.test_non_integer_cpu_raises_in_original_but_becomes_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
