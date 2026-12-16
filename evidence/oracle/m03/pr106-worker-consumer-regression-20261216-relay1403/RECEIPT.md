@@ -1,0 +1,16 @@
+# M03 — PR106 scoped Worker consumer regression, independent relay
+
+2026-12-16. PASS_SCOPE_M03_PR106_WORKER_CONSUMER_6_OF_6 / PARK_T7_FULL_ADOPTION_AND_NATIVE_CYCLE / NO_PROMOTION.
+
+## Identity and reuse
+Subject PR #106 OPEN/DRAFT, HEAD `146085b8dd14e7615c3d11513d5d74e46ef8b8a1`; evidence-only parent main `ac0f098d81e931ec647296857dd318aac7a87965`. Main and subject rechecked after execution. Previous M03 Core 24/24 (#7771150687), Bridge+PR106 Core composition 32/32 (#7771615128), source-slice composition and escalation receipts are REUSE, not rerun. Predecessor/other relay published a fresh composition receipt at 13:05:02 UTC; cessation physically UNKNOWN, so do not edit shared candidates or claim exclusivity. This lot tests the distinct maintained Worker consumer on PR106 only, not the bridge or PR99 composition.
+
+## Execution and result
+Four complete files fetched via GitHub read connector, copied into a uniquely created private TemporaryDirectory on existing optional Mac, each Git blob recomputed before execution (pins in terminal). CPython 3.13.7, SQLite 3.50.4, Darwin x86_64. Desktop Commander process PID 7660 reported finished. Python -I -S -B runner with explicit scratch path, clean child environment/private HOME and TMPDIR; timeout 35s. Selected five exact maintained WorkerTests and one added synthetic consumer test by name. The maintained two-process cases spawn only fixture workers inside this scratch. No real project, service or runtime invoked.
+
+6/6 PASS in 0.727s, exit 0, fixture leftovers 0, scratch removal True. New case: a leased synthetic task in project A becomes BLOCK/STOP_EFFECT_OUTCOME_UNKNOWN; scoped worker A remains idle before and after **fixture-only** resume; B completes; stale finish refused; a distinct fresh A task completes; exactly two expected receipts, old task attempts stays one, owner cleared, integrity_check ok, foreign_key_check empty. The five maintained cases preserve independent project workers, overlapping grants without duplicate receipt, unavailable capabilities, out-of-scope expired leases and stop/grant checks.
+
+Witness `quarantine_consumer.py` blob `ea61f22d6cc0c0d3e5ae72d9bf9c3a503950f1d9` matches executed witness pin. Terminal `terminal.log` blob `c0733d3dc1b5b2dfccced26fb8689ce1b2bafe56` is the captured tool output body (transcribed without wrapper/PID metadata), not a separately signed log or an attestation from independent reviewer. Tool reported finished and scratch removed. Test subject is exact four-file subset, not complete checkout/package.
+
+## Limits and next step
+The Worker result does not authenticate grants, resolve ambiguous expired leases, prove native Hermes cycle, effect reconciliation, real remote actions, OS STOP or runtime quiescence. It does not change PR106 or bridge/PR99, and does not resolve T7 expiry. C2 STOP/NON_EXECUTED; T03 NON_EXECUTED; T04 BLOCK_REAL_M04_ADMISSION; N4/N5 BLOCK and all previous PARK remain. No actual STOP, permissions, service, Oracle, Quant, project, secret, external network call, installation, deployment, activation or cost changed. Next: consume this Worker receipt in the exact eventual candidate; independently test the other maintained orchestration consumer only if no competing receipt, then retain remaining gates. No ETAT or main change by this relay.

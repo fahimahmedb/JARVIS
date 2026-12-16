@@ -1,0 +1,21 @@
+SUBJECT 146085b8dd14e7615c3d11513d5d74e46ef8b8a1
+ENV 3.13.7 3.50.4 Darwin x86_64
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN jarvis/worker.py faae855751db9840e679b4903907d3e3837439d1
+PIN tests/test_worker.py 1c537b622be520621c0d10fd073dd10464c26426
+WITNESS_BLOB ea61f22d6cc0c0d3e5ae72d9bf9c3a503950f1d9
+test_distinct_scopes_two_processes (test_worker.WorkerTests.test_distinct_scopes_two_processes) ... ok
+test_expired_outside_capability_or_project_not_recovered (test_worker.WorkerTests.test_expired_outside_capability_or_project_not_recovered) ... ok
+test_overlapping_grants_no_double_integration (test_worker.WorkerTests.test_overlapping_grants_no_double_integration) ... ok
+test_stop_and_invalid_grant (test_worker.WorkerTests.test_stop_and_invalid_grant) ... ok
+test_worker_does_not_park_unavailable_capability (test_worker.WorkerTests.test_worker_does_not_park_unavailable_capability) ... ok
+test_quarantined_task_not_replayed_by_scoped_worker (quarantine_consumer.QuarantineConsumerTests.test_quarantined_task_not_replayed_by_scoped_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.727s
+
+OK
+EXIT 0
+FIXTURE_REMAINDERS 0
+SCRATCH_REMOVED True
