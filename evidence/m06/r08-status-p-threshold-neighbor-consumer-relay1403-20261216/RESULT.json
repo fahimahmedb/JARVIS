@@ -1,0 +1,242 @@
+{
+  "witnessBlob": "f7ccdbc5494f40d649d080ef7ca4596ef2eed8e4",
+  "pins": [
+    "db8279be911dbcf1dfa57540f765c552616f212d",
+    "a26484cd523157538ef7d4996d561165d7a48986",
+    "38ae7a10750f7ef116dfcd14f32eae221da7427d",
+    "ce9c660acaee49c25319e51682c1744c9d40066a"
+  ],
+  "engine": "ECMAScript V8 isolate",
+  "tests": [
+    {
+      "name": "crossing 92/1",
+      "pass": true,
+      "details": {
+        "n": 92,
+        "k": 1,
+        "p": 0.05213640293167703,
+        "below": false,
+        "roundingCorrect": true,
+        "valid": {
+          "disposition": "DESCRIPTIVE_ONLY",
+          "structurallyValid": true,
+          "coverage": [
+            1,
+            1
+          ],
+          "conditionalRisk": [
+            1,
+            92
+          ],
+          "conditional_p": null,
+          "promotion": false
+        },
+        "invalid": {
+          "disposition": "UNKNOWN",
+          "structurallyValid": false,
+          "coverage": null,
+          "conditionalRisk": null,
+          "conditional_p": null,
+          "promotion": false
+        }
+      }
+    },
+    {
+      "name": "crossing 93/1",
+      "pass": true,
+      "details": {
+        "n": 93,
+        "k": 1,
+        "p": 0.04997579524261654,
+        "below": true,
+        "roundingCorrect": true,
+        "valid": {
+          "disposition": "DESCRIPTIVE_ONLY",
+          "structurallyValid": true,
+          "coverage": [
+            1,
+            1
+          ],
+          "conditionalRisk": [
+            1,
+            93
+          ],
+          "conditional_p": null,
+          "promotion": false
+        },
+        "invalid": {
+          "disposition": "UNKNOWN",
+          "structurallyValid": false,
+          "coverage": null,
+          "conditionalRisk": null,
+          "conditional_p": null,
+          "promotion": false
+        }
+      }
+    },
+    {
+      "name": "crossing 123/2",
+      "pass": true,
+      "details": {
+        "n": 123,
+        "k": 2,
+        "p": 0.05142081978661259,
+        "below": false,
+        "roundingCorrect": true,
+        "valid": {
+          "disposition": "DESCRIPTIVE_ONLY",
+          "structurallyValid": true,
+          "coverage": [
+            1,
+            1
+          ],
+          "conditionalRisk": [
+            2,
+            123
+          ],
+          "conditional_p": null,
+          "promotion": false
+        },
+        "invalid": {
+          "disposition": "UNKNOWN",
+          "structurallyValid": false,
+          "coverage": null,
+          "conditionalRisk": null,
+          "conditional_p": null,
+          "promotion": false
+        }
+      }
+    },
+    {
+      "name": "crossing 124/2",
+      "pass": true,
+      "details": {
+        "n": 124,
+        "k": 2,
+        "p": 0.04952977767868712,
+        "below": true,
+        "roundingCorrect": true,
+        "valid": {
+          "disposition": "DESCRIPTIVE_ONLY",
+          "structurallyValid": true,
+          "coverage": [
+            1,
+            1
+          ],
+          "conditionalRisk": [
+            1,
+            62
+          ],
+          "conditional_p": null,
+          "promotion": false
+        },
+        "invalid": {
+          "disposition": "UNKNOWN",
+          "structurallyValid": false,
+          "coverage": null,
+          "conditionalRisk": null,
+          "conditional_p": null,
+          "promotion": false
+        }
+      }
+    },
+    {
+      "name": "crossing 152/3",
+      "pass": true,
+      "details": {
+        "n": 152,
+        "k": 3,
+        "p": 0.05116451807169611,
+        "below": false,
+        "roundingCorrect": true,
+        "valid": {
+          "disposition": "DESCRIPTIVE_ONLY",
+          "structurallyValid": true,
+          "coverage": [
+            1,
+            1
+          ],
+          "conditionalRisk": [
+            3,
+            152
+          ],
+          "conditional_p": null,
+          "promotion": false
+        },
+        "invalid": {
+          "disposition": "UNKNOWN",
+          "structurallyValid": false,
+          "coverage": null,
+          "conditionalRisk": null,
+          "conditional_p": null,
+          "promotion": false
+        }
+      }
+    },
+    {
+      "name": "crossing 153/3",
+      "pass": true,
+      "details": {
+        "n": 153,
+        "k": 3,
+        "p": 0.049444798043020294,
+        "below": true,
+        "roundingCorrect": true,
+        "valid": {
+          "disposition": "DESCRIPTIVE_ONLY",
+          "structurallyValid": true,
+          "coverage": [
+            1,
+            1
+          ],
+          "conditionalRisk": [
+            1,
+            51
+          ],
+          "conditional_p": null,
+          "promotion": false
+        },
+        "invalid": {
+          "disposition": "UNKNOWN",
+          "structurallyValid": false,
+          "coverage": null,
+          "conditionalRisk": null,
+          "conditional_p": null,
+          "promotion": false
+        }
+      }
+    },
+    {
+      "name": "loss veto with consistent numeric p",
+      "pass": true,
+      "details": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": true,
+        "coverage": [
+          93,
+          94
+        ],
+        "conditionalRisk": [
+          1,
+          93
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "spurious explicit veto retained invalid",
+      "pass": true,
+      "details": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}
