@@ -1,0 +1,165 @@
+{
+  "pass": 5,
+  "total": 5,
+  "status": "PASS_TARGETED_DIAGNOSTIC",
+  "rows": [
+    {
+      "id": "I",
+      "salary": 46,
+      "actualVector": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "expectedVector": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "actualFrontier": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "expectedFrontier": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "pass": true
+    },
+    {
+      "id": "I",
+      "salary": 47,
+      "actualVector": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "expectedVector": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "actualFrontier": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "expectedFrontier": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "pass": true
+    },
+    {
+      "id": "I",
+      "salary": 48,
+      "actualVector": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "expectedVector": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "actualFrontier": [
+        "A",
+        "B",
+        "I"
+      ],
+      "expectedFrontier": [
+        "A",
+        "B",
+        "I"
+      ],
+      "pass": true
+    },
+    {
+      "id": "I",
+      "salary": 51,
+      "actualVector": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "expectedVector": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "actualFrontier": [
+        "A",
+        "B",
+        "I"
+      ],
+      "expectedFrontier": [
+        "A",
+        "B",
+        "I"
+      ],
+      "pass": true
+    },
+    {
+      "id": "E",
+      "salary": 47,
+      "actualVector": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "expectedVector": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "actualFrontier": [
+        "A",
+        "B",
+        "E"
+      ],
+      "expectedFrontier": [
+        "A",
+        "B",
+        "E"
+      ],
+      "pass": true
+    }
+  ],
+  "erratumCommit": "c8cc72821385f7a7e3a92fd7ad276c7ac6ff8448",
+  "erratumBlob": "3e3cdbd2583cbc94a90259b063f63d8be37680a9",
+  "sourceCommit": "08b70f4ead610ddd0854f4f2dafe28a1fc8ce9e1",
+  "sourceBlob": "cb66b46504a5985bd205bb6e286be41d8a7bdd10",
+  "originalFailurePreserved": "ec22d23946d050565ee732f9e4a02ceb649bb935",
+  "originalPass": 32,
+  "originalTotal": 33,
+  "originalStatus": "FAIL",
+  "execution": "Synchronous ECMAScript isolate; exact source text readback before invocation; normal return. No independent review, OS exit code or attested timestamp."
+}
