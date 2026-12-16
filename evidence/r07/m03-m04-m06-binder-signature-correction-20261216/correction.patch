@@ -1,0 +1,69 @@
+--- witness.py@sha256-585208fa
++++ witness.py@sha256-db99356b
+@@ -769,3 +769,3 @@
+             else:
+-                row=result_reader(args)
++                row=result_reader(grant,args)
+             if not allowed():
+@@ -1208,4 +1208,3 @@
+ 
+-# First prove the API seam: controller returns (grant, args), binder calls (args).
+-# Direct wiring must fail closed; partial(grant) is the minimal native adapter.
++# Source-exact API seam: binder and controller both pass (grant, args).
+ registry = ToolRegistry()
+@@ -1219,3 +1218,20 @@
+         direct_wire = registry.dispatch(name,{"path":path,"commit":commit,"find_many":queries})
+-        assert json.loads(direct_wire) == {"error":"DOCUMENT_READ_REFUSED"}
++        direct_result = json.loads(direct_wire)
++        assert [x["query"] for x in direct_result["searches"]] == queries
++        assert reader_events["read"] == 1
++assert transport_events["created"] == 1
++assert reader_events["read"] == 1
++direct_signature_result = "PASS_DIRECT_WIRING"
++direct_signature_reader_reads = reader_events["read"]
++
++# Negative control: partial pre-binds grant, but the binder supplies grant again.
++registry = ToolRegistry()
++native.registry = registry
++transport_events = {"created":0}
++reader_events = {"created":0,"read":0}
++with guarded_document_controller(**controller_opts,is_running=external_guard) as (controller_read,running):
++    with bind_document_tool(native,scope=scope,grant=grant,
++                            result_reader=partial(controller_read,grant),is_running=running) as name:
++        partial_wire = registry.dispatch(name,{"path":path,"commit":commit,"find_many":queries})
++        assert json.loads(partial_wire) == {"error":"DOCUMENT_READ_REFUSED"}
+         assert reader_events["read"] == 0
+@@ -1223,5 +1239,5 @@
+ assert reader_events["read"] == 0
+-direct_signature_result = "REFUSED_TYPE_MISMATCH_BEFORE_READ"
+-
+-# Full synthetic composition using the minimal partial adapter and Hermes context propagation.
++partial_negative_control = "REFUSED_BEFORE_READ"
++
++# Full synthetic composition using direct callback and Hermes context propagation.
+ registry = ToolRegistry()
+@@ -1234,3 +1250,3 @@
+     with bind_document_tool(native,scope=scope,grant=grant,
+-                            result_reader=partial(controller_read,grant),
++                            result_reader=controller_read,
+                             is_running=running) as name:
+@@ -1322,3 +1338,3 @@
+     with bind_document_tool(native,scope=scope,grant=grant,
+-                            result_reader=partial(controller_read,grant),
++                            result_reader=controller_read,
+                             is_running=running) as name:
+@@ -1338,3 +1354,3 @@
+     with bind_document_tool(native,scope=scope,grant=grant,
+-                            result_reader=partial(controller_read,grant),
++                            result_reader=controller_read,
+                             is_running=running) as name:
+@@ -1349,2 +1365,4 @@
+     "direct_signature":direct_signature_result,
++    "direct_signature_reader_reads":direct_signature_reader_reads,
++    "partial_negative_control":partial_negative_control,
+     "integrated":integrated,
+@@ -1355,3 +1373,3 @@
+     "m06_verifier_main_blob":"b378c99e4814f1982f9f681756fd27730f98653a",
+-    "result_reader_adapter":"functools.partial(controller_read, grant)",
++    "result_reader_adapter":"controller_read(grant, args)",
+ },ensure_ascii=False,indent=2))
