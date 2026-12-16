@@ -1,0 +1,79 @@
+{
+  "plan_commit": "9901287ee8f01c26f9546acb52f225e85237ca4a",
+  "plan_blob": "1d881392c80d74221d716bd4532cfdc30c6eb6d0",
+  "source_commit": "0769c02397b2f912ecb15459fc678bfebc8cd397",
+  "source_blob": "19990253f8b002dde065b0a953bf7514162f3ef0",
+  "runtime": "isolated ECMAScript V8 scratch; authored source read back at pinned commit; exact BigInt tail signs; no OS process",
+  "n": 1000,
+  "both": 600,
+  "onlyA": 80,
+  "onlyB": 20,
+  "neither": 300,
+  "observed_delta_pp": 6,
+  "tails": [
+    {
+      "p_per_thousand": 60,
+      "k": 80,
+      "tail": "upper",
+      "sign_vs_1_over_40": -1,
+      "probability_floor_9dp": 0.006230723
+    },
+    {
+      "p_per_thousand": 70,
+      "k": 80,
+      "tail": "upper",
+      "sign_vs_1_over_40": 1,
+      "probability_floor_9dp": 0.120705114
+    },
+    {
+      "p_per_thousand": 25,
+      "k": 20,
+      "tail": "lower",
+      "sign_vs_1_over_40": 1,
+      "probability_floor_9dp": 0.182209955
+    },
+    {
+      "p_per_thousand": 35,
+      "k": 20,
+      "tail": "lower",
+      "sign_vs_1_over_40": -1,
+      "probability_floor_9dp": 0.003795315
+    }
+  ],
+  "cp_difference_open_bracket_pp": [
+    2.5,
+    4.5
+  ],
+  "checks": [
+    {
+      "name": "complete_counts",
+      "pass": true
+    },
+    {
+      "name": "observed_delta_6pp_crosses_point_5pp",
+      "pass": true
+    },
+    {
+      "name": "upper_tail_060_below",
+      "pass": true
+    },
+    {
+      "name": "upper_tail_070_above",
+      "pass": true
+    },
+    {
+      "name": "lower_tail_025_above",
+      "pass": true
+    },
+    {
+      "name": "lower_tail_035_below",
+      "pass": true
+    },
+    {
+      "name": "difference_bound_strict_positive_but_under_5pp",
+      "pass": true
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}
