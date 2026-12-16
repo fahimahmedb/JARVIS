@@ -1,0 +1,35 @@
+Process started with PID 23459 (shell: /bin/zsh)
+Initial output:
+WITNESS_PIN c6a50cfb5078269060bee482aeb6d22a8103272f
+PIN baseline.py 1bb616f6c6a6cd55fd7ea6dad94b5f5a0d3869e2 15019
+PIN candidate.py c11ad46e069f4a86eb1503bdb037d0ad9f0396b2 16480
+PIN archive.jsonl ce22ad50dd12de6dc63dbd58715d82857f94c5cd 54807
+PIN community-diag64k-m01-snapshot.json 0e0975b46fc4621166a139e6efd9a49f835c0245 2926
+PIN devpair-compact-m01-snapshot.json f3b85b1254b3da73748e2523b5493305df43622c 2962
+PIN native-exclusive-arm-m01-snapshot.json d2a815749b570412f74d5127ffbf0806319ae6fd 2859
+PIN native-prefix-m01-snapshot.json 71269a8c96ffdfbfd635c40876ef80f2769d1368 2941
+PIN native-prefix-one-m01-snapshot.json 069f96a4e354b82e6b757d9c39a263454f137b57 2946
+PIN pilot-decision8k-m01-snapshot.json ef3d63340c5893171baa8718daca94b10d4f3ea3 2911
+COMPOSITION 72352 db2ed3c591fee38b6ec5bed1ce2cb0cc2cbde77b 25
+CLI baseline.py ['--json'] 0 384445702f00e3fcdaa4b36b9cfe7451e8bb5dfed9944c5441efdb6de2e4a05d 0
+CLI candidate.py ['--json'] 0 384445702f00e3fcdaa4b36b9cfe7451e8bb5dfed9944c5441efdb6de2e4a05d 0
+CLI baseline.py [] 0 3bd4d9d6de2dffd654c6e3522bd295a011c4220df34aaa189aaa0e9201e7d66b 0
+CLI candidate.py [] 0 3bd4d9d6de2dffd654c6e3522bd295a011c4220df34aaa189aaa0e9201e7d66b 0
+CLI candidate.py ['--json', '--include-write'] 0 d8ca2fe9e50c04f6c40c847df6d4b5a21a41e90327974ae6f118d2d3af6d43b0 0
+CLI candidate.py ['--include-write'] 0 d24516fc778a1d8d90aaee84d48cd92a2a3bde9dfdfcd1807d1fef9c8d314de6 0
+MATCH 7dd396c9b3804b31815055d6d6dd1bfc samples 2 ns 45032866553 read 134197248 write 33636352 latest_read 134197248 latest_write 33636352
+MATCH 55ece8ee2328428a8ca91cc25eafff04 samples 2 ns 79423533845 read 142462976 write 90112 latest_read 142462976 latest_write 90112
+MATCH 1537f3fd1f02499683280f0f9fc14e90 samples 10 ns 119957432784 read 164098048 write 33660928 latest_read 0 latest_write 0
+MATCH 415cd5cb0a6042f6bddf07231c3c0298 samples 3 ns 64557869021 read 259084288 write 14454784 latest_read 0 latest_write 4096
+MATCH be0d23be360d4cc2a7aafc140680d356 samples 1 ns None read None write None latest_read None latest_write None
+MATCH 85083c0aa7b340f0bdaf37840ee8062e samples 1 ns None read None write None latest_read None latest_write None
+MATCH cfe1327297e04f2a9b2aeb7691e7469a samples 1 ns None read None write None latest_read None latest_write None
+MATCH 812c7c3054854772a8640c04382d8ebb samples 1 ns None read None write None latest_read None latest_write None
+MATCH 2c2406791cf54e088954ff7a3b0ba87a samples 4 ns 15334423463 read 2666496 write 23425024 latest_read 0 latest_write 0
+PASS_DEFAULT_PARITY_AND_EXTENDED_PROJECTION
+PASS_5_WINDOWS_4_SINGLETON_UNKNOWN
+PASS_SCOPE_M01_EXTENDED_RAW_ARCHIVE_COMPATIBILITY
+WITNESS_EXIT 0
+CLEANUP True
+
+Process 23459 has finished execution; executed on device MacBook-Air.lan.
