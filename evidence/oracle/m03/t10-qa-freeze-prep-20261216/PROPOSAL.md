@@ -107,3 +107,26 @@ Le QA doit définir l'unité d'analyse indépendante, les familles, les répéti
 - Témoin DEV existant : réutilisable dans son périmètre exact, sans rejeu et jamais comme holdout.
 
 **Décision :** conserver `PASS_SCOPE_M03_T10_DEV_SEQUENCE_WITNESS` uniquement. `PARK_T10_FINAL_CAMPAIGN` jusqu'au gel distinct des variantes, de l'oracle, des mesures et des critères. Ce document est une préparation M03 soumise à revue ; il ne prétend pas effectuer cette revue.
+
+
+## Addendum — deadline-equality boundary (16 December 2026)
+
+This addendum consumes the independent T10 boundary reproduction without changing the source predicate, thresholds, status vocabulary, or acceptance criteria.
+
+### Exact evidence
+
+- SFD blob: `99a8fec59204f49cb4bcb69516afae1b39f4db23`.
+- Strategy blob: `e03be74f55af497bd16dfaa9f65863d69dd3bea`.
+- Boundary receipt: branch `support/m03-t10-deadline-boundary-20261216`, commit `55c0f36fbdde582bb83e2818285f545bb08a41cf`, blob `c714dc4f2db56f68d18dcb883fb67acc9c0f7b9d`.
+- Probe blob `4061b109082d700464bf8932594ac47c208c2199`; terminal blob `0d7acd37654371d5352248cdd22fb6ae0fa99d3d`.
+- Existing exact-source probe was executed under CPython 3.13.5, exit 0: observation 7 → ALERT / +1 slack; 8 → ALERT / 0 slack; 9 → LATE / −1 slack. No test was rerun for this addendum.
+
+### Required QA boundary case
+
+Add an explicit case where `observation_time == deadline`. Before any final campaign, the distinct QA authority must preregister whether equality means on-time, at-deadline, or late. Preserve separate fields/meaning for event time, observation time, deadline, and clock authority.
+
+The current strategy describes anticipation **before** the deadline, but neither the SFD nor strategy freezes the equality convention. Therefore zero-slack ALERT is an observed implementation behavior, not a product PASS or a proven defect. Do not award pre-deadline credit at zero slack unless the frozen rule explicitly includes equality as on-time.
+
+### Decision and gate
+
+Do not change the source predicate or invent a new status while the equality rule is unfrozen. QA reviewer, protected oracle and independent holdout remain UNKNOWN; `PARK_T10_FINAL_CAMPAIGN` and `BLOCK_RUNTIME_ACCESS` remain unchanged. This addendum is preparation only, not a QA review or freeze.
