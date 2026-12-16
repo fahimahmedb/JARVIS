@@ -1,0 +1,104 @@
+{
+  "role": "R07",
+  "lot": "M04 controller-owned scope x M06 owned-entry CAS source composition",
+  "test_run_main": {
+    "commit": "865fe735ec0ea4a05ad1aeabae4cbb0541fca29b",
+    "etat_blob": "5de5a768763e4347875bc139b5c94eb7b4cd9971"
+  },
+  "publication_main": {
+    "commit": "9f1f90e7742205ea9cf4b0c8f7a83a42388282e0",
+    "parent": "f166133b992e41e839dc1031d18fd012a656ac9f",
+    "date": "2026-12-16T02:43:04Z",
+    "message": "docs(M06): normalize markdown delimiters in receipt summary",
+    "etat_blob": "2d29136ec3d3607260b2661c2bfa2b1ef1e8e0c3"
+  },
+  "m04_candidate": {
+    "branch": "m04/controller-owned-registry-scope-20261216",
+    "head": "21f71a58bce9416c61afd181b92023476bfe75c3",
+    "compare_to_publication_main": {"ahead_by": 7, "behind_by": 23, "merge_base": "b84c863f432f7da73a81a3095f6ae2bc57520384"},
+    "source_path": "jarvis/m04_controller.py",
+    "source_blob": "be9c32b853a01f267f4903a2d2ca3217d53083fa",
+    "function_fragment_sha256": "5cffc54f446dac6c7b7835c1daa0686f7ea65efd6b1db62b8ff5ca5cee858073",
+    "maintained_test_blob": "5dd42cf924c594c129e59500ac64426c13f14d71",
+    "receipt_path": "evidence/oracle/m04/controller-owned-registry-scope-20261216/RECEIPT.md",
+    "receipt_blob": "8e7be5fe01ba5fd534bd6d9de629888ddbc3840d"
+  },
+  "m06_candidate": {
+    "branch": "m06/f29-owned-entry-cas-fix-20261216",
+    "head": "2101663bb80de57fbfdabaffd86a992ddd7ced3f",
+    "compare_to_publication_main": {"ahead_by": 8, "behind_by": 68, "merge_base": "f0c27834ae63bc7f685e2bde8942ed03d61c0b6e"},
+    "source_path": "jarvis/hermes_document.py",
+    "source_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
+    "function_fragment_sha256": "e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80",
+    "receipt_path": "evidence/m06/f29-owned-entry-cas-fix-20261216/RECEIPT.md",
+    "receipt_blob": "e83c00bf331d6d45978d60a8155d7594b480f09a"
+  },
+  "hermes_registry_api_model": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "path": "tools/registry.py",
+    "blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+    "inspected_methods_and_lines": {
+      "snapshot_registration": "617-621",
+      "get_tool_names_for_toolset": "629-630",
+      "register": "778-854",
+      "restore_registration": "922-950"
+    },
+    "relevant_semantics": "session overlay + global/profile fallback; snapshot, register and restore use separate lock acquisitions"
+  },
+  "m03_lease_identity_witness": {
+    "branch": "m03/lease-backed-m04-scope-guard-20261216",
+    "head": "af2140d1f391dd5b0dc811b435e3a8a0ab27f7ee",
+    "receipt_blob": "c0a9ba10e9837fa1358e0113f1f64f21d80ef411",
+    "witness_blob": "4624129db01d75bf151769478f47cb14217b68ab",
+    "terminal_blob": "379a99398f837bc7018f30a0f454ec02362ee142"
+  },
+  "m03_typed_scope_candidate": {
+    "branch": "m03/lease-backed-scope-producer-dev-20261216",
+    "head": "73450f14da91adb7702b5e2f5f8009498d220235",
+    "compare_to_publication_main": {"ahead_by": 8, "behind_by": 11, "merge_base": "b9c46a2903f9486bf77e11f99ee4ca429df0eeb8"},
+    "source_path": "jarvis/core.py",
+    "source_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+    "maintained_test_blob": "fccd5edd90bbccb9e13f99ae159a18be4faf4953",
+    "receipt_blob": "2683e497b4a8a8ca57bb4ca616e269dab13ce7bd",
+    "status": "PARK_M03_M04_HANDOFF_PENDING_SUPERVISOR_WIRING_M04_ACCEPTANCE_AND_TRUSTED_ORIGIN",
+    "consumer_review": {
+      "branch": "m06/m03-typed-lease-scope-consumer-review-20261216",
+      "head": "e84c920a9ecc832cae808ca35de095bef7c85520",
+      "receipt_blob": "a5e0fe77373bdba6ea356e156ba2184480d629eb",
+      "status": "BLOCK_M03_SUPERVISOR_WIRING_NOT_PRESENT / PARK_M03_M04_HANDOFF_PENDING_M04_ACCEPTANCE_AND_TRUSTED_ORIGIN / KEEP_UNKNOWN_OBJECTIVE_VERSION"
+    }
+  },
+  "m06_rechecks": {
+    "lease_scope_consumer": {
+      "branch": "m06/m03-lease-backed-scope-consumer-recheck-20261216",
+      "head": "58c0c84027cf9c59be0275940081fa23382b9d96",
+      "receipt_blob": "a0ed39e86440a93962aaed0b8fe2e76abb9fb3a5"
+    },
+    "m03_m04_bridge_consumer": {
+      "branch": "m06/m03-m04-scope-bridge-consumer-recheck-20261216",
+      "head": "c30eccad18471d78f4d4b674354b0bc00175a6d3",
+      "receipt_blob": "0ee35a1b3bf4877e1a3b25f9227d4623a2b8c0b5",
+      "status": "BLOCK_M03_PUBLIC_LEASE_PRODUCER_NOT_EXPORTED / PARK_NATIVE_BINDER_CAS_COMPOSITION / UNKNOWN_REQUEST_ORIGIN_AND_OBJECTIVE_VERSION"
+    }
+  },
+  "main_source_blobs_at_publication": {
+    "jarvis/m04_controller.py": "044a820bccb84ff87db9744c21e6953feddf1538",
+    "jarvis/hermes_document.py": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "jarvis/supervisor.py": "d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea",
+    "tests/test_core.py": "0303c29c02013be95ea3c1a92c299d8961d25855"
+  },
+  "execution": {
+    "command": "python3 -I -B -S composition.py",
+    "python": "3.13.5",
+    "platform": "Linux 6.18.64 x86_64",
+    "exit_code": 0,
+    "tests_run": 7,
+    "tests_passed": 7,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "script_sha256": "8af18cfb7a2eaeb2f0a59580e462ad960273403b0cad56b91dcc7203dfb97650",
+    "terminal_sha256": "02fa84ff0be96c14a30307710f0185011608997497fe111fa066789cc8540788"
+  }
+}
