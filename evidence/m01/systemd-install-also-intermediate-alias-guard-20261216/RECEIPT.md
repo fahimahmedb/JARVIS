@@ -10,7 +10,7 @@ Date: 2026-12-16
 - Base helper blob: `721027fdc9f81e75dcc0ea79833cd758163cc41b`.
 - Corrected helper blob: `4ac93722077bcb879fa3446492538cb4ed6322fb`.
 - Published reproducer blob: `574288ceabc113c6641519eaad46d53d206e06bb`, Git hash-object match verified; SHA-256 `0ca8e5bf2db06209a02f01cbd122cd2a303fdcbd71560cdda79ec5dee41b9c20`.
-- Test log blob: pending publication.
+- Test log blob: `b266a71c41f40e0b32bf1ac5b27d54d282f3b192`.
 - Isolated follow-up branch: `m01/systemd-install-also-intermediate-alias-guard-20261216`.
 
 ## Finding
