@@ -1,0 +1,120 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "evidence_only": true,
+  "branch": "support/r07-hermes-worker-sqlite-affinity-20261216",
+  "base": {
+    "branch": "main",
+    "commit": "e3162c785201a4610c94cd68aeb75e242cd52942",
+    "etat_blob": "e0d30d6f0aeb8d8aa098908c1fc93306a6313f9b",
+    "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "agents_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
+    "roadmap_blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+    "r07_role_blob": "0cf06cb40f7456ce5ca2d4ba09b0d61eb9e7addd"
+  },
+  "jarvis_candidates": {
+    "m03_producer": {
+      "branch": "m03/lease-backed-scope-producer-dev-20261216",
+      "commit": "73450f14da91adb7702b5e2f5f8009498d220235",
+      "path": "jarvis/core.py",
+      "blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+      "lines": {
+        "LeaseScope": "51-68",
+        "Store.__init__ sqlite3.connect": 108,
+        "Store._active": "311-320",
+        "Store.scope_for_lease": "322-344"
+      }
+    },
+    "m03_supervisor": {
+      "branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
+      "commit": "5265c8c3e520ba7b9d5639aeebe05503b97afee4",
+      "path": "jarvis/supervisor.py",
+      "blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+      "lines": {
+        "Supervisor.claim_document_scope": "56-75",
+        "Supervisor.cycle": "133-136"
+      }
+    },
+    "m04_strict_adapter": {
+      "branch": "m04/controller-owned-registry-cas-composition-20261216",
+      "commit": "04d7a8be4997b21ea7089a701b9daa876bc66405",
+      "path": "jarvis/m04_controller.py",
+      "blob": "066ddd668232ce908fad63fd4a716c544bed9034",
+      "lines": {
+        "guarded_document_controller.running": "32-40",
+        "guarded_native_document_controller": "82-104",
+        "guarded_native_document_controller_from_claim": "106-149"
+      }
+    },
+    "m06_binder": {
+      "branch": "m06/f29-owned-entry-cas-fix-20261216",
+      "commit": "2101663bb80de57fbfdabaffd86a992ddd7ced3f",
+      "path": "jarvis/hermes_document.py",
+      "blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
+      "tool_name": "jarvis_document_page",
+      "lines": {
+        "allowed": 317,
+        "handler": "321-339",
+        "registry_register": "359-365"
+      }
+    }
+  },
+  "hermes_upstream": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "files": {
+      "agent/tool_executor.py": {
+        "blob": "e94cc397f6688253036b3d2935c7e59bc5f405b1",
+        "lines": {
+          "sequential_dispatch_docstring": 913,
+          "DaemonThreadPoolExecutor_and_submit": "968-969"
+        }
+      },
+      "agent/tool_dispatch_helpers.py": {
+        "blob": "c7a5e0dc2ca4878f9b2ab243f532a5ee567da0a4",
+        "lines": {
+          "NEVER_PARALLEL_TOOLS": 33,
+          "batch_admission": 185
+        }
+      },
+      "tools/calls.py": {
+        "blob": "79bf9a7733e2b3cb90a476aca730400671137bb8",
+        "lines": {
+          "device_dispatch_to_registry": 353,
+          "handle_function_call": 388
+        }
+      },
+      "tools/context.py": {
+        "blob": "c2dc13f0a12946b2cdfcc0045548dfb14aafdba4",
+        "lines": {
+          "propagate_context_to_thread": 346
+        }
+      },
+      "tools/registry.py": {
+        "blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+        "lines": {
+          "register_default_is_async_false": 778,
+          "dispatch": 1014,
+          "sync_entry_handler_call": 1033
+        }
+      },
+      "tools/user_device/dispatch.py": {
+        "blob": "0ca485e1218afbd4e0f79f6278bf84a62d5a9ed1",
+        "lines": {
+          "device_dispatch": 126,
+          "missing_device_runs_direct": 128
+        }
+      }
+    }
+  },
+  "test": {
+    "witness": "r07-hermes-worker-sqlite-affinity-witness.py",
+    "witness_sha256": "6b3b448c05ce9441e412ca070f980ecc8cfbde1305e7f4e762e95a27e5449065",
+    "terminal": "r07-hermes-worker-sqlite-affinity-terminal.log",
+    "terminal_sha256": "1517582fdc48ec5780ed327686b65b5ab2cb7bb66eee635f01662f8c000af097",
+    "command": "python3 -I -S -B r07-hermes-worker-sqlite-affinity-witness.py",
+    "runtime": "CPython 3.13.5 / SQLite 3.46.1",
+    "exit_code": 0,
+    "assertions": "8/8 PASS",
+    "scope": "Exact source-derived M03 Store._active and LeaseScope.is_running methods, M04 running latch, M06 allowed/handler methods; minimal in-memory SQLite schema and worker thread. Not a full package or native Hermes registry execution."
+  }
+}
