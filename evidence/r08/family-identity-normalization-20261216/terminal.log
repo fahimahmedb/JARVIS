@@ -1,0 +1,17 @@
+test_casefold_can_merge_distinct_case_sensitive_opaque_ids (__main__.FamilyIdentityChallenge.test_casefold_can_merge_distinct_case_sensitive_opaque_ids) ... ok
+test_exact_duplicate_positive_control (__main__.FamilyIdentityChallenge.test_exact_duplicate_positive_control) ... ok
+test_namespace_avoids_local_label_collision_only (__main__.FamilyIdentityChallenge.test_namespace_avoids_local_label_collision_only) ... ok
+test_nfc_and_nfkc_cover_only_bounded_syntactic_aliases (__main__.FamilyIdentityChallenge.test_nfc_and_nfkc_cover_only_bounded_syntactic_aliases) ... ok
+test_no_bounded_text_method_meets_zero_error_criterion (__main__.FamilyIdentityChallenge.test_no_bounded_text_method_meets_zero_error_criterion) ... ok
+test_zero_width_homoglyph_and_semantic_aliases_survive_normalization (__main__.FamilyIdentityChallenge.test_zero_width_homoglyph_and_semantic_aliases_survive_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.032s
+
+OK
+RUN_CONTEXT {"implementation": "CPython", "platform": "Linux-6.18.64-x86_64-with-glibc2.41", "prereg_commit": "1fd89b6db0d78d492adec4cadce15b3eb1812997", "python": "3.13.5", "source_pins": {"astra2_evidence_blob": "137383196ff4c4dc61f27bf937859edf06decdf5", "m02_ti_strategy_blob": "c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0", "r08_combined_receipt_blob": "11ad50f321d828ed145747cf87531bb5846b1445", "r08_combined_runner_blob": "ee260230590870b1ba6f9e0706615378f02e3c8e"}, "unicode_database": "15.1.0"}
+MATRIX_JSON {"N0_exact": {"false_negatives": ["ascii_case_alias", "unicode_canonical_equivalence", "unicode_compatibility_width", "zero_width_alias", "cross_script_homoglyph", "semantic_alias"], "false_positives": ["same_label_different_namespace"], "fn_count": 6, "fp_count": 1}, "N1_strip_casefold": {"false_negatives": ["unicode_canonical_equivalence", "unicode_compatibility_width", "zero_width_alias", "cross_script_homoglyph", "semantic_alias"], "false_positives": ["case_sensitive_distinct_ids", "same_label_different_namespace"], "fn_count": 5, "fp_count": 2}, "N2_NFC_casefold": {"false_negatives": ["unicode_compatibility_width", "zero_width_alias", "cross_script_homoglyph", "semantic_alias"], "false_positives": ["case_sensitive_distinct_ids", "same_label_different_namespace"], "fn_count": 4, "fp_count": 2}, "N3_NFKC_casefold": {"false_negatives": ["zero_width_alias", "cross_script_homoglyph", "semantic_alias"], "false_positives": ["case_sensitive_distinct_ids", "same_label_different_namespace"], "fn_count": 3, "fp_count": 2}, "N4_NFKC_casefold_drop_U200B": {"false_negatives": ["cross_script_homoglyph", "semantic_alias"], "false_positives": ["case_sensitive_distinct_ids", "same_label_different_namespace"], "fn_count": 2, "fp_count": 2}, "N5_namespace_plus_N4": {"false_negatives": ["cross_script_homoglyph", "semantic_alias"], "false_positives": ["case_sensitive_distinct_ids"], "fn_count": 2, "fp_count": 1}}
+SUMMARY methods=6 pairs=9 tests=6/6 PASS
+DECISION=REJECT_TEXT_NORMALIZATION_AS_FAMILY_IDENTITY
+LIMIT=synthetic matrix only; no corpus, holdout, custody, true independence, or statistical validity tested
+NEXT=consumer contract requires curator-issued opaque family identity plus independently pinned manifest; missing custody => UNKNOWN/BLOCK
