@@ -1,0 +1,109 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "publication_base": {
+    "branch": "main",
+    "commit": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+    "etat_blob": "e7b4d2e5138abc53c6dc7f12782d305ffbc0c684"
+  },
+  "M04": {
+    "jarvis/hermes_document.py": {
+      "blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+      "slice": "lines 22-87: _error, _request, document_result",
+      "slice_sha256": "d174cb55d4e7aa05a367a82a2aade27e6912c95fcde5b27de84361cd77a67205"
+    },
+    "jarvis/memory.py": {
+      "blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+      "slice": "lines 12-197: DocumentGrant, PinnedDocument, page/coverage/query helpers",
+      "slice_sha256": "c226e3d6af7722f4bd473727dbd12efb2ecc99ce29b5260a2a557372bafc85cd"
+    },
+    "jarvis/core.py": {
+      "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "shim": "SAFE_NAME, MAX_BYTES, digest, Refusal; minimal local import shim only"
+    }
+  },
+  "M05": {
+    "PR": 94,
+    "state": "OPEN_DRAFT",
+    "head": "a3ad687f4aa13044a0423ad173d0680d9429dc24",
+    "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "local_git_blob_check": "52728b0d74aa43760636970346a125f04741cfd2",
+    "exact_copy": true
+  },
+  "fixture": {
+    "kind": "synthetic",
+    "project": "synthetic-project",
+    "commit": "1111111111111111111111111111111111111111",
+    "path": "fixture.md",
+    "source_blob": "14682c1b47258b9bd004297917a6e40ca4c759e3",
+    "source_sha256": "1f5ba814476d682503ba225d2ac4754b8f24cb61a72aaac87a4645ba2ae70b79",
+    "source_bytes": 80,
+    "segment_count": 1,
+    "queries": [
+      "PROJECT_BINDING_OK",
+      "SECOND_QUERY_MARKER"
+    ]
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "node": "v22.16.0",
+    "node_flag": "--experimental-strip-types",
+    "network_calls": 0,
+    "credentials": false,
+    "oracle": false,
+    "quant": false,
+    "real_project": false,
+    "iphone": false
+  },
+  "executed": {
+    "command": "bash run_all.sh",
+    "exit_code": 0,
+    "assertion_statements": {
+      "python_run_producer_py": 14,
+      "node_run_m05_mjs": 17
+    }
+  },
+  "local_artifacts_sha256": {
+    "RECEIPT.md": "0718f441bbadbae5e478ce32745dc601a88506599c0f8f72c22a48cbe71a4b3f",
+    "hermes_slice.py": "06fdfaef11b7c1a005e776300d8069022437bb7fda20f6b740610fe2259f3763",
+    "m04-hermes-source-slice.py": "d174cb55d4e7aa05a367a82a2aade27e6912c95fcde5b27de84361cd77a67205",
+    "m04-memory-source-slice.py": "c226e3d6af7722f4bd473727dbd12efb2ecc99ce29b5260a2a557372bafc85cd",
+    "m05-consultation-summary.ts": "0a7a23de6ffa0522625b004e76d13ba1d7ee4632bdc7e6aa5c8fdeca470285f3",
+    "memory_slice.py": "03444c2b9e1b923eca668dd6a27b4b5d2e22bf20ebb92d7ca878c9f0dd207dfa",
+    "producer-summary.json": "8f3d02129cba166383e5c8be4e1fe622003bf89265c46e37bc1981ed3caaf1fb",
+    "projection.json": "ff2bae91e892486e5370ac20c61494ba3603823fc55ee9b180fea0bdafc53c93",
+    "run_all.sh": "6bde02c432b1e89607b4e16107064ac5d7bcbd71c9f1cde3d73d945a79520fb7",
+    "run_m05.mjs": "c81475b77d8f5bfa03b50fd5ed1ce985be320041f98402b779cb00bbc5307354",
+    "run_producer.py": "c45bed3977dc3bdf01974dd7680224a9316195d111a100263b8f6d95aa7fa211",
+    "terminal.log": "e69014fcca677ef57b558dc8f6c3b47adae2876716eb75781103bd861c28d28f"
+  },
+  "limits": [
+    "Source-derived Python function slices; no full JARVIS module import or package suite.",
+    "M05 parser file is an exact byte-for-byte copy of the pinned PR94 blob; no M05 product branch or PR changed.",
+    "M04 producer is document_result only; no controller, native registry, transport, GitHub GET or live reader.",
+    "M05 parser validates shape/geometry, not source authenticity; SHA-only tamper remained reported in the explicit challenge.",
+    "No M03 trusted-origin, M04 candidate-controller admission, M06 verifier, live Hermes, Oracle, Quant or iPhone qualification."
+  ],
+  "collision_check": {
+    "prior_R07": {
+      "issue_comment": 7756046557,
+      "branch": "support/r07-m04-m05-core-binding-20261216",
+      "head": "6b4bcb0503a40da1d8bd78f8e81a72692231efcb",
+      "executed": "M04 candidate controller + M05 core parser",
+      "document_result": "stubbed",
+      "overlap": false
+    },
+    "this_lot": {
+      "executed": "M04 main document_result function slice + M05 summary parser",
+      "m04_controller": false,
+      "m03_scope_fixture": false,
+      "m05_core_parser": false
+    },
+    "latest_R07_observation": {
+      "issue_comment": 7756068713,
+      "created_at": "2026-12-16T01:41:05Z",
+      "chat_activity": "UNKNOWN",
+      "takeover_claimed": false
+    }
+  }
+}

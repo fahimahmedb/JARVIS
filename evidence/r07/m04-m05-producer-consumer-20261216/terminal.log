@@ -1,0 +1,35 @@
+=== Python producer ===
+PASS_M04_DOCUMENT_RESULT_SOURCE_SLICE
+PASS_M04_DUPLICATE_QUERY_REFUSED_BEFORE_READER
+{"duplicate_query": "REFUSED_BEFORE_READER", "guard_calls": 5, "matching_lines": [1, 1], "queries": ["PROJECT_BINDING_OK", "SECOND_QUERY_MARKER"], "reader_calls": 1, "result": "PASS_SCOPE_M04_DOCUMENT_RESULT_SOURCE_SLICE", "segment_count": 1, "source_blob": "14682c1b47258b9bd004297917a6e40ca4c759e3", "source_bytes": 80, "source_sha256": "1f5ba814476d682503ba225d2ac4754b8f24cb61a72aaac87a4645ba2ae70b79"}
+=== Node consumer ===
+(node:756) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS_M05_SOURCE_SLICE_ACCEPTS_M04_DOCUMENT_RESULT_OUTPUT
+PASS_M05_SUMMARY_AUTHORITY_FIELDS_REMAIN_UNKNOWN
+PASS_M05_UNKNOWN_EXTENSION_CLOSES_RAW_DETAIL_ONLY
+PASS_M05_BAD_EXCERPT_AND_BAD_IDENTITY_FAIL_CLOSED
+OBSERVED_M05_SHA256_FORMAT_IS_NOT_AUTHENTICITY_VERIFICATION
+{
+  "result": "PASS_SCOPE_M04_TO_M05_SOURCE_SLICE_COMPOSITION",
+  "parser_kind": "reported",
+  "raw_detail_disclosed": true,
+  "authority": [
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN"
+  ],
+  "extension": {
+    "summary": "reported",
+    "detail": false
+  },
+  "malformed_excerpt": "unknown",
+  "malformed_identity": "unknown",
+  "sha_only_tamper": {
+    "summary": "reported",
+    "detail": true
+  }
+}
+=== Exact M05 parser blob check ===
+local_git_blob=52728b0d74aa43760636970346a125f04741cfd2
+PASS_M05_PARSER_SOURCE_BLOB_MATCH
