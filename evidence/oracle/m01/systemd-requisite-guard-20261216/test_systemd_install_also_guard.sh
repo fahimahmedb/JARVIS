@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-service=\${1:?usage: $0 PATH_TO_CANDIDATE_SERVICE}
+service=${1:?usage: $0 PATH_TO_CANDIDATE_SERVICE}
 test -s "$service"
 command -v systemctl >/dev/null
 version=$(systemctl --version | head -n 1)
