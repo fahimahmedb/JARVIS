@@ -1,0 +1,62 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "evidence_only": true,
+  "base": {
+    "branch": "main",
+    "commit": "684126d24e3a11e02d1a8c5cb25d71789b87e7c2",
+    "etat_blob": "d9c6d4f2be45b218d50dcf6ef2e840e56322243d",
+    "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "agents_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
+    "roadmap_blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+    "roles_readme_blob": "e52f1f183569cab448fa78afc4eb49ef93c5a4f9",
+    "r07_role_blob": "0cf06cb40f7456ce5ca2d4ba09b0d61eb9e7addd",
+    "skills": {
+      "evidence_validation": "78654002a6be820171058a71125d776f5f2fb89e",
+      "testing": "367d240f8b387cf30373a43a514206d7c4d6fc39",
+      "delivery": "a0715e5cfbfb428af0b6846b4f65c72ce7d5c634",
+      "project_recovery": "b5b5f4f59aa571f608dcbfe17463d9213db35b93",
+      "development": "b33fb93f5ab4cd12d6f57a8d1fff6aa73adeaa73",
+      "security": "0725171b9e5cc59bcd9fc8a9f48c7c476831e837",
+      "autonomous_execution": "6526a7bc85715769e71dd272d4ef3f4222218a73"
+    }
+  },
+  "m03": {
+    "lease_scope_branch": "m03/lease-backed-scope-producer-dev-20261216",
+    "lease_scope_branch_head": "73450f14da91adb7702b5e2f5f8009498d220235",
+    "core_path": "jarvis/core.py",
+    "core_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+    "lease_scope_slice_sha256": "73a54e03f1ee392be718dfcf86bc8e571e70fd0151f350d57691da99bffd72b8",
+    "supervisor_branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
+    "supervisor_branch_head": "5265c8c3e520ba7b9d5639aeebe05503b97afee4",
+    "supervisor_path": "jarvis/supervisor.py",
+    "supervisor_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+    "claim_document_scope_slice_sha256": "48fd20ef7a26483136874f9dd3ecacfdcc96404d111f62ff972dd22bb37dbafe"
+  },
+  "m04": {
+    "branch": "m04/controller-owned-registry-cas-composition-20261216",
+    "branch_head": "04d7a8be4997b21ea7089a701b9daa876bc66405",
+    "controller_path": "jarvis/m04_controller.py",
+    "controller_blob": "066ddd668232ce908fad63fd4a716c544bed9034",
+    "adapter_function_slice_sha256": "a2f94de208cd17f5a1735e4c59c46d56f9886ece6f853b453694de2a636a6ffd",
+    "core_path": "jarvis/core.py",
+    "core_blob_on_m04_branch": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "maintained_test_path": "tests/test_m04_supervisor_scope_composition.py",
+    "maintained_test_blob": "3f69ac128909f9af09475f331a3a9ebdf8a8c971",
+    "existing_receipt_blob": "73d7c1781aa2ff52ebcaede7f1eb730dc3a1f8f7",
+    "existing_25_of_25_witness_custody": "BLOCK_EXACT_EXECUTION_WITNESS_CUSTODY"
+  },
+  "test": {
+    "witness": "witness.py",
+    "terminal": "terminal.log",
+    "command": "python3 -I -S -B witness.py",
+    "runtime": "CPython 3.13.5 / linux",
+    "exit_code": 0,
+    "cases": 3,
+    "binder_stub_entries": 1,
+    "real_sqlite": false,
+    "real_hermes_registry": false,
+    "network": false,
+    "credentials": false,
+    "real_project": false
+  }
+}

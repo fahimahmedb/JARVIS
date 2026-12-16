@@ -1,0 +1,32 @@
+$ python3 -I -S -B witness.py
+PASS exact same-claim P1 reaches binder stub
+PASS P1 lease + P2 callback + P1 grant refused before binder
+PASS P1 lease + second P1 task callback + P1 grant refused before binder
+{
+  "status": "PASS_SCOPE_M04_STRICT_ADAPTER_REJECTS_INVERSE_CALLBACK_MISBINDING",
+  "runtime": {
+    "python": "3.13.5",
+    "platform": "linux"
+  },
+  "source_pins": {
+    "m03_supervisor_method_sha256": "48fd20ef7a26483136874f9dd3ecacfdcc96404d111f62ff972dd22bb37dbafe",
+    "m03_lease_scope_slice_sha256": "73a54e03f1ee392be718dfcf86bc8e571e70fd0151f350d57691da99bffd72b8",
+    "m04_adapter_function_slice_sha256": "a2f94de208cd17f5a1735e4c59c46d56f9886ece6f853b453694de2a636a6ffd",
+    "m03_supervisor_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+    "m03_core_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+    "m04_controller_blob": "066ddd668232ce908fad63fd4a716c544bed9034"
+  },
+  "cases": {
+    "exact_p1_lease_callback_grant": "PASS_BINDER_STUB_ENTERED",
+    "p1_lease_p2_callback_p1_grant": "DOCUMENT_CONTROLLER_SCOPE_INVALID",
+    "p1_lease_second_p1_task_callback_p1_grant": "DOCUMENT_CONTROLLER_SCOPE_INVALID"
+  },
+  "binder_entries": 1,
+  "limitations": [
+    "Exact M03 LeaseScope and Supervisor method source slices and exact M04 adapter function executed.",
+    "Store, DocumentGrant, GitMemory and native binder are fixtures/stubs; no SQLite or Hermes registry.",
+    "M04 branch core.py is main's pre-LeaseScope source; the exact M03 LeaseScope type was loaded as a source-derived import seam.",
+    "No maintained package test, scheduler callsite, network, credentials, real project, Oracle, Quant or runtime."
+  ]
+}
+EXIT_CODE=0
