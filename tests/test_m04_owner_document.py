@@ -70,6 +70,10 @@ class OwnerDocumentTests(unittest.TestCase):
             with self.assertRaisesRegex(Refusal,"CANONICAL_HEAD_DRIFT"):
                 self.inspect()
 
+    def test_live_mode_requires_get_only_transport(self):
+        with self.assertRaisesRegex(Refusal,"OWNER_LIVE_TRANSPORT_REQUIRED"):
+            inspect_documents(self.reader,self.grant,mode="LIVE_GITHUB_GET_ONLY")
+
     def test_request_limits_and_bad_blob(self):
         for kwargs in ({"queries":("x",)*5},{"queries":("x","x")},
                        {"queries":("x\ny",)},{"limit":0},{"limit":21}):
