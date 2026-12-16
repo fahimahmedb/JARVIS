@@ -4,10 +4,12 @@ import sys
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 from jarvis.core import Refusal
 from jarvis.github_document import GhReadOnlyGet, GitHubDocumentReader
 from jarvis.hermes_document import document_result
-from jarvis.m04_controller import guarded_document_controller
+from jarvis.m04_controller import (guarded_document_controller,
+                                   guarded_document_controller_from_lease_scope)
 import test_m04_github_reader as reader_fixture
 
 class ControllerTests(unittest.TestCase):
@@ -91,6 +93,38 @@ class ControllerTests(unittest.TestCase):
             with self.assertRaisesRegex(Refusal,"^DOCUMENT_REVOKED$"):read(self.f.grant,self.args)
         self.assertEqual(self.calls(),[])
         print("PASS_SHARED_LATCH_EXTERNAL_POLL",flush=True)
+
+
+    def test_m03_lease_scope_adapter_binds_project_and_revokes(self):
+        state=[True]
+        scope=SimpleNamespace(project=self.f.grant.project,is_running=lambda:state[0])
+        with guarded_document_controller_from_lease_scope(
+                **self.options,lease_scope=scope) as (read,running):
+            out=read(self.f.grant,self.args)
+            self.assertEqual(out["source_blob"],self.f.blob)
+            self.assertEqual(len(self.calls()),7)
+            state[0]=False
+            self.assertFalse(running())
+            state[0]=True
+            with self.assertRaisesRegex(Refusal,"^DOCUMENT_REVOKED$"):
+                read(self.f.grant,self.args)
+        self.assertEqual(len(self.calls()),7)
+        print("PASS_M03_LEASE_SCOPE_PROJECT_BOUND_POLL_AND_REVOCATION",flush=True)
+
+    def test_m03_lease_scope_mismatch_or_malformed_refuses_before_child(self):
+        invalid=(
+            SimpleNamespace(project="other-project",is_running=lambda:True),
+            SimpleNamespace(project=self.f.grant.project,is_running=None),
+            object(),
+        )
+        for scope in invalid:
+            with self.subTest(scope=type(scope).__name__),self.assertRaisesRegex(
+                    Refusal,"^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
+                with guarded_document_controller_from_lease_scope(
+                        **self.options,lease_scope=scope):
+                    self.fail("admitted")
+        self.assertEqual(self.calls(),[])
+        print("PASS_M03_LEASE_SCOPE_INVALID_PROJECT_OR_POLL_ZERO_CHILDREN",flush=True)
 
 if __name__=="__main__":
     unittest.main()
