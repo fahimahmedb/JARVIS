@@ -19,7 +19,10 @@
         "excerpt_truncated": true,
         "start_byte": 16352,
         "end_byte": 16422,
-        "pages": [0,1]
+        "pages": [
+          0,
+          1
+        ]
       }
     },
     {
@@ -35,7 +38,9 @@
         "excerpt_truncated": false,
         "start_byte": 16423,
         "end_byte": 16441,
-        "pages": [1]
+        "pages": [
+          1
+        ]
       }
     },
     {
