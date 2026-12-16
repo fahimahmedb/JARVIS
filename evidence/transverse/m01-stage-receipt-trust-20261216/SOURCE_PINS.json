@@ -34,5 +34,17 @@
     "root_parent_finding": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755912661",
     "stage_path_mismatch_note": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7756014282",
     "no_issue_comment_posted_from_this_session": true
+  },
+  "publication_integrity": {
+    "superseded_reproducer_blobs": [
+      "b64923b5bd9d127ad6b568a6d9c5727396492b3c",
+      "8e8193bb8d4f20c1ce4e823a15be03f00080db5a"
+    ],
+    "final_reproducer_blob": "1e7871c5f2550c57c94fe6683d9a204758ab9cf7",
+    "final_reproducer_sha256": "04a491db75b9ab9d3554a8cd6410eb689c51cd346f781fac349915966d507fea",
+    "final_terminal_blob": "b49269b9b1d3b5fc1c0f888098ec1aac139bc95e",
+    "final_terminal_sha256": "81a52b42d8d25a48837ecd659f6f25fae982328b1f0a2cc669e1547509085077",
+    "final_branch_head_before_this_note": "7d8bb2498647065a64b2b60e1d844291aa760590",
+    "note": "Two initial content transfers were malformed and are explicitly superseded; final reproducer blob matches the locally executed file byte-for-byte."
   }
 }

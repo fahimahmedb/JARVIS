@@ -43,3 +43,8 @@ Des brouillons initiaux du banc n'ont pas atteint les assertions (permissions de
 Lier explicitement la confiance de `STAGE` et `STAGE/var` à l'identité attendue du lanceur (par exemple propriétaire = EUID attendu, modes sans écriture groupe/autres) et vérifier aussi le propriétaire/type du fichier reçu. Si une garantie contre les remplacements concurrents est requise, ouvrir le répertoire une seule fois et lire les entrées relativement à un descripteur sûr, avec refus des symlinks. Le chemin lexical seul ne prouve pas l'ownership.
 
 M01 conserve le script, le correctif, l'intégration et la qualification. Aucun code M01, PR #105, main, ETAT, service, timer, Quant, permission ou STOP modifié par ce challenge. Décision inchangée : `PARK_ORACLE_REPAIR_EXECUTION`.
+
+
+## Correction de publication
+
+Deux premières versions transférées du `reproducer.sh` contenaient des erreurs de copie dans la fin du fichier ; leurs blobs `b64923b5bd9d127ad6b568a6d9c5727396492b3c` et `8e8193bb8d4f20c1ce4e823a15be03f00080db5a` sont supersédés et ne doivent pas être exécutés. La version finale a été recopiée depuis le fichier scratch exécuté, puis son Git blob a été vérifié identique : `1e7871c5f2550c57c94fe6683d9a204758ab9cf7`, SHA-256 `04a491db75b9ab9d3554a8cd6410eb689c51cd346f781fac349915966d507fea`. Le terminal final est blob `b49269b9b1d3b5fc1c0f888098ec1aac139bc95e`, SHA-256 `81a52b42d8d25a48837ecd659f6f25fae982328b1f0a2cc669e1547509085077`. Seul le HEAD courant et ces blobs finaux font foi ; les blobs supersédés ne sont pas des preuves d'exécution.
