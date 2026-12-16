@@ -12,3 +12,4 @@ Format Agent Skills : name/description, instructions chargées à la demande. Ce
 - [zero-cost](zero-cost/SKILL.md) — Qualifier coûts, quotas et fournisseurs avant tout usage à zéro euro.
 - [security](security/SKILL.md) — Qualifier permissions, isolation, confidentialité et instructions non fiables.
 - [delivery](delivery/SKILL.md) — Livrer un lot avec identité exacte, traçabilité, preuves et limites.
+- [incident-response](incident-response/SKILL.md) — Triage, réparation, vérification de reprise et escalade minimale des incidents JARVIS.
