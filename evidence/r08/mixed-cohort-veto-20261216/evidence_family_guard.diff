@@ -1,0 +1,22 @@
+--- evidence.pyfrag
++++ evidence_family_guard.pyfrag
+@@ -74,18 +74,21 @@ def transfer(discovery, index, holdout):
+     )
+     rule = discovery["candidates"][index]["when"]
+     used = set(discovery["parents"])
++    holdout_families = set()
+     wins = losses = missed = applied = critical = 0
+     for e in holdout:
+         validate_episode(e)
+         require(
+             e.origin not in used
+             and e.family not in discovery["families"]
++            and e.family not in holdout_families
+             and e.contract == discovery["contract"]
+             and not e.exposed
+             and not e.human_hint,
+             "leakage or drift",
+         )
+         used.add(e.origin)
++        holdout_families.add(e.family)
+         match = e.features.issuperset(rule)
