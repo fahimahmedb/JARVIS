@@ -1,20 +1,23 @@
 M01 stage receipt trust — helper-only execution log
 Repository: fahimahmedb/JARVIS
 Branch: m01/oracle-repair-stage-receipt-trust-20261216
-Code/test snapshot commit: 45c32f0a643bf06b7c736d193583cf3ce455520c
-Source blob: 3168e059629acbfe4d36a09ba94da095307918f3
-Committed test blob: b16bbeea13de22c84c3e618ce8d6facddc4b9aa7
-Current main at reconciliation: d2f0235f8e636a1106008ac59e32316682d63e48
-Compare main → branch: 28 commits ahead / 64 behind; merge base ba0e05b868fd31e590a2e0458db3c1aee9e4152f.
+Code/test snapshot commit: 749dde7b078ea87f65cbfaa9e708955ec90a6d6a
+Source blob: 0b0f9df85358e13f1c2345301c7737cccec4d261
+Committed test blob: 107f1154ad149661b7e248106378602973be2427
+Current main at reconciliation: e420efe665f51d82172257ed97c5cf03d3ac821c
+Compare main → branch: 32 commits ahead / 75 behind; merge base ba0e05b868fd31e590a2e0458db3c1aee9e4152f.
 Execution environment: local scratch container; runner EUID 0; setpriv caller UID/GID 1000; foreign owner UID 1001.
+Policy tested: immediate parent root/EUID with sticky bit if writable; STAGE, STAGE/var and receipts must match reader EUID exactly.
 Scope: exact helper/reader logic copied into a helper-only fixture; no full repair script execution and no host access.
 Syntax: bash -n passed on the helper-only fixture.
 Committed test_m01_stage_receipt_trust.sh: authored but not executed against the complete repository script in this environment.
 
 PASS_CALLER_OWNED_STAGE_BASH
 PASS_CALLER_OWNED_STAGE_PYTHON
-PASS_ROOT_OWNED_STAGE_BASH
-PASS_ROOT_OWNED_STAGE_PYTHON
+PASS_BASH_REFUSED:root-owned-stage-under-uid1000
+PASS_PYTHON_REFUSED:root-owned-stage-under-uid1000
+PASS_ROOT_OWNED_STAGE_ROOT_CALLER_BASH
+PASS_ROOT_OWNED_STAGE_ROOT_CALLER_PYTHON
 PASS_FOREIGN_UID_MUTATED_STAGE_RECEIPT
 PASS_BASH_REFUSED:foreign-stage-owner
 PASS_PYTHON_REFUSED:foreign-stage-owner
@@ -44,4 +47,4 @@ PASS_BASH_REFUSED:receipt-over-4MiB
 PASS_PYTHON_REFUSED:receipt-over-4MiB
 
 RESULT=PASS_M01_STAGE_RECEIPT_TRUST_GUARD
-Checks: 31 PASS, 0 FAIL.
+Checks: 33 PASS, 0 FAIL.
