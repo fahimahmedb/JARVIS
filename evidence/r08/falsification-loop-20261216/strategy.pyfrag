@@ -1,0 +1,50 @@
+from graphlib import TopologicalSorter
+
+def require(condition, reason="unrepresentable"):
+    if not condition:
+        raise ValueError(reason)
+
+def natural(x):
+    return type(x) is int and 0 <= x <= 10**9
+
+def label(x):
+    return type(x) is str and 0 < len(x) <= 256 and bool(x.strip())
+
+def impact(graph, changed):
+    """Transitive invalidation, including versioned objective/fact nodes."""
+    require(
+        type(graph) is dict
+        and 0 < len(graph) <= 512
+        and all(
+            label(k)
+            and type(v) is tuple
+            and len(v) <= len(graph)
+            and all(label(p) and p in graph for p in v)
+            and len(set(v)) == len(v)
+            for k, v in graph.items()
+        )
+    )
+    require(type(changed) in (tuple, set, frozenset) and set(changed) <= graph.keys())
+    affected = set(changed)
+    for k in TopologicalSorter(graph).static_order():
+        if affected.intersection(graph[k]):
+            affected.add(k)
+    return dict(recheck=sorted(affected), preserve=sorted(graph.keys() - affected))
+
+def frontier(options):
+    """All coordinates oriented higher-is-better by the caller. No implicit weights."""
+    require(type(options) is dict and 1 <= len(options) <= 256)
+    n = len(next(iter(options.values())))
+    require(
+        1 <= n <= 32
+        and all(
+            label(k) and type(v) is tuple and len(v) == n and all(type(x) is int for x in v)
+            for k, v in options.items()
+        )
+    )
+    return sorted(
+        k
+        for k, v in options.items()
+        if not any(w != v and all(x >= y for x, y in zip(w, v)) for w in options.values())
+    )
+

@@ -1,0 +1,21 @@
+$ python3 -I -B witness.py
+PYTHON 3.13.5
+SCIENCE_GIT_BLOB 71a281f1179d338ce9fe873266b0b865b94824fa
+STRATEGY_FRAGMENT_SHA256 f5e90e835239566815972e37b94442d36b30ea5f3f5de8667df551732c5b0784
+PRE_REGISTERED_SHA256 96c684648811f3ea5f5e9f56de8aac752efe3f19e7625d7ccd650590e3705bd9
+test_censored_outcome_stays_unknown (__main__.FalsificationLoop.test_censored_outcome_stays_unknown) ... ok
+test_common_cause_truth_falsifies_mediator (__main__.FalsificationLoop.test_common_cause_truth_falsifies_mediator) ... ok
+test_exhausted_budget_selects_nothing (__main__.FalsificationLoop.test_exhausted_budget_selects_nothing) ... ok
+test_incompatible_baseline_returns_model_miss (__main__.FalsificationLoop.test_incompatible_baseline_returns_model_miss) ... ok
+test_mediator_truth_falsifies_common_cause (__main__.FalsificationLoop.test_mediator_truth_falsifies_common_cause) ... ok
+test_model_predictions_match_independent_oracle (__main__.FalsificationLoop.test_model_predictions_match_independent_oracle) ... ok
+test_placebo_alone_is_not_discriminating (__main__.FalsificationLoop.test_placebo_alone_is_not_discriminating) ... ok
+test_placebo_failure_invalidates_both_models (__main__.FalsificationLoop.test_placebo_failure_invalidates_both_models) ... ok
+test_primary_design_separates_rivals (__main__.FalsificationLoop.test_primary_design_separates_rivals) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+SUMMARY tests=9 failures=0 errors=0
+[exit=0]
