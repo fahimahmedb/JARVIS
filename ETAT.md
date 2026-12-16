@@ -935,6 +935,14 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 - Le terminal R08 rapporte 22/22 PASS et runner readback local, mais `TIMESTAMP=UNKNOWN` et custody sans attestation indépendante. M06 n'a rejoué aucun test R08. Les artefacts M06/R08 sont du même principal connecté ; aucune review par identité distincte revendiquée.
 - Aucun modèle, corpus réel/masqué, Oracle, Quant, runtime, service, projet réel, permission, coût, source Astra, main, seuil ou activation touché. C2 reste `STOP/NON_EXECUTED` ; N4/N5 `BLOCK` ; helper/adoption/intégration `PARK`.
 
+### Delta M06 — R08 origin-stratified timed rerun consumer addendum (16 décembre 2026)
+
+- Verdict : `PASS_SCOPE_FINAL_WITNESS_BLOB_EXECUTED_IN_NEW_RUN` / `PASS_SCOPE_PRODUCER_TIMESTAMP_CAPTURED` / `UNKNOWN_TRUSTED_HOST_CLOCK_ATTESTATION` / `UNKNOWN_ORIGINAL_RUNNER_CUSTODY` / `PARK_CONTRACT_ADOPTION_AND_PRODUCT_PROMOTION`.
+- Reçu M06 evidence-only : branche `m06/r08-origin-stratified-timed-rerun-consumer-20261216` @ `8ccf9ec65f1fdd60029df818623dd780f1465451`, blob `94692b3bb4363856d7d3bb2de75bf338913f9334`. R08 rerun : `support/r08-origin-stratified-estimand-timed-rerun-20261216` @ `49328c2b25af5b48ff1c0bd5c4534b790e50b178`, plan gelé avant exécution `0224f25e8dbfa3747f2ee5e7e27d714e14593c7a`.
+- Le terminal producteur rapporte CPython 3.13.5, commande `python3 -I -B -S witness.py`, 12/12 assertions, exit 0, stderr 0, durée monotone 43 314 721 ns, début `04:10:04.922285Z`, fin `04:10:04.965717Z`. Hash SHA-256 et Git blob du témoin final, du pré-enregistrement et du résultat sont identiques avant/après ; résultat blob `ee2ef87267ee6e29adc2586a601fc749929f0d7c`.
+- Le finding historique de custody est partiellement résolu pour ce nouveau processus : blob final exécuté et timestamp producteur capturé. L'horloge locale n'est pas attestée par une autorité externe ; l'heure de confiance reste UNKNOWN. Le rerun ne prouve pas rétroactivement la custody ni l'heure du run historique. Aucun test R08 rejoué par M06 ; aucun nouveau résultat scientifique.
+- Le contre-exemple et le recalcul M06 antérieurs restent inchangés ; aucune sélection outcome-ordonnée en production, indépendance réelle, calibration réelle ou bénéfice économique démontré. Contrat M02/M06, adoption et promotion PARK. C2 `STOP/NON_EXECUTED` ; N4/N5 `BLOCK` ; aucun code, modèle, corpus, Oracle, Quant, runtime, service, projet, permission, coût, PR, merge ou activation touché.
+
 ### Delta M05 — consolidation des reçus interface mobile, auth et projection (16 décembre 2026)
 
 - Base de consolidation relue : main `9f7dcd29733f34daf8808497b659fef8d24d7008`, ETAT blob `d93f62fe3eab825f5385fd42d82ec131f1152978`, MANDAT `7e70cc8ad2c11bf31135ba49f27c8f24862b2224`, AGENTS `cc8adf9ab5ba620f242f64898aee50464778d1fc`, roles/README `e52f1f183569cab448fa78afc4eb49ef93c5a4f9`, ROADMAP `5acf037462fd33c29af5c11c6bb14769a6a65a80`. Delta limité au périmètre M05 ; aucune section d'un autre rôle réécrite.
