@@ -1,0 +1,55 @@
+TAP version 13
+# (node:473) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:473) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: timeout while JSON body pending: clear, abort, reject late ready and no retry
+ok 1 - timeout while JSON body pending: clear, abort, reject late ready and no retry
+  ---
+  duration_ms: 7.997862
+  type: 'test'
+  ...
+# Subtest: new 401 while old JSON body pending: old completion cannot restore data
+ok 2 - new 401 while old JSON body pending: old completion cannot restore data
+  ---
+  duration_ms: 0.547488
+  type: 'test'
+  ...
+# Subtest: dispose during JSON body: abort without publishing or retrying
+ok 3 - dispose during JSON body: abort without publishing or retrying
+  ---
+  duration_ms: 0.849718
+  type: 'test'
+  ...
+# Subtest: suspend while fingerprint pending: abort, no late publication or recheck
+ok 4 - suspend while fingerprint pending: abort, no late publication or recheck
+  ---
+  duration_ms: 4.075308
+  type: 'test'
+  ...
+# Subtest: slow fingerprint degrades only fingerprint after 250ms; late digest does not republish
+ok 5 - slow fingerprint degrades only fingerprint after 250ms; late digest does not republish
+  ---
+  duration_ms: 1.144164
+  type: 'test'
+  ...
+# Subtest: fingerprint failure degrades only fingerprint; explicit suspend cancels recheck
+ok 6 - fingerprint failure degrades only fingerprint; explicit suspend cancels recheck
+  ---
+  duration_ms: 0.563722
+  type: 'test'
+  ...
+# Subtest: old fingerprint pending when new read gets 401: late digest cannot reopen source
+ok 7 - old fingerprint pending when new read gets 401: late digest cannot reopen source
+  ---
+  duration_ms: 0.628076
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 157.381729
