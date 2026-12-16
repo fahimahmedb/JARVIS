@@ -1,0 +1,83 @@
+[Reading last 78 lines (total: 78 lines)]
+
+ENV macOS-12.7.6-x86_64-i386-64bit-Mach-O 3.13.7 3.50.4
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/core.py 8d94f837c7c40f39e9478fda6715012883c5c6fe
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN jarvis/supervisor.py 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN tests/test_supervisor.py 5ee95fe0075f900a2ac626f638e7cb4040e69608
+PIN pr106-core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+COMBINED_CORE c6aae2733e9ed87d83a8399b0289ae9362a8f5b2
+CANDIDATE_TEST d082ad8573b7fe802c0ed9eee2a5a45146d8954c efdb4fbe100c48cb3f1136da374dc2905dd07a26d8374036809c9406a0c9ad08
+--- bridge/tests/test_supervisor.py
++++ combined/tests/test_supervisor.py
+@@ -191,7 +191,7 @@
+         self.assertIs(callback(), True)
+         self.store.stop("alpha")
+         self.assertIs(callback(), False)
+-        self.store.resume("alpha")
++        self.store.stop("alpha", value=False)
+         self.assertIs(callback(), False)
+ 
+     def test_claim_document_scope_rejects_untrusted_grant_or_memory(self):
+@@ -222,4 +222,32 @@
+         self.store.stop()
+         self.assertIsNone(supervisor.claim_document_scope(grant))
+ 
++    def test_quarantined_document_scope_never_reclaimed_by_cycle_after_resume(self):
++        memory, _, specs = self.create("alpha", two=True)
++        supervisor = Supervisor(self.store, [memory])
++        first = supervisor.admit_next()
++        self.assertEqual(first["status"], "ADMITTED")
++        lease, callback = supervisor.claim_document_scope(self._document_grant(memory))
++        self.assertEqual(lease["id"], first["task_id"])
++        self.assertTrue(callback())
++        self.store.stop("alpha")
++        self.assertFalse(callback())
++        self.store.stop("alpha", value=False)
++        self.assertFalse(callback())
++        result = supervisor.cycle()
++        fresh = task_id("alpha", specs[1])
++        self.assertEqual(result["admission"]["task_id"], fresh)
++        self.assertEqual(result["execution"]["task_id"], fresh)
++        self.assertEqual(result["execution"]["status"], "DONE_VERIFIED")
++        tasks = {t["id"]: t for t in self.store.status()["tasks"]}
++        self.assertEqual(tasks[lease["id"]]["status"], "BLOCK")
++        self.assertEqual(tasks[lease["id"]]["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++        self.assertFalse(callback())
++        for ident in (lease["id"], fresh):
++            self.assertEqual(self.store.db.execute(
++                "SELECT count(*) FROM events WHERE task_id=? AND kind='LEASED'",
++                (ident,)).fetchone()[0], 1)
++        self.assertEqual(len(self.store.status()["receipts"]), 1)
++        self.assertEqual(supervisor.cycle()["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
++
+ if __name__=="__main__": unittest.main()
+test_backend_park_and_injection_refused (test_supervisor.SupervisorTests.test_backend_park_and_injection_refused) ... ok
+test_bad_project_isolated (test_supervisor.SupervisorTests.test_bad_project_isolated) ... ok
+test_cache_tampering_refused (test_supervisor.SupervisorTests.test_cache_tampering_refused) ... ok
+test_challenge_failed_cache_publication_leaves_no_final_file (test_supervisor.SupervisorTests.test_challenge_failed_cache_publication_leaves_no_final_file) ... ok
+test_challenge_single_field_origin_corruption_refused (test_supervisor.SupervisorTests.test_challenge_single_field_origin_corruption_refused) ... ok
+test_changed_expected_not_new_work (test_supervisor.SupervisorTests.test_changed_expected_not_new_work) ... ok
+test_claim_document_scope_claims_only_grant_project_and_returns_callback (test_supervisor.SupervisorTests.test_claim_document_scope_claims_only_grant_project_and_returns_callback) ... ok
+test_claim_document_scope_rejects_untrusted_grant_or_memory (test_supervisor.SupervisorTests.test_claim_document_scope_rejects_untrusted_grant_or_memory) ... ok
+test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop (test_supervisor.SupervisorTests.test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop) ... ok
+test_end_to_end_four_tasks_exact_origin_and_reopen (test_supervisor.SupervisorTests.test_end_to_end_four_tasks_exact_origin_and_reopen) ... ok
+test_existing_pending_preferred_and_project_stop_isolated (test_supervisor.SupervisorTests.test_existing_pending_preferred_and_project_stop_isolated) ... ok
+test_head_drift_during_proposal (test_supervisor.SupervisorTests.test_head_drift_during_proposal) ... ok
+test_model_cannot_bypass_priority (test_supervisor.SupervisorTests.test_model_cannot_bypass_priority) ... ok
+test_no_relabeling_unproven_existing_task (test_supervisor.SupervisorTests.test_no_relabeling_unproven_existing_task) ... ok
+test_quarantined_document_scope_never_reclaimed_by_cycle_after_resume (test_supervisor.SupervisorTests.test_quarantined_document_scope_never_reclaimed_by_cycle_after_resume) ... ok
+test_queue_cas_drift_during_proposal (test_supervisor.SupervisorTests.test_queue_cas_drift_during_proposal) ... ok
+test_stop_during_plan_and_durable (test_supervisor.SupervisorTests.test_stop_during_plan_and_durable) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 16.624s
+
+OK
+EXIT 0 FIXTURE_REMAINDERS 0
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 17.10s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
