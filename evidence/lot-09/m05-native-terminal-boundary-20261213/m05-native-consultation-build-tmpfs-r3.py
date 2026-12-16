@@ -241,7 +241,8 @@ def stage_pass_verified(scratch):
             return False
         if type(receipt["body_expected"]) is not int or receipt["body_expected"] != STAGE_BODY_EXPECTED:
             return False
-        if type(receipt["ingress"]) is not int or not 0 <= receipt["ingress"] <= STAGE_INGRESS_CAP:
+        if (type(receipt["ingress"]) is not int
+                or not receipt["body_expected"] <= receipt["ingress"] <= STAGE_INGRESS_CAP):
             return False
         if (not isinstance(receipt["stage_log_sha256"], str)
                 or re.fullmatch(r"[0-9a-f]{64}", receipt["stage_log_sha256"]) is None):
