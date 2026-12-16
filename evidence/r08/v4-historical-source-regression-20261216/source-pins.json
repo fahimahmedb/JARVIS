@@ -1,0 +1,10 @@
+{
+  "main_base": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+  "r08_v4_parent": "88f07e2726d75a5f8a3aa94e79da4fa3a829af3d",
+  "baseline_science_git_blob": "71a281f1179d338ce9fe873266b0b865b94824fa",
+  "candidate_science_git_blob": "548e774afe5c9ec9e677b83931237bb3fd31220a",
+  "helper_fragment_git_blob": "b87b73c18389157c0b8dd3d2f1ace903921c953e",
+  "historical_source_test_git_blob": "4c02a6fdab963d40f4192c361396cff6ae5bfdaa",
+  "original_v4_candidate_patch_git_blob": "220604f277f6cac1cae688257813daa7ed70a891",
+  "original_v4_committed_regression_git_blob": "998177bdea81b9394afc038e593149516a89c6bc"
+}

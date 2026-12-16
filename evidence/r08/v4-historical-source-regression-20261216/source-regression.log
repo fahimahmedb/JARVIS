@@ -1,0 +1,14 @@
+test_intervention (source_test_science.Research.test_intervention) ... ok
+test_mutation (source_test_science.Research.test_mutation) ... ok
+test_replication (source_test_science.Research.test_replication) ... ok
+test_time (source_test_science.Research.test_time) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+SOURCE_SCIENCE_GIT_BLOB 548e774afe5c9ec9e677b83931237bb3fd31220a
+HELPERS_FRAGMENT_GIT_BLOB b87b73c18389157c0b8dd3d2f1ace903921c953e
+SOURCE_TEST_GIT_BLOB 4c02a6fdab963d40f4192c361396cff6ae5bfdaa
+SUMMARY tests=4 failures=0 errors=0
+RESULT=PASS

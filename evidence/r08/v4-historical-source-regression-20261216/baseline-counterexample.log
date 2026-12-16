@@ -1,0 +1,5 @@
+BASELINE_GIT_BLOB 71a281f1179d338ce9fe873266b0b865b94824fa
+baseline case 1 AttributeError: 'NoneType' object has no attribute 'keys'
+baseline case 2 AttributeError: 'NoneType' object has no attribute 'keys'
+candidate case 1 ValueError: unrepresentable
+candidate case 2 ValueError: unrepresentable
