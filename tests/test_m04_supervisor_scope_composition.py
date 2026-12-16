@@ -51,13 +51,14 @@ class ControllerClaimAdapterTests(unittest.TestCase):
             seen.update(kwargs)
             yield "jarvis_read_document", lambda: True
 
-        with patch("jarvis.m04_controller.guarded_native_document_controller", fake_controller):
-            with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, claim)) as result:
-                self.assertEqual(result[0], "jarvis_read_document")
-                self.assertIs(result[1](), True)
+        with patch("jarvis.core.LeaseScope", LeaseScopeFixture, create=True):
+            with patch("jarvis.m04_controller.guarded_native_document_controller", fake_controller):
+                with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, claim)) as result:
+                    self.assertEqual(result[0], "jarvis_read_document")
+                    self.assertIs(result[1](), True)
 
         self.assertIs(seen["is_running"].__self__, scope)
-        self.assertIs(seen["is_running"].__func__, type(scope).is_running)
+        self.assertIs(seen["is_running"].__func__, LeaseScopeFixture.is_running)
         self.assertIs(lease, claim[0])
 
     def test_wrong_project_refuses_before_native_binder(self):
@@ -70,34 +71,38 @@ class ControllerClaimAdapterTests(unittest.TestCase):
             calls.append(kwargs)
             yield "tool", lambda: True
 
-        with patch("jarvis.m04_controller.guarded_native_document_controller", fake_controller):
-            with self.assertRaisesRegex(Refusal, "^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
-                with guarded_native_document_controller_from_claim(**self.options(beta, supervisor, claim)):
-                    self.fail("mismatched project must not bind")
+        with patch("jarvis.core.LeaseScope", LeaseScopeFixture, create=True):
+            with patch("jarvis.m04_controller.guarded_native_document_controller", fake_controller):
+                with self.assertRaisesRegex(Refusal, "^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
+                    with guarded_native_document_controller_from_claim(**self.options(beta, supervisor, claim)):
+                        self.fail("mismatched project must not bind")
 
         self.assertEqual(calls, [])
 
     def test_callback_from_another_store_refuses(self):
         grant, supervisor, lease, scope, claim = self.make_claim()
         other_supervisor = SimpleNamespace(store=object())
-        with self.assertRaisesRegex(Refusal, "^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
-            with guarded_native_document_controller_from_claim(**self.options(grant, other_supervisor, claim)):
-                self.fail("foreign store callback must not bind")
+        with patch("jarvis.core.LeaseScope", LeaseScopeFixture, create=True):
+            with self.assertRaisesRegex(Refusal, "^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
+                with guarded_native_document_controller_from_claim(**self.options(grant, other_supervisor, claim)):
+                    self.fail("foreign store callback must not bind")
 
     def test_caller_owned_lambda_refuses(self):
         grant, supervisor, lease, scope, claim = self.make_claim()
         bad_claim = (lease, lambda: True)
-        with self.assertRaisesRegex(Refusal, "^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
-            with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, bad_claim)):
-                self.fail("caller-owned lambda must not bind")
+        with patch("jarvis.core.LeaseScope", LeaseScopeFixture, create=True):
+            with self.assertRaisesRegex(Refusal, "^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
+                with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, bad_claim)):
+                    self.fail("caller-owned lambda must not bind")
 
     def test_mutated_lease_generation_refuses(self):
         grant, supervisor, lease, scope, claim = self.make_claim()
         changed = dict(lease)
         changed["generation"] += 1
-        with self.assertRaisesRegex(Refusal, "^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
-            with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, (changed, scope.is_running))):
-                self.fail("mutated lease identity must not bind")
+        with patch("jarvis.core.LeaseScope", LeaseScopeFixture, create=True):
+            with self.assertRaisesRegex(Refusal, "^DOCUMENT_CONTROLLER_SCOPE_INVALID$"):
+                with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, (changed, scope.is_running))):
+                    self.fail("mutated lease identity must not bind")
 
     def test_none_claim_refuses_without_native_binder(self):
         grant, supervisor, lease, scope, claim = self.make_claim()
@@ -108,10 +113,11 @@ class ControllerClaimAdapterTests(unittest.TestCase):
             calls.append(kwargs)
             yield "tool", lambda: True
 
-        with patch("jarvis.m04_controller.guarded_native_document_controller", fake_controller):
-            with self.assertRaisesRegex(Refusal, "^DOCUMENT_SCOPE_NOT_CLAIMED$"):
-                with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, None)):
-                    self.fail("None claim must not bind")
+        with patch("jarvis.core.LeaseScope", LeaseScopeFixture, create=True):
+            with patch("jarvis.m04_controller.guarded_native_document_controller", fake_controller):
+                with self.assertRaisesRegex(Refusal, "^DOCUMENT_SCOPE_NOT_CLAIMED$"):
+                    with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, None)):
+                        self.fail("None claim must not bind")
 
         self.assertEqual(calls, [])
 
