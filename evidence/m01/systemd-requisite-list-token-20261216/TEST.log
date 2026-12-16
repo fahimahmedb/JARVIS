@@ -21,7 +21,8 @@ Updated regression harness blob: `34eb036fcb6353071a3349d6e5345b19b763e872`
 - Unrelated `Requires=telemetry.service` control — PASS.
 - Comment-only line control — PASS.
 - Scratch policy harness `bash -n` — PASS.
-- Syntax-only `bash -n` on a local copy of the updated regression harness — PASS.
+- Scratch policy harness containing the updated AWK parser and continuation fixtures: `bash -n` — PASS.
+- The complete updated regression harness was not run or syntax-checked as a whole.
 
 ## systemd parser counterexample actually executed
 Using only synthetic unit files and `systemd-analyze verify --man=no`:
