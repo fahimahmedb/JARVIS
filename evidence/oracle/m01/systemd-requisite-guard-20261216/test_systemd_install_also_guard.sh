@@ -1,10 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-service=${1:?usage: $0 PATH_TO_CANDIDATE_SERVICE}
+mode=full
+if [[ ${1:-} == --dropin-only ]]; then
+    mode=dropin
+    shift
+fi
+service=${1:?usage: $0 [--dropin-only] PATH_TO_CANDIDATE_SERVICE}
 test -s "$service"
 command -v systemctl >/dev/null
+command -v systemd-analyze >/dev/null
 version=$(systemctl --version | head -n 1)
+unit_name=$(basename "$service")
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -47,6 +54,34 @@ has_target_install_also() {
     ' "$1"
 }
 
+run_dropin_only() {
+    local helper="$(dirname "$0")/systemd_install_also_graph_guard.py"
+    python3 "$helper" --self-test "$service"
+}
+
+if [[ "$mode" == dropin ]]; then
+    run_dropin_only
+    exit 0
+fi
+
+# Candidate must be checked together with its complete system unit drop-in tree.
+candidate_root="$tmp/candidate-root"
+mkdir -p "$candidate_root/usr/lib/systemd/system"
+cp "$service" "$candidate_root/usr/lib/systemd/system/$unit_name"
+helper="$(dirname "$0")/systemd_install_also_graph_guard.py"
+if python3 "$helper" --check "$candidate_root" "$unit_name" quant-local-model.service; then
+    echo 'FAIL_CANDIDATE_HAS_INSTALL_ALSO_QUANT_REFERENCE'
+    exit 1
+else
+    status=$?
+    if [[ "$status" -ne 1 ]]; then
+        echo "FAIL_INSTALL_ALSO_GRAPH_CHECK_ERROR=$status"
+        exit "$status"
+    fi
+fi
+echo 'CANDIDATE_NO_INSTALL_ALSO_QUANT_REFERENCE=PASS'
+
+# Direct target, and target at either position in a multi-valued list.
 make_install_fixture() {
     local name=$1
     shift
@@ -56,14 +91,6 @@ make_install_fixture() {
         printf '%s\n' "$@"
     } > "$tmp/$name.service"
 }
-
-if has_target_install_also "$service"; then
-    echo 'FAIL_CANDIDATE_HAS_INSTALL_ALSO_QUANT_REFERENCE'
-    exit 1
-fi
-echo 'CANDIDATE_NO_INSTALL_ALSO_QUANT_REFERENCE=PASS'
-
-# Direct target, and target at either position in a multi-valued list.
 make_install_fixture direct 'WantedBy=multi-user.target' 'Also=quant-local-model.service'
 make_install_fixture list_target_last 'WantedBy=multi-user.target' 'Also=telemetry.service quant-local-model.service'
 make_install_fixture list_target_first 'WantedBy=multi-user.target' 'Also=quant-local-model.service telemetry.service'
@@ -113,7 +140,7 @@ Description=Synthetic multi-user target
 UNIT
     cat > "$root/usr/lib/systemd/system/quant-local-model.service" <<'UNIT'
 [Unit]
-Description=Synthetic Quant model unit
+Description=Synthetic Quant model
 [Install]
 WantedBy=multi-user.target
 UNIT
@@ -141,11 +168,10 @@ UNIT
         exit 1
     fi
 }
-
-# New semantic checks: systemctl --root only writes links inside each temporary tree.
 make_root list 'Also=telemetry.service quant-local-model.service'
 make_root repeated 'Also=telemetry.service' 'Also=quant-local-model.service'
 make_root continued 'Also=telemetry.service \' '    quant-local-model.service'
 echo 'SYSTEMCTL_ROOT_LIST_REPEATED_CONTINUED_ENABLEMENT=3/3_PASS'
+python3 "$(dirname "$0")/systemd_install_also_graph_guard.py" --self-test "$service"
 echo "SYSTEMD_VERSION=$version"
 echo 'NO_LIVE_MANAGER_NO_SERVICE_START_NO_HOST_MUTATION=PASS'
