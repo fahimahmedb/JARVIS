@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "role": "Ingénieur transverse",
+  "classification": "SUPPLEMENT_TO_EXISTING_PARENT_TRUST_FINDING_NOT_AN_INDEPENDENT_ROOT_CAUSE",
+  "main_base": {
+    "ref": "main",
+    "sha": "ff0c245efc52ba186ef590180c3d8ddd8d38bea1",
+    "tree": "f91d105c05f8fddf8f5637918b0885cbfbaa51cb"
+  },
+  "m01_candidate": {
+    "branch": "m01/oracle-repair-log-parent-guard-20261216",
+    "head": "67d683e3e79b0b8c4e3b4e2c2638955867cab00a",
+    "parent_pr105_head": "314c0503f2227571432f6c7f342ab8c9efc0fd82",
+    "script_path": "deploy/oracle_m01_repair.sh",
+    "script_blob": "91d787f4657f43a09476ab83790abce4838fc738",
+    "test_path": "tests/test_m01_repair_log_paths.sh",
+    "test_blob": "2f07006cd81a93aef3eb8a63e71c7680905a41f5",
+    "producer_receipt_blob": "ed21a92ff1f510b4602b177de1a34cf781ff4dc5",
+    "producer_terminal_blob": "7ab6446743f20d90a75b0fe39f2ce1caa5ac654b",
+    "compare_to_current_main": {
+      "ahead": 16,
+      "behind": 23,
+      "merge_base": "ba0e05b868fd31e590a2e0458db3c1aee9e4152f"
+    }
+  },
+  "local_execution": {
+    "os": "Linux 6.18.64 x86_64",
+    "caller_uid": 0,
+    "foreign_owner": "65534:65534 (nobody)",
+    "shell": "GNU Bash 5.2.37",
+    "coreutils": "GNU coreutils 9.7",
+    "syntax_check": "bash -n reproducer.sh; exit 0",
+    "reproducer_exit": 0,
+    "result": "PASS_SCOPE_PRIVILEGED_OWNER_MISMATCH_COUNTEREXAMPLE_WITH_CONTROL",
+    "reproducer_sha256": "f2c9db930355f7492c063f6678543aff5d635bf5535391389b3fcd6d2a45cccf",
+    "terminal_sha256": "88d7d71865cd0aea3189fddcbeeb4c6f07257ea69269927b723f7df0b67ee769",
+    "syntax_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "coordination": {
+    "existing_root_finding": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755912661",
+    "existing_reconciliation": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755966687",
+    "candidate_response": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7756311266",
+    "no_issue_comment_posted_from_this_session": true
+  }
+}
