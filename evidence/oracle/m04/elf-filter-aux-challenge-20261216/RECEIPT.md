@@ -50,5 +50,5 @@ This does not show that Oracle's actual /usr/bin/gh or any production dependency
 
 ## Artifact identities
 
-- reproducer.sh Git blob c66bc9b11fbe5932c6f780b6f117cdf0ff859131, SHA-256 9b80b77ae3caf203f96d01270eec7127781a38132670f697bc8a45449a68e33b.
-- terminal.log Git blob 219d85bb14080285d8b50219bb6123aafb6fe7a5, SHA-256 c0f88aa46119313f3a4f94983e2ea82bd02ccdcf691eb9683d349e979a57d48a.
+- reproducer.sh Git blob a71c62bddca6c154db631ad57c4cde47095eb32e, SHA-256 30794985b143298723dc606c868996e862be2098235b4d75ff7c887ff2c50e02.
+- terminal.log Git blob 1ccb15c27ab3d979669d409c3d716c73828412b4, SHA-256 5798702660a17631cf4e69532c89f154b9761c13e6a82d484ce9e80a93feec5c.
