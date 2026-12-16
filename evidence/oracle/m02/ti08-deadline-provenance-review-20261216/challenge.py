@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "ti08_deadline_contract.py"
 raw = SOURCE.read_bytes()
 assert hashlib.sha256(raw).hexdigest() == "028e51c76861a84392566e91c8da47f1be419b95c3ff055d3e04a44687753ee1"
-assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\0" + raw).hexdigest() == "5715b61ab2f608c59db0961d247ef4b2e2e47dec"
+assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "5715b61ab2f608c59db0961d247ef4b2e2e47dec"
 
 spec = importlib.util.spec_from_file_location("ti08_deadline_contract", SOURCE)
 module = importlib.util.module_from_spec(spec)
