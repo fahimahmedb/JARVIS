@@ -337,7 +337,7 @@ def self_test(candidate: Path) -> int:
             root = base / f"unreadable-{unreadable_kind}"
             make_base(root, candidate)
             dropin = root / "usr/lib/systemd/system/jarvis-oracle.service.d/10-install.conf"
-            write(dropin, "[Install]\\nAlso=quant-local-model.service\\n")
+            write(dropin, "[Install]\nAlso=quant-local-model.service\n")
             if unreadable_kind == "directory":
                 original_iterdir = Path.iterdir
                 def deny_dropin_iterdir(path: Path):
