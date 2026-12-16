@@ -1,0 +1,18 @@
+COMMAND: python3 -I -S -B witness.py
+PYTHON: 3.13.5
+PLATFORM: Linux-6.18.64-x86_64-with-glibc2.41
+EXIT_CODE: 0
+STDOUT:
+PASS_SCOPE_R07_M03_LEASESCOPE_TO_M04_CONTROLLER_8_OF_8
+COMPOSITION_COUNTERS {'transport': 1, 'reader': 1, 'read': 1}
+STDERR:
+test_database_project_drift_revokes_existing_scope ... ok
+test_exact_project_binding_and_immutable_identity_capture ... ok
+test_expired_lease_revokes_existing_scope ... ok
+test_global_stop_revokes_existing_scope ... ok
+test_m04_native_controller_composes_scope_and_sticky_revocation ... ok
+test_stale_generation_revokes_existing_scope ... ok
+test_stop_before_controller_entry_prevents_binder_and_transport ... ok
+test_truthy_non_boolean_callback_fails_before_binder ... ok
+Ran 8 tests in 0.033s
+OK
