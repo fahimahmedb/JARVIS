@@ -50,7 +50,7 @@ mkdir -m 700 "$work/guarded-tee"
     prepare_stage_var_dir
     exec > >(tee var/oracle-stage.log) 2>&1
     tee_pid=$!
-    printf 'GUARDED_TEE_OUTPUT\\n'
+    printf 'GUARDED_TEE_OUTPUT\n'
     exec 1>&- 2>&-
     wait "$tee_pid"
 )
