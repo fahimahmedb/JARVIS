@@ -1,0 +1,48 @@
+M01_REPAIR_NO_QUANT_REACTIVATION=PASS_SCOPED
+
+SOURCE PINS
+- Parent PR #110 exact head: bf8700dd294a21607f097d2582e10ad04cd87556
+- Parent PR #105 exact head: 314c0503f2227571432f6c7f342ab8c9efc0fd82
+- Original deploy/oracle_m01_repair.sh blob: cfdbb0ccec6bb735aeefd1609da2814c05a949ed
+- Corrected deploy/oracle_m01_repair.sh blob: 65f17d19403439826d592f718d1c622aad336bb7
+- Added tests/test_m01_repair_no_quant_reactivation.sh blob: fbc3eb41f22f50f9c9a96d6669e82ddddbf0c0a1
+
+ORIGINAL COUNTEREXAMPLE — SOURCE SLICE ONLY
+- Exact original restore_timer source from blob cfdbb0c... was copied into a temporary shell fixture.
+- Fake sudo/systemctl only; no real sudo/systemctl binary was called.
+- With WAS_ACTIVE=1 and an EXIT trap, observed output:
+  QUANT_TIMER_RESTORED
+  M01R_M02_EXIT=0
+- Fake command log:
+  systemctl start quant-research-worker-v2.timer
+  systemctl is-active --quiet quant-research-worker-v2.timer
+- Result: ORIGINAL_RESTORE_COUNTEREXAMPLE=PASS.
+- No live service/timer was started.
+
+MINIMAL CORRECTION
+- Removed WAS_ACTIVE, restore_timer, and the EXIT restoration trap.
+- Added a bounded read-only preflight over the four existing Quant worker units.
+- Each unit is inspected only with systemctl show -p ActiveState --value.
+- Exact state inactive is required; active, failed, empty, or failed reads block with exit 2.
+- No systemctl start/stop/restart/enable/disable/mask/unmask command remains in the exact corrected source blob (source content statically checked after fetch).
+
+POST-CORRECTION SOURCE-SLICE TESTS
+- Patched helper extracted from the exact corrected source marker block and run with fake systemctl.
+- All four units inactive: four show calls only — PASS.
+- Active target timer: BLOCK exit 2, no mutation — PASS.
+- Failed worker service: BLOCK exit 2 — PASS.
+- Failed state read: UNKNOWN/BLOCK exit 2 — PASS.
+- No mutating systemctl command observed — PASS.
+- Result: 5/5 source-slice assertions PASS.
+- The maintained shell test was added to the branch. It was not run against a byte-for-byte local copy of the complete source: the local reconstructed whole-file copy did not match the Git blob and is not accepted as exact-source evidence. Full-file bash -n / full maintained test remain PARK.
+
+LIMITS
+- DEV candidate only, stacked on PR #110; no PR105/PR110 branch was changed.
+- No full script invocation, real model call, stage path, claim, service, timer, Oracle host, SSH, systemctl manager, sudo, credential, token, permission, deployment, merge, or activation was used.
+- The four-unit read-only preflight is not a lock against concurrent external activation.
+- No claim is made that the Oracle host is available or its current Quant state is known.
+- No additional cost.
+
+DECISION
+PASS_SCOPE_M01_REPAIR_NO_QUANT_REACTIVATION_SOURCE_SLICE_5_5
+PARK_FULL_SOURCE_BASH_N_AND_MAINTAINED_TEST_ON_EXACT_BLOB
