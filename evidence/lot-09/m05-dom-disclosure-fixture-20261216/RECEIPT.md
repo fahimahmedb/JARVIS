@@ -32,3 +32,7 @@ Correction limitée à une ligne du test : remplacer le premier caractère ASCII
 `PASS_SCOPE_M05_DOM_FIXTURE_CONSISTENCY_ONLY / PARK_NATIVE_DOM_EXECUTION`.
 
 Prochaine action : après handoff renderer/fixture approuvé et admission de l'environnement mobile, exécuter la suite native sur les pins exacts ; ne pas assimiler ce correctif de fixture à un test DOM réussi.
+
+## Native test path boundary
+
+The committed `.tsx` is an evidence copy under the `evidence/` tree, not a native Vitest checkout. It imports `m05-consultation-projection.fixture.json`, while the paired evidence blob is stored as `fixture.json`. The historical handoff explicitly describes this filename mapping in the native context; do not run this evidence directory as if it were the native project or rename files to force a pass. At an admitted native handoff, materialize the exact fixture blob under the native import name and execute the real React/Vitest suite there.
