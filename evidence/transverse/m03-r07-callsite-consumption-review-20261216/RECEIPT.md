@@ -10,8 +10,9 @@ Evidence branch: `support/transverse-m03-r07-callsite-consumption-review-2026121
 
 - `PASS_SCOPE_TRANSVERSE_R07_M03_CALLSITE_CONSUMPTION_REVIEW`
 - `NO_CHANGE_REQUIRED_FOR_R07_METHOD_CALLBACK_SOURCE_SLICE`
-- `FINDING_M03_R07_HANDOFF_NOT_YET_RECONCILED_WITH_7758070235`
-- `PARK_SUPERVISOR_CYCLE_PACKAGE_AND_TRUSTED_PROVENANCE`
+- `NO_CHANGE_REQUIRED_FOR_ETAT_CHECKOUT_GATE`
+- `PARK_R07_ADMITTED_DEV_CHECKOUT_PACKAGE_AND_SUPERVISOR_CYCLE`
+- `PARK_TRUSTED_GRANT_PROVENANCE_AND_REQUEST_BINDING`
 
 ## Exact subjects
 
@@ -63,15 +64,15 @@ It does not call `claim_document_scope()`, pass its callback to M04, or bind tha
 - no full JARVIS/Hermes package import or maintained package suite;
 - no real gh, network, credentials, runtime, Oracle, Quant, iPhone, activation or promotion.
 
-Therefore the direct method-to-M04 callback slice is now exercised, but the complete Supervisor.cycle/model lifecycle remains unqualified. The M03 test file also contains three maintained tests for claim_document_scope (lines 173–225, blob 5ee95fe0075f900a2ac626f638e7cb4040e69608); M03's receipt explicitly says those maintained tests and the package suite were not executed. The full package regression and distinct review remain due. The R07 receipt itself names the remaining M03 work as trusted grant provenance and full Supervisor cycle qualification.
+Therefore the direct method-to-M04 callback slice is exercised at source-slice level, but this is not the admitted DEV checkout required by ETAT, and the complete Supervisor.cycle/model lifecycle remains unqualified. The M03 test file also contains three maintained tests for claim_document_scope (lines 173–225, blob 5ee95fe0075f900a2ac626f638e7cb4040e69608); M03's receipt explicitly says those maintained tests and the package suite were not executed. The full checkout/package regression and distinct review remain due. The R07 receipt itself names the remaining M03 work as trusted grant provenance and full Supervisor cycle qualification.
 
-## Stale handoff to reconcile
+## Handoff state to reconcile
 
 - R07 published comment #7758070235 at 03:25:08Z with the new receipt and explicit use of `Supervisor.claim_document_scope()`.
 - M03 published comment #7758082032 at 03:25:46Z, but only names earlier R07 receipts #7757835868 and #7757885336 as predating the new call site, then says R07 must test the new call site.
 - Current `ETAT.md` blob `34ade4164c8fcf334b68569cce63738964906c9f` still states at lines 815–817 that R07 uses the old producer and does not use the new Supervisor API, then asks R07 to test the new call site.
 
-Those lines are a snapshot describing the predecessor receipts and remain accurate for them. The later R07 #7758070235 adds a source-pinned method-to-callback test. The handoff has not yet been reconciled with that new receipt: the action 'R07 must test this call site' is satisfied at the source-slice level, but full cycle/package/provenance remains unqualified. This is a status refresh, not a claim that the earlier snapshot was false. The code's current cycle() method does not call claim_document_scope(); whether the scope path should be invoked from cycle() or a separate trusted M04 caller is an owner design decision, not inferred by this review.
+Those lines are a snapshot describing the predecessor receipts and remain accurate for them. R07 #7758070235 adds a source-pinned method-to-callback test, but its own receipt says it is a scratch/source-slice witness, not an admitted DEV checkout, full package, or Supervisor.cycle run. Therefore ETAT's requirement for an admitted DEV checkout remains open; it should be updated only to record this partial receipt, not to close the gate. M03 #7758082032's checkout requirement remains valid. The code's current cycle() method does not call claim_document_scope(); whether the scope path should be invoked from cycle() or a separate trusted M04 caller is an owner design decision, not inferred by this review. The new R07 receipt is not yet reflected in ETAT; the coordinator may add it as intermediate evidence while retaining the same open next action.
 
 ## Minimal handoff
 
