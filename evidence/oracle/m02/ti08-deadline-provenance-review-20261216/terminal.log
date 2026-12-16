@@ -1,0 +1,23 @@
+$ python3 --version
+Python 3.13.5
+$ uname -srm
+Linux 6.18.64 x86_64
+$ python3 -I -S -B challenge.py
+SOURCE_GIT_BLOB=5715b61ab2f608c59db0961d247ef4b2e2e47dec
+SOURCE_SHA256=028e51c76861a84392566e91c8da47f1be419b95c3ff055d3e04a44687753ee1
+FUNCTION_SIGNATURE=(deadline_kind, deadline_at, finished_at, *, clock_trusted, finish_verified, soft_penalty_preregistered=False)
+PASS_ASSERTION hard_on_time: PASS_DEADLINE
+PASS_ASSERTION hard_miss: FAIL_DEADLINE
+PASS_ASSERTION clock_false: UNKNOWN
+PASS_ASSERTION finish_false: UNKNOWN
+PASS_ASSERTION clock_integer_one: UNKNOWN
+PASS_ASSERTION finish_integer_one: UNKNOWN
+PASS_ASSERTION boolean_timestamp: UNKNOWN
+PASS_ASSERTION nan_timestamp: UNKNOWN
+PASS_ASSERTION infinite_timestamp: UNKNOWN
+PASS_ASSERTION invalid_deadline_kind: UNKNOWN
+PASS_ASSERTION caller_asserted_clock_and_finish_without_evidence: FINDING: bare caller booleans yield PASS_DEADLINE
+PASS_ASSERTION caller_asserted_soft_penalty_without_policy_reference: FINDING: bare caller boolean yields penalty state
+PASS_ASSERTION no_provenance_binding_parameters: FINDING: absent bindings clock_domain, clock_evidence_ref, clock_id, finish_receipt_ref, mission_id, policy_ref, policy_version, run_id
+TOTAL_ASSERTIONS=13
+VERDICT=PASS_SCOPE_FIXTURE_INPUT_GUARDS / FINDING_CALLER_ASSERTED_PROVENANCE_FLAGS / PARK_REAL_DEADLINE_QUALIFICATION
