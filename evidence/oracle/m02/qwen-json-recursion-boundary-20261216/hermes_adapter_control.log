@@ -1,0 +1,28 @@
+$ python3 --version
+Python 3.13.5
+$ python3 /mnt/data/m02_hermes_recursion_control.py --reference /mnt/data/m02_pilot_reference.py --adapter /mnt/data/m02_pilot_hermes_tool.py
+{
+  "adapter_blob": "9915f0166dcf2ce071934efd09fc3cf40903a6bc",
+  "adapter_sha256": "19600c1080bf05ad2ccc9a78aafd127de7c66cae4bd68dd1dbe9b57d6fa387e4",
+  "assertions": "PASS 2/2",
+  "deep_input_control": {
+    "execution_authorized": false,
+    "mode": "deterministic_reference_not_ai",
+    "promotion": false,
+    "scope": "synthetic_only",
+    "verdict": "BLOCK_INVALID_INPUT"
+  },
+  "deep_input_depth": 10000,
+  "reference_blob": "1b3de15cbc139af4231f41b84dd816100250bad7",
+  "reference_sha256": "7bf6e6bd3f5312d2b9ec4da91c8058b9a6328ff1c5776a2b12838046aaf4ea0e",
+  "scope": "direct synthetic adapter function only; no native registry, Hermes process, model, Qwen, network, Oracle, Quant or C2",
+  "valid_control": {
+    "candidate": "B",
+    "decision": "B",
+    "execution_authorized": false,
+    "mode": "deterministic_reference_not_ai",
+    "promotion": false,
+    "scope": "synthetic_only",
+    "verdict": "MATCH_REFERENCE_ONLY"
+  }
+}
