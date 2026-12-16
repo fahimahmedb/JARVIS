@@ -40,7 +40,7 @@ M06's latest consumer review required a combined candidate review, trusted famil
 - Synthetic DEV fixtures only. `independent=True` and `frozen=True` are fixture inputs, not evidence of custody or actual independence.
 - The producer-side composition is demonstrated only in this source-slice witness. No full Astra package, product-source integration, consumer-side status-first regression, or native runtime is demonstrated.
 - True family-level independence, canonical identity, provenance, independent oracle, scientific utility, model-quality gain, expertise transfer, F29, N4/N5, and production qualification remain UNKNOWN/BLOCK/PARK as applicable.
-- No model, network, real corpus/holdout, Oracle, Quant, real project, service, credential, permission, cost, activation, merge, PR, main, or ETAT was changed. C2 remains `STOP/NON_EXECUTED`; N4/N5 remain `BLOCK`.
+- No model inference, inference-provider/runtime network call, real corpus/holdout, Oracle, Quant, real project, service, credential, permission, cost, activation, merge, PR, main, or ETAT was changed. GitHub was used only to publish and verify this evidence branch. C2 remains `STOP/NON_EXECUTED`; N4/N5 remain `BLOCK`.
 - Previous chat activity is not observable and remains `UNKNOWN`. No existing branch with this combined-composition name was found; this work was published on a new branch without overwriting existing R08/M06 artifacts.
 
 **Decision:** `PASS_SCOPE_R08_COMBINED_SYNTHETIC_PRODUCER`; `UNKNOWN_CANONICAL_FAMILY_IDENTITY_AND_TRUE_INDEPENDENCE`; `BLOCK_CONSUMER_STATUS_FIRST_INTEGRATION`; `PARK_SOURCE_INTEGRATION_AND_ADOPTION` pending M02/M03 consumer contract, trusted family-unit semantics, and distinct M06 review.
