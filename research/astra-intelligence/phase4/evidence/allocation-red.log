@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/astra/research/astra-intelligence/phase4/trial_strata.py", line 174, in <module>
+    print(json.dumps(dict(synthetic=True,oracle=oracle(),exhaustive=exhaustive(),r08=r08(),
+                                                ^^^^^^^^
+  File "/workspace/astra/research/astra-intelligence/phase4/trial_strata.py", line 122, in oracle
+    assert plan.cutoff_tie==(len(winners)>1), (sizes,errors,slots,plan.counts,plan.cutoff_tie,winners[:4])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'A': 5, 'B': 6, 'C': 6, 'D': 2}, {'A': 3, 'B': 0, 'C': 2, 'D': 1}, 18, (('A', 5), ('B', 5), ('C', 6), ('D', 2)), True, [(5, 5, 6, 2)])

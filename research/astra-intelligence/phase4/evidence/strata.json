@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "oracle": {
+    "panels": 500,
+    "ties": 81,
+    "errors": 0
+  },
+  "exhaustive": {
+    "draws": 40,
+    "mean": "1/3",
+    "variance": "4/243"
+  },
+  "r08": {
+    "comparisons": {
+      "worst": {
+        "counts": {
+          "A": 450,
+          "B": 50
+        },
+        "variance": "28243/795025000",
+        "shift_variance": "81/1078000",
+        "observed": "7/50",
+        "pooled": "7/50",
+        "estimated_variance": "568189/16500750000",
+        "conditional": true,
+        "route_calls": 500,
+        "remaining": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "draw": "2bf381a2c642ba5541365c183e87e0011243d47de7ddf8fa3b2fbf27018c7f36",
+        "planning_ns": 2585957,
+        "specialized_ns": 2677545,
+        "generic_ns": 1959232357
+      },
+      "retrospective": {
+        "counts": {
+          "A": 440,
+          "B": 60
+        },
+        "variance": "729/23716000",
+        "shift_variance": "81/948640",
+        "observed": "25/176",
+        "pooled": "3/20",
+        "estimated_variance": "2133/67992320",
+        "conditional": true,
+        "route_calls": 500,
+        "remaining": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "draw": "b0423b668ca7cd7d2f3ed869c8a76e8a361106245a261e985ead2bbe23f5dae3",
+        "planning_ns": 2240024,
+        "specialized_ns": 3500588,
+        "generic_ns": 2029998254
+      }
+    },
+    "reference": {
+      "A": 450,
+      "B": 50
+    },
+    "real_effect": "UNKNOWN"
+  },
+  "process_peak_kib_linux": 67904
+}

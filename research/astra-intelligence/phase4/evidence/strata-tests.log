@@ -1,0 +1,11 @@
+test_input_order_is_irrelevant (test_strata.Strata.test_input_order_is_irrelevant) ... ok
+test_no_invented_target_or_allocation (test_strata.Strata.test_no_invented_target_or_allocation) ... ok
+test_outcome_or_design_mismatch (test_strata.Strata.test_outcome_or_design_mismatch) ... ok
+test_sampling_without_replacement (test_strata.Strata.test_sampling_without_replacement) ... ok
+test_strict_order_and_census (test_strata.Strata.test_strict_order_and_census) ... ok
+test_tied_occurrences_are_not_tied_groups (test_strata.Strata.test_tied_occurrences_are_not_tied_groups) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.033s
+
+OK
