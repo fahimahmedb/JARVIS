@@ -17,8 +17,8 @@ Date: 16 December 2026.
 
 In the candidate test blob, lines 69 and 72 contain two literal backslash characters before `n` in the Python string literals:
 
-- `interpreter.write_text("#!/bin/sh\\\\nexit 0\\\\n")`
-- `script.write_text(f"#!{interpreter}\\\\n")`
+- `interpreter.write_text("#!/bin/sh\\nexit 0\\n")`
+- `script.write_text(f"#!{interpreter}\\n")`
 
 The Python runtime therefore writes literal backslash-`n` characters, not LF newlines. The fixture is not a valid shebang script.
 
