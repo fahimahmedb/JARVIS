@@ -1,0 +1,33 @@
+Witness correction commit 9b5fe585fc8570de835ee8a32221f86a5835b6a4 / blob e04486e762a483693e6424bf45755bea229708cc.
+Independent environment-only probe PID 22798 finished: isolated 1 debug True env_names ['LC_CTYPE', '__CF_USER_TEXT_ENCODING']; CHILD_EXIT=0. Parent supplied env={}; only observed interpreter/platform-injected key names were allowlisted, no values inspected.
+Stage1 PID 22818 finished; 6/6 materializations. Stage2 PID 22834 finished.
+STAGE2_PINS=7/7
+CHILD_STDOUT_BEGIN
+WITNESS e04486e762a483693e6424bf45755bea229708cc PINS 12 PYTHON 3.13.7
+PASS_1_SELECTED_PRODUCER_CANONICAL_BATCH
+CHILD_STDERR_BEGIN
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-kpkv684f/witness.py", line 63, in <module>
+    receipt=verify(query,quote)
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-kpkv684f/witness.py", line 61, in verify
+    return verify_find_many_receipt(g,"fixture.txt",q,query,quote,pages,wire,current)
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-kpkv684f/tools/m06_l10_native_find_dev.py", line 37, in verify_find_many_receipt
+    return _verify_search_receipt(grant,path,query,quote,pages,search_result,is_current,
+                                  queries=queries,many=True)
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-kpkv684f/tools/m06_l10_native_find_dev.py", line 98, in _verify_search_receipt
+    result = inspect_transferred_receipt(grant,path,quote,pages,current)
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-kpkv684f/tools/m06_l10_transferred_receipt_dev.py", line 44, in inspect_transferred_receipt
+    result = inspect_receipt(ReceivedPages(), grant, path, quote)
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-kpkv684f/tools/m06_l10_receipt_dev.py", line 46, in inspect_receipt
+    bound = verify_bound_quote(1, quote, {1: evidence}, {1: uri})
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-kpkv684f/tools/recovered_skill_guards.py", line 91, in verify_bound_quote
+    require(isinstance(quote,str) and 3<=len(quote.split()) and len(quote)<=2000,"QUOTE_SIZE")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m06-selected-m04-relay1600-kpkv684f/tools/recovered_skill_guards.py", line 28, in require
+    if not ok: raise Refusal(reason)
+               ^^^^^^^^^^^^^^^^^^^^^
+tools.recovered_skill_guards.Refusal: QUOTE_SIZE
+CHILD_EXIT=1
+WITNESS_AFTER=e04486e762a483693e6424bf45755bea229708cc
+SCRATCH_REMOVED=True
+Checkpoint 1 reached, checkpoint 2 failed because nominal quote A😀Z is one whitespace-delimited token rather than the pre-existing minimum 3. 3 and 4 not reached. Existing quote guard correctly refused; no product defect or change. Correction must preserve the same cut B-2 and three-page geometry, not relax guard or criteria. First harness failure retained separately.
