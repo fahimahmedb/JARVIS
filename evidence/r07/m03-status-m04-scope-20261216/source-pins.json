@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "R07",
+  "subject": "M03 Store.status / Supervisor.admit_next to M04 guarded_document_controller scope contract",
+  "main_head": "e4373a1986740002761918d61172fc97a9f10b08",
+  "main_etat_blob": "6916379d4598845ad57ef650789ada15c0a07fb0",
+  "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b222",
+  "agents_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
+  "r07_role_blob": "0cf06cb40f7456ce5ca2d4ba09b0d61eb9e7addd",
+  "sources": [
+    {
+      "path": "jarvis/core.py",
+      "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "lines": "SCHEMA 14-29; Store.status 359-368; Store._snapshot 370-377"
+    },
+    {
+      "path": "jarvis/supervisor.py",
+      "blob": "d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea",
+      "lines": "origin_for 16-18; Supervisor.admit_next 56-111"
+    },
+    {
+      "path": "jarvis/m04_controller.py",
+      "ref": "main",
+      "blob": "044a820bccb84ff87db9744c21e6953feddf1538",
+      "note": "main controller does not accept m03_scope"
+    },
+    {
+      "path": "jarvis/m04_controller.py",
+      "ref": "m04/controller-m03-project-binding-20261216",
+      "branch_head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+      "blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+      "lines": "guarded_document_controller 16-77"
+    },
+    {
+      "path": "tests/test_m04_controller.py",
+      "ref": "m04/controller-m03-project-binding-20261216",
+      "blob": "4aca563e93969bab07b9b9713072bf7b6648f237"
+    }
+  ],
+  "m04_candidate_branch_compare_to_main": {
+    "status": "diverged",
+    "main_ahead_of_candidate": 88,
+    "candidate_ahead_of_main": 16,
+    "merge_base": "8066db88b244ffcc6cfc25a9bd2bf96dd130f06a",
+    "action": "no rebase or merge; exact candidate blob used only as test subject"
+  },
+  "witness": {
+    "path": "evidence/r07/m03-status-m04-scope-20261216/witness.py",
+    "sha256": "055a2a545b2f8f74a01eb2486cd3373b416ff4bca4afcd554b90ee1ceb26c46a",
+    "bytes": 13902
+  },
+  "terminal": {
+    "path": "evidence/r07/m03-status-m04-scope-20261216/terminal.log",
+    "sha256": "e88f12e895702916146419491180ee8d52eb480ddbbc06c80f7c9ce0a1916e5f"
+  },
+  "execution": {
+    "python": "3.13.5",
+    "command": "python -I -S witness.py",
+    "exit": 0,
+    "network": "none",
+    "transport": "two stub constructions; no HTTP"
+  },
+  "limits": [
+    "source-derived method slices; no full package imports",
+    "synthetic SQLite database and synthetic project IDs",
+    "M04 transport/reader stubbed; no HTTP or credential",
+    "M03 scope adapter exists only in witness; not emitted by current M03 APIs",
+    "no trusted request-origin or live project admission"
+  ]
+}
