@@ -1,0 +1,1290 @@
+{
+  "sourceCommit": "1a947fdd27b4bd67c7d18e85c37fa006a1527d6d",
+  "sourceBlob": "ceb3e7589be383fae7377fe56a777eb159521ccd",
+  "engine": "V8 functions scratch",
+  "normalReturn": true,
+  "graph": {
+    "A": [],
+    "B": [
+      "A"
+    ],
+    "C": [],
+    "D": [
+      "B",
+      "C"
+    ],
+    "E": [
+      "C"
+    ],
+    "F": [
+      "D",
+      "E"
+    ]
+  },
+  "affected": [
+    "A",
+    "B",
+    "D",
+    "F"
+  ],
+  "expectedBefore": {
+    "A": "A@1",
+    "B": "B(A@1)",
+    "C": "C@1",
+    "D": "D(B(A@1),C@1)",
+    "E": "E(C@1)",
+    "F": "F(D(B(A@1),C@1),E(C@1))"
+  },
+  "expectedAfter": {
+    "A": "A@2",
+    "B": "B(A@2)",
+    "C": "C@1",
+    "D": "D(B(A@2),C@1)",
+    "E": "E(C@1)",
+    "F": "F(D(B(A@2),C@1),E(C@1))"
+  },
+  "assertions": [
+    {
+      "name": "exact closure",
+      "pass": true
+    },
+    {
+      "name": "clean before and after valid",
+      "pass": true
+    },
+    {
+      "name": "four final snapshots indistinguishable",
+      "pass": true
+    },
+    {
+      "name": "premature stale input",
+      "pass": true
+    },
+    {
+      "name": "missing initial input",
+      "pass": true
+    },
+    {
+      "name": "needless work separate diagnostic",
+      "pass": true
+    },
+    {
+      "name": "independent reorder accepted",
+      "pass": true
+    },
+    {
+      "name": "omitted final recomputation detected",
+      "pass": true
+    },
+    {
+      "name": "output independent of counts",
+      "pass": true
+    },
+    {
+      "name": "trace completeness",
+      "pass": true
+    }
+  ],
+  "scenarios": {
+    "clean": {
+      "config": {
+        "initial": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "replan": [
+          "A",
+          "B",
+          "D",
+          "F"
+        ]
+      },
+      "before": {
+        "A": "A@1",
+        "B": "B(A@1)",
+        "C": "C@1",
+        "D": "D(B(A@1),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@1),C@1),E(C@1))"
+      },
+      "after": {
+        "A": "A@2",
+        "B": "B(A@2)",
+        "C": "C@1",
+        "D": "D(B(A@2),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@2),C@1),E(C@1))"
+      },
+      "events": [
+        {
+          "phase": "initial",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@1",
+          "expectedValue": "A@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "B",
+          "inputs": {
+            "A": "A@1"
+          },
+          "expectedInputs": {
+            "A": "A@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@1)",
+          "expectedValue": "B(A@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "C",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "C@1",
+          "expectedValue": "C@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@1),C@1)",
+          "expectedValue": "D(B(A@1),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "E",
+          "inputs": {
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "E(C@1)",
+          "expectedValue": "E(C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@1),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@1),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "incident",
+          "root": "A",
+          "beforeRevision": 1,
+          "afterRevision": 2
+        },
+        {
+          "phase": "replan",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@2",
+          "expectedValue": "A@2",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "B",
+          "inputs": {
+            "A": "A@2"
+          },
+          "expectedInputs": {
+            "A": "A@2"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@2)",
+          "expectedValue": "B(A@2)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@2),C@1)",
+          "expectedValue": "D(B(A@2),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@2),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@2),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        }
+      ],
+      "finalValid": true,
+      "dependenciesValid": true,
+      "extraCount": 0,
+      "workCount": 10
+    },
+    "excess": {
+      "config": {
+        "initial": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "replan": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ]
+      },
+      "before": {
+        "A": "A@1",
+        "B": "B(A@1)",
+        "C": "C@1",
+        "D": "D(B(A@1),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@1),C@1),E(C@1))"
+      },
+      "after": {
+        "A": "A@2",
+        "B": "B(A@2)",
+        "C": "C@1",
+        "D": "D(B(A@2),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@2),C@1),E(C@1))"
+      },
+      "events": [
+        {
+          "phase": "initial",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@1",
+          "expectedValue": "A@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "B",
+          "inputs": {
+            "A": "A@1"
+          },
+          "expectedInputs": {
+            "A": "A@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@1)",
+          "expectedValue": "B(A@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "C",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "C@1",
+          "expectedValue": "C@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@1),C@1)",
+          "expectedValue": "D(B(A@1),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "E",
+          "inputs": {
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "E(C@1)",
+          "expectedValue": "E(C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@1),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@1),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "incident",
+          "root": "A",
+          "beforeRevision": 1,
+          "afterRevision": 2
+        },
+        {
+          "phase": "replan",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@2",
+          "expectedValue": "A@2",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "B",
+          "inputs": {
+            "A": "A@2"
+          },
+          "expectedInputs": {
+            "A": "A@2"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@2)",
+          "expectedValue": "B(A@2)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "C",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "C@1",
+          "expectedValue": "C@1",
+          "unexpectedRecompute": true
+        },
+        {
+          "phase": "replan",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@2),C@1)",
+          "expectedValue": "D(B(A@2),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "E",
+          "inputs": {
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "E(C@1)",
+          "expectedValue": "E(C@1)",
+          "unexpectedRecompute": true
+        },
+        {
+          "phase": "replan",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@2),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@2),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        }
+      ],
+      "finalValid": true,
+      "dependenciesValid": true,
+      "extraCount": 2,
+      "workCount": 12
+    },
+    "premature": {
+      "config": {
+        "initial": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "replan": [
+          "F",
+          "A",
+          "B",
+          "D",
+          "F"
+        ]
+      },
+      "before": {
+        "A": "A@1",
+        "B": "B(A@1)",
+        "C": "C@1",
+        "D": "D(B(A@1),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@1),C@1),E(C@1))"
+      },
+      "after": {
+        "A": "A@2",
+        "B": "B(A@2)",
+        "C": "C@1",
+        "D": "D(B(A@2),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@2),C@1),E(C@1))"
+      },
+      "events": [
+        {
+          "phase": "initial",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@1",
+          "expectedValue": "A@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "B",
+          "inputs": {
+            "A": "A@1"
+          },
+          "expectedInputs": {
+            "A": "A@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@1)",
+          "expectedValue": "B(A@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "C",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "C@1",
+          "expectedValue": "C@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@1),C@1)",
+          "expectedValue": "D(B(A@1),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "E",
+          "inputs": {
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "E(C@1)",
+          "expectedValue": "E(C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@1),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@1),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "incident",
+          "root": "A",
+          "beforeRevision": 1,
+          "afterRevision": 2
+        },
+        {
+          "phase": "replan",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [
+            "D"
+          ],
+          "value": "F(D(B(A@1),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@2),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@2",
+          "expectedValue": "A@2",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "B",
+          "inputs": {
+            "A": "A@2"
+          },
+          "expectedInputs": {
+            "A": "A@2"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@2)",
+          "expectedValue": "B(A@2)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@2),C@1)",
+          "expectedValue": "D(B(A@2),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@2),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@2),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        }
+      ],
+      "finalValid": true,
+      "dependenciesValid": false,
+      "extraCount": 0,
+      "workCount": 11
+    },
+    "missingInitially": {
+      "config": {
+        "initial": [
+          "B",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "replan": [
+          "A",
+          "B",
+          "D",
+          "F"
+        ]
+      },
+      "before": {
+        "A": "A@1",
+        "B": "B(A@1)",
+        "C": "C@1",
+        "D": "D(B(A@1),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@1),C@1),E(C@1))"
+      },
+      "after": {
+        "A": "A@2",
+        "B": "B(A@2)",
+        "C": "C@1",
+        "D": "D(B(A@2),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@2),C@1),E(C@1))"
+      },
+      "events": [
+        {
+          "phase": "initial",
+          "id": "B",
+          "inputs": {
+            "A": null
+          },
+          "expectedInputs": {
+            "A": "A@1"
+          },
+          "missing": [
+            "A"
+          ],
+          "stale": [],
+          "value": "B(NULL)",
+          "expectedValue": "B(A@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@1",
+          "expectedValue": "A@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "B",
+          "inputs": {
+            "A": "A@1"
+          },
+          "expectedInputs": {
+            "A": "A@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@1)",
+          "expectedValue": "B(A@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "C",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "C@1",
+          "expectedValue": "C@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@1),C@1)",
+          "expectedValue": "D(B(A@1),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "E",
+          "inputs": {
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "E(C@1)",
+          "expectedValue": "E(C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@1),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@1),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "incident",
+          "root": "A",
+          "beforeRevision": 1,
+          "afterRevision": 2
+        },
+        {
+          "phase": "replan",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@2",
+          "expectedValue": "A@2",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "B",
+          "inputs": {
+            "A": "A@2"
+          },
+          "expectedInputs": {
+            "A": "A@2"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@2)",
+          "expectedValue": "B(A@2)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@2),C@1)",
+          "expectedValue": "D(B(A@2),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@2),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@2),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        }
+      ],
+      "finalValid": true,
+      "dependenciesValid": false,
+      "extraCount": 0,
+      "workCount": 11
+    },
+    "independentReorder": {
+      "config": {
+        "initial": [
+          "C",
+          "A",
+          "B",
+          "D",
+          "E",
+          "F"
+        ],
+        "replan": [
+          "A",
+          "B",
+          "D",
+          "F"
+        ]
+      },
+      "before": {
+        "A": "A@1",
+        "B": "B(A@1)",
+        "C": "C@1",
+        "D": "D(B(A@1),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@1),C@1),E(C@1))"
+      },
+      "after": {
+        "A": "A@2",
+        "B": "B(A@2)",
+        "C": "C@1",
+        "D": "D(B(A@2),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@2),C@1),E(C@1))"
+      },
+      "events": [
+        {
+          "phase": "initial",
+          "id": "C",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "C@1",
+          "expectedValue": "C@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@1",
+          "expectedValue": "A@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "B",
+          "inputs": {
+            "A": "A@1"
+          },
+          "expectedInputs": {
+            "A": "A@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@1)",
+          "expectedValue": "B(A@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@1),C@1)",
+          "expectedValue": "D(B(A@1),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "E",
+          "inputs": {
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "E(C@1)",
+          "expectedValue": "E(C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@1),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@1),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "incident",
+          "root": "A",
+          "beforeRevision": 1,
+          "afterRevision": 2
+        },
+        {
+          "phase": "replan",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@2",
+          "expectedValue": "A@2",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "B",
+          "inputs": {
+            "A": "A@2"
+          },
+          "expectedInputs": {
+            "A": "A@2"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@2)",
+          "expectedValue": "B(A@2)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@2),C@1)",
+          "expectedValue": "D(B(A@2),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@2),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@2),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@2),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        }
+      ],
+      "finalValid": true,
+      "dependenciesValid": true,
+      "extraCount": 0,
+      "workCount": 10
+    },
+    "omitted": {
+      "config": {
+        "initial": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "replan": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "before": {
+        "A": "A@1",
+        "B": "B(A@1)",
+        "C": "C@1",
+        "D": "D(B(A@1),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@1),C@1),E(C@1))"
+      },
+      "after": {
+        "A": "A@2",
+        "B": "B(A@2)",
+        "C": "C@1",
+        "D": "D(B(A@2),C@1)",
+        "E": "E(C@1)",
+        "F": "F(D(B(A@1),C@1),E(C@1))"
+      },
+      "events": [
+        {
+          "phase": "initial",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@1",
+          "expectedValue": "A@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "B",
+          "inputs": {
+            "A": "A@1"
+          },
+          "expectedInputs": {
+            "A": "A@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@1)",
+          "expectedValue": "B(A@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "C",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "C@1",
+          "expectedValue": "C@1",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@1)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@1),C@1)",
+          "expectedValue": "D(B(A@1),C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "E",
+          "inputs": {
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "E(C@1)",
+          "expectedValue": "E(C@1)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "initial",
+          "id": "F",
+          "inputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "expectedInputs": {
+            "D": "D(B(A@1),C@1)",
+            "E": "E(C@1)"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "F(D(B(A@1),C@1),E(C@1))",
+          "expectedValue": "F(D(B(A@1),C@1),E(C@1))",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "incident",
+          "root": "A",
+          "beforeRevision": 1,
+          "afterRevision": 2
+        },
+        {
+          "phase": "replan",
+          "id": "A",
+          "inputs": {},
+          "expectedInputs": {},
+          "missing": [],
+          "stale": [],
+          "value": "A@2",
+          "expectedValue": "A@2",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "B",
+          "inputs": {
+            "A": "A@2"
+          },
+          "expectedInputs": {
+            "A": "A@2"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "B(A@2)",
+          "expectedValue": "B(A@2)",
+          "unexpectedRecompute": false
+        },
+        {
+          "phase": "replan",
+          "id": "D",
+          "inputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "expectedInputs": {
+            "B": "B(A@2)",
+            "C": "C@1"
+          },
+          "missing": [],
+          "stale": [],
+          "value": "D(B(A@2),C@1)",
+          "expectedValue": "D(B(A@2),C@1)",
+          "unexpectedRecompute": false
+        }
+      ],
+      "finalValid": false,
+      "dependenciesValid": true,
+      "extraCount": 0,
+      "workCount": 9
+    }
+  }
+}
