@@ -1,0 +1,161 @@
+{
+  "source": "db8279be911dbcf1dfa57540f765c552616f212d",
+  "parentAdapter": "a26484cd523157538ef7d4996d561165d7a48986",
+  "adapter": "38ae7a10750f7ef116dfcd14f32eae221da7427d",
+  "witness": "c7852e42aec12dc833e3ae496b389f3ca4eaea11",
+  "engine": "ECMAScript V8 isolate",
+  "tests": [
+    {
+      "name": "baseline accepts true",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "explicit false",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "true",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "absent",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "nonboolean \"false\"",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "nonboolean 0",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "nonboolean null",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "true explicit veto",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "true loss veto",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "false over cap",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "abstract unchanged",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    }
+  ],
+  "passed": 11,
+  "total": 11
+}
