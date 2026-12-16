@@ -55,6 +55,7 @@ class GitHubDocumentReader:
         self._cache_verified_documents=cache_verified_documents
         self._document_cache=OrderedDict()
         self._document_lock=threading.Lock()
+        self._document_read_lock=threading.Lock()
         self._cached_document_bytes=0
 
     def _object(self,suffix):
@@ -176,6 +177,13 @@ class GitHubDocumentReader:
             self._cached_document_bytes=0
 
     def read_document(self,grant: DocumentGrant,path: str):
+        if self._cache_verified_documents:
+            # Serialize cache misses so parallel page requests do not refetch the same blob.
+            with self._document_read_lock:
+                return self._read_document(grant,path)
+        return self._read_document(grant,path)
+
+    def _read_document(self,grant: DocumentGrant,path: str):
         if (type(grant) is not DocumentGrant or grant.project!=self.project
                 or not _document_path(path) or path not in dict(grant.sources)
                 or len(path.split("/"))>MAX_TREE_DEPTH):

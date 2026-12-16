@@ -8,9 +8,9 @@
 - Source base: `jarvis/github_document.py` blob `13b895e77c469aac565068a063cf4ee0d8c9cd27`.
 - Controller base: `jarvis/m04_controller.py` blob `066ddd668232ce908fad63fd4a716c544bed9034`.
 - Test base: `tests/test_m04_github_reader.py` blob `a9bc739cba5fba73f6582f46c9c63b0e000487d9`.
-- New source blob: `jarvis/github_document.py` `980659e1cdd768051cdc13207a18dd39356131b3`.
+- New source blob: `jarvis/github_document.py` `2f217d42895268b0c5db85541fe0c1342349d387`.
 - New controller blob: `jarvis/m04_controller.py` `b0c5134c6f6ba021173e894953e874b3056a29ab`.
-- New maintained test blob: `tests/test_m04_github_reader.py` `bc2d58cbac439da873112bc198143ee1f226c257`.
+- New maintained test blob: `tests/test_m04_github_reader.py` `302a680f93dce97a8919b2db4b2ec12b119366b3`.
 - Feasibility inventory pinned to main `23c222c0f35469c5dc1853d95865d6403aeaaad7`; all seven source blob SHAs below match the exact commit tree.
 
 ## Finding: full page retrieval exceeds the current GET cap
@@ -40,19 +40,21 @@ Each uncached page read costs four base GETs (HEAD before, commit, blob, HEAD af
 - Cache only already hash-verified immutable `PinnedDocument` objects, keyed by `(project, commit, path, blob)`.
 - Bound the LRU to 20 documents and 1 MiB of verified source bytes; no disk persistence.
 - Keep both HEAD checks on every cache hit. If HEAD drift is observed, clear the document cache and refuse.
+- Serialize cache-enabled `read_document()` calls with a per-reader lock. A review challenge found that lookup/insert locks alone still permit parallel first-miss duplicate blob fetches; serialization ensures one verified load precedes parallel page hits.
 - Enable the cache only in the controller-owned M04 context. Its reader instance is already retained for the bound session and released when that context closes.
 - Preserve the existing request and page response schema; search results still honestly report `model_coverage=EXCERPTS_ONLY`.
 
-With the cache, first access to each of the seven sources costs four base GETs plus seven unique tree GETs; the remaining 35 page requests cost two HEAD GETs each: `7*4+7+35*2=105` GETs. This leaves 23 calls under the hard cap. This is a static call-graph calculation, not an observed transport run.
+With the cache, first access to each of the seven sources costs four base GETs plus seven unique tree GETs; the remaining 35 page requests cost two HEAD GETs each: `7*4+7+35*2=105` GETs. This leaves 23 calls under the hard cap. This is a static call-graph calculation, not an observed transport run. The added read lock closes the concurrent cache-miss duplication identified during challenge; the concurrency regression is added but remains unexecuted.
 
 ## Tests and verification status
 
-Five maintained tests were added:
+Six maintained tests were added:
 1. cache hit reuses the same verified document and still performs two HEAD checks;
 2. HEAD drift on a cache hit refuses and clears the cache;
 3. byte-bounded LRU eviction;
 4. default-disabled compatibility;
-5. cache key includes the exact blob pin.
+5. cache key includes the exact blob pin;
+6. concurrent first reads serialize and issue only one blob GET.
 
 **Not executed:** package unittest, controller suite, full M04 suite, native Hermes session, live transport or end-to-end page walk. The current container has no JARVIS checkout, `.git` or `pyproject.toml`; only the project reference and prior witness artifacts are present. No claim of test PASS is made.
 

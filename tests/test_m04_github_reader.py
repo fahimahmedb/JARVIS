@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 from pathlib import Path
@@ -208,6 +209,30 @@ class GitHubReaderTests(unittest.TestCase):
             reader.read_document(bad,self.path)
         self.assertFalse(any("/blobs/" in endpoint for endpoint in self.calls))
 
+
+    def test_verified_document_cache_serializes_concurrent_first_reads(self):
+        reader=GitHubDocumentReader("fixture/project","synthetic-p",self.get,
+                                    cache_verified_trees=True,
+                                    cache_verified_documents=True)
+        barrier=threading.Barrier(2)
+        results=[]
+        errors=[]
+        def read():
+            try:
+                barrier.wait(timeout=2)
+                results.append(reader.read_document(self.grant,self.path))
+            except Exception as exc:
+                errors.append(exc)
+        threads=[threading.Thread(target=read) for _ in range(2)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(timeout=5)
+        self.assertFalse(any(thread.is_alive() for thread in threads))
+        self.assertEqual(errors,[])
+        self.assertEqual(len(results),2)
+        self.assertIs(results[0],results[1])
+        self.assertEqual(len([x for x in self.calls if "/blobs/" in x]),1)
 
 class GhGetTests(unittest.TestCase):
     def setUp(self):
