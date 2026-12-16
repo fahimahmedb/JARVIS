@@ -14,7 +14,7 @@ run_dir=$(prepare_run_dir "$normal")
 [[ -d "$run_dir" && ! -L "$run_dir" ]]
 [[ "$run_dir" == "$normal"/oracle-m01r.* ]]
 [[ "$(stat -c '%a' "$run_dir")" == "700" ]]
-printf 'synthetic-only\n' > "$run_dir/oracle-m01r-stage.log"
+printf 'synthetic-only\n' | tee "$run_dir/oracle-m01r-stage.log" >/dev/null
 [[ "$(cat "$run_dir/oracle-m01r-stage.log")" == "synthetic-only" ]]
 second_run_dir=$(prepare_run_dir "$normal")
 [[ "$second_run_dir" != "$run_dir" && -d "$second_run_dir" && ! -L "$second_run_dir" ]]
@@ -55,7 +55,7 @@ real_var="$tmp/real-var"
 mkdir "$real_var"
 ln -s "$outside/sentinel" "$real_var/oracle-m01r-stage.log"
 run_dir=$(prepare_run_dir "$real_var")
-printf 'new-run-only\n' > "$run_dir/oracle-m01r-stage.log"
+printf 'new-run-only\n' | tee "$run_dir/oracle-m01r-stage.log" >/dev/null
 [[ "$(cat "$outside/sentinel")" == "sentinel" ]]
 [[ "$(cat "$run_dir/oracle-m01r-stage.log")" == "new-run-only" ]]
 printf 'PASS_PREEXISTING_LOG_SYMLINK_NOT_FOLLOWED\n'
