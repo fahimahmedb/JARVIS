@@ -1,0 +1,12 @@
+ENVIRONMENT
+2026-12-16T02:06:43Z
+Linux 6.18.64 x86_64 GNU/Linux
+GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)
+runner_uid=0
+source_helper_sha256=02aa3fdd676754d3409879c1834629411d79a9dcfeac51072e7387d9bf3bbcca
+CHECKS
+PASS_BASH_N_SOURCE_HELPER
+PASS_BASH_N_TARGETED_TEST
+PARENT owner=1000 mode=755 BASE owner=1000 mode=700 RUN owner=1000 mode=700
+PASS_EXISTING_VAR_DEFAULT_ACL_MASKED_BY_MKTEMP_MODE_0700
+SCOPE existing var default ACL only; no full repair script, Oracle host, systemd, Quant, model, network, credential, permission, STOP, service or activation touched
