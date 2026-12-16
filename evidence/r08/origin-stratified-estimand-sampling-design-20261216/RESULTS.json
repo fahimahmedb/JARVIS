@@ -1,0 +1,270 @@
+{
+  "decision": {
+    "allocation_policy_selected": false,
+    "minimal_candidate_requirement": "report target estimand weights, per-origin allocation quotas, and within-origin selection/inclusion mechanism separately; report raw and weighted estimates with uncertainty; no target stratum coverage means UNKNOWN",
+    "promotion": false,
+    "schema_or_product_change": false
+  },
+  "designs": {
+    "A_only": {
+      "allocation_weights": {
+        "A": [
+          1,
+          1
+        ],
+        "B": [
+          0,
+          1
+        ]
+      },
+      "budget_remaining": 0,
+      "errors": {
+        "A": 50,
+        "B": 0
+      },
+      "n": {
+        "A": 500,
+        "B": 0
+      },
+      "raw_estimate": [
+        1,
+        10
+      ],
+      "raw_estimate_decimal": 0.1,
+      "sample_n": 500,
+      "target_weighted_estimate": null,
+      "target_weighted_estimate_decimal": null
+    },
+    "B_census_oversampled": {
+      "allocation_weights": {
+        "A": [
+          22,
+          25
+        ],
+        "B": [
+          3,
+          25
+        ]
+      },
+      "budget_remaining": 0,
+      "errors": {
+        "A": 44,
+        "B": 30
+      },
+      "n": {
+        "A": 440,
+        "B": 60
+      },
+      "raw_estimate": [
+        37,
+        250
+      ],
+      "raw_estimate_decimal": 0.148,
+      "sample_n": 500,
+      "target_weighted_estimate": [
+        7,
+        50
+      ],
+      "target_weighted_estimate_decimal": 0.14
+    },
+    "proportional_alternating": {
+      "allocation_weights": {
+        "A": [
+          9,
+          10
+        ],
+        "B": [
+          1,
+          10
+        ]
+      },
+      "budget_remaining": 0,
+      "errors": {
+        "A": 45,
+        "B": 25
+      },
+      "n": {
+        "A": 450,
+        "B": 50
+      },
+      "raw_estimate": [
+        7,
+        50
+      ],
+      "raw_estimate_decimal": 0.14,
+      "sample_n": 500,
+      "target_weighted_estimate": [
+        7,
+        50
+      ],
+      "target_weighted_estimate_decimal": 0.14
+    },
+    "proportional_outcome_ordered": {
+      "allocation_weights": {
+        "A": [
+          9,
+          10
+        ],
+        "B": [
+          1,
+          10
+        ]
+      },
+      "budget_remaining": 0,
+      "errors": {
+        "A": 45,
+        "B": 30
+      },
+      "n": {
+        "A": 450,
+        "B": 50
+      },
+      "raw_estimate": [
+        3,
+        20
+      ],
+      "raw_estimate_decimal": 0.15,
+      "sample_n": 500,
+      "target_weighted_estimate": [
+        3,
+        20
+      ],
+      "target_weighted_estimate_decimal": 0.15
+    }
+  },
+  "execution_authorized": false,
+  "finding": {
+    "A_only_target_estimate": "UNKNOWN_NO_B_COVERAGE",
+    "interpretation": "target population weights and sample allocation weights are distinct; fixed quotas do not correct outcome-correlated within-origin selection",
+    "oversampled_raw_minus_target_weighted": [
+      1,
+      125
+    ],
+    "same_quota_weighted_estimate_delta": [
+      1,
+      100
+    ]
+  },
+  "hypotheses": {
+    "H0_sufficiency_of_quotas_and_target_weights": "REFUTED_IN_THIS_FINITE_FIXTURE",
+    "H1_within_origin_selection_design_matters": "SUPPORTED_IN_THIS_FINITE_FIXTURE"
+  },
+  "limits": [
+    "synthetic finite population only; non-confirmatory and not a real calibration estimate",
+    "deterministic outcome-ordered prefix is a counterexample, not evidence that a production caller uses this ordering",
+    "SRS expectation/variance are design-based calculations, not an executed random sample",
+    "no model, real corpus, real holdout, Oracle, Quant, runtime, scheduler, service, or project integration",
+    "no allocation policy, quota, threshold, schema, product code, permission, cost, STOP, or activation changed"
+  ],
+  "population": {
+    "N": {
+      "A": 540,
+      "B": 60
+    },
+    "errors": {
+      "A": 54,
+      "B": 30
+    },
+    "risk_by_origin": {
+      "A": [
+        1,
+        10
+      ],
+      "B": [
+        1,
+        2
+      ]
+    },
+    "target_risk": [
+      7,
+      50
+    ],
+    "target_risk_decimal": 0.14,
+    "target_weights": {
+      "A": [
+        9,
+        10
+      ],
+      "B": [
+        1,
+        10
+      ]
+    },
+    "total_N": 600,
+    "total_errors": 84
+  },
+  "pre_registration": {
+    "bytes": 2984,
+    "git_blob": "e205d18061d6746c37a8ed56dc226c554bf70bbc",
+    "sha256": "2a106d8daee1496076f6f2e5f43c07ca32ff5a5c811a61c0c10c8d9cca82073f",
+    "status_before_run": "PRE_REGISTERED_NOT_RUN"
+  },
+  "promotion": false,
+  "runtime": {
+    "execution": "exact rational arithmetic; no Monte Carlo",
+    "platform": "Linux",
+    "python": "3.13.5"
+  },
+  "source_pins": {
+    "etat_blob": "2afbb5b463d91fa7fdb0546790891c7b36bc1294",
+    "m06_review_branch": "m06/r08-origin-budget-oversubscription-consumer-review-20261216",
+    "m06_review_head": "08a096914e29b8bbd3436e6a9addd917f5e0d71e",
+    "m06_review_receipt_blob": "c103a520eadb50a334acb5f8cdc79ae81475c6aa",
+    "main": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
+    "prior_r08_estimand_comment": 7758364379,
+    "r08_origin_budget_branch": "support/r08-origin-budget-oversubscription-20261216",
+    "r08_origin_budget_head": "69bed4e63b00a8c1070e509c1ab4588b3906faa8",
+    "r08_origin_budget_receipt_blob": "5b7bad8cc717c4a7d983d1de912f4da54e95f197",
+    "r08_origin_budget_results_blob": "6f039086b6bb6d2651c8ad0ba1920dcbcc1a4968"
+  },
+  "srs_stratified": {
+    "expected_errors": {
+      "A": [
+        45,
+        1
+      ],
+      "B": [
+        25,
+        1
+      ]
+    },
+    "expected_target_weighted_estimate": [
+      7,
+      50
+    ],
+    "n": {
+      "A": 450,
+      "B": 50
+    },
+    "probability_B_sample_contains_all_30_errors": [
+      805,
+      2020042
+    ],
+    "probability_B_sample_contains_all_30_errors_decimal": 0.000398506566,
+    "standard_error_decimal": 0.005960257464,
+    "variance_decimal": 3.5524669036e-05,
+    "variance_exact": [
+      28243,
+      795025000
+    ]
+  },
+  "tests": {
+    "failed": 0,
+    "names": [
+      "preregistration_blob_and_sha256",
+      "population_finite_oracle",
+      "same_quota_different_within_origin_order",
+      "b_census_allocation_weights_differ_from_target",
+      "b_census_raw_vs_target_weighted",
+      "uncovered_origin_is_unknown",
+      "srs_weighted_expectation_unbiased",
+      "srs_finite_population_variance_positive",
+      "outcome_ordered_extreme_under_srs_is_rare",
+      "all_designs_respect_fixed_budget",
+      "budgeted_designs_have_exact_500_or_less",
+      "no_execution_authority_or_promotion"
+    ],
+    "passed": 12
+  },
+  "verdict": "PASS_SCOPE_WITHIN_ORIGIN_ORDER_CAN_BIAS_STRATIFIED_ESTIMAND"
+}
