@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 SCRIPT_PATH=${1:-deploy/oracle_m01_repair.sh}
 bash -n "$SCRIPT_PATH"
-source <(sed -n '/^prepare_run_dir()/,/^}/p' "$SCRIPT_PATH")
+source <(sed -n '/^directory_is_not_writable_by_others()/,/^}/p; /^prepare_run_dir()/,/^}/p' "$SCRIPT_PATH")
 
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
@@ -19,6 +19,31 @@ printf 'synthetic-only\n' | tee "$run_dir/oracle-m01r-stage.log" >/dev/null
 second_run_dir=$(prepare_run_dir "$normal")
 [[ "$second_run_dir" != "$run_dir" && -d "$second_run_dir" && ! -L "$second_run_dir" ]]
 printf 'PASS_NEW_BASE_PRIVATE_RUN_DIR_AND_UNIQUE_RUNS\n'
+
+# A group/world-writable base can be modified by another UID; refuse before creating a run.
+unsafe_base="$tmp/unsafe-base"
+mkdir -m 700 "$unsafe_base"
+chmod 0777 "$unsafe_base"
+if run_dir=$(prepare_run_dir "$unsafe_base" 2>/dev/null); then
+    echo "FAIL_GROUP_WORLD_WRITABLE_BASE_ACCEPTED" >&2
+    exit 1
+fi
+[[ -z "$(find "$unsafe_base" -mindepth 1 -maxdepth 1 -name 'oracle-m01r.*' -print -quit)" ]]
+printf 'PASS_GROUP_WORLD_WRITABLE_BASE_REFUSED\n'
+
+# A private base is still unsafe if its immediate parent allows another UID to replace it.
+unsafe_parent="$tmp/unsafe-parent"
+mkdir -m 700 "$unsafe_parent"
+chmod 0777 "$unsafe_parent"
+unsafe_child="$unsafe_parent/private-base"
+mkdir -m 700 "$unsafe_child"
+if run_dir=$(prepare_run_dir "$unsafe_child" 2>/dev/null); then
+    echo "FAIL_GROUP_WORLD_WRITABLE_PARENT_ACCEPTED" >&2
+    exit 1
+fi
+[[ -z "$(find "$unsafe_child" -mindepth 1 -maxdepth 1 -name 'oracle-m01r.*' -print -quit)" ]]
+printf 'PASS_GROUP_WORLD_WRITABLE_PARENT_REFUSED\n'
+
 
 # An existing directory symlink is rejected before a run directory is created.
 outside="$tmp/outside"
