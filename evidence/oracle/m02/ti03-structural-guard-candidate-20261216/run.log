@@ -1,0 +1,23 @@
+test_blank_option_id_is_unknown (__main__.TestStructuralGuard.test_blank_option_id_is_unknown) ... ok
+test_duplicate_option_ids_are_blocked (__main__.TestStructuralGuard.test_duplicate_option_ids_are_blocked) ... ok
+test_no_change_rejects_unknown_current_option (__main__.TestStructuralGuard.test_no_change_rejects_unknown_current_option) ... ok
+test_no_change_rejects_unknown_selected_option (__main__.TestStructuralGuard.test_no_change_rejects_unknown_selected_option) ... ok
+test_no_change_requires_current_and_selected_membership (__main__.TestStructuralGuard.test_no_change_requires_current_and_selected_membership) ... ok
+test_non_dictionary_case_is_unknown (__main__.TestStructuralGuard.test_non_dictionary_case_is_unknown) ... ok
+test_non_dictionary_option_is_unknown (__main__.TestStructuralGuard.test_non_dictionary_option_is_unknown) ... ok
+test_non_list_options_is_unknown (__main__.TestStructuralGuard.test_non_list_options_is_unknown) ... ok
+test_real_false_hard_constraint_remains_blocked (__main__.TestStructuralGuard.test_real_false_hard_constraint_remains_blocked) ... ok
+test_single_option_remains_blocked (__main__.TestStructuralGuard.test_single_option_remains_blocked) ... ok
+test_truthy_string_false_hard_constraint_is_unknown (__main__.TestStructuralGuard.test_truthy_string_false_hard_constraint_is_unknown) ... ok
+test_truthy_string_false_objective_is_unknown (__main__.TestStructuralGuard.test_truthy_string_false_objective_is_unknown) ... ok
+test_undefined_decision_enum_remains_unresolved (__main__.TestStructuralGuard.test_undefined_decision_enum_remains_unresolved) ... ok
+test_undefined_information_enum_remains_unresolved (__main__.TestStructuralGuard.test_undefined_information_enum_remains_unresolved) ... ok
+test_unhashable_option_id_is_unknown_before_source_set (__main__.TestStructuralGuard.test_unhashable_option_id_is_unknown_before_source_set) ... ok
+test_valid_no_change_is_preserved (__main__.TestStructuralGuard.test_valid_no_change_is_preserved) ... ok
+test_valid_objective_rebase_is_preserved (__main__.TestStructuralGuard.test_valid_objective_rebase_is_preserved) ... ok
+test_valid_select_is_preserved (__main__.TestStructuralGuard.test_valid_select_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.001s
+
+OK
