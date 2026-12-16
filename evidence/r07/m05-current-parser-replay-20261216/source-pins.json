@@ -1,0 +1,92 @@
+{
+  "base": {
+    "branch": "main",
+    "commit": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
+    "commit_message": "docs(M05): refresh fixture-candidate receipt identity",
+    "ETAT_blob": "2afbb5b463d91fa7fdb0546790891c7b36bc1294"
+  },
+  "consumer": {
+    "pr": 94,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head_branch": "support/m05-projection-contract-bounds-20261215",
+    "head_commit": "5c10589d4ce4f1b090fd0d11d3ca7a5db040137c",
+    "parser_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "parser_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+    "parser_bytes": 19570,
+    "parser_sha256": "81b44ddac543194c8194be7c7e6fc5a1cc080b2d4d954fdbb32fc7c2fd91d57a"
+  },
+  "prior_R07_test_branch": {
+    "branch": "support/r07-m05-parser-consumer-20261216",
+    "commit": "18870a98bd0ff1e913357c06321a940d92503de6",
+    "source_pins_blob": "53c05074467bbaa5af400866ccaba86a6daff697",
+    "test_blob": "b6477766190615a387c805901fabe0ea4b81242d"
+  },
+  "fixtures": {
+    "prior_R07_M04_projection": {
+      "path": "evidence/r07/m05-parser-consumer-20261216/m04-projection-52412.json",
+      "blob": "23ceecb840435bb2d10b76d58b74192d1b6ac917",
+      "bytes": 1150,
+      "sha256": "c7d028656aa73d1de2658e2bb5d2ce3fb5ee155b05141f35026251355ace5a46"
+    },
+    "tested_R07_binder_copy": {
+      "path": "evidence/r07/m05-parser-consumer-20261216/m04-projection-small.json",
+      "blob": "2a2c6d24e9addab625fb6e48e0ee76c2543ef324",
+      "bytes": 1568,
+      "sha256": "56a887eb7242cb7fe28d5344babdcd16ffff4bbce350f95ac2c109c41b7b2196"
+    },
+    "source_pin_claimed_binder_projection": {
+      "claimed_blob": "625dff75b6504ee2163019c08ede64de42f892dc",
+      "claimed_bytes": 1569,
+      "path": null,
+      "source_commit": null,
+      "prior_blob_fetch_result": "HTTP 404 reported in prior R07 provenance receipt; not repeated"
+    },
+    "reconstructed_claimed_binder_projection": {
+      "evidence_path": "m04-projection-small-pinned.json",
+      "bytes": 1569,
+      "git_blob_sha1": "625dff75b6504ee2163019c08ede64de42f892dc",
+      "sha256": "d4d3635f114f55658348abd89e7a1638e55dc6177cec5c2380e70f1c82d02ae1",
+      "construction": "exact 1,568-byte tested copy plus one terminal LF",
+      "json_value_equal_to_tested_copy": true,
+      "byte_identical_to_tested_copy": false,
+      "original_path_and_commit_provenance": "UNKNOWN"
+    },
+    "current_M05_two_segment_fixture": {
+      "path": "evidence/r07/m05-parser-consumer-20261216/m05-fixture.json",
+      "blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+      "bytes": 1141,
+      "sha256": "f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61"
+    }
+  },
+  "execution": {
+    "runtime": "Node.js v22.16.0",
+    "command": "node --experimental-strip-types --test r07-m05-current-parser.test.mjs",
+    "exit_code": 0,
+    "tests": 14,
+    "passed": 14,
+    "failed": 0,
+    "duration_ms": 407.468641,
+    "test_blob": "a0b3e52f754af05a0dcbe2bbc6c2971c50ccf337",
+    "test_sha256": "04651234475fc086fc146a2ab1011d536d0db23f1b5ff172deb69656d844069f",
+    "terminal_blob": "9b38f7873e679b5d40e9683a1ba31882e010779f",
+    "terminal_sha256": "bdd6e70efdcf9f9a445dfaf620d554d00abe51086f53aec102ee12c3a9a0cdd6"
+  },
+  "limits": {
+    "qualified": [
+      "current PR94 parser snapshot identity",
+      "R07 M04 projection consumer compatibility",
+      "source-pinned 1,569-byte projection reconstruction and JSON equivalence",
+      "unknown-field disclosure closure",
+      "oversize, duplicate-query, cross-query omission and out-of-range-page rejection"
+    ],
+    "not_qualified": [
+      "original source path/commit provenance for blob 625dff75b6504ee2163019c08ede64de42f892dc",
+      "receiveConsultation/isProofOpen/toggleProof UI state",
+      "React/Vitest/DOM/renderer/browser/WebKit/Safari/iPhone",
+      "full application E2E, auth, runtime, model, real project, Oracle or Quant"
+    ],
+    "no_change": "No parser/core/product source, PR94, main, ETAT, permission, STOP, service, runtime, cost, activation or real project changed"
+  }
+}
