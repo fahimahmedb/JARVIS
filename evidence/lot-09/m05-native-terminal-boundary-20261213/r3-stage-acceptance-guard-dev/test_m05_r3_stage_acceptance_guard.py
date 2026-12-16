@@ -162,6 +162,11 @@ class StageAcceptanceGuardTests(unittest.TestCase):
         self._write(self.scratch / "sourceHash.txt", ("b" * 64 + "\n").encode(), 994, 987, 0o600)
         self.assertFalse(self.functions["phase_accepted"](self.scratch, "deps"))
 
+    def test_wrong_expected_source_hash_cannot_publish_phase_acceptance(self):
+        accepted = self.functions["publish_acceptance"](self.scratch, "deps", 0, (), "b" * 64)
+        self.assertFalse(accepted)
+        self.assertFalse(self.functions["acceptance_path"](self.scratch, "deps").exists())
+
     def test_missing_root_receipt_is_rejected(self):
         (self.parent / "stage.accepted.json").unlink()
         self.assertFalse(self.verify(self.scratch))
