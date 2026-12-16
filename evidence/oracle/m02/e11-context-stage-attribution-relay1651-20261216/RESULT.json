@@ -1,0 +1,194 @@
+{
+  "cases": [
+    {
+      "id": "stage_counts",
+      "pass": true
+    },
+    {
+      "id": "unsupported_correct",
+      "pass": true
+    },
+    {
+      "id": "stale_same_text",
+      "pass": true
+    },
+    {
+      "id": "presentation_unknown",
+      "pass": true
+    },
+    {
+      "id": "oracle_unknown",
+      "pass": true
+    },
+    {
+      "id": "permutation",
+      "pass": true
+    },
+    {
+      "id": "duplicate",
+      "pass": true
+    },
+    {
+      "id": "position_contrast",
+      "pass": true
+    },
+    {
+      "id": "source_mismatch",
+      "pass": true
+    },
+    {
+      "id": "content_mismatch",
+      "pass": true
+    },
+    {
+      "id": "budget_mismatch",
+      "pass": true
+    },
+    {
+      "id": "pair_mismatch",
+      "pass": true
+    },
+    {
+      "id": "pair_permutation",
+      "pass": true
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "rows": [
+    {
+      "id": "A",
+      "retrieved": [],
+      "presented": [],
+      "correct": true,
+      "citation": null,
+      "oracle": "v2:p"
+    },
+    {
+      "id": "B",
+      "retrieved": [
+        "v2:p"
+      ],
+      "presented": [],
+      "correct": false,
+      "citation": null,
+      "oracle": "v2:p"
+    },
+    {
+      "id": "C",
+      "retrieved": [
+        "v2:p"
+      ],
+      "presented": [
+        "v2:p"
+      ],
+      "correct": false,
+      "citation": null,
+      "oracle": "v2:p"
+    },
+    {
+      "id": "D",
+      "retrieved": [
+        "v2:p"
+      ],
+      "presented": [
+        "v2:p"
+      ],
+      "correct": true,
+      "citation": "v2:p",
+      "oracle": "v2:p"
+    },
+    {
+      "id": "E",
+      "retrieved": [
+        "v1:p"
+      ],
+      "presented": [
+        "v1:p"
+      ],
+      "correct": true,
+      "citation": "v1:p",
+      "oracle": "v2:p"
+    }
+  ],
+  "summary": {
+    "retrieved": 3,
+    "presented": 2,
+    "raw": 3,
+    "counts": {
+      "retrieval": 2,
+      "presentation": 1,
+      "answer": 1,
+      "strict": 1,
+      "UNKNOWN": 0
+    }
+  },
+  "front": [
+    {
+      "id": "A",
+      "source": "v2:p",
+      "content": "same-evidence",
+      "length": 40,
+      "result": "P"
+    },
+    {
+      "id": "B",
+      "source": "v2:p",
+      "content": "same-evidence",
+      "length": 40,
+      "result": "P"
+    },
+    {
+      "id": "C",
+      "source": "v2:p",
+      "content": "same-evidence",
+      "length": 40,
+      "result": "P"
+    },
+    {
+      "id": "D",
+      "source": "v2:p",
+      "content": "same-evidence",
+      "length": 40,
+      "result": "F"
+    }
+  ],
+  "middle": [
+    {
+      "id": "A",
+      "source": "v2:p",
+      "content": "same-evidence",
+      "length": 40,
+      "result": "P"
+    },
+    {
+      "id": "B",
+      "source": "v2:p",
+      "content": "same-evidence",
+      "length": 40,
+      "result": "F"
+    },
+    {
+      "id": "C",
+      "source": "v2:p",
+      "content": "same-evidence",
+      "length": 40,
+      "result": "F"
+    },
+    {
+      "id": "D",
+      "source": "v2:p",
+      "content": "same-evidence",
+      "length": 40,
+      "result": "P"
+    }
+  ],
+  "contrast": {
+    "p": 3,
+    "q": 2,
+    "n": 4,
+    "delta": -0.25,
+    "loss": 2,
+    "repair": 1
+  }
+}
