@@ -1,0 +1,20 @@
+ENV python=3.13.5 sqlite=3.46.1 platform=Linux-6.18.64-x86_64-with-glibc2.41
+SOURCE core.py blob=c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+SUBJECT blob=b26f4456b904b5b249bda7d2eb5d4aed7572ba15 sha256=ba93659a15542946736b2e9012faa026002a886515958203c9b79975610c5716
+FIXED blob=83f4167e0ee63985d22535c0cc809cea439da9d3 sha256=6b0de701917e70e69ce4ee3cbb339af6521e8ca9c77690f1239ffa4926801fe5
+CASE valid_plus_non_submitted_event baseline=PASS subject=PASS fixed=PASS integrity=ok fk=0 result=PASS
+CASE missing_event baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE subject=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE fixed=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE integrity=ok fk=0 result=PASS
+CASE duplicate_submitted_events baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE subject=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE fixed=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE integrity=ok fk=0 result=PASS
+CASE malformed_detail baseline=Refusal:ORIGIN_EVIDENCE_INVARIANT_FAILURE subject=Refusal:ORIGIN_EVIDENCE_INVARIANT_FAILURE fixed=Refusal:ORIGIN_EVIDENCE_INVARIANT_FAILURE integrity=ok fk=0 result=PASS
+CASE null_task baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE subject=PASS fixed=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE integrity=ok fk=0 result=PASS
+CASE null_task_and_null_event baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE subject=PASS fixed=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE integrity=ok fk=0 result=PASS
+CASE valid_plus_null_task baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE subject=PASS fixed=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE integrity=ok fk=0 result=PASS
+CASE two_null_tasks baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE subject=PASS fixed=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE integrity=ok fk=0 result=PASS
+CASE empty_tasks baseline=PASS subject=PASS fixed=PASS integrity=ok fk=0 result=PASS
+CASE literal_none_string baseline=PASS subject=PASS fixed=PASS integrity=ok fk=0 result=PASS
+CASE orphan_event_ignored baseline=PASS subject=PASS fixed=PASS integrity=ok fk=0 result=PASS
+CASE non_submitted_only baseline=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE subject=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE fixed=Refusal:ADMISSION_EVENT_INVARIANT_FAILURE integrity=ok fk=0 result=PASS
+PASS_SCOPE_M03_SENTINEL_SOURCE_SLICE=12/12
+FINDING_SUBJECT_JOIN_NULL_FALSE_PASS=4_CASES_CONFIRMED
+FIXED_CANDIDATE_MATCHES_BASELINE=ALL_CASES
+PACKAGE_TESTS=NOT_RUN TARGET_RUNTIME=UNKNOWN PRODUCT_CODE_CHANGED=NO
