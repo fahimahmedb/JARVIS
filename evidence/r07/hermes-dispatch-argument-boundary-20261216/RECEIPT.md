@@ -7,7 +7,7 @@
 ## Base and ownership
 
 - Evidence-only support branch created from current main HEAD 1bd73702ba8a622f3626773f309a7bc0490bb520.
-- Current ETAT.md blob at that base: e49f69f6700e36824c2325c8f4bee82e36e79f06. No ETAT or product source was changed by this lot.
+- Current ETAT.md blob at that base: b18f737d436a9249d0d9ef293cb5747251a6fde2. No ETAT or product source was changed by this lot.
 - R07 remains an assembler only. M02 owns model/provider validation, M04 owns the document binder, M06 owns the verifier. No source owner was displaced.
 - Prior R07 receipts reused without replay: issue #21 comments 7755404459 and 7755618198.
 
