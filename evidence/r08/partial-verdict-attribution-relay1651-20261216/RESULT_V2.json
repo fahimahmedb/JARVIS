@@ -1,0 +1,40 @@
+{
+  "witness_commit": "62297338215af36abac4244c272a757a925c60e9",
+  "witness_blob": "b839f6452732b92c96d72317d01e807fb09711db",
+  "red_commit": "239fc04c9f1faf28c41c11812752733aced6cc6e",
+  "red_blob": "257c9f1fd9206ab690aeade0a36af16e950499c2",
+  "only_candidate_change": "Array.from(roster).every(validId)",
+  "expected_prefix_verified": true,
+  "execution": "exact GitHub UTF-8 readback in isolated V8 Chat",
+  "elapsed_ms": 2828,
+  "suite": {
+    "status": "PASS",
+    "checks": 142310,
+    "patterns": 20439,
+    "contradictions": 6015,
+    "filters": 80973,
+    "oracleAssignments": 4277934,
+    "triangle72": 2701,
+    "invalidRejected": 16,
+    "coupling": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "sparse": {
+    "rejected": 5,
+    "reasons": [
+      "ROSTER",
+      "ROSTER",
+      "ROSTER",
+      "ROW",
+      "ROW"
+    ]
+  }
+}
