@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-SCRIPT_PATH=$1:-deploy/oracle_m01_repair.sh}
+SCRIPT_PATH=${1:-deploy/oracle_m01_repair.sh}
 bash -n "$SCRIPT_PATH"
 HELPER_PATH=$(mktemp)
 tmp=$(mktemp -d)
