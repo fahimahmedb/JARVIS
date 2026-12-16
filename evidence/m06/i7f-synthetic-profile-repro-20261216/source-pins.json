@@ -1,0 +1,53 @@
+{
+  "repository": "NousResearch/hermes-agent",
+  "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "files": [
+    {
+      "path": "approval/write_approval.py",
+      "blob_sha1": "76fb14d370c610664c522b2bdab23eafeff050a6",
+      "lines": "47-62",
+      "use": "write_approval_enabled and _normalize_enabled executable statements; hermes_cli.config loader and cfg_get are stubbed"
+    },
+    {
+      "path": "tools/file_tools_write_guards.py",
+      "blob_sha1": "b8b7f23320ab7018514819f5af1090ab94e039c0",
+      "lines": "181-254",
+      "use": "protected basename set, _name_key, _protected_instruction_config, _protected_instruction_reason; task path resolution, hosted scope and Hermes-home exemptions are stubbed"
+    },
+    {
+      "path": "tools/skill_lock.py",
+      "blob_sha1": "f410dfa141ae5dec0aee319fc945ebdd38ddac75",
+      "lines": ["39-55", "407-429"],
+      "use": "_WRITEISH_CODE and _code_refusal executable statements; skill lookup and locked roots are synthetic"
+    },
+    {
+      "path": "tools/skill_manager_guards.py",
+      "blob_sha1": "cba3ea7e91b67652ea7b8a4d83710667182282d0",
+      "lines": "226-255",
+      "use": "_locked_guard executable statements; _find_skill and background-review context are stubbed"
+    },
+    {
+      "path": "tools/skill_usage.py",
+      "blob_sha1": "032c17eb0d0a53a83108d66e6ab25df4af208b06",
+      "lines": ["373-390", "601-607"],
+      "use": "_load_usage_strict and is_locked executable statements; usage file redirected to synthetic scratch"
+    }
+  ],
+  "execution": {
+    "command": "python3 -I -B -S repro.py",
+    "python": "3.13.5",
+    "platform": "linux",
+    "euid": 65534,
+    "exit": 0,
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "script_sha256": "f4a29ed2ca1f774c794ea86db660b62578ae9a210c63133ab64c68afcce85701",
+    "run_log_sha256": "5fc352339920eebf0dbe7edc5e3661e110543cd8b17284ff4b94001b56fe9b55"
+  },
+  "limits": [
+    "Fresh source-derived transcription; not the missing earlier script and not a full Hermes package import.",
+    "Config loader, task path resolution, hosted scope, Hermes-home discovery, skill lookup and unrelated imports are stubbed.",
+    "Only a temporary synthetic profile is touched; no effective real HERMES_HOME, real filesystem ownership, ACL, mount or safe-root state is measured."
+  ]
+}
