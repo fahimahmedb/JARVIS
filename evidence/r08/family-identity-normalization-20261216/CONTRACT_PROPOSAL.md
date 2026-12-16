@@ -19,7 +19,7 @@ Le présent challenge est un complément strictement différent : il demande si 
 
 - Astra II `astra2/evidence.py`, blob `137383196ff4c4dc61f27bf937859edf06decdf5` : `Episode` expose `origin: str` (commenté « independent parent, not attempt id ») et `family: str`. `validate_episode` ne contrôle que les types et un prédicat générique de libellé.
 - `transfer()` vérifie que chaque `origin` est nouveau et que chaque `family` n'appartient pas à discovery. Il n'avait pas de set de familles déjà rencontrées dans le holdout ; ce contre-exemple de doublon familial a été exécuté et confirmé par M06.
-- Le candidat combiné R08, reçu blob `11ad50f321d828ed145747cf87531bb5846b1445`, ajoute une unicité de chaîne exacte et combine le garde familial avec la suppression du p conditionnel en cas de perte-VETO. Son runner blob `ee260230590870b1ba6f9e0706615378f02e3c8e` rapporte 8/8 PASS. Il conserve explicitement l'alias de casse `holdout-family` / `HOLDOUT-FAMILY` comme contre-exemple.
+- Le candidat combiné R08, reçu initial blob `11ad50f321d828ed145747cf87531bb5846b1445` ; addendum final blob `63188f19695b01a5e2e89d9d67636b0eaf839576`, ajoute une unicité de chaîne exacte et combine le garde familial avec la suppression du p conditionnel en cas de perte-VETO. Son runner blob `ee260230590870b1ba6f9e0706615378f02e3c8e` rapporte 8/8 PASS. Il conserve explicitement l'alias de casse `holdout-family` / `HOLDOUT-FAMILY` comme contre-exemple.
 - La stratégie M02-TI actuelle, blob `c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0`, exige des partitions par famille mais ne définit pas dans le texte consulté un namespace canonique, un registre d'affectation, une source de lignée ni un régime de custody.
 
 ## Résultat du challenge de normalisation
