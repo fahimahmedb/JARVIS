@@ -95,11 +95,11 @@ if has_expanded_guard_reference "$tmp/jarvis-oracle.service"; then
     echo 'FAIL_CANDIDATE_HAS_EXPLICIT_QUANT_ACTIVATION_REFERENCE'
     exit 1
 fi
-echo 'CANDIDATE_NO_EXPLICIT_QUANT_ACTIVATION_REFERENCE=PASS'
+echo 'CAANDIDATE_NO_EXPLICIT_QUANT_ACTIVATION_REFERENCE=PASS'
 
 assert_trigger_gap_and_blocked() {
     local directive=$1 value=$2 fixture
-    fixture=$(mktemp "$tmp/trigger-negative.XXXXXX")
+    fixture=$(mktemp "$tmp/trigger-negative.XXXXXX)")
     insert_unit_lines "$tmp/jarvis-oracle.service" "$fixture" "$directive" single "$value"
     if has_prior_guard_reference "$fixture"; then
         echo "FAIL_PRIOR_GUARD_UNEXPECTEDLY_DETECTED $directive $value"
@@ -120,7 +120,7 @@ done
 echo 'TRIGGER_LIST_VALUE_COUNTEREXAMPLES=4/4_PRIOR_GUARD_GAP_AND_EXPANDED_GUARD_BLOCKED'
 
 for directive in OnFailure OnSuccess; do
-    repeated=$(mktemp "$tmp/repeated.XXXXXX")
+    repeated=$(mktemp "$tmp/repeated.XXXXXX)")
     insert_unit_lines "$tmp/jarvis-oracle.service" "$repeated" "$directive" repeated
     if has_prior_guard_reference "$repeated" || ! has_expanded_guard_reference "$repeated"; then
         echo "FAIL_REPEATED_TRIGGER_GUARD $directive"
@@ -135,7 +135,7 @@ for directive in OnFailure OnSuccess; do
     fi
     rm -f -- "$continued"
 done
-echo 'REPEATED_TRIGGER_NEGATIVES=2/2_BLOCKEDg
+echo 'REPEATED_TRIGGER_NEGATIVES=2/2_BLOCKED'
 echo 'CONTINUED_TRIGGER_NEGATIVES=2/2_BLOCKED'
 
 for directive in OnFailure OnSuccess; do
