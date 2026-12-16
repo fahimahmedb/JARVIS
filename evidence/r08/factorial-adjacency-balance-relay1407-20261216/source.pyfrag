@@ -1,0 +1,51 @@
+from random import Random
+from itertools import product
+
+def require(condition, reason="unrepresentable"):
+    if not condition:
+        raise ValueError(reason)
+
+def natural(x):
+    return type(x) is int and 0 <= x <= 10**9
+
+def label(x):
+    return type(x) is str and 0 < len(x) <= 256 and bool(x.strip())
+
+def fits(remaining, reserve, cost):
+    """Tokens, calls, wall ms, all inclusive of coordination. No implied conversion."""
+    require(
+        all(
+            type(v) is tuple and len(v) == 3 and all(map(natural, v))
+            for v in (remaining, reserve, cost)
+        )
+    )
+    return all(r >= s + c for r, s, c in zip(remaining, reserve, cost))
+
+def design(cases, factors, seed):
+    """Randomized complete within-case factorial, balanced positions within full
+    blocks. Each case is (assigned id, parent id, invariant digest, envelope).
+    One family/cache stratum per invocation. Never send this table to the model."""
+    require(
+        type(cases) is tuple
+        and 1 <= len(cases) <= 2000
+        and type(factors) is tuple
+        and 1 <= len(factors) <= 3
+        and all(map(label, factors))
+        and len(set(factors)) == len(factors)
+        and natural(seed)
+    )
+    rng = Random(seed)
+    cells = list(product((0, 1), repeat=len(factors)))
+    n = len(cells)
+    planned = {}
+    for i, (case, parent, pin, cap) in enumerate(cases):
+        require(all(map(label, (case, parent, pin))) and case not in planned)
+        require(fits(cap, (0, 0, 0), (0, 0, 0)) and all(cap))
+        if i % n == 0:
+            rng.shuffle(cells)
+            offsets = list(range(n))
+            rng.shuffle(offsets)
+        j = offsets[i % n]
+        planned[case] = (parent, pin, cap, tuple(cells[j:] + cells[:j]))
+    return dict(factors=factors, planned=planned)
+
