@@ -1,0 +1,9 @@
+Python 3.13.5 Linux 6.18.64 x86_64
+SOURCE_SHA256_OK memory=0e2f768df3568bbf23a7bad379829529b1ed26b5f32992616d59ed1399ebc909 reader=3b9f240ba30c8bef82184677ef6bd59dece08749fa447343eca5e8e52759cce7
+PASS current_size_utf8 bytes=661023 completed_pages=47 GET=115 refused_attempts=0 refs=94 trees=7 blobs=7 commits=7 full_coverage=True
+PASS ascii_limit bytes=770048 completed_pages=53 GET=127 refused_attempts=0 refs=106 trees=7 blobs=7 commits=7 full_coverage=True
+PASS utf8_guaranteed_limit bytes=769910 completed_pages=53 GET=127 refused_attempts=0 refs=106 trees=7 blobs=7 commits=7 full_coverage=True
+PASS utf8_guaranteed_limit_plus_one bytes=769911 completed_pages=53 GET=128 refused_attempts=1 refs=107 trees=7 blobs=7 commits=7 full_coverage=False
+PASS utf8_same_bytes_as_ascii_limit bytes=770048 completed_pages=53 GET=128 refused_attempts=1 refs=107 trees=7 blobs=7 commits=7 full_coverage=False
+PASS_SCOPE_CACHE_UTF8_BOUNDED_SYNTHETIC_GET_5_OF_5; no live GET, package, token, native runtime or promotion
+exit=0
