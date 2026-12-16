@@ -14,7 +14,8 @@ Le parseur M05 courant a passé dix cas ciblés sur ses limites de projection, s
 - Parseur M05 testé, blob Git exact : `52728b0d74aa43760636970346a125f04741cfd2`.
 - Fixture M04 synthétique, blob Git exact : `979100eaf07db4b9183ea510e83e01c0e26cbf1e`.
 - Harness ciblé : `m05-current-parser.challenge.test.mjs`, SHA-256 `f75888de0e531c0bb5ddf32f087ef060a69805dd16d44dd14cb1ff256ea1da08`.
-- Sortie : `m05-current-parser.challenge.log`, SHA-256 `a50059d9dca4dc590f1b62da2a28fb6cebbf3cb67ed9ab55c2edc92c8a1f8ba1`.
+- Résumé du run : `m05-current-parser.challenge.log`, SHA-256 `5012f1c1af2364cef2bdefb99c4a9a8f5b3c9068e5a899df19e8c6c9aef9b3ea`.
+- Sortie TAP complète de l'exécution locale : SHA-256 `a50059d9dca4dc590f1b62da2a28fb6cebbf3cb67ed9ab55c2edc92c8a1f8ba1` (le fichier commité est un résumé, pas la sortie TAP complète).
 
 ## Exécution
 
