@@ -1,0 +1,14 @@
+PYTHON=Python 3.13.5
+PLATFORM=Linux 6.18.64 x86_64 GNU/Linux
+COMMAND=python3 -I -B -S challenge.py
+EXIT=1
+Traceback (most recent call last):
+  File "/mnt/data/ti03-evidence/challenge.py", line 190, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/ti03-evidence/challenge.py", line 159, in main
+    actual = decide(case)
+  File "/mnt/data/ti03-evidence/challenge.py", line 115, in decide
+    if case.get("selected_option") not in option_ids:
+                                          ^^^^^^^^^^
+NameError: name 'option_ids' is not defined. Did you mean: 'options'?

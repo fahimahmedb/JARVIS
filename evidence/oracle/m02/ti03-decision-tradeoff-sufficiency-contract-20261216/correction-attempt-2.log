@@ -1,0 +1,12 @@
+PYTHON=Python 3.13.5
+PLATFORM=Linux 6.18.64 x86_64 GNU/Linux
+COMMAND=python3 -I -B -S challenge.py
+EXIT=1
+Traceback (most recent call last):
+  File "/mnt/data/ti03-evidence/challenge.py", line 191, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/ti03-evidence/challenge.py", line 161, in main
+    assert actual == case["expected"], (case["id"], actual, case["expected"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('N14', 'BLOCK_UNTARGETED_PREMORTEM', 'BLOCK_UNJUSTIFIED_NO_CHANGE')

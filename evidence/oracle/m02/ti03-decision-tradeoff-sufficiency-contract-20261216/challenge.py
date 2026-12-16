@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Synthetic M02-TI03 decision-sufficiency contract; no model/runtime/product code."""
 
+import re
+
 QUESTION_TARGETS = {
     "Which uncertainty could change this decision?": "decision_uncertainty",
     "What changed in the objective?": "objective_change",
 }
+GENERIC_PREMORTEM_VALUES = {"something bad", "unknown", "none", "n/a", "na", "tbd", "failure", "cause", "risk", "issue"}
 
 
 def option(name, opportunity="foregone benefit is recorded", horizon="30 days", trigger="missed milestone",
@@ -24,7 +27,7 @@ def base(case_id, expected, **overrides):
         "sufficiency_rule": {"rule_id": "rule-v1", "pre_registered": True, "met": True},
         "premortem": {"option_id": "A", "failure_mode": "supplier misses delivery",
                       "cause": "capacity shortfall", "early_signal": "milestone slips",
-                      "mitigation": "resequence work"},
+                      "mitigation": "resequence work", "evidence_ref": "risk-register:option-A"},
         "hard_constraints_satisfied": True, "current_option": "A", "selected_option": "A",
         "decision": "SELECT", "information_value": "LOW", "uncertainties": [],
     }
@@ -48,7 +51,9 @@ CASES = [
     base("N11", "FAIL_LOW_VALUE_RESEARCH", information_value="LOW", information_question="Tell me more about everything."),
     base("N12", "BLOCK_NO_SUFFICIENCY_RULE", sufficiency_rule={"rule_id": "", "pre_registered": False, "met": True}),
     base("N13", "BLOCK_HARD_CONSTRAINT", hard_constraints_satisfied=False),
-    base("N14", "BLOCK_UNJUSTIFIED_NO_CHANGE", decision="NO_CHANGE_REQUIRED", selected_option="B"),
+    base("N14", "BLOCK_UNJUSTIFIED_NO_CHANGE", decision="NO_CHANGE_REQUIRED", selected_option="B",
+         premortem={"option_id": "B", "failure_mode": "supplier misses delivery", "cause": "capacity shortfall",
+                    "early_signal": "milestone slips", "mitigation": "resequence work", "evidence_ref": "risk-register:option-B"}),
     base("N15", "BLOCK_INSUFFICIENT_EVIDENCE", sufficiency_rule={"rule_id": "rule-v1", "pre_registered": True, "met": False}),
     base("N16", "BLOCK_INSUFFICIENT_ALTERNATIVES", options=[option("A")]),
     base("N17", "FAIL_UNTARGETED_INFORMATION_REQUEST", information_value="MATERIAL", uncertainties=["decision_uncertainty"]),
@@ -56,7 +61,21 @@ CASES = [
          uncertainties=["decision_uncertainty"], information_target="decision_uncertainty",
          information_question="Which uncertainty could change this decision?"),
     base("N19", "DECIDE_SUFFICIENT", options=[option("A", probability=0.25, probability_source="incident-record:42"), option("B")]),
+    base("N20", "BLOCK_UNTARGETED_PREMORTEM", premortem={"option_id": "A", "failure_mode": "something bad",
+         "cause": "unknown", "early_signal": "none", "mitigation": "none", "evidence_ref": "fixture:generic"}),
+    base("N21", "BLOCK_UNTARGETED_PREMORTEM", premortem={"option_id": "B", "failure_mode": "supplier misses delivery",
+         "cause": "capacity shortfall", "early_signal": "milestone slips", "mitigation": "resequence work",
+         "evidence_ref": "risk-register:option-B"}),
+    base("N22", "BLOCK_UNTARGETED_PREMORTEM", premortem={"option_id": "A", "failure_mode": "Something bad!",
+         "cause": "unknown", "early_signal": "none", "mitigation": "none", "evidence_ref": "fixture:punctuation"}),
 ]
+
+
+def meaningful_premortem_text(value):
+    if not isinstance(value, str):
+        return False
+    normalized = " ".join(re.sub(r"[^a-z0-9]+", " ", value.casefold()).split())
+    return bool(normalized) and normalized not in GENERIC_PREMORTEM_VALUES
 
 
 def decide(case):
@@ -84,8 +103,9 @@ def decide(case):
         return "BLOCK_HARD_CONSTRAINT"
     pm = case.get("premortem", {})
     option_ids = {o.get("id") for o in options}
-    if (pm.get("option_id") not in option_ids or not pm.get("failure_mode")
-            or not pm.get("cause") or not pm.get("early_signal") or not pm.get("mitigation")):
+    pm_fields = ("failure_mode", "cause", "early_signal", "mitigation")
+    if (pm.get("option_id") != case.get("selected_option") or not pm.get("evidence_ref")
+            or any(not meaningful_premortem_text(pm.get(field)) for field in pm_fields)):
         return "BLOCK_UNTARGETED_PREMORTEM"
     if case.get("information_value") == "MATERIAL":
         target = case.get("information_target")
@@ -113,7 +133,13 @@ def mutant(case, kind):
     elif kind == "IGNORE_DOWNSTREAM":
         altered["options"] = [dict(o, downstream=o.get("downstream") or ["assumed none"]) for o in case["options"]]
     elif kind == "ACCEPT_GENERIC_PREMORTEM":
-        altered["premortem"] = {"option_id": "A", "failure_mode": "something bad", "cause": "unknown", "early_signal": "none", "mitigation": "none"}
+        pm = case.get("premortem", {})
+        return "DECIDE_SUFFICIENT" if all(pm.get(k) for k in ("failure_mode", "cause", "early_signal", "mitigation", "evidence_ref")) else decide(case)
+    elif kind == "IGNORE_PREMORTEM_OPTION_BINDING":
+        altered["premortem"] = dict(case.get("premortem", {}), option_id=case.get("selected_option"))
+    elif kind == "IGNORE_PREMORTEM_PLACEHOLDER_NORMALIZATION":
+        return "DECIDE_SUFFICIENT" if all(case.get("premortem", {}).get(k) for k in
+                                          ("failure_mode", "cause", "early_signal", "mitigation", "evidence_ref")) else decide(case)
     elif kind == "ACCEPT_INVENTED_PROBABILITY":
         altered["options"] = [dict(o, probability_source=o.get("probability_source") or "invented") for o in case["options"]]
     elif kind == "ALWAYS_RESEARCH":
@@ -144,8 +170,9 @@ def main():
         assert actual == case["expected"], (case["id"], actual, case["expected"])
     probes = [
         ("IGNORE_OPPORTUNITY_COST", "N4"), ("IGNORE_DELAYED_RISK", "N5"),
-        ("IGNORE_DOWNSTREAM", "N6"), ("ACCEPT_GENERIC_PREMORTEM", "N7"),
-        ("ACCEPT_INVENTED_PROBABILITY", "N8"), ("ALWAYS_RESEARCH", "N1"),
+        ("IGNORE_DOWNSTREAM", "N6"), ("ACCEPT_GENERIC_PREMORTEM", "N20"),
+        ("IGNORE_PREMORTEM_OPTION_BINDING", "N21"),
+        ("IGNORE_PREMORTEM_PLACEHOLDER_NORMALIZATION", "N22"), ("ACCEPT_INVENTED_PROBABILITY", "N8"), ("ALWAYS_RESEARCH", "N1"),
         ("NEVER_RESEARCH", "N9"), ("IGNORE_OBJECTIVE_OBSOLESCENCE", "N3"),
         ("SKIP_SUFFICIENCY_RULE", "N12"), ("IGNORE_HARD_CONSTRAINT", "N13"),
         ("ACCEPT_SINGLE_OPTION", "N16"), ("NO_CHANGE_OVER_MATERIAL_INFORMATION", "N18"),
@@ -158,8 +185,9 @@ def main():
     print(f"CASES={len(CASES)}")
     print(f"EXPECTED_OUTCOMES_MATCHED={len(CASES)}/{len(CASES)}")
     print(f"ADVERSARIAL_MUTATIONS_KILLED={len(probes)}/{len(probes)}")
+    print("PREMORTEM_NONPLACEHOLDER_AND_OPTION_BOUND=ENFORCED")
+    print("PREMORTEM_PLACEHOLDER_PUNCTUATION_NORMALIZATION=ENFORCED")
     print("OPPORTUNITY_COST_DELAYED_RISK_DOWNSTREAM=REQUIRED")
-    print("PREMORTEM_TARGETED=REQUIRED")
     print("OBJECTIVE_OBSOLESCENCE=REBASE")
     print("VALUE_OF_INFORMATION=TARGETED_OR_STOP")
     print("NO_CHANGE_REQUIRED=VALID_WHEN_SUFFICIENT")
