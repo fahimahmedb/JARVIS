@@ -1,0 +1,26 @@
+# M04 — cache documentaire : régression consommateur et correction minimale de fixtures (16 décembre 2026)
+
+**Verdict : PASS_SCOPE_M04_CACHE_CONSUMER_MAINTAINED_TESTS_8_OF_8 / PASS_SCOPE_25_OF_25_SYNTHETIC_PROJECTION_ROWS_71_OF_128_CALLS / PARK_NATIVE_REGISTRY_AND_REAL_ADMISSION / NO_PROMOTION.**
+
+## Sujet
+Base candidate `aa9efd3e03d226e6ff78ee88270ecd0d8b41492b`, original `m04/document-page-cache-budget-refresh-20261216` intact. Main observé `ac0f098d81e931ec647296857dd318aac7a87965`. Reçu lecteur précédent [14/14](https://github.com/fahimahmedb/JARVIS/blob/bcb9800a3595717b84a0cf306da5766543fab3ed/evidence/oracle/m04/maintained-reader-suite-20261216-relay1335/RECEIPT.md) non rejoué. Onze fichiers exacts transférés et hashés 11/11, manifeste dans [materialize_consumer.py](materialize_consumer.py). Producteur lecteur `2f217d42895268b0c5db85541fe0c1342349d387`, contrôleur `b0c5134c6f6ba021173e894953e874b3056a29ab`, binder candidat M06 `c23e7d688a330862a7617a2e52765e6b1a83c19a`. Aucun changement à ces trois blobs ni à M03/M06.
+
+## Trois phases réellement exécutées
+Mac macOS 12.7.6, Python 3.13.7, Apple Git 2.37.1 ; scratch privé, env -i, HOME/TMPDIR privés, Git protocole réseau désactivé, aucune clé réelle. `python3 -I -S -B materialize_consumer.py` puis `env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=<scratch>/home TMPDIR=<scratch>/tmp LANG=C GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 python3 -I -S -B run_consumer.py` (logs distincts).
+1. RED sans modification : 6 méthodes maintenues, 14 erreurs (sous-tests inclus), 7.011 s, exit 1. Toutes les erreurs `NATIVE_DOCUMENT_CAS_UNAVAILABLE` : ancienne NativeDouble sans restore_registration ; le binder refuse correctement. Aucun verdict d'échec de contenu de mission.
+2. Fixture uniquement : adaptation du double single-thread au contrat CAS identity/scoped déjà décrit par M06, plus deux contrôles (absence CAS refuse avant enregistrement ; identité différente refuse sans modifier l'entrée). Aucun garde produit modifié ni admission contournée. 8 méthodes, 6 PASS, 2 échecs de comptage, 0 erreur, 14.333 s, exit 1. Observé 9 != 11 et 71 != 107. Avant exécution finale, les nouveaux comptes sont dérivés du contrat de cache : 2 lectures d'une source => 4 HEAD + 1 commit + 1 blob + 3 arbres = 9 ; 25 lectures de sept sources => 50 HEAD + 7 commits + 7 blobs + 7 arbres = 71. Les 107/11 sont anciennes attentes de test, pas une nouvelle mesure de référence.
+3. GREEN : mise à jour des deux attentes et de leurs ventilations, ajout de l'assertion <=128, aucun retrait des 25 oracles indépendants de contenu ni des contrôles de révocation, scope ou cleanup. 8/8 PASS, 0 échec/erreur/skip, 13.416 s, exit 0. Terminal : `PASS_CURRENT_COMPOSITION_CHILDREN=9 HEAD=4 COMMIT=1 BLOB=1 TREE=3 ZERO_EXTRA_AFTER_REVOKE` ; `PASS_CURRENT_BUDGET independent_rows=25/25 children=71 head=50 commit=7 blob=7 tree=7 remaining=57 warm_stop=PASS`.
+
+## Correction maintenue, test-only
+- `tests/test_m04_projection_controller.py` : `c866f6f65bff21f01abed3d7513b81d9db1de047` -> fixture-only `2d80d860959d7b30113b7a54cbfd0bf507c500c6` -> final `a98b2df4a4f84367f0e97fc4d358eeb48ceea913`, commit `484d06ade98352615e81f796c8045f681980e379`.
+- `tests/test_m04_mission_budget.py` : `d121edabb9377af46eea9ad3a157428781b7ae31` -> `7c2f522dad29ba7aa74f07b54816f2c66f6ae93c`, commit `1c123d2b93835aa41e7779070c1a0716aad07d95`.
+- Les deux fichiers distants correspondent byte-for-byte aux fichiers finaux exécutés. Patchs séquentiels [fixture CAS](consumer-cas-fixture.patch) (blob `8cf74a68ca3544cfa7141cfc5044b36ae6373398`), [comptage](consumer-cache-count.patch) (blob `cf4830c9e9093ff462e14e36f62c285b7414380b`). Le double n'est ni une implémentation native, ni une preuve de verrou ou d'exclusivité.
+
+## Preuves primaires
+- [RED](consumer-red.log) blob `55965058ec7b04e289dac78a1b3573a9c030557c`, SHA256 `06c1a30d0ab1d500cb2e2a6bdc51fbf59a7bfe5f7ac1e3d797c3825e3b735910`.
+- [Fixture RED](consumer-fixture.log) blob `3492d52053f2c88c193b3d4a9717d34b285a1b0e`, SHA256 `f38a42c37aae3175c5af8df86a32d00e8e38147860367d292c91a5a396670ba5`.
+- [GREEN](consumer-green.log) blob `516922802149ee318001120ecaead55cf311ea24`, SHA256 `d0ffe1a32add98577bdc2016b704110883c6463554c6eeb56922f9342b7eed2c`.
+- [Runner](run_consumer.py) blob `d646affeb758de2068be7cd97d35d87ba3e53c15`; [manifeste](materialize_consumer.py) blob `ad08d19e394df575f87e405bc5384701bf4d9d91`. Tous les artefacts publiés re-lus et comparés aux octets locaux.
+
+## Portée et prochaine action
+Les 25 lignes sont synthétiques sur les sept formes historiques du test, pas le corpus T03 courant. Processus locaux de faux gh comptabilisés, token littéral synthetic-only ; aucun réseau applicatif, vrai gh/credential, natif Hermes, vrai M03/Store cycle, Oracle, Quant, projet réel, installation, coût ou activation. Aucun main/ETAT, PR, rebase, merge ou permission modifié. STOP réels non levés ; C2 STOP/NON_EXECUTED, T03 NON_EXECUTED, T04 BLOCK_REAL_M04_ADMISSION, N4/N5 BLOCK et BLOCK_M04_SOURCE_READER_COMPATIBILITY inchangés. Activité ancien chat UNKNOWN. Suite utile : tests consommateurs de récupération et HEAD drift sur mêmes sources exactes, revue distincte et réconciliation du candidat avant intégration ; pas de claim native.
