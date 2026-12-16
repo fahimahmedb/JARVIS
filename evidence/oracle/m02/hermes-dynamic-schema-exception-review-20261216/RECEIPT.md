@@ -70,7 +70,7 @@ The R07 exact-registry integration witness (branch `support/r07-hermes-arg-valid
 ## Decision
 
 - `FINDING_DYNAMIC_SCHEMA_EXCEPTION_FAIL_OPEN`: confirmed in the pinned source.
-- `NO_CURRENT_STOCK_MCP_PLUGIN_CALLOUT_FOUND`: no current stock third-party registration using the callback was found in the inspected source/search.
+- `NO_CURRENT_STOCK_MCP_PLUGIN_CALLSITE_FOUND`: no current stock third-party registration using the callback was found in the inspected source/search.
 - `PARK_UPSTREAM_FIX_AND_REGRESSION_TEST`: no Hermes upstream patch or JARVIS adapter patch is made in this M02 evaluation-only lot. If a current external registration adopts the callback, require a regression that proves a raising override falls back to the static closed schema or refuses before handler invocation.
 - `UNKNOWN_PROVIDER_RUNTIME_ENFORCEMENT`: image/video provider enforcement remains outside this static review.
 - `C2 NON_EXECUTED`: unchanged. No masked work, model, Hermes runtime, provider/model API, credential, Oracle, Quant, or real project was accessed or executed. GitHub source and metadata reads were the only external access.
