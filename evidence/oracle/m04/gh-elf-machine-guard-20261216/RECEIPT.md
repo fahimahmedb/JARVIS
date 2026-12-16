@@ -53,3 +53,11 @@ Date : 16 décembre 2026.
 - Result: PASS_AARCH64_MAPPING_AND_UNKNOWN_ARCH_FAIL_CLOSED.
 - This validates the mapping logic only. It is not a real ARM64 runtime or Oracle test.
 - Updated terminal blob: 4338e39d358cc614281302324f9294257e04bf88.
+
+## Final reconciliation at receipt update
+
+- Main HEAD observed: 3a151ae8f0a443856cd196977e95da43531126d8; ETAT blob d1dfec85abfdfdbcb85b4b66a3a20f21042f78f0; main jarvis/github_document.py blob 13b895e77c469aac565068a063cf4ee0d8c9cd27.
+- Branch HEAD before this receipt-only update: 436824d40a077cb7893c077a84312cbe163bf97a. Compare main → branch: 20 ahead / 197 behind, diverged; merge-base 715342880a4d19e0a11e8ceb84bdecfac326f963.
+- Candidate source blob da81309ce41adb77a47cd56d13b2ccf38c41e552 and maintained test blob b57c6f87709d524222cb4468789af0af7dd1ded1 remain unchanged. Updated terminal blob 4338e39d358cc614281302324f9294257e04bf88.
+- The 30/30 OWNER LIVE / reader / setid receipt was independently re-opened: branch HEAD 95d7f227ace9d58e417dfabaad2e2805b3e07e9c, receipt blob 4f58b7df69fea47bad3fc3481ee3598a3d0b190e, terminal blob a922f95a07dc5041137d15692586ba7ba509b497, SHA256SUMS blob c08e30ea56393047921b3aa69eeaea975d863b4c. It is not evidence for this ELF candidate: its github_document.py pin is the main blob 13b895e77c469aac565068a063cf4ee0d8c9cd27, on macOS, without Linux loader tests.
+- No ETAT.md update made for this machine-guard lot; consolidation remains coordinator-only. No rebase, PR, merge or promotion.
