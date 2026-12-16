@@ -150,7 +150,7 @@ def main():
     # The same syntactic aliases are not normalized by the handler; they remain distinct literals.
     assert _request(grant, {**base, "find_many": ["OWNER", "owner"]}) == "fixture.md"
 
-    print("RUNTIME=CPython-source-slice")
+    print(f"RUNTIME=CPython-source-slice")
     for name, value in source_hashes.items():
         print(f"SOURCE_FRAGMENT_SHA256={name}:{value}")
     print(f"MAX_DOCUMENT_SEGMENTS={MAX_DOCUMENT_SEGMENTS}")
