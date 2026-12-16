@@ -1,0 +1,66 @@
+# M03 T7 — quarantine d'un bail ambigu sur STOP/RESUME
+
+Date : 16 décembre 2026  
+Verdict : `PASS_SCOPE_M03_T7_STOP_RESUME_QUARANTINE_DEV` / `PARK_T7_FULL_ADOPTION_PENDING_LEASE_EXPIRY_AND_PROTECTED_EFFECT_RECONCILIATION` / `BLOCK_LOCAL_CORE_TESTS_NOT_EXECUTED`
+
+## Identité et portée
+
+- Branche DEV : `m03/t7-stop-resume-quarantine-dev-20261216`.
+- Base exacte : main `145d75fae0bf186dba8513878f3a77cf1e903da2`.
+- Aucun merge, déploiement, activation, effet réel, accès Oracle/Quant ou modification d'un STOP externe.
+- Correction limitée au chemin `Store.stop(value=True)` : une tâche LEASED devient `BLOCK` avec motif explicite, au lieu de redevenir `PENDING`.
+- Le statut `BLOCK` existe déjà dans le schéma. Aucun statut, table, file, ledger ou API supplémentaire n'est ajouté.
+
+## Preuves source
+
+À la base main :
+- `jarvis/core.py` : blob `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`.
+- `tests/test_core.py` : blob `0303c29c02013be95ea3c1a92c299d8961d25855`.
+- `jarvis/dashboard.py` : blob `f98d86959471532eaa6b1e2e0c7d3be8b6b719ce`.
+
+PR99 reste OPEN/DRAFT, HEAD `a1b8c0c180a0661059223985c967eef91091ef9b`, `jarvis/core.py` blob `287a1b9677028362e1f81f05ed6c474952ae3080`. Comparaison exacte des corps de méthodes entre main et PR99 : `stop`, `claim`, `finish`, `run_once` byte-identiques. PR99 modifie d'autres parties de `core.py` (validation d'escalade et admission) mais ne touche pas ces méthodes ; il ne modifie pas `tests/test_core.py`. Le delta M03 reste séparé au niveau des méthodes, sans présumer du résultat d'un futur merge.
+
+La dashboard M05 affiche le statut brut et compte `BLOCK + PARK` comme blocages, mais pas `UNKNOWN`. Le patch réutilise donc `BLOCK` avec le motif `STOP_EFFECT_OUTCOME_UNKNOWN`, sans modifier la surface M05.
+
+## Correction DEV
+
+Dans `Store.stop`, uniquement lorsque `value=True` :
+- les tâches actuellement `LEASED` dans le périmètre du STOP passent à `BLOCK` ;
+- `owner` et `lease_until` sont effacés ;
+- `generation` est incrémentée, invalidant le bail du worker ;
+- `reason='STOP_EFFECT_OUTCOME_UNKNOWN'` est conservé ;
+- `RESUME` ne remet pas ces tâches en file.
+
+Les tâches déjà terminées et leurs reçus sont préservés. Un STOP de projet ne bloque pas les autres projets. Un STOP global conserve son verrou global pendant qu'il est actif.
+
+Fichiers modifiés :
+- `jarvis/core.py` : blob `4d34003bc6218bf993a6ebe2a93743733f6a1cf5`.
+- `tests/test_core.py` : blob `57cc43a41a8cb89f79dcac57ae86bfb9c5503cbe`.
+
+Les deux tests STOP existants sont ajustés : le test global exige le refus du worker périmé et l'absence de nouvelle claim après RESUME ; le test projet exige que B continue, tandis que A reste bloquée après RESUME.
+
+## Témoin ciblé exécuté
+
+- Script : blob `4c18dd7b5aea2046d32f5fd99a0e663a8921d5f7`, SHA-256 `1d275b0e8d31b7928186fb2bc1312451c893659b91164e526a93a7fae4f312db`.
+- Terminal : blob `6d739f81953c19f3883ed46a9493927939ad358d`, SHA-256 `5230044cc135118f6cd30aab2c1f637bda005078a660059541691ed4cce69e5e`.
+- Runtime : CPython 3.13.5.
+- Commande : `python -I -S -B m03_t7_stop_quarantine_witness.py`.
+- Résultat : 4/4 PASS, exit 0.
+- Cas : reproduction du double claim avec l'ancien SQL ; quarantaine globale ; quarantaine limitée au projet avec B encore sélectionnable ; invalidation du worker périmé et préservation d'un reçu antérieur.
+
+Le témoin est un modèle SQLite réduit utilisant le SQL de transition STOP et une sélection PENDING simplifiée, avec un ledger d'effet synthétique. Il ne charge pas le package produit et ne constitue pas un test de bout en bout.
+
+## Challenge et limites
+
+- **Contre-exemple conservateur :** un bail LEASED peut être bloqué même si aucun effet n'a commencé. Le Store ne possède pas de preuve durable permettant de distinguer « effet non commencé » de « effet réalisé sans reçu ». Le choix fail-closed réduit donc la vivacité ; aucune réadmission automatique n'est autorisée.
+- **Autre chemin T7 toujours ouvert :** `Store.claim` remet encore à `PENDING` un bail expiré lorsque le plafond de tentatives n'est pas atteint. Ce chemin peut également réadmettre un effet ambigu. Il n'est pas modifié ici ; le corriger proprement exige un contrat de réconciliation/idempotence ou une preuve durable que l'effet n'a pas commencé.
+- Le test `tests/test_core.py` modifié n'a pas été exécuté dans ce runtime ; le checkout complet et la suite package ne sont pas disponibles ici. Aucun `py_compile` du package ni test complet n'est revendiqué.
+- `PARK_T7_ADOPTION` reste donc en vigueur pour le jalon T7 complet, malgré la fermeture du seul chemin STOP/RESUME dans ce candidat DEV.
+
+## Vérification du diff
+
+Au HEAD de main `145d75fae0bf186dba8513878f3a77cf1e903da2`, la branche est 4 commits ahead / 0 behind. Diff exact : `jarvis/core.py`, `tests/test_core.py`, `witness.py`, `terminal.log`, `RECEIPT.md`. Aucun `ETAT.md`, MANDAT, AGENTS, ROADMAP, modèle, dashboard ou configuration runtime modifié.
+
+## Prochaine action
+
+Faire exécuter `tests/test_core.py` puis la suite package dans un checkout isolé, challenger le chemin de lease-expiry et obtenir une revue indépendante. Ne pas merger ni promouvoir avant ces gates. Ne jamais réadmettre automatiquement une tâche BLOCK sans preuve de réconciliation de son effet.
