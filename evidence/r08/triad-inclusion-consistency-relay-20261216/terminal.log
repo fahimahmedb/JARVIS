@@ -1,0 +1,17 @@
+blob=6b6931b60339a62faf1b6ff039c0e7940cd9f62f
+sha256=97b44692b98556879d3cbb05c3677bddc621986758814ec4f07532619b58eb76
+platform=Linux-6.18.64-x86_64-with-glibc2.41
+command=python3 -I -B -S witness.py
+start=2026-12-16T12:36:06.877070+00:00
+finish=2026-12-16T12:36:07.094283+00:00
+duration_ns=217198106
+PASS complete grid oracle: 330 atom laws; 329 distinct feasible margins; 15625 margin tuples
+PASS positive-definite covariance cannot rescue incompatible triad: (Fraction(1, 20), Fraction(7, 20), Fraction(7, 20))
+PASS pairwise positive, triple simultaneous observation impossible
+PASS two positive controls
+PASS malformed or invalid margins: 5
+PASS_SCOPE_TRIAD_INCLUSION_CONSISTENCY_DEV 5/5 groups
+Python 3.13.5
+stderr=''
+exit=0
+unchanged=True
