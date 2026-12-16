@@ -53,7 +53,7 @@ Si la provenance, la custody, l'indépendance ou l'estimand manquent, garder le 
 
 - M02 conserve la propriété du contrat statistique/TI et du comportement consommateur status-first.
 - M03/M04 conservent la propriété des sources d'identité et de provenance selon leurs composants.
-- M06 conserve la revue consommatrice indépendante.
+- M06 conserve la revue consommatrice distincte de rôle ; aucune indépendance d'identité ni review formelle n'est démontrée.
 - R08 fournit une correction de preuve et une recherche appliquée ; R08 ne s'auto-approuve pas, n'intègre pas et ne promeut pas ses candidats.
 
 Aucun corpus réel ou masqué, modèle, runtime, réseau d'inférence, Oracle, Quant, projet réel, credential, service, permission, coût, activation ou STOP n'a été consulté/modifié. C2 reste `STOP / NON_EXECUTED` ; N4/N5 restent `BLOCK`. Aucun test R08 n'a été rejoué dans ce lot ; aucun seuil, pré-enregistrement ou source produit n'a été modifié. Aucune review formelle par une identité GitHub distincte n'est revendiquée.
