@@ -1,0 +1,8 @@
+M04_LIVE_MODE_REPO_BINDING_FRAGMENT=PASS
+canonical_candidate_passes=True
+fork_candidate_guard_passes=True
+canonical_corrected_guard_passes=True
+fork_corrected_guard_rejects=True
+CASES=4/4
+NETWORK_TOKEN_ORACLE_QUANT_RUNTIME=NOT_EXERCISED
+M04_LIVE_CLI_PATH=NOT_EXERCISED
