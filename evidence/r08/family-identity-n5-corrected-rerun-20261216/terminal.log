@@ -9,10 +9,9 @@ test_n5_is_exactly_n3_plus_namespace (__main__.Challenge.test_n5_is_exactly_n3_p
 test_namespace_avoids_only_the_local_label_collision (__main__.Challenge.test_namespace_avoids_only_the_local_label_collision) ... ok
 test_nfc_and_nfkc_handle_only_some_syntax (__main__.Challenge.test_nfc_and_nfkc_handle_only_some_syntax) ... ok
 test_no_candidate_has_zero_errors (__main__.Challenge.test_no_candidate_has_zero_errors) ... ok
-test_width_zero-width_homoglyph_and_semantic_aliases_remain (__main__.Challenge.test_zero_width_homoglyph_and_semantic_aliases_remain) ... ok
+test_zero_width_homoglyph_and_semantic_aliases_remain (__main__.Challenge.test_zero_width_homoglyph_and_semantic_aliases_remain) ... ok
 
 ----------------------------------------------------------------------
 Ran 8 tests in 0.001s
 
 OK
-
