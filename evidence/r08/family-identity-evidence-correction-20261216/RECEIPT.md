@@ -1,4 +1,4 @@
-# R08 — Correction documentaire après revue indépendante : N5 et références cluster
+# R08 — Correction documentaire après revue consommatrice M06 : N5 et références cluster
 
 Date : 2026-12-16  
 Base exacte : `main@23c222c0f35469c5dc1853d95865d6403aeaaad7`  
@@ -21,12 +21,12 @@ Les activités physiques des anciens chats restent UNKNOWN ; les commits établi
 
 Le pré-enregistrement définit N5 comme N3 appliqué au couple `(registry_namespace, label)`. Le runner publié applique en réalité N4 avant d'ajouter le namespace (NFKC + casefold + retrait de U+200B). Le score publié N5 `(2 faux négatifs, 1 faux positif)` décrit donc N4+namespace, et non la méthode pré-enregistrée.
 
-La revue M06 a recalculé ponctuellement la méthode pré-enregistrée N3+namespace : `(3 faux négatifs, 1 faux positif)`. Ce résultat est un spot-check indépendant rapporté par M06, pas une nouvelle exécution R08 ni une reproduction complète du runner.
+La revue de rôle M06 rapporte un spot-check de la méthode pré-enregistrée N3+namespace : `(3 faux négatifs, 1 faux positif)`. Ce résultat n'a pas été reproduit par R08 dans ce lot. Il ne constitue pas une validation par une identité GitHub indépendante : le commentaire transverse #7758556871 précise que les travaux de rôles distincts peuvent provenir du même principal connecté et ne valent ni approbation indépendante d'identité ni review GitHub formelle. Le score `(3,1)` reste donc un résultat rapporté par M06, pas une mesure indépendamment vérifiée.
 
 Décision :
 - invalider l'attribution du score publié N5 à la méthode pré-enregistrée ;
 - conserver le résultat de code exécuté `6/6` uniquement comme test de la matrice effectivement codée ;
-- conserver la conclusion limitée « aucune des méthodes de la matrice testée n'a zéro faux négatif et zéro faux positif », puisque la variante pré-enregistrée corrigée échoue également ;
+- classer le spot-check N3+namespace `(3,1)` et la conclusion « aucune méthode ne passe » comme constats rapportés par M06, non comme qualification indépendante ; garder `UNKNOWN` pour la performance corrigée tant qu'une reproduction traçable et une revue par identité distincte ne sont pas disponibles ;
 - ne pas réécrire rétroactivement le pré-enregistrement ni les reçus historiques ; toute nouvelle matrice doit être pré-enregistrée avant exécution.
 
 ## Correction 2 — métadonnées bibliographiques Cochrane
@@ -56,6 +56,6 @@ Si la provenance, la custody, l'indépendance ou l'estimand manquent, garder le 
 - M06 conserve la revue consommatrice indépendante.
 - R08 fournit une correction de preuve et une recherche appliquée ; R08 ne s'auto-approuve pas, n'intègre pas et ne promeut pas ses candidats.
 
-Aucun corpus réel ou masqué, modèle, runtime, réseau d'inférence, Oracle, Quant, projet réel, credential, service, permission, coût, activation ou STOP n'a été consulté/modifié. C2 reste `STOP / NON_EXECUTED` ; N4/N5 restent `BLOCK`. Aucun test R08 n'a été rejoué dans ce lot ; aucun seuil, pré-enregistrement ou source produit n'a été modifié.
+Aucun corpus réel ou masqué, modèle, runtime, réseau d'inférence, Oracle, Quant, projet réel, credential, service, permission, coût, activation ou STOP n'a été consulté/modifié. C2 reste `STOP / NON_EXECUTED` ; N4/N5 restent `BLOCK`. Aucun test R08 n'a été rejoué dans ce lot ; aucun seuil, pré-enregistrement ou source produit n'a été modifié. Aucune review formelle par une identité GitHub distincte n'est revendiquée.
 
 **Prochaine action propriétaire :** M02/M03 publient le contrat gelé couvrant les trois axes et le contrôle consommateur status-first ; M06 consomme ce seul artefact. R08 attend cette consommation sans reprendre la propriété de ces contrats.
