@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 BUILDER = Path(__file__).resolve().parents[1] / "m05-native-consultation-build-tmpfs-r3.py"
-FUNCTIONS = {"accounting_id", "unique_object", "stage_pass_verified"}
+FUNCTIONS = {"accounting_id", "unique_object", "stage_pass_verified", "acceptance_path", "acceptance_payload", "phase_accepted", "publish_acceptance"}
 CONSTANTS = {"STAGE_MARKER_BYTES", "STAGE_BODY_EXPECTED", "STAGE_INGRESS_CAP", "STAGE_RECEIPT_FIELDS"}
 
 
@@ -32,7 +32,7 @@ def load_guard():
         raise AssertionError("outer wrapper does not enforce the sealed stage receipt")
     if 'assert (scratch/"STAGE_PASS").is_file()' in source:
         raise AssertionError("vulnerable outer Path.is_file gate remains")
-    return namespace["stage_pass_verified"]
+    return namespace
 
 
 def extract_runner_code(source):
@@ -86,7 +86,8 @@ class StageAcceptanceGuardTests(unittest.TestCase):
             (json.dumps(self.receipt, sort_keys=True) + "\n").encode(),
             0, 0, 0o600,
         )
-        self.verify = load_guard()
+        self.functions = load_guard()
+        self.verify = self.functions["stage_pass_verified"]
 
     @staticmethod
     def _write(path, data, uid, gid, mode):
@@ -152,6 +153,14 @@ class StageAcceptanceGuardTests(unittest.TestCase):
     def test_stage_log_must_match_root_receipt_digest(self):
         self._write(self.parent / "stage.log", b"tampered\n", 0, 0, 0o600)
         self.assertFalse(self.verify(self.scratch))
+
+    def test_phase_acceptance_is_bound_to_the_root_sealed_source_hash(self):
+        publish = self.functions["publish_acceptance"]
+        accepted = publish(self.scratch, "deps", 0, (), "a" * 64)
+        self.assertTrue(accepted)
+        self.assertTrue(self.functions["phase_accepted"](self.scratch, "deps"))
+        self._write(self.scratch / "sourceHash.txt", ("b" * 64 + "\n").encode(), 994, 987, 0o600)
+        self.assertFalse(self.functions["phase_accepted"](self.scratch, "deps"))
 
     def test_missing_root_receipt_is_rejected(self):
         (self.parent / "stage.accepted.json").unlink()
