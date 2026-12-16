@@ -1,0 +1,93 @@
+{
+  "purpose": "R07 recheck of the exact 1,569-byte M05 parser-consumer projection claimed by the prior source pins",
+  "reconstruction": {
+    "prior_tested_file": {
+      "branch": "support/r07-m05-parser-consumer-20261216",
+      "commit": "18870a98bd0ff1e913357c06321a940d92503de6",
+      "path": "evidence/r07/m05-parser-consumer-20261216/m04-projection-small.json",
+      "git_blob": "2a2c6d24e9addab625fb6e48e0ee76c2543ef324",
+      "bytes": 1568,
+      "sha256": "56a887eb7242cb7fe28d5344babdcd16ffff4bbce350f95ac2c109c41b7b2196"
+    },
+    "reconstructed_claimed_file": {
+      "path": "m04-projection-small.json",
+      "git_blob": "625dff75b6504ee2163019c08ede64de42f892dc",
+      "bytes": 1569,
+      "sha256": "d4d3635f114f55658348abd89e7a1638e55dc6177cec5c2380e70f1c82d02ae1",
+      "transformation": "append exactly one LF byte to the 1,568-byte file; no other byte changes",
+      "json_semantically_equal_to_1568_byte_copy": true,
+      "git_blob_sha1_recomputed": true,
+      "original_source_path_and_commit": "UNKNOWN; prior source pin described a synthetic output, not a canonical project file"
+    }
+  },
+  "source_branch": {
+    "branch": "support/r07-m05-parser-consumer-20261216",
+    "head": "18870a98bd0ff1e913357c06321a940d92503de6",
+    "test_path": "evidence/r07/m05-parser-consumer-20261216/r07-m05-bridge.test.mjs",
+    "test_git_blob": "b6477766190615a387c805901fabe0ea4b81242d",
+    "test_bytes": 4402,
+    "test_sha256": "dbb045355d77706363309ef770f75e1a50a1e7d6a7dee69341d6d0c355c63ca4",
+    "parser_snapshot_path": "evidence/r07/m05-parser-consumer-20261216/m05-consultation-summary.ts.gz.b64",
+    "parser_snapshot_git_blob": "a39d6329b4fb227ff7a872b71e46146463c840eb",
+    "parser_snapshot_bytes": 6864,
+    "parser_snapshot_sha256": "60a8e227d87386f7a4ea61f4817ff69fe4233963d453009a67bf91c739169c33",
+    "decompressed_parser_git_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "decompressed_parser_bytes": 18900,
+    "decompressed_parser_sha256": "0a7a23de6ffa0522625b004e76d13ba1d7ee4632bdc7e6aa5c8fdeca470285f3",
+    "prior_r07_projection": {
+      "path": "evidence/r07/m05-parser-consumer-20261216/m04-projection-52412.json",
+      "git_blob": "23ceecb840435bb2d10b76d58b74192d1b6ac917",
+      "bytes": 1150
+    },
+    "m05_fixture": {
+      "path": "evidence/r07/m05-parser-consumer-20261216/m05-fixture.json",
+      "git_blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+      "bytes": 1141
+    }
+  },
+  "execution": {
+    "runtime": "Node.js v22.16.0",
+    "command": "node --experimental-strip-types --test r07-m05-bridge.test.mjs",
+    "exit_code": 0,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "experimental_type_stripping_warning": true,
+    "input_projection_git_blob": "625dff75b6504ee2163019c08ede64de42f892dc",
+    "terminal_output_transcript": "terminal-output-transcript.txt",
+    "terminal_output_transcript_sha256": "0ca06aa689d545c9c20b2d09633c3009b510e87c82519041788f672596026437",
+    "terminal_output_transcript_bytes": 2583,
+    "execution_scope": "isolated local scratch; no package installation, network request, service, credential, real project, Oracle or Quant access"
+  },
+  "current_consumer_boundary_at_reconciliation": {
+    "PR": 94,
+    "state": "OPEN",
+    "draft": true,
+    "head": "5c10589d4ce4f1b090fd0d11d3ca7a5db040137c",
+    "parser_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "parser_git_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+    "note": "The 10/10 result in this receipt applies only to historical parser blob 52728..., not current PR94 parser blob 3731..."
+  },
+  "limits": {
+    "qualified": [
+      "summarizeProjection",
+      "canDiscloseProjection",
+      "historical parser blob 52728... with exact 1,569-byte projection blob 625d..."
+    ],
+    "not_qualified": [
+      "current PR94 parser blob 3731...",
+      "receiveConsultation",
+      "isProofOpen",
+      "toggleProof",
+      "React/Vitest/DOM",
+      "native M05 renderer or app build",
+      "WebKit/Safari/iPhone",
+      "full M05 package suite",
+      "TypeScript strict typecheck",
+      "original synthetic output producer path/commit lineage",
+      "production, activation or promotion"
+    ]
+  }
+}
