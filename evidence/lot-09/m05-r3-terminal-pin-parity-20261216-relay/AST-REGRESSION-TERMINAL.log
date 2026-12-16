@@ -1,0 +1,54 @@
+CPython 3.13.5
+Command: python3 -I -S run_slice.py <red|green|duplicate>
+
+=== red ===
+SCOPE=exact committed test method, overridden setup, source slices only
+MODE=red
+test_root_terminal_output_pins_equal_builder_input_pins (__main__.SliceTest.test_root_terminal_output_pins_equal_builder_input_pins) ... FAIL
+
+======================================================================
+FAIL: test_root_terminal_output_pins_equal_builder_input_pins (__main__.SliceTest.test_root_terminal_output_pins_equal_builder_input_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m05-r3-pin-ast-Wk7v5vbM/test/test_m05_r3_source_pin_consistency.py", line 86, in test_root_terminal_output_pins_equal_builder_input_pins
+    self.assertEqual(ast.literal_eval(candidates[0]), self.builder_pins)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'apps/desktop/src/app/chat/index.tsx': '4a0f70ceabe693a3181[770 chars]5b7'} != {'apps/desktop/src/entry.ts': 'd0f0a4cffdccb901c4428f04d2794[872 chars]5b7'}
+Diff is 1280 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+red EXIT=1
+
+=== green ===
+SCOPE=exact committed test method, overridden setup, source slices only
+MODE=green
+test_root_terminal_output_pins_equal_builder_input_pins (__main__.SliceTest.test_root_terminal_output_pins_equal_builder_input_pins) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+green EXIT=0
+
+=== duplicate ===
+SCOPE=exact committed test method, overridden setup, source slices only
+MODE=duplicate
+test_root_terminal_output_pins_equal_builder_input_pins (__main__.SliceTest.test_root_terminal_output_pins_equal_builder_input_pins) ... FAIL
+
+======================================================================
+FAIL: test_root_terminal_output_pins_equal_builder_input_pins (__main__.SliceTest.test_root_terminal_output_pins_equal_builder_input_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m05-r3-pin-ast-Wk7v5vbM/test/test_m05_r3_source_pin_consistency.py", line 85, in test_root_terminal_output_pins_equal_builder_input_pins
+    self.assertEqual(len(candidates), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+duplicate EXIT=1
