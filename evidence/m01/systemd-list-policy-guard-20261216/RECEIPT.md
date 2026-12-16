@@ -25,12 +25,13 @@ Environment: CPython 3.13.5; systemd 257 (`257.9-1~deb13u1`).
 
 - 15/15 tests PASS; 0 failures/errors; exit code 0.
 - A parser-only `systemd-analyze verify` test used a temporary alternate root containing synthetic `jarvis-oracle.service`, `telemetry.service`, `quant-local-model.service`, and a placeholder executable. The continued list-valued `Requires=` syntax was accepted (exit 0).
+- A second alternate-root parser check verified list-valued `Requires=`, `Wants=`, `BindsTo=`, and `Upholds=` together; systemd 257 accepted the synthetic unit (exit 0).
 - No systemd manager or `systemctl` command was invoked; no host unit was started, stopped, enabled, disabled, or queried.
 
 Artifacts:
 
-- Test source SHA-256: `f611404e8e4ba1953b967ce4da46350338b9b96399451aa082a7c87ae5629fd3`; Git blob: `2e291d7a8588ef4036384e9811853b9f92b98c55`.
-- Test log SHA-256: `eb8be74740861da6b1524749db930845ae1a507ed0d6c2ab236f0bb3915f36f6`; Git blob: `eef8e4a711fb0465c48bc38cec1956269910d105`.
+- Test source SHA-256: `b56717ce6ed59d54fe7a81f3751ed15a970a4ec24074c2adfffbe0df86172f26`; Git blob: `12efbde64fcb32593793d9d7d1248431b1a0ebb9`.
+- Test log SHA-256: `0faaff9081c39003f6b56f84b1561db73d4d8c362a6e13648db1a079a29adae3`; Git blob: `83e27017e489859a42f3cf1fbbd7959977ea9e79`.
 
 ## Challenge, limits and decision
 

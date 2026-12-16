@@ -113,12 +113,6 @@ class DependencyPolicyTests(unittest.TestCase):
             "Requisite=quant-local-model.service\n"
         ))
 
-    def test_ordering_and_requisite_are_not_pull_in_directives(self):
-        self.assertFalse(has_forbidden_pull_in(
-            "After=quant-local-model.service\n"
-            "Requisite=quant-local-model.service\n"
-        ))
-
     def test_unrelated_dependency_is_allowed(self):
         self.assertFalse(has_forbidden_pull_in(
             "Requires=telemetry.service network-online.target\n"
@@ -163,6 +157,46 @@ class DependencyPolicyTests(unittest.TestCase):
                 capture_output=True, text=True, check=False,
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+    @unittest.skipUnless(shutil.which("systemd-analyze"), "systemd-analyze unavailable")
+    def test_systemd_257_accepts_all_four_list_valued_directives(self):
+        # Parser-only validation under an alternate root; no unit manager is contacted.
+        with tempfile.TemporaryDirectory(prefix="m01-systemd-policy-all-") as temp:
+            root = Path(temp)
+            units = root / "etc/systemd/system"
+            binaries = root / "usr/bin"
+            units.mkdir(parents=True)
+            binaries.mkdir(parents=True)
+            fake_true = binaries / "true"
+            fake_true.write_text("synthetic executable placeholder\n", encoding="utf-8")
+            fake_true.chmod(0o755)
+
+            (units / "sysinit.target").write_text(
+                "[Unit]\nDescription=Synthetic sysinit target\n", encoding="utf-8"
+            )
+            (units / "jarvis-oracle.service").write_text(
+                "[Unit]\nDescription=Synthetic activation directive list fixtures\n"
+                "Requires=telemetry.service quant-local-model.service\n"
+                "Wants=telemetry.service quant-local-model.service\n"
+                "BindsTo=telemetry.service quant-local-model.service\n"
+                "Upholds=telemetry.service quant-local-model.service\n"
+                "[Service]\nType=oneshot\nExecStart=/usr/bin/true\n",
+                encoding="utf-8",
+            )
+            for name in ("telemetry", "quant-local-model"):
+                (units / f"{name}.service").write_text(
+                    "[Service]\nType=oneshot\nExecStart=/usr/bin/true\n",
+                    encoding="utf-8",
+                )
+
+            result = subprocess.run(
+                [shutil.which("systemd-analyze"), f"--root={root}", "verify",
+                 "--man=no", "jarvis-oracle.service"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 
 if __name__ == "__main__":

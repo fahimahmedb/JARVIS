@@ -7,10 +7,10 @@ test_baseline_single_value_is_rejected (__main__.DependencyPolicyTests.test_base
 test_empty_reset_does_not_hide_a_prior_forbidden_value (__main__.DependencyPolicyTests.test_empty_reset_does_not_hide_a_prior_forbidden_value) ... ok
 test_only_exact_unit_token_is_rejected (__main__.DependencyPolicyTests.test_only_exact_unit_token_is_rejected) ... ok
 test_optional_ignore_missing_prefix_is_rejected_conservatively (__main__.DependencyPolicyTests.test_optional_ignore_missing_prefix_is_rejected_conservatively) ... ok
-test_ordering_and_requisite_are_not_pull_in_directives (__main__.DependencyPolicyTests.test_ordering_and_requisite_are_not_pull_in_directives) ... ok
 test_pr101_candidate_dependency_shape_is_allowed (__main__.DependencyPolicyTests.test_pr101_candidate_dependency_shape_is_allowed) ... ok
 test_repeated_directives_are_all_checked (__main__.DependencyPolicyTests.test_repeated_directives_are_all_checked) ... ok
 test_systemd_257_accepts_a_continued_list_value (__main__.DependencyPolicyTests.test_systemd_257_accepts_a_continued_list_value) ... ok
+test_systemd_257_accepts_all_four_list_valued_directives (__main__.DependencyPolicyTests.test_systemd_257_accepts_all_four_list_valued_directives) ... ok
 test_target_as_later_space_separated_member_is_rejected (__main__.DependencyPolicyTests.test_target_as_later_space_separated_member_is_rejected) ... ok
 test_target_as_later_tab_separated_member_is_rejected (__main__.DependencyPolicyTests.test_target_as_later_tab_separated_member_is_rejected) ... ok
 test_target_on_first_continued_value_line_is_rejected (__main__.DependencyPolicyTests.test_target_on_first_continued_value_line_is_rejected) ... ok
@@ -18,7 +18,7 @@ test_unrelated_dependency_is_allowed (__main__.DependencyPolicyTests.test_unrela
 test_whole_line_comments_are_ignored (__main__.DependencyPolicyTests.test_whole_line_comments_are_ignored) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.020s
+Ran 15 tests in 0.029s
 
 OK
 TEST_EXIT=0
