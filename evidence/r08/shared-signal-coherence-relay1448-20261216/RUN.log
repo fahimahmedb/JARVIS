@@ -1,0 +1,16 @@
+PRE PINS
+372b0395b9d2f44d32d6e59e170da567b2a1979b
+67a4421fb276dbf67929be36fa05c1d0ad58d349
+e18fda87cfceabc02792622b0e983a90886d224b
+9f1c4df09272169af58739526cdfaf75778e0492
+Python 3.13.5
+grid=7776 nominal_parity=5184 conflicts_rejected=2592 prior_accepts=7776 input_invariants=7776
+witness shared True/False, same time, both risks occur: previous missed_risk=1 vs consistent True/True=0; candidate UNKNOWN
+targeted groups=7/7 PASS (different status, changing snapshots, censoring, witness, STOP, frozen, independent)
+PASS_SCOPE_R08_SHARED_SIGNAL_COHERENCE_DEV
+EXIT=0
+POST PINS
+372b0395b9d2f44d32d6e59e170da567b2a1979b
+67a4421fb276dbf67929be36fa05c1d0ad58d349
+e18fda87cfceabc02792622b0e983a90886d224b
+9f1c4df09272169af58739526cdfaf75778e0492
