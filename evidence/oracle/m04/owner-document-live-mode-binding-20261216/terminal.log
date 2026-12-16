@@ -1,0 +1,9 @@
+CPython 3.13.5
+Command: python /tmp/m04_owner_document_live_mode_witness.py
+Output:
+PASS_SCOPE_FUNCTION_FRAGMENT_ONLY: 5/5 assertions; local/capture LIVE claims refused; declared modes remain correctly scoped.
+
+Witness SHA-256: 37571703f4cf965891c3f3fa4effe8c3571fd6f0ee7468c475d0b0b43f7ded7b
+Witness Git blob SHA-1: b7ffc7e486403f849d475cf5d39fcbfc596e86e9
+
+Scope: exact inspect_documents control flow; imported data helpers and reader classes are synthetic stubs. No package import, GitHub call, credential, executable, runtime or network access.
