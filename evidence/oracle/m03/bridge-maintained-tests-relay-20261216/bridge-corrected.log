@@ -1,0 +1,10 @@
+a441c45383de05fb3deb4f878bd7734161906476
+test_claim_document_scope_claims_only_grant_project_and_returns_callback (test_supervisor.SupervisorTests.test_claim_document_scope_claims_only_grant_project_and_returns_callback) ... ok
+test_claim_document_scope_rejects_untrusted_grant_or_memory (test_supervisor.SupervisorTests.test_claim_document_scope_rejects_untrusted_grant_or_memory) ... ok
+test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop (test_supervisor.SupervisorTests.test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.698s
+
+OK
+SUPERVISOR_CORRECTED_EXIT=0

@@ -191,7 +191,7 @@ class SupervisorTests(unittest.TestCase):
         self.assertIs(callback(), True)
         self.store.stop("alpha")
         self.assertIs(callback(), False)
-        self.store.resume("alpha")
+        self.store.stop("alpha", value=False)
         self.assertIs(callback(), False)
 
     def test_claim_document_scope_rejects_untrusted_grant_or_memory(self):

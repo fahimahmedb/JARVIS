@@ -1,0 +1,33 @@
+Python 3.13.7
+test_scope_for_lease_fails_closed_after_completion (test_core.CoreTests.test_scope_for_lease_fails_closed_after_completion) ... ok
+test_scope_for_lease_fails_closed_on_expiry (test_core.CoreTests.test_scope_for_lease_fails_closed_on_expiry) ... ok
+test_scope_for_lease_fails_closed_on_live_project_drift (test_core.CoreTests.test_scope_for_lease_fails_closed_on_live_project_drift) ... ok
+test_scope_for_lease_is_typed_and_snapshots_claim (test_core.CoreTests.test_scope_for_lease_is_typed_and_snapshots_claim) ... ok
+test_scope_for_lease_rejects_malformed_inputs (test_core.CoreTests.test_scope_for_lease_rejects_malformed_inputs) ... ok
+test_scope_for_lease_rejects_mutated_project_and_wrong_grant (test_core.CoreTests.test_scope_for_lease_rejects_mutated_project_and_wrong_grant) ... ok
+test_scope_for_lease_stays_revoked_after_global_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_global_stop_resume) ... ok
+test_scope_for_lease_stays_revoked_after_project_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_project_stop_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.279s
+
+OK
+CORE_EXIT=0
+test_claim_document_scope_claims_only_grant_project_and_returns_callback (test_supervisor.SupervisorTests.test_claim_document_scope_claims_only_grant_project_and_returns_callback) ... ERROR
+test_claim_document_scope_rejects_untrusted_grant_or_memory (test_supervisor.SupervisorTests.test_claim_document_scope_rejects_untrusted_grant_or_memory) ... ok
+test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop (test_supervisor.SupervisorTests.test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop) ... ok
+
+======================================================================
+ERROR: test_claim_document_scope_claims_only_grant_project_and_returns_callback (test_supervisor.SupervisorTests.test_claim_document_scope_claims_only_grant_project_and_returns_callback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m03-relay-cycle.WbAkQuuc/src/tests/test_supervisor.py", line 194, in test_claim_document_scope_claims_only_grant_project_and_returns_callback
+    self.store.resume("alpha")
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'Store' object has no attribute 'resume'
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.318s
+
+FAILED (errors=1)
+SUPERVISOR_EXIT=1
