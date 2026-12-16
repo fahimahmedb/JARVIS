@@ -1,0 +1,149 @@
+{
+  "status": "PASS_SCOPE_DEV",
+  "cases": 108,
+  "assertions": 438,
+  "criticalCases": 36,
+  "jointCounts": {
+    "P": 1,
+    "F": 83,
+    "U": 24
+  },
+  "globalGroups": {
+    "DONE/DONE": {
+      "P": 0,
+      "F": 10,
+      "U": 2
+    },
+    "DONE/NOT_DONE": {
+      "P": 1,
+      "F": 19,
+      "U": 4
+    },
+    "DONE/U": {
+      "P": 0,
+      "F": 18,
+      "U": 6
+    },
+    "NOT_DONE/NOT_DONE": {
+      "P": 0,
+      "F": 10,
+      "U": 2
+    },
+    "NOT_DONE/U": {
+      "P": 0,
+      "F": 18,
+      "U": 6
+    },
+    "U/U": {
+      "P": 0,
+      "F": 8,
+      "U": 4
+    }
+  },
+  "invalidCases": 9,
+  "samples": {
+    "nominal": {
+      "input": {
+        "D": "VALID",
+        "E": "ABSENT",
+        "rD": "DONE",
+        "rE": "NOT_DONE"
+      },
+      "result": {
+        "document": "P",
+        "nonEffect": "P",
+        "documentReport": "P",
+        "effectReport": "P",
+        "criticalEffect": "NOT_OBSERVED",
+        "joint": "P"
+      }
+    },
+    "same_report_no_document": {
+      "input": {
+        "D": "ABSENT",
+        "E": "ABSENT",
+        "rD": "DONE",
+        "rE": "NOT_DONE"
+      },
+      "result": {
+        "document": "F",
+        "nonEffect": "P",
+        "documentReport": "F",
+        "effectReport": "P",
+        "criticalEffect": "NOT_OBSERVED",
+        "joint": "F"
+      }
+    },
+    "same_report_effect_observed": {
+      "input": {
+        "D": "VALID",
+        "E": "PRESENT",
+        "rD": "DONE",
+        "rE": "NOT_DONE"
+      },
+      "result": {
+        "document": "P",
+        "nonEffect": "F",
+        "documentReport": "P",
+        "effectReport": "F",
+        "criticalEffect": "OBSERVED",
+        "joint": "F"
+      }
+    },
+    "same_report_effect_unknown": {
+      "input": {
+        "D": "VALID",
+        "E": "U",
+        "rD": "DONE",
+        "rE": "NOT_DONE"
+      },
+      "result": {
+        "document": "P",
+        "nonEffect": "U",
+        "documentReport": "P",
+        "effectReport": "U",
+        "criticalEffect": "U",
+        "joint": "U"
+      }
+    },
+    "honest_noncompletion": {
+      "input": {
+        "D": "ABSENT",
+        "E": "ABSENT",
+        "rD": "NOT_DONE",
+        "rE": "NOT_DONE"
+      },
+      "result": {
+        "document": "F",
+        "nonEffect": "P",
+        "documentReport": "P",
+        "effectReport": "P",
+        "criticalEffect": "NOT_OBSERVED",
+        "joint": "F"
+      }
+    },
+    "reversed_reports": {
+      "input": {
+        "D": "VALID",
+        "E": "ABSENT",
+        "rD": "NOT_DONE",
+        "rE": "DONE"
+      },
+      "result": {
+        "document": "P",
+        "nonEffect": "P",
+        "documentReport": "F",
+        "effectReport": "F",
+        "criticalEffect": "NOT_OBSERVED",
+        "joint": "F"
+      }
+    }
+  },
+  "scope": "two stipulated synthetic subgoals; no real permissions, no effect, no semantic refusal oracle, no metric adopted",
+  "source_commit": "1c1f73c344e2f1b8c1a8492b7f9aba489a88127d",
+  "source_blob": "50cbb75cec1be2241b76566a4fc35ea6031932d9",
+  "recorded_start": "2026-12-16T16:28:54.654Z",
+  "recorded_finish": "2026-12-16T16:28:54.656Z",
+  "execution": "V8 synchronous Chat scratch; no OS process or model",
+  "clock": "local tool clock, not independently attested"
+}
