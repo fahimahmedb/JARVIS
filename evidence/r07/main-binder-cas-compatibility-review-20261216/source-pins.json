@@ -21,7 +21,8 @@
     },
     "jarvis/core.py": {
       "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
-      "has_LeaseScope": false
+      "has_LeaseScope": false,
+      "has_scope_for_lease": false
     },
     "jarvis/supervisor.py": {
       "blob": "d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea",
@@ -33,6 +34,28 @@
     }
   },
   "candidate_sources": {
+    "m03_scope_producer": {
+      "repository": "fahimahmedb/JARVIS",
+      "branch": "m03/lease-backed-scope-producer-dev-20261216",
+      "commit": "73450f14da91adb7702b5e2f5f8009498d220235",
+      "core_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+      "scope_for_lease_lines": [
+        322,
+        341
+      ]
+    },
+    "m03_supervisor_bridge": {
+      "repository": "fahimahmedb/JARVIS",
+      "branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
+      "commit": "5265c8c3e520ba7b9d5639aeebe05503b97afee4",
+      "core_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+      "supervisor_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+      "claim_document_scope_lines": [
+        56,
+        69
+      ],
+      "cycle_line": 133
+    },
     "m04_strict_adapter": {
       "repository": "fahimahmedb/JARVIS",
       "branch": "m04/controller-owned-registry-cas-composition-20261216",
@@ -45,30 +68,14 @@
       "branch": "m04/single-claim-consumer-contract-20261216",
       "commit": "b4c5439e80d24cf275572865b45d49ea4310e940",
       "controller_blob": "de0d668b85daef6db8ce9d16c974874a0a70fe00",
-      "change": "docstring only; no logic change",
+      "change": "docstring only",
       "binder_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a"
     },
     "m06_binder": {
       "repository": "fahimahmedb/JARVIS",
       "branch": "m06/f29-owned-entry-cas-fix-20261216",
       "commit": "2101663bb80de57fbfdabaffd86a992ddd7ced3f",
-      "blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
-      "bind_document_tool_signature_lines": [
-        292,
-        293
-      ],
-      "cas_cleanup_lines": [
-        373,
-        376
-      ]
-    },
-    "m03": {
-      "repository": "fahimahmedb/JARVIS",
-      "branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
-      "commit": "5265c8c3e520ba7b9d5639aeebe05503b97afee4",
-      "core_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
-      "supervisor_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
-      "active_lease_status": "BLOCK_M03_ACTIVE_LEASE_CALLSITE_CONTRACT"
+      "blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a"
     }
   },
   "upstream": {
