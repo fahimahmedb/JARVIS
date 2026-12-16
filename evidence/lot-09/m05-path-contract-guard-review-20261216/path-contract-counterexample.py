@@ -17,9 +17,12 @@ def m04_accepts_path(path: object) -> bool:
 def m05_accepts_path(path: object) -> bool:
     return isinstance(path, str) and len(path) > 0
 
+path_512 = "/".join(["A" * 101] * 5 + ["BB"])
+path_513 = "/".join(["A" * 101] * 5 + ["BBB"])
 cases = [
     ("nominal", "docs/report.md", True, True),
-    ("path-length-513", "A" * 513, True, False),
+    ("maximum-valid-path-512", path_512, True, True),
+    ("path-length-513-with-valid-segments", path_513, True, False),
     ("segment-length-102", "A" * 102, True, False),
     ("traversal", "../secret", True, False),
     ("empty-segment", "a//b", True, False),
