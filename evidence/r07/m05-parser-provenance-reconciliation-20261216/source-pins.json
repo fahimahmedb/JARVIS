@@ -1,0 +1,84 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "evidence_branch": {
+    "name": "support/r07-m05-parser-provenance-reconciliation-20261216",
+    "base_branch": "main",
+    "base_commit": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+    "base_etat_blob": "e7b4d2e5138abc53c6dc7f12782d305ffbc0c684"
+  },
+  "prior_r07_consumer_branch": {
+    "name": "support/r07-m05-parser-consumer-20261216",
+    "head": "18870a98bd0ff1e913357c06321a940d92503de6"
+  },
+  "tested_copy": {
+    "path": "evidence/r07/m05-parser-consumer-20261216/m04-projection-small.json",
+    "git_blob": "2a2c6d24e9addab625fb6e48e0ee76c2543ef324",
+    "bytes": 1568,
+    "retrieved_at_branch_head": "18870a98bd0ff1e913357c06321a940d92503de6",
+    "status": "EXACT_TESTED_COPY"
+  },
+  "consumer_test": {
+    "path": "evidence/r07/m05-parser-consumer-20261216/r07-m05-bridge.test.mjs",
+    "git_blob": "b6477766190615a387c805901fabe0ea4b81242d",
+    "fixture_reference": "./m04-projection-small.json",
+    "runtime": "Node.js v22.16.0",
+    "command": "node --experimental-strip-types --test r07-m05-bridge.test.mjs",
+    "prior_result": "10/10 PASS; exit 0",
+    "terminal_blob": "a383cd350325311853f2cdb70ef171dca5387db8",
+    "replayed_by_this_reconciliation": false
+  },
+  "unresolved_original_claim": {
+    "source_pins_key": "current_R07_synthetic_binder_projection",
+    "claimed_blob": "625dff75b6504ee2163019c08ede64de42f892dc",
+    "claimed_bytes": 1569,
+    "declared_source": "synthetic output from preceding R07 source-derived binder witness; not a canonical project file",
+    "path": null,
+    "commit": null,
+    "current_repository_blob_fetch": "HTTP 404 Not Found",
+    "equivalence_to_tested_copy": "UNKNOWN"
+  },
+  "m05_parser": {
+    "pr": 94,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "head_branch": "support/m05-projection-contract-bounds-20261215",
+    "head_commit": "a3ad687f4aa13044a0423ad173d0680d9429dc24",
+    "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "git_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "bytes": 18900,
+    "reviews": []
+  },
+  "reconciliation": {
+    "prior_reconciliation_blob": "7e3e6306f9e6ec9d573700d241056ac53ab01ec2",
+    "prior_main_pin": "96195db35b1f5fdc9ee4fe76880913005af80ae5",
+    "current_main": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+    "current_etat_blob": "e7b4d2e5138abc53c6dc7f12782d305ffbc0c684",
+    "branch_base": "3db2af768b15cf68b9a52549ce35c0429a7872cc",
+    "main_since_branch_base": {
+      "ahead_by": 25,
+      "behind_by": 0,
+      "changed_paths": [
+        "ETAT.md",
+        "evidence/m01/oracle-wake-stop-resume-review-20261216/RECEIPT.md"
+      ]
+    },
+    "prior_r07_branch_vs_current_main": {
+      "main_ahead_by": 25,
+      "branch_ahead_by": 9,
+      "merge_base": "3db2af768b15cf68b9a52549ce35c0429a7872cc",
+      "main_only_paths": [
+        "ETAT.md",
+        "evidence/m01/oracle-wake-stop-resume-review-20261216/RECEIPT.md"
+      ]
+    },
+    "decision": "NO_REBASE_OR_MERGE; evidence-only reconciliation on a separate branch"
+  },
+  "disposition": {
+    "tested_copy": "PASS_SCOPE_TESTED_COPY_IDENTITY",
+    "original_claim": "UNKNOWN_ORIGINAL_PROJECTION_IDENTITY",
+    "equivalence": "NOT_ESTABLISHED",
+    "tests_replayed": false,
+    "product_changes": false
+  }
+}
