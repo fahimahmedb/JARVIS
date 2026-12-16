@@ -3,7 +3,82 @@
 set -Eeuo pipefail
 umask 077
 cd "$(dirname "$0")/.."
-mkdir -p var
+# M01_STAGE_LOG_PARENT_GUARD_BEGIN
+prepare_stage_var_dir() {
+    local parent_owner parent_mode parent_bits base_owner base_mode base_bits
+    local log_owner log_mode log_bits
+
+    # Refuse an untrusted staging-directory parent before creating or opening logs.
+    if [[ ! -d . || -L . ]]; then
+        printf 'BLOCK_STAGE_VAR_PARENT_TYPE\n' >&2
+        return 2
+    fi
+    if ! read -r parent_owner parent_mode < <(stat -c '%u %a' -- .); then
+        printf 'BLOCK_STAGE_VAR_PARENT_STAT\n' >&2
+        return 2
+    fi
+    if [[ "$parent_owner" != 0 && "$parent_owner" != "$EUID" ]]; then
+        printf 'BLOCK_STAGE_VAR_PARENT_OWNER\n' >&2
+        return 2
+    fi
+    parent_bits=$((8#$parent_mode))
+    if (( (parent_bits & 0022) != 0 && (parent_bits & 01000) == 0 )); then
+        printf 'BLOCK_STAGE_VAR_PARENT_UNTRUSTED\n' >&2
+        return 2
+    fi
+
+    if [[ -L var || ( -e var && ! -d var ) ]]; then
+        printf 'BLOCK_STAGE_VAR_BASE_UNSAFE\n' >&2
+        return 2
+    fi
+    if [[ ! -e var ]]; then
+        mkdir -m 700 -- var || {
+            printf 'BLOCK_STAGE_VAR_BASE_CREATE\n' >&2
+            return 2
+        }
+    fi
+    if [[ -L var || ! -d var ]]; then
+        printf 'BLOCK_STAGE_VAR_BASE_CHANGED\n' >&2
+        return 2
+    fi
+    if ! read -r base_owner base_mode < <(stat -c '%u %a' -- var); then
+        printf 'BLOCK_STAGE_VAR_BASE_STAT\n' >&2
+        return 2
+    fi
+    if [[ "$base_owner" != "$EUID" ]]; then
+        printf 'BLOCK_STAGE_VAR_BASE_OWNER\n' >&2
+        return 2
+    fi
+    base_bits=$((8#$base_mode))
+    if (( (base_bits & 07777) != 0700 )); then
+        printf 'BLOCK_STAGE_VAR_BASE_MODE\n' >&2
+        return 2
+    fi
+
+    # tee truncates this fixed path; never follow an existing symlink or
+    # reuse a log whose owner/mode is not the expected private file.
+    if [[ -L var/oracle-stage.log || ( -e var/oracle-stage.log && ! -f var/oracle-stage.log ) ]]; then
+        printf 'BLOCK_STAGE_LOG_PATH_UNSAFE\n' >&2
+        return 2
+    fi
+    if [[ -e var/oracle-stage.log ]]; then
+        if ! read -r log_owner log_mode < <(stat -c '%u %a' -- var/oracle-stage.log); then
+            printf 'BLOCK_STAGE_LOG_STAT\n' >&2
+            return 2
+        fi
+        if [[ "$log_owner" != "$EUID" ]]; then
+            printf 'BLOCK_STAGE_LOG_OWNER\n' >&2
+            return 2
+        fi
+        log_bits=$((8#$log_mode))
+        if (( (log_bits & 07777) != 0600 )); then
+            printf 'BLOCK_STAGE_LOG_MODE\n' >&2
+            return 2
+        fi
+    fi
+}
+# M01_STAGE_LOG_PARENT_GUARD_END
+prepare_stage_var_dir || exit 2
 exec > >(tee var/oracle-stage.log) 2>&1
 echo "=== JARVIS ORACLE M01 ==="
 printf "STAGE_DIR=%s\n" "$PWD"
@@ -51,34 +126,28 @@ WEIGHT=/opt/quant-research-local-model/models/456fa90a60ea5249f26c0c2e5c69aab5a9
 test "$(sudo -n stat -c %s "$WEIGHT")" = 7723072288
 printf '%s  %s\n' f3a19b894d725229f57a80d28014ee6ad3543bcfcd5dd4496f7b3599e169d240 "$WEIGHT" | sudo -n sha256sum --check
 echo "MODEL_IDENTITY_PASS"
-TIMER=quant-research-worker-v2.timer
-WAS_ACTIVE=0
-restore_timer() {
-    rc=$?
-    trap - EXIT
-    if [[ "$WAS_ACTIVE" = 1 ]]; then
-        if sudo -n systemctl start "$TIMER" && systemctl is-active --quiet "$TIMER"; then
-            echo "QUANT_TIMER_RESTORED"
-        else
-            echo "BLOCK_QUANT_TIMER_RESTORE"
-            rc=1
+# M01_QUANT_NO_REACTIVATION_BEGIN
+# OWNER forbids Quant reactivation without a new decision. Never stop or restore it here.
+assert_quant_units_inactive() {
+    local unit state
+    for unit in \
+        quant-research-worker-v2.timer \
+        quant-research-worker.timer \
+        quant-research-worker.service \
+        quant-research-worker-v2.service
+    do
+        if ! state="$(systemctl show "$unit" -p ActiveState --value)"; then
+            printf 'BLOCK_QUANT_UNIT_STATE_UNKNOWN:%s\n' "$unit" >&2
+            return 2
         fi
-    fi
-    echo "STAGE_EXIT=$rc"
-    exit "$rc"
+        if [[ "$state" != "inactive" ]]; then
+            printf 'BLOCK_QUANT_UNIT_NOT_INACTIVE:%s:%s\n' "$unit" "$state" >&2
+            return 2
+        fi
+    done
 }
-trap restore_timer EXIT
-trap 'exit 130' INT
-trap 'exit 143' TERM HUP
-if systemctl is-active --quiet "$TIMER"; then
-    WAS_ACTIVE=1
-    sudo -n systemctl stop "$TIMER"
-fi
-for unit in "$TIMER" quant-research-worker.timer quant-research-worker.service quant-research-worker-v2.service; do
-    state="$(systemctl show "$unit" -p ActiveState --value)"
-    echo "$unit $state"
-    test "$state" = inactive
-done
+# M01_QUANT_NO_REACTIVATION_END
+assert_quant_units_inactive
 echo "QUANT_WORKERS_QUIESCENT"
 python3 -m unittest discover -s tests -v > var/oracle-tests.log 2>&1 || { tail -60 var/oracle-tests.log; exit 1; }
 tail -5 var/oracle-tests.log

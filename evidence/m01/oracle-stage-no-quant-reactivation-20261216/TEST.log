@@ -1,0 +1,29 @@
+M01 Oracle stage no-reactivation — TEST.log
+Base main: 23c222c0f35469c5dc1853d95865d6403aeaaad7
+Original source blob: 35697c2cf5fc9790af9027d8b5b4eba3f239aa81
+Final source blob: fbcb63445f8167806409d407e107c1891eff878e
+Final test blob: 23837e3aae78e64500f725130fc218efa4fd5155
+
+ORIGINAL COUNTEREXAMPLE — synthetic shell only; fake sudo/systemctl; WAS_ACTIVE=1
+QUANT_TIMER_RESTORED
+STAGE_EXIT=0
+sudo -n systemctl start quant-research-worker-v2.timer
+systemctl start quant-research-worker-v2.timer
+systemctl is-active --quiet quant-research-worker-v2.timer
+RESULT=REPRODUCED_QUANT_TIMER_REACTIVATION_CALL
+
+PATCHED SOURCE — local scratch; fake systemctl; no real service calls
+bash -n deploy/oracle_stage.sh: PASS
+bash -n tests/test_oracle_stage_quant_no_reactivation.sh: PASS
+bash tests/test_oracle_stage_quant_no_reactivation.sh deploy/oracle_stage.sh:
+PASS_ALL_INACTIVE_READ_ONLY
+PASS_ACTIVE_TIMER_BLOCKED_WITHOUT_MUTATION
+PASS_FAILED_SERVICE_BLOCKED
+PASS_UNKNOWN_STATE_BLOCKED
+PASS_NO_START_STOP_ENABLE_DISABLE
+
+Exact Git blob verification:
+git hash-object deploy/oracle_stage.sh = fbcb63445f8167806409d407e107c1891eff878e
+git hash-object tests/test_oracle_stage_quant_no_reactivation.sh = 23837e3aae78e64500f725130fc218efa4fd5155
+
+Scope: fixture-only; no Oracle, SSH, sudo, systemctl host, Quant, runtime, model, credential, STOP, permission, deployment, or activation touched.
