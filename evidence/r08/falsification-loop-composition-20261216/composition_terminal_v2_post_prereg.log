@@ -1,0 +1,41 @@
+COMMAND: /opt/pyvenv/bin/python -I -B -S composition_witness_v2.py
+RUNTIME: CPython 3.13.5
+PREREGISTRATION_COMMIT: 42d87854249a8908c02a890bceead57cab7c3bbe
+PREREGISTRATION_GITHUB_COMMIT_TIME_UTC: 2026-12-16T01:27:44Z
+RUN_STARTED_UTC: 2026-12-16T02:59:22.514430+00:00
+RUN_FINISHED_UTC: 2026-12-16T02:59:22.818332+00:00
+WITNESS_GIT_BLOB: 66dbe057e20a0475d5e45518812ba3667381dca9
+SCIENCE_GIT_BLOB: 71a281f1179d338ce9fe873266b0b865b94824fa
+STRATEGY_SHA256: f5e90e835239566815972e37b94442d36b30ea5f3f5de8667df551732c5b0784
+EXIT_CODE: 0
+--- STDOUT ---
+PYTHON 3.13.5
+SCIENCE_GIT_BLOB 71a281f1179d338ce9fe873266b0b865b94824fa
+STRATEGY_FRAGMENT_SHA256 f5e90e835239566815972e37b94442d36b30ea5f3f5de8667df551732c5b0784
+BASELINE MODEL_MISS
+MISSING_PLACEBO_CONTROL UNKNOWN_FAIL_CLOSED
+MISSING_PLACEBO_OUTCOME UNKNOWN_NO_WINNER_NO_PROMOTION
+MISSING_PRIMARY UNKNOWN
+MULTIPLE_DESIGNS UNKNOWN_NO_ARBITRARY_PICK
+PLACEBO_FAILURE aggregate=VETO both_models=2
+PLACEBO_ONLY NO_WINNER
+COMMON_CAUSE selected→predict→falsifiers PASS
+MEDIATOR selected→predict→falsifiers PASS
+ZERO_BUDGET NO_WINNER
+SUMMARY tests=10 failures=0 errors=0
+--- STDERR ---
+test_incompatible_baseline_model_miss (__main__.Composition.test_incompatible_baseline_model_miss) ... ok
+test_missing_placebo_control_fails_closed (__main__.Composition.test_missing_placebo_control_fails_closed) ... ok
+test_missing_placebo_outcome_unknown (__main__.Composition.test_missing_placebo_outcome_unknown) ... ok
+test_missing_primary_outcome_unknown (__main__.Composition.test_missing_primary_outcome_unknown) ... ok
+test_multiple_equivalent_designs_do_not_pick_arbitrarily (__main__.Composition.test_multiple_equivalent_designs_do_not_pick_arbitrarily) ... ok
+test_placebo_failure_aggregates_veto (__main__.Composition.test_placebo_failure_aggregates_veto) ... ok
+test_placebo_only_no_winner (__main__.Composition.test_placebo_only_no_winner) ... ok
+test_selected_design_predict_falsifiers_common_cause (__main__.Composition.test_selected_design_predict_falsifiers_common_cause) ... ok
+test_selected_design_predict_falsifiers_mediator (__main__.Composition.test_selected_design_predict_falsifiers_mediator) ... ok
+test_zero_budget_no_design (__main__.Composition.test_zero_budget_no_design) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.018s
+
+OK
