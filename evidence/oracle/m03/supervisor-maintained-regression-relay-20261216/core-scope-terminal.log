@@ -1,0 +1,22 @@
+subject=5265c8c3e520ba7b9d5639aeebe05503b97afee4
+0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 jarvis/__init__.py
+8d94f837c7c40f39e9478fda6715012883c5c6fe jarvis/core.py
+fccd5edd90bbccb9e13f99ae159a18be4faf4953 tests/test_core.py
+Python 3.13.5
+SQLite 3.46.1
+Linux x86_64
+test_scope_for_lease_fails_closed_after_completion (test_core.CoreTests.test_scope_for_lease_fails_closed_after_completion) ... ok
+test_scope_for_lease_fails_closed_on_expiry (test_core.CoreTests.test_scope_for_lease_fails_closed_on_expiry) ... ok
+test_scope_for_lease_fails_closed_on_live_project_drift (test_core.CoreTests.test_scope_for_lease_fails_closed_on_live_project_drift) ... ok
+test_scope_for_lease_is_typed_and_snapshots_claim (test_core.CoreTests.test_scope_for_lease_is_typed_and_snapshots_claim) ... ok
+test_scope_for_lease_rejects_malformed_inputs (test_core.CoreTests.test_scope_for_lease_rejects_malformed_inputs) ... ok
+test_scope_for_lease_rejects_mutated_project_and_wrong_grant (test_core.CoreTests.test_scope_for_lease_rejects_mutated_project_and_wrong_grant) ... ok
+test_scope_for_lease_stays_revoked_after_global_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_global_stop_resume) ... ok
+test_scope_for_lease_stays_revoked_after_project_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_project_stop_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.211s
+
+OK
+EXIT=0
+FIXTURE_TEMP_ENTRIES=0
