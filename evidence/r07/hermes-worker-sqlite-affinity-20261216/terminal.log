@@ -1,0 +1,10 @@
+PASS_SOURCE_CONTRACT_M03_SQLITE_DEFAULT_THREAD_OWNERSHIP
+PASS_SOURCE_CONTRACT_HERMES_SEQUENTIAL_TOOL_WORKER
+PASS_SOURCE_CONTRACT_JARVIS_DOCUMENT_PAGE_NOT_INLINE_ONLY
+PASS_SOURCE_CONTRACT_M06_SYNCHRONOUS_HANDLER_CALLS_LEASE_CALLBACK
+PASS_RUNTIME_EXACT_M03_ACTIVE_AND_LEASE_SCOPE_METHODS_SAME_THREAD
+PASS_RUNTIME_EXACT_M04_RUNNING_LATCH_AND_M06_HANDLER_SAME_THREAD
+PASS_RUNTIME_CONTEXTVAR_PROPAGATION_WITH_DISTINCT_THREAD
+PASS_RUNTIME_CROSS_THREAD_SQLITE_PROGRAMMING_ERROR_STICKY_REFUSAL
+SUMMARY 8/8 PASS; exact source-derived methods + SQLite thread-affinity reproduction only
+{"contextvars_propagated": true, "cross_thread_callback_exception": "ProgrammingError", "cross_thread_handler": {"error": "DOCUMENT_READ_REFUSED"}, "cross_thread_reader_calls": [], "m04_latch_revoked": true, "main_thread_id": 140471222036352, "python": "3.13.5", "same_thread_handler": {"result": "synthetic-read"}, "source_pin_count": 10, "sqlite3": "3.46.1", "worker_thread_id": 140471214008000}
