@@ -47,3 +47,8 @@ Un premier runner scratch a échoué avant assertions à cause d'une variable `w
 - PR #101 et sa branche originale sont inchangées. Cette branche candidate n'est pas une intégration, une promotion ou une activation ; aucun rebase ou merge n'a été effectué.
 
 **Décision :** `PASS_SCOPE_M01_SYSTEMD_LIST_DEPENDENCY_GUARD` sur l'unité candidate et fixtures synthétiques ; `PARK_PR101_INTEGRATION_PENDING_MAIN_REFRESH_AND_RUNTIME_ADMISSION`. Conserver les STOP et l'interdiction OWNER de réactivation Quant.
+
+
+## Final child-PR scope reconciliation
+
+A draft PR comparison initially exposed an unrelated ETAT.md delta in this branch tree. It was not part of the list-guard lot. The branch ETAT.md was restored byte-for-byte to the exact PR #101 base blob d765a0aadc8ee831c625ec53520b26252b784798. The subsequent PR #112 comparison contains only three intended paths: this receipt, TEST.log, and test_systemd_requisite_guard.sh. No ETAT.md update is included in the child PR. This is branch-scope hygiene only; no test or production code result is inferred from the reset.
