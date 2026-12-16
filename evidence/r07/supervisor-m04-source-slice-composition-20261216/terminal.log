@@ -1,0 +1,11 @@
+COMMAND: python3 -I -S -B witness.py
+PYTHON: Python 3.13.5
+PLATFORM: Linux 6.18.64 x86_64
+PASS_INTENDED_M03_SUPERVISOR_TO_M04_COMPOSITION_STOP_LATCH_CLEANUP
+PASS_M03_UNADMITTED_PROJECT_REFUSED_BEFORE_CLAIM
+PASS_PREEXISTING_PROJECT_STOP_PREVENTS_CLAIM
+FINDING_TRUSTED_CALLER_MUST_FORWARD_SAME_GRANT_TO_M03_AND_M04
+COUNTERS_INTENDED {'transport_count': 1, 'reader_count': 1, 'read_count': 1, 'scope_mode': 448}
+COUNTERS_MISBIND {'transport_count': 1, 'reader_count': 1, 'read_count': 1, 'scope_mode': 448}
+SUMMARY 4/4 scenario assertions passed; binder, DocumentGrant, GitMemory, transport, reader and document_result are fixtures.
+EXIT_CODE: 0
