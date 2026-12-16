@@ -1,0 +1,37 @@
+SOURCE_REPOSITORY: fahimahmedb/JARVIS
+SOURCE_BRANCH: support/r08-origin-stratified-estimand-sampling-design-20261216
+SOURCE_HEAD: 9bf305e54ccd05f0f34fd534cce2d9c380aa24c2
+SOURCE_RUNNER_PATH: evidence/r08/origin-stratified-estimand-sampling-design-20261216/witness.py
+SOURCE_PREREG_PATH: evidence/r08/origin-stratified-estimand-sampling-design-20261216/PRE_REGISTERED.json
+RUN_STARTED_UTC_LOCAL_CLOCK: 2026-12-16T04:10:14Z
+COMMAND: python3 -I -B -S witness.py
+INTERPRETER: Python 3.13.5
+PLATFORM: Linux 6.18.64 x86_64
+PREREG_GIT_BLOB: e205d18061d6746c37a8ed56dc226c554bf70bbc
+PREREG_SHA256: 2a106d8daee1496076f6f2e5f43c07ca32ff5a5c811a61c0c10c8d9cca82073f
+RUNNER_GIT_BLOB_BEFORE: 342fc0c811fc65cfc89efebf340f9bbeb7a7dd50
+RUNNER_SHA256_BEFORE: 8ea3bdcc5abb191c971c7b12abde513eab842950e06a3baf20a8c986c1014c0c
+RUN_EXIT_CODE: 0
+RUN_ENDED_UTC_LOCAL_CLOCK: 2026-12-16T04:10:14Z
+RUNNER_GIT_BLOB_AFTER: 342fc0c811fc65cfc89efebf340f9bbeb7a7dd50
+RUNNER_SHA256_AFTER: 8ea3bdcc5abb191c971c7b12abde513eab842950e06a3baf20a8c986c1014c0c
+RESULTS_GIT_BLOB: ee2ef87267ee6e29adc2586a601fc749929f0d7c
+RESULTS_SHA256: 46d2c911c20d1efe84a2a8c8f064fdea3fdd1ffaf749b35e93f29cf6b66354b9
+STDOUT_SHA256: 46d2c911c20d1efe84a2a8c8f064fdea3fdd1ffaf749b35e93f29cf6b66354b9
+STDOUT_EQUALS_RESULTS_JSON: YES
+STDERR_BYTES: 0
+CHECKS: 12 passed, 0 failed (RESULTS.json)
+
+ASSERTED_CHECKS:
+- pre-registration Git blob and SHA-256 match pinned values
+- final runner Git blob and SHA-256 match the exact published source before and after execution
+- process exit is 0
+- generated RESULTS.json Git blob and SHA-256 match published values
+- stdout is byte-identical to RESULTS.json
+- stderr is empty
+
+LIMITS:
+- local synthetic exact-arithmetic witness only; no model, inference, real corpus, holdout, Oracle, Quant, runtime, scheduler, service, or project touched
+- no random sample or Monte Carlo; no criteria, thresholds, permissions, STOPs, code, main, or ETAT changed
+- local container clock timestamp is recorded but is not an independent trusted time attestation
+- execution_authorized=false and promotion=false remain unchanged
