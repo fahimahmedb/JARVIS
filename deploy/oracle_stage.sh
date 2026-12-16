@@ -10,69 +10,69 @@ prepare_stage_var_dir() {
 
     # Refuse an untrusted staging-directory parent before creating or opening logs.
     if [[ ! -d . || -L . ]]; then
-        printf 'BLOCK_STAGE_VAR_PARENT_TYPE\\n' >&2
+        printf 'BLOCK_STAGE_VAR_PARENT_TYPE\n' >&2
         return 2
     fi
     if ! read -r parent_owner parent_mode < <(stat -c '%u %a' -- .); then
-        printf 'BLOCK_STAGE_VAR_PARENT_STAT\\n' >&2
+        printf 'BLOCK_STAGE_VAR_PARENT_STAT\n' >&2
         return 2
     fi
     if [[ "$parent_owner" != 0 && "$parent_owner" != "$EUID" ]]; then
-        printf 'BLOCK_STAGE_VAR_PARENT_OWNER\\n' >&2
+        printf 'BLOCK_STAGE_VAR_PARENT_OWNER\n' >&2
         return 2
     fi
     parent_bits=$((8#$parent_mode))
     if (( (parent_bits & 0022) != 0 && (parent_bits & 01000) == 0 )); then
-        printf 'BLOCK_STAGE_VAR_PARENT_UNTRUSTED\\n' >&2
+        printf 'BLOCK_STAGE_VAR_PARENT_UNTRUSTED\n' >&2
         return 2
     fi
 
     if [[ -L var || ( -e var && ! -d var ) ]]; then
-        printf 'BLOCK_STAGE_VAR_BASE_UNSAFE\\n' >&2
+        printf 'BLOCK_STAGE_VAR_BASE_UNSAFE\n' >&2
         return 2
     fi
     if [[ ! -e var ]]; then
         mkdir -m 700 -- var || {
-            printf 'BLOCK_STAGE_VAR_BASE_CREATE\\n' >&2
+            printf 'BLOCK_STAGE_VAR_BASE_CREATE\n' >&2
             return 2
         }
     fi
     if [[ -L var || ! -d var ]]; then
-        printf 'BLOCK_STAGE_VAR_BASE_CHANGED\\n' >&2
+        printf 'BLOCK_STAGE_VAR_BASE_CHANGED\n' >&2
         return 2
     fi
     if ! read -r base_owner base_mode < <(stat -c '%u %a' -- var); then
-        printf 'BLOCK_STAGE_VAR_BASE_STAT\\n' >&2
+        printf 'BLOCK_STAGE_VAR_BASE_STAT\n' >&2
         return 2
     fi
     if [[ "$base_owner" != "$EUID" ]]; then
-        printf 'BLOCK_STAGE_VAR_BASE_OWNER\\n' >&2
+        printf 'BLOCK_STAGE_VAR_BASE_OWNER\n' >&2
         return 2
     fi
     base_bits=$((8#$base_mode))
     if (( (base_bits & 07777) != 0700 )); then
-        printf 'BLOCK_STAGE_VAR_BASE_MODE\\n' >&2
+        printf 'BLOCK_STAGE_VAR_BASE_MODE\n' >&2
         return 2
     fi
 
     # tee truncates this fixed path; never follow an existing symlink or
     # reuse a log whose owner/mode is not the expected private file.
     if [[ -L var/oracle-stage.log || ( -e var/oracle-stage.log && ! -f var/oracle-stage.log ) ]]; then
-        printf 'BLOCK_STAGE_LOG_PATH_UNSAFE\\n' >&2
+        printf 'BLOCK_STAGE_LOG_PATH_UNSAFE\n' >&2
         return 2
     fi
     if [[ -e var/oracle-stage.log ]]; then
         if ! read -r log_owner log_mode < <(stat -c '%u %a' -- var/oracle-stage.log); then
-            printf 'BLOCK_STAGE_LOG_STAT\\n' >&2
+            printf 'BLOCK_STAGE_LOG_STAT\n' >&2
             return 2
         fi
         if [[ "$log_owner" != "$EUID" ]]; then
-            printf 'BLOCK_STAGE_LOG_OWNER\\n' >&2
+            printf 'BLOCK_STAGE_LOG_OWNER\n' >&2
             return 2
         fi
         log_bits=$((8#$log_mode))
         if (( (log_bits & 07777) != 0600 )); then
-            printf 'BLOCK_STAGE_LOG_MODE\\n' >&2
+            printf 'BLOCK_STAGE_LOG_MODE\n' >&2
             return 2
         fi
     fi
