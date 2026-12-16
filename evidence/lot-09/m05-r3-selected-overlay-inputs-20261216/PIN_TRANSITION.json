@@ -1,0 +1,69 @@
+{
+  "status": "PREPARED_SOURCE_INPUT_ONLY_NOT_EXECUTABLE",
+  "base": "c40178fcf47db9aa1344ee78046975927d12654a",
+  "previous_r3_commit": "c604582c2da0775ef9ae162db14d9c618f748bd8",
+  "previous_overlay": "0ec595fab46f95e6205326d84627664e40d3f987",
+  "prepared_overlay": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+  "source_postimages": [
+    {
+      "file": "m05-consultation-summary.ts",
+      "old": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+      "next": "920e255b6fe025a6c6880050775bdf6d9957e330"
+    },
+    {
+      "file": "m05-consultation-view.tsx",
+      "old": "17f0ba74e647e8b2afe6842d79a1cf873f842272",
+      "next": "2db8a0ebb6fe8040cc662cf380ca320f43b5fa4c"
+    },
+    {
+      "file": "m05-consultation-view.test.tsx",
+      "old": "ba42e9ff78b43a5c8866006ee41455c157b3e5db",
+      "next": "5a01cd6f5290f0c82a456b4a774a2434b1387295"
+    }
+  ],
+  "unchanged_core": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+  "unchanged_fixture": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+  "expected_source_delta_bytes": 1239,
+  "expected_inventory_from_prior_calculation": {
+    "files": 6754,
+    "bytes": 81681188,
+    "observed": false
+  },
+  "pending_existing_artifacts": {
+    "writer": "4d7f4fbf94e70cdee617ae8bd19c45c852b845a3",
+    "builder": "aefe4821baa340620edb6049d60aef9b656832ce",
+    "preparer_embedded": "574174b52b381990187a7c6c4e500ccccd1e4399"
+  },
+  "pending_at_admissible_composition": [
+    "Reconcile the embedded preparer overlay identity and the three postimage references; compute its new blob from exact bytes.",
+    "Reconcile the enclosing writer embedded overlay and preparer and their fixture pins; reconcile final-source postimage references and the exact calculated inventory, preserving all resource limits and guards.",
+    "Reconcile the builder's existing native postimage map; retain the eleven exact test titles and the existing acceptance checks.",
+    "Review the resulting exact complete subject, verify the existing full-stock identity and run only already-admitted checks and native stage."
+  ],
+  "unchanged": [
+    "all guards, permissions, source acquisition path, STOP, resource caps, routes, existing stage and native artifacts"
+  ],
+  "native_test": "NON_EXECUTED",
+  "closure_checks": [
+    "hash_known_vectors",
+    "main_stable",
+    "branch_absent",
+    "no_concurrent_M05_receipt",
+    "readback_overlay",
+    "readback_priorOverlay",
+    "readback_writer",
+    "readback_builder",
+    "readback_test",
+    "embedded_preparer_exact",
+    "old_overlay_embedded_exact",
+    "11_titles_exact_and_ordered",
+    "11_unique_runner_report_titles",
+    "new_postimage_m05-consultation-summary.ts",
+    "old_pin_locations_m05-consultation-summary.ts",
+    "new_postimage_m05-consultation-view.tsx",
+    "old_pin_locations_m05-consultation-view.tsx",
+    "new_postimage_m05-consultation-view.test.tsx",
+    "old_pin_locations_m05-consultation-view.test.tsx",
+    "old_inventory_two_distinct_locations"
+  ]
+}
