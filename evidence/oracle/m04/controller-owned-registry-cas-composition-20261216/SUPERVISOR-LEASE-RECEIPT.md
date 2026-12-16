@@ -4,7 +4,7 @@
 
 ## Canonical pins
 
-- Current main at final check: a3fa4dc756695652ee994d4f04acfcd550f8cde6; ETAT blob e18e86aa264869b494f7cd289f9f7909bd223116.
+- Current main at final check: 881833bdc61f3c2ba280eb3d455889241faa8d4d; ETAT blob 44b2b3a369911e146c2d50186f1a567b0c45b3c0.
 - M03 bridge branch: m03/lease-backed-supervisor-bridge-dev-20261216 @ 5265c8c3e520ba7b9d5639aeebe05503b97afee4.
 - M03 LeaseScope producer: jarvis/core.py blob 8d94f837c7c40f39e9478fda6715012883c5c6fe.
 - M03 Supervisor producer: jarvis/supervisor.py blob 1abc6f00e0433c47b7ce999c20a2a374989b14cb; Supervisor.claim_document_scope returns the exact lease plus its bound scope.is_running callback after checking the exact DocumentGrant and a matching GitMemory.
