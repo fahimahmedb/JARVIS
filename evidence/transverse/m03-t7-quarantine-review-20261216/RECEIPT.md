@@ -2,7 +2,7 @@
 
 Date : 16 décembre 2026
 
-**Verdict :** `PASS_SCOPE_STOP_QUARANTINE_SOURCE_REVIEW` / `NO_NEW_FINDING_IN_STOP_RESUME_TRANSITION` / `BLOCK_CORE_TESTS_NOT_EXECUTED` / `PARK_T7_FULL_ADOPTION_LEASE_EXPIRY_REMAINS_OPEN`.
+**Verdict :** `PASS_SCOPE_STOP_QUARANTINE_SOURCE_REVIEW` / `FINDING_RECEIPT_TEST_COUNT_STALE` / `BLOCK_CORE_TESTS_NOT_EXECUTED` / `PARK_T7_FULL_ADOPTION_LEASE_EXPIRY_AND_EFFECT_BOUNDARY`.
 
 ## Identités et périmètre
 
@@ -35,3 +35,18 @@ Le witness M03 rapporte 4/4 PASS sur un modèle SQLite réduit, CPython 3.13.5, 
 **Décision :** `NO_NEW_FINDING_IN_STOP_RESUME_TRANSITION` pour le diff examiné. Le candidat ne doit pas être promu sur la seule base du witness réduit. Les tests core ciblés puis la suite package doivent être exécutés dans un checkout isolé autorisé ; le chemin lease-expiry doit rester un gate séparé.
 
 Aucun code M03, PR106, main, ETAT, PR99, runtime, modèle, Oracle, Quant, effet externe, permission, STOP externe, coût ou activation modifié. Aucun merge ni approbation de production.
+
+## Réconciliation après extension du témoin M03 (sans rejeu)
+
+M03 a mis à jour PR #106 après la première revue :
+- HEAD actuel : `3add8f8a86ec2ad7b18ee02ab03a54b97b07213f`.
+- `jarvis/core.py` reste blob `4d34003bc6218bf993a6ebe2a93743733f6a1cf5` ; `tests/test_core.py` reste blob `57cc43a41a8cb89f79dcac57ae86bfb9c5503cbe`. Le code examiné n'a donc pas changé.
+- Nouveau witness : blob `2b1a9427205b686d1bf9b194093302c29caa7328`.
+- Nouveau terminal : blob `b412c9c231f1056e55f9f2bb09d2dba69f8526ba`, 5 tests exécutés, 5 PASS, exit 0.
+- Nouveau reçu M03 : blob `3d75beba52c8cfa369cd9100bee736a9daf4708f`.
+
+Le cinquième cas rend explicite qu'un effet synthétique déjà en vol peut se terminer après STOP ; la génération/bail invalidé refuse ensuite la finalisation et RESUME ne réadmet pas A2. C'est cohérent avec le code et renforce la portée du BLOCK : le STOP du Store n'annule pas l'effet externe déjà parti. L'exécuteur réel doit contrôler STOP à la frontière d'effet ; réconciliation/idempotence protégée et lease-expiry restent des gates séparés.
+
+**Incohérence documentaire :** le terminal indique `Ran 5 tests` / 5 PASS, et le commentaire M03 #7756238940 annonce 5/5, mais le nouveau `RECEIPT.md` blob `3d75...` indique encore « 4/4 PASS ». Ce compteur doit être corrigé à 5/5. Je n'ai pas rejoué le témoin.
+
+Main courant désormais `f0c27834ae63bc7f685e2bde8942ed03d61c0b6e` ; la présente branche evidence-only reste basée sur `145d75...`, sans rebase. Aucun code, test produit, PR106, ETAT, runtime ou effet n'a été modifié.
