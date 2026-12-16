@@ -1,0 +1,50 @@
+{
+  "main_base": {
+    "branch": "main",
+    "commit": "965fd532576aacb581225a3f67f13af385ddea27",
+    "tree": "11df985c0585c72a6e20b2ca191376d42e44c4e0",
+    "etat_blob": "151016fb7a3c13b97ead1e23d7ae1e4ae3411fb3"
+  },
+  "tested_source": {
+    "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "source_commit": "a3ad687f4aa13044a0423ad173d0680d9429dc24"
+  },
+  "tested_fixture": {
+    "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/fixture.json",
+    "blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+    "source_commit": "a3ad687f4aa13044a0423ad173d0680d9429dc24"
+  },
+  "dom_test_reviewed": {
+    "branch": "dev/m05-nested-disclosure-guards-20261216",
+    "head": "dbe365fcf97bb5cfdb3e628881709d1f4432d82f",
+    "test_commit": "1ca08049a21ea390c7c03eb5b795e641fc028c6b",
+    "test_blob": "b18e9cbed061e8b9dd2af21a575239427af1b141",
+    "execution": "NOT_EXECUTED"
+  },
+  "review_finding": {
+    "branch": "support/transverse-m05-nested-disclosure-review-20261216",
+    "head": "ad238d7507e4444990e33a5a8642e33d81a2bd83",
+    "receipt_blob": "768ef5ab764d2148827170c1afebf5be6f63e3de",
+    "finding": "FINDING_SUMMARY_CONTENT_NOT_ASSERTED"
+  },
+  "executed_test": {
+    "path": "summary-preservation.test.mjs",
+    "blob": "7f3b65c5588b2510d04e37d8b0ab1a79030f91e1",
+    "runtime": "Node.js v22.16.0",
+    "command": "node --experimental-strip-types --test summary-preservation.test.mjs",
+    "exit_code": 0,
+    "passed": 4,
+    "failed": 0
+  },
+  "run_log": {
+    "path": "run.log",
+    "blob": "fa709b0db633d0b5ef839cdf323a51407a45acfd",
+    "sha256": "e51b95ba659a2daf892c9bad8124d079d152558ec7f47fac507bb835ed85b710"
+  },
+  "dom_patch": {
+    "path": "dom-summary-content.patch",
+    "blob": "ea10a2e6f87c51ebfe3a95a1a60e6b0bf6193c41",
+    "status": "PROPOSED_NOT_APPLIED_OR_EXECUTED"
+  }
+}

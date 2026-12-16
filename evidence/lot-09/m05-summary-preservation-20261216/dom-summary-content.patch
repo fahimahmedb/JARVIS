@@ -1,0 +1,38 @@
+--- a/evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-view.test.tsx
++++ b/evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-view.test.tsx
+@@
+ const projectionLabel = 'Projection complète reçue'
+ const summaryLabel = 'Synthèse documentaire'
+ const visible = () => expect(screen.queryByLabelText(summaryLabel)).not.toBeNull()
++const summaryText = () => screen.getByLabelText(summaryLabel).textContent ?? ''
+ const rawHidden = () => expect(screen.queryByLabelText(projectionLabel)).toBeNull()
+@@
+   it('keeps reported summary but hides raw detail containing unrecognized evaluator-only fields', async () => {
+     await mountReady()
++    const summaryBefore = summaryText()
+     openRaw()
+@@
+     await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
+     visible()
++    expect(summaryText()).toBe(summaryBefore)
+     rawHidden()
+@@
+   it('keeps the summary but hides raw detail when a search has an unrecognized evaluator-only field', async () => {
+     await mountReady()
++    const summaryBefore = summaryText()
+     openRaw()
+@@
+     await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
+     visible()
++    expect(summaryText()).toBe(summaryBefore)
+     rawHidden()
+@@
+   it('keeps the summary but hides raw detail when a match has an unrecognized evaluator-only field', async () => {
+     await mountReady()
++    const summaryBefore = summaryText()
+     openRaw()
+@@
+     await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
+     visible()
++    expect(summaryText()).toBe(summaryBefore)
+     rawHidden()
