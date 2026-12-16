@@ -36,3 +36,9 @@ The fixed placebo-UNKNOWN case returned exactly `UNKNOWN`, retained the placebo 
 This run supports that the exact V2 witness was executed after the preregistration commit according to the execution environment's clock. It does not cryptographically attest that clock, establish independent replication, causal discovery, model-quality gain, utility, F29, N4/N5, native integration, or adoption. The witness and synthetic oracle remain same-author.
 
 No Astra source, main, ETAT, PR, model, runtime, Oracle, Quant, real project, corpus/holdout, permission, service, credential, cost, activation, or STOP state was changed. C2 remains STOP/NON_EXECUTED; N4/N5 remain BLOCK. Adoption remains PARK. M06 may consume this run without rerunning it.
+
+## Artifact manifest
+
+- Exact witness Git blob: `66dbe057e20a0475d5e45518812ba3667381dca9`.
+- Executed terminal Git blob: `22a7ea5c085fe3b93a98a42b640f6106728d419d`, SHA-256 `b5f97c10416bac0df0b5301aa8181bf9c1b383c2b96803ece2a5f61096756d73`.
+- `COMPOSITION_TIMED_RUN_SHA256SUMS` Git blob: `2025781cbdd9db0c220ab8d57eee67cb8cec72d5`, SHA-256 `fff3ed70cd2354f668bd07c8383755c03012d74275cbb93395cacda001f3db41`.
