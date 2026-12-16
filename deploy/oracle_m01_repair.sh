@@ -135,33 +135,24 @@ tail -5 "$RUN_DIR/m01r-arm-tests.log"
 grep -Eq '^Ran 87 tests\b' "$RUN_DIR/m01r-arm-tests.log"
 python3 tools/check_governance.py
 TIMER=quant-research-worker-v2.timer
-WAS_ACTIVE=0
-restore_timer() {
-    rc=$?
-    trap - EXIT
-    if [[ "$WAS_ACTIVE" = 1 ]]; then
-        if sudo -n systemctl start "$TIMER" && systemctl is-active --quiet "$TIMER"; then
-            echo "QUANT_TIMER_RESTORED"
-        else
-            echo "BLOCK_QUANT_TIMER_RESTORE"
-            rc=1
+# M01R_QUANT_NO_REACTIVATION_BEGIN
+assert_quant_units_inactive() {
+    local unit state
+    for unit in "$TIMER" quant-research-worker.timer quant-research-worker.service quant-research-worker-v2.service; do
+        if ! state="$(systemctl show "$unit" -p ActiveState --value)"; then
+            printf 'BLOCK_QUANT_UNIT_STATE_UNKNOWN:%s\\n' "$unit" >&2
+            return 2
         fi
-    fi
-    echo "M01R_M02_EXIT=$rc"
-    exit "$rc"
+        if [[ "$state" != "inactive" ]]; then
+            printf 'BLOCK_QUANT_UNIT_NOT_INACTIVE:%s:%s\\n' "$unit" "$state" >&2
+            return 2
+        fi
+    done
 }
-trap restore_timer EXIT
+# M01R_QUANT_NO_REACTIVATION_END
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-if systemctl is-active --quiet "$TIMER"; then
-    WAS_ACTIVE=1
-    sudo -n systemctl stop "$TIMER"
-else
-    echo "BLOCK_QUANT_TIMER_NOT_ACTIVE_BEFORE_REPAIR"; exit 2
-fi
-for unit in "$TIMER" quant-research-worker.timer quant-research-worker.service quant-research-worker-v2.service; do
-    test "$(systemctl show "$unit" -p ActiveState --value)" = inactive
-done
+assert_quant_units_inactive
 CLAIM="$STAGE/var/m01r-gptoss-choice.claim"
 mkdir "$CLAIM" || { echo "BLOCK_M01R_ALREADY_CLAIMED"; exit 2; }
 printf '%s\n' "$RELEASE" "$PWD" > "$CLAIM/identity"
