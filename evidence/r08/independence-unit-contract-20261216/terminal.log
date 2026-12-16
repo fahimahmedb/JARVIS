@@ -1,0 +1,15 @@
+MODEL=59 distinct origin labels + 59 distinct family labels
+TRUE_DEPENDENCE_CLUSTERS=1
+ERROR_MARGINAL=1/20 (5.00%)
+P_ZERO_ERRORS_IF_INDEPENDENT=0.048494525249423
+P_ZERO_ERRORS_IF_PERFECTLY_CLUSTERED=0.950000000000000
+ASSERTIONS=4 TESTS; FAILURES=0; ERRORS=0
+test_distinct_families_shared_cluster_do_not_prove_independence (__main__.IndependenceUnitCounterexample.test_distinct_families_shared_cluster_do_not_prove_independence) ... ok
+test_same_family_distinct_origins_separates_two_axes (__main__.IndependenceUnitCounterexample.test_same_family_distinct_origins_separates_two_axes) ... ok
+test_same_marginal_rate_has_different_zero_error_probability (__main__.IndependenceUnitCounterexample.test_same_marginal_rate_has_different_zero_error_probability) ... ok
+test_unique_labels_can_share_one_true_cluster (__main__.IndependenceUnitCounterexample.test_unique_labels_can_share_one_true_cluster) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
