@@ -1,0 +1,20 @@
+test_boolean_deadline_timestamp_is_unknown (__main__.TestTI08BoundaryReview.test_boolean_deadline_timestamp_is_unknown) ... ok
+test_boolean_finish_timestamp_is_unknown (__main__.TestTI08BoundaryReview.test_boolean_finish_timestamp_is_unknown) ... ok
+test_exact_boundary_currently_passes (__main__.TestTI08BoundaryReview.test_exact_boundary_currently_passes) ... ok
+test_exact_source_git_blob_matches_pin (__main__.TestTI08BoundaryReview.test_exact_source_git_blob_matches_pin) ... ok
+test_exact_source_path_is_loaded (__main__.TestTI08BoundaryReview.test_exact_source_path_is_loaded) ... ok
+test_infinite_finish_timestamp_is_unknown (__main__.TestTI08BoundaryReview.test_infinite_finish_timestamp_is_unknown) ... ok
+test_integer_clock_flag_is_unknown (__main__.TestTI08BoundaryReview.test_integer_clock_flag_is_unknown) ... ok
+test_integer_finish_flag_is_unknown (__main__.TestTI08BoundaryReview.test_integer_finish_flag_is_unknown) ... ok
+test_integer_soft_preregistration_is_not_true (__main__.TestTI08BoundaryReview.test_integer_soft_preregistration_is_not_true) ... ok
+test_nan_deadline_timestamp_is_unknown (__main__.TestTI08BoundaryReview.test_nan_deadline_timestamp_is_unknown) ... ok
+test_non_string_deadline_kind_is_unknown (__main__.TestTI08BoundaryReview.test_non_string_deadline_kind_is_unknown) ... ok
+test_omitted_clock_flag_raises_call_error (__main__.TestTI08BoundaryReview.test_omitted_clock_flag_raises_call_error) ... ok
+test_omitted_finish_flag_raises_call_error (__main__.TestTI08BoundaryReview.test_omitted_finish_flag_raises_call_error) ... ok
+test_truthy_clock_string_is_unknown (__main__.TestTI08BoundaryReview.test_truthy_clock_string_is_unknown) ... ok
+test_truthy_finish_string_is_unknown (__main__.TestTI08BoundaryReview.test_truthy_finish_string_is_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
