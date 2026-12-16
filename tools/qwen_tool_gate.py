@@ -125,7 +125,7 @@ def run(output):
             require(median<=60,"MEDIAN_LATENCY")
             emit({"type":"verdict","status":"PASS_QWEN_TOOL_CANARY","cases":done,"requests":len(times),"median_seconds":median,"scope":"synthetic only; not Hermes, not full-context proof"})
             return 0
-        except (OSError,ValueError,TypeError,KeyError,StopIteration,IndexError,http.client.HTTPException) as e:
+        except (OSError,ValueError,TypeError,KeyError,StopIteration,IndexError,RecursionError,http.client.HTTPException) as e:
             emit({"type":"verdict","status":"BLOCK_QWEN_TOOL_CANARY","reason":str(e)[:250],"cases":done})
             return 2
 if __name__=="__main__":
