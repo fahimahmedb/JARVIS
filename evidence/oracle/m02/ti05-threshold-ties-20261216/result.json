@@ -1,0 +1,106 @@
+{
+  "scope": "synthetic threshold attainability only",
+  "tests": [
+    {
+      "name": "attainable coverages",
+      "pass": true
+    },
+    {
+      "name": "risks at attainable coverages",
+      "pass": true
+    },
+    {
+      "name": "prefix two not threshold attainable",
+      "pass": true
+    },
+    {
+      "name": "prefix two optimistic",
+      "pass": true
+    },
+    {
+      "name": "prefix two pessimistic",
+      "pass": true
+    },
+    {
+      "name": "all six permutations threshold invariant",
+      "pass": true
+    },
+    {
+      "name": "equal scores",
+      "pass": true
+    },
+    {
+      "name": "distinct scores",
+      "pass": true
+    },
+    {
+      "name": "zero answers risk unknown",
+      "pass": true
+    },
+    {
+      "name": "empty rejected",
+      "pass": true
+    },
+    {
+      "name": "missing oracle rejected",
+      "pass": true
+    },
+    {
+      "name": "nonbinary oracle rejected",
+      "pass": true
+    },
+    {
+      "name": "fractional score rejected",
+      "pass": true
+    },
+    {
+      "name": "nonfinite score rejected",
+      "pass": true
+    },
+    {
+      "name": "out-of-domain score rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate identity rejected",
+      "pass": true
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "curve": [
+    {
+      "threshold": 101,
+      "answered": 0,
+      "assigned": 3,
+      "errors": 0,
+      "risk": null
+    },
+    {
+      "threshold": 90,
+      "answered": 1,
+      "assigned": 3,
+      "errors": 0,
+      "risk": "0/1"
+    },
+    {
+      "threshold": 50,
+      "answered": 3,
+      "assigned": 3,
+      "errors": 1,
+      "risk": "1/3"
+    }
+  ],
+  "optimisticPrefix": {
+    "answered": 2,
+    "assigned": 3,
+    "errors": 0,
+    "risk": "0/2"
+  },
+  "pessimisticPrefix": {
+    "answered": 2,
+    "assigned": 3,
+    "errors": 1,
+    "risk": "1/2"
+  }
+}
