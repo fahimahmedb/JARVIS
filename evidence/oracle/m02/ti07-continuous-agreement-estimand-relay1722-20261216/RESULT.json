@@ -1,0 +1,148 @@
+{
+  "sourceCommit": "14a645150239ed697396dd73e5a14a24e92f1db1",
+  "sourceBlob": "c93513131ef83e8765f86c110ef401511359f30d",
+  "execution": "ECMAScript V8 scratch via Chat classique; new Function(pinned source + return witness())",
+  "outcome": "normal return",
+  "scope": "synthetic point reference",
+  "passed": 16,
+  "checks": [
+    [
+      "variable perfect absolute",
+      true
+    ],
+    [
+      "variable perfect consistency",
+      true
+    ],
+    [
+      "systematic offset absolute exact 5/11",
+      true
+    ],
+    [
+      "systematic offset consistency exact 1",
+      true
+    ],
+    [
+      "mean offset observed 2",
+      true
+    ],
+    [
+      "same offset high family absolute 5/11",
+      true
+    ],
+    [
+      "pool absolute exact 405/412",
+      true
+    ],
+    [
+      "pool consistency 1",
+      true
+    ],
+    [
+      "pool masks weaker within-family absolute agreement",
+      true
+    ],
+    [
+      "constant perfect point undefined",
+      true
+    ],
+    [
+      "constant offset absolute zero consistency undefined",
+      true
+    ],
+    [
+      "swap preserves agreement reverses difference",
+      true
+    ],
+    [
+      "positive affine transform preserves ICC",
+      true
+    ],
+    [
+      "missing row invalid",
+      true
+    ],
+    [
+      "nonfinite invalid",
+      true
+    ],
+    [
+      "too few rows invalid",
+      true
+    ]
+  ],
+  "results": {
+    "perfect": {
+      "n": 4,
+      "MSR": 3.3333333333333335,
+      "MSC": 0,
+      "MSE": 0,
+      "absolute": 1,
+      "consistency": 1,
+      "meanDifference": 0
+    },
+    "shift": {
+      "n": 4,
+      "MSR": 3.3333333333333335,
+      "MSC": 8,
+      "MSE": 0,
+      "absolute": 0.45454545454545453,
+      "consistency": 1,
+      "meanDifference": 2
+    },
+    "high": {
+      "n": 4,
+      "MSR": 3.3333333333333335,
+      "MSC": 8,
+      "MSE": 0,
+      "absolute": 0.45454545454545453,
+      "consistency": 1,
+      "meanDifference": 2
+    },
+    "pooled": {
+      "n": 8,
+      "MSR": 231.42857142857142,
+      "MSC": 16,
+      "MSE": 0,
+      "absolute": 0.9830097087378641,
+      "consistency": 1,
+      "meanDifference": 2
+    },
+    "constant": {
+      "n": 2,
+      "MSR": 0,
+      "MSC": 0,
+      "MSE": 0,
+      "absolute": null,
+      "consistency": null,
+      "meanDifference": 0
+    },
+    "offsetConstant": {
+      "n": 2,
+      "MSR": 0,
+      "MSC": 4,
+      "MSE": 0,
+      "absolute": 0,
+      "consistency": null,
+      "meanDifference": 2
+    },
+    "swap": {
+      "n": 4,
+      "MSR": 3.3333333333333335,
+      "MSC": 8,
+      "MSE": 0,
+      "absolute": 0.45454545454545453,
+      "consistency": 1,
+      "meanDifference": -2
+    },
+    "scale": {
+      "n": 4,
+      "MSR": 333.3333333333333,
+      "MSC": 800,
+      "MSE": 0,
+      "absolute": 0.4545454545454546,
+      "consistency": 1,
+      "meanDifference": 20
+    }
+  }
+}
