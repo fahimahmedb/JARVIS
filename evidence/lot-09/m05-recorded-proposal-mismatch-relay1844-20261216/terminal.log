@@ -1,0 +1,38 @@
+PYTHON 3.13.5
+PASS source_and_readback_extract_pins
+PASS unique_minimal_edit
+PASS reversible_source_edit
+CANDIDATE_SLICE dc184bc7a0f965dc568f17b70ab2976bd3af8f93
+PASS archived_rows_distinct_and_exact_scope
+PASS expected_RED_reason_missing
+RED 0/1 recorded mismatch reason exposed
+PASS GREEN_exact_reason_on_correct_archived_task
+GREEN 1/1 recorded mismatch reason exposed
+PASS all_other_markup_and_input_identical
+PASS receipt_and_task_counts_not_reinterpreted
+PASS read_and_liveness_unknown_no_new_authority
+PASS recognized_reason_only_for_BLOCK
+PASS unknown_and_untrusted_values_not_disclosed
+PASS missing_reason_still_unknown
+PASS quarantine_and_STOP_markup_preserved
+PASS all_registered_stop_combinations_unchanged
+PASS empty_snapshot_unchanged
+PASS M04_common_fixture_bytes_match_observed_blob
+RESULT 16/16 scoped checks PASS (includes expected RED); no producer replay
+TEST_PIN test_stop.py be4f9f59b5f44752aa8d796d6540545d7379c7e1
+TEST_PIN test_quarantine.py fe42ebff7d12846af89967231f5f042af580fd2c
+test_four_registered_stop_combinations (test_stop.DashboardStopScopeTests.test_four_registered_stop_combinations) ... ok
+test_global_stop_applies_to_both_projects_without_changing_local_flags (test_stop.DashboardStopScopeTests.test_global_stop_applies_to_both_projects_without_changing_local_flags) ... ok
+test_existing_escaping_unchanged (test_quarantine.DashboardQuarantineReasonTests.test_existing_escaping_unchanged) ... ok
+test_park_unknown_and_non_blocked_task_do_not_claim_quarantine (test_quarantine.DashboardQuarantineReasonTests.test_park_unknown_and_non_blocked_task_do_not_claim_quarantine) ... ok
+test_quarantine_reason_survives_resume_without_claiming_completion (test_quarantine.DashboardQuarantineReasonTests.test_quarantine_reason_survives_resume_without_claiming_completion) ... ok
+test_render_preserves_snapshot_and_independent_project (test_quarantine.DashboardQuarantineReasonTests.test_render_preserves_snapshot_and_independent_project) ... ok
+test_unknown_missing_and_untrusted_reasons_are_not_disclosed (test_quarantine.DashboardQuarantineReasonTests.test_unknown_missing_and_untrusted_reasons_are_not_disclosed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+RESULT 7/7 unchanged maintained methods PASS; pins unchanged
+SCOPE pure render slices, archived synthetic task subset + scaffold; no Store, native, browser, network or actual grants
+PYTHON_EXIT=0
