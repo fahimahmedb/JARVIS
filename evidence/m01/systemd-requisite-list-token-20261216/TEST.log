@@ -1,0 +1,38 @@
+# M01 — systemd list-valued dependency guard
+
+Date: 2026-12-16
+Branch: `m01/systemd-requisite-list-token-20261216`
+Base: PR #101 candidate HEAD `bc6d8b8f2929a4e708b822c7e447108290ced89e`
+Candidate service blob: `b3f65fccc6a8e5fd0e68586d4ad6d53a6ac86187`
+Timer blob (unchanged): `0e25a087894f8f706ddac059f0e830633ba0b5ed`
+Updated regression harness blob: `34eb036fcb6353071a3349d6e5345b19b763e872`
+
+## Environment
+- Local scratch only: Linux 6.18.64 x86_64, UID 0.
+- GNU Bash 5.2.37, mawk 1.3.4, systemd 257.9-1~deb13u1.
+- This is not the Oracle host.
+
+## New checks actually executed
+- The exact candidate service unit passed the updated policy check — PASS.
+- Baseline direct `Requires=quant-local-model.service` negative control — BLOCKED.
+- List-valued pull-in directives: `Requires`, `Wants`, `BindsTo`, `Upholds`; target first and second token — 8/8 BLOCKED.
+- Repeated `Requires=` assignments with the target on the later line — BLOCKED.
+- Backslash continuation with and without whitespace before the continuation — 2/2 BLOCKED.
+- Unrelated `Requires=telemetry.service` control — PASS.
+- Comment-only line control — PASS.
+- Scratch policy harness `bash -n` — PASS.
+- Syntax-only `bash -n` on a local copy of the updated regression harness — PASS.
+
+## systemd parser counterexample actually executed
+Using only synthetic unit files and `systemd-analyze verify --man=no`:
+- `Requires=telemetry.service \\\n quant-local-model.service` was parsed as a dependency; verification exited 1 with `Unit quant-local-model.service not found`.
+- The control without a trailing backslash exited 0 and reported `Missing '=', ignoring line`.
+This proves that a guard scanning physical lines independently can miss a real list-valued dependency.
+
+The first scratch runner attempt aborted before assertions because `work` was not exported into the child script (`set -u`, unbound variable). The runner was corrected to derive its own directory from `$0`; the corrected run produced all PASS/BLOCKED results above. This was a scratch harness error, not a candidate or parser failure.
+
+## Explicit non-execution
+- The full updated regression harness was not run end-to-end.
+- The previous candidate/baseline `systemd-analyze verify` results from PR #101 are reused, not repeated.
+- No `systemctl`, service/timer start/stop/enable, Oracle host, model, Quant unit, network, token, permission, credential, deployment, merge, or activation action was performed.
+- No systemd unit or timer content was changed; only the defensive test guard was updated.
