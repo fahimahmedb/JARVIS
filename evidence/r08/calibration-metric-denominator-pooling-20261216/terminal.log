@@ -1,0 +1,10 @@
+COMMAND: python3 -I -B -S witness.py
+INTERPRETER: CPython 3.13.5
+PLATFORM: Linux 6.18.64 x86_64
+EXIT_CODE: 0
+STDERR: no error reported
+TESTS: 22 passed, 0 failed
+SOURCE: calibration and require fragments SHA-256 verified against pre-registration; candidate pool helper SHA-256 verified.
+OUTPUT: witness.py wrote RESULTS.json and printed the same sorted/indented JSON serialization.
+CAPTURE_NOTE: this file is the execution metadata record, not a byte-for-byte raw shell transcript; RESULTS.json is the persisted machine-readable output.
+RESULTS_SHA256: fd55442e2fc0fc36c9a1b1b88c596eecc9c45a0d5eb0c56bc8e3e6e26cad15ee
