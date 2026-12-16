@@ -38,10 +38,10 @@ This is source-artifact verification only. No React/Vitest test, TypeScript buil
 
 ## Reconciliation against current main
 
-- Current main observed after this candidate: `9f7dcd29733f34daf8808497b659fef8d24d7008`; the latest main commit at this check changes only `ETAT.md` for M06.
+- Current main observed at final reconciliation: `28be3a12a3b50525685f4b9e97d2ff91a1796476`; the latest main commit is `docs(M01): record SSH ignore and systemd install findings` and changes only `ETAT.md`.
 - The original test file path is absent on current `main` (GitHub contents lookup returned 404). This patch therefore updates only the stale M05 evidence copy; it is not a patch to a current main product/test file.
-- Comparison of current main to this follow-up branch: diverged, 155 commits ahead / 458 behind, merge-base `f58ab30710f217b11912e5251eb3dccac63ac885`. The branch inherits the older M05 evidence history. Do not rebase, merge, or promote it as a current main change.
-- Comparison against its exact M05 source base `dbe365fcf97bb5cfdb3e628881709d1f4432d82f`: 2 commits ahead / 0 behind, limited to the 10-line test assertion correction and this receipt.
+- Comparison of current main to this follow-up branch: diverged, 156 commits ahead / 460 behind, merge-base `f58ab30710f217b11912e5251eb3dccac63ac885`. The branch inherits the older M05 evidence history. Do not rebase, merge, or promote it as a current main change.
+- Comparison against its exact M05 source base `dbe365fcf97bb5cfdb3e628881709d1f4432d82f`: 3 commits ahead / 0 behind, limited to the 10-line test assertion correction and this receipt (including its reconciliation update).
 
 ## Limits and next action
 
