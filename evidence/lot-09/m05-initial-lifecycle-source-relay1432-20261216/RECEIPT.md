@@ -1,0 +1,25 @@
+# M05 — exact selected view initial lifecycle and cleanup source fragment (16 December 2026)
+
+Verdict: PASS_SCOPE_M05_INITIAL_LIFECYCLE_SOURCE_FRAGMENT_4_OF_4 / NO_CHANGE_REQUIRED_IN_TESTED_SCOPE / PARK_NATIVE_RENDERER_AND_MOBILE.
+
+## Recovery, non-duplication, authority
+Main observed and rechecked ac0f098d81e931ec647296857dd318aac7a87965, ETAT blob b90ba54543e43a473ffb9950f8fc3514ed8bbd03. MANDAT 7e70cc8ad2c11bf31135ba49f27c8f24862b2224, AGENTS cc8adf9ab5ba620f242f64898aee50464778d1fc, ROADMAP 5acf037462fd33c29af5c11c6bb14769a6a65a80, roles e52f1f183569cab448fa78afc4eb49ef93c5a4f9, M05 contract b0cb2e80abe1ed6b7aa3fea95b3826ce72bc298d. GitHub repository pull/push reported true; scope restricted to isolated evidence. PR94 OPEN/DRAFT head 5c10589d4ce4f1b090fd0d11d3ca7a5db040137c. Reuse 9b30033109b8e4b9adad32aeecf7d0b449f9c977 (strict selected core/parser), 1f0bce35a90b5d35d7c5ece925bd3c83b2b2a714 (native reader/presentation 6/6), 75d4fb81185f33f7e03f201c41270fd01505f36f (native differential), 2a47e4400a0e74b728ad10c62d1e16a23dd88283 (closed board kind). None replayed. R3 composition c604582c2da0775ef9ae162db14d9c618f748bd8 remains distinct, not edited or reviewed. Old chat physical cessation UNKNOWN; no shared runtime, no exclusive claim over another artifact.
+
+## Exact subject and actual execution
+Selected view from 5c75d007e55593c0ca866972d9fd2e24a1a1717b, evidence/lot-09/m05-native-ui-preserving-composition-relay-20261216/m05-consultation-view.tsx, Git blob 17f0ba74e647e8b2afe6842d79a1cf873f842272, 10512 UTF-8 bytes. Fetched exact GitHub blob and independently recalculated Git SHA-1 over UTF-8 blob header + bytes in V8. The extracted unmodified JavaScript fragment begins at "const signingOut = useRef(false)" (with its two spaces) and ends at the closing useEffect dependency array, Git blob 4ea9a556be0ba20a8ae908999e24c5d591ba2cc9, 1954 bytes. Includes actual visibility predicate, lifecycle handler definitions, registrations, initial resume and effect cleanup. No TSX rendering.
+
+Executed the exact fragment in isolated Chat-classic V8 via Function with explicit synthetic context: event-target maps, visibilityState/onLine variables, hook doubles, spy reader; fetch double throws if called. No real DOM, React scheduling, browser, HTTP, timers, auth, service or device. V8 version not exposed. 4/4 distinct cases passed, assertions frozen before execution:
+1. Initial hidden: suspend; online event alone cannot refresh; visible event requests resume.
+2. Initial offline: suspend with offline indication; visible event alone cannot refresh; network recovery requests resume and updates indication.
+3. Hidden and offline: both constraints must clear.
+4. Cleanup removes 1 document and 6 window listeners, disposes reader and clears reference; no later listener call or network-indication update.
+
+Three independent negative controls on in-memory copies: remove visibility predicate -> hidden startup incorrectly refreshes; remove online predicate -> offline startup incorrectly refreshes; remove one online-listener cleanup -> one listener remains. All three targeted assertions failed as expected; no product defect or mutation claimed. Original view not changed. The 4/4 results are separate from, and do not replace, prior reader/presentation tests or the prepared 11-case native DOM suite. These mocks do not establish browser lifecycle event delivery, React cleanup timing, actual source availability or runtime state.
+
+## Durable evidence and reproduction
+- lifecycle-source.test.mjs blob 526b7dd3cf6d1906b72d4d2f04e34ac9ce93e5ad: exact executed verifyLifecycle function plus reproducibility wrapper using Node crypto to verify the original full view blob before running; the Node wrapper itself was NOT_EXECUTED in this lot.
+- terminal.log blob 87e2579da5dff8b216f2cc57035ff437f551f8bb: captured V8 assertion output (not OS terminal transcript).
+Copy the exact selected view into a private scratch, verify its Git blob, and run `node lifecycle-source.test.mjs /path/to/exact-view.tsx` without any package install or browser. This executes the same fragment function; actual Node replay not required merely to duplicate this result.
+
+## Decision and limits
+Keep selected view for this scope. No product change indicated. Do not infer native qualification or initial actual document focus from this test; the source tracks observed blur/pagehide events, not a proof of physical focus. No independent reviewer asserted. Four M05 BLOCKs unchanged: BLOCK_M05_BUILD_AUTHORIZED_PATH, BLOCK_LOCAL_BROWSER_POLICY, BLOCK_APPROVED_RENDERER_FIXTURE_HANDOFF, BLOCK_MOBILE_ENVIRONMENT_ADMISSION. C2 STOP / NON_EXECUTED, F21/F22 PARK. No main/ETAT/PR94, service, rights, credentials, real project, Oracle, Quant, runtime, stage, network, installation, spending, activation or STOP modified. Next material native action: consume exact completed R3 composition once available, with distinct review, then authorized path, renderer/fixture handoff and mobile environment before native 11-case qualification. No refused stage or source test repeated.

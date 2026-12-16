@@ -1,0 +1,11 @@
+Environment: Chat classic isolated V8 JavaScript (version not exposed); no DOM, no React runtime, no network.
+Input exact Git blob 17f0ba74e647e8b2afe6842d79a1cf873f842272 (10512 UTF-8 bytes)
+Fragment Git blob 4ea9a556be0ba20a8ae908999e24c5d591ba2cc9 (1954 UTF-8 bytes)
+PASS initial hidden page waits for visible event
+PASS initial offline page waits for network recovery
+PASS both startup constraints must clear
+PASS cleanup removes every listener and clears reader
+EXPECTED RED hidden initial actions | Error: hidden initial actions: expected ["suspend"], got ["refresh:resume"]
+EXPECTED RED offline initial actions | Error: offline initial actions: expected ["suspend"], got ["refresh:resume"]
+EXPECTED RED removed listeners | Error: removed listeners: expected [0,0], got [0,1]
+PASS 4/4 source-fragment cases; 3/3 expected negative controls
