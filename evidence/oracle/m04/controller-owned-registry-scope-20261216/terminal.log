@@ -1,0 +1,11 @@
+test_binder_failure_releases_controller_scope (test_m04_controller_scope.ControllerScopeTests.test_binder_failure_releases_controller_scope) ... ok
+test_guard_refusal_prevents_scope_creation_and_binding (test_m04_controller_scope.ControllerScopeTests.test_guard_refusal_prevents_scope_creation_and_binding) ... ok
+test_overlapping_contexts_get_distinct_scopes_and_cleanup_in_order (test_m04_controller_scope.ControllerScopeTests.test_overlapping_contexts_get_distinct_scopes_and_cleanup_in_order) ... ok
+test_scope_is_not_a_caller_parameter (test_m04_controller_scope.ControllerScopeTests.test_scope_is_not_a_caller_parameter) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK
+RESULT=PASS_CONTROLLER_OWNED_UNIQUE_SCOPE_LIFETIME
+EXIT=0
