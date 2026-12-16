@@ -1,0 +1,1 @@
+{"schema":"R08_SYNTHETIC_HT_INPUT_V1","subject":"git-blob:3bf6babca10c1600a97ba26f624ef451495b985a","strata":[["A","1/2",4],["B","1/2",2]],"rows":[["A1","A",1,"1/4"],["A2","A",0,"1/2"],["B1","B",0,"1/2"]],"pairwise":[["A1","A2","1/8"],["B1","B1","1/2"]]}
