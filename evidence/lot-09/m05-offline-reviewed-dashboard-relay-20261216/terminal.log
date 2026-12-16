@@ -1,0 +1,12 @@
+PYTHON 3.13.5
+PIN 53209b674894a8af2058e37925399ec6a71efdd4
+PASS exact reviewed slice; no product import or Store
+PASS reversible two offline-only changes; unchanged fixture input
+PASS four cards, distinct task IDs, first two otherwise identical
+PASS no active link/script/form or remote resource attribute in emitted HTML
+PASS offline banner, unknown live/read, counter scope; synthetic counters 1/1/1
+ARTIFACT_BYTES 4442
+ARTIFACT_SHA256 df102ee3884ad6fd641266030ba2b97d57356774bf70cadd293ccd39f795a9e4
+ARTIFACT_GIT_BLOB a312719b6ecf9f58e1ae86685d544469f30be089
+SCOPE static synthetic render; no browser, HTTP, native runtime, real task, or iPhone test
+PYTHON_EXIT=0
