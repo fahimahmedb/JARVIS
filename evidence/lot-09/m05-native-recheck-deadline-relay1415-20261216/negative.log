@@ -1,0 +1,38 @@
+TAP version 13
+# (node:468) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: request deadline dominates digest wait even when request timer callback was delayed
+not ok 1 - request deadline dominates digest wait even when request timer callback was delayed
+  ---
+  duration_ms: 6.461685
+  type: 'test'
+  location: '/tmp/m05-native-recheck-1415-olFWaw/negative.test.mjs:93:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'ready'
+    - 'unavailable'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'unavailable'
+  actual: 'ready'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/m05-native-recheck-1415-olFWaw/negative.test.mjs:99:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.32055
+
+EXIT=1

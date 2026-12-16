@@ -1,0 +1,44 @@
+TAP version 13
+# (node:429) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native scheduled recheck clears old view, 401 aborts unread body, no auto retry; explicit new read is separate
+ok 1 - native scheduled recheck clears old view, 401 aborts unread body, no auto retry; explicit new read is separate
+  ---
+  duration_ms: 4.526879
+  type: 'test'
+  ...
+# Subtest: suspend removes scheduled recheck; already-queued old callback cannot read after resume
+ok 2 - suspend removes scheduled recheck; already-queued old callback cannot read after resume
+  ---
+  duration_ms: 2.802885
+  type: 'test'
+  ...
+# Subtest: explicit refresh supersedes scheduled recheck; queued old callback cannot abort or replace new read
+ok 3 - explicit refresh supersedes scheduled recheck; queued old callback cannot abort or replace new read
+  ---
+  duration_ms: 1.060305
+  type: 'test'
+  ...
+# Subtest: request deadline dominates digest wait even when request timer callback was delayed
+ok 4 - request deadline dominates digest wait even when request timer callback was delayed
+  ---
+  duration_ms: 1.064871
+  type: 'test'
+  ...
+# Subtest: digest before request deadline publishes once; delayed old request timer is inert after next epoch
+ok 5 - digest before request deadline publishes once; delayed old request timer is inert after next epoch
+  ---
+  duration_ms: 1.046574
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 284.310579
+
+EXIT=0
