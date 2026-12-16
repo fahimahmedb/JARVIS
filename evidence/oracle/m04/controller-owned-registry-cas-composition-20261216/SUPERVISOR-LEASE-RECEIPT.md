@@ -54,3 +54,8 @@ It then forwards that callback unchanged to guarded_native_document_controller, 
 ## Next action
 
 R07/M03 must consume the new M04 adapter on an admitted synthetic DEV checkout and prove the exact Supervisor claim → M04 adapter → native CAS binder path, including the actual runtime thread model and package regression. The real Supervisor.cycle call site, request origin and objective_version remain separate work. Do not replay the predecessor R07 witness; do not activate or hand off credentials.
+
+
+## Registry API challenge
+
+The pinned registry's `restore_registration` is a cleanup CAS, not a general insert-if-absent primitive: after comparing identity and restoring/removing the entry, it dereferences `current.toolset`. Calling it with `current=None` is not a valid atomic initial registration path. `register` itself holds the registry lock while writing, but the binder's preflight checks and subsequent register call are separate critical sections. The M04 controller-generated scope is private and not yielded to the model/caller, so ordinary concurrent M04 contexts receive different scopes; a hostile same-process actor that can inherit/read the exact context scope remains UNKNOWN. Keep CAS for exact-entry cleanup; do not claim a complete hostile in-process isolation guarantee.
