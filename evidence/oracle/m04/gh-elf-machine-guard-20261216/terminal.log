@@ -1,0 +1,25 @@
+CPython 3.13.5
+Linux-6.18.64-x86_64-with-glibc2.41
+
+Harness v0:
+SyntaxError before execution; no side effects.
+
+RED — exact source-derived resolver fragment from source blob 4c4e7fde47f6029841236c73cace84360a1e5df0:
+FINDING_ELF_MACHINE_NOT_BOUND_TO_HOST
+host_machine=x86_64 host_e_machine=62
+foreign_e_machine=183
+trusted_executable_result=/tmp/m04-elf-machine-kizhzw79/foreign-machine-elf
+
+GREEN — patched source-derived resolver fragment corresponding to source blob da81309ce41adb77a47cd56d13b2ccf38c41e552:
+PASS_ELF_MACHINE_GUARD_FRAGMENT
+host_machine=x86_64 e_machine=62
+foreign_e_machine=183
+host_main_host_loader=ACCEPT
+foreign_main=REFUSE
+host_main_foreign_loader=REFUSE
+
+Maintained test snippet:
+PASS_MAINTAINED_TEST_SNIPPET_SYNTAX_AND_ELF_MAGIC
+
+Scope: copied source-fragment witness with synthetic ELF files in a temporary directory; no GH executable execution, Popen, network, token or project read.
+NOT EXECUTED: the maintained unittest file, full package/M04 suite, native Hermes, Oracle ARM64 runtime, binfmt_misc inspection, dynamic dependency closure, real credential handoff or promotion.
