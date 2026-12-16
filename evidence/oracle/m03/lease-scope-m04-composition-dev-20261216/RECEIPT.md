@@ -12,7 +12,7 @@ The existing M04 R3C composition receipt exercises the earlier strict_bound_read
 
 ## Exact source pins
 
-- Base main at publication: 59d1374049d7d75dd9a47b2b3e3420bbeb46b508.
+- Base main at publication: 59d1374049d7d75dd9a47b2b3e3420bbeb46b508. At readback, main had advanced to 0e3f668772aee285c13325c950385701b52bdc0a by two commits touching only ETAT.md. The evidence branch is 3 commits ahead / 2 behind; its three changed paths are exclusively this receipt, terminal and compressed witness. No rebase is required for this evidence-only branch.
 - Main jarvis/core.py blob: c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601. Exact source slices used: Store.claim, Store._active, Store.stop.
 - M03 candidate branch m03/lease-backed-scope-producer-dev-20261216, commit 73450f14da91adb7702b5e2f5f8009498d220235; jarvis/core.py blob 8d94f837c7c40f39e9478fda6715012883c5c6fe. Exact source slices used: LeaseScope and Store.scope_for_lease. This candidate is not on main.
 - Main jarvis/memory.py blob: 74fe8113f3512d58450d3342d33ed8cdaebd8d56. Exact DocumentGrant class used.
@@ -53,6 +53,6 @@ NO_CHANGE_REQUIRED_M04_GUARD_INTERFACE.
 BLOCK_SUPERVISOR_TRUSTED_CALLSITE_NOT_PRESENT: Supervisor.cycle delegates to Store.run_once, while run_once consumes the lease internally and does not expose it; no M04 controller callsite is present.
 PARK product wiring until a minimal trusted M03 Supervisor/controller path obtains the exact Store.claim lease and passes LeaseScope.is_running to M04. Reconcile the existing T9/PR99 work before modifying the overlapping Supervisor admission surface. Origin-of-request and objective_version remain separate unresolved bindings.
 
-Old M03 chat activity remains UNKNOWN. The last published M03 activity observed was issue comment 7756941028 at 02:26:03Z on the distinct T9 × PR99 lot. No cessation or quiescence is inferred; this evidence-only lot did not touch that branch or artifact.
+Old M03 chat activity remains UNKNOWN. The latest M03 activity observed in issue #21 is comment 7757226377 at 02:40:47Z, which published the same broader M03→M04 lease-scope producer candidate branch 73450f14da91adb7702b5e2f5f8009498d220235. This relay's witness is a separate source-slice subtest of that candidate against the M04 guard; it did not modify the producer branch, Supervisor, PR99, or the original candidate artifacts. No cessation or quiescence is inferred, and this branch does not claim takeover of the shared Supervisor-wiring lot.
 
 No product source, PR99, PR106, permission, STOP/C2, service, runtime, Oracle, Quant, real project, cost, credential, installation, deployment, merge, or activation was changed. No distinct reviewer or approval is claimed.
