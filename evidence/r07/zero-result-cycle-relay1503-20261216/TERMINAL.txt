@@ -1,0 +1,16 @@
+# Terminal transcript — R07 zero result cycle
+Source: Desktop Commander returned output for process 21661, MacBook-Air.lan. Transcribed, not a byte-for-byte capture of an original log file.
+Process started with PID 21661 (shell: /bin/zsh)
+WRAPPER_PID 21661 EUID 501 PYTHON 3.13.7
+MATERIALIZED_PINS 11 MATCH
+WITNESS 90311b05cf44e54bdffd3007703534fbf5b72cb3 PINS_BEFORE 10 PYTHON 3.13.7 SQLITE 3.50.4 PID 21675
+PASS 1 actual Git/M04 sentinel -> M03 independent finish -> typed zero receipt
+PASS 2 same produced sentinel omitted -> coverage refusal and persisted BLOCK, no extra receipt
+PASS 3 M05 read-only dashboard reports 1 verified/1 receipt/1 block without mutation
+PASS 4 reopened SQLite retains exact typed zero and distinct block
+RESULT=PASS_SCOPE_R07_ZERO_RESULT_CYCLE_4_OF_4 PINS_AFTER=10 FIXTURE_CLEANED
+CHILD_EXIT 0
+MATERIALIZED_PINS_AFTER 11 MATCH
+SCRATCH_REMOVED True
+Process 21661 has finished execution.
+Wrapper numeric exit was not separately returned by the tool. No replay.
