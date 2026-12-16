@@ -1,7 +1,7 @@
 # M03 S02/T2 — challenge du HEAD avant claim et préparation du gel BA/QA
 
 Date : 2026-12-16  
-Statut : `PASS_SCOPE_M03_T2_DYNAMIC_HEAD_SOURCE_CHALLENGE` / `FINDING_T2_NEW_PREREQUISITE_CAN_BE_SKIPPED_WHILE_EXISTING_WORK_PENDING` / `PREPARATION_ONLY_NOT_FROZEN` / `PARK_T2_CONTROLLER_ADOPTION`.
+Statut : `PASS_SCOPE_M03_T2_SOURCE_RECONCILIATION` / `NO_NEW_ROOT_CAUSE_REUSE_T5_EXISTING_WORK_FINDING` / `PREPARATION_ONLY_NOT_FROZEN` / `PARK_T2_CONTROLLER_ADOPTION`.
 
 ## Identité et périmètre
 
@@ -33,13 +33,21 @@ Huit assertions ont été exécutées dans la session sur les corps exacts renvo
 7. Le candidat PR99 conserve le même court-circuit `EXISTING_WORK` avant snapshot et appelle aussi `run_once()`.
 8. Le corps de `Store.claim()` dans PR106 est byte-identique à celui de main.
 
-Résultat : **8/8 PASS**. Ce sont des assertions source-level dans la session d'outillage ; aucun shell, code retour de processus, test package ou runtime n'est revendiqué.
+Résultat : **8/8 PASS**. Ce sont des assertions source-level dans la session d'outillage qui réutilisent le finding T5 déjà démontré ; elles ne créent pas un finding indépendant. Aucun shell, code retour de processus, test package ou runtime n'est revendiqué.
 
-## Finding
+## Réconciliation avec T5 — pas de finding indépendant
 
-Contre-exemple conditionnel : A2 est déjà admise en PENDING ; le HEAD du manifeste évolue et introduit P comme prérequis avant l'effet A2 ; `admit_next()` voit le travail existant et sort avant de relire le manifeste ; `cycle()` appelle malgré tout `run_once()` ; `Store.claim()` peut sélectionner A2 sans connaître P. Le chemin source ne démontre donc pas que le nouveau prérequis sera découvert avant l'effet.
+Le contrôle de non-duplication a retrouvé le reçu T5 déjà consigné dans ETAT et sur #21 :
 
-Il s'agit d'un risque source-level déduit du flux de contrôle, pas d'un effet réel observé ni d'une exécution du package. La découverte d'un nouveau prérequis doit être vérifiée à la frontière de claim/effet, y compris lorsqu'une tâche est déjà PENDING ; une simple correction du projecteur de graphe ne suffit pas.
+- T5 reçu : branche `m03/t5-objective-withdrawal-dev-20261216`, blob `4fc182d4ea70ebadf7d09db4b75ce5a20d4c13fe`.
+- T5 terminal : blob `85d3fd3f87bda88f0445f14eca399b523724243e`.
+- T5 témoin réduit : blob `9f11849a918b4913072ed16c619991ff4f6cf9e3`, SHA-256 `bde80fb4ed986205b26cf5b03d959e894d1c40d2f7fde697588a0c40f6b2517c`.
+- Résultat T5 : 6/6 tests synthétiques PASS ; le témoin montre déjà A2 PENDING exécutée après que le snapshot courant l'a retirée, parce que `admit_next` retourne `EXISTING_WORK` avant GitMemory, puis `cycle` appelle `run_once`.
+- Les blobs source T5 (`core.py` `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`, `supervisor.py` `d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea`, `memory.py` `74fe8113f3512d58450d3342d33ed8cdaebd8d56`) sont identiques aux blobs main utilisés dans le présent lot.
+
+Les huit assertions de ce lot revalident cette structure sur main et les branches candidates PR99/PR106. Elles ne constituent ni un nouveau témoin T2, ni une nouvelle cause racine. Le cas T2 « P découvert alors qu'A2 est déjà PENDING » est une variante de couverture à ajouter au contrat de test du finding T5 existant ; il ne doit pas être compté comme un finding indépendant ni comme une preuve produit supplémentaire.
+
+Disposition corrigée : `NO_NEW_ROOT_CAUSE_REUSE_T5_EXISTING_WORK_FINDING`. Le défaut de fraîcheur/neutralisation reste ouvert au niveau produit ; sa résolution doit couvrir ensemble le retrait d'objectif T5 et l'ajout tardif de prérequis T2, avant claim/effet.
 
 ## Dépendances concurrentes et résidu T7/T8
 
@@ -61,7 +69,7 @@ Les décisions suivantes restent à fixer par BA/QA distincts avant tout patch ;
 
 ## Verdict et limites
 
-- `PASS_SCOPE_M03_T2_DYNAMIC_HEAD_SOURCE_CHALLENGE` / `FINDING_T2_NEW_PREREQUISITE_CAN_BE_SKIPPED_WHILE_EXISTING_WORK_PENDING`.
+- `PASS_SCOPE_M03_T2_SOURCE_RECONCILIATION` / `NO_NEW_ROOT_CAUSE_REUSE_T5_EXISTING_WORK_FINDING`.
 - `PREPARATION_ONLY / NOT_FROZEN / PARK_T2_CONTROLLER_ADOPTION`.
 - `PRIORITY_P_B_UNKNOWN` et `BLOCK_RUNTIME_ACCESS` inchangés.
 - Aucun test de package, modèle, runtime, Oracle ou Quant exécuté ; aucun code produit, main, PR, permission, quota, STOP, coût, service ou activation modifié.
@@ -69,4 +77,4 @@ Les décisions suivantes restent à fixer par BA/QA distincts avant tout patch ;
 
 ## Prochaine action
 
-Obtenir le gel BA/QA des règles de dépendance, du point de revalidation HEAD/claim et des données P/B ; réconcilier PR99 et PR106 ainsi que le résidu T7 lease-expiry ; ensuite seulement concevoir le patch minimal sur le chemin natif et ses tests, puis revue distincte avant adoption.
+Réutiliser le finding T5 existant comme cause racine ; faire couvrir par le gel BA/QA la variante T2 d'ajout tardif de P, le schéma de dépendance, le point de revalidation HEAD/claim et les données P/B ; réconcilier PR99 et PR106 ainsi que le résidu T7 lease-expiry ; ensuite seulement concevoir le patch minimal sur le chemin natif et ses tests, puis revue distincte avant adoption.
