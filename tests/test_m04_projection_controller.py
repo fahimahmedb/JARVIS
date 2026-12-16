@@ -60,6 +60,18 @@ class NativeDouble:
     def deregister(self, name, scope=None):
         del self.entries[(scope or self.scope, name)]
 
+    def restore_registration(self, name, *, current, previous, scope=None):
+        # Single-threaded fixture only: model the scoped identity-CAS contract.
+        # This is not a native registry, lock, or admission.
+        key = (scope or self.scope, name)
+        if self.entries.get(key) is not current:
+            return False
+        if previous is None:
+            self.entries.pop(key, None)
+        else:
+            self.entries[key] = previous
+        return True
+
 
 class ProjectionTests(unittest.TestCase):
     def setUp(self):
@@ -79,6 +91,24 @@ class ProjectionTests(unittest.TestCase):
 
     def entry(self):
         return self.native.snapshot_registration(TOOL_NAME, scope=self.scope)
+
+    def test_missing_cas_refuses_before_registration(self):
+        self.native.restore_registration = None
+        with self.assertRaisesRegex(Refusal, "^NATIVE_DOCUMENT_CAS_UNAVAILABLE$"):
+            with self.bind(reader=self.memory.read_document):
+                self.fail("unexpected registration")
+        self.assertEqual(self.native.entries, {})
+
+    def test_double_cas_requires_exact_entry_identity(self):
+        self.native.register(name="fixture", scope=self.scope, toolset="fixture")
+        entry = self.native.snapshot_registration("fixture", scope=self.scope)
+        other = SimpleNamespace(**vars(entry))
+        self.assertFalse(self.native.restore_registration(
+            "fixture", current=other, previous=None, scope=self.scope))
+        self.assertIs(self.native.snapshot_registration("fixture", scope=self.scope), entry)
+        self.assertTrue(self.native.restore_registration(
+            "fixture", current=entry, previous=None, scope=self.scope))
+        self.assertIsNone(self.native.snapshot_registration("fixture", scope=self.scope))
 
     def test_legacy_reader_pages_find_and_find_many(self):
         with self.bind(reader=self.memory.read_document):
@@ -171,8 +201,9 @@ class ControllerProjectionTests(unittest.TestCase):
                 self.assertEqual(len(fixture.calls()),7)
                 self.assertEqual(json.loads(entry.handler(page_args)),document_page(expected_doc,0))
                 calls=fixture.calls()
-                self.assertEqual(len(calls),11)
-                self.assertEqual([sum('/'+kind+'/' in x for x in calls) for kind in ('ref','commits','blobs','trees')],[4,2,2,3])
+                # Warm verified-document hit still performs both HEAD checks.
+                self.assertEqual(len(calls),9)
+                self.assertEqual([sum('/'+kind+'/' in x for x in calls) for kind in ('ref','commits','blobs','trees')],[4,1,1,3])
                 state[0]=False
                 self.assertEqual(json.loads(entry.handler(page_args)),REFUSED)
                 state[0]=True
@@ -183,7 +214,7 @@ class ControllerProjectionTests(unittest.TestCase):
             self.assertEqual(json.loads(entry.handler(page_args)),REFUSED)
         with self.assertRaisesRegex(Refusal,"DOCUMENT_REVOKED"):read(f.grant,page_args)
         self.assertEqual(fixture.calls(),calls)
-        print("PASS_CURRENT_COMPOSITION_CHILDREN=11 HEAD=4 COMMIT=2 BLOB=2 TREE=3 ZERO_EXTRA_AFTER_REVOKE",flush=True)
+        print("PASS_CURRENT_COMPOSITION_CHILDREN=9 HEAD=4 COMMIT=1 BLOB=1 TREE=3 ZERO_EXTRA_AFTER_REVOKE",flush=True)
 
 
 if __name__ == "__main__":
