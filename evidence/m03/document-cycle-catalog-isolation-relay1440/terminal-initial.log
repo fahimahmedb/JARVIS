@@ -1,0 +1,78 @@
+[Reading 73 lines from line 1 (total: 74 lines, 0 remaining)]
+
+PIN bridge_supervisor 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN cycle_core 6ee851cedb498dce873345b23a62550961ce6610
+PIN a389aeecdaad23733a5ddaa9943ddff1d6a85b2b a389aeecdaad23733a5ddaa9943ddff1d6a85b2b
+PIN 1743b468295663196943b0d060c203e34d951845 1743b468295663196943b0d060c203e34d951845
+PIN f62bcbd7a21a8be9183f8d1cb02586f0baa77017 f62bcbd7a21a8be9183f8d1cb02586f0baa77017
+PIN cycle_supervisor a2d1f7049a74037612a70315e46b7fba0257bb63
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN test_supervisor.py 32065d1261db066994b594afd66f85fdc8238181
+PIN reconcile.py c284d502fbf73302a442cb6ccb480a7c0fc4cad1
+PIN challenge.py 1504ae4149d10570bc157768b614987b2c265ee1
+PIN catalog_witness.py 085b23f9b4c021056afc66b97a26060c024643a8
+PIN f84936e590f625d967c75014aff4b6e45da11db9 f84936e590f625d967c75014aff4b6e45da11db9
+INPUT_BLOBS_VERIFIED 15
+BASELINE cdb44c1bc49caad04ea0dced00fd09ca143c688e 019d1394bb5ce0b2bfd39ee0a80a2475bdf6604d PYTHON 3.13.7 SQLITE 3.50.4 PID 18906
+CANDIDATE b9b480dbcf5847aefcf73803223a67473f65b57d 145b258cca67e900521bfe708d3bf7209aef7e48
+baseline 1 test_foreign_pending_cannot_be_claimed (catalog_witness.CatalogIsolation.test_foreign_pending_cannot_be_claimed) ... ERROR
+test_foreign_pending_cannot_suppress_local_admission (catalog_witness.CatalogIsolation.test_foreign_pending_cannot_suppress_local_admission) ... CATALOG PENDING BLOCK {'admission': {'status': 'EXISTING_WORK', 'blocks': []}, 'execution': {'status': 'BLOCK', 'task_id': '8d34efe25f7bc92484b201fce288fe28152be092a6223ea8fdfcdc462423e7c9', 'reason': 'DOCUMENT_SCOPE_PRE_EFFECT_REFUSED'}, 'document_observation': {'status': 'PRE_EFFECT_REFUSED', 'reason': 'DOCUMENT_PROJECT_NOT_ADMITTED'}}
+FAIL
+test_foreign_expired_lease_is_not_reconciled (catalog_witness.CatalogIsolation.test_foreign_expired_lease_is_not_reconciled) ... ERROR
+test_default_cycle_keeps_global_semantics (catalog_witness.CatalogIsolation.test_default_cycle_keeps_global_semantics) ... ok
+test_same_catalog_unbound_refuses_before_read (catalog_witness.CatalogIsolation.test_same_catalog_unbound_refuses_before_read) ... ok
+
+======================================================================
+ERROR: test_foreign_pending_cannot_be_claimed (catalog_witness.CatalogIsolation.test_foreign_pending_cannot_be_claimed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/baseline/catalog_witness.py", line 49, in test_foreign_pending_cannot_be_claimed
+    local=self.submit_bound(a)
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/baseline/catalog_witness.py", line 21, in submit_bound
+    return self.store.submit(memory.project,**spec,origin=origin_for(snap,source))["task_id"]
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/baseline/jarvis/core.py", line 218, in submit
+    raise Refusal("MISSING_ADMISSION_CAS")
+jarvis.core.Refusal: MISSING_ADMISSION_CAS
+
+======================================================================
+ERROR: test_foreign_expired_lease_is_not_reconciled (catalog_witness.CatalogIsolation.test_foreign_expired_lease_is_not_reconciled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/baseline/catalog_witness.py", line 60, in test_foreign_expired_lease_is_not_reconciled
+    local=self.submit_bound(a)
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/baseline/catalog_witness.py", line 21, in submit_bound
+    return self.store.submit(memory.project,**spec,origin=origin_for(snap,source))["task_id"]
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/baseline/jarvis/core.py", line 218, in submit
+    raise Refusal("MISSING_ADMISSION_CAS")
+jarvis.core.Refusal: MISSING_ADMISSION_CAS
+
+======================================================================
+FAIL: test_foreign_pending_cannot_suppress_local_admission (catalog_witness.CatalogIsolation.test_foreign_pending_cannot_suppress_local_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/baseline/catalog_witness.py", line 54, in test_foreign_pending_cannot_suppress_local_admission
+    self.assert_isolation(a,foreign)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/baseline/catalog_witness.py", line 38, in assert_isolation
+    self.assertEqual(after,before,"foreign task changed by catalog-bound cycle")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'id'[366 chars]s': 'BLOCK', 'owner': None, 'generation': 1, '[76 chars]SED'} != {'id'[366 chars]s': 'PENDING', 'owner': None, 'generation': 0,[47 chars]None}
+Diff is 700 characters long. Set self.maxDiff to None to see it. : foreign task changed by catalog-bound cycle
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.680s
+
+FAILED (failures=1, errors=2)
+COUNTS 5 1 2 0
+
+SCRATCH_REMOVED True
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-catalog-1440-0arnzbhs/runner.py", line 55, in <module>
+AssertionError
+✅ Process completed with exit code 1 (runtime: 5.68s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
