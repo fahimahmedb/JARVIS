@@ -48,3 +48,8 @@ M01 conserve le script, le correctif, l'intégration et la qualification. Aucun 
 ## Correction de publication
 
 Deux premières versions transférées du `reproducer.sh` contenaient des erreurs de copie dans la fin du fichier ; leurs blobs `b64923b5bd9d127ad6b568a6d9c5727396492b3c` et `8e8193bb8d4f20c1ce4e823a15be03f00080db5a` sont supersédés et ne doivent pas être exécutés. La version finale a été recopiée depuis le fichier scratch exécuté, puis son Git blob a été vérifié identique : `1e7871c5f2550c57c94fe6683d9a204758ab9cf7`, SHA-256 `04a491db75b9ab9d3554a8cd6410eb689c51cd346f781fac349915966d507fea`. Le terminal final est blob `b49269b9b1d3b5fc1c0f888098ec1aac139bc95e`, SHA-256 `81a52b42d8d25a48837ecd659f6f25fae982328b1f0a2cc669e1547509085077`. Seul le HEAD courant et ces blobs finaux font foi ; les blobs supersédés ne sont pas des preuves d'exécution.
+
+
+## Retest ciblé du finding précédent
+
+Le helper local du candidat M01, blob source `cfdbb0ccec6bb735aeefd1609da2814c05a949ed`, a été rejoué contre le contre-exemple initial : appelant UID 0, base `var` possédée par UID 65534 en mode 0755. Le candidat refuse maintenant avec le marqueur exact `BLOCK_M01R_RUN_DIR_BASE_OWNER` et code 2. Contrôle : une base 0755 possédée par l'appelant est acceptée et UID 65534 ne peut pas remplacer le run-dir. Verdict de ce sous-test : `PASS_SCOPE_LOCAL_RUN_DIR_OWNER_GUARD_CLOSES_PRIOR_COUNTEREXAMPLE`. Cela ferme le contre-exemple local `var` ; cela ne ferme pas la source distincte `$STAGE/var` documentée ci-dessus.

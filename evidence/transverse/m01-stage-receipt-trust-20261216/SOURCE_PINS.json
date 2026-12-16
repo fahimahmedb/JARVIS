@@ -46,5 +46,29 @@
     "final_terminal_sha256": "81a52b42d8d25a48837ecd659f6f25fae982328b1f0a2cc669e1547509085077",
     "final_branch_head_before_this_note": "7d8bb2498647065a64b2b60e1d844291aa760590",
     "note": "Two initial content transfers were malformed and are explicitly superseded; final reproducer blob matches the locally executed file byte-for-byte."
+  },
+  "local_run_dir_retest": {
+    "source_script_blob": "cfdbb0ccec6bb735aeefd1609da2814c05a949ed",
+    "helper_file_blob": "7944e0b63c3a8dab770f24796df5ccede107a4a9",
+    "reproducer_git_blob": "31a8ee06a7525fccb61012327110a42be839e861",
+    "reproducer_sha256": "08ad140495e40d887d82840434752c5f604ff9ec71d3452d2bd2cc4c2a53ee91",
+    "terminal_git_blob": "ea593d3389e7700232cccbd70a590b61348899f8",
+    "terminal_sha256": "b4922e873f348d41518d53d8f708d02931139ee0d1314826c2afd29a97cbd390",
+    "result": "PASS_SCOPE_LOCAL_RUN_DIR_OWNER_GUARD_CLOSES_PRIOR_COUNTEREXAMPLE"
+  },
+  "post_publication_reconciliation": {
+    "main_head": "e013d453652fdf95fd26c45e9d3b212b3dddf4c4",
+    "evidence_branch_base": "e39d028587001fe3d127dddc77b7f9c504c0f224",
+    "main_commits_since_base": 7,
+    "main_side_changed_paths": [
+      "ETAT.md",
+      "evidence/m06/r07-m03-scope-consumer-review-20261216/RECEIPT.md"
+    ],
+    "branch_vs_main_at_reconciliation": {
+      "ahead": 4,
+      "behind": 3,
+      "merge_base": "e39d028587001fe3d127dddc77b7f9c504c0f224"
+    },
+    "action": "NO_REBASE_NO_MERGE_EVIDENCE_ONLY_BRANCH"
   }
 }
