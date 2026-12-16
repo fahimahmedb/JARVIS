@@ -1,9 +1,17 @@
 CPython 3.13.5
+
+PRE-PATCH
+Command: python /tmp/m04_owner_document_live_mode_prepatch_witness.py
+Output:
+COUNTEREXAMPLE_PREPATCH: local GitMemory + LIVE mode returned PINNED_MAIN_MATCHED_AT_TRANSPORT_CHECKS_ONLY; mission_qualified=False.
+Pre-patch witness SHA-256: ed1a08a1e5274adeb2bbfbe73948a19afb7cc2e5772153d18f66adb1d03b40d0
+Pre-patch witness Git blob SHA-1: df8dd1d573709110941dcef48e95bd1769526edf
+
+POST-PATCH
 Command: python /tmp/m04_owner_document_live_mode_witness.py
 Output:
 PASS_SCOPE_FUNCTION_FRAGMENT_ONLY: 5/5 assertions; local/capture LIVE claims refused; declared modes remain correctly scoped.
-
-Witness SHA-256: 37571703f4cf965891c3f3fa4effe8c3571fd6f0ee7468c475d0b0b43f7ded7b
-Witness Git blob SHA-1: b7ffc7e486403f849d475cf5d39fcbfc596e86e9
+Post-patch witness SHA-256: 37571703f4cf965891c3f3fa4effe8c3571fd6f0ee7468c475d0b0b43f7ded7b
+Post-patch witness Git blob SHA-1: b7ffc7e486403f849d475cf5d39fcbfc596e86e9
 
 Scope: exact inspect_documents control flow; imported data helpers and reader classes are synthetic stubs. No package import, GitHub call, credential, executable, runtime or network access.
