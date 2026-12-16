@@ -1,0 +1,48 @@
+{
+  "runner_commit": "7fe4279412c1b59ff9530b339a64083ea112f7de",
+  "runner_blob": "0dcc84f86067ea863f5b12ee62663864196e0f6f",
+  "readback_exact": true,
+  "runtime": "V8 code mode; exact function object serialized and read back before invocation",
+  "clock": "UNKNOWN trusted timestamp",
+  "groups": 7,
+  "tests": [
+    "complete collapse",
+    "incomplete sharp endpoints",
+    "denominator states distinct",
+    "all count-composition endpoints match independent completion enumeration",
+    "refinement monotonicity",
+    "malformed count or universe unknown; raw unchanged",
+    "complete-case ambiguity"
+  ],
+  "countCompositions": 1286,
+  "completionCases": 12869,
+  "oneObservationRefinements": 1512,
+  "malformed": 9,
+  "example": {
+    "status": "DESCRIPTIVE_COMPLETION_BOUNDS",
+    "coverage": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "risk": [
+      [
+        1,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "undefinedPossible": false,
+    "conditional_p": null,
+    "promotion": false
+  },
+  "scope": "sharp logical bounds among completions of synthetic counts; no statistical inference, authentication, adoption or model qualification"
+}
