@@ -1,0 +1,118 @@
+{
+  "source": "db8279be911dbcf1dfa57540f765c552616f212d",
+  "adapter": "a26484cd523157538ef7d4996d561165d7a48986",
+  "witness": "7e8dd81cba60f227ad50775b98bf03049ed10dfc",
+  "engine": "ECMAScript V8 isolate",
+  "tests": [
+    {
+      "name": "raw maximum",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "raw above maximum",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "raw explicit veto",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "raw loss veto",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "abstract unchanged",
+      "pass": true,
+      "actual": {
+        "disposition": "DESCRIPTIVE_ONLY",
+        "structurallyValid": true,
+        "coverage": [
+          1,
+          1
+        ],
+        "conditionalRisk": [
+          0,
+          1
+        ],
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "missed structure",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "critical structure",
+      "pass": true,
+      "actual": {
+        "disposition": "VETO_REPORTED",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    },
+    {
+      "name": "malformed count",
+      "pass": true,
+      "actual": {
+        "disposition": "UNKNOWN",
+        "structurallyValid": false,
+        "coverage": null,
+        "conditionalRisk": null,
+        "conditional_p": null,
+        "promotion": false
+      }
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}
