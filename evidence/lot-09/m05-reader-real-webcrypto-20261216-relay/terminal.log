@@ -1,0 +1,53 @@
+v22.16.0
+3199bb1029367c2a2d446aaf3c827e304f358c06
+d12075493a3d29fe69ee56aaf0d4e9166ccbb558
+06fb7baa87227771ee1fe623be0ad68ec28d7956147ee6289a8bbc0d9c893f96  m05-consultation-core.ts
+21c0997b682cdb9db41bd25020d125d64b38ae808b86f10df90aaaa748180436  reader-real-crypto.test.mjs
+TAP version 13
+# (node:412) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native Node WebCrypto hashes decoded Unicode JSON, not the announced source digest
+ok 1 - native Node WebCrypto hashes decoded Unicode JSON, not the announced source digest
+  ---
+  duration_ms: 38.482653
+  type: 'test'
+  ...
+# Subtest: exact 1 MiB ASCII accepted and fingerprinted
+ok 2 - exact 1 MiB ASCII accepted and fingerprinted
+  ---
+  duration_ms: 26.55097
+  type: 'test'
+  ...
+# Subtest: one byte over ASCII limit preserves read but disables fingerprint
+ok 3 - one byte over ASCII limit preserves read but disables fingerprint
+  ---
+  duration_ms: 13.763345
+  type: 'test'
+  ...
+# Subtest: exact 1 MiB UTF-8 accepted although JS string length is smaller
+ok 4 - exact 1 MiB UTF-8 accepted although JS string length is smaller
+  ---
+  duration_ms: 20.630522
+  type: 'test'
+  ...
+# Subtest: UTF-8 overflow with UTF-16 length below cap disables fingerprint only
+ok 5 - UTF-8 overflow with UTF-16 length below cap disables fingerprint only
+  ---
+  duration_ms: 20.107453
+  type: 'test'
+  ...
+# Subtest: changed decoded content under same announced source hash changes local fingerprint
+ok 6 - changed decoded content under same announced source hash changes local fingerprint
+  ---
+  duration_ms: 2.107578
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 340.965624
