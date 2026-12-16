@@ -1,0 +1,35 @@
+# M06 — M03/M04 F29 trusted-scope bridge consumer recheck
+
+Date: 16 décembre 2026
+
+**Verdict:** PASS_SCOPE_M06_M03_M04_CANDIDATE_BOUNDARY_RECONCILIATION / BLOCK_M03_PUBLIC_LEASE_PRODUCER_NOT_EXPORTED / PARK_NATIVE_BINDER_CAS_COMPOSITION / UNKNOWN_REQUEST_ORIGIN_AND_OBJECTIVE_VERSION / NO_CHANGE_REQUIRED_TO_MAIN_SOURCE / NO_PROMOTION.
+
+## Scope and anti-overlap
+
+Read-only M06 consumer review of the new M03 12/12 lease-identity witness and M04 controller-owned Hermes scope candidate. This is a new source update after the previous M06 lease-backed consumer receipt and the R08 mixed-cohort review. It does not repeat either review or replay producer tests. No source, test, skill, threshold, model, runtime, permission, STOP, service, Oracle, Quant, project, credential, or shared state was changed by the review.
+
+## Canon and exact objects
+
+- Current main observed: e450ea4fa460cba3b3832d5e97e459f6f113ecf5; ETAT blob 4e6775b999a66a76d74e7d3ea909ae464f4d1aae.
+- Current source pins re-fetched from main: core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601; supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea; m04_controller.py 044a820bccb84ff87db9744c21e6953feddf1538; hermes_document.py e77afaed5b0722eb708af82a577d1851cda19d8b; memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56.
+- M03 evidence branch m03/lease-backed-m04-scope-guard-20261216 @ af2140d1f391dd5b0dc811b435e3a8a0ab27f7ee; compare to current main: 9 ahead / 15 behind, merge-base d2f0235f8e636a1106008ac59e32316682d63e48. Four added files are evidence-only. Receipt blob c0a9ba10e9837fa1358e0113f1f64f21d80ef411; witness blob 4624129db01d75bf151769478f47cb14217b68ab; terminal blob 379a99398f837bc7018f30a0f454ec02362ee142; SHA256SUMS blob dbb007b165830a18cefdbf7bba67676637303c50.
+- M04 candidate branch m04/controller-owned-registry-scope-20261216 @ 21f71a58bce9416c61afd181b92023476bfe75c3; compare to current main: 7 ahead / 11 behind, merge-base b84c863f432f7da73a81a3095f6ae2bc57520384. Six changed files: four evidence files, jarvis/m04_controller.py and tests/test_m04_controller_scope.py. Candidate source commit 7e4e36926bf946a19af86faf6fbc8e0c105f3f17, blob be9c32b853a01f267f4903a2d2ca3217d53083fa; maintained test commit f62eba75580423ab26518a3730c5759c1123ed50, blob 5dd42cf924c594c129e59500ac64426c13f14d71. Receipt blob 8e7be5fe01ba5fd534bd6d9de629888ddbc3840d; witness blob 87af528b31f58442eff74cc5e4e97e6d162c4df0; terminal blob f5916b73ddd7a765a45ca0bf6a16662d63af549b; SHA256SUMS blob 942f9a58fc89f6b97db2f6d967b099b222f640e9.
+- M06 CAS candidate branch m06/f29-owned-entry-cas-fix-20261216 @ 2101663bb80de57fbfdabaffd86a992ddd7ced3f; compare to current main: 8 ahead / 56 behind, merge-base f0c27834ae63bc7f685e2bde8942ed03d61c0b6e. It adds one binder source candidate and four evidence files; corrected hermes_document.py blob c23e7d688a330862a7617a2e52765e6b1a83c19a; receipt blob e83c00bf331d6d45978d60a8155d7594b480f09a. No rebase or merge.
+
+## Consumer reconciliation
+
+1. M03's corrected adapter captures immutable (task_id, owner, generation) from the exact Store.claim() result, reconstructs a private lookup key on every poll, and compares the database-backed active row's project with the frozen DocumentGrant.project. The 12/12 CPython 3.13.5 witness uses source-derived Store.claim/stop/_active bodies and the M04 revocation latch on a minimal SQLite fixture. The terminal reports 12/12 PASS, exit 0. M06 re-fetched the exact witness and terminal blobs; it did not rerun them.
+2. The second mutable-dictionary retarget counterexample is material: a callback closing over the lease dict can be redirected to another active task by mutating id/owner/generation. The immutable tuple prevents that retarget in the source-slice witness. The earlier mutable lease["project"] mismatch is also rejected by comparing the project read back from Store._active().
+3. This does not export a producer API. Current Supervisor.admit_next() returns admission metadata, not the claimed lease; Supervisor.cycle() invokes Store.run_once() and does not pass a lease-backed callback to M04. M03's proposal still calls private Store._active(). The 12/12 source-slice witness is not a full package or producer-path integration test.
+4. M04's candidate guarded_native_document_controller() creates a private TemporaryDirectory scope inside the guarded controller, does not accept a caller-supplied scope, and passes the scope plus the existing result_reader/is_running callbacks to bind_document_tool(). Its reported 4/4 test uses mocked guard and binder; it did not execute the native Hermes registry or the maintained test in a full checkout. The candidate is not on main.
+5. The M06 CAS binder candidate preserves the bind_document_tool() call signature used by M04's controller candidate, so the two source changes are statically signature-compatible. The CAS candidate preserves the exact owned ToolEntry and refuses cleanup after replacement; its reported 9/9 tests use a fake registry. It is not integrated into the M04 branch or main, and the M04 witness did not exercise it.
+6. Residual CAS boundary: a same-scope actor able to reuse the exact handler and schema objects between register() and the first ownership snapshot can still be indistinguishable from the registering binder. M04's internally generated scope reduces caller-controlled collision, but the candidate witness does not prove hard exclusivity against other actors in the real process/registry. Native scope exclusivity remains a precondition, not a demonstrated guarantee.
+7. DocumentGrant is frozen but contains only project, commit and sources. Request origin and objective_version are not bound by the current grant or M03 callback proposal. Remote-effect atomicity, in-flight cancellation, credential isolation and OS STOP remain outside these proofs.
+
+## Decision and next action
+
+Accept only the bounded source-slice and candidate-fragment results above. Keep BLOCK_M03_PUBLIC_LEASE_PRODUCER_NOT_EXPORTED and PARK_NATIVE_BINDER_CAS_COMPOSITION. Keep request-origin and objective-version binding UNKNOWN. No source patch, merge, activation, promotion, or qualification claim is justified.
+
+Next useful action: M03 publishes a trusted, typed, non-model-facing producer API for the exact claimed lease; M04 accepts the callback contract or a typed alternative and uses the controller-owned scope; request origin and objective-version freshness are resolved separately. Only after an admitted synthetic DEV checkout, test the exact producer → M04 controller → pinned Hermes binder with the CAS candidate, including real registry concurrency, replacement, cleanup, STOP/revocation and escaped callbacks, followed by maintained package regression and distinct review.
+
+C2 remains STOP/NON_EXECUTED; N4/N5 remain BLOCK. No real/hidden holdout, model, runtime, credential, project, Oracle, Quant, service, permission, cost, or activation was used or changed. The previous M06 chat's physical activity remains UNKNOWN; no global quiescence is claimed.
