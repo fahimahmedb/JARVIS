@@ -1,0 +1,11 @@
+CPython 3.13.5; isolated local scratch; python3 -B test_joint_support.py
+source Git blob verified 1427f314f6e9a252d89c5e34ab61c243d893ce49
+PARITY: rectangular=0 joint=8 single_budget=0 single_depth=0
+GRID: 441 exact policy comparisons; 2 strict improvements; all bounds PASS
+GUARDS: 12 negative cases incl. STOP, 2 reserve cases, unequal fee oracle PASS
+FALSE NARROWING: true full-support guarantee=0; incorrectly asserted parity=8; attestation remains external
+PASS_SCOPE_JOINT_SIGNAL_SUPPORT_DEV
+EXIT=0
+adapter.py git blob aa90e15c6a91276baaf29a483d3bb7bd43878a9a sha256 9d382ef8d7f3602348a8b11309c0148cb0627b89f3eb8cdb62084474d0479479
+test_joint_support.py git blob 9a90f9e15c54605ade1dfda79cdf898a509eb1f5 sha256 bfdd88a90b683074fb4aa0fb3ba57cd10475c7f0d6a2b16f42a75378bd434d6e
+Clock not independently attested; author and oracle author identical.
