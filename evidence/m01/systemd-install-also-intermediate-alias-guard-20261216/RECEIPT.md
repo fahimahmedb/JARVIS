@@ -10,7 +10,7 @@ Date: 2026-12-16
 - Base helper blob: `721027fdc9f81e75dcc0ea79833cd758163cc41b`.
 - Corrected helper blob: `4ac93722077bcb879fa3446492538cb4ed6322fb`.
 - Published reproducer blob: `574288ceabc113c6641519eaad46d53d206e06bb`, Git hash-object match verified; SHA-256 `0ca8e5bf2db06209a02f01cbd122cd2a303fdcbd71560cdda79ec5dee41b9c20`.
-- Test log blob: `4012a436ad510c695b76b81e71184b60e620c03e`.
+- Test log blob: pending publication.
 - Isolated follow-up branch: `m01/systemd-install-also-intermediate-alias-guard-20261216`.
 
 ## Finding
@@ -37,6 +37,8 @@ Results:
 - Additional path-escape challenge: a relative alias symlink escaping the temporary root was ignored by systemd (`systemctl --root enable` exit 0 with an auxiliary-unit warning); no Quant wants link was created. Guard returned `False`; `NO_CHANGE_REQUIRED`.
 - Reproducer execution: 3/3 targeted cases PASS; Python compilation PASS.
 - All systemctl operations used temporary roots only. No live systemd manager was contacted and no service was started.
+
+- Additional reverse-alias negative control: `alias-two.service` points to the same final unit but is not in the requested `alias-one.service` chain. systemd did not apply the reverse alias drop-in; it created the telemetry wants link but no Quant wants link. Guard `False`; `NO_CHANGE_REQUIRED`.
 
 ## Minimal correction
 
