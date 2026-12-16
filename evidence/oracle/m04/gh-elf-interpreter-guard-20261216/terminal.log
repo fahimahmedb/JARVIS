@@ -1,0 +1,16 @@
+M04 ELF PT_INTERP guard fragment witness
+Environment: CPython 3.13.5; Linux x86_64; UID 0; /tmp sticky; cc available.
+Command: python3 -I -S -B /tmp/m04_elf_guard_exact.py
+Initial harness attempt: FAILED before the first case with NameError (missing tempfile import in witness harness).
+Harness-only correction: added tempfile import; product helper unchanged.
+Corrected run:
+PASS_NORMAL_DYNAMIC_ELF
+PASS_TRUSTED_SYMLINK_CANONICALIZED
+PASS_FOREIGN_PT_INTERP_REFUSED
+PASS_PT_INTERP_CYCLE_REFUSED
+PASS_STATIC_ELF_WITHOUT_PT_INTERP
+PASS_TRUNCATED_ELF_REFUSED
+PASS_SHEBANG_REFUSED
+RESULT=7/7 PASS; Linux ELF helper fragment; no Popen/network/credential
+Separate syntax check: py_compile on the new maintained test method -> PASS_TEST_METHOD_SYNTAX.
+Limits: function-level fragment only; no full checkout/package test, no ARM64 runtime, no real GH CLI, no Popen, no network, no real credential.
