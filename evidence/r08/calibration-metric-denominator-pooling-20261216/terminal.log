@@ -4,7 +4,13 @@ PLATFORM: Linux 6.18.64 x86_64
 EXIT_CODE: 0
 STDERR: no error reported
 TESTS: 22 passed, 0 failed
+RUNNER_GIT_BLOB: 8a3b248b737a80d5defb0c366166156227b7ecfa
+RUNNER_SHA256: e6a36dc7419ed7528f38e8ef75fad9745aa8e5a73a0a1b3041e4e34e3b5138b5
+RUNNER_READBACK: GitHub blob readback matched the exact local file bytes executed.
+RUNNER_CUSTODY: local hash match only; no independent trusted attestation.
+EXECUTION_TIMESTAMP: UNKNOWN (not recorded by the execution tool).
 SOURCE: calibration and require fragments SHA-256 verified against pre-registration; candidate pool helper SHA-256 verified.
 OUTPUT: witness.py wrote RESULTS.json and printed the same sorted/indented JSON serialization.
 CAPTURE_NOTE: this file is the execution metadata record, not a byte-for-byte raw shell transcript; RESULTS.json is the persisted machine-readable output.
+PRE_REGISTERED_JSON_SHA256: cbe5502dfae50680499cbbc2464386439833c038cb759d7dfde474e2ac32137f
 RESULTS_SHA256: fd55442e2fc0fc36c9a1b1b88c596eecc9c45a0d5eb0c56bc8e3e6e26cad15ee
