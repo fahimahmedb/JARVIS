@@ -1,0 +1,48 @@
+ENV macOS-12.7.6-x86_64-i386-64bit-Mach-O 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+SCOPE=HeadDriftLatchTests, SizeRecoveryTests, ControllerRecoveryTests; local synthetic Git and synthetic executable only
+COUNT 16
+test_binding_refusal_after_drift_and_restore (test_m04_head_drift_latch.HeadDriftLatchTests.test_binding_refusal_after_drift_and_restore) ... PASS_BINDING_DRIFT_STICKY
+ok
+test_final_head_drift_latches_after_original_head_restored (test_m04_head_drift_latch.HeadDriftLatchTests.test_final_head_drift_latches_after_original_head_restored) ... PASS_FINAL_HEAD_DRIFT_STICKY
+ok
+test_pre_read_drift_latches_after_original_head_restored (test_m04_head_drift_latch.HeadDriftLatchTests.test_pre_read_drift_latches_after_original_head_restored) ... PASS_PRE_READ_DRIFT_STICKY
+ok
+test_unrelated_scope_refusal_preserves_nominal (test_m04_head_drift_latch.HeadDriftLatchTests.test_unrelated_scope_refusal_preserves_nominal) ... PASS_SCOPE_REFUSAL_NOT_DRIFT
+ok
+test_actual_children_keep_budget_across_explicit_recovery (test_m04_cache_size_recovery.SizeRecoveryTests.test_actual_children_keep_budget_across_explicit_recovery) ... ACTUAL_CHILDREN first=6 recovery=5 remaining=0 no_extra=PASS
+ok
+test_actual_children_stop_prevents_explicit_recovery (test_m04_cache_size_recovery.SizeRecoveryTests.test_actual_children_stop_prevents_explicit_recovery) ... ACTUAL_CHILDREN stop=sticky no_extra=PASS remaining=5
+ok
+test_foreign_path_refused_without_get (test_m04_cache_size_recovery.SizeRecoveryTests.test_foreign_path_refused_without_get) ... ok
+test_in_range_mismatch_refuses_then_recovers (test_m04_cache_size_recovery.SizeRecoveryTests.test_in_range_mismatch_refuses_then_recovers) ... RECOVER wrong first 6 explicit 5 warm 4
+ok
+test_invalid_tree_size_refuses_then_recovers (test_m04_cache_size_recovery.SizeRecoveryTests.test_invalid_tree_size_refuses_then_recovers) ... RECOVER missing first 5 explicit 5 warm 4
+RECOVER bool first 5 explicit 5 warm 4
+RECOVER negative first 5 explicit 5 warm 4
+RECOVER large first 5 explicit 5 warm 4
+ok
+test_matching_false_sizes_decoded_length_refuses_then_recovers (test_m04_cache_size_recovery.SizeRecoveryTests.test_matching_false_sizes_decoded_length_refuses_then_recovers) ... RECOVER both first 6 explicit 5 warm 4
+ok
+test_no_cache_still_refuses_and_refetches_all_trees (test_m04_cache_size_recovery.SizeRecoveryTests.test_no_cache_still_refuses_and_refetches_all_trees) ... ok
+test_nominal_and_corrupt_blob_preserve_valid_cache (test_m04_cache_size_recovery.SizeRecoveryTests.test_nominal_and_corrupt_blob_preserve_valid_cache) ... ok
+test_stale_mapping_cannot_evict_fresh_mapping (test_m04_cache_size_recovery.SizeRecoveryTests.test_stale_mapping_cannot_evict_fresh_mapping) ... ok
+test_explicit_recovery_page_and_search_same_controller (test_m04_controller_size_recovery.ControllerRecoveryTests.test_explicit_recovery_page_and_search_same_controller) ... FAIL
+test_persistent_bad_metadata_never_falls_back (test_m04_controller_size_recovery.ControllerRecoveryTests.test_persistent_bad_metadata_never_falls_back) ... CONTROLLER_PERSISTENT_BAD refused=6+4 budget=10 no_fallback=PASS
+ok
+test_repair_does_not_restore_revoked_controller (test_m04_controller_size_recovery.ControllerRecoveryTests.test_repair_does_not_restore_revoked_controller) ... CONTROLLER_STOP revoked=sticky no_extra=PASS
+ok
+
+======================================================================
+FAIL: test_explicit_recovery_page_and_search_same_controller (test_m04_controller_size_recovery.ControllerRecoveryTests.test_explicit_recovery_page_and_search_same_controller)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/jarvis-m04-reader-relay.0xbSe7ft/tests/test_m04_controller_size_recovery.py", line 57, in test_explicit_recovery_page_and_search_same_controller
+    observed=calls();self.assertEqual(len(observed),15)
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 13 != 15
+
+----------------------------------------------------------------------
+Ran 16 tests in 36.477s
+
+FAILED (failures=1)
+TERMINAL 16 failures 1 errors 0 skipped 0
