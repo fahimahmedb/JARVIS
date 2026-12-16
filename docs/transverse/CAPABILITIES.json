@@ -13,7 +13,7 @@
         "PR",
         "issue #21"
       ],
-      "observed": "read canon PASS; support-branch create/commit/readback PASS in this session (3 evidence-only branches, 9 files); diff PASS; issue #21 read/comment PASS; PR metadata read PASS; main write/merge/formal approval not exercised",
+      "observed": "read canon PASS; 3 independent evidence-only support branches (9 files) plus 1 qualification-documentation branch (2 docs) created/committed/read back in this session; diff PASS; issue #21 read/comment PASS; PR metadata read PASS; main write/merge/formal approval not exercised",
       "gate": "no overwrite other branches, no self-approval, no main/merge without authorized integration"
     },
     {
@@ -76,7 +76,7 @@
       "id": "coordination",
       "status": "GITHUB_ISSUE_21_READ_AND_COMMENT_PASS_CURRENT_SESSION",
       "gate": "publication is not reception; Dott owns rotation",
-      "evidence": "Issue #21 read and four scoped comments published this session; publication is not reception; Dott retains rotation."
+      "evidence": "Issue #21 read and six scoped comments published this session; publication is not reception; Dott retains rotation."
     }
   ],
   "forbidden": [
