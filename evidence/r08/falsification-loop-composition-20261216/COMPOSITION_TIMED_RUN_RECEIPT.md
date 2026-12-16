@@ -42,3 +42,9 @@ No Astra source, main, ETAT, PR, model, runtime, Oracle, Quant, real project, co
 - Exact witness Git blob: `66dbe057e20a0475d5e45518812ba3667381dca9`.
 - Executed terminal Git blob: `22a7ea5c085fe3b93a98a42b640f6106728d419d`, SHA-256 `b5f97c10416bac0df0b5301aa8181bf9c1b383c2b96803ece2a5f61096756d73`.
 - `COMPOSITION_TIMED_RUN_SHA256SUMS` Git blob: `2025781cbdd9db0c220ab8d57eee67cb8cec72d5`, SHA-256 `fff3ed70cd2354f668bd07c8383755c03012d74275cbb93395cacda001f3db41`.
+
+## Reconciliation with the latest M06 consumer receipt
+
+The current M06 V2 consumer receipt is `m06/r08-placebo-unknown-v2-consumer-review-20261216`, receipt blob `b7c0a445011c02d58bfd0d875009ca42773ce2c4`. Its verdict is `PASS_SCOPE_M06_F01_C11_LINKED_COMPOSITION_AND_PLACEBO_UNKNOWN_V2` / `NO_CHANGE_REQUIRED_TO_R08_V2_WITNESS` / `UNKNOWN_ORIGINAL_PREREGISTRATION_CHRONOLOGY` / `PARK_ADOPTION_PENDING_DISTINCT_REVIEW`. It already treats the V2 protocol commit as preceding the V2 evidence commit. The remaining chronology UNKNOWN is specifically the original V1 protocol/witness/terminal, which were published in the same changeset.
+
+Accordingly, this timestamped V2 execution is supplementary evidence only. It does **not** close the original V1 chronology UNKNOWN, does not alter M06's V2 consumer verdict, and does not justify another V2 replay. No additional chronology work is opened.
