@@ -1,3 +1,6 @@
+$ sha256sum combined_regression.py
+c1b81b2422934e3283c5727dd9b88bf9756c7ba1d47f0776a12da7d168a4269d  combined_regression.py
+$ python3 -I -B -S combined_regression.py
 test_baseline_duplicate_family_counterexample (__main__.Combined.test_baseline_duplicate_family_counterexample) ... ok
 test_baseline_loss_veto_p_only_hazard (__main__.Combined.test_baseline_loss_veto_p_only_hazard) ... ok
 test_case_alias_limitation (__main__.Combined.test_case_alias_limitation) ... ok
@@ -23,3 +26,13 @@ SUMMARY combined=8/8; baseline_counterexamples=2; positive_controls=2; critical_
 LIMITATION=synthetic DEV only; label uniqueness != canonical family identity or true independence
 LIMITATION=consumer status-first VETO handling not implemented or qualified
 PROMOTION=False; SOURCE_INTEGRATION=False; ADOPTION=PARK
+exit_code=0
+$ sha256sum combined_regression.py (after run)
+c1b81b2422934e3283c5727dd9b88bf9756c7ba1d47f0776a12da7d168a4269d  combined_regression.py
+$ Git blob SHA-1 pins (local bytes)
+learning.pyfrag b309c414a7574c3353586c3f979a07d4dd4b4063
+evidence.pyfrag 2017400e576fdba875828985c008c2f082e07ab8
+strategy.pyfrag b87b73c18389157c0b8dd3d2f1ace903921c953e
+candidate_learning.pyfrag 381a81fa8eada5d6c38cd30c004152b84f529ff2
+candidate_evidence.pyfrag 84131a1a887c6a8a907b7507bde96bb96c4a60a0
+combined_regression.py ee260230590870b1ba6f9e0706615378f02e3c8e
