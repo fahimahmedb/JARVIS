@@ -34,3 +34,21 @@ The result does not close the ELF loader closure (PT_INTERP, DT_NEEDED, RPATH/RU
 ## Next action
 
 On an exact authorized checkout, run the two maintained candidate tests plus the existing OWNER/live/document-reader regression suites. Reconcile the independent parent-chain and setid changes with the reader-ownership branch without losing the setid predicate. Keep the full ELF closure and exact caller path as separate blockers. No credential handoff, live run, merge or promotion before those proofs.
+
+
+## Candidate composition review
+
+A static comparison of the exact source blobs shows that the two GitHub transport hardening candidates are independent edits to the same file, not additive complete candidates:
+
+- Main github_document.py blob 13b895e77c469aac565068a063cf4ee0d8c9cd27 contains neither helper.
+- Parent-chain candidate blob b0af82fd88e9c737f3ecbb53300bdbfd6a35e1be contains _trusted_private_directory_chain and its constructor call, but no PT_INTERP/ELF parser.
+- ELF candidate blob 4c4e7fde47f6029841236c73cace84360a1e5df0 contains the PT_INTERP resolver and recursive interpreter checks, but no _trusted_private_directory_chain. The prior pinned challenge receipt 58a2107d802df79d7771618a4630534ce39f0ab4 records the DT_FILTER/DT_AUXILIARY bypass and synthetic environment capture; that witness was reused, not rerun here.
+- Therefore, neither branch alone closes the combined transport/credential boundary. A future candidate must preserve the parent-chain check and close the complete loaded-object metadata paths, then run the maintained package tests. No rebase or merge is justified by this fragment challenge.
+
+The owner-document candidates are similarly non-composable without a small explicit carry-over:
+
+- Main owner_document.py blob d799b845013d5b5e3c98d4a777f6da9523e5ee24 has no setuid/setgid rejection.
+- Setid candidate blob 6ebff6339bb59fda3ecbb53300bdbfd4e71d305 adds that rejection.
+- Reader-ownership candidate blob 3095efa5ef5fa121057dfbabe309d3132fda527e also lacks it. If that reader candidate is retained, the setid predicate must be preserved in the same source file before any credential-handoff qualification.
+
+This is source-level composition analysis only. It does not qualify the actual gh binary, its loader closure, the caller's runtime HOME path, or any credential. All candidate branches remain separate; no PR, rebase, merge, or promotion was performed.
