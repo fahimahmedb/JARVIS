@@ -15,7 +15,11 @@
   "m04_candidate": {
     "branch": "m04/controller-owned-registry-scope-20261216",
     "head": "21f71a58bce9416c61afd181b92023476bfe75c3",
-    "compare_to_publication_main": {"ahead_by": 7, "behind_by": 23, "merge_base": "b84c863f432f7da73a81a3095f6ae2bc57520384"},
+    "compare_to_publication_main": {
+      "ahead_by": 7,
+      "behind_by": 23,
+      "merge_base": "b84c863f432f7da73a81a3095f6ae2bc57520384"
+    },
     "source_path": "jarvis/m04_controller.py",
     "source_blob": "be9c32b853a01f267f4903a2d2ca3217d53083fa",
     "function_fragment_sha256": "5cffc54f446dac6c7b7835c1daa0686f7ea65efd6b1db62b8ff5ca5cee858073",
@@ -26,7 +30,11 @@
   "m06_candidate": {
     "branch": "m06/f29-owned-entry-cas-fix-20261216",
     "head": "2101663bb80de57fbfdabaffd86a992ddd7ced3f",
-    "compare_to_publication_main": {"ahead_by": 8, "behind_by": 68, "merge_base": "f0c27834ae63bc7f685e2bde8942ed03d61c0b6e"},
+    "compare_to_publication_main": {
+      "ahead_by": 8,
+      "behind_by": 68,
+      "merge_base": "f0c27834ae63bc7f685e2bde8942ed03d61c0b6e"
+    },
     "source_path": "jarvis/hermes_document.py",
     "source_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
     "function_fragment_sha256": "e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80",
@@ -56,7 +64,11 @@
   "m03_typed_scope_candidate": {
     "branch": "m03/lease-backed-scope-producer-dev-20261216",
     "head": "73450f14da91adb7702b5e2f5f8009498d220235",
-    "compare_to_publication_main": {"ahead_by": 8, "behind_by": 11, "merge_base": "b9c46a2903f9486bf77e11f99ee4ca429df0eeb8"},
+    "compare_to_publication_main": {
+      "ahead_by": 8,
+      "behind_by": 11,
+      "merge_base": "b9c46a2903f9486bf77e11f99ee4ca429df0eeb8"
+    },
     "source_path": "jarvis/core.py",
     "source_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
     "maintained_test_blob": "fccd5edd90bbccb9e13f99ae159a18be4faf4953",
