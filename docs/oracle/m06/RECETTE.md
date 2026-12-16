@@ -107,3 +107,17 @@ Réutiliser le format des reçus existants : sujet SHA/blob/release, dépendance
 
 ## R8 — preuve d'amélioration intellectuelle prospective (distincte endurance)
 Après admission spécifique et références M02/M04, appliquer I7.a–h et comparer baseline/candidat sur familles inédites et transfert, avec coût complet, contrôle de contamination, incertitude et non-régression. Contre-épreuves : 30 jours d'activité sans progrès ; amélioration sur dev mais baisse sur final ; skill restauré obsolète ; gain dû à un budget accru ; nouveauté non reproductible. Dans ces cas ne pas promouvoir la compétence. Après rollback et restauration, vérifier identité effective et comportement, pas seulement présence des fichiers. Les critères historiques T01–T16/R1–R7 restent inchangés. NOT_EXECUTED, aucun accès projet ni activation.
+
+## I7.h — gate d'identité des acteurs pour le coût humain (2026-12-16)
+
+Préparation de recette, **PREVU / NOT_EXECUTED**. Ce delta répond au contre-exemple source-slice M06 [T11 actor-alias challenge](https://github.com/fahimahmedb/JARVIS/tree/m06/t11-human-time-actor-alias-challenge-20261216), HEAD `c3e74c18663aecab23f3603871ca273be497536e`. Le test M06 n'est pas une recette produit et ne rejoue pas le témoin M03.
+
+| Cas | Fixture synthétique et oracle | Acceptation |
+|---|---|---|
+| H1 — ID stable | Un même ID acteur sur plusieurs catégories avec intervalles chevauchants | Union temporelle comptée une seule fois |
+| H2 — alias attesté | Deux libellés mappés vers le même ID par une source d'identité de confiance | Même résultat que H1 ; aucun double comptage |
+| H3 — acteurs distincts | Deux IDs distincts actifs pendant les mêmes intervalles | Temps des deux acteurs additionné |
+| H4 — identité ambiguë | Alias sans correspondance attestée ou provenance incomplète | `UNKNOWN_HUMAN_IDENTITY`, exclusion de la comparaison et aucun avantage de frontière |
+| H5 — pas de normalisation aveugle | Deux IDs distincts dont les libellés diffèrent seulement par la casse | Ne pas les fusionner sans preuve d'identité commune |
+
+La campagne ne commence qu'après admission propre au sujet, disponibilité d'une source d'identité fiable et critères M02 gelés. Aucun temps humain réel, compte personnel ou journal privé dans les fixtures. Les cas H1–H5 ne sont pas exécutés ici ; les métriques restent UNKNOWN jusqu'à preuve primaire d'identité, de complétude et de provenance.
