@@ -1,0 +1,52 @@
+subject=5265c8c3e520ba7b9d5639aeebe05503b97afee4
+scratch_mode=700
+source_pins:
+0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 jarvis/__init__.py
+8d94f837c7c40f39e9478fda6715012883c5c6fe jarvis/core.py
+fccd5edd90bbccb9e13f99ae159a18be4faf4953 tests/test_core.py
+7bc31157336cfc13b74850691b40743e52c562d9b44ef785c295d6e4a97611c2  jarvis/__init__.py
+8f10649a4a388a9a1f767f4a09d8215c1e665176057837abc9e5de27ce9ed2b0  jarvis/core.py
+a64c37aba776f874df0184417a6cec456857787fe818fdc492b84f11204375a3  tests/test_core.py
+3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0]
+Linux 6.18.64 x86_64
+SQLite 3.46.1
+command=env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=<scratch>/home TMPDIR=<scratch>/tmp python -B -S -m unittest discover -s tests -p test_core.py -v (timeout 60s)
+test_T01_independent_store_reopen (test_core.CoreTests.test_T01_independent_store_reopen) ... ok
+test_T02_T14_real_process_exit_after_read_before_receipt (test_core.CoreTests.test_T02_T14_real_process_exit_after_read_before_receipt) ... ok
+test_T03_two_real_processes_one_claim (test_core.CoreTests.test_T03_two_real_processes_one_claim) ... ok
+test_T04_simulated_quota_isolated_and_no_network (test_core.CoreTests.test_T04_simulated_quota_isolated_and_no_network) ... ok
+test_T05_missing_input_is_local_block (test_core.CoreTests.test_T05_missing_input_is_local_block) ... ok
+test_T06_capability_park_and_resume (test_core.CoreTests.test_T06_capability_park_and_resume) ... ok
+test_T08_false_success_refused (test_core.CoreTests.test_T08_false_success_refused) ... ok
+test_T08_frozen_source_drift_same_count_refused (test_core.CoreTests.test_T08_frozen_source_drift_same_count_refused) ... ok
+test_T08_malformed_proposal_refused (test_core.CoreTests.test_T08_malformed_proposal_refused) ... ok
+test_T08_wrong_predeclared_answer_refused (test_core.CoreTests.test_T08_wrong_predeclared_answer_refused) ... ok
+test_T09_rotation_priority_and_distinct_receipts (test_core.CoreTests.test_T09_rotation_priority_and_distinct_receipts) ... ok
+test_T10_global_stop_durable_revokes_fence (test_core.CoreTests.test_T10_global_stop_durable_revokes_fence) ... ok
+test_T10_project_stop_does_not_stop_others (test_core.CoreTests.test_T10_project_stop_does_not_stop_others) ... ok
+test_T11_bad_database_rejected (test_core.CoreTests.test_T11_bad_database_rejected) ... ok
+test_T11_done_without_receipt_rejected (test_core.CoreTests.test_T11_done_without_receipt_rejected) ... ok
+test_T12_backup_restore_state_no_overwrite (test_core.CoreTests.test_T12_backup_restore_state_no_overwrite) ... ok
+test_T13_symlink_and_fifo_refused_without_hang (test_core.CoreTests.test_T13_symlink_and_fifo_refused_without_hang) ... ok
+test_T13_untrusted_text_inert_and_paths_refused (test_core.CoreTests.test_T13_untrusted_text_inert_and_paths_refused) ... ok
+test_T15_dedupe_and_conflicting_admission (test_core.CoreTests.test_T15_dedupe_and_conflicting_admission) ... ok
+test_T16_empty_and_terminal_idle_without_new_work (test_core.CoreTests.test_T16_empty_and_terminal_idle_without_new_work) ... ok
+test_expired_lease_retry_limit (test_core.CoreTests.test_expired_lease_retry_limit) ... ok
+test_heartbeat_renew_and_expiry (test_core.CoreTests.test_heartbeat_renew_and_expiry) ... ok
+test_init_no_overwrite_and_rollback_journal (test_core.CoreTests.test_init_no_overwrite_and_rollback_journal) ... ok
+test_scope_for_lease_fails_closed_after_completion (test_core.CoreTests.test_scope_for_lease_fails_closed_after_completion) ... ok
+test_scope_for_lease_fails_closed_on_expiry (test_core.CoreTests.test_scope_for_lease_fails_closed_on_expiry) ... ok
+test_scope_for_lease_fails_closed_on_live_project_drift (test_core.CoreTests.test_scope_for_lease_fails_closed_on_live_project_drift) ... ok
+test_scope_for_lease_is_typed_and_snapshots_claim (test_core.CoreTests.test_scope_for_lease_is_typed_and_snapshots_claim) ... ok
+test_scope_for_lease_rejects_malformed_inputs (test_core.CoreTests.test_scope_for_lease_rejects_malformed_inputs) ... ok
+test_scope_for_lease_rejects_mutated_project_and_wrong_grant (test_core.CoreTests.test_scope_for_lease_rejects_mutated_project_and_wrong_grant) ... ok
+test_scope_for_lease_stays_revoked_after_global_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_global_stop_resume) ... ok
+test_scope_for_lease_stays_revoked_after_project_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_project_stop_resume) ... ok
+test_sha256_operation (test_core.CoreTests.test_sha256_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.759s
+
+OK
+exit=0
+tmp_entries_after=0
