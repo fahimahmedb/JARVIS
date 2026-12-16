@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "name": "A expected table",
+      "pass": true
+    },
+    {
+      "name": "B expected table",
+      "pass": true
+    },
+    {
+      "name": "equal margins",
+      "pass": true
+    },
+    {
+      "name": "equal net gain",
+      "pass": true
+    },
+    {
+      "name": "different repair and regression",
+      "pass": true
+    },
+    {
+      "name": "permutation invariance",
+      "pass": true
+    },
+    {
+      "name": "duplicate replacing missing identity",
+      "pass": true
+    },
+    {
+      "name": "missing identity",
+      "pass": true
+    },
+    {
+      "name": "unexpected identity",
+      "pass": true
+    },
+    {
+      "name": "all enumerated bounds",
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "margins": 3310,
+  "tables": 10625,
+  "A": {
+    "status": "COMPLETE",
+    "tt": 12,
+    "tf": 0,
+    "ft": 2,
+    "ff": 6,
+    "before": 12,
+    "after": 14,
+    "delta": 2
+  },
+  "B": {
+    "status": "COMPLETE",
+    "tt": 6,
+    "tf": 6,
+    "ft": 8,
+    "ff": 0,
+    "before": 12,
+    "after": 14,
+    "delta": 2
+  },
+  "repairBounds": [
+    2,
+    8
+  ],
+  "regressionBounds": [
+    0,
+    6
+  ],
+  "runtime": "V8 scratch; deterministic fixture only"
+}
