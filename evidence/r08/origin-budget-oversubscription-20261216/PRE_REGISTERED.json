@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-16",
+  "diagnostic_type": "post-review synthetic caller-ledger stress test",
+  "execution_authorized": false,
+  "not_confirmatory": true,
+  "no_model_oracle_quant": true,
+  "no_real_data": true,
+  "role": "R08",
+  "source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "source_blobs": {
+    "reasoning.py": "01077c32daca298831cd6ad26a8d795e6fe630c6",
+    "strategy.py": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e"
+  },
+  "source_ranges": {
+    "reasoning.fits": "128-136",
+    "reasoning.route": "139-187",
+    "strategy.require_natural_label": "8-18"
+  },
+  "source_fragment_sha256": {
+    "reasoning.fits": "b2defa1f2dd26b3f9fd29731ca5fc99d24bf972c32b432d8379c7b14bcc9f9e5",
+    "reasoning.route": "67114944661980670f1097ca0312ad3a5ff268e7c9d13ab76d2a81360539046a",
+    "strategy.require_natural_label": "31ce20334cddaee429eb632b81122413458e573db9c4afa978bace2d3e7cf805"
+  },
+  "fixture": {
+    "candidate_counts": {
+      "A": 540,
+      "B": 60
+    },
+    "probability": 0.8,
+    "success_counts": {
+      "A": 486,
+      "B": 30
+    },
+    "success_patterns": {
+      "A": "9 correct, 1 incorrect, repeated",
+      "B": "correct, incorrect, alternating"
+    },
+    "unique_case_ids": true
+  },
+  "route": {
+    "stage": "exploration",
+    "running": true,
+    "current": true,
+    "benefit_floor": 8,
+    "cost_ceiling": 5,
+    "costs": {
+      "EXPLORE": [1, 1, 1]
+    },
+    "budget": [500, 500, 500],
+    "reserve": [0, 0, 0],
+    "ledger_owner": "caller",
+    "decrement_only_on": "EXPLORE"
+  },
+  "orders": [
+    "A_FIRST",
+    "B_FIRST",
+    "INTERLEAVED_9A_1B"
+  ],
+  "expected": {
+    "A_FIRST": {
+      "explore": {"A": 500, "B": 0},
+      "block": {"A": 40, "B": 60},
+      "selected_risk": 0.1
+    },
+    "B_FIRST": {
+      "explore": {"A": 440, "B": 60},
+      "block": {"A": 100, "B": 0},
+      "selected_risk": 0.148
+    },
+    "INTERLEAVED_9A_1B": {
+      "explore": {"A": 450, "B": 50},
+      "block": {"A": 90, "B": 10},
+      "selected_risk": 0.14
+    }
+  },
+  "full_pool": {
+    "risk": 0.14,
+    "risk_by_origin": {
+      "A": 0.1,
+      "B": 0.5
+    }
+  },
+  "status": "PRE_REGISTERED_NOT_RUN"
+}
