@@ -88,3 +88,14 @@ Revalidated against current main `a4b6477765ea68a582e26a22e2b3890a1314e4f9`:
 - Updated budget remains: uncached `43*4+7=179` GETs; cached and serialized `7*4+7+36*2=107` GETs; 21-call headroom. The page count is unchanged from the prior addendum, so no code or budget change was required.
 
 The branch's current head after this receipt update is `b123f6fd23c87e7bc73e61857ea4870548efa0de`; comparison to current main is 33 ahead / 44 behind, diverged at merge-base `a40c9a76508f0b7defc8661a3606370dad1afe4b`. This supersedes the earlier branch-head and 894ee86 snapshot lines above. No rebase, merge or PR.
+
+
+## Addendum — latest main and receipt-head correction
+
+A further read-only reconciliation found current main `d30709e9ba7d16230f6c881c1729d77a3f572ee3`. Since `a4b6477765ea68a582e26a22e2b3890a1314e4f9`, only `ETAT.md` changed (one commit, two added lines); the seven-source page count is unchanged:
+- ETAT blob `05316344b1ac986be720373456182bb9be4d9aee`: 595,124 UTF-8 bytes, 1,011 lines, 37 pages.
+- Seven-source total: 630,163 bytes / 43 pages.
+- Budget remains 179 GET uncached versus 107 GET with the bounded, serialized cache; 21-call headroom.
+- The M04 source blobs verified at `a4b647...` remain unchanged because the intervening compare changes only ETAT.
+
+At this addendum's creation, the branch pre-update head was `c65d831baf5dd50441f4845173b04bc687ee6d09`; its compare to main `d30709e9ba7d16230f6c881c1729d77a3f572ee3` was 34 ahead / 45 behind, diverged at `a40c9a76508f0b7defc8661a3606370dad1afe4b`. This receipt-only commit supersedes the earlier branch-head snapshot. Read the live ref for the post-commit SHA. No code, tests or admission status changed in this addendum.
