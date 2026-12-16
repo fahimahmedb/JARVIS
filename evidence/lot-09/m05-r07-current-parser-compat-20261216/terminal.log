@@ -1,0 +1,70 @@
+$ node --experimental-strip-types --test r07-current-parser.test.mjs m05-r07-current-ui-state.test.mjs
+TAP version 13
+# (node:502) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current core parser accepts the exact R07 projection in a closed synthetic snapshot
+ok 1 - current core parser accepts the exact R07 projection in a closed synthetic snapshot
+  ---
+  duration_ms: 1.325179
+  type: 'test'
+  ...
+# Subtest: proof opens only for the current ready view and exact disclosure identity
+ok 2 - proof opens only for the current ready view and exact disclosure identity
+  ---
+  duration_ms: 10.955461
+  type: 'test'
+  ...
+# Subtest: same source identity may preserve an open disclosure across refresh
+ok 3 - same source identity may preserve an open disclosure across refresh
+  ---
+  duration_ms: 3.610124
+  type: 'test'
+  ...
+# Subtest: changed document digest closes an earlier disclosure
+ok 4 - changed document digest closes an earlier disclosure
+  ---
+  duration_ms: 0.486277
+  type: 'test'
+  ...
+# Subtest: unavailable source closes an earlier disclosure
+ok 5 - unavailable source closes an earlier disclosure
+  ---
+  duration_ms: 0.37093
+  type: 'test'
+  ...
+# Subtest: stale event handler cannot toggle a newer view
+ok 6 - stale event handler cannot toggle a newer view
+  ---
+  duration_ms: 0.369498
+  type: 'test'
+  ...
+# Subtest: missing local fingerprint allows view-only disclosure but never auto-reopens it
+ok 7 - missing local fingerprint allows view-only disclosure but never auto-reopens it
+  ---
+  duration_ms: 0.43693
+  type: 'test'
+  ...
+# (node:503) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R07 exact 1,569-byte projection matches the pinned Git object
+ok 8 - R07 exact 1,569-byte projection matches the pinned Git object
+  ---
+  duration_ms: 1.848403
+  type: 'test'
+  ...
+# Subtest: current PR94 parser accepts and may disclose the exact R07 projection
+ok 9 - current PR94 parser accepts and may disclose the exact R07 projection
+  ---
+  duration_ms: 7.351958
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 307.771825
+# Process exit code: 0
