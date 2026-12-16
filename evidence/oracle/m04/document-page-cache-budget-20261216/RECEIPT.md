@@ -76,3 +76,15 @@ The same seven-source inventory was re-fetched at the exact newer main and every
 - With the bounded cache and serialized cache misses: `7*4+7+36*2=107` GETs, leaving 21 under the 128-call cap.
 
 The candidate branch remains isolated at `82ac5adf21e81ce8a5fabf81bf88b3554c75a7c3`; compare to main `894ee86dda7fe4d1d0f1e86893a7b74f097da100` is 32 ahead / 41 behind, diverged, merge-base `a40c9a76508f0b7defc8661a3606370dad1afe4b`. No rebase, merge or PR. This addendum refreshes the source-size and budget calculation only; it does not change the unexecuted package-test status or any admission gate.
+
+
+## Addendum — current-main revalidation
+
+Revalidated against current main `a4b6477765ea68a582e26a22e2b3890a1314e4f9`:
+- The compare from main `894ee86dda7fe4d1d0f1e86893a7b74f097da100` adds only `ETAT.md` and the M05 PR94 reconciliation receipt.
+- Current `ETAT.md` blob is `4ee89cbb86fa01b08664764aacec07760607f005`: 593,225 UTF-8 bytes, 1,009 lines, 37 pages.
+- The other six BA source blobs still match the exact current main tree. The current seven-source total is 628,264 bytes and 43 pages, within the 1 MiB cache bound.
+- The main code blobs remain unchanged: `core.py=c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`, `supervisor.py=d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea`, `memory.py=74fe8113f3512d58450d3342d33ed8cdaebd8d56`, `github_document.py=13b895e77c469aac565068a063cf4ee0d8c9cd27`, `m04_controller.py=044a820bccb84ff87db9744c21e6953feddf1538`, `hermes_document.py=e77afaed5b0722eb708af82a577d1851cda19d8b`.
+- Updated budget remains: uncached `43*4+7=179` GETs; cached and serialized `7*4+7+36*2=107` GETs; 21-call headroom. The page count is unchanged from the prior addendum, so no code or budget change was required.
+
+The branch's current head after this receipt update is `b123f6fd23c87e7bc73e61857ea4870548efa0de`; comparison to current main is 33 ahead / 44 behind, diverged at merge-base `a40c9a76508f0b7defc8661a3606370dad1afe4b`. This supersedes the earlier branch-head and 894ee86 snapshot lines above. No rebase, merge or PR.
