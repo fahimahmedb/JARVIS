@@ -11,7 +11,7 @@ Status: PASS_SCOPE_M01_PARENT_TRUST_GUARD / PARK_ORACLE_REPAIR_EXECUTION / UNKNO
 - Existing candidate source blob: deploy/oracle_m01_repair.sh 298ec2175a0d3b7aa926d9f57f80079af1cca40c.
 - Existing candidate test blob: tests/test_m01_repair_log_paths.sh 1227924e48df5b07302cb355a877b7bda5c1deba.
 - New source commit: 5a6025613f82990dd8bc8eff583907440a2a8ca6; source blob cfdbb0ccec6bb735aeefd1609da2814c05a949ed.
-- New test commit: c254521c99b7a730b630b9b1d8e7464a616fe63d; test blob 36c3c42bfc2830b87dd7bbbafd367fff957938a4.
+- New test commits: c254521c99b7a730b630b9b1d8e7464a616fe63d, then 723d9cc6cc4919f87f47c7d27ea1a1a48acafc52; final test blob c59add1b6bc4a37320b1566fc678880be9116269.
 - The new source and test remain isolated from main, PR #105, runtime and deployment.
 
 ## Finding and minimal correction
@@ -29,15 +29,15 @@ The group mode bits reflect the POSIX access-ACL mask. The tests also exercise a
 
 ## Test actually executed
 
-- Published test file: tests/test_m01_repair_log_paths.sh, blob 36c3c42bfc2830b87dd7bbbafd367fff957938a4, SHA-256 5242e912e3472cc3a8b433f3f6d702ad3f7519fc753fdaca5ddeed97ed5c5c38.
+- Published test file: tests/test_m01_repair_log_paths.sh, blob c59add1b6bc4a37320b1566fc678880be9116269, SHA-256 3738469dbc67c44492c1ca80fa61b290e1efadd9a22f5830e08fdbe5ea640636.
 - Local helper-only source fixture SHA-256: 1f0ae949965fae1709a9a2d916c2b714ca41317d1c7819e3f0e15d934a6e885d.
-- Terminal log SHA-256: 06c94680a3b4e328be8a43478782e090cf67c518a8ef70e0853690a95b296db1.
+- Terminal log SHA-256: 7be34356162ab64e2ed8f7b4b69386b53324f188b35a8b9ea3831f3ef613dd7c.
 - Environment reported by the test container: Linux x86_64, Bash 5.2.37, Python 3.13.5, initial identity UID 0. The optional cross-UID cases used setpriv with synthetic UIDs 1000 and 1001.
 - Command: bash /tmp/test_m01_repair_log_paths.sh /tmp/oracle_m01_repair.sh.
-- Result: exit 0; 15/15 named cases PASS. The executed local test file's Git blob was recalculated and matched the published test blob exactly.
+- Result: exit 0; 15/15 named cases PASS. The executed local test file's Git blob was recalculated and matched the published test blob exactly. A negative control against the previous mode-only helper accepted the same synthetic foreign-owned parent (UID 1001, mode 0755) with an existing caller-owned var (UID 1000, mode 0700), returning a new run directory; no rename was attempted.
 - The source argument was a helper-only fixture containing the exact candidate helper. Therefore the syntax check covered that fixture/helper, not the complete repair script.
 
-Cases covered: safe private/unique run directories; directory symlink, dangling symlink, non-directory and pre-existing log symlink refusals; parent modes 0770/0777 refused; root-owned sticky parent accepted; foreign-owned sticky and foreign-owned 0755 parents refused; foreign UID unable to rename a var entry under root-owned sticky parent; foreign-owned var refused; default ACL unable to grant access to mode-0700 var/run directories; group-writable var refused; named-user access ACL with effective write refused.
+Cases covered: safe private/unique run directories; directory symlink, dangling symlink, non-directory and pre-existing log symlink refusals; parent modes 0770/0777 refused; root-owned sticky parent accepted; foreign-owned sticky parent refused; foreign-owned 0755 parent with a pre-existing caller-owned var refused; foreign UID unable to rename a var entry under root-owned sticky parent; foreign-owned var refused; default ACL unable to grant access to mode-0700 var/run directories; group-writable var refused; named-user access ACL with effective write refused.
 
 ## Limits and effects
 
