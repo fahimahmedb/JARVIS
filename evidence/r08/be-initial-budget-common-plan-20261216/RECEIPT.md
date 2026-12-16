@@ -1,8 +1,8 @@
 # R08 — B/E first-body common plan × M02 initial-budget guard
 
-## Verdict
+## Final verdict after canonical reconciliation
 
-PASS_SCOPE_R08_BE_INITIAL_BUDGET_COMMON_PLAN_DEV_ONLY / FINDING_CALLER_PIN_MUST_BE_INDEPENDENT / NO_CHANGE_REQUIRED_M02_SOURCE / PARK_ADOPTION_AND_INTEGRATION.
+PASS_SCOPE_R08_BE_INITIAL_BUDGET_COMMON_PLAN_DEV_ONLY / NO_NEW_FINDING_AFTER_PRIOR_M02_CONSUMPTION / NO_CHANGE_REQUIRED / PARK_REDUNDANT_R08_ADDENDUM.
 
 ## Identity and provenance
 
@@ -22,19 +22,24 @@ Both nominal B/E arms matched the independently pre-registered raw body SHA-256 
 
 The negative cases behaved as pre-registered: raw serialization drift, semantic drift, unadmitted max_completion_tokens, forbidden n_cmpl, wrong and boolean budgets, duplicate JSON key, malformed alias declarations, and missing max_tokens all failed closed with the specified status.
 
-## Material counterexample and interpretation
+## Counterexample and scope
 
 When the body is changed by adding temperature=0.2, the original independently pre-registered pin yields INITIAL_REQUEST_PIN_DRIFT and the pair-level plan rejects it. If a caller incorrectly derives expected_body_sha256 from that same observed mutated body, the M02 helper returns INITIAL_BUDGET_MATCH. The independent pair plan still rejects the arm.
 
-This is not a defect in the helper: its docstring explicitly requires the raw pin to come independently from the admitted plan and says it does not replace the first-body/profile/context-count/attempt/authority/STOP checks. It is a concrete caller-contract warning. The common B/E plan must be pinned before observation; never autopin each arm from its observed request.
+This is not a defect in the helper: its docstring explicitly requires the raw pin to come independently from the admitted plan and says it does not replace the first-body/profile/context-count/attempt/authority/STOP checks. No actual caller misuse was observed. The counterexample restates the documented independent-pin obligation; it is not a new product finding.
+
+## Prior M02 reconciliation — decisive for disposition
+
+- M02 issue comment [#7721668414](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7721668414) already executed the exact check_initial_budget source path in 32 controls (8 payloads × 4 paths), including numeric and non-finite refusal, and concluded NO_CHANGE_REQUIRED.
+- M02 issue comment [#7722322262](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7722322262) already states that check_initial_budget validates the initial pin/size, that the future B/E caller must retain the independent plan pin before each actual send, and explicitly concludes no new test product or gate.
+- Therefore the fact that the separate 14-method PR23 test file does not call check_initial_budget is not a remaining test gap that justifies another M02 suite. The 11/11 witness is retained as optional corroboration only; it does not change the prior M02 decision.
 
 ## Decision and limits
 
-- NO_CHANGE_REQUIRED to M02 source: no helper patch is justified by this result.
-- R08 evidence-only coverage closes one narrow test gap in the current 14-method PR23 test file: check_initial_budget was not called there.
-- M02 should decide whether to add this exact source-slice regression to its own suite and ensure the actual first-send caller supplies the independent pre-registered pin. M06 may review the evidence independently.
-- PARK source integration, adoption, and any B/E execution until the relevant M02 admission and independent review. C2 remains STOP/NON_EXECUTED. Native/real B/E quality, critical errors, full cost, human time, transport, context count, atomic consumption, F29 gain, N4/N5 and production remain UNKNOWN/BLOCK as applicable.
-- No HTTPX send, network, model, runtime, Oracle, Quant, project, credential, service, permission, STOP, cost, source product, PR, merge, or ETAT change. No full M02 test suite was rerun.
+- NO_CHANGE_REQUIRED to M02 source, PR23, or test suite. No request for an additional gate or test product.
+- PARK this redundant R08 addendum. No PR, merge, rebase, or ETAT update. The branch is retained as a trace of the executed witness; do not promote it.
+- The actual B/E contrast remains NON_EXECUTED; native/real quality, critical errors, full cost, human time, transport, context count, atomic consumption, F29 gain, N4/N5 and production remain UNKNOWN/BLOCK as applicable. C2 remains STOP/NON_EXECUTED.
+- No HTTPX send, network, model, runtime, Oracle, Quant, project, credential, service, permission, STOP, cost, source product, or shared state changed. No full M02 test suite was rerun.
 
 ## Reproduction
 
