@@ -32,15 +32,19 @@
   "M02_strategy_blob": "c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0",
   "M03_SFD_blob": "99a8fec59204f49cb4bcb69516afae1b39f4db23",
   "M03_strategy_blob": "e03be74f55af497bd16dfaa9f65863d69dd3bea7",
+  "M06_archive_copy": {
+    "path": "m03-t11-evidence.json.gz.b64",
+    "git_blob": "c7c90dc8dec4714935b9e89415fb5898eabd59eb"
+  },
   "M06_witness": {
     "path": "witness.py",
-    "sha256": "a2891ab748fed6d47c2e0e93b266030f87aee64a875905633ae0e3464ec88ce8",
-    "git_blob": "a49c28190942de8d2fc620b48b2583a87910c8fb"
+    "sha256": "74d71e024276a3e69adc79e510a7f4391bf0401815bfbf1ed592f5ba58d24591",
+    "git_blob": "0a9b72041de63113f3dcbf4a0547209711101e3b"
   },
   "M06_terminal": {
     "path": "terminal.log",
-    "sha256": "f24235aa079ad68a36f0f131f01939195c3ec1267c136ffaeec2216f3e2d274d",
-    "git_blob": "22e49207f0bc939ece514091197c8f6d47678ce9"
+    "sha256": "17c21042bafc24c7f5e41d35e3b88f945d49b3bf94bb990f03a3cdb7e1a580cc",
+    "git_blob": "c4fc434b068a1ad777ef404791c72844ca7aa5ed"
   },
   "execution": {
     "runtime": "CPython 3.13.5",
