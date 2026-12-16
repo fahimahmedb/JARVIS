@@ -21,7 +21,7 @@
     "core_methods": ["LeaseScope", "Store.claim", "Store._active", "Store.scope_for_lease", "Store.stop"],
     "core_line_ranges": {
       "LeaseScope": "50-68",
-      "Store.claim": "273-309",
+      "Store.claim": "265-309",
       "Store._active": "311-320",
       "Store.scope_for_lease": "322-341"
     },
