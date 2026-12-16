@@ -1,0 +1,13 @@
+$ /opt/pyvenv/bin/python --version
+3.13.5
+$ python -I -S -B m03_t7_stop_quarantine_witness.py
+test_fixed_global_stop_quarantines_ambiguous_task_and_preserves_B (__main__.StopResumeQuarantineTests.test_fixed_global_stop_quarantines_ambiguous_task_and_preserves_B) ... ok
+test_fixed_project_stop_quarantines_only_project_A (__main__.StopResumeQuarantineTests.test_fixed_project_stop_quarantines_only_project_A) ... ok
+test_legacy_stop_resume_reproduces_second_claim (__main__.StopResumeQuarantineTests.test_legacy_stop_resume_reproduces_second_claim) ... ok
+test_stale_worker_cannot_finalize_after_quarantine (__main__.StopResumeQuarantineTests.test_stale_worker_cannot_finalize_after_quarantine) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.029s
+
+OK
+EXIT=0
