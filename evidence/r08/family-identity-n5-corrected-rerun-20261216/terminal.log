@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/tmp/jarvis-r08-family-identity-n5-corrected-rerun-20261216/run_exact.py", line 47, in <module>
+    assert proc.stderr == "", proc.stderr
+           ^^^^^^^^^^^^^^^^^
+AssertionError: test_casefold_can_merge_distinct_case_sensitive_ids (__main__.Challenge.test_casefold_can_merge_distinct_case_sensitive_ids) ... ok
+test_corrected_n5_differs_from_historical_n4_plus_namespace (__main__.Challenge.test_corrected_n5_differs_from_historical_n4_plus_namespace) ... ok
+test_exact_duplicate_positive_control (__main__.Challenge.test_exact_duplicate_positive_control) ... ok
+test_n5_is_exactly_n3_plus_namespace (__main__.Challenge.test_n5_is_exactly_n3_plus_namespace) ... ok
+test_namespace_avoids_only_the_local_label_collision (__main__.Challenge.test_namespace_avoids_only_the_local_label_collision) ... ok
+test_nfc_and_nfkc_handle_only_some_syntax (__main__.Challenge.test_nfc_and_nfkc_handle_only_some_syntax) ... ok
+test_no_candidate_has_zero_errors (__main__.Challenge.test_no_candidate_has_zero_errors) ... ok
+test_zero_width_homoglyph_and_semantic_aliases_remain (__main__.Challenge.test_zero_width_homoglyph_and_semantic_aliases_remain) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
