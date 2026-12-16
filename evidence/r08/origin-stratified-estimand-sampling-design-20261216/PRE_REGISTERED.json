@@ -1,0 +1,77 @@
+{
+  "status": "PRE_REGISTERED_NOT_RUN",
+  "type": "synthetic_finite_population_sampling_design_counterexample",
+  "question": "Do pre-registered origin quotas and target population weights suffice when within-origin selection is deterministic and outcome-correlated?",
+  "hypotheses": {
+    "H0": "same stratum sizes, quotas and target weights imply the same stratified estimate under any deterministic within-origin ordering",
+    "H1": "different within-origin orderings of the same finite population can change the estimate; quotas and stratification do not replace a known sampling design"
+  },
+  "source_pins": {
+    "main": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
+    "etat_blob": "2afbb5b463d91fa7fdb0546790891c7b36bc1294",
+    "r08_origin_budget_branch": "support/r08-origin-budget-oversubscription-20261216",
+    "r08_origin_budget_head": "69bed4e63b00a8c1070e509c1ab4588b3906faa8",
+    "r08_origin_budget_results_blob": "6f039086b6bb6d2651c8ad0ba1920dcbcc1a4968",
+    "r08_origin_budget_receipt_blob": "5b7bad8cc717c4a7d983d1de912f4da54e95f197",
+    "m06_review_branch": "m06/r08-origin-budget-oversubscription-consumer-review-20261216",
+    "m06_review_head": "08a096914e29b8bbd3436e6a9addd917f5e0d71e",
+    "m06_review_receipt_blob": "c103a520eadb50a334acb5f8cdc79ae81475c6aa",
+    "prior_r08_estimand_comment": 7758364379
+  },
+  "population": {
+    "A": {"N": 540, "errors": 54},
+    "B": {"N": 60, "errors": 30}
+  },
+  "target": "individual_weighted_finite_population_risk",
+  "target_weights": {
+    "A": [9, 10],
+    "B": [1, 10]
+  },
+  "budget": 500,
+  "designs": {
+    "proportional_alternating": {
+      "n": {"A": 450, "B": 50},
+      "errors": {"A": 45, "B": 25}
+    },
+    "proportional_outcome_ordered": {
+      "n": {"A": 450, "B": 50},
+      "errors": {"A": 45, "B": 30}
+    },
+    "B_census_oversampled": {
+      "n": {"A": 440, "B": 60},
+      "errors": {"A": 44, "B": 30}
+    },
+    "A_only": {
+      "n": {"A": 500, "B": 0},
+      "errors": {"A": 50, "B": 0}
+    }
+  },
+  "srs": {
+    "n": {"A": 450, "B": 50},
+    "variance_formula": "sum_h W_h^2 * p_h * (1-p_h) * (N_h-n_h)/(n_h*(N_h-1))",
+    "no_monte_carlo": true
+  },
+  "expected": {
+    "population_risk": [7, 50],
+    "proportional_alternating_weighted": [7, 50],
+    "proportional_outcome_ordered_weighted": [3, 20],
+    "B_census_oversampled_raw": [37, 250],
+    "B_census_oversampled_weighted": [7, 50],
+    "A_only_weighted": null,
+    "srs_expected_weighted": [7, 50],
+    "same_quota_minimum_delta": [1, 100],
+    "hypergeom_probability_all_B_errors_below": [1, 1000]
+  },
+  "criteria": {
+    "same_quota_estimate_delta_at_least": [1, 100],
+    "oversampled_raw_weighted_delta_at_least": [1, 200],
+    "uncovered_stratum_returns_unknown": true,
+    "srs_expectation_equals_population": true,
+    "srs_variance_positive": true,
+    "hypergeom_probability_below": [1, 1000],
+    "budget_conserved": true,
+    "promotion": false
+  },
+  "execution_authorized": false,
+  "promotion": false
+}
