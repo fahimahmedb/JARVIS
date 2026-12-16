@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "exit_code": 0,
+  "tests_run": 11,
+  "tests_passed": 11,
+  "tests_failed": 0,
+  "tests": [
+    "test_boolean_outcome_is_rejected",
+    "test_float_probability_is_rejected",
+    "test_invalid_pairwise_probability_blocks_formula_only",
+    "test_missing_first_order_probability_blocks_weighted_estimate",
+    "test_missing_pairwise_keeps_point_estimate_but_not_uncertainty",
+    "test_negative_pairwise_formula_is_not_clamped",
+    "test_observation_order_does_not_change_report",
+    "test_raw_weighted_and_uncertainty_are_separate",
+    "test_sample_cannot_exceed_population_size",
+    "test_target_weights_must_sum_exactly_to_one",
+    "test_zero_target_stratum_coverage_is_unknown"
+  ],
+  "nominal_fixture": {
+    "raw_pooled_rate": "1/3",
+    "raw_by_origin": {"A": "1/2", "B": "0/1"},
+    "weighted_estimate": "1/2",
+    "pairwise_formula_value": "3/16",
+    "uncertainty_status": "CONDITIONAL_PAIRWISE_FORMULA_VALUE_NOT_QUALIFIED",
+    "probability_source_attested": false,
+    "population_pairwise_positivity_attested": false,
+    "design_adherence_attested": false
+  },
+  "negative_formula_counterexample": {
+    "pairwise_formula_value": "-2/1",
+    "uncertainty_status": "UNUSABLE_NEGATIVE_PAIRWISE_FORMULA_VALUE",
+    "handling": "preserved; not clamped to zero"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "command": "python3 -I -B -S /tmp/jarvis-r08-origin-inclusion-witness.py"
+  },
+  "scope": "synthetic arithmetic only; no model, production data, Oracle, Quant, runtime, network, or project access"
+}
