@@ -1,0 +1,60 @@
+{
+  "plan_commit": "c4b580a194d94cf03b05a5c83f48475e5ad1e7c8",
+  "plan_blob": "f731fcce5ebea271466fd62af62df522f88def11",
+  "source_commit": "a23291a8789860a9d4703bacb8334abe29345e04",
+  "source_blob": "173687b640a30d53a5f1b1f2a5ef1e820f168bab",
+  "result": {
+    "status": "PASS_SCOPE_TI05_PAIRED_BRIER_ARITHMETIC",
+    "assertions": 21,
+    "tests": [
+      "overlap_exact",
+      "overlap_not_ambiguous_paired",
+      "sign_reversal_possible",
+      "equal_forecasts_zero",
+      "complete_point",
+      "permutation",
+      "swap_antisymmetry",
+      "all_5625_configurations",
+      "all_joint_extrema",
+      "all_marginal_inclusions",
+      "strict_improvement_exists",
+      "reject_empty",
+      "reject_missing_id",
+      "reject_duplicate_id",
+      "reject_missing_probability",
+      "reject_off_grid",
+      "reject_out_of_range",
+      "reject_bad_label",
+      "reject_missing_label",
+      "reject_missing_common_event",
+      "reject_different_event"
+    ],
+    "configurations": 5625,
+    "exact": 5625,
+    "inclusion": 5625,
+    "strict": 1136,
+    "example": {
+      "den": 32,
+      "A": [
+        1,
+        9
+      ],
+      "B": [
+        5,
+        13
+      ],
+      "marginal": [
+        -12,
+        4
+      ],
+      "paired": [
+        -4,
+        -4
+      ]
+    },
+    "environment": "ECMAScript V8 scratch; integer arithmetic; no product execution",
+    "qualification": "UNKNOWN",
+    "adoption": "PARK",
+    "C2": "STOP/NON_EXECUTED"
+  }
+}
