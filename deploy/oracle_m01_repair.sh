@@ -32,12 +32,14 @@ prepare_run_dir() {
         printf 'BLOCK_M01R_RUN_DIR_PARENT_STAT\n' >&2
         return 2
     fi
+    if [[ "$parent_owner" != 0 && "$parent_owner" != "$EUID" ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_PARENT_OWNER\n' >&2
+        return 2
+    fi
     parent_bits=$((8#$parent_mode))
-    if (( (parent_bits & 0022) != 0 )); then
-        if (( (parent_bits & 01000) == 0 )) || [[ "$parent_owner" != 0 && "$parent_owner" != "$EUID" ]]; then
-            printf 'BLOCK_M01R_RUN_DIR_PARENT_UNTRUSTED\n' >&2
-            return 2
-        fi
+    if (( (parent_bits & 0022) != 0 && (parent_bits & 01000) == 0 )); then
+        printf 'BLOCK_M01R_RUN_DIR_PARENT_UNTRUSTED\n' >&2
+        return 2
     fi
 
     if [[ -L "$base" || ( -e "$base" && ! -d "$base" ) ]]; then
