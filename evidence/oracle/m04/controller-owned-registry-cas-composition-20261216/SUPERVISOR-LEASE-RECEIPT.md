@@ -59,3 +59,14 @@ R07/M03 must consume the new M04 adapter on an admitted synthetic DEV checkout a
 ## Registry API challenge
 
 The pinned registry's `restore_registration` is a cleanup CAS, not a general insert-if-absent primitive: after comparing identity and restoring/removing the entry, it dereferences `current.toolset`. Calling it with `current=None` is not a valid atomic initial registration path. `register` itself holds the registry lock while writing, but the binder's preflight checks and subsequent register call are separate critical sections. The M04 controller-generated scope is private and not yielded to the model/caller, so ordinary concurrent M04 contexts receive different scopes; a hostile same-process actor that can inherit/read the exact context scope remains UNKNOWN. Keep CAS for exact-entry cleanup; do not claim a complete hostile in-process isolation guarantee.
+
+
+## Newer independent composition evidence — R07 consumed the existing M04 boundary
+
+R07's later receipt `evidence/r07/supervisor-live-gh-cas-composition-20261216/RECEIPT.md` blob `74e8ccce3bb9df9a724a626c64925eddb84c1f21`, branch `support/r07-supervisor-live-gh-cas-composition-20261216` @ `624f5766637fd3d3934b7abb3ecb116d0bc46628`, proves a stronger separate source-slice composition: exact M03 `Supervisor.claim_document_scope()` → existing M04 `guarded_native_document_controller()` → native Hermes registry/CAS → M06 verifier, using the candidate `GhReadOnlyGet` class and a local synthetic gh process. It reports five synthetic Popen calls, project-scoped claim selection, sticky STOP revocation and no extra Popen after STOP. Reused, not replayed.
+
+Important distinction: R07 called the existing `guarded_native_document_controller(..., is_running=is_running)` directly. It did **not** call the stricter new `guarded_native_document_controller_from_claim()` adapter introduced on this branch. Therefore the R07 receipt supersedes the earlier fragment witness as evidence for the base Supervisor→M04→native-CAS composition, but does not qualify this optional exact-LeaseScope adapter. The adapter's 25/25 synthetic fragment witness and 7 maintained tests remain a separate candidate proof; full package tests were not run.
+
+Decision: `PARK_OPTIONAL_STRICT_ADAPTER_PENDING_CONSUMER_DECISION`. The existing M04 callback boundary already has a source-level consumer proof. Do not integrate the extra wrapper merely to duplicate that proof; retain it only if M04 chooses the additional exact LeaseScope/Store/task/owner/generation checks as a required API contract.
+
+R07 also leaves `Supervisor.cycle()`, proposal/model/approval lifecycle, request origin, `objective_version`, DocumentGrant provenance and admitted runtime thread affinity unqualified. Its M04 reader used the parent-chain candidate, not the later combined ELF guard. No activation or promotion follows from this evidence.
