@@ -1,0 +1,44 @@
+# Corrected R07 bridge witness — execution summary
+
+runtime: CPython 3.13.5
+environment: isolated ChatGPT Python scratch; not a JARVIS checkout or authorized DEV runtime
+command: exec(compile(patched, "witness_corrected.py", "exec"), {})
+network_calls: 0
+credentials: none
+exit_code: 0
+stderr: empty
+
+Structured stdout summary:
+{
+  "direct_signature": "PASS_DIRECT_WIRING",
+  "direct_signature_reader_reads": 1,
+  "partial_negative_control": "REFUSED_BEFORE_READ",
+  "integrated": "PASS_SOURCE_DERIVED_SYNTHETIC_COMPOSITION",
+  "bare_thread": "REFUSED_NO_CONTEXT",
+  "context_thread": "PASS",
+  "m03_scope_mismatch": "REFUSED_BEFORE_TRANSPORT",
+  "unknown_guard": "REFUSED_BEFORE_TRANSPORT",
+  "sticky_revoke": "REFUSED_NO_READ",
+  "revoke_during_read": "REFUSED_NO_PROJECTION",
+  "escaped_callback_after_close": "REFUSED",
+  "transport_created": 1,
+  "reader_reads": 1,
+  "authority_checks": 10,
+  "m06_final_revocation": "REFUSED_AT_FINAL_GATE",
+  "m03_authority": "SYNTHETIC_SCOPE_FIXTURE_ONLY",
+  "transport": "synthetic_GhReadOnlyGet",
+  "reader": "synthetic_GitHubDocumentReader",
+  "m04_controller_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+  "m04_controller_test_blob": "4aca563e93969bab07b9b9713072bf7b6648f237",
+  "m06_verifier_main_blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+  "result_reader_adapter": "controller_read(grant, args)"
+}
+
+Additional printed checks:
+{"disabled_count": 0, "empty_count": 0, "selected_count": 1, "toolset_enabled": true, "unrestricted_count": 1}
+{"authority_checks": 10, "m06_final_revocation": "REFUSED_AT_FINAL_GATE"}
+
+corrected_script_sha256: db99356b5ed9c431a984e4bcf22ef9c593ed13b55d07f2a11b31e2ef7b86c2f4
+corrected_script_bytes: 67898
+correction_patch_sha256: bf02163f996338f1ebafe810f573627151b6f6b7fb38d6a5fc2b100c1e21d802
+correction_patch_bytes: 3458
