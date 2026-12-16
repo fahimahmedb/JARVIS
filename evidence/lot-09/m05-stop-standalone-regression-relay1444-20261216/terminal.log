@@ -1,0 +1,39 @@
+Process started with PID 21040 (shell: /bin/zsh)
+Initial output:
+RUNTIME 3.13.7 PID 21040
+PIN jarvis/dashboard.py 17452c1317ae8a6bb8e8a9818a4d22c94e33a84f
+PIN tests/test_dashboard_freshness.py b62efedc4d47b6a9fb72ed39ab46a92847bb73dc
+PIN tests/test_dashboard_rg04.py 09583f21dd8ca07318035bdd6901bfc6b0223c95
+PIN tests/test_dashboard_temporal.py bc18dcd98112a47e7cb8e3624445defa15c0434b
+PIN tests/test_dashboard_stop_scope.py be4f9f59b5f44752aa8d796d6540545d7379c7e1
+test_absent_or_malformed_observation (test_dashboard_freshness.DashboardFreshnessTests.test_absent_or_malformed_observation) ... ok
+test_epoch_zero_and_current_observation (test_dashboard_freshness.DashboardFreshnessTests.test_epoch_zero_and_current_observation) ... ok
+test_invalid_and_future_observation (test_dashboard_freshness.DashboardFreshnessTests.test_invalid_and_future_observation) ... ok
+test_invalid_and_missing_lease (test_dashboard_freshness.DashboardFreshnessTests.test_invalid_and_missing_lease) ... ok
+test_lease_boundary_and_recorded_status (test_dashboard_freshness.DashboardFreshnessTests.test_lease_boundary_and_recorded_status) ... ok
+test_one_clock_reference_per_render (test_dashboard_freshness.DashboardFreshnessTests.test_one_clock_reference_per_render) ... ok
+test_read_only_and_escaped_recorded_fields (test_dashboard_freshness.DashboardFreshnessTests.test_read_only_and_escaped_recorded_fields) ... ok
+test_recent_and_old_same_recorded_phase (test_dashboard_freshness.DashboardFreshnessTests.test_recent_and_old_same_recorded_phase) ... ok
+test_failed_read_never_captures_success_timestamp (test_dashboard_rg04.ReadWitnessTests.test_failed_read_never_captures_success_timestamp) ... ok
+test_invalid_or_future_witness (test_dashboard_rg04.ReadWitnessTests.test_invalid_or_future_witness) ... ok
+test_r03_same_fixture_two_successful_reads (test_dashboard_rg04.ReadWitnessTests.test_r03_same_fixture_two_successful_reads) ... ok
+test_signal_distinct_from_read (test_dashboard_rg04.ReadWitnessTests.test_signal_distinct_from_read) ... ok
+test_unattested_render_does_not_invent_read (test_dashboard_rg04.ReadWitnessTests.test_unattested_render_does_not_invent_read) ... ok
+test_bad_render_clock_and_clock_rollback (test_dashboard_temporal.TemporalTests.test_bad_render_clock_and_clock_rollback) ... ok
+test_delayed_render_cannot_age_or_expire_old_snapshot (test_dashboard_temporal.TemporalTests.test_delayed_render_cannot_age_or_expire_old_snapshot) ... ok
+test_fresh_read_alone_changes_age_and_expiry (test_dashboard_temporal.TemporalTests.test_fresh_read_alone_changes_age_and_expiry) ... ok
+test_no_valid_read_no_temporal_claim (test_dashboard_temporal.TemporalTests.test_no_valid_read_no_temporal_claim) ... ok
+test_post_read_signal_stays_future_even_after_its_time (test_dashboard_temporal.TemporalTests.test_post_read_signal_stays_future_even_after_its_time) ... ok
+test_four_registered_stop_combinations (test_dashboard_stop_scope.DashboardStopScopeTests.test_four_registered_stop_combinations) ... ok
+test_global_stop_applies_to_both_projects_without_changing_local_flags (test_dashboard_stop_scope.DashboardStopScopeTests.test_global_stop_applies_to_both_projects_without_changing_local_flags) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.059s
+
+OK
+WITNESS recent 69514abc80c6c28b5a17efb09c5a7954379cb4b5b78a6663722b9f71eb7a2e1b old 7b003e043a20ddbbb1ee13e758e3a636e9b3f20f864c8532c895ae0b3b1b65e1
+R03_SHA256 74aaf2ce8c8d004b1b220d2382520a7e71663c22a777a26aa005ddd97be07212 62363cc9f41d7b8509d92179cce11b2781729cd1e4947cf7a459e24a719e3224
+TEMPORAL_SHA256 36c10eab60626f46451088d34d7df2c52ea4f2321e51c197fb4835e651874dcc 36c10eab60626f46451088d34d7df2c52ea4f2321e51c197fb4835e651874dcc
+PASS_EXIT_0
+
+Process 21040 has finished execution (connector observation).
