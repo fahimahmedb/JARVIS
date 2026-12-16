@@ -1,0 +1,44 @@
+subject=146085b8dd14e7615c3d11513d5d74e46ef8b8a1 (PR106)
+scratch_mode=700
+source_pins:
+0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 jarvis/__init__.py
+4d34003bc6218bf993a6ebe2a93743733f6a1cf5 jarvis/core.py
+57cc43a41a8cb89f79dcac57ae86bfb9c5503cbe tests/test_core.py
+7bc31157336cfc13b74850691b40743e52c562d9b44ef785c295d6e4a97611c2  jarvis/__init__.py
+b0f68c0d813648da9b8937634910dba4f50d350ac94673ffdd2e6896af9e4171  jarvis/core.py
+b72f4a2a81ddb7626300329e74e0c47e5cbacd4342d815e611e693883a5cb5f1  tests/test_core.py
+3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0]
+Linux 6.18.64 x86_64
+SQLite 3.46.1
+command=env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=<scratch>/home TMPDIR=<scratch>/tmp python -B -S -m unittest discover -s tests -p test_core.py -v (timeout 60s)
+test_T01_independent_store_reopen (test_core.CoreTests.test_T01_independent_store_reopen) ... ok
+test_T02_T14_real_process_exit_after_read_before_receipt (test_core.CoreTests.test_T02_T14_real_process_exit_after_read_before_receipt) ... ok
+test_T03_two_real_processes_one_claim (test_core.CoreTests.test_T03_two_real_processes_one_claim) ... ok
+test_T04_simulated_quota_isolated_and_no_network (test_core.CoreTests.test_T04_simulated_quota_isolated_and_no_network) ... ok
+test_T05_missing_input_is_local_block (test_core.CoreTests.test_T05_missing_input_is_local_block) ... ok
+test_T06_capability_park_and_resume (test_core.CoreTests.test_T06_capability_park_and_resume) ... ok
+test_T08_false_success_refused (test_core.CoreTests.test_T08_false_success_refused) ... ok
+test_T08_frozen_source_drift_same_count_refused (test_core.CoreTests.test_T08_frozen_source_drift_same_count_refused) ... ok
+test_T08_malformed_proposal_refused (test_core.CoreTests.test_T08_malformed_proposal_refused) ... ok
+test_T08_wrong_predeclared_answer_refused (test_core.CoreTests.test_T08_wrong_predeclared_answer_refused) ... ok
+test_T09_rotation_priority_and_distinct_receipts (test_core.CoreTests.test_T09_rotation_priority_and_distinct_receipts) ... ok
+test_T10_global_stop_quarantines_ambiguous_lease (test_core.CoreTests.test_T10_global_stop_quarantines_ambiguous_lease) ... ok
+test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others (test_core.CoreTests.test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others) ... ok
+test_T11_bad_database_rejected (test_core.CoreTests.test_T11_bad_database_rejected) ... ok
+test_T11_done_without_receipt_rejected (test_core.CoreTests.test_T11_done_without_receipt_rejected) ... ok
+test_T12_backup_restore_state_no_overwrite (test_core.CoreTests.test_T12_backup_restore_state_no_overwrite) ... ok
+test_T13_symlink_and_fifo_refused_without_hang (test_core.CoreTests.test_T13_symlink_and_fifo_refused_without_hang) ... ok
+test_T13_untrusted_text_inert_and_paths_refused (test_core.CoreTests.test_T13_untrusted_text_inert_and_paths_refused) ... ok
+test_T15_dedupe_and_conflicting_admission (test_core.CoreTests.test_T15_dedupe_and_conflicting_admission) ... ok
+test_T16_empty_and_terminal_idle_without_new_work (test_core.CoreTests.test_T16_empty_and_terminal_idle_without_new_work) ... ok
+test_expired_lease_retry_limit (test_core.CoreTests.test_expired_lease_retry_limit) ... ok
+test_heartbeat_renew_and_expiry (test_core.CoreTests.test_heartbeat_renew_and_expiry) ... ok
+test_init_no_overwrite_and_rollback_journal (test_core.CoreTests.test_init_no_overwrite_and_rollback_journal) ... ok
+test_sha256_operation (test_core.CoreTests.test_sha256_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.617s
+
+OK
+exit=0
+tmp_entries_after=0
