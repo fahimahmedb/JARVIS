@@ -1,0 +1,76 @@
+{
+  "role": "M06",
+  "target": "R08 origin-budget oversubscription consumer review",
+  "review_branch": "m06/r08-origin-budget-oversubscription-consumer-review-20261216",
+  "review_base_main": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+  "review_base_etat_blob": "e7b4d2e5138abc53a8b04ac925ea6506a54b0d2a",
+  "source_branch": "support/r08-origin-budget-oversubscription-20261216",
+  "source_head": "69bed4e63b00a8c1070e509c1ab4588b3906faa8",
+  "source_base_main": "48448db134cca242f1c8eb8b6dad60fd7e4c15f9",
+  "source_comparison_to_review_main": {
+    "status": "diverged",
+    "ahead_by": 8,
+    "behind_by": 8,
+    "merge_base": "48448db134cca242f1c8eb8b6dad60fd7e4c15f9",
+    "changed_paths_scope": "evidence/r08/origin-budget-oversubscription-20261216/* only"
+  },
+  "source_commits": {
+    "preregistration_markdown": "e04d8294d15b3eec1b65049629eea9742595a387",
+    "preregistration_json": "271b3a8d897de072cd26f82be2322704a1380516",
+    "source_pins": "1eb3af779881f2e85ce21fe62f37482b41d2ba19",
+    "witness": "424dc217ce7361f27223fadf09b1b7e85122e9f7",
+    "results": "5fd769416f609478092ea6ebc13413327732f7b5",
+    "terminal": "32ea7d732eb64727e6cb1c8f26702d7afd192dff",
+    "receipt": "0a66a9fcadc7667b0247fc864e7015ee79bfa37b",
+    "manifest": "69bed4e63b00a8c1070e509c1ab4588b3906faa8"
+  },
+  "source_blobs": {
+    "PRE_REGISTERED.md": "f76e558bb4fda4d68303294f6877a816665e527f",
+    "PRE_REGISTERED.json": "4376b24adbe1137a62bdc3562bfd81dc037b60a9",
+    "RECEIPT.md": "5b7bad8cc717c4a7d983d1de912f4da54e95f197",
+    "RESULTS.json": "6f039086b6bb6d2651c8ad0ba1920dcbcc1a4968",
+    "source-pins.json": "4cdcd260b2cb434fe770995426958053a6e06522",
+    "SHA256SUMS": "4d3c26160be3f3133e7f8c97488406550b7f43ab",
+    "terminal.log": "e756870dcf5cea2ef12f8c6199add8da165b779c",
+    "witness.py": "22fa9803383b5cd9cc8e3b995ff9dc362988e080"
+  },
+  "pinned_source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "pinned_sources": {
+    "research/astra-intelligence/phase2/astra2/reasoning.py": {
+      "blob": "01077c32daca298831cd6ad26a8d795e6fe630c6",
+      "fragments": [
+        {
+          "name": "fits",
+          "lines": "128-136",
+          "byte_equal_to_embedded_witness": true
+        },
+        {
+          "name": "route",
+          "lines": "139-187",
+          "byte_equal_to_embedded_witness": true
+        }
+      ]
+    },
+    "research/astra-intelligence/phase2/astra2/strategy.py": {
+      "blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+      "fragments": [
+        {
+          "name": "require/natural/label",
+          "lines": "8-18",
+          "byte_equal_to_embedded_witness": true
+        }
+      ]
+    }
+  },
+  "independent_checks": {
+    "arithmetic_crosscheck": "PASS",
+    "exact_source_fragment_comparison": "PASS",
+    "r08_witness_rerun_by_m06": false,
+    "full_sha256_manifest_rehash_by_m06": false,
+    "terminal_execution_timestamp": "UNKNOWN"
+  },
+  "prior_m06_receipts": {
+    "origin_calibration_review_blob": "79af41dcf906b8a8798da78d9f82cd8ce4b29146",
+    "origin_calibration_integrity_recheck_blob": "5591789fc3d43403a8b04ac925ea6506a54b0d2a"
+  }
+}
