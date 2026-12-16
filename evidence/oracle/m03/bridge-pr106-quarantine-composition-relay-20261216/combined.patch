@@ -1,0 +1,81 @@
+--- bridge/jarvis/core.py
++++ combined/jarvis/core.py
+@@ -250,8 +250,9 @@
+                 self.db.execute("UPDATE projects SET stopped=? WHERE id=?", (int(value), project))
+                 where, args = " AND project=?", (project,)
+             if value:
+-                # A stale worker cannot finalize after STOP, even after resume.
+-                self.db.execute("UPDATE tasks SET status='PENDING', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_REVOKED' WHERE status='LEASED'" + where, args)
++                # A lease may already have produced an external effect without a durable receipt.
++                # Quarantine it; RESUME must not automatically retry an ambiguous effect.
++                self.db.execute("UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_EFFECT_OUTCOME_UNKNOWN' WHERE status='LEASED'" + where, args)
+             self.event("STOP" if value else "RESUME", project=project)
+ 
+     def unpark(self, capability):
+--- bridge/tests/test_core.py
++++ combined/tests/test_core.py
+@@ -232,9 +232,17 @@
+         self.assertFalse(scope.is_running())
+         self.store.stop("p", value=False)
+         self.assertFalse(scope.is_running())
++        self.assertIsNone(self.store.claim("scope-worker-2", seconds=60))
++        quarantined = self.task(lease["id"])
++        self.assertEqual(quarantined["status"], "BLOCK")
++        self.assertEqual(quarantined["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++        fresh = self.submit("p", name="b.txt", sha=self.b, expected=1)
+         new_lease = self.store.claim("scope-worker-2", seconds=60)
++        self.assertEqual(new_lease["id"], fresh["task_id"])
++        self.assertNotEqual(new_lease["id"], lease["id"])
+         new_scope = self.store.scope_for_lease(new_lease, "p")
+         self.assertTrue(new_scope.is_running())
++        self.assertFalse(scope.is_running())
+ 
+     def test_scope_for_lease_stays_revoked_after_global_stop_resume(self):
+         self.submit()
+@@ -306,7 +314,7 @@
+                          [a1["task_id"], b1["task_id"], a2["task_id"]])
+         self.assertEqual(len(self.store.status()["receipts"]), 3)
+ 
+-    def test_T10_global_stop_durable_revokes_fence(self):
++    def test_T10_global_stop_quarantines_ambiguous_lease(self):
+         self.submit()
+         previous = self.store.claim("same-worker")
+         proposal = observe(self.fixtures, previous["op"], previous["input"])
+@@ -317,13 +325,16 @@
+         with self.assertRaisesRegex(Refusal, "STALE"):
+             self.store.finish(previous, proposal)
+         self.store.stop(value=False)
+-        new = self.store.claim("same-worker")
+-        self.assertGreater(new["generation"], previous["generation"])
++        self.assertIsNone(self.store.claim("same-worker"))
++        quarantined = self.task(previous["id"])
++        self.assertEqual(quarantined["status"], "BLOCK")
++        self.assertEqual(quarantined["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++        self.assertGreater(quarantined["generation"], previous["generation"])
+         with self.assertRaisesRegex(Refusal, "STALE"):
+             self.store.finish(previous, proposal)
+-        self.assertEqual(self.store.finish(new, proposal)["status"], "DONE_VERIFIED")
+-
+-    def test_T10_project_stop_does_not_stop_others(self):
++        self.assertEqual(self.store.status()["receipts"], [])
++
++    def test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others(self):
+         a = self.submit("p", priority=10)
+         b = self.submit("q", name="b.txt", sha=self.b, expected=1)
+         previous = self.store.claim("w")
+@@ -333,8 +344,13 @@
+         self.assertEqual(self.store.run_once()["task_id"], b["task_id"])
+         self.assertEqual(self.store.run_once()["status"], "IDLE_NO_ADMISSIBLE_WORK")
+         self.store.stop("p", value=False)
+-        self.assertEqual(self.store.run_once()["task_id"], a["task_id"])
+-        self.assertEqual(len(self.store.status()["receipts"]), 2)
++        self.assertEqual(self.store.run_once()["status"], "IDLE_NO_ADMISSIBLE_WORK")
++        quarantined = self.task(a["task_id"])
++        self.assertEqual(quarantined["status"], "BLOCK")
++        self.assertEqual(quarantined["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++        self.assertGreater(quarantined["generation"], previous["generation"])
++        self.assertEqual(self.task(b["task_id"])["status"], "DONE_VERIFIED")
++        self.assertEqual(len(self.store.status()["receipts"]), 1)
+ 
+     def test_T11_bad_database_rejected(self):
+         damaged = self.base / "damaged.sqlite"
