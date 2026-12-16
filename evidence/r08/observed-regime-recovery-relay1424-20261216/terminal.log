@@ -1,0 +1,16 @@
+test_frozen_criteria (__main__.Diagnostic.test_frozen_criteria) ... steady: candidate=48/24 active=48/24 abstain=0/0 trace=AAAAAAAAAAAAAAAAAAAAAAAA
+adverse: candidate=1/13 active=-32/24 abstain=0/0 trace=AAAAAAAAAA...A...A...A..
+recovery: candidate=21/18 active=8/24 abstain=0/0 trace=AAAAAAAAAA...A...AAAAAAA
+intermittent: candidate=-22/9 active=-12/24 abstain=0/0 trace=AAAA...A...A...A...A...A
+late_recovery: candidate=-22/9 active=-52/24 abstain=0/0 trace=AAAA...A...A...A...A...A
+zero: candidate=0/9 active=0/24 abstain=0/0 trace=AAAA...A...A...A...A...A
+ok
+test_invalid_fixtures (__main__.Diagnostic.test_invalid_fixtures) ... ok
+test_prefix_invariance (__main__.Diagnostic.test_prefix_invariance) ... prefix_invariance=150/150
+ok
+test_protocol (__main__.Diagnostic.test_protocol) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
