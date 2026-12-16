@@ -20,16 +20,16 @@
   },
   "witness": {
     "compressed_path": "witness.py.gz",
-    "compressed_git_blob": "068d71824369bf4f0906a77c8b3ae248155acdf9",
-    "compressed_sha256": "255b36261efed0c9d6c775945f56c6f53d44c60d791cef92f363e736c83dc426",
+    "compressed_git_blob": "e449fb3f285372299381cd1333e79e552959ee9e",
+    "compressed_sha256": "af79a1947e67d08fb178ec646fddd57353dea6124b97bea5f160a4a2778f3430",
     "decompressed_path": "witness.py",
-    "decompressed_sha256": "2ab1cdf2129f8ba08395a4e7994146212981e4b5240e41ec4cde1fbc46ad46d5",
+    "decompressed_sha256": "f7b7858e2a3d77df31fa612b63bb1e4b4ff3bfafcfb8f4e42a8afd42af5e0aa2",
     "materializer_path": "materialize_witness.py",
-    "materializer_git_blob": "ccf120fd2b5a03cf5cce4fd53c855212357b3469",
-    "materializer_sha256": "3738c2062501641cd74ea617609fa483210dc952d61940119c7c07afd88489df",
+    "materializer_git_blob": "47593cd11a65a45e7730f94b683b3218ebb68c15",
+    "materializer_sha256": "792f75e2be9d5e7c07187bff24575f5c71eab4cac6650ba493f2c40189d9124b",
     "terminal_path": "terminal.log",
-    "terminal_git_blob": "7bf1dfb84425b695f0e5dff4e36f05c372e08fd6",
-    "terminal_sha256": "3d59d7c3c7743e7363c3d2136bfb9fe6fa82ce7f96dec0f4aebfc036b36ad886"
+    "terminal_git_blob": "ef0c20d12f05e751c20c6596c6e6a08985269842",
+    "terminal_sha256": "9f15e84466cc21d8af8c093bf87d4595b8ed8f44205241f00e106a6aac0d591b"
   },
   "coordination": {
     "last_visible_M06_comment_before_I7a": "7755199515",
