@@ -48,15 +48,16 @@ With the cache, first access to each of the seven sources costs four base GETs p
 
 ## Tests and verification status
 
-Six maintained tests were added:
+Seven maintained tests were added:
 1. cache hit reuses the same verified document and still performs two HEAD checks;
 2. HEAD drift on a cache hit refuses and clears the cache;
 3. byte-bounded LRU eviction;
 4. default-disabled compatibility;
 5. cache key includes the exact blob pin;
-6. concurrent first reads serialize and issue only one blob GET.
+6. concurrent first reads serialize and issue only one blob GET;
+7. synthetic seven-source, 43-page walk verifies the 107-GET budget against the 128 cap.
 
-**Not executed:** package unittest, controller suite, full M04 suite, native Hermes session, live transport or end-to-end page walk. The current container has no JARVIS checkout, `.git` or `pyproject.toml`; only the project reference and prior witness artifacts are present. No claim of test PASS is made.
+**Not executed:** package unittest, controller suite, full M04 suite, native Hermes session, live transport or the new seven-source 43-page test. The test is maintained but not run here. The current container has no JARVIS checkout, `.git` or `pyproject.toml`; only the project reference and prior witness artifacts are present. No claim of test PASS is made.
 
 ## Limits and next action
 

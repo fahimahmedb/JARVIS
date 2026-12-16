@@ -234,6 +234,56 @@ class GitHubReaderTests(unittest.TestCase):
         self.assertIs(results[0],results[1])
         self.assertEqual(len([x for x in self.calls if "/blobs/" in x]),1)
 
+    def test_ba_source_set_full_page_walk_fits_128_get_budget(self):
+        specs=(
+            ("MANDAT.md",9306),
+            ("ROADMAP.md",9702),
+            ("ETAT.md",595124),
+            ("docs/oracle/reuse/CAPABILITES.md",13688),
+            ("docs/lot-06/03_SFD.md",1219),
+            ("evidence/lot-06/DELIVERY.md",559),
+            ("evidence/lot-06/tests-focused.log",565),
+        )
+        for index,(path,size) in enumerate(specs):
+            target=self.repo/path
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(bytes([65+index])*size)
+        self.git("add","-A")
+        self.git("commit","-qm","synthetic BA source set")
+        self.commit=self.git("rev-parse","HEAD").decode().strip()
+        pins=tuple(sorted((path,self.git("rev-parse","HEAD:"+path).decode().strip())
+                          for path,_ in specs))
+        grant=DocumentGrant("synthetic-p",self.commit,pins)
+        self.calls.clear()
+        def bounded_get(endpoint):
+            if len(self.calls)>=128:
+                raise AssertionError("synthetic GET budget exceeded")
+            return self.get(endpoint)
+        reader=GitHubDocumentReader("fixture/project","synthetic-p",bounded_get,
+                                    cache_verified_trees=True,
+                                    cache_verified_documents=True)
+        total_pages=0
+        for path,size in specs:
+            expected_pages=(size+16383)//16384
+            pages=[]
+            document=None
+            for index in range(expected_pages):
+                current=reader.read_document(grant,path)
+                if document is None:
+                    document=current
+                else:
+                    self.assertIs(current,document)
+                pages.append(document_page(current,index))
+            self.assertEqual(len(pages),expected_pages)
+            self.assertEqual(verify_document_pages(grant,path,pages),document)
+            total_pages+=expected_pages
+        self.assertEqual(total_pages,43)
+        self.assertEqual(len(self.calls),107)
+        self.assertLessEqual(len(self.calls),128)
+        self.assertEqual(len([x for x in self.calls if "/blobs/" in x]),7)
+        self.assertEqual(len([x for x in self.calls if "/trees/" in x]),7)
+        self.assertEqual(reader._cached_document_bytes,630163)
+
 class GhGetTests(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory(prefix="m04-gh-")
