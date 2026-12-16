@@ -1,0 +1,163 @@
+{
+  "sourceCommit": "6b5a095521a9630aa041bc165796130a4fbbc6cf",
+  "sourceBlob": "74e32779836ce40aa194c4503d31cf5bfb6f6796",
+  "engine": "ECMAScript V8 chat scratch; no OS process",
+  "stats": [
+    {
+      "n": 3,
+      "d": 4,
+      "lawVectors": 3375,
+      "nullVectors": 867,
+      "normalised": 867,
+      "expectationFull": 867,
+      "expectationHalf": 867,
+      "expectationMixture": 867,
+      "tailFull": 867,
+      "tailHalf": 867,
+      "tailMixture": 867,
+      "productCrossCheck": 867,
+      "nonzeroNullTailFull": 398,
+      "nonzeroNullTailHalf": 32,
+      "nonzeroNullTailMixture": 197,
+      "maxFull": 12,
+      "maxHalf": 2,
+      "maxMixture": 6,
+      "pathCount": 27,
+      "denominator": 64
+    },
+    {
+      "n": 4,
+      "d": 2,
+      "lawVectors": 1296,
+      "nullVectors": 370,
+      "normalised": 370,
+      "expectationFull": 370,
+      "expectationHalf": 370,
+      "expectationMixture": 370,
+      "tailFull": 370,
+      "tailHalf": 370,
+      "tailMixture": 370,
+      "productCrossCheck": 370,
+      "nonzeroNullTailFull": 26,
+      "nonzeroNullTailHalf": 6,
+      "nonzeroNullTailMixture": 26,
+      "maxFull": 2,
+      "maxHalf": 1,
+      "maxMixture": 2,
+      "pathCount": 81,
+      "denominator": 16
+    }
+  ],
+  "thresholds": [
+    {
+      "m": [
+        1,
+        20
+      ],
+      "alpha": [
+        1,
+        20
+      ],
+      "expected": 59,
+      "n": 59,
+      "pass": true
+    },
+    {
+      "m": [
+        1,
+        20
+      ],
+      "alpha": [
+        1,
+        40
+      ],
+      "expected": 72,
+      "n": 72,
+      "pass": true
+    },
+    {
+      "m": [
+        1,
+        50
+      ],
+      "alpha": [
+        1,
+        20
+      ],
+      "expected": 149,
+      "n": 149,
+      "pass": true
+    },
+    {
+      "m": [
+        1,
+        50
+      ],
+      "alpha": [
+        1,
+        40
+      ],
+      "expected": 183,
+      "n": 183,
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "grid n3 3375 laws",
+      "pass": true
+    },
+    {
+      "name": "grid n4 1296 laws",
+      "pass": true
+    },
+    {
+      "name": "nonempty null grids",
+      "pass": true
+    },
+    {
+      "name": "all outcome masses normalised",
+      "pass": true
+    },
+    {
+      "name": "all full expectations <=1",
+      "pass": true
+    },
+    {
+      "name": "all half expectations <=1",
+      "pass": true
+    },
+    {
+      "name": "all fixed-mixture expectations <=1",
+      "pass": true
+    },
+    {
+      "name": "all full tails <=1/4",
+      "pass": true
+    },
+    {
+      "name": "all half tails <=1/4",
+      "pass": true
+    },
+    {
+      "name": "all mixture tails <=1/4",
+      "pass": true
+    },
+    {
+      "name": "direct product matches enumeration",
+      "pass": true
+    },
+    {
+      "name": "nontrivial null rejection",
+      "pass": true
+    },
+    {
+      "name": "all 4 exact all-ties thresholds and predecessors",
+      "pass": true
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "all_pass": true,
+  "execution_authorized": false
+}
