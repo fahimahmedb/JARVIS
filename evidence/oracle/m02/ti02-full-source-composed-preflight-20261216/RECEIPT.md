@@ -14,9 +14,9 @@ Statut : `PASS_SCOPE_M02_TI02_FULL_SOURCE_PREFLIGHT_COMPOSITION_21_OF_21` / `PAR
 Branche créée depuis le HEAD exact de la source complète : `m02/ti02-full-source-composed-preflight-20261216`.
 
 - `integrated_candidate.py` : 2 444 octets ; Git blob `542f49afd14e51073aa1ef48cb93674d714ad855` ; SHA-256 `5098b214ec55cdb3c12911a3c5f649ac5cc73008112e3af9e74b2d92febd5ad9`.
-- `test_integrated_candidate.py` : 5 647 octets ; Git blob `a2533585c9196c3e3cc1a6fbc50a1dab7500a59e` ; SHA-256 `8ef44ae6e85eda40fcca04013482f244aa6e3fc55b483e641032238700cb0fa8`.
+- `test_integrated_candidate.py` : 6 062 octets ; Git blob `4a25cfa91a2f281e0f4456fa589d0e08c162c96f` ; SHA-256 `f4b5c8aa0889acde4758b9252da7b606f709008dbff8ef02b0d59ce8e4078546`.
 - `compile.log` : 18 octets ; Git blob `474a04be55ac6c86643610025e7d35e7fbb7ddc3` ; SHA-256 `3fa1ae2611513af3cbf6b1b2d3be958233f60170e1734d3d66299fc9d5eb83da`.
-- `run.log` : 3 005 octets ; Git blob `742420e235c93f8f4be451b564e788adfbf31413` ; SHA-256 `2755c59b4a6ea791db67d337ae7388192cc4ab6693b6a80fe9cd3e369b6273e0`.
+- `run.log` : 3 257 octets ; Git blob `c1c78d391526bbdca1bb62762a4feb04bd518ae0` ; SHA-256 `3718b2a20b0049db756b6f7d52cf4b2ce87b2e6d576a6970da7db55720c07a67`.
 
 Le wrapper charge le module source complet depuis le chemin du dépôt, puis délègue à son `source.check_pair(pair)` exact. Il n'appelle pas le fragment réduit `source_check_pair()` du candidat précédent. Le fichier source local utilisé pour l'exécution a été comparé au Git blob source exact : SHA blob identique `5747a1a26a902e3fed55b94579002261f622943b`.
 
@@ -25,7 +25,9 @@ Le wrapper charge le module source complet depuis le chemin du dépôt, puis dé
 Environnement : CPython 3.13.5 ; Linux 6.18.64 x86_64 ; glibc 2.41.
 
 - `python3 -I -m py_compile integrated_candidate.py test_integrated_candidate.py` : exit 0 (`compile.log`).
-- `python3 -I -S -B test_integrated_candidate.py` : exit 0 ; **21/21 tests PASS** (`run.log`).
+- `python3 -I -S -B test_integrated_candidate.py` : exit 0 ; **23/23 tests PASS** (`run.log`).
+
+Deux assertions supplémentaires vérifient que le module importé provient du chemin attendu et que son Git blob calculé correspond au pin source exact. C’est la différence matérielle avec la branche `m02/ti02-full-source-composition-20261216` (HEAD `6f4bfd97104a8651bddb095a6ff1dfdff5cddfc2`) : son reçu précise que les corps source sont copiés et que le module complet n’est pas importé byte-identiquement ; le présent candidat charge le fichier source exact et vérifie son blob avant d’appeler `source.check_pair()`.
 
 Les contrôles couvrent la composition du préflight et la conservation des gardes du module complet :
 - budget booléen et verdict/oracle non hashables arrêtés avant le prédicat source ; coût externe numérique non nul bloqué ;
@@ -33,7 +35,7 @@ Les contrôles couvrent la composition du préflight et la conservation des gard
 - arithmétique du ledger, plafonds, hash de reçu qualité et contrôles sur baseline comme candidate ;
 - forme de paire, coût non fini, coût négatif et incohérence entre coût total et postes.
 
-La suite originale du ledger complet (20/20) et la suite du candidat réduit (20/20) sont réutilisées depuis leurs reçus ; elles ne sont pas rejouées. Les 6 contrôles de la revue indépendante antérieure sont également réutilisés, pas recomptés. Les 21 tests ci-dessus sont nouveaux et exécutent le contrôle `check_pair()` du module complet épinglé.
+La suite originale du ledger complet (20/20) et la suite du candidat réduit (20/20) sont réutilisées depuis leurs reçus ; elles ne sont pas rejouées. Les 6 contrôles de la revue indépendante antérieure sont également réutilisés, pas recomptés. Les 23 tests ci-dessus exécutent le contrôle `check_pair()` du module complet épinglé.
 
 ## Challenge et limites
 
