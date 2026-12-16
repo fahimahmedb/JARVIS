@@ -1,0 +1,10 @@
+DATE_UTC=2026-12-16T01:41:20Z
+PYTHON=Python 3.13.5
+REPRO_BLOB=9bb6d9402aebe4d526ac7c4d77a5dd023958d34a
+REPRO_SHA256=00336efec18689cb4e52715c7c3009f82cd6ccdc3c0ce22314ead439d9a2704a
+PY_COMPILE=PASS
+NOMINAL_ACTUAL={"candidate": null, "decision": "B", "execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "REFERENCE_ONLY"}
+REVERSED_ACTUAL={"execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "BLOCK_INVALID_INPUT"}
+REVERSED_TEST_WRAPPER={"candidate": null, "decision": "B", "execution_authorized": false, "mode": "deterministic_reference_not_ai", "promotion": false, "scope": "synthetic_only", "verdict": "REFERENCE_ONLY"}
+RESULT=PASS_NORMALIZATION_EXISTS_ONLY_IN_TEST_WRAPPER
+REPRO_EXIT=0
