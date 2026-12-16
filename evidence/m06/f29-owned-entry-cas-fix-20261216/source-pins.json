@@ -1,0 +1,16 @@
+{
+  "base_main_commit": "f0c27834ae63bc7f685e2bde8942ed03d61c0b6e",
+  "base_main_etat_blob": "0d623700e2e41e6c0e614b9c7da96c9fe708ac11",
+  "counterexample_receipt_commit": "67e0d3528e207921aacb7ea7309a04d138eac592",
+  "prior_candidate_branch": "m06/f29-registry-cleanup-cas-dev-20261216",
+  "prior_candidate_source_blob": "738cbe954f2a28173828926a903860081f22e3de",
+  "fixed_branch": "m06/f29-owned-entry-cas-fix-20261216",
+  "fixed_source_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
+  "fixed_function_sha256": "e7426c5d3c97bda5af41eeae7e74866390971ad46831926fb89896d5dcea8f80",
+  "pinned_hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "pinned_registry_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+  "registry_register_lines": [822, 837, 845],
+  "registry_restore_registration_lines": [922, 931, 934],
+  "regression_script_sha256": "21fec1424ea1cd23fb7520038cd56c85b18abb8664c97dcbd25b12ca1133de21",
+  "run_log_sha256": "e25777433d96d49d01d98d47b70649feda9845e2953e5a3e019b76baf0c654f4"
+}
