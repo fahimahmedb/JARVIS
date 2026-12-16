@@ -2,6 +2,8 @@
 from contextlib import contextmanager
 from types import SimpleNamespace
 import unittest
+import sys
+import types
 from unittest.mock import patch
 
 from jarvis.core import Refusal
@@ -118,6 +120,26 @@ class ControllerClaimAdapterTests(unittest.TestCase):
                 with self.assertRaisesRegex(Refusal, "^DOCUMENT_SCOPE_NOT_CLAIMED$"):
                     with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, None)):
                         self.fail("None claim must not bind")
+
+        self.assertEqual(calls, [])
+
+
+    def test_missing_core_LeaseScope_type_refuses_before_native_binder(self):
+        grant, supervisor, lease, scope, claim = self.make_claim()
+        fake_core = types.ModuleType("jarvis.core")
+        fake_core.Refusal = Refusal
+        calls = []
+
+        @contextmanager
+        def fake_controller(native, **kwargs):
+            calls.append(kwargs)
+            yield "tool", lambda: True
+
+        with patch.dict(sys.modules, {"jarvis.core": fake_core}):
+            with patch("jarvis.m04_controller.guarded_native_document_controller", fake_controller):
+                with self.assertRaisesRegex(Refusal, "^DOCUMENT_SCOPE_TYPE_UNAVAILABLE$"):
+                    with guarded_native_document_controller_from_claim(**self.options(grant, supervisor, claim)):
+                        self.fail("missing M03 LeaseScope type must refuse")
 
         self.assertEqual(calls, [])
 
