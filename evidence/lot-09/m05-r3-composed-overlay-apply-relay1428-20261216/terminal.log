@@ -1,0 +1,54 @@
+PYTHON 3.13.7 EUID 501
+PATCH_PIN 0ec595fab46f95e6205326d84627664e40d3f987
+PREIMAGE apps/desktop/src/app/chat/index.tsx fe0b30ebf55962c05ca29f1a8b80f9725fde60cc 36593
+PREIMAGE apps/desktop/src/app/chat/runtime-backfill.test.tsx 1a04b502c9270ecaaeb9c5c569fe60ac0796ec49 3972
+PREIMAGE apps/desktop/src/entry.ts dbd20e5109416b7618fe1f064aa792c3a24d2481 534
+PREIMAGE hermes_cli/web_server_dashboard.py d7f276a6d8c14988562025a7b43cce511faeead1 78277
+FORWARD_CHECK EXIT 0
+AFTER_CHECK_UNCHANGED apps/desktop/src/app/chat/index.tsx fe0b30ebf55962c05ca29f1a8b80f9725fde60cc 36593
+AFTER_CHECK_UNCHANGED apps/desktop/src/app/chat/runtime-backfill.test.tsx 1a04b502c9270ecaaeb9c5c569fe60ac0796ec49 3972
+AFTER_CHECK_UNCHANGED apps/desktop/src/entry.ts dbd20e5109416b7618fe1f064aa792c3a24d2481 534
+AFTER_CHECK_UNCHANGED hermes_cli/web_server_dashboard.py d7f276a6d8c14988562025a7b43cce511faeead1 78277
+FORWARD_APPLY EXIT 0
+POSTIMAGE apps/desktop/src/app/chat/index.tsx 4a0f70ceabe693a3181643c594d12cc9d3ff994d 37003
+POSTIMAGE apps/desktop/src/app/chat/runtime-backfill.test.tsx 214b2525012be5547284536d551f05f3594c5280 6486
+POSTIMAGE apps/desktop/src/entry.ts d0f0a4cffdccb901c4428f04d27945bd99b64cf7 943
+POSTIMAGE hermes_cli/web_server_dashboard.py a1ff84bd5dac4cdd3a1c7de9178140fd52d757b3 78490
+POSTIMAGE apps/desktop/src/app/shell/m05-consultation-core.ts b98e569f635597d8f5cf5a63660de4f85ee58592 7630
+POSTIMAGE apps/desktop/src/app/shell/m05-consultation-summary.ts 3731b4306767f8c4592f65c8c0a6f54d77aedb56 19570
+POSTIMAGE apps/desktop/src/app/shell/m05-consultation-view.tsx 17f0ba74e647e8b2afe6842d79a1cf873f842272 10512
+POSTIMAGE apps/desktop/src/app/shell/m05-consultation-view.test.tsx ba42e9ff78b43a5c8866006ee41455c157b3e5db 28628
+POSTIMAGE apps/desktop/src/app/shell/m05-consultation-projection.fixture.json 979100eaf07db4b9183ea510e83e01c0e26cbf1e 1141
+DUPLICATE_CHECK_NEGATIVE EXIT 1
+error: patch failed: apps/desktop/src/app/chat/index.tsx:318
+error: apps/desktop/src/app/chat/index.tsx: patch does not apply
+error: patch failed: apps/desktop/src/app/chat/runtime-backfill.test.tsx:109
+error: apps/desktop/src/app/chat/runtime-backfill.test.tsx: patch does not apply
+error: patch failed: apps/desktop/src/entry.ts:3
+error: apps/desktop/src/entry.ts: patch does not apply
+error: patch failed: hermes_cli/web_server_dashboard.py:208
+error: hermes_cli/web_server_dashboard.py: patch does not apply
+error: apps/desktop/src/app/shell/m05-consultation-core.ts: already exists in working directory
+error: apps/desktop/src/app/shell/m05-consultation-summary.ts: already exists in working directory
+error: apps/desktop/src/app/shell/m05-consultation-view.tsx: already exists in working directory
+error: apps/desktop/src/app/shell/m05-consultation-view.test.tsx: already exists in working directory
+error: apps/desktop/src/app/shell/m05-consultation-projection.fixture.json: already exists in working directory
+AFTER_NEGATIVE_UNCHANGED apps/desktop/src/app/chat/index.tsx 4a0f70ceabe693a3181643c594d12cc9d3ff994d 37003
+AFTER_NEGATIVE_UNCHANGED apps/desktop/src/app/chat/runtime-backfill.test.tsx 214b2525012be5547284536d551f05f3594c5280 6486
+AFTER_NEGATIVE_UNCHANGED apps/desktop/src/entry.ts d0f0a4cffdccb901c4428f04d27945bd99b64cf7 943
+AFTER_NEGATIVE_UNCHANGED hermes_cli/web_server_dashboard.py a1ff84bd5dac4cdd3a1c7de9178140fd52d757b3 78490
+AFTER_NEGATIVE_UNCHANGED apps/desktop/src/app/shell/m05-consultation-core.ts b98e569f635597d8f5cf5a63660de4f85ee58592 7630
+AFTER_NEGATIVE_UNCHANGED apps/desktop/src/app/shell/m05-consultation-summary.ts 3731b4306767f8c4592f65c8c0a6f54d77aedb56 19570
+AFTER_NEGATIVE_UNCHANGED apps/desktop/src/app/shell/m05-consultation-view.tsx 17f0ba74e647e8b2afe6842d79a1cf873f842272 10512
+AFTER_NEGATIVE_UNCHANGED apps/desktop/src/app/shell/m05-consultation-view.test.tsx ba42e9ff78b43a5c8866006ee41455c157b3e5db 28628
+AFTER_NEGATIVE_UNCHANGED apps/desktop/src/app/shell/m05-consultation-projection.fixture.json 979100eaf07db4b9183ea510e83e01c0e26cbf1e 1141
+REVERSE_CHECK EXIT 0
+REVERSE_APPLY EXIT 0
+RESTORED apps/desktop/src/app/chat/index.tsx fe0b30ebf55962c05ca29f1a8b80f9725fde60cc 36593
+RESTORED apps/desktop/src/app/chat/runtime-backfill.test.tsx 1a04b502c9270ecaaeb9c5c569fe60ac0796ec49 3972
+RESTORED apps/desktop/src/entry.ts dbd20e5109416b7618fe1f064aa792c3a24d2481 534
+RESTORED hermes_cli/web_server_dashboard.py d7f276a6d8c14988562025a7b43cce511faeead1 78277
+RESULT 4/4 preimages, 9/9 postimages, 4/4 restored; 4 git successes + 1 negative
+SPARSE_BYTES 119376 190403 delta 71027
+NO_FULL_STOCK_NO_PRODUCT_EXECUTION
+EXIT=0
