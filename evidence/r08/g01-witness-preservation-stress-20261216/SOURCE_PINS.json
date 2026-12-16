@@ -1,0 +1,24 @@
+{
+  "protocol_id": "R08-G01-WITNESS-PRESERVATION-STRESS-20261216",
+  "preregistration_commit": "82335c6c71b88cef372a54e8d9052c801bb8eb5d",
+  "source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "source_blobs": {
+    "research/astra-intelligence/phase2/astra2/resources.py": "f73922d7ad2033780583259e5c3887067f3775cd",
+    "research/astra-intelligence/phase3/astra3/team.py": "e473156d8d909c3ccc307eb9da928b2ab7ab143e",
+    "research/astra-intelligence/phase2/astra2/strategy.py": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+    "research/astra-intelligence/phase2/astra2/reasoning.py": "01077c32daca298831cd6ad26a8d795e6fe630c6",
+    "research/astra-intelligence/phase2/astra2/evidence.py": "137383196ff4c4dc61f27bf937859edf06decdf5"
+  },
+  "runtime": "CPython 3.13.5",
+  "command": "python3 -I -B -S witness.py",
+  "scope": "isolated synthetic DEV; no model inference, JARVIS runtime, Oracle, Quant, real project, hidden corpus, external data, or production source modification",
+  "candidate_contract": {
+    "max_tasks": 6,
+    "max_bids_per_task": 4,
+    "max_witnesses": 4096,
+    "max_score_vectors": 256,
+    "overflow": "UNKNOWN",
+    "duplicate_witnesses": "deduplicate-exact-options",
+    "ordering": "deterministic-lexical"
+  }
+}
