@@ -1,0 +1,117 @@
+[Reading last 112 lines (total: 112 lines)]
+
+M04_RELAY1510 exact candidate 0368c7cc2661c09f43cd033e37a2e78dff332b5b
+PYTHON 3.13.7 Darwin x86_64 PID 21435
+PIN 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 jarvis/__init__.py
+PIN c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601 jarvis/core.py
+PIN 74fe8113f3512d58450d3342d33ed8cdaebd8d56 jarvis/memory.py
+PIN 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4 jarvis/model.py
+PIN 0fb21b03a364f84774ef4c25f3697fefb11547b9 jarvis/hermes_document.py
+PIN 5f75890f243350b0fbe62ebae56e42cb391ac89a tests/test_m04_adjacent_cut_consistency.py
+PIN 1e1ce67272f5f4c80d08621a7796142bcee2204e tests/test_m04_common_page_cuts.py
+PIN 2a3bef8ce6c2da93049decfc06003bc7dded8276 tests/test_m04_find_intervals.py
+PIN d0ba2948bd1877676ec1603458a1e8e29b8aff84 tests/test_m04_cross_query.py
+PIN 264ee8f0e79398ed0f7fce9f55dd3eb11ed1c6c2 tests/test_m04_disjoint_coordinates.py
+PIN c832a6d415426dfdd9b1b8a2df14a30d8a4afbc8 tests/test_m04_known_line_end.py
+PIN 1001f84d9642bc53e16e964bd2cd9fdccf7eb1d7 tests/test_m04_visible_witness.py
+PIN e283c96932224bc748d244c4c5974441a48b8bce tests/test_m04_partial_visible_witness.py
+PIN d6301d65d0310e54c67234e71681c38c097324c6 tests/test_m04_projection_intervals.py
+PIN 55da32e2f48924e899f906e80ad12bb11159938a tests/test_m04_search_anchor.py
+PIN f9b020c6c0914debc9632f30a8ba8668ac88c7b6 tests/test_m04_literal_inclusion.py
+PIN 3b9bf62bd8b67342c2de6b24ba72cfbe31dc6d13 tests/test_m04_find_semantics.py
+PIN 1fbe1cf16a6ca64d41015095a631f39a77945e5f tests/test_m04_canonical_projection.py
+DISCOVERED 83
+test_adjacent_cut_cannot_exceed_maximum (tests.test_m04_adjacent_cut_consistency.AdjacentCutTests.test_adjacent_cut_cannot_exceed_maximum) ... ok
+test_adjacent_nonfinal_cut_cannot_be_too_short (tests.test_m04_adjacent_cut_consistency.AdjacentCutTests.test_adjacent_nonfinal_cut_cannot_be_too_short) ... ok
+test_empty_and_maximum_size_nominal (tests.test_m04_adjacent_cut_consistency.AdjacentCutTests.test_empty_and_maximum_size_nominal) ... ok
+test_disjoint_spanning_witnesses_require_one_cut (tests.test_m04_common_page_cuts.CommonPageCutsTests.test_disjoint_spanning_witnesses_require_one_cut) ... ok
+test_nominal_utf8_cuts_and_independent_boundaries (tests.test_m04_common_page_cuts.CommonPageCutsTests.test_nominal_utf8_cuts_and_independent_boundaries) ... ok
+test_reverse_page_order_in_single_find (tests.test_m04_common_page_cuts.CommonPageCutsTests.test_reverse_page_order_in_single_find) ... ok
+test_same_visible_excerpt_conflicting_page_membership (tests.test_m04_common_page_cuts.CommonPageCutsTests.test_same_visible_excerpt_conflicting_page_membership) ... ok
+test_source_tail_forces_boundary (tests.test_m04_common_page_cuts.CommonPageCutsTests.test_source_tail_forces_boundary) ... ok
+test_ascii_interior_cut_cannot_back_off (tests.test_m04_find_intervals.FindIntervalTests.test_ascii_interior_cut_cannot_back_off) ... ok
+test_count_requires_enough_bytes_for_penultimate_page (tests.test_m04_find_intervals.FindIntervalTests.test_count_requires_enough_bytes_for_penultimate_page) ... ok
+test_count_requires_more_than_one_page_of_bytes (tests.test_m04_find_intervals.FindIntervalTests.test_count_requires_more_than_one_page_of_bytes) ... ok
+test_impossible_page_count (tests.test_m04_find_intervals.FindIntervalTests.test_impossible_page_count) ... ok
+test_nominal_unicode_boundaries_and_empty (tests.test_m04_find_intervals.FindIntervalTests.test_nominal_unicode_boundaries_and_empty) ... ok
+test_nonadjacent_pages (tests.test_m04_find_intervals.FindIntervalTests.test_nonadjacent_pages) ... ok
+test_offsets_scoped_to_each_search (tests.test_m04_find_intervals.FindIntervalTests.test_offsets_scoped_to_each_search) ... ok
+test_omitted_crossing_page (tests.test_m04_find_intervals.FindIntervalTests.test_omitted_crossing_page) ... ok
+test_page_after_excerpt (tests.test_m04_find_intervals.FindIntervalTests.test_page_after_excerpt) ... ok
+test_page_before_excerpt (tests.test_m04_find_intervals.FindIntervalTests.test_page_before_excerpt) ... ok
+test_reversed_or_overlapping_excerpt_intervals (tests.test_m04_find_intervals.FindIntervalTests.test_reversed_or_overlapping_excerpt_intervals) ... ok
+test_single_ascii_cannot_span_two_pages (tests.test_m04_find_intervals.FindIntervalTests.test_single_ascii_cannot_span_two_pages) ... ok
+test_single_multibyte_scalar_cannot_span_two_pages (tests.test_m04_find_intervals.FindIntervalTests.test_single_multibyte_scalar_cannot_span_two_pages) ... ok
+test_disjoint_columns_cannot_share_bytes (tests.test_m04_cross_query.CrossQueryTests.test_disjoint_columns_cannot_share_bytes) ... ok
+test_incompatible_visible_bytes (tests.test_m04_cross_query.CrossQueryTests.test_incompatible_visible_bytes) ... ok
+test_nominal_producer_and_byte_oracle (tests.test_m04_cross_query.CrossQueryTests.test_nominal_producer_and_byte_oracle) ... NOMINAL 279
+ok
+test_same_bytes_different_lf_line (tests.test_m04_cross_query.CrossQueryTests.test_same_bytes_different_lf_line) ... ok
+test_same_coordinates_shifted_bytes (tests.test_m04_cross_query.CrossQueryTests.test_same_coordinates_shifted_bytes) ... ok
+test_unknown_nonoverlapping_content_is_not_authenticated (tests.test_m04_cross_query.CrossQueryTests.test_unknown_nonoverlapping_content_is_not_authenticated) ... ok
+test_adjacent_columns_not_adjacent_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_adjacent_columns_not_adjacent_bytes) ... ok
+test_gap_too_few_utf8_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_gap_too_few_utf8_bytes) ... ok
+test_gap_too_many_utf8_bytes (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_gap_too_many_utf8_bytes) ... ok
+test_missing_lf_or_prefix (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_missing_lf_or_prefix) ... ok
+test_nominal_producer_and_frozen_byte_oracle (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_nominal_producer_and_frozen_byte_oracle) ... ok
+test_reverse_column_order (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_reverse_column_order) ... ok
+test_reverse_line_order (tests.test_m04_disjoint_coordinates.DisjointCoordinatesTests.test_reverse_line_order) ... ok
+test_adjacent_lf_from_short_tail (tests.test_m04_known_line_end.KnownLineEndTests.test_adjacent_lf_from_short_tail) ... ok
+test_conflicting_short_tail_extension (tests.test_m04_known_line_end.KnownLineEndTests.test_conflicting_short_tail_extension) ... ok
+test_conflicting_short_tail_shortening (tests.test_m04_known_line_end.KnownLineEndTests.test_conflicting_short_tail_shortening) ... ok
+test_disjoint_window_beyond_known_tail (tests.test_m04_known_line_end.KnownLineEndTests.test_disjoint_window_beyond_known_tail) ... ok
+test_nominal_known_and_unknown_ends (tests.test_m04_known_line_end.KnownLineEndTests.test_nominal_known_and_unknown_ends) ... ok
+test_adjacent_cross_query_lf_anchor (tests.test_m04_visible_witness.VisibleWitnessTests.test_adjacent_cross_query_lf_anchor) ... ok
+test_complete_line_bounds_disjoint_hit (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_bounds_disjoint_hit) ... ok
+test_complete_line_extent (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_extent) ... ok
+test_complete_line_proves_earlier_occurrence (tests.test_m04_visible_witness.VisibleWitnessTests.test_complete_line_proves_earlier_occurrence) ... ok
+test_conflicting_complete_truncation (tests.test_m04_visible_witness.VisibleWitnessTests.test_conflicting_complete_truncation) ... ok
+test_later_visible_literal_claimed_omitted (tests.test_m04_visible_witness.VisibleWitnessTests.test_later_visible_literal_claimed_omitted) ... ok
+test_nominal_visible_witness (tests.test_m04_visible_witness.VisibleWitnessTests.test_nominal_visible_witness) ... ok
+test_visible_literal_claimed_absent (tests.test_m04_visible_witness.VisibleWitnessTests.test_visible_literal_claimed_absent) ... ok
+test_visible_omissions_exceed_claim (tests.test_m04_visible_witness.VisibleWitnessTests.test_visible_omissions_exceed_claim) ... ok
+test_contiguous_witnesses_refuse_false_absence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_contiguous_witnesses_refuse_false_absence) ... ok
+test_partial_witness_proves_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_partial_witness_proves_first_occurrence) ... ok
+test_touching_or_overlapping_witnesses_prove_first_occurrence (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_touching_or_overlapping_witnesses_prove_first_occurrence) ... ok
+test_unknown_gap_and_unknown_prefix_stay_unknown (tests.test_m04_partial_visible_witness.PartialVisibleWitnessTests.test_unknown_gap_and_unknown_prefix_stay_unknown) ... ok
+test_final_page_of_unnecessary_ascii_split (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_final_page_of_unnecessary_ascii_split) ... ok
+test_final_page_shifted (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_final_page_shifted) ... ok
+test_find_and_find_many_unchanged (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_find_and_find_many_unchanged) ... ok
+test_first_page_shifted (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_first_page_shifted) ... ok
+test_first_scalar_width_excludes_previous_backoff (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_first_scalar_width_excludes_previous_backoff) ... ok
+test_impossible_remaining_page_count (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_impossible_remaining_page_count) ... ok
+test_middle_offset_outside_possible_prefix (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_middle_offset_outside_possible_prefix) ... ok
+test_nonfinal_page_when_remaining_fits_one_page (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_nonfinal_page_when_remaining_fits_one_page) ... ok
+test_real_canonical_pages_roundtrip (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_real_canonical_pages_roundtrip) ... ok
+test_single_page_truncated_with_valid_segment_hash (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_single_page_truncated_with_valid_segment_hash) ... ok
+test_too_many_future_pages_for_remaining_bytes (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_too_many_future_pages_for_remaining_bytes) ... ok
+test_underfilled_nonfinal_page (tests.test_m04_projection_intervals.ProjectionIntervalTests.test_underfilled_nonfinal_page) ... ok
+test_known_anchor_impossible_offsets (tests.test_m04_search_anchor.SearchAnchorTests.test_known_anchor_impossible_offsets) ... ok
+test_nominal_producer_offsets (tests.test_m04_search_anchor.SearchAnchorTests.test_nominal_producer_offsets) ... ok
+test_unknown_anchors_remain_shape_only (tests.test_m04_search_anchor.SearchAnchorTests.test_unknown_anchors_remain_shape_only) ... ok
+test_exclusive_suffix_lines_bound_difference (tests.test_m04_literal_inclusion.InclusionTests.test_exclusive_suffix_lines_bound_difference) ... ok
+test_included_count_cannot_be_smaller (tests.test_m04_literal_inclusion.InclusionTests.test_included_count_cannot_be_smaller) ... ok
+test_nominal_inclusion_and_unrelated (tests.test_m04_literal_inclusion.InclusionTests.test_nominal_inclusion_and_unrelated) ... ok
+test_excerpt_cannot_contain_lf (tests.test_m04_find_semantics.FindSemanticTests.test_excerpt_cannot_contain_lf) ... ok
+test_excerpt_window_start (tests.test_m04_find_semantics.FindSemanticTests.test_excerpt_window_start) ... ok
+test_first_visible_occurrence (tests.test_m04_find_semantics.FindSemanticTests.test_first_visible_occurrence) ... ok
+test_interline_gap_needs_lf_bytes (tests.test_m04_find_semantics.FindSemanticTests.test_interline_gap_needs_lf_bytes) ... ok
+test_line_origin_needs_preceding_bytes (tests.test_m04_find_semantics.FindSemanticTests.test_line_origin_needs_preceding_bytes) ... ok
+test_matching_lines_need_query_and_lf_bytes (tests.test_m04_find_semantics.FindSemanticTests.test_matching_lines_need_query_and_lf_bytes) ... ok
+test_nominal_producer_against_byte_line_oracle (tests.test_m04_find_semantics.FindSemanticTests.test_nominal_producer_against_byte_line_oracle) ... ok
+test_omitted_matches_must_precede_shown (tests.test_m04_find_semantics.FindSemanticTests.test_omitted_matches_must_precede_shown) ... ok
+test_truncation_flags (tests.test_m04_find_semantics.FindSemanticTests.test_truncation_flags) ... ok
+test_canonical_multibyte_cut_unchanged (tests.test_m04_canonical_projection.CanonicalProjectionTests.test_canonical_multibyte_cut_unchanged) ... ok
+test_corrupt_content_is_not_normalized_into_success (tests.test_m04_canonical_projection.CanonicalProjectionTests.test_corrupt_content_is_not_normalized_into_success) ... ok
+test_short_authenticated_alternate_cuts (tests.test_m04_canonical_projection.CanonicalProjectionTests.test_short_authenticated_alternate_cuts) ... ok
+test_utf8_near_page_boundary_and_underfilled_cut (tests.test_m04_canonical_projection.CanonicalProjectionTests.test_utf8_near_page_boundary_and_underfilled_cut) ... ok
+
+----------------------------------------------------------------------
+Ran 83 tests in 1.183s
+
+OK
+RESULT 83 failures 0 errors 0 skipped 0 pass True
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 1.59s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
