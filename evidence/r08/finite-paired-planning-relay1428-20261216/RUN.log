@@ -1,0 +1,12 @@
+runtime 3.13.5
+distribution_count 325 certified_grid_cases 1300 tail_evaluations 2600
+h 1/2 normal_n 16 cert_n 31 normal_over_alpha 0 max_normal 0.04182903770184039 max_cert 0.006151994358251164 certificate 0.046464193620369694 max_normal_weights (11, 0, 13)
+h 2/5 normal_n 25 cert_n 48 normal_over_alpha 0 max_normal 0.043285250663757324 max_cert 0.005515201485501109 certificate 0.048023589572229984 max_normal_weights (12, 0, 12)
+h 1/3 normal_n 35 cert_n 69 normal_over_alpha 4 max_normal 0.06050740602523148 max_cert 0.005202572268723508 certificate 0.04832659145235286 max_normal_weights (11, 0, 13)
+first_normal_over_alpha 1/3 (9, 0, 15) exact_tail 1081733073368055559597886051641/20282409603651670423947251286016
+h 1/4 normal_n 62 cert_n 122 normal_over_alpha 3 max_normal 0.05589722669971113 max_cert 0.004800874060088957 certificate 0.04928604585939013 max_normal_weights (12, 0, 12)
+first_normal_over_alpha 1/4 (10, 0, 14) exact_tail 426650022605877269010258731696313929142449358285528385181365362869/8114042066856017096132973186621192079364039587244176589984832159744
+4/4 certificate minimality, 11/11 guards; cap 1000000
+elapsed_seconds 1.1973
+PASS_SCOPE_R08_FINITE_PAIRED_PLANNING_DEV
+exit=0
