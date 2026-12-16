@@ -1,0 +1,402 @@
+{
+  "status": "PASS_SCOPE_DEV",
+  "pass": 15,
+  "total": 15,
+  "counts": {
+    "ELIGIBLE": 6,
+    "VERIFY": 5,
+    "EXCLUDED": 4
+  },
+  "assertions": {
+    "expectedStatusesAndReasons": true,
+    "counts": true,
+    "frontier": true,
+    "exactPairs": true,
+    "equalNotDominant": true,
+    "salaryOnlyAll": true,
+    "salaryOnlyEligible": true,
+    "straddleNotPass": true,
+    "missingNotFailure": true,
+    "knownFailPreservesUnknown": true,
+    "alternativeE": true,
+    "alternativeI": true,
+    "permutationInvariant": true,
+    "noMutation": true
+  },
+  "frontier": [
+    "A",
+    "B",
+    "M"
+  ],
+  "dominancePairs": [
+    "A>C",
+    "A>K",
+    "A>K2",
+    "B>K",
+    "B>K2",
+    "C>K",
+    "C>K2",
+    "M>C",
+    "M>K",
+    "M>K2"
+  ],
+  "naiveAll": "G",
+  "naiveEligible": "B",
+  "alternativeEFrontier": [
+    "A",
+    "B",
+    "E",
+    "M"
+  ],
+  "alternativeIFrontier": [
+    "I"
+  ],
+  "detailed": [
+    {
+      "actual": {
+        "id": "A",
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": [],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "B",
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": [],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "C",
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": [],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "D",
+        "status": "EXCLUDED",
+        "failed": [
+          "salary"
+        ],
+        "unknown": [],
+        "checks": {
+          "salary": "FAIL",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "EXCLUDED",
+        "failed": [
+          "salary"
+        ],
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "E",
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "salary"
+        ],
+        "checks": {
+          "salary": "UNKNOWN",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "salary"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "F",
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "commute"
+        ],
+        "checks": {
+          "salary": "PASS",
+          "commute": "UNKNOWN",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "commute"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "G",
+        "status": "EXCLUDED",
+        "failed": [
+          "contract"
+        ],
+        "unknown": [],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "FAIL",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "EXCLUDED",
+        "failed": [
+          "contract"
+        ],
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "H",
+        "status": "EXCLUDED",
+        "failed": [
+          "open"
+        ],
+        "unknown": [],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "FAIL"
+        }
+      },
+      "expected": {
+        "status": "EXCLUDED",
+        "failed": [
+          "open"
+        ],
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "I",
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "salary"
+        ],
+        "checks": {
+          "salary": "UNKNOWN",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "salary"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "J",
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "contract"
+        ],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "UNKNOWN",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "contract"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "K",
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": [],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "L",
+        "status": "EXCLUDED",
+        "failed": [
+          "commute"
+        ],
+        "unknown": [
+          "salary"
+        ],
+        "checks": {
+          "salary": "UNKNOWN",
+          "commute": "FAIL",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "EXCLUDED",
+        "failed": [
+          "commute"
+        ],
+        "unknown": [
+          "salary"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "M",
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": [],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": []
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "N",
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "open"
+        ],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "UNKNOWN"
+        }
+      },
+      "expected": {
+        "status": "VERIFY",
+        "failed": [],
+        "unknown": [
+          "open"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "id": "K2",
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": [],
+        "checks": {
+          "salary": "PASS",
+          "commute": "PASS",
+          "contract": "PASS",
+          "open": "PASS"
+        }
+      },
+      "expected": {
+        "status": "ELIGIBLE",
+        "failed": [],
+        "unknown": []
+      },
+      "pass": true
+    }
+  ],
+  "scope": "fictitious decision by a job seeker, stipulated facts and constraints only; not a model, job search or actual hiring decision",
+  "sourceCommit": "55f648547c1e9d09480be201ec0f9e3e259733bf",
+  "sourceBlob": "4ef461a6565a187942555d56f72de12ebc01f623",
+  "planCommit": "d945dfb4b144c87c6565cc8e91be46a7d749f911",
+  "planBlob": "4eb9269d5a4b96b34538c52c4efe9bb179d39464",
+  "execution": "Synchronous ECMAScript isolate; exact function.toString Git readback before invocation; normal return; no independently attested timestamp or OS exit code."
+}
