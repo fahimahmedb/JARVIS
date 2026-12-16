@@ -1,0 +1,22 @@
+PYTHON_VERSION=3.13.5
+COMMAND=python /tmp/m03_t5_head_drift_witness.py
+test_head_change_after_last_assertion_before_submit_is_not_caught_by_event_cas (__main__.T5HeadDriftWitness.test_head_change_after_last_assertion_before_submit_is_not_caught_by_event_cas) ... ok
+test_head_change_after_submit_before_claim_is_not_checked_by_store (__main__.T5HeadDriftWitness.test_head_change_after_submit_before_claim_is_not_checked_by_store) ... ok
+test_head_change_during_stage_is_caught_by_second_assertion (__main__.T5HeadDriftWitness.test_head_change_during_stage_is_caught_by_second_assertion) ... ok
+test_queue_event_cas_rejects_queue_race (__main__.T5HeadDriftWitness.test_queue_event_cas_rejects_queue_race) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+PYTHON_VERSION=3.13.5
+MAIN_SHA=96195db35b1f5fdc9ee4fe76880913005af80ae5
+PR99_SHA=a1b8c0c180a0661059223985c967eef91091ef9b
+MAIN_SUPERVISOR_BLOB=d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+PR99_SUPERVISOR_BLOB=6edd1cd59e49543017f0b1bbe549cd4fc2d7c4de
+MAIN_CORE_BLOB=c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+PR99_CORE_BLOB=287a1b9677028362e1f81f05ed6c474952ae3080
+MEMORY_BLOB=74fe8113f3512d58450d3342d33ed8cdaebd8d56
+RESULT=HEAD_DRIFT_WINDOW_REPRODUCED
+SCOPE=reduced exact control-flow shape; synthetic GitMemory and Store; no package/runtime/external effect
+EXIT=0
