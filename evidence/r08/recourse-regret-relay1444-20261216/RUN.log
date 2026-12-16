@@ -1,0 +1,13 @@
+Python 3.13.5
+e3ba58056fbc5bc45306b222a8f412f764b10eff
+0920186a4ea45789d28c685f511d0168f84a8719
+82977699534d8ee83d731f75192bb05b6f7dde7c
+COMMAND=python3 -I -B -S test_contrast.py
+grid=11664 oracle_parity=11664 static_parity=729 guards=4 input_preservation=11664
+disjoint=300 disjoint_with_switch_available=264
+example= ({'A': (-1, 2), 'B': (0, 0)}, {'A': {'A': 0, 'B': 1}, 'B': {'A': 1, 'B': 0}}, (0, 0), {'status': 'DEV_ADVICE', 'execution_authorized': False, 'benchmark': (0, 2), 'maximin': ('B',), 'minimax_regret': ('A',), 'worst': {'A': -1, 'B': 0}, 'regret': {'A': 1, 'B': 2}, 'preference_material': True})
+PASS_SCOPE_R08_CONTINGENT_REGRET_CONTRAST_DEV
+EXIT=0
+e3ba58056fbc5bc45306b222a8f412f764b10eff
+0920186a4ea45789d28c685f511d0168f84a8719
+82977699534d8ee83d731f75192bb05b6f7dde7c
