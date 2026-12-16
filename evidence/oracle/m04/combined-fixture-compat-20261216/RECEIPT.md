@@ -56,6 +56,7 @@ print('PASS_NATIVE_FIXED_JSON_FIXTURE_ACCEPTED')
 r=subprocess.run([str(native)],env={},capture_output=True,timeout=2,check=True)
 assert json.loads(r.stdout)=={'fixture':'offline-only','value':7} and not r.stderr
 print('PASS_REAL_CHILD_FIXED_JSON_NO_CREDENTIAL_ENV')
+print('5/5 PASS; full maintained suites NOT EXECUTED; no GH or network calls')
 ```
 ```c
 #include <stdio.h>
