@@ -1,0 +1,104 @@
+[Reading last 99 lines (total: 99 lines)]
+
+PIN jarvis/core.py 8d94f837c7c40f39e9478fda6715012883c5c6fe
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN jarvis/supervisor.py 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN tests/test_core.py fccd5edd90bbccb9e13f99ae159a18be4faf4953
+PIN tests/test_supervisor.py 5ee95fe0075f900a2ac626f638e7cb4040e69608
+PIN combined.patch f84936e590f625d967c75014aff4b6e45da11db9
+PIN supervisor-tests.patch caf72944477b2bc88bdc1479f363effdc19011de
+PIN derived-grant.patch f62bcbd7a21a8be9183f8d1cb02586f0baa77017
+PIN scope-reader.patch a389aeecdaad23733a5ddaa9943ddff1d6a85b2b
+RUNTIME macOS-12.7.6-x86_64-i386-64bit-Mach-O 3.13.7 3.50.4 THREADSAFETY 3
+PATCH combined.patch EXIT 0 patching file jarvis/core.py
+patching file tests/test_core.py
+ 
+PATCH supervisor-tests.patch EXIT 0 patching file tests/test_supervisor.py
+ 
+PATCH derived-grant.patch EXIT 0 patching file jarvis/supervisor.py
+patching file tests/test_supervisor.py
+ 
+PATCH scope-reader.patch EXIT 0 patching file jarvis/core.py
+ 
+CANDIDATE jarvis/core.py d15f2904097cacf778d1f7acc77739e145cb089e
+CANDIDATE jarvis/supervisor.py 463a3c73d102f26c35d958deac1e64f4b396d72e
+CANDIDATE tests/test_core.py 2ed196168e2d2e905e7a651cfa4942d1ed564b64
+CANDIDATE tests/test_supervisor.py 37583190fb482d00ae8ef444d3c5fddec15e03ca
+SUITE test_core EXIT 0 CASE_COUNT 32
+ test_T01_independent_store_reopen (test_core.CoreTests.test_T01_independent_store_reopen) ... ok
+test_T02_T14_real_process_exit_after_read_before_receipt (test_core.CoreTests.test_T02_T14_real_process_exit_after_read_before_receipt) ... ok
+test_T03_two_real_processes_one_claim (test_core.CoreTests.test_T03_two_real_processes_one_claim) ... ok
+test_T04_simulated_quota_isolated_and_no_network (test_core.CoreTests.test_T04_simulated_quota_isolated_and_no_network) ... ok
+test_T05_missing_input_is_local_block (test_core.CoreTests.test_T05_missing_input_is_local_block) ... ok
+test_T06_capability_park_and_resume (test_core.CoreTests.test_T06_capability_park_and_resume) ... ok
+test_T08_false_success_refused (test_core.CoreTests.test_T08_false_success_refused) ... ok
+test_T08_frozen_source_drift_same_count_refused (test_core.CoreTests.test_T08_frozen_source_drift_same_count_refused) ... ok
+test_T08_malformed_proposal_refused (test_core.CoreTests.test_T08_malformed_proposal_refused) ... ok
+test_T08_wrong_predeclared_answer_refused (test_core.CoreTests.test_T08_wrong_predeclared_answer_refused) ... ok
+test_T09_rotation_priority_and_distinct_receipts (test_core.CoreTests.test_T09_rotation_priority_and_distinct_receipts) ... ok
+test_T10_global_stop_quarantines_ambiguous_lease (test_core.CoreTests.test_T10_global_stop_quarantines_ambiguous_lease) ... ok
+test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others (test_core.CoreTests.test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others) ... ok
+test_T11_bad_database_rejected (test_core.CoreTests.test_T11_bad_database_rejected) ... ok
+test_T11_done_without_receipt_rejected (test_core.CoreTests.test_T11_done_without_receipt_rejected) ... ok
+test_T12_backup_restore_state_no_overwrite (test_core.CoreTests.test_T12_backup_restore_state_no_overwrite) ... ok
+test_T13_symlink_and_fifo_refused_without_hang (test_core.CoreTests.test_T13_symlink_and_fifo_refused_without_hang) ... ok
+test_T13_untrusted_text_inert_and_paths_refused (test_core.CoreTests.test_T13_untrusted_text_inert_and_paths_refused) ... ok
+test_T15_dedupe_and_conflicting_admission (test_core.CoreTests.test_T15_dedupe_and_conflicting_admission) ... ok
+test_T16_empty_and_terminal_idle_without_new_work (test_core.CoreTests.test_T16_empty_and_terminal_idle_without_new_work) ... ok
+test_expired_lease_retry_limit (test_core.CoreTests.test_expired_lease_retry_limit) ... ok
+test_heartbeat_renew_and_expiry (test_core.CoreTests.test_heartbeat_renew_and_expiry) ... ok
+test_init_no_overwrite_and_rollback_journal (test_core.CoreTests.test_init_no_overwrite_and_rollback_journal) ... ok
+test_scope_for_lease_fails_closed_after_completion (test_core.CoreTests.test_scope_for_lease_fails_closed_after_completion) ... ok
+test_scope_for_lease_fails_closed_on_expiry (test_core.CoreTests.test_scope_for_lease_fails_closed_on_expiry) ... ok
+test_scope_for_lease_fails_closed_on_live_project_drift (test_core.CoreTests.test_scope_for_lease_fails_closed_on_live_project_drift) ... ok
+test_scope_for_lease_is_typed_and_snapshots_claim (test_core.CoreTests.test_scope_for_lease_is_typed_and_snapshots_claim) ... ok
+test_scope_for_lease_rejects_malformed_inputs (test_core.CoreTests.test_scope_for_lease_rejects_malformed_inputs) ... ok
+test_scope_for_lease_rejects_mutated_project_and_wrong_grant (test_core.CoreTests.test_scope_for_lease_rejects_mutated_project_and_wrong_grant) ... ok
+test_scope_for_lease_stays_revoked_after_global_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_global_stop_resume) ... ok
+test_scope_for_lease_stays_revoked_after_project_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_project_stop_resume) ... ok
+test_sha256_operation (test_core.CoreTests.test_sha256_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.960s
+
+OK
+
+FIXTURE_REMAINDERS 0
+SUITE test_supervisor EXIT 0 CASE_COUNT 24
+ test_backend_park_and_injection_refused (test_supervisor.SupervisorTests.test_backend_park_and_injection_refused) ... ok
+test_bad_project_isolated (test_supervisor.SupervisorTests.test_bad_project_isolated) ... ok
+test_cache_tampering_refused (test_supervisor.SupervisorTests.test_cache_tampering_refused) ... ok
+test_challenge_failed_cache_publication_leaves_no_final_file (test_supervisor.SupervisorTests.test_challenge_failed_cache_publication_leaves_no_final_file) ... ok
+test_challenge_single_field_origin_corruption_refused (test_supervisor.SupervisorTests.test_challenge_single_field_origin_corruption_refused) ... ok
+test_changed_expected_not_new_work (test_supervisor.SupervisorTests.test_changed_expected_not_new_work) ... ok
+test_claim_document_scope_claims_only_grant_project_and_returns_callback (test_supervisor.SupervisorTests.test_claim_document_scope_claims_only_grant_project_and_returns_callback) ... ok
+test_claim_document_scope_rejects_untrusted_grant_or_memory (test_supervisor.SupervisorTests.test_claim_document_scope_rejects_untrusted_grant_or_memory) ... ok
+test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop (test_supervisor.SupervisorTests.test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop) ... ok
+test_derived_grant_nominal_preserves_single_lease_lifecycle (test_supervisor.SupervisorTests.test_derived_grant_nominal_preserves_single_lease_lifecycle) ... ok
+test_derived_grant_rechecks_scope_after_snapshot (test_supervisor.SupervisorTests.test_derived_grant_rechecks_scope_after_snapshot) ... ok
+test_derived_grant_rejects_canonical_head_drift (test_supervisor.SupervisorTests.test_derived_grant_rejects_canonical_head_drift) ... ok
+test_derived_grant_rejects_direct_submission_without_origin (test_supervisor.SupervisorTests.test_derived_grant_rejects_direct_submission_without_origin) ... ok
+test_derived_grant_rejects_memory_not_in_supervisor_catalog (test_supervisor.SupervisorTests.test_derived_grant_rejects_memory_not_in_supervisor_catalog) ... ok
+test_derived_grant_rejects_other_source_even_with_consistent_origin_digest (test_supervisor.SupervisorTests.test_derived_grant_rejects_other_source_even_with_consistent_origin_digest) ... ok
+test_derived_grant_rejects_stale_or_malformed_lease_identity (test_supervisor.SupervisorTests.test_derived_grant_rejects_stale_or_malformed_lease_identity) ... ok
+test_end_to_end_four_tasks_exact_origin_and_reopen (test_supervisor.SupervisorTests.test_end_to_end_four_tasks_exact_origin_and_reopen) ... ok
+test_existing_pending_preferred_and_project_stop_isolated (test_supervisor.SupervisorTests.test_existing_pending_preferred_and_project_stop_isolated) ... ok
+test_head_drift_during_proposal (test_supervisor.SupervisorTests.test_head_drift_during_proposal) ... ok
+test_model_cannot_bypass_priority (test_supervisor.SupervisorTests.test_model_cannot_bypass_priority) ... ok
+test_no_relabeling_unproven_existing_task (test_supervisor.SupervisorTests.test_no_relabeling_unproven_existing_task) ... ok
+test_quarantined_document_scope_never_reclaimed_by_cycle_after_resume (test_supervisor.SupervisorTests.test_quarantined_document_scope_never_reclaimed_by_cycle_after_resume) ... ok
+test_queue_cas_drift_during_proposal (test_supervisor.SupervisorTests.test_queue_cas_drift_during_proposal) ... ok
+test_stop_during_plan_and_durable (test_supervisor.SupervisorTests.test_stop_during_plan_and_durable) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 28.000s
+
+OK
+
+FIXTURE_REMAINDERS 0
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 31.22s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
