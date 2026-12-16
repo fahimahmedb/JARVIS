@@ -57,3 +57,7 @@ This remains an accidental-addition guard for untracked files only. It does not 
 Keep the correction on isolated follow-up branch `m01/local-secret-ignore-key-names-20261216`. Do not merge main or rewrite PR #100. The original PR #100 candidate is still unintegrated and substantially behind current main; its own reconciliation/review remains separate.
 
 No rights, branch protection, workflows, credentials, tokens, services, deployment, runtime, Oracle, Quant, data, quotas, or STOP state were modified. No installation, spend, or activation.
+
+## Final branch and main reconciliation
+
+At the last recheck, current `main` was `4fbbea2cc2ca43ab8af93a67d1c401add810330d` (2026-12-16T02:41:52Z). The original PR #100 branch remained at `d9b5b550227e3ba997a874242c3986ebff73d04b`, OPEN/DRAFT, updated_at unchanged at `2026-12-16T00:13:41Z`. Compare current main → PR #100: 5 ahead / 165 behind. Compare current main → this follow-up: 13 ahead / 165 behind. Compare PR #100 exact parent → this follow-up: 8 ahead / 0 behind. The follow-up delta consists only of `.gitignore` (+4 patterns) and the four evidence files in this directory; it does not edit `ETAT.md`, the original PR branch, or current main. No rebase, merge, or PR creation was attempted.
