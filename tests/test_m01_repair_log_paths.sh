@@ -111,6 +111,18 @@ if [[ "$EUID" == 0 ]] && command -v setpriv >/dev/null 2>&1; then
   [[ ! -e "$foreign_parent/var" ]]
   printf 'PASS_FOREIGN_STICKY_PARENT_REFUSED\n'
 
+  # A foreign-owned non-writable parent is still mutable by its owner after this check.
+  foreign_nonwritable_parent="$tmp/foreign-nonwritable-parent"
+  mkdir "$foreign_nonwritable_parent"
+  chown 1001:1001 "$foreign_nonwritable_parent"
+  chmod 755 "$foreign_nonwritable_parent"
+  if setpriv --reuid=1000 --regid=1000 --clear-groups bash -c 'source "$1"; cd "$2"; prepare_run_dir var' _ "$HELPER_PATH" "$foreign_nonwritable_parent" >/dev/null 2>&1; then
+    printf 'FAIL_FOREIGN_NONWRITABLE_PARENT_ACCEPTED\n' >&2
+    exit 1
+  fi
+  [[ ! -e "$foreign_nonwritable_parent/var" ]]
+  printf 'PASS_FOREIGN_NONWRITABLE_PARENT_REFUSED\n'
+
   # A root-owned sticky parent is safe for an unprivileged owner to create var in.
   root_sticky_for_user="$tmp/root-sticky-for-user"
   mkdir "$root_sticky_for_user"
