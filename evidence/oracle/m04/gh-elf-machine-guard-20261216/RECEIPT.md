@@ -46,3 +46,10 @@ Date : 16 décembre 2026.
 - Current branch HEAD before this addendum: fd71b3a15b115cdcf0d231ca322032f2a5d15751. Compare main → branch: 17 ahead / 196 behind, diverged; merge-base 715342880a4d19e0a11e8ceb84bdecfac326f963. No rebase, PR, merge or promotion.
 - The separate M04 30/30 maintained-test result recorded in ETAT used the OWNER reader/setid composition and the main github_document.py blob 13b895e77c469aac565068a063cf4ee0d8c9cd27; it did not execute this candidate ELF parser or the new ELF tests. It is not reused as evidence for this branch.
 - PR93 remains OPEN/DRAFT, unmerged, HEAD 6f42db654c533fe81f876b175b77271d8364305e. No change to PR93.
+
+## Addendum — architecture map simulation
+
+- Additional source-fragment check executed after the initial receipt: a synthetic AArch64 main ELF and AArch64 PT_INTERP loader are accepted when os.uname().machine is mocked as aarch64; the same fixture is refused when the reported host architecture is unknown (riscv64).
+- Result: PASS_AARCH64_MAPPING_AND_UNKNOWN_ARCH_FAIL_CLOSED.
+- This validates the mapping logic only. It is not a real ARM64 runtime or Oracle test.
+- Updated terminal blob: 4338e39d358cc614281302324f9294257e04bf88.
