@@ -1,0 +1,35 @@
+Process started with PID 17327 (shell: /bin/zsh)
+PIN jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN jarvis/hermes_document.py c23e7d688a330862a7617a2e52765e6b1a83c19a
+PIN m05-consultation-summary.ts 920e255b6fe025a6c6880050775bdf6d9957e330
+PIN m05-consultation-core.ts b98e569f635597d8f5cf5a63660de4f85ee58592
+PIN batch-receipt-bundle.json 3fc8189f129344e42d4e9ba92990ce71b9ddfb7c
+PIN witness.py 7b68b6655689eaa91f8c04653035fd75da8e9380
+PYTHON 3.13.7 ACTUAL_PRODUCER_CHECKPOINTS=17 BYTES=33000
+PASS actual-cut-1-1
+PASS actual-cut-1-2
+PASS actual-cut-1-3
+PASS actual-cut-1-4
+PASS actual-cut-2-1
+PASS actual-cut-2-2
+PASS actual-cut-2-3
+PASS actual-cut-2-4
+PASS actual-cut-3-1
+PASS actual-cut-3-2
+PASS actual-cut-3-3
+PASS actual-cut-3-4
+PASS actual-cut-4-1
+PASS actual-cut-4-2
+PASS actual-cut-4-3
+PASS actual-cut-4-4
+PASS actual-nongreedy-reader-normalized
+PASS archived-exact-M04-wire
+PASS archived-M06-receipt-alignment 4 receipts, no reexecution
+PASS archived-wire-extra-receipts-no-raw-disclosure-or-stale-open
+NODE v24.22.3 CHECKPOINTS=20
+RESULT=PASS_SCOPE_R07_ACTUAL_PRODUCER_M05_CANDIDATE_COMPOSITION
+SCRATCH_REMOVED True
+WRAPPER_EXIT=0
+Process 17327 has finished execution.
