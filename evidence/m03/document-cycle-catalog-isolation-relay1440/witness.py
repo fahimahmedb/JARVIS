@@ -18,7 +18,7 @@ class CatalogIsolation(Fixture):
         source=snap.tasks[0]
         spec=dict(source.spec)
         spec["name"]=stage(self.cache,source)
-        return self.store.submit(memory.project,**spec,origin=origin_for(snap,source))["task_id"]
+        return self.store.submit(memory.project,**spec,origin=origin_for(snap,source), observed_event_count=self.store.status()["event_count"])["task_id"]
 
     def row(self,ident):
         return next(t for t in self.store.status()["tasks"] if t["id"]==ident)
