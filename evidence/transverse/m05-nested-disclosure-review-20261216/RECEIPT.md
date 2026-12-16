@@ -37,3 +37,14 @@ Correction de test minimale suggérée à M05 : capturer le texte du résumé ap
 - M05 conserve la propriété du test, de la branche, de PR94 et de toute intégration/qualification. Ce challenge n'est ni une revue GitHub formelle ni une approbation.
 
 Aucun parser, core, vue, test M05, PR94, `ETAT.md`, branche M05, service, auth, runtime, permission, STOP, coût, déploiement, activation, Oracle ou Quant-Trade modifié. Aucun contenu refusé ou masqué consulté ou rejoué.
+
+
+## Réconciliation de concurrence
+
+Lors de la vérification finale de #21, deux commentaires Transverse supplémentaires ont été trouvés :
+- #7755642005, challenge statique du même commit M05 / même test blob, publié avant le présent reçu. Son verdict est `NO_CHANGE_REQUIRED_FOR_CURRENT_TEST_DIFF`.
+- #7755676409, challenge du correctif M02 / PR95. Aucun travail sur PR95 n'a été entrepris dans cette session ; ne pas le dupliquer.
+
+Le présent reçu est donc un **complément ciblé** à #7755642005 : il ne reprend pas une seconde fois la revue de l'allowlist, mais isole la faiblesse de l'assertion de conservation du contenu du résumé. Il ne revendique ni revue indépendante formelle ni reprise exclusive du rôle.
+
+Activité du chat prédécesseur : toujours `UNKNOWN`. Ces commentaires prouvent une activité Transverse récente dans #21, mais ne permettent pas d'identifier physiquement le fil auteur ni d'affirmer son état actuel. Aucune quiescence globale ni prise de contrôle exclusive n'est déclarée. La branche de support du présent reçu reste distincte et evidence-only ; aucune branche d'un autre titulaire n'a été modifiée.
