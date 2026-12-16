@@ -1,0 +1,5 @@
+PIN strategy.pyfrag b87b73c18389157c0b8dd3d2f1ace903921c953e
+PIN candidate_evidence.pyfrag 84131a1a887c6a8a907b7507bde96bb96c4a60a0
+TRAIN_ROWS 4 DISTINCT_FAMILIES 1 DISTINCT_ORIGINS 4
+DISCOVERY {'when': ('slack',), 'wins': ['train-0', 'train-1'], 'support': 2} USABLE 4 ELIGIBLE True
+RESULT=HYPOTHESIS_FROM_TWO_ORIGINS_ONE_FAMILY
