@@ -31,3 +31,15 @@ No systemd, network, local stock, protected scratch, package install, renderer, 
 `BLOCK_M05_BUILD_AUTHORIZED_PATH`, `BLOCK_LOCAL_BROWSER_POLICY`, `BLOCK_APPROVED_RENDERER_FIXTURE_HANDOFF` and `BLOCK_MOBILE_ENVIRONMENT_ADMISSION` remain unchanged.
 
 Next action remains: after real admission of the existing build path and availability of the already-pinned local stock, verify source pins and run the R3 phases once under the existing envelope. Do not bypass EACCES or replay the earlier preparation.
+
+
+## Executed source-level challenge and correction checks
+
+- RED on parent branch `dev/m05-r3-stage-acceptance-guard-20261216`: stage helper exposed 9 output pins versus 10 builder pins; missing `apps/desktop/src/app/shell/m05-consultation-summary.ts`; core, view and view-test hashes differed; overlay omitted the summary; inventory was `6747 / 81538600` and reserve was `room(81538600+16*1024*1024)`.
+- GREEN on this branch: 10/10 stage output pins equal 10/10 builder input pins; no missing or differing pins; all five new pinned M05 files are present in the overlay; summary is present; the patch has 9 file chunks total.
+- Each of the five new M05 patch chunks was reconstructed from its added lines and passed Git blob SHA verification against its exact expected pin (5/5). The standalone patch equals the embedded patch. The embedded helper and patch hashes equal their `FIXTURE_PINS`.
+- Inventory arithmetic verified from the pinned blob sizes: base 6,743 files / 81,518,297 bytes + five new files / 54,499 bytes = 6,748 files / 81,572,796 bytes. The helper's post-overlay inventory and runner's TMPFS reserve now use that total.
+- The new Python test file `test_m05_r3_source_pin_consistency.py` passed local `py_compile` (exit 0). Its four assertions are committed for full-checkout execution; they were not run against a complete repository checkout here.
+- Exact corrected blobs: stage writer `71a910acae7e7ed4ff6545a167d3e0108be38830`; overlay patch `473c5637dde8adc459b948f95f1a6f8ca247f372`; source-pin test `61f117e429b21dc3448e77a723ccb1893d149dfe`. Builder remains `cf07a2e909ac8b28fea16b4eb08965098677b2cb`.
+
+No `git apply --check` or source-slice execution was performed against the full Hermes base tree. Those remain NOT_EXECUTED; the local host, systemd, network and protected stock remain untouched.
