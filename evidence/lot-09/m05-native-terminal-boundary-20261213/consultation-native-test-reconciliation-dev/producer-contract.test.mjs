@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { syntheticProjection } from './synthetic-projection.mjs'
 import { summarizeProjection, canDiscloseProjection } from './m05-consultation-summary.ts'
 const base = JSON.parse(readFileSync(new URL('./fixture.json', import.meta.url), 'utf8'))
 const bytes = value => new TextEncoder().encode(value).length
@@ -14,13 +15,13 @@ function withFirstQuery(query) {
 }
 
 test('128 Unicode code points are accepted at the M04 query limit', () => {
-  const d = withFirstQuery('q'.repeat(128))
+  const d = syntheticProjection('q'.repeat(128)+'\n', ['q'.repeat(128)])
   assert.equal(summarizeProjection(d).kind, 'reported')
   assert.equal(canDiscloseProjection(d), true)
 })
 
 test('129 Unicode code points fail closed', () => {
-  const d = withFirstQuery('q'.repeat(129))
+  const d = syntheticProjection('q'.repeat(129)+'\n', ['q'.repeat(129)])
   assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
   assert.equal(canDiscloseProjection(d), false)
 })
@@ -34,21 +35,15 @@ test('control characters and unpaired surrogates fail closed as query literals',
 })
 
 test('240-code-point excerpt crossing two adjacent pages is accepted', () => {
-  const d = structuredClone(base), q = d.searches[0], m = q.matches[0]
-  m.excerpt = 'x'.repeat(60) + q.query + 'y'.repeat(170)
-  m.column = 61; m.excerpt_start_column = 1; m.excerpt_truncated = true
-  d.source_bytes = 16540; d.segment_count = 2
-  m.start_byte = 16300; m.end_byte = 16540; m.pages = [0,1]
+  const d = syntheticProjection('z'.repeat(16299)+'\n'+'x'.repeat(60)+'BLOCK_LATE'+'y'.repeat(171)+'\n', ['BLOCK_LATE'])
   assert.equal(summarizeProjection(d).kind, 'reported')
   assert.equal(canDiscloseProjection(d), true)
 })
 
 test('241-code-point excerpt fails closed', () => {
-  const d = structuredClone(base), q = d.searches[0], m = q.matches[0]
-  m.excerpt = 'x'.repeat(60) + q.query + 'y'.repeat(171)
-  m.column = 61; m.excerpt_start_column = 1; m.excerpt_truncated = true
-  d.source_bytes = 16541; d.segment_count = 2
-  m.start_byte = 16300; m.end_byte = 16541; m.pages = [0,1]
+  const d = syntheticProjection('z'.repeat(16299)+'\n'+'x'.repeat(60)+'BLOCK_LATE'+'y'.repeat(172)+'\n', ['BLOCK_LATE'])
+  const m = d.searches[0].matches[0]
+  m.excerpt += 'y'; m.end_byte++
   assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
   assert.equal(canDiscloseProjection(d), false)
 })
@@ -127,11 +122,7 @@ test('excerpt byte spans and page intervals match producer UTF-8 coordinates', (
   badPage.searches[0].matches[0].pages = [1]
   assert.deepEqual(summarizeProjection(badPage), {kind:'unknown'})
   assert.equal(canDiscloseProjection(badPage), false)
-  const unicode = structuredClone(base), q = unicode.searches[0], m = q.matches[0]
-  unicode.source_bytes = 16600; unicode.segment_count = 2
-  m.excerpt = 'é'.repeat(60) + q.query + 'y'.repeat(170)
-  m.column = 61; m.excerpt_start_column = 1; m.excerpt_truncated = true
-  m.start_byte = 16300; m.end_byte = 16600; m.pages = [0,1]
+  const unicode = syntheticProjection('z'.repeat(16299)+'\n'+'é'.repeat(60)+'BLOCK_LATE'+'y'.repeat(171)+'\n', ['BLOCK_LATE'])
   assert.equal(summarizeProjection(unicode).kind, 'reported')
   assert.equal(canDiscloseProjection(unicode), true)
 })
