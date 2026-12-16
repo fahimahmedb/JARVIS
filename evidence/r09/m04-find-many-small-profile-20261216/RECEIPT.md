@@ -7,8 +7,8 @@ Disposition: `PASS_SCOPE_SCRATCH_SOURCE_COPY` / `NO_CHANGE_REQUIRED_SIZE_THRESHO
 ## Canon and source pins
 
 - Support branch base (main at branch creation and measurement): `528c6ca1be91f5f0eca3da1a8bba093647d27aad`.
-- Latest main recheck before handoff: `a9d71a42c846b93c33b80e738a2a57f4713177af`.
-- Latest `ETAT.md` blob at that recheck: `da6bae93de7aed9d8819916aff14acb38ce51bd8`.
+- Latest main recheck after evidence publication: `31d3da5d331b82974577eac2c0a62cb2cb923977`.
+- Latest `ETAT.md` blob at that recheck: `9cf0c854bf3ed5b302f014fe1b0be21786788aa3`.
 - R09 role blob: `bb8e81d935304495ef76dc14297d2fe34375e3c7` (unchanged).
 - `jarvis/memory.py` blob: `74fe8113f3512d58450d3342d33ed8cdaebd8d56`.
 - `jarvis/hermes_document.py` blob: `e77afaed5b0722eb708af82a577d1851cda19d8b`.
@@ -17,7 +17,7 @@ Disposition: `PASS_SCOPE_SCRATCH_SOURCE_COPY` / `NO_CHANGE_REQUIRED_SIZE_THRESHO
 - Existing full-controller reproducer blob: `27b7295c8901224d8c408ca2e56b647b49ecb4d2`.
 - M04 consumer reproduction: [issue #21 comment 7739441999](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7739441999).
 
-The latest main commit `a9d71a42c846b93c33b80e738a2a57f4713177af` changes only `ETAT.md`; the two M04 source blobs above remain unchanged, and the M04 FIND_MANY receipt/status is unchanged. PR86 remains OPEN/DRAFT and unmerged. The M04 receipt still requires full-checkout/package regression and an actual mission profile. The evidence branch is intentionally based on the verified main HEAD at measurement time and is not rebased onto later documentation-only changes.
+The latest main commit `31d3da5d331b82974577eac2c0a62cb2cb923977` changes only `ETAT.md`; the R09 and M04 FIND_MANY status entries are unchanged, as are the two M04 source blobs above. PR86 remains OPEN/DRAFT and unmerged. The M04 receipt still requires full-checkout/package regression and an actual mission profile. The evidence branch is intentionally based on the verified main HEAD at measurement time and is not rebased onto later documentation-only changes.
 
 ## Work performed
 
