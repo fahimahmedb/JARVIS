@@ -1,0 +1,160 @@
+[Reading last 155 lines (total: 155 lines)]
+
+ENV macOS-12.7.6-x86_64-i386-64bit-Mach-O 3.13.7 3.50.4
+PIN base/jarvis/core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+PIN base/tests/test_core.py 0303c29c02013be95ea3c1a92c299d8961d25855
+PIN bridge/jarvis/core.py 8d94f837c7c40f39e9478fda6715012883c5c6fe
+PIN bridge/tests/test_core.py fccd5edd90bbccb9e13f99ae159a18be4faf4953
+PIN bridge/jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN quarantine/jarvis/core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN quarantine/tests/test_core.py 57cc43a41a8cb89f79dcac57ae86bfb9c5503cbe
+MERGE jarvis/core.py exit 0
+MERGED_BLOB jarvis/core.py c6aae2733e9ed87d83a8399b0289ae9362a8f5b2
+MERGE tests/test_core.py exit 0
+MERGED_BLOB tests/test_core.py 9fcf988e251b5c6054deb7581ebf9859f7e2040c
+RED_UNADJUSTED_SCOPE_EXPECTATION
+CASE_COUNT 1
+test_scope_for_lease_stays_revoked_after_project_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_project_stop_resume) ... ERROR
+
+======================================================================
+ERROR: test_scope_for_lease_stays_revoked_after_project_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_project_stop_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m03-bridge-quarantine-relay-pb7sq9kd/work/tests/test_core.py", line 236, in test_scope_for_lease_stays_revoked_after_project_stop_resume
+    new_scope = self.store.scope_for_lease(new_lease, "p")
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m03-bridge-quarantine-relay-pb7sq9kd/work/jarvis/core.py", line 338, in scope_for_lease
+    raise Refusal("INVALID_LEASE_SCOPE")
+jarvis.core.Refusal: INVALID_LEASE_SCOPE
+
+----------------------------------------------------------------------
+Ran 1 test in 0.060s
+
+FAILED (errors=1)
+TEST_EXIT 1 FIXTURE_REMAINDERS 0
+GREEN_COMBINED_MAINTAINED_SUITE
+CASE_COUNT 32
+test_T01_independent_store_reopen (test_core.CoreTests.test_T01_independent_store_reopen) ... ok
+test_T02_T14_real_process_exit_after_read_before_receipt (test_core.CoreTests.test_T02_T14_real_process_exit_after_read_before_receipt) ... ok
+test_T03_two_real_processes_one_claim (test_core.CoreTests.test_T03_two_real_processes_one_claim) ... ok
+test_T04_simulated_quota_isolated_and_no_network (test_core.CoreTests.test_T04_simulated_quota_isolated_and_no_network) ... ok
+test_T05_missing_input_is_local_block (test_core.CoreTests.test_T05_missing_input_is_local_block) ... ok
+test_T06_capability_park_and_resume (test_core.CoreTests.test_T06_capability_park_and_resume) ... ok
+test_T08_false_success_refused (test_core.CoreTests.test_T08_false_success_refused) ... ok
+test_T08_frozen_source_drift_same_count_refused (test_core.CoreTests.test_T08_frozen_source_drift_same_count_refused) ... ok
+test_T08_malformed_proposal_refused (test_core.CoreTests.test_T08_malformed_proposal_refused) ... ok
+test_T08_wrong_predeclared_answer_refused (test_core.CoreTests.test_T08_wrong_predeclared_answer_refused) ... ok
+test_T09_rotation_priority_and_distinct_receipts (test_core.CoreTests.test_T09_rotation_priority_and_distinct_receipts) ... ok
+test_T10_global_stop_quarantines_ambiguous_lease (test_core.CoreTests.test_T10_global_stop_quarantines_ambiguous_lease) ... ok
+test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others (test_core.CoreTests.test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others) ... ok
+test_T11_bad_database_rejected (test_core.CoreTests.test_T11_bad_database_rejected) ... ok
+test_T11_done_without_receipt_rejected (test_core.CoreTests.test_T11_done_without_receipt_rejected) ... ok
+test_T12_backup_restore_state_no_overwrite (test_core.CoreTests.test_T12_backup_restore_state_no_overwrite) ... ok
+test_T13_symlink_and_fifo_refused_without_hang (test_core.CoreTests.test_T13_symlink_and_fifo_refused_without_hang) ... ok
+test_T13_untrusted_text_inert_and_paths_refused (test_core.CoreTests.test_T13_untrusted_text_inert_and_paths_refused) ... ok
+test_T15_dedupe_and_conflicting_admission (test_core.CoreTests.test_T15_dedupe_and_conflicting_admission) ... ok
+test_T16_empty_and_terminal_idle_without_new_work (test_core.CoreTests.test_T16_empty_and_terminal_idle_without_new_work) ... ok
+test_expired_lease_retry_limit (test_core.CoreTests.test_expired_lease_retry_limit) ... ok
+test_heartbeat_renew_and_expiry (test_core.CoreTests.test_heartbeat_renew_and_expiry) ... ok
+test_init_no_overwrite_and_rollback_journal (test_core.CoreTests.test_init_no_overwrite_and_rollback_journal) ... ok
+test_scope_for_lease_fails_closed_after_completion (test_core.CoreTests.test_scope_for_lease_fails_closed_after_completion) ... ok
+test_scope_for_lease_fails_closed_on_expiry (test_core.CoreTests.test_scope_for_lease_fails_closed_on_expiry) ... ok
+test_scope_for_lease_fails_closed_on_live_project_drift (test_core.CoreTests.test_scope_for_lease_fails_closed_on_live_project_drift) ... ok
+test_scope_for_lease_is_typed_and_snapshots_claim (test_core.CoreTests.test_scope_for_lease_is_typed_and_snapshots_claim) ... ok
+test_scope_for_lease_rejects_malformed_inputs (test_core.CoreTests.test_scope_for_lease_rejects_malformed_inputs) ... ok
+test_scope_for_lease_rejects_mutated_project_and_wrong_grant (test_core.CoreTests.test_scope_for_lease_rejects_mutated_project_and_wrong_grant) ... ok
+test_scope_for_lease_stays_revoked_after_global_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_global_stop_resume) ... ok
+test_scope_for_lease_stays_revoked_after_project_stop_resume (test_core.CoreTests.test_scope_for_lease_stays_revoked_after_project_stop_resume) ... ok
+test_sha256_operation (test_core.CoreTests.test_sha256_operation) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 2.430s
+
+OK
+TEST_EXIT 0 FIXTURE_REMAINDERS 0
+CANDIDATE_BLOB jarvis/core.py c6aae2733e9ed87d83a8399b0289ae9362a8f5b2 788ecbf1c8c9269a9a684b3c45b8cd0f3cb2b83926e67963fb6fb12f029e82b8
+--- bridge/jarvis/core.py
++++ combined/jarvis/core.py
+@@ -250,8 +250,9 @@
+                 self.db.execute("UPDATE projects SET stopped=? WHERE id=?", (int(value), project))
+                 where, args = " AND project=?", (project,)
+             if value:
+-                # A stale worker cannot finalize after STOP, even after resume.
+-                self.db.execute("UPDATE tasks SET status='PENDING', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_REVOKED' WHERE status='LEASED'" + where, args)
++                # A lease may already have produced an external effect without a durable receipt.
++                # Quarantine it; RESUME must not automatically retry an ambiguous effect.
++                self.db.execute("UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_EFFECT_OUTCOME_UNKNOWN' WHERE status='LEASED'" + where, args)
+             self.event("STOP" if value else "RESUME", project=project)
+ 
+     def unpark(self, capability):
+CANDIDATE_BLOB tests/test_core.py 2ed196168e2d2e905e7a651cfa4942d1ed564b64 98056374c833d8b7e02cf2906991df41488a830b70f324910c395f28037c50cf
+--- bridge/tests/test_core.py
++++ combined/tests/test_core.py
+@@ -232,9 +232,17 @@
+         self.assertFalse(scope.is_running())
+         self.store.stop("p", value=False)
+         self.assertFalse(scope.is_running())
++        self.assertIsNone(self.store.claim("scope-worker-2", seconds=60))
++        quarantined = self.task(lease["id"])
++        self.assertEqual(quarantined["status"], "BLOCK")
++        self.assertEqual(quarantined["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++        fresh = self.submit("p", name="b.txt", sha=self.b, expected=1)
+         new_lease = self.store.claim("scope-worker-2", seconds=60)
++        self.assertEqual(new_lease["id"], fresh["task_id"])
++        self.assertNotEqual(new_lease["id"], lease["id"])
+         new_scope = self.store.scope_for_lease(new_lease, "p")
+         self.assertTrue(new_scope.is_running())
++        self.assertFalse(scope.is_running())
+ 
+     def test_scope_for_lease_stays_revoked_after_global_stop_resume(self):
+         self.submit()
+@@ -306,7 +314,7 @@
+                          [a1["task_id"], b1["task_id"], a2["task_id"]])
+         self.assertEqual(len(self.store.status()["receipts"]), 3)
+ 
+-    def test_T10_global_stop_durable_revokes_fence(self):
++    def test_T10_global_stop_quarantines_ambiguous_lease(self):
+         self.submit()
+         previous = self.store.claim("same-worker")
+         proposal = observe(self.fixtures, previous["op"], previous["input"])
+@@ -317,13 +325,16 @@
+         with self.assertRaisesRegex(Refusal, "STALE"):
+             self.store.finish(previous, proposal)
+         self.store.stop(value=False)
+-        new = self.store.claim("same-worker")
+-        self.assertGreater(new["generation"], previous["generation"])
++        self.assertIsNone(self.store.claim("same-worker"))
++        quarantined = self.task(previous["id"])
++        self.assertEqual(quarantined["status"], "BLOCK")
++        self.assertEqual(quarantined["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++        self.assertGreater(quarantined["generation"], previous["generation"])
+         with self.assertRaisesRegex(Refusal, "STALE"):
+             self.store.finish(previous, proposal)
+-        self.assertEqual(self.store.finish(new, proposal)["status"], "DONE_VERIFIED")
+-
+-    def test_T10_project_stop_does_not_stop_others(self):
++        self.assertEqual(self.store.status()["receipts"], [])
++
++    def test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others(self):
+         a = self.submit("p", priority=10)
+         b = self.submit("q", name="b.txt", sha=self.b, expected=1)
+         previous = self.store.claim("w")
+@@ -333,8 +344,13 @@
+         self.assertEqual(self.store.run_once()["task_id"], b["task_id"])
+         self.assertEqual(self.store.run_once()["status"], "IDLE_NO_ADMISSIBLE_WORK")
+         self.store.stop("p", value=False)
+-        self.assertEqual(self.store.run_once()["task_id"], a["task_id"])
+-        self.assertEqual(len(self.store.status()["receipts"]), 2)
++        self.assertEqual(self.store.run_once()["status"], "IDLE_NO_ADMISSIBLE_WORK")
++        quarantined = self.task(a["task_id"])
++        self.assertEqual(quarantined["status"], "BLOCK")
++        self.assertEqual(quarantined["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++        self.assertGreater(quarantined["generation"], previous["generation"])
++        self.assertEqual(self.task(b["task_id"])["status"], "DONE_VERIFIED")
++        self.assertEqual(len(self.store.status()["receipts"]), 1)
+ 
+     def test_T11_bad_database_rejected(self):
+         damaged = self.base / "damaged.sqlite"
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 3.54s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
