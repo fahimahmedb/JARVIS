@@ -1,0 +1,51 @@
+v22.16.0
+b98e569f635597d8f5cf5a63660de4f85ee58592
+3199bb1029367c2a2d446aaf3c827e304f358c06
+4437371eaf5d03c9e6b17fa09987c57a9d0203d0
+TAP version 13
+# Subtest: native monotone deadline rejects delayed response; stale evidence publishes ready
+ok 1 - native monotone deadline rejects delayed response; stale evidence publishes ready
+  ---
+  duration_ms: 6.546966
+  type: 'test'
+  ...
+# Subtest: native resume coalesces; stale evidence starts and aborts a redundant read
+ok 2 - native resume coalesces; stale evidence starts and aborts a redundant read
+  ---
+  duration_ms: 0.757835
+  type: 'test'
+  ...
+# Subtest: native 401 cancels unread body; stale evidence does not abort
+ok 3 - native 401 cancels unread body; stale evidence does not abort
+  ---
+  duration_ms: 0.994208
+  type: 'test'
+  ...
+# Subtest: native 503 cancels unread body; stale evidence does not abort
+ok 4 - native 503 cancels unread body; stale evidence does not abort
+  ---
+  duration_ms: 0.33022
+  type: 'test'
+  ...
+# Subtest: native fingerprint past monotone cap is null; stale evidence retains late fingerprint
+ok 5 - native fingerprint past monotone cap is null; stale evidence retains late fingerprint
+  ---
+  duration_ms: 1.091647
+  type: 'test'
+  ...
+# Subtest: both readers preserve nominal synthetic read without crypto
+ok 6 - both readers preserve nominal synthetic read without crypto
+  ---
+  duration_ms: 0.515095
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 296.385311
+EXIT=0
