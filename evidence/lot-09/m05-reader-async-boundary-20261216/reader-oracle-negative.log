@@ -1,0 +1,42 @@
+TAP version 13
+# (node:519) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:519) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# Subtest: timeout while JSON body pending: clear, abort, reject late ready and no retry
+not ok 1 - timeout while JSON body pending: clear, abort, reject late ready and no retry
+  ---
+  duration_ms: 11.27824
+  type: 'test'
+  location: '/tmp/jarvis-m05-reader.uQrGvUOH/reader-oracle-negative.test.mjs:53:1'
+  failureType: 'hookFailed'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'GET'
+    - 'INVALID_NEGATIVE_CONTROL'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'INVALID_NEGATIVE_CONTROL'
+  actual: 'GET'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/jarvis-m05-reader.uQrGvUOH/reader-oracle-negative.test.mjs:37:14)
+    TestHook.runInAsyncScope (node:async_hooks:214:14)
+    TestHook.run (node:internal/test_runner/test:1047:25)
+    TestHook.run (node:internal/test_runner/test:1354:18)
+    Test.runHook (node:internal/test_runner/test:965:20)
+    after (node:internal/test_runner/test:1005:20)
+    Test.run (node:internal/test_runner/test:1070:13)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 262.222902
