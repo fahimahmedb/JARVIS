@@ -1,0 +1,17 @@
+STAGED=9 (PID18744 finished)
+STAGED=4 (PID18778 finished)
+STAGED=1 (PID18793 finished)
+STAGED=4 (PID18809 finished)
+PYTHON 3.13.7 Darwin RUNNER f2b480a96163914d94fb0158e0ffaca262de81ad
+PRE_PINS 17
+test_native_find_many_schema_dispatch_cache_and_cleanup (test_m04_hermes_bridge.NativeDocumentTests.test_native_find_many_schema_dispatch_cache_and_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.989s
+
+OK
+POST_PINS 17
+RESULT=PASS_SCOPE_M04_NATIVE_REGISTRY_LEAF_FIND_MANY_MAINTAINED_TEST {'local_git': 24, 'blocked': 0}
+FULL_HERMES_RUNTIME=NON_EXECUTED
+SCRATCH_REMOVED=True
+PID18833 finished
