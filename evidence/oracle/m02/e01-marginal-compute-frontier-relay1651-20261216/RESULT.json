@@ -1,0 +1,274 @@
+{
+  "cases": [
+    {
+      "id": "nominal",
+      "pass": true
+    },
+    {
+      "id": "plateau",
+      "pass": true
+    },
+    {
+      "id": "less_cost",
+      "pass": true
+    },
+    {
+      "id": "equal_cost",
+      "pass": true
+    },
+    {
+      "id": "unknown",
+      "pass": true
+    },
+    {
+      "id": "missing_cost",
+      "pass": true
+    },
+    {
+      "id": "duplicate",
+      "pass": true
+    },
+    {
+      "id": "substitute",
+      "pass": true
+    },
+    {
+      "id": "cap",
+      "pass": true
+    },
+    {
+      "id": "negative",
+      "pass": true
+    },
+    {
+      "id": "nonfinite",
+      "pass": true
+    },
+    {
+      "id": "permutation",
+      "pass": true
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "fixtures": {
+    "a": [
+      {
+        "id": "a",
+        "v": "P",
+        "cpu": 2
+      },
+      {
+        "id": "b",
+        "v": "P",
+        "cpu": 3
+      },
+      {
+        "id": "c",
+        "v": "F",
+        "cpu": 5
+      },
+      {
+        "id": "d",
+        "v": "F",
+        "cpu": 4
+      },
+      {
+        "id": "e",
+        "v": "T",
+        "cpu": 6
+      },
+      {
+        "id": "f",
+        "v": "F",
+        "cpu": 4
+      }
+    ],
+    "b": [
+      {
+        "id": "a",
+        "v": "P",
+        "cpu": 2
+      },
+      {
+        "id": "b",
+        "v": "P",
+        "cpu": 3
+      },
+      {
+        "id": "c",
+        "v": "P",
+        "cpu": 8
+      },
+      {
+        "id": "d",
+        "v": "F",
+        "cpu": 7
+      },
+      {
+        "id": "e",
+        "v": "T",
+        "cpu": 12
+      },
+      {
+        "id": "f",
+        "v": "F",
+        "cpu": 8
+      }
+    ],
+    "c": [
+      {
+        "id": "a",
+        "v": "P",
+        "cpu": 2
+      },
+      {
+        "id": "b",
+        "v": "P",
+        "cpu": 3
+      },
+      {
+        "id": "c",
+        "v": "P",
+        "cpu": 9
+      },
+      {
+        "id": "d",
+        "v": "F",
+        "cpu": 8
+      },
+      {
+        "id": "e",
+        "v": "T",
+        "cpu": 12
+      },
+      {
+        "id": "f",
+        "v": "F",
+        "cpu": 9
+      }
+    ],
+    "d": [
+      {
+        "id": "a",
+        "v": "P",
+        "cpu": 1
+      },
+      {
+        "id": "b",
+        "v": "P",
+        "cpu": 2
+      },
+      {
+        "id": "c",
+        "v": "P",
+        "cpu": 4
+      },
+      {
+        "id": "d",
+        "v": "F",
+        "cpu": 4
+      },
+      {
+        "id": "e",
+        "v": "T",
+        "cpu": 6
+      },
+      {
+        "id": "f",
+        "v": "F",
+        "cpu": 3
+      }
+    ]
+  },
+  "A": {
+    "p": 2,
+    "u": 0,
+    "n": 6,
+    "bounds": [
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "cpu": 24,
+    "mean": 0.08333333333333333
+  },
+  "B": {
+    "p": 3,
+    "u": 0,
+    "n": 6,
+    "bounds": [
+      0.5,
+      0.5
+    ],
+    "cpu": 40,
+    "mean": 0.075
+  },
+  "C": {
+    "p": 3,
+    "u": 0,
+    "n": 6,
+    "bounds": [
+      0.5,
+      0.5
+    ],
+    "cpu": 43,
+    "mean": 0.06976744186046512
+  },
+  "D": {
+    "p": 3,
+    "u": 0,
+    "n": 6,
+    "bounds": [
+      0.5,
+      0.5
+    ],
+    "cpu": 20,
+    "mean": 0.15
+  },
+  "ab": {
+    "deltaCPU": 16,
+    "deltaP": 1,
+    "deltaRate": 0.16666666666666666,
+    "marginal": 0.0625
+  },
+  "bc": {
+    "deltaCPU": 3,
+    "deltaP": 0,
+    "deltaRate": 0,
+    "marginal": 0
+  },
+  "ad": {
+    "deltaCPU": -4,
+    "deltaP": 1,
+    "deltaRate": 0.16666666666666666,
+    "marginal": null
+  },
+  "eq": {
+    "deltaCPU": 0,
+    "deltaP": 1,
+    "deltaRate": 0.16666666666666666,
+    "marginal": null
+  },
+  "u": {
+    "p": 2,
+    "u": 1,
+    "n": 6,
+    "bounds": [
+      0.3333333333333333,
+      0.5
+    ],
+    "cpu": 40,
+    "mean": null
+  },
+  "missing": {
+    "p": 3,
+    "u": 0,
+    "n": 6,
+    "bounds": [
+      0.5,
+      0.5
+    ],
+    "cpu": null,
+    "mean": null
+  }
+}
