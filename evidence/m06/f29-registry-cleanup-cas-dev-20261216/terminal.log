@@ -1,0 +1,19 @@
+COMMAND: python -I -B -S tools/m06_f29_registry_cleanup_cas_dev.py
+PYTHON: 3.13.5
+PLATFORM: linux
+SCRATCH: /tmp/m06-f29-cas-c5r1dlz9
+SOURCE_FRAGMENT_SHA256: 78fb4783216a7617f5d6e137bbeb50f6ff591c36ddecf9e16f2523a7de6b5915
+EXIT: 0
+STDOUT: <empty>
+STDERR:
+test_exceptional_exit_still_cleans_owned_entry (__main__.CleanupCASTests.test_exceptional_exit_still_cleans_owned_entry) ... ok
+test_missing_cas_api_refuses_before_registration (__main__.CleanupCASTests.test_missing_cas_api_refuses_before_registration) ... ok
+test_normal_exit_uses_cas_and_disables_old_handler (__main__.CleanupCASTests.test_normal_exit_uses_cas_and_disables_old_handler) ... ok
+test_replacement_after_cas_is_not_deleted (__main__.CleanupCASTests.test_replacement_after_cas_is_not_deleted) ... ok
+test_replacement_between_snapshot_and_cas_is_preserved (__main__.CleanupCASTests.test_replacement_between_snapshot_and_cas_is_preserved) ... ok
+test_replacement_observed_at_cleanup_is_preserved (__main__.CleanupCASTests.test_replacement_observed_at_cleanup_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
