@@ -1,0 +1,149 @@
+{
+  "candidate_counts": {
+    "A": 540,
+    "B": 60
+  },
+  "execution_authorized": false,
+  "full_pool": {
+    "risk": 0.14,
+    "risk_by_origin": {
+      "A": 0.1,
+      "B": 0.5
+    }
+  },
+  "hypotheses": {
+    "H0_order_invariance_under_oversubscription": "REFUTED_IN_THIS_FIXTURE",
+    "H1_caller_global_ledger_order_dependence": "SUPPORTED_IN_THIS_FIXTURE"
+  },
+  "limits": [
+    "synthetic fixed fixture only; not confirmatory and not a real calibration estimate",
+    "caller-side sequential budget ledger; route() itself does not mutate or own the budget",
+    "route() receives no origin_id; no origin-aware allocation is implemented",
+    "no model, real data, Oracle, Quant, runtime, project integration, or exploration execution"
+  ],
+  "orders": {
+    "A_FIRST": {
+      "block": {
+        "A": 40,
+        "B": 60
+      },
+      "blocked_n": 100,
+      "budget_remaining": [
+        0,
+        0,
+        0
+      ],
+      "budget_spent": [
+        500,
+        500,
+        500
+      ],
+      "explore": {
+        "A": 500,
+        "B": 0
+      },
+      "selected_errors": 50,
+      "selected_n": 500,
+      "selected_risk": 0.1,
+      "selected_risk_by_origin": {
+        "A": 0.1,
+        "B": null
+      }
+    },
+    "B_FIRST": {
+      "block": {
+        "A": 100,
+        "B": 0
+      },
+      "blocked_n": 100,
+      "budget_remaining": [
+        0,
+        0,
+        0
+      ],
+      "budget_spent": [
+        500,
+        500,
+        500
+      ],
+      "explore": {
+        "A": 440,
+        "B": 60
+      },
+      "selected_errors": 74,
+      "selected_n": 500,
+      "selected_risk": 0.148,
+      "selected_risk_by_origin": {
+        "A": 0.1,
+        "B": 0.5
+      }
+    },
+    "INTERLEAVED_9A_1B": {
+      "block": {
+        "A": 90,
+        "B": 10
+      },
+      "blocked_n": 100,
+      "budget_remaining": [
+        0,
+        0,
+        0
+      ],
+      "budget_spent": [
+        500,
+        500,
+        500
+      ],
+      "explore": {
+        "A": 450,
+        "B": 50
+      },
+      "selected_errors": 70,
+      "selected_n": 500,
+      "selected_risk": 0.14,
+      "selected_risk_by_origin": {
+        "A": 0.1,
+        "B": 0.5
+      }
+    }
+  },
+  "pre_registered_json": {
+    "bytes": 2152,
+    "git_blob": "4376b24adbe1137a62bdc3562bfd81dc037b60a9",
+    "sha256": "27b75dae516a22a5e45c7e8c5432ee9f4fb4cf2e1b3fcb2ff5988c81629fea57",
+    "status": "PRE_REGISTERED_NOT_RUN"
+  },
+  "promotion": false,
+  "python_version": "3.13.5",
+  "source_blobs": {
+    "reasoning.py": "01077c32daca298831cd6ad26a8d795e6fe630c6",
+    "strategy.py": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e"
+  },
+  "source_fragment_sha256": {
+    "reasoning.fits": "b2defa1f2dd26b3f9fd29731ca5fc99d24bf972c32b432d8379c7b14bcc9f9e5",
+    "reasoning.route": "67114944661980670f1097ca0312ad3a5ff268e7c9d13ab76d2a81360539046a",
+    "strategy.require_natural_label": "31ce20334cddaee429eb632b81122413458e573db9c4afa978bace2d3e7cf805"
+  },
+  "source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "success_counts": {
+    "A": 486,
+    "B": 30
+  },
+  "test_groups": {
+    "failed": 0,
+    "names": [
+      "frozen_preregistration_identity",
+      "source_fragment_pins",
+      "same_unique_case_set",
+      "A_FIRST_allocation_and_risk",
+      "B_FIRST_allocation_and_risk",
+      "INTERLEAVED_9A_1B_allocation_and_risk",
+      "budget_conservation",
+      "full_pool_oracle",
+      "origin_allocation_order_dependence",
+      "selected_risk_order_dependence"
+    ],
+    "passed": 10
+  },
+  "verdict": "PASS_SCOPE_SYNTHETIC_ORDER_DEPENDENCE_UNDER_OVERSUBSCRIPTION"
+}
