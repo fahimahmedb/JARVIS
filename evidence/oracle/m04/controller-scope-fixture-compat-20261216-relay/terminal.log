@@ -1,0 +1,8 @@
+RED controller nominal scope project mismatch: fixture != synthetic-p
+RED controller_size_recovery: missing required keyword m03_scope
+RED mission_budget: missing required keyword m03_scope
+GREEN controller: synthetic keyword binding and project literal agree
+GREEN controller_size_recovery: synthetic keyword binding and project literal agree
+GREEN mission_budget: synthetic keyword binding and project literal agree
+PASS_STATIC_SIGNATURE_AND_LITERAL_WITNESS 6/6; package/runtime NOT_EXECUTED
+python=3.13.5
