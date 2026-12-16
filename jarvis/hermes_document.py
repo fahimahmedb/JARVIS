@@ -271,6 +271,12 @@ def _checked_projection(grant,args,row):
                     visible_runs[-1]=(line,start,prior+txt[end-first:])
                     continue
             visible_runs.append((line,first,txt))
+        # A contiguous run from column 1 to a known LF-line end proves absence
+        # as well as presence. Partial runs cannot rule out hidden matches.
+        known_ends={line:first+len(txt) for line,first,txt,_,_,complete,_,_ in observed
+                    if complete or len(txt)<240}
+        complete_lines={line:txt for line,first,txt in visible_runs
+                        if first==1 and known_ends.get(line)==1+len(txt)}
         # A visible literal proves a line is matched and bounds its first occurrence.
         for query,search in zip(queries,searches):
             shown={hit["line"]:hit["column"] for hit in search["matches"]}
@@ -283,6 +289,11 @@ def _checked_projection(grant,args,row):
             missing=visible-shown.keys()
             need(len(missing)<=search["omitted"]
                  and (not missing or (bool(shown) and max(missing)<min(shown))))
+            if search["omitted"]:
+                earliest=min(shown)
+                excluded=sum(1 for line,txt in complete_lines.items()
+                             if line<earliest and query not in txt)
+                need(search["omitted"]<=earliest-1-excluded)
     wire=json.dumps(row,ensure_ascii=False,separators=(",",":"))
     need(len(wire.encode("utf-8"))<=104857)
     return wire
