@@ -1,0 +1,13 @@
+Process started with PID 20903 (shell: /bin/zsh)
+Initial output:
+PASS explicit_zero_original_request
+PASS missing_zero_refused
+PASS missing_positive_refused
+PASS duplicate_refused
+PASS substituted_query_refused
+PASS subset_valid_only_for_own_request
+PYTHON 3.13.7 Darwin PID 20919 PINS 5 WITNESS 911c234596ff3c2e81a848ca1fd485ad2f59df5d
+RESULT=PASS_SCOPE_M04_ORIGINAL_REQUEST_BINDING_6_OF_6
+SCRATCH_REMOVED=True
+WRAPPER_EXIT=0
+Process 20903 has finished execution.
