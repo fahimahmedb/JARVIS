@@ -1,0 +1,11 @@
+# M02 — ordinal agreement synthetic point reference (2026-12-16)
+
+PASS_SCOPE_M02_ORDINAL_AGREEMENT_POINT_REFERENCE_12_OF_12 / FINDING_RAW_AGREEMENT_NOT_WEIGHTED_AGREEMENT / UNKNOWN_REAL_PRECISION_AND_VALIDITY / PARK_QA_ADOPTION.
+
+Main ac0f098d81e931ec647296857dd318aac7a87965, ETAT b90ba54543e43a473ffb9950f8fc3514ed8bbd03, strategy c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0. Existing agreement-vs-validity correction #7739499923 reused, not repeated; new scope is exact numerical boundaries of one illustrative point statistic. No matching branch in scoped agreement/kappa/reliability searches; old chat physical cessation UNKNOWN; no shared source changed.
+
+Plan 58c062b784d77aa1bd94c2384c0a8987f9083203, script commit aeff5d74e3cafee31a3bed44f5fef7e413aa66f8, blob dca870091996cf3d8752170deeb9ea00d9e737df, SHA-256 47e87e60820909b1ee963554c07ca2599ac4593cb425f763311687b7e01ac6da. Readback exact before execution; local Git hash matched. Command python3 -I -B -S reference.py, CPython 3.13.5, exit0. Terminal c335ee4952f96b5aafc44963ce32dd7ba4d54508, blob 063b4bf6e563c88d7eee74b79c730e5fb5b6ad78, SHA-256 c7762524fd9ba37756c55b2deebfa9f75b911f9cf3eab9af9cf05b7507d8ebfd; readback exact.
+
+12/12 controls: constant perfect agreement has undefined kappa (zero expected disagreement); variable perfect agreement gives 1; empirical independent table gives 0; reversed gives -1; near/far both raw 2/3 but kappa 2/3 vs 0. Swapping raters and replicating rows preserve the point, not evidence of independence or increased precision. Invalid and empty inputs UNKNOWN. Exact Fraction computation on synthetic ordered alphabet (0,1,2), quadratic disagreement only. This is not a test of authentic rater behavior, oracle validity, uncertainty, sample design, or qualification. No adoption of weighting, cutoff, confidence method, effective n, product enum, or threshold. Independent review not claimed. Next: QA only if an actual admitted ordinal instrument uses this statistic; freeze design/weights/uncertainty criteria before data; otherwise reuse as illustrative negative controls, no new measurement registry.
+
+C2 STOP/NON_EXECUTED; C1 BLOCK, N4/N5 BLOCK. No real corpus, model, refused/hidden lot, runtime, Oracle, Quant, project, permissions, service, cost, main, ETAT, PR, integration or activation touched.
