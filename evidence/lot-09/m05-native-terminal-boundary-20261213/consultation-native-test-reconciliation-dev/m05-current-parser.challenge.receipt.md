@@ -1,29 +1,29 @@
 # M05 DEV — challenge ciblé du parseur de projection M04
 
-Date : 2026-12-16
+<em>État corrigé après réconciliation avec le HEAD main actuel.</em>
 
-## Verdict
+## Décision de réconciliation
 
-`PASS_SCOPE_M05_PROJECTION_PARSER_CHALLENGE_DEV_ONLY` / `NO_PRODUCT_INTEGRATION`.
+`PARK_DUPLICATE_EVIDENCE_NOT_FOR_INTEGRATION`.
 
-Le parseur M05 courant a passé dix cas ciblés sur ses limites de projection, ses coupes de segments et la cohérence inter-requêtes. Aucun défaut nouveau n'a été observé ; aucune modification du parseur n'est justifiée par ce lot.
+Le test ciblé ci-dessous a bien été exécuté dans cette session, mais le dernier `ETAT.md` main, blob `7b01460a515d4cf6da32fde052c851901b095354`, au HEAD `e39d028587001fe3d127dddc77b7f9c504c0f224`, consigne déjà le challenge comportemental 34/34 et un cross-check 10/10 sur le même parseur et la même fixture M05. Le périmètre est donc redondant pour la progression du projet. Ce reçu et sa branche ne doivent pas être intégrés, promus ni comptés comme un nouveau jalon. Aucun changement de `main` ou d'`ETAT.md` n'a été effectué par ce lot.
+
+## Résultat de l'exécution locale (conservé à titre de trace)
+
+Le parseur M05 a passé dix cas ciblés sur ses limites de projection, ses coupes de segments et la cohérence inter-requêtes. Aucun défaut nouveau n'a été observé ; aucune modification du parseur n'est justifiée.
+
+- Runtime : Node.js `v22.16.0`.
+- Commande : `node --experimental-strip-types --test m05-current-parser.challenge.test.mjs`.
+- Résultat : **10/10 PASS**, exit `0`.
+- Harness ciblé : `m05-current-parser.challenge.test.mjs`, SHA-256 `f75888de0e531c0bb5ddf32f087ef060a69805dd16d44dd14cb1ff256ea1da08`.
+- Résumé du run : `m05-current-parser.challenge.log`, SHA-256 `5012f1c1af2364cef2bdefb99c4a9a8f5b3c9068e5a899df19e8c6c9aef9b3ea`.
+- Sortie TAP complète de l'exécution locale : SHA-256 `a50059d9dca4dc590f1b62da2a28fb6cebbf3cb67ed9ab55c2edc92c8a1f8ba1` (le fichier commité est un résumé, pas la sortie TAP complète).
 
 ## Identités exactes
 
 - Base candidate : `support/m05-projection-contract-bounds-20261215` @ `a3ad687f4aa13044a0423ad173d0680d9429dc24`.
 - Parseur M05 testé, blob Git exact : `52728b0d74aa43760636970346a125f04741cfd2`.
 - Fixture M04 synthétique, blob Git exact : `979100eaf07db4b9183ea510e83e01c0e26cbf1e`.
-- Harness ciblé : `m05-current-parser.challenge.test.mjs`, SHA-256 `f75888de0e531c0bb5ddf32f087ef060a69805dd16d44dd14cb1ff256ea1da08`.
-- Résumé du run : `m05-current-parser.challenge.log`, SHA-256 `5012f1c1af2364cef2bdefb99c4a9a8f5b3c9068e5a899df19e8c6c9aef9b3ea`.
-- Sortie TAP complète de l'exécution locale : SHA-256 `a50059d9dca4dc590f1b62da2a28fb6cebbf3cb67ed9ab55c2edc92c8a1f8ba1` (le fichier commité est un résumé, pas la sortie TAP complète).
-
-## Exécution
-
-- Runtime : Node.js `v22.16.0`.
-- Commande : `node --experimental-strip-types --test m05-current-parser.challenge.test.mjs`.
-- Résultat : **10/10 PASS**, exit `0`.
-- Cas : fixture exacte positive ; borne basse inter-lignes inter-requêtes ; borne haute entre lignes complètes adjacentes ; coupure de segment avant/après la frontière admissible ; coupure UTF-8 invalide/valide sur deux pages ; géométrie source/segments impossible.
-- Le test confronte les résultats `summarizeProjection` et `canDiscloseProjection`, y compris les refus et les contrôles positifs.
 
 ## Portée et limites
 
@@ -36,4 +36,4 @@ Le parseur M05 courant a passé dix cas ciblés sur ses limites de projection, s
 
 ## Prochaine action
 
-Réutiliser ce reçu comme preuve ciblée du parseur. La suite React/Vitest complète attend toujours le chemin de test natif admis et la revue indépendante avant intégration ; ne pas rebaser, merger ou promouvoir ce candidat dans ce lot.
+Ne pas poursuivre ce sous-lot : il est PARK comme redondant. Reprendre uniquement un lot M05 indépendant lorsque le chemin de build autorisé, le handoff renderer/fixture et l'admission de l'environnement mobile sont réellement disponibles. Ne pas rejouer le staging ni les tests déjà consignés.
