@@ -10,6 +10,7 @@ function withFirstQuery(query) {
   q.query = query
   m.column = 1; m.excerpt_start_column = 1; m.excerpt = query
   m.start_byte = 100; m.end_byte = 100 + bytes(query); m.pages = [0]; m.excerpt_truncated = false
+  d.searches = [q]
   return d
 }
 
@@ -26,7 +27,7 @@ test('129 Unicode code points fail closed', () => {
 })
 
 test('control characters and unpaired surrogates fail closed as query literals', () => {
-  for (const q of ['a\nb', '\u0000x', '\ud800x']) {
+  for (const q of ['a\\nb', '\\u0000x', '\\ud800x']) {
     const d = withFirstQuery(q)
     assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
     assert.equal(canDiscloseProjection(d), false)
@@ -39,6 +40,7 @@ test('240-code-point excerpt crossing two adjacent pages is accepted', () => {
   m.column = 61; m.excerpt_start_column = 1; m.excerpt_truncated = true
   d.source_bytes = 16540; d.segment_count = 2
   m.start_byte = 16300; m.end_byte = 16540; m.pages = [0,1]
+  d.searches = [q]
   assert.equal(summarizeProjection(d).kind, 'reported')
   assert.equal(canDiscloseProjection(d), true)
 })
@@ -132,6 +134,7 @@ test('excerpt byte spans and page intervals match producer UTF-8 coordinates', (
   m.excerpt = 'é'.repeat(60) + q.query + 'y'.repeat(170)
   m.column = 61; m.excerpt_start_column = 1; m.excerpt_truncated = true
   m.start_byte = 16300; m.end_byte = 16600; m.pages = [0,1]
+  unicode.searches = [q]
   assert.equal(summarizeProjection(unicode).kind, 'reported')
   assert.equal(canDiscloseProjection(unicode), true)
 })
