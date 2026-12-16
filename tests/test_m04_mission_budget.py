@@ -91,7 +91,8 @@ class MissionBudgetRegression(unittest.TestCase):
         lines.extend(['*) exit 7;;', 'esac'])
         self.exe.write_text("\n".join(lines)+"\n")
         self.exe.chmod(0o700)
-        self.options = dict(repo="fixture/project", grant=self.grant, gh=self.exe,
+        self.options = dict(repo="fixture/project", grant=self.grant,
+                            m03_scope=["fixture-root","synthetic-p"], gh=self.exe,
                             home=self.home, token="synthetic-only", max_calls=128,
                             wall_seconds=120, timeout=4)
         self.addCleanup(lambda:self.assertEqual(f.git("status", "--porcelain"), b""))

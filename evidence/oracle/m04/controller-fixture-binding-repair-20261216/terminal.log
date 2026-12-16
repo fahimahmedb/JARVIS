@@ -1,0 +1,7 @@
+RED size_recovery missing a required argument: 'm03_scope'
+RED mission_budget missing a required argument: 'm03_scope'
+RED shared_fixture 'fixture' != 'synthetic-p'
+GREEN signature_and_literal size_recovery
+GREEN signature_and_literal mission_budget
+GREEN shared_fixture 'synthetic-p' == 'synthetic-p'
+PASS_SCOPE_SIGNATURE_AND_LITERAL_WITNESS 6/6; FULL_PACKAGE_NON_EXECUTED

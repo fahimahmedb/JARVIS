@@ -27,7 +27,8 @@ class ControllerRecoveryTests(unittest.TestCase):
         exe,home=unused_transport._gh,unused_transport._env["HOME"]
         del unused_reader,unused_transport
         self.assertEqual(calls(),[])
-        return guarded_document_controller(repo="fixture/project",grant=self.f.grant,gh=exe,home=home,
+        return guarded_document_controller(repo="fixture/project",grant=self.f.grant,
+                  m03_scope=["fixture-root","synthetic-p"],gh=exe,home=home,
                   token="synthetic-only",max_calls=max_calls,wall_seconds=20,timeout=4,
                   is_running=lambda:self.state[0]),repair,calls
 
