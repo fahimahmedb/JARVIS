@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "native": false,
+  "paired_batches": 4,
+  "identical": true,
+  "replies": [
+    {
+      "status": "ACCEPT",
+      "message": null,
+      "execution_authorized": false
+    },
+    {
+      "status": "REVISE",
+      "message": {
+        "status": "REVISE",
+        "codes": [
+          "VALUE_BELOW_REFERENCE"
+        ]
+      },
+      "execution_authorized": false
+    },
+    {
+      "status": "REVISE",
+      "message": {
+        "status": "REVISE"
+      },
+      "execution_authorized": false
+    },
+    {
+      "status": "FAILED",
+      "message": null,
+      "execution_authorized": false
+    },
+    {
+      "status": "UNKNOWN",
+      "message": null,
+      "execution_authorized": false
+    }
+  ],
+  "summary": {
+    "original": {
+      "review_median_ns": [
+        64168482.0,
+        73382012.0,
+        61168329.0,
+        66347109.5,
+        66316198.0
+      ],
+      "reference_median_ns": 216287607.5
+    },
+    "patched": {
+      "review_median_ns": [
+        3232324.5,
+        3378810.5,
+        3225409.0,
+        3037926.0,
+        1025178.5
+      ],
+      "reference_median_ns": 223095500.0
+    },
+    "certified": {
+      "review_median_ns": [
+        3633200.0,
+        4636070.0,
+        3520563.0,
+        3505461.5,
+        937166.0
+      ],
+      "reference_median_ns": 218475.5
+    }
+  }
+}

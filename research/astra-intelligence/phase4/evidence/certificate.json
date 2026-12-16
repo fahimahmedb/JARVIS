@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "comparison": {
+    "cases": 1200,
+    "certified": 796,
+    "unsupported": 404,
+    "false_certificates": 0,
+    "certified_positive": 449,
+    "graph": 905,
+    "graph_positive_proved": 342
+  },
+  "profiles": {
+    "dense": {
+      "result": "DEV_REFERENCE",
+      "oracle_ns": 214987476,
+      "certificate_ns": 139821,
+      "direct_ns": 44117
+    },
+    "dependency": {
+      "result": "DEV_REFERENCE",
+      "oracle_ns": 168729849,
+      "certificate_ns": 137267,
+      "direct_ns": null
+    },
+    "blocked": {
+      "result": "NEED_ORACLE",
+      "oracle_ns": 166845782,
+      "certificate_ns": 142485,
+      "direct_ns": null
+    }
+  }
+}

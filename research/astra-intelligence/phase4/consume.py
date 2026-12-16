@@ -15,7 +15,7 @@ import lab
 CHANGES=("assignment","portfolio")
 
 
-def worker(changes, full):
+def worker(changes, full, certified=False):
     with lab.package_copy(changes):
         sys.path[:0]=[str(lab.II/"tests"),str(lab.III/"tests")]
         import turn_fixture as f
@@ -33,10 +33,21 @@ def worker(changes, full):
         budget,version=9,"D01-dense-v1"
         scope=seal(rows,budget,version)
         begin=perf_counter_ns()
-        scores=exact(rows,budget,{},(),(),())
-        ref=(scope,max(scores.values()))
-        ref_ns=perf_counter_ns()-begin
-        assert ref[1]==sum(range(6,15)) and scores[frozenset("FGHIJKLMN")]==ref[1]
+        if certified:
+            from astra4.reference import certify
+            with patch("astra3.value.portfolio",side_effect=AssertionError("circular check")):
+                begin=perf_counter_ns()
+                proof=certify(rows,budget,version,expected=scope,
+                              running=True,current=True,fixed_additive=True)
+                ref_ns=perf_counter_ns()-begin
+            assert proof["status"]=="DEV_REFERENCE"
+            ref=proof["reference"]
+        else:
+            scores=exact(rows,budget,{},(),(),())
+            ref=(scope,max(scores.values()))
+            ref_ns=perf_counter_ns()-begin
+            assert scores[frozenset("FGHIJKLMN")]==ref[1]
+        assert ref[1]==sum(range(6,15))
         cases=(("E",list("FGHIJKLMN"),True,0,"ACCEPT"),
                ("E",["A","B"],True,0,"REVISE"),
                ("B",["A","B"],True,0,"REVISE"),
@@ -64,7 +75,7 @@ def worker(changes, full):
 
 
 def measure():
-    results={"original":[],"patched":[]}
+    results={"original":[],"patched":[],"certified":[]}
     for i in range(4):
         for mode in list(results)[::1 if i%2 else -1]:
             cmd=[sys.executable,"-I","-B",__file__,mode]
@@ -74,7 +85,7 @@ def measure():
     for mode,runs in results.items():
         assert all(r["replies"]==replies for r in runs)
         summary[mode]=dict(review_median_ns=list(map(median,zip(*(r["review_ns"] for r in runs)))),
-                           external_oracle_median_ns=median(r["oracle_ns"] for r in runs))
+                           reference_median_ns=median(r["oracle_ns"] for r in runs))
     return dict(synthetic=True,native=False,paired_batches=4,identical=True,
                 replies=replies,summary=summary)
 
@@ -82,8 +93,8 @@ def measure():
 if __name__=="__main__":
     if len(sys.argv)==1:
         print(json.dumps(measure(),indent=2))
-    elif sys.argv[1] in ("original","patched","regression"):
+    elif sys.argv[1] in ("original","patched","certified","regression"):
         print(json.dumps(worker(CHANGES if sys.argv[1]!="original" else (),
-                                sys.argv[1]=="regression")))
+                                sys.argv[1]=="regression",sys.argv[1]=="certified")))
     else:
         raise SystemExit("use consume.py [regression]")

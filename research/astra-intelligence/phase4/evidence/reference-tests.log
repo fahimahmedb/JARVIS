@@ -1,0 +1,10 @@
+test_explicit_scope_and_stop (test_reference.Certificate.test_explicit_scope_and_stop) ... ok
+test_negative_or_forbidden_prerequisite (test_reference.Certificate.test_negative_or_forbidden_prerequisite) ... ok
+test_never_use_the_solver_under_test_as_oracle (test_reference.Certificate.test_never_use_the_solver_under_test_as_oracle) ... ok
+test_tied_witness_failure_is_not_an_error_verdict (test_reference.Certificate.test_tied_witness_failure_is_not_an_error_verdict) ... ok
+test_zero_cost_in_value_dependency_and_acquisition (test_reference.Certificate.test_zero_cost_in_value_dependency_and_acquisition) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
