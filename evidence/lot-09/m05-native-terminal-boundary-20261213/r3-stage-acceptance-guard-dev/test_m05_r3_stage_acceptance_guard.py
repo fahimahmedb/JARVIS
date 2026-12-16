@@ -28,7 +28,7 @@ def load_guard():
     namespace = {"os": os, "stat": stat, "json": json, "hashlib": hashlib, "re": re}
     module = ast.Module(body=selected, type_ignores=[])
     exec(compile(module, str(BUILDER), "exec"), namespace)
-    if 'if not stage_pass_verified(scratch):raise RuntimeError("BLOCK_UNVERIFIED_STAGE_ACCEPTANCE")' not in source:
+    if 'stage_source_hash=stage_pass_verified(scratch)' not in source or 'if not stage_source_hash:raise RuntimeError("BLOCK_UNVERIFIED_STAGE_ACCEPTANCE")' not in source:
         raise AssertionError("outer wrapper does not enforce the sealed stage receipt")
     if 'assert (scratch/"STAGE_PASS").is_file()' in source:
         raise AssertionError("vulnerable outer Path.is_file gate remains")
@@ -95,16 +95,21 @@ class StageAcceptanceGuardTests(unittest.TestCase):
         os.chmod(path, mode)
 
 
-    def test_child_runner_compiles_and_checks_stage_marker_without_following_links(self):
+    def test_child_runner_compiles_and_checks_sealed_marker_and_source_hash(self):
         source = BUILDER.read_text(encoding="utf-8")
         runner = extract_runner_code(source)
         compile(runner, "<m05-stage-runner>", "exec")
         self.assertIn('os.open(root/"STAGE_PASS",os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)', runner)
         self.assertIn('(stage_stat.st_uid,stage_stat.st_gid)==(0,987)', runner)
         self.assertNotIn('assert (root/"STAGE_PASS").read_text()', runner)
+        self.assertIn('M05_EXPECTED_SOURCE_HASH', runner)
+        self.assertIn('probe!=expected_source_hash', runner)
+        self.assertIn('"M05_EXPECTED_SOURCE_HASH":stage_source_hash', source)
+        self.assertIn('publish_acceptance(scratch,phase,rc,reasons,stage_source_hash)', source)
+        self.assertIn('expected_source_hash.encode("ascii")', source)
 
     def test_valid_root_sealed_receipt_and_log_pass(self):
-        self.assertTrue(self.verify(self.scratch))
+        self.assertEqual(self.verify(self.scratch), "a" * 64)
 
     def test_user_owned_marker_is_rejected_even_with_expected_bytes(self):
         marker = self.scratch / "STAGE_PASS"
@@ -128,6 +133,10 @@ class StageAcceptanceGuardTests(unittest.TestCase):
             (json.dumps(changed, sort_keys=True) + "\n").encode(),
             0, 0, 0o600,
         )
+        self.assertFalse(self.verify(self.scratch))
+
+    def test_source_hash_file_tampering_is_rejected(self):
+        self._write(self.scratch / "sourceHash.txt", ("b" * 64 + "\n").encode(), 994, 987, 0o600)
         self.assertFalse(self.verify(self.scratch))
 
     def test_stage_log_must_match_root_receipt_digest(self):
