@@ -74,6 +74,35 @@ class LiveOwnerTests(unittest.TestCase):
         self.assertNotIn(FAKE,out.getvalue()+err.getvalue())
         return rc,out.getvalue(),err.getvalue()
 
+    def test_trusted_live_gh_rejects_setid_bits(self):
+        gh = Path("/synthetic/gh")
+
+        def passwd(name):
+            return type("Passwd", (), {"pw_uid": 1000 if name == "ubuntu" else 1001})()
+
+        def verify(mode, accepted):
+            info = type("Stat", (), {"st_uid": 0, "st_mode": owner.stat.S_IFREG | mode})()
+            with patch.object(owner, "LIVE_GH", gh), \
+                 patch.object(owner.pwd, "getpwnam", side_effect=passwd), \
+                 patch.object(owner.os, "getuid", return_value=1000), \
+                 patch.object(owner.os, "geteuid", return_value=1000), \
+                 patch.object(owner.os, "access", return_value=True), \
+                 patch.object(Path, "is_file", return_value=True), \
+                 patch.object(Path, "is_symlink", return_value=False), \
+                 patch.object(Path, "stat", return_value=info):
+                if accepted:
+                    self.assertEqual(owner._trusted_live_gh(), gh)
+                else:
+                    with self.assertRaisesRegex(Refusal, "GH_EXECUTABLE_NOT_TRUSTED"):
+                        owner._trusted_live_gh()
+
+        for mode in (0o755, 0o1755):
+            with self.subTest(mode=oct(mode)):
+                verify(mode, True)
+        for mode in (0o4755, 0o2755, 0o6755, 0o775):
+            with self.subTest(mode=oct(mode)):
+                verify(mode, False)
+
     def test_exact_live_get_and_no_persistence(self):
         self.fake_gh()
         with patch.object(owner,"_trusted_live_gh",return_value=self.gh),patch.object(owner,"_read_live_token",return_value=FAKE),patch.dict(os.environ,{"GITHUB_TOKEN":"ambient-fixture","M04_AMBIENT":"1"}):
