@@ -1,0 +1,52 @@
+{
+  "review": {
+    "role": "M06",
+    "date": "2026-12-16",
+    "base_main": "173e870cb2e79b0e5ee649568df1dd8e0fd55d73",
+    "base_etat_blob_sha1": "6a688222619cd03748124ea21b1d167f8110ba3a",
+    "execution": "READ_ONLY_CONSUMER_REVIEW_NO_TESTS_RERUN"
+  },
+  "m06_plan": {
+    "pull_request": 28,
+    "comments": ["7678948208", "7678969606"],
+    "candidate_commit": "fe32ec8aa451d26fc1c26113f867a8ae6b39e8c0",
+    "candidate_path": "evidence/m06/relay-coverage-reuse-dev-20261213/receipt-skill-native-candidate/SKILL.md",
+    "candidate_blob_sha1": "486d74b7c5712d8c886bd9a8dfe87f3d5599a795"
+  },
+  "m01": {
+    "path": "tools/m01_context_fixture.py",
+    "current_main_blob_sha1": "94da930fb3309f0c5199a1ac98956c6e187deac37",
+    "r08_pinned_blob_sha1": "94da930fb3309f0c5199a1ac98956c6e187deac37",
+    "match": true
+  },
+  "r08_frozen_pair": {
+    "branch": "support/r08-f29-frozen-pair-20261214",
+    "head": "629b1396731e30737664c5b04a5adcf6970b4e22",
+    "receipts": {
+      "main": "6ce1ae309682faed0064b2ee5c2cbbdcc985e814",
+      "package_section": "6f4e53464f60ec9573ebb549d1db7f9b9cf7ff6d",
+      "residual_payload": "68c67c99fbc5be4e944f54d93cfaad49c0da2cae"
+    },
+    "classification": "SYNTHETIC_SOURCE_SLICED_DEV_ONLY"
+  },
+  "r08_return_order": {
+    "branch": "support/r08-f29-return-order-20261215",
+    "head": "011fcd6e845846ad221b2e8d1e92be23ef47f089",
+    "receipt_blob_sha1": "f5c0be466bc41dd3241005886edb12ff9ac5e0db",
+    "classification": "SYNTHETIC_SOURCE_SLICED_DEV_ONLY"
+  },
+  "astra_source_pins_reported_by_r08": {
+    "branch_head": "53dfe5207c9c647bb63bbaa8db9f4cb520ea57cd",
+    "protocol_py_blob_sha1": "b3270c0dd1f0bff9774deaa837e0c74cf6bcf1bf",
+    "evidence_py_blob_sha1": "137383196ff4c4dc61f27bf937859edf06decdf5",
+    "strategy_py_blob_sha1": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+    "repository": "UNKNOWN_NOT_NAMED_IN_JARVIS_RECEIPTS",
+    "independent_fetch": false
+  },
+  "limitations": [
+    "No R08 tests were rerun by M06.",
+    "No native Hermes package rendering, package root/section resolution, real count, dispatch, or authority was proven.",
+    "The R08 branch results are synthetic/source-sliced evidence only.",
+    "No main, ETAT, PR, skill, policy, permission, service, runtime, or real project was changed."
+  ]
+}
