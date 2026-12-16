@@ -27,6 +27,22 @@ function validQuery(value: unknown): value is string {
     return cp >= 32 && cp !== 127 && !(cp >= 0xd800 && cp <= 0xdfff)
   })
 }
+function safeNameSegment(segment: string): boolean {
+  if (segment.length < 1 || segment.length > 101) return false
+  const isAlnum = (code: number): boolean =>
+    (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
+  if (!isAlnum(segment.charCodeAt(0))) return false
+  for (let i = 1; i < segment.length; i++) {
+    const code = segment.charCodeAt(i)
+    if (!isAlnum(code) && code !== 95 && code !== 46 && code !== 45) return false
+  }
+  return true
+}
+function validDocumentPath(value: unknown): value is string {
+  if (typeof value !== 'string' || value.length < 1 || value.length > 512) return false
+  return value.split('/').every(safeNameSegment)
+}
+
 function validSegmentGeometry(sourceBytes: unknown, segmentCount: unknown): boolean {
   if (!integer(sourceBytes) || !integer(segmentCount)) return false
   if (segmentCount === 0) return sourceBytes === 0
@@ -76,7 +92,7 @@ export function summarizeProjection(input: unknown): DocumentSummary {
   const unknown = (): DocumentSummary => ({ kind: 'unknown' })
   if (!record(input)) return unknown()
   const d = input
-  if (typeof d.path !== 'string' || d.path.length === 0 || !hex(d.commit, 40) || !hex(d.source_blob, 40)
+  if (!validDocumentPath(d.path) || !hex(d.commit, 40) || !hex(d.source_blob, 40)
       || !hex(d.source_sha256, 64) || !integer(d.source_bytes) || d.source_bytes > M04_MAX_SOURCE_BYTES
       || !integer(d.segment_count) || d.segment_count > M04_MAX_SEGMENTS
       || ((d.source_bytes === 0) !== (d.segment_count === 0)) || d.segment_count > d.source_bytes
