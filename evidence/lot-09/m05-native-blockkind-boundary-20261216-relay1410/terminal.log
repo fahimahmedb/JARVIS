@@ -1,0 +1,50 @@
+CPython 3.13.5
+SQLite 3.46.1
+v22.16.0
+daf30ea7c869e448ed07d2ea412f4c8c019427e4
+3199bb1029367c2a2d446aaf3c827e304f358c06
+979100eaf07db4b9183ea510e83e01c0e26cbf1e
+python -I -B -S produce_status.py
+PASS_PRODUCER_EXACT_FIVE_FIELDS_AND_SCOPE
+PASS_PRODUCER_EXTRA_REASON_NOT_EXPORTED
+PASS_PRODUCER_NO_EFFECT_CLAIMS_OR_DB_MUTATION
+PASS_PRODUCER_SCRATCH_CLEANUP
+PRODUCER_EXIT=0
+node --experimental-strip-types --test consume_status.test.mjs
+TAP version 13
+# (node:573) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: native block kind and null survive exact core parsing without effect claims
+ok 1 - native block kind and null survive exact core parsing without effect claims
+  ---
+  duration_ms: 2.935478
+  type: 'test'
+  ...
+# Subtest: sixth reason field is outside the native consumer contract
+ok 2 - sixth reason field is outside the native consumer contract
+  ---
+  duration_ms: 0.550702
+  type: 'test'
+  ...
+# Subtest: non-string block kind is refused, rather than coerced
+ok 3 - non-string block kind is refused, rather than coerced
+  ---
+  duration_ms: 0.270559
+  type: 'test'
+  ...
+# Subtest: raw block kind does not permit a verified completion claim
+ok 4 - raw block kind does not permit a verified completion claim
+  ---
+  duration_ms: 0.18952
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 176.053121
+CONSUMER_EXIT=0
