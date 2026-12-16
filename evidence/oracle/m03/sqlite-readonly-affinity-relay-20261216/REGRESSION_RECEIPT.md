@@ -1,0 +1,15 @@
+# M03 — maintained regression of read-only lease callback + derived grant composition
+
+2026-12-16. Prior receipt f42e3324d5f221e9c919449440cc4877e7639d22, base main ac0f098d81e931ec647296857dd318aac7a87965; main observed ac0f098d81e931ec647296857dd318aac7a87965. Verdict PASS_SCOPE_M03_AFFINITY_GRANT_CORE_REGRESSION_32_OF_32 / PASS_SCOPE_M03_AFFINITY_GRANT_SUPERVISOR_REGRESSION_24_OF_24 / PARK_NATIVE_THREAD_AND_EFFECT_BOUNDARY_ADOPTION.
+
+No new source edits in this lot. Exact bridge 5265c8c3e520ba7b9d5639aeebe05503b97afee4 seven source/test blobs, four evidence patches applied in order with actual exit 0 each:
+1. a99d7d642e971e5695a394f8d2663786e379fe4b combined.patch f84936e590f625d967c75014aff4b6e45da11db9;
+2. db5e26fdaec171936c92f20a73c3256dbe1e1125 supervisor-tests.patch caf72944477b2bc88bdc1479f363effdc19011de;
+3. 5296e2839c91f6744b17b625cbdf21da35ca3800 derived-grant.patch f62bcbd7a21a8be9183f8d1cb02586f0baa77017;
+4. f42e3324d5f221e9c919449440cc4877e7639d22 scope-reader.patch a389aeecdaad23733a5ddaa9943ddff1d6a85b2b.
+
+11/11 input pins recalculated from actual bytes; resulting Core d15f2904097cacf778d1f7acc77739e145cb089e, Supervisor 463a3c73d102f26c35d958deac1e64f4b396d72e, tests Core 2ed196168e2d2e905e7a651cfa4942d1ed564b64, tests Supervisor 37583190fb482d00ae8ef444d3c5fddec15e03ca all rehashed. No new test changes or relaxation. Actual run MacBook-Air.lan CPython 3.13.7 / SQLite 3.50.4 threadsafety 3; Python -I -S -B, private HOME/TMPDIR, no site packages/network/model/real project. Core maintained 32/32 PASS exit0 1.960s; Supervisor maintained 24/24 PASS exit0 28.000s (17 composition + 7 derived-grant methods on this newly changed combined candidate). PID8892 terminal exit0, elapsed 31.22s, fixture remainders 0 both suites, scratch removed True. Terminal blob e5bed69a87a0f603161c6954320e2191097ec72f. No prior unchanged subject replay: new Core changes LeaseScope and Store.tx/close behavior and is composed with separately proven synthetic grant helper, so the maintained regression is discriminating. Prior 12 thread-contract tests not replayed.
+
+Challenge: synthetic T03/T04-named Core methods are local fixture checks, not the held native T03/T04 admission; expiry retry still not proof of no double external effect; successful derived-grant methods do not authenticate native request A or objective_version. No native M04 binder, Hermes actual registry/executor, effect, target ARM thread mode, full package or independent reviewer. No merge, main/ETAT/PR edit, Oracle/Quant/project/credential/service/permission/cost/STOP change, installation or activation. C2 STOP/NON_EXECUTED, native T03 NON_EXECUTED, T04 BLOCK_REAL_M04_ADMISSION, N4/N5 BLOCK and T7/T8 PARK unchanged. Old chat physical cessation UNKNOWN; no shared source changed.
+
+Next: M03 producer contract can be consumed on synthetic M04 strict adapter/registry fixture with worker, then owner-specific actual native qualification when admissible. Preserve exact callback identity, sticky revocation, one claim, no native effect or promotion.
