@@ -40,5 +40,11 @@ for name in "${names[@]}"; do
   done
 done
 printf 'PRIVATE_PASS=%s/8 PUBLIC_PASS=%s/8 FAILURES=%s\n' "$private_pass" "$public_pass" "$failures"
+printf 'synthetic public certificate\n' > public-root-ca.pem
+if git check-ignore -q public-root-ca.pem; then
+  printf 'KNOWN_TRADEOFF_PUBLIC_PEM_IGNORED=public-root-ca.pem\n'
+else
+  printf 'PUBLIC_PEM_NOT_IGNORED=public-root-ca.pem\n'
+fi
 if [ "$failures" -ne 0 ]; then exit 1; fi
 printf 'PASS_TOTAL=16/16\n'
