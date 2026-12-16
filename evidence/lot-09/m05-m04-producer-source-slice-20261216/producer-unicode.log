@@ -15,7 +15,10 @@
     "excerpt_truncated": true,
     "start_byte": 16323,
     "end_byte": 16390,
-    "pages": [0,1]
+    "pages": [
+      0,
+      1
+    ]
   },
   "running_checks": 4
 }
