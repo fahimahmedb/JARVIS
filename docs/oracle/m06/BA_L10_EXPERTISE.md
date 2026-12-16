@@ -49,3 +49,16 @@ Préparation documentaire uniquement. M02 couple modèle/runtime non admis, M03/
 I7.g : démontrer transfert d'une méthode ou skill à familles inédites, changement de contexte, preuve contradictoire et restauration ; mesurer qualité, calibration, rework et effet sur connaissances antérieures. Référence humaine/indépendante du domaine, nouveauté relative à l'état de l'art et reproduction pour niveau expert. Ne pas confondre expertise et direction senior.
 I7.h : mesurer gain net à budget et modèle identiques (puis variantes explicitement admises), y compris minutes humaines de supervision, validation, coordination et correction ; vérifier non-régression après restauration. Retirer mémoire contaminée/obsolète via surfaces existantes, ne pas traiter le final comme un corpus d'apprentissage. Garder baseline/version/rollback et décision de rejet. Niveaux et incertitude selon référentiel commun M02 ; aucune moyenne globale.
 Cas prévus : transfert vers autre famille, ancienne compétence dégradée après skill, mémoire fausse ou périmée, gain apparent dû au budget, restauration d'ancienne version, découverte non reproductible. Oracles indépendants, seuils gelés et final séparé. Préserver I7.a–f, T01–T16 et R1–R7 ; aucun test produit exécuté.
+
+## I7.h — identité et provenance des acteurs du temps humain (2026-12-16)
+
+Le coût humain est une somme d'intervalles par personne et par catégorie. La déduplication inter-catégories doit s'appuyer sur un identifiant d'acteur stable, canonique et issu d'une source de confiance ; un libellé de présentation non vérifié n'est pas une identité.
+
+- Même acteur avec le même ID canonique dans plusieurs catégories : fusionner les intervalles qui se chevauchent et compter l'union une seule fois.
+- Alias d'un même acteur : les réunir uniquement au moyen d'une correspondance d'identité attestée. Ne jamais appliquer un simple `lower()`, `casefold()` ou une normalisation heuristique qui pourrait fusionner deux personnes distinctes.
+- Deux acteurs distincts avec des intervalles simultanés : compter le temps de chacun.
+- Identité ambiguë, provenance manquante ou complétude non démontrée : `UNKNOWN_HUMAN_IDENTITY` / `UNKNOWN_HUMAN_TIME`; ne pas injecter cette mesure dans une comparaison de frontière ni revendiquer un gain net.
+
+Le contre-exemple source-slice M06 du 16 décembre montre que `person_seconds()` regroupe par égalité exacte de chaîne : les libellés `OWNER` et `owner` pour une même personne font passer 120 s à 240 s et peuvent retirer artificiellement un candidat de la frontière. Reçu reproductible : [M06 T11 actor-alias challenge](https://github.com/fahimahmedb/JARVIS/tree/m06/t11-human-time-actor-alias-challenge-20261216), HEAD `c3e74c18663aecab23f3603871ca273be497536e`. C'est un contre-exemple synthétique, pas une preuve que les journaux réels contiennent des alias.
+
+**Gate I7.h avant toute qualification du coût humain :** identité canonique attestée, provenance/version du producteur, complétude des catégories et intervalles, règle d'union/chevauchement, et tests des quatre cas (acteur stable, alias attesté, deux acteurs distincts, alias ambigu). Tant que l'un de ces prérequis est inconnu, le coût humain reste UNKNOWN et aucun avantage net n'est promu. Aucun seuil M02 n'est modifié.
