@@ -1,0 +1,48 @@
+=== PID 11219: retained tool output ===
+[Reading last 10 lines (total: 10 lines)]
+
+PIN tools/m01_cgroup_probe.py 3e83d2040b0957cea8dd1c8a9e6410a5281accde
+PIN tools/m01_context_accounting.py f2b8667124f32f1c7d41c69c6ca197f0e7837395
+PIN tools/m01_context_fixture.py 94da930fb3309f0c519a1ac98956c6e187deac37
+PIN tools/m01_gguf_vocab_metadata.py 836942112f54a7a1f3d7e3eab69504ffea4fc32d
+PIN tools/m01_mission_timing.py b2d920772a13d627fbc18c667582d5c6fd155bbd
+PIN tools/m01_resource_report.py 1bb616f6c6a6cd55fd7ea6dad94b5f5a0d3869e2
+PIN tests/test_m01_accounting_cli.py ca451ef66627219e5c4ae95f97a8e7156ef824c0
+PIN tests/test_m01_cgroup_probe.py 933e3ba5adbdad943a3811e7d98c76845cb76650
+SCRATCH /var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m01-discovery-relay1415-uyhypi5j
+PREPARED 8
+✅ Process completed with exit code 0 (runtime: 0.20s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+=== PID 11332: retained tool output ===
+[Reading last 25 lines (total: 25 lines)]
+
+PIN tests/test_m01_context_accounting.py 5b44783bb9f0979b87c897b41c87fa69b493d7c1
+PIN tests/test_m01_context_fixture.py 2b48d12fc743f714297eee339afad5144ddf8022
+PIN tests/test_m01_gguf_vocab_metadata.py e24e534acdad9a7eaaaa5a72739edc818175ac58
+PIN tests/test_m01_mission_timing.py c45628591064e47b35f2d343eb0da0c959a11f94
+PIN tests/test_m01_resource_report.py a25f1e9ad67d2a2d1c266e88cc1298041c7f9538
+PYTHON 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+DISCOVERY test_m01_accounting_cli 5
+DISCOVERY test_m01_cgroup_probe 13
+DISCOVERY test_m01_context_accounting 8
+DISCOVERY test_m01_context_fixture 27
+DISCOVERY test_m01_gguf_vocab_metadata 5
+DISCOVERY test_m01_mission_timing 13
+DISCOVERY test_m01_resource_report 28
+IMPORT m01_cgroup_probe scratch
+IMPORT m01_context_accounting scratch
+IMPORT m01_context_fixture scratch
+IMPORT m01_gguf_vocab_metadata scratch
+IMPORT m01_mission_timing scratch
+IMPORT m01_resource_report scratch
+DISCOVERED 99
+TEST_METHODS_EXECUTED 0
+EXTERNAL_EFFECT_ATTEMPTS 0
+HISTORICAL_GUARD_87_COMPATIBLE False
+DISCOVERY_EXIT 0
+CLEANUP True
+✅ Process completed with exit code 0 (runtime: 0.50s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
