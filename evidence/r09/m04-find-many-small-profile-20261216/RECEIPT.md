@@ -6,8 +6,9 @@ Disposition: `PASS_SCOPE_SCRATCH_SOURCE_COPY` / `NO_CHANGE_REQUIRED_SIZE_THRESHO
 
 ## Canon and source pins
 
-- Current `main` HEAD: `528c6ca1be91f5f0eca3da1a8bba093647d27aad`.
-- Current `ETAT.md` blob: `c8655792d16af2b4afabbf0d677f7194a02fef3c`.
+- Support branch base (main at branch creation and measurement): `528c6ca1be91f5f0eca3da1a8bba093647d27aad`.
+- Latest main recheck before handoff: `a9d71a42c846b93c33b80e738a2a57f4713177af`.
+- Latest `ETAT.md` blob at that recheck: `da6bae93de7aed9d8819916aff14acb38ce51bd8`.
 - R09 role blob: `bb8e81d935304495ef76dc14297d2fe34375e3c7` (unchanged).
 - `jarvis/memory.py` blob: `74fe8113f3512d58450d3342d33ed8cdaebd8d56`.
 - `jarvis/hermes_document.py` blob: `e77afaed5b0722eb708af82a577d1851cda19d8b`.
@@ -16,7 +17,7 @@ Disposition: `PASS_SCOPE_SCRATCH_SOURCE_COPY` / `NO_CHANGE_REQUIRED_SIZE_THRESHO
 - Existing full-controller reproducer blob: `27b7295c8901224d8c408ca2e56b647b49ecb4d2`.
 - M04 consumer reproduction: [issue #21 comment 7739441999](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7739441999).
 
-The current main commit `528c6ca1be91f5f0eca3da1a8bba093647d27aad` changes only `ETAT.md`; the two M04 source blobs above remain unchanged. PR86 remains OPEN/DRAFT and unmerged. The M04 receipt still requires full-checkout/package regression and an actual mission profile.
+The latest main commit `a9d71a42c846b93c33b80e738a2a57f4713177af` changes only `ETAT.md`; the two M04 source blobs above remain unchanged, and the M04 FIND_MANY receipt/status is unchanged. PR86 remains OPEN/DRAFT and unmerged. The M04 receipt still requires full-checkout/package regression and an actual mission profile. The evidence branch is intentionally based on the verified main HEAD at measurement time and is not rebased onto later documentation-only changes.
 
 ## Work performed
 
