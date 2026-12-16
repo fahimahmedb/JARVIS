@@ -37,7 +37,7 @@ Artifacts:
 ## Additional tracked-tree evidence
 
 - Inventory artifact: `tracked_tree_inventory.txt`, Git blob `4f70c00ab51349afc912e57414838946bcfa4000`, SHA-256 `f5cc47de1d13590ac3fcf79898a5961376454fbe5eaf12aaf80fa4d63477d136`.
-- Main HEAD at final recheck: `145d75fae0bf186dba8513878f3a77cf1e903da2`. The evidence branch remains based on `e8239282b9079ddfd8e842b8fc21d8a1805751b3`; final branch HEAD `c1ecc66d2819cd9ced98606b9e650e486f3ed89c` is 4 commits ahead / 5 behind current main. No rebase or merge was performed.
+- Main HEAD at the tracked-tree scan: `145d75fae0bf186dba8513878f3a77cf1e903da2`. The evidence branch remains based on `e8239282b9079ddfd8e842b8fc21d8a1805751b3` and was intentionally not rebased or merged as main advanced; it remains an isolated evidence record, not an integration candidate.
 
 ## Challenge, limits and decision
 
