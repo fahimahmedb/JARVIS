@@ -1,0 +1,57 @@
+{
+  "role": "M06",
+  "target": "M04 combined fixture compatibility consumer review",
+  "review_branch": "m06/m04-combined-fixture-compat-consumer-review-20261216",
+  "review_base_main": "ff0c245efc52ba186ef590180c3d8ddd8d38bea1",
+  "review_base_etat_blob": "568b31ee2e0a3c9aac78de2378b07b3bd6ddc49d",
+  "source_branch": "m04/combined-fixture-compat-20261216",
+  "source_head": "1cb115416afdae11dbfe06c4e12e6b7abb638e59",
+  "source_base_main": "750e573d2d42a0fa229253eb722f3e03333820ee",
+  "source_comparison": {
+    "status": "diverged",
+    "ahead_by": 4,
+    "behind_by": 62,
+    "merge_base": "750e573d2d42a0fa229253eb722f3e03333820ee",
+    "changed_paths": [
+      "evidence/oracle/m04/combined-fixture-compat-20261216/RECEIPT.md",
+      "evidence/oracle/m04/combined-fixture-compat-20261216/SCOPE_FIXTURE_RECEIPT.md",
+      "evidence/oracle/m04/combined-fixture-compat-20261216/controller-scope-fixtures.patch"
+    ]
+  },
+  "source_blobs": {
+    "RECEIPT.md": "ad1fd95bbdd270545ddf9f9a6800b74028ab997f",
+    "SCOPE_FIXTURE_RECEIPT.md": "ded09ab3d5b66cd3e0f995dbed65edf0367f5307",
+    "controller-scope-fixtures.patch": "712898da913007fef48589d3643358de34fd2bf1"
+  },
+  "controller_candidate": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "source_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56"
+  },
+  "pr93": {
+    "head": "6f42db654c533fe81f876b175b77271d8364305e",
+    "state": "open/draft/non-merged",
+    "transport_blob": "d264b858568b4c0dbaf33493d14448618c43ab6b",
+    "integrity_test_blob": "7ff2570c07cb5ba64891ffac9360be40d9b47f8d"
+  },
+  "tests": {
+    "tests/test_m04_controller.py": "4aca563e93969bab07b9b9713072bf7b6648f237",
+    "tests/test_m04_github_reader.py": "a9bc739cba5fba73f6582f46c9c63b0e000487d9",
+    "tests/test_m04_controller_size_recovery.py": "b66ce0aeb447189bcefd4687157b1fb298709522",
+    "patched_controller_test": "357711f6773cada5f5a484919bb03e4f1174881f",
+    "patched_size_recovery_test": "0ab6f9ee4f658d631357bc888690640f3dcec368"
+  },
+  "patch_sha256": "2cd31e9f6f6e99cfa8d814fe4a443305bcef24511bd2ddc900d311a85c43d92f",
+  "prior_m06_receipts": {
+    "fixture_reader": "55a2d61f7eedda034536c1852ac752eea480e405",
+    "project_binding": "c710f5021d49e051713b063f3b14e9687b817ed6",
+    "inflight_revocation": "8f39912eeaf7a86900c61f301880bc1aef7beb22"
+  },
+  "m06_review_actions": {
+    "M04_witness_rerun": false,
+    "patch_applied_to_candidate": false,
+    "full_checkout_suite_executed": false,
+    "main_or_etat_modified": false,
+    "independent_QA_claimed": false
+  }
+}
