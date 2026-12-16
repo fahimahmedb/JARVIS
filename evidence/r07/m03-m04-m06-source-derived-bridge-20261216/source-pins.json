@@ -1,0 +1,105 @@
+{
+  "Hermes_upstream": {
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "repository": "NousResearch/hermes-agent",
+    "source_blobs": {
+      "agent/agent_runtime_helpers.py": "954f178d2299a1031ec2c5863eb7ae7fb0bd34d0",
+      "agent/tool_executor.py": "e94cc397f6688253036b3d2935c7e59bc5f405b1",
+      "hermes_constants.py": "6440f9a8d3b7b474a4adb17c48a1272b184ee1ac",
+      "skills/research/grounded-citations/scripts/sources.py": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+      "tools/arg_validation.py": "d1084f91c1c7c5f24e129d0b8a407d164aa27288",
+      "tools/calls.py": "79bf9a7733e2b3cb90a476aca730400671137bb8",
+      "tools/context.py": "c2dc13f0a12946b2cdfcc0045548dfb14aafdba4",
+      "tools/registry.py": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+      "tools/schemas.py": "e91c576e565cc155c7a282cf9de2261e2e13ba24",
+      "tools/toolsets.py": "883987818575a5d63fae3ec45c0278eefe581282"
+    },
+    "version": "v1.0.2"
+  },
+  "JARVIS_main_source_blobs": {
+    "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "jarvis/hermes_document.py": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "tools/m06_l10_native_find_dev.py": "b378c99e4814f1982f9f681756fd27730f98653a",
+    "tools/m06_l10_receipt_dev.py": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+    "tools/m06_l10_transferred_receipt_dev.py": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+    "tools/recovered_skill_guards.py": "33bf7ffaeac5e7147f5584022d64919c3bed4c21"
+  },
+  "M04_candidate": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "compare_to_current_main": {
+      "ahead_by": 16,
+      "behind_by": 33,
+      "changed_files": [
+        "evidence/oracle/m04/controller-m03-project-binding-20261216/RECEIPT.md",
+        "evidence/oracle/m04/controller-m03-project-binding-20261216/source-pins.json",
+        "evidence/oracle/m04/controller-m03-project-binding-20261216/terminal.log",
+        "evidence/oracle/m04/controller-m03-project-binding-20261216/witness.py",
+        "jarvis/m04_controller.py",
+        "tests/test_m04_controller.py"
+      ]
+    },
+    "controller_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+    "controller_test_blob": "4aca563e93969bab07b9b9713072bf7b6648f237",
+    "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "merged": false,
+    "rebased": false,
+    "receipt_blob": "1c99ad518d92404ac68631d6b9a8078bc75ca69f"
+  },
+  "base": {
+    "branch": "main",
+    "delta_after_execution_snapshot": {
+      "ahead_by": 1,
+      "behind_by": 0,
+      "changed_files": ["ETAT.md"]
+    },
+    "execution_source_snapshot_ETAT_blob": "9cf0c854bf3ed5b302f014fe1b0be21786788aa3",
+    "execution_source_snapshot_commit": "715342880a4d19e0a11e8ceb84bdecfac326f963",
+    "previous_observation": {
+      "commit": "528c6ca1be91f5f0eca3da1a8bba093647d27aad",
+      "delta_to_execution_snapshot": {
+        "ahead_by": 3,
+        "behind_by": 0,
+        "changed_files": ["ETAT.md"]
+      }
+    },
+    "publication_base_ETAT_blob": "3e4576e78bb959cfe7e3cbf60f4aaa71bf9b2953",
+    "publication_base_commit": "fc4ca7b3fb365b98d95381884d4e81cf87bbe258",
+    "publication_base_commit_date": "2026-12-16T01:03:28Z",
+    "publication_base_commit_message": "docs(M02): record JSON overflow parser challenge"
+  },
+  "execution": {
+    "artifact": "witness.py.gz.b64",
+    "base64_bytes": 22460,
+    "base64_git_blob": "12b6b438dbee9a94ed688dd5cf7af74e147a8ec0",
+    "base64_sha256": "79b91d640aba88f064424dd00001c61a07cd723723418d671ae88b40473f8528",
+    "command": "/opt/pyvenv/bin/python -I -B -S /mnt/data/r07_m04_m06_hermes_bridge_witness.py",
+    "compressed_gzip_bytes": 16843,
+    "compressed_gzip_sha256": "13f0e275b3a2315ec0d24ef1c864f2ea68777a483080010025b7d2f9e3ae533f",
+    "exit_code": 0,
+    "runtime": "CPython 3.13.5",
+    "script_bytes": 67027,
+    "script_git_blob": "78a0571fe163f70af6a1e613a4f38ba3562bcccb",
+    "script_sha256": "585208fa8d1d3ede8ea133bcbc3a89ab7e8032ac70cd37c3d848b47023faa3b5",
+    "stderr": "empty"
+  },
+  "limits": {
+    "Hermes_context": "ContextVar copy_context propagation core exercised; prompt callback accessors empty in scratch",
+    "M03_scope": "synthetic fixture only; trusted request-origin provenance not established",
+    "M04_binder_and_M06": "source-transcribed function slices from pinned blobs; no full JARVIS package import",
+    "M04_controller": "source-transcribed candidate function body from pinned branch blob; synthetic GhReadOnlyGet and GitHubDocumentReader doubles",
+    "ToolRegistry": "source-derived relevant method slice; full Hermes package/module import not executed; plugin paths not exercised; dispatch argument-validation helper reduced to required/unknown checks for this valid-schema test",
+    "authority_granted": false,
+    "claim_status": "UNKNOWN",
+    "model_coverage": "EXCERPTS_ONLY",
+    "runtime": "no live Hermes agent, no Oracle, no Quant, no real project, no network, no credential"
+  },
+  "prior_R07_receipts_reused_without_replay": {
+    "M06_consumer_recheck": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7753705973",
+    "M06_static_registry_crosswalk": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7753757847",
+    "R07_M03_M05_scope_mismatch_finding": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7752367318",
+    "R07_find_many": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7752832494",
+    "Transverse_trusted_origin_block": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755180295"
+  },
+  "repository": "fahimahmedb/JARVIS"
+}
