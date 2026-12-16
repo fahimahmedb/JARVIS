@@ -1,0 +1,11 @@
+PILOT_BLOB=0294dc4210aefe2e68ab22080bae84903feabc9d PYTHON=3.13.5
+nominal publication; old unchanged PASS
+first final write exception; cleanup PASS
+second final write exception; cleanup PASS
+parent fsync exception; cleanup PASS
+partial backup.gpg only refused PASS
+partial receipt.json only refused PASS
+failed worker before publication PASS
+SYNTHETIC_SCRATCH_CLEANED=YES
+PASS_F24_PUBLICATION_SEAM=7/7
+EXIT=0
