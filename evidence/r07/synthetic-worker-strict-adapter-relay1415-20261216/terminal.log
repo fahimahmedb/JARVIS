@@ -1,0 +1,23 @@
+[Reading last 20 lines (total: 20 lines)]
+
+PYTHON 3.13.7 SQLITE 3.50.4 THREADSAFETY 3
+RUNNER 3d73a32dd25ae31d7cb70248162fa5d629e035b9
+PIN bridge_core 8d94f837c7c40f39e9478fda6715012883c5c6fe
+PIN pr106_core 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN scope_patch a389aeecdaad23733a5ddaa9943ddff1d6a85b2b
+PIN bridge_supervisor 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN m04_controller b0c5134c6f6ba021173e894953e874b3056a29ab
+PIN memory 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+RECONSTRUCTED_CORE d15f2904097cacf778d1f7acc77739e145cb089e
+SLICES a3551fa969eef28187b1aae4788b7a9c30449645 94c88452eee98f7b9df4b6f855d718de4d69680a d71de74f51fb81e73264436751bac4c02e8d7ec8
+test_busy_refusal_is_sticky (__main__.Composition.test_busy_refusal_is_sticky) ... ok
+test_committed_project_stop_isolated (__main__.Composition.test_committed_project_stop_isolated) ... ok
+test_mismatch_refused_before_registry (__main__.Composition.test_mismatch_refused_before_registry) ... ok
+test_worker_nominal_and_cleanup (__main__.Composition.test_worker_nominal_and_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.147s
+
+OK
+RESULT 4 0 0 PASS
+✅ Process completed with exit code 0 (runtime: 0.37s)
