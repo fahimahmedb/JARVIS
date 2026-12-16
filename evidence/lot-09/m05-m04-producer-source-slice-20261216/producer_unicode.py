@@ -7,7 +7,7 @@ from producer_slice import make_projection, digest, DocumentGrant, pinned_docume
 line2 = "a" * 16372 + "éQUERY"
 source = ("0123456789\n" + line2 + "\n").encode("utf-8")
 assert len(source) == 16391, len(source)
-projection, calls, oid = make_projection(source, ["éQUERY"])
+projection, calls, oid = make_projection(source, ["éQUERY"], "unicode")
 hit = projection["searches"][0]["matches"][0]
 assert projection["source_bytes"] == len(source)
 assert projection["segment_count"] == 2
