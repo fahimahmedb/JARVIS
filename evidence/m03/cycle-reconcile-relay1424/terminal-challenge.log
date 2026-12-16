@@ -1,0 +1,46 @@
+[Reading last 41 lines (total: 41 lines)]
+
+INPUT_BLOBS_VERIFIED 15
+RUNTIME 3.13.7 3.50.4 PID 16982
+RED test_reader_mutation_does_not_change_frozen_operation (challenge.MutationChallenge.test_reader_mutation_does_not_change_frozen_operation) ... FAIL
+
+======================================================================
+FAIL: test_reader_mutation_does_not_change_frozen_operation (challenge.MutationChallenge.test_reader_mutation_does_not_change_frozen_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-cycle-challenge-relay1424-kn6hels0/tests/challenge.py", line 13, in test_reader_mutation_does_not_change_frozen_operation
+    self.assertEqual(r["execution"]["status"],"DONE_VERIFIED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'BLOCK' != 'DONE_VERIFIED'
+- BLOCK
++ DONE_VERIFIED
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.931s
+
+FAILED (failures=1)
+COUNTS 1 1 0 0
+
+RED_EXIT 1
+CORRECTED_CORE cdb44c1bc49caad04ea0dced00fd09ca143c688e SUPERVISOR 019d1394bb5ce0b2bfd39ee0a80a2475bdf6604d
+GREEN test_reader_mutation_does_not_change_frozen_operation (challenge.MutationChallenge.test_reader_mutation_does_not_change_frozen_operation) ... ok
+test_reconciled_thread_single_claim (challenge.MutationChallenge.test_reconciled_thread_single_claim) ... ok
+test_pre_effect_refusal_no_observe_or_finish (challenge.MutationChallenge.test_pre_effect_refusal_no_observe_or_finish) ... ok
+test_pre_effect_persistence_failure_not_success (challenge.MutationChallenge.test_pre_effect_persistence_failure_not_success) ... ok
+test_project_stop_quarantine (challenge.MutationChallenge.test_project_stop_quarantine) ... ok
+test_global_stop_quarantine (challenge.MutationChallenge.test_global_stop_quarantine) ... ok
+test_post_observer_refusal_not_pre_effect (challenge.MutationChallenge.test_post_observer_refusal_not_pre_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.820s
+
+OK
+COUNTS 7 0 0 0
+
+GREEN_EXIT 0
+TMP_RESIDUE 0
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 7.49s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
