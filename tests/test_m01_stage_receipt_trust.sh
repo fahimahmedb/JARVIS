@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-SCRIPT_PATH=\${1:-deploy/oracle_m01_repair.sh}
+SCRIPT_PATH=${1:-deploy/oracle_m01_repair.sh}
 bash -n "$SCRIPT_PATH"
 if [[ "$EUID" != 0 ]]; then
   echo "SKIP_CROSS_UID_STAGE_TESTS_REQUIRES_ROOT"
@@ -15,6 +15,7 @@ trap 'rm -f -- "$BASH_HELPER" "$PY_HELPER"; rm -rf -- "$tmp"' EXIT
 sed -n '/^validate_stage_receipts()/,/^}/p' "$SCRIPT_PATH" > "$BASH_HELPER"
 chmod 644 "$BASH_HELPER"
 sed -n '/^# M01_STAGE_RECEIPT_READER_BEGIN$/,/^# M01_STAGE_RECEIPT_READER_END$/p' "$SCRIPT_PATH" | sed '1d;$d' > "$PY_HELPER"
+chmod 644 "$PY_HELPER"
 cat >> "$PY_HELPER" <<'PY'
 print(read("oracle-stage.log"))
 PY
