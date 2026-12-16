@@ -1,0 +1,17 @@
+test_child_runner_compiles_and_checks_sealed_marker_and_source_hash (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_child_runner_compiles_and_checks_sealed_marker_and_source_hash) ... ok
+test_duplicate_receipt_fields_are_rejected (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_duplicate_receipt_fields_are_rejected) ... ok
+test_missing_root_receipt_is_rejected (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_missing_root_receipt_is_rejected) ... ok
+test_phase_acceptance_is_bound_to_the_root_sealed_source_hash (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_phase_acceptance_is_bound_to_the_root_sealed_source_hash) ... ok
+test_source_hash_file_tampering_is_rejected (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_source_hash_file_tampering_is_rejected) ... ok
+test_source_hash_must_match_root_receipt (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_source_hash_must_match_root_receipt) ... ok
+test_source_hash_symlink_is_rejected (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_source_hash_symlink_is_rejected) ... ok
+test_stage_log_must_match_root_receipt_digest (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_stage_log_must_match_root_receipt_digest) ... ok
+test_symlink_marker_is_rejected_even_when_target_is_regular (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_symlink_marker_is_rejected_even_when_target_is_regular) ... ok
+test_user_owned_marker_is_rejected_even_with_expected_bytes (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_user_owned_marker_is_rejected_even_with_expected_bytes) ... ok
+test_valid_root_sealed_receipt_and_log_pass (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_valid_root_sealed_receipt_and_log_pass) ... ok
+test_wrong_expected_source_hash_cannot_publish_phase_acceptance (test_m05_r3_stage_acceptance_guard.StageAcceptanceGuardTests.test_wrong_expected_source_hash_cannot_publish_phase_acceptance) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.147s
+
+OK
