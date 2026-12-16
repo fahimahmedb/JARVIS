@@ -56,6 +56,25 @@ class ExecutableIntegrityTests(unittest.TestCase):
     def test_private_executable_accepted(self):
         self.assertEqual(self.transport(self.safe_exe)._remaining, 1)
 
+    def test_foreign_machine_elf_refused_before_spawn(self):
+        expected_machine = {"x86_64": 62, "aarch64": 183}.get(os.uname().machine)
+        if expected_machine is None:
+            self.skipTest("requires a supported Linux ELF64 architecture")
+        raw = bytearray(self.safe_exe.read_bytes())
+        if raw[:4] != b"\\x7fELF" or raw[4] != 2 or raw[5] != 1:
+            self.skipTest("requires an ELF64 little-endian executable fixture")
+        foreign_machine = 183 if expected_machine == 62 else 62
+        struct.pack_into("<H", raw, 18, foreign_machine)
+        binary = self.root / "gh-foreign-machine"
+        binary.write_bytes(raw)
+        binary.chmod(0o700)
+        self.assert_refused_before_spawn(binary)
+
+    def test_unknown_host_architecture_refused_before_spawn(self):
+        with patch("jarvis.github_document.os.uname",
+                   return_value=types.SimpleNamespace(machine="riscv64")):
+            self.assert_refused_before_spawn(self.safe_exe)
+
     def test_shebang_script_refused_before_spawn(self):
         tmp = Path(tempfile.gettempdir())
         if (os.getuid() != 0 or not hasattr(os, "lchown")
