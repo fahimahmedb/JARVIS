@@ -1,0 +1,111 @@
+{
+  "sourceCommit": "15cb6055e8ebbd66babae03adf1b0922c7141be9",
+  "sourceBlob": "25a1ad00de6e38a82f6a256d6e97add2156c831f",
+  "planCommit": "af04e0156e9c7fd72e4148843f19c1ff6b470982",
+  "planBlob": "6e216471e3a36069bbaf7b47369769e5974c5c4a",
+  "inputBlob": "ae4ddbb20401d9339945736557322e719fdae984",
+  "engine": "V8 functions scratch",
+  "status": "PASS_SCOPE",
+  "result": {
+    "passed": 8,
+    "tests": [
+      "30 unique mission-repetition identities",
+      "each row is six unique valid labels",
+      "identical count 3 per seed for both labels",
+      "identical pooled success count 9",
+      "different exact robust intersections",
+      "robust point contrast 10 pp while direct condition effect is absent by construction",
+      "constant success control",
+      "constant by position with one failed repetition control"
+    ],
+    "mask": [
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "A": {
+      "label": 0,
+      "bySeed": [
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          2,
+          5,
+          8
+        ],
+        [
+          2,
+          4,
+          8
+        ]
+      ],
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "robust": [
+        2,
+        8
+      ],
+      "robustCount": 2,
+      "pooled": 9
+    },
+    "B": {
+      "label": 2,
+      "bySeed": [
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          1,
+          4,
+          7
+        ],
+        [
+          0,
+          4,
+          6
+        ]
+      ],
+      "counts": [
+        3,
+        3,
+        3
+      ],
+      "robust": [
+        4
+      ],
+      "robustCount": 1,
+      "pooled": 9
+    },
+    "robustPointContrast": 0.1,
+    "scope": "Constructed order nuisance, no direct condition effect, no real model/estimate; not a new experimental design."
+  }
+}
