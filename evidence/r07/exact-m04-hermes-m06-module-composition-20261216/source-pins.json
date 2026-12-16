@@ -1,0 +1,193 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "branch": "support/r07-exact-m04-hermes-m06-module-composition-20261216",
+  "base_main": {
+    "sha": "eff2cf4c40ff88b32f75545bfcef0627fe662935",
+    "etat_blob": "c03319383498377e2972295cf7807fcaa291c6c6"
+  },
+  "current_main_at_reconciliation": {
+    "sha": "fe6487e60e85ff9986e81048d48b505b9722acd1",
+    "etat_blob": "a4076c7f386427c6ff05ba88139e7dd4415b21d8"
+  },
+  "main_delta_after_branch_base": {
+    "ahead_by": 7,
+    "changed_paths": [
+      "ETAT.md",
+      "evidence/m06/r07-m03-scope-consumer-review-20261216/RECEIPT.md"
+    ],
+    "product_source_changes": 0,
+    "action": "No rebase; evidence-only branch; tested source pins unchanged."
+  },
+  "source_snapshot_main": "488a80de47675f3c0417a439c7649a3936df4e3b",
+  "main_delta_from_source_snapshot": {
+    "to": "fe6487e60e85ff9986e81048d48b505b9722acd1",
+    "changed_paths": [
+      "ETAT.md",
+      "evidence/m06/r07-m03-scope-consumer-review-20261216/RECEIPT.md"
+    ],
+    "product_source_changes": 0
+  },
+  "primary_execution": {
+    "source": "Recovered from prior R07 remote tool history; not a new test by this relay.",
+    "timestamp_local": "2026-12-16 02:59:01 CET",
+    "timestamp_utc": "2026-12-16T01:59:01Z",
+    "pid": 87620,
+    "command": "python3 -I -B -S integrated_exact_m04_m06.py",
+    "runtime": "CPython 3.13.7 (checked after execution)",
+    "os": "macOS / Darwin",
+    "uid": 501,
+    "duration_ms": 554,
+    "process_status": "process_exit",
+    "numeric_exit_code": "NOT_EXPOSED_BY_TOOL",
+    "stdout_text_bytes": 2657,
+    "result": "PASS_SCOPE_EXACT_M04_HERMES_M06_MODULES"
+  },
+  "relay_recheck": {
+    "timestamp_local": "2026-12-16 03:13:16 CET",
+    "same_script_sha256": "c38b0253c0fb001a6cae414ee1e158e3d7acd6647122ef31b01c957447402382",
+    "same_result": true,
+    "counted_as_new_test": false
+  },
+  "local_hash_verification": {
+    "initial_after_run": "2026-12-16 03:01:20–03:01:27 CET",
+    "relay_recheck": "2026-12-16 03:13:05 CET",
+    "result": "All 14 listed files match their Git blob IDs and SHA-256 values."
+  },
+  "m04_controller_candidate": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "path": "jarvis/m04_controller.py",
+    "git_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+    "sha256": "27effdd6298bcac41bd3b8f6982b3d250e2a5e44d6b6e5c0318777884ef91ed9",
+    "current_main_controller_blob": "044a820bccb84ff87db9744c21e6953feddf1538",
+    "status": "Unmerged owner candidate; not promoted."
+  },
+  "hermes_upstream": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "files": [
+      {
+        "path": "tools/registry.py",
+        "git_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+        "sha256": "6589558de2ccc474d7668315ba98f121f5084ec7ff504b61e6ab96c16c856942"
+      },
+      {
+        "path": "tools/arg_validation.py",
+        "git_blob": "d1084f91c1c7c5f24e129d0b8a407d164aa27288",
+        "sha256": "6bdcc9f422801ac4a9102da1493bd063973e3f8e3cf804f2e3da573881ea4567"
+      }
+    ]
+  },
+  "jarvis_modules": [
+    {
+      "path": "jarvis/core.py",
+      "git_blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "sha256": "3e7fa8fac0a0504e6c7b0d35cbdb3e242588586ecdb8d5702e89539386d4e41d"
+    },
+    {
+      "path": "jarvis/model.py",
+      "git_blob": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+      "sha256": "e28b85bc8af76afd763b6edfabb6eb13f4a51a09d4e1c2066aec71743416a984"
+    },
+    {
+      "path": "jarvis/memory.py",
+      "git_blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+      "sha256": "58ce8fc047babfafd6eebfd9b65273600d0a4e2fc79929a1f0c89e6b63b9c673"
+    },
+    {
+      "path": "jarvis/github_document.py",
+      "git_blob": "13b895e77c469aac565068a063cf4ee0d8c9cd27",
+      "sha256": "f901edc5f9aa19c5b98814fb1c305ceb8e20948fd536f3641ae8ac539af9d5ed"
+    },
+    {
+      "path": "jarvis/hermes_document.py",
+      "git_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+      "sha256": "0a2ab05b9bf292bf24c11aa9c64c88c5d3486d3d6af7309c165139edfbe51abd"
+    }
+  ],
+  "m06_modules": [
+    {
+      "path": "tools/recovered_skill_guards.py",
+      "git_blob": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
+      "sha256": "fa25e940718007c7cee09159c11e91cf5520c5cadd2321d716a018f88461d179"
+    },
+    {
+      "path": "tools/m06_l10_receipt_dev.py",
+      "git_blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+      "sha256": "175ae20e5ec9930a33d3075cb226c4bfed1831d9bc6d294f236b21cfb38d8182"
+    },
+    {
+      "path": "tools/m06_l10_transferred_receipt_dev.py",
+      "git_blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+      "sha256": "5f1289a5d156e37a3a8ba61328e2509a12b5148cbe2e987ba9fe981c36542ba7"
+    },
+    {
+      "path": "tools/m06_l10_native_find_dev.py",
+      "git_blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+      "sha256": "322b551a1b75747ac2bd4c5ffa029e65450b2099d5f94ddaa05d7786d54fdc16"
+    }
+  ],
+  "citation_helper": {
+    "manifest": {
+      "path": "deploy/hermes/upstream-reference/MANIFEST.json",
+      "git_blob": "f74b68036915ae1d359068860e4eebada03d9fe6",
+      "sha256": "33e4c67915c4e7002ca67b6d534ed8427c0722517dcf249e4f7707548b21641c"
+    },
+    "source": {
+      "path": "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py",
+      "git_blob": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+      "sha256": "0c216e29e092faedcaa1ebae129db15dfc100465169490704b3628446db96788"
+    }
+  },
+  "witness": {
+    "path": "evidence/r07/exact-m04-hermes-m06-module-composition-20261216/integrated_exact_m04_m06.py",
+    "git_blob": "0e0b59535a265a0f9f44d7674129b3ff3eaaa723",
+    "sha256": "c38b0253c0fb001a6cae414ee1e158e3d7acd6647122ef31b01c957447402382",
+    "bytes": 15795
+  },
+  "terminal": {
+    "path": "evidence/r07/exact-m04-hermes-m06-module-composition-20261216/terminal.log",
+    "git_blob": "aacb3ea234a692ed7442cee97ca6306427c7b67c",
+    "encoding": "UTF-8 tool-history transcript",
+    "bytes": 2696,
+    "source": "Prior R07 run at 02:59:01 CET; numeric exit code not exposed."
+  },
+  "m03_scope_consumer_challenge": {
+    "main": "fe6487e60e85ff9986e81048d48b505b9722acd1",
+    "branch": "m06/r07-m03-scope-consumer-review-20261216",
+    "branch_head": "c16da84f101af95cf2e21863e33185a01d9411c4",
+    "receipt_blob": "2fa6e98fca16c8d1e8625b7c21a9549bddc69de9",
+    "finding": "M03 Store.status/_snapshot and Supervisor.admit_next do not expose m03_scope; M04 candidate compares caller-supplied tuple[1] but does not authenticate tuple origin.",
+    "decision": "BLOCK_F29_TRUSTED_SCOPE_SOURCE_NOT_EXPORTED"
+  },
+  "r07_m03_scope_producer": {
+    "branch": "support/r07-m03-status-m04-scope-20261216",
+    "head": "3b7875f37b0ba39e610d76a698ac1fed37d7358f",
+    "receipt_blob": "f46efc319e181f20aa87ad7ae7cf1a1ac135c814",
+    "witness_blob": "05d11d9aa389c875e40c417ba94ffc7ffd9d4a2f",
+    "terminal_blob": "ad24c4719a0c04b0a016840e39e26036bc033683"
+  },
+  "exercised_modules": [
+    "jarvis.core",
+    "jarvis.model",
+    "jarvis.memory",
+    "jarvis.github_document",
+    "jarvis.hermes_document",
+    "jarvis.m04_controller",
+    "tools.recovered_skill_guards",
+    "tools.m06_l10_receipt_dev",
+    "tools.m06_l10_transferred_receipt_dev",
+    "tools.m06_l10_native_find_dev",
+    "tools.registry",
+    "tools.arg_validation"
+  ],
+  "shims": [
+    "hermes_constants",
+    "tools.context"
+  ],
+  "synthetic_boundaries": [
+    "M03 scope tuple and current-authority callback",
+    "GhReadOnlyGet replaced by a synthetic GET JSON double"
+  ],
+  "qualification": "Exact relevant modules composed together; not a full package import, not a trusted M03 origin proof, not a live route."
+}

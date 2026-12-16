@@ -1,0 +1,77 @@
+Process started with PID 87620 (shell: /bin/zsh)
+Initial output:
+{
+  "status": "PASS_SCOPE_EXACT_M04_HERMES_M06_MODULES",
+  "exact_modules": [
+    "jarvis.core",
+    "jarvis.model",
+    "jarvis.memory",
+    "jarvis.github_document",
+    "jarvis.hermes_document",
+    "jarvis.m04_controller",
+    "tools.recovered_skill_guards",
+    "tools.m06_l10_receipt_dev",
+    "tools.m06_l10_transferred_receipt_dev",
+    "tools.m06_l10_native_find_dev",
+    "tools.registry",
+    "tools.arg_validation"
+  ],
+  "manifest_pinned_citations_loaded": true,
+  "nominal_receipt": {
+    "source_id": 1,
+    "url": "https://fixture.invalid/synthetic/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/fixture.md",
+    "text_sha256": "8070bdb7811f5ff5737708c388f527fdd24e212db4517d0fd79092f4e11f11b2",
+    "quote": "alpha beta gamma",
+    "scope": "BOUND_TEXT_ONLY",
+    "project": "synthetic",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "path": "fixture.md",
+    "blob": "65acd946ee59ad7c475d45e054504de8e3dbea9c",
+    "line": 2,
+    "context": "alpha beta gamma delta.",
+    "claim_status": "UNKNOWN",
+    "authority_granted": false,
+    "controller_coverage": "COMPLETE_VERIFIED",
+    "model_coverage": "EXCERPTS_ONLY",
+    "quote_visible_in_verified_excerpt": true,
+    "verified_search_query": "alpha",
+    "verified_batch_query_count": 2
+  },
+  "unknown_arg": "REFUSED_BEFORE_TRANSPORT",
+  "duplicate_find_many": "REFUSED_BEFORE_TRANSPORT",
+  "bool_index": "REFUSED_BEFORE_TRANSPORT",
+  "bare_thread": "REFUSED_WITHOUT_SESSION_CONTEXT",
+  "propagated_thread": "PASS_WITH_SESSION_CONTEXT",
+  "escaped_callback": "DOCUMENT_REVOKED",
+  "project_mismatch": "DOCUMENT_CONTROLLER_PROJECT_SCOPE",
+  "entry_revocation": "DOCUMENT_REVOKED",
+  "revocation_during_read": "REFUSED_NO_PROJECTION",
+  "m06_final_revocation": "TRANSFER_AUTHORITY_NOT_CURRENT",
+  "m06_final_current_checks": 8,
+  "transport_constructions": 2,
+  "synthetic_get_calls": 13,
+  "synthetic_blob_reads": 3,
+  "m03_authority": "SYNTHETIC_FIXTURE_ONLY",
+  "transport": "SYNTHETIC_GET_JSON_DOUBLE; actual GitHubDocumentReader",
+  "claim_status": "UNKNOWN",
+  "authority_granted": false,
+  "limits": [
+    "No full package import, no actual GhReadOnlyGet, no network or credential",
+    "M03 scope is a synthetic tuple, not trusted origin proof",
+    "No real project, Oracle, Quant, model, or iPhone path"
+  ]
+}
+
+✅ Process 87620 has finished execution
+
+📊 Timing Information:
+  Exit Reason: process_exit
+  Total Duration: 552ms
+  Time to First Output: 523ms
+  Output Window: 0ms
+
+  Output Events (1 total):
+    [1] +523ms | stdout | 2304b
+       "{\n  "status": "PASS_SCOPE_EXACT_M04_HERMES_M06_MOD"
+
+NUMERIC_EXIT_CODE=NOT_EXPOSED_BY_TOOL
