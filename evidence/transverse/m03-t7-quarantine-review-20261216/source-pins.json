@@ -1,0 +1,43 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "review_scope": "Read-only independent source review of M03 PR #106 STOP/RESUME lease quarantine",
+  "review_base_main": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+  "pr106": {
+    "title": "fix(M03): quarantine ambiguous leases on STOP",
+    "branch": "m03/t7-stop-resume-quarantine-dev-20261216",
+    "head": "7bb978f209510c2dff10c6bcf77f7163f40a169e",
+    "base": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+    "status": "OPEN_DRAFT",
+    "review_count": 0,
+    "inline_comment_count": 0,
+    "compare_current_main": {
+      "ahead_by": 5,
+      "behind_by": 0,
+      "changed_paths": [
+        "evidence/oracle/m03/t7-stop-resume-quarantine-dev-20261216/RECEIPT.md",
+        "evidence/oracle/m03/t7-stop-resume-quarantine-dev-20261216/terminal.log",
+        "evidence/oracle/m03/t7-stop-resume-quarantine-dev-20261216/witness.py",
+        "jarvis/core.py",
+        "tests/test_core.py"
+      ]
+    }
+  },
+  "source_blobs": {
+    "main_core": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "candidate_core": "4d34003bc6218bf993a6ebe2a93743733f6a1cf5",
+    "candidate_tests": "57cc43a41a8cb89f79dcac57ae86bfb9c5503cbe",
+    "dashboard": "f98d86959471532eaa6b1e2e0c7d3be8b6b719ce",
+    "witness": "4c18dd7b5aea2046d32f5fd99a0e663a8921d5f7",
+    "terminal": "6d739f81953c19f3883ed46a9493927939ad358d",
+    "receipt": "a661bbb517e70877793e625ad792347cafd3595f"
+  },
+  "static_observations": {
+    "stop_true": "LEASED -> BLOCK, reason STOP_EFFECT_OUTCOME_UNKNOWN, owner/lease cleared, generation incremented",
+    "finish_guard": "_active requires status LEASED, matching owner/generation, unexpired lease, and no global/project STOP",
+    "unpark": "only PARK with reason CAPABILITY_UNAVAILABLE is restored; BLOCK is not unparked",
+    "lease_expiry": "Store.claim still changes expired LEASED to PENDING when attempts < MAX_ATTEMPTS; BLOCK only at attempt ceiling",
+    "tests_core": "modified but not executed per PR receipt",
+    "reduced_witness": "4/4 PASS, CPython 3.13.5, exit 0; SQLite model only, no product package"
+  },
+  "status": "EVIDENCE_ONLY_NO_M03_CODE_OR_PR_CHANGE"
+}
