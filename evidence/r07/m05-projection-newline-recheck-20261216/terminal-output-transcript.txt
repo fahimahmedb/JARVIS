@@ -1,0 +1,78 @@
+Node: v22.16.0
+Parser bytes: 18900
+Small projection bytes: 1569
+Small projection SHA-1 Git blob: 625dff75b6504ee2163019c08ede64de42f892dc
+Parser SHA-1 Git blob: 52728b0d74aa43760636970346a125f04741cfd2
+Test SHA-1 Git blob: b6477766190615a387c805901fabe0ea4b81242d
+TAP version 13
+# (node:525) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: current M05 parser accepts the prior 52,412-byte / four-segment R07 M04 projection
+ok 1 - current M05 parser accepts the prior 52,412-byte / four-segment R07 M04 projection
+  ---
+  duration_ms: 13.391679
+  type: 'test'
+  ...
+# Subtest: current M05 parser accepts the new four-query M04 binder projection
+ok 2 - current M05 parser accepts the new four-query M04 binder projection
+  ---
+  duration_ms: 0.945251
+  type: 'test'
+  ...
+# Subtest: current M05 two-segment fixture remains accepted by the exact parser
+ok 3 - current M05 two-segment fixture remains accepted by the exact parser
+  ---
+  duration_ms: 9.628534
+  type: 'test'
+  ...
+# Subtest: unknown field on a search preserves summary but closes raw-detail disclosure
+ok 4 - unknown field on a search preserves summary but closes raw-detail disclosure
+  ---
+  duration_ms: 1.801102
+  type: 'test'
+  ...
+# Subtest: unknown field on a match preserves summary but closes raw-detail disclosure
+ok 5 - unknown field on a match preserves summary but closes raw-detail disclosure
+  ---
+  duration_ms: 3.492799
+  type: 'test'
+  ...
+# Subtest: unknown evaluator extension may be summarized but is not eligible for raw-detail disclosure
+ok 6 - unknown evaluator extension may be summarized but is not eligible for raw-detail disclosure
+  ---
+  duration_ms: 0.382399
+  type: 'test'
+  ...
+# Subtest: oversize source is rejected as unknown
+ok 7 - oversize source is rejected as unknown
+  ---
+  duration_ms: 0.302
+  type: 'test'
+  ...
+# Subtest: duplicate query is rejected as unknown
+ok 8 - duplicate query is rejected as unknown
+  ---
+  duration_ms: 0.294
+  type: 'test'
+  ...
+# Subtest: a visible shorter query omitted by the producer is rejected by cross-query consistency
+ok 9 - a visible shorter query omitted by the producer is rejected by cross-query consistency
+  ---
+  duration_ms: 0.62
+  type: 'test'
+  ...
+# Subtest: out-of-range page is rejected as unknown
+ok 10 - out-of-range page is rejected as unknown
+  ---
+  duration_ms: 0.764953
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 475.652795
