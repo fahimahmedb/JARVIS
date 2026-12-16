@@ -10,7 +10,7 @@ import sys
 class Refusal(Exception):
     pass
 
-ID = re.compile(r"[0-9a-f]{64}\\Z")
+ID = re.compile(r"[0-9a-f]{64}\Z")
 
 # Exact validate_escalation slice from PR99 core.py.
 def validate_escalation(value):
