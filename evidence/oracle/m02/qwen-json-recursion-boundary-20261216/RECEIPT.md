@@ -54,7 +54,7 @@ PARK_PR95_SOURCE_PATCH_PENDING : ne pas promouvoir le candidat avant traitement 
 
 ## Contrôle positif de l'adaptateur Hermes synthétique
 
-Addendum [HERMES_ADAPTER_CONTROL_ADDENDUM.md](HERMES_ADAPTER_CONTROL_ADDENDUM.md), blob `0ef186acd26d349405ce0f9764bf5ed8120eb28b` (commit), et artefacts `hermes_adapter_control.py` / `hermes_adapter_control.log`. Les sources exactes M02 (référence blob `1b3de15cbc139af4231f41b84dd816100250bad7`, adaptateur blob `9915f0166dcf2ce071934efd09fc3cf40903a6bc)) ont été testées directement : le chemin nominal reste MATCH_REFERENCE_ONLY sans autorité ; une entrée avec 10 000 niveaux est capturée par `handle()` et retourne BLOCK_INVALID_INPUT. 2/2 assertions PASS. Cela borne le finding à PR95 ; NO_CHANGE_REQUIRED pour l'adaptateur synthétique sur ce point. Ce contrôle n'implique ni registre Hermes natif ni runtime.
+Addendum [HERMES_ADAPTER_CONTROL_ADDENDUM.md](HERMES_ADAPTER_CONTROL_ADDENDUM.md), commit `0ef186acd26d349405ce0f9764bf5ed8120eb28b`, blob `de8aeb7537040695246fa93560d8fff86946ee2d`, et artefacts `hermes_adapter_control.py` / `hermes_adapter_control.log`. Les sources exactes M02 (référence blob `1b3de15cbc139af4231f41b84dd816100250bad7`, adaptateur blob `9915f0166dcf2ce071934efd09fc3cf40903a6bc)) ont été testées directement : le chemin nominal reste MATCH_REFERENCE_ONLY sans autorité ; une entrée avec 10 000 niveaux est capturée par `handle()` et retourne BLOCK_INVALID_INPUT. 2/2 assertions PASS. Cela borne le finding à PR95 ; NO_CHANGE_REQUIRED pour l'adaptateur synthétique sur ce point. Ce contrôle n'implique ni registre Hermes natif ni runtime.
 
 ## Limites et non-actions
 
