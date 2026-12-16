@@ -1,0 +1,59 @@
+{
+  "base": {
+    "main": "48448db134cca242f1c8eb8b6dad60fd7e4c15f9"
+  },
+  "execution": {
+    "RESULTS.json": {
+      "git_blob": "6f039086b6bb6d2651c8ad0ba1920dcbcc1a4968",
+      "sha256": "cba46644a5b6eca9e38c6ed7d8a9d25bc88c854fdac30e2749aec25650172838"
+    },
+    "command": "python -I -B -S witness.py",
+    "exit_code": 0,
+    "python_version": "3.13.5",
+    "stderr_empty": true,
+    "terminal.log": {
+      "git_blob": "e756870dcf5cea2ef12f8c6199add8da165b779c",
+      "sha256": "6a3dfe46ad09e52851de2fff0635c6495bca1482f491b824ed8f5d0e30af5fce"
+    },
+    "witness.py": {
+      "git_blob": "22fa9803383b5cd9cc8e3b995ff9dc362988e080",
+      "sha256": "f45b7fa2febd10dc8cbceac72a81489aee387751a7d8b36d86130843f0159334"
+    }
+  },
+  "preregistration": {
+    "PRE_REGISTERED.json": {
+      "git_blob": "4376b24adbe1137a62bdc3562bfd81dc037b60a9",
+      "sha256": "27b75dae516a22a5e45c7e8c5432ee9f4fb4cf2e1b3fcb2ff5988c81629fea57"
+    },
+    "PRE_REGISTERED.md": {
+      "git_blob": "f76e558bb4fda4d68303294f6877a816665e527f",
+      "sha256": "4955144955b0d688b4d0ac88fd96363cf1710cfdd426f831e69640de827132a9"
+    },
+    "commit": "271b3a8d897de072cd26f82be2322704a1380516"
+  },
+  "source_files": {
+    "research/astra-intelligence/phase2/astra2/reasoning.py": {
+      "fragments": {
+        "fits": {
+          "lines": "128-136",
+          "sha256": "b2defa1f2dd26b3f9fd29731ca5fc99d24bf972c32b432d8379c7b14bcc9f9e5"
+        },
+        "route": {
+          "lines": "139-187",
+          "sha256": "67114944661980670f1097ca0312ad3a5ff268e7c9d13ab76d2a81360539046a"
+        }
+      },
+      "git_blob": "01077c32daca298831cd6ad26a8d795e6fe630c6"
+    },
+    "research/astra-intelligence/phase2/astra2/strategy.py": {
+      "fragments": {
+        "require_natural_label": {
+          "lines": "8-18",
+          "sha256": "31ce20334cddaee429eb632b81122413458e573db9c4afa978bace2d3e7cf805"
+        }
+      },
+      "git_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e"
+    }
+  },
+  "source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4"
+}
