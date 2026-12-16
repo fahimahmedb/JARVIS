@@ -1,0 +1,199 @@
+[Reading last 194 lines (total: 194 lines)]
+
+RUNTIME 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)] 3.50.4 3 macOS-12.7.6-x86_64-i386-64bit-Mach-O
+PIN jarvis/core.py 8d94f837c7c40f39e9478fda6715012883c5c6fe
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN jarvis/supervisor.py 1abc6f00e0433c47b7ce999c20a2a374989b14cb
+PIN tests/test_core.py fccd5edd90bbccb9e13f99ae159a18be4faf4953
+PIN tests/test_supervisor.py 5ee95fe0075f900a2ac626f638e7cb4040e69608
+PIN jarvis/m04_controller.py 066ddd668232ce908fad63fd4a716c544bed9034
+PIN jarvis/hermes_document.py c23e7d688a330862a7617a2e52765e6b1a83c19a
+PIN jarvis/github_document.py 13b895e77c469aac565068a063cf4ee0d8c9cd27
+PIN p1.patch f84936e590f625d967c75014aff4b6e45da11db9
+PIN p2.patch caf72944477b2bc88bdc1479f363effdc19011de
+PIN p3.patch f62bcbd7a21a8be9183f8d1cb02586f0baa77017
+PIN p4.patch a389aeecdaad23733a5ddaa9943ddff1d6a85b2b
+WITNESS_BLOB ddbf40d93cfe56c9cc89a59a81b10682e4604e7c SHA256 66ac984c8e4bf4c034894d4191fe792068391aec2587acea65173df09b72c52d
+patching file jarvis/core.py
+patching file tests/test_core.py
+patching file tests/test_supervisor.py
+patching file jarvis/supervisor.py
+patching file tests/test_supervisor.py
+test_wire_worker_and_single_lease (test_consumer.ProducerContract.test_wire_worker_and_single_lease) ... FAIL
+
+======================================================================
+FAIL: test_wire_worker_and_single_lease (test_consumer.ProducerContract.test_wire_worker_and_single_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/m03-consumer-2nacu4pz/work/tests/test_consumer.py", line 91, in test_wire_worker_and_single_lease
+    self.assertEqual(json.loads(wire),document_page(self.memory.read_document(self.grant,"evidence.txt"),0))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'error': 'DOCUMENT_READ_REFUSED'} != {'commit': '9374e32b88b8327fa408426f44d9d5c[360 chars]a\n'}
+- {'error': 'DOCUMENT_READ_REFUSED'}
++ {'commit': '9374e32b88b8327fa408426f44d9d5c1cbfc642f',
++  'end': 11,
++  'index': 0,
++  'path': 'evidence.txt',
++  'segment_count': 1,
++  'segment_sha256': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee',
++  'source_blob': 'fbbee861521bd5355538b096fa3998541cd33909',
++  'source_bytes': 11,
++  'source_sha256': 'e49c81e2d2f84e259d40e2fb8192f3bcd198b355184845d76d8f58807d0d78ee',
++  'start': 0,
++  'text': 'alpha\nbeta\n'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.974s
+
+FAILED (failures=1)
+RED_EXIT 1
+patching file jarvis/core.py
+test_contention_revokes_consumer_stickily (test_consumer.ProducerContract.test_contention_revokes_consumer_stickily) ... ok
+test_stop_after_binding_denies_even_after_resume (test_consumer.ProducerContract.test_stop_after_binding_denies_even_after_resume) ... ok
+test_stop_after_read_before_projection (test_consumer.ProducerContract.test_stop_after_read_before_projection) ... ok
+test_wire_worker_and_single_lease (test_consumer.ProducerContract.test_wire_worker_and_single_lease) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.421s
+
+OK
+GREEN_EXIT 0 TEMP_REMAINDERS []
+WITNESS_BEGIN
+import json
+import threading
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from contextvars import ContextVar, copy_context
+from types import SimpleNamespace
+from unittest.mock import patch
+from test_supervisor import SupervisorTests
+from jarvis.core import observe
+from jarvis.supervisor import Supervisor
+from jarvis.memory import document_page
+from jarvis.m04_controller import guarded_native_document_controller_from_claim
+
+class RegistryFixture:
+    def __init__(self):
+        self.scope = ContextVar("fixture_scope", default=None)
+        self.entries = {}
+    def current_scope_key(self): return self.scope.get()
+    def get_entry(self, name, scope=None):
+        return self.entries.get((self.scope.get() if scope is None else scope, name))
+    def get_tool_names_for_toolset(self, toolset):
+        return [n for (s,n),e in self.entries.items() if s == self.scope.get() and e.toolset == toolset]
+    def register(self, *, name, scope, override, **kw):
+        key = (scope,name)
+        assert not override and key not in self.entries
+        self.entries[key] = SimpleNamespace(**kw)
+    def snapshot_registration(self, name, scope): return self.entries.get((scope,name))
+    def restore_registration(self, name, *, current, previous, scope):
+        key = (scope,name)
+        if self.entries.get(key) is not current: return False
+        if previous is None: self.entries.pop(key)
+        else: self.entries[key] = previous
+        return True
+
+class NativeFixture:
+    def __init__(self): self.registry = RegistryFixture()
+    def current_session_tool_scope(self): return self.registry.scope.get()
+    @contextmanager
+    def session_tool_scope(self, scope):
+        token = self.registry.scope.set(scope)
+        try: yield
+        finally: self.registry.scope.reset(token)
+
+class ProducerContract(unittest.TestCase):
+    def setUp(self):
+        self.fixture = SupervisorTests("test_derived_grant_nominal_preserves_single_lease_lifecycle")
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.tearDown)
+        self.store = self.fixture.store
+        self.memory, _, _ = self.fixture.create("alpha", two=False)
+        self.sup = Supervisor(self.store,[self.memory])
+        self.assertEqual(self.sup.admit_next()["status"],"ADMITTED")
+        self.lease = self.store.claim("fixture-worker",seconds=60)
+        self.grant,self.claim = self.sup.document_scope_for_lease(self.lease)
+        self.assertIs(self.claim[0],self.lease)
+        self.events = self.store.status()["event_count"]
+        self.native = NativeFixture()
+        self.pool = ThreadPoolExecutor(max_workers=1)
+        self.addCleanup(self.pool.shutdown)
+        self.calls = []
+        self.pause = False
+        self.started = threading.Event()
+        self.release = threading.Event()
+        self.args = {"commit":self.grant.commit,"path":"evidence.txt","index":0}
+    @contextmanager
+    def bound(self):
+        owner = self
+        class LocalReader:
+            def __init__(self,*args,**kw): pass
+            def read_document(self,grant,path):
+                owner.calls.append(threading.get_ident())
+                doc = owner.memory.read_document(grant,path)
+                if owner.pause:
+                    owner.started.set()
+                    if not owner.release.wait(5): raise RuntimeError("fixture wait exceeded")
+                return doc
+        with patch("jarvis.m04_controller.GhReadOnlyGet",return_value=object()), patch("jarvis.m04_controller.GitHubDocumentReader",LocalReader):
+            with guarded_native_document_controller_from_claim(self.sup,self.native,repo="fixture/alpha",grant=self.grant,claim=self.claim,gh=object(),home=object(),token="SYNTHETIC_ONLY_NOT_A_CREDENTIAL",max_calls=4,wall_seconds=10,timeout=.2) as (tool,running):
+                yield self.native.registry.get_entry(tool).handler,running
+    def worker(self,handler):
+        return self.pool.submit(copy_context().run,handler,self.args)
+    def denied(self,wire):
+        self.assertEqual(json.loads(wire),{"error":"DOCUMENT_READ_REFUSED"})
+    def test_wire_worker_and_single_lease(self):
+        with self.bound() as (handler,running):
+            self.denied(self.pool.submit(handler,self.args).result(5))
+            self.assertEqual(self.calls,[])
+            wire = self.worker(handler).result(5)
+            self.assertIs(type(wire),str)
+            self.assertEqual(json.loads(wire),document_page(self.memory.read_document(self.grant,"evidence.txt"),0))
+            self.assertEqual(len(self.calls),1)
+            self.assertNotEqual(self.calls[0],threading.get_ident())
+            self.assertEqual(self.store.status()["event_count"],self.events)
+            escaped = copy_context()
+        self.assertEqual(self.native.registry.entries,{})
+        self.denied(self.pool.submit(escaped.run,handler,self.args).result(5))
+        self.assertEqual(len(self.calls),1)
+        result = self.store.finish(self.lease,observe(self.store.fixtures,self.lease["op"],self.lease["input"]))
+        self.assertEqual(result["status"],"DONE_VERIFIED")
+        self.assertEqual(len(self.store.status()["receipts"]),1)
+    def test_stop_after_binding_denies_even_after_resume(self):
+        with self.bound() as (handler,running):
+            self.store.stop("alpha")
+            self.denied(self.worker(handler).result(5))
+            self.store.stop("alpha",False)
+            self.denied(self.worker(handler).result(5))
+            self.assertEqual(self.calls,[])
+        self.assertEqual(self.store.status()["tasks"][0]["status"],"BLOCK")
+        self.assertEqual(self.store.status()["receipts"],[])
+    def test_stop_after_read_before_projection(self):
+        self.pause = True
+        with self.bound() as (handler,running):
+            future = self.worker(handler)
+            try:
+                self.assertTrue(self.started.wait(5))
+                self.store.stop("alpha")
+            finally:
+                self.release.set()
+            self.denied(future.result(5))
+            self.assertEqual(len(self.calls),1)
+            self.assertFalse(running())
+        self.assertEqual(self.store.status()["receipts"],[])
+    def test_contention_revokes_consumer_stickily(self):
+        with self.bound() as (handler,running):
+            with self.store._scope_gate:
+                self.denied(self.worker(handler).result(5))
+            self.assertTrue(self.claim[1]())
+            self.assertFalse(running())
+            self.denied(self.worker(handler).result(5))
+            self.assertEqual(self.calls,[])
+WITNESS_END
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 6.65s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
