@@ -5,13 +5,83 @@ umask 077
 cd "$(dirname "$0")/.."
 STAGE="$1"
 RELEASE="$2"
+
+validate_stage_receipts() {
+    local stage=$1 parent path owner mode bits name file size
+    parent=$(dirname -- "$stage")
+
+    if [[ ! -d "$parent" || -L "$parent" ]]; then
+        printf 'BLOCK_M01R_STAGE_PARENT_TYPE\n' >&2
+        return 2
+    fi
+    if ! read -r owner mode < <(stat -c '%u %a' -- "$parent"); then
+        printf 'BLOCK_M01R_STAGE_PARENT_STAT\n' >&2
+        return 2
+    fi
+    if [[ "$owner" != 0 && "$owner" != "$EUID" ]]; then
+        printf 'BLOCK_M01R_STAGE_PARENT_OWNER\n' >&2
+        return 2
+    fi
+    bits=$((8#$mode))
+    if (( (bits & 0022) != 0 && (bits & 01000) == 0 )); then
+        printf 'BLOCK_M01R_STAGE_PARENT_UNTRUSTED\n' >&2
+        return 2
+    fi
+
+    for path in "$stage" "$stage/var"; do
+        if [[ ! -d "$path" || -L "$path" ]]; then
+            printf 'BLOCK_M01R_STAGE_DIRECTORY_TYPE\n' >&2
+            return 2
+        fi
+        if ! read -r owner mode < <(stat -c '%u %a' -- "$path"); then
+            printf 'BLOCK_M01R_STAGE_DIRECTORY_STAT\n' >&2
+            return 2
+        fi
+        if [[ "$owner" != 0 && "$owner" != "$EUID" ]]; then
+            printf 'BLOCK_M01R_STAGE_DIRECTORY_OWNER\n' >&2
+            return 2
+        fi
+        bits=$((8#$mode))
+        if (( (bits & 0022) != 0 )); then
+            printf 'BLOCK_M01R_STAGE_DIRECTORY_WRITABLE\n' >&2
+            return 2
+        fi
+    done
+
+    for name in oracle-stage.log oracle-tests.log oracle-model-run.json oracle-model-status.json; do
+        file="$stage/var/$name"
+        if [[ ! -f "$file" || -L "$file" ]]; then
+            printf 'BLOCK_M01R_STAGE_RECEIPT_TYPE:%s\n' "$name" >&2
+            return 2
+        fi
+        if ! read -r owner mode < <(stat -c '%u %a' -- "$file"); then
+            printf 'BLOCK_M01R_STAGE_RECEIPT_STAT:%s\n' "$name" >&2
+            return 2
+        fi
+        if [[ "$owner" != 0 && "$owner" != "$EUID" ]]; then
+            printf 'BLOCK_M01R_STAGE_RECEIPT_OWNER:%s\n' "$name" >&2
+            return 2
+        fi
+        bits=$((8#$mode))
+        if (( (bits & 0022) != 0 )); then
+            printf 'BLOCK_M01R_STAGE_RECEIPT_WRITABLE:%s\n' "$name" >&2
+            return 2
+        fi
+        size=$(stat -c '%s' -- "$file") || {
+            printf 'BLOCK_M01R_STAGE_RECEIPT_SIZE_STAT:%s\n' "$name" >&2
+            return 2
+        }
+        if [[ ! "$size" =~ ^[0-9]+$ ]] || (( size > 4194304 )); then
+            printf 'BLOCK_M01R_STAGE_RECEIPT_SIZE:%s\n' "$name" >&2
+            return 2
+        fi
+    done
+}
 test "$(hostname)" = quant-p0-targer
 test "$(uname -m)" = aarch64
 [[ "$RELEASE" =~ ^[a-f0-9]{40}$ ]]
 [[ "$STAGE" =~ ^/home/ubuntu/jarvis-stage\.[A-Za-z0-9]+$ ]]
-test ! -L "$STAGE"
-test ! -L "$STAGE/var"
-test -d "$STAGE/var"
+validate_stage_receipts "$STAGE"
 
 prepare_run_dir() {
     local base=$1 parent_owner parent_mode parent_bits base_owner base_mode base_bits
@@ -80,15 +150,41 @@ exec > >(tee "$RUN_DIR/oracle-m01r-stage.log") 2>&1
 echo "M01R_STAGE=$PWD RELEASE=$RELEASE"
 echo "M01R_RUN_DIR=$RUN_DIR"
 python3 - "$STAGE" <<'PY'
-import json,re,sys
+# M01_STAGE_RECEIPT_READER_BEGIN
+import json,re,sys,os,stat
 from pathlib import Path
 from datetime import datetime
-p=Path(sys.argv[1])/"var"
+stage=Path(sys.argv[1])
+def trusted_parent(path):
+    try:
+        st=path.lstat()
+    except OSError:
+        raise SystemExit("BLOCK_ORIGINAL_STAGE_PARENT")
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid not in (0,os.geteuid()):
+        raise SystemExit("BLOCK_ORIGINAL_STAGE_PARENT")
+    if (st.st_mode & 0o022) and not (st.st_mode & stat.S_ISVTX):
+        raise SystemExit("BLOCK_ORIGINAL_STAGE_PARENT")
+def trusted_dir(path,label):
+    try:
+        st=path.lstat()
+    except OSError:
+        raise SystemExit("BLOCK_ORIGINAL_STAGE_DIRECTORY:"+label)
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid not in (0,os.geteuid()) or (st.st_mode & 0o022):
+        raise SystemExit("BLOCK_ORIGINAL_STAGE_DIRECTORY:"+label)
+trusted_parent(stage.parent)
+trusted_dir(stage,"STAGE")
+p=stage/"var"
+trusted_dir(p,"VAR")
 def read(name):
     f=p/name
-    if f.is_symlink() or not f.is_file() or f.stat().st_size>4*1024*1024:
+    try:
+        st=f.lstat()
+    except OSError:
+        raise SystemExit("BLOCK_ORIGINAL_RECEIPT:"+name)
+    if not stat.S_ISREG(st.st_mode) or st.st_uid not in (0,os.geteuid()) or (st.st_mode & 0o022) or st.st_size>4*1024*1024:
         raise SystemExit("BLOCK_ORIGINAL_RECEIPT:"+name)
     return f.read_text()
+# M01_STAGE_RECEIPT_READER_END
 log=read("oracle-stage.log")
 for mark in ("RELEASE=dc8309a14c21968cbd645cd1a080ffbfe6e7a050","MODEL_PID=790 LOOPBACK_PORT=8080","MODEL_IDENTITY_PASS","QUANT_WORKERS_QUIESCENT","QUANT_TIMER_RESTORED","STAGE_EXIT=1"):
     assert mark in log.splitlines(),mark
