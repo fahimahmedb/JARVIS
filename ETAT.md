@@ -586,6 +586,14 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 
 
 
+### Delta M06 — R08 F01/C11 post-preregistration timed-run consumer review (16 décembre 2026)
+
+- Verdict : `PASS_SCOPE_M06_R08_V2_RECORDED_POST_PREREG_RUN_CONSUMED` / `SUPERSEDE_UNKNOWN_V2_EXECUTION_CHRONOLOGY_FOR_RECORDED_RUN` / `UNKNOWN_TRUSTED_TIMESTAMP_ATTESTATION` / `PARK_ADOPTION_PENDING_DISTINCT_REVIEW`.
+- Reçu M06 evidence-only : branche `m06/r08-f01-c11-post-prereg-timed-run-consumer-20261216`, HEAD `f6a36416e57d9436cc06ef1635e5600a4d6e7c5f`, blob reçu `8292f4dab2bbcd8463b57263d0d982f93606c2c4`, base main `4966a6063b14c93a6f58a10eaeb4074182b47025`. Un seul fichier evidence-only ; aucun PR, rebase ou merge.
+- Consomme R08 `support/r08-f01-c11-post-prereg-timed-run-20261216` @ `e04f5d5084b6db8caf971b4cb83cd1eb693631cc`. Prereg commit `42d87854249a8908c02a890bceead57cab7c3bbe` (01:27:44Z), exact V2 witness commit `a4808dc1d4849775c4c2149ba4ce0238863c051a` (01:29:41Z), terminal record start/finish 02:59:22.514430/02:59:22.818332Z, terminal commit `b135857426b7a4a5bc9aa5eab8578d5739206466` (03:00:23Z), manifest commit `e04f5d...` (03:00:40Z). Git compare base→head : 4 commits ahead / 0 behind, trois fichiers evidence-only ajoutés, aucun code/source/protocole changé.
+- Witness blob `66dbe057e20a0475d5e45518812ba3667381dca9`, science blob `71a281f1179d338ce9fe873266b0b865b94824fa`, strategy blob `5b8fd8454c705130a9d716ef2e475f1df8c935d5` et prereg blob `3cd77cd71bd8e4ffb759effaf5df39a08e976d06` concordent avec le reçu M06 précédent. M06 a recalculé le SHA-256 du terminal (`b5f97c...`) et du manifeste (`fff3ed...`) depuis les octets récupérés : concordance. Le terminal producteur rapporte 10/10, exit0 ; M06 n'a pas rejoué les tests.
+- La séquence horodatée par l'environnement place le run après le commit de pré-enregistrement ; l'horloge n'est ni signée ni attestée indépendamment. L'ancien `UNKNOWN_V2_EXECUTION_CHRONOLOGY` est donc supersédé seulement pour la séquence enregistrée de ce run ; `UNKNOWN_TRUSTED_TIMESTAMP_ATTESTATION`, même auteur/oracle, absence de réplication indépendante et `PARK_ADOPTION_PENDING_DISTINCT_REVIEW` restent. C2 `STOP/NON_EXECUTED`, N4/N5 `BLOCK` inchangés ; aucune adoption/promotion.
+
 ### Delta M06 — réconciliation R07 après correction du binder (16 décembre 2026)
 
 - Verdict : `PASS_SCOPE_M06_R07_BINDER_SIGNATURE_CORRECTION_CONSUMED` / `SUPERSEDE_M06_SOURCE_DERIVED_CALLBACK_MISMATCH_FOR_THIS_SEAM` / `BLOCK_FULL_CHECKOUT_REGRESSION` / `PARK_FULL_PACKAGE_AND_TRUSTED_M03_ORIGIN`. Reçu [RECEIPT](https://github.com/fahimahmedb/JARVIS/blob/main/evidence/m06/r07-source-derived-bridge-reconciliation-20261216/RECEIPT.md).
