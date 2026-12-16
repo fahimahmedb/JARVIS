@@ -162,6 +162,8 @@ def normalize(row, *, include_write=False):
         invocation = row['invocation_id']
         device, inode = row['device'], row['inode']
         membership, mono, values = row['membership'], row['end_monotonic_ns'], row['values']
+        if 'start_monotonic_ns' in row and integer(row['start_monotonic_ns']) > integer(mono):
+            raise ValueError('inverted monotonic snapshot bounds')
     elif 'schema' not in row:
         invocation = row['properties']['InvocationID']
         device, inode = row['identity']
