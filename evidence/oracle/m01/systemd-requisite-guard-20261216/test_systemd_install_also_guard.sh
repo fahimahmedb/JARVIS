@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-service=${1:?usage: $0 PATH_TO_CANDIDATE_SERVICE}
+service=\${1:?usage: $0 PATH_TO_CANDIDATE_SERVICE}
 test -s "$service"
+command -v systemctl >/dev/null
+version=$(systemctl --version | head -n 1)
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -100,4 +102,50 @@ for fixture in unrelated similar_name commented wrong_section; do
 done
 echo 'UNRELATED_TOKEN_COMMENT_AND_WRONG_SECTION_CONTROLS=4/4_PASS'
 
-printf 'NO_SYSTEMCTL_NO_SERVICE_ACTION_NO_HOST_MUTATION=PASS\n'
+make_root() {
+    local name=$1
+    shift
+    local root="$tmp/root-$name"
+    mkdir -p "$root/etc/systemd/system" "$root/usr/lib/systemd/system"
+    cat > "$root/usr/lib/systemd/system/multi-user.target" <<'UNIT'
+[Unit]
+Description=Synthetic multi-user target
+UNIT
+    cat > "$root/usr/lib/systemd/system/quant-local-model.service" <<'UNIT'
+[Unit]
+Description=Synthetic Quant model unit
+[Install]
+WantedBy=multi-user.target
+UNIT
+    cat > "$root/usr/lib/systemd/system/telemetry.service" <<'UNIT'
+[Unit]
+Description=Synthetic unrelated telemetry unit
+[Install]
+WantedBy=multi-user.target
+UNIT
+    {
+        cat <<'UNIT'
+[Unit]
+Description=Synthetic JARVIS install fixture
+[Install]
+WantedBy=multi-user.target
+UNIT
+        printf '%s\n' "$@"
+    } > "$root/usr/lib/systemd/system/jarvis-oracle.service"
+    systemctl --root="$root" enable jarvis-oracle.service > "$tmp/$name.enable.log" 2>&1
+    local links
+    links=$(find "$root/etc/systemd/system" -type l -printf '%P\n' | sort)
+    local expected=$'multi-user.target.wants/jarvis-oracle.service\nmulti-user.target.wants/quant-local-model.service\nmulti-user.target.wants/telemetry.service'
+    if [[ "$links" != "$expected" ]]; then
+        printf 'FAIL_SYSTEMCTL_ROOT_LINKS_%s\nEXPECTED:\n%s\nACTUAL:\n%s\n' "$name" "$expected" "$links"
+        exit 1
+    fi
+}
+
+# New semantic checks: systemctl --root only writes links inside each temporary tree.
+make_root list 'Also=telemetry.service quant-local-model.service'
+make_root repeated 'Also=telemetry.service' 'Also=quant-local-model.service'
+make_root continued 'Also=telemetry.service \' '    quant-local-model.service'
+echo 'SYSTEMCTL_ROOT_LIST_REPEATED_CONTINUED_ENABLEMENT=3/3_PASS'
+echo "SYSTEMD_VERSION=$version"
+echo 'NO_LIVE_MANAGER_NO_SERVICE_START_NO_HOST_MUTATION=PASS'
