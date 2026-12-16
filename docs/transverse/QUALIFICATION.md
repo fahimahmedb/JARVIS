@@ -25,11 +25,11 @@ Statut initial : PARTIEL — preuves d'outillage en lecture uniquement. Ce docum
 
 Pour chaque test : état NOT_EXECUTED / PASS / FAIL / BLOCK / UNKNOWN ; commande/fixture ou scénario exact, résultat, horodatage réel, cible et preuve. Q04/Q05/Q12/Q18 non exécutés lors de la rédaction. Une réussite locale ne valide pas la production. Ne pas engager d'effet réel simplement pour remplir une case. Une compétence en lecture n'admet pas les mutations. Les incidents réels priment sur la recette exhaustive ; tester les prérequis propres à l'effet. Ne pas modifier les critères gelés du produit.
 
-## Préqualification observée pendant la construction (16 décembre 2026)
-- GitHub : dépôt privé fahimahmedb/JARVIS, permission push indiquée ; main lu au commit 715342880a4d19e0a11e8ceb84bdecfac326f963, tree 33ed514699b1aa6deda3f9bf39cc0e966a60ae2f, issue #21 lue. Q02 lecture PASS, qualification écriture à compléter par relecture du commit final.
-- Desktop Commander : MacBook-Air.lan online, device a49046cc-94c2-4f5c-81a1-95d0fef7d4f3. PID 85016 fini : Darwin, UID 501, ssh/git/python3/gh présents, oci absent du PATH. PID 85037 fini : gh api lecture du tree exact et recherche de chemins. Q03 PASS pour ce chat et cette observation, pas preuve d'accès du titulaire transverse.
+## Préqualification historique du chat de construction (16 décembre 2026 — non transférable)
+- GitHub : dépôt privé fahimahmedb/JARVIS, permission push indiquée ; main lu au commit 715342880a4d19e0a11e8ceb84bdecfac326f963, tree 33ed514699b1aa6deda3f9bf39cc0e966a60ae2f, issue #21 lue. Q02 lecture PASS ; écriture non encore qualifiée à cette date (voir la section de la présente session ci-dessous).
+- Desktop Commander : MacBook-Air.lan online, device a49046cc-94c2-4f5c-81a1-95d0fef7d4f3. PID 85016 fini : Darwin, UID 501, ssh/git/python3/gh présents, oci absent du PATH. PID 85037 fini : gh api lecture du tree exact et recherche de chemins. Q03 PASS pour le chat source et cette observation seulement ; cette preuve n'est pas transférable à une nouvelle session.
 - quant-p0-targer, device 8ceea4d9-4c05-4e47-8030-07f293642676 : annoncé OFFLINE par DC. SSH distant et OCI non testés, Q04/Q05 UNKNOWN. Aucune configuration, stockage, permission, processus existant ou fichier Mac modifié.
-- Q01 et Q06–Q18 : NOT_EXECUTED pour le titulaire. Premier geste après intégration : reprendre incident réel prioritaire dans #21, qualifier uniquement accès requis, réparer si admissible, vérifier reprise. Pas de création de chat.
+- Q01 et Q06–Q18 : NOT_EXECUTED à ce checkpoint historique ; les résultats scoped de la présente session sont consignés ci-dessous. Premier geste après intégration : reprendre incident réel prioritaire dans #21, qualifier uniquement accès requis, réparer si admissible, vérifier reprise. Pas de création de chat.
 
 
 ## Qualification de cette session — 16 décembre 2026
