@@ -29,7 +29,7 @@ No previous test or witness was rerun.
 
 ## Separate concurrent R08 candidate — status not inferred
 
-The branch `support/r08-mixed-cohort-combined-composition-20261216` currently points to `50472edec31201c32ab91903187f9bbaf662c02a` (03:21:49Z). That commit changes only `combined_regression.py`, correcting the Git-blob NUL prefix and newline escapes in the exact-delta assertions. Its `terminal.log` is unchanged by that commit (blob `24085a9ee0a61aef28e0ae6f0e4a35002c87486a`). I found no terminal proving that the corrected harness itself was executed after this fix. Therefore the prior 8/8 is not promoted to a verified result for the current HEAD; current corrected-harness execution is `UNKNOWN`. This lot did not rerun or modify that branch. The previous chat's physical activity remains `UNKNOWN`.
+The branch `support/r08-mixed-cohort-combined-composition-20261216` currently points to `3decad81644b7a81b84af14bbef7fe82922a19c1` (03:22:19Z). Its parent `50472edec31201c32ab91903187f9bbaf662c02a` (03:21:49Z) changes only `combined_regression.py`, correcting the Git-blob NUL prefix and newline escapes in the exact-delta assertions; the current script blob is `ee260230590870b1ba6f9e0706615378f02e3c8e`. The latest documentation commit changes only the receipt. The `terminal.log` remains blob `24085a9ee0a61aef28e0ae6f0e4a35002c87486a`, unchanged across the harness fix. I found no terminal proving that the corrected harness itself was executed after this fix. Therefore the prior 8/8 is not promoted to a verified result for the current HEAD; current corrected-harness execution is `UNKNOWN`. This lot did not rerun or modify that branch. The previous chat's physical activity remains `UNKNOWN`.
 
 ## Method sources
 
