@@ -17,6 +17,8 @@ Commande : `python3 -I -B -S witness.py`
 Interpréteur : CPython `3.13.5`, Linux `6.18.64` x86_64.  
 Exit `0` ; aucune erreur rapportée ; **22 tests réussis, 0 échec**.
 
+Runner exécuté : `witness.py` Git blob `8a3b248b737a80d5defb0c366166156227b7ecfa`, SHA-256 `e6a36dc7419ed7528f38e8ef75fad9745aa8e5a73a0a1b3041e4e34e3b5138b5`. Le readback GitHub correspond aux octets locaux exécutés. Cela lie le contenu, mais pas une custody indépendante : `RUNNER_CUSTODY=LOCAL_HASH_MATCH_ONLY`, attestation tierce `UNKNOWN`. Horodatage réel du run `UNKNOWN` (non fourni par l’outil).
+
 Fragments exacts `calibration` et `require` compilés après vérification SHA-256. Le helper `pool_metrics.py` est un candidat evidence-only ; il agrège les statistiques suffisantes en gardant un dénominateur propre à chaque métrique. Aucun import du package complet, aucune modification du source Astra.
 
 ## Résultat discriminant
@@ -42,6 +44,7 @@ Fixture synthétique, seuil `0.7` :
 - La fonction Astra est correcte sur les lignes qu'elle reçoit : elle calcule Brier sur toutes les lignes, coverage sur toutes les lignes et risk sur les prédictions au-dessus du seuil. Le finding porte sur l'agrégation de résumés par origine avec des dénominateurs différents, pas sur un défaut du code source `calibration`.
 - Le test est synthétique et utilise un fragment source exact, pas un import du package complet ni un test de la version courante sur `main`. Aucun comportement d'un caller de production n'est démontré.
 - Le helper est un candidat d'analyse, pas un schéma produit, une identité d'origine, une preuve d'indépendance ou une intégration. Rejoindre les lignes et appeler `calibration` une fois reste l'alternative la plus simple lorsque les lignes peuvent être conservées.
+- Le main courant `e910ca41122afa64c6fd3915530e737399907c2c` contient maintenant la revue M06 du lot R08 précédent : branche `m06/r08-origin-stratified-estimand-consumer-review-20261216` @ `b998f848533e080cbadbafd89fab2ca4d5b21685`, reçu blob `4fb06efd7e3806a64a4b5c8d7fdbf9eadb0412d3`. M06 confirme le finding de sélection intra-origine, mais garde timestamp/custody UNKNOWN faute de hash runner dans le terminal. Le présent lot ajoute un hash runner vérifié au terminal, sans résoudre l'absence d'attestation indépendante ni l'horodatage.
 - La revue M06 de ce nouveau lot reste à faire ; R08 ne s'auto-qualifie pas et ne décide aucune adoption.
 - Activité de l'ancien chat R08 : `UNKNOWN`. Aucun arrêt exclusif n'est revendiqué.
 
