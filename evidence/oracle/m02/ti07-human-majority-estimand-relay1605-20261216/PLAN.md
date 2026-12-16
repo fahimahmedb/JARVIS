@@ -1,0 +1,9 @@
+# M02 TI07 — diagnostic prospectif de référence humaine
+
+16 décembre 2026. Lot indépendant d'évaluation, pas de qualification. Main ac0f098d81e931ec647296857dd318aac7a87965 ; PR5 ouverte/draft, HEAD bff2ee0cd8ada57276f949162111e1b838d908d3, annexe blob 4ae4234fcc89dfae7b25ed1ebfc33a3e98b25f10, §5. Stratégie canonique c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0. Aucun résultat de corpus ni modèle utilisé.
+
+Question : la réussite majoritaire de trois humains est-elle interchangeable avec la réussite d'un humain tiré au hasard ? Le diagnostic doit distinguer référence collective, individu, dépendance intramission et notation par reviewers. Ne pas modifier le choix proposé PR5, marge, seuil, corpus, droit ou statut.
+
+Plan de calcul exact sur fixtures : (1) énumérer les huit triplets de succès binaires IID à p=4/5 et comparer probabilité individuelle/majorité à la formule 3p²-2p³ ; (2) construire deux lois échangeables avec mêmes marges 4/5 mais différentes dépendances, vérifier masse totale, toutes marges et majorité ; (3) comparer un candidat hypothétique fixe de probabilité 17/20 avec chacune des cibles ; (4) énumérer les lois de K=nombre de réussites avec masses multiples de 1/10, somme 1 et E[K]=12/5 ; vérifier bornes analytiques 7/10 <= P(K>=2) <= 1 et atteinte des deux ; (5) contrôle IID p=1/2, 0,1. Toutes les valeurs sont illustratives, pas des résultats N4/N5. Oracle séparé : somme exacte des masses, inégalité E[K]<=1+2 P(K>=2), borne supérieure triviale. Aucun intervalle ni test de qualification revendiqué. Si cible différente change le signe de comparaison, consigner le choix prospectif à figer, sans proposer de remplacer le contrat actuel.
+
+Ancien fil physique UNKNOWN ; recherche branches/commits majority sans correspondance, pas de rejeu identifié. Calcul local isolé, aucun runtime, C2, corpus réel/masqué, lot refusé, Oracle, Quant, projet réel, service, coût, permission ou activation. Aucun merge ni changement de main/ETAT.
