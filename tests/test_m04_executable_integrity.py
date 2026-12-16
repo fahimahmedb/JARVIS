@@ -61,7 +61,7 @@ class ExecutableIntegrityTests(unittest.TestCase):
         if expected_machine is None:
             self.skipTest("requires a supported Linux ELF64 architecture")
         raw = bytearray(self.safe_exe.read_bytes())
-        if raw[:4] != b"\\x7fELF" or raw[4] != 2 or raw[5] != 1:
+        if raw[:4] != b"\x7fELF" or raw[4] != 2 or raw[5] != 1:
             self.skipTest("requires an ELF64 little-endian executable fixture")
         foreign_machine = 183 if expected_machine == 62 else 62
         struct.pack_into("<H", raw, 18, foreign_machine)
