@@ -305,10 +305,14 @@ def bind_document_tool(native, *, scope: str, grant: DocumentGrant,
             or (result_reader is not None and not callable(result_reader))):
         raise Refusal("NATIVE_DOCUMENT_BINDING_INVALID")
     registry = native.registry
+    if not callable(getattr(registry, "restore_registration", None)):
+        raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
     if scope == registry.current_scope_key():
         raise Refusal("NATIVE_DOCUMENT_SCOPE_NOT_SESSION")
     paths = dict(grant.sources)
     active = False
+    owned_entry = None
+    owns_entry = False
 
     def allowed():
         return (active and native.current_session_tool_scope() == scope
@@ -355,15 +359,23 @@ def bind_document_tool(native, *, scope: str, grant: DocumentGrant,
             registry.register(name=TOOL_NAME,toolset=TOOLSET,schema=schema,
                               handler=handler,scope=scope,override=False,
                               max_result_size_chars=104857,execution_timeout=35.0)
-            entry=registry.snapshot_registration(TOOL_NAME,scope=scope)
-            if entry is None or entry.handler is not handler:
+            owned_entry=registry.snapshot_registration(TOOL_NAME,scope=scope)
+            if (owned_entry is None or owned_entry.handler is not handler
+                    or owned_entry.toolset != TOOLSET or owned_entry.schema is not schema):
                 raise Refusal("NATIVE_DOCUMENT_REGISTRATION_REFUSED")
+            owns_entry=True
             active=True
             yield TOOL_NAME
         finally:
             active=False
-            entry=registry.snapshot_registration(TOOL_NAME,scope=scope)
-            if entry is not None and entry.handler is handler:
-                registry.deregister(TOOL_NAME,scope=scope)
+            current_entry=registry.snapshot_registration(TOOL_NAME,scope=scope)
+            if current_entry is not None:
+                if not owns_entry or current_entry is not owned_entry:
+                    raise Refusal("NATIVE_DOCUMENT_CLEANUP_CONFLICT")
+                # CAS only the exact ToolEntry originally registered by this binder.
+                if registry.restore_registration(
+                    TOOL_NAME, current=owned_entry, previous=None, scope=scope
+                ) is not True:
+                    raise Refusal("NATIVE_DOCUMENT_CLEANUP_CONFLICT")
                 if registry.snapshot_registration(TOOL_NAME,scope=scope) is not None:
                     raise Refusal("NATIVE_DOCUMENT_CLEANUP_FAILED")
