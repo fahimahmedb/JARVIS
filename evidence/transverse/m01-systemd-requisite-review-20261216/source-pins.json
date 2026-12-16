@@ -1,0 +1,55 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "review_scope": "Read-only independent review of M01 PR #101 direct systemd dependency semantics",
+  "review_base_main": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+  "pr101": {
+    "branch": "m01/systemd-requisite-guard-20261216",
+    "head": "bc6d8b8f2929a4e708b822c7e447108290ced89e",
+    "base": "8066db88b244ffcc6cfc25a9bd2bf96dd130f06a",
+    "state": "OPEN_DRAFT",
+    "mergeable": false,
+    "mergeable_state": "dirty",
+    "compare_current_main": {
+      "ahead_by": 8,
+      "behind_by": 76,
+      "merge_base": "8066db88b244ffcc6cfc25a9bd2bf96dd130f06a",
+      "changed_paths": [
+        "ETAT.md",
+        "deploy/systemd/jarvis-oracle.service",
+        "evidence/oracle/m01/systemd-requisite-guard-20261216/RECEIPT.md",
+        "evidence/oracle/m01/systemd-requisite-guard-20261216/stdout.log",
+        "evidence/oracle/m01/systemd-requisite-guard-20261216/test_systemd_requisite_guard.sh"
+      ]
+    }
+  },
+  "unit_source": {
+    "main_service_blob": "e51f3c0b0c79c14136cf5a3c15171c80fdeea22b",
+    "candidate_service_blob": "b3f65fccc6a8e5fd0e68586d4ad6d53a6ac86187",
+    "timer_main_and_candidate_blob": "0e25a087894f8f706ddac059f0e830633ba0b5ed",
+    "changed_directive": "Requires=quant-local-model.service -> Requisite=quant-local-model.service",
+    "preserved_ordering": "After=quant-local-model.service"
+  },
+  "test_evidence": {
+    "receipt_blob": "ddba79b9593232f21d3a88d48d0a5e6a0a076a1c",
+    "test_blob": "5724c552f43a2b84c587836482d40739348f7bbf",
+    "output_blob": "51eb8b851c47b38752aa7f3255e3d0aab47110bc",
+    "runtime": "systemd 257.9-1~deb13u1",
+    "scope": "scratch-only static policy and parser validation; no systemctl transaction or Oracle runtime"
+  },
+  "authoritative_semantics": {
+    "source": "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit",
+    "version": "systemd 262 documentation",
+    "requires_lines": [
+      187,
+      188,
+      189
+    ],
+    "requisite_lines": [
+      195,
+      198,
+      199
+    ],
+    "verified_claim": "Requires activates the listed unit with the configuring unit; Requisite does not start it and fails if it is not already started; Requisite does not imply ordering, so After is needed"
+  },
+  "status": "EVIDENCE_ONLY_NO_UNIT_OR_ETAT_CHANGE"
+}
