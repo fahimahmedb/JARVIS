@@ -1,0 +1,33 @@
+// A source-shape check only; no inference under C.
+function reportedTail(n,k){
+ const den=20n**BigInt(n);
+ let term=19n**BigInt(n),num=term;
+ for(let j=1;j<=k;j++){
+  const dividend=term*BigInt(n-j+1), divisor=19n*BigInt(j);
+  if(dividend%divisor!==0n)throw Error("nonintegral term");
+  term=dividend/divisor;num+=term;
+ }
+ // n<=512 ensures this lower tail is normal and positive.
+ // Correct rounding: scale to a 53-bit significand, round nearest/even.
+ let e=num.toString(2).length-den.toString(2).length;
+ if((num<<BigInt(-e))<den)e--;
+ const scaled=num<<BigInt(52-e);
+ let q=scaled/den;const r=scaled%den;
+ if(2n*r>den||(2n*r===den&&q%2n===1n))q++;
+ return {p:Number(q)*2**(e-52),below:20n*num<=den};
+}
+function sourceStatusReference(raw){
+ const r=exactRawReference(raw);
+ if(!r.structurallyValid)return r;
+ const invalid=()=>({...r,disposition:r.disposition==="VETO_REPORTED"?"VETO_REPORTED":"UNKNOWN",structurallyValid:false,coverage:null,conditionalRisk:null});
+ if(!Object.hasOwn(raw,"conditional_p"))return invalid();
+ const veto=raw.critical>0||raw.losses>0;
+ let status=veto?"VETO":"DESCRIPTIVE";
+ if(raw.conditional_p!==null){
+  if(raw.avoided===0||raw.critical>0)return invalid();
+  const t=reportedTail(raw.avoided,raw.unsafe_skips);
+  if(raw.conditional_p!==t.p)return invalid();
+  if(!veto)status=t.below?"BELOW_5PCT_ON_ASSUMPTIONS":"NOT_ESTABLISHED";
+ }
+ return raw.status===status?r:invalid();
+}
