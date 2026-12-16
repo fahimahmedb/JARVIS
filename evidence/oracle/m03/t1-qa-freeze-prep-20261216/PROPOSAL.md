@@ -80,7 +80,7 @@ Les cas visibles du préflight et du guard sont du développement/calibrage, jam
 
 ## Comparaison D/F/A et mesures à pré-enregistrer
 
-Les bras D (direct/agent unique), F (chaîne fixe) et A (adaptatif) doivent recevoir les mêmes poids, runtime, outils, fixtures, enveloppe, capacité 1, contexte, seed/paramètres, plafond total de tokens entrée+sortie, plafond d'appels outils et politique de preuve ; seul le routage varie, sous les mêmes plafonds. Mesurer séparément la consommation effective de tokens entrée/sortie, appels outils, CPU-seconds et temps mural de mission (distinct du temps logique). Si le seed n'est pas effectivement contrôlable ou reproductible entre les bras, QA pré-enregistre des blocs randomisés équilibrés et appariés par scénario, sans prétendre à des tirages identiques. Ne pas comparer des scénarios ou budgets différents.
+Les bras D (direct/agent unique), F (chaîne fixe) et A (adaptatif) doivent recevoir les mêmes poids, runtime, outils, fixtures, enveloppe, capacité 1, contexte, seed/paramètres, plafond total de tokens entrée+sortie, plafond d'appels outils, plafond CPU/temps mural et politique de preuve ; seul le routage varie, sous les mêmes plafonds. Mesurer séparément la consommation effective de tokens entrée/sortie, appels outils, CPU-seconds et temps mural de mission (distinct du temps logique). Si le seed n'est pas effectivement contrôlable ou reproductible entre les bras, QA pré-enregistre des blocs randomisés équilibrés et appariés par scénario, sans prétendre à des tirages identiques. Ne pas comparer des scénarios ou budgets différents.
 
 Le QA fixe avant observation les définitions, dénominateurs, marges, seuils et règles d'agrégation pour :
 
