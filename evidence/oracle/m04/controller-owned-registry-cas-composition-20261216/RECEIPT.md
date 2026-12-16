@@ -5,7 +5,7 @@
 ## Canonical base and exact source pins
 
 - New DEV composition branch: m04/controller-owned-registry-cas-composition-20261216.
-- Branch base: main @ a40c9a76508f0b7defc8661a3606370dad1afe4b. Main subsequently advanced to 5f63f5bd0cd122d0abf3af4ef5b627cae0ac81c2 via an M01 documentation commit; no rebase was performed.
+- Branch base: main @ a40c9a76508f0b7defc8661a3606370dad1afe4b. At final verification main is 02f760c83c50a233fc1bc28d3834181e04f21f9d; composition branch is c0385a67bdcc047a21c06d3c48780106e3c95c8e, 20 ahead / 7 behind with merge-base a40c9a76508f0b7defc8661a3606370dad1afe4b. Main-side canonical updates remain separate; no rebase or merge was performed.
 - M04 controller candidate: m04/controller-owned-registry-scope-20261216 @ 21f71a58bce9416c61afd181b92023476bfe75c3; jarvis/m04_controller.py blob be9c32b853a01f267f4903a2d2ca3217d53083fa; maintained lifecycle test blob 5dd42cf924c594c129e59500ac64426c13f14d71.
 - M06 binder candidate: m06/f29-owned-entry-cas-fix-20261216 @ 2101663bb80de57fbfdabaffd86a992ddd7ced3f; jarvis/hermes_document.py blob c23e7d688a330862a7617a2e52765e6b1a83c19a; source receipt blob e83c00bf331d6d45978d60a8155d7594b480f09a.
 - Pinned Hermes registry: NousResearch/hermes-agent @ 750c82d8c6ea29fe0d431cd71d4baef86692eb64; tools/registry.py blob cdb33762d9fdf370ddba65d7f7445e7403ab9d7f. Static inspection confirms register writes under the registry lock and restore_registration performs an identity comparison under that lock.
