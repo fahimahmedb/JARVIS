@@ -1,0 +1,48 @@
+{
+  "artifact": {
+    "branch": "support/r08-origin-inclusion-reporting-contract-20261216",
+    "base_commit": "b3a7da5613deccb6b9f4ebb9757163fce2624b38",
+    "runner_path": "evidence/r08/origin-inclusion-reporting-contract-20261216/witness.py",
+    "runner_git_blob": "3bf6babca10c1600a97ba26f624ef451495b985a",
+    "runner_sha256": "b9b08aa56e76364bf7b4b5e7cd4185da5339ae8c0d343be7474df80730cc4886",
+    "preregistration_path": "evidence/r08/origin-inclusion-reporting-contract-20261216/PRE_REGISTERED.md",
+    "preregistration_git_blob": "8598701c49ea327b1fed9840fc8c2aa95d612c17",
+    "runner_initial_commit_superseded_before_execution": "bb1738fa6064bb3ddbc09105ce0e6045a9a18911",
+    "runner_corrected_commit": "b222cfac42b78d973b850fae1e8c9989f0a87b54",
+    "preregistration_commit": "a1d82cbcb2b89cc16cf0b152a260c60c5d2689ec"
+  },
+  "canonical_sources": {
+    "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "agents_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
+    "etat_blob": "c6181fce137bc2e29bff1dcb66cbcfb857ada89f",
+    "r08_role_blob": "dca4f3642864aa91672afc2a27b417a28858fcbd",
+    "m02_strategy_blob": "c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0"
+  },
+  "prior_evidence": {
+    "r08_origin_stratified_branch": "support/r08-origin-stratified-estimand-sampling-design-20261216",
+    "r08_origin_stratified_head": "9bf305e54ccd05f0f34fd534cce2d9c380aa24c2",
+    "r08_origin_stratified_receipt_blob": "3f2c986c91628e9315a8072f1f99585f7425be25",
+    "m06_prior_review_branch": "m06/r08-independence-family-estimand-consumer-review-20261216",
+    "m06_prior_review_head": "ec11785add706e860b52c0558cc22782072f14c0",
+    "m06_prior_review_receipt_blob": "70d7ae38ab24f307cb63701a07681fe9b1005fbe",
+    "m06_review_of_latest_stratified_r08_receipt": "NOT_FOUND_AT_RECONCILIATION"
+  },
+  "execution": {
+    "command": "python3 -I -B -S /tmp/jarvis-r08-origin-inclusion-witness.py",
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "exit_code": 0,
+    "tests_run": 11,
+    "tests_passed": 11,
+    "tests_failed": 0,
+    "runner_git_blob_verified_before_execution": true
+  },
+  "limits": {
+    "arithmetic_only": true,
+    "probability_source_attested": false,
+    "population_pairwise_positivity_attested": false,
+    "design_adherence_attested": false,
+    "product_integration": false,
+    "production_qualification": false
+  }
+}
