@@ -30,7 +30,7 @@ class Refusal(RuntimeError):
 
 @dataclass(frozen=True)
 class LeaseScope:
-    """Exact M03 LeaseScope source body."""
+    """Typed, in-process project scope backed by one exact active lease."""
     _store: object
     task_id: str
     project: str
@@ -130,6 +130,7 @@ class Store:
         return row
     # Exact M03 Store.scope_for_lease method body from core.py.
     def scope_for_lease(self, lease, expected_project: str) -> LeaseScope:
+        """Bind an active claim to a trusted expected project and expose a fail-closed poll."""
         if (
             type(lease) is not dict
             or not isinstance(lease.get("id"), str)
@@ -177,6 +178,12 @@ class Supervisor:
     # Exact M03 Supervisor.claim_document_scope method body from supervisor.py.
     def claim_document_scope(self, grant, *, owner="supervisor-worker", seconds=30.0,
                              available=("local",)):
+        """Claim only within a trusted grant's project and return M04's guard.
+
+        Trusted in-process controller path only. The caller retains the exact
+        lease for renew/finish and passes only the callback to M04. Never expose
+        the grant, lease, or callback as model/tool arguments.
+        """
         if type(grant) is not DocumentGrant:
             raise Refusal("DOCUMENT_CONTROLLER_CONFIG_INVALID")
         if not any(isinstance(memory, GitMemory) and memory.project == grant.project
