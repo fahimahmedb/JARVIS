@@ -43,5 +43,13 @@
     "existing_reconciliation": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7755966687",
     "candidate_response": "https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7756311266",
     "no_issue_comment_posted_from_this_session": true
+  },
+  "publication_integrity": {
+    "superseded_reproducer_blob": "8408e5bba2771b885bb3a1639874ca661bae8762",
+    "superseded_terminal_blob": "3102b7f754a2aa4457a83aa1b42c57c03812da16",
+    "final_reproducer_blob": "89e8747090014d80dd129c58d99df02097b447f2",
+    "final_terminal_blob": "ca86f9d389e3d271c73b87ccf8a2d439e350657a",
+    "final_branch_head_before_this_note": "d563d85776bc952f6923087e51169b777864f0dd",
+    "note": "Initial content transfer truncation corrected by fast-forward commits; only final blobs are valid."
   }
 }

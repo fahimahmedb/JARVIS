@@ -50,3 +50,8 @@ Un premier brouillon du banc n'a pas atteint les assertions, car le parent du r�
 Avant de considérer le garde suffisant, établir dans un contexte déjà admis l'UID effectif prévu et les propriétaires attendus des répertoires utilisés. Si un appelant privilégié est possible, le garde doit aussi vérifier la confiance du propriétaire (et pas seulement les bits `0022`) ou ancrer la création/ouverture sur un descripteur de répertoire sûr. Ajouter le cas de régression « propriétaire étranger, mode `0755`, appelant privilégié ».
 
 M01 conserve le script, le correctif, l'intégration et la qualification. Aucun code M01, PR #105, main, ETAT, permission, STOP, service, Quant ou runtime modifié par ce challenge. La décision reste `PARK_ORACLE_REPAIR_EXECUTION`.
+
+
+## Correction de publication
+
+Le premier commit de cette branche a publié un `reproducer.sh` tronqué lors du transfert du contenu ; ce blob initial `8408e5bba2771b885bb3a1639874ca661bae8762` est supersédé et ne doit pas être exécuté. Le journal initial est également supersédé. La version finale du reproducer a été réexécutée localement, puis relue depuis GitHub : blob `89e8747090014d80dd129c58d99df02097b447f2`, SHA-256 `9ebed5af41434322911d478063afc6094c49b3f083425fb14c02d41ea25ab17d`. Le terminal final relu est blob `ca86f9d389e3d271c73b87ccf8a2d439e350657a`, SHA-256 `7c550cace56a00fc76cc2f41c3810d9ad101ab1a77edde9661c52dd600d231f6`. Le HEAD courant de la branche est la seule référence de handoff ; aucun résultat n'est attribué aux blobs supersédés.
