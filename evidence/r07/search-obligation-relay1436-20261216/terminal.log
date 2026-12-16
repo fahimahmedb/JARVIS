@@ -1,0 +1,14 @@
+Process started with PID 19742 (shell: /bin/zsh)
+PIN bundle.json 3fc8189f129344e42d4e9ba92990ce71b9ddfb7c
+PIN m05-consultation-summary.ts 920e255b6fe025a6c6880050775bdf6d9957e330
+PIN witness.mjs 04f50826d56fd43450914a5f54eb5f257f829baa
+PASS explicit-returned-zero
+PASS missing-zero-is-no-entry
+PASS missing-positive-is-no-entry
+PASS empty-unknown
+PASS refusal-unknown
+PASS external-set-not-document-coverage
+RESULT 6/6 PASS; request set comparison is test oracle, not existing product gate
+CHILD_EXIT 0
+SCRATCH_REMOVED True
+Process 19742 has finished execution; device MacBook-Air.lan a49046cc-94c2-4f5c-81a1-95d0fef7d4f3 (connector transcription).
