@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from jarvis.core import Store, Refusal, digest, observe
+from jarvis.core import Store, Refusal, LeaseScope, digest, observe
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -160,6 +160,77 @@ with Store(Path(sys.argv[1]), Path(sys.argv[2])) as s:
             self.store.renew(lease, now=123)
         new_lease = self.store.claim("other", now=123)
         self.assertGreater(new_lease["generation"], lease["generation"])
+
+    def test_scope_for_lease_is_typed_and_snapshots_claim(self):
+        self.submit()
+        lease = self.store.claim("scope-worker", seconds=60)
+        scope = self.store.scope_for_lease(lease, "p")
+        self.assertIsInstance(scope, LeaseScope)
+        self.assertEqual(scope.project, "p")
+        self.assertTrue(scope.is_running())
+        lease["project"] = "q"
+        lease["owner"] = "other"
+        lease["generation"] += 1
+        self.assertTrue(scope.is_running())
+        with self.assertRaises(AttributeError):
+            scope.project = "q"
+
+    def test_scope_for_lease_rejects_mutated_project_and_wrong_grant(self):
+        self.submit()
+        lease = self.store.claim("scope-worker", seconds=60)
+        changed = dict(lease)
+        changed["project"] = "q"
+        with self.assertRaisesRegex(Refusal, "M03_SCOPE_GRANT_MISMATCH"):
+            self.store.scope_for_lease(changed, "q")
+        with self.assertRaisesRegex(Refusal, "M03_SCOPE_GRANT_MISMATCH"):
+            self.store.scope_for_lease(lease, "q")
+        stale = dict(lease)
+        stale["generation"] += 1
+        with self.assertRaisesRegex(Refusal, "STALE_OR_STOPPED_LEASE"):
+            self.store.scope_for_lease(stale, "p")
+
+    def test_scope_for_lease_fails_closed_on_live_project_drift(self):
+        self.submit()
+        lease = self.store.claim("scope-worker", seconds=60)
+        scope = self.store.scope_for_lease(lease, "p")
+        self.store.db.execute("INSERT INTO projects(id) VALUES('q')")
+        self.store.db.execute("UPDATE tasks SET project='q' WHERE id=?", (lease["id"],))
+        self.assertFalse(scope.is_running())
+
+    def test_scope_for_lease_fails_closed_on_expiry_and_completion(self):
+        self.submit()
+        lease = self.store.claim("scope-worker", seconds=60)
+        scope = self.store.scope_for_lease(lease, "p")
+        self.store.db.execute("UPDATE tasks SET lease_until=0 WHERE id=?", (lease["id"],))
+        self.assertFalse(scope.is_running())
+
+        self.submit("q", name="b.txt", sha=self.b, expected=1)
+        next_lease = self.store.claim("scope-worker-2", seconds=60)
+        next_scope = self.store.scope_for_lease(next_lease, "q")
+        proposal = observe(self.fixtures, next_lease["op"], next_lease["input"])
+        self.store.finish(next_lease, proposal)
+        self.assertFalse(next_scope.is_running())
+
+    def test_scope_for_lease_stays_revoked_after_project_stop_resume(self):
+        self.submit()
+        lease = self.store.claim("scope-worker", seconds=60)
+        scope = self.store.scope_for_lease(lease, "p")
+        self.store.stop("p")
+        self.assertFalse(scope.is_running())
+        self.store.stop("p", value=False)
+        self.assertFalse(scope.is_running())
+        new_lease = self.store.claim("scope-worker-2", seconds=60)
+        new_scope = self.store.scope_for_lease(new_lease, "p")
+        self.assertTrue(new_scope.is_running())
+
+    def test_scope_for_lease_stays_revoked_after_global_stop_resume(self):
+        self.submit()
+        lease = self.store.claim("scope-worker", seconds=60)
+        scope = self.store.scope_for_lease(lease, "p")
+        self.store.stop()
+        self.assertFalse(scope.is_running())
+        self.store.stop(value=False)
+        self.assertFalse(scope.is_running())
 
     def test_T04_simulated_quota_isolated_and_no_network(self):
         self.submit()
