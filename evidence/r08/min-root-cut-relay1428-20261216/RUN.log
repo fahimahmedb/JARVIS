@@ -1,0 +1,8 @@
+runtime 3.13.5
+grid cases 9604 supported 4153 unsupported 5451
+oracle root subsets checked 11681 cut histogram [(1, 2341), (2, 1680), (3, 132)]
+targeted contrasts 2/2; label permutations 6/6; guards 13/13; upper boundary 1/1
+max boundary states 16384 cut length 8
+elapsed_seconds 0.2689
+PASS_SCOPE_R08_MIN_ROOT_CUT_DEV
+exit=0
