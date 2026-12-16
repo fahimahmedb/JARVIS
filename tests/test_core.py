@@ -189,6 +189,18 @@ with Store(Path(sys.argv[1]), Path(sys.argv[2])) as s:
         with self.assertRaisesRegex(Refusal, "STALE_OR_STOPPED_LEASE"):
             self.store.scope_for_lease(stale, "p")
 
+    def test_scope_for_lease_rejects_malformed_inputs(self):
+        self.submit()
+        lease = self.store.claim("scope-worker", seconds=60)
+        with self.assertRaisesRegex(Refusal, "INVALID_LEASE_SCOPE"):
+            self.store.scope_for_lease({}, "p")
+        with self.assertRaisesRegex(Refusal, "INVALID_LEASE_SCOPE"):
+            self.store.scope_for_lease(lease, "../p")
+        bad_generation = dict(lease)
+        bad_generation["generation"] = True
+        with self.assertRaisesRegex(Refusal, "INVALID_LEASE_SCOPE"):
+            self.store.scope_for_lease(bad_generation, "p")
+
     def test_scope_for_lease_fails_closed_on_live_project_drift(self):
         self.submit()
         lease = self.store.claim("scope-worker", seconds=60)
@@ -197,19 +209,20 @@ with Store(Path(sys.argv[1]), Path(sys.argv[2])) as s:
         self.store.db.execute("UPDATE tasks SET project='q' WHERE id=?", (lease["id"],))
         self.assertFalse(scope.is_running())
 
-    def test_scope_for_lease_fails_closed_on_expiry_and_completion(self):
+    def test_scope_for_lease_fails_closed_on_expiry(self):
         self.submit()
         lease = self.store.claim("scope-worker", seconds=60)
         scope = self.store.scope_for_lease(lease, "p")
         self.store.db.execute("UPDATE tasks SET lease_until=0 WHERE id=?", (lease["id"],))
         self.assertFalse(scope.is_running())
 
-        self.submit("q", name="b.txt", sha=self.b, expected=1)
-        next_lease = self.store.claim("scope-worker-2", seconds=60)
-        next_scope = self.store.scope_for_lease(next_lease, "q")
-        proposal = observe(self.fixtures, next_lease["op"], next_lease["input"])
-        self.store.finish(next_lease, proposal)
-        self.assertFalse(next_scope.is_running())
+    def test_scope_for_lease_fails_closed_after_completion(self):
+        self.submit()
+        lease = self.store.claim("scope-worker", seconds=60)
+        scope = self.store.scope_for_lease(lease, "p")
+        proposal = observe(self.fixtures, lease["op"], lease["input"])
+        self.store.finish(lease, proposal)
+        self.assertFalse(scope.is_running())
 
     def test_scope_for_lease_stays_revoked_after_project_stop_resume(self):
         self.submit()
