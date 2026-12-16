@@ -9,8 +9,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 
-SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\\Z")
-HEX40 = re.compile(r"[0-9a-f]{40}\\Z")
+SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\Z")
+HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 CAPS = {"local", "mac"}
 MAX_ATTEMPTS = 3
 
