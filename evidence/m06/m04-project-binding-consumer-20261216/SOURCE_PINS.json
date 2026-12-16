@@ -1,0 +1,49 @@
+{
+  "review_base": {
+    "main_commit": "72e288963e0be7878a25f4369fcac3222df359e0",
+    "ETAT_blob": "9e036482e3d558ff4ca96a10195a45a774d3bb9f",
+    "main_jarvis_m04_controller_blob": "044a820bccb84ff87db9744c21e6953feddf1538"
+  },
+  "m04_candidate": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "branch_head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "source_commit": "818c6cec17eed67036c3ae216749eecbb2691e5f",
+    "source_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+    "test_commit": "d7b5a8723c6a1e11beebbbbe4d08d4bddf153dbb",
+    "test_blob": "4aca563e93969bab07b9b9713072bf7b6648f237",
+    "receipt_blob": "1c99ad518d92404ac68631d6b9a8078bc75ca69f",
+    "witness_blob": "978c875cb5ae565ea3194738392f830a7617e08c",
+    "witness_sha256": "a8182be06419bbd0df89fbe7830a22efdd2d3cc70dd5148490ef4c642f3646b8",
+    "terminal_blob": "3d322e016b3a4c15d3e95f3c508373bed5eb0279"
+  },
+  "prior_m06_static_crosswalk": {
+    "commit": "f2c1b44a0b9cdfdbf8059e079a21230c0c14b68f",
+    "path": "evidence/m06/f29-find-many-r07-consumer-recheck-20261216/REGISTRY_API_REVIEW.md",
+    "blob": "3a2ca97e6ec4ca6fd5ec244aefdd5153e367511d",
+    "hermes_document_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "hermes_registry_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+    "hermes_constants_blob": "6440f9a8d3b7b474a4adb17c48a1272b184ee1ac"
+  },
+  "coordination": {
+    "last_visible_m06_comment": "7755386252",
+    "prior_m06_task": "R08 G01 consumer reconciliation",
+    "current_review_scope": "M04 project binding function-level evidence only",
+    "prior_chat_physical_activity": "UNKNOWN"
+  },
+  "limits": {
+    "full_checkout_tests_executed": false,
+    "m04_regression_executed": false,
+    "py_compile_only": true,
+    "m04_bridge_native_dispatch": false,
+    "trusted_m03_status_provenance": false,
+    "m03_stop_freshness": false,
+    "model_runtime": false,
+    "Oracle": false,
+    "Quant": false,
+    "live_project": false,
+    "main_source_changed": false,
+    "PR_merged": false,
+    "permissions_changed": false,
+    "STOP_changed": false
+  }
+}
