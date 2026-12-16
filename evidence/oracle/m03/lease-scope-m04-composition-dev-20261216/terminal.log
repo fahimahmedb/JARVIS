@@ -1,0 +1,15 @@
+test_database_project_drift_fails_closed_before_get (__main__.CompositionTests.test_database_project_drift_fails_closed_before_get) ... ok
+test_expired_lease_reclaimed_generation_revokes_old_scope (__main__.CompositionTests.test_expired_lease_reclaimed_generation_revokes_old_scope) ... ok
+test_expiry_observed_by_m04_latch_is_sticky_after_row_extension (__main__.CompositionTests.test_expiry_observed_by_m04_latch_is_sticky_after_row_extension) ... ok
+test_global_stop_refuses_controller_before_transport_creation (__main__.CompositionTests.test_global_stop_refuses_controller_before_transport_creation) ... ok
+test_grant_project_mismatch_refused_before_m04_controller (__main__.CompositionTests.test_grant_project_mismatch_refused_before_m04_controller) ... ok
+test_nominal_claim_scope_to_m04_reader_and_context_cleanup (__main__.CompositionTests.test_nominal_claim_scope_to_m04_reader_and_context_cleanup) ... ok
+test_project_stop_during_inflight_read_revokes_following_calls (__main__.CompositionTests.test_project_stop_during_inflight_read_revokes_following_calls) ... ok
+test_scope_input_malformed_and_stale_generation_refused (__main__.CompositionTests.test_scope_input_malformed_and_stale_generation_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.009s
+
+OK
+
+EXIT=0
