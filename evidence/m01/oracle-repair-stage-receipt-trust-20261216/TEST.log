@@ -1,0 +1,44 @@
+M01 stage receipt trust — helper-only execution log
+Repository: fahimahmedb/JARVIS
+Branch: m01/oracle-repair-stage-receipt-trust-20261216
+Source blob: 3168e059629acbfe4d36a09ba94da095307918f3
+Committed test blob: daa036d63c80708602a3aeecabebf5598ec735e5
+Parent reviewed candidate base: bf8700dd294a21607f097d2582e10ad04cd87556
+Execution environment: local scratch container; runner EUID 0; setpriv caller UID/GID 1000; foreign owner UID 1001.
+Scope: exact helper/reader logic copied into a helper-only fixture; no full repair script execution and no host access.
+Syntax: bash -n passed on the helper-only fixture.
+Committed test_m01_stage_receipt_trust.sh: authored but not executed against the complete repository script in this environment.
+
+PASS_CALLER_OWNED_STAGE_BASH
+PASS_CALLER_OWNED_STAGE_PYTHON
+PASS_ROOT_OWNED_STAGE_BASH
+PASS_ROOT_OWNED_STAGE_PYTHON
+PASS_BASH_REFUSED:foreign-stage-owner
+PASS_PYTHON_REFUSED:foreign-stage-owner
+PASS_BASH_REFUSED:foreign-var-owner
+PASS_PYTHON_REFUSED:foreign-var-owner
+PASS_BASH_REFUSED:foreign-receipt-owner
+PASS_PYTHON_REFUSED:foreign-receipt-owner
+PASS_BASH_REFUSED:foreign-parent-owner
+PASS_PYTHON_REFUSED:foreign-parent-owner
+PASS_BASH_REFUSED:caller-owned-writable-parent
+PASS_PYTHON_REFUSED:caller-owned-writable-parent
+PASS_ROOT_STICKY_PARENT_STAGE
+PASS_ROOT_STICKY_PARENT_PYTHON
+PASS_BASH_REFUSED:group-writable-stage
+PASS_PYTHON_REFUSED:group-writable-stage
+PASS_BASH_REFUSED:group-writable-var
+PASS_PYTHON_REFUSED:group-writable-var
+PASS_BASH_REFUSED:group-writable-receipt
+PASS_PYTHON_REFUSED:group-writable-receipt
+PASS_BASH_REFUSED:stage-symlink
+PASS_PYTHON_REFUSED:stage-symlink
+PASS_BASH_REFUSED:var-symlink
+PASS_PYTHON_REFUSED:var-symlink
+PASS_BASH_REFUSED:receipt-symlink
+PASS_PYTHON_REFUSED:receipt-symlink
+PASS_BASH_REFUSED:receipt-over-4MiB
+PASS_PYTHON_REFUSED:receipt-over-4MiB
+
+RESULT=PASS_M01_STAGE_RECEIPT_TRUST_GUARD
+Checks: 30 PASS, 0 FAIL.
