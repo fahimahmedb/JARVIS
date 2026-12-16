@@ -1,0 +1,25 @@
+{
+  "runner_commit": "7d84a00669afe2a636cc57412f5877c8df8ba348",
+  "runner_blob": "8b615ac3cc215e16195de0abbfe0b772543025b4",
+  "candidate_blob": "db8279be911dbcf1dfa57540f765c552616f212d",
+  "source_blob": "693b6aacec54fe1a2f44d4e08bb64b7b6b2b996b",
+  "sourceSlice": {
+    "start": 71,
+    "end": 1408
+  },
+  "readback_exact": true,
+  "runtime": "V8 code mode; exact function object serialized and read back; extracted original and patched reference compiled for targeted cases",
+  "clock": "UNKNOWN trusted timestamp",
+  "groups": 5,
+  "tests": [
+    "two prior false accepts reproduced and corrected",
+    "critical capacity and missed boundaries",
+    "constructive source-expression witness on five scales",
+    "constructor refuses invalid",
+    "C null p, VETO priority, raw unchanged"
+  ],
+  "constructionCases": 47,
+  "rowsTotal": 6797,
+  "invalid": 7,
+  "scope": "targeted addendum to own reference only, source expressions transcribed, no p/status arithmetic validation, inference, adoption or product qualification"
+}
