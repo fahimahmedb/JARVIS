@@ -1,0 +1,131 @@
+{
+  "synthetic": true,
+  "constant_fee": {
+    "None": 0,
+    "0": 9
+  },
+  "branch": {
+    "execution_authorized": false,
+    "promotion": false,
+    "status": "DEV_ADVICE",
+    "scope": "f09cd87cba23ec5194257fd466cd47d5b626e1d64a146c6358459b5fc32e63e0",
+    "by_commitment": {
+      "A": {
+        "guarantee": 5,
+        "branches": {
+          "0": {
+            "value": 5,
+            "options": [
+              "A"
+            ]
+          },
+          "1": {
+            "value": 10,
+            "options": [
+              "B"
+            ]
+          }
+        },
+        "flexibility": 5
+      },
+      "B": {
+        "guarantee": 9,
+        "branches": {
+          "0": {
+            "value": 9,
+            "options": [
+              "B"
+            ]
+          },
+          "1": {
+            "value": 10,
+            "options": [
+              "B"
+            ]
+          }
+        },
+        "flexibility": 0
+      }
+    },
+    "groups": {
+      "0": [
+        "bad"
+      ],
+      "1": [
+        "good"
+      ]
+    },
+    "certificates": {
+      "0": {
+        "A": {
+          "B": {
+            "execution_authorized": false,
+            "scope": "b236b5d64ac276e2799526270de5646eeef8b6d28037d844e942dfb4cc5b0259",
+            "status": "INFEASIBLE",
+            "prefix": [
+              "DO"
+            ],
+            "late_if_last": {
+              "DO": [
+                "bad"
+              ]
+            }
+          }
+        },
+        "B": {
+          "A": {
+            "status": "FORBIDDEN"
+          }
+        }
+      },
+      "1": {
+        "A": {
+          "B": {
+            "execution_authorized": false,
+            "scope": "76575ab180f2331c00b91af2ab187aef882caff2a694725ae204ff66c8068110",
+            "status": "COMMON_ORDER",
+            "order": [
+              "DO"
+            ],
+            "minimum_slack": {
+              "good": 0
+            }
+          }
+        },
+        "B": {
+          "A": {
+            "status": "FORBIDDEN"
+          }
+        }
+      }
+    },
+    "objective_version": "v1",
+    "snapshot_id": "s1",
+    "signal_id": "market",
+    "unit": "points"
+  },
+  "clocks": {
+    "stats": {
+      "graphs": 800,
+      "common": 237,
+      "optimistic_errors": 94,
+      "envelope_losses": 87,
+      "disagreements": 0
+    },
+    "median_ns": {
+      "worlds": 60351.0,
+      "bound": 33275.5,
+      "certificate": 49945.0
+    }
+  },
+  "comparison": {
+    "stats": {
+      "tables": 300,
+      "commitments": 900,
+      "strict": 176,
+      "disagreements": 0,
+      "unknown_signals": 87
+    },
+    "median_ns": 428607.0
+  }
+}

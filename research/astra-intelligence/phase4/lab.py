@@ -59,3 +59,13 @@ def assignment_copy(patched):
             sys.path.pop(0)
             subprocess.run([*args, "-R", patch], check=True, cwd=work)
             assert (source_dir/"resources.py").read_bytes() == original
+
+
+CANON = "c40178fcf47db9aa1344ee78046975927d12654a"
+M03_DIR = "evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/"
+
+
+def keyed_recourse():
+    return module("m03_keyed_recourse", source(
+        CANON,M03_DIR+"s08-keyed-recourse-dev/m03_keyed_recourse.py",
+        "5df7a56c295822879563129b1e7dee3b43048c2c")).compare_recourse

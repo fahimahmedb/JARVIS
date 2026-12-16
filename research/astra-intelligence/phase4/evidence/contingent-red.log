@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/workspace/astra/research/astra-intelligence/phase4/trial_contingent.py", line 186, in <module>
+    clocks=clocks(rng),comparison=policies(rng)),indent=2))
+           ^^^^^^^^^^^
+  File "/workspace/astra/research/astra-intelligence/phase4/trial_contingent.py", line 100, in clocks
+    separate=all(s10(w) for w in frames.values())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/astra/research/astra-intelligence/phase4/trial_contingent.py", line 100, in <genexpr>
+    separate=all(s10(w) for w in frames.values())
+                 ^^^^^^
+  File "/workspace/astra/research/astra-intelligence/phase4/trial_contingent.py", line 57, in s10
+    return portfolio(w.rows,w.remaining,"DEV",reserve=w.reserve,due=w.due,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/astra/research/astra-intelligence/phase2/astra2/strategy.py", line 51, in portfolio
+    require(len(rows) <= 14 and natural(start) and natural(reserve) and reserve <= budget)
+  File "/workspace/astra/research/astra-intelligence/phase2/astra2/strategy.py", line 10, in require
+    raise ValueError(reason)
+ValueError: unrepresentable

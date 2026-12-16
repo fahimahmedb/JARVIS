@@ -1,0 +1,13 @@
+test_acquired_work_and_obsolete_certificates (test_contingent.CommonOrder.test_acquired_work_and_obsolete_certificates) ... ok
+test_cycle_and_reversed_commitment (test_contingent.CommonOrder.test_cycle_and_reversed_commitment) ... ok
+test_incompatible_hindsight (test_contingent.CommonOrder.test_incompatible_hindsight) ... ok
+test_uncorrelated_envelope_loses_order (test_contingent.CommonOrder.test_uncorrelated_envelope_loses_order) ... ok
+test_missing_is_not_prohibited (test_contingent.KeyedAdvice.test_missing_is_not_prohibited) ... ok
+test_real_consumer (test_contingent.KeyedAdvice.test_real_consumer) ... ok
+test_stale_or_stopped_never_calls_adapter (test_contingent.KeyedAdvice.test_stale_or_stopped_never_calls_adapter) ... ok
+test_unknown_signal_keeps_both_worlds (test_contingent.KeyedAdvice.test_unknown_signal_keeps_both_worlds) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+OK
