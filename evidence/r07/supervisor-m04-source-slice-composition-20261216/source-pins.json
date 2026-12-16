@@ -92,5 +92,15 @@
     "network_or_credentials": false,
     "merge_or_promotion": false
   },
-  "prior_r07_chat_activity": "UNKNOWN; isolated scratch only; no quiescence inferred"
+  "prior_r07_chat_activity": "UNKNOWN; isolated scratch only; no quiescence inferred",
+  "post_run_reconciliation": {
+    "current_main_head_after_publication": "e3d24f655bdb141cc1ce22b7dcad832226e2c17e",
+    "current_etat_blob": "c48fbf3bdde381f456b6b2bebdb6ca850a2dd32e",
+    "compare_from_branch_base": "5f63f5bd0cd122d0abf3af4ef5b627cae0ac81c2",
+    "ahead_by": 5,
+    "behind_by": 0,
+    "changed_paths": ["ETAT.md"],
+    "tested_m03_m04_source_changed_on_main": false,
+    "decision": "No rebase; evidence remains pinned to tested candidate refs and original main base"
+  }
 }
