@@ -1,0 +1,38 @@
+$ python3 --version
+Python 3.13.5
+$ python3 qwen_pr95_deep_json_recursion_probe.py --candidate /path/to/PR95-checkout/tools/qwen_tool_gate.py
+{
+  "assertions": "PASS 2/2",
+  "candidate_git_blob": "91402a43d730c80a4c4a4aa6f157898a72b75329",
+  "candidate_sha256": "a31fb970b3429d0b8893ef1024c9959c9d01d959cdba79b28525b88b87adc50d",
+  "fixture_bytes": 20047,
+  "fixture_depth": 10000,
+  "fixture_sha256": "e8c9e768531e8a1fa438b6345469dbfbccfb835c71c879340616d40f324a62a8",
+  "green": {
+    "exit_code": 2,
+    "output_bytes": 165,
+    "requests": [
+      "/v1/models"
+    ],
+    "result": "STRUCTURED_BLOCK",
+    "verdict": {
+      "cases": [],
+      "reason": "maximum recursion depth exceeded while decoding a JSON array from a unicode string",
+      "status": "BLOCK_QWEN_TOOL_CANARY",
+      "type": "verdict"
+    }
+  },
+  "red": {
+    "exception": "RecursionError",
+    "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string",
+    "output_bytes": 0,
+    "requests": [
+      "/v1/models"
+    ],
+    "result": "UNCAUGHT_RECURSION_ERROR"
+  },
+  "scope": "loopback synthetic metadata; no model, Hermes, Oracle, Quant, C2 or external HTTP",
+  "scratch_git_blob": "9bdafafe0aae5e95a4bcf35544f2454ac0a04842",
+  "scratch_only_change": "add RecursionError to run() exception tuple",
+  "scratch_sha256": "75ba6c0dc3acacbb0e018bc2b625da6e9f1d1ae131227bff7d3f1dec36f7d04f"
+}
