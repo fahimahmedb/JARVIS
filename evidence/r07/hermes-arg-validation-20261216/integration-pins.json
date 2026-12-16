@@ -1,0 +1,118 @@
+{
+  "related_branch": "support/r07-hermes-arg-validation-20261216",
+  "branch_base": {
+    "sha": "1bd73702ba8a622f3626773f309a7bc0490bb520",
+    "etat_blob": "b18f737d436a9249d0d9ef293cb5747251a6fde2"
+  },
+  "current_main": {
+    "sha": "8bf43621f2197ae21243095cba33465b35ec1de2",
+    "delta_from_base": {
+      "files": [
+        "ETAT.md"
+      ],
+      "additions": 43,
+      "deletions": 0
+    }
+  },
+  "compare_before_addendum": {
+    "branch_ahead": 4,
+    "branch_behind": 9,
+    "decision": "NO_REBASE_REQUIRED_ETAT_ONLY"
+  },
+  "hermes": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "files": [
+      {
+        "path": "tools/registry.py",
+        "blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+        "local_sha256": "0c4a43375329ef0d6dcb4702376846e314fcd4a8189e668807ada4e2d9b824fc"
+      },
+      {
+        "path": "tools/arg_validation.py",
+        "blob": "d1084f91c1c7c5f24e129d0b8a407d164aa27288",
+        "local_sha256": "e3b7d42c69927fb93dad3025298be28ebb317f87ee0ea79fa3ff7f04e9ae3293"
+      }
+    ]
+  },
+  "jarvis": {
+    "m04_controller": {
+      "ref": "m04/controller-m03-project-binding-20261216",
+      "path": "jarvis/m04_controller.py",
+      "blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56"
+    },
+    "m04_binder": {
+      "ref": "main",
+      "path": "jarvis/hermes_document.py",
+      "blob": "e77afaed5b0722eb708af82a577d1851cda19d8b"
+    },
+    "m06_verifier": {
+      "ref": "main",
+      "path": "tools/m06_l10_native_find_dev.py",
+      "blob": "b378c99e4814f1982f9f681756fd27730f98653a"
+    },
+    "other_pins_rechecked": [
+      {
+        "path": "jarvis/core.py",
+        "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601"
+      },
+      {
+        "path": "jarvis/memory.py",
+        "blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
+      },
+      {
+        "path": "tools/m06_l10_receipt_dev.py",
+        "blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8"
+      },
+      {
+        "path": "tools/m06_l10_transferred_receipt_dev.py",
+        "blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a"
+      },
+      {
+        "path": "tools/recovered_skill_guards.py",
+        "blob": "33bf7ffaeac5e7147f5584022d64919c3bed4c21"
+      }
+    ]
+  },
+  "prior_r07": {
+    "source_derived_branch": "support/r07-m03-m04-m06-source-derived-bridge-20261216",
+    "head": "e3e0950b25798f1c51838b90c14c9d840c1debcf",
+    "receipt_blob": "c02600ace5f5f8f2608d8b97f04313a1d9d6a29c",
+    "hermes_boundary_branch": "support/r07-hermes-dispatch-argument-boundary-20261216"
+  },
+  "execution": {
+    "device": "MacBook-Air.lan",
+    "runtime": "CPython 3.13.7",
+    "command": "python3 -I -B -S /tmp/jarvis-r07-hermes-arg-validation-20261216/integrated_exact_registry.py",
+    "process_id": 86376,
+    "duration_ms": 265,
+    "stdout_bytes": 1872,
+    "stderr_bytes": 0,
+    "numeric_exit_code": "not exposed",
+    "script_sha256": "b10d02c7b91725770bf4f134917d5867e9cbb110a61fa230159996eaa7a3acc4",
+    "terminal_sha256": "5da6ec44d1e3b561d287bd2d6021db6da5df88f587763e83aa164ad1b6679e80"
+  },
+  "results": {
+    "direct_signature": "REFUSED_TYPE_MISMATCH_BEFORE_READ",
+    "bare_thread": "REFUSED_WITHOUT_CONTEXT",
+    "propagated_thread": "PASS_WITH_CONTEXT",
+    "project_mismatch": "REFUSED_BEFORE_TRANSPORT",
+    "unknown_m03_guard": "REFUSED_BEFORE_TRANSPORT",
+    "escaped_callback": "REFUSED",
+    "sticky_revoke": "PASS_NO_READ",
+    "revocation_during_read": "REFUSED_NO_PROJECTION",
+    "final_m06_revocation": "REFUSED_AT_FINAL_GATE",
+    "authority_checks": 10,
+    "transport_construction": 1,
+    "reader_reads": 1,
+    "claim_status": "UNKNOWN",
+    "authority_granted": false
+  },
+  "finding": "dynamic_schema_overrides exception bypasses generic refusal and reaches handler; M02 review required",
+  "no_actions": [
+    "no product code change",
+    "no main/ETAT/consumer branch change",
+    "no STOP/admission/permission/activation/cost change",
+    "no real project/network/credentials/Oracle/Quant/iPhone"
+  ]
+}
