@@ -1,0 +1,17 @@
+Execution context: isolated Python analysis kernel
+Python: 3.13.5
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+systemctl: /usr/bin/systemctl
+systemd: 257 (257.9-1~deb13u1)
+Process ID: 317
+
+Command:
+systemctl --root=<temporary-root> enable jarvis-oracle.timer
+
+Exit code: 0
+Created links:
+- timers.target.wants/jarvis-oracle.timer
+- multi-user.target.wants/quant-local-model.service
+
+Observed: quant_enabled=True
+No live manager, service start, host unit, Oracle, or Quant service touched.
