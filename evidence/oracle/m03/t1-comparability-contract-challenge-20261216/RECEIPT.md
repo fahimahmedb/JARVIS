@@ -72,3 +72,16 @@ Le titulaire M03 a appliqué la correction minimale à la proposition existante,
 Contrôle statique post-correction, exécuté sur le blob exact récupéré : seed/paramètres, plafond tokens entrée+sortie, plafond d'appels outils, CPU-seconds/temps mural, runtime/outils/fixtures, capacité 1, politique de preuve et stratégie de randomisation de repli sont tous explicités. Les mesures distinguent maintenant tokens, appels outils, CPU-seconds, temps mural et temps logique.
 
 **Résultat :** `PASS_SCOPE_M03_T1_SOURCE_CONSISTENCY_CORRECTION`. Le finding documentaire est corrigé dans la préparation T1. Cela ne constitue toujours pas un gel QA, une recette, une campagne, une qualification runtime ou une admission : `PREPARATION_ONLY / NOT_FROZEN / PARK_T1_QA_FREEZE` demeure. Aucun seuil, corpus, holdout, résultat, droit ou permission n'a été ajouté. Aucun test T1 antérieur rejoué ; aucun code, modèle, Oracle, Quant, ETAT, PR, service, STOP, coût, installation, déploiement ou activation modifié par cette correction.
+
+
+## Addendum 2 — plafond CPU/temps mural explicité
+
+Le contrôle post-correction a relevé que la mesure CPU/temps mural était explicite, mais que leur plafond commun restait seulement implicite dans le mot « enveloppe ». Correction documentaire minimale appliquée :
+
+- Commit proposition : `e6cf76587191752ffb4a98453d58d1b137f7bee0`.
+- Blob final `PROPOSAL.md` : `c99236ecf527255508efa581011f80354f4a7cb3`.
+- Diff : un seul fichier, une ligne modifiée ; ajout explicite de `plafond CPU/temps mural` à l'enveloppe D/F/A.
+
+Assertions textuelles postérieures exécutées sur le blob exact : seed/paramètres, tokens entrée+sortie, appels outils, plafond CPU/temps mural, mesures CPU-seconds/temps mural, capacité 1, randomisation de repli et politique de preuve = **8/8 présents**.
+
+Le statut reste `PREPARATION_ONLY / NOT_FROZEN / PARK_T1_QA_FREEZE`. Ce contrôle ne fixe aucun seuil, marge ou dénominateur ; QA distinct doit encore les pré-enregistrer. Aucun test T1 antérieur rejoué, aucun test scheduler/runtime, aucun changement de stratégie, SFD, ETAT, code, permission, STOP, coût, Oracle ou Quant.
