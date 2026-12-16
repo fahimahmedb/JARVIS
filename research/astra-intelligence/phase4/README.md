@@ -47,3 +47,24 @@ python3 -I -B check.py test_assignment
 ```
 
 [9 régressions II–III](evidence/g01-regression.log) sur copie corrigée et 4 contrôles de composition. [Harnais](lab.py) avec empreintes des modules R08, application puis inversion et comparaison octet par octet. M03 peut reprendre le diff sur une **copie** au blob `f73922d7ad2033780583259e5c3887067f3775cd` et vérifier la préférence du décideur avant toute intégration. Retrait avec `git apply -R` dans cette copie. L’avis de III et `bound_choose` restent inchangés. Adoption S03, effet comportemental et revue indépendante du correctif restent PARK.
+
+## E03/D04/H · M06 avec M02, R08 et M01 · CONNECT VALIDATED_DEV
+
+[Plan GitHub dfc3a4d2](https://github.com/fahimahmedb/JARVIS/commit/dfc3a4d2ba086e5bc9af295e01f612f9754a9e08) et [constat R08](https://github.com/fahimahmedb/JARVIS/commit/73b0ca1d95a0c861077af1771d81f2d9363ae9ea). Le bénéfice visé est de ne plus investir dans une hypothèse déjà incapable de satisfaire le test prévu. Risque majeur, une fin anticipée censure les diagnostics. Voir [Cohen 1970](https://doi.org/10.1080/00401706.1970.10488668), [Hald et Møller 1976](https://doi.org/10.1080/00401706.1976.10489451) sur le contrôle par attributs et sa taille moyenne. [Lan et DeMets 1983](https://doi.org/10.1093/biomet/70.3.659) et [Silva et al. 2020](https://academic.oup.com/jrsssb/article/82/4/1141/7056022) motivent le contraste prospectif de répartition du risque. Notre calendrier linéaire est un choix DEV, aucune optimalité revendiquée.
+
+**Raccord minimal.** [curtail.design](astra4/curtail.py) prend avant observation la sortie de `astra3.learning.learn`, les données de découverte et la liste ordonnée de `Slot` sans verdict. Le contrôleur conserve l’empreinte obtenue, l’identité des parents réellement indépendants et les attestations d’ordre et d’intégrité du préfixe. L’empreinte seule ne prouve rien sur leurs origines. Appeler `review` sur les seuls épisodes observés. Repli immédiat sur le test fixe si les caractéristiques futures ne peuvent être connues avant l’essai. Conserver les protections, notamment STOP et le veto sur incident. Aucun enregistrement en mémoire, aucune promotion. Aucun nouvel arrêt automatique.
+
+**Identité du succès.** Pour un nombre prévu de cas évités fixé à n, le plus grand nombre d’erreurs compatible avec la queue binomiale de III est k. Ce nombre vaut 6 à n=256. Les erreurs observées ne décroissent jamais. Dès la septième erreur, aucune suite ne permet de succès. Une perte ou un incident critique déjà constaté interdit aussi le succès. Dans tous les autres cas attendre et appeler `learning.validate` sans modification sur le jeu complet. Cette équivalence de l’événement favorable ne suppose aucune loi. Les probabilités ci-dessous supposent, elles, des erreurs de Bernoulli indépendantes et de même paramètre et l’absence de veto. Elles ne s’appliquent pas à une dérive de régime ou à des tentatives corrélées.
+
+| Risque construit | Lecture unique, parents | Arrêt négatif par 64 | Par parent | Probabilité favorable commune |
+|---|---:|---:|---:|---:|
+| 0 % | 256 | 256 | 256 | 1 |
+| 1 % | 256 | 255,76 | 255,37 | 0,98459 |
+| 2 % | 256 | 249,10 | 242,13 | 0,74578 |
+| 5 % | 256 | 169,67 | 139,16 | 0,02625 |
+| 10 % | 256 | 100,02 | 70,00 | < 0,00001 |
+| 20 % | 256 | 65,17 | 35,00 | < 0,00001 |
+
+**Limites observées.** Pour un préfixe tronqué, FUTILE et VETO_OBSERVED ne rendent ni probabilité conditionnelle ni bilan complet. La suite du même préfixe de sept erreurs peut donner NOT_ESTABLISHED ou VETO. Si la détection exhaustive d’incidents, la mesure du risque ou le bilan de transfert est requise, terminer le protocole. Avec uniquement des succès, aucune économie et coût local de relecture d’environ 197 ms au total pour contrôler les 256 préfixes successifs, 3,63 ms pour quatre et 1,46 ms pour un. Coûts natifs inconnus. Préférer les blocs quand la mesure du temps les justifie. Retrait en omettant l’avis et en maintenant la lecture finale.
+
+[Calcul séparé](astra4/stages.py), à 5 % sous le nul. Les quatre lectures naïves franchissent au moins une fois avec probabilité 0,08781. Les frontières Bonferroni et dépense linéaire exacte donnent 0,02355 et 0,03570. À 2 % d’erreurs, puissance 0,64412 et 0,76225 contre 0,74578 en lecture unique. Un franchissement précoce peut précéder un incident critique. **PARK pour tout usage positif séquentiel.** Les seuils de III et de qualification ne changent pas. [Calculs et coûts](evidence/e03.json) par `python3 -I -B trial_e03.py`, fractions exactes avant affichage, espérance contrôlée par somme des probabilités de survie et 512 suites binaires exhaustives sur petit horizon. [7 tests](evidence/e03-tests.log) par `python3 -I -B check.py test_curtail`.

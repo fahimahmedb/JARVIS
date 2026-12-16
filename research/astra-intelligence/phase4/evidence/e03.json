@@ -1,0 +1,215 @@
+{
+  "synthetic": true,
+  "words": 512,
+  "integration": {
+    "all_correct": {
+      "0": "CONTINUE",
+      "64": "CONTINUE",
+      "128": "CONTINUE",
+      "192": "CONTINUE",
+      "256": "BELOW_5PCT_ON_ASSUMPTIONS"
+    },
+    "median_ns": {
+      "0": 386404,
+      "64": 490321,
+      "128": 649882,
+      "192": 857716,
+      "256": 1077218
+    },
+    "all_prefix_ns": {
+      "1": 196520172,
+      "64": 3628664,
+      "256": 1458344
+    }
+  },
+  "bernoulli": {
+    "cuts": {
+      "one": [
+        6
+      ],
+      "negative_block": [
+        -1,
+        -1,
+        -1,
+        6
+      ],
+      "naive_not_valid": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "bonferroni": [
+        -1,
+        1,
+        3,
+        5
+      ],
+      "linear_spending": [
+        -1,
+        1,
+        3,
+        6
+      ]
+    },
+    "exact_cross_checks": true,
+    "rounded": {
+      "0": {
+        "one": {
+          "probability": 1.0,
+          "expected_parents": 256.0
+        },
+        "negative_block": {
+          "probability": 1.0,
+          "expected_parents": 256.0
+        },
+        "negative_parent": {
+          "probability": 1.0,
+          "expected_parents": 256.0
+        },
+        "naive_not_valid": {
+          "probability": 1.0,
+          "expected_parents": 64.0
+        },
+        "bonferroni": {
+          "probability": 1.0,
+          "expected_parents": 128.0
+        },
+        "linear_spending": {
+          "probability": 1.0,
+          "expected_parents": 128.0
+        }
+      },
+      "1": {
+        "one": {
+          "probability": 0.9845903631579965,
+          "expected_parents": 256.0
+        },
+        "negative_block": {
+          "probability": 0.9845903631579965,
+          "expected_parents": 255.75850372148994
+        },
+        "negative_parent": {
+          "probability": 0.9845903631579965,
+          "expected_parents": 255.37369823248022
+        },
+        "naive_not_valid": {
+          "probability": 0.989744018950513,
+          "expected_parents": 104.47889383799397
+        },
+        "bonferroni": {
+          "probability": 0.9625723829488476,
+          "expected_parents": 157.99466117476587
+        },
+        "linear_spending": {
+          "probability": 0.9859321492759155,
+          "expected_parents": 158.72348043506676
+        }
+      },
+      "2": {
+        "one": {
+          "probability": 0.745775806437862,
+          "expected_parents": 256.0
+        },
+        "negative_block": {
+          "probability": 0.745775806437862,
+          "expected_parents": 249.10267187034168
+        },
+        "negative_parent": {
+          "probability": 0.745775806437862,
+          "expected_parents": 242.1298509731425
+        },
+        "naive_not_valid": {
+          "probability": 0.8139889865863085,
+          "expected_parents": 156.09269788477334
+        },
+        "bonferroni": {
+          "probability": 0.6441169011878097,
+          "expected_parents": 192.10046115242537
+        },
+        "linear_spending": {
+          "probability": 0.7622492235498831,
+          "expected_parents": 200.13062746301628
+        }
+      },
+      "5": {
+        "one": {
+          "probability": 0.026250794003902102,
+          "expected_parents": 256.0
+        },
+        "negative_block": {
+          "probability": 0.026250794003902102,
+          "expected_parents": 169.67161558058055
+        },
+        "negative_parent": {
+          "probability": 0.026250794003902102,
+          "expected_parents": 139.1623592886902
+        },
+        "naive_not_valid": {
+          "probability": 0.08781485227271352,
+          "expected_parents": 244.2310105487738
+        },
+        "bonferroni": {
+          "probability": 0.02355112357672199,
+          "expected_parents": 149.07839347368906
+        },
+        "linear_spending": {
+          "probability": 0.035695946666970395,
+          "expected_parents": 167.84069729993556
+        }
+      },
+      "10": {
+        "one": {
+          "probability": 1.6879223839318433e-06,
+          "expected_parents": 256.0
+        },
+        "negative_block": {
+          "probability": 1.6879223839318433e-06,
+          "expected_parents": 100.01905030845428
+        },
+        "negative_parent": {
+          "probability": 1.6879223839318433e-06,
+          "expected_parents": 69.99997895455782
+        },
+        "naive_not_valid": {
+          "probability": 0.0013023635176518818,
+          "expected_parents": 255.75842690545727
+        },
+        "bonferroni": {
+          "probability": 2.344303418714891e-05,
+          "expected_parents": 88.45131285644233
+        },
+        "linear_spending": {
+          "probability": 2.449087957113807e-05,
+          "expected_parents": 100.01704203016364
+        }
+      },
+      "20": {
+        "one": {
+          "probability": 1.541727667042553e-17,
+          "expected_parents": 256.0
+        },
+        "negative_block": {
+          "probability": 1.541727667042553e-17,
+          "expected_parents": 65.16611726646501
+        },
+        "negative_parent": {
+          "probability": 1.541727667042553e-17,
+          "expected_parents": 35.0
+        },
+        "naive_not_valid": {
+          "probability": 6.278670229123538e-07,
+          "expected_parents": 255.99987945957184
+        },
+        "bonferroni": {
+          "probability": 1.3006118053995541e-11,
+          "expected_parents": 64.4307374128846
+        },
+        "linear_spending": {
+          "probability": 1.300612897711207e-11,
+          "expected_parents": 65.16611726562674
+        }
+      }
+    }
+  }
+}

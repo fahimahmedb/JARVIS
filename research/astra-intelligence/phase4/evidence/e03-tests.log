@@ -1,0 +1,12 @@
+test_contamination_and_regime (test_curtail.EarlyRejection.test_contamination_and_regime) ... ok
+test_mixed_denominator_and_losses (test_curtail.EarlyRejection.test_mixed_denominator_and_losses) ... ok
+test_no_inference_about_unseen_harm (test_curtail.EarlyRejection.test_no_inference_about_unseen_harm) ... ok
+test_one_inspection_only (test_curtail.EarlyRejection.test_one_inspection_only) ... ok
+test_plan_and_roster (test_curtail.EarlyRejection.test_plan_and_roster) ... ok
+test_invalid_integer_shapes (test_curtail.ExactPlanning.test_invalid_integer_shapes) ... ok
+test_sequences_and_cuts (test_curtail.ExactPlanning.test_sequences_and_cuts) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.079s
+
+OK
