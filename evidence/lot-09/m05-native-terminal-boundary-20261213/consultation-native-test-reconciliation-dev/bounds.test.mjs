@@ -18,33 +18,44 @@ test('canonical M04 fixture remains reportable', () => {
 })
 
 test('four distinct searches remain within the M04 contract', () => {
-  const d = structuredClone(base)
-  d.searches.push(search('FOUR', 4, 70))
+  const d = {...structuredClone(base), source_bytes:19, segment_count:1,
+    searches:[search('ONE',1,0),search('TWO',2,4),search('THREE',3,8),search('FOUR',4,14)]}
   assert.equal(summarizeProjection(d).kind, 'reported')
   assert.equal(canDiscloseProjection(d), true)
 })
 
-test('five searches fail closed in summary and raw disclosure', () => {
-  const d = structuredClone(base)
-  d.searches.push(search('FOUR', 4, 70), search('FIVE', 5, 90))
+test('five distinct searches fail closed in summary and raw disclosure', () => {
+  const d = {...structuredClone(base), source_bytes:24, segment_count:1,
+    searches:[search('ONE',1,0),search('TWO',2,4),search('THREE',3,8),search('FOUR',4,14),search('FIVE',5,19)]}
   assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
   assert.equal(canDiscloseProjection(d), false)
 })
 
 test('three matching lines remain within the M04 contract', () => {
-  const d = structuredClone(base)
-  const q = d.searches[0]
-  q.matching_lines = 3; q.shown = 3; q.omitted = 0
-  q.matches = [hit(1, 100, q.query), hit(2, 200, q.query), hit(3, 300, q.query)]
+  const d = {...structuredClone(base), source_bytes:6, segment_count:1}
+  const q = {...d.searches[0], query:'X', matching_lines:3, shown:3, omitted:0,
+    matches:[hit(1,0,'X'),hit(2,2,'X'),hit(3,4,'X')]}
+  d.searches=[q]
   assert.equal(summarizeProjection(d).kind, 'reported')
   assert.equal(canDiscloseProjection(d), true)
 })
 
-test('four matching lines fail closed in summary and raw disclosure', () => {
-  const d = structuredClone(base)
-  const q = d.searches[0]
-  q.matching_lines = 4; q.shown = 4; q.omitted = 0
-  q.matches = [hit(1, 100, q.query), hit(2, 200, q.query), hit(3, 300, q.query), hit(4, 400, q.query)]
+test('four returned matches fail closed in summary and raw disclosure', () => {
+  const d = {...structuredClone(base), source_bytes:8, segment_count:1}
+  const q = {...d.searches[0], query:'X', matching_lines:4, shown:4, omitted:0,
+    matches:[hit(1,0,'X'),hit(2,2,'X'),hit(3,4,'X'),hit(4,6,'X')]}
+  d.searches=[q]
   assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
   assert.equal(canDiscloseProjection(d), false)
+})
+
+test('four matching lines are reported with only the last three shown', () => {
+  const d = {...structuredClone(base), source_bytes:8, segment_count:1}
+  const q = {...d.searches[0], query:'X', matching_lines:4, shown:3, omitted:1,
+    matches:[hit(2,2,'X'),hit(3,4,'X'),hit(4,6,'X')]}
+  d.searches=[q]
+  const summary = summarizeProjection(d)
+  assert.equal(summary.kind, 'reported')
+  assert.equal(summary.searches[0].omitted, 1)
+  assert.equal(canDiscloseProjection(d), true)
 })
