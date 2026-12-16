@@ -368,7 +368,6 @@ def test_unadmitted_memory_and_none_claim_do_not_create_scope():
     check("no_registry_scope_for_none_claim", native.registry._scoped_tools == {})
 
 
-
 def test_missing_m03_lease_scope_type_refuses_before_binder():
     store = FakeStore("alpha")
     supervisor = SupervisorSlice(store, [GitMemory("alpha")])
