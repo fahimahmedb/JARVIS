@@ -37,9 +37,11 @@ function deferred() {
 }
 const fetcher = vi.fn<typeof fetch>()
 let host: HTMLDivElement
+let browserOnline = true
 const projectionLabel = 'Projection complète reçue'
 const summaryLabel = 'Synthèse documentaire'
 const visible = () => expect(screen.queryByLabelText(summaryLabel)).not.toBeNull()
+const summaryText = () => screen.getByLabelText(summaryLabel).textContent ?? ''
 const rawHidden = () => expect(screen.queryByLabelText(projectionLabel)).toBeNull()
 const cleared = () => { expect(screen.queryByLabelText(summaryLabel)).toBeNull(); rawHidden() }
 const openRaw = () => {
@@ -54,6 +56,7 @@ async function mountReady() {
 }
 
 beforeEach(() => {
+  browserOnline = true
   host = document.createElement('div')
   host.id = 'root'
   document.body.append(host)
@@ -63,7 +66,7 @@ beforeEach(() => {
   vi.stubGlobal('crypto', webcrypto)
   vi.stubGlobal('TextEncoder', TextEncoder)
   vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
-  vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(true)
+  vi.spyOn(window.navigator, 'onLine', 'get').mockImplementation(() => browserOnline)
 })
 afterEach(async () => {
   await act(async () => { while (roots.length) roots.pop()!.unmount() })
@@ -175,7 +178,7 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     await mountReady()
     openRaw()
     const changed = structuredClone(sample)
-    changed.document.searches[0].matches[0].excerpt = 'Changed decoded content'
+    changed.document.searches[0].matches[0].excerpt = changed.document.searches[0].matches[0].excerpt.replace(/^z/, 'y')
     fetcher.mockResolvedValueOnce({ status: 200, json: async () => changed } as Response)
     fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
     cleared()
@@ -187,6 +190,8 @@ describe('M05 native consultation view — synthetic DEV only', () => {
 
   it('keeps reported summary but hides raw detail containing unrecognized evaluator-only fields', async () => {
     await mountReady()
+    const summaryBefore = summaryText()
+    expect(summaryBefore.length).toBeGreaterThan(0)
     openRaw()
     const extended = { ...structuredClone(sample), document: { ...structuredClone(projection), capture: 'EVAL_ONLY_SENTINEL' } }
     fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
@@ -194,9 +199,46 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     cleared()
     await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
     visible()
+    expect(summaryText()).toBe(summaryBefore)
     rawHidden()
     expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
     expect(host.textContent).not.toContain('EVAL_ONLY_SENTINEL')
+  })
+
+  it('keeps the summary but hides raw detail when a search has an unrecognized evaluator-only field', async () => {
+    await mountReady()
+    const summaryBefore = summaryText()
+    expect(summaryBefore.length).toBeGreaterThan(0)
+    openRaw()
+    const extended = structuredClone(sample)
+    Object.assign(extended.document.searches[0], { capture: 'EVAL_ONLY_SEARCH_SENTINEL' })
+    fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    cleared()
+    await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
+    visible()
+    expect(summaryText()).toBe(summaryBefore)
+    rawHidden()
+    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
+    expect(host.textContent).not.toContain('EVAL_ONLY_SEARCH_SENTINEL')
+  })
+
+  it('keeps the summary but hides raw detail when a match has an unrecognized evaluator-only field', async () => {
+    await mountReady()
+    const summaryBefore = summaryText()
+    expect(summaryBefore.length).toBeGreaterThan(0)
+    openRaw()
+    const extended = structuredClone(sample)
+    Object.assign(extended.document.searches[0].matches[0], { capture: 'EVAL_ONLY_MATCH_SENTINEL' })
+    fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    cleared()
+    await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
+    visible()
+    expect(summaryText()).toBe(summaryBefore)
+    rawHidden()
+    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
+    expect(host.textContent).not.toContain('EVAL_ONLY_MATCH_SENTINEL')
   })
 
   it('consults without WebCrypto, but does not restore an earlier raw detail automatically', async () => {
@@ -209,5 +251,27 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     await waitFor(visible)
     rawHidden()
     openRaw()
+  })
+
+  it('distinguishes the browser network hint from actual source availability', async () => {
+    browserOnline = false
+    await act(async () => { mountConsultation() })
+    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('hors ligne')
+    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('indisponible ou non vérifiée')
+    expect(fetcher).not.toHaveBeenCalled()
+
+    browserOnline = true
+    fetcher.mockRejectedValueOnce(new Error('synthetic source unavailable'))
+    fireEvent(window, new Event('online'))
+    await screen.findByText('Source indisponible — état UNKNOWN, aucune donnée conservée.')
+    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('en ligne')
+    expect(screen.getByLabelText('Connectivité du navigateur').textContent).toContain('disponibilité du service non garantie')
+    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('indisponible ou non vérifiée')
+    expect(fetcher).toHaveBeenCalledTimes(1)
+
+    fetcher.mockResolvedValueOnce(reply())
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    await waitFor(visible)
+    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('réponse reçue')
   })
 })
