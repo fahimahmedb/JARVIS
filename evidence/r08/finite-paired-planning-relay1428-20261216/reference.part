@@ -1,0 +1,24 @@
+def require(condition, reason="unrepresentable"):
+    if not condition:
+        raise ValueError(reason)
+
+
+def natural(x):
+    return type(x) is int and 0 <= x <= 10**9
+
+
+def precision(wins, losses, n, half_width):
+    """Rough independent-parent planning only. Zero pilot variance is uninformative."""
+    require(
+        all(natural(x) for x in (wins, losses, n))
+        and wins + losses <= n
+        and n > 1
+        and type(half_width) in (int, float)
+        and 1e-6 <= half_width < 1
+    )
+    var = (wins + losses) / n - ((wins - losses) / n) ** 2
+    return dict(
+        approx_n=ceil(1.96**2 * var / half_width**2) if var > 0 else None,
+        worst_variance_n=ceil(1.96**2 / half_width**2),
+        qualification=False,
+    )
