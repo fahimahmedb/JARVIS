@@ -1,0 +1,8 @@
+test_candidate_removes_same_handler_same_toolset_replacement (__main__.SameHandlerCASCounterexample.test_candidate_removes_same_handler_same_toolset_replacement) ... ok
+test_cas_against_original_entry_would_preserve_replacement (__main__.SameHandlerCASCounterexample.test_cas_against_original_entry_would_preserve_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK
+source_fragment_sha256=78fb4783216a7617f5d6e137bbeb50f6ff591c36ddecf9e16f2523a7de6b5915
