@@ -58,10 +58,12 @@ echo "PASS_CALLER_OWNED_STAGE_PYTHON"
 mkdir "$tmp/parent-root"; chmod 755 "$tmp/parent-root"
 root_stage="$tmp/parent-root/root-stage"
 make_stage "$root_stage" 0 755 0 755 0 644
-bash_accepts "$root_stage"
-echo "PASS_ROOT_OWNED_STAGE_BASH"
-python_accepts "$root_stage"
-echo "PASS_ROOT_OWNED_STAGE_PYTHON"
+expect_bash_refuse "$root_stage" root-owned-stage-under-uid1000
+expect_python_refuse "$root_stage" root-owned-stage-under-uid1000
+bash -c 'source "$1"; validate_stage_receipts "$2"' _ "$BASH_HELPER" "$root_stage" >/dev/null
+echo "PASS_ROOT_OWNED_STAGE_ROOT_CALLER_BASH"
+python3 "$PY_HELPER" "$root_stage" >/dev/null
+echo "PASS_ROOT_OWNED_STAGE_ROOT_CALLER_PYTHON"
 
 foreign_stage="$tmp/parent-good/foreign-stage"
 make_stage "$foreign_stage" 1001 755 1001 700 1001 644
