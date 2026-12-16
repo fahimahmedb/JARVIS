@@ -1,0 +1,53 @@
+{
+  "source_commit": "d21c2c4f2f1503b58abb0a12aa709443f83effba",
+  "source_blob": "dc62296c8a3486baf3db3240692d479347271008",
+  "execution": "ECMAScript V8 isolate, exact pinned source, no OS subprocess",
+  "scores": {
+    "disposition": [
+      10,
+      400
+    ],
+    "wrong_event_relabel": [
+      150,
+      400
+    ],
+    "illustrative_answered_only": [
+      5,
+      200
+    ],
+    "actual_answer_all_assigned": null,
+    "wrong_zero_imputation": [
+      90,
+      400
+    ],
+    "missing_probability": null
+  },
+  "assertions": [
+    {
+      "name": "disposition",
+      "pass": true
+    },
+    {
+      "name": "wrong_event_relabel",
+      "pass": true
+    },
+    {
+      "name": "illustrative_answered_only",
+      "pass": true
+    },
+    {
+      "name": "actual_answer_all_assigned",
+      "pass": true
+    },
+    {
+      "name": "wrong_zero_imputation",
+      "pass": true
+    },
+    {
+      "name": "missing_probability",
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}
