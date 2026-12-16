@@ -360,7 +360,8 @@ def bind_document_tool(native, *, scope: str, grant: DocumentGrant,
                               handler=handler,scope=scope,override=False,
                               max_result_size_chars=104857,execution_timeout=35.0)
             owned_entry=registry.snapshot_registration(TOOL_NAME,scope=scope)
-            if owned_entry is None or owned_entry.handler is not handler:
+            if (owned_entry is None or owned_entry.handler is not handler
+                    or owned_entry.toolset != TOOLSET or owned_entry.schema is not schema):
                 raise Refusal("NATIVE_DOCUMENT_REGISTRATION_REFUSED")
             owns_entry=True
             active=True
