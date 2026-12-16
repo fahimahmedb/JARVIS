@@ -1,0 +1,103 @@
+{
+  "engine": "V8 functions scratch",
+  "sourceCommit": "11fc9730a4da6b92b1366d4c506e9bfb26f34f23",
+  "sourceBlob": "8bd9ca475fd50cae094ebf821557ba6a8300161e",
+  "planCommit": "3271d3e3ddc089de86b67d03623e8884f1d71189",
+  "planBlob": "79e53d1e57069ae107a58cadf8bfdfb598c25d91",
+  "started": "2026-12-16T15:51:31.055Z",
+  "elapsedMs": 4583,
+  "result": {
+    "status": "returned",
+    "value": {
+      "total": 58395,
+      "completions": 172200,
+      "sharper": 4791,
+      "identical": 939,
+      "nonoverlap": 5688,
+      "swap": 58395,
+      "identity": 58395,
+      "example": {
+        "a": {
+          "scope": "fixture-shared-oracle",
+          "ids": [
+            "c0",
+            "c1"
+          ],
+          "selected": "c0"
+        },
+        "b": {
+          "scope": "fixture-shared-oracle",
+          "ids": [
+            "c0",
+            "c1"
+          ],
+          "selected": "c0"
+        },
+        "vs": [
+          [
+            "c0",
+            "U"
+          ],
+          [
+            "c1",
+            "P"
+          ]
+        ],
+        "rectangle": [
+          -1,
+          1
+        ],
+        "joint": [
+          0,
+          0
+        ],
+        "vectors": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "malformed": 10,
+      "checks": [
+        {
+          "name": "all universe sizes 1..4 and all union ternary maps",
+          "pass": true
+        },
+        {
+          "name": "shared completions exhaustive oracle parity",
+          "pass": true
+        },
+        {
+          "name": "swap and algebraic identity all comparisons",
+          "pass": true
+        },
+        {
+          "name": "identical selection/pool invariant",
+          "pass": true
+        },
+        {
+          "name": "disjoint pools independent rectangular extrema",
+          "pass": true
+        },
+        {
+          "name": "strictly sharper examples",
+          "pass": true
+        },
+        {
+          "name": "inputs preserved on every comparison",
+          "pass": true
+        },
+        {
+          "name": "explicit same unknown selection exact zero",
+          "pass": true
+        },
+        {
+          "name": "ten malformed fixtures UNKNOWN only",
+          "pass": true
+        }
+      ]
+    }
+  }
+}
