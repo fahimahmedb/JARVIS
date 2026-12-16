@@ -1,4 +1,4 @@
-PASS_SCOPE_M03_SUPERVISOR_TO_M04_CALLBACK_BRIDGE_12_OF_12
+PASS_SCOPE_M03_SUPERVISOR_CLAIM_TO_M04_CALLBACK_BRIDGE_18_OF_18
 python=3.13.5
 platform=Linux-6.18.64-x86_64-with-glibc2.41
-assertions=12; nominal=2; project_stop_resume=2; cross_project=1; unknown_project=1; invalid_grant=1; unavailable_memory=1; expiry=1; global_stop=1; M04_sticky_exception=2
+assertions=18; scoped_claim_alpha=2; lease_identity_mutation=1; stop_resume=2; scoped_claim_beta=3; idle=1; expiry=1; global_stop=1; invalid_grant=1; unknown_project=1; unavailable_memory=1; no_claim_on_refusal=1; M04_sticky_exception=2
