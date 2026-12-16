@@ -1,5 +1,6 @@
 import io, os, pathlib, subprocess, tarfile, tempfile, unittest
-from m05_source_slice import object_id, source_slice, tree_id
+from m05_source_slice import (ACQUISITION_CAP, FILES, FILE_COUNT, SOURCE_BYTES,
+                               object_id, source_slice, tree_id)
 
 class SourceSlice(unittest.TestCase):
     def setUp(self):
@@ -46,6 +47,31 @@ class SourceSlice(unittest.TestCase):
         (self.root/'dest').mkdir();(self.root/'dest/keep').write_text('keep')
         with self.assertRaises(FileExistsError):self.run_slice(self.make(self.entries()))
         self.assertEqual((self.root/'dest/keep').read_text(),'keep')
+
+
+    def test_auth_backend_sources_are_pinned(self):
+        expected = {
+            'hermes_cli/dashboard_auth/routes.py':'309d84f4c723cc3a838b028af668f71062c55705',
+            'hermes_cli/dashboard_auth/middleware.py':'d3178caf4a6073211e63bbca012712f6702227f9',
+            'hermes_cli/web_server_surface.py':'9d16817952d0e4e95a19bdcda94690bb17d2fabe',
+            'hermes_cli/dashboard_auth/cookies.py':'4e3bfee0f5e090f0f502ac2e079e9f633a1a6a5e',
+            'hermes_cli/dashboard_auth/refresh_singleflight.py':'ce37a6c1e8ea20076f9f14876365174131f282b6',
+            'hermes_cli/dashboard_auth/request_utils.py':'aa4085c9b64efb56fbdd04c62e28f38c44e7995c',
+        }
+        self.assertEqual({name: FILES.get(name) for name in expected}, expected)
+        self.assertEqual(FILE_COUNT, 6749)
+        self.assertEqual(SOURCE_BYTES, 81612468)
+        self.assertLess(SOURCE_BYTES, ACQUISITION_CAP)
+
+    def test_nested_explicit_backend_file_is_selected_and_pinned(self):
+        name = 'hermes_cli/dashboard_auth/routes.py'
+        data = b'fixture-auth-route'
+        self.spec['files'][name] = object_id('blob', data)
+        self.spec['count'] += 1
+        self.spec['size'] += len(data)
+        result = self.run_slice(self.make(self.entries()+[('fixture/'+name, data)]))
+        self.assertEqual((self.root/'dest'/name).read_bytes(), data)
+        self.assertEqual(result['files'], 5)
 
 if __name__=='__main__':
     print('PID',os.getpid(),flush=True)

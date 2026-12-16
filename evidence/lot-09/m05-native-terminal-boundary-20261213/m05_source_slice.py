@@ -16,6 +16,12 @@ FILES = {
     'pm/lock.json':'aebdcea15058750a7eb82f92b0c16e479fe474ac',
     'scripts/vitest-worker-slots.mjs':'ea42a1a3611b5113f7d9138a7c8d5652605605b7',
     'hermes_cli/web_server_dashboard.py':'d7f276a6d8c14988562025a7b43cce511faeead1',
+    'hermes_cli/dashboard_auth/routes.py':'309d84f4c723cc3a838b028af668f71062c55705',
+    'hermes_cli/dashboard_auth/middleware.py':'d3178caf4a6073211e63bbca012712f6702227f9',
+    'hermes_cli/web_server_surface.py':'9d16817952d0e4e95a19bdcda94690bb17d2fabe',
+    'hermes_cli/dashboard_auth/cookies.py':'4e3bfee0f5e090f0f502ac2e079e9f633a1a6a5e',
+    'hermes_cli/dashboard_auth/refresh_singleflight.py':'ce37a6c1e8ea20076f9f14876365174131f282b6',
+    'hermes_cli/dashboard_auth/request_utils.py':'aa4085c9b64efb56fbdd04c62e28f38c44e7995c',
 }
 # Historical export differences: normalize only these names and only to exact Git blobs.
 NORMALIZE = {
@@ -24,8 +30,8 @@ NORMALIZE = {
     'apps/desktop/scripts/verify-signed-payloads.ps1':('fc486d119cbb6946c9824f89709acdad8b406aa6',1651),
     'scripts/build/windows-deps.ps1':('35c5c171937ce54260a6eb2176c3d4096d317682',1999),
 }
-FILE_COUNT = 6743
-SOURCE_BYTES = 81518297
+FILE_COUNT = 6749
+SOURCE_BYTES = 81612468
 ACQUISITION_CAP = 95000000
 
 

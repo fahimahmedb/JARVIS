@@ -1,0 +1,9 @@
+CPython 3.13.5
+py_compile(m05_source_slice.py, test_m05_source_slice.py): exit 0
+Selected tests only (the eight previously existing tests were not rerun):
+test_auth_backend_sources_are_pinned ... ok
+test_nested_explicit_backend_file_is_selected_and_pinned ... ok
+Ran 2 tests in 0.075s
+OK
+
+Environment note: Python startup emitted an unrelated artifact_tool spreadsheet warmup warning on stderr (RemoteError: Element ordering requires an owning element collection). The compile and selected-test process exit codes were both 0; no Python compile diagnostics or test failures were reported.
