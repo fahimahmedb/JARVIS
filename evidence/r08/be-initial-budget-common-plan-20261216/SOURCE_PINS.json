@@ -1,0 +1,65 @@
+{
+  "base_main_sha": "f3f8aaa1a18ccf3ba9223aee825e87132dafcdc5",
+  "experiment": "R08 B/E first-body plan x M02 initial-budget guard; synthetic source-slice only",
+  "m02": {
+    "pr_number": 23,
+    "pr_state": "open",
+    "pr_draft": true,
+    "pr_head": "eea7ccae5f40f27f987d1b78acdf63cc254db49f",
+    "exchange_source": {
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-response-adapter/m02_feedback_exchange.py",
+      "git_blob": "e8ff5b605246fb20f3620d279cfc2e949459a6d1",
+      "size_bytes": 13653,
+      "used_lines": [
+        [
+          19,
+          19
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          223,
+          259
+        ]
+      ]
+    },
+    "response_helpers": {
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-response-adapter/m02_native_response.py",
+      "git_blob": "8564f7df04477ea42a623f1316e2ffe04da4de4f",
+      "size_bytes": 3434,
+      "used_lines": [
+        [
+          8,
+          8
+        ],
+        [
+          11,
+          28
+        ]
+      ]
+    },
+    "existing_tests": {
+      "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-response-adapter/test_m02_feedback_exchange.py",
+      "git_blob": "7311131822860b0bf3b26586fde33c39ef1450be",
+      "size_bytes": 14829,
+      "methods": 14,
+      "check_initial_budget_calls": 0
+    }
+  },
+  "reused_r08_receipts": [
+    {
+      "branch": "support/r08-be-first-body-20261215",
+      "head": "20177f9c09f7db6edd3995271c06b63137a65850",
+      "receipt_path": "evidence/r08/be-first-body-20261215/RECEIPT.md",
+      "receipt_blob": "f626868cc3cf067da189a18f637e69e35b3ac2ab"
+    },
+    {
+      "branch": "support/r08-first-verdict-origin-20261215",
+      "head": "4ae0676deee9693d415f61603bc7fadd6981aaeb",
+      "receipt_path": "evidence/r08/first-verdict-origin-20261215/RECEIPT.md",
+      "receipt_blob": "249e2cec5fb4b405b09230272ea98aac3a0b2c5d"
+    }
+  ]
+}
