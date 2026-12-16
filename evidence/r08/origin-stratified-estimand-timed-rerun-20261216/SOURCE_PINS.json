@@ -1,0 +1,57 @@
+{
+  "source": {
+    "branch": "support/r08-origin-stratified-estimand-sampling-design-20261216",
+    "head": "9bf305e54ccd05f0f34fd534cce2d9c380aa24c2",
+    "witness_path": "evidence/r08/origin-stratified-estimand-sampling-design-20261216/witness.py",
+    "witness_git_blob_sha1": "342fc0c811fc65cfc89efebf340f9bbeb7a7dd50",
+    "witness_sha256": "8ea3bdcc5abb191c971c7b12abde513eab842950e06a3baf20a8c986c1014c0c",
+    "witness_bytes": 8801,
+    "preregistration_path": "evidence/r08/origin-stratified-estimand-sampling-design-20261216/PRE_REGISTERED.json",
+    "preregistration_git_blob_sha1": "e205d18061d6746c37a8ed56dc226c554bf70bbc",
+    "preregistration_sha256": "2a106d8daee1496076f6f2e5f43c07ca32ff5a5c811a61c0c10c8d9cca82073f",
+    "preregistration_bytes": 2984,
+    "expected_results_git_blob_sha1": "ee2ef87267ee6e29adc2586a601fc749929f0d7c",
+    "expected_results_sha256": "46d2c911c20d1efe84a2a8c8f064fdea3fdd1ffaf749b35e93f29cf6b66354b9",
+    "expected_results_bytes": 6613
+  },
+  "consumer_review": {
+    "branch": "m06/r08-origin-stratified-estimand-consumer-review-20261216",
+    "head": "b998f848533e080cbadbafd89fab2ca4d5b21685",
+    "receipt_blob": "4fb06efd7e3806a64a4b5c8d7fdbf9eadb0412d3",
+    "finding": "UNKNOWN_TRUSTED_EXECUTION_TIMESTAMP_AND_RUNNER_CUSTODY"
+  },
+  "rerun_plan": {
+    "branch": "support/r08-origin-stratified-estimand-timed-rerun-20261216",
+    "commit": "0224f25e8dbfa3747f2ee5e7e27d714e14593c7a",
+    "blob": "9b8a4f87c783dc347f32d9e816431ecdfa5dd4f4",
+    "commit_timestamp_utc": "2026-12-16T04:09:31Z",
+    "committed_before_execution": true
+  },
+  "execution": {
+    "command": "python3 -I -B -S witness.py",
+    "python": "3.13.5",
+    "executable": "/opt/pyvenv/bin/python3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "start_utc_producer": "2026-12-16T04:10:04.922285+00:00",
+    "end_utc_producer": "2026-12-16T04:10:04.965717+00:00",
+    "elapsed_monotonic_ns": 43314721,
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "assertions_passed": 12,
+    "assertions_failed": 0,
+    "witness_before_sha256": "8ea3bdcc5abb191c971c7b12abde513eab842950e06a3baf20a8c986c1014c0c",
+    "witness_after_sha256": "8ea3bdcc5abb191c971c7b12abde513eab842950e06a3baf20a8c986c1014c0c",
+    "witness_before_git_blob_sha1": "342fc0c811fc65cfc89efebf340f9bbeb7a7dd50",
+    "witness_after_git_blob_sha1": "342fc0c811fc65cfc89efebf340f9bbeb7a7dd50",
+    "preregistration_before_sha256": "2a106d8daee1496076f6f2e5f43c07ca32ff5a5c811a61c0c10c8d9cca82073f",
+    "preregistration_after_sha256": "2a106d8daee1496076f6f2e5f43c07ca32ff5a5c811a61c0c10c8d9cca82073f",
+    "preregistration_before_git_blob_sha1": "e205d18061d6746c37a8ed56dc226c554bf70bbc",
+    "preregistration_after_git_blob_sha1": "e205d18061d6746c37a8ed56dc226c554bf70bbc",
+    "generated_results_sha256": "46d2c911c20d1efe84a2a8c8f064fdea3fdd1ffaf749b35e93f29cf6b66354b9",
+    "generated_results_git_blob_sha1": "ee2ef87267ee6e29adc2586a601fc749929f0d7c",
+    "stdout_sha256": "46d2c911c20d1efe84a2a8c8f064fdea3fdd1ffaf749b35e93f29cf6b66354b9"
+  },
+  "timestamp_attestation": "UNKNOWN_HOST_CLOCK_ONLY_NO_EXTERNAL_TRUSTED_ATTESTATION",
+  "execution_authorized": false,
+  "promotion": false
+}
