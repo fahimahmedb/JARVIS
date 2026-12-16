@@ -29,7 +29,7 @@ class ControllerTests(unittest.TestCase):
             +"print(json.dumps(objects[sys.argv[-1]]))\n")
         self.exe.chmod(0o700)
         self.args={"path":f.path,"commit":f.commit,"find_many":["BLOCK_LATE","not-present"]}
-        self.m03_scope=["fixture-root","fixture"]  # independent M03 status fixture, not derived from the grant
+        self.m03_scope=["fixture-root","synthetic-p"]  # independent M03 status fixture, not derived from the grant
         self.options=dict(repo="fixture/project",grant=f.grant,
                           m03_scope=self.m03_scope,
                           gh=self.exe,home=self.home,token="synthetic-only",
