@@ -1,0 +1,72 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "publication_base": {
+    "branch": "main",
+    "commit": "ff0c245efc52ba186ef590180c3d8ddd8d38bea1",
+    "etat_blob": "568b31ee2e0a3c9aac78de2378b07b3bd6ddc49d"
+  },
+  "reused_M04_projection": {
+    "origin_branch": "support/r07-m04-m05-producer-consumer-20261216",
+    "origin_commit": "718f04e08a7cf7ebfc6f1e0ddc9cd7348844b54a",
+    "path": "projection.json",
+    "sha256": "ff2bae91e892486e5370ac20c61494ba3603823fc55ee9b180fea0bdafc53c93",
+    "producer_source_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "memory_source_blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "producer_reexecuted": false,
+    "git_blob": "129280f50dea478622aa4d48d20126680db85eaa",
+    "size_bytes": 960
+  },
+  "M05": {
+    "PR": 94,
+    "state": "OPEN_DRAFT",
+    "head": "a3ad687f4aa13044a0423ad173d0680d9429dc24",
+    "core_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+    "summary_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "local_git_blob_core": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+    "local_git_blob_summary": "52728b0d74aa43760636970346a125f04741cfd2"
+  },
+  "runtime": {
+    "node": "v22.16.0",
+    "flag": "--experimental-strip-types",
+    "network_calls": 0,
+    "credentials": false,
+    "real_api_status": false,
+    "real_M03_origin": false,
+    "iphone": false
+  },
+  "executed": {
+    "command": "bash run_all.sh",
+    "exit_code": 0,
+    "fetch_calls": 1,
+    "views": [
+      "loading",
+      "ready"
+    ],
+    "assertion_statements": 24
+  },
+  "limits": [
+    "Synthetic fetcher and synthetic status envelope; no trusted M03 origin.",
+    "M04 projection reused from previous verified receipt; producer not rerun.",
+    "M05 fingerprint is local decoded-JSON identity, not source authenticity.",
+    "PR94 OPEN/DRAFT; no React/Vitest, DOM, renderer, Safari/WebKit or iPhone qualification.",
+    "No M04 controller, native Hermes registry, M06 verifier, Oracle, Quant or real project."
+  ],
+  "prior_R07_overlap_check": {
+    "core_state_receipt": 7755741162,
+    "core_state_branch": "support/r07-m05-core-state-20261216",
+    "prior_core_state_used_prebuilt_fixture": true,
+    "this_lot_uses_actual_M04_projection": true,
+    "controller_binding_receipt": 7756046557,
+    "this_lot_uses_M04_controller_candidate": false
+  },
+  "R07_activity": {
+    "latest_observed_prior_thread_comment": 7756068713,
+    "actual_chat_status": "UNKNOWN",
+    "takeover_claimed": false
+  },
+  "reproduction_bundle": {
+    "git_blob": "5d8ef9f463c59bdb58ed30f69504a08457155bfa",
+    "size_bytes": 13893,
+    "sha256": "555abffff7e245165cc5f036bc4df5c37cd2255ed8c5d80fbaf79b0bee7f7665"
+  }
+}

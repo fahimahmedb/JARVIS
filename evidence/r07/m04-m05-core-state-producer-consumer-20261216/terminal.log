@@ -1,0 +1,26 @@
+(node:1673) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS_M04_PROJECTION_TO_M05_CORE_READER
+PASS_M05_SUMMARY_AND_DISCLOSURE_STATE_ON_ACTUAL_M04_OUTPUT
+PASS_STALE_TOGGLE_REJECTED
+PASS_CHANGED_DOCUMENT_IDENTITY_CLOSES_PROOF
+PASS_UNKNOWN_EXTENSION_CLOSES_RAW_DETAIL
+{
+  "result": "PASS_SCOPE_M04_TO_M05_CORE_READER_AND_VIEW_STATE",
+  "fetch_calls": 1,
+  "views": [
+    "loading",
+    "ready"
+  ],
+  "document_fingerprint": "ff2bae91e892486e5370ac20c61494ba3603823fc55ee9b180fea0bdafc53c93",
+  "authority": [
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN"
+  ],
+  "opened": true,
+  "closed_after_change": true,
+  "extension_detail_disclosed": false
+}
+PASS_M05_CORE_SUMMARY_AND_PROJECTION_SOURCE_PINS
