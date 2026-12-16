@@ -55,4 +55,13 @@ This is a synthetic, evidence-only DEV candidate. It does not establish true ind
 
 ## Artifact manifest
 
-FAMILY_GUARD_SHA256SUMS records SHA-256 values for the three pinned baseline fragments, candidate fragment, regression script, terminal log, and minimal diff. Manifest SHA-256: d21f46f0c4427b89c01f672b488c7a88c614cf29f096db82fd418eb8a0084137.
+FAMILY_GUARD_SHA256SUMS records SHA-256 values for the three pinned baseline fragments, candidate fragment, regression script, executed terminal log, and minimal diff. Manifest Git blob: da7928e6d4e9e73d6d7d08eca05fdef7195f5580; manifest SHA-256: 34c2fd9e009e0e7a0d50625cf75d1bd1038b546ff9ad076c0dad4ece0aa572e8.
+
+## Provenance reconciliation (16 December 2026)
+
+- The exact remote regression script was fetched as Git blob e35f1ceb6e0745341608906f7e42cc38230596ca and executed byte-for-byte; the four baseline fragments matched their pinned Git blob IDs.
+- Actual execution: CPython 3.13.5, command `python3 -I -B -S family_guard_regression.py`, exit 0, 4/4 tests. The committed terminal log is now the captured stdout/stderr from that execution (Git blob ab81b2ffdadc3150f2c282513f9b153dfd3aeb3f), replacing the earlier unverified placeholder text.
+- The previous relay's statement that the script blob diverged is withdrawn: its expected hash was wrong; the fetched script and executed file match.
+- The normalized diff is Git blob 4d50abe5b07427e5f39f2d6b68999ae940abaa62. The corrected checksum manifest is Git blob da7928e6d4e9e73d6d7d08eca05fdef7195f5580.
+
+This reconciliation confirms the synthetic DEV regression only. It does not prove true family independence, source integration, consumer status-first behavior, adoption, or any native/runtime/production qualification.
