@@ -1,0 +1,21 @@
+{
+  "runner_commit": "1322fd273ce34f1468b6bab82939429068bd39e5",
+  "runner_blob": "693b6aacec54fe1a2f44d4e08bb64b7b6b2b996b",
+  "readback_exact": true,
+  "runtime": "V8 code mode; exact function object serialized and read back before invocation",
+  "clock": "UNKNOWN trusted timestamp",
+  "groups": 7,
+  "tests": [
+    "valid p, absence, caller flags and ordinary statuses do not change C",
+    "explicit veto preserved despite malformed report",
+    "reported positive critical/loss takes precedence",
+    "malformed without veto remains unknown",
+    "zero avoided or absent/zero n not imputed",
+    "finite enumeration matches arithmetic reference",
+    "raw evidence untouched; absent and null remain distinct"
+  ],
+  "comparisons": 1313,
+  "reportedVeto": 1132,
+  "malformed": 11,
+  "scope": "synthetic fixture reference for M02 current C; no actual consumer, source integration, inference or qualification"
+}
