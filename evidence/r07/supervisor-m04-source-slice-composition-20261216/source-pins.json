@@ -1,0 +1,96 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "evidence_branch": "support/r07-supervisor-m04-source-slice-composition-20261216",
+  "base_main": {
+    "head": "5f63f5bd0cd122d0abf3af4ef5b627cae0ac81c2",
+    "etat_blob": "e7cfc8a96f6107d26c5309d03c86716ce165f60f",
+    "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "roadmap_blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+    "roles_readme_blob": "e52f1f183569cab448fa78afc4eb49ef93c5a4f9",
+    "r07_role_blob": "0cf06cb40f7456ce5ca2d4ba09b0d61eb9e7addd"
+  },
+  "m03_candidate": {
+    "branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
+    "head": "5265c8c3e520ba7b9d5639aeebe05503b97afee4",
+    "supervisor_path": "jarvis/supervisor.py",
+    "supervisor_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+    "supervisor_method": "Supervisor.claim_document_scope",
+    "supervisor_method_lines": "51-65",
+    "core_path": "jarvis/core.py",
+    "core_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+    "core_methods": ["LeaseScope", "Store.claim", "Store._active", "Store.scope_for_lease", "Store.stop"],
+    "core_line_ranges": {
+      "LeaseScope": "50-68",
+      "Store.claim": "273-309",
+      "Store._active": "311-320",
+      "Store.scope_for_lease": "322-341"
+    },
+    "execution_mode": "source-derived exact method bodies with reduced in-memory SQLite fixture"
+  },
+  "m04_candidate": {
+    "branch": "m04/controller-owned-registry-scope-20261216",
+    "head": "21f71a58bce9416c61afd181b92023476bfe75c3",
+    "path": "jarvis/m04_controller.py",
+    "git_blob": "be9c32b853a01f267f4903a2d2ca3217d53083fa",
+    "execution_mode": "exact full source file executed; imports resolved to explicit fixtures",
+    "evidence_copy": "m04_controller.py",
+    "evidence_copy_git_blob_verified": true
+  },
+  "m04_callback_acceptance": {
+    "branch": "m04/lease-scope-callback-contract-acceptance-20261216",
+    "head": "f6f7904d7669690a640ef3e7fca97cd53604ed3d",
+    "receipt_blob": "5e7cafff7832051485b677a0a80b6b0a90bcc6f0",
+    "scope": "M04 accepted the bound LeaseScope.is_running callback contract for DEV; this is not package integration"
+  },
+  "prior_r07_evidence_reused_without_replay": [
+    {
+      "branch": "support/r07-m03-lease-to-m04-controller-composition-20261216",
+      "head": "3a0f8780ad68b08b4754944f995e14598b67f512",
+      "receipt_blob": "4c176855e2b3bc9c1ba7534fc138026b37d6623f",
+      "prior_scope": "LeaseScope to M04 controller source-slice composition; no Supervisor.claim_document_scope call"
+    },
+    {
+      "branch": "support/r07-controller-owned-hermes-cas-composition-20261216",
+      "head": "e3960b1d374c26f8d68b394faab822ef5c235341",
+      "receipt_blob": "2f51e0792476ecd60134b4ab8b36413708525dbe",
+      "prior_scope": "M03 LeaseScope to M04/Hermes/M06 CAS; predates Supervisor API"
+    }
+  ],
+  "collision_guard": {
+    "pr": 99,
+    "state": "open",
+    "draft": true,
+    "head": "a1b8c0c180a0661059223985c967eef91091ef9b",
+    "overlapping_path": "jarvis/core.py",
+    "decision": "No rebase, merge, or product-source write; keep this evidence branch separate"
+  },
+  "execution": {
+    "command": "python3 -I -S -B witness.py",
+    "python": "3.13.5",
+    "platform": "Linux 6.18.64 x86_64",
+    "exit_code": 0,
+    "scenario_assertions": 4,
+    "intended_path_controls": 3,
+    "counterexample_reproduced": true,
+    "transport_stub_instances_intended": 1,
+    "reader_stub_instances_intended": 1,
+    "document_reads_intended": 1,
+    "native_hermes_binder": "stubbed",
+    "document_grant_and_git_memory": "typed fixtures",
+    "transport_reader_document_result": "stubs",
+    "full_package_regression": "NOT_EXECUTED",
+    "supervisor_cycle_callsite": "NOT_PRESENT_IN_TESTED_SOURCE_PATH",
+    "trusted_request_origin": "UNKNOWN",
+    "objective_version": "UNKNOWN"
+  },
+  "changes": {
+    "product_source": false,
+    "ETAT": false,
+    "permissions": false,
+    "STOP_or_C2": false,
+    "runtime_or_service": false,
+    "network_or_credentials": false,
+    "merge_or_promotion": false
+  },
+  "prior_r07_chat_activity": "UNKNOWN; isolated scratch only; no quiescence inferred"
+}
