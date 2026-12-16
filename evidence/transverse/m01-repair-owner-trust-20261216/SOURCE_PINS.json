@@ -32,8 +32,10 @@
     "syntax_check": "bash -n reproducer.sh; exit 0",
     "reproducer_exit": 0,
     "result": "PASS_SCOPE_PRIVILEGED_OWNER_MISMATCH_COUNTEREXAMPLE_WITH_CONTROL",
-    "reproducer_sha256": "f2c9db930355f7492c063f6678543aff5d635bf5535391389b3fcd6d2a45cccf",
-    "terminal_sha256": "88d7d71865cd0aea3189fddcbeeb4c6f07257ea69269927b723f7df0b67ee769",
+    "reproducer_git_blob": "89e8747090014d80dd129c58d99df02097b447f2",
+    "reproducer_sha256": "9ebed5af41434322911d478063afc6094c49b3f083425fb14c02d41ea25ab17d",
+    "terminal_git_blob": "ca86f9d389e3d271c73b87ccf8a2d439e350657a",
+    "terminal_sha256": "7c550cace56a00fc76cc2f41c3810d9ad101ab1a77edde9661c52dd600d231f6",
     "syntax_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "coordination": {
