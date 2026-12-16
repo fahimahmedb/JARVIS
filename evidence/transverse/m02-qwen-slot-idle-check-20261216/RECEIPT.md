@@ -7,9 +7,9 @@ Disposition: `FINDING_QWEN_TOOL_GATE_ACCEPTS_BUSY_SLOT` / `BLOCK_SLOT_BUSY_STATE
 ## Exact subject and reconciliation
 
 - Evidence branch base: `main@d74c6419e160170af6c64847ea28f0296b097237`.
-- Current main at final reconciliation, confirmed by the repository commit list: `a4b6477765ea68a582e26a22e2b3890a1314e4f9`.
-- Main advanced eight commits after the evidence branch base; compare shows changes confined to `ETAT.md` (+44 / -1) and one separate M05 evidence receipt. Neither overlaps this branch's four files under `evidence/transverse/m02-qwen-slot-idle-check-20261216/`.
-- Current main `ETAT.md` blob: `4ee89cbb86fa01b08664764aacec07760607f005`.
+- Current main at final reconciliation, confirmed by the repository commit list: `c6db823e0d81d625f02af6b4caa8f1d886eff4b9`.
+- Main advanced ten commits after the evidence branch base; compare shows changes confined to `ETAT.md` (+47 / -1) and one separate M05 evidence receipt. Neither overlaps this branch's four files under `evidence/transverse/m02-qwen-slot-idle-check-20261216/`.
+- Current main `ETAT.md` blob: `37121e051753fd99bd654b0247bcd231e4ee3024`.
 - Current main `tools/qwen_tool_gate.py` remains blob `2af1b1073dba519e8b8397772f849052c594fd7d`.
 - M02 candidate: `m02/qwen-current-main-reconciled-guard-20261216` @ `59e965afa5d1cf06c60555d3804304b017b27295`.
 - Candidate source blob: `9bdafafe0aae5e95a4bcf35544f2454ac0a04842`; exact `check_slots` source function fetched at lines 69–74.
