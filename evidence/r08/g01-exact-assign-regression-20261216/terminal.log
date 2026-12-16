@@ -1,0 +1,249 @@
+COMMAND: python -I -B -S witness.py
+INTERPRETER: 3.13.5
+EXIT_CODE: 0
+STDERR:
+<empty>
+STDOUT:
+PAYLOAD_SHA256_VERIFIED=4597509dd78637d9aae07f340847b3da572dfa941f68297e092f1fa6e2aa8ee2
+{
+  "cases": {
+    "default_order": {
+      "cartesian_assignments": 16,
+      "choose_quality": [
+        9,
+        9
+      ],
+      "choose_status": "CONSIDER_TEAM",
+      "choose_team": [
+        "A",
+        "B"
+      ],
+      "execution_authorized": false,
+      "oracle_strong": [
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "C",
+            "B"
+          ]
+        },
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "oracle_strong_count": 4,
+      "oracle_targets": [
+        9,
+        9
+      ],
+      "raw_feasible_score_vectors": 6,
+      "raw_frontier_options": 3,
+      "raw_status": "DEV_ADVICE",
+      "raw_strong_options": [
+        {
+          "cost": [
+            4,
+            4,
+            4
+          ],
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "A",
+            "B"
+          ],
+          "transfers": 1
+        }
+      ]
+    },
+    "permuted_order": {
+      "cartesian_assignments": 16,
+      "choose_quality": [
+        9,
+        9
+      ],
+      "choose_status": "CONSIDER_TEAM",
+      "choose_team": [
+        "C",
+        "D"
+      ],
+      "execution_authorized": false,
+      "oracle_strong": [
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "C",
+            "B"
+          ]
+        },
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "oracle_strong_count": 4,
+      "oracle_targets": [
+        9,
+        9
+      ],
+      "raw_feasible_score_vectors": 6,
+      "raw_frontier_options": 3,
+      "raw_status": "DEV_ADVICE",
+      "raw_strong_options": [
+        {
+          "cost": [
+            4,
+            4,
+            4
+          ],
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "C",
+            "D"
+          ],
+          "transfers": 1
+        }
+      ]
+    },
+    "unique_strong_control": {
+      "cartesian_assignments": 4,
+      "choose_quality": [
+        9,
+        9
+      ],
+      "choose_status": "CONSIDER_TEAM",
+      "choose_team": [
+        "A",
+        "B"
+      ],
+      "execution_authorized": false,
+      "oracle_strong": [
+        {
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "oracle_strong_count": 1,
+      "oracle_targets": [
+        9,
+        9
+      ],
+      "raw_feasible_score_vectors": 4,
+      "raw_frontier_options": 3,
+      "raw_status": "DEV_ADVICE",
+      "raw_strong_options": [
+        {
+          "cost": [
+            4,
+            4,
+            4
+          ],
+          "quality": [
+            9,
+            9
+          ],
+          "team": [
+            "A",
+            "B"
+          ],
+          "transfers": 1
+        }
+      ]
+    }
+  },
+  "finding": "FAIL_SCOPE_G01_EQUAL_SCORE_WITNESS_PRESERVATION_REPRODUCED",
+  "fragment_sha256": {
+    "reasoning_effort": "fd4704788fcd00e93795694a3e279d7e0a615796bf7ebd56f35cb33c78241a20",
+    "reasoning_fits": "b2defa1f2dd26b3f9fd29731ca5fc99d24bf972c32b432d8379c7b14bcc9f9e5",
+    "resources_bid_assign": "5686698bf655ed7191cb58867f66813a0c4052c24ac4824f210d6cf281ce4f2e",
+    "strategy_core": "a617e7ddbfe81a5d4e2ce348ec6a8cb502304968e9bccf771df4a237f1dc0192",
+    "strategy_frontier": "9b2e8aa4cbe13960560b325e3b34e14cc41c3fe369d32a36b4a57c73027bbef5",
+    "team_evidence_choose": "c6ef441f36b0e589d9c36a00ae862d1d85970fac0f2f879f3dc432fe532c5648"
+  },
+  "limits": [
+    "exact pinned function fragments, not full Astra package integration",
+    "synthetic bids, costs, lineage and evidence rows only",
+    "no model, holdout, runtime, Oracle, Quant or real project",
+    "execution_authorized remains false; no source or consumer change"
+  ],
+  "python_version": "3.13.5",
+  "source_file_blobs": {
+    "reasoning.py": "01077c32daca298831cd6ad26a8d795e6fe630c6",
+    "resources.py": "f73922d7ad2033780583259e5c3887067f3775cd",
+    "strategy.py": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+    "team.py": "e473156d8d909c3ccc307eb9da928b2ab7ab143e"
+  },
+  "source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "verdict": "PASS_SCOPE_G01_EXACT_ASSIGN_COMPOSITION_REPRODUCTION"
+}
+PROCESS_EXIT=0
