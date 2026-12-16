@@ -33,7 +33,7 @@ The three maintained `tests/test_supervisor.py` cases and the full package suite
 
 ## Contract and limits
 
-- M04's current ETAT explicitly accepts the `scope.is_running` callback contract for DEV; this bridge now supplies it from a project-scoped claim created inside Supervisor. This is contract acceptance, not proof that the M04 controller or native binder invokes this method.
+- M04's current ETAT explicitly accepts the `scope.is_running` callback contract for DEV; this bridge now supplies it from a project-scoped claim created inside Supervisor. This is contract acceptance, not proof that the M04 controller or native binder invokes this method. The prior R07 composition receipt (`support/r07-controller-owned-hermes-cas-composition-20261216`, receipt blob `2f51e0792476ecd60134b4ab8b36413708525dbe`) already demonstrated same-thread success and a cross-thread `sqlite3.ProgrammingError`; M04 failed closed before transport. The pinned Hermes dispatch is synchronous inline, but the admitted runtime's thread model remains UNKNOWN. That R07 run predates this Supervisor API and did not consume it; no R07 rerun is claimed here.
 - The grant is type-checked and project-bound but its provenance is not authenticated by this method. M04 must supply a controller-owned grant from its trusted path; `DocumentGrant` is not a cryptographic capability.
 - The scope binds active lease identity and project only. Request origin and `objective_version` remain unbound/UNKNOWN.
 - The existing `Supervisor.cycle()` fixture pipeline and the M04 controller are not yet composed through a real call site. No native binder, package regression, cross-process/thread behavior, remote-effect atomicity, credential isolation, OS STOP or runtime qualification is demonstrated.
