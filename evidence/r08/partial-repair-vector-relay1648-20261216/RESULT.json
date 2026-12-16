@@ -1,0 +1,51 @@
+{
+  "plan_commit": "519f97dde70934a536fd524ecd164113ad44fe44",
+  "plan_blob": "bfe6f48058daf50cc85fd192ea50fd909fab22ba",
+  "witness_commit": "1be1dbe860ca752a2872d364f49688735a4d1449",
+  "witness_blob": "2403e7a40f622eb6cf932a29854b9a19dd043fb3",
+  "source_text_equal_before_execution": true,
+  "execution": "V8 functions isolated invocation; no OS process or model",
+  "status": "PASS",
+  "patterns": 36,
+  "groups": 9138,
+  "oracle_completions": 99186,
+  "checks": 36602,
+  "reversals": 27,
+  "invalid_rejected": 18,
+  "marginal_maxima_counterexample": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "unknown_single": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "complete": [
+    [
+      1,
+      1,
+      1
+    ]
+  ]
+}
