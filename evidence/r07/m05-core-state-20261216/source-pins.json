@@ -1,0 +1,87 @@
+{
+  "base": {
+    "branch": "main",
+    "commit": "b59c711dbf059df85b673f025b380fa666ed4f67",
+    "commit_message": "docs(M06): record isolated Hermes capability verification",
+    "ETAT_blob": "20385d9b8cbcbff47e78ac07e8a4c85b7b3e4c71",
+    "delta_from_previous_observation": {
+      "base": "96195db35b1f5fdc9ee4fe76880913005af80ae5",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "changed_files": ["ETAT.md"]
+    }
+  },
+  "M05_PR94": {
+    "number": 94,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head_branch": "support/m05-projection-contract-bounds-20261215",
+    "head_sha": "a3ad687f4aa13044a0423ad173d0680d9429dc24",
+    "base_branch": "dev/m05-native-terminal-boundary-20261213",
+    "base_sha": "cd93b92726967176acaf8b21e164db1eb5bcfa2e",
+    "parser_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "parser_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "core_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-core.ts",
+    "core_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+    "reviews": [],
+    "merged": false
+  },
+  "M05_nested_disclosure_candidate": {
+    "branch": "dev/m05-nested-disclosure-guards-20261216",
+    "head": "dbe365fcf97bb5cfdb3e628881709d1f4432d82f",
+    "test_only_commit": "1ca08049a21ea390c7c03eb5b795e641fc028c6b",
+    "view_test_blob": "b18e9cbed061e8b9dd2af21a575239427af1b141",
+    "view_test_executed_by_this_lot": false
+  },
+  "fixture": {
+    "source_branch": "dev/m05-nested-disclosure-guards-20261216",
+    "path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/fixture.json",
+    "blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+    "bytes": 1141
+  },
+  "execution": {
+    "runtime": "Node.js v22.16.0",
+    "command": "node --experimental-strip-types --test r07-m05-core-state.test.mjs r07-m05-view-state.test.mjs",
+    "exit_code": 0,
+    "tests": 16,
+    "passed": 16,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "experimental_warning": "Node Type Stripping is experimental",
+    "core_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+    "core_sha256": "06fb7baa87227771ee1fe623be0ad68ec28d7956147ee6289a8bbc0d9c893f96",
+    "parser_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "parser_sha256": "0a7a23de6ffa0522625b004e76d13ba1d7ee4632bdc7e6aa5c8fdeca470285f3",
+    "parser_snapshot_blob": "a39d6329b4fb227ff7a872b71e46146463c840eb",
+    "fixture_blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+    "core_state_test_blob": "9b3e9fc0249bd158a9bda20145a1a028e6b71906",
+    "view_state_test_blob": "de10196e33d769c64db02eaab1adc3e29462d3ad",
+    "terminal_blob": "10de92a7be9e890f7de53476c7440021ff03a2fd",
+    "terminal_sha256": "26276d6da975733e5a700491515c4865d7682af8e6cbac4b7c2ce7447ce9b6ac"
+  },
+  "limits": {
+    "executed": [
+      "parseConsultation",
+      "createConsultationReader with fake fetcher",
+      "fingerprintDocument via reader",
+      "summarizeProjection",
+      "canDiscloseProjection",
+      "receiveConsultation",
+      "toggleProof",
+      "isProofOpen"
+    ],
+    "not_executed": [
+      "React/Vitest m05-consultation-view.test.tsx",
+      "native M05 app/renderer",
+      "WebKit/Safari/iPhone route",
+      "real /api/status network call",
+      "full M05 package suite",
+      "TypeScript strict typecheck in this lot"
+    ],
+    "network": "No network; all fetcher responses were synthetic",
+    "fingerprint": "Local SHA-256 over JSON.stringify(document), not a source authenticity or transport proof",
+    "no_change": "No changes to main, PR94, M05 nested-disclosure branch, permissions, STOPs, admission, activation, real projects or services"
+  }
+}
