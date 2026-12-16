@@ -1,0 +1,14 @@
+Process started with PID 20982 (shell: /bin/zsh)
+Initial output:
+WITNESS_BLOB 63f7771625470f125c353f98b95fa7cc9f96d3af
+SOURCE_PINS 7 WIRE_SHA256 b5b2a00c441b82ec238460eca073d8249532f4f942ff21add67d129f5fc8f348 BYTES 36049
+PASS 1 actual long-line projection preserves per-query omissions and truncated excerpts
+PASS 2 reported coverage remains distinct from reading and verdict
+PASS 3 same-length contradictory coordinate refused at actual consumer
+RESULT=PASS_SCOPE_R07_LONG_LINE_CONSUMER_3_OF_3
+CHILD_EXIT 0
+SCRATCH_REMOVED True
+
+✅ Process 20982 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
