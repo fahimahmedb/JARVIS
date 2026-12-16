@@ -1,0 +1,153 @@
+{
+  "variant": "reference",
+  "synthetic": true,
+  "checks": {
+    "tied": {
+      "status": "CONSIDER_TEAM",
+      "team": [
+        [
+          "t0",
+          "a",
+          "do"
+        ],
+        [
+          "t1",
+          "a",
+          "do"
+        ],
+        [
+          "t2",
+          "d",
+          "do"
+        ],
+        [
+          "t3",
+          "d",
+          "do"
+        ],
+        [
+          "t4",
+          "g",
+          "do"
+        ],
+        [
+          "t5",
+          "g",
+          "do"
+        ]
+      ],
+      "options": 0
+    },
+    "reversed": {
+      "status": "CONSIDER_TEAM",
+      "team": [
+        [
+          "t0",
+          "c",
+          "do"
+        ],
+        [
+          "t1",
+          "c",
+          "do"
+        ],
+        [
+          "t2",
+          "f",
+          "do"
+        ],
+        [
+          "t3",
+          "f",
+          "do"
+        ],
+        [
+          "t4",
+          "i",
+          "do"
+        ],
+        [
+          "t5",
+          "i",
+          "do"
+        ]
+      ],
+      "options": 0
+    },
+    "unique": {
+      "status": "CONSIDER_TEAM",
+      "team": [
+        [
+          "t0",
+          "a",
+          "do"
+        ],
+        [
+          "t1",
+          "a",
+          "do"
+        ],
+        [
+          "t2",
+          "d",
+          "do"
+        ],
+        [
+          "t3",
+          "d",
+          "do"
+        ],
+        [
+          "t4",
+          "g",
+          "do"
+        ],
+        [
+          "t5",
+          "g",
+          "do"
+        ]
+      ],
+      "options": 0
+    },
+    "critical": "KEEP_SOLO",
+    "stale": "UNKNOWN",
+    "stopped": "STOP",
+    "alias": "RECONCILE_ORIGINS",
+    "no_solo": "NO_SOLO_COMPARISON",
+    "capacity": "UNKNOWN",
+    "repeat": "UNKNOWN",
+    "max_options": 1,
+    "overflow": "UNKNOWN"
+  },
+  "sweep": {
+    "tables": 1000,
+    "missing": 560,
+    "extra": 0,
+    "duplicate": 0,
+    "reversed_diff": 290,
+    "lost_tables": 290,
+    "frontier": 2213,
+    "blocked": 96
+  },
+  "local_cost": {
+    "unique": {
+      "median_ns": 247023,
+      "samples": 31,
+      "python_peak": 23704,
+      "options": 1
+    },
+    "pairs": {
+      "median_ns": 9816333,
+      "samples": 13,
+      "python_peak": 200840,
+      "options": 1
+    },
+    "maximum": {
+      "median_ns": 35306609,
+      "samples": 9,
+      "python_peak": 315576,
+      "options": 1
+    }
+  }
+}
