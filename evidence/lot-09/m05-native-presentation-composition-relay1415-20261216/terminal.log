@@ -1,0 +1,50 @@
+TAP version 13
+# (node:564) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real digest: same decoded content reopens only after fresh read; changed valid content closes with unchanged announced SHA
+ok 1 - real digest: same decoded content reopens only after fresh read; changed valid content closes with unchanged announced SHA
+  ---
+  duration_ms: 47.480464
+  type: 'test'
+  ...
+# Subtest: scheduled recheck reopens same content but 401 clears disclosure; recovery is closed
+ok 2 - scheduled recheck reopens same content but 401 clears disclosure; recovery is closed
+  ---
+  duration_ms: 4.003026
+  type: 'test'
+  ...
+# Subtest: same bytes with changed scope or announced document identity cannot inherit previous disclosure
+ok 3 - same bytes with changed scope or announced document identity cannot inherit previous disclosure
+  ---
+  duration_ms: 4.445543
+  type: 'test'
+  ...
+# Subtest: unknown document extension keeps summary but disallows disclosure and clears prior preference
+ok 4 - unknown document extension keeps summary but disallows disclosure and clears prior preference
+  ---
+  duration_ms: 4.885125
+  type: 'test'
+  ...
+# Subtest: without crypto local manual disclosure is possible but never automatically reopened
+ok 5 - without crypto local manual disclosure is possible but never automatically reopened
+  ---
+  duration_ms: 1.706429
+  type: 'test'
+  ...
+# Subtest: suspend discards preference even with identical later content; old handler cannot reopen
+ok 6 - suspend discards preference even with identical later content; old handler cannot reopen
+  ---
+  duration_ms: 2.004668
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 302.886153
+
+EXIT=0
