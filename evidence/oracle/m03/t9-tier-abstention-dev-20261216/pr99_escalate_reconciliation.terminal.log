@@ -1,0 +1,7 @@
+PYTHON 3.13.5
+LOWER_TIER_B {'tier_ids': ['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'], 'catalog_ids': ['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'], 'status': 'PROPOSAL_OUTSIDE_CATALOG', 'selected': None}
+EQUAL_TIER_B {'tier_ids': ['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'], 'catalog_ids': ['aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'], 'status': 'ACCEPTED', 'selected': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'}
+ASSERTIONS 6/6 PASS
+PASS_SCOPE_PR99_ESCALATE_CANNOT_SELECT_LOWER_TIER_B
+PASS_SCOPE_TIER_FILTER_IS_CAUSAL
+LIMITATION: source slices only; no full Supervisor, Store, model transport, package suite, runtime, or real effect.
