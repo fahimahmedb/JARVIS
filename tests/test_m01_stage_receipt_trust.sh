@@ -85,11 +85,19 @@ make_stage "$foreign_parent_stage" 1000 755 1000 700 1000 644
 expect_bash_refuse "$foreign_parent_stage" foreign-parent-owner
 expect_python_refuse "$foreign_parent_stage" foreign-parent-owner
 
+mkdir "$tmp/owned-writable-parent"; chown 1000:1000 "$tmp/owned-writable-parent"; chmod 775 "$tmp/owned-writable-parent"
+owned_writable_stage="$tmp/owned-writable-parent/stage"
+make_stage "$owned_writable_stage" 1000 755 1000 700 1000 644
+expect_bash_refuse "$owned_writable_stage" caller-owned-writable-parent
+expect_python_refuse "$owned_writable_stage" caller-owned-writable-parent
+
 mkdir "$tmp/root-sticky-parent"; chmod 1777 "$tmp/root-sticky-parent"
 sticky_stage="$tmp/root-sticky-parent/stage"
 make_stage "$sticky_stage" 1000 755 1000 700 1000 644
 bash_accepts "$sticky_stage"
 echo "PASS_ROOT_STICKY_PARENT_STAGE"
+python_accepts "$sticky_stage"
+echo "PASS_ROOT_STICKY_PARENT_PYTHON"
 
 writable_stage="$tmp/parent-good/writable-stage"
 make_stage "$writable_stage" 1000 775 1000 700 1000 644
