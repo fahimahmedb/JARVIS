@@ -1,0 +1,28 @@
+test_distinct_preambles_preserve_signed_count_difference (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_distinct_preambles_preserve_signed_count_difference) ... ok
+test_identical_body_requires_stable_count (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_identical_body_requires_stable_count) ... 
+  test_identical_body_requires_stable_count (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_identical_body_requires_stable_count) (counts=(400, 120)) ... FAIL
+  test_identical_body_requires_stable_count (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_identical_body_requires_stable_count) (counts=(120, 400)) ... FAIL
+test_identical_body_with_equal_counts_has_zero_savings (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_identical_body_with_equal_counts_has_zero_savings) ... ok
+
+======================================================================
+FAIL: test_identical_body_requires_stable_count (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_identical_body_requires_stable_count) (counts=(400, 120))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-m01-preamble-count-zWlLI9/tests/test_m01_preamble_count_stability.py", line 29, in test_identical_body_requires_stable_count
+    with self.subTest(counts=counts), self.assertRaisesRegex(ValueError, 'count changed on identical preamble body'):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_identical_body_requires_stable_count (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_identical_body_requires_stable_count) (counts=(120, 400))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-m01-preamble-count-zWlLI9/tests/test_m01_preamble_count_stability.py", line 29, in test_identical_body_requires_stable_count
+    with self.subTest(counts=counts), self.assertRaisesRegex(ValueError, 'count changed on identical preamble body'):
+                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=2)
