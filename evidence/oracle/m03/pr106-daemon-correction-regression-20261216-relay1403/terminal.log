@@ -1,0 +1,45 @@
+PYTHON 3.13.7 SQLITE 3.50.4 PID 9917
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN jarvis/core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN jarvis/__main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+PIN jarvis/daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+PIN tests/test_daemon.py 25332a4771cedabe52c616ff0f85a013097915fb
+PIN tests/test_core.py 57cc43a41a8cb89f79dcac57ae86bfb9c5503cbe
+CANDIDATE 2497a4861989de5a7b4559479fd63d028acb592b
+CORE_COUNT 24
+TOTAL 26
+test_T01_independent_store_reopen (test_core.CoreTests.test_T01_independent_store_reopen) ... ok
+test_T02_T14_real_process_exit_after_read_before_receipt (test_core.CoreTests.test_T02_T14_real_process_exit_after_read_before_receipt) ... ok
+test_T03_two_real_processes_one_claim (test_core.CoreTests.test_T03_two_real_processes_one_claim) ... ok
+test_T04_simulated_quota_isolated_and_no_network (test_core.CoreTests.test_T04_simulated_quota_isolated_and_no_network) ... ok
+test_T05_missing_input_is_local_block (test_core.CoreTests.test_T05_missing_input_is_local_block) ... ok
+test_T06_capability_park_and_resume (test_core.CoreTests.test_T06_capability_park_and_resume) ... ok
+test_T08_false_success_refused (test_core.CoreTests.test_T08_false_success_refused) ... ok
+test_T08_frozen_source_drift_same_count_refused (test_core.CoreTests.test_T08_frozen_source_drift_same_count_refused) ... ok
+test_T08_malformed_proposal_refused (test_core.CoreTests.test_T08_malformed_proposal_refused) ... ok
+test_T08_wrong_predeclared_answer_refused (test_core.CoreTests.test_T08_wrong_predeclared_answer_refused) ... ok
+test_T09_rotation_priority_and_distinct_receipts (test_core.CoreTests.test_T09_rotation_priority_and_distinct_receipts) ... ok
+test_T10_global_stop_quarantines_ambiguous_lease (test_core.CoreTests.test_T10_global_stop_quarantines_ambiguous_lease) ... ok
+test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others (test_core.CoreTests.test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others) ... ok
+test_T11_bad_database_rejected (test_core.CoreTests.test_T11_bad_database_rejected) ... ok
+test_T11_done_without_receipt_rejected (test_core.CoreTests.test_T11_done_without_receipt_rejected) ... ok
+test_T12_backup_restore_state_no_overwrite (test_core.CoreTests.test_T12_backup_restore_state_no_overwrite) ... ok
+test_T13_symlink_and_fifo_refused_without_hang (test_core.CoreTests.test_T13_symlink_and_fifo_refused_without_hang) ... ok
+test_T13_untrusted_text_inert_and_paths_refused (test_core.CoreTests.test_T13_untrusted_text_inert_and_paths_refused) ... ok
+test_T15_dedupe_and_conflicting_admission (test_core.CoreTests.test_T15_dedupe_and_conflicting_admission) ... ok
+test_T16_empty_and_terminal_idle_without_new_work (test_core.CoreTests.test_T16_empty_and_terminal_idle_without_new_work) ... ok
+test_expired_lease_retry_limit (test_core.CoreTests.test_expired_lease_retry_limit) ... ok
+test_heartbeat_renew_and_expiry (test_core.CoreTests.test_heartbeat_renew_and_expiry) ... ok
+test_init_no_overwrite_and_rollback_journal (test_core.CoreTests.test_init_no_overwrite_and_rollback_journal) ... ok
+test_sha256_operation (test_core.CoreTests.test_sha256_operation) ... ok
+test_detached_client_exits_before_new_work (test_daemon.DaemonTests.test_detached_client_exits_before_new_work) ... ok
+test_kill_with_active_lease_and_actual_expiry (test_daemon.DaemonTests.test_kill_with_active_lease_and_actual_expiry) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 11.553s
+
+OK
+TEST_EXIT 0
+TMP_RESIDUE 0
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 12.13s)
