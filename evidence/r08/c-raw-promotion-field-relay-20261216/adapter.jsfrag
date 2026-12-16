@@ -1,0 +1,8 @@
+// Exact complete raw report shape only. Never certifies provenance.
+function exactRawReference(raw){
+ const r=singleRawReference(raw);
+ if(r.structurallyValid && (!Object.hasOwn(raw,"promotion") || raw.promotion!==false)){
+  return {...r,disposition:r.disposition==="VETO_REPORTED"?"VETO_REPORTED":"UNKNOWN",structurallyValid:false,coverage:null,conditionalRisk:null};
+ }
+ return r;
+}
