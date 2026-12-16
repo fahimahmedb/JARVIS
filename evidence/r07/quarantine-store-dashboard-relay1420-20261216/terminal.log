@@ -1,0 +1,22 @@
+[Reading last 17 lines (total: 17 lines)]
+
+WITNESS 2fba0a1443f8d08a88415e995449cbe9e1fbebbf
+PYTHON 3.13.7 SQLITE 3.50.4
+PIN __init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51
+PIN __main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b
+PIN core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+PIN daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169
+PIN memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+PIN model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4
+PIN supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+PIN pilot.py 9f36c0d420620c9ff4ff3a883047d98063b44ff0
+PIN dashboard.py 16e0a5936aa4ea11d6480c5ef1357499484be2dd
+PASS 1 real persisted lease -> workspace -> dashboard
+PASS 2 committed synthetic project STOP -> quarantine label and zero success
+PASS 3 synthetic RESUME does not re-admit quarantined task or stale finish
+PASS 4 independent B receipt, one A claim, no read mutation, distinct UI counts
+RESULT 4/4 CHECKPOINTS PASS; one composed scenario; fixture cleaned
+MATERIALIZED_SCRATCH_CLEANED
+✅ Process completed with exit code 0 (runtime: 0.67s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
