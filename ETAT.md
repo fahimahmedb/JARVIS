@@ -390,6 +390,9 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 - CPython 3.13.5 : vérification isolée de sémantique AST/littéraux PASS ; 0 LF, 2 séquences littérales backslash-n. Aucun test du dépôt, package, transport, `Popen`, réseau ou credential exécuté. Le reçu propose le renommage/correction minimale du fixture ; correction différée jusqu'au checkout exact.
 - Comparaison evidence branch / main au contrôle : branche divergée 4/4 depuis `c041b5f`, mais deux seuls fichiers ajoutés sous `evidence/`; aucun code, PR ou permission modifié. Pas de rebase/merge.
 - `FINDING_TEST_FIXTURE_LITERAL_ESCAPES` / `NO_CHANGE_REQUIRED_TO_PRODUCT_SOURCE` / `PARK_FIXTURE_REPAIR_AND_FULL_SUITE_UNTIL_EXACT_CHECKOUT`. `BLOCK_M04_SOURCE_READER_COMPATIBILITY`, T03 `NON_EXECUTED`, T04 `BLOCK_REAL_M04_ADMISSION` inchangés. Activité de l'ancien fil M04 toujours UNKNOWN.
+- Recontrôle read-only au main `8bf43621f2197ae21243095cba33465b35ec1de2` : candidat ELF `689c27f893aaf23ccb89f950914f4cc6edf76825`, 9 ahead / 38 behind (merge-base `715342880a4d19e0a11e8ceb84bdecfac326f963`) ; contrôleur M03 binding `5ae667f920f9b87b2d24045b61520e4eb854ec7d`, 16 ahead / 70 behind (merge-base `8066db88b244ffcc6cfc25a9bd2bf96dd130f06a`). PR93 `6f42db654c533fe81f876b175b77271d8364305e` reste OPEN/DRAFT, 12 ahead / 125 behind (merge-base `90fedf852c8f2b9677f9e91a3e204f635601d000`), mergeability UNKNOWN, 0 review comments. Main conserve `jarvis/github_document.py` blob `13b895e77c469aac565068a063cf4ee0d8c9cd27` et `jarvis/m04_controller.py` blob `044a820bccb84ff87db9744c21e6953feddf1538` ; le test ELF candidat n'existe pas sur main. Aucun rebase, merge ou intégration.
+- Checkout local absent vérifié : `/mnt/data` ne contient que `JARVIS-reference.md`, aucun `.git`, `pyproject.toml` ni `jarvis/github_document.py`. `BLOCK_LOCAL_CHECKOUT_ABSENT` ; suite maintenue M04 non exécutée.
+
 
 
 
