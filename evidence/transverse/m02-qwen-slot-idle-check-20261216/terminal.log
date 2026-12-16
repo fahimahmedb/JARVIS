@@ -1,0 +1,4 @@
+case=idle ACCEPTED n_ctx=65536 is_processing=False
+case=busy ACCEPTED n_ctx=65536 is_processing=True
+finding=CONFIRMED_BUSY_SLOT_ACCEPTED
+scope=EXTRACTED_HELPER_ONLY_NO_RUNTIME_NO_HTTP
