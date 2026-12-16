@@ -32,11 +32,22 @@ def load_guard():
         raise AssertionError("outer wrapper does not enforce the sealed stage receipt")
     if 'assert (scratch/"STAGE_PASS").is_file()' in source:
         raise AssertionError("vulnerable outer Path.is_file gate remains")
-    if 'assert (root/\\"STAGE_PASS\\").read_text()' in source:
-        raise AssertionError("vulnerable child Path.read_text gate remains")
-    if 'os.open(root/\\"STAGE_PASS\\",os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)' not in source:
-        raise AssertionError("child no-follow open is missing")
     return namespace["stage_pass_verified"]
+
+
+def extract_runner_code(source):
+    tree = ast.parse(source, filename=str(BUILDER))
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                and node.func.attr == "write_text" and node.args):
+            try:
+                candidate = ast.literal_eval(node.args[0])
+            except (ValueError, TypeError):
+                continue
+            if (isinstance(candidate, str)
+                    and candidate.startswith("import os,sys,pathlib,subprocess,time,json,hashlib,stat\nroot=pathlib.Path")):
+                return candidate
+    raise AssertionError("embedded M05 runner source not found")
 
 
 @unittest.skipUnless(os.geteuid() == 0, "root required to verify ownership boundaries")
@@ -82,6 +93,15 @@ class StageAcceptanceGuardTests(unittest.TestCase):
         path.write_bytes(data)
         os.chown(path, uid, gid)
         os.chmod(path, mode)
+
+
+    def test_child_runner_compiles_and_checks_stage_marker_without_following_links(self):
+        source = BUILDER.read_text(encoding="utf-8")
+        runner = extract_runner_code(source)
+        compile(runner, "<m05-stage-runner>", "exec")
+        self.assertIn('os.open(root/"STAGE_PASS",os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)', runner)
+        self.assertIn('(stage_stat.st_uid,stage_stat.st_gid)==(0,987)', runner)
+        self.assertNotIn('assert (root/"STAGE_PASS").read_text()', runner)
 
     def test_valid_root_sealed_receipt_and_log_pass(self):
         self.assertTrue(self.verify(self.scratch))
