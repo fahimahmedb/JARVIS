@@ -24,7 +24,7 @@ Result: 13/13 PASS (0.002 s). The harness executes exact source bodies for `_htt
 
 ## Challenge / known compatibility boundary
 
-A counterexample was tested deliberately: with Dashboard policy (`own_origin_cookie_writes=false`) and no Fetch Metadata, a different Origin is not compared by `_cookie_write_refusal`; the request is admitted. This preserves the documented plain-HTTP Host-rewriting proxy compatibility path. Therefore the source does **not** establish strict own-origin enforcement for Dashboard clients that omit Fetch Metadata. Do not generalize the tested same-site/cross-site rejection to that case.
+A counterexample was tested deliberately: with Dashboard policy (`own_origin_cookie_writes=false`) and no Fetch Metadata, a different Origin is not compared by `_cookie_write_refusal`; the request is admitted. The existing upstream proxy test establishes admission for a same-origin plain-HTTP Host-rewriting proxy, but does not test a different Origin without Fetch Metadata. Whether that broader admission is intended remains UNKNOWN; do not treat it as a strict same-origin guarantee or generalize the tested same-site/cross-site rejection to that case.
 
 ## Scope and limits
 
