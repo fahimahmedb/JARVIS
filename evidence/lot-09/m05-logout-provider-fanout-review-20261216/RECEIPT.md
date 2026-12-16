@@ -42,6 +42,12 @@ Le code n'utilise ni `sess.provider` ni le cookie de routage pour limiter la bou
 3. Si cette association n'est pas disponible, effacer localement les cookies et exposer la révocation distante comme `UNKNOWN`, plutôt que diffuser le secret à tous les providers.
 4. Ajouter un test synthétique multi-provider qui prouve qu'un jeton Basic n'est jamais remis au provider OIDC, puis les cas nominaux/échec de révocation pour le provider propriétaire.
 
+## Impact sur la vue M05 candidate — contrôle de portée
+
+- Vue relue au blob exact `79d24a044cc6791640375236f1c10d30be5fd625`, branche `dev/m05-connectivity-hint-20261216` @ `7e2d73124d8aad465b837b07a46de1e8cb9fe6b3`, lignes 138–159.
+- La vue affiche explicitement la fraîcheur `UNKNOWN` et la connectivité comme indication locale ; le bouton `Se déconnecter` soumet `POST /auth/logout` et suspend le lecteur. Aucun libellé ne prétend que la révocation distante a réussi.
+- Décision pour ce seam : `NO_CHANGE_REQUIRED_TO_VIEW_WIRING`. Le défaut constaté est dans le dispatch serveur de révocation, pas dans la copie UI actuelle. Aucun test DOM/React/navigateur n'a été exécuté ici ; ce contrôle est une lecture source seule et ne qualifie pas le client natif.
+
 ## Décision et limites M05
 
 - `BLOCK_PROVIDER_SCOPE_CONFIDENTIALITY_GUARANTEE` : aucune garantie de confidentialité du token entre providers tant que le dispatch n'est pas corrigé/qualifié.
