@@ -1,0 +1,36 @@
+test_intervention (test_science.Research.test_intervention) ... ok
+test_mutation (test_science.Research.test_mutation) ... ok
+test_replication (test_science.Research.test_replication) ... ok
+test_time (test_science.Research.test_time) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+test_dict_subclass_is_rejected_consistently (test_science.InputShapeRegression.test_dict_subclass_is_rejected_consistently) ... ok
+test_list_model_is_controlled_rejection (test_science.InputShapeRegression.test_list_model_is_controlled_rejection) ... ok
+test_none_after_valid_model_is_controlled_rejection (test_science.InputShapeRegression.test_none_after_valid_model_is_controlled_rejection) ... ok
+test_none_as_first_model_is_controlled_rejection (test_science.InputShapeRegression.test_none_as_first_model_is_controlled_rejection) ... ok
+test_valid_models_still_work_and_never_authorize_execution (test_science.InputShapeRegression.test_valid_models_still_work_and_never_authorize_execution) ... ok
+test_intervention (test_science.Research.test_intervention) ... ok
+test_mutation (test_science.Research.test_mutation) ... ok
+test_replication (test_science.Research.test_replication) ... ok
+test_time (test_science.Research.test_time) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+PYTHON 3.13.5
+SOURCE_PINS {'research/astra-intelligence/phase2/astra2/science.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '71a281f1179d338ce9fe873266b0b865b94824fa', 'research/astra-intelligence/phase2/tests/test_science.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '4c02a6fdab963d40f4192c361396cff6ae5bfdaa', 'research/astra-intelligence/phase2/astra2/strategy.py@44661d5efa3892cd41492a4eeab87c9da9242ea4': '37b5a6e3e5b631ede7cb9b7160a07f8571165e9e'}
+SCIENCE_SOURCE_SHA256 49dbd7d9693cfe2391c8e0d9d0e130ae692703b806ebbd14f32afa496899ebed
+HELPER_FRAGMENT_SHA256 357520dfd969ce200ca67f752bb345a96b56e7dccb0de034ce54523ce6502cc6
+BASELINE_MALFORMED_INPUT AttributeError 'NoneType' object has no attribute 'keys'
+BASELINE_EXISTING_SUITE
+CANDIDATE_FULL_SUITE_PLUS_REGRESSION
+FINAL PASS baseline=4/4 candidate=9/9 execution_authorized=False
+
+PROCESS_EXIT=0
+GIT_APPLY_CHECK=PASS
+GIT_APPLY=PASS
+PATCH_SCOPE=scratch tree populated from pinned science.py blob 71a281f1179d338ce9fe873266b0b865b94824fa and pinned existing test source

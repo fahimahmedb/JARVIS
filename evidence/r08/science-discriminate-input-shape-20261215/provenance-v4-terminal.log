@@ -1,0 +1,29 @@
+PYTHON 3.13.5
+ARCHIVE_GIT_BLOB 34d8f814ce88ce076e5e2fa48b8c352a402ca8b7
+ARCHIVE_SHA256 049c07837803d0a1419c5fc234ee77344799d9f0748610dbc440e83f03fe738b
+WITNESS_MATERIALIZATION=PASS
+WITNESS_GIT_BLOB ea1c6cd871329d1522f96bbab65b0ecd126970a5
+WITNESS_SHA256 fe8ace013a9e05aefad4bc93a61f6b5de639e176d95e8be5274a64239fe82746
+HELPERS_SOURCE_GIT_BLOB b87b73c18389157c0b8dd3d2f1ace903921c953e
+SCIENCE_SOURCE_BASELINE_GIT_BLOB 71a281f1179d338ce9fe873266b0b865b94824fa
+SCIENCE_SOURCE_CANDIDATE_GIT_BLOB 548e774afe5c9ec9e677b83931237bb3fd31220a
+EMBEDDED_TEST_SOURCE_FRAGMENT_GIT_BLOB 4c57b71a76a7f27908274067088205741779cfaf
+SOURCE_TEST_FILE_GIT_BLOB 4c02a6fdab963d40f4192c361396cff6ae5bfdaa
+CANDIDATE_PATCH_GIT_BLOB 220604f277f6cac1cae688257813daa7ed70a891
+COMMITTED_TEST_FILE_GIT_BLOB 998177bdea81b9394afc038e593149516a89c6bc
+EMBEDDED_TEST_SOURCE_EXECUTED=False
+test_dict_subclass_is_rejected_consistently (test_science_input_shape.DiscriminateInputShape.test_dict_subclass_is_rejected_consistently) ... ok
+test_list_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_list_model_is_controlled_rejection) ... ok
+test_none_after_valid_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_none_after_valid_model_is_controlled_rejection) ... ok
+test_none_as_first_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_none_as_first_model_is_controlled_rejection) ... ok
+test_valid_models_still_work_and_never_authorize_execution (test_science_input_shape.DiscriminateInputShape.test_valid_models_still_work_and_never_authorize_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+SUMMARY tests=5 failures=0 errors=0
+TEMP_WITNESS_CLEANED=True
+RESULT=PASS committed_test_file=5/5
+PROCESS_EXIT=0
+[exit=0]

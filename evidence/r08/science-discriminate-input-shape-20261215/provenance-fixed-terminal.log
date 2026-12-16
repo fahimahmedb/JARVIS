@@ -1,0 +1,17 @@
+test_dict_subclass_is_rejected_consistently (test_science_input_shape.DiscriminateInputShape.test_dict_subclass_is_rejected_consistently) ... ok
+test_list_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_list_model_is_controlled_rejection) ... ok
+test_none_after_valid_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_none_after_valid_model_is_controlled_rejection) ... ok
+test_none_as_first_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_none_as_first_model_is_controlled_rejection) ... ok
+test_valid_models_still_work_and_never_authorize_execution (test_science_input_shape.DiscriminateInputShape.test_valid_models_still_work_and_never_authorize_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+COMMITTED_TEST_FILE test_science_input_shape.py
+COMMITTED_TEST_GIT_BLOB 998177bdea81b9394afc038e593149516a89c6bc
+SOURCE_BASELINE_GIT_BLOB 71a281f1179d338ce9fe873266b0b865b94824fa
+SOURCE_CANDIDATE_GIT_BLOB 548e774afe5c9ec9e677b83931237bb3fd31220a
+RESULT=PASS committed_test_file=5/5
+
+PROCESS_EXIT=0

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/data/r08-science-discriminate-v4/provenance_runner_v4.py", line 134, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/r08-science-discriminate-v4/provenance_runner_v4.py", line 39, in main
+    assert git_blob_sha(archive_text) == ARCHIVE_GIT_BLOB
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit=1]
