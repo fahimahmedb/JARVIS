@@ -16,3 +16,6 @@ id_ecdsa
 id_dsa
 id_ed25519_sk
 id_ecdsa_sk
+id_ecdsa384_sk
+id_mldsa44_ed25519
+id_mldsa87_p384
