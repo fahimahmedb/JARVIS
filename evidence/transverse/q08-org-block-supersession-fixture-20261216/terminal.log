@@ -1,0 +1,13 @@
+$ python3 -I -S -B - << counterexample_probe
+revoked current decision => BLOCK_REVOKED
+unverified source => BLOCK_UNVERIFIED_SOURCE
+ambiguous current decisions => BLOCK_AMBIGUOUS_CURRENT_DECISION
+$ python3 -I -S -B witness.py
+Q08 synthetic organizational-BLOCK scenarios: 29/29
+Assertions: 177/177 PASS
+Only explicit, current, verified OWNER supersession of exact organizational prerequisite applies: PASS
+Technical refusal, mandate, target STOP, unknown STOP and out-of-scope actions remain blocked: PASS
+Read-only fixture probe executed only in the two explicitly allowed scopes: PASS
+No real STOP changed, no real action executed, no new arbitration requested: PASS
+$ echo EXIT=$?
+EXIT=0
