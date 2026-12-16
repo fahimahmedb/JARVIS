@@ -8,7 +8,9 @@
       "base": "96195db35b1f5fdc9ee4fe76880913005af80ae5",
       "ahead_by": 1,
       "behind_by": 0,
-      "changed_files": ["ETAT.md"]
+      "changed_files": [
+        "ETAT.md"
+      ]
     }
   },
   "M05_PR94": {
@@ -24,8 +26,7 @@
     "parser_blob": "52728b0d74aa43760636970346a125f04741cfd2",
     "core_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-core.ts",
     "core_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
-    "reviews": [],
-    "merged": false
+    "reviews": []
   },
   "M05_nested_disclosure_candidate": {
     "branch": "dev/m05-nested-disclosure-guards-20261216",
