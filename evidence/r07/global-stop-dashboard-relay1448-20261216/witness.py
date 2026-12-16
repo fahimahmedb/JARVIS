@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory(prefix="r07-global-stop-",dir=root) as scratch:
     base=Path(scratch); home=base/"synthetic-global-stop";home.mkdir()
     (home/"repos").mkdir(); (home/"cache").mkdir()
     names=("synthetic-a","synthetic-b","synthetic-c")
-    (home/"catalog.json").write_text(json.dumps({"projects":[{"project":p,"repo":"repo-"+p} for p in names]}))
+    (home/"catalog.json").write_text(json.dumps({"projects":[{"project":p,"repo":"synthetic-repo-"+p} for p in names]}))
     payload=b"only synthetic global stop fixture\n"
     (home/"cache"/"fixture.txt").write_bytes(payload)
     w=Workspace(home.name,base=base)
