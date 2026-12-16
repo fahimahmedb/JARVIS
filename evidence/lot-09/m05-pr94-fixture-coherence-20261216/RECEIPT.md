@@ -96,4 +96,4 @@ The run uses the exact current parser/core and the exact fixture/R07 fixture blo
 
 Keep the parser unchanged for this finding. The seven original failures are pre-existing fixture inconsistencies; the corrected fixtures preserve the original contract and produce 64/64 PASS on the exact current parser.
 
-PARK integration until the PR base and M04 producer contract are reconciled and the independent review/admission steps are satisfied. The next integration decision belongs to the authorized PR owner/reviewer; this receipt does not authorize native build, renderer handoff, mobile-environment admission or activation.
+PARK integration until the PR base and M04 producer contract are reconciled. The M05 role remains responsible for its own admissible integration decisions under the current MANDAT.md and AGENTS.md; this receipt does not authorize native build, renderer handoff, mobile-environment admission or activation.
