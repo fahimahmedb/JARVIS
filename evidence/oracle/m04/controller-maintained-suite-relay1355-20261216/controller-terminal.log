@@ -1,0 +1,17 @@
+ENV Darwin 21.6.0 x86_64 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]
+SCOPE=ControllerTests only; isolated local Git, fixture gh-synthetic, no real token
+test_external_guard_observed_false_on_poll_revokes_reader (test_m04_controller.ControllerTests.test_external_guard_observed_false_on_poll_revokes_reader) ... PASS_SHARED_LATCH_EXTERNAL_POLL
+ok
+test_invalid_or_unknown_guard_never_falls_back (test_m04_controller.ControllerTests.test_invalid_or_unknown_guard_never_falls_back) ... PASS_INVALID_UNKNOWN_GUARDS_ZERO_CHILDREN
+ok
+test_nominal_scope_and_escaped_callbacks_after_close (test_m04_controller.ControllerTests.test_nominal_scope_and_escaped_callbacks_after_close) ... PASS_SCOPE_NOMINAL_7_CHILDREN_AND_CLOSED_CALLBACKS
+ok
+test_original_pre_get_refusal_is_not_sticky_and_candidate_is (test_m04_controller.ControllerTests.test_original_pre_get_refusal_is_not_sticky_and_candidate_is) ... OBSERVED_UNLATCHED_COMPOSITION_REOPENS_AFTER_PRE_GET_REFUSAL
+PASS_SHARED_LATCH_PRE_GET_ZERO_CHILDREN
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.181s
+
+OK
+TERMINAL 4 failures 0 errors 0 skipped 0 subprocess_counts {'git': 116, 'synthetic': 14, 'blocked': 0}
