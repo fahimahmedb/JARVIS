@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SCOPE_DEV",
+  "pairs": 7380,
+  "oracleAssignments": 69904,
+  "assertions": 44295,
+  "partialKnownMismatch": 4270,
+  "partialNoKnownMismatch": 2770,
+  "complete": 340,
+  "invalidCases": 14,
+  "sample": {
+    "full": "UNKNOWN",
+    "coverage": 1,
+    "lower": 1,
+    "upper": 2,
+    "witness": [
+      "a"
+    ],
+    "equality": "IMPOSSIBLE"
+  },
+  "scope": "deterministic synthetic authenticated-roster premise; no actual provenance, independence or rollback"
+}
