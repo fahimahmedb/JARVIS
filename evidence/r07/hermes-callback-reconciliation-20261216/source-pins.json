@@ -1,0 +1,48 @@
+{
+  "main": {
+    "ref": "ff0c245efc52ba186ef590180c3d8ddd8d38bea1",
+    "etat_blob": "568b31ee2e0a3c9aac78de2378b07b3bd6ddc49d"
+  },
+  "m04_binder": {
+    "path": "jarvis/hermes_document.py",
+    "ref": "ff0c245efc52ba186ef590180c3d8ddd8d38bea1",
+    "blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "line": 326
+  },
+  "m04_candidate_controller": {
+    "branch": "m04/controller-m03-project-binding-20261216",
+    "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+    "path": "jarvis/m04_controller.py",
+    "blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+    "line": 53
+  },
+  "stale_exact_hermes_addendum": {
+    "branch": "support/r07-hermes-arg-validation-20261216",
+    "head": "553c8faa8163406d484a23be68ff46e0001fd911",
+    "addendum_blob": "186387f96b20d1d29b9971cb105970623077ce5e",
+    "witness_blob": "80164d90e548bc7be9cd533b1003aea91e11ac77",
+    "binder_slice_line": 521,
+    "controller_callback_line": 923,
+    "partial_adapter_lines": [
+      984,
+      1074,
+      1088
+    ]
+  },
+  "corrective_receipt": {
+    "branch": "support/r07-m03-m04-m06-binder-signature-correction-20261216",
+    "head": "de22db9053a4e42748c3603a2c392eb21fe7329c",
+    "receipt_blob": "0334833ad1f1db90b27a5418f6491e7163a54c29",
+    "patch_blob": "21bde28b5fba713034dcff709ff0bdf37c77d5e2"
+  },
+  "consumer_review": {
+    "issue_comment": 7755990042,
+    "review_commit": "ba990e30997b8b2dae1f13e0a52d4e6cb04285d9",
+    "review_receipt_blob": "137905a73e58d058d4d38713a259dcc5d58291be"
+  },
+  "execution_status": {
+    "new_test_executed": false,
+    "prior_corrected_test_replayed": false,
+    "reconciliation_method": "fresh GitHub blob re-read and source-line comparison"
+  }
+}
