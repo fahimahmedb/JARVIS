@@ -1,0 +1,10 @@
+Python 3.13.5
+SOURCE_GIT_BLOB=8f01305b3d1399f5fe060abb5cfa037061e800b3
+COMMAND=python3 -B test_feedback_identity.py
+RED=duplicate_accepted_current_rejected history=(2,2)
+GREEN=duplicate_rejected_current_accepted history=(2,-3)
+ordered_sequences=1092 steps=6015 wrong_epoch=6015 stale=4923
+guards=15/15; missing feedback blocks next advisory decision
+LIMIT=epoch_reuse_accepts_foreign_identity; external uniqueness required
+RESULT=PASS_SCOPE_R08_FEEDBACK_IDENTITY_DEV
+EXIT=0
