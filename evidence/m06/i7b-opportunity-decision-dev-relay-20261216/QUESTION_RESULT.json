@@ -1,0 +1,700 @@
+{
+  "status": "FAIL",
+  "pass": 32,
+  "total": 33,
+  "joint": {
+    "frontier": [
+      "J"
+    ],
+    "expected": [
+      "J"
+    ],
+    "pass": true
+  },
+  "maxima": {
+    "E": 1,
+    "F": 0,
+    "I": 3,
+    "J": 3,
+    "N": 1
+  },
+  "checks": {
+    "baseline": true,
+    "scenarioCount": true,
+    "allConditionalRows": false,
+    "maxRemoval": true,
+    "f45EligibleNoChange": true,
+    "nonadditive": true,
+    "noMutation": true
+  },
+  "rows": [
+    {
+      "id": "E",
+      "outcome": 39,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 40,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 41,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 42,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 43,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 44,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 45,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 46,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 47,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E"
+      ],
+      "removed": [
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 48,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E"
+      ],
+      "removed": [
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 49,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E"
+      ],
+      "removed": [
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "E",
+      "outcome": 50,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "E"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "E"
+      ],
+      "removed": [
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "F",
+      "outcome": 44,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "F",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "F",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "F",
+      "outcome": 45,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "F",
+      "outcome": 46,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "F",
+      "outcome": 47,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "F",
+      "outcome": 48,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "F",
+      "outcome": 49,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "F",
+      "outcome": 50,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 0,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 39,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 40,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 46,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 47,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "I",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "I"
+      ],
+      "removed": [],
+      "changed": true,
+      "pass": false
+    },
+    {
+      "id": "I",
+      "outcome": 51,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "I"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "I"
+      ],
+      "removed": [
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 52,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "B",
+        "I"
+      ],
+      "expected": [
+        "B",
+        "I"
+      ],
+      "removed": [
+        "A",
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 56,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "B",
+        "I"
+      ],
+      "expected": [
+        "B",
+        "I"
+      ],
+      "removed": [
+        "A",
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 57,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "I"
+      ],
+      "expected": [
+        "I"
+      ],
+      "removed": [
+        "A",
+        "B",
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "I",
+      "outcome": 100,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "I"
+      ],
+      "expected": [
+        "I"
+      ],
+      "removed": [
+        "A",
+        "B",
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "J",
+      "outcome": "CDI",
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "J"
+      ],
+      "expected": [
+        "J"
+      ],
+      "removed": [
+        "A",
+        "B",
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "J",
+      "outcome": "CDD",
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    },
+    {
+      "id": "N",
+      "outcome": true,
+      "eligible": true,
+      "expectedEligible": true,
+      "frontier": [
+        "A",
+        "B",
+        "N"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "N"
+      ],
+      "removed": [
+        "M"
+      ],
+      "changed": true,
+      "pass": true
+    },
+    {
+      "id": "N",
+      "outcome": false,
+      "eligible": false,
+      "expectedEligible": false,
+      "frontier": [
+        "A",
+        "B",
+        "M"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "M"
+      ],
+      "removed": [],
+      "changed": false,
+      "pass": true
+    }
+  ],
+  "scope": "conditional synthetic single-field resolutions; no probabilities, query cost, real evidence or model evaluation",
+  "planCommit": "1d0ed523e13402b787e871d868523887b116e263",
+  "planBlob": "ce1644aff713d62e20cd21889e3705494f369b00",
+  "sourceCommit": "d739d11d498803ff14e56415f9972d92bfc38cd4",
+  "sourceBlob": "2036bfac12c5fb44345410e487afd9193ff9ad2b",
+  "execution": "Synchronous ECMAScript isolate; exact source string readback prior to invocation; normal return; no independently attested timestamp or OS exit code."
+}
