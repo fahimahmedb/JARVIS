@@ -29,10 +29,10 @@ id_ecdsa_sk
 BASELINE
 cp "$candidate_ignore" "$work/candidate/.gitignore"
 
-names=(id_ecdsa384_sk id_mldsa44_ed25519 id_mldsa87_p384)
+names=(id_ecdsa id_ecdsa384_sk id_ecdsa_sk id_ed25519 id_ed25519_sk id_mldsa44_ed25519 id_mldsa87_p384 id_rsa)
 run_case() {
   local label=$1 rules_file=$2 expected_private=$3 repo="$work/$1-repo"
-  local private_pass=0 public_pass=0 failures=0
+  local private_pass=0 public_pass=0 failures=0 total=$(( ${#names[@]} * 2 ))
   mkdir -p "$repo/nested"
   git -C "$repo" init -q
   cp "$rules_file" "$repo/.gitignore"
@@ -58,15 +58,15 @@ run_case() {
       fi
     done
   done
-  printf '%s_PRIVATE_IGNORED=%s/6\n' "$label" "$private_pass"
-  printf '%s_PUBLIC_NOT_IGNORED=%s/6\n' "$label" "$public_pass"
+  printf '%s_PRIVATE_IGNORED=%s/%s\n' "$label" "$private_pass" "$total"
+  printf '%s_PUBLIC_NOT_IGNORED=%s/%s\n' "$label" "$public_pass" "$total"
   printf '%s_FAILURES=%s\n' "$label" "$failures"
-  if [[ "$private_pass" -ne "$expected_private" || "$public_pass" -ne 6 || "$failures" -ne $((6-expected_private)) ]]; then
+  if [[ "$private_pass" -ne "$expected_private" || "$public_pass" -ne "$total" || "$failures" -ne $((total-expected_private)) ]]; then
     printf 'FAIL_%s_ASSERTION\n' "$label" >&2
     return 1
   fi
 }
 
-run_case RED "$work/baseline/.gitignore" 0
-run_case GREEN "$work/candidate/.gitignore" 6
-printf 'PASS_TOTAL=24/24_EXPECTED\n'
+run_case RED "$work/baseline/.gitignore" 10
+run_case GREEN "$work/candidate/.gitignore" 16
+printf 'PASS_TOTAL=64/64_EXPECTED\n'
