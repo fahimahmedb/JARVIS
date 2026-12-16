@@ -1,0 +1,77 @@
+{
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "P chosen, U alternative",
+      "pass": true
+    },
+    {
+      "name": "F chosen, U alternative",
+      "pass": true
+    },
+    {
+      "name": "U chosen, P alternative",
+      "pass": true
+    },
+    {
+      "name": "all F",
+      "pass": true
+    },
+    {
+      "name": "F chosen, P alternative",
+      "pass": true
+    },
+    {
+      "name": "single unknown candidate: selection loss zero",
+      "pass": true
+    },
+    {
+      "name": "same oracle opportunity, opposite selected success",
+      "pass": true
+    },
+    {
+      "name": "exhaustive formula parity",
+      "pass": true
+    }
+  ],
+  "states": 426,
+  "expanded": 1252,
+  "example": {
+    "sameCandidates": [
+      "F",
+      "P",
+      "F",
+      "F"
+    ],
+    "selectorA": {
+      "selected": [
+        1,
+        1
+      ],
+      "opportunity": [
+        1,
+        1
+      ],
+      "gap": [
+        0,
+        0
+      ]
+    },
+    "selectorB": {
+      "selected": [
+        0,
+        0
+      ],
+      "opportunity": [
+        1,
+        1
+      ],
+      "gap": [
+        1,
+        1
+      ]
+    }
+  },
+  "runtime": "V8 scratch; deterministic fixture only"
+}
