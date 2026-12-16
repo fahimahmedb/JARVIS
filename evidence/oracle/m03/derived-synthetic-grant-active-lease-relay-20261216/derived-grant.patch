@@ -1,0 +1,135 @@
+--- prior/jarvis/supervisor.py
++++ candidate/jarvis/supervisor.py
+@@ -73,6 +73,36 @@
+         scope = self.store.scope_for_lease(lease, expected_project=grant.project)
+         return lease, scope.is_running
+ 
++    def document_scope_for_lease(self, lease):
++        """Derive a single-source synthetic grant from an already active lease.
++
++        Trusted in-process DEV path only; not a new admission or authorization.
++        The caller retains the original lease lifecycle and M04 callback contract.
++        """
++        if type(lease) is not dict:
++            raise Refusal("INVALID_LEASE_SCOPE")
++        scope = self.store.scope_for_lease(lease, expected_project=lease.get("project"))
++        memory = next((m for m in self.memories
++                       if isinstance(m, GitMemory) and m.project == scope.project), None)
++        if memory is None:
++            raise Refusal("DOCUMENT_PROJECT_NOT_ADMITTED")
++        origin = self.store.provenance(scope.task_id)
++        if origin is None:
++            raise Refusal("DOCUMENT_LEASE_ORIGIN_UNAVAILABLE")
++        snap = memory.snapshot()
++        matches = [source for source in snap.tasks
++                   if task_id(snap.project, source.spec) == scope.task_id
++                   and origin_for(snap, source) == origin]
++        if len(matches) != 1:
++            raise Refusal("DOCUMENT_LEASE_ORIGIN_MISMATCH")
++        source = matches[0]
++        grant = DocumentGrant(scope.project, snap.commit,
++                              ((source.spec["name"], source.blob),))
++        memory.assert_current(snap)
++        if not scope.is_running():
++            raise Refusal("STALE_OR_STOPPED_LEASE")
++        return grant, (lease, scope.is_running)
++
+     def admit_next(self):
+         state=self.store.status()
+         if state["global_stop"]:
+--- prior/tests/test_supervisor.py
++++ candidate/tests/test_supervisor.py
+@@ -250,4 +250,93 @@
+         self.assertEqual(len(self.store.status()["receipts"]), 1)
+         self.assertEqual(supervisor.cycle()["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+ 
++    def test_derived_grant_nominal_preserves_single_lease_lifecycle(self):
++        from jarvis.core import observe
++        memory, _, _ = self.create("alpha", two=False)
++        sup = Supervisor(self.store, [memory])
++        self.assertEqual(sup.admit_next()["status"], "ADMITTED")
++        lease = self.store.claim("scope-worker", seconds=60)
++        events = self.store.status()["event_count"]
++        with patch.object(self.store, "claim", side_effect=AssertionError("second claim")):
++            grant, claim = sup.document_scope_for_lease(lease)
++        self.assertEqual(grant, self._document_grant(memory))
++        self.assertIs(claim[0], lease)
++        self.assertTrue(claim[1]())
++        self.assertEqual(self.store.status()["event_count"], events)
++        self.assertEqual(self.store.finish(lease, observe(self.cache, lease["op"], lease["input"]))["status"], "DONE_VERIFIED")
++        self.assertFalse(claim[1]())
++
++    def test_derived_grant_rejects_direct_submission_without_origin(self):
++        memory, _, specs = self.create("alpha", two=False)
++        spec = dict(specs[0])
++        spec["name"] = stage(self.cache, memory.snapshot().tasks[0])
++        self.store.submit("alpha", **spec)
++        lease = self.store.claim("scope-worker", seconds=60)
++        with self.assertRaisesRegex(Refusal, "DOCUMENT_LEASE_ORIGIN_UNAVAILABLE"):
++            Supervisor(self.store, [memory]).document_scope_for_lease(lease)
++
++    def test_derived_grant_rejects_canonical_head_drift(self):
++        memory, repo, specs = self.create("alpha", two=False)
++        sup = Supervisor(self.store, [memory])
++        sup.admit_next()
++        lease = self.store.claim("scope-worker", seconds=60)
++        (repo/"unrelated.txt").write_text("new canonical commit")
++        self.write_commit(repo, "alpha", specs, "head drift")
++        with self.assertRaisesRegex(Refusal, "DOCUMENT_LEASE_ORIGIN_MISMATCH"):
++            sup.document_scope_for_lease(lease)
++
++    def test_derived_grant_rejects_other_source_even_with_consistent_origin_digest(self):
++        from jarvis.supervisor import origin_for
++        memory, repo, specs = self.create("alpha", two=False)
++        other = b"gamma\n"
++        (repo/"second.txt").write_bytes(other)
++        second = dict(specs[0], name="second.txt", source_sha=digest(other), expected=1, priority=10)
++        self.write_commit(repo, "alpha", [specs[0], second], "two sources")
++        sup = Supervisor(self.store, [memory])
++        sup.admit_next()
++        lease = self.store.claim("scope-worker", seconds=60)
++        snap = memory.snapshot()
++        forged = origin_for(snap, next(s for s in snap.tasks if s.spec["name"]=="second.txt"))
++        self.store.db.execute("UPDATE events SET detail=? WHERE task_id=? AND kind='SUBMITTED'",
++            (canonical({"origin":forged,"origin_sha256":digest(canonical(forged).encode())}),lease["id"]))
++        self.assertEqual(self.store.provenance(lease["id"]), forged)
++        with self.assertRaisesRegex(Refusal, "DOCUMENT_LEASE_ORIGIN_MISMATCH"):
++            sup.document_scope_for_lease(lease)
++
++    def test_derived_grant_rejects_stale_or_malformed_lease_identity(self):
++        memory, _, _ = self.create("alpha", two=False)
++        sup = Supervisor(self.store, [memory])
++        sup.admit_next()
++        lease = self.store.claim("scope-worker", seconds=60)
++        for invalid in (None, dict(lease, generation=True)):
++            with self.assertRaisesRegex(Refusal, "INVALID_LEASE_SCOPE"):
++                sup.document_scope_for_lease(invalid)
++        with self.assertRaisesRegex(Refusal, "STALE_OR_STOPPED_LEASE"):
++            sup.document_scope_for_lease(dict(lease, generation=lease["generation"]+1))
++        with self.assertRaisesRegex(Refusal, "M03_SCOPE_GRANT_MISMATCH"):
++            sup.document_scope_for_lease(dict(lease, project="other"))
++
++    def test_derived_grant_rejects_memory_not_in_supervisor_catalog(self):
++        alpha, _, _ = self.create("alpha", two=False)
++        beta, _, _ = self.create("beta", two=False)
++        Supervisor(self.store, [alpha]).admit_next()
++        lease = self.store.claim("scope-worker", seconds=60)
++        with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECT_NOT_ADMITTED"):
++            Supervisor(self.store, [beta]).document_scope_for_lease(lease)
++
++    def test_derived_grant_rechecks_scope_after_snapshot(self):
++        memory, _, _ = self.create("alpha", two=False)
++        sup = Supervisor(self.store, [memory])
++        sup.admit_next()
++        lease = self.store.claim("scope-worker", seconds=60)
++        original = memory.snapshot
++        def stop_after_snapshot():
++            snap = original()
++            self.store.stop("alpha")
++            return snap
++        with patch.object(memory, "snapshot", side_effect=stop_after_snapshot):
++            with self.assertRaisesRegex(Refusal, "STALE_OR_STOPPED_LEASE"):
++                sup.document_scope_for_lease(lease)
++        self.assertEqual(self.store.status()["tasks"][0]["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++
+ if __name__=="__main__": unittest.main()
