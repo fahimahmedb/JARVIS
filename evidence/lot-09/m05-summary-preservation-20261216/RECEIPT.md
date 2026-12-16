@@ -33,3 +33,7 @@ The patch is stored for the M05 owner to apply when appropriate; it was not appl
 The four existing M05 BLOCKs remain unchanged: `BLOCK_M05_BUILD_AUTHORIZED_PATH`, `BLOCK_LOCAL_BROWSER_POLICY`, `BLOCK_APPROVED_RENDERER_FIXTURE_HANDOFF`, `BLOCK_MOBILE_ENVIRONMENT_ADMISSION`. No protected stock was accessed, no EACCES was bypassed, and no prior staging/preparation was replayed. PR94 remains a separate OPEN/DRAFT candidate. The predecessor chat's physical activity remains UNKNOWN; no exclusive takeover is claimed.
 
 Next admissible step: after the distinct fixture handoff and mobile admission, apply the test-only text comparison on the M05-owned candidate and execute the native React/Vitest test in the admitted environment. Until then, retain this as parser-level evidence only.
+
+## Readback correction
+
+The first published `run.log` blob `188ddafaa0e2989afa72966f12b100da053dd46c` included the shell-only `exit=0` line printed after the redirected log was read; it was not part of the captured file. That artifact was superseded without rerunning the test. The final `run.log` is the exact redirected file, blob `fa709b0db633d0b5ef839cdf323a51407a45acfd`, SHA-256 `e51b95ba659a2daf892c9bad8124d079d152558ec7f47fac507bb835ed85b710`. The source-pins file already references this final blob.
