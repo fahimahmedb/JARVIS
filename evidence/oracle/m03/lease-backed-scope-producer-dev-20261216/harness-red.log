@@ -1,0 +1,6 @@
+RED — first evidence-harness attempt, not a product failure
+Environment: CPython 3.13.5.
+The raw-string fixture accidentally compiled SAFE_NAME with an over-escaped end sentinel (\\Z rather than \Z). Valid project names were rejected as INVALID_LEASE_SCOPE.
+Observed: 8 tests, 6 errors, 1 assertion failure, 1 test passed. The mismatch assertion consequently saw INVALID_LEASE_SCOPE instead of M03_SCOPE_GRANT_MISMATCH.
+Correction: fix the witness-only regex sentinel, leave product code unchanged, then rerun the compact source-slice witness.
+Final corrected run: 8/8 PASS; see terminal.log.
