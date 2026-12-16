@@ -104,6 +104,9 @@ class StageAcceptanceGuardTests(unittest.TestCase):
         self.assertNotIn('assert (root/"STAGE_PASS").read_text()', runner)
         self.assertIn('M05_EXPECTED_SOURCE_HASH', runner)
         self.assertIn('probe!=expected_source_hash', runner)
+        self.assertIn('os.open(root/"sourceHash.txt",os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)', runner)
+        self.assertIn('(source_stat.st_uid,source_stat.st_gid)==(994,987)', runner)
+        self.assertNotIn('saved.read_text()', runner)
         self.assertIn('"M05_EXPECTED_SOURCE_HASH":stage_source_hash', source)
         self.assertIn('publish_acceptance(scratch,phase,rc,reasons,stage_source_hash)', source)
         self.assertIn('expected_source_hash.encode("ascii")', source)
@@ -137,6 +140,13 @@ class StageAcceptanceGuardTests(unittest.TestCase):
 
     def test_source_hash_file_tampering_is_rejected(self):
         self._write(self.scratch / "sourceHash.txt", ("b" * 64 + "\n").encode(), 994, 987, 0o600)
+        self.assertFalse(self.verify(self.scratch))
+
+    def test_source_hash_symlink_is_rejected(self):
+        source_hash = self.scratch / "sourceHash.txt"
+        source_hash.unlink()
+        self._write(self.scratch / "source-hash-copy", ("a" * 64 + "\n").encode(), 994, 987, 0o600)
+        source_hash.symlink_to("source-hash-copy")
         self.assertFalse(self.verify(self.scratch))
 
     def test_stage_log_must_match_root_receipt_digest(self):
