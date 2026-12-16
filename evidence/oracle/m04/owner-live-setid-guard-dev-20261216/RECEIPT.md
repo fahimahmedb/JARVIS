@@ -47,3 +47,11 @@ The finding is closed only in the candidate fragment. Actual host metadata remai
 Main `ETAT.md` was not written by this isolated lot because M04 is concurrently consolidating a separate scope candidate; this receipt and branch preserve the proof without competing for the shared main state file.
 
 **Next admissible step:** run the maintained M04 live-owner test in an exact DEV checkout, obtain a distinct review, then reconcile the candidate against the current main. Do not hand off a real credential until the executable and complete loader path are independently qualified.
+
+
+## Readback reconciliation
+
+- Main at reconciliation: `fd2dda84aaa7ec82e932d833ec1b0cce52aea3e2` (newer M04/M02/M06 documentation commits observed).
+- The current main source and test still match the exact baseline blobs `d799b845013d5b5e3c98d4a777f6da9523e5ee24` and `af91024a7d34d1575c4e4c9061585596451689e7`; the setid guard is not yet on main.
+- Compare main → branch before this addendum: 6 commits ahead / 4 behind, merge-base `e450ea4fa460cba3b3832d5e97e459f6f113ecf5`; exactly six paths (the two candidate code/test files and four evidence files). No rebase or merge performed.
+- The newer main commits do not modify either candidate source path. The branch remains isolated; no claim of integration or promotion.
