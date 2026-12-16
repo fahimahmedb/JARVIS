@@ -1,0 +1,98 @@
+{
+  "subject": "38d1f5866ce7a6d3378f76efa37f67a17afbeb73",
+  "witnessBlob": "7e20a67d24ef1b74ef223494ed987c7a2ac988ba",
+  "sourceMatch": true,
+  "runtime": "ECMAScript isolate; no OS process or exit code",
+  "scope": "I7.h synthetic integer-second acceptance fixtures; not producer execution",
+  "passed": 8,
+  "results": [
+    {
+      "name": "stable_actor_overlap",
+      "expected": [
+        "MEASURED",
+        180
+      ],
+      "actual": [
+        "MEASURED",
+        180
+      ]
+    },
+    {
+      "name": "attested_alias_overlap",
+      "expected": [
+        "MEASURED",
+        120
+      ],
+      "actual": [
+        "MEASURED",
+        120
+      ]
+    },
+    {
+      "name": "distinct_actors_overlap",
+      "expected": [
+        "MEASURED",
+        240
+      ],
+      "actual": [
+        "MEASURED",
+        240
+      ]
+    },
+    {
+      "name": "ambiguous_alias",
+      "expected": [
+        "UNKNOWN_HUMAN_IDENTITY",
+        null
+      ],
+      "actual": [
+        "UNKNOWN_HUMAN_IDENTITY",
+        null
+      ]
+    },
+    {
+      "name": "conflicting_attestation",
+      "expected": [
+        "UNKNOWN_HUMAN_IDENTITY",
+        null
+      ],
+      "actual": [
+        "UNKNOWN_HUMAN_IDENTITY",
+        null
+      ]
+    },
+    {
+      "name": "missing_provenance",
+      "expected": [
+        "UNKNOWN_HUMAN_TIME",
+        null
+      ],
+      "actual": [
+        "UNKNOWN_HUMAN_TIME",
+        null
+      ]
+    },
+    {
+      "name": "incomplete_categories",
+      "expected": [
+        "UNKNOWN_HUMAN_TIME",
+        null
+      ],
+      "actual": [
+        "UNKNOWN_HUMAN_TIME",
+        null
+      ]
+    },
+    {
+      "name": "disjoint_and_touching",
+      "expected": [
+        "MEASURED",
+        90
+      ],
+      "actual": [
+        "MEASURED",
+        90
+      ]
+    }
+  ]
+}
