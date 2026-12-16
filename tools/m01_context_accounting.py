@@ -65,6 +65,42 @@ def inspect_chat(response, *, slot=None, expected_prompt=None,
                 residual_tokens=slot-p-output_budget-guard)
 
 
+SHORT_SCOPE = "short_canary_accounting_projection_only"
+
+
+def inspect_short_projection(projection):
+    """Check reported short-canary counters; never authenticate pins or qualify context."""
+    result = {"scope": SHORT_SCOPE, "qualified": False,
+              "request_pin_verified": False, "response_pin_verified": False}
+    try:
+        if type(projection) is not dict or projection.get("scope") != SHORT_SCOPE or projection.get("qualified") is not False:
+            raise ValueError("unexpected projection scope")
+        expected = count(projection["expected_prompt"])
+        budget = count(projection["output_budget"])
+        size = count(projection["response_bytes"])
+        if not expected or not budget or not 0 < size <= 8 * 1024 * 1024:
+            raise ValueError("invalid projection metadata")
+        for key in ("request_sha256", "response_sha256"):
+            pin = projection[key]
+            if type(pin) is not str or len(pin) != 64 or any(c not in "0123456789abcdef" for c in pin):
+                raise ValueError("invalid reported pin")
+        observed = inspect_chat(projection["response"])
+    except (KeyError, TypeError, ValueError, IndexError):
+        return dict(result, status="BLOCK_SHORT_PROJECTION_INPUT")
+    result.update(expected_prompt=expected, output_budget=budget, response_bytes=size,
+                  request_sha256=projection["request_sha256"], response_sha256=projection["response_sha256"],
+                  accounting=observed)
+    if observed["status"] not in ("INSUFFICIENT_CONTEXT", "BLOCK_CONTEXT_ORACLE_MISSING"):
+        return dict(result, status=observed["status"])
+    if observed["terminal_reason"] != "stop":
+        return dict(result, status="BLOCK_SHORT_NONSTOP")
+    if observed["prompt_tokens"] != expected:
+        return dict(result, status="BLOCK_SHORT_PROMPT_COUNT_MISMATCH")
+    if not 0 < observed["completion_tokens"] <= budget:
+        return dict(result, status="BLOCK_SHORT_OUTPUT_BUDGET")
+    return dict(result, status="SHORT_PROJECTION_CONSISTENT_UNQUALIFIED")
+
+
 def unique_pairs(items):
     obj = {}
     for key, value in items:
@@ -91,7 +127,10 @@ def main():
     parser.add_argument("--expected-prompt", type=int)
     parser.add_argument("--output-budget", type=int)
     parser.add_argument("--guard", type=int)
+    parser.add_argument("--short-projection", action="store_true", help="diagnostic of reported short-canary projection only")
     args = parser.parse_args()
+    if args.short_projection and any(v is not None for v in (args.slot, args.expected_prompt, args.output_budget, args.guard)):
+        parser.error("--short-projection cannot be combined with context qualification options")
     try:
         raw = sys.stdin.buffer.read(65537)
         if len(raw) > 65536:
@@ -99,9 +138,13 @@ def main():
         response = json.loads(raw, object_pairs_hook=unique_pairs,
                               parse_float=finite_float, parse_constant=invalid_constant)
     except (ValueError, UnicodeError, RecursionError):
-        print(json.dumps({"scope": "native_chat_accounting_only", "qualified": False,
+        print(json.dumps({"scope": SHORT_SCOPE if args.short_projection else "native_chat_accounting_only", "qualified": False,
                           "status": "BLOCK_RESPONSE_INPUT"}))
         return 2
+    if args.short_projection:
+        result = inspect_short_projection(response)
+        print(json.dumps(result, sort_keys=True))
+        return 0 if result["status"] == "SHORT_PROJECTION_CONSISTENT_UNQUALIFIED" else 2
     result = inspect_chat(response, slot=args.slot, expected_prompt=args.expected_prompt,
                           output_budget=args.output_budget, guard=args.guard)
     print(json.dumps(result, sort_keys=True))
