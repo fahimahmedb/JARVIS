@@ -1,0 +1,15 @@
+python=3.13.5 platform=Linux x86_64
+command=/opt/pyvenv/bin/python3 -I -B -S witness.py
+start_utc=2026-12-16T12:27:21.822153+00:00
+end_utc=2026-12-16T12:27:21.886411+00:00
+duration_ns=64053149
+exit=0
+stdout:
+invalid sums rejected: 4/4
+valid domain parity + rational oracle: 454/454
+multi-origin, permutation, zero-answer controls: 3/3
+PASS_SCOPE_BRIER_SUM_BOUND_DEV
+stderr:
+before={'original.py': '42adfbc4053fa81da05785ef4ec20e7146d042c243490c4bb02d049d4c1406b1', 'pool_metrics.py': '796f3d8d229f8815881f4019dde7085b2f52862ce78f06eb270ad6c3e627ef17', 'witness.py': 'd76e5e0c822e93b4e05bfc848418f1bce1b7572b9ada8b1206c97b8bbace2f23'}
+after={'original.py': '42adfbc4053fa81da05785ef4ec20e7146d042c243490c4bb02d049d4c1406b1', 'pool_metrics.py': '796f3d8d229f8815881f4019dde7085b2f52862ce78f06eb270ad6c3e627ef17', 'witness.py': 'd76e5e0c822e93b4e05bfc848418f1bce1b7572b9ada8b1206c97b8bbace2f23'}
+hashes_equal=True
