@@ -110,8 +110,10 @@ class MissionBudgetRegression(unittest.TestCase):
                     with self.subTest(request=i):
                         self.assertEqual(json.loads(entry.handler(args)),expected)
                 observed=self.child_calls()
-                self.assertEqual(len(observed),107)
-                self.assertEqual([sum('/'+kind+'/' in x for x in observed) for kind in ('ref','commits','blobs','trees')],[50,25,25,7])
+                # 25 reads * 2 HEAD checks + 7 commits + 7 blobs + 7 trees.
+                self.assertEqual(len(observed),71)
+                self.assertLessEqual(len(observed),128)
+                self.assertEqual([sum('/'+kind+'/' in x for x in observed) for kind in ('ref','commits','blobs','trees')],[50,7,7,7])
                 state[0]=False
                 self.assertEqual(json.loads(entry.handler(self.requests[0])),REFUSED)
                 state[0]=True
@@ -121,7 +123,7 @@ class MissionBudgetRegression(unittest.TestCase):
             self.assertIsNone(n.snapshot_registration(TOOL_NAME,scope=scope))
         with self.assertRaisesRegex(Refusal,"DOCUMENT_REVOKED"):read(self.grant,self.requests[0])
         self.assertEqual(self.child_calls(),observed)
-        print("PASS_CURRENT_BUDGET independent_rows=25/25 children=107 head=50 commit=25 blob=25 tree=7 remaining=21 warm_stop=PASS",flush=True)
+        print("PASS_CURRENT_BUDGET independent_rows=25/25 children=71 head=50 commit=7 blob=7 tree=7 remaining=57 warm_stop=PASS",flush=True)
 
 if __name__ == "__main__":
     unittest.main()
