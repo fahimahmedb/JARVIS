@@ -1,0 +1,132 @@
+{
+  "scope": "ASCII body only; not token parity, wire delivery, source identity or causal attribution",
+  "checks": [
+    {
+      "name": "forward",
+      "got": "PASS",
+      "want": "PASS",
+      "pass": true
+    },
+    {
+      "name": "reverse",
+      "got": "PASS",
+      "want": "PASS",
+      "pass": true
+    },
+    {
+      "name": "same_length_unrelated_edit",
+      "got": "FAIL",
+      "want": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "same_body",
+      "got": "FAIL",
+      "want": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "wrong_offset",
+      "got": "FAIL",
+      "want": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "duplicate_target",
+      "got": "FAIL",
+      "want": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "duplicate_control",
+      "got": "FAIL",
+      "want": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "unequal_width",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "overlap",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "non_ascii",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "empty",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "malformed_type",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "noninteger_offset",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "out_of_bounds",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "equal_blocks",
+      "got": "UNKNOWN",
+      "want": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "length_change",
+      "got": "FAIL",
+      "want": "FAIL",
+      "pass": true
+    },
+    {
+      "name": "bounded_family_exact",
+      "got": 0,
+      "want": 0,
+      "pass": true
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "swaps": 1458,
+  "mutations": 23328,
+  "failures": [],
+  "nominal": {
+    "status": "PASS",
+    "reason": "EXACT_ASCII_SWAP",
+    "bytes": 30,
+    "width": 5,
+    "targetBefore": 6,
+    "targetAfter": 21,
+    "controlBefore": 21,
+    "controlAfter": 6
+  },
+  "counterexample": {
+    "a": "BEGIN|ALPHA|xxxxxxxx|BRAVO|END",
+    "bad": "BEGIN|BRAVO|xxxxxxxx|ALPHA|BAD",
+    "equalBodyLength": true,
+    "target": "ALPHA",
+    "actual": {
+      "status": "FAIL",
+      "reason": "BODY_DELTA"
+    }
+  }
+}
