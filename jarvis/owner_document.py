@@ -89,7 +89,7 @@ def _validate_request(grant, *, mode, queries=(), limit=5, pages=()):
             or len(set(pages))!=len(pages)):
         raise Refusal("OWNER_DOCUMENT_REQUEST_INVALID")
 
-def inspect_documents(reader, grant, *, mode, queries=(), limit=5, pages=()):
+def _inspect_documents(reader, grant, *, mode, queries=(), limit=5, pages=()):
     _validate_request(grant, mode=mode, queries=queries, limit=limit, pages=pages)
     if reader.head() != grant.commit:
         raise Refusal("CANONICAL_HEAD_DRIFT")
@@ -116,6 +116,14 @@ def inspect_documents(reader, grant, *, mode, queries=(), limit=5, pages=()):
             "model_used": False, "mission_qualified": False,
             "search_semantics": "CASE_SENSITIVE_LITERAL_WITHIN_LINE",
             "total_bytes": total, "sources": results}
+
+
+def inspect_documents(reader, grant, *, mode, queries=(), limit=5, pages=()):
+    """Inspect local or captured documents; LIVE is available only through inspect_live()."""
+    if mode == "LIVE_GITHUB_GET_ONLY":
+        raise Refusal("OWNER_LIVE_CONTROLLER_REQUIRED")
+    return _inspect_documents(reader, grant, mode=mode, queries=queries,
+                              limit=limit, pages=pages)
 
 
 def _read_live_token():
@@ -162,7 +170,7 @@ def inspect_live(grant, *, scope_confirmed, queries=(), limit=5, pages=()):
         transport = GhReadOnlyGet(REPOSITORY, gh, home, token,
                                   max_calls=128, wall_seconds=120, timeout=12)
         reader = GitHubDocumentReader(REPOSITORY, grant.project, transport)
-        result = inspect_documents(reader, grant, mode=mode, queries=queries,
+        result = _inspect_documents(reader, grant, mode=mode, queries=queries,
                                    limit=limit, pages=pages)
     result["credential_scope"] = "OWNER_CONFIRMED_NOT_INDEPENDENTLY_VERIFIED"
     result["runtime_admitted"] = False
