@@ -1,0 +1,15 @@
+CANDIDATE_WITHOUT_DROPINS_OR_ALIASES=PASS
+DROPIN_PATH_/etc/systemd/system=PASS
+DROPIN_PATH_/run/systemd/system=PASS
+DROPIN_PATH_/usr/local/lib/systemd/system=PASS
+DROPIN_PATH_/usr/lib/systemd/system=PASS
+SYMLINKED_DROPIN_PULL_IN_AND_GUARD=PASS
+ALIAS_SYMLINK_PULL_IN_AND_GUARD=PASS
+TRANSITIVE_ALSO_PULL_IN_AND_GUARD=PASS
+INSTALL_ALSO_INSTANCE_SPECIFIER_PULL_IN_AND_GUARD=PASS
+UNRELATED_UNIT_NEGATIVE_CONTROL=PASS
+NON_TARGET_CYCLE_NEGATIVE_CONTROL=PASS
+SYSTEMD_VERSION=systemd 257 (257.9-1~deb13u1)
+SYSTEMD_UNIT_PATHS=/etc/systemd/system.control,/run/systemd/system.control,/run/systemd/transient,/run/systemd/generator.early,/etc/systemd/system,/etc/systemd/system.attached,/run/systemd/system,/run/systemd/system.attached,/run/systemd/generator,/usr/local/lib/systemd/system,/usr/lib/systemd/system,/run/systemd/generator.late
+GRAPH_GUARD_CASES=11/11_PASS
+SYSTEMD_ROOT_ONLY_NO_LIVE_MANAGER_NO_SERVICE_START=PASS
