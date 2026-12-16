@@ -53,3 +53,8 @@ Prior execution evidence reused without replay:
 ## Next action
 
 On an exact authorized Linux DEV checkout, run both maintained tests plus the complete applicable M04 transport regression. Close the remaining ELF dynamic-tag and interpreter-chain counterexamples before any credential handoff. Keep LIVE and promotion parked.
+
+
+## Counterexample challenge retained — no superficial DT_FILTER/AUX patch
+
+The existing M04 synthetic challenge receipt `58a2107d802df79d7771618a4630534ce39f0ab4` demonstrates that `DT_FILTER` / `DT_AUXILIARY` were present on a root-owned shared object loaded through `DT_NEEDED`, not necessarily on the main executable. A parser that scans only the main ELF's `PT_DYNAMIC` tags would therefore miss the demonstrated path. Closing this requires the exact loaded-object dependency closure (including search-path semantics) or an explicitly admitted static-binary constraint. No main-executable-only tag filter was added because it would create false assurance without changing the credential-handoff BLOCK.
