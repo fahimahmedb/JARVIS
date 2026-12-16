@@ -12,9 +12,9 @@
     "decoded_payload_sha256": "374bb3c4deca0b9f9ebc22fd7cbc0efcdf4cc653106b0215fd36d2407093767f",
     "exit_code": 0,
     "payload_file": {
-      "bytes": 6181,
+      "bytes": 6180,
       "path": "witness.py.gz.b64",
-      "sha256": "0e7d1a9d9ffdb384a7b24b6a350bd2a3e03a34976b64388e8791438ead385d18"
+      "sha256": "5970011fc6f20831d44ff03af241babb84679688bf607daa1f9d045576b40050"
     },
     "python_version": "3.13.5",
     "results_json": {
@@ -35,7 +35,7 @@
   "preregistration": {
     "PRE_REGISTERED.json": {
       "git_blob": "5e86ecc2677686d358a54f2e761effc93c8d1c49",
-      "sha256": "e8a4a268bcadbd3d2d929d7b118c5ec7ac296d4d758b106871337357b671f08a"
+      "sha256": "2b5197c19212ef1571c682571ab3766671ad5d28134c387657663b438f74d4f5"
     },
     "PRE_REGISTERED.md": {
       "git_blob": "e52ad623e76d97c4b89e7fb3f13c82c9b52dee7d",
