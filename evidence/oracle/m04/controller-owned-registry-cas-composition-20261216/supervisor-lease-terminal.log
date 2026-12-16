@@ -21,4 +21,6 @@ PASS unadmitted_project_refused_before_claim
 PASS no_store_claim_for_unadmitted_memory
 PASS none_claim_refused_before_scope
 PASS no_registry_scope_for_none_claim
-PASS_TOTAL 23/23
+PASS missing_M03_LeaseScope_type_refused
+PASS missing_type_refuses_before_registry
+PASS_TOTAL 25/25
