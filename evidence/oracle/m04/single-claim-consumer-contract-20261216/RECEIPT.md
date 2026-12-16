@@ -20,7 +20,9 @@ Le docstring indique maintenant que M04 consomme le bail déjà acquis, avec le 
 
 ## Test exécuté
 
-- Witness autonome : `witness.py`, blob Git `af35279256fd414004ed34229b8d5eb87dd75313`, SHA-256 `1b6028ae8ecc94e82b86576fa10969ee8d721613cbca0007489a40b8b752ff27`.
+- Witness local effectivement exécuté : `/mnt/data/m04-single-claim-consumer-witness.py`, 9 107 octets, SHA-256 `1b6028ae8ecc94e82b86576fa10969ee8d721613cbca0007489a40b8b752ff27`, exit 0.
+- Fichier témoin commité : `witness.py`, blob Git `af35279256fd414004ed34229b8d5eb87dd75313`. Il est une copie source-dérivée équivalente, mais **n'est pas byte-identique** au fichier local exécuté ; ne pas lui attribuer le SHA-256 local ni le présenter comme l'artefact exact du run.
+- Les deux versions embarquent les mêmes extraits M03/M04, identifiés par leurs SHA-256 consignés ci-dessous. Le terminal commité correspond à la sortie du témoin local exécuté.
 - Terminal : `terminal.log`, blob Git `e40741dde8ccd5d7304d853624a8d7996a07b3a7`.
 - CPython 3.13.5, exécution isolée `python -I -S -B witness.py`, exit 0.
 - Extraits source exécutés : M03 `LeaseScope` SHA-256 `73a54e03f1ee392be718dfcf86bc8e571e70fd0151f350d57691da99bffd72b8` ; M04 adapter corrigé SHA-256 `b9575beb738ab540fb61169679ced1892aa2a71e68f6441517423a6b597b6f74`.
