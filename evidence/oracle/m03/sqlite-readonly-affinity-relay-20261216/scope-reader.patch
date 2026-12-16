@@ -1,0 +1,160 @@
+--- a/jarvis/core.py
++++ b/jarvis/core.py
+@@ -7,6 +7,7 @@
+ import re
+ import sqlite3
+ import time
++import threading
+ from contextlib import contextmanager
+ from dataclasses import dataclass
+ from pathlib import Path
+@@ -59,7 +60,7 @@
+ 
+     def is_running(self) -> bool:
+         try:
+-            row = self._store._active(
++            row = self._store._scope_active(
+                 {"id": self.task_id, "owner": self._owner, "generation": self._generation},
+                 time.time(),
+             )
+@@ -105,6 +106,14 @@
+             # Refuse to overwrite any existing state.
+             self.path.parent.mkdir(parents=True, exist_ok=True)
+             self.path.touch(mode=0o600, exist_ok=False)
++        self._scope_path = self.path.resolve(strict=True)
++        scope_stat = self._scope_path.stat(follow_symlinks=False)
++        self._scope_identity = (scope_stat.st_dev, scope_stat.st_ino)
++        self._scope_gate = threading.RLock()
++        self._scope_db = None
++        self._scope_closed = False
++        self._scope_invalid = False
++        self._scope_tx_active = False
+         self.db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
+         self.db.row_factory = sqlite3.Row
+         try:
+@@ -153,7 +162,12 @@
+             raise
+ 
+     def close(self):
+-        self.db.close()
++        with self._scope_gate:
++            self.db.close()
++            self._scope_closed = True
++            if self._scope_db is not None:
++                self._scope_db.close()
++                self._scope_db = None
+ 
+     def __enter__(self):
+         return self
+@@ -163,13 +177,17 @@
+ 
+     @contextmanager
+     def tx(self):
+-        self.db.execute("BEGIN IMMEDIATE")
+-        try:
+-            yield
+-            self.db.execute("COMMIT")
+-        except BaseException:
+-            self.db.execute("ROLLBACK")
+-            raise
++        with self._scope_gate:
++            self.db.execute("BEGIN IMMEDIATE")
++            self._scope_tx_active = True
++            try:
++                yield
++                self.db.execute("COMMIT")
++            except BaseException:
++                self.db.execute("ROLLBACK")
++                raise
++            finally:
++                self._scope_tx_active = False
+ 
+     def event(self, kind, task_id=None, **detail):
+         self.db.execute("INSERT INTO events(at,kind,task_id,detail) VALUES(?,?,?,?)",
+@@ -310,7 +328,11 @@
+             return result
+ 
+     def _active(self, lease, now):
+-        row = self.db.execute("""
++        return self._active_on(self.db, lease, now)
++
++    @staticmethod
++    def _active_on(db, lease, now):
++        row = db.execute("""
+             SELECT t.*,p.stopped AS project_stop,c.stopped AS global_stop
+             FROM tasks t JOIN projects p ON t.project=p.id CROSS JOIN control c WHERE t.id=?
+         """, (lease["id"],)).fetchone()
+@@ -319,6 +341,58 @@
+                 or row["project_stop"] or row["global_stop"]):
+             raise Refusal("STALE_OR_STOPPED_LEASE")
+         return row
++
++    def _scope_file_matches(self):
++        try:
++            st = self._scope_path.stat(follow_symlinks=False)
++            return stat.S_ISREG(st.st_mode) and (st.st_dev, st.st_ino) == self._scope_identity
++        except OSError:
++            return False
++
++    def _scope_file_guard(self):
++        if self._scope_invalid or not self._scope_file_matches():
++            self._scope_invalid = True
++            raise Refusal("LEASE_SCOPE_DATABASE_IDENTITY")
++
++    def _open_scope_reader(self):
++        # Only the read-only connection is shared; all access is serialized by
++        # _scope_gate. The original writer remains thread-affine.
++        self._scope_file_guard()
++        if sqlite3.threadsafety != 3:
++            raise Refusal("LEASE_SCOPE_SQLITE_THREAD_MODE")
++        if self._scope_db is None:
++            reader = None
++            try:
++                reader = sqlite3.connect(
++                    self._scope_path.as_uri() + "?mode=ro", uri=True,
++                    timeout=0, isolation_level=None, check_same_thread=False,
++                )
++                reader.row_factory = sqlite3.Row
++                reader.execute("PRAGMA query_only=ON")
++                self._scope_file_guard()
++                self._scope_db = reader
++            except BaseException:
++                if reader is not None:
++                    reader.close()
++                raise
++
++    def _scope_active(self, lease, now):
++        if not self._scope_gate.acquire(blocking=False):
++            raise Refusal("LEASE_SCOPE_BUSY")
++        try:
++            if self._scope_closed or self._scope_tx_active or self._scope_db is None:
++                raise Refusal("LEASE_SCOPE_UNAVAILABLE")
++            self._scope_file_guard()
++            # No transaction or cursor persists across polls.
++            row = self._active_on(self._scope_db, lease, now)
++            self._scope_file_guard()
++            if row["lease_until"] <= time.time():
++                raise Refusal("STALE_OR_STOPPED_LEASE")
++            return row
++        except (sqlite3.Error, OSError) as exc:
++            raise Refusal("LEASE_SCOPE_UNAVAILABLE") from exc
++        finally:
++            self._scope_gate.release()
+ 
+     def scope_for_lease(self, lease, expected_project: str) -> LeaseScope:
+         """Bind an active claim to a trusted expected project and expose a fail-closed poll."""
+@@ -339,6 +413,14 @@
+         row = self._active(lease, time.time())
+         if row["project"] != lease["project"] or row["project"] != expected_project:
+             raise Refusal("M03_SCOPE_GRANT_MISMATCH")
++        with self._scope_gate:
++            if self._scope_closed or self._scope_tx_active or self.db.in_transaction:
++                raise Refusal("LEASE_SCOPE_UNAVAILABLE")
++            try:
++                self._open_scope_reader()
++                self._scope_active(lease, time.time())
++            except (sqlite3.Error, OSError) as exc:
++                raise Refusal("LEASE_SCOPE_UNAVAILABLE") from exc
+         return LeaseScope(self, row["id"], row["project"], row["owner"], row["generation"])
+ 
+     def renew(self, lease, seconds=30.0, *, now=None):
