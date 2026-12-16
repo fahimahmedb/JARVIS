@@ -53,20 +53,25 @@ class Supervisor:
         self.memories=tuple(memories)
         self.backend=backend if backend is not None else DeterministicBackend()
 
-    def document_scope_callback(self, lease, grant):
-        """Return M04's fail-closed callback for one active M03 lease.
+    def claim_document_scope(self, grant, *, owner="supervisor-worker", seconds=30.0,
+                             available=("local",)):
+        """Claim only within a trusted grant's project and return M04's guard.
 
-        Trusted controller path only. The caller must obtain the exact lease
-        from this Store and keep lease/grant/callback out of model/tool args.
-        This method does not claim, renew, finish, or extend the lease.
+        Trusted in-process controller path only. The caller retains the exact
+        lease for renew/finish and passes only the callback to M04. Never expose
+        the grant, lease, or callback as model/tool arguments.
         """
         if type(grant) is not DocumentGrant:
             raise Refusal("DOCUMENT_CONTROLLER_CONFIG_INVALID")
         if not any(isinstance(memory, GitMemory) and memory.project == grant.project
                    for memory in self.memories):
             raise Refusal("DOCUMENT_PROJECT_NOT_ADMITTED")
+        lease = self.store.claim(owner, seconds=seconds, available=available,
+                                 allowed_projects=(grant.project,))
+        if lease is None:
+            return None
         scope = self.store.scope_for_lease(lease, expected_project=grant.project)
-        return scope.is_running
+        return lease, scope.is_running
 
     def admit_next(self):
         state=self.store.status()
