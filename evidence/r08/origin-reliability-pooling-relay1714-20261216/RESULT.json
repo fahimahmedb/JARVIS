@@ -1,0 +1,22 @@
+{
+  "source_commit": "3eb4afb39592afc652c4021be07d54d77f9f4321",
+  "source_blob": "00db1d56e9cff31a22a728ef5ff1436f1a779cd5",
+  "execution": "Exact Git-read UTF-8 witness evaluated synchronously in V8 Chat scratch; normal return; no OS runtime; trusted clock and independent custody UNKNOWN.",
+  "status": "PASS_SCOPE_R08_ORIGIN_RELIABILITY_POOLING_DEV",
+  "rosters": 1296,
+  "assertions": 7780,
+  "strict_positive_gap_rosters": 654,
+  "aligned": {
+    "strat": 0.25,
+    "pool": 0.25,
+    "gap": 0,
+    "brier": 0.25
+  },
+  "opposed": {
+    "strat": 0.25,
+    "pool": 0,
+    "gap": 0.25,
+    "brier": 0.25
+  },
+  "limits": "Synthetic ordered rosters, not independent samples; numerical tolerance 1e-12. No population inference or product adoption."
+}
