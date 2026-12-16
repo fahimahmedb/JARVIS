@@ -1,0 +1,34 @@
+Connector transcription — stage 1:
+Process started with PID 21082 (shell: /bin/zsh)
+Initial output:
+SCRATCH=/tmp/jarvis-m06-utf8-relay1448-849daypa
+MATERIALIZED_STAGE_1 7
+
+✅ Process 21082 has finished execution
+
+Note: the blocklist could not check the program this command runs ("$py"), because it is only known when the command runs.
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+Intermediate connector read error (no remote launch in this attempt):
+NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {"message":"No commit found for the ref e9bc0441eefc30c98b957b0ebf8dda29ab328b07","documentation_url":"https://docs.github.com/v3/repos/contents/","status":"404"}
+
+Connector transcription — stage 2, using already frozen exact pin list and stage 1 witness:
+Process started with PID 21118 (shell: /bin/zsh)
+Initial output:
+MATERIALIZED_STAGE_2 6 PID 21118 PYTHON 3.13.7
+ENV 3.13.7 Darwin WITNESS_BLOB e7781d6cc76169e735c6f51e0f34a000c9c31d2f PINS 12
+PASS_CONTEXT ASCII 4096 chars 4096 pages 2
+PASS_CONTEXT ASCII 4097 chars 4097 pages 2
+PASS_CONTEXT UTF8 4096 chars 2057 pages 2
+PASS_CONTEXT UTF8 4097 chars 2058 pages 2
+PASS_MISSING_EXPLICIT_ZERO
+PASS_MISSING_POSITIVE
+PASS_REORDERED_RESULTS
+RESULT=PASS_SCOPE_M06_UTF8_CONTEXT_AND_ORDERED_REQUEST_7_OF_7; PINS_AFTER=12
+CHILD_EXIT 0
+SCRATCH_REMOVED True
+
+✅ Process 21118 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
