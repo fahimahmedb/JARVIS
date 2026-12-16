@@ -1,0 +1,31 @@
+M01_REPAIR_PRIVATE_PARENT_GUARD_PATCH
+Date: 2026-12-16
+Patched source Git blob: f95a4783dd48c86af37b458e2d308668d6f2efd7
+Patched versioned test Git blob: ffdd7de106b1f7180591df9113b9e12b54e3ef36
+
+Exact blob checks:
+- Source git hash-object matched f95a4783dd48c86af37b458e2d308668d6f2efd7.
+- Test git hash-object matched ffdd7de106b1f7180591df9113b9e12b54e3ef36.
+
+Syntax:
+- bash -n on the complete patched repair script: exit 0.
+
+Versioned harness against the complete patched script:
+- PASS_NEW_BASE_PRIVATE_RUN_DIR_AND_UNIQUE_RUNS
+- PASS_WRITABLE_BASE_REFUSED=0770
+- PASS_WRITABLE_BASE_REFUSED=0777
+- PASS_WRITABLE_BASE_REFUSED=1777
+- PASS_READABLE_NONWRITABLE_BASE_ACCEPTED
+- PASS_STAGE_AND_STAGE_VAR_WRITABLE_REFUSED
+- PASS_SYMLINK_BASE_REFUSED
+- PASS_DANGLING_SYMLINK_REFUSED
+- PASS_NON_DIRECTORY_REFUSED
+- PASS_PREEXISTING_LOG_SYMLINK_NOT_FOLLOWED
+- Result: 10 PASS markers, exit 0.
+
+Scope and limits:
+- Synthetic temporary directories only.
+- Full repair script main path was not executed.
+- No owner-mismatch fixture was executed; the owner comparison is present in source but that branch remains untested here.
+- No TOCTOU race was executed or claimed fixed.
+- No Oracle, systemd, Quant, model, timer, service, process, real permission, token, secret, STOP, deployment, cost, or activation touched.
