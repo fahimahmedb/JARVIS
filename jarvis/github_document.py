@@ -57,29 +57,16 @@ def _pread_exact(fd, size, offset):
 
 
 def _elf_interpreter(fd, file_size):
-    """Return the single bounded ELF PT_INTERP path, or None for a static ELF."""
+    """Return the single bounded Linux ELF64 little-endian PT_INTERP path."""
     ident = _pread_exact(fd, 16, 0)
-    if ident[:4] != b"\x7fELF" or ident[6] != 1:
+    if ident[:4] != b"\x7fELF" or ident[4] != 2 or ident[5] != 1 or ident[6] != 1:
         raise ValueError("unsupported executable format")
-    elf_class, elf_data = ident[4], ident[5]
-    if elf_class not in (1, 2) or elf_data not in (1, 2):
-        raise ValueError("unsupported ELF class or byte order")
-    endian = "<" if elf_data == 1 else ">"
-
-    if elf_class == 2:
-        ehsize, phsize = 64, 56
-        header = _pread_exact(fd, ehsize, 0)
-        e_type = struct.unpack_from(endian + "H", header, 16)[0]
-        e_version = struct.unpack_from(endian + "I", header, 20)[0]
-        phoff = struct.unpack_from(endian + "Q", header, 32)[0]
-        got_ehsize, phentsize, phnum = struct.unpack_from(endian + "HHH", header, 52)
-    else:
-        ehsize, phsize = 52, 32
-        header = _pread_exact(fd, ehsize, 0)
-        e_type = struct.unpack_from(endian + "H", header, 16)[0]
-        e_version = struct.unpack_from(endian + "I", header, 20)[0]
-        phoff = struct.unpack_from(endian + "I", header, 28)[0]
-        got_ehsize, phentsize, phnum = struct.unpack_from(endian + "HHH", header, 40)
+    ehsize, phsize = 64, 56
+    header = _pread_exact(fd, ehsize, 0)
+    e_type = struct.unpack_from("<H", header, 16)[0]
+    e_version = struct.unpack_from("<I", header, 20)[0]
+    phoff = struct.unpack_from("<Q", header, 32)[0]
+    got_ehsize, phentsize, phnum = struct.unpack_from("<HHH", header, 52)
 
     if (e_type not in (2, 3) or e_version != 1
             or got_ehsize != ehsize or phentsize != phsize):
@@ -95,15 +82,11 @@ def _elf_interpreter(fd, file_size):
     interpreter = None
     for index in range(phnum):
         offset = index * phentsize
-        p_type = struct.unpack_from(endian + "I", table, offset)[0]
+        p_type = struct.unpack_from("<I", table, offset)[0]
         if p_type != 3:  # PT_INTERP
             continue
-        if elf_class == 2:
-            p_offset = struct.unpack_from(endian + "Q", table, offset + 8)[0]
-            p_filesz = struct.unpack_from(endian + "Q", table, offset + 32)[0]
-        else:
-            p_offset = struct.unpack_from(endian + "I", table, offset + 4)[0]
-            p_filesz = struct.unpack_from(endian + "I", table, offset + 16)[0]
+        p_offset = struct.unpack_from("<Q", table, offset + 8)[0]
+        p_filesz = struct.unpack_from("<Q", table, offset + 32)[0]
         if (not 2 <= p_filesz <= _ELF_MAX_INTERPRETER_BYTES
                 or p_offset > file_size or p_filesz > file_size - p_offset):
             raise ValueError("invalid ELF PT_INTERP span")
@@ -119,7 +102,7 @@ def _elf_interpreter(fd, file_size):
 
 
 def _trusted_executable(exe, _seen=None, _depth=0):
-    """Resolve a trusted Linux ELF executable and every PT_INTERP loader."""
+    """Resolve a trusted Linux ELF64 little-endian executable and its PT_INTERP chain."""
     try:
         if (not sys.platform.startswith("linux") or not hasattr(os, "pread")
                 or not hasattr(os, "O_NOFOLLOW") or not exe.is_absolute()

@@ -92,36 +92,25 @@ class ExecutableIntegrityTests(unittest.TestCase):
             shutil.copyfile(self.safe_exe, binary)
             binary.chmod(0o700)
             raw = bytearray(binary.read_bytes())
-            if raw[:4] != b"\x7fELF":
-                self.skipTest("requires an ELF executable fixture")
-            elf_class, elf_data = raw[4], raw[5]
-            if elf_class not in (1, 2) or elf_data not in (1, 2):
-                self.skipTest("unsupported ELF fixture")
-            endian = "<" if elf_data == 1 else ">"
-            if elf_class == 2:
-                phoff = struct.unpack_from(endian + "Q", raw, 32)[0]
-                phentsize, phnum = struct.unpack_from(endian + "HH", raw, 54)
-            else:
-                phoff = struct.unpack_from(endian + "I", raw, 28)[0]
-                phentsize, phnum = struct.unpack_from(endian + "HH", raw, 42)
-            if phnum == 0 or phnum > 4096:
-                self.skipTest("unsupported ELF program-header count")
+            if raw[:4] != b"\x7fELF" or raw[4] != 2 or raw[5] != 1:
+                self.skipTest("requires an ELF64 little-endian executable fixture")
+            phoff = struct.unpack_from("<Q", raw, 32)[0]
+            phentsize, phnum = struct.unpack_from("<HH", raw, 54)
+            if phentsize != 56 or phnum == 0 or phnum > 4096:
+                self.skipTest("unsupported ELF program-header table")
 
             patched = False
             for index in range(phnum):
                 header_offset = phoff + index * phentsize
-                p_type = struct.unpack_from(endian + "I", raw, header_offset)[0]
+                p_type = struct.unpack_from("<I", raw, header_offset)[0]
                 if p_type != 3:
                     continue
-                if elf_class == 2:
-                    p_offset = struct.unpack_from(endian + "Q", raw, header_offset + 8)[0]
-                    p_filesz = struct.unpack_from(endian + "Q", raw, header_offset + 32)[0]
-                else:
-                    p_offset = struct.unpack_from(endian + "I", raw, header_offset + 4)[0]
-                    p_filesz = struct.unpack_from(endian + "I", raw, header_offset + 16)[0]
+                p_offset = struct.unpack_from("<Q", raw, header_offset + 8)[0]
+                p_filesz = struct.unpack_from("<Q", raw, header_offset + 32)[0]
                 replacement = os.fsencode(str(interpreter)) + b"\0"
-                if len(replacement) > p_filesz:
-                    self.skipTest("temporary loader path does not fit PT_INTERP slot")
+                if (not 2 <= p_filesz <= 4096 or p_offset > len(raw)
+                        or p_filesz > len(raw) - p_offset or len(replacement) > p_filesz):
+                    self.skipTest("PT_INTERP slot cannot hold the temporary loader path")
                 raw[p_offset:p_offset + p_filesz] = (
                     replacement + b"\0" * (p_filesz - len(replacement))
                 )
