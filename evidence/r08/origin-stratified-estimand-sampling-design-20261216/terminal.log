@@ -1,0 +1,10 @@
+COMMAND: python3 -I -B -S witness.py
+INTERPRETER: CPython 3.13.5
+PLATFORM: Linux 6.18.64 x86_64
+EXIT_CODE: 0
+STDERR: no error reported
+TESTS: 12 passed, 0 failed
+OUTPUT: witness.py wrote RESULTS.json and printed the same sorted/indented JSON serialization.
+CAPTURE_NOTE: this file is the execution metadata record, not a byte-for-byte raw shell transcript; RESULTS.json is the persisted machine-readable output.
+RESULTS_GIT_BLOB: ee2ef87267ee6e29adc2586a601fc749929f0d7c
+RESULTS_SHA256: 46d2c911c20d1efe84a2a8c8f064fdea3fdd1ffaf749b35e93f29cf6b66354b9
