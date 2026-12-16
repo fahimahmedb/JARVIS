@@ -75,5 +75,55 @@
     "no main or ETAT update",
     "no product source or maintained test change",
     "no STOP, permission, credential, model, runtime, service, Oracle, Quant, real project, cost, install, deployment, merge or promotion change"
-  ]
+  ],
+  "current_main_final": {
+    "head": "d74c6419e160170af6c64847ea28f0296b097237",
+    "etat_blob": "d343243c157865a736eb650a199838c7601a3bec",
+    "commits_since_review_base": [
+      {
+        "sha": "d74c6419e160170af6c64847ea28f0296b097237",
+        "files": [
+          "ETAT.md"
+        ],
+        "scope": "M05 documentation"
+      },
+      {
+        "sha": "8dc0382a4cb8e7557c34805ab38ee3969e23840d",
+        "files": [
+          "ETAT.md"
+        ],
+        "scope": "R07 evidence branch identity correction"
+      },
+      {
+        "sha": "173e870cb2e79b0e5ee649568df1dd8e0fd55d73",
+        "files": [
+          "ETAT.md"
+        ],
+        "scope": "R07/M03/R09/T4 reconciliation"
+      }
+    ]
+  },
+  "related_R07_evidence": {
+    "bound_lease_scope_guard_branch": "support/r07-bound-lease-scope-project-guard-20261216",
+    "bound_lease_scope_guard_head": "32c85ab32a059496ad0854755f55494dcd762d9f",
+    "bound_lease_scope_guard_receipt_blob": "d30096d9619ff882977f0d06e2adea0507505b7d",
+    "interpretation": "Earlier prototype found public LeaseScope constructor/custom Store forgery; current strict M04 adapter adds same-Store identity, but direct Store.claim + Store.scope_for_lease on supervisor.store still bypasses Supervisor.memories admission because M04 does not prove claim issuer."
+  },
+  "review_independence": {
+    "same_authenticated_github_principal": true,
+    "independent_QA_approval": false,
+    "owner_approval": false,
+    "promotion_authority": false
+  },
+  "final_compare": {
+    "base_main": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
+    "current_main": "d74c6419e160170af6c64847ea28f0296b097237",
+    "ahead_by": 2,
+    "behind_by": 6,
+    "merge_base": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
+    "changed_paths": [
+      "evidence/m06/strict-claim-adapter-consumer-review-20261216/RECEIPT.md",
+      "evidence/m06/strict-claim-adapter-consumer-review-20261216/SOURCE_PINS.json"
+    ]
+  }
 }
