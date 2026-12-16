@@ -1,0 +1,28 @@
+{
+  "planCommit": "ec5065e45b396a5c13e6d813810a1ead7475b199",
+  "planBlob": "da90c2f898f1a13206740563c02c0eed5328ae30",
+  "witnessCommit": "173e0389c2567546940d7a975d8db75efde9e338",
+  "witnessBlob": "d0ab71a0e74da06c498a797b5b8a2b25232e8a56",
+  "exactReadback": true,
+  "runtime": "Chat V8 scratch; locally defined function text equals Git file",
+  "started": "2026-12-16T16:00:11.837Z",
+  "elapsedMs": 7754,
+  "status": "PASS",
+  "groups": {
+    "same_selected_final_unknown": true,
+    "reused_other_candidate": true,
+    "new_candidate": true,
+    "shared_final": true,
+    "disjoint_and_known": true,
+    "malformed": true,
+    "exhaustive": true
+  },
+  "checks": 208202,
+  "comparisons": 30450,
+  "assignments": 71844,
+  "sharperPairs": 11729,
+  "noOp": 16050,
+  "sameFinal": 9426,
+  "invalidCases": 15,
+  "scope": "synthetic n=1..3; common verdict variable stipulated; no model, no real data, no independent trials"
+}
