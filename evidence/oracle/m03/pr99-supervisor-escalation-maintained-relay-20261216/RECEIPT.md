@@ -1,0 +1,13 @@
+# M03 — PR99 maintained Supervisor escalation regression
+
+Date: 2026-12-16. Subject PR #99 OPEN/DRAFT, exact HEAD a1b8c0c180a0661059223985c967eef91091ef9b. Evidence base main ac0f098d81e931ec647296857dd318aac7a87965. 
+
+Verdict: PASS_SCOPE_M03_PR99_MAINTAINED_SUPERVISOR_ESCALATION_4_OF_4 / PARK_T8_ADOPTION / NO_PROMOTION.
+
+The four previously NON_EXECUTED maintained test_escalation_* methods from tests/test_supervisor.py were selected without changing the source/test. Six exact GitHub source blobs transferred to a unique temporary directory on authorized optional MacBook-Air.lan; SHA-1 Git blob calculated from each actual UTF-8 byte stream and checked before any test, SHA-256 printed. Python 3.13.7 / SQLite 3.50.4 / macOS 12.7.6. Test subprocess python -I -S -B, explicit empty/private HOME/TMPDIR, no site packages, Git config disabled, local synthetic fixture repositories only, timeout 20s. No model backend invoked; tests use fixture Backend. Test process PID 6526 observed terminal exit 0 within this turn. 4/4 PASS in 4.547 s, fixture remainders 0, scratch removed True.
+
+Cases: catalogued alternative alone admitted and verified; out-of-catalog/malformed alternative refused; synthetic STOP during proposal refuses admission/cache; escalation event write failure rolls back submission. Terminal evidence/oracle/m03/pr99-supervisor-escalation-maintained-relay-20261216/terminal.log Git blob f33b9e93f4178c8c876fae97f3e9b6d1e84abc00; connector roundtrip content identical.
+
+Challenge/limits: the nominal test supplies arbitrary request A from a backend stub and does not establish trusted request provenance; existing finding d18126d4cf75c551ac2acab0ed8f9c8bbb2a9b6c remains FAIL/PARK. No claim that these four passes solve T8 provenance. Prior model transport 12/12 and entrypoint 6/6 at c63a72433fa824920aa456067b9a8cf40ee46937 are REUSE, not rerun. Bridge Core 32/32 ac321a0cddf8eec37d70cc3929c7fd9a1bb9f073 and PR106 Core 24/24 2b5ade1fab4c0e41e72402f6585afbb38eb247ca are distinct candidate results reused, not combined. Other 13 Supervisor tests and full package on PR99 not executed here; no authenticated request A, protected effect, actual model, native runtime, real STOP, Oracle, Quant, project access, permission, service, installation, promotion or activation. Old chat physical state UNKNOWN; no exclusive takeover claimed. C2 STOP/NON_EXECUTED, T03 NON_EXECUTED, T04 BLOCK_REAL_M04_ADMISSION and T7 PARK unchanged. No main/PR99 source edit.
+
+Next: reconcile T8 request provenance with existing trusted caller and PR99/bridge/PR106 overlap; full package and distinct review before any integration. Do not rerun these four tests on unchanged blobs.
