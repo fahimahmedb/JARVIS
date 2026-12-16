@@ -1,0 +1,17 @@
+M03 S02/T2 native consumer source review
+Base main: 145d75fae0bf186dba8513878f3a77cf1e903da2
+Scope: read-only source review; no package/runtime/Oracle/Quant execution.
+Assertions executed against exact GitHub-returned source bodies: 10
+C1 exact seven-field schema: PASS
+C2 strict manifest/task keys: PASS
+C3 dependency/prerequisite fields absent: PASS
+C4 Supervisor rank uses last_served and priority: PASS
+C5 model catalogue exposes only task_id and label: PASS
+C6 Store.claim SQL order has no dependency predicate: PASS
+C7 projector source exists under evidence/, not jarvis/ package: PASS
+C8 maintained priority test is not a dependency test: PASS
+C9 PR99 candidate leaves memory schema blob unchanged: PASS
+C10 PR99 candidate Supervisor has no graph/dependency consumer: PASS
+RESULT: 10/10 PASS
+No shell process or exit code is claimed; this was a static assertion run in the current tool session.
+No source, product, PR, permission, quota, STOP, runtime, Oracle, Quant, cost, service or activation changed.
