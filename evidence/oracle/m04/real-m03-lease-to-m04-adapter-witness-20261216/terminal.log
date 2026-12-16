@@ -1,0 +1,20 @@
+COMMAND: python3 -S witness.py
+PLATFORM: macOS 12.7.6 / Darwin 21.6.0 x86_64
+PYTHON: Python 3.13.7
+GIT: git version 2.37.1 (Apple Git-137.1)
+M03_SOURCE: m03/lease-backed-supervisor-bridge-dev-20261216 @ 5265c8c3e520ba7b9d5639aeebe05503b97afee4
+M04_SOURCE: m04/controller-owned-registry-cas-composition-20261216 @ 04d7a8be4997b21ea7089a701b9daa876bc66405
+WITNESS: b1b7722c2c782e42948c18c10fd6c202da677da0
+WITNESS_SHA256: e7be73cc27127696a59e163441ee3868c2fdf0303ac8d7d1a8b98167e68f6d9e
+EXECUTION: Remote Desktop Commander device MacBook-Air.lan, PID 98598
+
+PASS_REAL_M03_STORE_SUPERVISOR_LEASE_TO_M04_ADAPTER
+PASS_EXACT_LEASESCOPE_STORE_PROJECT_TASK_OWNER_GENERATION
+PASS_WRONG_PROJECT_REFUSED_BEFORE_BINDER
+PASS_STOP_REVOKES_CALLBACK_AND_RESUME_DOES_NOT_REARM
+PASS_ESCAPED_READER_REFUSED_AND_PRIVATE_SCOPE_CLEANED
+SUMMARY 5/5 PASS; synthetic SQLite/Git only; no real GH/Hermes/network/credential
+EXIT=0
+DURATION: 1.080 s
+
+NOTE: Transcript reconstructed from the single Remote Desktop Commander start_process output; witness.py executed once.
