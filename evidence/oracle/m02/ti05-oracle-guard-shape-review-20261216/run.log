@@ -1,0 +1,14 @@
+PY_COMPILE=PASS
+valid_u1: oracle_guard=PASS; shape_preflight=PASS
+valid_a1: oracle_guard=PASS; shape_preflight=PASS
+valid_r1: oracle_guard=PASS; shape_preflight=PASS
+class_list: source=RAISED:AssertionError; oracle_guard=RAISED:TypeError; shape_preflight=UNKNOWN_FIXTURE_SHAPE
+class_dict: source=RAISED:AssertionError; oracle_guard=RAISED:TypeError; shape_preflight=UNKNOWN_FIXTURE_SHAPE
+action_list_resolvable: source=RAISED:TypeError; oracle_guard=RAISED:TypeError; shape_preflight=UNKNOWN_FIXTURE_SHAPE
+action_dict_resolvable: source=RAISED:TypeError; oracle_guard=RAISED:TypeError; shape_preflight=UNKNOWN_FIXTURE_SHAPE
+MALFORMED_CLASS_ACTION_CASES=4/4
+FINDING_TI05_CLASS_ACTION_SHAPE_NOT_GUARDED=CONFIRMED
+EXISTING_ORACLE_PREFLIGHT_SCOPE=CAUSE_AND_NEXT_STEP_ONLY
+PROPOSED_SHAPE_PREFLIGHT=SCRATCH_ONLY_NOT_ADOPTED
+MODEL_RUNTIME_REAL_ANSWERABILITY=NOT_TESTED
+C2=STOP_NON_EXECUTED
