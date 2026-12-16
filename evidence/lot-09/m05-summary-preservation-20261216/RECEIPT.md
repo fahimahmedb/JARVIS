@@ -37,3 +37,9 @@ Next admissible step: after the distinct fixture handoff and mobile admission, a
 ## Readback correction
 
 The first published `run.log` blob `188ddafaa0e2989afa72966f12b100da053dd46c` included the shell-only `exit=0` line printed after the redirected log was read; it was not part of the captured file. That artifact was superseded without rerunning the test. The final `run.log` is the exact redirected file, blob `fa709b0db633d0b5ef839cdf323a51407a45acfd`, SHA-256 `e51b95ba659a2daf892c9bad8124d079d152558ec7f47fac507bb835ed85b710`. The source-pins file already references this final blob.
+
+## Current-main reconciliation
+
+After publication, main advanced to `488a80de47675f3c0417a439c7649a3936df4e3b` (ETAT blob `60a5cd4da04e7f121ec2d0b432bde04a0c236009`). The three commits since this branch's exact base `965fd532576aacb581225a3f67f13af385ddea27` modify only `ETAT.md` (+13/-0). Branch comparison is 2 ahead / 3 behind; no parser, fixture, M05 DOM test or product path changed. Decision: `NO_REBASE_REQUIRED_EVIDENCE_ONLY_BRANCH`; no rebase or merge performed.
+
+The current ETAT also records Quant state as `UNKNOWN` and C2 as `STOP / NON_EXECUTED`. This lot made no host/service read and does not claim that Quant services remained unchanged.
