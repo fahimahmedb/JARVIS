@@ -12,7 +12,7 @@ Disposition: `FINDING_QWEN_TOOL_GATE_ACCEPTS_BUSY_SLOT` / `BLOCK_SLOT_BUSY_STATE
 - Current main `tools/qwen_tool_gate.py` remains blob `2af1b1073dba519e8b8397772f849052c594fd7d`.
 - M02 candidate: `m02/qwen-current-main-reconciled-guard-20261216` @ `59e965afa5d1cf06c60555d3804304b017b27295`.
 - Candidate source blob: `9bdafafe0aae5e95a4bcf35544f2454ac0a04842`; exact `check_slots` source function fetched at lines 69–74.
-- This evidence branch HEAD: `7c136461f0e7b3ca64029b21ea5455b514ca4d62`. Compare against current main `684126d24e3a11e02d1a8c5cb25d71789b87e7c2`: 5 ahead / 1 behind, merge-base `d74c6419e160170af6c64847ea28f0296b097237`. The branch adds only four files under its own `evidence/transverse/...` path; no overlap with main's ETAT-only commit. No rebase required or performed.
+- This evidence branch HEAD: `e9f84fcec5978953ea4f11cb4e694535614e4283`. Compare against current main `684126d24e3a11e02d1a8c5cb25d71789b87e7c2`: 6 ahead / 1 behind, merge-base `d74c6419e160170af6c64847ea28f0296b097237`. The branch adds only four files under its own `evidence/transverse/...` path; no overlap with main's ETAT-only commit. No rebase required or performed.
 - M02's candidate review comment #7758601850 is scoped to the four-addition/one-deletion patch; this finding concerns an unchanged helper behavior outside that diff.
 
 ## Finding
@@ -25,11 +25,11 @@ https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
 ## Test actually executed
 
 - Environment: CPython 3.13.5, Linux 6.18.64 x86_64.
-- Command: `python3 -I -S -B witness.py` (source-derived helper slice only).
+- Command: `python3 -I -S -B witness.py`; exact committed witness executed, its Git blob readback matches `149b55bc003fa7c21909e95177524544af3baf23`.
 - Fixture A: one slot, `n_ctx=65536`, `is_processing=false` → ACCEPTED.
 - Fixture B: one slot, `n_ctx=65536`, `is_processing=true` → ACCEPTED.
 - Exit: 0. No HTTP, local model, Qwen inference, Hermes, process, service, Oracle, Quant, credential, or project runtime was touched.
-- Witness SHA-256: `4df5d3611c24bb3f000d123ea8c6b59c38cb393066d3578eea88a0409cbb423b`.
+- Witness SHA-256: `cd8f9c9a7f813d81a618b8566b42ca8ab21f7892a69c8e482f9157ec932f9d9d`.
 - Terminal SHA-256: `afd5655f263ef9f8c506c5ff004fd25ffebe8d9c4f8a6a74e75b8f7c215125ad`.
 
 ## Scope and limits
