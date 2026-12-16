@@ -1,0 +1,34 @@
+{
+  "status": "POST_REVIEW_COMPOSITION_ADDENDUM_DEV_ONLY",
+  "base_r08_commit": "248e699f4486f89b4c6bd152b27617f813a536cb",
+  "protocol_commits": [
+    "7cd8bb9c6a1689d50b3fc7d4647b8f51031a9e73",
+    "737f633934d8482a8b798283de3332bc4ff44712"
+  ],
+  "source_snapshot": "research/astra-intelligence-phase3@44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "sources": {
+    "science.py": {
+      "path": "evidence/r08/falsification-loop-20261216/science.py",
+      "git_blob": "71a281f1179d338ce9fe873266b0b865b94824fa"
+    },
+    "strategy.pyfrag": {
+      "path": "evidence/r08/falsification-loop-20261216/strategy.pyfrag",
+      "git_blob": "5b8fd8454c705130a9d716ef2e475f1df8c935d5",
+      "sha256": "f5e90e835239566815972e37b94442d36b30ea5f3f5de8667df551732c5b0784"
+    }
+  },
+  "artifacts": {
+    "composition_witness.py": {
+      "git_blob": "49fc9ddc11ac20ffc5e023a58f3487504431b78d",
+      "sha256": "26f2c0498aa2e1be50dc00cbf7b1559a643aa259e3a52e69e8003d763e7acad3"
+    },
+    "composition_terminal.log": {
+      "git_blob": "b164016e9d6f9789cfc6f22e33f1a3ecadf74d13",
+      "sha256": "e05a5735404563a5038ff614a86e2227011e6c0fbc599ac44c0fe059c0f7aec6"
+    },
+    "COMPOSITION_RECEIPT.md": {
+      "git_blob": "bfd4f6c2aaed350370aa20bd651f821d30bae00e",
+      "sha256": "a602cdb1debb8521e2af5926f6313dbe77e673563bc91bf256b34f775a420ede"
+    }
+  }
+}
