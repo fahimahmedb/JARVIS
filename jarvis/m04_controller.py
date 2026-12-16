@@ -5,11 +5,13 @@ owns the actual M03 authority, credential delivery, repo and immutable grant.
 Never instantiate this context in AIAgent or expose it to model/tool arguments.
 """
 from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from threading import Event
 
 from .core import Refusal
 from .github_document import GhReadOnlyGet, GitHubDocumentReader
-from .hermes_document import document_result
+from .hermes_document import bind_document_tool, document_result
 from .memory import DocumentGrant
 
 @contextmanager
@@ -74,3 +76,26 @@ def guarded_document_controller(*, repo, grant, gh, home, token,
         # not claimed to be securely erased.
         reader = None
         transport = None
+
+
+@contextmanager
+def guarded_native_document_controller(native, *, repo, grant, gh, home,
+                                        token, max_calls, wall_seconds,
+                                        is_running, timeout=12.0):
+    """Bind the document tool under a controller-owned, exclusive scope.
+
+    native is the already-loaded pinned Hermes tools.registry module. The
+    caller never supplies or receives the scope. TemporaryDirectory reserves
+    a unique private path for this context; the path remains alive until the
+    native binder has completed its own cleanup. No admission is created here.
+    """
+    with guarded_document_controller(
+            repo=repo, grant=grant, gh=gh, home=home, token=token,
+            max_calls=max_calls, wall_seconds=wall_seconds,
+            is_running=is_running, timeout=timeout) as (result_reader, running):
+        with TemporaryDirectory(prefix="jarvis-m04-hermes-scope-") as directory:
+            scope = str(Path(directory).resolve())
+            with bind_document_tool(
+                    native, scope=scope, grant=grant,
+                    result_reader=result_reader, is_running=running) as tool_name:
+                yield tool_name, running
