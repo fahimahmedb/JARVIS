@@ -15,12 +15,15 @@
     "terminal_sha256": "c8952dfaa2866dc6fd3a7fcc3c894edfd0ac1c42f4a67fbb494d830ee64ed80e",
     "results_path": "evidence/r08/origin-inclusion-reporting-contract-20261216/RESULTS.json",
     "results_git_blob": "6a33d16add71cef0711b1fd23725ef181e35964c",
-    "results_sha256": "634cf42c5958b004623548d8d8d06f781b4529aaa5544eeb3186e4093ed9320a"
+    "results_sha256": "634cf42c5958b004623548d8d8d06f781b4529aaa5544eeb3186e4093ed9320a",
+    "sha256_manifest_path": "evidence/r08/origin-inclusion-reporting-contract-20261216/SHA256SUMS",
+    "sha256_manifest_git_blob": "494989b6bc34ef3c6bc1e5bbc2a7a62aa1ca3f8a",
+    "sha256_manifest_sha256": "197043fcffb84a7990ef36a779c1aac305d744d04c1dd455791013c54eb1cbd5"
   },
   "canonical_sources": {
     "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
     "agents_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc",
-    "etat_blob": "c6181fce137bc2e29bff1dcb66cbcfb857ada89f",
+    "etat_blob_at_base": "c6181fce137bc2e29bff1dcb66cbcfb857ada89f",
     "r08_role_blob": "dca4f3642864aa91672afc2a27b417a28858fcbd",
     "m02_strategy_blob": "c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0"
   },
@@ -28,10 +31,18 @@
     "r08_origin_stratified_branch": "support/r08-origin-stratified-estimand-sampling-design-20261216",
     "r08_origin_stratified_head": "9bf305e54ccd05f0f34fd534cce2d9c380aa24c2",
     "r08_origin_stratified_receipt_blob": "3f2c986c91628e9315a8072f1f99585f7425be25",
-    "m06_prior_review_branch": "m06/r08-independence-family-estimand-consumer-review-20261216",
-    "m06_prior_review_head": "ec11785add706e860b52c0558cc22782072f14c0",
-    "m06_prior_review_receipt_blob": "70d7ae38ab24f307cb63701a07681fe9b1005fbe",
-    "m06_review_of_latest_stratified_r08_receipt": "NOT_FOUND_AT_RECONCILIATION"
+    "r08_timed_rerun_branch": "support/r08-origin-stratified-estimand-timed-rerun-20261216",
+    "r08_timed_rerun_head": "49328c2b25af5b48ff1c0bd5c4534b790e50b178",
+    "r08_timed_rerun_issue_comment": 7758945081,
+    "m06_prior_independence_family_review_branch": "m06/r08-independence-family-estimand-consumer-review-20261216",
+    "m06_prior_independence_family_review_head": "ec11785add706e860b52c0558cc22782072f14c0",
+    "m06_prior_independence_family_review_receipt_blob": "70d7ae38ab24f307cb63701a07681fe9b1005fbe",
+    "m06_origin_stratified_review_branch": "m06/r08-origin-stratified-estimand-consumer-review-20261216",
+    "m06_origin_stratified_review_receipt_blob": "4fb06efd7e3806a64a4b5c8d7fdbf9eadb0412d3",
+    "m06_origin_stratified_sampling_review_branch": "m06/r08-origin-stratified-estimand-sampling-consumer-review-20261216",
+    "m06_origin_stratified_sampling_review_receipt_blob": "1b14a3e7197e4c69b6684c5cd48b5939337992c8",
+    "m06_latest_stratified_review_verdict": "PASS_SCOPE_M06_ORIGIN_STRATIFIED_DESIGN_CONSUMED; FINDING_WITHIN_ORIGIN_ORDER_DEPENDENCE_IN_FIXED_QUOTA_FIXTURE; FINDING_TARGET_WEIGHTS_DO_NOT_REPAIR_OUTCOME_CORRELATED_SELECTION; UNKNOWN_EXECUTION_TIMESTAMP_FOR_THIS_R08_RUN; PARK_REPORTING_CONTRACT_AND_PRODUCT_ADOPTION",
+    "m06_review_of_this_new_inclusion_reporting_candidate": "NOT_FOUND_AT_POST_RUN_RECONCILIATION"
   },
   "execution": {
     "command": "python3 -I -B -S /tmp/jarvis-r08-origin-inclusion-witness.py",
