@@ -6,7 +6,7 @@ Date: 2026-12-16
 
 ## Decision addressed
 
-The current canonical `ETAT.md` (main `e3d24f655bdb141cc1ce22b7dcad832226e2c17e`, blob `c48fbf3bdde381f456b6b2bebdb6ca850a2dd32e`) leaves this next action open: R08/M02 must define the unit of independence and decide whether to require family uniqueness or justify independence by origin under the frozen protocol.
+At branch creation, main was `e3d24f655bdb141cc1ce22b7dcad832226e2c17e`. Final readback is main `02f760c83c50a233fc1bc28d3834181e04f21f9d`, with `ETAT.md` blob `34ade4164c8fcf334b68569cce63738964906c9f`; the intervening main commit only adds the M06 I7.f consumer receipt. The R08 section still leaves this next action open: R08/M02 must define the unit of independence and decide whether to require family uniqueness or justify independence by origin under the frozen protocol.
 
 M06's consumer review #7757771880 records:
 - `UNKNOWN_TRUE_FAMILY_INDEPENDENCE_AND_CUSTODY`;
@@ -83,3 +83,9 @@ M02/M03 retain consumer and protocol ownership. M03/M04 retain source-identity a
 - No source code, main, `ETAT.md`, PR, threshold, corpus, model, service, or integration was changed.
 - No C2, R4, R8, or other STOP was lifted or exercised. No cost or activation occurred.
 - The physical activity of the prior R08 chat remains `UNKNOWN`; this lot is on a separate support branch and does not claim that chat has stopped.
+
+## Final canonical recheck
+
+- Main HEAD: `02f760c83c50a233fc1bc28d3834181e04f21f9d`, commit `docs(M06): consume I7.f synthetic profile guard evidence`; the intervening diff is `ETAT.md` only. The R08 mixed-cohort section and its next action are unchanged.
+- This support branch HEAD: `1abf3d290dcc664e2ae20343e613d706dcd5eb6a`; compare to current main: 5 commits ahead / 1 behind, merge-base `e3d24f655bdb141cc1ce22b7dcad832226e2c17e`. The branch delta is exactly the four evidence files in this directory. No rebase or merge.
+- No new issue #21 comments were present on pages 21–22 after the observed page-20 activity. This is not proof that the previous R08 chat has stopped; its physical activity remains `UNKNOWN`.
