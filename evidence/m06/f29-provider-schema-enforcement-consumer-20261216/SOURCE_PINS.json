@@ -1,18 +1,34 @@
 {
-  "review_base": {
+  "review_snapshot": {
     "main_commit": "ea50109e16a2272dd3bb706d48681b96d25426d3",
-    "ETAT_blob": "8927fa8fc97526cd7783058b21baeab2a180fe9a",
+    "main_m02_adapter_blob": "9915f0166dcf2ce071934efd09fc3cf40903a6bc",
+    "main_m02_reference_blob": "1b3de15cbc139af4231f41b84dd816100250bad7",
     "main_m04_controller_blob": "044a820bccb84ff87db9744c21e6953feddf1538"
   },
-  "m02_pr98": {
+  "schema_portability_proposal": {
     "branch": "m02-review-hermes-schema-portability-20261216",
     "head": "f7c491720b985e2ab395ac95418b0c70fc94d6be",
     "receipt_blob": "ba5d310945a56fbbade0d16e51713500839fb8fc",
-    "adapter_blob": "9915f0166dcf2ce071934efd09fc3cf40903a6bc",
-    "reference_blob": "1b3de15cbc139af4231f41b84dd816100250bad7",
     "probe_blob": "7a77d7662564b28571d76c17f7b47ff29515530c",
-    "terminal_blob": "8e77ce46d78046b87c686b98ed6788e13224da54",
-    "test_result": "5/5 local jsonschema 4.26.0 tests; Draft7 and 2020-12"
+    "reported_local_jsonschema_tests": "5/5",
+    "status": "proposal/evidence branch, not the PR98 test branch, no source patch"
+  },
+  "actual_pr98": {
+    "branch": "m02/hermes-synthetic-tool-regression-tests-20261215",
+    "head": "2744335c606b4fc215f32ecb081bf0d2f8f60505",
+    "base": "8e116f53d2c149acfb7e384b2e7a4f5afac99a83",
+    "receipt_blob": "f16fba7f785562aa7f8202ee22f146de70c39f42",
+    "test_path": "tests/test_m02_pilot_hermes_tool.py",
+    "test_blob": "61593a685a3012ea1554ad6795f59b483ee02537",
+    "diff_scope": "test + receipt only; source adapter/reference unchanged",
+    "M02_reported": "10/10 tests under UID 0 and UID 65534; selftest 512 cases / 1,536 candidate checks / 8 invalid inputs rejected under both UIDs; py_compile PASS"
+  },
+  "transverse_challenge": {
+    "commit": "d1c8d08df35873795f006cb28f71ebfd851c46cb",
+    "receipt_blob": "8c440b5798457a0435298c14c080fa200ba944d3",
+    "verdict": "NO_CHANGE_REQUIRED_FOR_CURRENT_TEST_DIFF / PARK_SCHEMA_BOUND_ASSERTION_COMPLETENESS / UNKNOWN_NATIVE_REGISTRY_SEMANTICS",
+    "execution": "static diff/source challenge only; no Python tests independently executed",
+    "finding": "10 test cases cover synthetic decisions, untrusted notes, invalid/circular inputs and pre-existing collision; schema test does not assert every field bound; parser revalidates; FakeRegistry does not establish native registry or concurrent collision semantics"
   },
   "provider_boundary": {
     "comment_id": "7755282474",
@@ -22,14 +38,14 @@
     "common/chat.cpp": "99ed74faf7a9f0c6ec14ef3cd5471b271aa2f151",
     "server-task.cpp": "3f30da2cd6f5007ec038dfcc84064cfcd2834a35",
     "server-schema.cpp": "54e126aa0c3572895042cd0a8c4faf4a0eb0b9f7",
-    "note": "function.parameters are passed to template; generated tool arguments are parsed but not validated against tool JSON Schema; json_schema/response_format is a separate path"
+    "note": "function.parameters passed to template; generated tool arguments not validated against tool JSON Schema; json_schema/response_format is separate"
   },
   "m04_candidate": {
     "branch": "m04/controller-m03-project-binding-20261216",
     "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
     "controller_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
     "test_blob": "4aca563e93969bab07b9b9713072bf7b6648f237",
-    "status": "function-level scope guard candidate; no full checkout regression executed"
+    "status": "scope/latch function candidate only; not native binder; no find_many argument validation"
   },
   "m06_static_crosswalk": {
     "commit": "f2c1b44a0b9cdfdbf8059e079a21230c0c14b68f",
@@ -39,12 +55,14 @@
     "last_visible_m06_comment": "7755491589",
     "prior_lot": "F01/C11 pre-registration chronology addendum",
     "prior_chat_physical_activity": "UNKNOWN",
-    "current_scope": "F29 provider schema enforcement boundary"
+    "current_scope": "F29 provider schema and native handler boundary"
   },
   "limits": {
     "provider_runtime_tested": false,
     "Qwen_template_compliance": "UNKNOWN",
     "PR98_merged": false,
+    "native_registry_semantics": "UNKNOWN",
+    "schema_bound_assertion_completeness": "PARK",
     "M04_binder_dispatch_tested": false,
     "M06_native_handler_tested": false,
     "model": false,
