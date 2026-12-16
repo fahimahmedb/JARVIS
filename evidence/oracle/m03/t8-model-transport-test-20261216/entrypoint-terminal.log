@@ -1,0 +1,21 @@
+$ python3 -I -B -S tests/test_transport_entrypoint.py -v
+test_empty_candidates_park_without_connecting (__main__.TransportEntrypointTests.test_empty_candidates_park_without_connecting) ... ok
+test_extra_config_field_refused_before_transport (__main__.TransportEntrypointTests.test_extra_config_field_refused_before_transport) ... ok
+test_invalid_candidate_refused_before_transport (__main__.TransportEntrypointTests.test_invalid_candidate_refused_before_transport) ... ok
+test_invalid_top_level_schema_refused (__main__.TransportEntrypointTests.test_invalid_top_level_schema_refused) ... ok
+test_malformed_json_refused (__main__.TransportEntrypointTests.test_malformed_json_refused) ... ok
+test_oversized_input_refused (__main__.TransportEntrypointTests.test_oversized_input_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.494s
+
+OK
+
+$ python3 --version
+Python 3.13.5
+$ git hash-object tests/test_transport_entrypoint.py
+71f49620ae818788f61c8d4832ba2f05300d18e7
+$ git hash-object jarvis/model.py
+2e63ce8b891702331a06efe917f0c867a26dc73c
+$ git hash-object jarvis/model_transport.py
+5f983cca66650e0220566db8828c92eacc3e0a54
