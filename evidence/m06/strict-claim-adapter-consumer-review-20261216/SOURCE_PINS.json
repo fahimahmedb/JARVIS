@@ -95,9 +95,9 @@
   },
   "final_compare": {
     "base_main": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
-    "current_main": "d74c6419e160170af6c64847ea28f0296b097237",
-    "ahead_by": 4,
-    "behind_by": 3,
+    "current_main": "a26a57507f4d60a3ab37c9136da362b9f12603ce",
+    "ahead_by": 10,
+    "behind_by": 7,
     "merge_base": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
     "changed_paths": [
       "evidence/m06/strict-claim-adapter-consumer-review-20261216/RECEIPT.md",
