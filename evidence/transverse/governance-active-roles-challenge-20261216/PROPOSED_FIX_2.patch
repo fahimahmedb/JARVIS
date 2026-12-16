@@ -1,0 +1,52 @@
+--- a/tools/check_governance.py
++++ b/tools/check_governance.py
+@@
+-    return "\n".join(visible)
++    visible_text = "\n".join(visible)
++    return re.sub(r"(?s)<!--.*?(?:-->|$)", "", visible_text)
+@@
+     text = strip_fenced_code(text)
++    raw_html_block = re.search(r"(?im)^ {0,3}</?[A-Za-z][^>]*>", text) is not None
+     rows = re.findall(
+@@
+     errors = []
++    if raw_html_block:
++        errors.append("raw HTML blocks are unsupported in the authoritative role registry")
+@@
+     def test_tilde_fenced_rotation_example_is_ignored(self):
+         fake = "\n~~~markdown\nRotation exacte : M01.\n~~~\n"
+         self.assertEqual(validate_active_roles(self.roles_text + fake), [])
+ 
++    def test_html_comment_registry_cannot_substitute_for_active_registry(self):
++        rows = "\n".join(
++            line for line in self.roles_text.splitlines()
++            if re.match(r"^\|\s*(?:M\d{2}|R\d{2})", line)
++        )
++        fake = (
++            "<!--\n" + rows + "\nRotation exacte : "
++            + ", ".join(ACTIVE_ROTATION) + ".\n-->\n"
++        )
++        errors = validate_active_roles(fake)
++        self.assertIn(
++            "active role index incomplete, duplicated, mislabeled, unordered or without responsibility",
++            errors,
++        )
++        self.assertIn("exact role rotation missing", errors)
++
++    def test_raw_html_blocks_cannot_substitute_for_active_registry(self):
++        rows = "\n".join(
++            line for line in self.roles_text.splitlines()
++            if re.match(r"^\|\s*(?:M\d{2}|R\d{2})", line)
++        )
++        for tag in ("pre", "div"):
++            with self.subTest(tag=tag):
++                fake = (
++                    f"<{tag}>\n" + rows + "\nRotation exacte : "
++                    + ", ".join(ACTIVE_ROTATION) + f".\n</{tag}>\n"
++                )
++                self.assertIn(
++                    "raw HTML blocks are unsupported in the authoritative role registry",
++                    validate_active_roles(fake),
++                )
++
+ if __name__ == "__main__":
