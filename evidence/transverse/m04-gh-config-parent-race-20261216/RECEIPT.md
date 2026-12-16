@@ -53,3 +53,14 @@ Ce contrôle ne prouve pas une fuite du token. Il invalide toutefois la garantie
 M04 conserve le code, l'intégration et la qualification. Transverse n'a ni modifié sa branche, ni fusionné, ni rebased, ni exécuté le CLI. PR93 reste OPEN/DRAFT. `BLOCK_GH_CONFIG_DIR_STABILITY_BEFORE_PROMOTION` est local à cette garantie ; aucun STOP global n'est levé ou créé par ce reçu. M04 peut intégrer le correctif minimal sur sa branche puis demander un challenge ciblé du delta.
 
 Aucun secret, token, réseau, Mac, service, runtime Hermes, Oracle, Quant-Trade, projet réel, dépense, permission, compte, STOP ou activation n'a été touché.
+
+
+## Revalidation after main advanced
+
+A subsequent canonical read confirms the same parent-path gap is also present on current `main` `85f3b6f1f16d060683faa5d1d4574de76206ca0e`:
+- `jarvis/github_document.py` current-main blob `13b895e77c469aac565068a063cf4ee0d8c9cd27` retains the root/cfg-only validation at lines 206 onward, stores the path strings in `HOME` / `GH_CONFIG_DIR` at line 227, and later starts `Popen` at line 270.
+- `jarvis/m04_controller.py` remains blob `044a820bccb84ff87db9744c21e6953feddf1538`; `guarded_document_controller` accepts `home` from its caller and does not constrain the parent.
+- The ELF candidate remains `m04/gh-elf-interpreter-guard-20261216` @ `689c27f893aaf23ccb89f950914f4cc6edf76825`; its `github_document.py` blob is `4c4e7fde47f6029841236c73cace84360a1e5df0` and retains the same HOME/config parent gap.
+- PR93 remains OPEN/DRAFT, HEAD `6f42db654c533fe81f876b175b77271d8364305e`.
+
+Therefore the finding is not limited to the PT_INTERP support branch; it also exists in the current-main implementation. This still does not establish a real invocation path or credential disclosure. The caller's actual `home` parent remains UNKNOWN, so the correct disposition is to block any claim of stable private GH config until the parent is proven safe or validated in code.
