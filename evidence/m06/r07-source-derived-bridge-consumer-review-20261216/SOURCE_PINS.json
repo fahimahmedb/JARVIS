@@ -1,0 +1,56 @@
+{
+  "role": "M06",
+  "target": "R07 source-derived M03-M04-Hermes-M06 bridge consumer review",
+  "review_branch": "m06/r07-source-derived-bridge-consumer-review-20261216",
+  "review_base_main": "16f2b6135f84ae77810d4209cb387818cf267893",
+  "review_base_etat_blob": "ab238911e068d9ea20c6cde62ae5be755135d572",
+  "source_branch": "support/r07-m03-m04-m06-source-derived-bridge-20261216",
+  "source_head": "ccfe5f1e522f6e851546dd4545e2f1a81f74807f",
+  "source_base_main": "fc4ca7b3fb365b98d95381884d4e81cf87bbe258",
+  "source_comparison": {
+    "ahead_by": 4,
+    "behind_by": 46,
+    "merge_base": "fc4ca7b3fb365b98d95381884d4e81cf87bbe258",
+    "changed_paths": [
+      "evidence/r07/m03-m04-m06-source-derived-bridge-20261216/RECEIPT.md",
+      "evidence/r07/m03-m04-m06-source-derived-bridge-20261216/source-pins.json",
+      "evidence/r07/m03-m04-m06-source-derived-bridge-20261216/terminal.log",
+      "evidence/r07/m03-m04-m06-source-derived-bridge-20261216/witness.py.gz.b64"
+    ]
+  },
+  "source_blobs": {
+    "receipt": "e9295ad70b44cb61ad01be7edb3114c958ffb74d",
+    "source_pins": "18c879c5a808459628f14cf779aea4dc7be0c6b1",
+    "terminal": "de11b8ee9516f4240f7f5f08e8694263f04e7de0",
+    "witness_gzip_base64": "12b6b438dbee9a94ed688dd5cf7af74e147a8ec0"
+  },
+  "pinned_sources": {
+    "M04_controller_candidate": {
+      "branch": "m04/controller-m03-project-binding-20261216",
+      "head": "5ae667f920f9b87b2d24045b61520e4eb854ec7d",
+      "blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56"
+    },
+    "M04_binder_main_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "M06_verifier_main_blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+    "Hermes_upstream": {
+      "repository": "NousResearch/hermes-agent",
+      "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+      "version": "v1.0.2",
+      "ToolRegistry_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+      "context_propagation_blob": "954f178d2299a1031ec2c5863eb7ae7fb0bd34d0"
+    }
+  },
+  "current_main_source_reconciliation": {
+    "jarvis/hermes_document.py": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "tools/m06_l10_native_find_dev.py": "b378c99e4814f1982f9f681756fd27730f98653a"
+  },
+  "independent_checks": {
+    "current_M04_binder_blob_matches_pin": true,
+    "current_M06_verifier_blob_matches_pin": true,
+    "R07_witness_rerun_by_M06": false,
+    "full_Hermes_package_import": false,
+    "real_M03_origin_proof": false,
+    "main_or_etat_modified": false
+  },
+  "prior_M06_review_branch": "m06/r07-binder-signature-dispatch-consumer-review-20261216"
+}
