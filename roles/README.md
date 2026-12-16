@@ -4,7 +4,7 @@ Décision OWNER du 13 décembre 2026. Organisation active : OWNER → six respon
 | Chat / rôle unique | Responsabilité intégrale |
 |---|---|
 | M01 | Infrastructure Oracle et transport |
-| M02 | Runtime, modèle, intelligence et fonctionnement réel Hermes–Qwen |
+| M02 | Runtime, modèle, intelligence et fonctionnement réel Hermes–Qwen ; [responsabilité de livraison du cerveau](../docs/oracle/m02/01_CADRAGE.md) |
 | M03 | Autonomie sans chat, ressources dédiées |
 | M04 | Premier projet utile |
 | M05 | Pilotage iPhone |
