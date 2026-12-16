@@ -51,6 +51,12 @@ Le manifeste JARVIS `deploy/hermes/upstream-reference/MANIFEST.json` blob `f74b6
 
 Dans ce registre amont blob `cdb33762d9fdf370ddba65d7f7445e7403ab9d7f`, `snapshot_registration`, `deregister` et `restore_registration` existent respectivement aux lignes 617, 855 et 922. La primitive CAS est donc disponible dans la version amont épinglée ; l'écart se trouve dans le binder JARVIS main, qui ne l'utilise pas.
 
+## Mise à jour de l'acceptation M04
+
+Le commentaire M04 #7759121377 confirme désormais que l'adaptateur consomme un tuple **préexistant** `(lease, scope.is_running)` et n'effectue lui-même aucun `Store.claim`, `renew` ou `finish`. Le candidat `m04/single-claim-consumer-contract-20261216` @ `b4c5439e80d24cf275572865b45d49ea4310e940` ne change que la docstring du contrôleur (`de0d668b85daef6db8ce9d16c974874a0a70fe00`) ; il conserve le binder CAS candidat c23e. Son challenge source-slice 4/4 utilise toutefois un Store fixture et un binder simulé.
+
+Cette confirmation supersède toute demande d'acceptation générale du seam M04. Elle ne résout ni le raccord M03 du bail actif unique, ni la différence CAS du binder main.
+
 ## Conséquence d'intégration
 
 Le strict adapter M04 candidat importe `bind_document_tool` depuis `hermes_document.py` et a été développé avec le binder CAS candidat c23e. Si seul `m04_controller.py` est porté vers main alors que le binder main e77afa reste inchangé, la signature fonctionne mais la garantie CAS du nettoyage n'est pas conservée.

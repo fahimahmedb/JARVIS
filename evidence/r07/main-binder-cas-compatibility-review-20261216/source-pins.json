@@ -33,13 +33,20 @@
     }
   },
   "candidate_sources": {
-    "m04_controller": {
+    "m04_strict_adapter": {
       "repository": "fahimahmedb/JARVIS",
       "branch": "m04/controller-owned-registry-cas-composition-20261216",
       "commit": "04d7a8be4997b21ea7089a701b9daa876bc66405",
-      "blob": "066ddd668232ce908fad63fd4a716c544bed9034",
-      "callsite_line": 98,
-      "strict_wrapper_line": 106
+      "controller_blob": "066ddd668232ce908fad63fd4a716c544bed9034",
+      "binder_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a"
+    },
+    "m04_single_claim_contract": {
+      "repository": "fahimahmedb/JARVIS",
+      "branch": "m04/single-claim-consumer-contract-20261216",
+      "commit": "b4c5439e80d24cf275572865b45d49ea4310e940",
+      "controller_blob": "de0d668b85daef6db8ce9d16c974874a0a70fe00",
+      "change": "docstring only; no logic change",
+      "binder_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a"
     },
     "m06_binder": {
       "repository": "fahimahmedb/JARVIS",
@@ -76,10 +83,17 @@
       "restore_registration_line": 922
     }
   },
+  "m04_acceptance": {
+    "issue_comment_id": 7759121377,
+    "branch": "m04/single-claim-consumer-contract-20261216",
+    "commit": "b4c5439e80d24cf275572865b45d49ea4310e940",
+    "statement": "M04 confirms adapter consumes pre-existing (lease, scope.is_running) and performs no claim/renew/finish",
+    "witness_scope": "4/4 source-slice; Store fixture, binder simulated"
+  },
   "comparison": {
     "signature_compatible": true,
     "main_cleanup": "handler identity check followed by registry.deregister; no exact ToolEntry CAS",
-    "candidate_cleanup": "exact owned ToolEntry identity + toolset/schema checks + registry.restore_registration(current=owned_entry, previous=None)",
+    "candidate_cleanup": "exact owned ToolEntry identity + toolset/schema checks + registry.restore_registration",
     "conclusion": "main binder API-compatible but cleanup semantics are not equivalent to the CAS candidate"
   }
 }
