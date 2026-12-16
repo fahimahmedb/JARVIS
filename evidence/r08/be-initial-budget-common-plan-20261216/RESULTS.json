@@ -1,0 +1,22 @@
+{
+  "status": "PASS_SCOPE_R08_BE_INITIAL_BUDGET_COMMON_PLAN_DEV_ONLY",
+  "environment": {"python": "3.13.5", "platform": "Linux x86_64"},
+  "execution": {"command": "python3 -I -B witness.py", "exit_code": 0, "tests_run": 11, "tests_passed": 11, "tests_failed": 0, "elapsed_seconds": 0.001},
+  "plan": {"raw_sha256": "77be326efca5a37b20a16d34023fa81774e66af961dbb515b4e0a812ca0754d4", "canonical_sha256": "dabbab3e43d10de5d016fc99ef9dadb9fb61b4cbeef40f7fe8b8b01258c1fc82", "bytes": 164, "budget": 128, "allowed_aliases": ["n_predict"]},
+  "cases": {
+    "nominal_B_and_E": "INITIAL_BUDGET_MATCH",
+    "key_order_only": "INITIAL_REQUEST_PIN_DRIFT; canonical hash unchanged; pair plan rejects",
+    "semantic_drift": "INITIAL_REQUEST_PIN_DRIFT; pair plan rejects",
+    "caller_autopin_counterexample": "helper INITIAL_BUDGET_MATCH; independent pair plan rejects",
+    "unadmitted_max_completion_tokens": "INITIAL_ALIAS_UNADMITTED",
+    "forbidden_n_cmpl": "INITIAL_ALIAS_UNADMITTED",
+    "wrong_or_boolean_n_predict": "INITIAL_BUDGET_DRIFT",
+    "boolean_max_tokens": "INITIAL_BUDGET_DRIFT",
+    "duplicate_json_key": "INVALID_INITIAL_REQUEST",
+    "malformed_aliases_or_boolean_budget": "UNBOUND_INITIAL_BUDGET",
+    "missing_max_tokens": "INITIAL_BUDGET_DRIFT"
+  },
+  "authority": {"execution_authorized_true_observed": false, "all_helper_results_asserted_false": true},
+  "limits": ["source-slice only", "synthetic body only", "no HTTPX send or network", "no model or runtime", "no context-count or transport proof", "no native authority or atomic consumption", "no quality, critical-error, human-time, full-cost, F29-gain, N4/N5 or production claim"],
+  "reused_without_replay": ["R08 common first-body receipt 20177f9c09f7db6edd3995271c06b63137a65850 / f626868cc3cf067da189a18f637e69e35b3ac2ab", "R08 first-verdict-origin receipt 4ae0676deee9693d415f61603bc7fadd6981aaeb / 249e2cec5fb4b405b09230272ea98aac3a0b2c5d"]
+}
