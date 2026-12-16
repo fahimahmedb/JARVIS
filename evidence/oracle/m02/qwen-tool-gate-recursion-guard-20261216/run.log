@@ -1,0 +1,30 @@
+$ python3 --version
+Python 3.13.5
+$ python3 -m py_compile tools/qwen_tool_gate.py tests/test_qwen_tool_gate.py tests/test_qwen_tool_gate_run.py tests/test_qwen_tool_gate_recursion.py
+py_compile exit: 0
+$ PYTHONPATH=. python3 run_suite.py
+test_call_scope (tests.test_qwen_tool_gate.QwenGateTests.test_call_scope) ... ok
+test_exact_call (tests.test_qwen_tool_gate.QwenGateTests.test_exact_call) ... ok
+test_exact_final (tests.test_qwen_tool_gate.QwenGateTests.test_exact_final) ... ok
+test_false_success_and_truncation (tests.test_qwen_tool_gate.QwenGateTests.test_false_success_and_truncation) ... ok
+test_model_and_slot_identity (tests.test_qwen_tool_gate.QwenGateTests.test_model_and_slot_identity) ... ok
+test_multiple_calls_and_text (tests.test_qwen_tool_gate.QwenGateTests.test_multiple_calls_and_text) ... ok
+test_nonfinite_json (tests.test_qwen_tool_gate.QwenGateTests.test_nonfinite_json) ... ok
+test_duplicate_model_json_blocks_before_slots (tests.test_qwen_tool_gate_run.QwenGateRunTests.test_duplicate_model_json_blocks_before_slots) ... ok
+test_existing_output_is_not_overwritten (tests.test_qwen_tool_gate_run.QwenGateRunTests.test_existing_output_is_not_overwritten) ... ok
+test_malformed_model_entry_returns_block_record (tests.test_qwen_tool_gate_run.QwenGateRunTests.test_malformed_model_entry_returns_block_record) ... ok
+test_malformed_slot_entry_returns_block_record (tests.test_qwen_tool_gate_run.QwenGateRunTests.test_malformed_slot_entry_returns_block_record) ... ok
+test_three_case_flow_uses_five_completions (tests.test_qwen_tool_gate_run.QwenGateRunTests.test_three_case_flow_uses_five_completions) ... ok
+test_wrong_model_alias_blocks_before_slots (tests.test_qwen_tool_gate_run.QwenGateRunTests.test_wrong_model_alias_blocks_before_slots) ... ok
+test_deep_valid_json_returns_structured_block_without_completion (tests.test_qwen_tool_gate_recursion.QwenGateRecursionTests.test_deep_valid_json_returns_structured_block_without_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.536s
+
+OK
+unittest exit: 0
+$ git hash-object tools/qwen_tool_gate.py tests/test_qwen_tool_gate.py tests/test_qwen_tool_gate_run.py tests/test_qwen_tool_gate_recursion.py
+9bdafafe0aae5e95a4bcf35544f2454ac0a04842
+cf6a7feeabaa506bb55e92cdfcf09a57acbbaf0f
+86e371a80592246175d6e542531c9a80a7f8926a
+e62b109eb141da8a1dfeb08b1c4e9d33c1c12c77
