@@ -40,7 +40,7 @@ def derive(stream):
             raise ValueError('GGUF string bound exceeded')
         return read(n)
 
-    def value(kind):
+    def value(kind, expected_array_elem=None):
         if kind in FIXED:
             read(FIXED[kind])
         elif kind == 8:
@@ -49,6 +49,8 @@ def derive(stream):
             elem, n = u32(), u64()
             if n > MAX_ARRAY:
                 raise ValueError('GGUF array bound exceeded')
+            if expected_array_elem is not None and elem != expected_array_elem:
+                raise ValueError('invalid required GGUF array element type')
             if elem in FIXED:
                 read(n * FIXED[elem])
             elif elem == 8:
@@ -68,7 +70,12 @@ def derive(stream):
         if not key or key in keys or key.startswith('split.'):
             raise ValueError('duplicate, empty or split GGUF metadata key')
         keys.add(key)
-        value(u32())
+        kind = u32()
+        if key in ('general.architecture', 'tokenizer.ggml.model') and kind != 8:
+            raise ValueError('required GGUF metadata must be string')
+        if key == 'tokenizer.ggml.tokens' and kind != 9:
+            raise ValueError('tokenizer vocabulary must be a string array')
+        value(kind, expected_array_elem=8 if key == 'tokenizer.ggml.tokens' else None)
     if not REQUIRED.issubset(keys):
         raise ValueError('required architecture/vocabulary metadata missing')
     original = bytes(raw)
