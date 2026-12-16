@@ -1,0 +1,27 @@
+{
+  "plan_commit": "8d3343e8588d1fc8a2bd58a16864f4aa5e1ed969",
+  "plan_blob": "67a0b4c7abbf3dc536ae8913d4cd5760f3b5e6d8",
+  "witness_commit": "f1b8120d2092a3f14c4e4008a632efe9625ad763",
+  "witness_blob": "ee967457810ffad5691bcb5f1c130e915306a454",
+  "execution": "exact GitHub UTF-8 readback evaluated in isolated V8 Chat; same-author direct enumeration oracle",
+  "started_at_tool_clock": "2026-12-16T15:55:04.148Z",
+  "elapsed_ms": 2889,
+  "status": "PASS",
+  "checks": 142310,
+  "patterns": 20439,
+  "contradictions": 6015,
+  "filters": 80973,
+  "oracleAssignments": 4277934,
+  "triangle72": 2701,
+  "invalidRejected": 16,
+  "coupling": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ]
+}
