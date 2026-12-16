@@ -71,6 +71,20 @@ class M05R3SourcePinConsistencyTests(unittest.TestCase):
         output_pins = {path: pair[1] for path, pair in self.helper_pins.items()}
         self.assertEqual(output_pins, self.builder_pins)
 
+    def test_root_terminal_output_pins_equal_builder_input_pins(self):
+        tree = ast.parse(STAGE_WRITER.read_text(encoding="utf-8"), filename=str(STAGE_WRITER))
+        candidates = [
+            node.iter.func.value for node in ast.walk(tree)
+            if isinstance(node, ast.For) and isinstance(node.target, ast.Tuple)
+            and [part.id for part in node.target.elts if isinstance(part, ast.Name)] == ["rel", "expected"]
+            and isinstance(node.iter, ast.Call) and isinstance(node.iter.func, ast.Attribute)
+            and node.iter.func.attr == "items" and isinstance(node.iter.func.value, ast.Dict)
+            and any(isinstance(part, ast.Constant) and part.value == "BLOCK_TERMINAL_SOURCE_PIN "
+                    for part in ast.walk(node))
+        ]
+        self.assertEqual(len(candidates), 1)
+        self.assertEqual(ast.literal_eval(candidates[0]), self.builder_pins)
+
     def test_overlay_patch_adds_every_new_pinned_source_file(self):
         new_paths = {path for path, pair in self.helper_pins.items() if pair[0] is None}
         patch_paths = {right for _, right in re.findall(
