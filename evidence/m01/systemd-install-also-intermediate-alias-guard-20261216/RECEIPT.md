@@ -9,8 +9,8 @@ Date: 2026-12-16
 - Parent: PR #114 exact HEAD `de1d8d61341b4c1acd170747372fac28f4c0b7bc`, branch `m01/systemd-install-also-dropin-guard-20261216`.
 - Base helper blob: `721027fdc9f81e75dcc0ea79833cd758163cc41b`.
 - Corrected helper blob: `4ac93722077bcb879fa3446492538cb4ed6322fb`.
-- Source-derived reproducer blob: `574288ceabc113c6641519eaad46d53d206e06bb`.
-- Test log blob: `7f94722c5534e22b7dabeb0c54425ca0fa74d95d`.
+- Published reproducer blob: `574288ceabc113c6641519eaad46d53d206e06bb`, Git hash-object match verified; SHA-256 `0ca8e5bf2db06209a02f01cbd122cd2a303fdcbd71560cdda79ec5dee41b9c20`.
+- Test log blob (this revision): pending publication.
 - Isolated follow-up branch: `m01/systemd-install-also-intermediate-alias-guard-20261216`.
 
 ## Finding
@@ -23,19 +23,25 @@ Synthetic chain: `alias-one.service -> alias-two.service -> telemetry.service`; 
 
 Environment: Linux scratch container, CPython 3.13.5, systemd 257.9-1~deb13u1.
 
-Command: `python3 /tmp/m01_install_also_graph_guard_repro.py`, followed by `python3 -m py_compile /tmp/m01_install_also_graph_guard_repro.py`.
+Exact published reproducer was fetched from the new branch and copied byte-for-byte to `/tmp/REPRODUCER.py`; `git hash-object /tmp/REPRODUCER.py` matched its GitHub blob.
 
-- Before correction, the source-derived checker returned `False` for the intermediate-alias path while `systemctl --root enable` created the Quant wants link.
-- After correction, the source-derived checker returned `True` for the intermediate-alias path.
+Commands:
+- `python3 /tmp/REPRODUCER.py`
+- `python3 -m py_compile /tmp/REPRODUCER.py`
+
+Results:
+- Before correction, the source-derived base algorithm returned `False` for the intermediate-alias path while `systemctl --root enable` created the Quant wants link.
+- The published corrected reproducer returned `True` for the intermediate-alias path.
 - Direct-alias positive control: guard `True`, systemctl root enable pulls Quant.
 - Unrelated intermediate-alias negative control: guard `False`, systemctl root enable does not pull Quant.
-- The reproducer uses temporary roots only. No live systemd manager was contacted and no service was started.
+- Reproducer execution: 3/3 targeted cases PASS; Python compilation PASS.
+- All systemctl operations used temporary roots only. No live systemd manager was contacted and no service was started.
 
 ## Minimal correction
 
 The checker now enumerates every unit filename in the symlink alias chain and scans each corresponding drop-in directory. If the chain cannot be completely resolved within the fixture root, it fails closed. Three corresponding regression cases were added to the helper's `--self-test`.
 
-The existing PR #114 11-case result is reused, not replayed. The full updated helper `--dropin-only` suite was not executed in this lot; the targeted source-derived reproducer was executed.
+The existing PR #114 11-case result is reused, not replayed. The full updated helper `--dropin-only` suite was not executed in this lot; the three targeted cases in the exact published reproducer were executed.
 
 ## Limits and decision
 
