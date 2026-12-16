@@ -108,6 +108,22 @@ Réutiliser le format des reçus existants : sujet SHA/blob/release, dépendance
 ## R8 — preuve d'amélioration intellectuelle prospective (distincte endurance)
 Après admission spécifique et références M02/M04, appliquer I7.a–h et comparer baseline/candidat sur familles inédites et transfert, avec coût complet, contrôle de contamination, incertitude et non-régression. Contre-épreuves : 30 jours d'activité sans progrès ; amélioration sur dev mais baisse sur final ; skill restauré obsolète ; gain dû à un budget accru ; nouveauté non reproductible. Dans ces cas ne pas promouvoir la compétence. Après rollback et restauration, vérifier identité effective et comportement, pas seulement présence des fichiers. Les critères historiques T01–T16/R1–R7 restent inchangés. NOT_EXECUTED, aucun accès projet ni activation.
 
+## I7.e — prérequis de qualification par domaine (2026-12-16)
+
+Préparation de recette, **PREVU / NOT_EXECUTED**. Le référentiel commun M02 N1–N5 est disponible dans le SFD (blob `1cadef94e86a5cd04505f11bfc88dbaf8e52b72f`) et la stratégie TI01–08/TI07 est disponible (blob `c3f469bc3c3166ffe8eee8999bdb7a5d5024f5d0`). Cela ne vaut pas référence qualifiée par domaine ni admission N4/N5.
+
+| Précondition | Preuve attendue avant toute notation | État au 16/12 |
+|---|---|---|
+| Domaine et scope | Famille de tâches, unité de mission, difficulté/strates et niveau revendiqué figés | À définir par domaine |
+| Référence indépendante | Référence qualifiée du domaine, provenance et justification de vérité | BLOCK |
+| Corpus / holdout | Corpus admissible versionné, final caché, custody/ACL et séparation auteur-candidat-évaluateur démontrées | BLOCK |
+| Évaluateurs | Deux évaluateurs humains qualifiés et aveugles, arbitre tiers indépendant, identité et compétence prouvées | UNKNOWN / BLOCK |
+| Seuils et puissance | Métrique primaire, seuil de gain, marges de non-infériorité, exclusions, arrêt et taille/power préenregistrés avant observation | BLOCK |
+| Intégrité | Contrôles contamination, quasi-doublons, fuite de correction et reproductibilité des cas nouveaux | À démontrer |
+| Résultat | Résultats par domaine/scope et incertitude ; aucune moyenne globale substitutive ; N5 exige une contribution nouvelle reproduite | NOT ASSESSED |
+
+Le candidat TI07 v2 M02 (38/38 cas synthétiques) et sa revue indépendante restent des branches evidence-only : ils ne prouvent ni adoption, ni référence humaine réelle, ni custody du final. Aucun seuil numérique n'est inventé ici. Tant que les préconditions ne sont pas toutes satisfaites et gelées, décision `BLOCK_N4_N5_FINAL_REFERENCE_AND_THRESHOLD` ; préparer uniquement des fixtures synthétiques sans attribuer de niveau.
+
 ## I7.h — gate d'identité des acteurs pour le coût humain (2026-12-16)
 
 Préparation de recette, **PREVU / NOT_EXECUTED**. Ce delta répond au contre-exemple source-slice M06 [T11 actor-alias challenge](https://github.com/fahimahmedb/JARVIS/tree/m06/t11-human-time-actor-alias-challenge-20261216), HEAD `c3e74c18663aecab23f3603871ca273be497536e`. Le test M06 n'est pas une recette produit et ne rejoue pas le témoin M03.
