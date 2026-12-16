@@ -1,0 +1,23 @@
+[Reading last 18 lines (total: 18 lines)]
+
+INPUT_BLOBS_VERIFIED 14
+CANDIDATE_CORE cdb44c1bc49caad04ea0dced00fd09ca143c688e SUPERVISOR 4d3faa2ac92fb9287a79ef092c4151a1bbe88f96
+RUNTIME 3.13.7 3.50.4 PID 16808
+test_reconciled_thread_single_claim (witness.ReconciliationTests.test_reconciled_thread_single_claim) ... ok
+test_pre_effect_refusal_no_observe_or_finish (witness.ReconciliationTests.test_pre_effect_refusal_no_observe_or_finish) ... ok
+test_pre_effect_persistence_failure_not_success (witness.ReconciliationTests.test_pre_effect_persistence_failure_not_success) ... ok
+test_project_stop_quarantine (witness.ReconciliationTests.test_project_stop_quarantine) ... ok
+test_global_stop_quarantine (witness.ReconciliationTests.test_global_stop_quarantine) ... ok
+test_post_observer_refusal_not_pre_effect (witness.ReconciliationTests.test_post_observer_refusal_not_pre_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.261s
+
+OK
+COUNTS 6 0 0 0
+
+EXIT 0 TMP_RESIDUE 0
+SCRATCH_REMOVED True
+✅ Process completed with exit code 0 (runtime: 5.79s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
