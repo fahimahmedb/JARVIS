@@ -1,0 +1,9 @@
+producer calls=3/3; scoped graph, shared signals, different statuses, missing None, no authority PASS
+genuine parity PASS; missed_risk=0 false_alarm=1 inputs unchanged
+censoring parity PASS
+contradiction in copied report: prior DESCRIPTIVE missed_risk=1; candidate UNKNOWN no metrics PASS
+producer STOP precedence PASS
+read-only transaction and byte-identical database PASS sha256=e314c2445f23d364fec442b09960ae64965429bf28ed63e10355299b3a64acb1
+Python 3.13.5 SQLite 3.46.1
+PASS_SCOPE_R08_S09_SHARED_SIGNAL_SEAM_DEV
+EXIT=0
