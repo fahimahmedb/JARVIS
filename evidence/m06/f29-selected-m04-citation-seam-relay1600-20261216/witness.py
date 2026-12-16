@@ -27,7 +27,7 @@ def blob(b):
     return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
 for p,h in pins.items():
     assert blob((root/p).read_bytes())==h,p
-assert sys.flags.isolated and __debug__ and not os.environ
+assert sys.flags.isolated and __debug__ and set(os.environ) <= {"LC_CTYPE", "__CF_USER_TEXT_ENCODING"}
 print("WITNESS",blob(pathlib.Path(__file__).read_bytes()),"PINS",len(pins),"PYTHON",sys.version.split()[0],flush=True)
 sys.path.insert(0,str(root))
 sys.path.insert(0,str(root/"deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts"))
