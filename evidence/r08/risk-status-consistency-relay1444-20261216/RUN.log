@@ -1,0 +1,13 @@
+Python 3.13.5
+372b0395b9d2f44d32d6e59e170da567b2a1979b
+67a4421fb276dbf67929be36fa05c1d0ad58d349
+e47d8ae5ca3b547b6d840173afba09b27f65dff0
+COMMAND=python3 -I -B -S test_guard.py
+nominal=192 contradictions_rejected=1152 source_accepts=1152 changed_diagnostics=200
+RED missed_risk=0->1 from ALERT->WATCH with same observation; GREEN=UNKNOWN
+guards=3 groups PASS; inputs preserved; no authority or promotion
+PASS_SCOPE_R08_RISK_STATUS_CONSISTENCY_DEV
+EXIT=0
+372b0395b9d2f44d32d6e59e170da567b2a1979b
+67a4421fb276dbf67929be36fa05c1d0ad58d349
+e47d8ae5ca3b547b6d840173afba09b27f65dff0
