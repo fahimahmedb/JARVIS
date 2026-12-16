@@ -1,0 +1,11 @@
+--- learning.pyfrag
++++ learning_loss_veto.pyfrag
+@@ -39,7 +39,7 @@
+     metrics=transfer(locked["discovery"],locked["index"],holdout)
+     avoided=[e for e in holdout if not e.features.issuperset(locked["when"])]
+     errors=sum(not e.baseline or e.critical for e in avoided)
+-    eligible=bool(avoided) and independent is True and frozen is True and not metrics["critical"]
++    eligible=bool(avoided) and independent is True and frozen is True and not metrics["critical"] and not metrics["losses"]
+     p=tail(len(avoided),errors,Fraction(1,20)) if eligible else None
+     return dict(**metrics,avoided=len(avoided),unsafe_skips=errors,
+                 conditional_p=float(p) if p is not None else None,
