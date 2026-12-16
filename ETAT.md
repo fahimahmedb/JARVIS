@@ -379,6 +379,16 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 - Limites : reader et transport simulés ; aucun `Popen`, transport GitHub réel, registre Hermes natif, suite package, credential, réseau, projet réel, Oracle ou Quant. Aucun effacement mémoire sécurisé ni STOP/quiescence OS démontré. Aucun code produit, permission, STOP, service, coût, runtime, activation ou admission modifié.
 - `NO_CHANGE_REQUIRED_TO_CONTROLLER_SOURCE` / `PARK_NATIVE_TRANSPORT_AND_PACKAGE`. `BLOCK_M04_SOURCE_READER_COMPATIBILITY` reste ouvert ; T03 `NON_EXECUTED`, T04 `BLOCK_REAL_M04_ADMISSION`.
 
+### Delta M04 — revue de fidélité du fixture shebang (16 décembre 2026)
+
+- Reçu evidence-only [m04/gh-executable-test-fixture-review-20261216](https://github.com/fahimahmedb/JARVIS/tree/m04/gh-executable-test-fixture-review-20261216/evidence/oracle/m04/gh-executable-test-fixture-review-20261216), HEAD `df6ad498e13600a4e525a0d90b88046e1a9f2491`, créé depuis main `c041b5f57b4ddde9dbf626e5b0f0f55619001dce`. Reçu blob `9a5cbd04e0d9f6078542f4c1f43d992b9cacac3a`, terminal blob `133bd903b289c1c28a41e682be35ee8be5a9847e`.
+- Sujet : candidat `m04/gh-elf-interpreter-guard-20261216` HEAD `689c27f893aaf23ccb89f950914f4cc6edf76825`, source `jarvis/github_document.py` blob `4c4e7fde47f6029841236c73cace84360a1e5df0`, tests `tests/test_m04_executable_integrity.py` blob `9728490c4214f85fab2d6510e12675b7d601c1fa`.
+- Finding statique lignes 69/72 : les littéraux Python contiennent deux antislashs avant `n`, donc zéro LF dans le fixture. En outre, `_trusted_executable` refuse les scripts non-ELF avant d'évaluer le chemin ou le propriétaire du shebang. Le test ne démontre donc pas le refus d'un interpréteur shebang étranger ; il démontre seulement le refus d'un script non-ELF. Le test distinct ELF `PT_INTERP` n'est pas invalidé. Aucun défaut du code produit ni contournement n'est démontré.
+- CPython 3.13.5 : vérification isolée de sémantique AST/littéraux PASS ; 0 LF, 2 séquences littérales backslash-n. Aucun test du dépôt, package, transport, `Popen`, réseau ou credential exécuté. Le reçu propose le renommage/correction minimale du fixture ; correction différée jusqu'au checkout exact.
+- Comparaison evidence branch / main au contrôle : branche divergée 4/4 depuis `c041b5f`, mais deux seuls fichiers ajoutés sous `evidence/`; aucun code, PR ou permission modifié. Pas de rebase/merge.
+- `FINDING_TEST_FIXTURE_LITERAL_ESCAPES` / `NO_CHANGE_REQUIRED_TO_PRODUCT_SOURCE` / `PARK_FIXTURE_REPAIR_AND_FULL_SUITE_UNTIL_EXACT_CHECKOUT`. `BLOCK_M04_SOURCE_READER_COMPATIBILITY`, T03 `NON_EXECUTED`, T04 `BLOCK_REAL_M04_ADMISSION` inchangés. Activité de l'ancien fil M04 toujours UNKNOWN.
+
+
 
 ### Delta M05 — nested projection allowlist parser test (16 décembre 2026)
 
