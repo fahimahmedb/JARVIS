@@ -1,0 +1,71 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "review_scope": "Read-only independent consumer review of PR #104 ETAT-only consolidation of M03 T5/T7/T10 evidence",
+  "review_base_main": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+  "pr104": {
+    "title": "docs(M03): consolidate T5 T7 and T10 boundary receipts",
+    "branch": "docs/m03-t5-t7-interleaving-20261216",
+    "head": "5bb5cd436082466f3efc6c2215c314f156365475",
+    "base_ref": "main",
+    "base_sha": "61c464fbf03e3fb2ad6852f3871b5f5cb8d7aeb0",
+    "status": "OPEN_DRAFT",
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "compare_current_main": {
+      "ahead_by": 1,
+      "behind_by": 18,
+      "merge_base": "c33fe8b246fc0290557ab665ec0bf8487085e0d1",
+      "pr_delta_files": [
+        "ETAT.md"
+      ],
+      "pr_additions": 3,
+      "pr_deletions": 0,
+      "main_since_merge_base_additions": 66,
+      "main_since_merge_base_deletions": 1
+    },
+    "branch_etat_blob": "8a63705424d362361e649892691b624c9bd7d7e0",
+    "current_main_etat_blob": "e7b4d2e5138abc53c6dc7f12782d305ffbc0c684",
+    "review_comments": 0,
+    "submitted_reviews": 0
+  },
+  "current_source_pins": {
+    "main": "145d75fae0bf186dba8513878f3a77cf1e903da2",
+    "supervisor_blob": "d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea",
+    "core_blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "memory_blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "pr99_head": "a1b8c0c180a0661059223985c967eef91091ef9b",
+    "pr99_supervisor_blob": "6edd1cd59e49543017f0b1bbe549cd4fc2d7c4de",
+    "pr99_core_blob": "287a1b9677028362e1f81f05ed6c474952ae3080",
+    "strategy_blob": "e03be74f55af497bd16dfaa9f65863d69dd3bea7",
+    "sfd_blob": "99a8fec59204f49cb4bcb69516afae1b39f4db23"
+  },
+  "t5": {
+    "branch": "support/m03-t5-head-drift-20261216",
+    "receipt_blob": "3ed8d5253bbbc2a966c1df67f2191abc07a52557",
+    "witness_blob": "96365b82421393e7018383a56378cc9605af6d06",
+    "terminal_blob": "ae8e6a63a64ca1ca322415bb4993a2e6e4f63916",
+    "test_count": 4,
+    "scope": "reduced source-shaped control flow with synthetic GitMemory/Store; no product package/runtime"
+  },
+  "t7": {
+    "branch": "support/m03-t7-stop-resume-boundary-20261216",
+    "receipt_blob": "2171520951d065e168511024bf18bfe7229ab7cd",
+    "witness_blob": "eefc83079f45ebdc44ecf7d1fcdaac768ada616a",
+    "terminal_blob": "8d747eabce0b6ac54a9e38ee00e66fc408ae4d4d",
+    "test_count": 4,
+    "scope": "reduced SQLite using exact Store.stop/claim SQL; synthetic external ledger; no product package/runtime"
+  },
+  "t10": {
+    "branch": "support/m03-t10-deadline-boundary-20261216",
+    "receipt_blob": "c714dc4f2db56f68d18dcb883fb67acc9c0f7b9d",
+    "probe_blob": "4061b109082d700464bf8932594ac47c208c2199",
+    "terminal_blob": "0d7acd37654371d5352248cdd22fb6ae0fa99d3d",
+    "observations": {
+      "7": "ALERT slack=+1",
+      "8": "ALERT slack=0",
+      "9": "LATE slack=-1"
+    },
+    "scope": "exact stateless excerpt only; no oracle, monitor, project integration, runtime or effect"
+  },
+  "status": "EVIDENCE_ONLY_NO_ETAT_OR_PRODUCT_CHANGE"
+}
