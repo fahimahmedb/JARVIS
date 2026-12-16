@@ -1,0 +1,42 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "review_scope": "M01 PR #105 prepare_run_dir() and subsequent tee path resolution; synthetic-only",
+  "review_base_main": "b66be872df2174551088c222c44baf74231ac175",
+  "candidate_pr": 105,
+  "candidate_branch": "m01/oracle-repair-log-isolation-20261216",
+  "candidate_head": "314c0503f2227571432f6c7f342ab8c9efc0fd82",
+  "candidate_pr_base": "1bd73702ba8a622f3626773f309a7bc0490bb520",
+  "candidate_script_blob": "298ec2175a0d3b7aa926d9f57f80079af1cca40c",
+  "candidate_test_blob": "1227924e48df5b07302cb355a877b7bda5c1deba",
+  "candidate_receipt_blob": "07fa1fa1267ec8f7743c3d2074ebb994cd0ac201",
+  "extracted_helper_sha256": "eb161058eccdca52d107abde4d4b6837bc4a53e29b6566c85852a2ed6275c83b",
+  "reproducer_path": "evidence/transverse/m01-repair-log-parent-race-20261216/repro.sh",
+  "reproducer_blob": "8c2bc1508749d6a8511f16fa0693b344ad05f257",
+  "reproducer_sha256": "19ecc7f97bd3a02012783646f9c66db61263d9a13e42280d8ea7e6a17fbbc0fc",
+  "terminal_path": "evidence/transverse/m01-repair-log-parent-race-20261216/terminal.log",
+  "terminal_sha256": "04770db472013ad9503c0c5784c7eec6bdf1814ed093ff1f518728827472e77f",
+  "compare_current_main": {
+    "main": "b66be872df2174551088c222c44baf74231ac175",
+    "merge_base": "ba0e05b868fd31e590a2e0458db3c1aee9e4152f",
+    "ahead_by": 7,
+    "behind_by": 9,
+    "changed_paths": [
+      "deploy/oracle_m01_repair.sh",
+      "evidence/m01/oracle-repair-log-isolation-20261216/RECEIPT.md",
+      "evidence/m01/oracle-repair-log-isolation-20261216/TEST.log",
+      "tests/test_m01_repair_log_paths.sh"
+    ]
+  },
+  "execution": {
+    "date_utc": "2026-12-16T01:36:05Z",
+    "kernel": "Linux 6.18.64 x86_64",
+    "fixture_setup_uid": 0,
+    "victim_uid": 1000,
+    "attacker_uid": 1001,
+    "shared_gid": 1001,
+    "parent_mode": "0770, no sticky bit",
+    "run_directory_mode": "0700",
+    "negative_control_parent_mode": "1770, owner=victim"
+  },
+  "status": "EVIDENCE_ONLY_NO_PRODUCT_CHANGE"
+}
