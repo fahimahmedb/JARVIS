@@ -856,6 +856,10 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 
 - **Frontières M05 maintenues :** `BLOCK_M05_BUILD_AUTHORIZED_PATH`, `BLOCK_LOCAL_BROWSER_POLICY`, `BLOCK_APPROVED_RENDERER_FIXTURE_HANDOFF` et `BLOCK_MOBILE_ENVIRONMENT_ADMISSION` inchangés ; C2 reste `STOP / NON_EXECUTED`. Aucun code produit, route, auth effective, service, runtime, permission, coût, installation, déploiement, Oracle, Quant ou activation modifié. Prochaine action native : accéder uniquement au stock Hermes déjà existant et épinglé par un chemin M05 effectivement admis, puis exécuter le prochain stage DEV isolé sous l'enveloppe existante ; ne pas télécharger une cinquième archive ni contourner les contrôles d'accès.
 
+- **Réconciliation du strict TypeScript PR94 au HEAD courant :** le PASS enregistré plus haut concerne uniquement le PR head historique `a3ad687f4aa13044a0423ad173d0680d9429dc24`, parser `52728b0d74aa43760636970346a125f04741cfd2` et core `3199bb1029367c2a2d446aaf3c827e304f358c06`.
+- PR94 live reste OPEN/DRAFT, non fusionnée, head `5c10589d4ce4f1b090fd0d11d3ca7a5db040137c`, base `cd93b92726967176acaf8b21e164db1eb5bcfa2e`. Le compare `a3ad687…` → `5c10589…` est `ahead_by=2 / behind_by=0` et modifie le fichier parser (+17/-1) ; son blob courant est `3731b4306767f8c4592f65c8c0a6f54d77aedb56`. Le core reste inchangé `3199bb1029367c2a2d446aaf3c827e304f358c06`.
+- En conséquence, le PASS `tsc --strict` ne s'étend pas au parser `3731…` : strict check du parser courant `NOT_EXECUTED / UNKNOWN`. Le test path-contract 3/3 déjà consigné porte bien sur le parser `3731…` et reste une preuve distincte. Aucun test rejoué, aucun rebase, merge ou promotion.
+
 
 ### Delta M04 — garde des bits setuid/setgid du binaire OWNER (16 décembre 2026)
 
