@@ -1,0 +1,17 @@
+blob=f2562672b3830a5b1e8b5cc8481652378c4d8bcc
+sha256=19a523bb6d01cedd25000a346963ab58d153285ede608ce11d3b1d86f412c819
+platform=Linux-6.18.64-x86_64-with-glibc2.41
+command=python3 -I -B -S witness.py
+start=2026-12-16T12:34:07.423751+00:00
+finish=2026-12-16T12:34:07.545713+00:00
+duration_ns=121665392
+PASS exhaustive direct row oracle: 5550
+PASS exact observed extrema: 85
+PASS reject impossible sums inside [0,n]: 2
+PASS edge and boundary controls: 5
+PASS malformed types/counts/thresholds: 11
+PASS_SCOPE_THRESHOLD_AWARE_BRIER_SUMMARY_CONSISTENCY_DEV 5/5 groups
+Python 3.13.5
+stderr=''
+exit=0
+unchanged=True
