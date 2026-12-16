@@ -75,7 +75,8 @@
     "run_all.sh": "6bde02c432b1e89607b4e16107064ac5d7bcbd71c9f1cde3d73d945a79520fb7",
     "run_m05.mjs": "c81475b77d8f5bfa03b50fd5ed1ce985be320041f98402b779cb00bbc5307354",
     "run_producer.py": "c45bed3977dc3bdf01974dd7680224a9316195d111a100263b8f6d95aa7fa211",
-    "terminal.log": "e69014fcca677ef57b558dc8f6c3b47adae2876716eb75781103bd861c28d28f"
+    "terminal.log": "e69014fcca677ef57b558dc8f6c3b47adae2876716eb75781103bd861c28d28f",
+    "RECONCILIATION.md": "0fc18df29df3446bc89047bf5765c52e834f40562370d5510ad750c7cb49fcd6"
   },
   "limits": [
     "Source-derived Python function slices; no full JARVIS module import or package suite.",
@@ -104,6 +105,57 @@
       "created_at": "2026-12-16T01:41:05Z",
       "chat_activity": "UNKNOWN",
       "takeover_claimed": false
+    }
+  },
+  "artifact_identity_reconciliation": {
+    "projection_json": {
+      "path": "projection.json",
+      "git_blob": "129280f50dea478622aa4d48d20126680db85eaa",
+      "size_bytes": 960,
+      "sha256": "ff2bae91e892486e5370ac20c61494ba3603823fc55ee9b180fea0bdafc53c93",
+      "note": "The projection file consumed by run_m05.mjs; its source_blob field identifies the synthetic 80-byte source document, not this JSON file."
+    },
+    "synthetic_source_document": {
+      "git_blob": "14682c1b47258b9bd004297917a6e40ca4c759e3",
+      "size_bytes": 80,
+      "sha256": "1f5ba814476d682503ba225d2ac4754b8f24cb61a72aaac87a4645ba2ae70b79"
+    },
+    "reproduction_bundle": {
+      "path": "reproduction-bundle.tar.gz",
+      "git_blob": "655c06f6a334b9b3a310d428658a707ae78eff34",
+      "size_bytes": 17903,
+      "sha256": "151157d0ce6422046805c8f2012188ae761923d280dd7dc702eb0e5814500191",
+      "projection_verified_inside": true
+    },
+    "reconciled_main": {
+      "commit": "ff0c245efc52ba186ef590180c3d8ddd8d38bea1",
+      "etat_blob": "568b31ee2e0a3c9aac78de2378b07b3bd6ddc49d",
+      "main_commits_since_publication_base": [
+        {
+          "sha": "f3f1c4965eabdac48a66733b788e15cf46f271a7",
+          "files": [
+            "ETAT.md"
+          ]
+        },
+        {
+          "sha": "f0c27834ae63bc7f685e2bde8942ed03d61c0b6e",
+          "files": [
+            "ETAT.md"
+          ]
+        },
+        {
+          "sha": "ff0c245efc52ba186ef590180c3d8ddd8d38bea1",
+          "files": [
+            "ETAT.md"
+          ]
+        }
+      ],
+      "relevant_source_blobs_unchanged": {
+        "jarvis/hermes_document.py": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+        "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+        "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601"
+      },
+      "rebase_required": false
     }
   }
 }
