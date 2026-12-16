@@ -1,0 +1,17 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "observed_main_head": "cdb380437c373daea4896c822f0574681f5c49ec",
+  "pr105": {
+    "state": "OPEN/DRAFT",
+    "head": "314c0503f2227571432f6c7f342ab8c9efc0fd82"
+  },
+  "candidate_branch": "m01/oracle-repair-parent-trust-20261216",
+  "candidate_head": "0a3a9d3281c98d08a4f702452638f6dbff1ae06f",
+  "candidate_script_blob": "cfdbb0ccec6bb735aeefd1609da2814c05a949ed",
+  "candidate_test_blob": "c59add1b6bc4a37320b1566fc678880be9116269",
+  "candidate_receipt_blob": "102927c76ced2842afd01b684df8896601f4efb9",
+  "candidate_terminal_blob": "fcc899af11e43a0c6b28d917177ce098b6782013",
+  "reviewed_helper_sha256": "02aa3fdd676754d3409879c1834629411d79a9dcfeac51072e7387d9bf3bbcca",
+  "independent_test_sha256": "75970f55c56e84c5b87acab6a0b376e82eb902a12681dad49a0134ef9318686d",
+  "scope": "evidence-only; targeted existing-var default ACL test; no product changes"
+}
