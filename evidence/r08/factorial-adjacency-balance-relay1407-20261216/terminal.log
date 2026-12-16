@@ -1,0 +1,10 @@
+PRE_RUN_SOURCE_BLOB=351f6be4eb239b35a11244bc5276adddc67bcdf4
+PRE_RUN_RUNNER_BLOB=aad4c0ca8494a9dc6fc4330d14a21308d37fa60d
+COMMAND=python -I -B -S witness.py 351f6be4eb239b35a11244bc5276adddc67bcdf4
+n=4: adjacency 4->12, pure carryover spread 3/4->1/4 (not zero)
+n=8: adjacency 8->56, pure carryover spread 7/8->1/8 (not zero)
+plans=448 complete_blocks=672 residual_blocks=352 guards=4 PASS
+{"complete_blocks": 672, "guards": 4, "plans": 448, "producer_utc": "2026-12-16T13:16:57.043054+00:00", "python": "3.13.5", "residual_blocks": 352, "runner_blob": "aad4c0ca8494a9dc6fc4330d14a21308d37fa60d", "runner_sha256": "36aa5b85bb4739fc764b9c854c9fe4fa5580968693a3e7d4afeb2865e3ac23dc", "source_blob": "351f6be4eb239b35a11244bc5276adddc67bcdf4", "status": "PASS_SCOPE_DEV"}
+EXIT=0
+POST_RUN_SOURCE_BLOB=351f6be4eb239b35a11244bc5276adddc67bcdf4
+POST_RUN_RUNNER_BLOB=aad4c0ca8494a9dc6fc4330d14a21308d37fa60d
