@@ -1,0 +1,44 @@
+--- bridge/tests/test_supervisor.py
++++ combined/tests/test_supervisor.py
+@@ -191,7 +191,7 @@
+         self.assertIs(callback(), True)
+         self.store.stop("alpha")
+         self.assertIs(callback(), False)
+-        self.store.resume("alpha")
++        self.store.stop("alpha", value=False)
+         self.assertIs(callback(), False)
+ 
+     def test_claim_document_scope_rejects_untrusted_grant_or_memory(self):
+@@ -222,4 +222,32 @@
+         self.store.stop()
+         self.assertIsNone(supervisor.claim_document_scope(grant))
+ 
++    def test_quarantined_document_scope_never_reclaimed_by_cycle_after_resume(self):
++        memory, _, specs = self.create("alpha", two=True)
++        supervisor = Supervisor(self.store, [memory])
++        first = supervisor.admit_next()
++        self.assertEqual(first["status"], "ADMITTED")
++        lease, callback = supervisor.claim_document_scope(self._document_grant(memory))
++        self.assertEqual(lease["id"], first["task_id"])
++        self.assertTrue(callback())
++        self.store.stop("alpha")
++        self.assertFalse(callback())
++        self.store.stop("alpha", value=False)
++        self.assertFalse(callback())
++        result = supervisor.cycle()
++        fresh = task_id("alpha", specs[1])
++        self.assertEqual(result["admission"]["task_id"], fresh)
++        self.assertEqual(result["execution"]["task_id"], fresh)
++        self.assertEqual(result["execution"]["status"], "DONE_VERIFIED")
++        tasks = {t["id"]: t for t in self.store.status()["tasks"]}
++        self.assertEqual(tasks[lease["id"]]["status"], "BLOCK")
++        self.assertEqual(tasks[lease["id"]]["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
++        self.assertFalse(callback())
++        for ident in (lease["id"], fresh):
++            self.assertEqual(self.store.db.execute(
++                "SELECT count(*) FROM events WHERE task_id=? AND kind='LEASED'",
++                (ident,)).fetchone()[0], 1)
++        self.assertEqual(len(self.store.status()["receipts"]), 1)
++        self.assertEqual(supervisor.cycle()["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
++
+ if __name__=="__main__": unittest.main()
