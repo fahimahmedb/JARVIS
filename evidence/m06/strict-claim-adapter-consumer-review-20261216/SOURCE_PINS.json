@@ -63,7 +63,8 @@
     "M06_binder_tests_rerun": false,
     "full_package_regression": false,
     "native_Hermes_registry_import": false,
-    "Supervisor_cycle_callsite_present_on_main": false
+    "Supervisor_cycle_callsite_present_on_main": false,
+    "duplicate_review_not_counted": true
   },
   "findings": [
     "M04 adapter checks LeaseScope field consistency but does not prove Supervisor.claim_document_scope issuer or GitMemory admission path",
@@ -77,31 +78,8 @@
     "no STOP, permission, credential, model, runtime, service, Oracle, Quant, real project, cost, install, deployment, merge or promotion change"
   ],
   "current_main_final": {
-    "head": "d74c6419e160170af6c64847ea28f0296b097237",
-    "etat_blob": "d343243c157865a736eb650a199838c7601a3bec",
-    "commits_since_review_base": [
-      {
-        "sha": "d74c6419e160170af6c64847ea28f0296b097237",
-        "files": [
-          "ETAT.md"
-        ],
-        "scope": "M05 documentation"
-      },
-      {
-        "sha": "8dc0382a4cb8e7557c34805ab38ee3969e23840d",
-        "files": [
-          "ETAT.md"
-        ],
-        "scope": "R07 evidence branch identity correction"
-      },
-      {
-        "sha": "173e870cb2e79b0e5ee649568df1dd8e0fd55d73",
-        "files": [
-          "ETAT.md"
-        ],
-        "scope": "R07/M03/R09/T4 reconciliation"
-      }
-    ]
+    "head": "a26a57507f4d60a3ab37c9136da362b9f12603ce",
+    "etat_blob": "38d45fa34de5ec53d63d3ce245dcd66bfa7c7cf1"
   },
   "related_R07_evidence": {
     "bound_lease_scope_guard_branch": "support/r07-bound-lease-scope-project-guard-20261216",
@@ -125,5 +103,12 @@
       "evidence/m06/strict-claim-adapter-consumer-review-20261216/RECEIPT.md",
       "evidence/m06/strict-claim-adapter-consumer-review-20261216/SOURCE_PINS.json"
     ]
+  },
+  "duplicate_of": {
+    "branch": "m06/m03-m04-supervisor-lease-cas-composition-consumer-review-20261216",
+    "head": "ea8020ac7e09d69fce4c9e2bc9902cda84562c6c",
+    "receipt_blob": "f1b5d4b89cd1b3847e6c909f30ac43b3e5af5710",
+    "same_source_blobs": true,
+    "disposition": "NO_CHANGE_REQUIRED_DUPLICATE_OF_EXISTING_M06_CONSUMER_REVIEW"
   }
 }
