@@ -252,6 +252,23 @@ def _checked_projection(grant,args,row):
                 previous=line
                 previous_end=hi
                 previous_complete=not hit["excerpt_truncated"]
+        # Individual cut domains must admit one common sequence of canonical
+        # segment lengths. Necessary geometry, not authentication of unseen bytes.
+        reachable={0}
+        for k in range(1,count+1):
+            lower,upper,allowed=cuts.get(k,(min_cut(k),max_cut(k),None))
+            next_reachable=set()
+            for end in range(lower,upper+1):
+                if allowed is not None and end not in allowed:
+                    continue
+                if k==count:
+                    feasible=any(1<=end-start<=DOCUMENT_SEGMENT_BYTES for start in reachable)
+                else:
+                    feasible=any(end-n in reachable for n in range(minimum,DOCUMENT_SEGMENT_BYTES+1))
+                if feasible:
+                    next_reachable.add(end)
+            need(bool(next_reachable))
+            reachable=next_reachable
         # Inclusion of literals implies inclusion of their matching LF-line sets.
         for short,ss in zip(queries,searches):
             for long,ls in zip(queries,searches):
