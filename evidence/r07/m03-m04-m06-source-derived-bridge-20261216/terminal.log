@@ -1,0 +1,57 @@
+R07 M03-M04-Hermes-M06 source-derived synthetic bridge witness
+Command: /opt/pyvenv/bin/python -I -B -S /mnt/data/r07_m04_m06_hermes_bridge_witness.py
+Runtime: CPython 3.13.5
+Isolation: fresh subprocess; -I -B -S; standard library only
+Exit code: 0
+Stderr: empty
+Witness bytes: 67027
+Witness SHA256: 585208fa8d1d3ede8ea133bcbc3a89ab7e8032ac70cd37c3d848b47023faa3b5
+Witness Git blob SHA1: 78a0571fe163f70af6a1e613a4f38ba3562bcccb
+Compressed gzip bytes: 16843
+Compressed gzip SHA256: 13f0e275b3a2315ec0d24ef1c864f2ea68777a483080010025b7d2f9e3ae533f
+Base64 artifact bytes: 22460
+Base64 artifact SHA256: 79b91d640aba88f064424dd00001c61a07cd723723418d671ae88b40473f8528
+Base64 artifact Git blob SHA1: 12b6b438dbee9a94ed688dd5cf7af74e147a8ec0
+
+--- STDOUT ---
+M04_AND_REGISTRY_SLICES_READY source-derived ToolRegistry method slice; full Hermes package not imported; reduced schema guard main_blob= e77afaed5b0722eb708af82a577d1851cda19d8b
+M06_VERIFIER_SLICES_READY M06_source=b378c99e4814f1982f9f681756fd27730f98653a
+{
+  "direct_signature": "REFUSED_TYPE_MISMATCH_BEFORE_READ",
+  "integrated": {
+    "bare_thread": "REFUSED_WITHOUT_CONTEXT",
+    "propagated_thread": "PASS_WITH_CONTEXT",
+    "nominal_chain": "PASS_M03_SCOPE_FIXTURE_TO_M04_CONTROLLER_TO_BINDER_TO_HERMES_TO_M06",
+    "transport_construction": 1,
+    "reader_reads": 1,
+    "receipt": {
+      "project": "synthetic",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "fixture.md",
+      "blob": "24e6b3dd4670ca29c18bf97bd1d7ffe8b4c15368",
+      "line": 1,
+      "verified_search_query": "alpha",
+      "verified_batch_query_count": 4,
+      "controller_coverage": "COMPLETE_VERIFIED",
+      "model_coverage": "EXCERPTS_ONLY",
+      "claim_status": "UNKNOWN",
+      "authority_granted": false
+    },
+    "escaped_callback_after_close": "REFUSED",
+    "m03_project_mismatch": "REFUSED_BEFORE_TRANSPORT",
+    "unknown_m03_guard": "REFUSED_BEFORE_TRANSPORT",
+    "sticky_revoke_no_read": "PASS",
+    "revocation_during_read": "REFUSED_NO_PROJECTION"
+  },
+  "m03_authority": "SYNTHETIC_FIXTURE_ONLY",
+  "transport": "SYNTHETIC_GH_READER_AND_TRANSPORT_DOUBLES",
+  "m04_controller_source_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+  "m04_binder_main_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+  "m06_verifier_main_blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+  "result_reader_adapter": "functools.partial(controller_read, grant)"
+}
+{"disabled_count": 0, "empty_count": 0, "selected_count": 1, "toolset_enabled": true, "unrestricted_count": 1}
+{"authority_checks": 10, "m06_final_revocation": "REFUSED_AT_FINAL_GATE"}
+
+--- STDERR ---
+<empty>
