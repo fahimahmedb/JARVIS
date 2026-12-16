@@ -201,6 +201,36 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     expect(host.textContent).not.toContain('EVAL_ONLY_SENTINEL')
   })
 
+  it('keeps the summary but hides raw detail when a search has an unrecognized evaluator-only field', async () => {
+    await mountReady()
+    openRaw()
+    const extended = structuredClone(sample)
+    Object.assign(extended.document.searches[0], { capture: 'EVAL_ONLY_SEARCH_SENTINEL' })
+    fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    cleared()
+    await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
+    visible()
+    rawHidden()
+    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
+    expect(host.textContent).not.toContain('EVAL_ONLY_SEARCH_SENTINEL')
+  })
+
+  it('keeps the summary but hides raw detail when a match has an unrecognized evaluator-only field', async () => {
+    await mountReady()
+    openRaw()
+    const extended = structuredClone(sample)
+    Object.assign(extended.document.searches[0].matches[0], { capture: 'EVAL_ONLY_MATCH_SENTINEL' })
+    fetcher.mockResolvedValueOnce({ status: 200, json: async () => extended } as Response)
+    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+    cleared()
+    await screen.findByText('Détail indisponible : champs non reconnus dans la projection reçue.')
+    visible()
+    rawHidden()
+    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
+    expect(host.textContent).not.toContain('EVAL_ONLY_MATCH_SENTINEL')
+  })
+
   it('consults without WebCrypto, but does not restore an earlier raw detail automatically', async () => {
     vi.stubGlobal('crypto', undefined)
     await mountReady()
