@@ -63,3 +63,11 @@ Aucun test, témoin, terminal ou expérience R08 rejoué ; aucun payload/corpus/
 C2 reste STOP / NON_EXECUTED ; N4/N5 restent BLOCK. Aucune admission, adoption, intégration ou promotion n'est revendiquée.
 
 Prochaine action propriétaire : attendre le contrat gelé M02/M03 couvrant les trois axes et le contrôle consommateur status-first ; M06 consommera ce seul artefact. Ne pas relancer les quatre expériences R08.
+
+
+## Réconciliation de branche après publication
+
+- Commit du reçu initial : `5f5cfe41075bf38e00a992821fd0e34278a373ac`.
+- Main observé ensuite : `256b258472b20fc2e684bb7e8ff4772990e4b344` ; son delta depuis la base `684126d24e3a11e02d1a8c5cb25d71789b87e7c2` est limité à `ETAT.md` (+19 lignes).
+- Compare main → branche : 1 commit ahead / 1 behind, merge-base `684126d24e3a11e02d1a8c5cb25d71789b87e7c2`; l'unique chemin ajouté par cette branche est ce reçu M06.
+- Aucun rebase, merge, PR ou changement de main/ETAT effectué. Les changements ETAT concurrents ne chevauchent pas le reçu evidence-only.
