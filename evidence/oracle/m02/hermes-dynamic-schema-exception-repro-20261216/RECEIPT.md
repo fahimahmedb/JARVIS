@@ -67,3 +67,7 @@ Le comportement est reproduit sur les deux chemins avec des callbacks et handler
 - `run.log` SHA-256 : `259848ab1e1d95f5c017b9a156ad469c9e2489ca1bd2430fcdc43abcb390ec26`
 
 Le journal contient les commandes, codes de sortie, versions et sept résultats. Aucun changement de code source Hermes, de modèle, de runtime, de permission, de service, de seuil, de coût ou d’activation.
+
+## Addendum — portée du callback natif
+
+Source complémentaire : `agent/subagents/config.py`, blob `181dd0bfc81691d9bce1065f1d0fefc2de591727`, lignes 525–534. `_load_config()` capture `Exception`, journalise en debug et retourne `{}` ; `_get_independent_completions()` consomme ce résultat. La panne de lecture de configuration la plus évidente ne se propage donc pas au callback natif `delegate_task`. Cela réduit la portée pratique du scénario synthétique natif ; aucun échec réel de `_build_dynamic_schema_overrides()` n’est démontré. D’autres exceptions du callback ne sont pas exclues, mais restent non testées. La reproduction prouve le comportement générique du validateur, pas une défaillance en production ni un contournement des gardes propres du handler.
