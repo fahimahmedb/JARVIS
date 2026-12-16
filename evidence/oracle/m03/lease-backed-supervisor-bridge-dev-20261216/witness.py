@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\\Z")
+SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\Z")
 
 class Refusal(RuntimeError):
     pass
