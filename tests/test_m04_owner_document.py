@@ -70,6 +70,16 @@ class OwnerDocumentTests(unittest.TestCase):
             with self.assertRaisesRegex(Refusal,"CANONICAL_HEAD_DRIFT"):
                 self.inspect()
 
+    def test_generic_inspector_cannot_claim_live_from_caller_reader(self):
+        class BombReader:
+            def head(self):
+                raise AssertionError("caller reader must not be consulted for LIVE")
+            def read_document(self, *args):
+                raise AssertionError("caller reader must not be consulted for LIVE")
+
+        with self.assertRaisesRegex(Refusal, "OWNER_LIVE_CONTROLLER_REQUIRED"):
+            inspect_documents(BombReader(), self.grant, mode="LIVE_GITHUB_GET_ONLY")
+
     def test_request_limits_and_bad_blob(self):
         for kwargs in ({"queries":("x",)*5},{"queries":("x","x")},
                        {"queries":("x\ny",)},{"limit":0},{"limit":21}):
