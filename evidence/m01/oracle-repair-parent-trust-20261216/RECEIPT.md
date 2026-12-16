@@ -11,7 +11,7 @@ Status: PASS_SCOPE_M01_PARENT_TRUST_GUARD / PARK_ORACLE_REPAIR_EXECUTION / UNKNO
 - Existing candidate source blob: deploy/oracle_m01_repair.sh 298ec2175a0d3b7aa926d9f57f80079af1cca40c.
 - Existing candidate test blob: tests/test_m01_repair_log_paths.sh 1227924e48df5b07302cb355a877b7bda5c1deba.
 - New source commit: 5a6025613f82990dd8bc8eff583907440a2a8ca6; source blob cfdbb0ccec6bb735aeefd1609da2814c05a949ed.
-- New test commits: c254521c99b7a730b630b9b1d8e7464a616fe63d, then 723d9cc6cc4919f87f47c7d27ea1a1a48acafc52; final test blob c59add1b6bc4a37320b1566fc678880be9116269.
+- Final test update commit: 723d9cc6cc4919f87f47c7d27ea1a1a48acafc52; intermediate test edits are preserved in branch history. Final test blob: c59add1b6bc4a37320b1566fc678880be9116269.
 - The new source and test remain isolated from main, PR #105, runtime and deployment.
 
 ## Finding and minimal correction
@@ -45,6 +45,6 @@ Cases covered: safe private/unique run directories; directory symlink, dangling 
 - The actual Oracle working-directory parent owner/mode/ACL is UNKNOWN; no host inspection was attempted.
 - Same-UID concurrent replacement/TOCTOU is UNKNOWN; no guarantee against a compromised process running as the same UID is claimed.
 - The full repair script was not executed. It contains conditional systemctl operations; no systemctl, service, timer, model, Oracle, Quant, remote host, process, permission, token, secret, quota, STOP, deployment or activation was touched.
-- No rebase, merge, promotion, PR update or main/ETAT change occurred in this lot.
+- No rebase, merge, promotion or PR update occurred. ETAT was updated separately on main by commit 488a80de47675f3c0417a439c7649a3936df4e3b to record this challenge.
 
 Decision: retain this candidate in isolated DEV. PARK_ORACLE_REPAIR_EXECUTION until the real parent metadata and applicable OWNER admission are established. Preserve all STOPs and the Quant state.
