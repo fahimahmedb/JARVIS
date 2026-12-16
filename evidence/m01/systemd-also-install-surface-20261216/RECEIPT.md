@@ -43,3 +43,7 @@ This demonstrates an install-time enablement pull-in. It does **not** mean `Also
 If the PR #101 guard is intended to protect the enable/install path as well as start-time dependencies, add a dedicated parser/test for `[Install] Also=` and list-valued/continued forms. If the guard is intentionally start-only, document that scope and keep enablement admission separate. No change was made to PR #101 or main.
 
 No Oracle host, Quant service, systemd unit, timer, process, network, token, permission, deployment, runtime, or STOP state was touched. No live activation, installation, merge, or additional cost.
+
+## Final read-only reconciliation
+
+At the last recheck, `main` was `9f7dcd29733f34daf8808497b659fef8d24d7008`. Its Oracle service remains blob `e51f3c0b0c79c14136cf5a3c15171c80fdeea22b`, still containing `Requires=quant-local-model.service` and no `Also=`. PR #101 remains OPEN/DRAFT at unchanged head `bc6d8b8f2929a4e708b822c7e447108290ced89e`, updated_at `2026-12-16T00:13:42Z`. Compare current main → this evidence branch: 3 ahead / 1 behind; the only branch delta is the three evidence files in this directory. Neither main nor PR #101 was modified.
