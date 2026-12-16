@@ -1,0 +1,90 @@
+{
+  "runner_commit": "88df11838a7fe3fd5a73c625183b89ba1d87f7be",
+  "runner_blob": "f1731cee10cf2c21deeaa72b263f6356234748c4",
+  "environment": "ECMAScript V8 isolate; exact rational BigInt; source readback matched function.toString() before call",
+  "execution": "direct synchronous witness() call",
+  "exit": "returned normally",
+  "timestamp": "UNKNOWN",
+  "groups": [
+    "1 same marginal pi, distinct conditional q",
+    "2 naive conditional expectation biased",
+    "3 conditional HT exact across both plans and all binary outcomes",
+    "4 positivity loss despite report probability >0",
+    "5 impossible complete report",
+    "6 certain report unchanged"
+  ],
+  "pass": 6,
+  "conditional_expectation_checks": 16,
+  "target_y100": "1/4",
+  "P": {
+    "pi": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "P_complete": "3/8",
+    "q": [
+      "2/3",
+      "2/3",
+      "1/1"
+    ],
+    "naive_y100": "1/3",
+    "corrected_y100": "1/4"
+  },
+  "Q": {
+    "pi": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "P_complete": "1/2",
+    "q": [
+      "1/1",
+      "1/1",
+      "1/1"
+    ],
+    "naive_y100": "1/2",
+    "corrected_y100": "1/4"
+  },
+  "Z": {
+    "pi": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "P_complete": "1/2",
+    "q": [
+      "1/1",
+      "0/1",
+      "1/1"
+    ],
+    "naive_y100": "1/2",
+    "corrected_y100": null
+  },
+  "N": {
+    "pi": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "P_complete": "0/1",
+    "q": null,
+    "naive_y100": null,
+    "corrected_y100": null
+  },
+  "C": {
+    "pi": [
+      "1/2",
+      "1/2",
+      "1/1"
+    ],
+    "P_complete": "1/1",
+    "q": [
+      "1/2",
+      "1/2",
+      "1/1"
+    ],
+    "naive_y100": "1/4",
+    "corrected_y100": "1/4"
+  }
+}
