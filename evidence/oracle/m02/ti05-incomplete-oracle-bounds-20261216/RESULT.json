@@ -1,0 +1,147 @@
+{
+  "runtime": "V8 code-mode scratch",
+  "count": 12,
+  "passed": 12,
+  "tests": [
+    {
+      "name": "risk_bounds_missing_answer_label",
+      "actual": {
+        "low": 1,
+        "high": 2,
+        "den": 3,
+        "qualified": false
+      },
+      "expected": {
+        "low": 1,
+        "high": 2,
+        "den": 3,
+        "qualified": false
+      },
+      "pass": true
+    },
+    {
+      "name": "risk_bounds_match_all_label_completions",
+      "actual": [
+        1,
+        2
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "zero_answers_undefined",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "invalid_boolean_not_binary_label",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "complete_oracle_point",
+      "actual": {
+        "low": 1,
+        "high": 1,
+        "den": 3,
+        "qualified": true
+      },
+      "expected": {
+        "low": 1,
+        "high": 1,
+        "den": 3,
+        "qualified": true
+      },
+      "pass": true
+    },
+    {
+      "name": "complete_case_ranking_not_identified",
+      "actual": [
+        -1,
+        1
+      ],
+      "expected": [
+        -1,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "brier_missing_labels_fixed_probability_event",
+      "actual": {
+        "low": 94,
+        "high": 154,
+        "den": 400,
+        "qualified": false
+      },
+      "expected": {
+        "low": 94,
+        "high": 154,
+        "den": 400,
+        "qualified": false
+      },
+      "pass": true
+    },
+    {
+      "name": "brier_bounds_match_exhaustive_oracle",
+      "actual": [
+        94,
+        154
+      ],
+      "expected": [
+        94,
+        154
+      ],
+      "pass": true
+    },
+    {
+      "name": "missing_probability_not_imputed",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "undefined_event_not_inferred_from_empty_rows",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "equal_loss_missing_label_not_qualified",
+      "actual": {
+        "low": 25,
+        "high": 25,
+        "den": 100,
+        "qualified": false
+      },
+      "expected": {
+        "low": 25,
+        "high": 25,
+        "den": 100,
+        "qualified": false
+      },
+      "pass": true
+    },
+    {
+      "name": "complete_event_labels_point",
+      "actual": {
+        "low": 65,
+        "high": 65,
+        "den": 200,
+        "qualified": true
+      },
+      "expected": {
+        "low": 65,
+        "high": 65,
+        "den": 200,
+        "qualified": true
+      },
+      "pass": true
+    }
+  ]
+}
