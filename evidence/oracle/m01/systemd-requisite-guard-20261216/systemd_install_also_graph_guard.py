@@ -96,12 +96,70 @@ def resolve_unit(root: Path, unit: str, paths: list[str]) -> Path | None:
     return None
 
 
+def unit_alias_names(root: Path, unit: str, paths: list[str]) -> list[str] | None:
+    """Return every unit filename in a symlink alias chain; None means fail closed."""
+    root = root.absolute()
+    candidate = None
+    for unit_path in paths:
+        path = root / unit_path.lstrip("/") / unit
+        if path.exists() or path.is_symlink():
+            candidate = path
+            break
+    if candidate is None:
+        return None
+
+    names = [unit]
+    current = candidate
+    seen: set[tuple[str, int, int]] = set()
+    hops = 0
+    while current.is_symlink():
+        try:
+            st = current.lstat()
+            identity = (str(current), st.st_dev, st.st_ino)
+            if identity in seen:
+                return None
+            seen.add(identity)
+            hops += 1
+            if hops > 40:
+                return None
+            target = os.readlink(current)
+        except OSError:
+            return None
+
+        if os.path.isabs(target):
+            if target == str(root) or target.startswith(str(root) + os.sep):
+                next_path = Path(target)
+            else:
+                next_path = root / target.lstrip("/")
+        else:
+            next_path = current.parent / target
+        current = Path(os.path.normpath(next_path))
+        try:
+            current.relative_to(root)
+        except ValueError:
+            return None
+        if current.name and current.name not in names:
+            names.append(current.name)
+
+    try:
+        resolved = resolve_root_path(root, candidate)
+    except (OSError, ValueError):
+        return None
+    if not resolved.is_file():
+        return None
+    if resolved.name not in names:
+        names.append(resolved.name)
+    return names
+
+
 def unit_dropins(root: Path, unit: str, paths: list[str]) -> list[Path]:
     found: list[Path] = []
     seen: set[Path] = set()
     for unit_path in paths:
         candidate = root / unit_path.lstrip("/") / f"{unit}.d"
-        if not (candidate.exists() or candidate.is_symlink()):
+        # systemd does not load a symlinked unit.d directory.
+        # Symlinked .conf files inside a real directory are still resolved below.
+        if candidate.is_symlink() or not candidate.is_dir():
             continue
         try:
             directory = resolve_root_path(root, candidate)
@@ -205,8 +263,12 @@ def reaches_target(root: Path, start_unit: str, target_unit: str = TARGET) -> bo
         visited.add(resolved)
 
         files = [resolved]
-        # systemd can apply drop-ins to an alias name as well as its resolved unit.
-        for dropin_name in {unit, resolved.name}:
+        # systemd may apply drop-ins to every alias name in the symlink chain.
+        alias_names = unit_alias_names(root, unit, paths)
+        if alias_names is None:
+            # An incomplete or unsafe alias chain cannot be proven free of pull-ins.
+            return True
+        for dropin_name in set(alias_names) | {unit, resolved.name}:
             files.extend(unit_dropins(root, dropin_name, paths))
         for source in files:
             for raw_next_unit in install_also_values(source):
@@ -290,6 +352,26 @@ def self_test(candidate: Path) -> int:
         cases += 1
         print("SYMLINKED_DROPIN_PULL_IN_AND_GUARD=PASS")
 
+        # A symlinked .service.d directory is not loaded by systemd.
+        root = base / "symlinked-dropin-directory"
+        make_base(root, candidate)
+        (root / "usr/lib/systemd/system/alias-one.service").symlink_to("alias-two.service")
+        (root / "usr/lib/systemd/system/alias-two.service").symlink_to(
+            "/usr/lib/systemd/system/telemetry.service"
+        )
+        write(root / "usr/share/jarvis/alias-two.service.d/10-install.conf",
+              "[Install]\nAlso=quant-local-model.service\n")
+        (root / "usr/lib/systemd/system/alias-two.service.d").symlink_to(
+            "/usr/share/jarvis/alias-two.service.d"
+        )
+        write(root / "etc/systemd/system/jarvis-oracle.service.d/10-install.conf",
+              "[Install]\nWantedBy=multi-user.target\nAlso=alias-one.service\n")
+        assert not reaches_target(root, "jarvis-oracle.service")
+        assert not semantic_enable(root)
+        cases += 1
+        print("SYMLINKED_DROPIN_DIRECTORY_NEGATIVE_CONTROL=PASS")
+
+
         # An alias symlink to the protected unit is equivalent to the target name.
         root = base / "alias"
         make_base(root, candidate)
@@ -305,6 +387,51 @@ def self_test(candidate: Path) -> int:
         assert semantic_enable(root)
         cases += 1
         print("ALIAS_SYMLINK_PULL_IN_AND_GUARD=PASS")
+
+        # A drop-in on the directly referenced alias is included.
+        root = base / "direct-alias-dropin"
+        make_base(root, candidate)
+        (root / "usr/lib/systemd/system/alias-one.service").symlink_to("telemetry.service")
+        write(root / "usr/lib/systemd/system/alias-one.service.d/10-install.conf",
+              "[Install]\nAlso=quant-local-model.service\n")
+        write(root / "etc/systemd/system/jarvis-oracle.service.d/10-install.conf",
+              "[Install]\nWantedBy=multi-user.target\nAlso=alias-one.service\n")
+        assert reaches_target(root, "jarvis-oracle.service")
+        assert semantic_enable(root)
+        cases += 1
+        print("DIRECT_ALIAS_DROPIN_PULL_IN_AND_GUARD=PASS")
+
+        # A drop-in on an intermediate alias must also be included.
+        root = base / "intermediate-alias-dropin"
+        make_base(root, candidate)
+        (root / "usr/lib/systemd/system/alias-one.service").symlink_to("alias-two.service")
+        (root / "usr/lib/systemd/system/alias-two.service").symlink_to(
+            "/usr/lib/systemd/system/telemetry.service"
+        )
+        write(root / "usr/lib/systemd/system/alias-two.service.d/10-install.conf",
+              "[Install]\nAlso=quant-local-model.service\n")
+        write(root / "etc/systemd/system/jarvis-oracle.service.d/10-install.conf",
+              "[Install]\nWantedBy=multi-user.target\nAlso=alias-one.service\n")
+        assert reaches_target(root, "jarvis-oracle.service")
+        assert semantic_enable(root)
+        cases += 1
+        print("INTERMEDIATE_ALIAS_DROPIN_PULL_IN_AND_GUARD=PASS")
+
+        # An unrelated intermediate-alias drop-in remains a negative control.
+        root = base / "intermediate-alias-unrelated"
+        make_base(root, candidate)
+        (root / "usr/lib/systemd/system/alias-one.service").symlink_to("alias-two.service")
+        (root / "usr/lib/systemd/system/alias-two.service").symlink_to(
+            "/usr/lib/systemd/system/telemetry.service"
+        )
+        write(root / "usr/lib/systemd/system/alias-two.service.d/10-install.conf",
+              "[Install]\nAlso=telemetry.service\n")
+        write(root / "etc/systemd/system/jarvis-oracle.service.d/10-install.conf",
+              "[Install]\nWantedBy=multi-user.target\nAlso=alias-one.service\n")
+        assert not reaches_target(root, "jarvis-oracle.service")
+        assert not semantic_enable(root)
+        cases += 1
+        print("INTERMEDIATE_ALIAS_UNRELATED_CONTROL=PASS")
 
         # Also can pull in the protected unit transitively through another unit.
         root = base / "transitive"
