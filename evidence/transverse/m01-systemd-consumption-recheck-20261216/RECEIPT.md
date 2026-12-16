@@ -65,3 +65,14 @@ Conclusion : `FINDING_SYSTEMD_REQUIRES_DIRECTORY_SYMLINK_PULL_IN_BYPASS_REMAINS`
 - Aucune branche M01, PR #101/#108/#113/#114, unité, ETAT, permission, token, STOP, Oracle, Quant, runtime, installation, déploiement, merge ou activation modifié.
 - Seul ce reçu evidence-only est ajouté sur une nouvelle branche support créée depuis le HEAD main exact ci-dessus. Aucun PR, auto-approbation ou promotion n'est effectué.
 - Activité du chat prédécesseur : UNKNOWN ; aucune cessation/quiescence n'est revendiquée.
+
+
+## Correction de déduplication — 16 décembre 2026
+
+Après récupération complète et paginée des commentaires de l'issue #21, deux reçus antérieurs au présent commit ont été retrouvés :
+- #7757968212 (03:19:42Z) : recheck du finding `.requires` après PR #114 ; conclusion `NO_CHANGE_TO_FINDING_SYSTEMD_REQUIRES_DIRECTORY_SYMLINK_PULL_IN_BYPASS`.
+- #7757971297 (03:19:52Z) : relecture du follow-up PR #114 ; conclusion `FINDING_M01_TIMER_SCOPE_STILL_NOT_COVERED` et `FINDING_SYSTEMD_REQUIRES_DIRECTORY_REMAINS_SEPARATE`, avec le contre-exemple négatif `Also=-quant-local-model.service`.
+
+Ces commentaires couvrent déjà le même périmètre et sont les références canoniques de la relecture post-PR114. Le présent reçu est donc **DUPLICATE_NON_CANONICAL** : ne pas le compter comme un nouveau lot, une seconde revue indépendante ou un nouveau finding. Aucun élément des findings originaux n'est levé. Les reçus originaux timer et `.requires` restent les preuves d'exécution ; #7757971297 est la preuve canonique de consommation post-PR114.
+
+La création/commit/readback de cette branche reste une observation technique valide pour Q02, mais le contenu de revue systemd n'ajoute aucune information décisionnelle. Aucun nouveau test ou effet n'a été exécuté.
