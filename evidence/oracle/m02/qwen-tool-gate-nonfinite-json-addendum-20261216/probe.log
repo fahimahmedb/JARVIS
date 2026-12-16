@@ -1,0 +1,15 @@
+test_baseline_accepts_overflow_as_inf (__main__.OverflowProbe.test_baseline_accepts_overflow_as_inf) ... ok
+test_default_json_dumps_emits_nonstandard_infinity (__main__.OverflowProbe.test_default_json_dumps_emits_nonstandard_infinity) ... ok
+test_duplicate_keys_still_rejected (__main__.OverflowProbe.test_duplicate_keys_still_rejected) ... ok
+test_explicit_nonfinite_constants_still_rejected (__main__.OverflowProbe.test_explicit_nonfinite_constants_still_rejected) ... ok
+test_finite_boundary_values_preserved (__main__.OverflowProbe.test_finite_boundary_values_preserved) ... ok
+test_nested_exponent_overflow_rejected (__main__.OverflowProbe.test_nested_exponent_overflow_rejected) ... ok
+test_positive_and_negative_exponent_overflow_rejected (__main__.OverflowProbe.test_positive_and_negative_exponent_overflow_rejected) ... ok
+test_strict_json_emission_guard_rejects_nonfinite (__main__.OverflowProbe.test_strict_json_emission_guard_rejects_nonfinite) ... ok
+test_underflow_is_finite_but_loses_magnitude (__main__.OverflowProbe.test_underflow_is_finite_but_loses_magnitude) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+python=3.13.5 source_blob=91402a43d730c80a4c4a4aa6f157898a72b75329
