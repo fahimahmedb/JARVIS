@@ -9,7 +9,16 @@ def blob(data):
 
 def main():
     print("M06_INPUT_READY", flush=True)
-    inputs = json.loads(sys.stdin.readline())
+    inputs = {}
+    while set(inputs) != set(PINS):
+        line = sys.stdin.readline()
+        assert line, "INPUT_EOF"
+        if not line.strip():
+            continue
+        group = json.loads(line)
+        assert type(group) is dict and group and set(group) <= set(PINS) and not (set(group) & set(inputs)), "PIN_BATCH"
+        inputs.update(group)
+        print("M06_INPUT_BATCH", len(inputs), len(PINS), flush=True)
     assert set(inputs) == set(PINS), "PIN_SET"
     raw = {}
     for name, oid in PINS.items():
