@@ -99,8 +99,8 @@
     "prior_test_result": "10/10 PASS on historical parser; reused, not repeated in this lot"
   },
   "reconciliation": {
-    "current_main_head": "d74c6419e160170af6c64847ea28f0296b097237",
-    "current_main_etat_blob": "d343243c157865a736eb650a199838c7601a3bec",
+    "current_main_head": "894ee86dda7fe4d1d0f1e86893a7b74f097da100",
+    "current_main_etat_blob": "eecdd2bac1930f16322747f3c2f1d73649492eec",
     "existing_current_parser_only_receipt": {
       "branch": "support/r07-m05-current-parser-projection-compatibility-20261216",
       "head": "9b6e548381994415449cf7b3361af01e5142b846",
@@ -120,14 +120,15 @@
       "result": "9/9 PASS including current core parser and disclosure-state transitions"
     },
     "this_branch": {
-      "head": "080452bad771b5d0498f50c946fd288b5a716105",
+      "head_before_final_reconciliation_commit": "d61bf3fb5f4b745c88b1571818deec8ca587c4d3",
       "base_at_creation": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
-      "compare_to_current_main": {
-        "ahead_by": 2,
-        "behind_by": 3,
+      "compare_to_current_main_at_last_observation": {
+        "ahead_by": 3,
+        "behind_by": 8,
         "merge_base": "23c222c0f35469c5dc1853d95865d6403aeaaad7"
       },
-      "rebase_or_merge": "NOT_PERFORMED"
+      "rebase_or_merge": "NOT_PERFORMED",
+      "final_receipt_update": "one additional evidence-only commit; do not merge or promote"
     },
     "decision": "NO_NEW_QUALIFICATION; preserve this 14/14 local cross-check as redundant evidence only; do not promote or consume as a separate PASS"
   }
