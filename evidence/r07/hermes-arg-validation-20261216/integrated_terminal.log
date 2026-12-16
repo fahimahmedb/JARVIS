@@ -1,0 +1,56 @@
+COMMAND:
+python3 -I -B -S /tmp/jarvis-r07-hermes-arg-validation-20261216/integrated_exact_registry.py
+
+PROCESS:
+PID: 86376
+Runtime: CPython 3.13.7
+Device: MacBook-Air.lan
+Completion: process_exit / finished execution
+Duration: 265 ms
+Time to first output: 244 ms
+Output events: stdout 1872 bytes; no stderr
+Numeric exit code: not exposed by the process tool
+
+STDOUT:
+M04_AND_EXACT_HERMES_REGISTRY_READY exact Hermes ToolRegistry + arg_validation modules; import-only hermes_constants/tools.context shims main_blob= e77afaed5b0722eb708af82a577d1851cda19d8b
+M06_VERIFIER_SLICES_READY M06_source=b378c99e4814f1982f9f681756fd27730f98653a
+{
+  "direct_signature": "REFUSED_TYPE_MISMATCH_BEFORE_READ",
+  "integrated": {
+    "bare_thread": "REFUSED_WITHOUT_CONTEXT",
+    "propagated_thread": "PASS_WITH_CONTEXT",
+    "nominal_chain": "PASS_M03_SCOPE_FIXTURE_TO_M04_CONTROLLER_TO_BINDER_TO_HERMES_TO_M06",
+    "transport_construction": 1,
+    "reader_reads": 1,
+    "receipt": {
+      "project": "synthetic",
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "fixture.md",
+      "blob": "24e6b3dd4670ca29c18bf97bd1d7ffe8b4c15368",
+      "line": 1,
+      "verified_search_query": "alpha",
+      "verified_batch_query_count": 4,
+      "controller_coverage": "COMPLETE_VERIFIED",
+      "model_coverage": "EXCERPTS_ONLY",
+      "claim_status": "UNKNOWN",
+      "authority_granted": false
+    },
+    "escaped_callback_after_close": "REFUSED",
+    "m03_project_mismatch": "REFUSED_BEFORE_TRANSPORT",
+    "unknown_m03_guard": "REFUSED_BEFORE_TRANSPORT",
+    "sticky_revoke_no_read": "PASS",
+    "revocation_during_read": "REFUSED_NO_PROJECTION"
+  },
+  "m03_authority": "SYNTHETIC_FIXTURE_ONLY",
+  "transport": "SYNTHETIC_GH_READER_AND_TRANSPORT_DOUBLES",
+  "m04_controller_source_blob": "77450c3f3bdbb204b610fe25c7c974a6814b2a56",
+  "m04_binder_main_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+  "m06_verifier_main_blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+  "result_reader_adapter": "functools.partial(controller_read, grant)"
+}
+{"disabled_count": 0, "empty_count": 0, "selected_count": 1, "toolset_enabled": true, "unrestricted_count": 1}
+{"authority_checks": 10, "m06_final_revocation": "REFUSED_AT_FINAL_GATE"}
+
+PROCESS TOOL SUMMARY:
+Process 86376 has finished execution.
+Exit Reason: process_exit
