@@ -62,3 +62,8 @@ This is a reduced SQLite/control-flow witness with a synthetic local fixture eff
 ## Limits and decision
 
 No product code, tests, ETAT, PR20, PR99, main, runtime, Oracle, Quant, real project, permission, quota, STOP, activation or shared effect was changed. PR99 remains OPEN/DRAFT and touches core/supervisor; T5 implementation is PARK pending reconciliation and a distinct reviewer. The product-level T5 guarantee is not established by this witness.
+
+
+## Current-main reconciliation after test
+
+Main advanced from the test base `a5126b37317daaf066ae5dfb632be0deaf2ae891` to `b5efeaa47ccfcd24d294691df024e0be54174dfc` via an M04 documentation update that changed `ETAT.md` only. The T5 source pins were re-read at the newer main and remain unchanged: core `c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601`, supervisor `d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea`, memory `74fe8113f3512d58450d3342d33ed8cdaebd8d56`, SFD `99a8fec59204f49cb4bcb69516afae1b39f4db23`, strategy `e03be74f55af497bd16dfaa9f65863d69dd3bea7`. The branch remains three-file evidence-only; no product path changed.
