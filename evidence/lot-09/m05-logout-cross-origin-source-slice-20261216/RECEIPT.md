@@ -15,7 +15,7 @@ Hermes repository: `NousResearch/hermes-agent` at `750c82d8c6ea29fe0d431cd71d4ba
 
 ## Test actually executed
 
-Harness: `test_m05_logout_origin_guard.py`, SHA-256 `944d1d37b53de2dd72c56273d2e4dd16a52a4f89fc7a4ae1945019dbb20dbb4c`.
+Harness: `test_m05_logout_origin_guard.py`, SHA-256 `48682de28821c49c135365d06467a0594ddb9f3c92484cebef39b2e177ebd027`.
 
 Runtime: CPython 3.13.5, Linux 6.18.64 x86_64. Command:
 `PYTHONDONTWRITEBYTECODE=1 python3 -I -B test_m05_logout_origin_guard.py`
