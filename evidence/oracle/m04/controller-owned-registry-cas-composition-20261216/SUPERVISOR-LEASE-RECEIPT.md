@@ -38,8 +38,9 @@ It then forwards that callback unchanged to guarded_native_document_controller, 
 - Additional fail-closed check: when the M03 LeaseScope type is absent from core, the adapter refuses with DOCUMENT_SCOPE_TYPE_UNAVAILABLE before registry creation.
 - Counterexamples: alpha claim cannot bind beta grant; claim from another Store refused; caller-owned lambda refused; mutated lease generation refused; unadmitted memory refuses before Store.claim; None claim refuses before native scope creation.
 - The witness imports the prior committed M04/M06 fragment witness from the same directory; that prior witness is the fake native registry harness. The Store and registry are synthetic fixtures, not the actual SQLite Store or native Hermes registry.
-- Witness SHA-256: 824f8a2bf78e171cf048c8b3f5d51854b7c5782b1fed7d691a802d7cd60523ad.
-- Terminal SHA-256: 7e2082649728943cc738f4ea77e24c7f99f7023f13e154fa8fe3667803acf52a.
+- Executed local witness SHA-256: 824f8a2bf78e171cf048c8b3f5d51854b7c5782b1fed7d691a802d7cd60523ad.
+- Committed witness file blob: cd86f3a8a5a12292e492124e28db9696d32e8456; its SHA-256 is 2486cf844cfedd09ac29953fc2c481d3e1d419ae594180cc6f3826546e365465. The committed witness is a source-derived copy with the same 25 assertions but is not byte-identical to the local file executed above; do not treat the committed copy as the executed artifact.
+- Terminal SHA-256: 7e2082649728943cc738f4ea77e24c7f99f7023f13e154fa8fe3667803acf52a (the committed terminal bytes match the locally executed terminal output).
 
 ## Limits and remaining blockers
 
