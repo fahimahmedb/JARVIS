@@ -1,0 +1,38 @@
+M01_REPAIR_PARENT_MODE_REVIEW
+Date: 2026-12-16
+Candidate source Git blob: 298ec2175a0d3b7aa926d9f57f80079af1cca40c
+Existing candidate test Git blob: 1227924e48df5b07302cb355a877b7bda5c1deba
+Existing candidate source copied to scratch: Git blob hash matched exactly.
+Existing candidate test copied to scratch: Git blob hash matched exactly.
+
+FULL_SCRIPT_SYNTAX:
+- bash -n on the complete exact candidate script: exit 0.
+
+EXISTING_VERSIONED_HARNESS:
+- Executed against the complete exact candidate script, not a helper stub.
+- PASS_NEW_BASE_PRIVATE_RUN_DIR_AND_UNIQUE_RUNS
+- PASS_SYMLINK_BASE_REFUSED
+- PASS_DANGLING_SYMLINK_REFUSED
+- PASS_NON_DIRECTORY_REFUSED
+- PASS_PREEXISTING_LOG_SYMLINK_NOT_FOLLOWED
+- Result: 5/5 PASS.
+
+PARENT_MODE_COUNTEREXAMPLE:
+- Exact prepare_run_dir body from the candidate source was executed in a disposable scratch directory.
+- Existing parent mode: 0777.
+- Helper accepted the parent and created the child run directory.
+- Parent mode after creation: 0777.
+- Child run directory mode: 0700.
+- Result: FINDING_PARENT_WRITABLE_ACCEPTED=REPRODUCED.
+
+SCRATCH_ONLY_GUARD_CHALLENGE:
+- Proposed check: base owner equals EUID and mode has no group/world write bits.
+- Existing bases 0770, 0777, 1777: refused.
+- Existing bases 0700, 0755: accepted.
+- New base: created mode 0700.
+- Existing symlink and non-directory controls: refused.
+- No production source changed; the proposed guard was not applied to the candidate.
+
+LIMITS:
+- No cross-user race, TOCTOU race, Oracle host, systemd, Quant, model, or repair script main path executed.
+- No host permissions, services, processes, tokens, secrets, STOP, deployment, or cost changed.
