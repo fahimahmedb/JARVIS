@@ -1,0 +1,17 @@
+{
+  "old_blob": "2403e7a40f622eb6cf932a29854b9a19dd043fb3",
+  "case": "sparse JavaScript array, length one with no index 0",
+  "expected": "UNKNOWN",
+  "actual": {
+    "status": "DESCRIPTIVE",
+    "vectors": [
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  "verdict": "FAIL_SCOPE_SPARSE_ARRAY_INPUT",
+  "note": "Not a valid JSON row; relevant to exposed JS helper, preserve first PASS for complete enumerated domain. No product defect claim."
+}
