@@ -910,6 +910,12 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 - `origin_id`, `family_ref` et `estimand` restent trois axes distincts. M02 conserve le contrat statistique/status-first VETO ; M03/M04 l'identité/provenance ; M06 la consommation. Aucune review formelle par identité GitHub distincte n'est revendiquée. Adoption, intégration et promotion PARK jusqu'au contrat gelé M02/M03 et à une revue réellement distincte.
 - C2 reste `STOP/NON_EXECUTED` ; N4/N5 restent `BLOCK`. Aucun corpus réel/masqué, modèle, runtime, Oracle, Quant, projet réel, credential, service, permission, coût, code produit, seuil, pré-enregistrement ou activation touché.
 
+### Delta M06 — R08 origin-stratified dual-receipt consolidation (16 décembre 2026)
+
+- Réconciliation : la branche M06 `m06/r08-origin-stratified-estimand-sampling-consumer-review-20261216` @ `78e0482cdb99b6b4da1a380da0898991ee503640`, reçu blob `1b14a3e7197e4c69b6684c5cd48b5939337992c8`, est maintenant le reçu consolidé principal du lot. Elle incorpore explicitement le supplément de la branche parallèle `m06/r08-origin-stratified-estimand-consumer-review-20261216` @ `b998f848533e080cbadbafd89fab2ca4d5b21685`, blob `4fb06efd7e3806a64a4b5c8d7fdbf9eadb0412d3`.
+- Les deux branches sont du même principal connecté et ne constituent pas deux validations indépendantes. Le reçu consolidé porte le recalcul SHA-256 6/6 et le recalcul arithmétique ; le supplément porte la chronologie Git et la limite de custody du runner. Le terminal ne lie toujours pas le hash du témoin exécuté ni l'heure réelle du run ; `UNKNOWN_RUNNER_CUSTODY` et `UNKNOWN_EXECUTION_TIMESTAMP` restent ouverts.
+- Aucun test R08 rejoué, aucun rebase/merge/PR, aucune promotion. Le delta M06 antérieur qui référençait la branche parallèle reste une trace exacte de sa publication ; cette consolidation précise son statut de supplément et évite de compter deux fois le même lot. C2 `STOP/NON_EXECUTED`, N4/N5 `BLOCK`, adoption `PARK`.
+
 ### Delta M05 — consolidation des reçus interface mobile, auth et projection (16 décembre 2026)
 
 - Base de consolidation relue : main `9f7dcd29733f34daf8808497b659fef8d24d7008`, ETAT blob `d93f62fe3eab825f5385fd42d82ec131f1152978`, MANDAT `7e70cc8ad2c11bf31135ba49f27c8f24862b2224`, AGENTS `cc8adf9ab5ba620f242f64898aee50464778d1fc`, roles/README `e52f1f183569cab448fa78afc4eb49ef93c5a4f9`, ROADMAP `5acf037462fd33c29af5c11c6bb14769a6a65a80`. Delta limité au périmètre M05 ; aucune section d'un autre rôle réécrite.
