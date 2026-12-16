@@ -1,0 +1,72 @@
+{
+  "sourceCommit": "a3b192de93820d9effd02ddfbe256cde5cdf7249",
+  "sourceBlob": "ea22ed18dbe7ef525631290d644701e94671cdff",
+  "engine": "ECMAScript V8 chat scratch; no OS process",
+  "scope": "abstract equally likely worlds, not empirical campaign",
+  "execution_authorized": false,
+  "checks": [
+    {
+      "name": "20-world marginal each 1/20",
+      "pass": true
+    },
+    {
+      "name": "20-world coincident pairs and 1/20 union",
+      "pass": true
+    },
+    {
+      "name": "20-world disjoint pairs and 2/20 union",
+      "pass": true
+    },
+    {
+      "name": "20-world union can exceed 1/20",
+      "pass": true
+    },
+    {
+      "name": "40-world marginal each 1/40",
+      "pass": true
+    },
+    {
+      "name": "40-world union at most 2/40",
+      "pass": true
+    },
+    {
+      "name": "intersection contained in each event",
+      "pass": true
+    },
+    {
+      "name": "intersection counts",
+      "pass": true
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "u20": {
+    "worlds": 20,
+    "pairs": 400,
+    "same": 20,
+    "disjoint": 380,
+    "unions1": 20,
+    "unions2": 380,
+    "intersections0": 380,
+    "intersections1": 20,
+    "maxUnion": 2,
+    "allMarginalSingleton": true,
+    "allIntersectionContained": true,
+    "maxUnionRisk": "2/20"
+  },
+  "u40": {
+    "worlds": 40,
+    "pairs": 1600,
+    "same": 40,
+    "disjoint": 1560,
+    "unions1": 40,
+    "unions2": 1560,
+    "intersections0": 1560,
+    "intersections1": 40,
+    "maxUnion": 2,
+    "allMarginalSingleton": true,
+    "allIntersectionContained": true,
+    "maxUnionRisk": "2/40"
+  },
+  "all_pass": true
+}
