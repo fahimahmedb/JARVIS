@@ -1,0 +1,85 @@
+{
+  "schema": "jarvis-r07-static-source-review-v1",
+  "evidence_branch": "support/r07-main-binder-cas-compatibility-review-20261216",
+  "base_main": {
+    "commit": "ae587e286d4b1861555806117b2f43929079608b",
+    "tree": "65e51b86931d4141197be993ddeb0eb03944ecf7",
+    "etat_blob": "7f7dd7f169e818461dba2620df36e7de36154783",
+    "mandat_blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+    "agents_blob": "cc8adf9ab5ba620f242f64898aee50464778d1fc"
+  },
+  "current_main": {
+    "jarvis/hermes_document.py": {
+      "blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+      "bind_document_tool_signature_lines": [
+        292,
+        293
+      ],
+      "cleanup_line": 367,
+      "uses": "registry.deregister(TOOL_NAME, scope=scope)",
+      "uses_restore_registration": false
+    },
+    "jarvis/core.py": {
+      "blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "has_LeaseScope": false
+    },
+    "jarvis/supervisor.py": {
+      "blob": "d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea",
+      "has_claim_document_scope": false
+    },
+    "jarvis/m04_controller.py": {
+      "blob": "044a820bccb84ff87db9744c21e6953feddf1538",
+      "has_guarded_native_document_controller_from_claim": false
+    }
+  },
+  "candidate_sources": {
+    "m04_controller": {
+      "repository": "fahimahmedb/JARVIS",
+      "branch": "m04/controller-owned-registry-cas-composition-20261216",
+      "commit": "04d7a8be4997b21ea7089a701b9daa876bc66405",
+      "blob": "066ddd668232ce908fad63fd4a716c544bed9034",
+      "callsite_line": 98,
+      "strict_wrapper_line": 106
+    },
+    "m06_binder": {
+      "repository": "fahimahmedb/JARVIS",
+      "branch": "m06/f29-owned-entry-cas-fix-20261216",
+      "commit": "2101663bb80de57fbfdabaffd86a992ddd7ced3f",
+      "blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
+      "bind_document_tool_signature_lines": [
+        292,
+        293
+      ],
+      "cas_cleanup_lines": [
+        373,
+        376
+      ]
+    },
+    "m03": {
+      "repository": "fahimahmedb/JARVIS",
+      "branch": "m03/lease-backed-supervisor-bridge-dev-20261216",
+      "commit": "5265c8c3e520ba7b9d5639aeebe05503b97afee4",
+      "core_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+      "supervisor_blob": "1abc6f00e0433c47b7ce999c20a2a374989b14cb",
+      "active_lease_status": "BLOCK_M03_ACTIVE_LEASE_CALLSITE_CONTRACT"
+    }
+  },
+  "upstream": {
+    "repository": "NousResearch/hermes-agent",
+    "manifest_path": "deploy/hermes/upstream-reference/MANIFEST.json",
+    "manifest_blob": "f74b68036915ae1d359068860e4eebada03d9fe6",
+    "pinned_release": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "registry_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+    "registry_methods": {
+      "snapshot_registration_line": 617,
+      "deregister_line": 855,
+      "restore_registration_line": 922
+    }
+  },
+  "comparison": {
+    "signature_compatible": true,
+    "main_cleanup": "handler identity check followed by registry.deregister; no exact ToolEntry CAS",
+    "candidate_cleanup": "exact owned ToolEntry identity + toolset/schema checks + registry.restore_registration(current=owned_entry, previous=None)",
+    "conclusion": "main binder API-compatible but cleanup semantics are not equivalent to the CAS candidate"
+  }
+}
