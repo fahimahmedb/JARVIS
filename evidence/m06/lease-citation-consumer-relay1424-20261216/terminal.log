@@ -1,0 +1,91 @@
+[Reading 86 lines from line 1 (total: 87 lines, 0 remaining)]
+
+M06_INPUT_BATCH 5 22
+M06_INPUT_BATCH 10 22
+M06_INPUT_BATCH 15 22
+M06_INPUT_BATCH 20 22
+M06_INPUT_BATCH 22 22
+PIN jarvis/core.py 8d94f837c7c40f39e9478fda6715012883c5c6fe 22725
+PIN jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 58
+PIN jarvis/memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56 15032
+PIN jarvis/model.py 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4 7662
+PIN jarvis/supervisor.py 1abc6f00e0433c47b7ce999c20a2a374989b14cb 6827
+PIN tests/test_core.py fccd5edd90bbccb9e13f99ae159a18be4faf4953 19745
+PIN tests/test_supervisor.py 5ee95fe0075f900a2ac626f638e7cb4040e69608 12043
+PIN jarvis/m04_controller.py 066ddd668232ce908fad63fd4a716c544bed9034 6743
+PIN jarvis/hermes_document.py c23e7d688a330862a7617a2e52765e6b1a83c19a 21331
+PIN jarvis/github_document.py 13b895e77c469aac565068a063cf4ee0d8c9cd27 15045
+PIN p1.patch f84936e590f625d967c75014aff4b6e45da11db9 4585
+PIN p2.patch caf72944477b2bc88bdc1479f363effdc19011de 2141
+PIN p3.patch f62bcbd7a21a8be9183f8d1cb02586f0baa77017 7186
+PIN p4.patch a389aeecdaad23733a5ddaa9943ddff1d6a85b2b 6172
+PIN tests/test_consumer.py ddbf40d93cfe56c9cc89a59a81b10682e4604e7c 6584
+PIN tests/m06_witness.py 3a5219ff14b834ed6d57bb854abf62562ea31c5b 6449
+PIN tools/recovered_skill_guards.py 33bf7ffaeac5e7147f5584022d64919c3bed4c21 5272
+PIN tools/m06_l10_receipt_dev.py c6dad37397d7aa2853b3b05822baff6bb5d619f8 2590
+PIN tools/m06_l10_transferred_receipt_dev.py e494599e204e6dbd5f1a30ae8210a467f2412a6a 1990
+PIN tools/m06_l10_native_find_dev.py b378c99e4814f1982f9f681756fd27730f98653a 5009
+PIN deploy/hermes/upstream-reference/MANIFEST.json f74b68036915ae1d359068860e4eebada03d9fe6 19523
+PIN deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py e824ef56bb7b4092e82c80af9cac0c957abd2caf 25790
+RUNTIME 3.13.7 3.50.4 3 macOS-12.7.6-x86_64-i386-64bit-Mach-O
+patching file jarvis/core.py
+patching file tests/test_core.py
+patching file tests/test_supervisor.py
+patching file jarvis/supervisor.py
+patching file tests/test_supervisor.py
+patching file jarvis/core.py
+RECONSTRUCTED jarvis/core.py d15f2904097cacf778d1f7acc77739e145cb089e
+RECONSTRUCTED jarvis/supervisor.py 463a3c73d102f26c35d958deac1e64f4b396d72e
+test_m06_nominal_complete_consumer (__main__.M06Consumer.test_m06_nominal_complete_consumer) ... ERROR
+test_m06_cached_page_without_bound_context (__main__.M06Consumer.test_m06_cached_page_without_bound_context) ... M06_UNBOUND REFUSED calls=2
+ok
+test_m06_cached_page_after_head_drift (__main__.M06Consumer.test_m06_cached_page_after_head_drift) ... M06_HEAD_DRIFT REFUSED calls=2
+ok
+test_m06_cached_page_after_fixture_stop (__main__.M06Consumer.test_m06_cached_page_after_fixture_stop) ... M06_FIXTURE_STOP REFUSED calls=2
+ok
+
+======================================================================
+ERROR: test_m06_nominal_complete_consumer (__main__.M06Consumer.test_m06_nominal_complete_consumer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/tests/m06_witness.py", line 65, in test_m06_nominal_complete_consumer
+    receipt = self.consume(page, search, current)
+  File "/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/tests/m06_witness.py", line 59, in consume
+    return self.pool.submit(copy_context().run, verify_find_receipt, *args).result(5)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/tools/m06_l10_native_find_dev.py", line 28, in verify_find_receipt
+    return _verify_search_receipt(grant,path,query,quote,pages,search_result,is_current)
+  File "/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/tools/m06_l10_native_find_dev.py", line 98, in _verify_search_receipt
+    result = inspect_transferred_receipt(grant,path,quote,pages,current)
+  File "/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/tools/m06_l10_transferred_receipt_dev.py", line 44, in inspect_transferred_receipt
+    result = inspect_receipt(ReceivedPages(), grant, path, quote)
+  File "/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/tools/m06_l10_receipt_dev.py", line 46, in inspect_receipt
+    bound = verify_bound_quote(1, quote, {1: evidence}, {1: uri})
+  File "/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/tools/recovered_skill_guards.py", line 99, in verify_bound_quote
+    require(_load("citations").quote_in_evidence(quote,text),"QUOTE_NOT_IN_BOUND_TEXT")
+            ~~~~~^^^^^^^^^^^^^
+  File "/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/tools/recovered_skill_guards.py", line 39, in _load
+    spec.loader.exec_module(mod)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 1026, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/private/tmp/m06-lease-citation-relay1424-6mi1hxnl/work/deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py", line 44, in <module>
+    from _hermes_home import get_hermes_home
+ModuleNotFoundError: No module named '_hermes_home'
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.197s
+
+FAILED (errors=1)
+TEST_EXIT 1 TEMP_REMAINDERS []
+SCRATCH_REMOVED True
+✅ Process completed with exit code 1 (runtime: 59.52s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
