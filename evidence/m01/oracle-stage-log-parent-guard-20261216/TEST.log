@@ -4,14 +4,16 @@ PARENT AND SOURCE PINS
 - Parent PR #116 branch head: dde5a516e4c880ddae68fec956998a06b04602cc
 - Original stage script blob (PR116): fbcb63445f8167806409d407e107c1891eff878e
 - Corrected stage script blob: 2f3428b761e0d488baba1c89fcc433bb1a407d6b
-- Maintained test blob: fb9a22f4933913b20ce8ef9e902875a6cf59ecab
+- Maintained test blob: e37d37dd0f5a0d10f01a2a11f02180393d886ffe
 - Local git hash-object matched corrected source and test blobs byte-for-byte before execution.
 
-FINDING — SYNTHETIC COUNTEREXAMPLE
-- The original source contains mkdir -p var followed by tee var/oracle-stage.log before any trust check.
+FINDING — EXACT SYNTHETIC COUNTEREXAMPLE
+- The original source contains mkdir -p var followed by Bash process substitution:
+  exec > >(tee var/oracle-stage.log) 2>&1
 - A scratch stage directory with var -> outside/ was accepted by mkdir -p.
-- The same tee path wrote oracle-stage.log into the outside directory.
-- Observed: VAR_IS_SYMLINK=yes; OUTSIDE_LOG_EXISTS=yes; OUTSIDE_LOG_CONTENT=SYNTHETIC_STAGE_LOG.
+- The exact process-substitution tee redirection wrote oracle-stage.log into the outside directory.
+- Observed marker: EXACT_PROCESS_SUBSTITUTION_SYMLINK_COUNTEREXAMPLE=PASS.
+- Outside log SHA-256: cac968ef09dfe5f105ab656301f347efe566d7a830b6a1de83702c6f2f10e3c0.
 - Only a disposable local directory was used; no project or Oracle file was touched.
 
 MINIMAL CORRECTION
@@ -25,20 +27,21 @@ TESTS ACTUALLY EXECUTED
 - bash -n on exact corrected stage script: PASS.
 - bash -n on exact maintained regression test: PASS.
 - Maintained test executed against exact corrected source blob: exit 0.
-- 13/13 scenario assertions PASS:
+- 14/14 scenario assertions PASS:
   1. create missing private var;
   2. reuse private var and private log;
-  3. reject var symlink;
-  4. reject writable var without chmod;
-  5. reject non-directory var;
-  6. reject untrusted writable parent;
-  7. allow root-owned sticky parent;
-  8. reject log symlink;
-  9. reject permissive log;
-  10. reject non-regular log;
-  11. reject foreign parent owner;
-  12. reject foreign var owner;
-  13. reject foreign log owner.
+  3. execute guarded tee process substitution and verify log path/content/mode;
+  4. reject var symlink;
+  5. reject writable var without chmod;
+  6. reject non-directory var;
+  7. reject untrusted writable parent;
+  8. allow root-owned sticky parent;
+  9. reject log symlink;
+  10. reject permissive log;
+  11. reject non-regular log;
+  12. reject foreign parent owner;
+  13. reject foreign var owner;
+  14. reject foreign log owner.
 - Final marker PASS_STAGE_LOG_PARENT_GUARD_REGRESSION emitted.
 - Environment: Linux x86_64, UID 0 in disposable scratch, Bash 5.2.37.
 
@@ -50,5 +53,5 @@ LIMITS
 - No additional cost.
 
 DECISION
-PASS_EXACT_BLOB_STAGE_LOG_PARENT_AND_SYMLINK_GUARD_13_13
+PASS_EXACT_BLOB_STAGE_LOG_PARENT_AND_SYMLINK_GUARD_14_14
 PARK_FULL_ORACLE_STAGE_PIPELINE_AND_HOST_QUALIFICATION
