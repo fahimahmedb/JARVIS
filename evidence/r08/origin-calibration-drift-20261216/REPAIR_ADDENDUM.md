@@ -29,3 +29,9 @@ Aucune source Astra, aucun resultat, terminal, critere ou pre-enregistrement mod
 
 ## Suite
 M06 peut reconsommer cette correction d'integrite sur le nouveau SHA. L'integration par origine et l'adoption produit restent PARK jusqu'a un contrat de provenance/origine, un budget global effectivement possede et la revue/qualification distincte du titulaire.
+
+## Final readback verification
+
+- Post-commit readback of `c4647983b426e296bab8e657b2172c8777e90fd4`: all 10 entries then present in `SHA256SUMS` were re-fetched from GitHub and SHA-256 checked: 10/10 PASS.
+- SHA-256 implementation passed the standard `abc` test vector.
+- This check validates evidence-byte integrity only; it does not rerun the witness, loader, science tests, or any model/runtime.
