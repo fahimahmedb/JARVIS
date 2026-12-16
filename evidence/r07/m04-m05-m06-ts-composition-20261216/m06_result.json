@@ -1,0 +1,16 @@
+{
+  "verdict": "PASS_SCOPE_M04_M05_CURRENT_PR94_TO_M06_TRANSFER_DEV_ONLY",
+  "m05_summary_kind": "reported",
+  "m05_search_count": 3,
+  "m05_path_traversal_rejected": true,
+  "m05_empty_segment_rejected": true,
+  "m06_receipt_claim_status": "UNKNOWN",
+  "m06_receipt_authority_granted": false,
+  "m06_controller_coverage": "COMPLETE_VERIFIED",
+  "strict_callback_refusal": "TRANSFER_AUTHORITY_NOT_CURRENT",
+  "page_tamper_refusal": "DOCUMENT_COVERAGE_SEGMENT_HASH",
+  "ungrounded_quote_refusal": "QUOTE_NOT_IN_BOUND_TEXT",
+  "final_revocation_refusal": "TRANSFER_AUTHORITY_NOT_CURRENT",
+  "final_gate_callback_calls": 4,
+  "scope": "synthetic DEV only; no trusted M03 origin or authority"
+}

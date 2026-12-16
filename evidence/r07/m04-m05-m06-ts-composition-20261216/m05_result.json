@@ -1,0 +1,74 @@
+{
+  "fetchCalls": 1,
+  "viewKinds": [
+    "loading",
+    "ready"
+  ],
+  "documentFingerprint": "ebcfd677820fac249e1ea4a04b4c58889361d1c08db1833b93c49d00b701704c",
+  "summary": {
+    "kind": "reported",
+    "path": "docs/fixture.md",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sourceBlob": "66f10e66ca4508dab768a6646533ba4c5110394d",
+    "sourceSha256": "f1e638a4d3fcbb5cecc0df2bafba00cfb4979ae45e4d417d9976356b37ba1ae0",
+    "sourceBytes": 32977,
+    "segmentCount": 3,
+    "searches": [
+      {
+        "query": "R07_COMPOSE_ALPHA",
+        "matchingLines": 1,
+        "shown": 1,
+        "omitted": 0,
+        "truncated": 0
+      },
+      {
+        "query": "R07_COMPOSE_BETA",
+        "matchingLines": 1,
+        "shown": 1,
+        "omitted": 0,
+        "truncated": 0
+      },
+      {
+        "query": "R07_COMPOSE_GAMMA",
+        "matchingLines": 1,
+        "shown": 1,
+        "omitted": 0,
+        "truncated": 0
+      }
+    ],
+    "controllerCoverage": "COMPLETE_VERIFIED",
+    "modelCoverage": "EXCERPTS_ONLY",
+    "modelReceipt": "UNKNOWN",
+    "ownerReading": "UNKNOWN",
+    "businessVerdict": "UNKNOWN"
+  },
+  "disclosed": true,
+  "quote": "R07_COMPOSE_ALPHA is a unique synthetic evidence phrase for transfer.",
+  "scope": [
+    "synthetic-origin",
+    "r07synthetic",
+    "synthetic-head"
+  ],
+  "status": {
+    "source": "PINNED_CLOSED_DEV",
+    "scope": [
+      "synthetic-origin",
+      "r07synthetic",
+      "synthetic-head"
+    ],
+    "source_sha256": "2541f0941c6b4146ecf1487e5d520c4ea54adc500fe88577799f398318f7e1a6",
+    "captured_at": 1700000000000,
+    "observed_at": 1700000001000,
+    "freshness": "UNKNOWN",
+    "fleet_sentinel": "PRESENT_OBSERVED",
+    "profile_sentinel": "PRESENT_OBSERVED",
+    "raw_tasks": [],
+    "execution": "UNKNOWN",
+    "stop_barrier": "UNKNOWN",
+    "quiescence": "UNKNOWN",
+    "verified_completion": "UNKNOWN"
+  },
+  "pathTraversalRejected": true,
+  "emptySegmentRejected": true,
+  "nestedSafeAccepted": true
+}

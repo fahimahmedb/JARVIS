@@ -1,0 +1,187 @@
+{
+  "repository": "fahimahmedb/JARVIS",
+  "scope": "evidence-only; no product source changes",
+  "main_head_at_test": "34e5c529415888a414590573e1763ec422a5a781",
+  "main_head_at_publication": "50457640daf028da66825a42f35ee0cff31c56fa",
+  "main_delta_after_test": {
+    "ahead_by": 14,
+    "behind_by": 0,
+    "changed_paths": [
+      "ETAT.md",
+      "evidence/m06/i7c-v14-source-availability-20261216/RECEIPT.md"
+    ],
+    "relevant_source_changes": false
+  },
+  "pr94": {
+    "state_at_test_and_publication": "OPEN_DRAFT",
+    "head": "5c10589d4ce4f1b090fd0d11d3ca7a5db040137c",
+    "base": "cd93b92726967176acaf8b21e164db1eb5bcfa2e",
+    "m05_core_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+    "m05_summary_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56"
+  },
+  "hermes_upstream": {
+    "release": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "manifest_git_blob": "f74b68036915ae1d359068860e4eebada03d9fe6",
+    "grounded_citations_git_blob": "e824ef56bb7b4092e82c80af9cac0c957abd2caf"
+  },
+  "source_blobs": [
+    {
+      "path": "jarvis/__init__.py",
+      "git_blob": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+      "bytes": 58,
+      "sha256": "7bc31157336cfc13b74850691b40743e52c562d9b44ef785c295d6e4a97611c2"
+    },
+    {
+      "path": "jarvis/core.py",
+      "git_blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "bytes": 21064,
+      "sha256": "3e7fa8fac0a0504e6c7b0d35cbdb3e242588586ecdb8d5702e89539386d4e41d"
+    },
+    {
+      "path": "jarvis/model.py",
+      "git_blob": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+      "bytes": 7662,
+      "sha256": "e28b85bc8af76afd763b6edfabb6eb13f4a51a09d4e1c2066aec71743416a984"
+    },
+    {
+      "path": "jarvis/memory.py",
+      "git_blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+      "bytes": 15032,
+      "sha256": "58ce8fc047babfafd6eebfd9b65273600d0a4e2fc79929a1f0c89e6b63b9c673"
+    },
+    {
+      "path": "jarvis/hermes_document.py",
+      "git_blob": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+      "bytes": 20636,
+      "sha256": "0a2ab05b9bf292bf24c11aa9c64c88c5d3486d3d6af7309c165139edfbe51abd"
+    },
+    {
+      "path": "tools/m06_l10_receipt_dev.py",
+      "git_blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+      "bytes": 2590,
+      "sha256": "175ae20e5ec9930a33d3075cb226c4bfed1831d9bc6d294f236b21cfb38d8182"
+    },
+    {
+      "path": "tools/m06_l10_transferred_receipt_dev.py",
+      "git_blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+      "bytes": 1990,
+      "sha256": "5f1289a5d156e37a3a8ba61328e2509a12b5148cbe2e987ba9fe981c36542ba7"
+    },
+    {
+      "path": "tools/recovered_skill_guards.py",
+      "git_blob": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
+      "bytes": 5272,
+      "sha256": "fa25e940718007c7cee09159c11e91cf5520c5cadd2321d716a018f88461d179"
+    },
+    {
+      "path": "deploy/hermes/upstream-reference/MANIFEST.json",
+      "git_blob": "f74b68036915ae1d359068860e4eebada03d9fe6",
+      "bytes": 19523,
+      "sha256": "33e4c67915c4e7002ca67b6d534ed8427c0722517dcf249e4f7707548b21641c"
+    },
+    {
+      "path": "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py",
+      "git_blob": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+      "bytes": 25790,
+      "sha256": "0c216e29e092faedcaa1ebae129db15dfc100465169490704b3628446db96788"
+    },
+    {
+      "path": "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py",
+      "git_blob": "072f4680c4fdf8059ca68c7930f303023ee92411",
+      "bytes": 817,
+      "sha256": "e2fba7b30ee22afdb21e8411b6a18431da6efc9ec3ef55e2223481bf906f4376"
+    },
+    {
+      "path": "m05-consultation-core.ts",
+      "git_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06",
+      "bytes": 6942,
+      "sha256": "06fb7baa87227771ee1fe623be0ad68ec28d7956147ee6289a8bbc0d9c893f96"
+    },
+    {
+      "path": "m05-consultation-summary.ts",
+      "git_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+      "bytes": 19570,
+      "sha256": "81b44ddac543194c8194be7c7e6fc5a1cc080b2d4d954fdbb32fc7c2fd91d57a"
+    }
+  ],
+  "runtime": {
+    "device": "MacBook-Air.lan",
+    "python": "3.13.7",
+    "node": "v24.22.3",
+    "logical_cpus": 4,
+    "command": "bash run_all.sh",
+    "exit_code": 0
+  },
+  "executed": {
+    "m04": "full jarvis.hermes_document.document_result plus exact jarvis.memory page verification",
+    "m05": "exact current PR94 TypeScript core reader and summary parser; one synthetic fetch; loading->ready; path traversal and empty segment rejected",
+    "m06": "exact transfer and receipt modules plus manifest-verified upstream quote matcher; unknown authority refused; synthetic test callback yields UNKNOWN/no authority; page tamper, ungrounded quote and final revocation refused"
+  },
+  "fixture": {
+    "project": "r07synthetic",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "path": "docs/fixture.md",
+    "source_blob": "66f10e66ca4508dab768a6646533ba4c5110394d",
+    "source_sha256": "f1e638a4d3fcbb5cecc0df2bafba00cfb4979ae45e4d417d9976356b37ba1ae0",
+    "source_bytes": 32977,
+    "segment_count": 3,
+    "queries": [
+      "R07_COMPOSE_ALPHA",
+      "R07_COMPOSE_BETA",
+      "R07_COMPOSE_GAMMA"
+    ]
+  },
+  "artifact_hashes": {
+    "compose_m04.py": {
+      "bytes": 2786,
+      "sha256": "ebc46c8a085dc17452a64f7f826ac5110e301c39e06a0b877004546a912282c6"
+    },
+    "m05_compose.mjs": {
+      "bytes": 4075,
+      "sha256": "a283a5e1cf39b31781f936e6a05fc88d188bc21d437ee33ecdcf5a11037d009f"
+    },
+    "compose_m06.py": {
+      "bytes": 4630,
+      "sha256": "dc8739affc96c8df5eb05120069bbeba038a4ba0da5007a9781c8f4484099ca8"
+    },
+    "run_all.sh": {
+      "bytes": 151,
+      "sha256": "9bfb619caa016a96924bcc5157848ee837de77171824d8e02a31c619416be9b5"
+    },
+    "verify_pins.py": {
+      "bytes": 6862,
+      "sha256": "d6fb1bf3fd45368452d079f71ad88147215c00b4df89496bf48e251bb56323c6"
+    },
+    "fixture.json": {
+      "bytes": 80108,
+      "sha256": "aac677ca793227dafde405e742993faba7e2265a018b736c9652b78907a5224d"
+    },
+    "m05_result.json": {
+      "bytes": 1989,
+      "sha256": "4bbcd6b9f9f5f8aa022826ee90152c656790214c182aa72cf79d2999009c029b"
+    },
+    "m06_result.json": {
+      "bytes": 690,
+      "sha256": "71a3a4bf862f0db532b04dc8b5e82525dffb95e860d9c98361fb6284ae1326b6"
+    },
+    "green.log": {
+      "bytes": 866,
+      "sha256": "bf2c32d2f2a3f25411e260c8fb567a7e03b207dcc9c22daee5c8c6b126e6399d"
+    },
+    "red-run-1.log": {
+      "bytes": 466,
+      "sha256": "9d8f1bace38dba80770cd79600e240c710da4781e911a60166688535503889af"
+    },
+    "RECEIPT.md": {
+      "bytes": 6666,
+      "sha256": "e12ec0c2df096ce37af26780ea374127032d8d2be1a6d2f63b94c8594c89625b"
+    }
+  },
+  "limits": [
+    "M03 scope/status envelope is synthetic; no trusted origin or freshness established",
+    "M06 permissive callback is a test-only fixture, not controller authority",
+    "claim_status remains UNKNOWN and authority_granted remains false",
+    "no native Hermes registry, full JARVIS checkout, real transport, model, Oracle, Quant, iPhone, project or production runtime",
+    "PR94 remains OPEN/DRAFT; no merge or promotion"
+  ]
+}

@@ -1,0 +1,9 @@
+RUN 1 — 2026-12-16
+Command: bash run_all.sh
+M04:
+PASS_M04_FULL_MODULE_DOCUMENT_RESULT segments=3 queries=3 pages=3
+PASS_M04_PAGE_COVERAGE sha1=66f10e66ca4508dab768a6646533ba4c5110394d sha256=f1e638a4d3fcbb5cecc0df2bafba00cfb4979ae45e4d417d9976356b37ba1ae0 bytes=32977
+M05:
+TypeError: Cannot set property crypto of #<Object> which has only a getter
+Node v24.22.3
+Disposition: harness-only failure before M05 source execution; use Node's existing globalThis.crypto.
