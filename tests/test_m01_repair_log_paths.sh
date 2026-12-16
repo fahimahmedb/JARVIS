@@ -2,6 +2,7 @@
 set -Eeuo pipefail
 
 SCRIPT_PATH=${1:-deploy/oracle_m01_repair.sh}
+bash -n "$SCRIPT_PATH"
 source <(sed -n '/^prepare_run_dir()/,/^}/p' "$SCRIPT_PATH")
 
 tmp=$(mktemp -d)
@@ -15,7 +16,9 @@ run_dir=$(prepare_run_dir "$normal")
 [[ "$(stat -c '%a' "$run_dir")" == "700" ]]
 printf 'synthetic-only\n' > "$run_dir/oracle-m01r-stage.log"
 [[ "$(cat "$run_dir/oracle-m01r-stage.log")" == "synthetic-only" ]]
-printf 'PASS_NEW_BASE_PRIVATE_RUN_DIR\n'
+second_run_dir=$(prepare_run_dir "$normal")
+[[ "$second_run_dir" != "$run_dir" && -d "$second_run_dir" && ! -L "$second_run_dir" ]]
+printf 'PASS_NEW_BASE_PRIVATE_RUN_DIR_AND_UNIQUE_RUNS\n'
 
 # An existing directory symlink is rejected before a run directory is created.
 outside="$tmp/outside"
