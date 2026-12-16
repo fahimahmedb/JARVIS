@@ -1,0 +1,4 @@
+PASS tampered witness.py.gz.b64 rejected before execution; exit=2
+PASS tampered provenance_runner_v3.py rejected before execution; exit=2
+PASS tampered test_science_input_shape.py rejected before execution; exit=2
+TAMPER_TESTS=3/3

@@ -1,0 +1,23 @@
+PIN_OK witness.py.gz.b64 sha256=049c07837803d0a1419c5fc234ee77344799d9f0748610dbc440e83f03fe738b bytes=6968
+PIN_OK witness.py sha256=fe8ace013a9e05aefad4bc93a61f6b5de639e176d95e8be5274a64239fe82746 bytes=16311
+PIN_OK provenance_runner_v3.py sha256=935f4347ff794f5ed9e0559f8edce1d2695bc0ba9d65ddf39bc44b99cada73cf bytes=2711
+PIN_OK test_science_input_shape.py sha256=18c1c2188419afa9c3e580d520131a2c757807f3a27b59448169074a1929e24e bytes=1576
+MATERIALIZED_IN_FRESH_SCRATCH; Python 3.13.5
+test_dict_subclass_is_rejected_consistently (test_science_input_shape.DiscriminateInputShape.test_dict_subclass_is_rejected_consistently) ... ok
+test_list_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_list_model_is_controlled_rejection) ... ok
+test_none_after_valid_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_none_after_valid_model_is_controlled_rejection) ... ok
+test_none_as_first_model_is_controlled_rejection (test_science_input_shape.DiscriminateInputShape.test_none_as_first_model_is_controlled_rejection) ... ok
+test_valid_models_still_work_and_never_authorize_execution (test_science_input_shape.DiscriminateInputShape.test_valid_models_still_work_and_never_authorize_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+STRATEGY_SOURCE_FILE_GIT_BLOB 37b5a6e3e5b631ede7cb9b7160a07f8571165e9e
+STRATEGY_HELPERS_FRAGMENT_GIT_BLOB b87b73c18389157c0b8dd3d2f1ace903921c953e
+COMMITTED_TEST_FILE test_science_input_shape.py
+COMMITTED_TEST_GIT_BLOB 998177bdea81b9394afc038e593149516a89c6bc
+SOURCE_BASELINE_GIT_BLOB 71a281f1179d338ce9fe873266b0b865b94824fa
+SOURCE_CANDIDATE_GIT_BLOB 548e774afe5c9ec9e677b83931237bb3fd31220a
+RESULT=PASS committed_test_file=5/5
+PROCESS_EXIT=0
