@@ -1,0 +1,25 @@
+{
+  "runner_commit": "8694af904a2be608e6ed43c389c37cc4b959b556",
+  "runner_blob": "df1b72aefd07795a31b96fc6afaec2e8abf15b91",
+  "readback_exact": true,
+  "runtime": "V8 code mode; exact function object serialized and read back before invocation",
+  "clock": "UNKNOWN trusted timestamp",
+  "groups": 7,
+  "outcomes": [
+    "positive pair reconstruction",
+    "variable-size coherent marginals rejected for fixed k",
+    "global sums and Frechet pass, row mismatch rejected",
+    "exact exhaustive agreement",
+    "complement reconstruction and perturbation rejection",
+    "general k remains necessary-only",
+    "five malformed inputs rejected"
+  ],
+  "grid": {
+    "denominator": 4,
+    "laws": 126,
+    "feasible": 126,
+    "comparisons": 10710,
+    "accepted": 126
+  },
+  "scope": "synthetic exact scaled integers; no provenance, design adherence, variance or product gain"
+}
