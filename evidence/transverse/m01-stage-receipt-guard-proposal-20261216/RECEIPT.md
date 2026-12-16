@@ -57,3 +57,14 @@ git apply --check puis git apply ont également réussi sur un fixture contenant
 - Aucun code M01, branche M01, PR105, main ou ETAT modifié. Aucun merge, promotion, activation ou admission revendiqué.
 
 M01 reste propriétaire de l'implémentation, du test maintenu, de la qualification de la chaîne de staging et de toute décision d'intégration. Prochaine action proposée : examiner le patch sur son propre candidat, confirmer l'EUID du producteur, ajouter le test de régression au test maintenu et exécuter uniquement dans son scratch DEV autorisé. L'exécution du script complet et toute réparation Oracle restent PARK jusqu'aux admissions propres à cet effet.
+
+
+## Addendum — supersession par le candidat M01 (16 décembre 2026)
+
+M01 a publié son propre correctif sur m01/oracle-repair-stage-receipt-trust-20261216, HEAD 749dde7b078ea87f65cbfaa9e708955ec90a6d6a. Source courante blob 0b0f9df85358e13f1c2345301c7737cccec4d261 ; test courant blob 107f1154ad149661b7e248106378602973be2427.
+
+Ce candidat ajoute un préflight Bash et un lecteur Python alignés ; il exige désormais l'EUID exact du lecteur pour STAGE, STAGE/var et les quatre reçus, tandis que le parent immédiat peut être root ou EUID. Cette politique et ce correctif appartiennent à M01.
+
+Décision sur la présente branche : PARK_SUPERSEDED_BY_M01_CANDIDATE. Ne pas cherry-pick, recopier, merger ni intégrer proposed.patch. Le 10/10 PASS de ce reçu reste limité au helper autonome et au fragment source ; il ne qualifie pas le candidat M01.
+
+À la dernière lecture, le reçu et TEST.log M01 étaient encore épinglés aux anciens blobs et à l'ancienne règle root-or-caller ; finding transmis dans le commentaire #7757069567. M01 doit actualiser son reçu/log et exécuter son test maintenu sur le HEAD exact. Aucun code M01, PR105, main, ETAT, permission, STOP, service, Oracle ou Quant modifié par ce relais.
