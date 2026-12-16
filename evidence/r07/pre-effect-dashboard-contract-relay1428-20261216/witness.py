@@ -2,6 +2,7 @@
 No native callsite, no server, no credential, no project access or protected effect."""
 import ast
 import hashlib
+import html
 import json
 import re
 import sqlite3
@@ -89,7 +90,7 @@ with tempfile.TemporaryDirectory(prefix="r07-pre-effect-dashboard-fixture-", dir
         aa, ab = article(page,"PRE_EFFECT_FIXTURE"), article(page,"STOP_FIXTURE")
         assert "Statut enregistré : BLOCK" in aa and "Statut enregistré : BLOCK" in ab
         assert "UNKNOWN (motif absent ou non reconnu)" in aa and "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED" not in aa and "STOP_EFFECT_OUTCOME_UNKNOWN" not in aa
-        assert "STOP_EFFECT_OUTCOME_UNKNOWN" in ab and "issue de l'effet non établie" in ab
+        assert "STOP_EFFECT_OUTCOME_UNKNOWN" in ab and "issue de l'effet non établie" in html.unescape(ab)
         assert "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED" not in page
         assert 'Blocages/PARK<div class="num">2</div>' in page
         assert 'Tâches vérifiées<div class="num">0</div>' in page and 'Reçus<div class="num">0</div>' in page
