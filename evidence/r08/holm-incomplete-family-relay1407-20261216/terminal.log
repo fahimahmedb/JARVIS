@@ -1,0 +1,8 @@
+PRE_RUN_SOURCE_BLOB 14d07073b4cb86b7a223dc0e53cafb2f3b32b739
+PRE_RUN_RUNNER_BLOB 0d10a88f5c546097e3933423b71b1e1c1c1ec012
+PRODUCER_LOCAL_CLOCK_UTC 2026-12-16T13:21:20Z
+COMMAND python -I -B -S witness.py
+{"complete_families": 780, "completions": 11110, "configurations": 1554, "counterexample": {"execution_authorized": false, "lower": {"a": 0.03125}, "promotion": false, "raw": {"a": 0.03125, "b": null, "c": null, "d": null}, "status": "DESCRIPTIVE_INCOMPLETE", "upper": {"a": 0.125}}, "guards": 8, "python": "3.13.5", "source_sha256": "5153768a7b5fba51b2469d039669f978051fab5314fb64585fda5679d09aac42", "verdict": "PASS_SCOPE_DEV"}
+POST_RUN_SOURCE_BLOB 14d07073b4cb86b7a223dc0e53cafb2f3b32b739
+POST_RUN_RUNNER_BLOB 0d10a88f5c546097e3933423b71b1e1c1c1ec012
+EXIT 0
