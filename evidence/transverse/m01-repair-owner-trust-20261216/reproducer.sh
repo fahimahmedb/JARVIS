@@ -42,3 +42,28 @@ repo="$scratch/repo"
 outside="$scratch/outside"
 mkdir -m 755 "$repo" "$outside"
 mkdir -m 755 "$repo/var"
+chown nobody:nogroup "$repo/var"
+cd "$repo"
+printf 'IDENTITIES caller_uid=%s base_owner=%s base_mode=%s\n' "$(id -u)" "$(stat -c '%u:%g' var)" "$(stat -c '%a' var)"
+RUN_DIR="$(prepare_run_dir var)"
+printf 'GUARD_ACCEPTED run_dir=%s owner=%s mode=%s\n' "$RUN_DIR" "$(stat -c '%u:%g' "$RUN_DIR")" "$(stat -c '%a' "$RUN_DIR")"
+runuser -u nobody -- mv -- "$RUN_DIR" "$RUN_DIR.saved"
+runuser -u nobody -- ln -s -- "$outside" "$RUN_DIR"
+printf 'FOREIGN_OWNER_REPLACED_RUN_DIR target=%s\n' "$(readlink "$RUN_DIR")"
+printf 'SYNTHETIC-ONLY\n' | tee "$RUN_DIR/oracle-m01r-stage.log" >/dev/null
+[[ "$(cat "$outside/oracle-m01r-stage.log")" == "SYNTHETIC-ONLY" ]]
+printf 'TEE_TARGET_CONTENT=%s\n' "$(cat "$outside/oracle-m01r-stage.log")"
+printf 'PASS_COUNTEREXAMPLE_OWNER_MISMATCH_MODE_0755\n'
+
+# Control: same mode, but base owned by caller; foreign UID cannot replace run-dir.
+repo2="$scratch/repo2"
+mkdir -p -m 755 "$repo2/var"
+cd "$repo2"
+trusted_run=$(prepare_run_dir var)
+if runuser -u nobody -- mv -- "$trusted_run" "$trusted_run.foreign" 2>/dev/null; then
+    printf 'FAIL_TRUSTED_OWNER_REPLACED_RUN_DIR\n' >&2
+    exit 1
+fi
+[[ -d "$trusted_run" && ! -L "$trusted_run" ]]
+printf 'PASS_CONTROL_CALLER_OWNED_BASE_MODE_0755\n'
+printf 'RESULT=PASS_SCOPE_PRIVILEGED_OWNER_MISMATCH_COUNTEREXAMPLE_WITH_CONTROL\n'
