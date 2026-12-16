@@ -1,0 +1,44 @@
+ENV=Linux x86_64
+UID=0
+GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)
+Python 3.13.5
+SETPRIV=/usr/bin/setpriv
+SOURCE_GIT_BLOB=0b0f9df85358e13f1c2345301c7737cccec4d261
+TEST_GIT_BLOB=107f1154ad149661b7e248106378602973be2427
+COMMAND=bash tests/test_m01_stage_receipt_trust.sh deploy/oracle_m01_repair.sh
+PASS_CALLER_OWNED_STAGE_BASH
+PASS_CALLER_OWNED_STAGE_PYTHON
+PASS_BASH_REFUSED:root-owned-stage-under-uid1000
+PASS_PYTHON_REFUSED:root-owned-stage-under-uid1000
+PASS_ROOT_OWNED_STAGE_ROOT_CALLER_BASH
+PASS_ROOT_OWNED_STAGE_ROOT_CALLER_PYTHON
+PASS_FOREIGN_UID_MUTATED_STAGE_RECEIPT
+PASS_BASH_REFUSED:foreign-stage-owner
+PASS_PYTHON_REFUSED:foreign-stage-owner
+PASS_BASH_REFUSED:foreign-var-owner
+PASS_PYTHON_REFUSED:foreign-var-owner
+PASS_BASH_REFUSED:foreign-receipt-owner
+PASS_PYTHON_REFUSED:foreign-receipt-owner
+PASS_BASH_REFUSED:foreign-parent-owner
+PASS_PYTHON_REFUSED:foreign-parent-owner
+PASS_BASH_REFUSED:caller-owned-writable-parent
+PASS_PYTHON_REFUSED:caller-owned-writable-parent
+PASS_ROOT_STICKY_PARENT_STAGE
+PASS_ROOT_STICKY_PARENT_PYTHON
+PASS_BASH_REFUSED:group-writable-stage
+PASS_PYTHON_REFUSED:group-writable-stage
+PASS_BASH_REFUSED:group-writable-var
+PASS_PYTHON_REFUSED:group-writable-var
+PASS_BASH_REFUSED:group-writable-receipt
+PASS_PYTHON_REFUSED:group-writable-receipt
+PASS_BASH_REFUSED:stage-symlink
+PASS_PYTHON_REFUSED:stage-symlink
+PASS_BASH_REFUSED:var-symlink
+PASS_PYTHON_REFUSED:var-symlink
+PASS_BASH_REFUSED:receipt-symlink
+PASS_PYTHON_REFUSED:receipt-symlink
+PASS_BASH_REFUSED:receipt-over-4MiB
+PASS_PYTHON_REFUSED:receipt-over-4MiB
+RESULT=PASS_M01_STAGE_RECEIPT_TRUST_GUARD
+EXIT=0
+SHA256=d97a2f956e7e467d0d20cc655d19628d20bb58d2468edac7be5985b3fce4f9bd
