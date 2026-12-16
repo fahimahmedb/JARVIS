@@ -1,0 +1,24 @@
+PID 14029 — retained connector output, readback only
+[Reading last 10 lines (total: 20 lines)]
+
+PIN m03_fixture.py ddbf40d93cfe56c9cc89a59a81b10682e4604e7c 6584
+PASS_DERIVED_GRANT_COLD_WORKER_PAGE_5_GET
+PASS_SAME_BLOB_UNGRANTED_ALIAS_REFUSED_ZERO_GET
+PASS_WARM_WORKER_FIND_2_GET_EXACT_ORACLE
+PASS_OWNER_THREAD_STOP_DURING_WORKER_WARM_HEAD_QUARANTINE
+PASS_RESUME_ESCAPE_CLEANUP_SINGLE_LEASE_NO_RECEIPT
+AUDIT {"blocked": 0, "fixture_git": 24, "memory_git": 24}
+RESULT=PASS_SCOPE_M04_DERIVED_GRANT_WARM_WIRE_WORKER_5_OF_5
+WITNESS_EXIT=0
+WRAPPER_EXIT=0
+✅ Process completed with exit code 0 (runtime: 2.65s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
+
+PID 14656 — retained connector output, readback only
+[Reading last 1 lines (total: 1 lines)]
+
+SCRATCH_REMOVED=True
+✅ Process completed with exit code 0 (runtime: 0.28s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
