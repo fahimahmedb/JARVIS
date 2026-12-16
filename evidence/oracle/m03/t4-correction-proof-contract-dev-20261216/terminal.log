@@ -1,0 +1,35 @@
+COMMAND: python3 -I -S -B /tmp/t4-correction-proof-witness.py
+SOURCE: exact bytes fetched from branch witness.py and copied to isolated scratch
+WITNESS_GIT_BLOB_RECOMPUTED=7bc4e3238caed88fb3fa0f6f187b0ce2bd0005ce
+WITNESS_GIT_BLOB_REMOTE=7bc4e3238caed88fb3fa0f6f187b0ce2bd0005ce
+WITNESS_GIT_BLOB_MATCH=1
+PYTHON_VERSION=3.13.5
+EXIT=0
+STDOUT:
+PYTHON_VERSION=3.13.5
+TESTS=15
+RESULT=PASS
+SCOPE=synthetic T4 correction-proof contract only; fixed fixture run index, no JARVIS package/controller/SQLite/GitMemory/runtime/Oracle/Quant
+AUTHENTICITY_LIMIT=fixture run index is not an authenticated external trust source; product remains UNKNOWN/PARK
+PROCESS_EXIT=0
+STDERR:
+test_caller_cannot_supply_trusted_run_index (__main__.T4CorrectionProofFixture.test_caller_cannot_supply_trusted_run_index) ... ok
+test_correction_diff_must_bind_to_green_run (__main__.T4CorrectionProofFixture.test_correction_diff_must_bind_to_green_run) ... ok
+test_exact_red_green_oracle_proof_allows_one_retry (__main__.T4CorrectionProofFixture.test_exact_red_green_oracle_proof_allows_one_retry) ... ok
+test_global_stop_blocks_even_with_valid_proof (__main__.T4CorrectionProofFixture.test_global_stop_blocks_even_with_valid_proof) ... ok
+test_green_run_must_clear_the_same_failure_cause (__main__.T4CorrectionProofFixture.test_green_run_must_clear_the_same_failure_cause) ... ok
+test_missing_oracle_is_unknown (__main__.T4CorrectionProofFixture.test_missing_oracle_is_unknown) ... ok
+test_missing_red_run_is_unknown (__main__.T4CorrectionProofFixture.test_missing_red_run_is_unknown) ... ok
+test_no_retry_slot_blocks (__main__.T4CorrectionProofFixture.test_no_retry_slot_blocks) ... ok
+test_one_retry_is_consumed_once (__main__.T4CorrectionProofFixture.test_one_retry_is_consumed_once) ... ok
+test_oracle_must_bind_exact_green_evidence (__main__.T4CorrectionProofFixture.test_oracle_must_bind_exact_green_evidence) ... ok
+test_oracle_must_differ_from_producer_and_reviewer (__main__.T4CorrectionProofFixture.test_oracle_must_differ_from_producer_and_reviewer) ... ok
+test_red_and_green_must_use_the_same_fixture (__main__.T4CorrectionProofFixture.test_red_and_green_must_use_the_same_fixture) ... ok
+test_red_run_must_match_original_failure_cause (__main__.T4CorrectionProofFixture.test_red_run_must_match_original_failure_cause) ... ok
+test_reviewer_must_differ_from_producer (__main__.T4CorrectionProofFixture.test_reviewer_must_differ_from_producer) ... ok
+test_source_sha_change_alone_is_not_correction_proof (__main__.T4CorrectionProofFixture.test_source_sha_change_alone_is_not_correction_proof) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
