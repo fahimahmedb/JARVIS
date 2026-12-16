@@ -42,3 +42,16 @@ This is a test-policy counterexample only. No systemd manager, `systemd-analyze`
 No PR branch, main service file, timer, host unit, service, process, permission, token, secret, quota, STOP, deployment or activation was changed. No Oracle/Quant access or runtime test was performed. The only new execution was the isolated local policy-predicate reproduction above.
 
 Primary documentation: https://www.freedesktop.org/software/systemd/man/latest/systemd.unit
+
+
+## Follow-up: systemd parser acceptance of the counterexample
+
+A second isolated scratch check used systemd 257 (257.9-1~deb13u1). The synthetic JARVIS unit contained all three lines:
+
+```ini
+After=quant-local-model.service
+Requisite=quant-local-model.service
+Requires=telemetry.service quant-local-model.service
+```
+
+Synthetic `quant-local-model.service` and `telemetry.service` units were supplied. `systemd-analyze verify --man=no` returned exit 0: `SYSTEMD_ANALYZE_VERIFY_LIST_VALUED_REQUIRES=PASS`. No `systemctl`, manager transaction, service start/stop, host, Oracle, model or Quant unit was invoked. This confirms the list-valued bypass is valid systemd unit syntax; it still does not demonstrate a runtime activation on Oracle.
