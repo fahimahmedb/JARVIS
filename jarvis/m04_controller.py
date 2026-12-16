@@ -6,6 +6,7 @@ Never instantiate this context in AIAgent or expose it to model/tool arguments.
 """
 from contextlib import contextmanager
 from threading import Event
+from typing import Protocol
 
 from .core import Refusal
 from .github_document import GhReadOnlyGet, GitHubDocumentReader
@@ -74,3 +75,39 @@ def guarded_document_controller(*, repo, grant, gh, home, token,
         # not claimed to be securely erased.
         reader = None
         transport = None
+
+class _M03LeaseScope(Protocol):
+    """Structural contract of the in-process M03 LeaseScope handle."""
+
+    project: str
+
+    def is_running(self) -> bool: ...
+
+
+@contextmanager
+def guarded_document_controller_from_lease_scope(
+        *, repo, grant, gh, home, token, max_calls, wall_seconds,
+        lease_scope: _M03LeaseScope, timeout=12.0):
+    """Consume the project-bound M03 lease scope through the existing M04 latch.
+
+    The caller must obtain lease_scope from trusted M03 Store.scope_for_lease()
+    using grant.project as expected_project. This adapter checks the exposed
+    project and poll contract; it does not authenticate object provenance or
+    make remote effects atomic with STOP/lease expiry.
+    """
+    if type(grant) is not DocumentGrant:
+        raise Refusal("DOCUMENT_CONTROLLER_CONFIG_INVALID")
+    try:
+        scope_project = lease_scope.project
+        is_running = lease_scope.is_running
+    except Exception:
+        raise Refusal("DOCUMENT_CONTROLLER_SCOPE_INVALID") from None
+    if (type(scope_project) is not str or scope_project != grant.project
+            or not callable(is_running)):
+        raise Refusal("DOCUMENT_CONTROLLER_SCOPE_INVALID")
+
+    with guarded_document_controller(
+            repo=repo, grant=grant, gh=gh, home=home, token=token,
+            max_calls=max_calls, wall_seconds=wall_seconds,
+            is_running=is_running, timeout=timeout) as result:
+        yield result
