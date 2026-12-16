@@ -23,3 +23,10 @@ PASS_MAINTAINED_TEST_SNIPPET_SYNTAX_AND_ELF_MAGIC
 
 Scope: copied source-fragment witness with synthetic ELF files in a temporary directory; no GH executable execution, Popen, network, token or project read.
 NOT EXECUTED: the maintained unittest file, full package/M04 suite, native Hermes, Oracle ARM64 runtime, binfmt_misc inspection, dynamic dependency closure, real credential handoff or promotion.
+
+Supplemental architecture-map simulation — CPython 3.13.5:
+PASS_AARCH64_MAPPING_AND_UNKNOWN_ARCH_FAIL_CLOSED
+simulated_aarch64_main_loader=ACCEPT
+unknown_architecture=REFUSE
+
+Limit: os.uname was mocked for the synthetic AArch64 mapping check; this is not an ARM64 runtime test.
