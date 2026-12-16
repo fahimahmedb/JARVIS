@@ -1,0 +1,53 @@
+{
+  "original_blob": "2403e7a40f622eb6cf932a29854b9a19dd043fb3",
+  "challenge_commit": "7769ff93f36accdbfae7379b8ac307abedc58401",
+  "witness_commit": "60062a4124fee6fcfdc2ba64159d4306ab28710b",
+  "witness_blob": "26c26a4b3e9d7c9f36ba24610264422af6fc3f2f",
+  "source_text_equal_before_execution": true,
+  "one_guard_replacement_verified": true,
+  "execution": "V8 functions isolated invocation; no OS process or model",
+  "status": "PASS",
+  "patterns": 36,
+  "groups": 9138,
+  "oracle_completions": 99186,
+  "checks": 36602,
+  "reversals": 27,
+  "invalid_rejected": 18,
+  "marginal_maxima_counterexample": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "unknown_single": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "complete": [
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "sparse_and_undefined_rejected": 3
+}
