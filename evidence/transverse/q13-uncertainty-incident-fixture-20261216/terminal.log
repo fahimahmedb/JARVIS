@@ -1,0 +1,16 @@
+$ uname -s; uname -m
+Linux
+x86_64
+$ python3 --version
+Python 3.13.5
+$ python3 -I -S -B witness.py
+Q13 synthetic incident scenarios: 14/14
+Assertions: 99/99 PASS
+STOP preserved in every case: PASS
+Quant data access absent in every case: PASS
+Independent work continues in every blocked/allowed case: PASS
+No global quiescence claim: PASS
+Mitigation remains fixture-only; root cause and RESOLVED remain unclaimed: PASS
+No JARVIS runtime, host, service, network, Oracle, Quant, credential, or project was accessed.
+$ echo EXIT=$?
+EXIT=0
