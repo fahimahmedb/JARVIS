@@ -1,0 +1,10 @@
+INITIAL HARNESS ATTEMPT (not counted as a product failure)
+COMMAND: python3 -I -S -B witness.py
+RESULT: FAIL after the first eight assertions passed
+TRACEBACK:
+  File "witness.py", line 406, in <module>
+    restricted.claim_document_scope(DocumentGrant("p2"))
+Refusal: DOCUMENT_PROJECT_NOT_ADMITTED
+CAUSE: the harness evaluated the expected-refusal expression while constructing the argument to expect_refusal; the expected M03 refusal therefore occurred outside the capture block.
+CORRECTION: captured the M03 refusal directly, then separately tested M04's empty-claim refusal. No source pin, product code or acceptance criterion changed.
+FINAL EXECUTION: see terminal.log; exit code 0, 11/11 assertions PASS.
