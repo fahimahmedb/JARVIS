@@ -1,0 +1,2 @@
+node --check path-contract.test.mjs
+node --check path-contract.test.mjs: exit 0

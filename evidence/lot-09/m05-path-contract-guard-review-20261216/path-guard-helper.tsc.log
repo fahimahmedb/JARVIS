@@ -1,0 +1,2 @@
+tsc --noEmit --strict --target ES2022 path-guard-helper.ts
+tsc --noEmit --strict --target ES2022: exit 0
