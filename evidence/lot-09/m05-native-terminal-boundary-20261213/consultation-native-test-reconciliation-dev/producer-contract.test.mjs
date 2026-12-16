@@ -27,7 +27,7 @@ test('129 Unicode code points fail closed', () => {
 })
 
 test('control characters and unpaired surrogates fail closed as query literals', () => {
-  for (const q of ['a\\nb', '\\u0000x', '\\ud800x']) {
+  for (const q of ['a\nb', '\u0000x', '\ud800x']) {
     const d = withFirstQuery(q)
     assert.deepEqual(summarizeProjection(d), {kind:'unknown'})
     assert.equal(canDiscloseProjection(d), false)
