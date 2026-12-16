@@ -56,7 +56,7 @@ class ExecutableIntegrityTests(unittest.TestCase):
     def test_private_executable_accepted(self):
         self.assertEqual(self.transport(self.safe_exe)._remaining, 1)
 
-    def test_foreign_owned_shebang_interpreter_refused_before_spawn(self):
+    def test_shebang_script_refused_before_spawn(self):
         tmp = Path(tempfile.gettempdir())
         if (os.getuid() != 0 or not hasattr(os, "lchown")
                 or not (tmp.stat().st_mode & stat.S_ISVTX)):
@@ -65,10 +65,10 @@ class ExecutableIntegrityTests(unittest.TestCase):
         script = self.root / "gh-script"
         interpreter.unlink(missing_ok=True)
         try:
-            interpreter.write_text("#!/bin/sh\\nexit 0\\n")
+            interpreter.write_text("#!/bin/sh\nexit 0\n")
             interpreter.chmod(0o755)
             os.lchown(interpreter, 65534, 65534)
-            script.write_text(f"#!{interpreter}\\n")
+            script.write_text(f"#!{interpreter}\n")
             script.chmod(0o700)
             self.assert_refused_before_spawn(script)
         finally:
