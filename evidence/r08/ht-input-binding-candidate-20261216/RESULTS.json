@@ -1,0 +1,29 @@
+{
+  "runner_commit": "58c918f85ebbf5266c168fde06a734144348d0c3",
+  "runner_blob": "87be90feb41482f9678d57efb44ff3145cd647e8",
+  "groups": [
+    "1 order and pair orientation stable",
+    "2 zero-outcome probability mutation binds separately",
+    "3 equivalent fractions normalize",
+    "4 absent versus empty and changed pair distinct",
+    "5 opaque ID case preserved",
+    "6 invalid/duplicate inputs refused"
+  ],
+  "pass": 6,
+  "negative_cases": 6,
+  "pins": [
+    {
+      "name": "INPUT_A.json",
+      "commit": "b12c3b066d6800f23def62d244893cbc65671623",
+      "blob": "34bde5f8732518622f0555cf7de0a333866bd240"
+    },
+    {
+      "name": "INPUT_B.json",
+      "commit": "2c5f55f5cbaa95c6cb709f9cfa2cf532b8150bbf",
+      "blob": "6dfabbb7ae3fadcb60ddf3595e0c3c0a3cdc2e3b"
+    }
+  ],
+  "readback": "source and 2 inputs matched exact bytes as text",
+  "execution": "synchronous ECMAScript/V8, direct witness() returned normally",
+  "timestamp": "UNKNOWN"
+}
