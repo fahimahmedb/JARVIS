@@ -1,0 +1,23 @@
+M03 S02/T2 dynamic HEAD source challenge
+Base main: ff0c245efc52ba186ef590180c3d8ddd8d38bea1
+Sources:
+- memory.py 74fe8113f3512d58450d3342d33ed8cdaebd8d56
+- supervisor.py d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea
+- core.py c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601
+- PR99 supervisor.py 6edd1cd59e49543017f0b1bbe549cd4fc2d7c4de
+- PR106 core.py 4d34003bc6218bf993a6ebe2a93743733f6a1cf5
+
+Assertions executed against exact GitHub-returned source bodies in the current tool session:
+A1 manifest has only seven task fields: PASS
+A2 snapshot rejects extra task keys: PASS
+A3 existing PENDING/LEASED fast path precedes memory.snapshot: PASS
+A4 cycle calls Store.run_once after admit_next: PASS
+A5 Store.claim has no dependency predicate: PASS
+A6 expired lease may return to PENDING before selection: PASS
+A7 PR99 retains the same fast path and cycle call: PASS
+A8 PR106 Store.claim body equals main byte-for-byte: PASS
+RESULT: 8/8 PASS
+
+This was a source-level assertion run in the current tool session.
+No shell process, OS exit code, package test, runtime, Oracle or Quant execution is claimed.
+No source, product, PR, permission, quota, STOP, service, cost or activation changed.
