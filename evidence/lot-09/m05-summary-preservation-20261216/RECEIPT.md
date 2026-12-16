@@ -43,3 +43,9 @@ The first published `run.log` blob `188ddafaa0e2989afa72966f12b100da053dd46c` in
 After publication, main advanced to `488a80de47675f3c0417a439c7649a3936df4e3b` (ETAT blob `60a5cd4da04e7f121ec2d0b432bde04a0c236009`). The three commits since this branch's exact base `965fd532576aacb581225a3f67f13af385ddea27` modify only `ETAT.md` (+13/-0). Branch comparison is 2 ahead / 3 behind; no parser, fixture, M05 DOM test or product path changed. Decision: `NO_REBASE_REQUIRED_EVIDENCE_ONLY_BRANCH`; no rebase or merge performed.
 
 The current ETAT also records Quant state as `UNKNOWN` and C2 as `STOP / NON_EXECUTED`. This lot made no host/service read and does not claim that Quant services remained unchanged.
+
+## Latest canonical reconciliation
+
+A further read of main found `cdb380437c373daea4896c822f0574681f5c49ec`, ETAT blob `8204a09578ecf3001e8a1cb75dbd47b4f0ae49cc`. Since this branch's base `965fd532576aacb581225a3f67f13af385ddea27`, main is 5 commits ahead / 0 behind and changes only `ETAT.md` (+14/-0). This branch remains evidence-only and requires no rebase; no M05 source or test pin changed.
+
+The latest ETAT keeps all four M05 BLOCKs unchanged and records C2 as `STOP / NON_EXECUTED`. Quant's current state is `UNKNOWN`; this lot did not inspect or mutate host services.
