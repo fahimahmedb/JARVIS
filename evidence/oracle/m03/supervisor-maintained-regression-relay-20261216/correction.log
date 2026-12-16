@@ -1,0 +1,21 @@
+SCOPE=LOCAL_SYNTHETIC_TEST_FIX_ONLY
+original 5ee95fe0075f900a2ac626f638e7cb4040e69608
+corrected a441c45383de05fb3deb4f878bd7734161906476
+--- original/test_supervisor.py	2026-12-16 12:38:48.311216411 +0000
++++ tests/test_supervisor.py	2026-12-16 12:38:48.335968317 +0000
+@@ -191,7 +191,7 @@
+         self.assertIs(callback(), True)
+         self.store.stop("alpha")
+         self.assertIs(callback(), False)
+-        self.store.resume("alpha")
++        self.store.stop("alpha", value=False)
+         self.assertIs(callback(), False)
+ 
+     def test_claim_document_scope_rejects_untrusted_grant_or_memory(self):
+test_claim_document_scope_claims_only_grant_project_and_returns_callback (test_supervisor.SupervisorTests.test_claim_document_scope_claims_only_grant_project_and_returns_callback) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.178s
+
+OK
+EXIT=0
