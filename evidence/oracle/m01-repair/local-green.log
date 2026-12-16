@@ -1,8 +1,0 @@
-test_model_refusal_stops_one_wake_not_idle (test_gptoss_contract.GPTOSSContractTests.test_model_refusal_stops_one_wake_not_idle) ... ok
-test_short_choice_schema_and_mapping (test_gptoss_contract.GPTOSSContractTests.test_short_choice_schema_and_mapping) ... ok
-test_strict_choice_no_fallback (test_gptoss_contract.GPTOSSContractTests.test_strict_choice_no_fallback) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 2.027s
-
-OK

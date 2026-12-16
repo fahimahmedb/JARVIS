@@ -1,2 +1,0 @@
-# L07A — stratégie
-Deux processus Python réels, ouverture DB séparée et barrière de départ ; scopes distincts puis chevauchants. Tester rôles/grants invalides, capacités distinctes dans un projet, bail hors scope conservé, STOP. Relire journaux LEASED et reçus, vérifier uniques et aucun PARK induit. Ne pas prétendre avoir testé des agents IA ou OS différents. Suite entière après changement du claim.

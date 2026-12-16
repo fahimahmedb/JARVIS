@@ -1,3 +1,0 @@
-Hypothese: variation de prix apres un evenement.
-Statut: DESIGN_ONLY.
-Aucun test economique execute.

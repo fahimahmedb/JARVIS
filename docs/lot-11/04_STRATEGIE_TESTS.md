@@ -1,2 +1,0 @@
-# L11A — stratégie
-Serveur loopback factice envoie fragments réguliers sous timeout socket ; transport enfant doit terminer à deadline murale sans fallback. Rejouer 10 tests L03A. Canari sandbox-exec sur Mac : même script fixe hors/dans sandbox, données temporaires synthétiques, socket local ; relever code de sortie et booleans, ne jamais affirmer PASS si une permission autorisée manque ou interdite réussit. Rejouer suite complète. L11B demeure non qualifié.

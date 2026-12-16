@@ -1,9 +1,0 @@
-M03_M06_HANDOFF clean {'verdict': 'CLEAR_COMPARISON_ONLY', 'issues': [], 'reconcile_task_ids': [], 'tasks': 4, 'runs': 1, 'resume_authorized': False}
-OWN_GPG_AGENT_CLEANUP clean 0
-M03_M06_HANDOFF interrupted {'verdict': 'BLOCK', 'issues': [], 'reconcile_task_ids': ['new'], 'tasks': 4, 'runs': 2, 'resume_authorized': False}
-OWN_GPG_AGENT_CLEANUP interrupted 0
-M03_M06_HANDOFF missing_attachment REFUSED_BEFORE_ARCHIVE
-OWN_GPG_AGENT_CLEANUP missing_attachment 0
-M03_M06_HANDOFF post_transfer_tamper {'verdict': 'BLOCK', 'issues': ['ATTACHMENT_BYTES_CHANGED:1'], 'reconcile_task_ids': [], 'tasks': 4, 'runs': 1, 'resume_authorized': False}
-OWN_GPG_AGENT_CLEANUP post_transfer_tamper 0
-PASS_F24_M03_M06_HANDOFF=4/4

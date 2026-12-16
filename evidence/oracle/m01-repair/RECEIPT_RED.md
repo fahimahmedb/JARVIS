@@ -1,5 +1,0 @@
-# M01 — verdict réel OWNER, 2026-12-12
-Release dc8309a14c21968cbd645cd1a080ffbfe6e7a050, /home/ubuntu/jarvis-stage.Xoc7PRW7.
-Source : transcript terminal OWNER transmis après exécution. SHA des poids PASS (f3a19b894d725229f57a80d28014ee6ad3543bcfcd5dd4496f7b3599e169d240), PID 790 / loopback 8080, tests ARM 84/84 en 17.003s, gouvernance PASS, workers quiescents.
-4 appels réels, tous INVALID_PROPOSAL_FIELDS (78.470, 44.764, 44.618, 44.558 secondes, médiane 44.691). Même catalogue b445a68f615d26f3d8d10b3b3116bde87c1e915930a41d6b9a85e917070e95d1. 0 tâches vérifiées, 0 reçu. Assertion E2E échouée. QUANT_TIMER_RESTORED, STAGE_EXIT=1.
-M02 release 87e2f4f85a39a6e03ad3da677666797826acf3cf : BLOCK_M01_RECEIPT, M01_GATE_MISSING:PASS_REAL_MODEL_SYNTHETIC_PIPELINE ; aucune inférence M02. La réponse brute M01 n'est pas conservée : forme exacte UNKNOWN. Ne pas traiter erreur de schéma comme preuve d'incapacité générale du modèle. La répétition du même refus quatre fois est un défaut distinct du scheduler de recette.

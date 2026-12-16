@@ -1,9 +1,0 @@
-Source exact GitHub commit d00c6e9b414171df5ad04dff1cd30f4418b2e358 blob876704a4fc8f733312dc3bd224f52d2f6146b3d4
-Process started with PID 26085 (shell: /bin/zsh)
-Initial output:
-{"api_seconds": 84.984, "first_prefill_tps": 13.65357966202893, "fixture_sha256": "42972842d7fe14b8ffec1325cf50f92ad8cd898d8330364ea011e40e4da6fc64", "marker": "PASS_SCOPE_M02_MAC_RECEIPT_METRICS_ONLY", "scope": "committed DEV log read-only; not QA authentication or inference", "second_cached": 871, "second_prompt": 954}
-
-✅ Process 26085 has finished execution
-
-[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]
-No inference or permanent Mac dependency; not independent reviewer.

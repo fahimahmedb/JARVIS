@@ -1,9 +1,0 @@
-PILOTE OWNER F24 | donnees synthetiques | hors production
-INTEGRITE_BUNDLE=7/7
-ROUNDTRIP nominal result True calls 1 PASS
-WARNING: Could not snapshot kanban/boards/b/metadata.json: [Errno 5] synthetic failure
-ERROR: Strict snapshot refused incomplete inventory: missing=['kanban/boards/b/metadata.json'] extra=[]
-ROUNDTRIP failed_capture_recover_previous result True calls 1 PASS
-ROUNDTRIP tampered_transfer result False calls 0 PASS
-PASS_F24_SYNTHETIC_NON_DB_ROUNDTRIP=3/3
-PILOT_OWNER_PASS=3/3 | aucun projet reel, aucun service, aucun modele

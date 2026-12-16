@@ -1,5 +1,0 @@
-Source c0531bebe7be0f7ee15bdc263f6bf1194a27c205 blob9915f0166dcf2ce071934efd09fc3cf40903a6bc, reference c636fa79428aa78c92696d54c00f0c9d96d6f041 blob1b3de15cbc139af4231f41b84dd816100250bad7
-Process started with PID 25054 (shell: /bin/zsh)
-PASS_SCOPE_M02_REFERENCE_NATIVE_ADAPTER_OFFLINE 12 19600c1080bf05ad2ccc9a78aafd127de7c66cae4bd68dd1dbe9b57d6fa387e4
-Process finished execution on MacBook-Air.lan.
-10 cases: reference, candidate A/B/PARK, null candidate, unexpected path, wrong boolean type, reversed IDs, oversized note, non-object. Registry double: explicit registration override=false, collision refusal. No model or live native registry in this test.

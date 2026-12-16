@@ -1,2 +1,0 @@
-# L04A — stratégie
-Créer de vrais dépôts Git synthétiques temporaires avec commits et manifeste. Vérifier SHA/blobs, ignorer working tree, drift main, source hash, scope projet, doublons, symlink, alternates, promisor/config externe, taille, source absente. Comparer HEAD et status avant/après lecture nominale. Aucun vrai projet, réseau ou écriture par l'adaptateur ; créations des fixtures par le harnais de tests seulement.

@@ -1,6 +1,0 @@
-# JARVIS — staging Hermes sur Oracle
-Ce répertoire prépare l'intégration native, pas un second moteur.
-- upstream-reference/ : 14 répertoires récupérés au SHA upstream et licence ; ne pas charger ni exécuter en bloc.
-- oracle_acquire.sh : script OWNER, cible Oracle uniquement ; source-only ou source-and-qwen. Récupère source Hermes 1.0.2, uv ARM et éventuellement Qwen text-only, vérifie identité, n'installe ni n'active rien. Aucune suppression, aucun changement de timer Quant, aucune clé copiée. L'espace est contrôlé avant et entre acquisitions mais git fetch n'a pas de quota disque dur.
-- tools/prepare_hermes_profiles.py (racine JARVIS) : produit hors ligne 8 profils natifs, avec provenance ; non actifs, aucun secret.
-Le paquet de transfert se construit depuis Git exact. Installer Hermes seulement après acquisition et vérification, sous utilisateur dédié non-sudo, sans gateway (flags upstream --commit <sha> --non-interactive --skip-browser --skip-computer-use --no-gateway-service). Ne pas lancer l'installateur en compte ubuntu administrateur. Python 3.14 officiel requis, ne pas forcer 3.12. Exécuter le scénario BA P0 sur Oracle avant de promouvoir un modèle, puis importer les profils et activer les outils individuellement.

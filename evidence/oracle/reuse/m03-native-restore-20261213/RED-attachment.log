@@ -1,3 +1,0 @@
-SOURCE_BYTES b'proof-A-0001' TARGET_BYTES b'proof-B-0001' SIZE 12
-VERDICT {'verdict': 'CLEAR_COMPARISON_ONLY', 'issues': [], 'reconcile_task_ids': [], 'tasks': 4, 'runs': 1, 'resume_authorized': False}
-RED_ATTACHMENT_SAME_SIZE_FALSE_CLEAR_CONFIRMED (prior comparator checks rows only)

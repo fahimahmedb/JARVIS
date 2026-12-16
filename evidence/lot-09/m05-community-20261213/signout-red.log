@@ -1,4 +1,0 @@
-Traceback (most recent call last):
-  File "/tmp/m05-community/m05_native_signout_probe.py", line 21, in <module>
-    from websockets.asyncio.server import serve
-ModuleNotFoundError: No module named 'websockets'

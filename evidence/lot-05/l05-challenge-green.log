@@ -1,7 +1,0 @@
-test_challenge_failed_cache_publication_leaves_no_final_file (test_supervisor.SupervisorTests.test_challenge_failed_cache_publication_leaves_no_final_file) ... ok
-test_challenge_single_field_origin_corruption_refused (test_supervisor.SupervisorTests.test_challenge_single_field_origin_corruption_refused) ... ok
-
-----------------------------------------------------------------------
-Ran 2 tests in 1.189s
-
-OK

@@ -1,6 +1,0 @@
-PID=528 PYTHON=3.13.5 SCOPE=STRUCTURAL_TEST_DISCOVERY_ONLY
-baseline: total=140 distinct=108 duplicate_executions=32 fixture_identity=5/5
-candidate: total=108 distinct=108 duplicate_executions=0 fixture_identity=5/5
-PASS 108 distinct IDs preserved; 7 inherited cache tests preserved; 32 redundant executions removed; 5/5 fixture class identities per mode
-FUNCTIONAL_TEST_BODIES_EXECUTED=0; product code not imported; projected declarations only
-PROCESS_EXIT=0
