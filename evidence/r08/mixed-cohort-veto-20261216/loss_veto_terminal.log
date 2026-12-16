@@ -1,0 +1,26 @@
+COMMAND: python3 -I -B -S loss_veto_regression.py
+RUNTIME: CPython 3.13.5
+EXIT_CODE: 0
+--- STDOUT ---
+PYTHON 3.13.5
+PIN learning.pyfrag b309c414a7574c3353586c3f979a07d4dd4b4063
+PIN evidence.pyfrag 2017400e576fdba875828985c008c2f082e07ab8
+PIN strategy.pyfrag b87b73c18389157c0b8dd3d2f1ace903921c953e
+PIN learning_loss_veto.pyfrag 381a81fa8eada5d6c38cd30c004152b84f529ff2
+PATCH_SCOPE=validate_p_eligibility_only; evidence_and_strategy_unchanged
+BASELINE_LOSS_VETO_NUMERIC_P REPRODUCED
+CRITICAL_VETO_NO_P_RETAINED PASS
+CANDIDATE_LOSS_VETO_NO_P PASS
+VALID_WIN_P_VALUE_PRESERVED PASS
+SUMMARY loss_veto=4/4; valid_win_preserved=PASS; promotion=False
+LIMITATION=synthetic DEV only; independent/frozen are fixture inputs, not custody proof
+--- STDERR ---
+test_baseline_loss_veto_reproduces_numeric_conditional_p (__main__.LossVetoRegression.test_baseline_loss_veto_reproduces_numeric_conditional_p) ... ok
+test_candidate_critical_veto_remains_without_p (__main__.LossVetoRegression.test_candidate_critical_veto_remains_without_p) ... ok
+test_candidate_loss_veto_suppresses_conditional_p (__main__.LossVetoRegression.test_candidate_loss_veto_suppresses_conditional_p) ... ok
+test_candidate_valid_win_retains_same_conditional_p (__main__.LossVetoRegression.test_candidate_valid_win_retains_same_conditional_p) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.026s
+
+OK
