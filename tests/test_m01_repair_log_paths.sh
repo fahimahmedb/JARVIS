@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 SCRIPT_PATH=${1:-deploy/oracle_m01_repair.sh}
 bash -n "$SCRIPT_PATH"
-source <(sed -n '/^prepare_run_dir()/,/^}/p' "$SCRIPT_PATH")
+source <(sed -n '/^require_private_dir()/,/^}/p; /^prepare_run_dir()/,/^}/p' "$SCRIPT_PATH")
 
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
@@ -19,6 +19,40 @@ printf 'synthetic-only\n' | tee "$run_dir/oracle-m01r-stage.log" >/dev/null
 second_run_dir=$(prepare_run_dir "$normal")
 [[ "$second_run_dir" != "$run_dir" && -d "$second_run_dir" && ! -L "$second_run_dir" ]]
 printf 'PASS_NEW_BASE_PRIVATE_RUN_DIR_AND_UNIQUE_RUNS\n'
+
+# Existing bases writable by group/others are refused; non-writable 0755 is allowed.
+for mode in 0770 0777 1777; do
+    writable="$tmp/writable-$mode"
+    mkdir "$writable"
+    chmod "$mode" "$writable"
+    if run_dir=$(prepare_run_dir "$writable" 2>/dev/null); then
+        echo "FAIL_WRITABLE_BASE_ACCEPTED=$mode" >&2
+        exit 1
+    fi
+    printf 'PASS_WRITABLE_BASE_REFUSED=%s\n' "$mode"
+done
+readable="$tmp/readable-base"
+mkdir "$readable"
+chmod 0755 "$readable"
+readable_run=$(prepare_run_dir "$readable")
+[[ -d "$readable_run" && "$(stat -c '%a' "$readable_run")" == 700 ]]
+printf 'PASS_READABLE_NONWRITABLE_BASE_ACCEPTED\n'
+
+# The stage directory and its var input directory are checked independently.
+stage="$tmp/stage"
+mkdir -p "$stage/var"
+chmod 0777 "$stage"
+if require_private_dir "$stage" 2>/dev/null; then
+    echo "FAIL_STAGE_PARENT_WRITABLE_ACCEPTED" >&2
+    exit 1
+fi
+chmod 0700 "$stage"
+chmod 0777 "$stage/var"
+if require_private_dir "$stage/var" 2>/dev/null; then
+    echo "FAIL_STAGE_VAR_WRITABLE_ACCEPTED" >&2
+    exit 1
+fi
+printf 'PASS_STAGE_AND_STAGE_VAR_WRITABLE_REFUSED\n'
 
 # An existing directory symlink is rejected before a run directory is created.
 outside="$tmp/outside"
