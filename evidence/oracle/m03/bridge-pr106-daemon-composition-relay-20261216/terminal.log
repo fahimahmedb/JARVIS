@@ -1,0 +1,25 @@
+ENV 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)] 3.50.4 macOS-12.7.6-x86_64-i386-64bit-Mach-O
+INPUT jarvis/__init__.py 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 7bc31157336cfc13b74850691b40743e52c562d9b44ef785c295d6e4a97611c2
+INPUT jarvis/__main__.py 2e24af83ac209bdfbdd5d7f806b087bcc80f272b 5978c7ec2ae0bdb05bad08c9272a9903ec48e3cef71cb22fae65f2c23495e437
+INPUT jarvis/core.py 8d94f837c7c40f39e9478fda6715012883c5c6fe 8f10649a4a388a9a1f767f4a09d8215c1e665176057837abc9e5de27ce9ed2b0
+INPUT jarvis/daemon.py e96c5e6f9fbbaab1dc9305a830b77d3122fa0169 143f1d594677800a57bebdf8e8b4c022360e24448006a1119f07796da376204d
+INPUT tests/test_daemon.py 25332a4771cedabe52c616ff0f85a013097915fb 4ef4c6029880d0093ac9a57aac70147a78ee2d5e7cfcc1b9b2ba851919cdce2e
+INPUT PR106 core 4d34003bc6218bf993a6ebe2a93743733f6a1cf5 b0f68c0d813648da9b8937634910dba4f50d350ac94673ffdd2e6896af9e4171
+COMBINED_CORE c6aae2733e9ed87d83a8399b0289ae9362a8f5b2 788ecbf1c8c9269a9a684b3c45b8cd0f3cb2b83926e67963fb6fb12f029e82b8
+CHALLENGE 1a5b2fd4bccb90a0e64db8061e0bd6a909f71b98 4645c73671cd9ed8d50fddf0b8260590dbe7c1bcb4110c6dc1aad6289d50d542
+test_detached_client_exits_before_new_work (test_daemon.DaemonTests.test_detached_client_exits_before_new_work) ... ok
+test_empty_queue_bounded_no_mutation (test_daemon.DaemonTests.test_empty_queue_bounded_no_mutation) ... ok
+test_invalid_database_fails_closed (test_daemon.DaemonTests.test_invalid_database_fails_closed) ... ok
+test_kill_with_active_lease_and_actual_expiry (test_daemon.DaemonTests.test_kill_with_active_lease_and_actual_expiry) ... ok
+test_project_stop_other_progress_and_signal (test_daemon.DaemonTests.test_project_stop_other_progress_and_signal) ... ok
+test_singleton_and_global_stop (test_daemon.DaemonTests.test_singleton_and_global_stop) ... ok
+test_quarantined_lease_never_reclaimed_by_daemon (challenge.CombinedDaemonTests.test_quarantined_lease_never_reclaimed_by_daemon) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.748s
+
+OK
+SUMMARY 7 failures 0 errors 0
+
+EXIT 0 FIXTURE_REMAINDERS 0
+SCRATCH_REMOVED True
