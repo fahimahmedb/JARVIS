@@ -1,0 +1,51 @@
+{
+  "cases_per_window": 1000,
+  "date": "2026-12-16",
+  "decision_criteria": {
+    "max_A_brier_drift": 0.01,
+    "max_pooled_brier_drift": 0.03,
+    "max_pooled_risk_drift": 0.05,
+    "min_B_brier_drift": 0.15,
+    "min_B_risk_drift": 0.25,
+    "stable_brier_range": [0.15, 0.17],
+    "stable_risk_at_0_7_range": [0.18, 0.22]
+  },
+  "no_model_oracle_quant": true,
+  "no_real_data": true,
+  "origin_counts": {"A": 900, "B": 100},
+  "probabilities": [0.8, 0.2],
+  "role": "R08",
+  "route_policy": {
+    "benefit_floor_high": 8,
+    "benefit_floor_low": 2,
+    "budget_per_window": [500, 500, 500],
+    "cost_ceiling": 5,
+    "explore_cost": [1, 1, 1],
+    "stage": "exploration"
+  },
+  "seeds": {
+    "DEV": {"A": 7311, "B": 7312},
+    "SHIFT_HOLDOUT": {"A": 7331, "B": 7332},
+    "STABLE_HOLDOUT": {"A": 7321, "B": 7322}
+  },
+  "source_blobs": {
+    "evaluation.py": "12b8d1c297594f691a1350aa58c685b1d6af3fb7",
+    "reasoning.py": "01077c32daca298831cd6ad26a8d795e6fe630c6",
+    "strategy.py": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e"
+  },
+  "source_ranges": {
+    "evaluation.calibration": "195-230",
+    "reasoning.fits": "128-136",
+    "reasoning.route": "139-188",
+    "strategy.require_natural_label": "8-19"
+  },
+  "source_snapshot": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "status": "PRE_REGISTERED_NOT_RUN",
+  "success_counts": {
+    "A_all_windows": {"p_0_2": [90, 450], "p_0_8": [360, 450]},
+    "B_dev_stable": {"p_0_2": [10, 50], "p_0_8": [40, 50]},
+    "B_shift": {"p_0_2": [25, 50], "p_0_8": [25, 50]}
+  },
+  "thresholds": [0.0, 0.5, 0.7, 0.9, 1.0],
+  "windows": ["DEV", "STABLE_HOLDOUT", "SHIFT_HOLDOUT"]
+}
