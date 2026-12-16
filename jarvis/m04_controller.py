@@ -107,12 +107,19 @@ def guarded_native_document_controller(native, *, repo, grant, gh, home,
 def guarded_native_document_controller_from_claim(
         supervisor, native, *, repo, grant, claim, gh, home, token,
         max_calls, wall_seconds, timeout=12.0):
-    """Consume only a real M03 LeaseScope claim bound to this DocumentGrant.
+    """Consume an already-claimed M03 LeaseScope pair bound to this grant.
 
-    The trusted caller obtains claim = supervisor.claim_document_scope(grant)
-    and retains the lease for its existing renew/finish lifecycle. This adapter
-    verifies the exact LeaseScope type, Store, project, task, owner and generation
-    before opening the native M04 reader. The lease is never a model/tool argument.
+    `claim` is the exact `(lease, scope.is_running)` pair derived from the
+    existing M03 execution lease, e.g. via
+    `Store.scope_for_lease(lease, expected_project=grant.project)`.
+    Do not acquire a second lease here: this adapter never calls `Store.claim`,
+    `renew` or `finish`; the trusted caller retains the same lease for its
+    existing lifecycle. The lease is never a model/tool argument.
+
+    When the trusted synthetic producer provides
+    `grant, claim = supervisor.document_scope_for_lease(lease)`, pass that
+    exact pair unchanged. This adapter checks lease identity and project;
+    it does not independently establish the origin of the grant sources.
     """
     if type(grant) is not DocumentGrant:
         raise Refusal("DOCUMENT_CONTROLLER_CONFIG_INVALID")
