@@ -14,7 +14,7 @@ This is a bounded composition of the new M03 Supervisor-owned claim API with the
 
 ## Canon and exact subjects
 
-- Main at branch creation: 5f63f5bd0cd122d0abf3af4ef5b627cae0ac81c2; current ETAT.md blob e7cfc8a96f6107d26c5309d03c86716ce165f60f.
+- Main at branch creation: 5f63f5bd0cd122d0abf3af4ef5b627cae0ac81c2; ETAT.md blob e7cfc8a96f6107d26c5309d03c86716ce165f60f.
 - R07 mandate: roles/r07-integration-fonctionnelle.md blob 0cf06cb40f7456ce5ca2d4ba09b0d61eb9e7addd.
 - M03 candidate: m03/lease-backed-supervisor-bridge-dev-20261216 @ 5265c8c3e520ba7b9d5639aeebe05503b97afee4.
   - jarvis/supervisor.py blob 1abc6f00e0433c47b7ce999c20a2a374989b14cb, exact method Supervisor.claim_document_scope (lines 51–65).
@@ -57,3 +57,7 @@ All four scenario assertions completed; the fourth deliberately demonstrates the
 The new M03 API and M04 controller can compose on the intended same-grant source-slice path, with sticky STOP and cleanup preserved. The next product-level integration is still BLOCKED on a real trusted callsite from the Supervisor path to M04, full-checkout package regression and a distinct review. The M04 owner should decide whether the same-grant caller invariant needs an explicit project-bearing contract; until then R07 must pass the same immutable grant through both calls and must not claim that the callback alone binds the project.
 
 Do not rebase/merge across the PR99 core.py overlap. Do not replay this witness or prior R07 receipts. No product source, ETAT.md, permission, STOP/C2, runtime, service, network, credential, Oracle, Quant, real project, cost, installation, deployment, merge or promotion changed.
+
+## Post-publication reconciliation
+
+After this evidence branch was created, main advanced to e3d24f655bdb141cc1ce22b7dcad832226e2c17e. GitHub compare from the pinned base reports 5 commits ahead, 0 behind, and only ETAT.md changed (current ETAT blob c48fbf3bdde381f456b6b2bebdb6ca850a2dd32e). The tested M03 and M04 source paths did not change; no rebase is warranted. The evidence branch remains intentionally separate.
