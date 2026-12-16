@@ -1,0 +1,54 @@
+M01_ORACLE_STAGE_LOG_PARENT_GUARD=PASS_EXACT_BLOB
+
+PARENT AND SOURCE PINS
+- Parent PR #116 branch head: dde5a516e4c880ddae68fec956998a06b04602cc
+- Original stage script blob (PR116): fbcb63445f8167806409d407e107c1891eff878e
+- Corrected stage script blob: 2f3428b761e0d488baba1c89fcc433bb1a407d6b
+- Maintained test blob: fb9a22f4933913b20ce8ef9e902875a6cf59ecab
+- Local git hash-object matched corrected source and test blobs byte-for-byte before execution.
+
+FINDING — SYNTHETIC COUNTEREXAMPLE
+- The original source contains mkdir -p var followed by tee var/oracle-stage.log before any trust check.
+- A scratch stage directory with var -> outside/ was accepted by mkdir -p.
+- The same tee path wrote oracle-stage.log into the outside directory.
+- Observed: VAR_IS_SYMLINK=yes; OUTSIDE_LOG_EXISTS=yes; OUTSIDE_LOG_CONTENT=SYNTHETIC_STAGE_LOG.
+- Only a disposable local directory was used; no project or Oracle file was touched.
+
+MINIMAL CORRECTION
+- Validate staging parent owner/mode before creating or opening logs.
+- Create missing var as mode 0700; reject symlink, non-directory, foreign owner or any mode other than 0700.
+- Reject an existing oracle-stage.log symlink or non-regular file.
+- Reuse an existing log only when owned by EUID and exact mode 0600.
+- No chmod repair or silent ownership change.
+
+TESTS ACTUALLY EXECUTED
+- bash -n on exact corrected stage script: PASS.
+- bash -n on exact maintained regression test: PASS.
+- Maintained test executed against exact corrected source blob: exit 0.
+- 13/13 scenario assertions PASS:
+  1. create missing private var;
+  2. reuse private var and private log;
+  3. reject var symlink;
+  4. reject writable var without chmod;
+  5. reject non-directory var;
+  6. reject untrusted writable parent;
+  7. allow root-owned sticky parent;
+  8. reject log symlink;
+  9. reject permissive log;
+  10. reject non-regular log;
+  11. reject foreign parent owner;
+  12. reject foreign var owner;
+  13. reject foreign log owner.
+- Final marker PASS_STAGE_LOG_PARENT_GUARD_REGRESSION emitted.
+- Environment: Linux x86_64, UID 0 in disposable scratch, Bash 5.2.37.
+
+LIMITS
+- Only the extracted M01_STAGE_LOG_PARENT_GUARD function was executed.
+- Full Oracle staging script was syntax-checked, not invoked.
+- The guard does not prevent same-UID concurrent mutation between validation and tee open; same UID is the script's execution identity and is outside this guard's cross-UID boundary.
+- No real tee against Oracle, systemctl, sudo, SSH, stage path, claim, model, HTTP request, Quant service/process/timer, permission, token, deployment, merge or activation was touched.
+- No additional cost.
+
+DECISION
+PASS_EXACT_BLOB_STAGE_LOG_PARENT_AND_SYMLINK_GUARD_13_13
+PARK_FULL_ORACLE_STAGE_PIPELINE_AND_HOST_QUALIFICATION
