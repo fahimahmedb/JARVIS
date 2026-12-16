@@ -1,0 +1,91 @@
+{
+  "purpose": "R07 parser-consumer compatibility against the current PR94 parser and exact 1,569-byte M04 synthetic projection",
+  "main_base": {
+    "branch": "main",
+    "commit": "23c222c0f35469c5dc1853d95865d6403aeaaad7",
+    "commit_date": "2026-12-16T03:50:32Z"
+  },
+  "PR94": {
+    "number": 94,
+    "state": "open",
+    "draft": true,
+    "head_branch": "support/m05-projection-contract-bounds-20261215",
+    "head_commit": "5c10589d4ce4f1b090fd0d11d3ca7a5db040137c",
+    "base_commit": "cd93b92726967176acaf8b21e164db1eb5bcfa2e",
+    "parser_path": "evidence/lot-09/m05-native-terminal-boundary-20261213/consultation-native-test-reconciliation-dev/m05-consultation-summary.ts",
+    "parser": {
+      "git_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+      "bytes": 19570,
+      "sha256": "81b44ddac543194c8194be7c7e6fc5a1cc080b2d4d954fdbb32fc7c2fd91d57a"
+    },
+    "core_type_only_import_blob": "3199bb1029367c2a2d446aaf3c827e304f358c06"
+  },
+  "parser_reconstruction": {
+    "base_parser_blob": "52728b0d74aa43760636970346a125f04741cfd2",
+    "current_parser_blob": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+    "diff_summary": "16 added lines defining safeNameSegment and validDocumentPath, plus replacement of the prior loose path type/empty check with validDocumentPath(d.path); all other lines preserved",
+    "reconstructed_file_git_blob_matches_current_PR94": true
+  },
+  "test": {
+    "path": "evidence/r07/m05-parser-consumer-20261216/r07-m05-bridge.test.mjs",
+    "git_blob": "b6477766190615a387c805901fabe0ea4b81242d",
+    "bytes": 4402,
+    "sha256": "dbb045355d77706363309ef770f75e1a50a1e7d6a7dee69341d6d0c355c63ca4",
+    "source_branch": "support/r07-m05-parser-consumer-20261216",
+    "source_commit": "18870a98bd0ff1e913357c06321a940d92503de6"
+  },
+  "inputs": {
+    "exact_1_569_byte_projection": {
+      "git_blob": "625dff75b6504ee2163019c08ede64de42f892dc",
+      "bytes": 1569,
+      "sha256": "d4d3635f114f55658348abd89e7a1638e55dc6177cec5c2380e70f1c82d02ae1",
+      "source_branch": "support/r07-m05-projection-newline-recheck-20261216",
+      "source_commit": "02caf5a884f8d9f5f28ece9f3c1f52270aa46e7c"
+    },
+    "prior_52_412_byte_projection": {
+      "git_blob": "23ceecb840435bb2d10b76d58b74192d1b6ac917",
+      "bytes": 1150,
+      "source_branch": "support/r07-m05-parser-consumer-20261216"
+    },
+    "M05_two_segment_fixture": {
+      "git_blob": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+      "bytes": 1141,
+      "source_branch": "support/r07-m05-parser-consumer-20261216"
+    }
+  },
+  "execution": {
+    "runtime": "Node.js v22.16.0",
+    "command": "node --experimental-strip-types --test r07-m05-bridge.test.mjs",
+    "exit_code": 0,
+    "tests": 10,
+    "passed": 10,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "experimental_type_stripping_warning": true,
+    "terminal_output_transcript": {
+      "path": "terminal-output-transcript.txt",
+      "bytes": 2577,
+      "sha256": "e74f8a2789deb7d6644edf8284179ecab451f39bc4fb67b732c8b0c2adbe2914",
+      "git_blob": "1fe4d99b312326e19a3025d4bd17f0a5bf9bd12a"
+    },
+    "execution_scope": "isolated local scratch; no package installation, network request, service, credential, real project, Oracle or Quant access"
+  },
+  "scope": {
+    "qualified": [
+      "summarizeProjection",
+      "canDiscloseProjection",
+      "current PR94 parser blob 3731... with exact projection blob 625d..."
+    ],
+    "not_qualified": [
+      "M05 React/Vitest/DOM",
+      "native renderer or app build",
+      "WebKit/Safari/iPhone",
+      "full M05 package suite",
+      "TypeScript strict typecheck",
+      "receiveConsultation/isProofOpen/toggleProof",
+      "production/activation/promotion"
+    ],
+    "separate_existing_test_not_repeated": "M05 path-contract 3/3 on parser blob 3731..."
+  }
+}
