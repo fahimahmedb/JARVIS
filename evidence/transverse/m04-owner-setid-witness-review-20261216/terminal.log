@@ -1,0 +1,5 @@
+PYTHON 3.13.5 UID 1000
+CASES 10 PATCHED_EXPECTED 10 / 10
+BASELINE_SETID_ACCEPTS True True
+PATCHED {'normal_0755': True, 'private_0700': True, 'group_write_0775': False, 'other_write_0757': False, 'setuid_04755': False, 'setgid_02755': False, 'both_setid_06755': False, 'setuid_no_group_exec_04555': False, 'setgid_no_group_exec_02555': False, 'sticky_only_01755': True}
+PASS_TRANSVERSE_SETID_GUARD_REVIEW
