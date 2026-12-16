@@ -177,7 +177,7 @@ describe('M05 native consultation view — synthetic DEV only', () => {
     await mountReady()
     openRaw()
     const changed = structuredClone(sample)
-    changed.document.searches[0].matches[0].excerpt = 'Changed decoded content'
+    changed.document.searches[0].matches[0].excerpt = changed.document.searches[0].matches[0].excerpt.replace(/^z/, 'y')
     fetcher.mockResolvedValueOnce({ status: 200, json: async () => changed } as Response)
     fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
     cleared()
