@@ -1,0 +1,19 @@
+PYTHON=3.13.5 (cpython)
+SCOPE=source-slice; SQL/claim/stop/finish collaborators=reduced fixture
+BASE=b9c46a2903f9486bf77e11f99ee4ca429df0eeb8
+CORE_BLOB=8d94f837c7c40f39e9478fda6715012883c5c6fe
+TESTS_BLOB=fccd5edd90bbccb9e13f99ae159a18be4faf4953
+test_completion_revokes_scope (m03_scope_witness.Tests.test_completion_revokes_scope) ... ok
+test_database_project_drift_revokes (m03_scope_witness.Tests.test_database_project_drift_revokes) ... ok
+test_expiry_revokes (m03_scope_witness.Tests.test_expiry_revokes) ... ok
+test_global_stop_resume_does_not_reopen_old_scope (m03_scope_witness.Tests.test_global_stop_resume_does_not_reopen_old_scope) ... ok
+test_malformed_inputs_refused (m03_scope_witness.Tests.test_malformed_inputs_refused) ... ok
+test_mutated_project_wrong_grant_and_generation_refused (m03_scope_witness.Tests.test_mutated_project_wrong_grant_and_generation_refused) ... ok
+test_project_stop_resume_does_not_reopen_old_scope (m03_scope_witness.Tests.test_project_stop_resume_does_not_reopen_old_scope) ... ok
+test_typed_frozen_scope_snapshots_claim (m03_scope_witness.Tests.test_typed_frozen_scope_snapshots_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.031s
+
+OK
+RESULT=PASS 8/8
