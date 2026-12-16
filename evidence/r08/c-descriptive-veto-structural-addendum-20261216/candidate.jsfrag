@@ -1,0 +1,14 @@
+ const keys=["n","applied","avoided","unsafe_skips","wins","losses","missed","critical"];
+ const int=v=>Number.isSafeInteger(v)&&v>=0;
+ const known=new Set(["VETO","DESCRIPTIVE","BELOW_5PCT_ON_ASSUMPTIONS","NOT_ESTABLISHED"]);
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const ratio=(a,b)=>b===0?null:[a/gcd(a,b),b/gcd(a,b)];
+ // A synthetic reference, not a normative schema or consumer.
+ function reference(raw){
+  const valid=raw!==null&&typeof raw==="object"&&!Array.isArray(raw);
+  const x=valid?raw:{};
+  const veto=x.status==="VETO"||[x.critical,x.losses].some(v=>int(v)&&v>0);
+  const structurallyValid=valid&&known.has(x.status)&&keys.every(k=>int(x[k]))&&x.n>0&&x.applied<=x.n&&x.avoided===x.n-x.applied&&x.unsafe_skips<=x.avoided&&x.wins<=x.applied&&x.losses<=x.applied-x.wins&&x.missed<=x.avoided&&x.critical<=x.n&&x.missed<=x.unsafe_skips&&x.critical<=x.applied-x.wins+x.unsafe_skips-x.missed&&(x.conditional_p===undefined||x.conditional_p===null||typeof x.conditional_p==="number"&&Number.isFinite(x.conditional_p)&&x.conditional_p>=0&&x.conditional_p<=1);
+  // A reported veto is retained conservatively, not certified as an actual event.
+  return {disposition:veto?"VETO_REPORTED":structurallyValid?"DESCRIPTIVE_ONLY":"UNKNOWN",structurallyValid,coverage:structurallyValid?ratio(x.avoided,x.n):null,conditionalRisk:structurallyValid?ratio(x.unsafe_skips,x.avoided):null,conditional_p:null,promotion:false};
+ }
