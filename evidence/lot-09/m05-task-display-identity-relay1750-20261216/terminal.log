@@ -1,0 +1,16 @@
+PASS source_fragment_pin
+PASS two_unique_patch_anchors
+PASS candidate_fragment_pin_and_reversibility
+PASS distinct_task_identity_same_other_render_fields
+PASS baseline_red_two_requirements
+RED 0/2 new presentation requirements met
+PASS green_exact_ids_on_distinct_cards
+PASS green_explicit_counter_scope
+GREEN 2/2 new presentation requirements met
+PASS collision_markup_reversible_and_input_unchanged
+PASS mixed_task_counts_and_receipt_not_reinterpreted
+PASS mixed_stop_reason_and_all_prior_markup_preserved
+PASS identifier_escaped_as_inert_text
+PASS empty_snapshot_no_invented_task
+RESULT 12/12 assertions PASS (includes expected baseline RED)
+SCOPE pure render fragments, synthetic snapshots, no server, Store, browser, network or product execution
