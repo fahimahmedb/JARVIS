@@ -17,8 +17,9 @@
   },
   "test": {
     "kind": "source-extracted registry method slice; not full native import",
-    "script_sha256": "ae799278d49233a61db840613b98ee52e98dcbafda8602b77d68ff6cad4b0023",
-    "run_log_sha256": "0560a68cb004645ceea125f4b45e7a5c2980c9a97e7aa0f9f94dfd46b7053c8c",
+    "script_delivery": "conversation handoff attachment; not committed",
+    "script_sha256": "3397df448358479e1cae0575a2292c14757e882b8c89ed570dad11ecd5754641",
+    "run_log_sha256": "bf1f42e354281bd54eade1c533ab3b28635ae9bccfcbd21df54a2c566e2cb645",
     "python": "3.13.5",
     "platform": "linux",
     "exit": 0,
