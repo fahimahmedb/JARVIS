@@ -1,0 +1,14 @@
+Python 3.13.5
+Command: python3 -I -S -B m03_lease_scope_witness.py
+Ran 11 tests; 11/11 PASS; exit 0
+01. PASS exact Store.claim lease admitted for matching project
+02. PASS cross-project grant refused at bind
+03. PASS mutable lease.project counterexample rejected using actual Store row
+04. PASS exact Store.stop STOP/RESUME revokes old context; fresh claim is distinct
+05. PASS exact global Store.stop revokes
+06. PASS lease expiry revokes at exact boundary
+07. PASS stale generation and owner refused
+08. PASS live Store project drift revokes
+09. PASS M04 revocation latch is sticky
+10. PASS guard exception fails closed
+11. PASS missing lease row fails closed
