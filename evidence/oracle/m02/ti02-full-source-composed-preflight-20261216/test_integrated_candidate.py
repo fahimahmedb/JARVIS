@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for composing TI02 preflight with the exact full-source check_pair()."""
 import importlib.util
+import math
 import unittest
 from pathlib import Path
 
