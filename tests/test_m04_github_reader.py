@@ -238,7 +238,7 @@ class GitHubReaderTests(unittest.TestCase):
         specs=(
             ("MANDAT.md",9306),
             ("ROADMAP.md",9702),
-            ("ETAT.md",595124),
+            ("ETAT.md",606703),
             ("docs/oracle/reuse/CAPABILITES.md",13688),
             ("docs/lot-06/03_SFD.md",1219),
             ("evidence/lot-06/DELIVERY.md",559),
@@ -277,12 +277,12 @@ class GitHubReaderTests(unittest.TestCase):
             self.assertEqual(len(pages),expected_pages)
             self.assertEqual(verify_document_pages(grant,path,pages),document)
             total_pages+=expected_pages
-        self.assertEqual(total_pages,43)
-        self.assertEqual(len(self.calls),107)
+        self.assertEqual(total_pages,44)
+        self.assertEqual(len(self.calls),109)
         self.assertLessEqual(len(self.calls),128)
         self.assertEqual(len([x for x in self.calls if "/blobs/" in x]),7)
         self.assertEqual(len([x for x in self.calls if "/trees/" in x]),7)
-        self.assertEqual(reader._cached_document_bytes,630163)
+        self.assertEqual(reader._cached_document_bytes,641742)
 
 class GhGetTests(unittest.TestCase):
     def setUp(self):

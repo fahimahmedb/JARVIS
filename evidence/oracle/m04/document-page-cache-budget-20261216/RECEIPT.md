@@ -55,7 +55,7 @@ Seven maintained tests were added:
 4. default-disabled compatibility;
 5. cache key includes the exact blob pin;
 6. concurrent first reads serialize and issue only one blob GET;
-7. synthetic seven-source, 43-page walk verifies the 107-GET budget against the 128 cap.
+7. synthetic seven-source, 44-page walk verifies the 109-GET budget against the 128 cap.
 
 **Not executed:** package unittest, controller suite, full M04 suite, native Hermes session, live transport or the new seven-source 43-page test. The test is maintained but not run here. The current container has no JARVIS checkout, `.git` or `pyproject.toml`; only the project reference and prior witness artifacts are present. No claim of test PASS is made.
 
@@ -100,3 +100,16 @@ A further read-only reconciliation found current main `d30709e9ba7d16230f6c881c1
 - The M04 source blobs verified at `a4b647...` remain unchanged because the intervening compare changes only ETAT.
 
 At this addendum's creation, the branch pre-update head was `c65d831baf5dd50441f4845173b04bc687ee6d09`; its compare to main `d30709e9ba7d16230f6c881c1729d77a3f572ee3` was 34 ahead / 45 behind, diverged at `a40c9a76508f0b7defc8661a3606370dad1afe4b`. This receipt-only commit supersedes the earlier branch-head snapshot. Read the live ref for the post-commit SHA. No code, tests or admission status changed in this addendum.
+
+
+## Addendum — current-main source growth and updated page-walk test
+
+Revalidated at main `f46e3fef3e84932f12b2b665227a142e97c0cad2`. Since main `d30709e9ba7d16230f6c881c1729d77a3f572ee3`, only `ETAT.md` changed (32 additions, one deletion); the other six source files and all M04 code blobs remain unchanged.
+- Current ETAT blob: `320f3625f91341667d1e806614334b48af970791`, 606,703 UTF-8 bytes, 1,043 lines, 38 pages.
+- Current seven-source set: 641,742 bytes / 44 pages, still below the 1 MiB session cache.
+- Uncached budget: `44*4+7=183` GETs; ETAT alone `38*4+1=153`.
+- Bounded, serialized cache budget: `7*4+7+37*2=109` GETs, leaving 19 under the 128-call cap.
+
+The maintained synthetic full-page test has been refreshed to the current source-size envelope: 44 pages, 109 GETs, 641,742 cached bytes. It remains **NOT EXECUTED**; only its earlier syntax fragments were compiled. No runtime qualification is inferred.
+
+At this addendum's creation, the candidate pre-update head was `f92be2ddb8ab19849173f7d37b863c030b91e7e2`; comparison to main `f46e3fef3e84932f12b2b665227a142e97c0cad2` was 36 ahead / 50 behind, diverged at `a40c9a76508f0b7defc8661a3606370dad1afe4b`. This receipt/test-only commit supersedes the earlier 43-page/107-GET test envelope. No rebase, merge or PR.
