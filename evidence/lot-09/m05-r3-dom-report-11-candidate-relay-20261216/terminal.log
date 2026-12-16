@@ -1,0 +1,22 @@
+Python 3.13.5
+41778bfca9af2c467028b92474080b5a47823b9b
+fedbc2251e7bdfb01aacb6624ddcc4b3edfb9d5c
+e22a4494978b21f8bc5d239018c6673c6c53a50f
+test_bad_summary_counts_and_types (__main__.ReportGate.test_bad_summary_counts_and_types) ... ok
+test_candidate_rejects_historical_eight (__main__.ReportGate.test_candidate_rejects_historical_eight) ... ok
+test_duplicate_title_at_correct_count (__main__.ReportGate.test_duplicate_title_at_correct_count) ... ok
+test_exact_title_contract (__main__.ReportGate.test_exact_title_contract) ... ok
+test_extra_file (__main__.ReportGate.test_extra_file) ... ok
+test_green_candidate_accepts_exact_eleven (__main__.ReportGate.test_green_candidate_accepts_exact_eleven) ... ok
+test_historical_accepts_original_eight (__main__.ReportGate.test_historical_accepts_original_eight) ... ok
+test_missing_and_malformed_fields (__main__.ReportGate.test_missing_and_malformed_fields) ... ok
+test_nonpassed_case_and_suite (__main__.ReportGate.test_nonpassed_case_and_suite) ... ok
+test_red_historical_rejects_all_eleven (__main__.ReportGate.test_red_historical_rejects_all_eleven) ... ok
+test_replaced_title_at_correct_count (__main__.ReportGate.test_replaced_title_at_correct_count) ... ok
+test_wrong_file (__main__.ReportGate.test_wrong_file) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+EXIT=0
