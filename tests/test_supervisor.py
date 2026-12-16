@@ -170,55 +170,56 @@ class SupervisorTests(unittest.TestCase):
         return DocumentGrant(memory.project, snap.commit,
                              ((source.spec["name"], source.blob),))
 
-    def test_document_scope_callback_is_bound_to_trusted_active_lease(self):
-        memory, _, _ = self.create("alpha", two=False)
-        supervisor = Supervisor(self.store, [memory])
-        self.assertEqual(supervisor.admit_next()["status"], "ADMITTED")
-        lease = self.store.claim("scope-worker", seconds=60, allowed_projects=("alpha",))
-        grant = self._document_grant(memory)
-        event_count = self.store.status()["event_count"]
+    def test_claim_document_scope_claims_only_grant_project_and_returns_callback(self):
+        alpha, _, _ = self.create("alpha", two=False)
+        beta, _, _ = self.create("beta", two=False)
+        first = Supervisor(self.store, [alpha])
+        self.assertEqual(first.admit_next()["status"], "ADMITTED")
+        supervisor = Supervisor(self.store, [alpha, beta])
 
-        callback = supervisor.document_scope_callback(lease, grant)
+        # A valid beta grant cannot claim the pending alpha task.
+        self.assertIsNone(supervisor.claim_document_scope(self._document_grant(beta)))
+        self.assertEqual(self.store.status()["tasks"][0]["status"], "PENDING")
+
+        lease, callback = supervisor.claim_document_scope(self._document_grant(alpha))
+        self.assertEqual(lease["project"], "alpha")
         self.assertTrue(callable(callback))
         self.assertIs(callback(), True)
-        self.assertEqual(self.store.status()["event_count"], event_count)
 
-        # The callback snapshots lease identity; later mutation of the caller's
-        # dictionary cannot retarget it to another project or generation.
-        lease["project"] = "other"
+        # The callback snapshots identity; caller mutation cannot retarget it.
+        lease["project"] = "beta"
         self.assertIs(callback(), True)
         self.store.stop("alpha")
         self.assertIs(callback(), False)
         self.store.resume("alpha")
         self.assertIs(callback(), False)
 
-    def test_document_scope_callback_rejects_cross_project_lease(self):
-        alpha, _, _ = self.create("alpha", two=False)
-        beta, _, _ = self.create("beta", two=False)
-        first = Supervisor(self.store, [alpha])
-        self.assertEqual(first.admit_next()["status"], "ADMITTED")
-        lease = self.store.claim("scope-worker", seconds=60, allowed_projects=("alpha",))
-        second = Supervisor(self.store, [alpha, beta])
-
-        with self.assertRaisesRegex(Refusal, "M03_SCOPE_GRANT_MISMATCH"):
-            second.document_scope_callback(lease, self._document_grant(beta))
-
-    def test_document_scope_callback_rejects_untrusted_grant_or_memory(self):
+    def test_claim_document_scope_rejects_untrusted_grant_or_memory(self):
         memory, _, _ = self.create("alpha", two=False)
         supervisor = Supervisor(self.store, [memory])
         self.assertEqual(supervisor.admit_next()["status"], "ADMITTED")
-        lease = self.store.claim("scope-worker", seconds=60, allowed_projects=("alpha",))
 
         with self.assertRaisesRegex(Refusal, "DOCUMENT_CONTROLLER_CONFIG_INVALID"):
-            supervisor.document_scope_callback(lease, object())
+            supervisor.claim_document_scope(object())
         unknown = DocumentGrant("other", "0" * 40, (("evidence.txt", "1" * 40),))
         with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECT_NOT_ADMITTED"):
-            supervisor.document_scope_callback(lease, unknown)
+            supervisor.claim_document_scope(unknown)
 
         class UnavailableMemory:
             project = "alpha"
         unavailable = Supervisor(self.store, [UnavailableMemory()])
         with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECT_NOT_ADMITTED"):
-            unavailable.document_scope_callback(lease, self._document_grant(memory))
+            unavailable.claim_document_scope(self._document_grant(memory))
+        self.assertEqual(self.store.status()["tasks"][0]["status"], "PENDING")
+
+    def test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop(self):
+        memory, _, _ = self.create("alpha", two=False)
+        supervisor = Supervisor(self.store, [memory])
+        grant = self._document_grant(memory)
+        self.assertIsNone(supervisor.claim_document_scope(grant))
+
+        self.assertEqual(supervisor.admit_next()["status"], "ADMITTED")
+        self.store.stop()
+        self.assertIsNone(supervisor.claim_document_scope(grant))
 
 if __name__=="__main__": unittest.main()
