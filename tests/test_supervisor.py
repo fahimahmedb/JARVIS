@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 from jarvis.core import Store,Refusal,digest,canonical
-from jarvis.memory import GitMemory
+from jarvis.memory import DocumentGrant, GitMemory
 from jarvis.supervisor import Supervisor,cache_name,task_id,stage
 
 class Backend:
@@ -163,5 +163,62 @@ class SupervisorTests(unittest.TestCase):
                               (json.dumps({"origin":dict(old,commit="0"*40)}),ident))
         with self.assertRaisesRegex(Refusal,"ORIGIN"):
             self.store.provenance(ident)
+
+    def _document_grant(self, memory):
+        snap = memory.snapshot()
+        source = snap.tasks[0]
+        return DocumentGrant(memory.project, snap.commit,
+                             ((source.spec["name"], source.blob),))
+
+    def test_document_scope_callback_is_bound_to_trusted_active_lease(self):
+        memory, _, _ = self.create("alpha", two=False)
+        supervisor = Supervisor(self.store, [memory])
+        self.assertEqual(supervisor.admit_next()["status"], "ADMITTED")
+        lease = self.store.claim("scope-worker", seconds=60, allowed_projects=("alpha",))
+        grant = self._document_grant(memory)
+        event_count = self.store.status()["event_count"]
+
+        callback = supervisor.document_scope_callback(lease, grant)
+        self.assertTrue(callable(callback))
+        self.assertIs(callback(), True)
+        self.assertEqual(self.store.status()["event_count"], event_count)
+
+        # The callback snapshots lease identity; later mutation of the caller's
+        # dictionary cannot retarget it to another project or generation.
+        lease["project"] = "other"
+        self.assertIs(callback(), True)
+        self.store.stop("alpha")
+        self.assertIs(callback(), False)
+        self.store.resume("alpha")
+        self.assertIs(callback(), False)
+
+    def test_document_scope_callback_rejects_cross_project_lease(self):
+        alpha, _, _ = self.create("alpha", two=False)
+        beta, _, _ = self.create("beta", two=False)
+        first = Supervisor(self.store, [alpha])
+        self.assertEqual(first.admit_next()["status"], "ADMITTED")
+        lease = self.store.claim("scope-worker", seconds=60, allowed_projects=("alpha",))
+        second = Supervisor(self.store, [alpha, beta])
+
+        with self.assertRaisesRegex(Refusal, "M03_SCOPE_GRANT_MISMATCH"):
+            second.document_scope_callback(lease, self._document_grant(beta))
+
+    def test_document_scope_callback_rejects_untrusted_grant_or_memory(self):
+        memory, _, _ = self.create("alpha", two=False)
+        supervisor = Supervisor(self.store, [memory])
+        self.assertEqual(supervisor.admit_next()["status"], "ADMITTED")
+        lease = self.store.claim("scope-worker", seconds=60, allowed_projects=("alpha",))
+
+        with self.assertRaisesRegex(Refusal, "DOCUMENT_CONTROLLER_CONFIG_INVALID"):
+            supervisor.document_scope_callback(lease, object())
+        unknown = DocumentGrant("other", "0" * 40, (("evidence.txt", "1" * 40),))
+        with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECT_NOT_ADMITTED"):
+            supervisor.document_scope_callback(lease, unknown)
+
+        class UnavailableMemory:
+            project = "alpha"
+        unavailable = Supervisor(self.store, [UnavailableMemory()])
+        with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECT_NOT_ADMITTED"):
+            unavailable.document_scope_callback(lease, self._document_grant(memory))
 
 if __name__=="__main__": unittest.main()
