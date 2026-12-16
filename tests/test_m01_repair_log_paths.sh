@@ -25,6 +25,52 @@ chmod 700 "$tmp/safe-parent"
   [[ "$second_run_dir" != "$run_dir" ]]
   printf 'PASS_SAFE_PARENT_PRIVATE_AND_UNIQUE_RUN_DIRS\n'
 )
+# Preserve the original symlink and file-type regression cases.
+outside="$tmp/outside"
+mkdir "$outside"
+printf 'sentinel\n' > "$outside/sentinel"
+
+symlink_parent="$tmp/symlink-base-parent"
+mkdir "$symlink_parent"
+ln -s "$outside" "$symlink_parent/var"
+if (cd "$symlink_parent" && prepare_run_dir var >/dev/null 2>&1); then
+  printf 'FAIL_SYMLINK_BASE_ACCEPTED\n' >&2
+  exit 1
+fi
+[[ -z "$(find "$outside" -mindepth 1 -maxdepth 1 -name 'oracle-m01r.*' -print -quit)" ]]
+[[ "$(cat "$outside/sentinel")" == "sentinel" ]]
+printf 'PASS_SYMLINK_BASE_REFUSED\n'
+
+dangling_parent="$tmp/dangling-base-parent"
+mkdir "$dangling_parent"
+ln -s "$tmp/missing-target" "$dangling_parent/var"
+if (cd "$dangling_parent" && prepare_run_dir var >/dev/null 2>&1); then
+  printf 'FAIL_DANGLING_SYMLINK_ACCEPTED\n' >&2
+  exit 1
+fi
+[[ ! -e "$tmp/missing-target" ]]
+printf 'PASS_DANGLING_SYMLINK_REFUSED\n'
+
+non_directory_parent="$tmp/non-directory-parent"
+mkdir "$non_directory_parent"
+touch "$non_directory_parent/var"
+if (cd "$non_directory_parent" && prepare_run_dir var >/dev/null 2>&1); then
+  printf 'FAIL_NON_DIRECTORY_ACCEPTED\n' >&2
+  exit 1
+fi
+printf 'PASS_NON_DIRECTORY_REFUSED\n'
+
+preexisting_log_parent="$tmp/preexisting-log-parent"
+mkdir "$preexisting_log_parent"
+chmod 700 "$preexisting_log_parent"
+mkdir "$preexisting_log_parent/var"
+chmod 700 "$preexisting_log_parent/var"
+ln -s "$outside/sentinel" "$preexisting_log_parent/var/oracle-m01r-stage.log"
+preexisting_run_dir=$(cd "$preexisting_log_parent" && prepare_run_dir var)
+printf 'new-run-only\n' | tee "$preexisting_log_parent/$preexisting_run_dir/oracle-m01r-stage.log" >/dev/null
+[[ "$(cat "$outside/sentinel")" == "sentinel" ]]
+[[ "$(cat "$preexisting_log_parent/$preexisting_run_dir/oracle-m01r-stage.log")" == "new-run-only" ]]
+printf 'PASS_PREEXISTING_LOG_SYMLINK_NOT_FOLLOWED\n'
 
 # A non-sticky group/world-writable parent is refused before var is created.
 for mode in 0770 0777; do
