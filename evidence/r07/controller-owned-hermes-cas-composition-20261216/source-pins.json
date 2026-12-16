@@ -1,0 +1,128 @@
+{
+  "base_main": "f9a792a5ac00c070567f9a5b0931697c4ddd90b5",
+  "base_main_etat_blob": "dbed19dee2ed50e5a3a69e316d53dd7374cc8aa3",
+  "main_source_ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+  "candidates": {
+    "m03": {
+      "branch": "m03/lease-backed-scope-producer-dev-20261216",
+      "head": "73450f14da91adb7702b5e2f5f8009498d220235",
+      "role": "Store/LeaseScope producer"
+    },
+    "m04": {
+      "branch": "m04/controller-owned-registry-scope-20261216",
+      "head": "21f71a58bce9416c61afd181b92023476bfe75c3",
+      "role": "controller-owned native registry scope"
+    },
+    "m06": {
+      "branch": "m06/f29-owned-entry-cas-fix-20261216",
+      "head": "2101663bb80de57fbfdabaffd86a992ddd7ced3f",
+      "role": "Hermes binder identity-CAS cleanup"
+    }
+  },
+  "hermes_upstream": {
+    "repository": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64"
+  },
+  "source_files": {
+    "jarvis/core.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "m03/lease-backed-scope-producer-dev-20261216",
+      "git_blob": "8d94f837c7c40f39e9478fda6715012883c5c6fe",
+      "sha256": "8f10649a4a388a9a1f767f4a09d8215c1e665176057837abc9e5de27ce9ed2b0",
+      "bytes": 22725
+    },
+    "jarvis/model.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+      "sha256": "e28b85bc8af76afd763b6edfabb6eb13f4a51a09d4e1c2066aec71743416a984",
+      "bytes": 7662
+    },
+    "jarvis/memory.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+      "sha256": "58ce8fc047babfafd6eebfd9b65273600d0a4e2fc79929a1f0c89e6b63b9c673",
+      "bytes": 15032
+    },
+    "jarvis/github_document.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "13b895e77c469aac565068a063cf4ee0d8c9cd27",
+      "sha256": "f901edc5f9aa19c5b98814fb1c305ceb8e20948fd536f3641ae8ac539af9d5ed",
+      "bytes": 15045
+    },
+    "jarvis/m04_controller.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "m04/controller-owned-registry-scope-20261216",
+      "git_blob": "be9c32b853a01f267f4903a2d2ca3217d53083fa",
+      "sha256": "417ecc9c47867d589050d38b842c5d0fc1edd7e2e433435b36917300ddc7c12d",
+      "bytes": 4407
+    },
+    "jarvis/hermes_document.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "m06/f29-owned-entry-cas-fix-20261216",
+      "git_blob": "c23e7d688a330862a7617a2e52765e6b1a83c19a",
+      "sha256": "0166690f8abcbee523dcd85b5ce8c3e6bef20b879af565b956c2637c9bd70e8a",
+      "bytes": 21331
+    },
+    "tools/recovered_skill_guards.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
+      "sha256": "fa25e940718007c7cee09159c11e91cf5520c5cadd2321d716a018f88461d179",
+      "bytes": 5272
+    },
+    "tools/m06_l10_receipt_dev.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+      "sha256": "175ae20e5ec9930a33d3075cb226c4bfed1831d9bc6d294f236b21cfb38d8182",
+      "bytes": 2590
+    },
+    "tools/m06_l10_transferred_receipt_dev.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+      "sha256": "5f1289a5d156e37a3a8ba61328e2509a12b5148cbe2e987ba9fe981c36542ba7",
+      "bytes": 1990
+    },
+    "tools/m06_l10_native_find_dev.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "b378c99e4814f1982f9f681756fd27730f98653a",
+      "sha256": "322b551a1b75747ac2bd4c5ffa029e65450b2099d5f94ddaa05d7786d54fdc16",
+      "bytes": 5009
+    },
+    "tools/registry.py": {
+      "repository": "NousResearch/hermes-agent",
+      "ref": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+      "git_blob": "cdb33762d9fdf370ddba65d7f7445e7403ab9d7f",
+      "sha256": "6589558de2ccc474d7668315ba98f121f5084ec7ff504b61e6ab96c16c856942",
+      "bytes": 58727
+    },
+    "tools/arg_validation.py": {
+      "repository": "NousResearch/hermes-agent",
+      "ref": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+      "git_blob": "d1084f91c1c7c5f24e129d0b8a407d164aa27288",
+      "sha256": "6bdcc9f422801ac4a9102da1493bd063973e3f8e3cf804f2e3da573881ea4567",
+      "bytes": 7939
+    },
+    "deploy/hermes/upstream-reference/MANIFEST.json": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "f74b68036915ae1d359068860e4eebada03d9fe6",
+      "sha256": "33e4c67915c4e7002ca67b6d534ed8427c0722517dcf249e4f7707548b21641c",
+      "bytes": 19523
+    },
+    "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py": {
+      "repository": "fahimahmedb/JARVIS",
+      "ref": "e747b168e375970b2ff10c4e395107b1122ea8f5",
+      "git_blob": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+      "sha256": "0c216e29e092faedcaa1ebae129db15dfc100465169490704b3628446db96788",
+      "bytes": 25790
+    }
+  },
+  "run_status": "PASS_SCOPE_M03_M04_HERMES_M06_CAS_WITH_CROSS_THREAD_FAIL_CLOSED_LIMIT",
+  "python": "3.13.7"
+}
