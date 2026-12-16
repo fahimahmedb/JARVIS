@@ -1,0 +1,74 @@
+{
+  "sourceCommit": "c082cf009ce404615dbbd4eb04e035a79ce69ce7",
+  "sourceBlob": "b257d8f4b5ff80dc5f1ff00710655a6b3ae5608c",
+  "planCommit": "be55dc4a2c48abd6896fb57188638ec7f58e271c",
+  "planBlob": "d3915ad3d45e93fd9d9dfb1dcc9c9820fcc1008c",
+  "inputs": {
+    "robust": "5d999dc5bb99d47912329f6391caca6c606b2ab8",
+    "majority": "016dd4e8762b69ada99b79581f5d9058fa865e64"
+  },
+  "engine": "V8 functions scratch",
+  "status": "PASS_SCOPE",
+  "result": {
+    "passed": 8,
+    "tests": [
+      "M02 input counts and first seed match pinned result",
+      "M02 panel result supports distinct estimand",
+      "closed-form zero discordance",
+      "CP upper7 root",
+      "B/Hmatch human numerical predicate only",
+      "A/Hall robust numerical predicate only",
+      "A/Hmatch both numerical predicates",
+      "identical baseline no attributed gain"
+    ],
+    "A": {
+      "k": 65,
+      "n": 72,
+      "firstSeed": 65,
+      "family": [
+        10,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "lower": 0.8126495420487315,
+      "pass": true
+    },
+    "B": {
+      "k": 51,
+      "n": 72,
+      "firstSeed": 65,
+      "family": [
+        6,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "lower": 0.5949425733065095,
+      "pass": false
+    },
+    "match": {
+      "p10": 0,
+      "p01": 0,
+      "lower": -0.049944083705854625,
+      "pass": true
+    },
+    "all": {
+      "p10": 0,
+      "p01": 7,
+      "lower": -0.19011034044555924,
+      "pass": false
+    },
+    "sameBaseline": {
+      "robust": 65,
+      "qualityDelta": 0,
+      "cpuDelta": 0,
+      "humanTimeDelta": 0
+    },
+    "scope": "Synthetic numerical predicates only; not qualification, not product run."
+  }
+}
