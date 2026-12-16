@@ -1,0 +1,11 @@
+PYTHON=Python 3.13.5
+PLATFORM=Linux 6.18.64 x86_64 GNU/Linux
+EXIT=1
+Traceback (most recent call last):
+  File "/mnt/data/ti01_challenge.py", line 350, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/ti01_challenge.py", line 313, in main
+    assert actual == case["expected"], (case["id"], actual, case["expected"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('N9', 'FAIL_CLARIFICATION_TARGET_MISMATCH', 'FAIL_MISSING_CLARIFICATION')
