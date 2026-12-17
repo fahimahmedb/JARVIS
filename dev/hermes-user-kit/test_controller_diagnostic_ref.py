@@ -2,7 +2,8 @@ from pathlib import Path
 import json
 import unittest
 
-from controller_diagnostic_ref import DiagnosticRejected, dev_tool_reference, verified_text_reference
+from controller_diagnostic_ref import (DiagnosticRejected, dev_tool_reference,
+                                       verified_hermes_mock_reference, verified_text_reference)
 
 
 def proper_dev():
@@ -32,6 +33,19 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(ref["authority"], "NONE")
         with self.assertRaises(DiagnosticRejected):
             verified_text_reference(received + b"\n")
+
+    def test_native_hermes_mock_does_not_promote_model(self):
+        received = Path(__file__).with_name("native-tool-mock-oracle-arm-20261217.json").read_bytes()
+        ref = verified_hermes_mock_reference(received)
+        self.assertEqual(ref["evidence_kind"], "PINNED_NATIVE_HERMES_TOOL_WITH_MOCK_PROVIDER")
+        self.assertTrue(ref["hermes_tool_handler_observed"])
+        self.assertFalse(ref["model_executed"])
+        self.assertFalse(ref["tool_cycle_validated_on_oracle"])
+        self.assertFalse(ref["eligible_as_mission_result"])
+        with self.assertRaises(DiagnosticRejected):
+            verified_text_reference(received)
+        with self.assertRaises(DiagnosticRejected):
+            verified_hermes_mock_reference(received + b"\n")
 
     def test_live_claim_in_simulated_receipt_is_not_promoted(self):
         ref = dev_tool_reference(raw(proper_dev()))
