@@ -222,7 +222,10 @@ class AuthorizedDocumentTest(unittest.TestCase):
             self.assertEqual({k: counts[k] for k in ("documents","queries","matched_terms","distinct_matched_lines","total_occurrences")},
                      expected_counts)
             public=canonical(response)
-            for needle in (OWNER,RECIPIENT,REPO,"alpha","gamma","doc/0.txt","lease_id","signature",req["commit"]):
+            for needle in (OWNER, RECIPIENT, REPO, "lease_id", "signature", req["commit"],
+                           *(f["path"] for f in req["files"]),
+                           *(q for f in req["files"] for q in f["terms"])):
+                self.assertNotIn(needle,json.dumps(response["result"],ensure_ascii=False))
                 self.assertNotIn(needle,public)
             self.assertEqual(ctrl.admit(store,wire)["status"],"NO_CHANGE_REQUIRED")
             self.assertEqual(supervisor(store).cycle(authorized_documents=ctrl)["execution"]["status"],"IDLE_NO_ADMISSIBLE_WORK")
@@ -250,15 +253,31 @@ class AuthorizedDocumentTest(unittest.TestCase):
                 "max_file_bytes":max(L06_SIZES), **kw}
 
     def test_l06_representative_signed_detached_19_queries(self):
-        state=self._l06()
-        inspect=make_local_git_size_inspector(self.root/state["checkout"],REPO,state["request"]["commit"])
-        self.assertEqual([inspect(f["path"],f["blob_oid"]) for f in state["request"]["files"]],L06_SIZES)
+        from dev.m04.l06_representative_fixture import make_request, oracle_counts
+        parent=self.root/"m04-stock"
+        parent.mkdir()
+        repo, original, synthetic=make_request(parent,owner=OWNER,recipient=RECIPIENT,repository=REPO)
+        req=build_request(project=PROJECT, **{k:v for k,v in original.items() if k!="task_id"})
+        plan_path=HERE/"dev/m04/plans/L06-capture-f4c015a.json"
+        plan=request_from_pinned_plan(plan_path.read_bytes(),expected_sha256=L06_PLAN_SHA256,
+                                    project=PROJECT,owner=OWNER,recipient=RECIPIENT)
+        self.assertEqual([(i["path"],i["terms"]) for i in req["files"]],
+                         [(i["path"],i["terms"]) for i in plan["files"]])
+        self.assertNotEqual(req["commit"],plan["commit"])
+        self.assertTrue(all(i["blob_oid"]!=j["blob_oid"] for i,j in zip(req["files"],plan["files"],strict=True)))
+        checkout=str(repo.relative_to(self.root))
+        state={**self.state,"request":req,"checkout":checkout,"scope_sizes":True,
+                              "max_file_bytes":max(L06_SIZES)}
+        inspect=make_local_git_size_inspector(repo,REPO,req["commit"])
+        self.assertEqual([inspect(f["path"],f["blob_oid"]) for f in req["files"]],L06_SIZES)
         self.assertEqual(sum(L06_SIZES),696062)
-        self._detached_readback(state,
-            {"documents":7,"queries":19,"matched_terms":10,"distinct_matched_lines":10,"total_occurrences":17},"l06-git")
+        counts=oracle_counts(req,synthetic)
+        self.assertEqual(counts,{"documents":7,"queries":19,"matched_terms":2,
+                                 "distinct_matched_lines":2,"total_occurrences":2})
+        self._detached_readback(state,counts,checkout)
         self.synthetic_proof.update(file_bytes=L06_SIZES,total_source_bytes=sum(L06_SIZES),
                                     queries_by_file=L06_QUERY_COUNTS, owner_process_exited=True,
-                                    source="synthetic_l06_shape_not_actual_corpus")
+                                    source="exact_M04_synthetic_generator_and_L06_questions_not_actual_corpus")
 
     def test_l06_strict_policy_refuses_before_claim_and_rechecks_after_reopen(self):
         state=self._l06()
