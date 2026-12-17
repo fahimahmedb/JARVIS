@@ -9,7 +9,7 @@ import unittest
 from jarvis.core import Store, Refusal, canonical, digest
 from jarvis.document_observation_budget import ObservationAllowance
 from jarvis.document_service import FixtureMission, fixture_order_queue_sha
-from jarvis.m03_advisory_preclaim import DECL, M02_FIELDS, for_m02, project
+from jarvis.m03_advisory_preclaim import DECL, M02_FIELDS, for_m02, project, same_controller_context
 from jarvis.memory import GitMemory
 from jarvis.supervisor import Supervisor, task_id
 
@@ -92,6 +92,10 @@ class PreclaimAdvice(unittest.TestCase):
             self.assertGreater(current["snapshot_event_count"],initial["snapshot_event_count"])
             self.assertNotEqual(current["projection_sha256"],initial["projection_sha256"])
             second.stop(value=False)
+            resumed=self.observe(m)
+            self.assertEqual(for_m02(initial),for_m02(resumed))
+            self.assertFalse(same_controller_context(initial,resumed))
+            self.assertTrue(same_controller_context(resumed,self.observe(m)))
             second.stop(project=self.name)
             scoped=self.observe(m)
             self.assertTrue(scoped["project_stop"])
