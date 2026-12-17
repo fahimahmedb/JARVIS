@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
-from time import perf_counter
+from time import perf_counter, time
 from types import SimpleNamespace
 
 from dev.m02.l06_tool_judgment import native_judgment, RECONCILE, VERIFY
@@ -54,7 +54,13 @@ def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
     owner=signing.setup_key(key_dir,root/"owner.public.pem","owner")
     recipient=signing.setup_key(key_dir,root/"recipient.public.pem","recipient")
     admit=signing.signed(owner,signing.claims("admit",exact_req))
-    read=signing.signed(recipient,signing.claims("read",exact_req))
+    read_claims=signing.claims("read",exact_req)
+    read=signing.signed(recipient,read_claims)
+    # Different signed authorizations for the same receipt, issued only by the
+    # local disposable test keys. No clock changes or renewed task approval.
+    past=int(time())
+    expired_read=signing.signed(recipient,dict(read_claims,issued_at=past-121,expires_at=past-1))
+    wrong_signer=signing.signed(owner,read_claims)
     owner.unlink()
     recipient.unlink()
     key_dir.rmdir()
@@ -104,6 +110,16 @@ def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
     with Store(db,cache) as again:
         rr=again.db.execute("SELECT generation,evidence FROM receipts WHERE task_id=?", (exact_req["task_id"],)).fetchone()
         saved=strict_json(rr["evidence"])
+        refusals={}
+        for reason,denied in (("DOCUMENT_APPROVAL_EXPIRED_OR_INVALID",expired_read),
+                              ("DOCUMENT_APPROVAL_REQUIRED",wrong_signer)):
+            try:
+                ctrl.read_result(again,denied)
+            except Refusal as fault:
+                need(str(fault)==reason,"L06_UNEXPECTED_READ_REJECTION")
+                refusals[reason]=True
+            else:
+                raise Refusal("L06_UNTRUSTED_OR_EXPIRED_READ_ACCEPTED")
         readback=ctrl.read_result(again,read)
         rec,=records
         need(saved["schema"]==RECEIPT and saved["lease"]==rec["lease"] and saved["observation_sha256"]==rec["observation_sha"]
@@ -200,6 +216,9 @@ def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
                 document_wall_s=worker_wall,document_lease_seconds=30,
                 native_model_outside_document_lease=True,stop_withheld=stop_withheld,
                 wrong_signed_attempt_refused=wrong_signed_attempt_refused,
+                refusal_expected=refusals,
+                valid_recipient_read_window_s=read_claims["expires_at"]-read_claims["issued_at"],
+                refreshed_task_owner_approval=False,
                 transient_stop_resume_withheld_old_turn=transient_block,
                 read_only_archive_still_authenticated_after_resume=archive_still_available_after_resume,
                 tests=cases,activated_real_tool=False,oracle_or_real_document_contact=False)

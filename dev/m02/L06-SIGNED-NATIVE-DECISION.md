@@ -70,3 +70,23 @@ livrer l’ancien avis. Hermes voit une erreur de connexion délibérée dans
 cette dernière simulation, pas une panne du réseau. Le banc n'a pas
 d’envoi externe : la preuve ne garantit pas la publication atomique d'une
 future route réelle. [Trace des deux contrôles](../../evidence/dot/m02-l06-native-20261217/signed-advice-fence.json).
+
+## Expiration et identité du destinataire
+
+Dans chacun des trois dossiers, le contrôleur refuse aussi un droit de
+lecture authentiquement signé mais déjà expiré, puis un droit signé par
+le déposant à la place du destinataire. Une autorisation de lecture
+encore valide du destinataire prévu retrouve le même reçu, sans renouveler
+la demande du propriétaire et sans seconde tentative de lecture documentaire.
+Le test a émis tous ces jetons avec des clés de fixture, sans modifier
+l’horloge, et les valeurs ne sont pas publiées. La fenêtre de 120 s est
+celle de cette recette, pas une permission ou une durée de production.
+[Trace des refus](../../evidence/dot/m02-l06-native-20261217/signed-advice-recipient.json).
+
+L’archive littérale est durable ; le candidat et l’avis M04 de ce banc
+restent en mémoire. Leur reprise après mort du processus n’est pas
+démontrée. Le résultat ne doit donc pas être affiché comme avis live sur
+un client réel. Le compteur d’événements est conservateur : un événement
+sans rapport peut faire recommencer le jugement, jamais la lecture déjà
+confirmée. Ce banc ne démontre ni publication atomique vers un client
+réel, ni reprise automatique d’un modèle ou d’un avis antérieur.
