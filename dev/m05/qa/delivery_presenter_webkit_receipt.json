@@ -1,0 +1,1040 @@
+{
+  "scope": "DEV renderer order and visibility callback tests in desktop macOS WKWebView with ephemeral store. Cases synthetic; no network, server, private transport, production or physical iPhone.",
+  "component_git_blob": "8e5b20e68aa30a414ec29b08d9ff44b68a5fed65",
+  "device_profiles": [
+    320,
+    393,
+    430
+  ],
+  "zooms": [
+    100,
+    200
+  ],
+  "behavior_checks_per_profile": 20,
+  "behavior_checks_passed": 120,
+  "real_timer_callbacks_passed": 6,
+  "test_timer_ms": 120,
+  "window_events_exercised": [
+    "pagehide",
+    "offline"
+  ],
+  "modified_component_refused": true,
+  "normal": [
+    {
+      "width": 320,
+      "zoom": 1,
+      "rows": [
+        {
+          "name": "initial state",
+          "state": "checking",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "first bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "new request clears immediately",
+          "state": "checking",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "late first result ignored",
+          "state": "checking",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "new bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "old timer cannot clear newer result",
+          "state": "verified",
+          "count": true,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "STOP clears the visible result",
+          "state": "stopped",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "late success cannot restore after STOP",
+          "state": "stopped",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "same epoch cannot resume",
+          "state": "stopped",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "newer explicit restart remains unverified",
+          "state": "checking",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "wrong receipt hash rejected",
+          "state": "unconfirmed",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "verified for pagehide test",
+          "state": "verified",
+          "count": true,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "pagehide clears on navigation to background",
+          "state": "hidden",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "late response after pagehide ignored",
+          "state": "hidden",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "verified for lost connection test",
+          "state": "verified",
+          "count": true,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "offline clears old content",
+          "state": "offline",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "verified for presentation expiry",
+          "state": "verified",
+          "count": true,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "presentation expiry clears result",
+          "state": "checking",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "higher STOP epoch on expected request wins",
+          "state": "stopped",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "disposed presenter retains no documents",
+          "state": "stopped",
+          "count": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        }
+      ],
+      "mobileLayout": 320,
+      "aria": "polite",
+      "actualTimeout": true
+    },
+    {
+      "width": 393,
+      "zoom": 1,
+      "rows": [
+        {
+          "name": "initial state",
+          "state": "checking",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "first bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "new request clears immediately",
+          "state": "checking",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "late first result ignored",
+          "state": "checking",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "new bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "old timer cannot clear newer result",
+          "state": "verified",
+          "count": true,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "STOP clears the visible result",
+          "state": "stopped",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "late success cannot restore after STOP",
+          "state": "stopped",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "same epoch cannot resume",
+          "state": "stopped",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "newer explicit restart remains unverified",
+          "state": "checking",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "wrong receipt hash rejected",
+          "state": "unconfirmed",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "verified for pagehide test",
+          "state": "verified",
+          "count": true,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "pagehide clears on navigation to background",
+          "state": "hidden",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "late response after pagehide ignored",
+          "state": "hidden",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "verified for lost connection test",
+          "state": "verified",
+          "count": true,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "offline clears old content",
+          "state": "offline",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "verified for presentation expiry",
+          "state": "verified",
+          "count": true,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "presentation expiry clears result",
+          "state": "checking",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "higher STOP epoch on expected request wins",
+          "state": "stopped",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "disposed presenter retains no documents",
+          "state": "stopped",
+          "count": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        }
+      ],
+      "mobileLayout": 393,
+      "aria": "polite",
+      "actualTimeout": true
+    },
+    {
+      "width": 430,
+      "zoom": 1,
+      "rows": [
+        {
+          "name": "initial state",
+          "state": "checking",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "first bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "new request clears immediately",
+          "state": "checking",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "late first result ignored",
+          "state": "checking",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "new bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "old timer cannot clear newer result",
+          "state": "verified",
+          "count": true,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "STOP clears the visible result",
+          "state": "stopped",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "late success cannot restore after STOP",
+          "state": "stopped",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "same epoch cannot resume",
+          "state": "stopped",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "newer explicit restart remains unverified",
+          "state": "checking",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "wrong receipt hash rejected",
+          "state": "unconfirmed",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "verified for pagehide test",
+          "state": "verified",
+          "count": true,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "pagehide clears on navigation to background",
+          "state": "hidden",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "late response after pagehide ignored",
+          "state": "hidden",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "verified for lost connection test",
+          "state": "verified",
+          "count": true,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "offline clears old content",
+          "state": "offline",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "verified for presentation expiry",
+          "state": "verified",
+          "count": true,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "presentation expiry clears result",
+          "state": "checking",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "higher STOP epoch on expected request wins",
+          "state": "stopped",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "disposed presenter retains no documents",
+          "state": "stopped",
+          "count": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        }
+      ],
+      "mobileLayout": 430,
+      "aria": "polite",
+      "actualTimeout": true
+    }
+  ],
+  "zoom200": [
+    {
+      "width": 320,
+      "zoom": 2,
+      "rows": [
+        {
+          "name": "initial state",
+          "state": "checking",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "first bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "new request clears immediately",
+          "state": "checking",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "late first result ignored",
+          "state": "checking",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "new bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "old timer cannot clear newer result",
+          "state": "verified",
+          "count": true,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "STOP clears the visible result",
+          "state": "stopped",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "late success cannot restore after STOP",
+          "state": "stopped",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "same epoch cannot resume",
+          "state": "stopped",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "newer explicit restart remains unverified",
+          "state": "checking",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "wrong receipt hash rejected",
+          "state": "unconfirmed",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "verified for pagehide test",
+          "state": "verified",
+          "count": true,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "pagehide clears on navigation to background",
+          "state": "hidden",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "late response after pagehide ignored",
+          "state": "hidden",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "verified for lost connection test",
+          "state": "verified",
+          "count": true,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "offline clears old content",
+          "state": "offline",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "verified for presentation expiry",
+          "state": "verified",
+          "count": true,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "presentation expiry clears result",
+          "state": "checking",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "higher STOP epoch on expected request wins",
+          "state": "stopped",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "disposed presenter retains no documents",
+          "state": "stopped",
+          "count": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        }
+      ],
+      "mobileLayout": 160,
+      "aria": "polite",
+      "actualTimeout": true
+    },
+    {
+      "width": 393,
+      "zoom": 2,
+      "rows": [
+        {
+          "name": "initial state",
+          "state": "checking",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "first bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "new request clears immediately",
+          "state": "checking",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "late first result ignored",
+          "state": "checking",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "new bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "old timer cannot clear newer result",
+          "state": "verified",
+          "count": true,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "STOP clears the visible result",
+          "state": "stopped",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "late success cannot restore after STOP",
+          "state": "stopped",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "same epoch cannot resume",
+          "state": "stopped",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "newer explicit restart remains unverified",
+          "state": "checking",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "wrong receipt hash rejected",
+          "state": "unconfirmed",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "verified for pagehide test",
+          "state": "verified",
+          "count": true,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "pagehide clears on navigation to background",
+          "state": "hidden",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "late response after pagehide ignored",
+          "state": "hidden",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "verified for lost connection test",
+          "state": "verified",
+          "count": true,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "offline clears old content",
+          "state": "offline",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "verified for presentation expiry",
+          "state": "verified",
+          "count": true,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "presentation expiry clears result",
+          "state": "checking",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "higher STOP epoch on expected request wins",
+          "state": "stopped",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "disposed presenter retains no documents",
+          "state": "stopped",
+          "count": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        }
+      ],
+      "mobileLayout": 197,
+      "aria": "polite",
+      "actualTimeout": true
+    },
+    {
+      "width": 430,
+      "zoom": 2,
+      "rows": [
+        {
+          "name": "initial state",
+          "state": "checking",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "first bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "new request clears immediately",
+          "state": "checking",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "late first result ignored",
+          "state": "checking",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "new bound result",
+          "state": "verified",
+          "count": true,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "old timer cannot clear newer result",
+          "state": "verified",
+          "count": true,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "STOP clears the visible result",
+          "state": "stopped",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "late success cannot restore after STOP",
+          "state": "stopped",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "same epoch cannot resume",
+          "state": "stopped",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "newer explicit restart remains unverified",
+          "state": "checking",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "wrong receipt hash rejected",
+          "state": "unconfirmed",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "verified for pagehide test",
+          "state": "verified",
+          "count": true,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "pagehide clears on navigation to background",
+          "state": "hidden",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "late response after pagehide ignored",
+          "state": "hidden",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "verified for lost connection test",
+          "state": "verified",
+          "count": true,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "offline clears old content",
+          "state": "offline",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "verified for presentation expiry",
+          "state": "verified",
+          "count": true,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "presentation expiry clears result",
+          "state": "checking",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "higher STOP epoch on expected request wins",
+          "state": "stopped",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "disposed presenter retains no documents",
+          "state": "stopped",
+          "count": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        }
+      ],
+      "mobileLayout": 215,
+      "aria": "polite",
+      "actualTimeout": true
+    }
+  ]
+}
