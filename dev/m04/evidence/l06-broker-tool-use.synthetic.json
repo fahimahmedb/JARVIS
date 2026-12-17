@@ -1,0 +1,91 @@
+{
+  "additional_effective_calls": 2,
+  "appel_modele": false,
+  "appels_effectifs": [
+    {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "git.manifest",
+      "resultat_en_banc": "MANIFEST_RETURNED",
+      "usage_en_banc": "EXECUTION_OBSERVEE",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "git.source",
+      "resultat_en_banc": "SOURCE_RETURNED",
+      "usage_en_banc": "EXECUTION_OBSERVEE",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "python.syntax",
+      "resultat_en_banc": "VALID",
+      "usage_en_banc": "EXECUTION_OBSERVEE",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "python.syntax",
+      "resultat_en_banc": "INVALID",
+      "usage_en_banc": "EXECUTION_OBSERVEE",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "task.verify",
+      "resultat_en_banc": "MATCH",
+      "usage_en_banc": "EXECUTION_OBSERVEE",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "project.status",
+      "resultat_en_banc": "STATUS_RETURNED",
+      "usage_en_banc": "EXECUTION_OBSERVEE",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    }
+  ],
+  "dossier_reel": false,
+  "effet_partage": false,
+  "non_credits": {
+    "actual_other_tool": {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "git.source",
+      "resultat_en_banc": null,
+      "usage_en_banc": "NON_ETABLI",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    "archived_description": {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "git.source",
+      "resultat_en_banc": null,
+      "usage_en_banc": "NON_ETABLI",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    "not_called": {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "git.source",
+      "resultat_en_banc": null,
+      "usage_en_banc": "NON_ETABLI",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    "right_revoked_before_release": {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "git.source",
+      "resultat_en_banc": null,
+      "usage_en_banc": "NON_ETABLI",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    },
+    "same_tool_on_another_test_subject": {
+      "disponibilite_actuelle": "NON_VERIFIEE",
+      "outil": "git.source",
+      "resultat_en_banc": null,
+      "usage_en_banc": "NON_ETABLI",
+      "usage_sur_demande_reelle": "NON_ETABLI"
+    }
+  },
+  "parcours_documentaire_natif": false,
+  "perimetre": "BROKER_SYNTHETIQUE_DEV_SEULEMENT",
+  "sqlite_et_checkout_intacts": true,
+  "exact_original_unit_tests_passed": 5
+}
