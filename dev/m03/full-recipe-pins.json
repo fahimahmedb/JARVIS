@@ -1,0 +1,125 @@
+{
+  "schema": "JARVIS-M03-DEV-RECIPE-PINS/1",
+  "files": [
+    {
+      "path": "dev/m03/fixtures/historical-readback.synthetic.json",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "33a4c43f2e69abcd2ab7da998f6d7b94ecd19c22"
+    },
+    {
+      "path": "dev/m03/run_delivery_queue_witness.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "c9f999bb156fa736931402834d20c61062b51940"
+    },
+    {
+      "path": "dev/m04/owner_scenario.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "e3b357eef8d361cc05aeb782828be13de5767cc0"
+    },
+    {
+      "path": "dev/m04/run_dossier.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "08d4d144413b67f1d6eec91aaa34a758a3ae9b41"
+    },
+    {
+      "path": "dev/m05/qa/m03_delivery_webkit_receipt.json",
+      "ref": "6c22b0a024f8b2d72f3d7b6843133c67ff7adbe9",
+      "blob": "a1f4256a89681e79689752324b5c35d8fdf72460"
+    },
+    {
+      "path": "dev/m05/render_m03_delivery.py",
+      "ref": "6c22b0a024f8b2d72f3d7b6843133c67ff7adbe9",
+      "blob": "9198effe0cb50a4748ea21fe4a34bc1a1bb1a89d"
+    },
+    {
+      "path": "jarvis/__init__.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51"
+    },
+    {
+      "path": "jarvis/__main__.py",
+      "ref": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+      "blob": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b"
+    },
+    {
+      "path": "jarvis/core.py",
+      "ref": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+      "blob": "9c914a02b8f8eeab79556da94d29b55ba4b4269e"
+    },
+    {
+      "path": "jarvis/daemon.py",
+      "ref": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+      "blob": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169"
+    },
+    {
+      "path": "jarvis/github_document.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "13b895e77c469aac565068a063cf4ee0d8c9cd27"
+    },
+    {
+      "path": "jarvis/m03_dossier_delivery.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "a2ef85bf39e80faa30ddb534e6a4e82f5f13e835"
+    },
+    {
+      "path": "jarvis/m03_manual_handoff.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "6d38d463148241d04c76d3f616afc1efc33aa4a0"
+    },
+    {
+      "path": "jarvis/m03_manual_review_chain.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "f4bc6ff40376b2414fc52137458366f4778b47eb"
+    },
+    {
+      "path": "jarvis/m04_comparison.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "49de29ad026db4f00f0a484b0c2009f678c51cd1"
+    },
+    {
+      "path": "jarvis/m04_dossier.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "a9ec8c499b5da315d880fef7a7c00c02fe7ee56f"
+    },
+    {
+      "path": "jarvis/m04_findings.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "bbd4c454c793e120cd938c5b8af3df951063513f"
+    },
+    {
+      "path": "jarvis/m04_plan.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "f87397112ca196ded8356145635ee6e9591568f5"
+    },
+    {
+      "path": "jarvis/m06_literal_review.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "1c0b2e48ef731dc0680f223c33985f7b795cb1db"
+    },
+    {
+      "path": "jarvis/memory.py",
+      "ref": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+      "blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
+    },
+    {
+      "path": "jarvis/model.py",
+      "ref": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+      "blob": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4"
+    },
+    {
+      "path": "jarvis/owner_document.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "4aa638fcee6a1de7a0f057d35772daafabb3d665"
+    },
+    {
+      "path": "jarvis/supervisor.py",
+      "ref": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+      "blob": "79bd61b7ac214706fa4635d437a4a7914b44e479"
+    },
+    {
+      "path": "tests/test_m06_literal_archive.py",
+      "ref": "1522bd2b055469c90395b4f1723b6ea2e8894d07",
+      "blob": "6e3dd7eaa7e6d24c14dabe54e9aaeab1bc72460e"
+    }
+  ]
+}
