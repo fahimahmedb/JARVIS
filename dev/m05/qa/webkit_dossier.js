@@ -2,11 +2,11 @@
 // The pipeline supplies the validated render envelope. No installed Xcode or new network route.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
-const targetIds=['presence','reprise','remise','copies','relecture'];
+const targetIds=['presence','reprise','remise','copies','absence','relecture'];
 const sizes=[[320,568],[393,852],[430,932]];
 const script=`(()=>{
  const D=document.documentElement;
- const keys=['presence','reprise','remise','copies','relecture'];
+ const keys=['presence','reprise','remise','copies','absence','relecture'];
  const anchors=[...document.querySelectorAll('nav a')];
  const links=[...document.querySelectorAll('a')];
  const closedWidth=D.scrollWidth;
@@ -44,6 +44,7 @@ const script=`(()=>{
     layout:D.clientWidth,closedWidth,openWidth,
     anchors:anchors.length, links:links.length,sections,journeys,details,
     queueScope:['Demande jamais commencée','une seule fois','Aucun rejeu','ni une reprise du calcul documentaire'].every(t=>(document.getElementById('reprise')?.textContent||'').includes(t)),
+    literalScope:JSON.stringify([...document.querySelectorAll('#absence [data-literal-counts] dd')].map(e=>e.textContent))===JSON.stringify(['3','3','0'])&&(document.getElementById('absence')?.textContent||'').includes('ni une mission terminée'),
     privateReferenceExposed:['R01','R02','R03','note_de_relecture','revision_note','ligne_LF'].some(t=>D.innerHTML.includes(t))
  });
 })()`;
@@ -86,7 +87,7 @@ function run(argv){
     /<(?:script|iframe|frame|object|embed|form|input|img|audio|video|link|base)(?:\s|>)/i.test(h)||
     /<(?!\!)[^>]*\s(?:src|srcset|action|poster|on[a-z0-9]+)\s*=/i.test(h)||
     [...h.matchAll(/\shref\s*=\s*"([^"]+)"/g)].map(x=>x[1]).sort().join()!==
-      [...targetIds.map(x=>'#'+x),'#sommaire','#sommaire','#sommaire','#sommaire','#sommaire'].sort().join()||
+      [...targetIds.map(x=>'#'+x),'#sommaire','#sommaire','#sommaire','#sommaire','#sommaire','#sommaire'].sort().join()||
     gitBlob(h)!==f.git_blob)throw Error('Dossier validation refused');
  const control=h.replace('html{scroll-behavior:auto}','html{scroll-behavior:auto}body{min-width:1000px}');
  if(control===h)throw Error('Cannot build width control');
@@ -94,10 +95,10 @@ function run(argv){
  for(const [w,height] of sizes){
    const r=measure(h,w,height,zoom,pool);
    const pass=r.h1==='Dossier de lecture JARVIS'&&Math.abs(r.layout-w/zoom)<=0.5&&
-     r.layout===r.closedWidth&&r.layout===r.openWidth&&r.anchors===5&&r.links===10&&r.queueScope&&
-     r.sections.length===5&&r.sections.every(Boolean)&&r.journeys.length===5&&
+     r.layout===r.closedWidth&&r.layout===r.openWidth&&r.anchors===6&&r.links===12&&r.queueScope&&r.literalScope&&
+     r.sections.length===6&&r.sections.every(Boolean)&&r.journeys.length===6&&
      r.journeys.every(j=>j&&j[0]>=44&&j[1]>=44&&j.slice(2).every(Boolean))&&
-     r.details.length===7&&r.details.every(Boolean)&&!r.privateReferenceExposed;
+     r.details.length===8&&r.details.every(Boolean)&&!r.privateReferenceExposed;
    const negative=measure(control,w,height,zoom,pool);
    rows.push({width:w,zoom,row:r,pass:Boolean(pass),controlOverflow:negative.openWidth>negative.layout});
  }
