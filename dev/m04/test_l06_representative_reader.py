@@ -87,3 +87,36 @@ class L06BoundedIntegration(unittest.TestCase):
     def test_reader_configuration_cannot_exceed_l06_cap(self):
         with self.assertRaises(Refusal):
             make_adapter(lambda *_:b"",lambda _:True,max_file_bytes=L06_MAX_FILE+1)
+
+    def test_same_size_and_same_counts_with_a_changed_tail_is_not_the_file(self):
+        repo,req,values=self.make()
+        original=values["ETAT.md"]
+        changed=original[:-1]+(b"z" if original[-1:]!=b"z" else b"x")
+        substitution={**values,"ETAT.md":changed}
+        self.assertEqual(len(changed),len(original))
+        self.assertEqual(oracle_counts(req,substitution),oracle_counts(req,values))
+        r=make_adapter(lambda path,oid:values[path],lambda _:True,max_file_bytes=L06_MAX_FILE)
+        lease=fixture_lease(req)
+        first=r.read(req,lease)
+        r2=make_adapter(lambda path,oid:substitution[path],lambda _:True,max_file_bytes=L06_MAX_FILE)
+        with self.assertRaises(Refusal):
+            r2.verify(req,lease,first)
+
+    def test_preclaim_metadata_never_reads_a_blob_body(self):
+        repo,req,values=self.make()
+        from . import git_document_fixture as git
+        seen=[]
+        captured=git.subprocess.check_output
+        def count(command,**kw):
+            if "cat-file" in command:
+                operation=command[command.index("cat-file")+1]
+                seen.append(operation)
+                self.assertEqual(operation,"-s")
+            return captured(command,**kw)
+        with patch.object(git.subprocess,"check_output",count):
+            inspect=make_local_git_size_inspector(repo,req["repository"],req["commit"])
+            for p in req["files"]:
+                self.assertEqual(inspect(p["path"],p["blob_oid"]),len(values[p["path"]]))
+            with self.assertRaises(Refusal):
+                inspect(req["files"][0]["path"], "0"*40)
+        self.assertEqual(seen,["-s"]*7)
