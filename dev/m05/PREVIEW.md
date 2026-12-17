@@ -44,3 +44,21 @@ python3 -I -S -B dev/m05/qa/webkit_generated.py
 La commande régénère les quatre vues dans l’environnement synthétique épinglé, puis teste leurs octets actuels, pas les captures historiques. Si le clone complet est sur une autre machine, produire le JSON synthétique avec `--emit`, puis le passer sur l’entrée standard de `osascript -l JavaScript dev/m05/qa/webkit_macos.js generated-json` sur macOS. Ni le canal privé ni les fichiers réels ne sont sollicités. Il faut Python 3 et les outils Git déjà disponibles, pas Xcode complet.
 
 [Reçu de la première recette fraîche](qa/webkit_generated_receipt.json) : 12 rendus à 320, 393 et 430 px CSS, 27 ouvertures/fermetures, aucun débordement ; 3 débordements témoins bien détectés. Un lot incomplet et un HTML modifié après génération sont refusés. Les 8 essais de référence sur captures restent verts.
+
+## Relire une remise documentaire M03 sur la vue mobile DEV
+
+La [nouvelle vue](m03-delivery-preview.html) accepte la remise expurgée obtenue par M03 **après disparition de l’archive fictive**. Elle ne relance ni ne relit le dossier. Elle affiche la demande et la tentative séparément du rapport, les chiffres de vérification littérale et les empreintes, sans inventer une conclusion métier, une exécution fraîche ou un statut STOP courant. Aucun accès à une file d’attente, au modèle, au disque Oracle ni au canal privé.
+
+La vue exige une identité attendue fournie **indépendamment** du JSON entrant : demande, tentative, plan et remise. Elle vérifie les empreintes du rapport et de l’enveloppe. Ces empreintes ne remplacent ni une autorisation, ni un compte, ni une vérification serveur du STOP ; le futur canal devra faire ces contrôles à chaque accès. En cas d’écart, aucun HTML n’est produit.
+
+Pour le jeu d’essai connu, depuis un clone privé qui possède le [reçu original de M03](https://github.com/fahimahmedb/JARVIS/blob/5f1c2e2c4a89887f8044738a18e732875d4968d8/dev/m03/fixtures/historical-readback.synthetic.json) :
+
+```sh
+git cat-file blob 5f1c2e2c4a89887f8044738a18e732875d4968d8:dev/m03/fixtures/historical-readback.synthetic.json \
+  | python3 -I -S -B dev/m05/render_m03_delivery.py --request-id D04-synthetic-readback --attempt 1 \
+      --plan-sha256 4872af8202d3fc1087c1aaa30dca04946c3be05a3bb7f5efb9ed88b925e362aa \
+      --delivery-sha256 ce5cd449229cfce6b68440746b1ef39cd0d4a3607ee536a1eb0cf14210da60c7 --webkit-json \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m03-delivery-json
+```
+
+Sans l’option `--webkit-json`, le renderer écrit la vue HTML seule. Pour reproduire les contrôles d’identité et de périmètre, passer le même reçu à `python3 -I -S -B dev/m05/test_render_m03_delivery.py`. [Résultats vérifiés](qa/m03_delivery_webkit_receipt.json) : trois largeurs 320/393/430 px macOS WebKit, pas de débordement ; 3 témoins détectés et 5 groupes de tests Python. Rien n’est installé ou déployé.
