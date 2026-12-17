@@ -183,3 +183,15 @@ python3 -I -S -B dev/m05/prepare_m04_brief_views.py \
 ```
 
 [Reçu de vérification](qa/m04_documentary_brief_webkit_receipt.json). Le JSON éditorial L06 [publié par M04](https://github.com/fahimahmedb/JARVIS/blob/6f58c9af6f44db7470496db760d05d5696095779/dev/m04/evidence/l06-documentary-brief.json) a été reproduit octet pour octet ; le second JSON provient effectivement du reçu expurgé de lecture M03, sans note. Les deux vues ont été testées à 320/393/430 px, à 100 % et 200 % (`m04-brief-zoom-json`), sans référence privée visible. Le dossier mobile principal inclut le brief L06 et non le brief synthétique. Rien n’est produit sur le canal privé, et aucun état actuel n’est déduit.
+
+## Ne pas garder un brief précédent quand rien n’est publié
+
+Le [témoin exact de M04](https://github.com/fahimahmedb/JARVIS/blob/bbe7b046213b962421da1623158a2824899a0e85/dev/m04/evidence/native-documentary-review-l06.json) provient d’un vrai chemin agent/outil Hermes dans un essai à fournisseur simulé, sans appel de modèle. Il publie les cinq réponses historiques dans le cas valide et `publication: null` lorsque les références échangées sont refusées. La publication nominale donne le même HTML que la vue L06 déjà vérifiée. Le cas vide affiche [« Brief non disponible pour cette demande »](m04-brief-unavailable-preview.html), pas un zéro ni une mission en échec.
+
+```sh
+git cat-file blob bbe7b046213b962421da1623158a2824899a0e85:dev/m04/evidence/native-documentary-review-l06.json \
+  | python3 -I -S -B dev/m05/render_m04_publication.py --receipt-sha256 7315b2ab4c6941ffc97897c1c31fce84fca1e636d5a90bb16cf9c5a31213875f --webkit-json \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m04-publication-json
+```
+
+[Reçu de vérification](qa/m04_brief_publication_webkit_receipt.json) : chacun des six remplacements se fait dans la **même vue** après l’affichage du brief nominal. Aucune réponse, aucun compteur et aucun renvoi précédents ne subsistent dans le DOM stabilisé. Utiliser `m04-publication-zoom-json` pour 200 %. Le refus de publier n’établit pas l’état d’un service et ne provoque aucune relance.
