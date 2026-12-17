@@ -1,0 +1,74 @@
+{
+  "scope": "M04_HISTORICAL_EDITORIAL_BRIEF_ACTUAL_AGENT_MOCK_PROVIDER",
+  "nominal": {
+    "lectures_preuves": 1,
+    "preuves_permutees_refusees": false,
+    "publication": {
+      "fraicheur_etablie": false,
+      "limite": "Ni les pièces d’origine ni les tests n’ont été rejoués. Ceci n’est pas un état du service.",
+      "nouvelle_lecture": false,
+      "portee": "RESTITUTION_HISTORIQUE",
+      "reponses": [
+        {
+          "question": "Combien de documents et de références ont été relevés ?",
+          "reponse": "La lecture manuelle a relevé 7 documents et 18 références.",
+          "source": {
+            "repere": "Comptages",
+            "type": "recu_de_lecture"
+          },
+          "statut": "COMPTAGE_HISTORIQUE"
+        },
+        {
+          "question": "Que prévoyait ce lot ?",
+          "reponse": "La spécification décrit cinq outils locaux en lecture seule. Ce n’est pas un accès général à la machine.",
+          "source": {
+            "repere": "R01",
+            "type": "note_metier_relue"
+          },
+          "statut": "PREVU"
+        },
+        {
+          "question": "Quelle vérification est attestée ?",
+          "reponse": "Le journal archivé consigne cinq tests ciblés réussis. La livraison cite ce même journal : ce ne sont pas deux exécutions indépendantes.",
+          "source": {
+            "repere": "R02",
+            "type": "note_metier_relue"
+          },
+          "statut": "TEST_ARCHIVE"
+        },
+        {
+          "question": "Cela démontre-t-il une activation réelle ?",
+          "reponse": "Non. Les pièces ne prouvent pas que le terminal général, le web ou le navigateur étaient activés. Elles ne disent pas ce qui fonctionne aujourd’hui.",
+          "source": {
+            "repere": "R03",
+            "type": "note_metier_relue"
+          },
+          "statut": "NON_ETABLI"
+        },
+        {
+          "question": "Que fait le système aujourd’hui ?",
+          "reponse": "Le reçu ne montre pas ce qui fonctionne maintenant. Il faut une vérification actuelle.",
+          "source": null,
+          "statut": "ACTUALITE_NON_VERIFIEE"
+        }
+      ],
+      "schema": "JARVIS-M04-DOCUMENTARY-BRIEF/1"
+    },
+    "retrait_outil_confirme": true,
+    "tours_agent": 2
+  },
+  "original_dossier_used": false,
+  "real_model_calls": 0,
+  "wrong_references": {
+    "lectures_preuves": 1,
+    "preuves_permutees_refusees": true,
+    "publication": null,
+    "retrait_outil_confirme": true,
+    "tours_agent": 2
+  },
+  "python": "3.14.9",
+  "upstream": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "selected_tests": 23,
+  "oracle_used": false,
+  "production_service_used": false
+}
