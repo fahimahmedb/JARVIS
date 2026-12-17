@@ -1,0 +1,45 @@
+{
+  "date_utc": "2026-12-17",
+  "scope": "Observed isolated Oracle ARM64 non-admin text canary, not historical tool-loop parity",
+  "result": {
+    "text_canary": "PASS",
+    "runtime_build": "b11742/4c3c5810f",
+    "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+    "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "python": "3.14.9",
+    "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "socket_peer_matches_process": true,
+    "pinned_model_mapped_by_process": true,
+    "outbound_ip_sockets_blocked": true,
+    "tool_calls": 0,
+    "scope": "client observations only",
+    "wire_calls": 1,
+    "final_equals_wire": true,
+    "request_sha256": "a924effa25694f9fb1ac977cd181c4c894a639175aa21045d30392d4301cecd0",
+    "response_sha256": "b4e33be0839f8577dcfdd4bf9215834823e5cc88beaea46f11c186a8b8444ff4"
+  },
+  "supervisor": {
+    "exit_code": 0,
+    "wall_seconds": 67.28,
+    "source_sha256": "dfd7aff95c575d15138db8bba8c460355b8cb72ce22db5308804ca46aa6639f0",
+    "pinned_client_commit": "2356e1bda31afa1a713899f44c0b7d4061808eb1",
+    "socket_removed": true,
+    "remaining_fixture_processes": 0
+  },
+  "server": {
+    "completed_tasks": 1,
+    "prompt_tokens": 602,
+    "generated_tokens": 27,
+    "prompt_ms": 42252.91,
+    "generation_ms": 8720.61,
+    "total_ms": 50973.52,
+    "truncated": false
+  },
+  "previous_run": {
+    "model_reached": true,
+    "client_timeout_seconds": 60,
+    "client_replay_denied": true,
+    "purpose": "Diagnose too-short Hermes watchdog while real model processed prompt",
+    "socket_removed": true
+  }
+}
