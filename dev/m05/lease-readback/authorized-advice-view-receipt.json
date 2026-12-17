@@ -131,5 +131,39 @@
     "production": false,
     "real_stop_changed": false
   },
-  "next": "Feed this exact scoped frame to admitted private gateway and verify actual iPhone only after authorized. M02 advice durable epoch/receipt is distinct."
+  "next": "Feed this exact scoped frame to admitted private gateway and verify actual iPhone only after authorized. M02 advice durable epoch/receipt is distinct.",
+  "os_local_handoff": {
+    "M01": "7622726dd4aa34a5d7251046cb5c95171d433a28",
+    "cases": {
+      "ADVICE": {
+        "bytes_completely_parsed": true,
+        "confirmation": "LOCAL_CHILD_ONLY",
+        "exact_body": true,
+        "private_fields": false,
+        "records_attempted": 1
+      },
+      "LOST": {
+        "confirmation": "UNKNOWN",
+        "records_attempted": 1,
+        "resent": false
+      },
+      "REVOKED": {
+        "bytes_completely_parsed": true,
+        "confirmation": "LOCAL_CHILD_ONLY",
+        "exact_body": true,
+        "private_fields": false,
+        "records_attempted": 1
+      }
+    },
+    "freshly_opened_iPhone_route": false,
+    "no_listener": true,
+    "queue_unchanged": true,
+    "scope": "DEV actual anonymous AF_UNIX to separate receiver, not current private/iPhone route",
+    "tests": 3,
+    "m01_exact_blobs": {
+      "dev/m01/document-worker-closure/unix-handoff/single_send.py": "3a2cc1a9ee010184de186a50a2a65caf1dcb9cda",
+      "dev/m01/document-worker-closure/unix-handoff/test_handoff.py": "19693e9e2f665aff537fc284e8571efea5fd8780"
+    },
+    "m04_independent_three_scenarios": "b3dd5ec57198aab6f0d15e2c54fa57d00ab89797"
+  }
 }

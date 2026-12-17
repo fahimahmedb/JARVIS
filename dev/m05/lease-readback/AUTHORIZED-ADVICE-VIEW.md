@@ -64,3 +64,19 @@ git archive dot/m05-r07-native-readback-20261217 \
 ```
 
 Le JSON émis sur stdout est uniquement la fixture HTML de recette, pas un format d’API publique. Pour le contrôle facultatif de cette nouvelle vue dans le bac WebKit macOS, transmettre ce JSON à `/usr/bin/osascript -l JavaScript dev/m05/lease-readback/webkit_authorized_advice.js` sans accès à un profil Safari. Le script ne qualifie pas iOS.
+
+## Dernier relais DEV prouvé : un processus destinataire distinct
+
+Le même cadre contenant les deux constats justifiés franchit une paire AF_UNIX/SOCK_SEQPACKET **anonyme** : le script M01 épinglé reçoit seulement son descripteur hérité, vérifie la trame complète, compare le corps octet pour octet et observe EOF sans seconde trame. Retrait après préparation : ce même destinataire reçoit exactement le neutre. Issue sans acquittement : **UNKNOWN**, jamais de nouvel envoi. Un seul dépôt non bloquant sous contrôle ; file inchangée. Aucun bind, adresse, port, listener ni accès iPhone. Cette preuve interprocessus ne qualifie pas une route réseau.
+
+Pour ce prolongement, ajouter ces trois fichiers à la recette ci-dessus :
+
+```sh
+git archive dot/m05-r07-native-readback-20261217 dev/m05/lease-readback/test_advice_socketpair.py | tar -xf - -C "$work"
+git archive 7622726dd4aa34a5d7251046cb5c95171d433a28 \
+  dev/m01/document-worker-closure/unix-handoff/single_send.py \
+  dev/m01/document-worker-closure/unix-handoff/test_handoff.py | tar -xf - -C "$work"
+(cd "$work" && PYTHONDONTWRITEBYTECODE=1 python3 -B dev/m05/lease-readback/test_advice_socketpair.py dev/m01/document-worker-closure/unix-handoff)
+```
+
+[Contre-épreuve commune M03/M04](https://github.com/fahimahmedb/JARVIS/blob/b3dd5ec57198aab6f0d15e2c54fa57d00ab89797/dev/m04/evidence/m03-decisive-citation.synthetic.json) : nominal et copie du même journal gardent un seul PASS ; contradiction ajoute un FAIL distinct. Elle ne contient pas d’appel au modèle et ne convient pas comme preuve d’un jugement M02 durable.
