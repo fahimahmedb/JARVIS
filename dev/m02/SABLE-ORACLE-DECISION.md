@@ -1,6 +1,6 @@
 # M02 — épreuve de décision SABLE sur Oracle ARM
 
-**État : préparée, non lancée.** Ni le canari en mémoire déjà autorisé ni son [rejeu natif](https://github.com/fahimahmedb/JARVIS/blob/8495eae80996b624a28a9386e29cec31253849ab/evidence/dot/m02-oracle-replay-20261217/arm-pure-tool-replay.json) n'admettent cette variante documentaire. Aucun corpus réel, route utilisateur, C2, déploiement ou effet partagé n'est demandé. Le résultat attendu ne sera jamais injecté dans Hermes.
+**État : admission explicite pour cette variante, 17/12/2026.** Ni le canari en mémoire déjà autorisé ni son [rejeu natif](https://github.com/fahimahmedb/JARVIS/blob/8495eae80996b624a28a9386e29cec31253849ab/evidence/dot/m02-oracle-replay-20261217/arm-pure-tool-replay.json) n'admettent par eux-mêmes cette variante documentaire. Aucun corpus réel, route utilisateur, C2, déploiement ou effet partagé n'est demandé. Le résultat attendu ne sera jamais injecté dans Hermes.
 
 ## La question utile
 
@@ -21,8 +21,16 @@ M06 fournit score séparé par cas : recommandation, références et état d'usa
 
 ## Point de passage vers le pilote, sans nouvelle preuve modèle
 
-Le raccord [sable_decision.py](sable_decision.py) réutilise le client natif et la liaison au vrai socket du kit épinglé, isole le handler de faits, et fige les octets donnés ou refusés sans interpréter la réponse. Il n'inclut ni lanceur ni score. `capture_on_admitted_fixture` attend le processus et l'identité que M01/M02 auront vérifiés, dans la nouvelle portée ; seul le superviseur externe peut attester l'arrêt et l'absence de processus/socket. Le pilote conserve aussi la sortie incomplète. Les paramètres proposés sont identiques pour les deux cas : au plus deux échanges, sortie 192 tokens par appel, watchdog non-stream 295 s, transport Unix 300 s, budget Hermes 660 s, superviseur 760 s. Ils ne sont pas un résultat observé sur Oracle.
+Le raccord [sable_decision.py](sable_decision.py) réutilise le client natif et la liaison au vrai socket du kit épinglé, isole le handler de faits, et fige les octets donnés ou refusés sans interpréter la réponse. Il n'inclut ni lanceur ni score. `capture_on_admitted_fixture` attend le processus et l'identité que M01/M02 auront vérifiés, dans la nouvelle portée ; seul le superviseur externe peut attester l'arrêt et l'absence de processus/socket. Le pilote conserve aussi la sortie incomplète. Les paramètres proposés sont identiques pour les deux cas : au plus deux échanges, sortie 192 tokens par appel, watchdog non-stream 295 s, transport Unix **195 s** (borne effective de la brique épinglée), budget Hermes 660 s, superviseur 760 s. Ces bornes ne sont pas le chronomètre d'un essai.
 
 Faits réellement construits : SHA-256 `e20b3209c4d7bf1508741e259067e460e75dfca2004f9882fcfb362321a50bf4`, ordre du fichier, 1 842 caractères / 1 850 octets. Vérifier les SHA de chaque POST dans le reçu futur et passer la sortie brute figée à M06. Le raccord ne connaît pas l'attendu.
 
 Vérification unique hors cible : Python 3.14.9, vrai Hermes `750c82d8c6ea29fe0d431cd71d4baef86692eb64`, profil jetable, réseau interdit et fournisseur en mémoire. [Reproducteur](check_sable_decision.py) : 6 contrôles de contrat et cycle du vrai AIAgent, un handler, deux requêtes simulées, suppression du registre, résultat volontairement impropre conservé et non scoré, exit 0. Le contrôle n'exerce ni la provenance Oracle ni l'inférence. Pour rejouer ce seul contrôle, monter les modules d'exécution de `6bb56c2…` sur `PYTHONPATH`, préparer le profil isolé (streaming off, recherche d'outils off) et passer le fichier synthétique exact à `python -B dev/m02/check_sable_decision.py --input <SABLE> --hermes <Hermes épinglé>`. Ne pas le répéter à la place du prochain essai natif distinct.
+
+## Admission et anomalie de démarrage conservée
+
+Admission du propriétaire pour **une seule épreuve appariée** Qwen natif sur l'Oracle ARM existant, non administrateur et privé : entrée fictive SABLE, outil prescrit purement en mémoire, aucun accès de l'outil au disque/réseau ni autre effet, sans ancien lanceur, dossier réel, C2 ou déploiement. M02 seul porte le créneau, coordonné avec M01 ; M06 conserve l'attendu indépendant.
+
+Le premier démarrage à 17:54:10 UTC s'est arrêté avant le premier POST (code 1, 13 s) : le constructeur du transport épinglé a refusé la valeur candidate de 300 s. À 17:54:34 UTC un contrôle distinct a confirmé 0 tâche modèle dans le journal propre, 0 serveur, 0 socket et aucun changement Hermes suivi. Ce démarrage a chargé le modèle, mais n'a obtenu ni tentative de décision ni réponse.
+
+Correction [a740454](https://github.com/fahimahmedb/JARVIS/commit/a7404541590ff015a16cc6972633a7dd5ca5db37) : utiliser 195 s **sans modifier la garde**. Le superviseur [14a8b49](https://github.com/fahimahmedb/JARVIS/blob/14a8b4954a7cbdb9c29632d9b64f18df174b86ea/dev/m02/run_sable_oracle.py) conserve l'enveloppe non privilégiée, démarre et arrête le seul modèle de ce scratch et gèle les octets avant évaluation. Nouveau dossier privé, précontrôle propre, lancement à 17:55:17 UTC ; aucun rejeu après une requête éventuelle.
