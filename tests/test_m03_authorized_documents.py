@@ -693,6 +693,66 @@ class AuthorizedDocumentTest(unittest.TestCase):
             self._no_expired_acquisition(store,supervisor(store).cycle(authorized_documents=override)["execution"])
         self.assertEqual(dates,[])
 
+    def _owner_deadline_while_confirming(self, at_check):
+        wire=self.wire()
+        deadline=json.loads(wire)["claims"]["expires_at"]
+        controller=runtime(self.root,self.state)
+        real=controller._owner_verify
+        called=[]
+        now=[float(deadline)-1]
+        sizes=[]
+        def finish_verification(data,sig):
+            valid=real(data,sig)
+            called.append(valid)
+            if len(called)==at_check:
+                now[0]=float(deadline)
+            return valid
+        def size_observer(*_):
+            sizes.append(True)
+            return 50
+        controller._owner_verify=finish_verification
+        controller.size_policy=DocumentSizePolicy(size_observer)
+        with self.store() as store, patch.object(time,"time",side_effect=lambda: now[0]):
+            with self.assertRaisesRegex(Refusal,"DOCUMENT_APPROVAL_EXPIRED_OR_INVALID"):
+                controller.admit(store,wire)
+            self.assertEqual(self.assert_no_credit(store)["tasks"],[])
+            self.assertIsNone(store.db.execute("SELECT 1 FROM events WHERE kind IN ('SUBMITTED','LEASED')").fetchone())
+        self.assertEqual(called,[True]*at_check)
+        self.assertEqual(len(sizes),0 if at_check==1 else 7)
+
+    def test_owner_expired_as_initial_auth_returns_neither_enqueues_nor_checks_metadata(self):
+        self._owner_deadline_while_confirming(1)
+
+    def test_owner_expired_as_locked_auth_returns_never_enqueues(self):
+        self._owner_deadline_while_confirming(2)
+
+    def test_recipient_expired_on_final_signature_keeps_receipt_but_withholds_delivery(self):
+        read=self.wire("read")
+        deadline=json.loads(read)["claims"]["expires_at"]
+        with self.store() as store:
+            result=supervisor(store).cycle(authorized_documents=self.ctrl,owner_approval=self.wire())
+            self.assertEqual(result["execution"]["status"],"DONE_VERIFIED")
+            genuine=self.ctrl.read_result(store,read)
+            before=self.path.read_bytes()
+            real=self.ctrl._recipient_verify
+            now=[float(deadline)-1]
+            calls=[]
+            def finish_verification(data,sig):
+                valid=real(data,sig)
+                calls.append(valid)
+                if len(calls)==2:
+                    now[0]=float(deadline)
+                return valid
+            self.ctrl._recipient_verify=finish_verification
+            with patch.object(time,"time",side_effect=lambda: now[0]):
+                with self.assertRaisesRegex(Refusal,"DOCUMENT_APPROVAL_EXPIRED_OR_INVALID"):
+                    self.ctrl.read_result(store,read)
+                fresh=self.wire("read")
+                self.ctrl._recipient_verify=real
+                self.assertEqual(self.ctrl.read_result(store,fresh),genuine)
+            self.assertEqual(calls,[True,True])
+            self.assertEqual(self.path.read_bytes(),before)
+
     def test_mangled_receipt_or_untrusted_persisted_signature_cannot_read_as_verified(self):
         with self.store() as store:
             self.assertEqual(supervisor(store).cycle(authorized_documents=self.ctrl,owner_approval=self.wire())

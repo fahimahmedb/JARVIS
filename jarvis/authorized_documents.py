@@ -381,6 +381,10 @@ class AuthorizedDocuments:
                 or (action == "admit" and canonical(c["request"]) != self._request_wire)
                 or (action == "read" and c["task_id"] != self.task_id)):
             raise Refusal("DOCUMENT_APPROVAL_SCOPE_MISMATCH")
+        # Signature verification (often a subprocess) is not instantaneous.
+        # Neither admission nor delivery may use the clock before it started.
+        if not _check_times(c, time.time()):
+            raise Refusal("DOCUMENT_APPROVAL_EXPIRED_OR_INVALID")
         return env
 
     def admit(self, store, raw):
@@ -400,9 +404,7 @@ class AuthorizedDocuments:
             if str(exc) == "DOCUMENT_APPROVAL_EXPIRED_OR_INVALID":
                 return expired
             return "DOCUMENT_APPROVAL_REFUSED_BEFORE_CLAIM"
-        # Auth verification can complete after the deadline that it began
-        # under. Check again before the caller may acquire its one lease.
-        return None if self._owner_grant_is_current(origin, time.time()) else expired
+        return None  # check_wire also rechecks time after signature verification
 
     def _pending_size_check(self, store):
         # Account for a changed limit/cache after admission/reopen. An
