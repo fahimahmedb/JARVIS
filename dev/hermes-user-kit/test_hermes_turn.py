@@ -40,9 +40,12 @@ class AgentDouble:
     def run_conversation(self, user_message, conversation_history):
         AgentDouble.turn_count += 1
         assert conversation_history == []
-        res = self.client.post(BASE+"/chat/completions",
-            headers={"Authorization":"Bearer "+KEY},
-            json={"model":self.model, "messages":[{"role":"user", "content":user_message}]})
+        request_client = self._create_openai_client({"base_url": BASE, "api_key": KEY},
+                                                    reason="chat_completion_request", shared=False)
+        with request_client:
+            res = request_client.post(BASE+"/chat/completions",
+                headers={"Authorization":"Bearer "+KEY},
+                json={"model":self.model, "messages":[{"role":"user", "content":user_message}]})
         return {"completed":True, "api_calls":1, "final_response":res.json()["choices"][0]["message"]["content"]}
 
 
@@ -78,6 +81,17 @@ class TestTurn(unittest.TestCase):
     def test_refuse_fallback(self):
         class Fallback(AgentDouble): fallback_chain = [{"model":"other"}]
         self.assert_rejected_before_turn(Fallback)
+
+    def test_denies_second_request_client(self):
+        class Duplicate(AgentDouble):
+            def run_conversation(self, *args, **kwargs):
+                super().run_conversation(*args, **kwargs)
+                self._create_openai_client({"base_url": BASE, "api_key": KEY},
+                                           reason="chat_completion_request", shared=False)
+        with self.assertRaises(WitnessError):
+            run_admitted_turn(Duplicate, self.w)
+        self.assertEqual(self.network_calls, 1)
+        self.assertTrue(AgentDouble.closed)
 
     def test_single_use(self):
         run_admitted_turn(AgentDouble, self.w)
