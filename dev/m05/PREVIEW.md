@@ -161,3 +161,14 @@ git cat-file blob dc04f315693314ac622bfbeaa55f5cfb65731a20:dev/m03/evidence/lite
 ```
 
 Le composant de présentation distingue `kind: literal_absence` d’une remise : le prochain affichage attend séparément le type, l’identité et le SHA du rapport, ainsi que l’époque STOP. Il refuse un compte non nul présenté comme un zéro, un pin différent et une réponse arrivée après l'arrêt. Dans le banc Mac, 31 états par profil sont exercés (6 profils), et 6 expirations réelles effacent le résultat sans interaction. La preuve ne qualifie pas un état réel ni le canal privé.
+
+### Vérifier le masquage à partir de la sortie réelle de M03
+
+Le [témoin reçu après STOP puis reprise](https://github.com/fahimahmedb/JARVIS/blob/3356d5c24594f931d80975c20cc5d8abfac8802b/dev/m03/evidence/controlled-delivery-withheld.synthetic.json) a été produit par le service M03 DEV quand l’arrêt est intervenu entre validation et livraison. M05 vérifie l’identité de la même tâche dans les deux sorties avant de produire le test d’affichage. La vue ouverte avec **3/3/0** est remplacée dans **la même vue WebKit** par « Lecture suspendue ». Les six remplacements testés ne gardent ni compteurs, ni cause technique, ni identifiant à l’écran.
+
+```sh
+python3 -I -S -B dev/m05/prepare_m03_literal_views.py \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m03-literal-json
+```
+
+[Reçu de la transition](qa/m03_literal_withheld_webkit_receipt.json). Ajouter le suffixe `-zoom` **avant** `-json` (`m03-literal-zoom-json`) pour la mesure à 200 %. Ce n’est ni la suppression d’une copie exportée, ni une assertion d’état actuel, ni une livraison iPhone.
