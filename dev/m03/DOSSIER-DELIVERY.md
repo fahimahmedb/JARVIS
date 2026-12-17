@@ -19,7 +19,7 @@ python3 -B -m jarvis.m03_dossier_delivery --state-dir "$STATE" readback \
   --request-id "$REQ" --expected-plan-sha256 "$PIN"
 ```
 
-Le mode local Git se choisit avec `--repo-root` pour un plan `LOCAL_MAIN_ONLY`. Ajouter à `readback` l’option `--expected-delivery-sha256` quand l’empreinte de la remise a déjà été obtenue d’une source fiable. `readback` n’a besoin ni du dossier, ni du fichier du plan. Si le résultat a déjà été produit, la relance de `run` à l’identique ne crée pas une deuxième remise ; une demande portant sur un autre plan exige un autre identifiant. Les empreintes détectent un désaccord et l’absence de source, pas un auteur de confiance.
+Le mode local Git se choisit avec `--repo-root` pour un plan `LOCAL_MAIN_ONLY`. Ajouter à `readback` l’option `--expected-delivery-sha256` quand l’empreinte de la remise a déjà été obtenue d’une source fiable. `readback` n’a besoin ni du dossier, ni du fichier du plan. Si le résultat a déjà été produit, la relance de `run` à l’identique ne crée pas une deuxième remise ; une demande portant sur un autre plan exige un autre identifiant. Les empreintes permettent de vérifier que la remise relue est bien celle attendue ; elles n’authentifient pas un auteur.
 
 ```sh
 python3 -B -m jarvis.m03_dossier_delivery --state-dir "$STATE" status --request-id "$REQ"
@@ -40,6 +40,6 @@ python3 -B -m unittest -v dev.m03.test_dossier_delivery \
   dev.m03.test_manual_handoff dev.m03.test_manual_review_chain tests.test_m06_literal_archive
 ```
 
-**21 tests réussis, dont 10 nouveaux cas de remise persistante.** Les tests ont notamment coupé un véritable processus Python après enregistrement de sa tentative, relancé avec le même identifiant, relu le résultat dans un autre processus après retrait du plan, bloqué un lancement concurrent et refusé une remise qui revenait après un aller-retour STOP → RESUME. La correction distingue les deux dossiers fictifs de sept pièces (7 contre 8 références), refuse de rattacher le même identifiant à un autre plan et ne relit pas un résultat corrompu.
+**22 tests réussis, dont 11 nouveaux cas de remise persistante.** Les tests ont notamment coupé un véritable processus Python après enregistrement de sa tentative, relancé avec le même identifiant, relu le résultat dans un autre processus après retrait du plan ou même de toute la capture historique fictive, bloqué un lancement concurrent et refusé une remise qui revenait après un aller-retour STOP → RESUME. La correction distingue les deux dossiers fictifs de sept pièces (7 contre 8 références), refuse de rattacher le même identifiant à un autre plan et ne relit pas un résultat corrompu.
 
 Le test de lecture sur les sept pièces réelles était celui de la chaîne manuelle précédente. Il n’a pas été rejoué ici ; cette recette de redémarrage utilise des dossiers fictifs. Pas de déploiement, accès iPhone, exécution de modèle, autorisation native ni nouvelle lecture réelle.
