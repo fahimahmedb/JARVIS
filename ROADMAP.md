@@ -1,5 +1,5 @@
 # Roadmap BA — lots et critères de sortie
-L'avancement courant est uniquement dans ETAT.md. Un chat par jalon, responsabilité intégrale. Priorité au développement fonctionnel et aux essais réels réversibles ; les critères de sortie sont des objectifs de qualification, pas des formalités à répéter avant chaque action. Respecter les dépendances matérielles, les permissions et les protections. Les rôles du produit ne sont pas l'organisation des chats.
+L'avancement courant est uniquement dans [ETAT.md](ETAT.md). Les six jalons gardent leurs critères. Côté développement, six rôles permanents sont confiés un pour un à six sous-agents internes du Dot qui travaillent en parallèle sur GitHub dans leurs mandats distincts ; voir [le registre des rôles](roles/README.md). Côté produit, ni les six agents de développement ni leur configuration ne démontrent l'autonomie sans ChatGPT. Priorité au développement fonctionnel et aux essais réels réversibles ; les critères de sortie sont des objectifs de qualification, pas des formalités à répéter avant chaque action. Respecter les dépendances matérielles, permissions et protections.
 
 | ID | Capacité | Dépendances | Critère de sortie | Extension réutilisable |
 |---|---|---|---|---|

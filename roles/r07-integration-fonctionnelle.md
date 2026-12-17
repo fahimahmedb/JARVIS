@@ -1,5 +1,7 @@
 # R07 — Intégrateur fonctionnel
 
+> **Référence historique, pas de rôle actif distinct.** Ce mandat est repris par [M05](m05-integration-iphone.md) dans l'[organisation à six](README.md). Le texte daté ci-dessous reste inchangé pour la provenance ; ne pas l'utiliser comme consigne de relance, d'activation, de mutation, d'autorité ou de qualification autonome. Réconcilier un lot ou effet historique en cours par les surfaces existantes, sans le rejouer.
+
 **Mandat OWNER du 14 décembre 2026 — renfort de production expérimental.** Références normatives : [MANDAT](../MANDAT.md), [AGENTS](../AGENTS.md), [ROADMAP](../ROADMAP.md), [ETAT](../ETAT.md). Ne pas charger les anciens profils historiques. Un seul chat titulaire de ce renfort, pas de jalon ajouté. Pas d'autorité nouvelle.
 
 ## Objectif et résultat attendu
