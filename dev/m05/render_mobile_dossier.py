@@ -24,7 +24,7 @@ FIXTURES={
     "remise":("8fccf3f1caae69117706014bf831d16bb0bb6cce","Remise documentaire"),
     "copies":("15a07813284789044495fbb0b3d6d3d97f973355","Résultats sur deux copies"),
     "absence":("bc2173d4d01cab420bad6fe53c8c3135ccc3afdd","Recherche sans occurrence"),
-    "relecture":("88393fff0e2957ef65b03ba1c317d76577509506","Réponse relue"),
+    "relecture":("c4c6addbc8628ddaa850b2469bcde91c23498bf8","Réponse relue"),
 }
 MAX_HTML=32768
 CSS=SHARED["CSS"]+"""
@@ -37,6 +37,9 @@ section{padding:12px 0;margin:20px 0;border-top:2px solid #d5dfe6;scroll-margin-
 section:target{border-top-color:#126f79}
 section h2{font-size:clamp(21px,5vw,26px);line-height:1.2}
 section h3{font-size:18px;margin:6px 0}
+.badge{display:inline-block;font-size:.875rem;line-height:1.35;font-weight:650;color:#0a5b63;background:#e4f4f4;padding:4px 8px;border-radius:6px}
+article[data-brief-status=NON_ETABLI] .badge,article[data-brief-status=ACTUALITE_NON_VERIFIEE] .badge{color:#68400a;background:#fff2d6}
+.source{font-size:.875rem;color:#41526b}
 """
 CSP='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'
 
