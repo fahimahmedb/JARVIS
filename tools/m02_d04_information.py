@@ -111,6 +111,28 @@ def _screen(offers, room, identity, all_results, observations):
     return candidates, skipped
 
 
+def _rank(offers, room, identity, results, observations, astra_source):
+    """Rank the currently useful admitted observations, without known repeats."""
+    frontier = _astra_frontier(astra_source)
+    candidates, skipped = _screen(offers, room, identity, results, observations)
+    # Objectives are non-fungible. More literals checked cannot dominate a
+    # different unresolved question just because it has smaller cardinality.
+    queries = sorted({q for c in candidates.values() for q in c["narrowed_queries"]})
+    _require(len(queries) <= 31, "ASTRA_QUERY_DIMENSIONS_LIMIT")
+    levels = {}
+    for query in queries:
+        yes, no = _counter_bounds(results[query])
+        levels[query] = 3 if yes and no else 2 if yes or no else 1
+    vectors = {key: tuple(levels[q] if q in cand["narrowed_queries"] else 0 for q in queries)
+               + (-cand["cost_work_units"],) for key, cand in candidates.items()}
+    keys = frontier(vectors) if candidates else []
+    # Preserve rival methods and cost/coverage tradeoffs. Canonicalization
+    # binds identity and ordering, not a preference among the winners.
+    options = [candidates[key] for key in keys]
+    skipped.update({key: "DOMINATED" for key in candidates if key not in keys})
+    return options, skipped
+
+
 def advise(report, *, expected_report_sha256, controls, astra_source):
     """Compare admitted *fixture offers*, never infer an offer from archive content."""
     if type(controls) is dict and controls.get("running") is False:
@@ -122,23 +144,7 @@ def advise(report, *, expected_report_sha256, controls, astra_source):
                    for q, f in findings.items()}
         observations = {q: {identity[path] for path in set(got) | absent}
                         for q, (_, got, absent, _) in findings.items()}
-        frontier = _astra_frontier(astra_source)
-        candidates, skipped = _screen(offers, budget - reserve, identity, results, observations)
-        # Objectives are non-fungible. More literals checked cannot dominate a
-        # different unresolved question just because it has smaller cardinality.
-        queries = sorted({q for c in candidates.values() for q in c["narrowed_queries"]})
-        _require(len(queries) <= 31, "ASTRA_QUERY_DIMENSIONS_LIMIT")
-        levels = {}
-        for query in queries:
-            yes, no = _counter_bounds(results[query])
-            levels[query] = 3 if yes and no else 2 if yes or no else 1
-        vectors = {key: tuple(levels[q] if q in cand["narrowed_queries"] else 0 for q in queries)
-                   + (-cand["cost_work_units"],) for key, cand in candidates.items()}
-        keys = frontier(vectors) if candidates else []
-        # Preserve rival methods and cost/coverage tradeoffs. Canonicalization
-        # binds identity and ordering, not a preference among the winners.
-        options = [candidates[key] for key in keys]
-        skipped.update({key: "DOMINATED" for key in candidates if key not in keys})
+        options, skipped = _rank(offers, budget - reserve, identity, results, observations, astra_source)
         content = _base("D04_ASTRA_FRONTIER_ONLY" if options else "PARK_NO_USEFUL_OFFER",
                         report_sha256=expected_report_sha256, astra_blob=ASTRA_BLOB,
                         project=brief["project"], source_commit=brief["commit"],

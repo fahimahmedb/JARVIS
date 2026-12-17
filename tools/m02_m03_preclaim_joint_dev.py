@@ -20,8 +20,8 @@ def require(ok, label):
         raise AssertionError(label)
 
 
-def order_for(tid, head, *, selected, queries, reserved=False):
-    rows = [dict(path=p, blob_oid=oid(SOURCES[p]), sha256=digest(SOURCES[p]), queries=q)
+def order_for(tid, head, *, selected, queries, reserved=False, sources=SOURCES):
+    rows = [dict(path=p, blob_oid=oid(sources[p]), sha256=digest(sources[p]), queries=q)
             for p, q in queries.items()]
     request = encoded(dict(task="D04-v1", objective="Synthetic observations only", manifest=rows))
     auth = Authorization(request, encoded(dict(project="alpha", task_id=tid, request_origin="fixture-only",
@@ -218,6 +218,12 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False, grouped=
             after_task = next(row for row in store.status()["tasks"] if row["id"] == next_tid)
             require(after_task["status"]=="BLOCK" and after_task["attempts"]==1 and not store.status()["receipts"],
                     "negative changed task closure")
+            if grouped:
+                from tools.m02_d04_redecision import CoveredAbsence
+                from tools.m02_d04_revised_fixture_dev import exercise as revised
+                covered=CoveredAbsence(manifest,pin,negative_bytes,pin_from_current_controller,expect,next_auth.request)
+                report_out["revised_fixture"]=revised(repo,root,astra_source,terms,report,controls,covered,
+                    original_plan,order_for,require,original_sources=SOURCES,A=A,C=C,git=git)
             report_out["preclaim_phase"]=report_out.pop("followup_phase")
             report_out["preclaim_attempts"]=report_out.pop("followup_attempts")
             return dict(report_out,fixture_effect="LOCAL_NEGATIVE_OBSERVATION_ONLY", task_status_observed=after_task["status"],

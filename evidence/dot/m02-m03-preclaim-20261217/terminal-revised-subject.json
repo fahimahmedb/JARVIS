@@ -1,0 +1,110 @@
+{
+  "scope": "SYNTHETIC_D04_REAL_LOCAL_STORES_AND_GIT",
+  "m03_engine": "3356d5c24594f931d80975c20cc5d8abfac8802b",
+  "astra_strategy_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+  "command": "python -B -S -m tools.m02_m03_preclaim_joint_dev strategy.source --negative-bundle-fixture",
+  "modes_successful": [
+    "grouped_negative_plus_new_revision",
+    "single_negative",
+    "mixed_positive_control"
+  ],
+  "unit_tests": {
+    "redecision": 8,
+    "previous_recheck": 7
+  },
+  "basis_sha256": "e27494ce56c12c40c1d0171dcbebfb34a7c2d2c386708261d9a1776c536c8656",
+  "business_claim": "UNKNOWN",
+  "choice": [
+    "read-brief-once"
+  ],
+  "distinct_documents_observed": 1,
+  "effect": "NONE",
+  "evidence_read_back": true,
+  "fixture_effect": "LOCAL_NEGATIVE_OBSERVATION_ONLY",
+  "followup_attempts": 1,
+  "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+  "literal_outcomes": [
+    {
+      "literal_verdict": "BELOW",
+      "observed": [
+        1,
+        1
+      ],
+      "previous": [
+        1,
+        2
+      ],
+      "request_literal_ordinal": 1,
+      "status": "LITERAL_BOUNDS_NARROWED",
+      "threshold": 2
+    },
+    {
+      "literal_verdict": "BELOW",
+      "observed": [
+        1,
+        1
+      ],
+      "previous": [
+        1,
+        2
+      ],
+      "request_literal_ordinal": 2,
+      "status": "LITERAL_BOUNDS_NARROWED",
+      "threshold": 2
+    }
+  ],
+  "literal_verdict": "BELOW",
+  "literals_checked": 2,
+  "negative_sha256": "448d13b9d474e2b5c18dbef2f88d74c51716e461aa0b8e490964e4ed9c77dbf4",
+  "observed": [
+    1,
+    1
+  ],
+  "old_offer_reassessment": "NO_RECHECK_NEEDED",
+  "original_questions_already_answered": 2,
+  "path_count": 1,
+  "planned_work": 2,
+  "preclaim_attempts": 0,
+  "preclaim_phase": "PENDING_PRECLAIM",
+  "previous": [
+    1,
+    2
+  ],
+  "prior_received": "DONE_VERIFIED",
+  "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+  "reserved_for_verification": 1,
+  "revised_fixture": {
+    "after_supplied_exact_fixture": [
+      "MET",
+      "BELOW"
+    ],
+    "changed_and_unchanged_decisions": [
+      "BELOW",
+      "MET"
+    ],
+    "fresh_basis_status": "D04_REDECISION_ADVICE_ONLY",
+    "fresh_context": "CHANGED_EXPORT_RECOMPUTED_WITHOUT_OLD_ADDENDUM",
+    "fresh_report_sha256": "f9b30ccfef034813de756b6c66b4f92bac70df6204b656aabdf19601bc829487",
+    "fresh_source_commit": "b350f2d6376cfddb73ae764bc0558087715368c1",
+    "fresh_terms_offered": 2,
+    "old_basis_status": "NO_NEW_LITERAL_READ_NEEDED",
+    "old_controls_rejected": true,
+    "old_document_not_carried": true,
+    "old_missed_terms_checked": 2,
+    "old_report_sha256": "e27494ce56c12c40c1d0171dcbebfb34a7c2d2c386708261d9a1776c536c8656",
+    "old_source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "real_mission_finished": false,
+    "semantic_claim": "UNKNOWN",
+    "stop_honored": true,
+    "task_or_store_mutation": false
+  },
+  "same_15_fields_after_resume": true,
+  "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+  "stale_stop_resume_rejected": true,
+  "store_success_receipts": 0,
+  "synthetic_fixture": true,
+  "task_status_observed": "BLOCK",
+  "threshold": 2,
+  "updated_questions": 2,
+  "wrong_attempt_refused": true
+}

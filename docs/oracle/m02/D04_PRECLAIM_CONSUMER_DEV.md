@@ -46,3 +46,29 @@ Le banc DEV réel sur moteur `3356d5c` retient un seul contrôle documentaire, *
 Après relecture du négatif indépendant, [`assess_followup`](../../../tools/m02_d04_post_absence.py) compare le dossier, la demande et les termes vérifiés à l'offre Astra épinglée. Quand toutes les questions de l'offre ont été couvertes, il répond `NO_RECHECK_NEEDED` au lieu de recommander encore la même lecture. Une preuve partielle ne ferme pas la question restante ; une preuve absente ou croisée reste inconnue ; STOP prime. Ce composant ne modifie pas le rapport d'origine et ne fait avancer aucun état de file.
 
 Les cas simple et groupé ont chacun fourni un négatif unique sur le vrai Store DEV, puis l'ancien conseil a été écarté ; aucune deuxième tentative. Le cas mixte reste opérationnel sur le banc. [Reçu du test de non-répétition](https://github.com/fahimahmedb/JARVIS/blob/05f3d9bf93f8a44390d819afeaa008a602d6dcfa/evidence/dot/m02-m03-preclaim-20261217/terminal-no-repeat.json). 7 tests du composant, en plus des 15 tests de calcul.
+
+### L’ancienne réponse n’empêche pas de relire une nouvelle version
+
+Le consommateur `m02_d04_redecision.redecide` reconstruit les choix à partir
+de l’export D04 courant, de ses contrôles frais et du même calcul Astra. Il
+ne transfère pas un verdict entre exports, même si le chemin, le nom de la
+question ou toutes les offres sont identiques. Une absence peut réduire les
+options sur **la seule base désignée par le manifeste de réservation M03
+épinglé indépendamment**. Ce manifeste lie l’ancienne tâche et son export à
+la nouvelle tentative d’observation. Une question encore entière est
+conservée. S’il en reste mais que rien n’est disponible dans le budget,
+`PARK_UNRESOLVED_WITHOUT_USEFUL_OFFER` n’annonce ni clôture ni succès.
+
+La commande groupée ci-dessus exécute aussi une deuxième révision Git de
+la fixture et une base SQLite distincte. Sans modification, un ancien résultat
+négatif validé supprime la relecture. Le nouveau fichier garde le même chemin
+mais contient un des deux termes précédemment absents : l’ancien décompte ne
+masque donc pas la nouvelle offre. La lecture depuis les octets exacts
+fournis fait atteindre le seuil à ce terme, l’autre reste en dessous. Les
+anciens contrôles sont refusés, STOP prime et la recommandation ne change
+pas l’état de la file. Les SHA Git et d’attestation varient selon le rejeu ;
+ces invariants sont testés. Aucun accès réseau, Qwen, Oracle, service en
+production ni mission réelle.
+
+Référence locale : `evidence/dot/m02-m03-preclaim-20261217/terminal-revised-subject.json`.
+Huit tests exercés sur le nouveau consommateur, sept sur l’ancien.
