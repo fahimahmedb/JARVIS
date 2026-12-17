@@ -6,6 +6,10 @@ The independent manifest pin is established by the trusted controller.
 """
 from __future__ import annotations
 
+from threading import Lock
+from uuid import uuid4
+from weakref import WeakKeyDictionary
+
 from .core import Store, Refusal, SAFE_NAME, canonical, digest
 from .document_observation_budget import ObservationAllowance
 from .document_service import FixtureMission, fixture_order_queue_sha
@@ -17,6 +21,17 @@ DECL="JARVIS-M03-D04-ADVISORY-MANIFEST/1"
 FIELDS={"schema","project","task_id","source_commit","objective_version","request_digest",
         "queue_order_sha256","origin_sha256","work_budget","verification_reserve",
         "basis_task_id","basis_report_sha256"}
+_INSTANCES=WeakKeyDictionary()
+_INSTANCE_LOCK=Lock()
+
+
+def instance_pin(store):
+    # A previous advisory record must not become current again after opening a
+    # restored/older database. No path, inode or machine identifier is exposed.
+    with _INSTANCE_LOCK:
+        if store not in _INSTANCES:
+            _INSTANCES[store]=uuid4().hex
+        return _INSTANCES[store]
 
 
 def need(ok, reason):
@@ -96,6 +111,7 @@ def project(store, mission, raw_manifest, *, expected_manifest_sha256):
                   admission_manifest_sha256=expected_manifest_sha256,
                   basis_task_id=m["basis_task_id"],basis_report_sha256=m["basis_report_sha256"],
                   basis_verified_by_projection=False,snapshot_event_count=count,
+                  controller_instance=instance_pin(store),
                   authority="NONE",authority_granted=False,lease_issued=False,
                   eligible_as_mission_result=False,source_kind="SYNTHETIC_GIT_FIXTURE",
                   scope="POINT_IN_TIME_ADVICE_ONLY")
@@ -129,12 +145,16 @@ def same_controller_context(prior, fresh):
     Both records must come from the trusted controller's fresh Store reads.
     The persisted event marker is deliberately conservative: even an
     unrelated event invalidates an advice comparison rather than carrying it
-    across a queue edit, rollback, or STOP followed by RESUME.
+    across a queue edit or STOP followed by RESUME. A new Store handle,
+    including a process restart or reopening a restoration, starts a new
+    ephemeral controller identity rather than reviving old advice.
     """
     before=for_m02(prior)
     now=for_m02(fresh)
     return (before==now and now["phase"]=="PENDING_PRECLAIM"
             and now["global_stop"] is False and now["project_stop"] is False
+            and type(prior.get("controller_instance")) is str
+            and prior["controller_instance"]==fresh.get("controller_instance")
             and type(prior.get("snapshot_event_count")) is int
             and prior["snapshot_event_count"]==fresh.get("snapshot_event_count")
             and prior["projection_sha256"]==fresh["projection_sha256"])
