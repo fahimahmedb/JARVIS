@@ -1,0 +1,47 @@
+{
+  "historical-r4.py": [
+    "f36e880d7b70f3aa175f2539d847cb2ff611afb1",
+    "evidence/oracle/reuse/m03-native-restore-20261213/restore_preflight.py",
+    "2be496dd413c677ced6d882f6deb60034e359b8e"
+  ],
+  "base-core.py": [
+    "072b166c1936a3065cd025dfa57a66f8c18a09a9",
+    "evidence/m03/catalog-consumer-regression-relay1714-20261216/source/jarvis/core.py",
+    "b9b480dbcf5847aefcf73803223a67473f65b57d"
+  ],
+  "fence.patch": [
+    "9711cb5231d4299b879235555a1df4853d6ce921",
+    "evidence/dot/m03-bundle-fence-20261217/proposal.patch",
+    "7ffaeccea0196a6cbf5f758a79c28c7f6f6e0874"
+  ],
+  "two-markers.patch": [
+    "9a801ee4256701f521ef79b9a8762d2a653f6c40",
+    "evidence/dot/m03-partial-snapshot-20261217/proposal.patch",
+    "957880d5ba0cbde6b8ff9d1475cdc802cad401ef"
+  ],
+  "two-markers-postimages.json": [
+    "9a801ee4256701f521ef79b9a8762d2a653f6c40",
+    "evidence/dot/m03-partial-snapshot-20261217/postimages.json",
+    "fcf553cd1cb54489e0927b12e608686419f962ff"
+  ],
+  "two-markers-terminal.log": [
+    "9a801ee4256701f521ef79b9a8762d2a653f6c40",
+    "evidence/dot/m03-partial-snapshot-20261217/GREEN.log",
+    "801f9c249cf9bda991c20afa00ae79c98ea2725f"
+  ],
+  "m03-vector.json": [
+    "b058db6d56f4720603cd9c9644e546b3abef36d2",
+    "evidence/dot/m03-multisource-20261217/fixture_vector.json",
+    "e805e5053e23449496055b76e8de6807c90b38ff"
+  ],
+  "m06-citation.json": [
+    "387a4de54424ca1cec9cd5f0ea11c5597bfb1bc4",
+    "evidence/dot/m06-assurance-continuation-20261217/proof.json",
+    "a6067e01cdc4959e4afbf6f784b1040941d05fd7"
+  ],
+  "m06-cross.json": [
+    "181dfdf07a4f0e8bba33bebada32b76f55e68c86",
+    "evidence/dot/m06-assurance-continuation-20261217/cross-readback.json",
+    "3d294dd0710a310ec2a26dbb4f314a80b453626e"
+  ]
+}

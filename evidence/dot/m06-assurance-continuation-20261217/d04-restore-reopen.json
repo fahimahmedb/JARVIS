@@ -1,0 +1,25 @@
+{
+  "source_invocation_pid": 6,
+  "checks": [
+    {
+      "name": "older_with_current_observation",
+      "reopen": "{\"d04_receipts\":0,\"findings\":[\"HISTORY_DIFFERS_FROM_FRESH_REFERENCE\",\"EXTERNAL_BINDING_PROOF_MISSING_IN_RESTORED_HISTORY\"],\"input_sha256\":\"9ef108da25371bbfedf9a56dc10e7d8810d93650de43957af051ffb85591fe1a\",\"local_binding_events\":0,\"local_row_marker\":false,\"pid\":6,\"restored_scope_sha256\":\"fd0d2187b986788ae488f0641a8df11235d4f95421c3170bf75aabe582026a02\",\"restored_stop_fields\":{\"global\":false,\"project\":false},\"resume_authorized\":false,\"scope\":\"FRESH_PROCESS_READ_ONLY_FIXTURE_REOPEN\",\"sqlite_version\":\"3.46.1\",\"verdict\":\"BLOCK\"}",
+      "exit_code": 0
+    },
+    {
+      "name": "older_with_no_observation",
+      "reopen": "{\"d04_receipts\":0,\"findings\":[\"INDEPENDENT_FRESH_LINEAGE_NOT_OBSERVED\"],\"input_sha256\":\"9ef108da25371bbfedf9a56dc10e7d8810d93650de43957af051ffb85591fe1a\",\"local_binding_events\":0,\"local_row_marker\":false,\"pid\":6,\"restored_scope_sha256\":\"fd0d2187b986788ae488f0641a8df11235d4f95421c3170bf75aabe582026a02\",\"restored_stop_fields\":{\"global\":false,\"project\":false},\"resume_authorized\":false,\"scope\":\"FRESH_PROCESS_READ_ONLY_FIXTURE_REOPEN\",\"sqlite_version\":\"3.46.1\",\"verdict\":\"BLOCK\"}",
+      "exit_code": 0
+    },
+    {
+      "name": "current_with_active_lease",
+      "reopen": "{\"d04_receipts\":0,\"findings\":[\"LEASE_RECONCILIATION_REQUIRED\"],\"input_sha256\":\"fcbb983743f5ab3779107dccd5e9fbe394c2ed64e42396a00ef98e7c7abf349a\",\"local_binding_events\":1,\"local_row_marker\":true,\"pid\":6,\"restored_scope_sha256\":\"9244a760b2a8b273db726505965ca0db7c21a95a2e92d4f9902c1743571e6d8f\",\"restored_stop_fields\":{\"global\":false,\"project\":false},\"resume_authorized\":false,\"scope\":\"FRESH_PROCESS_READ_ONLY_FIXTURE_REOPEN\",\"sqlite_version\":\"3.46.1\",\"verdict\":\"BLOCK\"}",
+      "exit_code": 0
+    },
+    {
+      "name": "exact_prior_comparison_only",
+      "reopen": "{\"d04_receipts\":0,\"findings\":[],\"input_sha256\":\"9ef108da25371bbfedf9a56dc10e7d8810d93650de43957af051ffb85591fe1a\",\"local_binding_events\":0,\"local_row_marker\":false,\"pid\":6,\"restored_scope_sha256\":\"fd0d2187b986788ae488f0641a8df11235d4f95421c3170bf75aabe582026a02\",\"restored_stop_fields\":{\"global\":false,\"project\":false},\"resume_authorized\":false,\"scope\":\"FRESH_PROCESS_READ_ONLY_FIXTURE_REOPEN\",\"sqlite_version\":\"3.46.1\",\"verdict\":\"CLEAR_LINEAGE_COMPARISON_ONLY\"}",
+      "exit_code": 0
+    }
+  ]
+}
