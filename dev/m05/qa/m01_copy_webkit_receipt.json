@@ -1,0 +1,323 @@
+{
+  "scope": "DEV read-only view over M01's verified result of literal searches on exact copies of two real project files; not a new task, downstream runtime intake or private channel.",
+  "source": {
+    "commit": "c12b7916388efb321e94cb175fbe37fb1345a5ef",
+    "path": "evidence/dot/m01-ordinary-service-20261217/real-document-results.json",
+    "blob": "85653712d3ab53cc57f1356cb1a4c9d5ea645588",
+    "receipt_sha256": "e9dafea9d8e1715a98a308988e8a6809bccf50408a447859c7a390d82727f369",
+    "copied_documents_commit": "f4c015a33d55eaba33e0dae5d721d2738740f29a"
+  },
+  "html": "15a07813284789044495fbb0b3d6d3d97f973355",
+  "webkit_six_renders": true,
+  "python_checks": 3,
+  "results_normal": [
+    {
+      "name": "copies",
+      "width": 320,
+      "result": {
+        "h1": "Recherches sur deux documents JARVIS",
+        "status": null,
+        "proof": true,
+        "copyRows": [
+          [
+            "ROADMAP.md",
+            "4 lignes correspondantes",
+            "3 lignes correspondantes"
+          ],
+          [
+            "MANDAT.md",
+            "0 ligne correspondante",
+            "2 lignes correspondantes"
+          ]
+        ],
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 46,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copies",
+      "width": 393,
+      "result": {
+        "h1": "Recherches sur deux documents JARVIS",
+        "status": null,
+        "proof": true,
+        "copyRows": [
+          [
+            "ROADMAP.md",
+            "4 lignes correspondantes",
+            "3 lignes correspondantes"
+          ],
+          [
+            "MANDAT.md",
+            "0 ligne correspondante",
+            "2 lignes correspondantes"
+          ]
+        ],
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copies",
+      "width": 430,
+      "result": {
+        "h1": "Recherches sur deux documents JARVIS",
+        "status": null,
+        "proof": true,
+        "copyRows": [
+          [
+            "ROADMAP.md",
+            "4 lignes correspondantes",
+            "3 lignes correspondantes"
+          ],
+          [
+            "MANDAT.md",
+            "0 ligne correspondante",
+            "2 lignes correspondantes"
+          ]
+        ],
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ],
+  "results_zoom200": [
+    {
+      "name": "copies",
+      "width": 320,
+      "result": {
+        "h1": "Recherches sur deux documents JARVIS",
+        "status": null,
+        "proof": true,
+        "copyRows": [
+          [
+            "ROADMAP.md",
+            "4 lignes correspondantes",
+            "3 lignes correspondantes"
+          ],
+          [
+            "MANDAT.md",
+            "0 ligne correspondante",
+            "2 lignes correspondantes"
+          ]
+        ],
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 92,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copies",
+      "width": 393,
+      "result": {
+        "h1": "Recherches sur deux documents JARVIS",
+        "status": null,
+        "proof": true,
+        "copyRows": [
+          [
+            "ROADMAP.md",
+            "4 lignes correspondantes",
+            "3 lignes correspondantes"
+          ],
+          [
+            "MANDAT.md",
+            "0 ligne correspondante",
+            "2 lignes correspondantes"
+          ]
+        ],
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 68,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copies",
+      "width": 430,
+      "result": {
+        "h1": "Recherches sur deux documents JARVIS",
+        "status": null,
+        "proof": true,
+        "copyRows": [
+          [
+            "ROADMAP.md",
+            "4 lignes correspondantes",
+            "3 lignes correspondantes"
+          ],
+          [
+            "MANDAT.md",
+            "0 ligne correspondante",
+            "2 lignes correspondantes"
+          ]
+        ],
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 68,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ]
+}
