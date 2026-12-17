@@ -57,6 +57,25 @@ class DossierDelivery(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(self.w.status("case-a")["attempts"], 1)
 
+    def test_historical_delivery_survives_removal_of_the_entire_capture(self):
+        from tests.test_m06_literal_archive import archived_fixture
+        with TemporaryDirectory() as archived:
+            cap, _, _, raw = archived_fixture(Path(archived))
+            pin = digest(raw)
+            plan_file = Path(archived) / "pinned.json"
+            plan_file.write_bytes(raw)
+            out = subprocess.check_output(self.command()+["run", "--request-id", "historical",
+                      "--plan", str(plan_file), "--expected-plan-sha256", pin, "--capture", str(cap)], timeout=6)
+        payload = json.loads(out)
+        self.assertEqual(payload["report"]["mode"], "HISTORICAL_CAPTURE_ONLY")
+        self.assertEqual(payload["report"]["counts"]["bytes"], 696062)
+        self.assertEqual(payload["report"]["source_receipt_sha256"],
+                         "2c9d8605f86cdf1cf234ce338732a0c25f82c966f63556efa096057916613406")
+        same = subprocess.check_output(self.command()+["readback", "--request-id", "historical",
+                         "--expected-plan-sha256", pin, "--expected-delivery-sha256",
+                         payload["delivery_sha256"]], timeout=6)
+        self.assertEqual(out, same)
+
     def test_mobile_readback_uses_neither_plan_file_nor_source(self):
         delivered = self.call()
         self.plan.unlink()
