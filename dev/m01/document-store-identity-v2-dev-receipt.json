@@ -1,0 +1,156 @@
+{
+  "different_stores_and_leases": true,
+  "foreign_checks_refused": 4,
+  "has_durable_production_identity": false,
+  "independent_cases": [
+    {
+      "case": "green",
+      "final_row_reason": null,
+      "final_row_status": "DONE_VERIFIED",
+      "fixture_store_id": "4d9315301e69a61b73fc704512ba827965f16be042bd485a77fc83ec1e819dc0",
+      "model_used": false,
+      "native": [
+        {
+          "controller_context": {
+            "generation": 1,
+            "lease_instance_id": "4594b53352854151b9b27432f6bbb7d77192c1e1d9bdc74f6c989ebe3d587f36",
+            "store_instance_id": "b1cee50ad98c9882f31d737495a5e30cb3e61394fcc04b14631950a9614c540e",
+            "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+            "ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c"
+          },
+          "document_attempt": {
+            "generation": 1,
+            "kind": "ACTUAL_HERMES_SYNTHETIC_DOCUMENT_MOCK_PROVIDER",
+            "lease_instance_id": "4594b53352854151b9b27432f6bbb7d77192c1e1d9bdc74f6c989ebe3d587f36",
+            "line": 3,
+            "observed": 8,
+            "receipt_sha256": "845f6f79888f5bdeae1785fe9bf9f7c5edb7d2d57663d7d15cb1c8b9bbc7026d",
+            "schema": "JARVIS-M04-DOCUMENT-ATTEMPT/2",
+            "source_sha256": "efcf2815bc2c6e806a1c30f8f29ee3fc56435ee1d043a127da86ab81d505b980",
+            "store_instance_id": "b1cee50ad98c9882f31d737495a5e30cb3e61394fcc04b14631950a9614c540e",
+            "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+            "ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c",
+            "verified_answer_sha256": "eb72b4abc15e86e5e6bd8a6532bc645106fd2badee97912558c2e23f9bd6c9f1"
+          },
+          "final_equals_tool_result": true,
+          "generation": 1,
+          "status": "SYNTHETIC_CAUSAL_EXCHANGE",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 1,
+      "separate_process_session": true,
+      "worker_result": "DONE_VERIFIED"
+    },
+    {
+      "case": "green",
+      "final_row_reason": null,
+      "final_row_status": "DONE_VERIFIED",
+      "fixture_store_id": "694817bc7b6db4ca3d72a1a6379ca37e808278064db04c2075e0466b87126007",
+      "model_used": false,
+      "native": [
+        {
+          "controller_context": {
+            "generation": 1,
+            "lease_instance_id": "5f5e6006c27c219f61aba97af1baa9c759bce72517df0b7797bd28a5698a3c28",
+            "store_instance_id": "a2a895b4a02e56a733e0d97d4a7ca34ff1ce62b9a54f9070b18454a5d3cc3d7f",
+            "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+            "ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c"
+          },
+          "document_attempt": {
+            "generation": 1,
+            "kind": "ACTUAL_HERMES_SYNTHETIC_DOCUMENT_MOCK_PROVIDER",
+            "lease_instance_id": "5f5e6006c27c219f61aba97af1baa9c759bce72517df0b7797bd28a5698a3c28",
+            "line": 3,
+            "observed": 8,
+            "receipt_sha256": "e6c8a56a25932f9b2821c2ce23ab7f6daa807a94d00bbbf45832e25eca9e0ef0",
+            "schema": "JARVIS-M04-DOCUMENT-ATTEMPT/2",
+            "source_sha256": "4b93ba961562a1942319207b6aba569167215e9246df73b6cee06fe9cf225b4e",
+            "store_instance_id": "a2a895b4a02e56a733e0d97d4a7ca34ff1ce62b9a54f9070b18454a5d3cc3d7f",
+            "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+            "ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c",
+            "verified_answer_sha256": "1723871618e1fe24783a19d6bd8f027f564bb3772a873efcbea95bbd90876d36"
+          },
+          "final_equals_tool_result": true,
+          "generation": 1,
+          "status": "SYNTHETIC_CAUSAL_EXCHANGE",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 1,
+      "separate_process_session": true,
+      "worker_result": "DONE_VERIFIED"
+    }
+  ],
+  "oracle_used": false,
+  "real_mission": false,
+  "same_task_generation_ticket": true,
+  "scope": "actual local scheduler, actual Hermes and document tool, mock provider",
+  "service_installed": false,
+  "v2_stop_after_reading": {
+    "case": "midstop",
+    "final_row_reason": "STOP_EFFECT_OUTCOME_UNKNOWN",
+    "final_row_status": "BLOCK",
+    "fixture_store_id": "276a21c1eecb6e00dac99fc3bfbc0866c85b99b38eab6486883f75692452fafe",
+    "model_used": false,
+    "native": [
+      {
+        "controller_context": {
+          "generation": 1,
+          "lease_instance_id": "0fdaefa344cdd4333e1f3048fd8447dc0fc85b82a034e3fe82ff87fb388f9230",
+          "store_instance_id": "39489f1070dd85a11fb288cd16528391cd03928b7b625d152b881cb03e515241",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c"
+        },
+        "document_attempt": {
+          "generation": 1,
+          "kind": "ACTUAL_HERMES_SYNTHETIC_DOCUMENT_MOCK_PROVIDER",
+          "lease_instance_id": "0fdaefa344cdd4333e1f3048fd8447dc0fc85b82a034e3fe82ff87fb388f9230",
+          "line": 3,
+          "observed": 8,
+          "receipt_sha256": "57755f19a8d4681119aaf30dfaa08c1d7acf5b31360c2c71ef48fc903b66d3a6",
+          "schema": "JARVIS-M04-DOCUMENT-ATTEMPT/2",
+          "source_sha256": "c81618fb969f15e34c5f654f71a35cf770668ced27ad279d6ae66d3bbc3cdd96",
+          "store_instance_id": "39489f1070dd85a11fb288cd16528391cd03928b7b625d152b881cb03e515241",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c",
+          "verified_answer_sha256": "26f101e5bf79ff2fcfd7684e23ef63bc7189f1e604157fe6fb00ba417364634d"
+        },
+        "final_equals_tool_result": true,
+        "generation": 1,
+        "status": "SYNTHETIC_CAUSAL_EXCHANGE",
+        "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+        "tool_calls": 1,
+        "wire_calls": 2
+      }
+    ],
+    "network_model_endpoint": false,
+    "producer_closed_before_worker": true,
+    "queue_attempts": 1,
+    "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+    "receipts": 0,
+    "separate_process_session": true,
+    "worker_result": "STOP"
+  },
+  "code_commit": "9d52582cb8ea8c94a3cb6fe785621803a38e450d",
+  "worker_commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+  "m04_receipt_contract_commit": "4726e2c9e79756579852efb207047a3884338098",
+  "m04_v2_blob": "ca10dd9d07a138d8aec370982d1e6eab38daa25b",
+  "m01_controller_commit": "c3cfa7778b1ba6495b02b7e3ad6ae99f3e5e59d6",
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "python": "3.14.9",
+  "network": "IP sockets blocked; MockTransport only",
+  "short_limit": "Temporary controller keys outside SQLite prove a separation of fresh DEV stores only. No durable external pin, same-UID threat assumption, restored file authority, live model, or delivery inferred."
+}
