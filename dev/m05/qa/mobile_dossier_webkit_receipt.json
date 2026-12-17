@@ -1,21 +1,22 @@
 {
-  "scope": "Offline DEV single page made from the exact published M05 views, including a historical synthetic queue restart witness. Not an iPhone run, live channel, document execution, current status or production deployment.",
+  "scope": "Offline DEV single page made from the six exact M05 views, including historical synthetic M03 restart and scoped literal absence. Not an iPhone run, private channel, document execution, current status or production deployment.",
   "inputs": {
     "presence": "31cdfeaff63f8aa08329f529b4678562f5d262ae",
+    "reprise": "67ad663bf1fca2d2825e115c0d72ce3aad4499a0",
     "remise": "8fccf3f1caae69117706014bf831d16bb0bb6cce",
     "copies": "15a07813284789044495fbb0b3d6d3d97f973355",
     "relecture": "88393fff0e2957ef65b03ba1c317d76577509506",
-    "reprise": "67ad663bf1fca2d2825e115c0d72ce3aad4499a0"
+    "absence": "bc2173d4d01cab420bad6fe53c8c3135ccc3afdd"
   },
-  "queue_evidence": {
-    "commit": "49ba6c93115a8dd46e69803a9b34a9243e1832f0",
-    "path": "dev/m03/evidence/queue-witness-hardened.synthetic.json",
-    "git_blob": "24836c256858756f882ac96f08a30819b727458b",
-    "sha256": "cfb342d43dd2068a815fef448df9e3131625927137ab0fa5282436fb86d75486",
-    "interpretation": "Never-started request claimed once after resume; interrupted ambiguous attempt quarantined and not rerun. No documentary calculation, no private delivery."
+  "literal_evidence": {
+    "commit": "dc04f315693314ac622bfbeaa55f5cfb65731a20",
+    "path": "dev/m03/evidence/literal-absence.synthetic.json",
+    "git_blob": "2ab0747f1c6ad6b084dcbecd22392d5cb5f60ae4",
+    "sha256": "9c1e6236286ba9358a68ccaab5c62cfc8e5120ee5caff12e4228863d4159ce7c",
+    "interpretation": "3 covered paths, 3 literal queries, 0 occurrences. No mission closure or semantic inference."
   },
-  "clean_git_replay": "Created transient repo with only five verified blobs; no network. Git-mode output was byte identical to stdin fixture mode and the rendered page.",
-  "html_git_blob": "940f6434098220e1a941a99437504c606571ac76",
+  "clean_git_replay": "Created transient repo with only six verified blobs; no network. Git-mode output was byte identical to stdin fixture mode and the rendered page.",
+  "html_git_blob": "b4465036d6f1f11148c3f650ddb9b94143623457",
   "summary": {
     "viewport_profiles": 3,
     "zoom_levels": [
@@ -23,8 +24,8 @@
       200
     ],
     "successful_views": 6,
-    "table_of_contents_round_trips": 30,
-    "disclosure_cycles": 42,
+    "table_of_contents_round_trips": 36,
+    "disclosure_cycles": 48,
     "detected_overflow_controls": 6,
     "python_groups": 3
   },
@@ -37,9 +38,10 @@
         "layout": 320,
         "closedWidth": 320,
         "openWidth": 320,
-        "anchors": 5,
-        "links": 10,
+        "anchors": 6,
+        "links": 12,
         "sections": [
+          true,
           true,
           true,
           true,
@@ -47,6 +49,13 @@
           true
         ],
         "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
           [
             46,
             44,
@@ -90,9 +99,11 @@
           true,
           true,
           true,
+          true,
           true
         ],
         "queueScope": true,
+        "literalScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -106,9 +117,10 @@
         "layout": 393,
         "closedWidth": 393,
         "openWidth": 393,
-        "anchors": 5,
-        "links": 10,
+        "anchors": 6,
+        "links": 12,
         "sections": [
+          true,
           true,
           true,
           true,
@@ -116,6 +128,13 @@
           true
         ],
         "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
           [
             46,
             44,
@@ -159,9 +178,11 @@
           true,
           true,
           true,
+          true,
           true
         ],
         "queueScope": true,
+        "literalScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -175,9 +196,10 @@
         "layout": 430,
         "closedWidth": 430,
         "openWidth": 430,
-        "anchors": 5,
-        "links": 10,
+        "anchors": 6,
+        "links": 12,
         "sections": [
+          true,
           true,
           true,
           true,
@@ -185,6 +207,13 @@
           true
         ],
         "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
           [
             46,
             44,
@@ -228,9 +257,11 @@
           true,
           true,
           true,
+          true,
           true
         ],
         "queueScope": true,
+        "literalScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -246,9 +277,10 @@
         "layout": 160,
         "closedWidth": 160,
         "openWidth": 160,
-        "anchors": 5,
-        "links": 10,
+        "anchors": 6,
+        "links": 12,
         "sections": [
+          true,
           true,
           true,
           true,
@@ -285,6 +317,13 @@
             true
           ],
           [
+            74,
+            48,
+            true,
+            true,
+            true
+          ],
+          [
             46,
             48,
             true,
@@ -299,9 +338,11 @@
           true,
           true,
           true,
+          true,
           true
         ],
         "queueScope": true,
+        "literalScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -315,9 +356,10 @@
         "layout": 197,
         "closedWidth": 197,
         "openWidth": 197,
-        "anchors": 5,
-        "links": 10,
+        "anchors": 6,
+        "links": 12,
         "sections": [
+          true,
           true,
           true,
           true,
@@ -327,6 +369,13 @@
         "journeys": [
           [
             46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            50,
             44,
             true,
             true,
@@ -368,9 +417,11 @@
           true,
           true,
           true,
+          true,
           true
         ],
         "queueScope": true,
+        "literalScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -384,9 +435,10 @@
         "layout": 215,
         "closedWidth": 215,
         "openWidth": 215,
-        "anchors": 5,
-        "links": 10,
+        "anchors": 6,
+        "links": 12,
         "sections": [
+          true,
           true,
           true,
           true,
@@ -423,6 +475,13 @@
             true
           ],
           [
+            50,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
             46,
             44,
             true,
@@ -437,9 +496,11 @@
           true,
           true,
           true,
+          true,
           true
         ],
         "queueScope": true,
+        "literalScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
