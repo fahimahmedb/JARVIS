@@ -1,0 +1,101 @@
+{
+  "schema": "JARVIS-DEV-NATIVE-TOOL-FIXTURE/1",
+  "scope": "synthetic local Store and pinned Hermes, MockTransport only; no Oracle/Qwen",
+  "engine": {
+    "commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+    "files": [
+      {
+        "path": "jarvis/core.py",
+        "blob": "9c914a02b8f8eeab79556da94d29b55ba4b4269e"
+      },
+      {
+        "path": "jarvis/daemon.py",
+        "blob": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169"
+      },
+      {
+        "path": "jarvis/__main__.py",
+        "blob": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b"
+      },
+      {
+        "path": "jarvis/__init__.py",
+        "blob": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51"
+      }
+    ]
+  },
+  "fixture": {
+    "source_commit": "46e71f3d5e6b2ca2c8c00ef6db1a56d4b2fde5b6",
+    "files": [
+      {
+        "path": "dev/hermes-user-kit/client_witness.py",
+        "local_path": "client_witness.py",
+        "blob": "445c35f3d1aae5b5751059fcdfe3c0813ac5ed02"
+      },
+      {
+        "path": "dev/hermes-user-kit/tool_witness.py",
+        "local_path": "tool_witness.py",
+        "blob": "2568bf1b323cc52ef942e1c0e3a7ca39d2e7e1bd"
+      },
+      {
+        "path": "dev/hermes-user-kit/hermes_tool_turn.py",
+        "local_path": "hermes_tool_turn.py",
+        "blob": "f7d29c5bb3c91677042f4d2ae4e76b2ba446191e"
+      }
+    ],
+    "entrypoint": {
+      "commit": "69972fe88a0ad90091df7285c7e96c79424b7b75",
+      "path": "dev/m01/prove_native_tool_store_fixture.py",
+      "blob": "1543baff84b25f4790340ca4cf7b8214d9a1572a",
+      "local_path": "prove_native_tool_store_fixture.py"
+    }
+  },
+  "hermes": {
+    "source": "NousResearch/hermes-agent",
+    "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "uv_lock_blob": "274f123cf618acc6ca87aaa55376dfb6f7abda34",
+    "pyproject_blob": "8eeec941399dffb987df30cbb8ada7cd7b6cdabf",
+    "python": "3.14.9",
+    "observed_uv_version": "0.13.15",
+    "runtime_install": "frozen no-build, no editable Hermes installation"
+  },
+  "native_model_executed": false,
+  "document_fixture": {
+    "source_commit": "40a020a277c11a121d78d813951dd2c8cfa10948",
+    "files": [
+      {
+        "path": "dev/m04/native_document_agent_rehearsal.py",
+        "blob": "b5a085ca5b24eb7bfb6c7c4c5f48603d0d8dc142"
+      },
+      {
+        "path": "dev/m04/document_canary.py",
+        "blob": "3a0080803b6024c8abdc92e7449700ab3be7e91c"
+      },
+      {
+        "path": "dev/m04/native_document_bridge_rehearsal.py",
+        "blob": "f71ee64ba74ae6e106f1aba9132be9f1d57e948a"
+      },
+      {
+        "path": "dev/m04/scoped_document_attempt.py",
+        "blob": "4f2df11437237a95e5927baea0fcd86fab629702"
+      },
+      {
+        "path": "jarvis/hermes_document.py",
+        "blob": "e77afaed5b0722eb708af82a577d1851cda19d8b"
+      },
+      {
+        "path": "jarvis/memory.py",
+        "blob": "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
+      },
+      {
+        "path": "jarvis/model.py",
+        "blob": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4"
+      }
+    ],
+    "entrypoint": {
+      "commit": "79e2c1fd097839648ae7e47e0dc985712787787f",
+      "path": "dev/m01/prove_native_document_store_fixture.py",
+      "blob": "899fe4f0aec89d0a75792f167d5390128b9e7588",
+      "local_path": "prove_native_document_store_fixture.py"
+    }
+  },
+  "rehearsal_receipt_commit": "197e0e8d65f77449445b047f2449e36f58677005"
+}
