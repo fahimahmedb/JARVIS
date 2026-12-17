@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import secrets
 import stat
+import threading
 
 import httpx
 
@@ -109,13 +110,25 @@ class Witness(httpx.BaseTransport):
 
 def bind_primary_client(agent_cls, witness):
     """Hermes custom-provider constructor seam; not a sandbox or permission grant."""
+    lock = threading.Lock()
+    phases = set()
+
     class BoundAgent(agent_cls):
         def _create_openai_client(self, client_kwargs, *, reason, shared):
-            require(getattr(self, "provider", None) == "custom" and reason == "agent_init" and shared is True,
-                    "no rebuild, fallback or alternative provider")
+            require(getattr(self, "provider", None) == "custom", "alternative provider")
+            phase = (reason, shared)
+            init = ("agent_init", True)
+            request = ("chat_completion_request", False)
+            require(phase in (init, request), "no retry/rebuild or alternate request type")
             require(str(client_kwargs.get("base_url", "")).rstrip("/") == BASE
                     and client_kwargs.get("api_key") == KEY and "http_client" not in client_kwargs,
                     "foreign client configuration")
+            # Pinned Hermes normally allocates a separate request-local SDK client.
+            # Both clients are constrained by the exact same one-wire-call witness.
+            with lock:
+                require(phase not in phases and (phase == init or init in phases),
+                        "duplicate client/retry or uninitialized primary client")
+                phases.add(phase)
             client = httpx.Client(transport=witness, trust_env=False, follow_redirects=False,
                                   timeout=httpx.Timeout(120, connect=5))
             try:
