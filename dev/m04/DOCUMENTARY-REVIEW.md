@@ -1,0 +1,9 @@
+# L’agent choisit la preuve, il ne réécrit pas le constat
+
+**Exécuté :** le vrai AIAgent de Hermes a reçu une demande de brief. Son seul outil natif autorisé lui a fourni des constats tirés du reçu expurgé du lot 06 et de la note métier relue, tous deux épinglés. Le fournisseur simulé a ensuite proposé les preuves effectivement renvoyées. JARVIS a publié le [brief résultant](evidence/native-documentary-review-l06.json) : **7 documents, 18 références**, cinq outils prévus, cinq tests archivés et aucune déduction de mise en service. Ce résultat n’est pas écrit par Qwen.
+
+**Contre-épreuve** : le même vrai agent a reçu les preuves et proposé les deux bonnes références dans le mauvais ordre (comptage ↔ journal). Le contrôleur documentaire n’a rien publié. Un repère d’une autre vue ne peut pas être réutilisé. Un modèle peut s’abstenir, mais ne peut pas ajouter du texte arbitraire, transformer un test archivé en activation ou affirmer un résultat actuel. Le lecteur public ne voit pas les repères privés.
+
+**Rejeu :** ajouter `--historical-reviewed-note "$M04_L06_REVIEW"` et `--historical-redacted-receipt "$M04_L06_RECEIPT"` au [banc Hermes](NATIVE-DOCUMENT-AGENT.md). Python 3.14.9, code Hermes `750c82d8c6ea29fe0d431cd71d4baef86692eb64`, cinq lignes restituées, deux tours par cas (nominal et mauvais raccord), un appel d’outil par cas, retrait vérifié. Les 23 tests ciblés de la reprise passent. L’outillage est local, sans Qwen, Oracle, pièces originales ou service.
+
+Le choix de preuve est volontairement borné à des questions et constats déjà disponibles : il ne qualifie ni compréhension libre d’un nouveau dossier, ni intelligence sémantique du modèle, ni admission en production. L’étape de contrôle de bail M01 correspond à [un essai distinct, déjà exécuté avec le lecteur](INSTANCE-BOUND-DOCUMENT.md).
