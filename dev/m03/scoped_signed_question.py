@@ -6,12 +6,16 @@ fence. No HTTP route, signer, task or browser input is registered here.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 import threading
 import time
 
 from dev.m04.bound_tool_advice import TOOLS
 from dev.m04.scoped_documentary_advice import AdmittedToolQuestion, for_admitted_tool
-from jarvis.authorized_advice_readback import advice_for_current, check_textual_advice_scope
+from jarvis.authorized_advice_readback import (
+    AdviceBasis, advice_for_current, capture_advice_basis, check_textual_advice_scope,
+    revalidate_advice_basis,
+)
 from jarvis.authorized_documents import AuthorizedDocuments, _hex, _parse
 from jarvis.core import Refusal, Store, canonical, digest
 from jarvis.model import strict_json
@@ -51,6 +55,53 @@ def _authorized_question(controller, state, raw, signed_read, verified):
     return c
 
 
+@dataclass(frozen=True, repr=False)
+class SignedQuestionBasis:
+    """Opaque pins, not a question token, result, resolver or model authority."""
+
+    _native: AdviceBasis
+    _question_sha256: str
+    _tool: str
+
+
+def _prepare(controller,view,fence,*,signed_read,current_readback,signed_question,may_release,
+             textual_evidence_request_sha256):
+    if (signed_question is None or type(controller) is not AuthorizedDocuments
+            or type(view) is not Store or type(fence) is not Store or view.db is fence.db
+            or not callable(may_release) or textual_evidence_request_sha256 is None
+            or type(signed_read) is not bytes or type(current_readback) is not dict
+            or not _hex(current_readback.get("receipt_sha256"),64)):
+        raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
+    cookie, thread = fence._scope_tx_cookie, threading.current_thread()
+    def alive():
+        return (cookie is not None and threading.current_thread() is thread
+                and fence._scope_tx_cookie is cookie and fence.db.in_transaction and may_release() is True)
+    if not alive():
+        raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
+    check_textual_advice_scope(controller,textual_evidence_request_sha256)
+    state = strict_json(controller._request_wire)
+    claims = _authorized_question(controller,state,signed_question,signed_read,current_readback)
+    def current():
+        return alive() and _current(claims)
+    return state, claims, current
+
+
+def _finish(controller,view,fence,*,state,claims,current,signed_question,signed_read,verified):
+    if (not current() or
+            _authorized_question(controller,state,signed_question,signed_read,verified) != claims):
+        return False
+    controller.assert_store(fence)
+    controller.assert_store(view)
+    controller.check_wire(signed_read,"read")
+    return current()
+
+
+def _project(admitted,claims,current):
+    verified = admitted.readback
+    q = AdmittedToolQuestion(claims["tool"],verified["task_id"],verified["receipt_sha256"])
+    return for_admitted_tool(admitted,verified,question=q,may_release=current)
+
+
 def view_for_signed_question(controller, view, fence, *, signed_read, current_readback, signed_question,
                              checkpoint_dir, may_release, textual_evidence_request_sha256):
     """Return at most an expurgated view for one explicitly signed question.
@@ -59,41 +110,67 @@ def view_for_signed_question(controller, view, fence, *, signed_read, current_re
     The return is for this live fence only; a caller cannot save/re-emit it
     under another read. Without a question, old counts remain a separate view.
     """
-    if (signed_question is None or type(controller) is not AuthorizedDocuments
-            or type(view) is not Store or type(fence) is not Store or view.db is fence.db
-            or not callable(may_release) or textual_evidence_request_sha256 is None):
-        return None
-    cookie, thread = fence._scope_tx_cookie, threading.current_thread()
-    if cookie is None:
-        return None
-    def alive():
-        return (threading.current_thread() is thread and fence._scope_tx_cookie is cookie
-                and fence.db.in_transaction and may_release() is True)
     try:
-        if not alive():
-            return None
-        check_textual_advice_scope(controller,textual_evidence_request_sha256)
-        if (type(current_readback) is not dict or not _hex(current_readback.get("receipt_sha256"),64)
-                or type(signed_read) is not bytes):
-            return None
-        state = strict_json(controller._request_wire)
-        claims = _authorized_question(controller,state,signed_question,signed_read,current_readback)
-        def current():
-            return alive() and _current(claims)
-        # The native seam independently rereads and compares the actual result.
-        # Its receipt, not a supplied dict, is the M04 question subject.
+        state, claims, current = _prepare(controller,view,fence,signed_read=signed_read,
+            current_readback=current_readback,signed_question=signed_question,may_release=may_release,
+            textual_evidence_request_sha256=textual_evidence_request_sha256)
         admitted = advice_for_current(controller,view,fence,signed_read=signed_read,
-                current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
-                textual_evidence_request_sha256=textual_evidence_request_sha256)
-        verified = admitted.readback
-        scoped = AdmittedToolQuestion(claims["tool"], verified["task_id"], verified["receipt_sha256"])
-        packet = for_admitted_tool(admitted,verified,question=scoped,may_release=current)
-        if (packet is None or not current()
-                or _authorized_question(controller,state,signed_question,signed_read,verified) != claims):
+            current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
+            textual_evidence_request_sha256=textual_evidence_request_sha256)
+        packet = _project(admitted,claims,current)
+        if packet is not None and _finish(controller,view,fence,state=state,claims=claims,current=current,
+                signed_question=signed_question,signed_read=signed_read,verified=admitted.readback):
+            return packet
+        return None
+    except (Refusal,ValueError,RuntimeError,TypeError,OSError):
+        return None
+
+
+def capture_signed_question_basis(controller,view,fence,*,signed_read,current_readback,signed_question,
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
+    """Capture only identity before analysis outside the original transaction."""
+    try:
+        state, claims, current = _prepare(controller,view,fence,signed_read=signed_read,
+            current_readback=current_readback,signed_question=signed_question,may_release=may_release,
+            textual_evidence_request_sha256=textual_evidence_request_sha256)
+        native = capture_advice_basis(controller,view,fence,signed_read=signed_read,
+            current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
+            textual_evidence_request_sha256=textual_evidence_request_sha256,
+            authority_revision=authority_revision)
+        if native is not None and _finish(controller,view,fence,state=state,claims=claims,current=current,
+                signed_question=signed_question,signed_read=signed_read,verified=current_readback):
+            return SignedQuestionBasis(native,digest(signed_question),claims["tool"])
+        return None
+    except (Refusal,ValueError,RuntimeError,TypeError,OSError):
+        return None
+
+
+def revalidate_signed_question_basis(basis,controller,view,fence,*,signed_read,current_readback,signed_question,
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
+    """Reopen only the same evidence under a fresh read transaction.
+
+    Never publishes a saved proposal. The optional view gives the caller
+    current facts for the original question; independent review still decides
+    if a proposal is correct. A different signed question requires new work.
+    """
+    if (type(basis) is not SignedQuestionBasis or type(signed_question) is not bytes
+            or not 1 <= len(signed_question) <= QUESTION_MAX
+            or digest(signed_question) != basis._question_sha256):
+        return None
+    try:
+        state, claims, current = _prepare(controller,view,fence,signed_read=signed_read,
+            current_readback=current_readback,signed_question=signed_question,may_release=may_release,
+            textual_evidence_request_sha256=textual_evidence_request_sha256)
+        if claims["tool"] != basis._tool:
             return None
-        controller.assert_store(fence)
-        controller.assert_store(view)
-        controller.check_wire(signed_read,"read")
-        return packet if current() else None
+        admitted = revalidate_advice_basis(basis._native,controller,view,fence,signed_read=signed_read,
+            current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
+            textual_evidence_request_sha256=textual_evidence_request_sha256,
+            authority_revision=authority_revision)
+        packet = _project(admitted,claims,current)
+        if packet is not None and _finish(controller,view,fence,state=state,claims=claims,current=current,
+                signed_question=signed_question,signed_read=signed_read,verified=admitted.readback):
+            return packet
+        return None
     except (Refusal,ValueError,RuntimeError,TypeError,OSError):
         return None
