@@ -1,0 +1,52 @@
+VERIFIED_GIT_BLOBS 28 M03_BASE=372bf191360f171703d4cae08b22d6dcaf26e5cf
+Python 3.12.16 SQLite 3.55.0
+test_changed_operation_after_open_is_not_a_good_copy (dev.m06.check_archive.CopyChecks.test_changed_operation_after_open_is_not_a_good_copy) ... ok
+test_checked_original_materials_remain_separate_from_metadata (dev.m06.check_archive.CopyChecks.test_checked_original_materials_remain_separate_from_metadata) ... ok
+test_distinct_attempt_identical_profile (dev.m06.check_archive.CopyChecks.test_distinct_attempt_identical_profile) ... ok
+test_exact_review_and_archive_cannot_resume (dev.m06.check_archive.CopyChecks.test_exact_review_and_archive_cannot_resume) ... ok
+test_foreign_stop_cannot_erase_the_selected_review (dev.m06.check_archive.CopyChecks.test_foreign_stop_cannot_erase_the_selected_review) ... ok
+test_global_stop_with_clear_external_state (dev.m06.check_archive.CopyChecks.test_global_stop_with_clear_external_state) ... ok
+test_line_count_is_also_supported_without_reopening_a_source (dev.m06.check_archive.CopyChecks.test_line_count_is_also_supported_without_reopening_a_source) ... ok
+test_local_stop_even_after_stop_then_resume (dev.m06.check_archive.CopyChecks.test_local_stop_even_after_stop_then_resume) ... ok
+test_locally_incomplete_event_is_not_a_good_copy (dev.m06.check_archive.CopyChecks.test_locally_incomplete_event_is_not_a_good_copy) ... ok
+test_materials_cannot_be_substituted_or_partially_available (dev.m06.check_archive.CopyChecks.test_materials_cannot_be_substituted_or_partially_available) ... ok
+test_old_done_followed_by_unresolved_event (dev.m06.check_archive.CopyChecks.test_old_done_followed_by_unresolved_event) ... ok
+test_recount_rejects_artificial_independence_or_assumed_absence (dev.m06.check_archive.CopyChecks.test_recount_rejects_artificial_independence_or_assumed_absence) ... ok
+test_refuse_new_store_and_complete_copy_before_first_claim (dev.m06.check_archive.CopyChecks.test_refuse_new_store_and_complete_copy_before_first_claim) ... ok
+test_revocation_or_mutation_at_the_last_observation (dev.m06.check_archive.CopyChecks.test_revocation_or_mutation_at_the_last_observation) ... ok
+test_second_connection_changes_copy_during_last_observation (dev.m06.check_archive.CopyChecks.test_second_connection_changes_copy_during_last_observation) ... ok
+test_separate_proof_mandatory (dev.m06.check_archive.CopyChecks.test_separate_proof_mandatory) ... ok
+test_source_disappearing_at_confirmation_is_not_available (dev.m06.check_archive.CopyChecks.test_source_disappearing_at_confirmation_is_not_available) ... ok
+test_unscoped_intervening_stop_is_not_a_known_foreign_project (dev.m06.check_archive.CopyChecks.test_unscoped_intervening_stop_is_not_a_known_foreign_project) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.131s
+
+OK
+M04_SOURCE=7d61d83674a4fb024dfad9c9a982ab0bec31f079
+{"authority_granted":false,"copy_unchanged":true,"missing_source":"REFUSED","origin_and_cache":"UNAVAILABLE_DURING_COMPARISON","replay_allowed":false,"resume_allowed":false,"retained":"DEV_SOURCE_RENDER_AND_COUNTS_MATCH","retained_bounds":[[4,4],[3,3],[0,0],[7,7]],"status":"DEV_ARCHIVE_MATCH_ONLY","synthetic":true}
+GIT_BLOBS_UNCHANGED 28
+TEMPORARY_FIXTURES_REMOVED
+
+M03_FROZEN_CAPTURE_ONLY
+M03_ARTIFACT consultation.html b8c183aa2c8341717aedd569193c7284fff464e3 4837 bytes f42de5dabd9915bfb56fa28adad8308c692760393d5ddea387d81e48e6fb90bd
+M03_ARTIFACT terminal.json 0a19c37da808e6dd78cb6485baf1d13abbbc8683 7924 bytes 2c3c0960e7eadf148be9187f9eb0bd24c5661aeb2c932c11bea6c6b0a82369be
+M03_ARTIFACT comparaison.html 86918742fe4b2c71a8645a5cde926e487de6dba4 4138 bytes ab74f8a15be8fed488fbd69aa22285cdc8a9d8ac4fe6205ab8d070e57e5e9abb
+M03_REVIEW_SHA256 5a029f4429e77581457c3718b486de69dff9cc3ed9587a027c46a2fa15d9bb61
+M03_CAPTURE_RECOUNT [('proof', 2, 2, 'MET'), ('alpha', 1, 2, 'UNKNOWN'), ('gamma', 1, 1, 'BELOW'), ('delta', 0, 0, 'BELOW')]
+M03_CAPTURE_LINEAGE_CONSISTENT_WITH_PRESENTED_DIGESTS_ONLY SQLITE_NOT_CAPTURED
+
+SEPARATE_M05_DETERMINISTIC_CAPTURE_COMPARISONS
+PROFILE 21 BLOBS_VERIFIED
+SAME_SYNTHETIC_ATTEMPT_EQUALS_ARCHIVE 3884a19a1ac01da8cb04d80ee2f91ce604fa1805f0a22860736a6133adccd96c 4496
+SAME_REVIEW cf75713a3f09ed7ec1f9375341e33dae9440e21fe64bad6f7a0bf2044c799c40
+ONLY_REVIEW_DIFFERS_WHEN_ATTEMPT_CHANGES 02735be40c4d5454ff1f549f1ee0cb807680370616818dabf990f224afe9e869
+COMPONENT_BLOBS_VERIFIED 21
+HTML_EXACT 4138 88985e37745d218838f4d585b63e3ebd4a82909cffecaf5171a0f38b63e0fa5a
+REVIEW_SHA256 ed073d3816ec97456f2ce42a2c6ce882c0a8d804a24ade991d6c619d0ce05682
+VALUE Seuil atteint"proof"2 sur 2
+VALUE À compléter"alpha"1 à 2 sur 2
+VALUE Sous le seuil"gamma"1 sur 2
+VALUE Sous le seuil"delta"0 sur 2
+REJECTED REPLACED_ATTEMPT REPLACED_REVIEW BOOL_THRESHOLD
+REJECTED PROJECT_STOP READS_BEFORE_AFTER 8 8
