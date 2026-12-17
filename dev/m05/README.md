@@ -1,3 +1,26 @@
+# M05 · Comparer les résultats de plusieurs documents
+
+**Nouvelle sortie lisible :** [comparison.html](comparison.html) (à télécharger et ouvrir hors ligne). [Exemple de lecture d’une source](consultation.html) ci-dessous. Les deux exemples proviennent de missions synthétiques différentes. Ils ne constituent pas une session en direct.
+
+Question de l’essai : **quelles expressions figurent dans au moins deux contenus différents ?** Trois fichiers ont été examinés ; deux d’entre eux ont le même contenu.
+
+| Expression | Résultat dans la sélection | Pourquoi |
+|---|---|---|
+| proof | Seuil atteint, 2 sur 2 | Trois chemins correspondent, mais les deux copies comptent une seule fois. |
+| alpha | À compléter, de 1 à 2 sur 2 | Les deux fichiers qui correspondent ont le même contenu. La recherche n’a pas été demandée dans le troisième. |
+| gamma | Sous le seuil, 1 sur 2 | Un seul contenu correspond ; une copie déjà examinée ne peut pas augmenter ce chiffre. |
+| delta | Sous le seuil, 0 sur 2 | Aucune correspondance exacte dans ces deux contenus. Aucune conclusion sur une autre formulation. |
+
+[Vue agrégée](render_brief.py) · [Test de comparaison](test_m05_comparison.py) · [Journal](comparison.log) · [24 empreintes Git, test compris](comparison-pins.json)
+
+Cette fonction est destinée au contrôleur DEV qui a **déjà** retenu la comparaison de la sélection entière, le seuil et les trois ancrages séparés (tentative, profil et avis). Ce n’est ni une route ni une extension des droits d’une lecture à chemin unique. La vue ne reçoit pas de résumé éditable : elle appelle `reviewed_brief` sur les flux du même bail et l’avis M06, contrôle leur liaison et revérifie le bail après la mise en forme. Les expressions sont visibles, pas les chemins, extraits ni citations individuelles. Ni le nombre de correspondances ni le seuil ne prouvent la vérité ou l’indépendance des sources.
+
+**Reproduction :** partir des 20 fichiers du montage ci-dessous, ajouter [`jarvis/m04_findings.py`](https://github.com/fahimahmedb/JARVIS/blob/ee40f714b4726265f676fb48d9da42531b0f18c7/jarvis/m04_findings.py), et à la racine [`test_m04_profiled_service.py`](https://github.com/fahimahmedb/JARVIS/blob/d6364ae4ad86954996f2dd42e1f455168338fcc0/dev/m04/test_m04_profiled_service.py), [`render_brief.py`](render_brief.py) et [`test_m05_comparison.py`](test_m05_comparison.py). Contrôler les 24 empreintes avant exécution puis utiliser la fonction shell indiquée plus bas : `essai -m unittest -v test_m05_comparison` et `essai test_m05_comparison.py --example | sha256sum`.
+
+**Résultat :** 5/5 méthodes réussies, dont échange de deux flux, STOP SQLite après mise en forme, avis modifié, tentative différente, absence totale de requête et texte non interprété. Le témoin hors ligne fixe un identifiant synthétique pour obtenir une page reproductible : 4 138 octets, SHA-256 `88985e37745d218838f4d585b63e3ebd4a82909cffecaf5171a0f38b63e0fa5a`. Le consommateur doit conserver son propre identifiant de tentative et son avis courant ; les empreintes des pages varieront. Le [contrôle statique](check_static_layout.py) vérifie séparément les deux captures, les cinq références agrégées et les neuf références de lecture ; les sauts avant les cartes et le pied de page de la comparaison ne sont ajoutés que dans l’essai d’impression paginé. Aucun navigateur, appareil ou transfert de la recette du premier écran au second.
+
+---
+
 # M05 · Lire la réponse et sa preuve dans le tableau de bord DEV
 
 **À essayer :** télécharger [consultation.html](consultation.html) et l’ouvrir localement. C’est le HTML produit par le cycle de test, pas une maquette, un état en direct ou une page publique. Le fichier ne contient que des données fictives, aucune commande, aucun script, aucun lien et aucune ressource distante. La liste « Voir les références » est repliable en HTML natif.

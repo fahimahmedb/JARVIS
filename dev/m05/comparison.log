@@ -1,0 +1,32 @@
+VERSIONS 3.12.16 3.55.0
+PINNED 24 RENDERER 2812bb6143ff55e98d010a3103dddf90d4af2619 TEST 23ac7742c66e7caf754f2ec4ab39f287e7ce3557
+test_exact_results_without_leaking_paths_or_excerpts (test_m05_comparison.Comparison.test_exact_results_without_leaking_paths_or_excerpts) ... ok
+test_exact_text_not_markup_or_direction_override (test_m05_comparison.Comparison.test_exact_text_not_markup_or_direction_override) ... ok
+test_no_queries_do_not_mean_zero (test_m05_comparison.Comparison.test_no_queries_do_not_mean_zero) ... ok
+test_stale_attempt_wrong_threshold_replaced_review_and_swapped_sources (test_m05_comparison.Comparison.test_stale_attempt_wrong_threshold_replaced_review_and_swapped_sources) ... ok
+test_stop_committed_after_formatting_refuses_handoff (test_m05_comparison.Comparison.test_stop_committed_after_formatting_refuses_handoff) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.168s
+
+OK
+EXAMPLE 88985e37745d218838f4d585b63e3ebd4a82909cffecaf5171a0f38b63e0fa5a SIZE 4138
+[HTML conservé dans comparison.html, sans saut de ligne final]
+POST_PINS_OK 24 TEST_EXIT 0
+SCRATCH_REMOVED
+
+STATIC CONTROLS - consultation.html then comparison.html
+PyMuPDF 1.26.6 lxml (6, 1, 1, 0) bytes 4496
+STATIC 320 4096 refs 9 pages 1 OK
+STATIC 393 4096 refs 9 pages 1 OK
+STATIC 430 4096 refs 9 pages 1 OK
+STATIC 320 666 refs 9 pages 4 OK
+STATIC 393 852 refs 9 pages 3 OK
+STATIC 430 932 refs 9 pages 3 OK
+PyMuPDF 1.26.6 lxml (6, 1, 1, 0) bytes 4138
+STATIC 320 4096 refs 5 pages 1 OK
+STATIC 393 4096 refs 5 pages 1 OK
+STATIC 430 4096 refs 5 pages 1 OK
+STATIC 320 666 refs 5 pages 7 OK
+STATIC 393 852 refs 5 pages 6 OK
+STATIC 430 932 refs 5 pages 6 OK
