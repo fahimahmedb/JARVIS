@@ -1,0 +1,14 @@
+{
+  "schema": "JARVIS-M01-SEALED-CAPSULE-READBACK/1",
+  "inspected_candidate_commit": "781f546991b35013316d8c4cd433150a266814f1",
+  "test": "Read the nested tar bytes; compare overlay gate with exact Git blob and check the unit and worker archive are byte-identical to the initial trial",
+  "capsule_sha256": "fc2bfff3d9a20bbb66ffa32d17075ae28c9ba6d518ab97a04e2d734ddfc3fd64",
+  "corrected_gate_physically_in_capsule": true,
+  "effects": 0,
+  "gate_git_blob": "4927b3bf140b5269fa743417e861e8c825e73c50",
+  "gate_sha256": "1b74c125f1e09eacaeb035e1da508a1f4c42029dbfc06616d225a5bbe6666687",
+  "identical_unit": true,
+  "off_host_only": true,
+  "worker_archive_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+  "worker_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090"
+}
