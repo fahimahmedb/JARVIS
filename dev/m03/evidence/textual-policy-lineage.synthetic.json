@@ -1,0 +1,83 @@
+{
+  "configured_policy_needed_for_new_advice": true,
+  "current_textual_policy": "ad446375f3be52e7cd0c94e1799bcc3f653b43fa",
+  "fresh_fixture": {
+    "case_evidence": [
+      "PASS"
+    ],
+    "counts": [
+      7,
+      19,
+      2,
+      2,
+      2
+    ],
+    "decision": "USAGE_REEL_NON_ETABLI",
+    "receipt_sha256": "570a25f6863c6fa143a24233de3461229ba2f7467a64c5136eea5b870f511069",
+    "status": "BOUND_M04_ADVICE",
+    "test": {
+      "etat": "POSITIF_CONSIGNE",
+      "preuves_distinctes": 1,
+      "sources": [
+        {
+          "ligne": 4,
+          "source": "E03"
+        }
+      ]
+    }
+  },
+  "iphone": false,
+  "model": false,
+  "old_actual_worker": "7663408aa4e011efa1aab95f09d136c6304c309c",
+  "old_case_reperformed": false,
+  "old_case_same_lease_and_artifacts": true,
+  "old_companion_unlabelled": true,
+  "old_native_receipt_sha256": "570a25f6863c6fa143a24233de3461229ba2f7467a64c5136eea5b870f511069",
+  "old_policy_after_reopen": {
+    "case_evidence": [],
+    "counts": [
+      7,
+      19,
+      2,
+      2,
+      2
+    ],
+    "decision": null,
+    "receipt_sha256": "570a25f6863c6fa143a24233de3461229ba2f7467a64c5136eea5b870f511069",
+    "status": "COUNT_ONLY",
+    "test": null
+  },
+  "oracle": false,
+  "schema": "JARVIS-M03-TEXTUAL-POLICY-LINEAGE-DEV/1",
+  "source_removed_before_read": true,
+  "worker_installed": false,
+  "implementation": "5d9e488abc6bcad193f057bb5337b3e6ed19db41",
+  "mandate": "9f200a97bd3ec0813edf5fa119296fa4509384fb",
+  "tested_blobs": {
+    "jarvis/authorized_advice_readback.py": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+    "jarvis/authorized_advice_wake.py": "26bcaea353af3bf5ab3b16e13daa348c86f7495c",
+    "tests/test_m03_authorized_textual_profile.py": "7172c64284dad280bc384fda523b25f57861b98b",
+    "dev/m03/check_textual_policy_transition.py": "ad5b0c3a0d2e00ad13ac652ba9274d94eb4ea27b",
+    "dev/m04/textual_evidence_cards.py": "1c78275065f4c2009bd48509c8cd63cb945482e7",
+    "dev/m04/bound_tool_advice.py": "1b545de16901b32c5cdf0b48dc924f34706b2a89"
+  },
+  "owner_iphone_reference_changed": false,
+  "native_receipt_format_changed": false,
+  "receipt_digest_is_not_physical_run_identity": true,
+  "commands": [
+    {
+      "cmd": "python3 -IB dev/m03/check_textual_policy_transition.py <exact previous DEV assembly>",
+      "exit": 0
+    },
+    {
+      "cmd": "python3 -B -m unittest -q tests.test_m03_authorized_textual_profile tests.test_m03_authorized_advice_readback tests.test_m03_authorized_advice_wake tests.test_m03_authorized_documents tests.test_core tests.test_daemon",
+      "passed": 72,
+      "exit": 0
+    },
+    {
+      "cmd": "python3 -B -m unittest discover -q -s dev/m01 -p 'test_document_ed25519.py'",
+      "passed": 7,
+      "exit": 0
+    }
+  ]
+}
