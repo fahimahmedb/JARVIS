@@ -84,6 +84,16 @@ class TestToolTurn(unittest.TestCase):
         self.assertIsNone(self.registry.tool)
         self.assertTrue(self.isolate_closed)
 
+    def test_differential_run_does_not_accept_previous_fixture(self):
+        class Replay(self.cls):
+            def run_conversation(self, *args, **kwargs):
+                fresh = super().run_conversation(*args, **kwargs)
+                fresh["final_response"] = "VERIFIE=3 TEMOIN=00000000000000000000000000000000"
+                return fresh
+        with self.assertRaises(WitnessError): run_tool_fixture(Replay,self.registry,self.w)
+        self.assertEqual(self.wire,2)
+        self.assertIsNone(self.registry.tool)
+
     def test_never_overwrite_existing_tool(self):
         self.registry.tool = object()
         with self.assertRaises(WitnessError): run_tool_fixture(self.cls,self.registry,self.w)
