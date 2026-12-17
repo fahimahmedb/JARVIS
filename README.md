@@ -2,6 +2,8 @@
 
 Projet d'assistant personnel autonome à coût additionnel nul. **Etat actuel : pilote déterministe local, pas un service IA permanent.**
 
+**Pilote documentaire L06** · [Diagnostic et six prompts de reprise du 17 décembre](docs/JARVIS-Realignement-Agents-2026-12-17.md). Chaque poste reprend sa consigne à partir du dernier résultat vérifié.
+
 - [Mandat](MANDAT.md) et [instructions agents](AGENTS.md)
 - [Etat canonique de reprise](ETAT.md) — seule source d'avancement
 - [Roadmap fonctionnelle](ROADMAP.md)
