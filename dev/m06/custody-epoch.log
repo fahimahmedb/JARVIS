@@ -1,0 +1,19 @@
+VERIFIED_GIT_BLOBS 27 M03_BASE=372bf191360f171703d4cae08b22d6dcaf26e5cf
+Python 3.12.16 SQLite 3.55.0
+M06_ARCHIVE=5628e5a191f87c62e1f0fa4accf992eaf667e97e
+test_authority_changes_during_archive_readback (dev.m06.check_epoch_custody.EpochCases.test_authority_changes_during_archive_readback) ... ok
+test_exact_custody_epoch_just_matches_archive (dev.m06.check_epoch_custody.EpochCases.test_exact_custody_epoch_just_matches_archive) ... ok
+test_global_stop_then_resume_outside_copy_invalidates_every_old_reference (dev.m06.check_epoch_custody.EpochCases.test_global_stop_then_resume_outside_copy_invalidates_every_old_reference) ... ok
+test_other_custodian_or_boolean_epoch_refused (dev.m06.check_epoch_custody.EpochCases.test_other_custodian_or_boolean_epoch_refused) ... ok
+test_other_project_stop_does_not_invalidate_this_scope (dev.m06.check_epoch_custody.EpochCases.test_other_project_stop_does_not_invalidate_this_scope) ... ok
+test_project_stop_then_resume_outside_copy_invalidates_old_reference (dev.m06.check_epoch_custody.EpochCases.test_project_stop_then_resume_outside_copy_invalidates_old_reference) ... ok
+test_reissued_packet_must_not_replace_the_separate_reference_pin (dev.m06.check_epoch_custody.EpochCases.test_reissued_packet_must_not_replace_the_separate_reference_pin) ... ok
+test_revocation_then_same_apparent_grant_is_a_new_epoch (dev.m06.check_epoch_custody.EpochCases.test_revocation_then_same_apparent_grant_is_a_new_epoch) ... ok
+test_scope_and_current_gate_are_mandatory (dev.m06.check_epoch_custody.EpochCases.test_scope_and_current_gate_are_mandatory) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.436s
+
+OK
+GIT_BLOBS_UNCHANGED 27
+TEMPORARY_FIXTURES_REMOVED
