@@ -62,3 +62,5 @@ git cat-file blob 5f1c2e2c4a89887f8044738a18e732875d4968d8:dev/m03/fixtures/hist
 ```
 
 Sans l’option `--webkit-json`, le renderer écrit la vue HTML seule. Pour reproduire les contrôles d’identité et de périmètre, passer le même reçu à `python3 -I -S -B dev/m05/test_render_m03_delivery.py`. [Résultats vérifiés](qa/m03_delivery_webkit_receipt.json) : trois largeurs 320/393/430 px macOS WebKit, pas de débordement ; 3 témoins détectés et 5 groupes de tests Python. Rien n’est installé ou déployé.
+
+La même enveloppe peut être passée à `m03-delivery-zoom-json` au lieu de `m03-delivery-json` pour la recette à **200 % de zoom de page**. Les trois largeurs restent lisibles sans défilement horizontal. À 393 px, WebKit arrondit les deux métriques de largeur différemment ; la vérification compare désormais largeur de mise en page et largeur de défilement. Les trois témoins volontairement trop larges sont toujours détectés. Ce test n’est pas un pincement tactile ni un réglage d’accessibilité d’iOS.
