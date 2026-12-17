@@ -1,0 +1,28 @@
+[Unit]
+Description=JARVIS fixture advice wake under the existing user manager (inert example)
+ConditionPathExists=%S/jarvis-doc-advice-wake-dev/worker-input
+
+[Service]
+Type=oneshot
+UMask=0077
+StateDirectory=jarvis-doc-advice-wake-dev
+StateDirectoryMode=0700
+EnvironmentFile=%E/jarvis-doc-advice-wake-dev/pilot.env
+ExecStart=/usr/bin/setsid --fork --wait /usr/bin/python3 -IBS %h/.local/share/jarvis-doc-advice-wake-dev/service_fixture.py %S/jarvis-doc-advice-wake-dev ${JARVIS_FIXTURE_CONFIGURATION_SHA256}
+Restart=no
+TimeoutStartSec=20s
+TimeoutStopSec=5s
+KillMode=control-group
+TasksMax=8
+MemoryMax=128M
+CPUQuota=25%
+NoNewPrivileges=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+PrivateTmp=yes
+ProtectSystem=strict
+ReadOnlyPaths=%h/.local/share/jarvis-doc-advice-wake-dev
+StandardOutput=journal
+StandardError=journal
+
+# Fixture-only example: no installation stanza or system-scope account.
