@@ -45,6 +45,7 @@ const script=`(()=>{
     anchors:anchors.length, links:links.length,sections,journeys,details,
     queueScope:['Demande jamais commencée','une seule fois','Aucun rejeu','ni une reprise du calcul documentaire'].every(t=>(document.getElementById('reprise')?.textContent||'').includes(t)),
     literalScope:JSON.stringify([...document.querySelectorAll('#absence [data-literal-counts] dd')].map(e=>e.textContent))===JSON.stringify(['3','3','0'])&&(document.getElementById('absence')?.textContent||'').includes('ni une mission terminée'),
+    briefScope:JSON.stringify([...document.querySelectorAll('#relecture [data-brief-status]')].map(e=>e.getAttribute('data-brief-status')))===JSON.stringify(['COMPTAGE_HISTORIQUE','PREVU','TEST_ARCHIVE','NON_ETABLI','ACTUALITE_NON_VERIFIEE'])&&(document.getElementById('relecture')?.textContent||'').includes('7 documents et 18 références'),
     privateReferenceExposed:['R01','R02','R03','note_de_relecture','revision_note','ligne_LF'].some(t=>D.innerHTML.includes(t))
  });
 })()`;
@@ -95,10 +96,10 @@ function run(argv){
  for(const [w,height] of sizes){
    const r=measure(h,w,height,zoom,pool);
    const pass=r.h1==='Dossier de lecture JARVIS'&&Math.abs(r.layout-w/zoom)<=0.5&&
-     r.layout===r.closedWidth&&r.layout===r.openWidth&&r.anchors===6&&r.links===12&&r.queueScope&&r.literalScope&&
+     r.layout===r.closedWidth&&r.layout===r.openWidth&&r.anchors===6&&r.links===12&&r.queueScope&&r.literalScope&&r.briefScope&&
      r.sections.length===6&&r.sections.every(Boolean)&&r.journeys.length===6&&
      r.journeys.every(j=>j&&j[0]>=44&&j[1]>=44&&j.slice(2).every(Boolean))&&
-     r.details.length===8&&r.details.every(Boolean)&&!r.privateReferenceExposed;
+     r.details.length===7&&r.details.every(Boolean)&&!r.privateReferenceExposed;
    const negative=measure(control,w,height,zoom,pool);
    rows.push({width:w,zoom,row:r,pass:Boolean(pass),controlOverflow:negative.openWidth>negative.layout});
  }
