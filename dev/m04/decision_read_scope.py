@@ -53,14 +53,30 @@ def moment(value):
 
 def decide(encoded, request_pin, load, may_read, *, mode):
     """Same pinned scope, budget, cancellation and source validation for both policies."""
+    return _decide(encoded, request_pin, load, may_read, mode=mode, retrospective=False)
+
+
+def decide_retrospective(encoded, request_pin, load, may_read):
+    """Assess what a trusted current index establishes about a past date.
+
+    The independently pinned envelope includes the observation time of the
+    index. This is not a reconstruction of what operators knew at that time,
+    a historical replay, or advice to perform the action now.
+    """
+    return _decide(encoded, request_pin, load, may_read, mode="scoped", retrospective=True)
+
+
+def _decide(encoded, request_pin, load, may_read, *, mode, retrospective):
     need(mode in MODES and callable(load) and callable(may_read) and current(may_read))
     request=decode(encoded,request_pin)
-    need(request.keys()==REQUEST and type(request["budget"]) is int and request["budget"]==1)
+    expected=REQUEST|{"index_observed_at"} if retrospective else REQUEST
+    need(request.keys()==expected and type(request["budget"]) is int and request["budget"]==1)
     text(request["subject"])
     text(request["revision"])
     need(type(request["environment"]) is str and request["environment"] in ENVIRONMENTS)
     first,last=moment(request["after"]),moment(request["decide_at"])
-    need(first<=last and type(request["offers"]) is list and 1<=len(request["offers"])<=8)
+    indexed_at=moment(request["index_observed_at"]) if retrospective else last
+    need(first<=last<=indexed_at and type(request["offers"]) is list and 1<=len(request["offers"])<=8)
     seen=set()
     options=[]
     eligible=[]
@@ -74,14 +90,23 @@ def decide(encoded, request_pin, load, may_read, *, mode):
         need(offer["environment"] in ENVIRONMENTS)
         seen.add(ref)
         date=moment(offer["observed_at"])
-        need(date<=last)
+        need(date<=indexed_at)
+        if date>last:
+            # Admitted index metadata may be newer than the question; those
+            # entries are never opened and never become dated evidence.
+            continue
         options.append((date,ref,offer))
         if first<=date and all(offer[key]==request[key] for key in ("subject","revision","environment")):
             eligible.append(ref)
     def finish(action, read=None, cited=None, state="NON_ETABLI"):
         need(current(may_read))
-        return dict(action=action,read_ref=read,citation=cited,evidence_state=state,
+        result=dict(action=action,read_ref=read,citation=cited,evidence_state=state,
                     service_now="NON_VERIFIE",permit_deploy=False)
+        if retrospective:
+            result.update(scope="RETROSPECTIVE_EVIDENCE_ONLY",
+                          cutoff=request["decide_at"],index_observed_at=request["index_observed_at"],
+                          known_at_original_time="NON_ETABLI",permit_act_now=False)
+        return result
     if len(eligible)>request["budget"]:
         # Without reading both observations, we cannot rule out a contradiction.
         return finish(MULTIPLE)

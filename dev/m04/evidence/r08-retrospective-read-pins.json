@@ -1,0 +1,18 @@
+{
+  "parent": "25e68f8cbdfe2e2a42021ccb8fa7a3081eb89e88",
+  "amended_existing_file": "dev/m04/decision_read_scope.py",
+  "prior_exact_source_blobs": {
+    "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "dev/m04/evidence_synthesis.py": "357d561b4af8f83bb5b2428ee3e0325253aa70d8",
+    "dev/m04/document_brief.py": "8dcb91cd53f21e0b0ddf656c65f93682599dcd3b",
+    "dev/m04/l06_review_answer.py": "4318d6834e5945aafb67d46bac3a0766d53a2f29",
+    "dev/m04/decision_read_scope.py": "d60356c3a9f8ddc2f3ef86c05a2bead8cf08fd62",
+    "dev/m04/decision_read_scope_lock.py": "6f2de8971e958ad8e0293770099d1fe2793d99e2",
+    "dev/m04/test_decision_read_scope.py": "32374f845fa9817cb60d173e8ab6abdbec345990"
+  },
+  "fixture_design_pre_run_sha256": "983d3be8b8c7c3058affbeb50d4b1e1dedb009f068de130d6116036d74d102a9",
+  "python": "3.12.16",
+  "original_tests_passed": 6,
+  "new_tests_passed": 7
+}
