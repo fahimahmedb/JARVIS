@@ -1,0 +1,34 @@
+{
+  "vector": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/b058db6d56f4720603cd9c9644e546b3abef36d2/evidence/dot/m03-multisource-20261217/fixture_vector.json",
+    "blob": "e805e5053e23449496055b76e8de6807c90b38ff"
+  },
+  "gate": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/9711cb5231d4299b879235555a1df4853d6ce921/evidence/dot/m03-bundle-fence-20261217/RECEIPT.md",
+    "blob": "c6324ba518b84d5b8e3da373a241eb8b86d5a536"
+  },
+  "d04": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/f7ae5ba0f42e71eab64ea64b388653f554099910/evidence/dot/m04-provenance-continuation-20261217/terminal.log",
+    "blob": "1510ec293333de369fe6f125620deff7c43b0e66"
+  },
+  "citation": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/387a4de54424ca1cec9cd5f0ea11c5597bfb1bc4/evidence/dot/m06-assurance-continuation-20261217/proof.json",
+    "blob": "a6067e01cdc4959e4afbf6f784b1040941d05fd7"
+  },
+  "a": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/f7ae5ba0f42e71eab64ea64b388653f554099910/evidence/dot/m04-provenance-continuation-20261217/wire-a.json",
+    "blob": "394209d8bda65e9e4e9f60f0c2d0af9da1747eef"
+  },
+  "b": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/f7ae5ba0f42e71eab64ea64b388653f554099910/evidence/dot/m04-provenance-continuation-20261217/wire-b.json",
+    "blob": "3302172287439a10ec41e829547df040cd24f32b"
+  },
+  "c": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/f7ae5ba0f42e71eab64ea64b388653f554099910/evidence/dot/m04-provenance-continuation-20261217/wire-c.json",
+    "blob": "fc197c953d26d234ef43398837847c147dec731c"
+  },
+  "oldB": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/b6a33d4d5fc91cf1e0dcc6d74e8557db50f3efd7/evidence/dot/m04-m05-consumer-20261217/wire-b.json",
+    "blob": "8b44490b4409dae40e108c97d3b7b4174611d2c6"
+  }
+}

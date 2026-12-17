@@ -1,0 +1,70 @@
+{
+  "fixture": "M05-D04-archived-handoff",
+  "node": "v24.24.0",
+  "sourcePins": {
+    "vector": "e805e5053e23449496055b76e8de6807c90b38ff",
+    "gate": "c6324ba518b84d5b8e3da373a241eb8b86d5a536",
+    "d04": "1510ec293333de369fe6f125620deff7c43b0e66",
+    "citation": "a6067e01cdc4959e4afbf6f784b1040941d05fd7",
+    "a": "394209d8bda65e9e4e9f60f0c2d0af9da1747eef",
+    "b": "3302172287439a10ec41e829547df040cd24f32b",
+    "c": "fc197c953d26d234ef43398837847c147dec731c",
+    "oldB": "8b44490b4409dae40e108c97d3b7b4174611d2c6"
+  },
+  "modules": {
+    "m05-consultation-core.ts": {
+      "blob": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+      "sha256": "ecf441f55021c5971b8e66fba4f0ffeec4d5eb4f0d4b7df177e1046b39f714a1",
+      "lines": 165
+    },
+    "m05-consultation-summary.ts": {
+      "blob": "920e255b6fe025a6c6880050775bdf6d9957e330",
+      "sha256": "6fa3f34f4f3b1685672ec482d2f41ffb2187d718aad18adf75a0f365bc0a0078",
+      "lines": 334
+    }
+  },
+  "subject": "98c75a6fc237ce70d589f29ca2c8e6904d03697b",
+  "m03Gate": "BLOCK cannot be promoted in this witness",
+  "observedEvidenceOnly": [
+    {
+      "path": "docs/a.txt",
+      "status": "BLOCK",
+      "reportedMatches": [
+        1,
+        0
+      ],
+      "completion": "UNKNOWN"
+    },
+    {
+      "path": "evidence/b.txt",
+      "status": "BLOCK",
+      "reportedMatches": [
+        1,
+        0
+      ],
+      "completion": "UNKNOWN"
+    },
+    {
+      "path": "brief.txt",
+      "status": "BLOCK",
+      "reportedMatches": [
+        1,
+        0
+      ],
+      "completion": "UNKNOWN"
+    }
+  ],
+  "legacyBHasSamePathAndBlob": true,
+  "legacyBUiShapeAccepts": true,
+  "legacyBDeliveryRefused": true,
+  "legacyDetailClosed": true,
+  "wholeBundleNotAView": true,
+  "embeddedCitationRawDetailBlocked": true,
+  "notRequestedIsNotExplicitZero": true,
+  "negativeArchivedBinding": 5,
+  "sameBlobWrongPathRefused": true,
+  "nativeRead": false,
+  "network": false,
+  "taskFinish": false,
+  "effortOrAuthorizationInferred": false
+}
