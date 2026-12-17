@@ -1,0 +1,157 @@
+{
+  "jarvis/__init__.py": [
+    "0368c7cc2661c09f43cd033e37a2e78dff332b5b",
+    "jarvis/__init__.py",
+    "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51"
+  ],
+  "jarvis/core.py": [
+    "072b166c1936a3065cd025dfa57a66f8c18a09a9",
+    "evidence/m03/catalog-consumer-regression-relay1714-20261216/source/jarvis/core.py",
+    "b9b480dbcf5847aefcf73803223a67473f65b57d"
+  ],
+  "jarvis/model.py": [
+    "0368c7cc2661c09f43cd033e37a2e78dff332b5b",
+    "jarvis/model.py",
+    "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4"
+  ],
+  "jarvis/memory.py": [
+    "0368c7cc2661c09f43cd033e37a2e78dff332b5b",
+    "jarvis/memory.py",
+    "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
+  ],
+  "jarvis/hermes_document.py": [
+    "0368c7cc2661c09f43cd033e37a2e78dff332b5b",
+    "jarvis/hermes_document.py",
+    "0fb21b03a364f84774ef4c25f3697fefb11547b9"
+  ],
+  "tools/m06_l10_native_find_dev.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "tools/m06_l10_native_find_dev.py",
+    "b378c99e4814f1982f9f681756fd27730f98653a"
+  ],
+  "tools/m06_l10_transferred_receipt_dev.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "tools/m06_l10_transferred_receipt_dev.py",
+    "e494599e204e6dbd5f1a30ae8210a467f2412a6a"
+  ],
+  "tools/m06_l10_receipt_dev.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "tools/m06_l10_receipt_dev.py",
+    "c6dad37397d7aa2853b3b05822baff6bb5d619f8"
+  ],
+  "tools/recovered_skill_guards.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "tools/recovered_skill_guards.py",
+    "33bf7ffaeac5e7147f5584022d64919c3bed4c21"
+  ],
+  "deploy/hermes/upstream-reference/MANIFEST.json": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "deploy/hermes/upstream-reference/MANIFEST.json",
+    "f74b68036915ae1d359068860e4eebada03d9fe6"
+  ],
+  "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py",
+    "e824ef56bb7b4092e82c80af9cac0c957abd2caf"
+  ],
+  "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py",
+    "072f4680c4fdf8059ca68c7930f303023ee92411"
+  ],
+  "jarvis/supervisor.py": [
+    "072b166c1936a3065cd025dfa57a66f8c18a09a9",
+    "evidence/m03/catalog-consumer-regression-relay1714-20261216/source/jarvis/supervisor.py",
+    "4be0ec9cee0976e6d5ea779a7c73b6a48155864f"
+  ],
+  "material/m03-proposal.patch": [
+    "b058db6d56f4720603cd9c9644e546b3abef36d2",
+    "evidence/dot/m03-multisource-20261217/proposal.patch",
+    "3ad729ac64014e6ce5cc158c59b49d07a873794e"
+  ],
+  "material/m03-vector.json": [
+    "b058db6d56f4720603cd9c9644e546b3abef36d2",
+    "evidence/dot/m03-multisource-20261217/fixture_vector.json",
+    "e805e5053e23449496055b76e8de6807c90b38ff"
+  ],
+  "material/m03-green.log": [
+    "b058db6d56f4720603cd9c9644e546b3abef36d2",
+    "evidence/dot/m03-multisource-20261217/GREEN.log",
+    "b0996d64bd753732a06bdf3163b8423f5a180c94"
+  ],
+  "material/m03-resume.patch": [
+    "b3b07a9e1bde0644f757bebd2bb97a83f095bc26",
+    "evidence/dot/m03-admit-next-20261217/supervisor.patch",
+    "7c742dc3f43e8aacb8c3e735d7272e9c5ea1e324"
+  ],
+  "material/closure.patch": [
+    "9711cb5231d4299b879235555a1df4853d6ce921",
+    "evidence/dot/m03-bundle-fence-20261217/proposal.patch",
+    "7ffaeccea0196a6cbf5f758a79c28c7f6f6e0874"
+  ],
+  "material/partial.patch": [
+    "9a801ee4256701f521ef79b9a8762d2a653f6c40",
+    "evidence/dot/m03-partial-snapshot-20261217/proposal.patch",
+    "957880d5ba0cbde6b8ff9d1475cdc802cad401ef"
+  ],
+  "material/profile.patch": [
+    "058f2b344857be9ded57d5059ff4d437d421a847",
+    "evidence/dot/m03-preclaim-profile-20261217/proposal.patch",
+    "7f4cea9278b85afc79b4ae41262c37eecac8c634"
+  ],
+  "material/m03-profile-test.log": [
+    "058f2b344857be9ded57d5059ff4d437d421a847",
+    "evidence/dot/m03-preclaim-profile-20261217/GREEN.log",
+    "b946464b789e03e94c26ac07b8a5896789390f9a"
+  ],
+  "consumer_m04.py": [
+    "f7ae5ba0f42e71eab64ea64b388653f554099910",
+    "evidence/dot/m04-provenance-continuation-20261217/consumer_m04.py",
+    "aacb6c05b2c581988a15d2b218b828246a1f51b5"
+  ],
+  "preflight_m04.py": [
+    "bb614fbc3b041d1034d9143368124e86331a16ae",
+    "evidence/dot/m04-provenance-continuation-20261217/preflight_m04.py",
+    "1529e16d8b26785590626b78113cf9d97335b133"
+  ],
+  "material/profile.json": [
+    "bb614fbc3b041d1034d9143368124e86331a16ae",
+    "evidence/dot/m04-provenance-continuation-20261217/profile.json",
+    "3dc109c60b23243b169597583009a7438f082003"
+  ],
+  "profiled_m04.py": [
+    "8311e5b30f63b41af908c1e467f660cdf8f2aec6",
+    "evidence/dot/m04-provenance-continuation-20261217/profiled_m04.py",
+    "d80a3aae41f1b3d97b8c44445173edab89d6a7e5"
+  ],
+  "material/profiled-handoff.json": [
+    "8311e5b30f63b41af908c1e467f660cdf8f2aec6",
+    "evidence/dot/m04-provenance-continuation-20261217/profiled-handoff.json",
+    "cfe0d168d7906445c84f1992b338e2624d3d45fb"
+  ],
+  "material/profiled-terminal.log": [
+    "8311e5b30f63b41af908c1e467f660cdf8f2aec6",
+    "evidence/dot/m04-provenance-continuation-20261217/profiled-terminal.log",
+    "83f30692b3c05a2b1aa8b0b3cac08de7bef5adca"
+  ],
+  "material/wire-a.json": [
+    "f7ae5ba0f42e71eab64ea64b388653f554099910",
+    "evidence/dot/m04-provenance-continuation-20261217/wire-a.json",
+    "394209d8bda65e9e4e9f60f0c2d0af9da1747eef"
+  ],
+  "material/wire-b.json": [
+    "f7ae5ba0f42e71eab64ea64b388653f554099910",
+    "evidence/dot/m04-provenance-continuation-20261217/wire-b.json",
+    "3302172287439a10ec41e829547df040cd24f32b"
+  ],
+  "material/wire-c.json": [
+    "f7ae5ba0f42e71eab64ea64b388653f554099910",
+    "evidence/dot/m04-provenance-continuation-20261217/wire-c.json",
+    "fc197c953d26d234ef43398837847c147dec731c"
+  ],
+  "material/old-same-wire-proof.json": [
+    "387a4de54424ca1cec9cd5f0ea11c5597bfb1bc4",
+    "evidence/dot/m06-assurance-continuation-20261217/proof.json",
+    "a6067e01cdc4959e4afbf6f784b1040941d05fd7"
+  ]
+}
