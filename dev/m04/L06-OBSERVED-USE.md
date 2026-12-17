@@ -4,7 +4,7 @@
 
 **Jarvis a traité le dossier fictif après la coupure du terminal du producteur.** Après connexion locale sur Oracle, le banc retrouve l’avis attendu : suspendre la conclusion sur `git.source`, car les résultats de test consignés dans le dossier ne concordent pas. Le désaccord vient des pièces de la fixture ; ce n’est pas un échec du véritable outil constaté sur Oracle.
 
-**Ce qui reste à observer :** sur l’essai privé déjà convenu, le bon destinataire doit retrouver le même avis et les deux justifications sur l’iPhone. Une page de connexion ou les seuls compteurs ne suffisent pas. Une réussite démontrerait la remise de ce résultat fictif, ni l’usage des cinq outils sur des dossiers réels, ni la continuité après la dernière déconnexion de l’hôte ou un redémarrage. Ne rouvrir ni le dossier historique ni un ancien lien pour obtenir cette preuve.
+**Ce qui reste à observer :** sur l’essai privé déjà convenu, le bon destinataire doit retrouver le même avis et les deux justifications sur l’iPhone. Une page de connexion ou les seuls compteurs ne suffisent pas. Une réussite démontrerait la remise de ce résultat fictif, mais pas l’usage des cinq outils sur des dossiers réels ni la continuité après la dernière déconnexion de l’hôte ou un redémarrage. Ne rouvrir ni le dossier historique ni un ancien lien pour obtenir cette preuve.
 
 ## Ce qui justifie cet avis
 
