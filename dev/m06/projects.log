@@ -1,0 +1,17 @@
+VERIFIED_GIT_BLOBS 29 M03_BASE=a52236482b2e79ab9a423cbcebd28e3cd0aa0b01
+Python 3.12.16 SQLite 3.55.0
+M06_ARCHIVE=5628e5a191f87c62e1f0fa4accf992eaf667e97e
+test_block_cannot_be_promoted_or_borrow_sibling_receipt (dev.m06.check_projects.ProjectChecks.test_block_cannot_be_promoted_or_borrow_sibling_receipt) ... ok
+test_current_order_includes_presentation_and_request (dev.m06.check_projects.ProjectChecks.test_current_order_includes_presentation_and_request) ... ok
+test_four_quarantined_receipts_no_transfer_of_text_or_rights (dev.m06.check_projects.ProjectChecks.test_four_quarantined_receipts_no_transfer_of_text_or_rights) ... ok
+test_lost_ack_or_intervening_stop_must_not_release_an_anchor (dev.m06.check_projects.ProjectChecks.test_lost_ack_or_intervening_stop_must_not_release_an_anchor) ... ok
+test_other_project_and_other_task_are_not_substitutes (dev.m06.check_projects.ProjectChecks.test_other_project_and_other_task_are_not_substitutes) ... ok
+test_restore_cannot_self_enroll_even_with_the_original_ack (dev.m06.check_projects.ProjectChecks.test_restore_cannot_self_enroll_even_with_the_original_ack) ... ok
+test_stop_preserved_without_freezing_unrelated_tasks (dev.m06.check_projects.ProjectChecks.test_stop_preserved_without_freezing_unrelated_tasks) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.454s
+
+OK
+GIT_BLOBS_UNCHANGED 29
+TEMPORARY_FIXTURES_REMOVED
