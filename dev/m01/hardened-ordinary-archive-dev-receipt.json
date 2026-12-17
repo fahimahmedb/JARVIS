@@ -1,0 +1,61 @@
+{
+  "ambiguous_attempt_replayed": false,
+  "archive_builds_byte_identical": true,
+  "archive_published": false,
+  "archive_sha256": "15f9f6906b9a0285e1f23dd3f71f3ca1f35a5ad264736442b71f35de02f9172d",
+  "completed_after_submitter_process_exited": true,
+  "global_stop_observed_by_new_worker": true,
+  "independent_task_completed": true,
+  "install_authorized": false,
+  "maintainer_scripts_executed": false,
+  "model_used": false,
+  "oracle_used": false,
+  "payload_and_control_members_pinned": true,
+  "sample_schedule": {
+    "after_inactive": "30s",
+    "on_boot": "20s"
+  },
+  "sample_service_unit": {
+    "CPUQuota": "25%",
+    "IPAddressDeny": "any",
+    "MemoryMax": "128M",
+    "NoNewPrivileges": "yes",
+    "PrivateNetwork": "yes",
+    "ProtectSystem": "strict",
+    "TimeoutStartSec": "20s",
+    "User": "jarvis-ordinary"
+  },
+  "scope": "extracted temporary DEV archive on synthetic files",
+  "source_core": {
+    "commit": "f0bff5073d4b431fe7032f7eaf38fbef742e07a6",
+    "gitBlob": "a5de23c27aae57e39910572714a0f62931b82cce",
+    "path": "jarvis/core.py"
+  },
+  "systemd_manager_exercised": false,
+  "original_package_sha256": "e8e9de8cc31bd82b9f168aa2b7d7581659276d219fe4ad1f2971c3b28ca64b08",
+  "package_version": "0.1.0-1 (original packaging metadata, not to distribute)",
+  "budget": {
+    "archive_sha256": "15f9f6906b9a0285e1f23dd3f71f3ca1f35a5ad264736442b71f35de02f9172d",
+    "install": false,
+    "limit_plus_one_refused_before_queue": true,
+    "line_count": 524288,
+    "max_input_bytes": 1048576,
+    "model_or_network": false,
+    "observed_wall_seconds": {
+      "after_refusal": 0.054453,
+      "initial_fixture": 0.068044,
+      "initialize": 0.074264,
+      "maximum_process": 0.093563,
+      "maximum_receipt": 0.057358,
+      "maximum_submit": 0.113581,
+      "over_limit_refusal": 0.057984
+    },
+    "oracle": false,
+    "rlimit_address_space_bytes": 134217728,
+    "rlimit_cpu_seconds": 5,
+    "scope": "extracted ordinary archive, synthetic local x86_64 process only",
+    "systemd_or_cgroup_exercised": false,
+    "wall_timeout_per_call_seconds": 20
+  },
+  "notes": "Two scratch builds matched. Archive deleted by the rehearsal, no unit manager. A future deployable package needs a distinct version and an admitted ingress."
+}
