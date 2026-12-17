@@ -46,13 +46,30 @@ def _snapshot(s, expected_manifest_sha256):
     return "BOUND_PRECLAIM"
 
 
+def _classify_same_file_context(options, offers, findings):
+    """Report already observed controls in the stated offer, never add a literal.
+
+    A known exact match is not a guarantee of future citation or intake. In particular
+    an offer without a control has no evidence here of a successful negative delivery.
+    """
+    exact = {offer["id"]: offer for offer in offers}
+    out = []
+    for option in options:
+        given = exact[option["offer_id"]]
+        controls = [q for q in given["literals"] if
+                    q not in option["narrowed_queries"] and option["path"] in findings[q][1]]
+        out.append(dict(option, prior_positive_terms_on_same_path=sorted(controls),
+                        negative_delivery_guaranteed=False))
+    return out
+
+
 def advise_preclaim(report, *, snapshot, expected_manifest_sha256, controls, astra_source):
     """Preserve M02 ranking evidence but never turn it into a controller order."""
     try:
         if _snapshot(snapshot, expected_manifest_sha256) == "STOP":
             return _out("STOP")
         d = snapshot["basis_report_sha256"]
-        prior, _, _ = d04._open_capture(report, d)
+        prior, findings, _ = d04._open_capture(report, d)
         d04.need(prior["task_id"] == snapshot["basis_task_id"]
                  and prior["project"] == snapshot["project"]
                  and prior["commit"] == snapshot["source_commit"]
@@ -75,7 +92,7 @@ def advise_preclaim(report, *, snapshot, expected_manifest_sha256, controls, ast
             projection_sha256=_sha(snapshot),
             advice_sha256=result["advice_sha256"],
             # Still a set of options: we never choose a controller action.
-            options=result["options"],
+            options=_classify_same_file_context(result["options"], controls["offers"], findings),
             no_work_claimed=True,
         )
     except d04.Refusal as exc:
