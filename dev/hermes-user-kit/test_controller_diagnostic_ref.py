@@ -3,7 +3,8 @@ import json
 import unittest
 
 from controller_diagnostic_ref import (DiagnosticRejected, dev_tool_reference,
-                                       verified_hermes_mock_reference, verified_text_reference)
+                                       NATIVE_RECEIPT_FILE, verified_hermes_mock_reference,
+                                       verified_oracle_native_tool_reference, verified_text_reference)
 
 
 def proper_dev():
@@ -33,6 +34,29 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(ref["authority"], "NONE")
         with self.assertRaises(DiagnosticRejected):
             verified_text_reference(received + b"\n")
+
+    def test_exact_published_oracle_native_tool_receipt(self):
+        received = Path(__file__).with_name(NATIVE_RECEIPT_FILE).read_bytes()
+        ref = verified_oracle_native_tool_reference(received)
+        self.assertEqual(ref["evidence_kind"], "PINNED_HISTORICAL_ORACLE_NATIVE_TOOL")
+        self.assertTrue(ref["model_executed"] and ref["cleanup_attested"]
+                        and ref["tool_cycle_validated_on_oracle"] and ref["final_equals_tool_result"])
+        self.assertEqual((ref["wire_calls"],ref["tool_calls"]), (2,1))
+        self.assertFalse(ref["production_qualified"] or ref["eligible_as_mission_result"])
+        self.assertEqual(ref["authority"], "NONE")
+        self.assertNotIn("identity", ref)
+        for classify in (verified_text_reference,verified_hermes_mock_reference,dev_tool_reference):
+            with self.assertRaises(DiagnosticRejected):
+                classify(received)
+        with self.assertRaises(DiagnosticRejected):
+            verified_oracle_native_tool_reference(received+b"\n")
+
+    def test_prior_receipts_and_untrusted_claim_cannot_promote_to_live_tool(self):
+        for name in ("oracle-arm-text-canary-20261217.json","native-tool-mock-causal-20261217.json"):
+            with self.assertRaises(DiagnosticRejected):
+                verified_oracle_native_tool_reference(Path(__file__).with_name(name).read_bytes())
+        with self.assertRaises(DiagnosticRejected):
+            verified_oracle_native_tool_reference(raw(dict(proper_dev(),status="PASS")))
 
     def test_native_hermes_mock_does_not_promote_model(self):
         received = Path(__file__).with_name("native-tool-mock-causal-20261217.json").read_bytes()

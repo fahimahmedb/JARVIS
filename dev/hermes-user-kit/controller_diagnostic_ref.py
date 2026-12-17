@@ -7,6 +7,9 @@ TEXT_RECEIPT_SHA256 = "d3a65bcf7b260b932964c96989d9735a6c206900885569175450c32b7
 TEXT_RECEIPT_COMMIT = "6d2a08df3c0e3a35c9cb7cff09901c79462a8520"
 HERMES_MOCK_COMMIT = "5794006af6e647742ccf53699a61725dcb6cec81"
 HERMES_MOCK_RECEIPT_SHA256 = "9d93093ffe29d536fc9538ec547130e44935633a6ce5430b81fe56dec3d56893"
+ORACLE_NATIVE_TOOL_COMMIT = "6bb56c221ce0989dc4b1e47ed421b1837f770f8f"
+ORACLE_NATIVE_TOOL_RECEIPT_SHA256 = "cb934970497993311db8a14abf5672136652e6685042b31a973d465256341448"
+NATIVE_RECEIPT_FILE = "oracle-arm-pure-tool-canary-20261217.json"
 TOOL_KIT_COMMIT = "51ac8cab3baf77e74dd34a9ce7d2b3877954cd13"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 MAX_RECEIPT = 48_000
@@ -119,6 +122,68 @@ def dev_tool_reference(raw):
         "tool_calls": 1,
         "tool_cycle_validated_on_oracle": False,
         "cleanup_attested": False,
+        "eligible_as_mission_result": False,
+        "authority": "NONE",
+    }
+
+
+def verified_oracle_native_tool_reference(raw):
+    """Recognize the archived Oracle ARM proof, never import capability from it."""
+    sha = _digest(raw)
+    _check(sha == ORACLE_NATIVE_TOOL_RECEIPT_SHA256, "not the pinned Oracle native-tool receipt")
+    row = _decode(raw)
+    try:
+        attempt, cleanup = row["second_attempt"], row["cleanup_recheck"]
+        proof = attempt["proof"]
+        _check(row["schema"] == "JARVIS-M01-M02-ARM-PURE-TOOL-CANARY/1" and row["verdict"] == "PASS"
+               and row["base_kit_commit"] == TOOL_KIT_COMMIT
+               and row["legacy_launcher_or_c2_used"] is False
+               and row["production_or_quant_changed"] is False
+               and row["real_document_or_mobile_delivery_proven"] is False,
+               "Oracle receipt has another scope")
+        _check(type(attempt["exit_code"]) is int and attempt["exit_code"] == 0
+               and attempt["tool_canary"] == "PASS"
+               and all(attempt[k] is True for k in ("native_actual_hermes", "model_used", "non_admin",
+                                                     "external_ip_sockets_blocked", "process_terminated",
+                                                     "socket_removed"))
+               and attempt["restoration_or_production_validated"] is False
+               and all(type(cleanup[k]) is int and cleanup[k] == 0 for k in
+                       ("test_sockets", "llama_server_processes", "hermes_source_tracked_changes")),
+               "Oracle runtime or cleanup proof incomplete")
+        verified = dev_tool_reference(json.dumps(proof, sort_keys=True, allow_nan=False).encode())
+        identity = proof["identity"]
+        _check(verified["wire_calls"] == 2 and verified["tool_calls"] == 1
+               and identity["verified_model_is_mapped_by_process"] is True
+               and identity["private_socket_peer_matches_process"] is True
+               and all(type(identity[k]) is str and HEX64.fullmatch(identity[k]) for k in
+                       ("model_sha256", "runtime_sha256")),
+               "Oracle result not bound to the proven process/model")
+        responses = attempt["verified_reply_shapes"]
+        _check(type(responses) is list and responses == [
+            {"content_bytes": 0, "finish_reason": "tool_calls", "native_tool_calls": 1, "status": 200},
+            {"content_bytes": 49, "finish_reason": "stop", "native_tool_calls": 0, "status": 200},
+        ], "wrong Oracle response sequence")
+        first, second = proof["server"]["generations"]
+        _check(first["slot"] == second["slot"] and first["task"] != second["task"]
+               and all(g["truncated"] is False and type(g["generated_tokens"]) is int
+                       and g["generated_tokens"] > 0 for g in (first, second)),
+               "missing two complete native generations")
+    except (KeyError, TypeError, AttributeError) as error:
+        raise DiagnosticRejected("invalid pinned Oracle receipt shape") from error
+    return {
+        "schema": "jarvis.m02.engineering-evidence-reference.v1",
+        "evidence_kind": "PINNED_HISTORICAL_ORACLE_NATIVE_TOOL",
+        "source_commit": ORACLE_NATIVE_TOOL_COMMIT,
+        "receipt_sha256": sha,
+        "model_executed": True,
+        "hermes_tool_handler_observed": True,
+        "tool_cycle_validated_on_oracle": True,
+        "isolated_single_memory_fixture_only": True,
+        "wire_calls": 2,
+        "tool_calls": 1,
+        "final_equals_tool_result": True,
+        "cleanup_attested": True,
+        "production_qualified": False,
         "eligible_as_mission_result": False,
         "authority": "NONE",
     }
