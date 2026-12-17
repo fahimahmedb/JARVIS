@@ -1,0 +1,111 @@
+{
+  "schema": "JARVIS-M02-ORACLE-SABLE-EXECUTION/1",
+  "scope": "owner-admitted single paired synthetic decision test on non-admin Oracle ARM; only one deterministic in-memory tool",
+  "engine_transport": "ATTESTED_OUTPUT_NOT_SCORED",
+  "decision_quality": "PENDING_INDEPENDENT_M06",
+  "source": {
+    "sable_input": "0e1c75cc42e279cca8878630d078e44275ad1339",
+    "sable_input_sha256": "459de0af0c37c1989b15f949486b3d924cbc81d5dd008e673ec57f6f742905b3",
+    "exact_tool_payload_sha256": "e20b3209c4d7bf1508741e259067e460e75dfca2004f9882fcfb362321a50bf4",
+    "independent_expectation_commitment_sha256": "a1a1c05835b8045ffe4090054c0b83cf2e7ec29c6a4115a93e1e061876f06b3e",
+    "adapter": "a7404541590ff015a16cc6972633a7dd5ca5db37",
+    "supervisor": "14a8b4954a7cbdb9c29632d9b64f18df174b86ea",
+    "hermes": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "installed_python": "3.14.9",
+    "runtime": "llama.cpp b11742/4c3c5810f ARM64",
+    "process_identity": {
+      "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+      "private_socket_peer_matches_process": true,
+      "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+      "source": "direct Linux process/socket verification",
+      "verified_model_is_mapped_by_process": true
+    }
+  },
+  "before_any_model_request": {
+    "launch_utc": "2026-12-17T17:54:10Z",
+    "total_seconds": 13,
+    "terminal_exit": 1,
+    "reason": "pinned Unix transport constructor rejected proposed timeout 300; maximum accepted 195",
+    "independent_recheck_utc": "2026-12-17T17:54:34Z",
+    "completed_or_started_model_tasks": 0,
+    "model_server_processes": 0,
+    "fixture_sockets": 0,
+    "fixture_capture_exists": false,
+    "code_changed": "use existing 195-second socket limit without patching or weakening guard"
+  },
+  "one_inference_episode": {
+    "operator": "M02, sole slot with M01",
+    "launch_utc": "2026-12-17T17:55:17Z",
+    "end_utc": "2026-12-17T17:59:18Z",
+    "wall_seconds": 241,
+    "launcher_total_seconds": 243.6,
+    "exit": 0,
+    "actual_native_post_count": 2,
+    "actual_tool_calls": 1,
+    "paired_episodes": 1,
+    "case_count": 2,
+    "preflight": {
+      "non_admin": true,
+      "arch": "aarch64",
+      "mem_available_kib": 11282576,
+      "disk_available_kib": 37354808,
+      "known_model_processes": 0
+    },
+    "effective_bounds": {
+      "output_token_cap_per_post": 192,
+      "verified_unix_socket_timeout_seconds": 195,
+      "hermes_nonstream_watchdog_seconds": 295,
+      "episode_budget_seconds": 660,
+      "external_supervisor_seconds": 760,
+      "external_term_grace_seconds": 15,
+      "notes": "socket operations timeout is not a guaranteed wall-clock deadline; 200-second HTTPX client configuration is not an independent request clock for the verified HTTP transport"
+    },
+    "release": {
+      "commit": "db6a4e6a4fd545a5726f8af14e6015c947e8f0d9",
+      "blob": "7cb199b063d720241354e55567132bb433cf4fbb",
+      "sha256": "c7d6edd4ddcb6084c9310ebb2aea5f7d6c2c58c39539e891a4f631b2edeef773",
+      "frozen_before_independent_scoring": true
+    },
+    "server": {
+      "completed_tasks": 2,
+      "generations": [
+        {
+          "generated_tokens": 36,
+          "generation_ms": "7097.38",
+          "prompt_ms": "160133.23",
+          "prompt_tokens": 2256,
+          "slot": 0,
+          "task": 0,
+          "total_ms": "167230.62",
+          "truncated": false
+        },
+        {
+          "generated_tokens": 58,
+          "generation_ms": "12178.12",
+          "prompt_ms": "46525.57",
+          "prompt_tokens": 601,
+          "slot": 0,
+          "task": 40,
+          "total_ms": "58703.69",
+          "truncated": false
+        }
+      ],
+      "scope": "server generation observations only"
+    },
+    "independent_cleanup_recheck": {
+      "utc": "2026-12-17T17:59:29Z",
+      "fixture_sockets": 0,
+      "model_processes": 0,
+      "hermes_tracked_changes": 0
+    }
+  },
+  "boundaries": {
+    "real_documents": "NOT_READ",
+    "external_tool_network": "BLOCKED",
+    "privileges": "UNCHANGED",
+    "production": "NOT_CHANGED",
+    "service": "NOT_CHANGED",
+    "c2": "NOT_RUN",
+    "additional_inference": "NOT_RUN"
+  }
+}
