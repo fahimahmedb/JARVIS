@@ -1,7 +1,7 @@
 """Private companion byte format, not a storage service, restore job, or M03 route."""
 from __future__ import annotations
 
-from dev.m04.bound_tool_advice import active, as_bytes, hex64, need, project_for_recipient
+from dev.m04.bound_tool_advice import active, as_bytes, hex64, need, project_for_recipient, resolve_citation
 from jarvis.core import Refusal
 from jarvis.model import strict_json
 
@@ -17,20 +17,50 @@ def checkpoint_bytes(companion, *, may_checkpoint, **authority):
     return raw
 
 
-def recover_view(raw, *, read_current_result, **authority):
-    """No old console snapshot can replace current authenticated readback."""
+def _readback_bytes(read_current_result, authority):
+    """The host supplies the authenticated readback, not a result from the caller."""
+    need(active(authority.get("may_release")))
+    expected=authority.get("trusted_receipt_sha256")
+    bound=authority.get("trusted_lease")
+    try:
+        current=read_current_result()
+        need(type(bound) is dict and hex64(expected)
+             and type(current) is dict and current.keys()=={"task_id","receipt_sha256","status","result"}
+             and current.get("status")=="VERIFIED_DOCUMENT_RESULT_AVAILABLE"
+             and current.get("task_id")==bound.get("task_id") and current.get("receipt_sha256")==expected
+             and active(authority.get("may_release")))
+        return as_bytes(current)
+    except Exception:
+        raise Refusal("M04_BOUND_ADVICE_REFUSED") from None
+
+
+def recover_session(raw, *, read_current_result, **authority):
+    """Return one public view plus its private, revocable citation selector.
+
+    The host must bind the selector to this server-side request/view epoch.
+    A coordinate alone, and any copy of a public view, is not authority.
+    """
     need(type(raw) is bytes and 0<len(raw)<=MAX_CHECKPOINT_BYTES and callable(read_current_result)
          and active(authority.get("may_release")))
     try:
         private=strict_json(raw.decode("utf-8"))
         need(as_bytes(private)==raw)
-        current=read_current_result()
     except Exception:
         raise Refusal("M04_BOUND_ADVICE_REFUSED") from None
-    expected=authority.get("trusted_receipt_sha256")
-    bound=authority.get("trusted_lease")
-    need(type(bound) is dict and hex64(expected)
-         and type(current) is dict and current.keys()=={"task_id","receipt_sha256","status","result"}
-         and current.get("status")=="VERIFIED_DOCUMENT_RESULT_AVAILABLE"
-         and current.get("task_id")==bound.get("task_id") and current.get("receipt_sha256")==expected)
-    return project_for_recipient(private,**authority)
+    signed_readback=_readback_bytes(read_current_result,authority)
+    view=project_for_recipient(private,**authority)
+    need(_readback_bytes(read_current_result,authority)==signed_readback)
+
+    def select(source,line):
+        need(_readback_bytes(read_current_result,authority)==signed_readback)
+        claim=resolve_citation(private,source=source,line=line,**authority)
+        need(_readback_bytes(read_current_result,authority)==signed_readback)
+        return claim
+
+    return view,select
+
+
+def recover_view(raw, *, read_current_result, **authority):
+    """No old console snapshot can replace current authenticated readback."""
+    view,_=recover_session(raw,read_current_result=read_current_result,**authority)
+    return view

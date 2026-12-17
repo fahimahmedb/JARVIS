@@ -34,8 +34,8 @@ def private_write(path,raw):
         os.fsync(out.fileno())
 
 
-def initial(root):
-    git,req,sizes=make(root,mode="contradiction")
+def initial(root, *, mode="contradiction"):
+    git,req,sizes=make(root,mode=mode)
     need(len(sizes)==7 and sum(sizes)==696062)
     request=build_request(project=signed.PROJECT,owner=signed.OWNER,recipient=signed.RECIPIENT,
                          repository=req["repository"],commit=req["commit"],files=req["files"])
@@ -127,8 +127,8 @@ def worker(root, branch):
     os.kill(os.getpid(),signal.SIGKILL)
 
 
-def recover_authorized(root):
-    """Return the verified public view and a callback that revalidates the same receipt."""
+def checkpoint_access(root):
+    """Private fixture adapter; never derive authority from a public view."""
     root=Path(root)
     db,cache=root/"native.db",root/"fixtures"
     state=strict_json((root/"state").read_bytes())
@@ -142,7 +142,14 @@ def recover_authorized(root):
             return current_result()["receipt_sha256"]==pins["trusted_receipt_sha256"]
         except Refusal:
             return False
-    visible=recover_view(checkpoint,**pins,read_current_result=current_result,may_release=authorized)
+    return checkpoint,dict(**pins,read_current_result=current_result,may_release=authorized),authorized
+
+
+def recover_authorized(root):
+    """Return the verified public view and a callback that revalidates the same receipt."""
+    root=Path(root)
+    checkpoint,access,authorized=checkpoint_access(root)
+    visible=recover_view(checkpoint,**access)
     need(visible["decision"]=="ABSTENTION_SUR_PREUVES_CONTRADICTOIRES"
          and digest(canonical(visible).encode()).encode()==(root/"expected-public-shape").read_bytes())
     return visible,authorized

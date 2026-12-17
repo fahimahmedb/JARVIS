@@ -78,14 +78,20 @@ def _projection(captured):
         by_stage={kind:[(e,locator) for e,locator in captured if e["tool"]==name and e["stage"]==kind]
                   for kind in ("PLAN","DELIVERY","TEST")}
         need(len(by_stage["PLAN"])==1 and len(by_stage["DELIVERY"])<=1)
-        test_rows=[]
+        test_rows={}
         for e,locator in by_stage["TEST"]:
             # Descriptor hash is canonical; a copied claim under the same run
             # identity does not earn another outcome. Never credit another run
             # merely because a different document cites the first one.
-            test_rows.append((dict(topic=name,environment="DEV",result=e["value"],execution=e["execution"],
-                  observation_sha256=digest(as_bytes(e)),observed_at="fixture-sans-date"),locator))
-        test=summarize(test_rows,"DEV")
+            observed=dict(topic=name,environment="DEV",result=e["value"],execution=e["execution"],
+                          observation_sha256=digest(as_bytes(e)),observed_at="fixture-sans-date")
+            identity=(observed["observation_sha256"],observed["execution"])
+            prior=test_rows.get(identity)
+            # Exact duplicates get one stable reference: keep the canonical
+            # log E03 ahead of an annex copy E04, irrespective of read order.
+            if prior is None or (locator["source"],locator["ligne"])<(prior[1]["source"],prior[1]["ligne"]):
+                test_rows[identity]=(observed,locator)
+        test=summarize(test_rows.values(),"DEV")
         rows.append(dict(outil=name,exigence={"etat":"SPECIFIE","source":by_stage["PLAN"][0][1]},
               livraison={"etat":"DECLAREE" if by_stage["DELIVERY"] else "NON_ETABLIE",
                           "source":by_stage["DELIVERY"][0][1] if by_stage["DELIVERY"] else None},

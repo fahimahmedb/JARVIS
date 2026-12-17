@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from dev.m04 import test_bound_tool_advice as support
-from dev.m04.bound_advice_checkpoint import checkpoint_bytes,recover_view
+from dev.m04.bound_advice_checkpoint import checkpoint_bytes,recover_session,recover_view
 from dev.m04.bound_tool_advice import project_for_recipient
 from jarvis.core import Refusal,canonical
 
@@ -69,3 +69,20 @@ os.kill(os.getpid(),signal.SIGKILL)
                          **{**self.pins,"may_release":lambda:False})
         with self.assertRaises(Refusal):
             checkpoint_bytes(self.companion,**self.pins,may_checkpoint=lambda:False)
+
+    def test_citation_resolver_rechecks_readback_after_the_claim_is_selected(self):
+        readings=iter([self.readback]*3+[dict(self.readback,status="BLOCK")])
+        _,resolve=recover_session(self.raw,read_current_result=lambda:next(readings),**self.pins)
+        # Two authorized readbacks open the view. A third admits the citation's
+        # opening. When revocation appears before return, no claim escapes.
+        with self.assertRaises(Refusal):
+            resolve("E04",1)
+
+    def test_citation_is_one_factual_claim_and_retained_view_is_not_access(self):
+        _,resolve=recover_session(self.raw,read_current_result=lambda:self.readback,**self.pins)
+        self.assertEqual(resolve("E04",1)["constat"],"FAIL")
+        with self.assertRaises(Refusal):
+            resolve("E04",18)
+        self.case.open=False
+        with self.assertRaises(Refusal):
+            resolve("E04",1)
