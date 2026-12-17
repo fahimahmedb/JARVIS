@@ -6,6 +6,7 @@ Hermes, an operational route, or a new type of native receipt.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -197,6 +198,41 @@ class AuthorizedAdviceReadbackTest(unittest.TestCase):
           same_fence_cannot_release=True,current_basis=normal.status,different_authority=superseded.status,
           foreign_companion=foreign.status,stop_resume=historical.status,authority_revocation_refuses=True,
           active_stop_refuses=True,attempts=1,leases=1,model_calls=0,additional_execution=False)
+
+    def test_resolver_is_thread_local_but_basis_can_be_revalidated_in_another_thread(self):
+        controller,db,cache,wire=context(self.a)
+        before=db.read_bytes()
+        probes=[]
+        def claim_current():
+            probes.append(True)
+            return True
+        def kwargs(view,auth):
+            return dict(signed_read=wire,current_readback=controller.read_result(view,wire),
+                        checkpoint_dir=self.a,may_release=auth)
+        with ThreadPoolExecutor(max_workers=1) as next_worker:
+            with Store(db,cache) as view,Store(db,cache) as fence:
+                with fence.tx():
+                    now=kwargs(view,claim_current)
+                    advice=advice_for_current(controller,view,fence,**now)
+                    basis=capture_advice_basis(controller,view,fence,authority_revision=1,**now)
+                    loc=advice.advice["outils"][0]["exigence"]["source"]
+                    key=loc["source"],loc["ligne"]
+                    self.assertEqual(advice.resolve(*key)["repere"],loc)
+                    previous=len(probes)
+                    with self.assertRaisesRegex(Refusal,NO_RESULT):
+                        next_worker.submit(advice.resolve,*key).result(timeout=3)
+                    # A different thread does not even invoke this fence's
+                    # authority callback; it must open its own connections.
+                    self.assertEqual(len(probes),previous)
+            def fresh_worker():
+                with Store(db,cache) as view,Store(db,cache) as fence:
+                    with fence.tx():
+                        own=revalidate_advice_basis(basis,controller,view,fence,authority_revision=1,
+                                                   **kwargs(view,lambda:True))
+                        self.assertEqual(own.resolve(*key)["repere"],loc)
+                        return own.status
+            self.assertEqual(next_worker.submit(fresh_worker).result(timeout=5),BOUND)
+        self.assertEqual(db.read_bytes(),before)
 
     def test_absent_truncated_untrusted_checkpoint_leaves_unchanged_counter(self):
         expected=run(self.a,self.a)
