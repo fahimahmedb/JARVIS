@@ -1,0 +1,82 @@
+{
+  "schema": "JARVIS-M04-DOSSIER/1",
+  "repository": "fahimahmedb/JARVIS",
+  "mode": "HISTORICAL_CAPTURE_ONLY",
+  "commit": "f4c015a33d55eaba33e0dae5d721d2738740f29a",
+  "objective": "Au commit indiqué, que documentent la spécification, la livraison et les tests du lot 06 sur les cinq outils locaux, et quelles capacités restent soumises à qualification ? Distinguer une exigence, une vérification écrite et une activation réelle.",
+  "primary_queries": [
+    "L06A",
+    "L06B"
+  ],
+  "minimum_contents": 1,
+  "sources": [
+    {
+      "path": "MANDAT.md",
+      "blob_oid": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+      "sha256": "eb238126e9fdde829ab1505cd92a5f729becc0b5802abb109489d0a3760e4305",
+      "queries": [
+        "qualification",
+        "outils"
+      ]
+    },
+    {
+      "path": "ROADMAP.md",
+      "blob_oid": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+      "sha256": "61315b51f79bc8ba5c5b8ddf51e0032240a63b5a39b7f74f4a5a9d6ccc9c19fa",
+      "queries": [
+        "L06",
+        "qualification"
+      ]
+    },
+    {
+      "path": "ETAT.md",
+      "blob_oid": "b90ba54543e43a473ffb9950f8fc3514ed8bbd03",
+      "sha256": "9a1cdb9587d3e98ae1f1f165bb8d3839a35d1297fd6167daaa5f430d89e59c6b",
+      "queries": [
+        "L06",
+        "qualification"
+      ]
+    },
+    {
+      "path": "docs/oracle/reuse/CAPABILITES.md",
+      "blob_oid": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2",
+      "sha256": "ec4e39bbbdb7f85d032bcd1668cc522071552785fad17334670d617986fd3440",
+      "queries": [
+        "qualification",
+        "outils"
+      ]
+    },
+    {
+      "path": "docs/lot-06/03_SFD.md",
+      "blob_oid": "a870ee27a87c52ef059841e33320a7b4b483a857",
+      "sha256": "d15b2acf2af98db17ab9b3d50dca982d6a6ca3a3a1774d5f42d05afd2ae9aa29",
+      "queries": [
+        "L06A",
+        "L06B",
+        "ToolBroker",
+        "task.verify"
+      ]
+    },
+    {
+      "path": "evidence/lot-06/DELIVERY.md",
+      "blob_oid": "01998dc3f3549690076524bd1a617465b5f13f19",
+      "sha256": "4d9c7b40703735f00555b4cdb154587b6202c8d71bb54a0ca83bd6442a784889",
+      "queries": [
+        "L06A",
+        "L06B",
+        "qualification L11"
+      ]
+    },
+    {
+      "path": "evidence/lot-06/tests-focused.log",
+      "blob_oid": "2dba354fc995cfc58b8f44f3fd752fc71442d236",
+      "sha256": "4674261d35085fb174ebbece71c52e79fe02a8b2d7bd3a539d76a743153dcd6a",
+      "queries": [
+        "test_grants_and_schema",
+        "test_syntax_does_not_execute",
+        "Ran 5 tests",
+        "OK"
+      ]
+    }
+  ]
+}
