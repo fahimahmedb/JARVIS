@@ -2,7 +2,7 @@
 // Consume JSON {source,git_blob}; only the explicitly pinned component is evaluated.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
-const COMPONENT_PIN="8e5b20e68aa30a414ec29b08d9ff44b68a5fed65";
+const COMPONENT_PIN="82d08f2af0807c1263864eb55cafeff0408a4276";
 const H='<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>M05 DEV</title><style>body{margin:0;padding:16px;font:16px/1.5 system-ui;color:#14243c;background:#f1f5f8;overflow-wrap:anywhere}main{max-width:640px;margin:auto}section{border:1px solid #d5dfe6;background:#fff;border-radius:12px;padding:14px}h2{font-size:clamp(20px,5vw,25px);line-height:1.2;margin:0 0 8px}p{margin:6px 0}</style></head><body><main><h1>Lecture documentaire DEV</h1><section id="out"></section></main></body></html>';
 const checks=`(()=>{
  const root=document.getElementById('out'), D=document.documentElement;
@@ -16,11 +16,11 @@ const checks=`(()=>{
  const expected=(id,ep,attempt=1)=>({request_id:id,attempt,delivery_sha256:pin,min_stop_epoch:ep});
  const frame=(id,ep,extra={})=>({...expected(id,ep),stopped:false,stop_epoch:ep,count:7,...extra});
  function check(name,state,shown,operation=true){
-    const text=root.textContent, count=!!root.querySelector('[data-delivery-count]'), layout=D.clientWidth;
-    const pass=operation&&root.getAttribute('data-presentation')===state&&count===shown&&
+    const text=root.textContent, count=!!root.querySelector('[data-delivery-count]'), literal=!!root.querySelector('[data-literal-counts]'),layout=D.clientWidth;
+    const pass=operation&&root.getAttribute('data-presentation')===state&&count===shown&&literal===(state==='literal-absence')&&
       (shown||(!text.includes(first)&&!text.includes(second)&&!text.includes('Références relues'))) &&
-      D.scrollWidth===layout;
-    rows.push({name,state,count,layout,scroll:D.scrollWidth,pass:Boolean(pass)});
+      (literal?text.includes('3 pièces · 3 recherches · 0 occurrence.')&&!count:!text.includes('0 occurrence.'))&&D.scrollWidth===layout;
+    rows.push({name,state,count,literal,layout,scroll:D.scrollWidth,pass:Boolean(pass)});
  }
  check('initial state','checking',false);
  let a=panel.begin(expected(first,1));
@@ -53,6 +53,27 @@ const checks=`(()=>{
  check('presentation expiry clears result','checking',false);
  a=panel.begin(expected(first,3));
  check('higher STOP epoch on expected request wins','stopped',false,!panel.accept(a,frame(first,4,{stopped:true})));
+ const nPin='326a0bc70d18f40e76a158d8c159e6f47dc6df9f40975e13d3ae9886b20ae287';
+ const negativeExpected=(ep)=>({kind:'literal_absence',request_id:first,attempt:1,min_stop_epoch:ep,report_sha256:nPin});
+ const negativeFrame=(ep,other={})=>({...negativeExpected(ep),stopped:false,stop_epoch:ep,paths:3,queries:3,
+   matched_lines:0,no_retry:true,mission_executed:false,review_status:'DEV_REQUESTED_LITERALS_ABSENT',...other});
+ check('later epoch restarts without receipt','checking',false,panel.resume(5));
+ let n=panel.begin(negativeExpected(5));
+ check('ordinary delivery cannot be displayed as absence','unconfirmed',false,!panel.accept(n,frame(first,5)));
+ n=panel.begin(negativeExpected(5));
+ check('nonzero counts cannot be labeled absence','unconfirmed',false,!panel.accept(n,negativeFrame(5,{matched_lines:1})));
+ n=panel.begin(negativeExpected(5));
+ check('missing no-retry claim cannot be labeled absence','unconfirmed',false,!panel.accept(n,negativeFrame(5,{no_retry:undefined})));
+ n=panel.begin(negativeExpected(5));
+ check('negative proof must have the expected hash','unconfirmed',false,!panel.accept(n,negativeFrame(5,{report_sha256:'e'.repeat(64)})));
+ n=panel.begin(negativeExpected(5));
+ check('covered zero is not ordinary delivery','literal-absence',false,panel.accept(n,negativeFrame(5)));
+ let refreshed=panel.begin(negativeExpected(5));
+ check('refresh clears the visible zero','checking',false);
+ check('late older zero ignored','checking',false,!panel.accept(n,negativeFrame(5)));
+ check('newly verified zero is visible','literal-absence',false,panel.accept(refreshed,negativeFrame(5)));
+ check('STOP clears every negative detail','stopped',false,panel.stop(6));
+ check('negative output remains withheld after STOP','stopped',false,!panel.accept(refreshed,negativeFrame(5)));
  panel.dispose();
  check('disposed presenter retains no documents','stopped',false,panel.begin(expected(second,5))===null);
  return JSON.stringify({rows,mobileLayout:D.clientWidth,aria:root.getAttribute('aria-live')});
@@ -114,7 +135,7 @@ function run(argv){
    }
    cases.push({width:w,zoom,...d,actualTimeout:!!(armedData.accepted&&armedData.visible&&graded&&!JSON.parse(graded).visible)});
  }
- if(cases.some(c=>!c.actualTimeout||c.rows.length!==20||c.rows.some(r=>!r.pass)||c.aria!=='polite'||Math.abs(c.mobileLayout-c.width/zoom)>0.5))
+ if(cases.some(c=>!c.actualTimeout||c.rows.length!==31||c.rows.some(r=>!r.pass)||c.aria!=='polite'||Math.abs(c.mobileLayout-c.width/zoom)>0.5))
    throw Error('FAIL '+JSON.stringify(cases));
  return JSON.stringify(cases,null,2);
 }
