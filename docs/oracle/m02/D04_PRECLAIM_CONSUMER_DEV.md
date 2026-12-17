@@ -1,6 +1,6 @@
 # M02 · Réutiliser un avis D04 uniquement pour la bonne demande en attente
 
-Ce composant relie une observation proposée par Astra à une demande **nouvelle**, distincte de celle qui a produit le rapport D04. Il ne consulte pas la file, n’ouvre pas de document, ne prend aucun bail et ne décide pas d’une admission. Le contrôleur M03 doit fournir la projection de la demande et le pin de son manifeste, puis refaire ses validations dans sa propre transaction. Une projection double est utilisée dans la recette M02 ; raccord au vrai producteur à confirmer.
+Ce composant relie une observation proposée par Astra à une demande **nouvelle**, distincte de celle qui a produit le rapport D04. Il ne consulte pas la file, n’ouvre pas de document, ne prend aucun bail et ne décide pas d’une admission. Le contrôleur M03 doit fournir la projection de la demande et le pin de son manifeste, puis refaire ses validations dans sa propre transaction. La recette de base teste une projection double ; le raccord complémentaire ci-dessous utilise la vraie projection M03 et deux bases SQLite.
 
 ## Résultat de la recette
 
@@ -14,3 +14,11 @@ PYTHONPATH="$PWD" python3 -S -B tests/m02_d04_preclaim_consumer.py \
 ```
 
 Les deux fichiers externes à la branche doivent être des copies déjà obtenues des liens épinglés ci-dessus. Ce test n’emploie pas Oracle, Qwen, les sept pièces réelles ni un service déployé.
+
+## Raccord M02–M03 réellement exercé
+
+Le [harnais](../../../tools/m02_m03_preclaim_joint_dev.py) crée deux demandes distinctes dans un seul commit Git synthétique. Le premier Store exécute la demande D04 et en relit le reçu. Un **second Store dédié et neuf** réserve la nouvelle demande, conformément à la règle M03 qui interdit de convertir un ancien catalogue ordinaire. Le manifeste relie explicitement la nouvelle demande à l'ancien rapport épinglé, sans réutiliser son identité de tâche.
+
+Le [résultat du raccord](https://github.com/fahimahmedb/JARVIS/blob/9c59acd17a77fcbf3dc9c7f89996ff99fa63e1bb/evidence/dot/m02-m03-preclaim-20261217/terminal.json) laisse la deuxième demande `PENDING_PRECLAIM`, sans tentative, avec une seule option : vérifier `alpha` dans `brief.txt` (2 unités mesurées de plan, 1 préservée pour la vérification). La préparation et l'avis ne réalisent pas cette observation. Après STOP puis RESUME, les 15 champs du conseiller redeviennent identiques ; seul le garde extérieur `same_controller_context` refuse l'ancien conseil. Le redémarrage du Store exige également une nouvelle analyse.
+
+La recette complète associe la branche M02 et le moteur M03 à `d812bb8184f28cdb1092b17c6a28087d48955d6d`, avec leurs dépendances épinglées M04/M05/M06, localement. Appeler `python3 -B -m tools.m02_m03_preclaim_joint_dev strategy.py` dans ce checkout DEV composé. Ce n'est pas une fusion ni une activation de la file réelle.
