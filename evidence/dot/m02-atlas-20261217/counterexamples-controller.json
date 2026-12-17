@@ -1,0 +1,110 @@
+{
+  "cases": {
+    "alias_no_lineage": {
+      "astra": {
+        "critical_holds": 3,
+        "exact_duplicates_skipped": [],
+        "optional_reads": 1,
+        "read_order": [
+          "E07"
+        ],
+        "supplied_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "target_remains_held": false
+      },
+      "astra_guarded": {
+        "critical_holds": 3,
+        "exact_duplicates_skipped": [],
+        "optional_reads": 2,
+        "read_order": [
+          "E06",
+          "E07"
+        ],
+        "supplied_manifest_sha256": "4241e230a7fca7822ac1a7bc9a4a8b5f004e1f89eb0611f1c8fdc495d6f7bece",
+        "target_remains_held": false
+      },
+      "fixed": {
+        "critical_holds": 3,
+        "exact_duplicates_skipped": [],
+        "optional_reads": 2,
+        "read_order": [
+          "E06",
+          "E07"
+        ],
+        "supplied_manifest_sha256": "4241e230a7fca7822ac1a7bc9a4a8b5f004e1f89eb0611f1c8fdc495d6f7bece",
+        "target_remains_held": false
+      }
+    },
+    "byte_duplicate": {
+      "astra": {
+        "critical_holds": 3,
+        "exact_duplicates_skipped": [],
+        "optional_reads": 1,
+        "read_order": [
+          "E07"
+        ],
+        "supplied_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "target_remains_held": false
+      },
+      "astra_guarded": {
+        "critical_holds": 3,
+        "exact_duplicates_skipped": [
+          "E06"
+        ],
+        "optional_reads": 1,
+        "read_order": [
+          "E07"
+        ],
+        "supplied_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "target_remains_held": false
+      },
+      "fixed": {
+        "critical_holds": 3,
+        "exact_duplicates_skipped": [],
+        "optional_reads": 2,
+        "read_order": [
+          "E06",
+          "E07"
+        ],
+        "supplied_manifest_sha256": "602340d2487d7afc5c3030b6a690596709de3cb34e1f8640df48358ef5c328eb",
+        "target_remains_held": false
+      }
+    },
+    "contrary": {
+      "astra": {
+        "critical_holds": 3,
+        "exact_duplicates_skipped": [],
+        "optional_reads": 1,
+        "read_order": [
+          "E07"
+        ],
+        "supplied_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "target_remains_held": false
+      },
+      "astra_guarded": {
+        "critical_holds": 4,
+        "exact_duplicates_skipped": [],
+        "optional_reads": 1,
+        "read_order": [
+          "E06"
+        ],
+        "supplied_manifest_sha256": "3a780aa3c70be467126475318da5950a1c071337b71b834b39739fa1406d2cad",
+        "target_remains_held": true
+      },
+      "fixed": {
+        "critical_holds": 4,
+        "exact_duplicates_skipped": [],
+        "optional_reads": 2,
+        "read_order": [
+          "E06",
+          "E07"
+        ],
+        "supplied_manifest_sha256": "705784a7970903a5ddf35037425c0c43589fba5fd52755d29d544fb57e618db5",
+        "target_remains_held": true
+      }
+    }
+  },
+  "insufficient_budget_prevents_clear_recommendation": true,
+  "native_model_executed": false,
+  "nova_v1_only": true,
+  "reference_oracle": "independent M04 contradictory TEST fixture semantics"
+}

@@ -1,0 +1,11 @@
+test_explicit_fixed_mode_rollback_preserves_accepted_bytes_and_reads (test_atlas_guards.Guards.test_explicit_fixed_mode_rollback_preserves_accepted_bytes_and_reads) ... ok
+test_if_real_usage_is_already_positive_neither_mode_reads_more (test_atlas_guards.Guards.test_if_real_usage_is_already_positive_neither_mode_reads_more) ... ok
+test_incompatible_topic_does_not_enter_the_comparison (test_atlas_guards.Guards.test_incompatible_topic_does_not_enter_the_comparison) ... ok
+test_second_optional_lookup_can_be_useless_without_a_false_success (test_atlas_guards.Guards.test_second_optional_lookup_can_be_useless_without_a_false_success) ... ok
+test_stop_checks_before_and_after_read (test_atlas_guards.Guards.test_stop_checks_before_and_after_read) ... ok
+test_wrong_blob_stops_both_before_policy_can_hand_anything_to_native (test_atlas_guards.Guards.test_wrong_blob_stops_both_before_policy_can_hand_anything_to_native) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.024s
+
+OK
