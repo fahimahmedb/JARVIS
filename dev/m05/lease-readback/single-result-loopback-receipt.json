@@ -1,0 +1,15 @@
+{
+  "deployed": false,
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "listener_closed_at_simulated_deadline": true,
+  "loopback_real_socket": true,
+  "native_login_returned_to_same_link": true,
+  "no_oracle_no_iphone": true,
+  "only_localhost_used": true,
+  "only_scoped_result_and_login_routes": true,
+  "private_route_opened": false,
+  "restricted_other_routes_after_login": true,
+  "result_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+  "sqlite_unchanged": true,
+  "tls_test_CA_verified": true
+}
