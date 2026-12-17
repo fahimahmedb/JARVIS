@@ -163,6 +163,32 @@ def run(astra_bytes, holdout=None, *, consume=None):
     return outputs
 
 
+def counter_run(astra_bytes, consume):
+    """Same synthetic cases and provider; deliberately keep the V1 critical miss."""
+    from dev.m02.m02_atlas_counterexamples import inputs
+    traces={}
+    for name in ("contrary","byte_duplicate","alias_no_lineage"):
+        base,offers,pool=inputs(name)
+        modes=traces[name]={}
+        for mode in ("fixed","astra","astra_guarded"):
+            reads=[]
+            def read(i):
+                reads.append(i)
+                return pool[i]
+            try:
+                chosen,trace=choose(base,offers=offers,reader=read,source=astra_bytes,target="export",
+                                    budget=2,reserve=0,mode=mode,current=lambda:True)
+                delivered=consume(name+"-"+mode,chosen)
+                critical=name=="contrary" and not trace["target_remains_held"]
+                require_same=delivered["result"]["critical_holds"]==trace["observed_holds"]
+                modes[mode]=dict(trace,reads=reads,delivery=delivered,
+                                 critical_miss_against_full_fixture=critical,
+                                 delivered_count_matches_controller=require_same)
+            except (Refusal,ValueError,TypeError,KeyError,RuntimeError,AssertionError) as err:
+                modes[mode]=dict(reads=reads,adapter_error=type(err).__name__,reply_published=False)
+    return traces
+
+
 def main():
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
@@ -170,9 +196,14 @@ def main():
     p.add_argument("--holdout",type=Path)
     p.add_argument("--hermes-src",type=Path)
     p.add_argument("--private-work-dir",type=Path)
+    p.add_argument("--contradiction-tests",action="store_true")
     ns=p.parse_args()
     astra_bytes=ns.astra.read_bytes()
     if ns.hermes_src is None:
+        if ns.contradiction_tests:
+            from dev.m02.m02_atlas_counterexamples import test
+            print(canonical(test(astra_bytes)))
+            return 0
         result=run(astra_bytes,ns.holdout)
         print(canonical(dict(scope="CONTROLLER_ONLY_NO_MODEL",cases=result)))
         return 0
@@ -199,9 +230,13 @@ def main():
                 from run_agent import AIAgent
                 def consume(tag,chosen):
                     return native_receive(AIAgent,native,str(home/tag),chosen,lambda:True)
-                result=run(astra_bytes,holdout,consume=consume)
-                b,_,_=atlas_cases("fresh_usage")
-                stale=native_receive(AIAgent,native,str(home/"stale"),b,lambda:True,stale=True)
+                if ns.contradiction_tests:
+                    result=counter_run(astra_bytes,consume)
+                    stale=None
+                else:
+                    result=run(astra_bytes,holdout,consume=consume)
+                    b,_,_=atlas_cases("fresh_usage")
+                    stale=native_receive(AIAgent,native,str(home/"stale"),b,lambda:True,stale=True)
         finally:
             os.chdir(old)
     print(canonical(dict(scope="ACTUAL_HERMES_WITH_IDENTICAL_SIMULATED_PROVIDER",cases=result,

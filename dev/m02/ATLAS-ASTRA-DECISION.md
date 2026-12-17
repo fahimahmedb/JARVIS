@@ -19,11 +19,16 @@ appel d’outil par trajectoire), aucune fausse clôture observée, candidat
 périmé injecté et bloqué. Sur les cas réussis, hors première initialisation
 de 3,16 s, politique + passage Hermes simulé : environ 53–59 ms sur le cloud.
 L'ordre de test peut réchauffer le processus ; aucun gain de délai Qwen/Oracle
-ou performance modèle n’est déduit. Comparaison NOVA fournie et scorée
-séparément par M06 ; le reçu initial conserve le statut préalable au score.
+ou performance modèle n’est déduit. Comparaison NOVA fournie pour score indépendant M06 ; le reçu initial
+conserve le statut préalable à ce score.
 
-**Décision : candidat à adopter en DEV pour prioriser une preuve d’usage
-admissible, pas à activer ni à généraliser.** Le classement ne tranche qu’un
+**Décision corrigée : rejeter V1 (`astra`) comme stratégie par défaut.**
+Un TEST inédit peut réellement contredire une preuve d’usage. Le mode
+`astra_guarded` traite d’abord ce risque et ne saute une pièce que si ses
+octets épinglés et sa catégorie concordent avec ceux du dossier déjà lu.
+Il maintient la réserve si la contradiction est établie ; si le budget ne
+permet pas de contrôler une contradiction potentielle, il refuse de
+publier un éclaircissement. Aucun déploiement. Le classement ne tranche qu’un
 critère ciblé : ne pas déduire qu'un TEST ignoré serait sans conséquence sur
 toute autre décision, ni qu'une observation épinglée suffit à authentifier
 son auteur. Avant usage réel, vérifier le vrai fournisseur et disposer d’un
@@ -48,3 +53,16 @@ python -B -m dev.m02.test_atlas_guards astra-information.source
 Sans `--hermes-src`, le même harnais s’arrête au contrôleur. Besoin du
 module Astra exact (blob `1427f314f6e9a252d89c5e34ab61c243d893ce49`) et,
 pour les cas NOVA, de la [fixture M06](https://github.com/fahimahmedb/JARVIS/blob/6e8dcb89fa33b9a73c076019ccbc078173cb2773/dev/m06/holdout/nova-unseen-inputs.synthetic.json).
+
+## Contre-épreuve après contrôle M04 : la V1 n’est pas adoptable
+
+Un TEST indépendant contradictoire précède une preuve d’usage positive.
+V1 ignore le TEST : elle publie **3 réserves à tort**, au lieu de **4**.
+La référence ouvre 2 pièces. Le mode corrigé ouvre le TEST en premier,
+maintient 4 réserves et ne dépense pas le budget pour la seconde pièce,
+qui ne pourrait pas réconcilier ce désaccord. Une copie **byte-for-byte**
+prouvée est évitée (1 lecture contre 2) ; un alias différent sans
+provenance attestée n’est pas écarté et coûte 2 lectures. Faute de budget,
+un doute non vérifié bloque une recommandation qui lèverait une réserve.
+Les premiers résultats et l’absence de preuve de gain en conditions
+réelles restent inchangés. [Reçu du contrôleur](../../evidence/dot/m02-atlas-20261217/counterexamples-controller.json).

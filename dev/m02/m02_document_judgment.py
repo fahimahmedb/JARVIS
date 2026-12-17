@@ -72,7 +72,7 @@ def choose(base, *, offers, reader, source, target, budget, reserve, mode, curre
     only via its own read closure after before/after STOP. No data fetch here.
     """
     t=perf_counter()
-    need(mode in ("fixed","astra") and type(budget) is type(reserve) is int
+    need(mode in ("fixed","astra","astra_guarded") and type(budget) is type(reserve) is int
          and 0 <= reserve <= budget <= 8 and callable(reader) and callable(current)
          and current() is True,"ATLAS_STOP_OR_REQUEST")
     raw,pin,baseline=base
@@ -93,15 +93,36 @@ def choose(base, *, offers, reader, source, target, budget, reserve, mode, curre
              for o in offers) and len({o.id for o in offers})==len(offers),"ATLAS_OFFER_SCOPE")
     todo=list(offers)
     trace=[]
+    known_exact={(role,stamp) for role,stamp in known.values()}
+    duplicates=[]
+    if mode=="astra_guarded":
+        duplicates=[o.id for o in todo if (o.role,o.sha256) in known_exact]
+        todo=[o for o in todo if o.id not in duplicates]
     used=0
     docs={**doc,"exhibits":list(doc["exhibits"])}
-    while todo and used < budget-reserve and _hold(brief,index):
+    while todo and used < budget-reserve and (_hold(brief,index) or mode=="astra_guarded"):
         need(current() is True,"ATLAS_STOP")
         pending=brief["criteres"][index]
         missing=(pending["usage_date"]["etat"]=="NON_ETABLI" and
                  pending["tests_archives"]["etat"]=="POSITIF_CONSIGNE")
-        k=0 if mode=="fixed" else _attested_policy(source,todo,budget=budget-used,reserve=reserve,
-                                                   target_needs_usage=missing)
+        if mode=="fixed":
+            k=0
+        elif mode=="astra_guarded":
+            # Never mistake an opaque TEST for a duplicate. If a distinct
+            # counter-test might change this decision, evaluate it first.
+            if any(pending[t]["etat"] in {"ECHEC_CONSIGNE","IDENTITE_CONTRADICTOIRE","RESULTATS_CONTRADICTOIRES"}
+                   for t in ("tests_archives","usage_date")):
+                break  # Only an admitted reconciliation could remove that hold.
+            risks=[i for i,o in enumerate(todo) if o.role=="TEST"]
+            if risks:
+                k=risks[0]
+            elif missing:
+                k=_attested_policy(source,todo,budget=budget-used,reserve=reserve,
+                                  target_needs_usage=True)
+            else:
+                k=0  # Same-topic use could itself contradict a prior positive.
+        else:
+            k=_attested_policy(source,todo,budget=budget-used,reserve=reserve,target_needs_usage=missing)
         if k is None:
             break
         item=todo.pop(k)
@@ -118,12 +139,15 @@ def choose(base, *, offers, reader, source, target, budget, reserve, mode, curre
         trace.append(dict(offer=item.id, admitted_role=item.role, source_pin=item.sha256,
                           holds_before=before,holds_after=brief["blocages_documentaires_critiques"]))
     need(current() is True,"ATLAS_STOP")
+    if mode=="astra_guarded" and not _hold(brief,index):
+        need(not todo,"ATLAS_UNRESOLVED_CONTRADICTION_RISK")
     final=_wire(docs)
     return (final,digest(final),baseline),dict(mode=mode,observations=trace,optional_reads=used,
         reserve=reserve,initial_holds=initial["blocages_documentaires_critiques"],
         observed_holds=brief["blocages_documentaires_critiques"],target_remains_held=_hold(brief,index),
         target_archived_distinct=brief["criteres"][index]["tests_archives"]["preuves_distinctes"],
         current_status=brief["etat_du_service_maintenant"],admitted_manifest_sha256=digest(final),
+        exact_duplicates_skipped=duplicates, outstanding_offers=len(todo),
         decision_authority=False,policy_seconds=perf_counter()-t)
 
 
