@@ -1,0 +1,12 @@
+# M03 DEV – un réveil mal configuré ne ferme pas la demande d'origine
+
+Mandat relu sur `main` à `9f200a97bd3ec0813edf5fa119296fa4509384fb`. Base #140 `5199bbd0f3443445db66fca6263e0d4be5bc4add`. La relecture historique et l’idempotence de cette base sont acquises. Il restait à protéger ce qui se passe **avant le reçu**, après ouverture de la même file avec une autre audience de service.
+
+La file connaissait l'identité de la demande, mais un réveil configuré pour une autre audience pouvait prendre un décalage de configuration pour un refus de l'autorisation propriétaire et clore une demande en attente. L'expiration d'un bail pouvait même être traitée avant l'examen du mandat du travailleur. Désormais, si l'audience ne correspond pas à celle de l'admission conservée, le contrôleur ne consulte ni tailles ni sources ; sous la transaction de la file, il n'attribue, ne clôt et ne récupère pas ce bail. Le chemin ordinaire continue avec du travail indépendant admissible. L'audience d'origine conserve le traitement actuel : mandat périmé sans nouvelle prise, bail expiré ambigu bloqué sans rejeu et priorité STOP inchangée.
+
+Nouveaux cas dans deux bases fictives indépendantes, avec le même gabarit :
+
+- Demande en attente : autre audience ignorée au précontrôle comme à la prise ; tâche ordinaire indépendante terminée. Le réveil rétabli dans l'audience d'origine produit un seul reçu en une seule tentative. Le destinataire signe puis retrouve exactement ce reçu après retrait des sources.
+- Bail interrompu puis arrivé à échéance sur horloge contrôlée : autre audience, mêmes octets SQLite et aucun événement supplémentaire. L'audience d'origine le met en quarantaine à la génération 2, sans deuxième bail, sans reçu et sans reprise automatique.
+
+[Témoin expurgé](evidence/wake-original-audience.synthetic.json). Les deux bases sont distinctes : le même identifiant de travail n'est pas la même exécution. Tests ciblés `AuthorizedDocumentTest.test_other_service_wake_preserves_pending_document_and_can_finish_ordinary_work` et `AuthorizedDocumentTest.test_other_service_wake_cannot_close_a_foreign_expired_lease` dans `tests.test_m03_authorized_documents`. Aucun essai sur hôte, service, modèle, route, dossier réel ou iPhone. Pas de nouveau type de demande, de permission, de schema, d’archive installée, de durée ou de verdict de réception. Consommateurs à la prochaine version commune : M01 pour le réveil, M06 pour la preuve ; le contrat M05 ne change pas.

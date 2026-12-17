@@ -802,6 +802,85 @@ class AuthorizedDocumentTest(unittest.TestCase):
             "route_opened": False, "oracle": False, "iphone_scope_changed": False,
         }
 
+    def _wake_scope_snapshot(self, store):
+        row = store.db.execute("SELECT * FROM tasks WHERE id=?", (self.req["task_id"],)).fetchone()
+        events = tuple(map(tuple, store.db.execute(
+            "SELECT kind,detail FROM events WHERE task_id=? ORDER BY seq", (self.req["task_id"],))))
+        receipts = tuple(map(tuple, store.db.execute(
+            "SELECT generation,evidence FROM receipts WHERE task_id=?", (self.req["task_id"],))))
+        return dict(row), events, receipts
+
+    def test_other_service_wake_preserves_pending_document_and_can_finish_ordinary_work(self):
+        def no_document(*_):
+            self.fail("worker from another service touched the document")
+
+        with self.store() as producer:
+            self.assertEqual(self.ctrl.admit(producer, self.wire())["status"], "PENDING")
+            ordinary = producer.submit("other-project", "line_count", "a.txt", 1, digest(b"fixture\n"))
+            before = self._wake_scope_snapshot(producer)
+
+        for use_preflight in (True, False):
+            with self.subTest(use_preflight=use_preflight), self.store() as worker:
+                other = runtime(self.root, self.state, audience="jarvis-document-dev:other", factory=no_document)
+                other.size_policy = DocumentSizePolicy(no_document) if use_preflight else None
+                # One of the two wakes runs ordinary work; neither can close
+                # the document or call its metadata provider.
+                result = supervisor(worker).cycle(authorized_documents=other)["execution"]
+                if use_preflight:
+                    self.assertEqual((result["status"], result["task_id"]), ("DONE_VERIFIED", ordinary["task_id"]))
+                else:
+                    self.assertEqual(result["status"], "IDLE_NO_ADMISSIBLE_WORK")
+                self.assertEqual(self._wake_scope_snapshot(worker), before)
+
+        with self.store() as worker:
+            self.assertEqual(supervisor(worker).cycle(authorized_documents=self.ctrl)["execution"]["status"],
+                             "DONE_VERIFIED")
+            row, events, receipts = self._wake_scope_snapshot(worker)
+            self.assertEqual((row["attempts"], row["generation"], len(receipts)), (1, 1, 1))
+            self.assertEqual(sum(kind == "LEASED" for kind, _ in events), 1)
+        shutil.rmtree(self.root/"git")
+        with self.store() as recipient:
+            got = self.ctrl.read_result(recipient, self.wire("read"))
+            self.assertEqual(got["receipt_sha256"], json.loads(receipts[0][1])["receipt_sha256"])
+        self.synthetic_proof = {
+            "task_id": got["task_id"], "receipt_sha256": got["receipt_sha256"],
+            "foreign_preflight": "DOCUMENT_UNCHANGED", "foreign_claim": "DOCUMENT_UNCHANGED",
+            "ordinary_work": "DONE_VERIFIED", "original_worker": "SAME_DOCUMENT_DONE_VERIFIED",
+            "attempts": row["attempts"], "generation": row["generation"], "leases": 1,
+        }
+
+    def test_other_service_wake_cannot_close_a_foreign_expired_lease(self):
+        def no_document(*_):
+            self.fail("expired lease was sent back to the reader")
+
+        with self.store() as producer:
+            self.assertEqual(self.ctrl.admit(producer, self.wire())["status"], "PENDING")
+            lease = producer.claim(LEASE_OWNER, allowed_projects=(PROJECT,), _authorized_documents=self.ctrl)
+            self.assertEqual((lease["status"], lease["attempts"], lease["generation"]), ("LEASED", 1, 1))
+            before = self._wake_scope_snapshot(producer)
+
+        other = runtime(self.root, self.state, audience="jarvis-document-dev:other", factory=no_document)
+        original = runtime(self.root, self.state, factory=no_document)
+        with patch.object(time, "time", return_value=float(lease["lease_until"])+1), self.store() as worker:
+            initial = self.path.read_bytes()
+            self.assertEqual(other.cycle(worker)["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+            self.assertEqual(self._wake_scope_snapshot(worker), before)
+            self.assertEqual(self.path.read_bytes(), initial)
+            self.assertEqual(original.cycle(worker)["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+            row, events, receipts = self._wake_scope_snapshot(worker)
+            self.assertEqual((row["status"], row["reason"], row["attempts"], row["generation"]),
+                ("BLOCK", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY", 1, 2))
+            self.assertEqual(sum(kind == "LEASED" for kind, _ in events), 1)
+            self.assertEqual(receipts, ())
+            self.assertEqual(original.cycle(worker)["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+            self.assertEqual(self._wake_scope_snapshot(worker), (row, events, receipts))
+        self.synthetic_proof = {
+            "task_id": row["id"], "foreign_reaper": "DOCUMENT_UNCHANGED",
+            "original_reaper": "DOCUMENT_LEASE_EXPIRED_NO_REPLAY",
+            "attempts": row["attempts"], "generation": row["generation"],
+            "leases": 1, "receipts": 0,
+        }
+
     def test_mangled_receipt_or_untrusted_persisted_signature_cannot_read_as_verified(self):
         with self.store() as store:
             self.assertEqual(supervisor(store).cycle(authorized_documents=self.ctrl,owner_approval=self.wire())

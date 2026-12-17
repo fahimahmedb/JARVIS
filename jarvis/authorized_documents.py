@@ -397,6 +397,11 @@ class AuthorizedDocuments:
     def admit(self, store, raw):
         return record_admission(store, self, raw)
 
+    def _is_original_audience(self, origin):
+        # A caller validates the stored row against this origin first.
+        # Service configuration can drift on reopen without changing task ID.
+        return origin["envelope"]["claims"]["audience"] == self.audience
+
     @staticmethod
     def _owner_grant_is_current(origin, now):
         return _check_times(origin["envelope"]["claims"], now)
@@ -428,6 +433,8 @@ class AuthorizedDocuments:
             return None
         origin = store.provenance(self.task_id)
         req = validate_row(row, origin)
+        if not self._is_original_audience(origin):
+            return None
         reason = self._before_claim_refusal(origin)
         if reason is None:
             try:
@@ -439,7 +446,8 @@ class AuthorizedDocuments:
         with store.tx():
             self.assert_store(store)
             current = store.db.execute(pending_sql, args).fetchone()
-            if current is None or store.provenance(self.task_id) != origin:
+            if (current is None or store.provenance(self.task_id) != origin
+                    or not self._is_original_audience(origin)):
                 return None
             if current["generation"] != 0 or current["attempts"] != 0:
                 raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")

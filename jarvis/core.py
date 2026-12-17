@@ -501,9 +501,13 @@ class Store:
                 (now,)+selection_args+generic_scope+expiry_args).fetchall()
             for row in expired:
                 if row["op"] == _AUTH_DOC_OP:
-                    # Even a read could have completed before the receipt.
-                    # Never silently give this authorized request another lease.
-                    self._quarantine_authorized_document(row)
+                    from .authorized_documents import validate_row
+                    origin = self.provenance(row["id"])
+                    validate_row(row, origin)
+                    if _authorized_documents._is_original_audience(origin):
+                        # Even a read may have completed before the receipt.
+                        # The admitting audience quarantines; no one retries.
+                        self._quarantine_authorized_document(row)
                     continue
                 if self._d04_fixture_bound(row):
                     self._quarantine_d04_fixture(row)
@@ -559,6 +563,10 @@ WHERE t.status='PENDING' AND p.stopped=0
                 from .authorized_documents import DocumentClaimBlock, validate_row
                 origin = self.provenance(row["id"])
                 validate_row(row, origin)
+                if not _authorized_documents._is_original_audience(origin):
+                    # Another worker configuration is not a rejection of the
+                    # owner's approval. Leave it queued and permit ordinary work.
+                    return None
                 if row["attempts"] or row["generation"] or row["reason"] is not None or reservation is not None:
                     raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
                 reason = _authorized_documents._before_claim_refusal(origin)

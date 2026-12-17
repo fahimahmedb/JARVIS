@@ -1,0 +1,31 @@
+{
+  "base": "5199bbd0f3443445db66fca6263e0d4be5bc4add",
+  "interrupted": {
+    "attempts": 1,
+    "foreign_reaper": "DOCUMENT_UNCHANGED",
+    "generation": 2,
+    "leases": 1,
+    "original_reaper": "DOCUMENT_LEASE_EXPIRED_NO_REPLAY",
+    "receipts": 0,
+    "task_id": "9761dd9c94f5b6662d38fe3f927125e3b31096fa87c293f769b51f15c196b80c"
+  },
+  "iphone_scope_changed": false,
+  "mandate": "9f200a97bd3ec0813edf5fa119296fa4509384fb",
+  "oracle": false,
+  "pending": {
+    "attempts": 1,
+    "foreign_claim": "DOCUMENT_UNCHANGED",
+    "foreign_preflight": "DOCUMENT_UNCHANGED",
+    "generation": 1,
+    "leases": 1,
+    "ordinary_work": "DONE_VERIFIED",
+    "original_worker": "SAME_DOCUMENT_DONE_VERIFIED",
+    "receipt_sha256": "f1c5ddc9e89b538f5476b689400b232be11c1ea807c636747216f774703583d4",
+    "task_id": "9761dd9c94f5b6662d38fe3f927125e3b31096fa87c293f769b51f15c196b80c"
+  },
+  "project": "JARVIS",
+  "route_opened": false,
+  "schema": "JARVIS-M03-WAKE-ORIGINAL-AUDIENCE-DEV/1",
+  "scope": "SYNTHETIC_QUEUE_ONLY",
+  "separate_synthetic_stores": true
+}
