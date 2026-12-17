@@ -1,0 +1,14 @@
+VERIFIED_GIT_BLOBS 32 M03_BASE=140a8675c4dabe33fc54e55e479613f9bb9f902d
+Python 3.12.16 SQLite 3.55.0
+M06_ARCHIVE=5628e5a191f87c62e1f0fa4accf992eaf667e97e
+test_both_enrollment_records_must_remain_the_original_values (dev.m06.check_preclaim_custody.PreclaimCases.test_both_enrollment_records_must_remain_the_original_values) ... ok
+test_enrolled_then_completed_copy_recognized_without_authority (dev.m06.check_preclaim_custody.PreclaimCases.test_enrolled_then_completed_copy_recognized_without_authority) ... ok
+test_new_enrollment_archive_also_requires_current_external_epoch (dev.m06.check_preclaim_custody.PreclaimCases.test_new_enrollment_archive_also_requires_current_external_epoch) ... ok
+test_older_admission_without_lease_cannot_use_same_tasks_anchor (dev.m06.check_preclaim_custody.PreclaimCases.test_older_admission_without_lease_cannot_use_same_tasks_anchor) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.580s
+
+OK
+GIT_BLOBS_UNCHANGED 32
+TEMPORARY_FIXTURES_REMOVED
