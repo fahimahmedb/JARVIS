@@ -42,6 +42,25 @@ class ManualReviewCommand(unittest.TestCase):
                               "literal_review_sha256","report_sha256"):
                         self.assertNotEqual(data[k], original[k])
 
+    def test_historical_capture_one_command(self):
+        from tests.test_m06_literal_archive import archived_fixture
+        with TemporaryDirectory() as d:
+            base=Path(d); cap, _, _, raw=archived_fixture(base)
+            path=base / "capture-plan.json"; path.write_bytes(raw)
+            out=io.StringIO()
+            with redirect_stdout(out):
+                self.assertEqual(main(["--plan", str(path), "--expected-plan-sha256", digest(raw),
+                                      "--capture", str(cap)]), 0)
+            report=json.loads(out.getvalue())
+            self.assertEqual(report["mode"],"HISTORICAL_CAPTURE_ONLY")
+            self.assertEqual(report["counts"]["paths"],7)
+            self.assertEqual(report["counts"]["displayed_coordinates"],7)
+            self.assertEqual(report["source_receipt_sha256"],
+                             "2c9d8605f86cdf1cf234ce338732a0c25f82c966f63556efa096057916613406")
+            self.assertEqual(report["handoff_sha256"],
+                             "203a965ee6c732abd5e2b9c25bbea7e8ce9919d35dae696e4d505f6e4cfac244")
+            self.assertFalse(report["mission_qualified"])
+
     def test_no_report_on_input_mismatch(self):
         with TemporaryDirectory() as d:
             base = Path(d); root, _, _, raw = request(base)
