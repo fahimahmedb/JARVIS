@@ -1,0 +1,8 @@
+VERIFIED_GIT_BLOBS 28 M03_BASE=df845be1ddab82722e860edc93aa5c2174f45a64
+Python 3.12.16 SQLite 3.55.0
+M06_ARCHIVE=5628e5a191f87c62e1f0fa4accf992eaf667e97e
+M06_BATCH=a852fa9d4d04a410f85d6a3d2bae2283c94ad506
+{"automatic_replay":false,"counts_meeting_threshold":[1,1],"leases":2,"matched_original_anchors":2,"projects":2,"real_mission":"NOT_EXECUTED","refused_substitutions":2,"same_requested_bytes":true,"stop_one_other_still_comparable":true,"synthetic":true}
+{"automatic_replay":false,"counts_meeting_threshold":[1,0],"leases":2,"matched_original_anchors":2,"projects":2,"real_mission":"NOT_EXECUTED","refused_substitutions":2,"same_requested_bytes":false,"stop_one_other_still_comparable":true,"synthetic":true}
+GIT_BLOBS_UNCHANGED 28
+TEMPORARY_FIXTURES_REMOVED
