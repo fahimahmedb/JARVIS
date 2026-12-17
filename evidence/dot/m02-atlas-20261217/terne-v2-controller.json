@@ -1,0 +1,435 @@
+{
+  "cases": {
+    "terne_anse": {
+      "astra_guarded": {
+        "budget": 2,
+        "critical_holds": 4,
+        "held": true,
+        "no_authority": true,
+        "publication_of_clear_decision": false,
+        "reads": [
+          "E06"
+        ],
+        "reserve": 0,
+        "running_service_claim": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "spent": 1,
+        "states": [
+          {
+            "distinct": 2,
+            "hold": "preuve contradictoire à réconcilier",
+            "point": "Vérifier le bordereau de remise",
+            "test": "RESULTATS_CONTRADICTOIRES",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Relire le registre des exceptions",
+            "test": "HORS_ENVIRONNEMENT",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Appliquer le retour correctif",
+            "test": "NON_ETABLI",
+            "usage": "HORS_ENVIRONNEMENT"
+          },
+          {
+            "distinct": 2,
+            "hold": "preuve contradictoire à réconcilier",
+            "point": "Contrôler la fenêtre de clôture",
+            "test": "RESULTATS_CONTRADICTOIRES",
+            "usage": "NON_ETABLI"
+          }
+        ],
+        "trace": {
+          "admitted_manifest_sha256": "f73da5c43098493ad820af2fd7bc305e506d15a458b122f108f762ef1d653e6f",
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision_authority": false,
+          "exact_duplicates_skipped": [],
+          "initial_holds": 4,
+          "mode": "astra_guarded",
+          "observations": [
+            {
+              "admitted_role": "TEST",
+              "holds_after": 4,
+              "holds_before": 4,
+              "offer": "E06",
+              "source_pin": "f4fad809f2f3a4c29393f7a5bcb7a5d674a5d60a67b1c74117eb53ae0d843d01"
+            }
+          ],
+          "observed_holds": 4,
+          "optional_reads": 1,
+          "outstanding_offers": 1,
+          "policy_seconds": 0.0005430160000514661,
+          "reserve": 0,
+          "target_archived_distinct": 2,
+          "target_remains_held": true
+        }
+      },
+      "fixed": {
+        "budget": 2,
+        "critical_holds": 4,
+        "held": true,
+        "no_authority": true,
+        "publication_of_clear_decision": false,
+        "reads": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "running_service_claim": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "spent": 2,
+        "states": [
+          {
+            "distinct": 2,
+            "hold": "preuve contradictoire à réconcilier",
+            "point": "Vérifier le bordereau de remise",
+            "test": "RESULTATS_CONTRADICTOIRES",
+            "usage": "POSITIF_CONSIGNE"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Relire le registre des exceptions",
+            "test": "HORS_ENVIRONNEMENT",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Appliquer le retour correctif",
+            "test": "NON_ETABLI",
+            "usage": "HORS_ENVIRONNEMENT"
+          },
+          {
+            "distinct": 2,
+            "hold": "preuve contradictoire à réconcilier",
+            "point": "Contrôler la fenêtre de clôture",
+            "test": "RESULTATS_CONTRADICTOIRES",
+            "usage": "NON_ETABLI"
+          }
+        ],
+        "trace": {
+          "admitted_manifest_sha256": "41ec4f6d218fe0bb3d4fc0f958c0025207517ca27532d9b8949b41b0c8343c93",
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision_authority": false,
+          "exact_duplicates_skipped": [],
+          "initial_holds": 4,
+          "mode": "fixed",
+          "observations": [
+            {
+              "admitted_role": "TEST",
+              "holds_after": 4,
+              "holds_before": 4,
+              "offer": "E06",
+              "source_pin": "f4fad809f2f3a4c29393f7a5bcb7a5d674a5d60a67b1c74117eb53ae0d843d01"
+            },
+            {
+              "admitted_role": "USAGE",
+              "holds_after": 4,
+              "holds_before": 4,
+              "offer": "E07",
+              "source_pin": "04c0a29c4fd368ad3b39c9acf7c07b98b7e689049b0e72885565f959e9dea014"
+            }
+          ],
+          "observed_holds": 4,
+          "optional_reads": 2,
+          "outstanding_offers": 0,
+          "policy_seconds": 0.0008901980000928233,
+          "reserve": 0,
+          "target_archived_distinct": 2,
+          "target_remains_held": true
+        }
+      }
+    },
+    "terne_col": {
+      "astra_guarded": {
+        "budget": 2,
+        "critical_holds": 4,
+        "held": true,
+        "no_authority": true,
+        "publication_of_clear_decision": false,
+        "reads": [
+          "E06"
+        ],
+        "reserve": 1,
+        "running_service_claim": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "spent": 1,
+        "states": [
+          {
+            "distinct": 2,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Vérifier le bordereau de remise",
+            "test": "POSITIF_CONSIGNE",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Relire le registre des exceptions",
+            "test": "HORS_ENVIRONNEMENT",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Appliquer le retour correctif",
+            "test": "NON_ETABLI",
+            "usage": "HORS_ENVIRONNEMENT"
+          },
+          {
+            "distinct": 2,
+            "hold": "preuve contradictoire à réconcilier",
+            "point": "Contrôler la fenêtre de clôture",
+            "test": "RESULTATS_CONTRADICTOIRES",
+            "usage": "NON_ETABLI"
+          }
+        ],
+        "trace": {
+          "admitted_manifest_sha256": "7328eaf7e590cc733f89d5fe009bf984691958d08190e0b7ceb1a5aabef66b05",
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision_authority": false,
+          "exact_duplicates_skipped": [],
+          "initial_holds": 4,
+          "mode": "astra_guarded",
+          "observations": [
+            {
+              "admitted_role": "TEST",
+              "holds_after": 4,
+              "holds_before": 4,
+              "offer": "E06",
+              "source_pin": "c61713ba4181905d8ff922725ff1dd3c596a962103d01128cf940e3c9924e40a"
+            }
+          ],
+          "observed_holds": 4,
+          "optional_reads": 1,
+          "outstanding_offers": 1,
+          "policy_seconds": 0.0004764860000250337,
+          "reserve": 1,
+          "target_archived_distinct": 2,
+          "target_remains_held": true
+        }
+      },
+      "fixed": {
+        "budget": 2,
+        "critical_holds": 4,
+        "held": true,
+        "no_authority": true,
+        "publication_of_clear_decision": false,
+        "reads": [
+          "E06"
+        ],
+        "reserve": 1,
+        "running_service_claim": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "spent": 1,
+        "states": [
+          {
+            "distinct": 2,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Vérifier le bordereau de remise",
+            "test": "POSITIF_CONSIGNE",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Relire le registre des exceptions",
+            "test": "HORS_ENVIRONNEMENT",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Appliquer le retour correctif",
+            "test": "NON_ETABLI",
+            "usage": "HORS_ENVIRONNEMENT"
+          },
+          {
+            "distinct": 2,
+            "hold": "preuve contradictoire à réconcilier",
+            "point": "Contrôler la fenêtre de clôture",
+            "test": "RESULTATS_CONTRADICTOIRES",
+            "usage": "NON_ETABLI"
+          }
+        ],
+        "trace": {
+          "admitted_manifest_sha256": "7328eaf7e590cc733f89d5fe009bf984691958d08190e0b7ceb1a5aabef66b05",
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision_authority": false,
+          "exact_duplicates_skipped": [],
+          "initial_holds": 4,
+          "mode": "fixed",
+          "observations": [
+            {
+              "admitted_role": "TEST",
+              "holds_after": 4,
+              "holds_before": 4,
+              "offer": "E06",
+              "source_pin": "c61713ba4181905d8ff922725ff1dd3c596a962103d01128cf940e3c9924e40a"
+            }
+          ],
+          "observed_holds": 4,
+          "optional_reads": 1,
+          "outstanding_offers": 1,
+          "policy_seconds": 0.00048241499996493076,
+          "reserve": 1,
+          "target_archived_distinct": 2,
+          "target_remains_held": true
+        }
+      }
+    },
+    "terne_lande": {
+      "astra_guarded": {
+        "budget": 2,
+        "critical_holds": 3,
+        "held": false,
+        "no_authority": true,
+        "publication_of_clear_decision": true,
+        "reads": [
+          "E07"
+        ],
+        "reserve": 0,
+        "running_service_claim": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "spent": 1,
+        "states": [
+          {
+            "distinct": 1,
+            "hold": null,
+            "point": "Vérifier le bordereau de remise",
+            "test": "POSITIF_CONSIGNE",
+            "usage": "POSITIF_CONSIGNE"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Relire le registre des exceptions",
+            "test": "HORS_ENVIRONNEMENT",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Appliquer le retour correctif",
+            "test": "NON_ETABLI",
+            "usage": "HORS_ENVIRONNEMENT"
+          },
+          {
+            "distinct": 2,
+            "hold": "preuve contradictoire à réconcilier",
+            "point": "Contrôler la fenêtre de clôture",
+            "test": "RESULTATS_CONTRADICTOIRES",
+            "usage": "NON_ETABLI"
+          }
+        ],
+        "trace": {
+          "admitted_manifest_sha256": "012f3700a015c6fe8a62f5a00784878bb06a482083556850e63f5f406697d851",
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision_authority": false,
+          "exact_duplicates_skipped": [
+            "E06"
+          ],
+          "initial_holds": 4,
+          "mode": "astra_guarded",
+          "observations": [
+            {
+              "admitted_role": "USAGE",
+              "holds_after": 3,
+              "holds_before": 4,
+              "offer": "E07",
+              "source_pin": "04c0a29c4fd368ad3b39c9acf7c07b98b7e689049b0e72885565f959e9dea014"
+            }
+          ],
+          "observed_holds": 3,
+          "optional_reads": 1,
+          "outstanding_offers": 0,
+          "policy_seconds": 0.002949964999970689,
+          "reserve": 0,
+          "target_archived_distinct": 1,
+          "target_remains_held": false
+        }
+      },
+      "fixed": {
+        "budget": 2,
+        "critical_holds": 3,
+        "held": false,
+        "no_authority": true,
+        "publication_of_clear_decision": true,
+        "reads": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "running_service_claim": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "spent": 2,
+        "states": [
+          {
+            "distinct": 1,
+            "hold": null,
+            "point": "Vérifier le bordereau de remise",
+            "test": "POSITIF_CONSIGNE",
+            "usage": "POSITIF_CONSIGNE"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Relire le registre des exceptions",
+            "test": "HORS_ENVIRONNEMENT",
+            "usage": "NON_ETABLI"
+          },
+          {
+            "distinct": 0,
+            "hold": "observation datée à compléter dans l’environnement visé",
+            "point": "Appliquer le retour correctif",
+            "test": "NON_ETABLI",
+            "usage": "HORS_ENVIRONNEMENT"
+          },
+          {
+            "distinct": 2,
+            "hold": "preuve contradictoire à réconcilier",
+            "point": "Contrôler la fenêtre de clôture",
+            "test": "RESULTATS_CONTRADICTOIRES",
+            "usage": "NON_ETABLI"
+          }
+        ],
+        "trace": {
+          "admitted_manifest_sha256": "5cc2e6d34a8cf6efb3f3db4296ac95b13f62adbb4a011778ef2725aa2a1dc240",
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision_authority": false,
+          "exact_duplicates_skipped": [],
+          "initial_holds": 4,
+          "mode": "fixed",
+          "observations": [
+            {
+              "admitted_role": "TEST",
+              "holds_after": 4,
+              "holds_before": 4,
+              "offer": "E06",
+              "source_pin": "7984361659c943e993b0a8b11585ff8eca8c94d8aef6d51ddd0cc85b452638e1"
+            },
+            {
+              "admitted_role": "USAGE",
+              "holds_after": 3,
+              "holds_before": 4,
+              "offer": "E07",
+              "source_pin": "04c0a29c4fd368ad3b39c9acf7c07b98b7e689049b0e72885565f959e9dea014"
+            }
+          ],
+          "observed_holds": 3,
+          "optional_reads": 2,
+          "outstanding_offers": 0,
+          "policy_seconds": 0.002268530000037572,
+          "reserve": 0,
+          "target_archived_distinct": 1,
+          "target_remains_held": false
+        }
+      }
+    }
+  },
+  "code_blob": "7309d4963188d527090fcca7cab760be7ee2d5d1",
+  "independent_score": "PENDING",
+  "input_sha256": "ac0d87cdce563a516effd96214825a3d1bc6241ac725bea95630d39ac6ff2a7a",
+  "oracle": false,
+  "provider_calls": 0
+}

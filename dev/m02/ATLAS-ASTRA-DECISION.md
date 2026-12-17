@@ -82,3 +82,17 @@ lieu de quatre, décisions égales et zéro divergence critique sur ces deux
 cas. Cet attendu indépendant ne blanchit pas la V1 sur la contre-épreuve
 et ne constitue pas un score V2. Pas d’amélioration de justesse, de
 latence réelle, de coût ou d’apprentissage humain démontrée.
+
+## TERNE : second jeu indépendant, V2 hors modèle
+
+Les [entrées TERNE](https://github.com/fahimahmedb/JARVIS/blob/c100e4a019c855ec418f969ff59517afc438e892/dev/m06/holdout/terne-unseen-inputs.synthetic.json)
+et l'oracle ont été définis et épinglés par M06 ; le sélecteur V2 n'a pas
+changé. Le reçu distingue explicitement le résultat d'exécution et le
+score indépendant, attendu au moment du gel. Lande : 3 réserves des deux
+côtés, 1 lecture au lieu de 2. Anse : 4 des deux côtés, 1 au lieu de 2.
+Col : 4 des deux côtés, 1 des deux côtés, réserve intacte. Aucune
+autorité, aucun appel de modèle, aucun délai réel qualifié. [Reçu du contrôleur](../../evidence/dot/m02-atlas-20261217/terne-v2-controller.json).
+
+```sh
+python -B -m dev.m02.m02_terne_holdout_dev terne-unseen-inputs.synthetic.json astra-information.source
+```
