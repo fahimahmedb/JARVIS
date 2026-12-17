@@ -1,0 +1,14 @@
+{
+  "scope": "OpenSSL Ed25519 verification, isolated DEV keys",
+  "tests": 7,
+  "passed": 7,
+  "production_key_material_used": false,
+  "no_real_admission": true,
+  "checks": [
+    "exact signed bytes; owner and recipient distinct",
+    "changed action/domain/payload refused",
+    "captured key stable after path replacement",
+    "wrong length/type/private key/symlink rejected"
+  ],
+  "api": "make_verifier(public_key_path) -> callable(payload: bytes, signature: bytes) -> bool"
+}
