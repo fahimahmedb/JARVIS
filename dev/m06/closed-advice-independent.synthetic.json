@@ -1,0 +1,66 @@
+{
+  "candidate_m02": "369a18316ec1eea7b6897d70bc4342e8f7651740",
+  "m03_runtime": "7663408aa4e011efa1aab95f09d136c6304c309c",
+  "m04_facts": "7027d406a230f1ab164e322d3c3084a519d665ef",
+  "m05_runtime": "b1272694264c8e0446faff55df63386561e310a9",
+  "verified_source_blobs": 53,
+  "command_exit": 0,
+  "verified_checks": 2,
+  "contradictory_shared_git_source_identity": {
+    "attempts": 1,
+    "counters": [
+      7,
+      19,
+      3,
+      3,
+      3
+    ],
+    "historical_html_sha256": "9091f593fb2cd1b6bf404ccbb2ee895cd8b31cc3ed2a83633d60ceea73c1ddb3",
+    "leases": 1,
+    "legacy_path_no_action": "RULE_NOT_DETERMINATE",
+    "native_store_logical_state_unchanged": true,
+    "original_m04_html_unchanged": true,
+    "readback_evidence_generated_from_signed_original_source": true,
+    "receipt": [
+      "unchanged",
+      "c617d9410cd422877e4b0926138b6d070f8fd71d9503aefc5a1376679cc3eca0"
+    ],
+    "receipts": 1,
+    "rejected": "ABSTAIN_VERIFY_OBSERVATION_IDENTITY"
+  },
+  "deployed": false,
+  "iphone": false,
+  "m05_route_binding_new_consumer": false,
+  "model": false,
+  "oracle": false,
+  "scope": "DEV_SYNTHETIC_GENUINE_NATIVE_READBACK_INDEPENDENT_NARROW",
+  "wrong_evidence_stage": {
+    "attempts": 1,
+    "correct_action_recovered_only_from_valid_proposal": true,
+    "correct_refs_are_two_independent_tests": [
+      "TEST",
+      "TEST"
+    ],
+    "counters": [
+      7,
+      19,
+      3,
+      3,
+      3
+    ],
+    "historical_html_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "leases": 1,
+    "native_store_logical_state_unchanged": true,
+    "original_m04_html_unchanged": true,
+    "receipt": [
+      "unchanged",
+      "e0cf9c045c8ec74a0152529b1549e91e9891f8ef3bc009ae62410e459a6426f7"
+    ],
+    "receipts": 1,
+    "rejected": "PROPOSAL_CONTRADICTS_VERIFIED_FACTS",
+    "wrong_refs_are_plan_and_test": [
+      "PLAN",
+      "TEST"
+    ]
+  }
+}
