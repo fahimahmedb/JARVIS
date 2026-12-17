@@ -1,0 +1,62 @@
+M04 DEV | CPython 3.12.16 | base f4c015a33d55eaba33e0dae5d721d2738740f29a
+Targeted RED before adding --minimum-contents (assertion excerpt)
+test_questions_on_three_paths_two_contents_and_no_duplicate_credit
+AssertionError: Tuples differ: (2, '{"status":"BLOCK","reason":"OWNER_DOCUMENT_ARGUMENTS_INVALID"}\n') != (0, '')
+
+GREEN | final code, separate local test groups (temporary paths omitted)
+test_no_query_anywhere_returns_no_decision (test_m04_service_findings.ReviewedFindings.test_no_query_anywhere_returns_no_decision) ... ok
+test_partial_coverage_does_not_convert_missing_to_zero (test_m04_service_findings.ReviewedFindings.test_partial_coverage_does_not_convert_missing_to_zero) ... ok
+test_same_wire_does_not_transfer_another_review_or_attempt (test_m04_service_findings.ReviewedFindings.test_same_wire_does_not_transfer_another_review_or_attempt) ... ok
+test_two_distinct_contents_but_only_one_path_shown (test_m04_service_findings.ReviewedFindings.test_two_distinct_contents_but_only_one_path_shown) ... ok
+test_unqueried_and_verified_zero_have_different_meanings (test_m04_service_findings.ReviewedFindings.test_unqueried_and_verified_zero_have_different_meanings) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.665s
+
+OK
+test_historical_capture_scope_and_provenance (test_m04_findings.OwnerBriefTests.test_historical_capture_scope_and_provenance) ... ok
+test_live_request_refused_before_any_reader (test_m04_findings.OwnerBriefTests.test_live_request_refused_before_any_reader) ... ok
+test_no_partial_output_on_failed_source_or_invalid_threshold (test_m04_findings.OwnerBriefTests.test_no_partial_output_on_failed_source_or_invalid_threshold) ... ok
+test_questions_on_three_paths_two_contents_and_no_duplicate_credit (test_m04_findings.OwnerBriefTests.test_questions_on_three_paths_two_contents_and_no_duplicate_credit) ... ok
+test_same_content_cannot_disagree_on_matching_line_count (test_m04_findings.OwnerBriefTests.test_same_content_cannot_disagree_on_matching_line_count) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.953s
+
+OK
+test_capture_reader_with_real_git_objects_and_scope (test_m04_owner_document.OwnerDocumentTests.test_capture_reader_with_real_git_objects_and_scope) ... ok
+test_cli_json_escapes_control_characters (test_m04_owner_document.OwnerDocumentTests.test_cli_json_escapes_control_characters) ... ok
+test_cli_refusal_has_no_partial_success (test_m04_owner_document.OwnerDocumentTests.test_cli_refusal_has_no_partial_success) ... ok
+test_complete_inventory_and_bounded_late_matches (test_m04_owner_document.OwnerDocumentTests.test_complete_inventory_and_bounded_late_matches) ... ok
+test_page_scope_and_limits_fail_closed (test_m04_owner_document.OwnerDocumentTests.test_page_scope_and_limits_fail_closed) ... ok
+test_ref_drift_across_documents_refuses (test_m04_owner_document.OwnerDocumentTests.test_ref_drift_across_documents_refuses) ... ok
+test_request_limits_and_bad_blob (test_m04_owner_document.OwnerDocumentTests.test_request_limits_and_bad_blob) ... ok
+test_search_page_navigation_and_exact_page (test_m04_owner_document.OwnerDocumentTests.test_search_page_navigation_and_exact_page) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.231s
+
+OK
+EXAMPLE 3 2 9817ef8aecd3fb7f3a954cfeb7f2f305fb7d8dd4 UNKNOWN UNKNOWN
+Lecture MET Seuil atteint. Contenus distincts observés : 2. Relire les passages avant de conclure.
+Déploiement BELOW Seuil non atteint malgré les 2 chemins correspondants. Contenus distincts observés : 1. Maximum possible : 1.
+Absent BELOW Aucune correspondance exacte. Une autre formulation reste possible.
+
+Profiled projection: earlier nine cases, original test runner output only
+test_blank_plan_has_no_lingering_projection (test_m04_profiled_service.M04ServiceCycle.test_blank_plan_has_no_lingering_projection) ... ok
+test_exact_wire_and_handoff_identity_and_single_consumer (test_m04_profiled_service.M04ServiceCycle.test_exact_wire_and_handoff_identity_and_single_consumer) ... ok
+test_five_queries_fail_before_claim (test_m04_profiled_service.M04ServiceCycle.test_five_queries_fail_before_claim) ... ok
+test_foreign_fence_refused_before_any_reader (test_m04_profiled_service.M04ServiceCycle.test_foreign_fence_refused_before_any_reader) ... ok
+test_no_laundering_mutated_metadata (test_m04_profiled_service.M04ServiceCycle.test_no_laundering_mutated_metadata) ... ok
+test_pages_only_does_not_make_an_empty_search (test_m04_profiled_service.M04ServiceCycle.test_pages_only_does_not_make_an_empty_search) ... ok
+test_request_changes_before_selection (test_m04_profiled_service.M04ServiceCycle.test_request_changes_before_selection) ... ok
+test_request_changes_between_two_operations (test_m04_profiled_service.M04ServiceCycle.test_request_changes_between_two_operations) ... ok
+test_unmatched_term_not_equivalent_to_no_search (test_m04_profiled_service.M04ServiceCycle.test_unmatched_term_not_equivalent_to_no_search) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.640s
+
+OK
+Additional nominal probe (after calling the fixture's setUpModule)
+HEAD 98c75a6fc237ce70d589f29ca2c8e6904d03697b PROFILED cbfe8e47bdb56f287ef7da466ebc39cc5fc985bf08a2855c51466bb6405d456a
+HANDOFF 22bcf0dc5b624a5272486cfdf2a1e4b68b0d0bbfa5fd08b0992f474ddf1d5e76 WIRES ['6ff0bc4815c3f92a77d275642a56782139b22f12a1eab902704f3bb7d3b2834d', '93504577de83f8e8da32b854be6745b55b733280460a31242b759dc838005802', '850218001220e1d1eda9582e81e93d2d69238a0d668e1a15fed7e0f5b510def0']

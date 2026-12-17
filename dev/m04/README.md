@@ -1,4 +1,44 @@
-# M04 | Mission documentaire profilée en DEV
+# M04 | Décider si plusieurs documents contiennent vraiment le même terme
+
+**Nouveau parcours utilisable sans modèle, service ni GitHub distant.** Le [pilote manuel existant](../../jarvis/owner_document.py) accepte maintenant `--minimum-contents N` sur checkout local ou capture figée. Pour chaque expression `--find`, il dénombre des **contenus distincts** et donne les références exactes à relire. Deux copies identiques comptent pour un seul contenu. Une mention, même répétée dans deux contenus, ne prouve ni le sens de la phrase ni l'indépendance des sources.
+
+## Essayer la commande hors ligne
+
+Sur cette branche, à la racine du dépôt, ces tests appellent le véritable point d'entrée dans un Git synthétique temporaire. Pas d'installation ni de jeton :
+
+```sh
+python3 -B -S -m unittest discover -s tests -p test_m04_findings.py -v
+```
+
+[Cas reproductible](../../tests/test_m04_findings.py) : `decision.md`, `copie.md` et `preuve.txt`. Les deux premiers ont exactement les mêmes octets. Avec `--find Lecture --find Déploiement --minimum-contents 2` :
+
+| Terme | Chemins correspondants | Contenus distincts | Réponse |
+| --- | ---: | ---: | --- |
+| Lecture | 3 | 2 | `MET` : seuil littéral atteint. |
+| Déploiement | 2 | 1 | `BELOW` : la copie ne constitue pas un deuxième contenu. La ligne 2 dit précisément « Déploiement : non ». |
+
+Sur une sélection de confiance déjà autorisée, ajouter `--minimum-contents 2` à l'invocation `python3 -m jarvis.owner_document` habituelle avec `--repo-root` ou `--capture`, le commit, les couples chemin/blob exacts et au moins un `--find`. La réponse JSON ajoute `literal_brief` sans modifier les observations de départ. Le champ `summary_fr` explique le résultat ; `references` conserve les chemins positifs, les blobs, les SHA‑256, les lignes LF montrées et le nombre omis. Les extraits et coordonnées restent sous `sources`. Une capture ne décrit pas nécessairement le présent. Aucune option nouvelle sur le pilote live : la combinaison avec `--github-live` est refusée avant le lecteur. Sans l'option, la sortie habituelle est conservée. L'archive locale historique du Mac n'est pas modifiée.
+
+## API de mission relue
+
+Le [même calcul](../../jarvis/m04_findings.py) fonctionne sur la composition DEV ci-dessous, après revue M06. Le contrôleur fournit trois références détenues indépendamment du paquet. Ne pas les déduire d'un résultat soumis à réconciliation.
+
+```python
+from jarvis.m04_findings import reviewed_brief
+
+report = reviewed_brief(
+    packet, receipt, minimum_contents=2,
+    expected_review_sha256=review_digest_retained_by_controller,
+    expected_profiled_fence=binding_event["profiled_fence_sha256"],
+    expected_attempt_id=controller_attempt_id,
+)
+```
+
+Une expression non demandée sur un chemin n'est **jamais** marquée absente sur ce chemin. Le nombre minimum vaut le nombre de contenus distincts avec correspondance observée. Le maximum ajoute seulement les contenus dont aucune copie n'a été interrogée pour l'expression. Entre les bornes, le verdict reste `UNKNOWN`. Quand aucune expression n'est demandée, la liste des décisions reste vide. La citation M06 éventuelle appartient au chemin, pas à chacun des littéraux. Ni l'intégrité de l'avis ni la synthèse ne démontrent une autorité actuelle : M03 doit contrôler tentative, STOP et version à l'usage, puis traiter lui-même toute persistance ou fin.
+
+**Résultats :** [journal](SERVICE.log). RED ciblé sur la base sans l'option, puis 5 tests de la nouvelle option, 8 tests existants du pilote hors ligne et 5 tests de [composition](test_m04_service_findings.py) en plus des 9 du premier module. Pour ces 5 derniers, compléter la copie exacte ci-dessous par les fichiers [`m06_review.py`](https://github.com/fahimahmedb/JARVIS/blob/935578c49c64e07c9db7bff011ea911e77912f7f/jarvis/m06_review.py), [`dashboard.py`](https://github.com/fahimahmedb/JARVIS/blob/77a193d5800c20c5fa6354955ce5fc56cec89b55/jarvis/dashboard.py) et `jarvis/m04_findings.py`, conserver les outils de citation et leurs références de la base, et placer le test de composition à côté du témoin de profil. Même environnement Git local que ci-dessous, cible `-m unittest -v test_m04_service_findings`. Il vérifie le passage d'un Git synthétique sous un bail individuel au calcul puis au rendu d'un seul chemin, sans nouvelle lecture. L'identifiant de tentative de ce test est éphémère. Ce test n'atteste pas une fermeture de la tâche, sa persistance authentifiée, un iPhone réel, une exécution Hermes–Qwen ni une mission sur un projet de production.
+
+## Composant de lecture profilée en DEV
 
 Le module [`jarvis.m04_mission`](../../jarvis/m04_mission.py) remplace trois scripts de preuve par une API appelable. Il ne consulte pas de projet réel et ne crée ni bail ni tâche. Il distingue **document non interrogé**, **littéral absent** et **extraits de correspondances**. Les pages sont contrôlées avant les recherches. Le calcul refuse une demande trop grande au lieu de la tronquer ou de multiplier les groupes.
 
