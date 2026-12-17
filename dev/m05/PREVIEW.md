@@ -34,3 +34,13 @@ osascript -l JavaScript dev/m05/qa/webkit_macos.js
 [Script reproductible](qa/webkit_macos.js) · [reçu du banc](qa/webkit_macos_receipt.json). Les quatre vues figées ont passé 8 rendus, 18 cycles d’ouverture et de fermeture des rubriques et deux détections d’un débordement injecté. Le script contrôle les empreintes des fichiers lus, les largeurs et la taille des zones interactives.
 
 **Ce n’est pas une équivalence production.** Ni le tactile ni les comportements propres à Safari iOS ne sont validés, et le banc n’authentifie personne. Le paquet R3 demeure distinct. Quand le canal privé sera prêt, la recette finale minimale restera : ouvrir, dans Safari sur l’iPhone, un résultat de test transmis par JARVIS via ce canal, puis toucher une rubrique et vérifier qu’elle s’ouvre et reste lisible.
+
+### Passer les vues fraîchement générées dans le même banc
+
+```sh
+python3 -I -S -B dev/m05/qa/webkit_generated.py
+```
+
+La commande régénère les quatre vues dans l’environnement synthétique épinglé, puis teste leurs octets actuels, pas les captures historiques. Si le clone complet est sur une autre machine, produire le JSON synthétique avec `--emit`, puis le passer sur l’entrée standard de `osascript -l JavaScript dev/m05/qa/webkit_macos.js generated-json` sur macOS. Ni le canal privé ni les fichiers réels ne sont sollicités. Il faut Python 3 et les outils Git déjà disponibles, pas Xcode complet.
+
+[Reçu de la première recette fraîche](qa/webkit_generated_receipt.json) : 12 rendus à 320, 393 et 430 px CSS, 27 ouvertures/fermetures, aucun débordement ; 3 débordements témoins bien détectés. Un lot incomplet et un HTML modifié après génération sont refusés. Les 8 essais de référence sur captures restent verts.
