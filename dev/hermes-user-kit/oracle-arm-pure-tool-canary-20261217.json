@@ -1,0 +1,134 @@
+{
+  "schema": "JARVIS-M01-M02-ARM-PURE-TOOL-CANARY/1",
+  "date_utc": "2026-12-17",
+  "scope": "new independent unprivileged Oracle ARM single in-memory deterministic fixture tool",
+  "verdict": "PASS",
+  "owner_authorization_commit": "71a3e5131ae6d284d182632feb67651ac7646d68",
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "base_kit_commit": "51ac8cab3baf77e74dd34a9ce7d2b3877954cd13",
+  "runtime": "llama.cpp b11742/4c3c5810f ARM64",
+  "python": "3.14.9",
+  "profile": {
+    "model_streaming": false,
+    "tool_search": "off",
+    "environment_probe": false,
+    "parallel_tool_call_guidance": false,
+    "task_completion_guidance": false,
+    "reasoning": "off",
+    "jinja": true
+  },
+  "retry_limits": {
+    "hermes_nonstream_watchdog_seconds": 185,
+    "unix_transport_seconds": 195,
+    "sdk_seconds": 200,
+    "hermes_budget_seconds": 420,
+    "external_supervisor_seconds": 465,
+    "max_output_tokens_per_call": 128,
+    "actual_wire_requests": 2
+  },
+  "first_attempt": {
+    "status": "ABORTED_NONSTREAM_TIMEOUT",
+    "watchdog_seconds": 90,
+    "model_reached": true,
+    "first_native_tool_call_verified": false,
+    "supervisor_exit_code": 1,
+    "wall_seconds": 124.31,
+    "fixture_stopped": true
+  },
+  "second_attempt": {
+    "exit_code": 0,
+    "wall_seconds": 180.7,
+    "verified_reply_shapes": [
+      {
+        "content_bytes": 0,
+        "finish_reason": "tool_calls",
+        "native_tool_calls": 1,
+        "status": 200
+      },
+      {
+        "content_bytes": 49,
+        "finish_reason": "stop",
+        "native_tool_calls": 0,
+        "status": 200
+      }
+    ],
+    "supervisor_sha256": "f35b4fe37fcb2670ced178dd50fcc7ed62f51f94a7b528796a71f27ab0acfa24",
+    "variant_sha256": {
+      "hermes_tool_turn": "ba3f7a5b9bf1ec6d7db7954e1d5f37b543cd159e8713d551f34026da40ab173e",
+      "verified_unix_transport": "8643efe20a8689ce30ae4d36c22736e8c479be988b955d4cd5e43c90bea87a4d",
+      "native_tool_evidence": "01be23456b45d98fc982eeabf9b7533f1ef769bb141a1e2c3e96b54767b4a336"
+    },
+    "external_ip_sockets_blocked": true,
+    "model_used": true,
+    "native_actual_hermes": true,
+    "non_admin": true,
+    "process_terminated": true,
+    "proof": {
+      "identity": {
+        "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+        "private_socket_peer_matches_process": true,
+        "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+        "source": "direct Linux process/socket verification",
+        "verified_model_is_mapped_by_process": true
+      },
+      "native": {
+        "final_equals_tool_result": true,
+        "fixture_sha256": "8300e77ec3b1b5019770aa7a1ecbd09f7a7192db3ba20ccc978be96b37b99867",
+        "scope": "tool canary observations only",
+        "tool_calls": 1,
+        "wire_calls": 2,
+        "wire_sha256": [
+          [
+            "20d663a9dc8a2b235e6b696b7de3026e083da3530308f75faeb1a00ede93dd3a",
+            "e5a21fa17d433c46ba323cb04c1420a99cf7b434905fccd2b56696d7afd16e06"
+          ],
+          [
+            "b3af20dcdc2667c49d2e263e3d2f66ac0b29e8a9e090e3ab53dd8aa2538dfeee",
+            "fd0bfaada9366096fc66cf3f2dfd30a731f9c599f92a0d3e2cd94a3d27e35052"
+          ]
+        ]
+      },
+      "production_qualified": false,
+      "scope": "tool canary evidence, cleanup pending",
+      "server": {
+        "completed_tasks": 2,
+        "generations": [
+          {
+            "generated_tokens": 35,
+            "generation_ms": "6860.89",
+            "prompt_ms": "140394.22",
+            "prompt_tokens": 1962,
+            "slot": 0,
+            "task": 0,
+            "total_ms": "147255.11",
+            "truncated": false
+          },
+          {
+            "generated_tokens": 40,
+            "generation_ms": "7882.60",
+            "prompt_ms": "10091.80",
+            "prompt_tokens": 132,
+            "slot": 0,
+            "task": 39,
+            "total_ms": "17974.39",
+            "truncated": false
+          }
+        ],
+        "scope": "server generation observations only"
+      }
+    },
+    "restoration_or_production_validated": false,
+    "socket_removed": true,
+    "tool_canary": "PASS"
+  },
+  "cleanup_recheck": {
+    "utc": "2026-12-17T16:11:13Z",
+    "test_sockets": 0,
+    "llama_server_processes": 0,
+    "hermes_source_tracked_changes": 0
+  },
+  "legacy_launcher_or_c2_used": false,
+  "production_or_quant_changed": false,
+  "real_document_or_mobile_delivery_proven": false,
+  "notes": "The first successful response is an actual structured tool call. The same pinned process returned an exact final string only after Hermes executed the pure handler and sent its result in the second request. The inner receipt was captured before cleanup; the enclosing supervisor and independent postcheck attest cleanup after completion."
+}
