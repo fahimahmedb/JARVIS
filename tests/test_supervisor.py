@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 from jarvis.core import Store,Refusal,digest,canonical
-from jarvis.memory import GitMemory
+from jarvis.memory import DocumentGrant, GitMemory, document_page
 from jarvis.supervisor import Supervisor,cache_name,task_id,stage
 
 class Backend:
@@ -163,5 +163,250 @@ class SupervisorTests(unittest.TestCase):
                               (json.dumps({"origin":dict(old,commit="0"*40)}),ident))
         with self.assertRaisesRegex(Refusal,"ORIGIN"):
             self.store.provenance(ident)
+
+    def _document_grant(self, memory):
+        snap = memory.snapshot()
+        source = snap.tasks[0]
+        return DocumentGrant(memory.project, snap.commit,
+                             ((source.spec["name"], source.blob),))
+
+    def test_claim_document_scope_claims_only_grant_project_and_returns_callback(self):
+        alpha, _, _ = self.create("alpha", two=False)
+        beta, _, _ = self.create("beta", two=False)
+        first = Supervisor(self.store, [alpha])
+        self.assertEqual(first.admit_next()["status"], "ADMITTED")
+        supervisor = Supervisor(self.store, [alpha, beta])
+
+        # A valid beta grant cannot claim the pending alpha task.
+        self.assertIsNone(supervisor.claim_document_scope(self._document_grant(beta)))
+        self.assertEqual(self.store.status()["tasks"][0]["status"], "PENDING")
+
+        lease, callback = supervisor.claim_document_scope(self._document_grant(alpha))
+        self.assertEqual(lease["project"], "alpha")
+        self.assertTrue(callable(callback))
+        self.assertIs(callback(), True)
+
+        # The callback snapshots identity; caller mutation cannot retarget it.
+        lease["project"] = "beta"
+        self.assertIs(callback(), True)
+        self.store.stop("alpha")
+        self.assertIs(callback(), False)
+        self.store.stop("alpha", value=False)
+        self.assertIs(callback(), False)
+
+    def test_claim_document_scope_rejects_untrusted_grant_or_memory(self):
+        memory, _, _ = self.create("alpha", two=False)
+        supervisor = Supervisor(self.store, [memory])
+        self.assertEqual(supervisor.admit_next()["status"], "ADMITTED")
+
+        with self.assertRaisesRegex(Refusal, "DOCUMENT_CONTROLLER_CONFIG_INVALID"):
+            supervisor.claim_document_scope(object())
+        unknown = DocumentGrant("other", "0" * 40, (("evidence.txt", "1" * 40),))
+        with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECT_NOT_ADMITTED"):
+            supervisor.claim_document_scope(unknown)
+
+        class UnavailableMemory:
+            project = "alpha"
+        unavailable = Supervisor(self.store, [UnavailableMemory()])
+        with self.assertRaisesRegex(Refusal, "DOCUMENT_PROJECT_NOT_ADMITTED"):
+            unavailable.claim_document_scope(self._document_grant(memory))
+        self.assertEqual(self.store.status()["tasks"][0]["status"], "PENDING")
+
+    def test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop(self):
+        memory, _, _ = self.create("alpha", two=False)
+        supervisor = Supervisor(self.store, [memory])
+        grant = self._document_grant(memory)
+        self.assertIsNone(supervisor.claim_document_scope(grant))
+
+        self.assertEqual(supervisor.admit_next()["status"], "ADMITTED")
+        self.store.stop()
+        self.assertIsNone(supervisor.claim_document_scope(grant))
+
+
+    def _read_document_pages(self, memory, grant, claim):
+        lease, running = claim
+        self.assertIs(running(), True)
+        self.assertEqual(grant.project, memory.project)
+        self.assertEqual(grant.commit, memory.head())
+        self.assertEqual(len(grant.sources), 1)
+        doc = memory.read_document(grant, grant.sources[0][0])
+        return [document_page(doc, i) for i in range(max(1, len(doc.segments)))]
+
+    def test_cycle_document_single_claim_same_fence_and_fixture_receipt(self):
+        memory, _, _ = self.create("alpha", two=False)
+        supervisor = Supervisor(self.store, [memory])
+        seen = []
+        def read(grant, claim):
+            lease, running = claim
+            seen.append((dict(lease), running, grant))
+            return self._read_document_pages(memory, grant, claim)
+        with patch.object(self.store, "claim", wraps=self.store.claim) as claim_spy, \
+                patch.object(self.store, "finish", wraps=self.store.finish) as finish_spy:
+            result = supervisor.cycle(document_observer=read)
+        self.assertEqual(claim_spy.call_count, 1)
+        self.assertEqual(finish_spy.call_count, 1)
+        self.assertEqual(len(seen), 1)
+        lease, running, grant = seen[0]
+        self.assertEqual(finish_spy.call_args.args[0], lease)
+        self.assertEqual(result["execution"]["task_id"], lease["id"])
+        self.assertEqual(result["execution"]["status"], "DONE_VERIFIED")
+        self.assertEqual(result["document_observation"]["status"], "PAGES_VERIFIED")
+        self.assertEqual(grant.sources, (("evidence.txt", memory.snapshot().tasks[0].blob),))
+        self.assertIs(running(), False)
+        self.assertEqual(len(self.store.status()["receipts"]), 1)
+        self.assertEqual(self.store.db.execute("SELECT count(*) FROM events WHERE kind='LEASED'").fetchone()[0], 1)
+
+    def test_cycle_document_refuses_unbound_origin(self):
+        memory, _, specs = self.create("alpha", two=False)
+        spec = dict(specs[0])
+        spec["name"] = stage(self.cache, memory.snapshot().tasks[0])
+        self.store.submit("alpha", **spec)
+        with patch.object(memory, "read_document", side_effect=AssertionError("unexpected read")) as read:
+            result = Supervisor(self.store, [memory]).cycle(document_observer=lambda grant, claim: read(grant, grant.sources[0][0]))
+        self.assertEqual(read.call_count, 0)
+        self.assertEqual(result["document_observation"], {"status":"PRE_EFFECT_REFUSED","reason":"DOCUMENT_LEASE_ORIGIN_UNAVAILABLE"})
+        self.assertEqual(result["execution"]["reason"], "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED")
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_refuses_withdrawn_manifest(self):
+        memory, repo, _ = self.create("alpha", two=False)
+        supervisor = Supervisor(self.store, [memory])
+        self.assertEqual(supervisor.admit_next()["status"], "ADMITTED")
+        self.write_commit(repo, "alpha", [], "withdraw")
+        seen = []
+        result = supervisor.cycle(document_observer=lambda *args: seen.append(args))
+        self.assertEqual(seen, [])
+        self.assertEqual(result["document_observation"], {"status":"PRE_EFFECT_REFUSED","reason":"DOCUMENT_LEASE_ORIGIN_MISMATCH"})
+        self.assertEqual(result["execution"]["reason"], "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED")
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_wrong_page_cannot_credit_fixture(self):
+        memory, _, _ = self.create("alpha", two=False)
+        def wrong(grant, claim):
+            pages = self._read_document_pages(memory, grant, claim)
+            pages[0]["text"] = "X" + pages[0]["text"][1:]
+            return pages
+        result = Supervisor(self.store, [memory]).cycle(document_observer=wrong)
+        self.assertEqual(result["document_observation"], {"status":"REFUSED","reason":"DOCUMENT_COVERAGE_SEGMENT_HASH"})
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(result["execution"]["reason"], "PROPOSAL_MISMATCH")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_global_stop_prevents_observer(self):
+        memory, _, _ = self.create("alpha", two=False)
+        self.store.stop()
+        seen = []
+        result = Supervisor(self.store, [memory]).cycle(document_observer=lambda *args: seen.append(args))
+        self.assertEqual(seen, [])
+        self.assertEqual(result["execution"]["status"], "STOP")
+        self.assertEqual(result["document_observation"]["status"], "NOT_EXECUTED")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_stop_during_observation_fences_finish(self):
+        memory, _, _ = self.create("alpha", two=False)
+        seen = []
+        def stop_after_read(grant, claim):
+            proposal = self._read_document_pages(memory, grant, claim)
+            seen.append(claim[1])
+            self.store.stop("alpha")
+            self.assertIs(claim[1](), False)
+            return proposal
+        result = Supervisor(self.store, [memory]).cycle(document_observer=stop_after_read)
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(result["execution"]["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
+        task = self.store.status()["tasks"][0]
+        self.assertEqual(task["status"], "BLOCK")
+        self.assertEqual(task["generation"], 2)
+        self.assertEqual(len(seen), 1)
+        self.assertIs(seen[0](), False)
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_head_drift_after_observation_blocks(self):
+        memory, repo, specs = self.create("alpha", two=False)
+        def drift(grant, claim):
+            proposal = self._read_document_pages(memory, grant, claim)
+            self.write_commit(repo, "alpha", [], "withdraw during read")
+            return proposal
+        result = Supervisor(self.store, [memory]).cycle(document_observer=drift)
+        self.assertEqual(result["document_observation"], {"status":"REFUSED","reason":"CANONICAL_HEAD_DRIFT"})
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_invalid_observer_does_not_admit(self):
+        memory, _, _ = self.create("alpha", two=False)
+        with self.assertRaisesRegex(Refusal, "DOCUMENT_OBSERVER_INVALID"):
+            Supervisor(self.store, [memory]).cycle(document_observer=object())
+        self.assertEqual(self.store.status()["tasks"], [])
+
+    def test_cycle_document_observer_cannot_retarget_finish_lease(self):
+        memory, _, _ = self.create("alpha", two=False)
+        def mutate(grant, claim):
+            proposal = self._read_document_pages(memory, grant, claim)
+            claim[0]["owner"] = "other"
+            claim[0]["generation"] += 1
+            return proposal
+        result = Supervisor(self.store, [memory]).cycle(document_observer=mutate)
+        self.assertEqual(result["execution"]["status"], "DONE_VERIFIED")
+        self.assertEqual(self.store.status()["receipts"][0]["generation"], 1)
+
+    def test_cycle_document_plain_proposal_without_read_refused(self):
+        memory, _, _ = self.create("alpha", two=False)
+        with patch.object(memory, "read_document", side_effect=AssertionError("not a document read")) as read:
+            result = Supervisor(self.store, [memory]).cycle(document_observer=lambda *_: {
+                "result": 2, "source_sha256": digest(self.data), "source_bytes": len(self.data)})
+        self.assertEqual(read.call_count, 0)
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_incomplete_pages_refused(self):
+        self.data = b"a"*17000 + b"\n" + b"beta\n"
+        memory, _, _ = self.create("alpha", two=False)
+        def incomplete(grant, claim):
+            pages = self._read_document_pages(memory, grant, claim)
+            self.assertEqual(len(pages), 2)
+            return pages[:1]
+        result = Supervisor(self.store, [memory]).cycle(document_observer=incomplete)
+        self.assertEqual(result["document_observation"], {"status":"REFUSED","reason":"DOCUMENT_COVERAGE_COUNT"})
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_wrong_blob_refused(self):
+        memory, _, _ = self.create("alpha", two=False)
+        def wrong(grant, claim):
+            pages = self._read_document_pages(memory, grant, claim)
+            pages[0]["source_blob"] = "0"*40
+            return pages
+        result = Supervisor(self.store, [memory]).cycle(document_observer=wrong)
+        self.assertEqual(result["document_observation"], {"status":"REFUSED","reason":"DOCUMENT_COVERAGE_SCOPE"})
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_valid_pages_do_not_bypass_fixture_verification(self):
+        memory, _, _ = self.create("alpha", two=False)
+        def tamper(grant, claim):
+            pages = self._read_document_pages(memory, grant, claim)
+            (self.cache/claim[0]["input"]).write_bytes(b"changed")
+            return pages
+        result = Supervisor(self.store, [memory]).cycle(document_observer=tamper)
+        self.assertEqual(result["document_observation"]["status"], "PAGES_VERIFIED")
+        self.assertEqual(result["execution"]["status"], "BLOCK")
+        self.assertEqual(result["execution"]["reason"], "PROPOSAL_MISMATCH")
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_cycle_document_both_existing_fixture_operations(self):
+        memory, _, _ = self.create("alpha", two=True)
+        supervisor = Supervisor(self.store, [memory])
+        ops = []
+        def read(grant, claim):
+            ops.append(claim[0]["op"])
+            return self._read_document_pages(memory, grant, claim)
+        for _ in range(2):
+            result = supervisor.cycle(document_observer=read)
+            self.assertEqual(result["execution"]["status"], "DONE_VERIFIED")
+            self.assertEqual(result["document_observation"]["status"], "PAGES_VERIFIED")
+        self.assertEqual(ops, ["line_count", "sha256"])
+        self.assertEqual(len(self.store.status()["receipts"]), 2)
 
 if __name__=="__main__": unittest.main()

@@ -1,0 +1,35 @@
+1. Signature de Supervisor.cycle sur les postimages antérieures e73eb16.
+F
+======================================================================
+FAIL: test_existing_cycle_has_explicit_fixture_route (__main__.ServiceEntry.test_existing_cycle_has_explicit_fixture_route)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<string>", line 13, in test_existing_cycle_has_explicit_fixture_route
+AssertionError: 'fixture_mission' not found in mappingproxy(OrderedDict({'self': <Parameter "self">, 'document_observer': <Parameter "document_observer=None">}))
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+2. Double de registre du main, projection requise par le profil M04 (chemins de travail masqués).
+test_legacy_reader_pages_find_and_find_many (test_m04_projection_controller.ProjectionTests.test_legacy_reader_pages_find_and_find_many) ... ERROR
+
+======================================================================
+ERROR: test_legacy_reader_pages_find_and_find_many (test_m04_projection_controller.ProjectionTests.test_legacy_reader_pages_find_and_find_many)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_m04_projection_controller.py", line 84, in test_legacy_reader_pages_find_and_find_many
+    with self.bind(reader=self.memory.read_document):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "jarvis/hermes_document.py", line 326, in bind_document_tool
+    raise Refusal("NATIVE_DOCUMENT_CAS_UNAVAILABLE")
+jarvis.core.Refusal: NATIVE_DOCUMENT_CAS_UNAVAILABLE
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (errors=1)

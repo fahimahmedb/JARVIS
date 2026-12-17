@@ -4,7 +4,7 @@ import os
 import tempfile
 from pathlib import Path
 from .core import Store, Refusal, digest, canonical, read_fixture
-from .memory import GitMemory
+from .memory import DocumentGrant, GitMemory, verify_document_pages
 from .model import DeterministicBackend, validate_proposal
 
 def cache_name(spec):
@@ -53,14 +53,80 @@ class Supervisor:
         self.memories=tuple(memories)
         self.backend=backend if backend is not None else DeterministicBackend()
 
-    def admit_next(self):
+    def claim_document_scope(self, grant, *, owner="supervisor-worker", seconds=30.0,
+                             available=("local",)):
+        """Claim only within a trusted grant's project and return M04's guard.
+
+        Trusted in-process controller path only. The caller retains the exact
+        lease for renew/finish and passes only the callback to M04. Never expose
+        the grant, lease, or callback as model/tool arguments.
+        """
+        if type(grant) is not DocumentGrant:
+            raise Refusal("DOCUMENT_CONTROLLER_CONFIG_INVALID")
+        if not any(isinstance(memory, GitMemory) and memory.project == grant.project
+                   for memory in self.memories):
+            raise Refusal("DOCUMENT_PROJECT_NOT_ADMITTED")
+        lease = self.store.claim(owner, seconds=seconds, available=available,
+                                 allowed_projects=(grant.project,))
+        if lease is None:
+            return None
+        scope = self.store.scope_for_lease(lease, expected_project=grant.project)
+        return lease, scope.is_running
+
+    def document_scope_for_lease(self, lease):
+        """Derive a single-source synthetic grant from an already active lease.
+
+        Trusted in-process DEV path only; not a new admission or authorization.
+        The caller retains the original lease lifecycle and M04 callback contract.
+        """
+        if type(lease) is not dict:
+            raise Refusal("INVALID_LEASE_SCOPE")
+        scope = self.store.scope_for_lease(lease, expected_project=lease.get("project"))
+        memory = next((m for m in self.memories
+                       if isinstance(m, GitMemory) and m.project == scope.project), None)
+        if memory is None:
+            raise Refusal("DOCUMENT_PROJECT_NOT_ADMITTED")
+        origin = self.store.provenance(scope.task_id)
+        if origin is None:
+            raise Refusal("DOCUMENT_LEASE_ORIGIN_UNAVAILABLE")
+        snap = memory.snapshot()
+        matches = [source for source in snap.tasks
+                   if task_id(snap.project, source.spec) == scope.task_id
+                   and origin_for(snap, source) == origin]
+        if len(matches) != 1:
+            raise Refusal("DOCUMENT_LEASE_ORIGIN_MISMATCH")
+        source = matches[0]
+        grant = DocumentGrant(scope.project, snap.commit,
+                              ((source.spec["name"], source.blob),))
+        memory.assert_current(snap)
+        if not scope.is_running():
+            raise Refusal("STALE_OR_STOPPED_LEASE")
+        return grant, (lease, scope.is_running)
+
+    def admit_next(self, *, _allowed_projects=None, _available=None):
         state=self.store.status()
         if state["global_stop"]:
             return {"status":"STOP","blocks":[]}
         projects={p["id"]:p for p in state["projects"]}
         existing={t["id"]:t for t in state["tasks"]}
-        if any(t["status"] in {"PENDING","LEASED"} and not projects[t["project"]]["stopped"] for t in existing.values()):
-            return {"status":"EXISTING_WORK","blocks":[]}
+        # Document-only: carry durable, unresolved dispositions into this snapshot.
+        # They are not candidates and never authorize a retry, even after RESUME.
+        unresolved = {}
+        if _allowed_projects is not None and _available is not None:
+            unresolved = {
+                t["id"]: {"project": t["project"], "task_id": t["id"], "reason": t["reason"]}
+                for t in existing.values()
+                if t["status"] == "BLOCK" and t["reason"] in {
+                    "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED", "STOP_EFFECT_OUTCOME_UNKNOWN",
+                    "DOCUMENT_BUNDLE_CITATION_REQUIRED", "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN",
+                    "DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN", "DOCUMENT_REVIEW_PRE_EFFECT_REFUSED"}
+                and t["project"] in _allowed_projects and t["capability"] in _available
+                and not projects[t["project"]]["stopped"]
+            }
+        if any(t["status"] in {"PENDING","LEASED"} and not projects[t["project"]]["stopped"]
+               and (_allowed_projects is None or t["project"] in _allowed_projects)
+               and (_available is None or t["capability"] in _available) for t in existing.values()):
+            return {"status":"EXISTING_WORK","blocks":list(unresolved.values())}
         candidates=[]
         blocks=[]
         for memory in self.memories:
@@ -74,6 +140,8 @@ class Supervisor:
                 continue
             for source in snap.tasks:
                 spec=source.spec
+                if _available is not None and spec["capability"] not in _available:
+                    continue
                 ident=task_id(snap.project,spec)
                 origin=origin_for(snap,source)
                 old=existing.get(ident)
@@ -81,10 +149,12 @@ class Supervisor:
                     old_origin=self.store.provenance(ident)
                     if (old["expected"]!=canonical(spec["expected"]) or old["capability"]!=spec["capability"]
                         or old_origin is None or any(old_origin.get(k)!=origin[k] for k in ("kind","source_name","source_sha","source_blob"))):
+                        unresolved.pop(ident, None)  # Keep the more specific conflict only.
                         blocks.append({"project":memory.project,"reason":"CONFLICTING_EXISTING_ADMISSION","task_id":ident})
                     continue
                 rank=(project["last_served"],-spec["priority"])
                 candidates.append((rank,ident,memory,snap,source))
+        blocks.extend(unresolved.values())
         if not candidates:
             return {"status":"BLOCK" if blocks else "IDLE_NO_ADMISSIBLE_WORK","blocks":blocks}
         candidates.sort(key=lambda x:(x[0],x[1]))
@@ -110,8 +180,77 @@ class Supervisor:
             raise Refusal("TASK_ID_MISMATCH")
         return {"status":"ADMITTED" if result["status"]=="PENDING" else result["status"],"task_id":ident,"origin":origin_for(snap,source),"blocks":blocks}
 
-    def cycle(self):
-        admission=self.admit_next()
+    def _prepare_document_claim(self, lease, observer):
+        """Trusted synthetic preparation; no reader invocation here."""
+        grant, claim = self.document_scope_for_lease(lease)
+        memory = next(m for m in self.memories
+                      if isinstance(m, GitMemory) and m.project == grant.project)
+        _, running = claim
+        expected_sha, expected_op = lease["source_sha"], lease["op"]
+        if memory.head() != grant.commit or running() is not True:
+            raise Refusal("DOCUMENT_SCOPE_REVOKED")
+
+        def read():
+            if running() is not True:
+                raise Refusal("DOCUMENT_SCOPE_REVOKED")
+            pages = observer(grant, claim)
+            if running() is not True:
+                raise Refusal("DOCUMENT_SCOPE_REVOKED")
+            doc = verify_document_pages(grant, grant.sources[0][0], pages)
+            raw = b"".join(segment.text.encode("utf-8") for segment in doc.segments)
+            if doc.sha256 != expected_sha:
+                raise Refusal("DOCUMENT_SOURCE_HASH_MISMATCH")
+            if memory.head() != grant.commit:
+                raise Refusal("CANONICAL_HEAD_DRIFT")
+            if running() is not True:
+                raise Refusal("DOCUMENT_SCOPE_REVOKED")
+            result = doc.sha256 if expected_op == "sha256" else len(raw.splitlines())
+            return {"result": result, "source_sha256": doc.sha256, "source_bytes": doc.size}
+        return read
+
+    def cycle(self, *, document_observer=None, fixture_mission=None):
+        """Bounded synthetic cycle; optional trusted document observation.
+
+        No document observer is configured by the default/native runtime path.
+        The observer returns complete ordered document pages, not an asserted
+        result. Existing coverage verification reconstructs the pinned bytes;
+        Store.finish independently reobserves the local fixture. Neither proves
+        native transport authenticity or a real document mission.
+        """
+        if fixture_mission is not None:
+            if document_observer is not None:
+                raise Refusal("DOCUMENT_ROUTE_CONFLICT")
+            from .document_service import run_fixture_cycle
+            return run_fixture_cycle(self, fixture_mission)
+        if document_observer is not None and not callable(document_observer):
+            raise Refusal("DOCUMENT_OBSERVER_INVALID")
+        allowed_projects = tuple(m.project for m in self.memories) if document_observer is not None else None
+        available = ("local",)
+        admission = (self.admit_next() if allowed_projects is None else
+                     self.admit_next(_allowed_projects=allowed_projects, _available=available))
         # A failed plan never creates work. Already-admitted work stays under Store control.
-        execution=self.store.run_once(owner="supervisor-worker")
-        return {"admission":admission,"execution":execution}
+        if document_observer is None:
+            execution=self.store.run_once(owner="supervisor-worker")
+            return {"admission":admission,"execution":execution}
+        detail = {"status": "NOT_EXECUTED"}
+        def prepare_claim(lease):
+            try:
+                read = self._prepare_document_claim(lease, document_observer)
+            except (Refusal, OSError, ValueError, TypeError) as exc:
+                detail.update(status="PRE_EFFECT_REFUSED", reason=str(exc))
+                raise
+            def observe_claim():
+                try:
+                    proposal = read()
+                except Refusal as exc:
+                    detail.update(status="REFUSED", reason=str(exc))
+                    raise
+                except (OSError, ValueError, TypeError) as exc:
+                    detail.update(status="REFUSED", reason="DOCUMENT_OBSERVATION_REFUSED")
+                    raise Refusal("DOCUMENT_OBSERVATION_REFUSED") from exc
+                detail.update(status="PAGES_VERIFIED")
+                return proposal
+            return observe_claim
+        execution = self.store.run_once(owner="supervisor-worker", available=available, _prepare_claim=prepare_claim,
+                                        _allowed_projects=allowed_projects)
+        return {"admission":admission,"execution":execution,"document_observation":detail}

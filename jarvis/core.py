@@ -7,7 +7,9 @@ import stat
 import re
 import sqlite3
 import time
+import threading
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +32,15 @@ PRAGMA user_version=1;
 OPS = {"sha256", "line_count"}
 CAPS = {"local", "mac"}
 MAX_ATTEMPTS = 3
+_D04_BOUND = "D04_FIXTURE_BUNDLE_BOUND"
+_D04_ATTEMPT = "D04_FIXTURE_ATTEMPT"
+_D04_REVIEW = "D04_FIXTURE_REVIEWED"
+_D04_RENDER = "D04_FIXTURE_RENDERED"
+_D04_LOCAL = "D04_DEV_LOCAL_CHECK_ONLY"
+_D04_MARKERS = (_D04_ATTEMPT, _D04_BOUND, _D04_REVIEW, _D04_RENDER)
+_D04_ROW_INTENT = "D04_FIXTURE_BOUND_REQUIRES_RECONCILIATION"
+_D04_AMBIGUOUS = "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN"
+_D04_CITATION_REQUIRED = "DOCUMENT_BUNDLE_CITATION_REQUIRED"
 MAX_BYTES = 1024 * 1024
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\Z")
 
@@ -44,6 +55,27 @@ def digest(data: bytes) -> str:
 
 class Refusal(RuntimeError):
     pass
+
+
+@dataclass(frozen=True)
+class LeaseScope:
+    """Typed, in-process project scope backed by one exact active lease."""
+
+    _store: Any
+    task_id: str
+    project: str
+    _owner: str
+    _generation: int
+
+    def is_running(self) -> bool:
+        try:
+            row = self._store._scope_active(
+                {"id": self.task_id, "owner": self._owner, "generation": self._generation},
+                time.time(),
+            )
+        except Refusal:
+            return False
+        return row["project"] == self.project
 
 
 def read_fixture(root: Path, name: str) -> bytes:
@@ -83,6 +115,17 @@ class Store:
             # Refuse to overwrite any existing state.
             self.path.parent.mkdir(parents=True, exist_ok=True)
             self.path.touch(mode=0o600, exist_ok=False)
+        # No restored database, even an intact older snapshot, grants a fresh
+        # multi-document dispatch. Ordinary queue and archive reads are separate.
+        self._created_here = create is True
+        self._scope_path = self.path.resolve(strict=True)
+        scope_stat = self._scope_path.stat(follow_symlinks=False)
+        self._scope_identity = (scope_stat.st_dev, scope_stat.st_ino)
+        self._scope_gate = threading.RLock()
+        self._scope_db = None
+        self._scope_closed = False
+        self._scope_invalid = False
+        self._scope_tx_active = False
         self.db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         try:
@@ -123,15 +166,23 @@ class Store:
                     valid = False
                 if not valid:
                     raise Refusal("RECEIPT_EVIDENCE_INVARIANT_FAILURE")
-            for row in self.db.execute("SELECT id FROM tasks"):
+            for row in self.db.execute("SELECT id,reason,status FROM tasks"):
                 self.provenance(row["id"])
+                if row["status"] == "DONE_VERIFIED" and self._d04_fixture_bound(row):
+                    from .document_service import verify_local_archive
+                    verify_local_archive(self, row["id"])
 
         except BaseException:
             self.db.close()
             raise
 
     def close(self):
-        self.db.close()
+        with self._scope_gate:
+            self.db.close()
+            self._scope_closed = True
+            if self._scope_db is not None:
+                self._scope_db.close()
+                self._scope_db = None
 
     def __enter__(self):
         return self
@@ -141,13 +192,17 @@ class Store:
 
     @contextmanager
     def tx(self):
-        self.db.execute("BEGIN IMMEDIATE")
-        try:
-            yield
-            self.db.execute("COMMIT")
-        except BaseException:
-            self.db.execute("ROLLBACK")
-            raise
+        with self._scope_gate:
+            self.db.execute("BEGIN IMMEDIATE")
+            self._scope_tx_active = True
+            try:
+                yield
+                self.db.execute("COMMIT")
+            except BaseException:
+                self.db.execute("ROLLBACK")
+                raise
+            finally:
+                self._scope_tx_active = False
 
     def event(self, kind, task_id=None, **detail):
         self.db.execute("INSERT INTO events(at,kind,task_id,detail) VALUES(?,?,?,?)",
@@ -228,8 +283,9 @@ class Store:
                 self.db.execute("UPDATE projects SET stopped=? WHERE id=?", (int(value), project))
                 where, args = " AND project=?", (project,)
             if value:
-                # A stale worker cannot finalize after STOP, even after resume.
-                self.db.execute("UPDATE tasks SET status='PENDING', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_REVOKED' WHERE status='LEASED'" + where, args)
+                # A lease may already have produced an external effect without a durable receipt.
+                # Quarantine it; RESUME must not automatically retry an ambiguous effect.
+                self.db.execute("UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_EFFECT_OUTCOME_UNKNOWN' WHERE status='LEASED'" + where, args)
             self.event("STOP" if value else "RESUME", project=project)
 
     def unpark(self, capability):
@@ -240,10 +296,31 @@ class Store:
             self.event("CAPABILITY_RESTORED", count=n, capability=capability)
         return n
 
-    def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None):
+    def _d04_fixture_bound(self, row):
+        # Either surviving local marker forbids ordinary credit/replay; neither
+        # is a trusted approval. This cannot identify an older complete snapshot.
+        return row["reason"] in (_D04_ROW_INTENT, _D04_LOCAL) or self.db.execute(
+            "SELECT 1 FROM events WHERE task_id=? AND kind IN (?,?,?,?) LIMIT 1",
+            (row["id"], *_D04_MARKERS)).fetchone() is not None
+
+    def _quarantine_d04_fixture(self, row):
+        self.db.execute("UPDATE tasks SET generation=generation+1 WHERE id=?", (row["id"],))
+        self._terminal({"id": row["id"], "generation": row["generation"]+1},
+                       "BLOCK", _D04_AMBIGUOUS)
+
+    def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None,
+              _required_task_id=None, _fixture_attempt=None):
+        if _fixture_attempt is not None and (not self._created_here or _required_task_id is None
+                or type(_fixture_attempt) is not str
+                or re.fullmatch(r"[a-f0-9]{64}", _fixture_attempt) is None):
+            raise Refusal("INVALID_DOCUMENT_ATTEMPT")
         if not SAFE_NAME.fullmatch(owner) or not 0 < seconds <= 3600 or not set(available) <= CAPS:
             raise Refusal("INVALID_LEASE")
         scoped=allowed_projects is not None
+        if _required_task_id is not None and (not scoped
+                or type(_required_task_id) is not str
+                or re.fullmatch(r"[a-f0-9]{64}", _required_task_id) is None):
+            raise Refusal("INVALID_REQUIRED_TASK")
         if scoped:
             if not isinstance(allowed_projects,(tuple,list,frozenset)) or not 1<=len(allowed_projects)<=10 or not all(isinstance(p,str) and SAFE_NAME.fullmatch(p) for p in allowed_projects) or not available:
                 raise Refusal("INVALID_WORKER_SCOPE")
@@ -260,11 +337,24 @@ class Store:
             now = time.time() if now is None else now
             if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
                 return None
-            expired = self.db.execute("SELECT id,attempts FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+selection_args).fetchall()
+            expired = self.db.execute("SELECT id,attempts,generation,reason FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+selection_args).fetchall()
             for row in expired:
+                if self._d04_fixture_bound(row):
+                    self._quarantine_d04_fixture(row)
+                    continue
                 status = "BLOCK" if row["attempts"] >= MAX_ATTEMPTS else "PENDING"
                 self.db.execute("UPDATE tasks SET status=?, owner=NULL, lease_until=NULL, reason='LEASE_EXPIRED' WHERE id=?", (status, row["id"]))
                 self.event("LEASE_EXPIRED", row["id"], next=status)
+            # An interrupted or older candidate may have already reaped a bound
+            # row back to PENDING. Quarantine it before it can be selected again.
+            pending_bound = self.db.execute(
+                """SELECT id,generation FROM tasks WHERE status='PENDING'"""+project_where+"""
+                   AND EXISTS (SELECT 1 FROM projects p WHERE p.id=tasks.project AND p.stopped=0)
+                   AND (reason IN (?,?) OR EXISTS (
+                        SELECT 1 FROM events e WHERE e.task_id=tasks.id AND e.kind IN (?,?,?,?)))
+                """, selection_args+(_D04_ROW_INTENT,_D04_LOCAL,*_D04_MARKERS)).fetchall()
+            for row in pending_bound:
+                self._quarantine_d04_fixture(row)
             if not scoped:
                 unavailable = self.db.execute("SELECT t.id,t.capability FROM tasks t JOIN projects p ON t.project=p.id WHERE t.status='PENDING' AND p.stopped=0").fetchall()
                 for row in unavailable:
@@ -275,6 +365,10 @@ class Store:
                 SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
                 WHERE t.status='PENDING' AND p.stopped=0
             """+selection_where+" ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1",selection_args).fetchone()
+            # This is compare-and-claim, not an override of the fair selector.
+            # Refusal rolls back any expiry/park work from this attempt.
+            if _required_task_id is not None and (row is None or row["id"] != _required_task_id):
+                raise Refusal("DOCUMENT_PLAN_NOT_NEXT")
             if row is None:
                 return None
             self.db.execute("UPDATE control SET seq=seq+1 WHERE id=1")
@@ -282,12 +376,24 @@ class Store:
             self.db.execute("UPDATE projects SET last_served=? WHERE id=?", (seq, row["project"]))
             self.db.execute("UPDATE tasks SET status='LEASED',owner=?,generation=generation+1,lease_until=?,attempts=attempts+1,reason=NULL WHERE id=?",
                             (owner, now+seconds, row["id"]))
+            if _fixture_attempt is not None:
+                if row["attempts"] or row["generation"] or row["reason"] is not None:
+                    raise Refusal("DOCUMENT_PLAN_NOT_NEXT")
+                self.db.execute("UPDATE tasks SET reason=? WHERE id=?", (_D04_ROW_INTENT, row["id"]))
             result = dict(self.db.execute("SELECT * FROM tasks WHERE id=?", (row["id"],)).fetchone())
             self.event("LEASED", row["id"], owner=owner, generation=result["generation"])
+            if _fixture_attempt is not None:
+                # A crash even before bind must not cause an ordinary retry.
+                self.event(_D04_ATTEMPT, row["id"], project=row["project"], owner=owner,
+                           generation=result["generation"], attempt_id=_fixture_attempt)
             return result
 
     def _active(self, lease, now):
-        row = self.db.execute("""
+        return self._active_on(self.db, lease, now)
+
+    @staticmethod
+    def _active_on(db, lease, now):
+        row = db.execute("""
             SELECT t.*,p.stopped AS project_stop,c.stopped AS global_stop
             FROM tasks t JOIN projects p ON t.project=p.id CROSS JOIN control c WHERE t.id=?
         """, (lease["id"],)).fetchone()
@@ -296,6 +402,87 @@ class Store:
                 or row["project_stop"] or row["global_stop"]):
             raise Refusal("STALE_OR_STOPPED_LEASE")
         return row
+
+    def _scope_file_matches(self):
+        try:
+            st = self._scope_path.stat(follow_symlinks=False)
+            return stat.S_ISREG(st.st_mode) and (st.st_dev, st.st_ino) == self._scope_identity
+        except OSError:
+            return False
+
+    def _scope_file_guard(self):
+        if self._scope_invalid or not self._scope_file_matches():
+            self._scope_invalid = True
+            raise Refusal("LEASE_SCOPE_DATABASE_IDENTITY")
+
+    def _open_scope_reader(self):
+        # Only the read-only connection is shared; all access is serialized by
+        # _scope_gate. The original writer remains thread-affine.
+        self._scope_file_guard()
+        if sqlite3.threadsafety != 3:
+            raise Refusal("LEASE_SCOPE_SQLITE_THREAD_MODE")
+        if self._scope_db is None:
+            reader = None
+            try:
+                reader = sqlite3.connect(
+                    self._scope_path.as_uri() + "?mode=ro", uri=True,
+                    timeout=0, isolation_level=None, check_same_thread=False,
+                )
+                reader.row_factory = sqlite3.Row
+                reader.execute("PRAGMA query_only=ON")
+                self._scope_file_guard()
+                self._scope_db = reader
+            except BaseException:
+                if reader is not None:
+                    reader.close()
+                raise
+
+    def _scope_active(self, lease, now):
+        if not self._scope_gate.acquire(blocking=False):
+            raise Refusal("LEASE_SCOPE_BUSY")
+        try:
+            if self._scope_closed or self._scope_tx_active or self._scope_db is None:
+                raise Refusal("LEASE_SCOPE_UNAVAILABLE")
+            self._scope_file_guard()
+            # No transaction or cursor persists across polls.
+            row = self._active_on(self._scope_db, lease, now)
+            self._scope_file_guard()
+            if row["lease_until"] <= time.time():
+                raise Refusal("STALE_OR_STOPPED_LEASE")
+            return row
+        except (sqlite3.Error, OSError) as exc:
+            raise Refusal("LEASE_SCOPE_UNAVAILABLE") from exc
+        finally:
+            self._scope_gate.release()
+
+    def scope_for_lease(self, lease, expected_project: str) -> LeaseScope:
+        """Bind an active claim to a trusted expected project and expose a fail-closed poll."""
+        if (
+            type(lease) is not dict
+            or not isinstance(lease.get("id"), str)
+            or not re.fullmatch(r"[a-f0-9]{64}", lease["id"])
+            or not isinstance(lease.get("project"), str)
+            or not SAFE_NAME.fullmatch(lease["project"])
+            or not isinstance(lease.get("owner"), str)
+            or not SAFE_NAME.fullmatch(lease["owner"])
+            or type(lease.get("generation")) is not int
+            or lease["generation"] < 1
+            or not isinstance(expected_project, str)
+            or not SAFE_NAME.fullmatch(expected_project)
+        ):
+            raise Refusal("INVALID_LEASE_SCOPE")
+        row = self._active(lease, time.time())
+        if row["project"] != lease["project"] or row["project"] != expected_project:
+            raise Refusal("M03_SCOPE_GRANT_MISMATCH")
+        with self._scope_gate:
+            if self._scope_closed or self._scope_tx_active or self.db.in_transaction:
+                raise Refusal("LEASE_SCOPE_UNAVAILABLE")
+            try:
+                self._open_scope_reader()
+                self._scope_active(lease, time.time())
+            except (sqlite3.Error, OSError) as exc:
+                raise Refusal("LEASE_SCOPE_UNAVAILABLE") from exc
+        return LeaseScope(self, row["id"], row["project"], row["owner"], row["generation"])
 
     def renew(self, lease, seconds=30.0, *, now=None):
         if not 0 < seconds <= 3600:
@@ -315,9 +502,18 @@ class Store:
         self.event(state, row["id"], reason=reason, generation=row["generation"])
         return {"status": state, "task_id": row["id"], "reason": reason}
 
-    def finish(self, lease, proposal, *, now=None):
+    def finish(self, lease, proposal, *, now=None, _reviewed=None):
         with self.tx():
             row = self._active(lease, time.time() if now is None else now)
+            # Only a consumed, independently reviewed fixture can release its
+            # original local check. An ordinary proposal can never stand in.
+            if _reviewed is not None:
+                from .document_service import _Attempt
+                if type(_reviewed) is not _Attempt or now is not None:
+                    raise Refusal(_D04_CITATION_REQUIRED)
+                _reviewed.assert_locked(self, lease)
+            elif self._d04_fixture_bound(row):
+                return self._terminal(row, "BLOCK", _D04_CITATION_REQUIRED)
             try:
                 actual = observe(self.fixtures, row["op"], row["input"])
             except (Refusal, OSError):
@@ -335,17 +531,82 @@ class Store:
             if now is None:
                 self._active(lease, time.time())
             evidence = {"op": row["op"], "input": row["input"], "expected": json.loads(row["expected"]), **actual}
+            if _reviewed is not None:
+                _reviewed.archive_locked(self, lease, evidence)
+                self._active(lease, time.time())
+                return self._terminal(row, "DONE_VERIFIED", _D04_LOCAL, evidence)
             return self._terminal(row, "DONE_VERIFIED", None, evidence)
 
-    def run_once(self, owner="local-worker", available=("local",)):
-        lease = self.claim(owner, available=available)
+    def run_once(self, owner="local-worker", available=("local",), *, _prepare_claim=None,
+                 _allowed_projects=None, _required_task_id=None, _service=None):
+        if _service is not None:
+            from .document_service import _Attempt
+            if (type(_service) is not _Attempt or _prepare_claim is not None
+                    or _required_task_id is None or _allowed_projects is None):
+                raise Refusal("INVALID_DOCUMENT_ATTEMPT")
+            _service.ready(self, owner, _required_task_id)
+        if _prepare_claim is not None and not callable(_prepare_claim):
+            raise Refusal("DOCUMENT_OBSERVER_INVALID")
+        if _required_task_id is not None and ((_prepare_claim is None and _service is None)
+                                              or _allowed_projects is None):
+            raise Refusal("INVALID_REQUIRED_TASK")
+        try:
+            if _required_task_id is not None:
+                kwargs = {} if _service is None else {"_fixture_attempt": _service.attempt_id}
+                lease = self.claim(owner, available=available, allowed_projects=_allowed_projects,
+                                   _required_task_id=_required_task_id, **kwargs)
+            else:
+                lease = (self.claim(owner, available=available) if _allowed_projects is None else
+                         self.claim(owner, available=available, allowed_projects=_allowed_projects))
+        except Refusal as exc:
+            if _required_task_id is None or str(exc) != "DOCUMENT_PLAN_NOT_NEXT":
+                raise
+            return {"status": "DEFERRED_DOCUMENT_PLAN_NOT_NEXT", "task_id": _required_task_id}
         if lease is None:
             return {"status": "STOP" if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0] else "IDLE_NO_ADMISSIBLE_WORK"}
         try:
-            proposal = observe(self.fixtures, lease["op"], lease["input"])
-        except (Refusal, OSError):
-            proposal = None
-        return self.finish(lease, proposal)
+            if _service is not None:
+                return _service.consume(lease)
+            if _prepare_claim is None:
+                try:
+                    proposal = observe(self.fixtures, lease["op"], lease["input"])
+                except (Refusal, OSError):
+                    proposal = None
+            else:
+                try:
+                    observer = _prepare_claim(dict(lease))
+                    if not callable(observer):
+                        raise Refusal("DOCUMENT_OBSERVER_INVALID")
+                except (Refusal, OSError, ValueError, TypeError):
+                    # Only the trusted preparation phase can attest no observer was invoked.
+                    with self.tx():
+                        row = self._active(lease, time.time())
+                        if row["project"] != lease["project"]:
+                            raise Refusal("M03_SCOPE_GRANT_MISMATCH")
+                        return self._terminal(row, "BLOCK", "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED")
+                try:
+                    proposal = observer()
+                except (Refusal, OSError):
+                    proposal = None
+            return self.finish(lease, proposal)
+        except Refusal as exc:
+            if str(exc) != "STALE_OR_STOPPED_LEASE":
+                raise
+            # STOP or an expired D04 binding may have quarantined this exact lease.
+            # Report only the already-persisted outcome; never finish or retry it.
+            row = self.db.execute("""
+                SELECT t.status,t.reason,t.generation,t.owner,t.lease_until,
+                       c.stopped AS global_stop
+                FROM tasks t CROSS JOIN control c
+                WHERE t.id=? AND c.id=1
+            """, (lease["id"],)).fetchone()
+            if (row is None or row["status"] != "BLOCK"
+                    or row["reason"] not in {"STOP_EFFECT_OUTCOME_UNKNOWN", _D04_AMBIGUOUS}
+                    or row["generation"] != lease["generation"] + 1
+                    or row["owner"] is not None or row["lease_until"] is not None):
+                raise
+            return {"status": "STOP" if row["global_stop"] else "BLOCK",
+                    "task_id": lease["id"], "reason": row["reason"]}
 
     def simulate_quota(self, units):
         # Test-only accounting. This does not grant network access.

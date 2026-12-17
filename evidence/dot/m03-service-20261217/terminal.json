@@ -1,0 +1,225 @@
+{
+  "brief": {
+    "attempt_id": "07f81ccf0af9a5e35ac92980e80791900ae67ab2ea1ab4d741d2ae4bc596f185",
+    "authority_granted": false,
+    "commit": "98c75a6fc237ce70d589f29ca2c8e6904d03697b",
+    "current_authority": "NOT_ESTABLISHED",
+    "distinct_contents": 2,
+    "findings": [
+      {
+        "absent_paths": [],
+        "lower_bound": 2,
+        "matching_paths": [
+          "docs/a.txt",
+          "evidence/b.txt",
+          "brief.txt"
+        ],
+        "next_check": "READ_CONTEXT_BEFORE_SEMANTIC_USE",
+        "not_requested_paths": [],
+        "query": "proof",
+        "references": [
+          {
+            "blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+            "lines_omitted": 0,
+            "lines_shown": [
+              1
+            ],
+            "matching_lines": 1,
+            "path": "docs/a.txt",
+            "source_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99"
+          },
+          {
+            "blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+            "lines_omitted": 0,
+            "lines_shown": [
+              1
+            ],
+            "matching_lines": 1,
+            "path": "evidence/b.txt",
+            "source_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99"
+          },
+          {
+            "blob": "82111b85fcefb68ddc4f6411cb77e7bf31cecb0f",
+            "lines_omitted": 0,
+            "lines_shown": [
+              1
+            ],
+            "matching_lines": 1,
+            "path": "brief.txt",
+            "source_sha256": "675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010"
+          }
+        ],
+        "summary_fr": "Seuil atteint. Contenus distincts observés : 2. Relire les passages avant de conclure.",
+        "upper_bound": 2,
+        "verdict": "MET"
+      },
+      {
+        "absent_paths": [],
+        "lower_bound": 1,
+        "matching_paths": [
+          "docs/a.txt",
+          "evidence/b.txt"
+        ],
+        "next_check": "MISSING_DISTINCT_CONTENT_CHECKS",
+        "not_requested_paths": [
+          "brief.txt"
+        ],
+        "query": "alpha",
+        "references": [
+          {
+            "blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+            "lines_omitted": 0,
+            "lines_shown": [
+              1
+            ],
+            "matching_lines": 1,
+            "path": "docs/a.txt",
+            "source_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99"
+          },
+          {
+            "blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+            "lines_omitted": 0,
+            "lines_shown": [
+              1
+            ],
+            "matching_lines": 1,
+            "path": "evidence/b.txt",
+            "source_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99"
+          }
+        ],
+        "summary_fr": "Indéterminé : entre 1 et 2 contenus. Une partie de la sélection reste à vérifier.",
+        "upper_bound": 2,
+        "verdict": "UNKNOWN"
+      },
+      {
+        "absent_paths": [
+          "docs/a.txt"
+        ],
+        "lower_bound": 1,
+        "matching_paths": [
+          "brief.txt"
+        ],
+        "next_check": "DO_NOT_TREAT_AS_SUFFICIENT_SUPPORT",
+        "not_requested_paths": [
+          "evidence/b.txt"
+        ],
+        "query": "gamma",
+        "references": [
+          {
+            "blob": "82111b85fcefb68ddc4f6411cb77e7bf31cecb0f",
+            "lines_omitted": 0,
+            "lines_shown": [
+              1
+            ],
+            "matching_lines": 1,
+            "path": "brief.txt",
+            "source_sha256": "675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010"
+          }
+        ],
+        "summary_fr": "Seuil non atteint. Nombre maximal de contenus distincts : 1. Seuil : 2.",
+        "upper_bound": 1,
+        "verdict": "BELOW"
+      },
+      {
+        "absent_paths": [
+          "docs/a.txt",
+          "brief.txt"
+        ],
+        "lower_bound": 0,
+        "matching_paths": [],
+        "next_check": "DO_NOT_TREAT_AS_SUFFICIENT_SUPPORT",
+        "not_requested_paths": [
+          "evidence/b.txt"
+        ],
+        "query": "delta",
+        "references": [],
+        "summary_fr": "Aucune correspondance exacte. Une autre formulation reste possible.",
+        "upper_bound": 0,
+        "verdict": "BELOW"
+      }
+    ],
+    "independence": "UNKNOWN",
+    "minimum_distinct_contents": 2,
+    "objective_version": 1,
+    "path_reviews": [
+      {
+        "citation_sha256": "1b11fb75d6811e4a93216853451ec49813bfbaef796249075e73821d9afcabef",
+        "path": "docs/a.txt",
+        "status": "BOUND_TEXT_ONLY"
+      },
+      {
+        "citation_sha256": "370aebf6e41e00dca8d3aea48cc512c8168c27a38932374eb25318e3834b5c6c",
+        "path": "evidence/b.txt",
+        "status": "BOUND_TEXT_ONLY"
+      },
+      {
+        "citation_sha256": "b3b11ad51653c4770964aeac79fac3eae88773e0978be889880affd9b22a2fa8",
+        "path": "brief.txt",
+        "status": "BOUND_TEXT_ONLY"
+      }
+    ],
+    "paths": 3,
+    "profiled_fence_sha256": "a7f9804e4ed0bb11601fe9b337e35afe94c668ad732aa76f7c0e95505213254a",
+    "project": "alpha",
+    "request_digest": "c36734d25e327289ea4253feb312e34ac030f6242e0ddb09b8d540a2ce6722b4",
+    "review": "DEV_TEXT_REVIEWED",
+    "review_sha256": "5a029f4429e77581457c3718b486de69dff9cc3ed9587a027c46a2fa15d9bb61",
+    "semantic_claim": "UNKNOWN",
+    "semantics": "CASE_SENSITIVE_LITERAL_WITHIN_LF_LINE",
+    "status": "LITERAL_SUPPORT_ONLY",
+    "task_finish": "NOT_EXECUTED",
+    "task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f"
+  },
+  "events": [
+    "SUBMITTED",
+    "LEASED",
+    "D04_FIXTURE_ATTEMPT",
+    "D04_FIXTURE_BUNDLE_BOUND",
+    "D04_FIXTURE_REVIEWED",
+    "D04_FIXTURE_RENDERED",
+    "DONE_VERIFIED"
+  ],
+  "local_check": {
+    "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+    "status": "DONE_VERIFIED",
+    "task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f"
+  },
+  "readback": {
+    "archive_sha256": "b769080f191101ef2643fe708e7b4ba4b9fe24a15eb5215bbb6470bc70a5fa40",
+    "attempt_id": "07f81ccf0af9a5e35ac92980e80791900ae67ab2ea1ab4d741d2ae4bc596f185",
+    "authority_granted": false,
+    "html_sha256": "f42de5dabd9915bfb56fa28adad8308c692760393d5ddea387d81e48e6fb90bd",
+    "replay_allowed": false,
+    "resume_allowed": false,
+    "review_sha256": "5a029f4429e77581457c3718b486de69dff9cc3ed9587a027c46a2fa15d9bb61",
+    "status": "DEV_ARCHIVE_MATCH_ONLY"
+  },
+  "service": {
+    "archive_sha256": "b769080f191101ef2643fe708e7b4ba4b9fe24a15eb5215bbb6470bc70a5fa40",
+    "attempt_id": "07f81ccf0af9a5e35ac92980e80791900ae67ab2ea1ab4d741d2ae4bc596f185",
+    "authority_granted": false,
+    "brief_html_sha256": "ab74f8a15be8fed488fbd69aa22285cdc8a9d8ac4fe6205ab8d070e57e5e9abb",
+    "brief_sha256": "68be92fc069700a890001bf8cdb285437a38eb66fde7ba05d2d60de2d5316908",
+    "cited_paths": 3,
+    "commit": "98c75a6fc237ce70d589f29ca2c8e6904d03697b",
+    "compare_all": true,
+    "generation": 1,
+    "html_bytes": 4837,
+    "html_sha256": "f42de5dabd9915bfb56fa28adad8308c692760393d5ddea387d81e48e6fb90bd",
+    "live_mission_finish": "NOT_EXECUTED",
+    "minimum_contents": 2,
+    "objective_version": 1,
+    "observations": 8,
+    "owner": "supervisor-worker",
+    "path_count": 3,
+    "profiled_fence_sha256": "a7f9804e4ed0bb11601fe9b337e35afe94c668ad732aa76f7c0e95505213254a",
+    "project": "alpha",
+    "request_digest": "c36734d25e327289ea4253feb312e34ac030f6242e0ddb09b8d540a2ce6722b4",
+    "review_sha256": "5a029f4429e77581457c3718b486de69dff9cc3ed9587a027c46a2fa15d9bb61",
+    "selected_path": "docs/a.txt",
+    "status": "DEV_REVIEWED_PREVIEW_RENDERED",
+    "task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "wire_sha256": "978b121f737a056f5ec31de0e59815d2c53b088db35b3d56267af9fc21ee41d3"
+  },
+  "source_commit": "98c75a6fc237ce70d589f29ca2c8e6904d03697b"
+}
