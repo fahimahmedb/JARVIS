@@ -1,0 +1,41 @@
+{
+  "deployed": false,
+  "iphone": false,
+  "local_frame_only": true,
+  "m04_commit": "16d050e60a5938ae6935c4d61db82862c6dd73d7",
+  "recipient_revocation_neutral": true,
+  "results": {
+    "one_archived_failure": {
+      "body_git_blob": "9bf67b405ff8cf295dde17ca47351c7c0986bd65",
+      "body_sha256": "1ceac10dfd5557e758cad3e68113d8ada71d2e5a7c9bdbfcd24dc30afd0388e4",
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "observed": "FAIL",
+      "one_justification": true,
+      "reference_type": "TEST"
+    },
+    "one_archived_test_missing": {
+      "body_git_blob": "a36de604bdd51158d4ba9abae0774d3e3c33e2e7",
+      "body_sha256": "e580b6d59c992f492929127ae8e8cc05e457611831d85daf6bf20cbeec0a070a",
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "observed": "SPECIFIE",
+      "one_justification": true,
+      "reference_type": "PLAN"
+    }
+  },
+  "sources_removed_before_read": true,
+  "sqlite_unchanged": true,
+  "webkit": false,
+  "wrong_tool_plan_reference_withholds_advice": true
+}

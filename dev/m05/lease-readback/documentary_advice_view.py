@@ -12,11 +12,27 @@ SCOPE="FIXTURE_SYNTHETIQUE_DEV"
 TOOLS={"git.manifest","git.source","python.syntax","task.verify","project.status"}
 VERIFY="USAGE_REEL_NON_ETABLI"
 RECONCILE="ABSTENTION_SUR_PREUVES_CONTRADICTOIRES"
+RETEST="RETEST_AFTER_ARCHIVED_FAILURE"
+NO_TEST="TEST_NOT_ESTABLISHED"
 ACTION_TEXT={
     VERIFY:"Vérifier l’usage de git.source sur une demande autorisée avant de le déclarer opérationnel.",
     RECONCILE:"Ne pas conclure sur git.source : réconcilier d’abord les deux résultats contradictoires.",
+    RETEST:"Identifier la cause de l’échec archivé de git.source, puis refaire le test avant tout pilote.",
+    NO_TEST:"Retrouver une preuve de test de git.source, ou faire un test si aucune preuve n’est disponible.",
 }
-OUTCOME_TEXT={"PASS":"Un résultat positif est consigné pour git.source.","FAIL":"Un résultat négatif est consigné pour git.source."}
+OUTCOME_TEXT={
+    "PASS":"Un résultat positif est consigné pour git.source.",
+    "FAIL":"Un résultat négatif est consigné pour git.source.",
+    "SPECIFIE":"Le plan spécifie git.source. Aucun test de cet outil n’est établi dans la preuve consultée.",
+}
+# A server-verified status selects controlled display text, never raw producer
+# prose. Missing test evidence is supported by a plan, never a borrowed TEST.
+SUPPORTED={
+    (VERIFY,"POSITIF_CONSIGNE"):(VERIFY,"TEST",{"PASS"}),
+    (RECONCILE,"RESULTATS_CONTRADICTOIRES"):(RECONCILE,"TEST",{"PASS","FAIL"}),
+    (VERIFY,"ECHEC_CONSIGNE"):(RETEST,"TEST",{"FAIL"}),
+    (VERIFY,"NON_ETABLI"):(NO_TEST,"PLAN",{"SPECIFIE"}),
+}
 SHA=re.compile(r"[a-f0-9]{64}")
 ALIAS=re.compile(r"E0[1-4]")
 
@@ -43,7 +59,7 @@ def present(admitted, native_readback):
             return None
         a=admitted.advice
         if (type(a) is not dict or set(a)!={"schema","perimetre","outils","decision","prochaine_action"}
-                or a["schema"]!=SCHEMA or a["perimetre"]!=SCOPE or a["decision"] not in ACTION_TEXT
+                or a["schema"]!=SCHEMA or a["perimetre"]!=SCOPE or a["decision"] not in {VERIFY, RECONCILE}
                 or type(a["outils"]) is not list or len(a["outils"])!=5
                 or {r["outil"] for r in a["outils"]}!=TOOLS):
             return None
@@ -52,28 +68,37 @@ def present(admitted, native_readback):
         if row["actualite"]!="NON_VERIFIEE" or row["usage"]!={"etat":"NON_ETABLI"}:
             return None
         test=row["test"]
-        nominal=decision==VERIFY
-        if (test["etat"]!=("POSITIF_CONSIGNE" if nominal else "RESULTATS_CONTRADICTOIRES")
-                or type(test["sources"]) is not list or len(test["sources"])!=(1 if nominal else 2)
-                or type(test["preuves_distinctes"]) is not int or test["preuves_distinctes"]!=len(test["sources"])
-                or not all(valid_ref(ref) for ref in test["sources"])):
+        category=SUPPORTED.get((decision,test["etat"]))
+        if (category is None or type(test) is not dict
+                or test.keys()!={"etat","preuves_distinctes","sources"}
+                or type(test["sources"]) is not list
+                or type(test["preuves_distinctes"]) is not int
+                or test["preuves_distinctes"]!=len(test["sources"])):
             return None
-        wanted={(ref["source"],ref["ligne"]) for ref in test["sources"]}
-        if len(wanted)!=len(test["sources"]):
+        display,stage,expected=category
+        refs=test["sources"]
+        if stage=="PLAN":
+            requirement=row["exigence"]
+            if (refs or type(requirement) is not dict or requirement.keys()!={"etat","source"}
+                    or requirement["etat"]!="SPECIFIE"):
+                return None
+            refs=[requirement["source"]]
+        if (len(refs)!=len(expected) or not all(valid_ref(ref) for ref in refs)
+                or len({(ref["source"],ref["ligne"]) for ref in refs})!=len(refs)):
             return None
         resolved=[]
-        for ref in test["sources"]:
+        for ref in refs:
             claim=admitted.resolve(ref["source"],ref["ligne"])
             if (type(claim) is not dict or claim.keys()!={"perimetre","repere","outil","etape","constat"}
                     or claim["perimetre"]!=SCOPE or claim["repere"]!=ref or claim["outil"]!="git.source"
-                    or claim["etape"]!="TEST" or claim["constat"] not in OUTCOME_TEXT):
+                    or claim["etape"]!=stage or claim["constat"] not in expected):
                 return None
             resolved.append(claim["constat"])
-        if set(resolved)!=({"PASS"} if nominal else {"PASS","FAIL"}):
+        if set(resolved)!=expected:
             return None
         # The layer is chosen on the server. Never infer Hermes from an M04 view.
         layer="M04"
-        return AdvicePresentation(admitted.version,decision,tuple(resolved),layer)
+        return AdvicePresentation(admitted.version,display,tuple(resolved),layer)
     except (Refusal, ValueError, TypeError, KeyError, AttributeError, OSError):
         return None
 
