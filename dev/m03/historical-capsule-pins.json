@@ -1,0 +1,56 @@
+{
+  "schema": "JARVIS-M03-L06-HISTORY-RECIPE/1",
+  "artifacts": {
+    "manual": {
+      "ref": "ec2c11fc890ce5876ba882a8d6c22b2916c5426c",
+      "path": "dev/m03/evidence/l06-manual-real-report.redacted.json",
+      "blob": "45471e157de772de854c353d7e5f79d3dbeab1ad",
+      "sha256": "3c674297091b1d0a199d62ca569b08d8e7bbad250638d3671812d0c5dfa4a920"
+    },
+    "brief": {
+      "ref": "38d041687a6b246b66bc5a5186399c7be2a04f1a",
+      "path": "dev/m04/evidence/l06-documentary-brief.json",
+      "blob": "7372be6f8b653fec8f33273decc198a35fad4642",
+      "sha256": "58797b12c31f315eccadbad438e8c259ca5e8618b72e70c612bbfb1d2596ca62"
+    },
+    "hermes": {
+      "ref": "bbe7b046213b962421da1623158a2824899a0e85",
+      "path": "dev/m04/evidence/native-documentary-review-l06.json",
+      "blob": "d2396cdd288447b74323972e3163f02494815863",
+      "sha256": "7315b2ab4c6941ffc97897c1c31fce84fca1e636d5a90bb16cf9c5a31213875f"
+    },
+    "webkit": {
+      "ref": "64a42f639c5b5e696493206ac418f3d7073e0381",
+      "path": "dev/m05/qa/m04_brief_publication_webkit_receipt.json",
+      "blob": "ee36dae1856f323402d3e7b75bd5ee4f1cd747cb",
+      "sha256": "d58573c61e181101adb54ce9e281a1fb124b09077514cb84f58bdac5b97e0e83"
+    }
+  },
+  "renderers": {
+    "render_m03_delivery.py": {
+      "path": "dev/m05/render_m03_delivery.py",
+      "blob": "9198effe0cb50a4748ea21fe4a34bc1a1bb1a89d",
+      "ref": "64a42f639c5b5e696493206ac418f3d7073e0381"
+    },
+    "render_m04_documentary_brief.py": {
+      "path": "dev/m05/render_m04_documentary_brief.py",
+      "blob": "e064f7e0c5a9af19a962902129bca2e0cf3443a4",
+      "ref": "64a42f639c5b5e696493206ac418f3d7073e0381"
+    },
+    "render_m04_publication.py": {
+      "path": "dev/m05/render_m04_publication.py",
+      "blob": "a3b58ed0ed5d1eb7342629a35f3590c9dea0622d",
+      "ref": "64a42f639c5b5e696493206ac418f3d7073e0381"
+    },
+    "m04-l06-brief-preview.html": {
+      "path": "dev/m05/m04-l06-brief-preview.html",
+      "blob": "c4c6addbc8628ddaa850b2469bcde91c23498bf8",
+      "ref": "64a42f639c5b5e696493206ac418f3d7073e0381"
+    },
+    "m04-brief-unavailable-preview.html": {
+      "path": "dev/m05/m04-brief-unavailable-preview.html",
+      "blob": "444a97074f84ae79a889d69986d085ce9a8f8749",
+      "ref": "64a42f639c5b5e696493206ac418f3d7073e0381"
+    }
+  }
+}
