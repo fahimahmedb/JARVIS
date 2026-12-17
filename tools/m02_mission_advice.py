@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import re
+import sqlite3
 import sys
 from graphlib import TopologicalSorter
 
@@ -84,6 +85,51 @@ def _check_graph(p, receipts):
             else:
                 recheck.add(key)
     return parents, states, kept, recheck
+
+
+def _reading(conn):
+    # This guard is not provenance: the DEV caller must supply :memory:.
+    return (type(conn) is sqlite3.Connection and conn.in_transaction
+            and conn.execute("PRAGMA query_only").fetchone()[0] == 1
+            and conn.execute("PRAGMA database_list").fetchall() == [(0, "main", "")])
+
+
+def read_m03_pair(conn, *, facts, scope_attested, changed, project_graph, impact_fn):
+    """Project a synthetic M03 pair from ONE caller-owned read-only transaction.
+
+    The caller supplies the approved projector, impact function, and external
+    facts, but not the priorities. Reject named DBs and attached schemas.
+    Returns a context for advise()/register(), or None if unavailable.
+    """
+    if type(facts) is dict and facts.get("running") is False:
+        return {"running": False}
+    try:
+        _require(type(facts) is dict and facts.keys() == FIELDS - {"projection"}
+                 and facts["scope"] == "synthetic_only" and facts["running"] is True
+                 and scope_attested is True and facts["same_snapshot_attested"] is True)
+        _require(all(_identifier(facts[k]) for k in
+                     ("project_id", "tenant", "snapshot_id", "objective_version")))
+        pair = facts["options"]
+        _require(type(pair) is dict and len(pair) == 2 and all(map(_identifier, pair))
+                 and all(type(v) is dict and v.keys() == {"permitted", "readiness"}
+                         for v in pair.values()))
+        _require(_reading(conn))
+        projection = project_graph(
+            conn, project_id=facts["project_id"], tenant=facts["tenant"],
+            scope_attested=scope_attested, snapshot_current=facts["same_snapshot_attested"],
+            changed=changed, impact_fn=impact_fn)
+        _require(_reading(conn) and projection["status"] in ("DEV_GRAPH_ONLY", "RECONCILE")
+                 and projection["graph_complete_within_scope"] is True)
+        rows = conn.execute(
+            "SELECT id, priority FROM main.tasks WHERE project_id=? AND tenant=? "
+            "AND id IN (?,?) LIMIT 3",
+            (facts["project_id"], facts["tenant"], *sorted(pair))).fetchall()
+        _require(len(rows) == 2 and {key for key, _ in rows} == pair.keys()
+                 and all(type(n) is int and 0 <= n <= 3 for _, n in rows))
+        return dict(facts, projection=projection,
+                    options={key: dict(pair[key], priority=n) for key, n in rows})
+    except (sqlite3.Error, KeyError, TypeError, ValueError, IndexError, OverflowError):
+        return None
 
 
 def _evaluate(context, candidate):

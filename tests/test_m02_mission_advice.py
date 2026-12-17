@@ -52,40 +52,58 @@ def digest(name):
     return hashlib.sha256(("synthetic/" + name).encode()).hexdigest()
 
 
-def board(changed=("B",), *, hidden=False, claim=False):
-    """PR5 DEV-PR-02: B's previous result invalidated, D is independent."""
-    workflow = types.ModuleType("hermes_cli.kanban_workflow")
-    workflow.DEFAULT_STATUSES = {"ready", "done"}
+@contextlib.contextmanager
+def memory_board(*, hidden=False, claim=False):
     with contextlib.closing(sqlite3.connect(":memory:")) as conn:
         conn.executescript(DDL)
         conn.executemany(
-            "INSERT INTO tasks(id,title,status,created_at,project_id,tenant)"
-            " VALUES(?,?,?,1,'demo','lab')",
-            [(key, key, "done" if key in "AB" else "ready") for key in "ABCD"])
+            "INSERT INTO tasks(id,title,status,priority,created_at,project_id,tenant)"
+            " VALUES(?,?,?,?,1,'demo','lab')",
+            [(key, key, "done" if key in "AB" else "ready", 3 if key == "C" else 1)
+             for key in "ABCD"])
         conn.executemany("INSERT INTO task_links VALUES(?,?)", [("A", "B"), ("B", "C")])
         if hidden:
             conn.execute("INSERT INTO task_links VALUES('OUT_OF_SCOPE','C')")
         if claim:
             conn.execute("UPDATE tasks SET claim_lock='existing' WHERE id='C'")
         conn.commit()
-        before = conn.total_changes
-        conn.execute("PRAGMA query_only=ON")
-        conn.execute("BEGIN")
-        modules = {"hermes_cli": types.ModuleType("hermes_cli"),
-                   "hermes_cli.kanban_workflow": workflow}
+        yield conn
+
+
+def facts():
+    return dict(scope="synthetic_only", project_id="demo", tenant="lab",
+                snapshot_id="S2", objective_version="O1", running=True,
+                same_snapshot_attested=True,
+                done_receipts={"A": digest("A"), "B": digest("B")},
+                options={"C": dict(permitted=True, readiness=digest("C")),
+                         "D": dict(permitted=True, readiness=digest("D"))})
+
+
+def capture(conn, *, changed=(), **kwargs):
+    workflow = types.ModuleType("hermes_cli.kanban_workflow")
+    workflow.DEFAULT_STATUSES = {"ready", "done"}
+    modules = {"hermes_cli": types.ModuleType("hermes_cli"),
+               "hermes_cli.kanban_workflow": workflow}
+    params = dict(facts=facts(), scope_attested=True, changed=changed,
+                  project_graph=m03["project_graph"], impact_fn=astra["impact"])
+    params.update(kwargs)
+    before = conn.total_changes
+    conn.execute("PRAGMA query_only=ON")
+    conn.execute("BEGIN")
+    try:
         with patch.dict(sys.modules, modules):
-            projection = m03["project_graph"](
-                conn, project_id="demo", tenant="lab", scope_attested=True,
-                snapshot_current=True, changed=changed, impact_fn=astra["impact"])
+            return service.read_m03_pair(conn, **params)
+    finally:
         if conn.total_changes != before:
             raise AssertionError("board changed")
         conn.rollback()
-    return dict(scope="synthetic_only", project_id="demo", tenant="lab",
-                snapshot_id="S2", objective_version="O1", running=True,
-                same_snapshot_attested=True, projection=projection,
-                done_receipts={"A": digest("A"), "B": digest("B")},
-                options={"C": dict(permitted=True, priority=3, readiness=digest("C")),
-                         "D": dict(permitted=True, priority=1, readiness=digest("D"))})
+        conn.execute("PRAGMA query_only=OFF")
+
+
+def board(changed=("B",), **kwargs):
+    """PR5 DEV-PR-02: B's previous result invalidated, D is independent."""
+    with memory_board(**kwargs) as conn:
+        return capture(conn, changed=changed)
 
 
 class Registry:
@@ -127,6 +145,69 @@ class AdviceTests(unittest.TestCase):
         self.assertEqual(result["reasons"]["C"], ["RECHECK", "UNPROVEN_DEPENDENCY"])
         self.assertEqual(result["reasons"]["D"], [])
         self.assertEqual(result["missing_parents"], {"C": ["B"]})
+
+    def test_priority_change_in_same_board_retires_stale_turn(self):
+        with memory_board() as conn:
+            first = capture(conn)
+            self.assertEqual(self.checked(first)["reference"], "C")
+            registry = Registry()
+            service.register(registry, lambda: capture(conn))
+            old = registry.entry[3]
+            self.assertEqual(json.loads(old({"candidate": "C"}))["status"], "ADVICE")
+            conn.executemany("UPDATE tasks SET priority=? WHERE id=?", [(1, "C"), (3, "D")])
+            conn.commit()
+            second = capture(conn)
+            self.assertEqual(first["projection"], second["projection"])
+            self.assertEqual(first["snapshot_id"], second["snapshot_id"])
+            self.assertEqual(json.loads(old({"candidate": "C"}))["verdict"], "SUBJECT_CHANGED")
+            self.assertEqual(self.checked(second)["reference"], "D")
+            new = Registry()
+            service.register(new, lambda: capture(conn))
+            self.assertEqual(json.loads(new.entry[3]({"candidate": "D"}))["status"], "ADVICE")
+
+    def test_controller_cannot_supply_priorities_or_cross_scope(self):
+        with memory_board() as conn:
+            supplied = facts()
+            supplied["options"]["D"]["priority"] = 3
+            self.assertIsNone(capture(conn, facts=supplied))
+            self.assertIsNone(capture(conn, scope_attested=False))
+            conn.execute("UPDATE tasks SET tenant='other' WHERE id='D'")
+            conn.commit()
+            self.assertIsNone(capture(conn))
+
+    def test_requires_existing_single_read_only_memory_transaction(self):
+        def forbidden(*args, **kwargs):
+            raise AssertionError("must not project this connection")
+
+        params = dict(facts=facts(), scope_attested=True, changed=(),
+                      project_graph=forbidden, impact_fn=astra["impact"])
+        with memory_board() as conn:
+            self.assertIsNone(service.read_m03_pair(conn, **params))
+            conn.execute("BEGIN")
+            self.assertIsNone(service.read_m03_pair(conn, **params))
+            conn.rollback()
+            self.assertIsNotNone(capture(conn))
+            conn.execute("ATTACH DATABASE ':memory:' AS other")
+            self.assertIsNone(capture(conn, project_graph=forbidden))
+
+    def test_no_read_across_lost_transaction_or_stop(self):
+        def interrupted(conn, **kwargs):
+            projection = m03["project_graph"](conn, **kwargs)
+            conn.rollback()  # Synthetic interruption after graph read.
+            return projection
+
+        with memory_board() as conn:
+            self.assertIsNone(capture(conn, project_graph=interrupted))
+        stopped = service.read_m03_pair(None, facts={"running": False}, scope_attested=False,
+                                        changed=(), project_graph=None, impact_fn=None)
+        self.assertEqual(self.checked(stopped)["status"], "STOP")
+
+    def test_unsupported_priority_abstains_instead_of_clamping(self):
+        with memory_board() as conn:
+            for n in (None, -1, 4, 1.5):
+                conn.execute("UPDATE tasks SET priority=? WHERE id='C'", (n,))
+                conn.commit()
+                self.assertIsNone(capture(conn))
 
     def test_checked_cli_fixture_is_exact_projection_and_roundtrips(self):
         raw = SAMPLE.read_bytes()
