@@ -1,0 +1,25 @@
+> unittest
+test_after_process_kill_wait_for_lease_then_one_receipt (test_ordinary_service.OrdinaryServiceTests.test_after_process_kill_wait_for_lease_then_one_receipt) ... ok
+test_durable_stop_survives_worker_replacement_and_reinstall_check (test_ordinary_service.OrdinaryServiceTests.test_durable_stop_survives_worker_replacement_and_reinstall_check) ... ok
+test_foreign_queue_is_rejected_without_processing (test_ordinary_service.OrdinaryServiceTests.test_foreign_queue_is_rejected_without_processing) ... ok
+test_from_disconnected_producer_to_new_worker_and_consumer (test_ordinary_service.OrdinaryServiceTests.test_from_disconnected_producer_to_new_worker_and_consumer) ... ok
+test_missing_database_does_not_create_new_unstopped_state (test_ordinary_service.OrdinaryServiceTests.test_missing_database_does_not_create_new_unstopped_state) ... ok
+test_replacement_source_or_wrong_expectation_cannot_pass (test_ordinary_service.OrdinaryServiceTests.test_replacement_source_or_wrong_expectation_cannot_pass) ... ok
+test_rollback_simulation_removes_code_without_losing_state_or_stop (test_ordinary_service.OrdinaryServiceTests.test_rollback_simulation_removes_code_without_losing_state_or_stop) ... ok
+test_simultaneous_ticks_never_publish_two_receipts (test_ordinary_service.OrdinaryServiceTests.test_simultaneous_ticks_never_publish_two_receipts) ... ok
+test_stop_fences_the_old_generation_even_after_resume (test_ordinary_service.OrdinaryServiceTests.test_stop_fences_the_old_generation_even_after_resume) ... ok
+test_unadmitted_symlink_permissions_and_capability_are_closed (test_ordinary_service.OrdinaryServiceTests.test_unadmitted_symlink_permissions_and_capability_are_closed) ... ok
+test_no_dependency_on_ssh_quant_or_diagnostic (test_ordinary_service.UnitArtifactTests.test_no_dependency_on_ssh_quant_or_diagnostic) ... ok
+test_package_activation_hooks_against_a_simulated_manager (test_ordinary_service.UnitArtifactTests.test_package_activation_hooks_against_a_simulated_manager) ... ok
+test_payload_and_owners_are_deterministic_without_installing (test_ordinary_service.UnitArtifactTests.test_payload_and_owners_are_deterministic_without_installing) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 9.195s
+
+OK
+
+code=0
+
+> systemd-analyze verify
+(aucune erreur)
+code=0

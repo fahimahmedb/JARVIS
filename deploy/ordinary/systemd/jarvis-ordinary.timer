@@ -1,0 +1,12 @@
+[Unit]
+Description=JARVIS ordinary local verification schedule
+
+[Timer]
+OnBootSec=20s
+OnActiveSec=5s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+Unit=jarvis-ordinary.service
+
+[Install]
+WantedBy=timers.target

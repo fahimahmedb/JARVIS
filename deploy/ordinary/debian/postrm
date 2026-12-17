@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+# Keep data, receipts, and STOP; ordinary removal/purge does not reset them.
+if [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+fi

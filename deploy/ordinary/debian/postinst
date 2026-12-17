@@ -1,0 +1,50 @@
+#!/bin/sh
+set -euf
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+[ "$1" = configure ] || exit 0
+fail() {
+    printf 'JARVIS ordinary: %s\n' "$1" >&2
+    exit 1
+}
+if [ -n "${DPKG_ROOT:-}" ] || [ ! -d /run/systemd/system ] || [ -L /var/lib/jarvis-ordinary ]; then
+    fail 'native systemd and dedicated non-symlink state required; nothing started.'
+fi
+systemctl daemon-reload
+for unit in jarvis-ordinary.service jarvis-ordinary-init.service jarvis-ordinary.timer; do
+    path="$(systemctl show --property=FragmentPath --value "$unit")"
+    dropins="$(systemctl show --property=DropInPaths --value "$unit")"
+    load="$(systemctl show --property=LoadState --value "$unit")"
+    case "$path" in
+        "/usr/lib/systemd/system/$unit"|"/lib/systemd/system/$unit") ;;
+        *) fail 'unexpected unit origin; nothing started.' ;;
+    esac
+    if [ "$load" != loaded ] || [ -n "$dropins" ]; then
+        fail 'unit masked or overridden; nothing started.'
+    fi
+done
+systemd-sysusers /usr/lib/sysusers.d/jarvis-ordinary.conf
+# This is a package-owned restricted account, never interactive or admin.
+account="$(getent passwd jarvis-ordinary)"
+old_ifs=$IFS
+IFS=:
+set -- $account
+IFS=$old_ifs
+if [ "$#" -ne 7 ] || [ "$1" != jarvis-ordinary ] || [ "$3" -eq 0 ] || [ "$6" != /var/lib/jarvis-ordinary ] || [ "$7" != /usr/sbin/nologin ]; then
+    fail 'unexpected runtime account; nothing started.'
+fi
+gid="$4"
+group="$(getent group jarvis-ordinary)"
+IFS=:
+set -- $group
+IFS=$old_ifs
+if [ "$#" -lt 3 ] || [ "$1" != jarvis-ordinary ] || [ "$3" -eq 0 ] || [ "$3" != "$gid" ] ||
+   [ "$(id -gn jarvis-ordinary)" != jarvis-ordinary ] || [ "$(id -Gn jarvis-ordinary)" != jarvis-ordinary ]; then
+    fail 'unexpected runtime group; nothing started.'
+fi
+systemctl start jarvis-ordinary-init.service
+systemctl start jarvis-ordinary.service
+systemctl enable --now jarvis-ordinary.timer
+systemctl is-active --quiet jarvis-ordinary.timer
+printf '%s\n' 'JARVIS ordinary: timer active. Last ordinary local wake:'
+journalctl --boot --unit=jarvis-ordinary.service --no-pager -n 8 -o cat || printf '%s\n' 'JARVIS ordinary: initial journal not available.'

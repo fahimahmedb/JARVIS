@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+if [ "$1" = upgrade ]; then
+    printf '%s\n' 'JARVIS ordinary: this package does not migrate an earlier release.' >&2
+    exit 1
+fi
+if [ -n "${DPKG_ROOT:-}" ] || [ ! -d /run/systemd/system ] || [ -L /var/lib/jarvis-ordinary ]; then
+    printf '%s\n' 'JARVIS ordinary: target must have native systemd and a non-symlink state path.' >&2
+    exit 1
+fi

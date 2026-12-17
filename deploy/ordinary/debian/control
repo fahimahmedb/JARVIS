@@ -1,0 +1,10 @@
+Package: jarvis-ordinary
+Version: 0.1.0-1
+Architecture: all
+Maintainer: JARVIS Project <jarvis-ordinary@invalid.example>
+Depends: python3 (>= 3.12), systemd (>= 255)
+Section: utils
+Priority: optional
+Description: Bounded local JARVIS file verification worker
+ Runs ordinary local hash and line-count checks from a private durable queue.
+ No model, network, interactive terminal or elevated runtime privileges.
