@@ -1,0 +1,53 @@
+# L06 DEV : de la vraie remise authentifiée M03 au jugement Hermes
+
+Le précédent banc M04 simulait le reçu extérieur. Ici, une nouvelle file
+**SQLite locale** valide de vraies signatures Ed25519 de fixture : un
+déposant autorise les sept fichiers synthétiques, le contrôleur M03 prend
+un bail, M04 fait un passage lecteur + un passage de vérification, puis
+un destinataire distinct retrouve le reçu signé et revalidé après fermeture
+de la base. Les clés privées de fixture sont supprimées avant la prise de
+tâche. Le lot réutilise `prepare_with_summary` au lieu d’invoquer deux
+vérificateurs. Une seule preuve littérale admise est enregistrée par cas.
+
+Le reçu et son empreinte ne confèrent pas un droit de jugement ou
+d’exécution : l’avis M04 séparé doit correspondre au **même** sujet, au vrai
+bail, à l’observation attendue et au reçu relu. Le second tour Hermes se
+produit une fois le bail documentaire terminé et n’obtient que les faits
+expurgés (outil, état de test, alias locaux, usage non établi). Le choix et
+la prochaine action calculés par M04 ne figurent pas dans le message
+outil. La proposition finale du fournisseur **simulé** ne devient un avis
+qu’après comparaison indépendante avec le résultat attendu et un contrôle
+actuel de remise. Le paquet n’effectue aucune action conseillée.
+
+| Fichier pilote fictif | 7 pièces / 19 recherches / 3 occurrences | Décision recevable |
+|---|---|---|
+| Nominal | Oui et reçu relu | Vérifier l’usage de `git.source` sur une demande admise |
+| Copie du même journal | Identique | Même décision, aucun usage déduit |
+| Contre-preuve distincte | Identique | S’abstenir sur `git.source` et réconcilier la contradiction |
+
+Trois décisions normales acceptées ; trois sorties adverses rejetées :
+conclusion périmée, référence d’une autre tentative et usage inventé.
+STOP bloque l’avis sur les trois dossiers sans réécrire leurs reçus.
+Aucun déploiement, accès au dossier réel, Oracle ou appel à Qwen.
+Les temps de vérification (~0,23 s par cas ici) concernent uniquement
+la lecture locale, pas le modèle ni la production. Le test ne prolonge
+pas le bail de 30 secondes ; le canari Oracle a montré qu’une requête
+réelle peut être plus longue.
+
+[Trace primaire](../../evidence/dot/m02-l06-native-20261217/signed-advice-native.json) ·
+[Pins de l’assemblage DEV](../../evidence/dot/m02-l06-native-20261217/assembly-pins.json).
+Assembler les blobs M04/M03 exacts dans un répertoire privé jetable,
+en conservant les sources Hermes et dépendances épinglées en lecture seule :
+
+```sh
+python -B -m dev.m02.l06_signed_advice_native \
+  --m03-fixture tests/test_m03_authorized_documents.py \
+  --m03-fixture-blob 5ac857a2ccbcfbf02366c78d25df7bf3ee3970ad \
+  --hermes-src "$HERMES_PINNED_CHECKOUT" --private-work-dir "$PRIVATE_SCRATCH"
+```
+
+Banc réversible uniquement. La séparation déposant/worker en processus
+distincts est couverte par M03, pas rejouée ici : ce banc exécute la vraie
+route authentifiée dans un processus de fixture puis la relit depuis un
+Store réouvert. L’activation d’une capacité live et le transport privé iPhone
+ne sont pas démontrés.
