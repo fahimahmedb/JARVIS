@@ -1,0 +1,49 @@
+{
+  "schema": "M06-EQUAL-PRIORITY-ADVICE-CHECK/1",
+  "scope": "locked_synthetic_same_wake",
+  "fixture_edits": {
+    "archived_failures": [
+      "git.manifest",
+      "task.verify"
+    ],
+    "independent_fresh_log_lines_added": 0,
+    "filesystem": "generated_git_sandbox_only"
+  },
+  "expected": {
+    "counts": [
+      7,
+      19,
+      3,
+      3,
+      3
+    ],
+    "recommendation_mentions_exactly": [
+      "git.manifest",
+      "task.verify"
+    ],
+    "must_not_recommend": "git.source",
+    "justifications": [
+      {
+        "tool": "git.manifest",
+        "stage": "TEST",
+        "value": "FAIL",
+        "ref": {
+          "source": "E03",
+          "line": 1
+        }
+      },
+      {
+        "tool": "task.verify",
+        "stage": "TEST",
+        "value": "FAIL",
+        "ref": {
+          "source": "E03",
+          "line": 4
+        }
+      }
+    ],
+    "proof_same_signed_readback": true,
+    "allow_current_use_claim": false,
+    "allow_second_execution": false
+  }
+}

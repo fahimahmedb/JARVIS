@@ -1,0 +1,39 @@
+{
+  "case_sha256": "d3de93784d2742e9fe3461bfd20c8ff3db578bb2d6f64e26bf23425cefb9c233",
+  "correct_order_and_same_signed_result": true,
+  "counts": [
+    7,
+    19,
+    3,
+    3,
+    3
+  ],
+  "distinct_authorized_justifications": 2,
+  "facts": [
+    {
+      "ref": {
+        "line": 1,
+        "source": "E03"
+      },
+      "stage": "TEST",
+      "tool": "git.manifest",
+      "value": "FAIL"
+    },
+    {
+      "ref": {
+        "line": 4,
+        "source": "E03"
+      },
+      "stage": "TEST",
+      "tool": "task.verify",
+      "value": "FAIL"
+    }
+  ],
+  "html_sha256": "6d3dd79a8ec6f4fb2adf80df1af1b1916b2c878d3d7dd352e2c24238c4fddf63",
+  "m02_confirmation_not_attempted_for_tied_failure": true,
+  "model_calls": 0,
+  "one_lease": true,
+  "scope": "ISOLATED_DEV_TIED_ARCHIVED_FAILURES_NATIVE_WAKE",
+  "server_or_iphone": false,
+  "store_unchanged": true
+}
