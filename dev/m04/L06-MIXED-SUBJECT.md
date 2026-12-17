@@ -23,3 +23,18 @@ Une ligne ajoutée décale le renvoi au résultat positif dans la nouvelle deman
 - Un reçu étranger à chiffres égaux, une citation de l’autre outil, une question transmise comme JSON, une autorité retirée, un ancien cadre de lecture et un ancien avis après STOP→RESUME ne donnent aucun nouvel avis. Les repères structurés sont pour le serveur, pas des chemins ni des identités à afficher.
 
 [Deux exécutions, six cas chacune, mêmes résultats](evidence/l06-scoped-documentary-advice.synthetic.json) contre le pin initial M03 et [son lecteur avec version de règle](https://github.com/fahimahmedb/JARVIS/blob/bb3f2600e96a3c559c7529cd4c91c6c143e64de9/dev/m03/TEXTUAL-POLICY-LINEAGE.md). La version M03 avec lignée refuse en particulier de remettre un avis si le lecteur n’est pas configuré pour cette règle. Reproduire sur la copie DEV précédente avec `python3 -B -m dev.m04.scoped_documentary_advice_fixture` ; sur la copie avec les trois blobs M03 épinglés dans le reçu, ajouter `--m03-textual-lineage`. Cadre M04 du 17 décembre à 18 h 05 ; réutilisation attendue par M03/M05 uniquement lorsqu’une demande à cible explicite existe. Aucun travail réel du modèle, route, pièce originale ni modification du témoin iPhone.
+
+## Après sortie du worker : même question, bonne audience et droit du destinataire encore valide
+
+[Régression au pin M03 `c716ec1`](evidence/l06-scoped-documentary-restart.synthetic.json) : un vrai worker fictif termine et son dépôt Git est retiré. Quatre nouveaux processus de lecture reçoivent chacun une enveloppe Ed25519 de test, sans relancer le worker. Sur horloge contrôlée, l’autorisation du producteur est expirée dès le premier essai.
+
+| Lecture indépendante | Résultat |
+|---|---|
+| Audience initiale, nouvelle signature destinataire valable, même question admise dans le banc | Même reçu, avis `git.source` et ses deux citations. |
+| Une signature valable pour une autre audience de service | Ni reçu ni avis. |
+| Signature destinataire expirée, même audience | Ni reçu ni avis. |
+| Audience et signature valables, aucune question admise pour ce reçu dans le banc | Même reçu, mais pas de projection ciblée. |
+
+Un seul bail, SQLite et compagnon inchangés. Cette continuité ne prouve ni usage réel d’un outil, ni disponibilité, ni fermeture de la route iPhone. La question est fixée en mémoire de banc par l’empreinte au moment de l’admission fictive ; ce n’est pas un nouveau champ du contrat signé M03. La future entrée devra fournir sa propre autorisation de question, sans assimiler le droit de relire aux droits de produire ou de décider.
+
+`python3 -B -m dev.m04.scoped_documentary_restart` (Python 3.14.9, [assemblage](evidence/l06-scoped-documentary-restart-pins.json)). Consommateur suivant : M03/M05 quand une demande effectivement ciblée sera disponible ; pas de changement à la remise iPhone en cours.
