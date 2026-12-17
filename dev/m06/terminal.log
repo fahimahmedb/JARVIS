@@ -1,0 +1,24 @@
+test_copy_checked_against_separate_lineage_without_dispatch (test_m06_review.RestorationTests.test_copy_checked_against_separate_lineage_without_dispatch) ... ok
+test_restore_cannot_outlive_the_external_observation (test_m06_review.RestorationTests.test_restore_cannot_outlive_the_external_observation) ... ok
+test_unknown_effects_stop_pending_lease_or_foreign_anchor_keep_hold (test_m06_review.RestorationTests.test_unknown_effects_stop_pending_lease_or_foreign_anchor_keep_hold) ... ok
+test_correct_hashes_do_not_substitute_for_original_projection (test_m06_review.ReviewTests.test_correct_hashes_do_not_substitute_for_original_projection) ... ok
+test_exact_archived_content_is_bound_to_a_new_attempt (test_m06_review.ReviewTests.test_exact_archived_content_is_bound_to_a_new_attempt) ... ok
+test_foreign_request_behind_the_same_claimed_fence (test_m06_review.ReviewTests.test_foreign_request_behind_the_same_claimed_fence) ... ok
+test_no_bool_as_page_or_extra_observation (test_m06_review.ReviewTests.test_no_bool_as_page_or_extra_observation) ... ok
+test_no_implicit_authority_from_archive (test_m06_review.ReviewTests.test_no_implicit_authority_from_archive) ... ok
+test_no_partial_output_on_failure_to_observe (test_m06_review.ReviewTests.test_no_partial_output_on_failure_to_observe) ... ok
+test_no_query_is_not_a_negative_search (test_m06_review.ReviewTests.test_no_query_is_not_a_negative_search) ... ok
+test_no_release_after_last_citation_if_stop_or_generation_changes (test_m06_review.ReviewTests.test_no_release_after_last_citation_if_stop_or_generation_changes) ... ok
+test_same_blob_different_path_and_incomplete_sources (test_m06_review.ReviewTests.test_same_blob_different_path_and_incomplete_sources) ... ok
+test_second_query_and_unicode_produce_a_real_quote (test_m06_review.ReviewTests.test_second_query_and_unicode_produce_a_real_quote) ... ok
+test_unusable_matches_are_not_reported_absent (test_m06_review.ReviewTests.test_unusable_matches_are_not_reported_absent) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.078s
+
+OK
+PINS_UNCHANGED 12 MODULE_BLOB e1a06120cdcbbcd84120bfcbbcaa447b84f7c8e3 TEST_BLOB 75b3e67ebdd973c5e041253b4e071aea92cb2977
+
+PROFILED_M04 3 CITATION_DIGESTS_MATCH ATTEMPT_BOUND_DISTINCT PINS_BEFORE_AFTER 12
+M06_BLOB e1a06120cdcbbcd84120bfcbbcaa447b84f7c8e3
+M04_REVIEW_INPUTS 3 02735be40c4d5454ff1f549f1ee0cb807680370616818dabf990f224afe9e869
