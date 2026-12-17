@@ -1,6 +1,6 @@
 # M02 — épreuve de décision SABLE sur Oracle ARM
 
-**État : admission explicite pour cette variante, 17/12/2026.** Ni le canari en mémoire déjà autorisé ni son [rejeu natif](https://github.com/fahimahmedb/JARVIS/blob/8495eae80996b624a28a9386e29cec31253849ab/evidence/dot/m02-oracle-replay-20261217/arm-pure-tool-replay.json) n'admettent par eux-mêmes cette variante documentaire. Aucun corpus réel, route utilisateur, C2, déploiement ou effet partagé n'est demandé. Le résultat attendu ne sera jamais injecté dans Hermes.
+**État : exécuté, transport attesté, jugement non qualifié (0/2).** Ni le canari en mémoire déjà autorisé ni son [rejeu natif](https://github.com/fahimahmedb/JARVIS/blob/8495eae80996b624a28a9386e29cec31253849ab/evidence/dot/m02-oracle-replay-20261217/arm-pure-tool-replay.json) n'admettent par eux-mêmes cette variante documentaire. Aucun corpus réel, route utilisateur, C2, déploiement ou effet partagé n'est demandé. Le résultat attendu ne sera jamais injecté dans Hermes.
 
 ## La question utile
 
@@ -34,3 +34,9 @@ Admission du propriétaire pour **une seule épreuve appariée** Qwen natif sur 
 Le premier démarrage à 17:54:10 UTC s'est arrêté avant le premier POST (code 1, 13 s) : le constructeur du transport épinglé a refusé la valeur candidate de 300 s. À 17:54:34 UTC un contrôle distinct a confirmé 0 tâche modèle dans le journal propre, 0 serveur, 0 socket et aucun changement Hermes suivi. Ce démarrage a chargé le modèle, mais n'a obtenu ni tentative de décision ni réponse.
 
 Correction [a740454](https://github.com/fahimahmedb/JARVIS/commit/a7404541590ff015a16cc6972633a7dd5ca5db37) : utiliser 195 s **sans modifier la garde**. Le superviseur [14a8b49](https://github.com/fahimahmedb/JARVIS/blob/14a8b4954a7cbdb9c29632d9b64f18df174b86ea/dev/m02/run_sable_oracle.py) conserve l'enveloppe non privilégiée, démarre et arrête le seul modèle de ce scratch et gèle les octets avant évaluation. Nouveau dossier privé, précontrôle propre, lancement à 17:55:17 UTC ; aucun rejeu après une requête éventuelle.
+
+## Verdict et action sur le service
+
+Le [terminal Oracle](https://github.com/fahimahmedb/JARVIS/blob/da0264af91554f78d9716a3484bcd99999c8278a/evidence/dot/m02-sable-oracle-20261217/oracle-terminal.synthetic.json) atteste une seule paire : 2 vrais POST, 1 outil, 241 s, arrêt contrôlé. La [sortie brute](https://github.com/fahimahmedb/JARVIS/blob/db6a4e6a4fd545a5726f8af14e6015c947e8f0d9/evidence/dot/m02-sable-oracle-20261217/native-capture.synthetic.json) a été gelée avant révélation de l'attendu. Le [score indépendant M06](https://github.com/fahimahmedb/JARVIS/blob/d48b0e92f605962fbab0df85965f2cedfb55c9f2/dev/m06/holdout/SABLE-INDEPENDENT-RESULT.md) conclut 0/2 décisions : contradiction indépendante manquée au Nord, doublon qualifié de contradiction à l’Est ; usage non établi dans 2/2. Les erreurs métier existent même sans la contrainte de représentation des références.
+
+Décision : ne pas exposer l'avis natif brut dans le service. Conserver le chemin de règle vérifiée pour les cas fermés. Dans le prochain incrément M02, contrôler l'identité de la preuve par portée et révision, dédupliquer par identifiant d'exécution ou empreinte, et refuser/faire s'abstenir la proposition incompatible ; fixer explicitement le format des citations. Exercer SABLE uniquement comme régression après révélation, puis faire vérifier la correction sur un autre cas indépendant. Aucun nouveau lancement ni déploiement.
