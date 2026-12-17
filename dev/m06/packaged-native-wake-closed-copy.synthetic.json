@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "9379117615b1b59a69be155c31cd0742e74b332724cb88ab01d1846b6ebc935a",
+  "attempts_remained": 1,
+  "checkpoint_bytes_unchanged": true,
+  "configured_worker_refused": true,
+  "copy_byte_exact": true,
+  "different_inode": true,
+  "generation_remained": 1,
+  "leases_remained": 1,
+  "prior_native_receipt_still_readable": true,
+  "real_restore_or_service": false,
+  "refusal": "DATABASE_PIN_MISMATCH",
+  "scope": "ISOLATED_DEV_EXACT_PACKAGED_WORKER_CLOSED_COPY",
+  "temporary_scopes_removed": true
+}
