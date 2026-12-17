@@ -1,0 +1,37 @@
+{
+  "fixture": "M05-STATUS-WITHOUT-DOCUMENT-v1",
+  "mode": "red",
+  "node": "v24.24.0",
+  "tool": {
+    "playwrightPackage": "1.62.1",
+    "babelSha256": "01511e45db7646e2a12890de8d7866caa0754c8799db6407a6345236f4bed0c4"
+  },
+  "sourceOverlay": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+  "proposal": "262b772a569f93200af7d250679a31d6da953aeb",
+  "executedPins": {
+    "core": {
+      "git": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+      "sha256": "ecf441f55021c5971b8e66fba4f0ffeec4d5eb4f0d4b7df177e1046b39f714a1"
+    },
+    "summary": {
+      "git": "920e255b6fe025a6c6880050775bdf6d9957e330",
+      "sha256": "6fa3f34f4f3b1685672ec482d2f41ffb2187d718aad18adf75a0f365bc0a0078"
+    },
+    "view": {
+      "git": "2db8a0ebb6fe8040cc662cf380ca320f43b5fa4c",
+      "sha256": "c073a352135136235ccb42ee73aebced983ae92f7844748f787381fec0d625de"
+    }
+  },
+  "checks": [
+    "original_reader_cannot_display_status_only_reason_but_fails_closed"
+  ],
+  "simulatedGET": 1,
+  "simulatedBodyReads": 1,
+  "liveNetwork": 0,
+  "taskChanges": 0,
+  "handlersRemaining": {
+    "window": 0,
+    "document": 0
+  },
+  "timersRemaining": 0
+}

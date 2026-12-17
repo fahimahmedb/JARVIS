@@ -1,0 +1,18 @@
+{
+  "nominal": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/8311e5b30f63b41af908c1e467f660cdf8f2aec6/evidence/dot/m04-provenance-continuation-20261217/profiled-handoff.json",
+    "blob": "cfe0d168d7906445c84f1992b338e2624d3d45fb"
+  },
+  "log": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/8311e5b30f63b41af908c1e467f660cdf8f2aec6/evidence/dot/m04-provenance-continuation-20261217/profiled-terminal.log",
+    "blob": "83f30692b3c05a2b1aa8b0b3cac08de7bef5adca"
+  },
+  "wireA": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/f7ae5ba0f42e71eab64ea64b388653f554099910/evidence/dot/m04-provenance-continuation-20261217/wire-a.json",
+    "blob": "394209d8bda65e9e4e9f60f0c2d0af9da1747eef"
+  },
+  "c": {
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/d84fbd1135baa58ede31bb4724e436741d9b5a83/evidence/dot/m04-provenance-continuation-20261217/status-only-c.json",
+    "blob": "0695a5921d72eac6230b540d3b996c9fdc2c2d4f"
+  }
+}

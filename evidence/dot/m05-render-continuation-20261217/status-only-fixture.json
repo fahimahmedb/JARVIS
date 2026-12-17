@@ -1,0 +1,18 @@
+{
+  "name": "M05-STATUS-WITHOUT-DOCUMENT-v1",
+  "path": "proof/visible.txt",
+  "source": "ligne d’ouverture\npréfixe 🧭 témoin <em>lecture</em> 🚀",
+  "query": "témoin",
+  "scope": [
+    "fixture-board",
+    "alpha",
+    "fixture-tenant"
+  ],
+  "rawTask": [
+    "demande-d04",
+    "PENDING",
+    0,
+    null,
+    null
+  ]
+}

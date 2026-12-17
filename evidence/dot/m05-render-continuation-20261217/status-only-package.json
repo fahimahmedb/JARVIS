@@ -1,0 +1,123 @@
+{
+  "scope": "calculated status-only source package; no permissions, build or native run",
+  "python": "3.12.16",
+  "original": {
+    "writer": {
+      "git": "4d7f4fbf94e70cdee617ae8bd19c45c852b845a3",
+      "sha256": "223bdad74c596aa2b995b6ac4cf951141c8bcdec3d4d1da5b8a3133ed0c95e3b",
+      "bytes": 137221
+    },
+    "builder": {
+      "git": "aefe4821baa340620edb6049d60aef9b656832ce",
+      "sha256": "6a55da88c04470f4de377cd314fd3c3e8880ab5a95341403ce5826227a2df106",
+      "bytes": 33848
+    },
+    "overlay": {
+      "git": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+      "sha256": "60a1e5b127a5ea461946bd933060868a1225e2b1cec7993b5a00cdae245518c1",
+      "bytes": 84999
+    },
+    "proposal": {
+      "git": "262b772a569f93200af7d250679a31d6da953aeb",
+      "sha256": "f4e98ff0979b9add7f36a19db1ef82a03b55b704650a3f20722425f19bc8fdfe",
+      "bytes": 9155
+    },
+    "native_proposal": {
+      "git": "ae0b2ae49c59fcd8df3a9dd69e49b01ee0e1b824",
+      "sha256": "b561b3150317d0441b7ae8778a758c0778d6982dd6daa47d7ba0fce4696c0e80",
+      "bytes": 1565
+    }
+  },
+  "source_parts": {
+    "unchanged_since_R3_sections": 6,
+    "replaced_since_R3_sections": 3,
+    "nextOverlay": {
+      "git": "598feb53b478c304b4d475c1c631cf189bebf622",
+      "sha256": "995f7cb5daf857328d8b335a18d2637e450e47a57e5d43c96bd53b8ec96b16d1",
+      "bytes": 88986
+    },
+    "selected_postimages": {
+      "apps/desktop/src/app/shell/m05-consultation-core.ts": {
+        "git": "ad781a048db40b3964ae8443d3ffdc5aaa622ec4",
+        "sha256": "b71c1539c56dd7a8321b9d7521cb71f0baf0c59068061f359c5a6a17e941e5e6",
+        "bytes": 9134
+      },
+      "apps/desktop/src/app/shell/m05-consultation-view.test.tsx": {
+        "git": "71134028651afbed85e7fa60f593b641783b9827",
+        "sha256": "40cae7f1f014cf57b9fd0617f7e3a666ef6b2d2eb126e8ab7476b3393b4552b7",
+        "bytes": 29792
+      },
+      "apps/desktop/src/app/shell/m05-consultation-view.tsx": {
+        "git": "c4c2a6246f4cdbf16d722986e328632b43a4a02e",
+        "sha256": "4206ba008776bb28fcdc76cfdfd72a3b2dad2932a4706e853e51377c21588e3a",
+        "bytes": 12133
+      }
+    }
+  },
+  "calculated_candidate": {
+    "candidate_writer": {
+      "git": "9443438dd61b126e824092a95aaa1a27dd232487",
+      "sha256": "f921d868f2e9bd1d86cef33bb09178bf4ae730ea7017dd5e9730b56230ccc011",
+      "bytes": 142561
+    },
+    "candidate_builder": {
+      "git": "a490f47f3b001ad70437b5d322e7fdcaa3b2107d",
+      "sha256": "3e5f355010be0a3ba297659e6bd5885d1c002f87f2f3605bb4fe9c37c4d5586e",
+      "bytes": 33848
+    },
+    "candidate_preparer": {
+      "git": "e7fdafb0bab57a0822a2301c3b14681932f06c10",
+      "sha256": "688c1c1fe44a29eca4ed258f41d9c2eced296f8f4c2966b9737492c398e8341a",
+      "bytes": 5668
+    },
+    "candidate_stage_runner": {
+      "git": "de6ebbba6c6f793168f76dcadea180d02415ff43",
+      "sha256": "765bd4f9b4019c6c517843f7a2326256aea6134489e6c9e2a529effdff270fed",
+      "bytes": 8144
+    },
+    "candidate_build_runner": {
+      "git": "3b2b879fa22be7d1d4d94f54cb7cc72978d629ec",
+      "sha256": "b161e3ad4e9f4bc86451099ca0d3910ed07d28011536a1d99e3a2294cf4603c1",
+      "bytes": 10281
+    }
+  },
+  "maps": {
+    "stage_preparer_terminal_and_builder": 16,
+    "changed_since_historical": [
+      "apps/desktop/src/app/shell/m05-consultation-core.ts",
+      "apps/desktop/src/app/shell/m05-consultation-summary.ts",
+      "apps/desktop/src/app/shell/m05-consultation-view.test.tsx",
+      "apps/desktop/src/app/shell/m05-consultation-view.tsx"
+    ],
+    "writer_lines": [
+      165,
+      166,
+      167,
+      298
+    ],
+    "builder_lines": [
+      303
+    ]
+  },
+  "inventory": {
+    "files": 6754,
+    "prior_selected_calculated_bytes": 81681188,
+    "next_calculated_bytes": 81685111,
+    "delta_since_selected": 3923,
+    "observed": false
+  },
+  "compiled_syntax_only": [
+    "candidate_build_runner",
+    "candidate_builder",
+    "candidate_preparer",
+    "candidate_stage_runner",
+    "candidate_writer",
+    "original_builder",
+    "original_writer",
+    "unchanged_archive_budget",
+    "unchanged_source_slice"
+  ],
+  "native_test_titles_checked": 11,
+  "native_test_titles_unchanged": true,
+  "native_test_run": false
+}

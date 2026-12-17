@@ -1,0 +1,44 @@
+{
+  "fixture": "M05-STATUS-WITHOUT-DOCUMENT-v1",
+  "mode": "green",
+  "node": "v24.24.0",
+  "tool": {
+    "playwrightPackage": "1.62.1",
+    "babelSha256": "01511e45db7646e2a12890de8d7866caa0754c8799db6407a6345236f4bed0c4"
+  },
+  "sourceOverlay": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+  "proposal": "262b772a569f93200af7d250679a31d6da953aeb",
+  "executedPins": {
+    "core": {
+      "git": "ad781a048db40b3964ae8443d3ffdc5aaa622ec4",
+      "sha256": "b71c1539c56dd7a8321b9d7521cb71f0baf0c59068061f359c5a6a17e941e5e6"
+    },
+    "summary": {
+      "git": "920e255b6fe025a6c6880050775bdf6d9957e330",
+      "sha256": "6fa3f34f4f3b1685672ec482d2f41ffb2187d718aad18adf75a0f365bc0a0078"
+    },
+    "view": {
+      "git": "c4c2a6246f4cdbf16d722986e328632b43a4a02e",
+      "sha256": "4206ba008776bb28fcdc76cfdfd72a3b2dad2932a4706e853e51377c21588e3a"
+    }
+  },
+  "checks": [
+    "five_closed_status_reasons_eleven_inadmissible_envelopes",
+    "preclaim_refusal_exposes_pending_state_not_a_projection",
+    "not_requested_is_not_translated_to_explicit_zero",
+    "existing_blocked_task_visible_without_fake_success",
+    "uncertain_effect_does_not_create_resume_control",
+    "unknown_lineage_hides_old_states_and_does_not_schedule_recheck",
+    "unknown_lineage_with_old_rows_is_rejected_not_silently_rendered",
+    "return_to_same_document_does_not_reopen_previous_disclosure"
+  ],
+  "simulatedGET": 8,
+  "simulatedBodyReads": 8,
+  "liveNetwork": 0,
+  "taskChanges": 0,
+  "handlersRemaining": {
+    "window": 0,
+    "document": 0
+  },
+  "timersRemaining": 0
+}

@@ -1,0 +1,150 @@
+diff --git a/apps/desktop/src/app/shell/m05-consultation-core.ts b/apps/desktop/src/app/shell/m05-consultation-core.ts
+index b98e569f635597d8f5cf5a63660de4f85ee58592..ad781a048db40b3964ae8443d3ffdc5aaa622ec4 100644
+--- a/apps/desktop/src/app/shell/m05-consultation-core.ts
++++ b/apps/desktop/src/app/shell/m05-consultation-core.ts
+@@ -1,6 +1,14 @@
+ /** Dedicated DEV view of the existing /api/status read-only seam.
+  * No normal app boot, storage, cache, RPC, model, route selection or retry queue. */
+ type Dict = Record<string, unknown>
++const DOCUMENT_NOTICES = [
++  'DOCUMENT_NOT_REQUESTED',
++  'DOCUMENT_PLAN_REFUSED',
++  'DOCUMENT_BUNDLE_CITATION_REQUIRED',
++  'DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN',
++  'DOCUMENT_LINEAGE_UNKNOWN',
++] as const
++export type DocumentNotice = typeof DOCUMENT_NOTICES[number]
+ export type ConsultationSnapshot = {
+   scope: string[]
+   status: {
+@@ -18,12 +26,13 @@
+     quiescence: 'UNKNOWN'
+     verified_completion: 'UNKNOWN'
+   }
+-  document: Dict
+-  document_sha256: string
+   environment: 'SYNTHETIC_DEV_ONLY'
+   execution: 'UNKNOWN'
+   verified_completion: 'UNKNOWN'
+-}
++} & (
++  | { document: Dict; document_sha256: string; document_notice?: never }
++  | { document: null; document_sha256: null; document_notice: DocumentNotice }
++)
+ export type ConsultationView =
+   | { kind: 'loading' | 'unavailable' | 'signed-out' }
+   | { kind: 'ready'; snapshot: ConsultationSnapshot; documentFingerprint: string | null }
+@@ -35,21 +44,36 @@
+ const timestamp = (x: unknown): x is number => typeof x === 'number' && Number.isSafeInteger(x) && x > 0 && x <= 8640000000000
+ const scope = (x: unknown): x is string[] => Array.isArray(x) && x.length === 3 && x.every(y => typeof y === 'string' && y.length > 0)
+ const sentinel = (x: unknown) => x === 'PRESENT_OBSERVED' || x === 'ABSENT_OBSERVED'
++const exactFields = (x: Dict, fields: readonly string[]) =>
++  Object.keys(x).length === fields.length && fields.every(key => Object.hasOwn(x,key))
+ export function parseConsultation(x: unknown): ConsultationSnapshot | null {
+-  if (!record(x) || !record(x.status) || !record(x.document)) return null
++  if (!record(x) || !record(x.status)) return null
+   const s = x.status
+   const d = x.document
+   if (x.environment !== 'SYNTHETIC_DEV_ONLY' || x.execution !== 'UNKNOWN' || x.verified_completion !== 'UNKNOWN'
+       || s.source !== 'PINNED_CLOSED_DEV' || !scope(x.scope) || !scope(s.scope)
+       || x.scope.some((v, i) => v !== (s.scope as string[])[i])
+-      || !digest(s.source_sha256) || !digest(x.document_sha256)
++      || !digest(s.source_sha256)
+       || !timestamp(s.captured_at) || !timestamp(s.observed_at) || s.observed_at < s.captured_at
+       || !sentinel(s.fleet_sentinel) || !sentinel(s.profile_sentinel)
+       || ['freshness','execution','stop_barrier','quiescence','verified_completion'].some(k => s[k] !== 'UNKNOWN')
+       || !Array.isArray(s.raw_tasks) || s.raw_tasks.length > 100
+       || !s.raw_tasks.every(r => Array.isArray(r) && r.length === 5 && typeof r[0] === 'string'
+          && typeof r[1] === 'string' && Number.isSafeInteger(r[2])
+-         && (r[3] === null || typeof r[3] === 'string') && (r[4] === null || Number.isSafeInteger(r[4])))
++         && (r[3] === null || typeof r[3] === 'string') && (r[4] === null || Number.isSafeInteger(r[4])))) return null
++  /* The closed DEV producer must state a reason, not fabricate a zero result.
++   * This neither implements server admission nor gives effect to a state or command. */
++  if (d === null || Object.hasOwn(x,'document_notice')) {
++    if (d !== null || x.document_sha256 !== null ||
++        !exactFields(x,['scope','status','document','document_sha256','document_notice',
++          'environment','execution','verified_completion']) ||
++        !exactFields(s,['source','scope','source_sha256','captured_at','observed_at','freshness',
++          'fleet_sentinel','profile_sentinel','raw_tasks','execution','stop_barrier','quiescence','verified_completion']) ||
++        !DOCUMENT_NOTICES.some(reason=>x.document_notice===reason) ||
++        (x.document_notice === 'DOCUMENT_LINEAGE_UNKNOWN' && s.raw_tasks.length !== 0)) return null
++    return x as unknown as ConsultationSnapshot
++  }
++  if (!digest(x.document_sha256) || !record(d)
+       || d.controller_coverage !== 'COMPLETE_VERIFIED' || d.model_coverage !== 'EXCERPTS_ONLY'
+       || !digest(d.source_sha256) || typeof d.path !== 'string' || typeof d.source_blob !== 'string'
+       || typeof d.commit !== 'string' || !Array.isArray(d.searches)) return null
+@@ -140,13 +164,14 @@
+       }
+       const result = parseConsultation(await r.json())
+       if (!stillCurrent()) return
+-      const documentFingerprint = result ? await fingerprintDocument(result.document, controller.signal) : null
++      const documentFingerprint = result && result.document !== null
++        ? await fingerprintDocument(result.document, controller.signal) : null
+       if (!stillCurrent()) return
+       publish(result ? {kind:'ready',snapshot:result,documentFingerprint} : {kind:'unavailable'})
+       // A server can close or revoke while Safari remains online and visible.
+       // Re-read through the same gate, clear the old view before the request,
+       // and stop on failure. No automatic retry of a failed read or mutation.
+-      if (result && own === epoch && !disposed) {
++      if (result && result.document_notice !== 'DOCUMENT_LINEAGE_UNKNOWN' && own === epoch && !disposed) {
+         recheck = setTimeout(() => {
+           if (own === epoch && !disposed) void refresh()
+         }, DEV_RECHECK_MS)
+diff --git a/apps/desktop/src/app/shell/m05-consultation-view.tsx b/apps/desktop/src/app/shell/m05-consultation-view.tsx
+index 2db8a0ebb6fe8040cc662cf380ca320f43b5fa4c..c4c2a6246f4cdbf16d722986e328632b43a4a02e 100644
+--- a/apps/desktop/src/app/shell/m05-consultation-view.tsx
++++ b/apps/desktop/src/app/shell/m05-consultation-view.tsx
+@@ -4,11 +4,29 @@
+ import { useEffect, useRef, useState } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import { Button } from '../../components/ui/button'
+-import { createConsultationReader, type ConsultationSnapshot } from './m05-consultation-core'
++import { createConsultationReader, type ConsultationSnapshot, type DocumentNotice } from './m05-consultation-core'
+ import { summarizeProjection, canDiscloseProjection, receiveConsultation, isProofOpen, toggleProof, type ConsultationPresentation } from './m05-consultation-summary'
+ 
+ type ProofProps = { snapshot: ConsultationSnapshot; detailOpen: boolean; onToggle: () => void }
++const NOTICE_TEXT: Record<DocumentNotice, string> = {
++  DOCUMENT_NOT_REQUESTED: 'Aucune recherche documentaire demandée pour la source sélectionnée. Ce n’est pas un résultat à zéro.',
++  DOCUMENT_PLAN_REFUSED: 'Plan documentaire refusé avant exécution. Aucun résultat de recherche présenté.',
++  DOCUMENT_BUNDLE_CITATION_REQUIRED: 'Preuve de clôture manquante. Aucun achèvement confirmé.',
++  DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN: 'Résultat d’un effet antérieur inconnu. Aucune reprise ni réussite déduite.',
++  DOCUMENT_LINEAGE_UNKNOWN: 'Continuité de la source non vérifiée. Aucun état de tâche ou document antérieur présenté.',
++}
++function DocumentUnavailable({ reason }: { reason: DocumentNotice }) {
++  return (
++    <section aria-label="Preuve documentaire indisponible" className="space-y-2 rounded-md border p-4">
++      <h2 className="font-semibold">Aucune projection documentaire</h2>
++      <p role="status">{NOTICE_TEXT[reason]}</p>
++    </section>
++  )
++}
+ function Details({ snapshot, detailOpen, onToggle }: ProofProps) {
++  if (snapshot.document_notice === 'DOCUMENT_LINEAGE_UNKNOWN') {
++    return <DocumentUnavailable reason={snapshot.document_notice} />
++  }
+   const s = snapshot.status
+   return (
+     <div className="space-y-5">
+@@ -34,7 +52,8 @@
+           ))}
+         </ul>
+       </section>
+-      <DocumentEvidence snapshot={snapshot} detailOpen={detailOpen} onToggle={onToggle} />
++      {snapshot.document !== null ? <DocumentEvidence snapshot={snapshot} detailOpen={detailOpen} onToggle={onToggle} /> :
++        <DocumentUnavailable reason={snapshot.document_notice} />}
+     </div>
+   )
+ }
+@@ -152,7 +171,10 @@
+           Réseau navigateur : {networkOnline ? 'en ligne (indication locale uniquement ; disponibilité du service non garantie)' : 'hors ligne (indication locale)'}.
+         </p>
+         <p aria-label="Disponibilité de la source" aria-live="polite">
+-          Source de consultation : {view.kind === 'ready' ? 'réponse reçue — instantané, fraîcheur UNKNOWN, pas live' :
++          Source de consultation : {view.kind === 'ready' ?
++            (view.snapshot.document_notice === 'DOCUMENT_LINEAGE_UNKNOWN' ? 'continuité non vérifiée' :
++              view.snapshot.document === null ? 'état seul — fraîcheur UNKNOWN, pas live' :
++              'réponse reçue — instantané, fraîcheur UNKNOWN, pas live') :
+             view.kind === 'loading' ? 'lecture en cours' :
+             view.kind === 'signed-out' ? 'session non valide' : 'indisponible ou non vérifiée'}.
+         </p>

@@ -1,0 +1,27 @@
+diff --git a/apps/desktop/src/app/shell/m05-consultation-view.test.tsx b/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
+index 5a01cd6f5290f0c82a456b4a774a2434b1387295..71134028651afbed85e7fa60f593b641783b9827 100644
+--- a/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
++++ b/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
+@@ -482,5 +482,22 @@
+     fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+     await waitFor(visible)
+     expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('réponse reçue')
++
++    // A readable status is not a document and an empty plan is not a zero result.
++    openRaw()
++    const statusOnly = { ...structuredClone(sample), document: null, document_sha256: null,
++      document_notice: 'DOCUMENT_NOT_REQUESTED' }
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => statusOnly } as Response)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await screen.findByText('Aucune recherche documentaire demandée pour la source sélectionnée. Ce n’est pas un résultat à zéro.')
++    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('état seul')
++    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
++    cleared()
++
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await waitFor(visible)
++    rawHidden()
++    expect(fetcher).toHaveBeenCalledTimes(4)
+   })
+ })
