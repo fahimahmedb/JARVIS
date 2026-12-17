@@ -1,0 +1,66 @@
+{
+  "cards": [
+    {
+      "authority_granted": false,
+      "effect_confirmed": false,
+      "findings": [
+        {
+          "lower": 4,
+          "term": "L06=ADMIS",
+          "upper": 4
+        },
+        {
+          "lower": 3,
+          "term": "L06=REFUSÉ",
+          "upper": 3
+        },
+        {
+          "lower": 0,
+          "term": "L06=REPORTÉ",
+          "upper": 0
+        },
+        {
+          "lower": 7,
+          "term": "L06",
+          "upper": 7
+        }
+      ],
+      "references": {
+        "archive_sha256": "1a3505a3302aa27e3145cccae4b0b272f1a2a04026278a853cb1e188e04ee99c",
+        "attempt_id": "35b4e20b4c879ad01f7f67b488f9a60c6b1e7f03f65110205a59a4e9028b8c7c",
+        "profiled_fence_sha256": "243768e6ff907d73923948c7cc84ccc635294225ee8e2c7f56ae9652043d2fd3",
+        "request_digest": "98228e79bce24d37eb261def54a606980f990aa4c0609e887748e08ed39ac127",
+        "review_sha256": "c9ddb577652e8acb2116a0370b8c0528009beba463c3c3d3e7ed5de81155639e",
+        "task_id": "89d49c8acf39931e8ef410f420e778ce5ee523f52ad81957d04585100927b733"
+      },
+      "replay_allowed": false,
+      "resume_allowed": false,
+      "state": "MATCHED"
+    },
+    {
+      "authority_granted": false,
+      "effect_confirmed": false,
+      "findings": [],
+      "replay_allowed": false,
+      "resume_allowed": false,
+      "state": "RECEIPT_ONLY"
+    },
+    {
+      "authority_granted": false,
+      "effect_confirmed": false,
+      "findings": [],
+      "replay_allowed": false,
+      "resume_allowed": false,
+      "state": "MISSING"
+    },
+    {
+      "authority_granted": false,
+      "effect_confirmed": false,
+      "findings": [],
+      "replay_allowed": false,
+      "resume_allowed": false,
+      "state": "STOP"
+    }
+  ],
+  "scope": "SYNTHETIC_COPY_ONLY"
+}

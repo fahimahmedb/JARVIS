@@ -1,0 +1,20 @@
+VERSIONS 3.12.16 3.55.0
+PINNED 26 RENDERER d05f80207d2d002561367006605799851ea223b3 TEST 5ec2e9fdd55d041c76ed49b690ccfcf6d3466675
+test_authority_drift_after_verified_brief_removes_its_counts (test_m05_recovery.Recovery.test_authority_drift_after_verified_brief_removes_its_counts) ... ok
+test_receipt_only_missing_and_stop_never_replay_the_old_counts (test_m05_recovery.Recovery.test_receipt_only_missing_and_stop_never_replay_the_old_counts) ... ok
+test_renderer_refuses_fake_authority_and_counts_on_held_card (test_m05_recovery.Recovery.test_renderer_refuses_fake_authority_and_counts_on_held_card) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.720s
+
+OK
+CLI ['MATCHED', 'RECEIPT_ONLY', 'MISSING', 'STOP'] HTML 846e1020d27f1626d551dc97e871e9c9499e93efc974e34bc3a8ddd51dd58838 SIZE 5553
+[synthetic capture: recovery.html + recovery-result.json]
+POST_PINS_OK 26 TEST_EXIT 0
+SCRATCH_REMOVED
+
+STATIC READABILITY ONLY
+RECOVERY_MATCH 846e1020d27f1626d551dc97e871e9c9499e93efc974e34bc3a8ddd51dd58838 cards 4 refs 5 bytes 4143
+STATIC_ONLY 1.26.6 width 320 pages 1 OK
+STATIC_ONLY 1.26.6 width 393 pages 1 OK
+STATIC_ONLY 1.26.6 width 430 pages 1 OK
