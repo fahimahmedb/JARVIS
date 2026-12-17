@@ -141,3 +141,19 @@ Pour son futur wake, M03 réutilise `seal_from_committed(..., verified_result=..
 - **Deux mentions discordantes de la même exécution** : le serveur distingue la contradiction d'identité du conflit de deux exécutions. Le nombre de preuves indépendantes est indéterminé, pas deux. Le profil de remise n'interprète pas ce cas : compteurs signés, aucune recommandation ni ancre. Il n'y a pas de raison de masquer le résultat littéral autorisé.
 
 Le code lecteur, le wake et le schéma public ne changent pas ici ; ce sont des fixtures et une recette. Aucune conclusion de marche actuelle, décision exécutée, appel modèle, exposition réseau ou réception sur iPhone. Les trois dossiers ont chacun les mêmes 7/19/3/3/3 et une seule tentative ; aucune source n'existe dans le lecteur après retrait et la base n'est pas modifiée par la remise locale. [Empreintes des 45 blobs](evidence/cross-tool-citations-after-pins.json). Rejeu réservé aux fixtures : `python3 -B -m dev.m04.cross_tool_citation_acceptance`.
+
+## M04 — une preuve de forme documentaire, sans code de test dans les pièces
+
+**Écart utile après le raccord du résultat.** Jusqu'ici, le producteur natif ne construisait son avis que depuis des lignes `JARVIS_FIXTURE_EVIDENCE` injectées dans les pièces fictives. Cela prouvait le rapprochement des pièces et du reçu, pas la lecture d'un dossier rédigé. Le nouveau profil d'essai lit une table Markdown d'exigences, une liste de déclarations de livraison et un journal de forme pytest avec numéro d'exécution. Il ne valide pas de prose arbitraire, ne fait pas confiance à un exemple recopié, ne prétend pas authentifier les auteurs et ne réclame jamais plus de droits.
+
+**Pas de nouveau lecteur, cartes ni stockage.** `prepare_with_summary(..., evidence_profile=PROFILE)` garde le lecteur Git exact, le bail, le même résumé, les sept lectures pendant la vérification, les cartes, le scellage et la remise. Le mode existant est le défaut. La recette sélectionne le profil **dans le producteur de test** (pas dans la demande, le modèle ou le navigateur) tout en utilisant le vrai wake M03. Elle ne modifie pas le service M03 ni la forme M05. Les cinq dossiers sont fictifs, gardent leurs 7/19/3/3/3 et une tentative/reçu chacun.
+
+| Dossier | Action reçue |
+|---|---|
+| Spécification, livraison et test positif consignés | Vérifier l'usage, pas l'annoncer établi. La règle directe M02 confirme l'avis sur ce reçu, sans modèle. |
+| Même journal cité dans deux pièces | Même avis et même fait au même renvoi, un seul test compté. |
+| Test distinct négatif | Réconcilier la contradiction, avec un PASS et un FAIL réellement retrouvés. |
+| Un PASS ne figure que dans un exemple hors du journal | Aucun test de git.source démontré ; l'exigence seule est citée. M02 ne prétend pas confirmer un jugement. |
+| Le producteur n'a pas choisi ce profil | Seulement les compteurs signés ; aucune décision n'est déduite des chiffres. |
+
+[Résultat complet M03→M04→M05](evidence/textual-sources-wake.synthetic.json), [49 blobs et recette](evidence/textual-sources-wake-pins.json). `python3 -B -m dev.m04.textual_evidence_wake_fixture` exit 0. 5 tests du format, 32 tests au total ; un journal malformé, une ligne `SKIPPED` et un bloc tronqué ne se transforment pas en PASS. Les sources sont retirées avant la relecture. Le passage au réel demanderait un format réellement admis par le propriétaire et la preuve de provenance du journal ; on ne suppose pas que les sept pièces réelles sont conformes et on ne les rouvre pas. Rien n'est déployé ; aucun modèle, iPhone, Oracle ou transport privé réel dans ce lot.
