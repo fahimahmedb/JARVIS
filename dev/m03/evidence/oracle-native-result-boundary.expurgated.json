@@ -1,0 +1,39 @@
+{
+  "schema": "JARVIS-M03-PINNED-ORACLE-RECEIPT-BOUNDARY/1",
+  "scope": "read-only comparison of distinct genuine ARM fixture runs",
+  "mandate": "9f200a97bd3ec0813edf5fa119296fa4509384fb",
+  "expected_synthetic_result": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+  "matched_readback_requires_same_receipt": true,
+  "worker": {
+    "witness_commit": "387430e2bdd4e9110a7eada287655006e31fb25f",
+    "witness_blob": "d4cfbf460f5f2cc132d8519004d20c157675e2d9",
+    "package": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+    "capsule": "fc2bfff3d9a20bbb66ffa32d17075ae28c9ba6d518ab97a04e2d734ddfc3fd64",
+    "worker_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090",
+    "decisive_ref": "E04:1 TEST/FAIL",
+    "fixture_results": [
+      7,
+      19,
+      3
+    ],
+    "dispatched_after_producer_exited": true,
+    "collected": true,
+    "scratch_removed": true,
+    "linger": "no"
+  },
+  "loopback": {
+    "witness_commit": "895c40af7aa5973e41636dbf3157cea639cb5fcd",
+    "witness_blob": "260b200f9b733d5e651d20e9fab382d311543a03",
+    "wake_pin": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+    "exact_native_receipt_assertion_blob": "60eb636dcff0ee44c0cf2a5384a9ba64dfafb43b",
+    "frame_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "attempts": 1,
+    "private_route": false,
+    "source_removed_before_read": true,
+    "cleaned": true
+  },
+  "single_shared_execution_proven": false,
+  "persistent_service_proven": false,
+  "iphone_proven": false,
+  "oracle_contacted_for_this_comparison": false
+}
