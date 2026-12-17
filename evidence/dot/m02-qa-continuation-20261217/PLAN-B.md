@@ -1,0 +1,14 @@
+# Plan DEV B · séparer les variantes d’une même mission entre partitions
+
+17 décembre 2026 · Pré-enregistrement avant calcul. Distinct du [lot notes/sortie](https://github.com/fahimahmedb/JARVIS/blob/0711848bbe9bb0a80abc86ac60d9aec901d2466b/evidence/dot/m02-qa-continuation-20261217/RECEIPT-A.md). Source : [PR 5, §3](https://github.com/fahimahmedb/JARVIS/blob/bff2ee0cd8ada57276f949162111e1b838d908d3/docs/oracle/M02_INTELLIGENCE_CAMPAGNE.md#L55-L64) : fixtures accessibles à l’essai, final gardé par une QA à part, variantes proches ou issues d’un même cas comptées comme cluster, pas comme missions indépendantes ; [stratégie M02](https://github.com/fahimahmedb/JARVIS/blob/f4c015a33d55eaba33e0dae5d721d2738740f29a/docs/oracle/m02/04_STRATEGIE_TESTS.md#L23-L31). Ne pas introduire de nouveau critère ou algorithme de détection sémantique.
+
+**Question.** Les trois manifestes distincts et les IDs de missions distincts assurent-ils des partitions disjointes ? Non lorsque leurs missions sont des variantes d’une source identique. Un lien peut traverser un nœud de provenance qui n’est dans aucune partition. Le témoin doit préserver l’indépendance d’une mission ayant la même grande famille de travail, sans lien de dérivation documenté.
+
+**Cas attendus.** Comparer l’acceptation structurale des trois manifestes et identifiants à une vérification par composantes connexes d’un petit inventaire de lignée fabriqué, fourni séparément.
+
+- Nominal, ordre inversé, variantes internes à une partition ou simple étiquette de famille commune : pas de croisement établi dans la fixture. Deux variantes internes restent **un seul cluster**, pas deux unités indépendantes.
+- Dérivation directe DEV→FINAL, ancêtre commun non assigné, chaîne de plusieurs révisions via nœuds non assignés, séparation DEV/calibration ou calibration/final violée : croisement connu. Contrôle séparé pour le même contenu sous deux IDs.
+- Lignée manquante, extrémité inconnue, incohérence d’identifiant, type invalide ou absence d’attestation : UNKNOWN, jamais un certificat de disjonction. Si une insuffisance coexiste avec un croisement prouvé par un sous-ensemble valide, conserver le croisement connu sans prétendre une couverture complète.
+- Énumérer tous les 64 graphes non orientés à quatre nœuds et leurs affectations (DEV, calibration, FINAL ou non assigné), soit 16 384 cas. Comparer les croisements calculés à un oracle brut de parcours par paires écrit séparément.
+
+**Arrêt et limites.** Le contrôle exploite uniquement les relations de dérivation fournies par la QA. L’absence de lien déclaré ne prouve ni nouveauté ni indépendance, et le rapprochement sémantique reste humain ou méthodologiquement validé et borné. Aucun cas final réel, accès, modèle, attestation humaine ou enquête sur les anciennes sessions ; aucun nouveau seuil ou admission. C2 STOP.
