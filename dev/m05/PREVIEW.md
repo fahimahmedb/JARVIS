@@ -93,3 +93,17 @@ git cat-file blob c12b7916388efb321e94cb175fbe37fb1345a5ef:evidence/dot/m01-ordi
 ```
 
 [Reçu M05](qa/m01_copy_webkit_receipt.json) : trois largeurs CSS, deux niveaux de zoom (100 % et 200 %) ; le navigateur a relu les quatre nombres attendus (4, 3, 0, 2), deux rubriques de preuve et l’absence de débordements. Le mode `m01-copy-zoom-json` rejoue à 200 %. Pour les tests de liaison et de portée, passer le même reçu M01 à `python3 -I -S -B dev/m05/test_render_m01_copy.py`.
+
+## Restituer une réponse métier M04 sans références privées
+
+La [vue mobile du lot 06](m04-l06-answer-preview.html) affiche d’abord la réponse à la question utile : cinq tests archivés ne démontrent pas une activation réelle. Elle affiche les trois réponses historiques issues de la [commande de relecture M04](https://github.com/fahimahmedb/JARVIS/blob/2f8b24e16aae84b5c26b90e62ad5777cb8cf7d33/dev/m04/REDACTED-ANSWERS.md) sans exposer ses identifiants de référence ni sa sortie de résolution privée. La réponse métier est déjà relue ; cette étape ne rouvre aucun fichier source, ne rejoue aucun test et n’appelle aucun modèle.
+
+Après génération locale de la sortie complète avec la commande M04 (sans `--question` ni `--private-reference`), la passer sur l’entrée standard de :
+
+```sh
+python3 -I -S -B dev/m05/render_m04_l06_answer.py \
+  --answer-sha256 e7860b275555a6087e925fe90eb913b28286375d80aff49ca71439813e22576e --webkit-json \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m04-l06-json
+```
+
+[Reçu de vérification](qa/m04_l06_webkit_receipt.json) : trois largeurs CSS, zoom de page 100 % et 200 %, deux rubriques manipulables à chaque largeur ; la réponse sur l’absence de preuve d’activation reste visible sans ouvrir les détails. Ni les références privées ni les champs de résolution n’entrent dans le DOM. Supprimer `--webkit-json` pour produire le HTML, ou utiliser `m04-l06-zoom-json` pour refaire la mesure à 200 %.
