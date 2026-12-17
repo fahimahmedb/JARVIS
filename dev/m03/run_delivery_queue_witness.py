@@ -7,7 +7,6 @@ model was called. This command uses only a new temporary Git repo and Store.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 from pathlib import Path
 import stat
@@ -64,7 +63,7 @@ def daemon_once(db, cache):
     return strict_json(p.stdout.decode("utf-8"))
 
 
-def run(raw, expected_delivery):
+def run(raw, expected_delivery, *, require_ambiguous_quarantine=False):
     ticket=build_ticket(raw,expected_delivery)
     wire=canonical(ticket).encode("utf-8")
     sha=digest(wire)
@@ -82,28 +81,53 @@ def run(raw, expected_delivery):
         (repo/"jarvis.json").write_text(canonical(dict(project=PROJECT,tasks=[spec])),encoding="utf-8")
         _run_git(repo,"add","-A")
         _run_git(repo,"commit","-qm","Synthetic M03 queue proof ticket only")
-        db=root/"queue.sqlite"
-        with Store(db,cache,create=True) as store:
-            admission=Supervisor(store,[GitMemory(root,repo.name,PROJECT)]).admit_next()
-            require(admission["status"]=="ADMITTED","ADMIT")
-            tid=admission["task_id"]
+        def admit(store):
+            item=Supervisor(store,[GitMemory(root,repo.name,PROJECT)]).admit_next()
+            require(item["status"]=="ADMITTED","ADMIT")
+            return item["task_id"]
+
+        ambiguous=root/"ambiguous.sqlite"
+        with Store(ambiguous,cache,create=True) as store:
+            ambiguous_id=admit(store)
             stale=store.claim("first-worker",available=("local",),allowed_projects=(PROJECT,))
-            require(stale is not None and stale["id"]==tid,"INITIAL_LEASE")
+            require(stale is not None and stale["id"]==ambiguous_id,"INITIAL_LEASE")
             stale_result=observe(cache,stale["op"],stale["input"])
             store.stop()
-        # Process restart while stopped: no old/stale attempt must be accepted.
-        halt=daemon_once(db,cache)
+        halt=daemon_once(ambiguous,cache)
         require(halt["last_result"]=="STOP" and halt["verified"]==0,"STOP_AFTER_RESTART")
-        with Store(db,cache) as store:
+        with Store(ambiguous,cache) as store:
             snap=store.status()
-            require(snap["global_stop"] and snap["receipts"]==[],"STOP_EVIDENCE")
-            store.stop(value=False)
+            held=snap["tasks"][0]
+            locked=(held["status"]=="BLOCK" and held["reason"]=="STOP_EFFECT_OUTCOME_UNKNOWN")
+            legacy=(held["status"]=="PENDING" and held["reason"]=="STOP_REVOKED")
+            require(snap["global_stop"] and snap["receipts"]==[] and (locked or legacy),"STOP_EVIDENCE")
+            require(not require_ambiguous_quarantine or locked,"AMBIGUOUS_QUARANTINE_REQUIRED")
+            # Refuse the stale generation in either case. On a legacy release
+            # never reopen this DB: it would automatically re-run this task.
+            if locked:
+                store.stop(value=False)
             try:
                 store.finish(stale,stale_result)
             except Refusal as exc:
                 require(str(exc)=="STALE_OR_STOPPED_LEASE","STALE_WRONG_REASON")
             else:
                 raise Refusal("M03_QUEUE_WITNESS_STALE_ACCEPTED")
+        if locked:
+            blocked=daemon_once(ambiguous,cache)
+            require(blocked["last_result"]=="IDLE_NO_ADMISSIBLE_WORK" and blocked["verified"]==0,
+                    "AMBIGUOUS_TASK_WAS_REPLAYED")
+
+        # New isolated case: a task never leased before STOP is safe to resume.
+        db=root/"pending.sqlite"
+        with Store(db,cache,create=True) as store:
+            tid=admit(store)
+            store.stop()
+        pending_halt=daemon_once(db,cache)
+        require(pending_halt["last_result"]=="STOP" and pending_halt["verified"]==0,"PENDING_STOP")
+        with Store(db,cache) as store:
+            snap=store.status()
+            require(snap["tasks"][0]["attempts"]==0 and snap["receipts"]==[],"PREMATURE_LEASE")
+            store.stop(value=False)
         resumed=daemon_once(db,cache)
         require(resumed["last_result"]=="DONE_VERIFIED" and resumed["verified"]==1,"RESUMED_QUEUE")
         replay=daemon_once(db,cache)
@@ -117,13 +141,13 @@ def run(raw, expected_delivery):
             require(checked==previous and len(checked["tasks"])==len(checked["receipts"])==1,"RESTORE")
             task,r=checked["tasks"][0],checked["receipts"][0]
             evidence=strict_json(r["evidence"])
-            require(task["id"]==r["task_id"]==tid and task["attempts"]==2
-                    and task["generation"]==r["generation"] and task["generation"]>stale["generation"]
+            require(task["id"]==r["task_id"]==tid and task["attempts"]==1
+                    and task["generation"]==r["generation"] and task["generation"]==1
                     and task["status"]=="DONE_VERIFIED"
                     and evidence["source_sha256"]==evidence["result"]==sha,"TASK_BINDING")
             require(store.provenance(tid)["source_sha"]==sha,"SOURCE_PROVENANCE")
             events=[row["kind"] for row in store.db.execute("SELECT kind FROM events ORDER BY seq")]
-        require(events==["SUBMITTED","LEASED","STOP","RESUME","LEASED","DONE_VERIFIED"],"EVENTS")
+        require(events==["SUBMITTED","STOP","RESUME","LEASED","DONE_VERIFIED"],"EVENTS")
         return signed_shape(dict(schema="JARVIS-M03-DEV-QUEUE-WITNESS/1",
                                  status="SYNTHETIC_PROOF_TICKET_VERIFIED_AND_RESTORED",
                                  delivery_sha256=ticket["delivery_sha256"],
@@ -132,6 +156,8 @@ def run(raw, expected_delivery):
                                  stopped_worker_verified=halt["verified"],
                                  replay_worker_verified=replay["verified"],
                                  queue_receipts=1, events=events, stale_attempt_refused=True,
+                                 ambiguous_attempt="QUARANTINED_AND_NOT_REPLAYED" if locked
+                                                   else "LEGACY_PENDING_LEFT_STOPPED_BY_HARNESS",
                                  document_execution=False, model_used=False, authority_granted=False,
                                  production_qualified=False), "witness_sha256")
 
@@ -148,9 +174,11 @@ def main(argv=None):
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--delivery",required=True)
     a.add_argument("--expected-delivery-sha256",required=True)
+    a.add_argument("--require-ambiguous-quarantine", action="store_true")
     args=a.parse_args(argv)
     try:
-        witness=run(read_file(args.delivery),args.expected_delivery_sha256)
+        witness=run(read_file(args.delivery),args.expected_delivery_sha256,
+                    require_ambiguous_quarantine=args.require_ambiguous_quarantine)
     except (Refusal,OSError,ValueError,TypeError,KeyError,RecursionError,subprocess.SubprocessError):
         print('{"status":"NO_WITNESS"}',file=sys.stderr)
         return 2
