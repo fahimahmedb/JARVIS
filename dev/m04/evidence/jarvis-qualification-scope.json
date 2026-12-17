@@ -1,0 +1,37 @@
+{
+  "acquis": [
+    {
+      "limite": "Aucun appel d’outil et aucun dossier traité.",
+      "perimetre": "Oracle ARM, Qwen réel, un échange texte daté du 17 décembre.",
+      "preuve": "oracle_text"
+    },
+    {
+      "limite": "Fournisseur simulé, pièces d’origine non rouvertes.",
+      "perimetre": "Le vrai Hermes restitue cinq constats du dossier historique et refuse les citations permutées.",
+      "preuve": "editorial_tool"
+    },
+    {
+      "limite": "Tâches fictives, fournisseur simulé, pas le service Oracle.",
+      "perimetre": "Deux files DEV détachées produisent chacune un reçu ; leurs reçus croisés et la publication après STOP sont refusés.",
+      "preuve": "local_worker"
+    },
+    {
+      "limite": "Un historique n’est pas une nouvelle lecture.",
+      "perimetre": "Une remise SQLite fictive relue après disparition de l’archive ; aucune deuxième tentative.",
+      "preuve": "offline_readback"
+    },
+    {
+      "limite": "Pas de test Safari sur iPhone ou de remise via canal privé.",
+      "perimetre": "WebKit sur ordinateur efface l’ancien brief sur les six cas de remplacement.",
+      "preuve": "desktop_view"
+    }
+  ],
+  "conclusion": "Les pièces ne démontrent pas le service documentaire autonome de bout en bout.",
+  "preuves_manquantes": [
+    "Un essai unique où le vrai Qwen choisit l’outil autorisé, reçoit sa preuve et l’utilise correctement.",
+    "Une demande admise, traitée et relue sans intervention par le vrai service, avec reçu lié à cette tentative.",
+    "La consultation de la même remise dans Safari sur l’iPhone par le canal privé prévu."
+  ],
+  "schema": "JARVIS-M04-SCOPED-QUALIFICATION-BRIEF/1",
+  "statut_actuel": "NON_VERIFIE_PAR_CETTE_RELECTURE"
+}
