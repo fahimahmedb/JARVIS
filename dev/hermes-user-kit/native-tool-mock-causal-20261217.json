@@ -1,0 +1,74 @@
+{
+  "date_utc": "2026-12-17",
+  "scope": "real pinned Hermes, simulated HTTP provider echoes only wire-received tool result, negative control refuses forged result",
+  "source_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "harness_commit": "b903da676ee0b8bd6dea14808c2b0268a4725290",
+  "profile": "temporary; tools.tool_search.enabled=off",
+  "architecture": "Oracle ARM64 unprivileged private development scratch",
+  "python": "3.14.9",
+  "model_executed": false,
+  "server_started": false,
+  "outbound_ip_sockets_blocked": true,
+  "legacy_launcher_or_c2_used": false,
+  "exit_code": 0,
+  "wall_seconds": 8.14,
+  "observed": [
+    {
+      "actual_pinned_hermes": true,
+      "mock_provider": true,
+      "model_executed": false,
+      "result": {
+        "scope": "tool canary observations only",
+        "wire_calls": 2,
+        "tool_calls": 1,
+        "final_equals_tool_result": true,
+        "fixture_sha256": "40d00e176603413d96b0a7269f72d8d159815e7b7fb03c964ac58f6fa941863b",
+        "wire_sha256": [
+          [
+            "33d9c353bdeb2dd77a8cc1e66dea06324e618f6f274b2587ce9f2c08a73eaa64",
+            "620d974575794364d848b0d5e7c1593f2dcf340ad644398c17f4ac9c53155898"
+          ],
+          [
+            "f94652b1833cce9344891b39e5103626fe95440fa9baf70653dfc653a76e988a",
+            "69f7e91a4b1b6ca3d37a5e668c532b9749f526bf825e28af422ab4418af2d7b8"
+          ]
+        ],
+        "mock_count": 3,
+        "fixture_registry_removed": true,
+        "mock_reply_derived_from_received_tool_message": true
+      }
+    },
+    {
+      "actual_pinned_hermes": true,
+      "mock_provider": true,
+      "model_executed": false,
+      "result": {
+        "scope": "tool canary observations only",
+        "wire_calls": 2,
+        "tool_calls": 1,
+        "final_equals_tool_result": true,
+        "fixture_sha256": "bef053bb89a85cc43de23847fbd92af83417068356019acfed3ad4d281b19d48",
+        "wire_sha256": [
+          [
+            "33d9c353bdeb2dd77a8cc1e66dea06324e618f6f274b2587ce9f2c08a73eaa64",
+            "620d974575794364d848b0d5e7c1593f2dcf340ad644398c17f4ac9c53155898"
+          ],
+          [
+            "e97c9759401487cb724cd437e5e0f80f2827cb8f406901caa69964399a80eb18",
+            "ab27cc52a8ce5e52c7ff75c37c082ba4058713cc95423ad924d1042e7a8e9d20"
+          ]
+        ],
+        "mock_count": 8,
+        "fixture_registry_removed": true,
+        "mock_reply_derived_from_received_tool_message": true
+      }
+    },
+    {
+      "actual_pinned_hermes": true,
+      "mock_provider": true,
+      "model_executed": false,
+      "prior_or_forged_result_rejected": true,
+      "fixture_registry_removed": true
+    }
+  ]
+}
