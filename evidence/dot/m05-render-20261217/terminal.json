@@ -1,0 +1,126 @@
+{
+  "fixture": "RESTORE-M05-v1",
+  "fixtureSha256": "39ebbdeeaccb46ff8fc8ccb9eebd16cec6200ce13911736cdc818e49890c5645",
+  "patch": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+  "node": "v24.24.0",
+  "pins": {
+    "m05-consultation-core.ts": {
+      "blob": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+      "sha256": "ecf441f55021c5971b8e66fba4f0ffeec4d5eb4f0d4b7df177e1046b39f714a1",
+      "lines": 165
+    },
+    "m05-consultation-summary.ts": {
+      "blob": "920e255b6fe025a6c6880050775bdf6d9957e330",
+      "sha256": "6fa3f34f4f3b1685672ec482d2f41ffb2187d718aad18adf75a0f365bc0a0078",
+      "lines": 334
+    }
+  },
+  "before": "8b92abf593c91488d7b7f60357cc23d137ace2538f2f8792dd9f4d81c8fe16d2",
+  "after": "fea91c19462d0cba07954cd02a2fba03ed24f7436b06691c2a22470365335fb8",
+  "cases": [
+    {
+      "label": "late_body_after_disconnect_and_403",
+      "events": [
+        "loading",
+        "ready",
+        "loading",
+        "unavailable",
+        "loading",
+        "unavailable"
+      ],
+      "requests": 3,
+      "bodyReads": 2,
+      "oldBodyIgnored": true,
+      "refusalStatus": 403,
+      "refusalBodyRead": false,
+      "afterRefusalAutomaticReads": 0
+    },
+    {
+      "label": "late_success_headers_after_401",
+      "events": [
+        "loading",
+        "ready",
+        "loading",
+        "loading",
+        "signed-out"
+      ],
+      "requests": 3,
+      "bodyReads": 1,
+      "oldSuccessHeadersIgnored": true,
+      "refusalStatus": 401,
+      "refusalBodyRead": false,
+      "afterRefusalAutomaticReads": 0
+    },
+    {
+      "label": "accepted_new_read_same_visible_task_id",
+      "events": [
+        "loading",
+        "ready",
+        "unavailable",
+        "loading",
+        "ready"
+      ],
+      "requests": 2,
+      "bodyReads": 2,
+      "sharedTaskId": "task-42",
+      "newProofHidden": true,
+      "staleHandlerIgnored": true,
+      "unknownFields": 8
+    },
+    {
+      "label": "overdue_headers_even_if_timer_not_dispatched",
+      "events": [
+        "loading",
+        "unavailable"
+      ],
+      "requests": 1,
+      "bodyReads": 0,
+      "resumeSignals": 3,
+      "readLimitMs": 8000,
+      "elapsedVirtualMs": 8001,
+      "normalTimerDispatch": false
+    },
+    {
+      "label": "overdue_body_even_if_timer_not_dispatched",
+      "events": [
+        "loading",
+        "unavailable"
+      ],
+      "requests": 1,
+      "bodyReads": 1,
+      "readLimitMs": 8000,
+      "elapsedVirtualMs": 8001,
+      "normalTimerDispatch": false
+    },
+    {
+      "label": "overdue_fingerprint_degrades_to_view_only",
+      "events": [
+        "loading",
+        "ready",
+        "loading",
+        "ready",
+        "loading",
+        "ready"
+      ],
+      "requests": 3,
+      "bodyReads": 3,
+      "fingerprintLimitMs": 250,
+      "elapsedVirtualMs": 251,
+      "normalTimerDispatch": false,
+      "readyWithoutAutomaticDetail": true,
+      "manualDetailViewOnly": true
+    },
+    {
+      "label": "disposed_read_cannot_publish_or_restart",
+      "events": [
+        "loading",
+        "ready",
+        "loading"
+      ],
+      "requests": 2,
+      "bodyReads": 1,
+      "readAfterDispose": false,
+      "publishedAfterDispose": false
+    }
+  ]
+}

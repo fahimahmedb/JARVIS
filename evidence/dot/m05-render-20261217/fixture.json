@@ -1,0 +1,35 @@
+{
+  "fixture": "RESTORE-M05-v1",
+  "scope": [
+    "restore-fixture",
+    "objectif-fictif",
+    "lecture-1"
+  ],
+  "snapshots": {
+    "before": {
+      "commit": "2222222222222222222222222222222222222222",
+      "observationId": "archive-synthetic",
+      "capturedAt": 100,
+      "observedAt": 101,
+      "text": "ÉTAT archive uniquement",
+      "path": "proof/restore.txt"
+    },
+    "after": {
+      "commit": "3333333333333333333333333333333333333333",
+      "observationId": "current-synthetic",
+      "capturedAt": 200,
+      "observedAt": 201,
+      "text": "ÉTAT observation courante",
+      "path": "proof/restore.txt"
+    }
+  },
+  "taskId": "task-42",
+  "rawTask": [
+    "task-42",
+    "done",
+    2,
+    null,
+    180
+  ],
+  "query": "ÉTAT"
+}
