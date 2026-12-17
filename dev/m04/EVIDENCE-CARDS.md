@@ -7,7 +7,7 @@ Le [parcours M03–M04–M06](../m03/MANUAL_REVIEW_HANDOFF.md) garantit le ratta
 - Une **activation réelle** reste non établie par ce parcours hors ligne, même si les phrases correspondantes existent.
 - Une question non posée, une chaîne absente et une occurrence sur une ligne non retenue restent trois états distincts.
 
-La [politique du lot 06](plans/L06-capture-evidence-policy.json) fixe les rôles et ancres à contrôler avant la lecture. Son empreinte et celle du plan se conservent séparément du dossier. Les identifiants de carte indiquent une question à traiter, pas une affirmation vérifiée. Le statut le plus fort est `LITERAL_ANCHOR_VERIFIED_SEMANTIC_REVIEW_NEEDED`. Le résultat contient les coordonnées, le marqueur et les empreintes des seules lignes retenues, pas les extraits. Traiter ces métadonnées comme privées si le corpus l’est.
+La [politique du lot 06](plans/L06-capture-evidence-policy.json) fixe les rôles et ancres à contrôler avant la lecture. Son empreinte et celle du plan se conservent séparément du dossier. Les rôles des pièces sont choisis dans cette politique, par sa source approuvée ; le programme ne déduit pas le type de pièce d’un nom de fichier ou d’une phrase. Les identifiants de carte indiquent une question à traiter, pas une affirmation vérifiée. Un code de sortie 0, ou le statut global `EVIDENCE_ROUTED`, signifie seulement que les cartes ont été produites : lire le statut de chaque carte avant tout usage. Le statut le plus fort est `LITERAL_ANCHOR_VERIFIED_SEMANTIC_REVIEW_NEEDED`. Le résultat contient les coordonnées, le marqueur et les empreintes des seules lignes retenues, pas les extraits. Traiter ces métadonnées comme privées si le corpus l’est.
 
 ```sh
 python3 -B -m jarvis.m04_evidence_cards \
