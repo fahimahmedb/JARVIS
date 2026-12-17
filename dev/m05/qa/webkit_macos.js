@@ -1,7 +1,8 @@
 // M05 | synthetic offline fixtures | macOS WebKit only, not Safari iOS.
 // From a checkout containing the pinned objects: osascript -l JavaScript dev/m05/qa/webkit_macos.js
 // No installation, file writes, browser-profile access or external requests.
-// stdin-json reads the four strings as a JSON object; exact Git blob IDs are verified before rendering.
+// stdin-json reads the four snapshots and verifies their original Git blob IDs.
+// generated-json exercises fresh render outputs with a content check and explicit offline policy.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
 const spec = {
@@ -64,13 +65,30 @@ function measure(html,width,height,pool){
 }
 function run(argv){
   $.NSApplication.sharedApplication.setActivationPolicy(2); // No visible window or Dock item.
-  if(argv.length>1 || (argv.length&&argv[0]!=='stdin-json')) throw Error('Unexpected argument.');
+  if(argv.length>1 || (argv.length && !['stdin-json','generated-json'].includes(argv[0]))) throw Error('Unexpected argument.');
+  const generated=argv[0]==='generated-json';
   const input=argv.length?JSON.parse(fromData($.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile)):{};
+  const fixtures=generated?input.fixtures:input;
+  if(generated) {
+    if(input.schema!=='M05-GENERATED-WEBKIT/1' || !fixtures || Object.keys(fixtures).sort().join()!==Object.keys(spec).sort().join())
+      throw Error('Four generated fixtures required.');
+    for(const [name,fixture] of Object.entries(fixtures)){
+      const h=fixture?.html, oid=fixture?.git_blob;
+      const policy=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`;
+      if(typeof h!=='string' || typeof oid!=='string' || !/^[0-9a-f]{40}$/.test(oid) || h.length>65536 ||
+         !h.startsWith('<!doctype html>') || !h.endsWith('</html>') || h.split(policy).length!==2 ||
+         !h.includes('ESSAI SYNTHÉTIQUE HORS LIGNE') ||
+         /<(?:script|iframe|frame|object|embed|form|input|img|audio|video|link|base|a)(?:\s|>)/i.test(h) ||
+         /<(?!\!)[^>]*\s(?:src|href|srcset|action|poster|on[a-z0-9]+)\s*=/i.test(h) ||
+         git(['hash-object','--stdin'],h).trim()!==oid)
+        throw Error('Generated fixture rejected: '+name);
+    }
+  }
   const pool=$.WKProcessPool.alloc.init, rows=[];
   for(const name of Object.keys(spec).concat(['overflow_control'])){
-    const item=spec[name], h=item?(argv.length?input[name]:git(['cat-file','blob',item.blob])):control;
-    if(item && (typeof h!=='string' || git(['hash-object','--stdin'],h).trim()!==item.blob))throw Error('Fixture mismatch: '+name);
-    for(const [w,ht] of sizes){
+    const item=spec[name], h=item?(generated?fixtures[name].html:argv.length?input[name]:git(['cat-file','blob',item.blob])):control;
+    if(item && !generated && (typeof h!=='string' || git(['hash-object','--stdin'],h).trim()!==item.blob))throw Error('Fixture mismatch: '+name);
+    for(const [w,ht] of (generated?[[320,568],...sizes]:sizes)){
       const r=measure(h,w,ht,pool);
       const pass=item? r.h1===item.heading&&r.viewport===w&&r.before===w&&r.openSW===w&&r.toggles===item.count&&r.cycle&&r.minH>=44&&r.minW>=44&&r.allFocus : r.viewport===w&&r.before>w&&r.openSW>w;
       rows.push({name,width:w,result:r,pass:Boolean(pass)});
