@@ -42,3 +42,45 @@ git archive dot/m05-r07-native-readback-20261217 \
 ```
 
 Ne pas installer ni fusionner automatiquement. Le code moteur n’est pas recopié ni modifié par cette branche.
+
+## Dernier candidat : même chemin jusqu'au cadre local
+
+Le [stock fictif exact M04 via M03, 7/19/696 062 octets](https://github.com/fahimahmedb/JARVIS/blob/dd6fbc170e564190e78615f680379a0e7e8ad3f0/dev/m03/evidence/l06-representative-queue.synthetic.json) passe maintenant par **le contrôleur natif et la remise M05**, pas uniquement par une vue rechargée : travailleur détaché après disparition du producteur et des clés de test, relecture signée de son reçu SQLite, puis cinq compteurs `7,19,2,2,2` et révocation après préparation. Le même Store reste inchangé pendant la consultation ; le banc met le cadre local en mémoire, n’ouvre pas de connexion. Il ne faut pas substituer au nominal exact le 7/19/10 lignes/17 occurrences de la variante géométrique, ni le 7/14 du témoin précédent. M06 a reproduit indépendamment les 11 premiers cas, vérifié l’absence d’identifiants dans les vues et refusé les permutations des reçus et attentes.
+
+Les 11 cas de régression et le cas stock exact ont été exécutés dans une deuxième arborescence DEV. À partir du même dépôt (objets préalablement disponibles), la recette de ce dernier utilise strictement ces fichiers :
+
+```sh
+work=$(mktemp -d)
+git archive dd6fbc170e564190e78615f680379a0e7e8ad3f0 \
+  jarvis/__main__.py \
+  jarvis/__init__.py \
+  jarvis/authorized_document_reader.py \
+  jarvis/authorized_documents.py \
+  jarvis/core.py \
+  jarvis/daemon.py \
+  jarvis/memory.py \
+  jarvis/model.py \
+  jarvis/supervisor.py \
+  dev/m01/document_ed25519.py \
+  dev/m04/git_document_fixture.py \
+  tests/test_m03_authorized_documents.py \
+  jarvis/m04_dossier.py \
+  dev/m04/l06_representative_fixture.py \
+  jarvis/m04_plan.py \
+  dev/m04/run_dossier.py \
+  dev/m04/owner_scenario.py \
+  jarvis/m04_comparison.py \
+  jarvis/m04_findings.py \
+  jarvis/owner_document.py \
+  jarvis/github_document.py \
+  jarvis/m04_mission.py \
+  jarvis/hermes_document.py \
+  dev/m04/plans/L06-capture-f4c015a.json | tar -xf - -C "$work"
+git archive dot/m05-r07-native-readback-20261217 \
+  dev/m05/lease-readback/native_release.py \
+  dev/m05/lease-readback/test_native_release.py \
+  dev/m05/lease-readback/test_exact_stock_release.py \
+  dev/m05/lease-readback/render_lease_document_check.py \
+  dev/m05/mobile_readback_response.py | tar -xf - -C "$work"
+(cd "$work" && PYTHONDONTWRITEBYTECODE=1 python3 -B dev/m05/lease-readback/test_exact_stock_release.py)
+```
