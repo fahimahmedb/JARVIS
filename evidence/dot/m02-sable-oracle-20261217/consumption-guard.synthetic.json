@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "independent_permission",
+    "case_pin",
+    "terminal_pin",
+    "contract_pass_non_authority",
+    "stop_between_read_and_delivery",
+    "cross_input_terminal",
+    "controller_failure"
+  ],
+  "delivery": false,
+  "frozen_raw_sable_blocked": {
+    "advice": null,
+    "authority_granted": false,
+    "status": "MODEL_PROPOSAL_BLOCKED"
+  },
+  "model_requests": 0,
+  "oracle_execution": false,
+  "positive_control": "SYNTHETIC_NON_AUTHORIZING_ONLY"
+}
