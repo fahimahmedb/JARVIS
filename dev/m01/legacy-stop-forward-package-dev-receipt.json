@@ -1,0 +1,33 @@
+{
+  "scope": "DEV package compatibility: exact old stopped-state copy with the M03 forward fix",
+  "legacy_core": "f4c015a33d55eaba33e0dae5d721d2738740f29a",
+  "fixed_core": "f0bff5073d4b431fe7032f7eaf38fbef742e07a6",
+  "fixed_core_blob": "a5de23c27aae57e39910572714a0f62931b82cce",
+  "package_tests": 13,
+  "package_tests_passed": 13,
+  "observations": [
+    {
+      "admit_upgrade": false,
+      "reason": "LEGACY_STOP_AMBIGUITY_UNRECONCILED",
+      "scope": "closed disposable backup",
+      "state_changed": false,
+      "status": "BLOCK"
+    },
+    {
+      "ambiguous_reason": "STOP_EFFECT_OUTCOME_UNKNOWN",
+      "ambiguous_receipt": null,
+      "ambiguous_status": "BLOCK",
+      "durable_stop_observed": true,
+      "independent_attempt": 1,
+      "independent_result": "DONE_VERIFIED",
+      "legacy_replayed": false,
+      "old_reason": "STOP_REVOKED",
+      "readout_before_resume_unchanged": true,
+      "scope": "exact old ordinary state rehearse new M03 pin only",
+      "service_installed": false
+    }
+  ],
+  "unaffected_live_systems": true,
+  "no_package_built_for_install": true,
+  "limit": "Proves a recoverable retained STOP_REVOKED marker on an exact old-state copy. Does not detect/reconcile history overwritten by a previous replay or authorize real state admission."
+}
