@@ -20,3 +20,17 @@ La commande écrit uniquement le HTML sur la sortie standard. Remplacer ou redir
 **[Recette effective](preview.log) :** les quatre commandes ont été exécutées dans un clone temporaire éphémère ne contenant que les 28 objets épinglés. HTML attendu pour chaque vue. Quatre refus vérifiés : pas de clone, objet local absent, manifeste altéré, lancement sans isolation. Les 49 fichiers et 28 objets du clone synthétique n’ont pas changé. Le [script de contrôle](check_preview_offline.py) utilise uniquement les mêmes exercices, sans manipuler la branche d’origine. CPython 3.12.16, SQLite 3.55.0, Git local. Les nouvelles invocations créent de nouvelles tentatives ; leurs SHA-256 de sortie ne sont pas ceux des captures figées.
 
 **Limite.** Ce lanceur rend vérifiables les fonctions DEV déjà livrées. Il ne rend pas la lecture authentifiée sur iPhone opérationnelle. Le renderer exact et la preuve du canal privé restent nécessaires ; [composition prête, build non lancé](R3-SOURCE.md).
+
+## Environnement de travail M05 : WebKit macOS
+
+**Décision en vigueur.** WebKit macOS, sur le Mac existant, est suffisant pour poursuivre le développement et les régressions d’interface iPhone. On ne bloque plus ces travaux sur Xcode, le simulateur ou l’iPhone physique. Le banc utilise une `WKWebView` hors ligne à stockage non persistant, sans fenêtre et sans toucher au profil Safari. Les dimensions 393 × 852 et 430 × 932 px CSS sont les profils portrait de travail.
+
+Depuis un clone privé qui contient les objets épinglés :
+
+```sh
+osascript -l JavaScript dev/m05/qa/webkit_macos.js
+```
+
+[Script reproductible](qa/webkit_macos.js) · [reçu du banc](qa/webkit_macos_receipt.json). Les quatre vues figées ont passé 8 rendus, 18 cycles d’ouverture et de fermeture des rubriques et deux détections d’un débordement injecté. Le script contrôle les empreintes des fichiers lus, les largeurs et la taille des zones interactives.
+
+**Ce n’est pas une équivalence production.** Ni le tactile ni les comportements propres à Safari iOS ne sont validés, et le banc n’authentifie personne. Le paquet R3 demeure distinct. Quand le canal privé sera prêt, la recette finale minimale restera : ouvrir, dans Safari sur l’iPhone, un résultat de test transmis par JARVIS via ce canal, puis toucher une rubrique et vérifier qu’elle s’ouvre et reste lisible.
