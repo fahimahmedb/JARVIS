@@ -78,3 +78,18 @@ git cat-file blob 5f1c2e2c4a89887f8044738a18e732875d4968d8:dev/m03/fixtures/hist
 ```
 
 [Reçu de vérification](qa/m03_status_webkit_receipt.json) : 24 affichages WebKit macOS aux largeurs CSS 320, 393 et 430 px, dont 21 remplacements d’une remise déjà visible dans la même vue. Aucun ancien chiffre ni empreinte dans le DOM stabilisé des écrans d’attente, de refus ou d’arrêt. Trois débordements témoins détectés. Sans `--emit`, le test Python vérifie les quatre groupes de contrats déclarés.
+
+La même séquence passe aussi à 200 % de zoom de page : utiliser `m03-status-zoom-json` au lieu de `m03-status-json`. Le rendu garde le même contraste entre une remise vérifiée et une absence de contenu. Ce n’est pas un geste tactile ni un réglage d’accessibilité de Safari iOS.
+
+## Lire les vrais résultats des deux copies du projet
+
+La [vue des copies du projet](m01-copy-results-preview.html) reprend le [résultat exact de M01](https://github.com/fahimahmedb/JARVIS/blob/c12b7916388efb321e94cb175fbe37fb1345a5ef/evidence/dot/m01-ordinary-service-20261217/real-document-results.json) sur `ROADMAP.md` et `MANDAT.md`. Elle préserve le **zéro** de correspondance et l’affiche comme un vrai résultat, pas comme un échec. Aucun texte documentaire n’est ajouté au reçu, aucune copie nouvelle n’est lue et aucun texte n’est demandé au modèle. Ce n’est ni un traitement natif continu, ni une livraison privée : elle provient de la copie de recette autorisée déjà vérifiée par M01.
+
+```sh
+git cat-file blob c12b7916388efb321e94cb175fbe37fb1345a5ef:evidence/dot/m01-ordinary-service-20261217/real-document-results.json \
+  | python3 -I -S -B dev/m05/render_m01_copy.py --commit f4c015a33d55eaba33e0dae5d721d2738740f29a \
+      --receipt-sha256 e9dafea9d8e1715a98a308988e8a6809bccf50408a447859c7a390d82727f369 --webkit-json \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m01-copy-json
+```
+
+[Reçu M05](qa/m01_copy_webkit_receipt.json) : trois largeurs CSS, deux niveaux de zoom (100 % et 200 %) ; le navigateur a relu les quatre nombres attendus (4, 3, 0, 2), deux rubriques de preuve et l’absence de débordements. Le mode `m01-copy-zoom-json` rejoue à 200 %. Pour les tests de liaison et de portée, passer le même reçu M01 à `python3 -I -S -B dev/m05/test_render_m01_copy.py`.
