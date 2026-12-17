@@ -1,0 +1,31 @@
+{
+  "application_files": 30,
+  "binary_sha256": "0b2d79090727c324309f863178f1329e38fdfbe91b3180aa17bc00a953730c3f",
+  "candidate_receipt": "7819bd07336f466817a6bd34ab636c659fa64958",
+  "exact_consumer": {
+    "loaded": {
+      "dev/m05/lease-readback/native_release.py": "5b9a33a0cfe626fc933676954ceb8ac3caf7e565",
+      "jarvis/authorized_advice_readback.py": "ee26be1d7f93cbba490c455ae52d13b316e92a7a",
+      "jarvis/authorized_documents.py": "692bf6349edf881a49b707cf86013a3e4df3c210",
+      "jarvis/core.py": "93ce9301261317927ae2f0798c360364833ef037"
+    },
+    "passed": 1,
+    "tests": 1
+  },
+  "external_fixture_files": 5,
+  "fixture_subprocess_working_directory": "extracted image",
+  "mixed_old_core_refused_before_build": true,
+  "model_started": false,
+  "old_archive_readback_module_missing": true,
+  "old_exact_core": "f0ed09a72ada240066775b0f1b1dd20837953537",
+  "oracle_contacted": false,
+  "python": "3.12.16",
+  "real_gateway": false,
+  "reproducible": true,
+  "scope": "EXTRACTED_DEV_ADVICE_RUNTIME",
+  "service_installed": false,
+  "size": 73520,
+  "temporary_archive_and_state_removed": true,
+  "version": "jarvis-doc-advice-dev-closure_0.0.2-1_all.deb",
+  "worker_wake_advice_claimed": false
+}
