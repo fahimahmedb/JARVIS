@@ -12,12 +12,13 @@ from dataclasses import dataclass, field
 import os
 from pathlib import Path
 import stat
+import threading
 from typing import Callable
 
 from dev.m04.bound_advice_checkpoint import MAX_CHECKPOINT_BYTES, recover_session
 from dev.m04.bound_tool_advice import hex64
 from .authorized_documents import AuthorizedDocuments, validate_receipt, validate_row
-from .core import Refusal, Store, canonical
+from .core import Refusal, Store, canonical, digest
 from .model import strict_json
 
 BOUND = "BOUND_M04_ADVICE"
@@ -115,6 +116,7 @@ def advice_for_current(controller, view_store, fence_store, *, signed_read, curr
             or not callable(may_release)):
         raise Refusal(_NO_RESULT)
     token = fence_store._scope_tx_cookie
+    request_thread = threading.current_thread()
     if token is None:
         raise Refusal(_NO_RESULT)
     controller.assert_store(fence_store)
@@ -122,7 +124,8 @@ def advice_for_current(controller, view_store, fence_store, *, signed_read, curr
 
     def alive():
         try:
-            if (fence_store._scope_tx_cookie is not token or not fence_store.db.in_transaction
+            if (threading.current_thread() is not request_thread
+                    or fence_store._scope_tx_cookie is not token or not fence_store.db.in_transaction
                     or view_store.db.in_transaction or may_release() is not True):
                 return False
             controller.assert_store(fence_store)
@@ -201,3 +204,70 @@ def advice_for_current(controller, view_store, fence_store, *, signed_read, curr
         return select(source,line)
 
     return AdviceReadback(verified,projected,BOUND,resolve,version)
+
+
+@dataclass(frozen=True, repr=False)
+class AdviceBasis:
+    """Opaque in-process identity for work outside the release transaction.
+
+    Not a wire, a receipt, a resolver, or a grant. Nothing here authorizes
+    a model call, an effect, or a response. The server, not the client,
+    supplies every capture/revalidation input.
+    """
+
+    _capture_cookie: object
+    _database: tuple
+    _scope: tuple
+    _receipt: str
+    _companion: str
+    _wire_sha256: str
+    _authority_revision: int
+
+
+def _advice_scope(controller):
+    return controller.project, controller.task_id, controller.request_sha256
+
+
+def capture_advice_basis(controller, view_store, fence_store, *, authority_revision,
+                         signed_read, current_readback, checkpoint_dir, may_release):
+    """Capture pins for verified advice while the caller holds a live fence.
+
+    The caller must close that fence *before* doing the optional calculation.
+    Do not carry a citation resolver or the caller's authority callback into
+    the long calculation. No basis exists for a facts-only result.
+    """
+    if type(authority_revision) is not int or authority_revision<1:
+        raise Refusal(_NO_RESULT)
+    result = advice_for_current(controller,view_store,fence_store,signed_read=signed_read,
+                                current_readback=current_readback,checkpoint_dir=checkpoint_dir,
+                                may_release=may_release)
+    if result.status != BOUND:
+        return None
+    return AdviceBasis(fence_store._scope_tx_cookie,fence_store._scope_identity,
+                       _advice_scope(controller),result.readback["receipt_sha256"],
+                       result.version,digest(signed_read),authority_revision)
+
+
+def revalidate_advice_basis(basis, controller, view_store, fence_store, *, authority_revision,
+                            signed_read, current_readback, checkpoint_dir, may_release):
+    """Revalidate the same subject and advice in a *fresh* release fence.
+
+    Missing/revoked current read authority is still refused. If the signed
+    result is available but this old computation has no current basis, give
+    only the existing verified counts. This validates no model proposal;
+    its facts and decision still belong to the independent consumer.
+    """
+    if (type(basis) is not AdviceBasis or type(controller) is not AuthorizedDocuments
+            or type(fence_store) is not Store or type(authority_revision) is not int
+            or authority_revision<1 or basis._capture_cookie is fence_store._scope_tx_cookie
+            or basis._database != fence_store._scope_identity or basis._scope != _advice_scope(controller)):
+        raise Refusal(_NO_RESULT)
+    result = advice_for_current(controller,view_store,fence_store,signed_read=signed_read,
+                                current_readback=current_readback,checkpoint_dir=checkpoint_dir,
+                                may_release=may_release)
+    if result.readback["receipt_sha256"] != basis._receipt:
+        raise Refusal(_NO_RESULT)
+    if (result.status != BOUND or result.version != basis._companion
+            or authority_revision != basis._authority_revision or digest(signed_read) != basis._wire_sha256):
+        return AdviceReadback(result.readback,None,COUNT_ONLY,None,None)
+    return result

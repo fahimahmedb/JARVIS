@@ -14,11 +14,15 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest.mock import patch
 
 from dev.m02.l06_tool_judgment import direct_judgment, RECONCILE, VERIFY
 from dev.m04 import signed_advice_restart_fixture as fixture
-from jarvis.authorized_advice_readback import BOUND, COUNT_ONLY, advice_for_current
+from jarvis.authorized_advice_readback import (
+    BOUND, COUNT_ONLY, advice_for_current, capture_advice_basis, revalidate_advice_basis,
+)
 from jarvis.core import Store, Refusal, canonical, digest
 from jarvis.model import strict_json
 
@@ -133,6 +137,66 @@ class AuthorizedAdviceReadbackTest(unittest.TestCase):
         self.synthetic_proof=dict(scope="SYNTHETIC_L06_M03_SERVER_VIEW_AFTER_PROCESS_EXIT",
             authentic_subjects=[a,b],distinct_signed_subjects_equal_counts=True,
             foreign_checkpoint_and_sidecar= cross, no_new_store_or_model=True)
+
+    def test_delayed_calculation_retains_no_fence_and_old_basis_cannot_survive_stop(self):
+        c,db,cache,wire=context(self.a)
+        start=time.time()
+        with Store(db,cache) as view,Store(db,cache) as fence:
+            def authority_defaults():
+                live=c.read_result(view,wire)
+                return dict(signed_read=wire,current_readback=live,
+                            checkpoint_dir=self.a,may_release=lambda:True)
+            # The signature/receipt/companion all come from the actual Store;
+            # there is deliberately no proposal or model inside capture.
+            with fence.tx():
+                common=authority_defaults()
+                basis=capture_advice_basis(c,view,fence,authority_revision=7,**common)
+                reference=common["current_readback"]
+                self.assertIsNotNone(basis)
+                with self.assertRaises(Refusal):
+                    revalidate_advice_basis(basis,c,view,fence,authority_revision=7,**common)
+
+            def after_delay(revision,permit=True,checkpoint=None):
+                assert not fence.db.in_transaction and not view.db.in_transaction
+                with fence.tx():
+                    common=authority_defaults()
+                    common["may_release"]=lambda:permit
+                    if checkpoint is not None:
+                        common["checkpoint_dir"]=checkpoint
+                    return revalidate_advice_basis(basis,c,view,fence,authority_revision=revision,**common)
+
+            # An inert calculation can take longer than the original document
+            # lease. No lease renewal or transaction spans these 35 seconds.
+            delayed=start+35
+            with patch.object(time,"time",return_value=delayed):
+                normal=after_delay(7)
+                self.assertEqual((normal.status,normal.readback),(BOUND,reference))
+                superseded=after_delay(8)
+                self.assertEqual((superseded.status,superseded.advice,superseded.readback),
+                                 (COUNT_ONLY,None,reference))
+                foreign=after_delay(7,checkpoint=self.b)
+                self.assertEqual((foreign.status,foreign.advice,foreign.readback),(COUNT_ONLY,None,reference))
+                self.assertIsNone(foreign.resolve)
+                with self.assertRaises(Refusal):
+                    after_delay(7,permit=False)
+                with Store(db,cache) as other_writer:
+                    other_writer.stop(c.project)
+                    with self.assertRaises(Refusal):
+                        after_delay(7)
+                    other_writer.stop(c.project,value=False)
+                historical=after_delay(7)
+                self.assertEqual((historical.status,historical.advice,historical.resolve,historical.readback),
+                                 (COUNT_ONLY,None,None,reference))
+                snap=view.status()
+                self.assertEqual(len(snap["tasks"]),1)
+                self.assertEqual(snap["tasks"][0]["attempts"],1)
+                self.assertEqual(len(snap["receipts"]),1)
+                self.assertEqual(view.db.execute("SELECT COUNT(*) FROM events WHERE kind='LEASED'").fetchone()[0],1)
+        self.delayed_proof=dict(scope="DEV_SYNTHETIC_POST_CALCULATION_FRESH_RELEASE_FENCE",
+          receipt_sha256=reference["receipt_sha256"],clock_offset_seconds=35,calculation_under_db_fence=False,
+          same_fence_cannot_release=True,current_basis=normal.status,different_authority=superseded.status,
+          foreign_companion=foreign.status,stop_resume=historical.status,authority_revocation_refuses=True,
+          active_stop_refuses=True,attempts=1,leases=1,model_calls=0,additional_execution=False)
 
     def test_absent_truncated_untrusted_checkpoint_leaves_unchanged_counter(self):
         expected=run(self.a,self.a)
