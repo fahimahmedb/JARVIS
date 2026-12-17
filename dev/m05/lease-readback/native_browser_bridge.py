@@ -21,7 +21,8 @@ class Frame:
     headers: tuple
     body: bytes = field(repr=False)
 
-NEUTRAL=Frame(200,HEADERS,UNAVAILABLE)
+BROWSER_HEADERS=tuple((key,"Authorization, Cookie" if key=="Vary" else value) for key,value in HEADERS)
+NEUTRAL=Frame(200,BROWSER_HEADERS,UNAVAILABLE)
 
 class LocalMailbox:
     """Assign one bounded frame in memory; no callback, IO or retry."""
@@ -33,7 +34,7 @@ class LocalMailbox:
             raise AlreadyHandedOff("local response already assigned")
         if status!=200 or headers!=HEADERS or type(body) is not bytes or not 1<=len(body)<=65536:
             raise ValueError("invalid private response frame")
-        self.frame=Frame(status,headers,body)
+        self.frame=Frame(status,BROWSER_HEADERS,body)
 
 def _same(a,b):
     return (type(a) is str and type(b) is str and 0<len(a)<=2048 and 0<len(b)<=2048

@@ -99,6 +99,9 @@ class BrowserGate(SUB["Review"]):
         frame=self.bridge.serve(self.request)
         self.assertEqual(SUB["HTML"](frame.body).fields,[7,14,7,7,14])
         self.assertEqual(self.state(),initial)
+        self.assertEqual(dict(frame.headers)["Vary"],"Authorization, Cookie")
+        self.assertEqual(dict(frame.headers)["Cache-Control"],"private, no-store, max-age=0")
+        self.assertNotIn("ETag",dict(frame.headers))
         for tag in (self.original_session.access_token,self.original.task_id,self.original.receipt_sha256,SUB["RECIPIENT"]):
             self.assertNotIn(tag.encode(),frame.body)
 
@@ -141,10 +144,10 @@ class BrowserGate(SUB["Review"]):
     def test_no_second_attempt_at_local_mailbox(self):
         frame=self.bridge.serve(self.request)
         box=LocalMailbox()
-        box.append(frame.status,frame.headers,frame.body)
-        from native_release import AlreadyHandedOff
+        from native_release import AlreadyHandedOff, HEADERS
+        box.append(frame.status,HEADERS,frame.body)
         with self.assertRaises(AlreadyHandedOff):
-            box.append(frame.status,frame.headers,frame.body)
+            box.append(frame.status,HEADERS,frame.body)
         self.assertEqual(box.frame,frame)
 
 if __name__=="__main__":

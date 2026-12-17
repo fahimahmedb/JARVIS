@@ -23,3 +23,5 @@ git -C "$JARVIS_CHECKOUT" show 276b565b0a62bccc9672f043a4131dbd591794af:evidence
 git -C "$HERMES_CHECKOUT" archive 750c82d8c6ea29fe0d431cd71d4baef86692eb64 plugins/dashboard_auth/basic/__init__.py plugins/dashboard_auth/_shared.py hermes_cli/web_server_boundary.py hermes_cli/dashboard_auth/ws_tickets.py hermes_cli/webapp_sign_in.py hermes_cli/browser_credential.py hermes_cli/dashboard_auth/cookies.py | tar -xf - -C "$work/auth-source"
 (cd "$work" && PYTHONDONTWRITEBYTECODE=1 python3 -B dev/m05/lease-readback/test_native_browser_bridge.py --source auth-source)
 ```
+
+Le cadre navigateur porte `Vary: Authorization, Cookie` et `Cache-Control: private, no-store, max-age=0`, sans ETag. Une preuve compagnon [CLI M01 exacte → file M03 → remise signée M05](https://github.com/fahimahmedb/JARVIS/blob/e237e9fa5b68bd3231017c3a3342a04dd52efa9c/dev/m03/evidence/m01-cli-m05-readback.synthetic.json) existe pour le sujet 7/19/14 **distinct**. Elle n’exerce pas ce raccord navigateur et ne se combine pas avec lui pour proclamer un canal actif.
