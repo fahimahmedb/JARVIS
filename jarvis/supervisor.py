@@ -103,7 +103,8 @@ class Supervisor:
             raise Refusal("STALE_OR_STOPPED_LEASE")
         return grant, (lease, scope.is_running)
 
-    def admit_next(self, *, _allowed_projects=None, _available=None, _fixture_eligible=None):
+    def admit_next(self, *, _allowed_projects=None, _available=None, _fixture_eligible=None,
+                   _fixture_reservations=None):
         # The fixture caller can withhold work that has an unmet dependency.
         # This is not a rank override, grant or dispatch by ID. The default
         # and deployed paths do not send a filter.
@@ -114,11 +115,17 @@ class Supervisor:
                 or _available != ("local",) or not self.store._created_here
                 or type(self.backend) is not DeterministicBackend):
             raise Refusal("FIXTURE_SELECTION_REFUSED")
+        if _fixture_reservations is not None and (
+                type(_fixture_reservations) is not dict or _fixture_eligible is None
+                or set(_fixture_reservations) != _fixture_eligible
+                or any(type(v) is not str or HEX64.fullmatch(v) is None for v in _fixture_reservations.values())):
+            raise Refusal("FIXTURE_QUEUE_RESERVATIONS_REFUSED")
         state=self.store.status()
         if state["global_stop"]:
             return {"status":"STOP","blocks":[]}
         projects={p["id"]:p for p in state["projects"]}
         existing={t["id"]:t for t in state["tasks"]}
+        reserved_catalog = set(self.store._fixture_catalog()) if _fixture_reservations is None else set()
         # Document-only: carry durable, unresolved dispositions into this snapshot.
         # They are not candidates and never authorize a retry, even after RESUME.
         unresolved = {}
@@ -131,9 +138,10 @@ class Supervisor:
                     "DOCUMENT_BUNDLE_CITATION_REQUIRED", "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN",
                     "DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN", "DOCUMENT_REVIEW_PRE_EFFECT_REFUSED"}
                 and t["project"] in _allowed_projects and t["capability"] in _available
-                and not projects[t["project"]]["stopped"]
+                and not projects[t["project"]]["stopped"] and t["project"] not in reserved_catalog
             }
-        if any(t["status"] in {"PENDING","LEASED"} and not projects[t["project"]]["stopped"]
+        if any(t["status"] in {"PENDING","LEASED"} and t["project"] not in reserved_catalog
+               and not projects[t["project"]]["stopped"]
                and (_allowed_projects is None or t["project"] in _allowed_projects)
                and (_available is None or t["capability"] in _available) for t in existing.values()):
             return {"status":"EXISTING_WORK","blocks":list(unresolved.values())}
@@ -141,7 +149,7 @@ class Supervisor:
         blocks=[]
         for memory in self.memories:
             project=projects.get(memory.project,{"stopped":0,"last_served":0})
-            if project["stopped"]:
+            if project["stopped"] or memory.project in reserved_catalog:
                 continue
             try:
                 snap=memory.snapshot()
@@ -185,7 +193,11 @@ class Supervisor:
             memory.assert_current(snap)
             spec=dict(source.spec)
             spec["name"]=name
-            result=self.store.submit(snap.project,**spec,origin=origin_for(snap,source),observed_event_count=state["event_count"])
+            reservation = {} if _fixture_reservations is None else {
+                "_fixture_queue_sha256": _fixture_reservations[ident],
+                "_fixture_catalog_projects": tuple(sorted(_allowed_projects))}
+            result=self.store.submit(snap.project,**spec,origin=origin_for(snap,source),
+                                     observed_event_count=state["event_count"],**reservation)
         except (Refusal,OSError,ValueError) as exc:
             return {"status":"BLOCK","reason":str(exc),"blocks":blocks}
         if result["task_id"]!=ident:

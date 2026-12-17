@@ -17,7 +17,7 @@ from .m06_review import ANCHOR
 from .document_bundle_fixture import current, need, verify_description
 from .document_findings_policy import Requirements
 from .document_observation_budget import ObservationBudget, plan_fixture_observations
-from .document_service import FixtureMission, read_fixture_receipt, verify_local_archive
+from .document_service import FixtureMission, fixture_order_queue_sha, read_fixture_receipt, verify_local_archive
 from .memory import GitMemory, HEX64
 from .model import DeterministicBackend, strict_json
 from .supervisor import Supervisor, task_id
@@ -50,7 +50,8 @@ class FixtureBatch:
         self._projects = tuple(m.project for m in self._catalog)
         need(type(orders) is tuple and 1 <= len(orders) <= 200
              and all(type(o) is FixtureMission and o.project in self._projects
-                     and type(o.task_id) is str and o.observation_allowance is None for o in orders), "BATCH_ORDERS")
+                     and type(o.task_id) is str and o.observation_allowance is None
+                     and o.require_queued is False for o in orders), "BATCH_ORDERS")
         self._orders = {o.task_id: o for o in orders}
         need(len(self._orders) == len(orders), "BATCH_DUPLICATE_ORDER")
         # Read sets stay disjoint, even for an explicit result dependency.
@@ -131,6 +132,7 @@ class FixtureBatch:
         allowance = self._reserved_plans.get(order.task_id)
         if allowance is not None:
             order = replace(order, observation_allowance=allowance)
+        order = replace(order, require_queued=True)
         result = self._sup.cycle(fixture_mission=order)
         outcome = result["execution"]
         detail = result["document_observation"]
@@ -388,8 +390,9 @@ class FixtureBatch:
                     raise Refusal("BATCH_STOP_DURING_ADMISSION")
                 # Keep the existing planner's project fairness and deterministic
                 # priority choice. Never override Store.claim or pick a substitute.
-                filters = ({"_fixture_eligible": frozenset(eligible)}
-                           if self._requirements.edges or self._requirements.decisions or self._budget is not None else {})
+                filters = {"_fixture_eligible": frozenset(eligible),
+                           "_fixture_reservations": {i: fixture_order_queue_sha(self._orders[i])
+                                                     for i in sorted(eligible)}}
                 admission = self._sup.admit_next(_allowed_projects=self._projects, _available=("local",), **filters)
                 need(admission["status"] == "ADMITTED" and admission["task_id"] in eligible,
                      "BATCH_ADMISSION_CHANGED")

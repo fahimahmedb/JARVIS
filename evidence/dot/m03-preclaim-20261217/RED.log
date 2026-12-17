@@ -1,0 +1,10 @@
+Before whole-catalog separation, route tested on the same synthetic snapshot.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/m03_preclaim_dev.py", line 80, in <module>
+    print(canonical(run()))
+                    ^^^^^
+  File "tools/m03_preclaim_dev.py", line 71, in run
+    raise RuntimeError("DEV_PRECLAIM_FENCE_DRIFT")
+RuntimeError: DEV_PRECLAIM_FENCE_DRIFT

@@ -14,7 +14,7 @@ import time
 
 from . import dashboard, m04_findings, m04_mission as m04, m06_review as m06
 from .core import (
-    _D04_ATTEMPT, _D04_BOUND, _D04_LOCAL, _D04_RENDER, _D04_REVIEW, Refusal,
+    _D04_ATTEMPT, _D04_BOUND, _D04_LOCAL, _D04_QUEUED, _D04_RENDER, _D04_REVIEW, Refusal,
     _D04_ROW_INTENT, canonical, digest,
 )
 from .document_bundle_fixture import (
@@ -39,6 +39,7 @@ class FixtureMission:
     minimum_contents: int | None = None
     compare_all: bool = False
     observation_allowance: ObservationAllowance | None = None
+    require_queued: bool = False
 
 
 def _check_profile():
@@ -66,6 +67,21 @@ def _hash(value):
     return digest(encoded(value))
 
 
+def _queue_sha(project, task_id, objective_version, request_digest, envelope_sha256,
+               selected_path, minimum_contents, compare_all):
+    # This digest binds the preclaim task to one controller order. It grants no
+    # authority and never substitutes for the subsequent live resolver.
+    return _hash(["D04-DEV-QUEUE/1", project, task_id, objective_version, request_digest,
+                  envelope_sha256, selected_path, minimum_contents, compare_all])
+
+
+def fixture_order_queue_sha(mission):
+    need(type(mission) is FixtureMission, "D04_QUEUE_ROUTE_INVALID")
+    return _queue_sha(mission.project, mission.task_id, mission.objective_version,
+                      mission.request_digest, mission.envelope_sha256, mission.selected_path,
+                      mission.minimum_contents, mission.compare_all)
+
+
 def _event(store, task, kind):
     records = store.db.execute("SELECT seq,detail FROM events WHERE task_id=? AND kind=?",
                                (task, kind)).fetchall()
@@ -89,8 +105,11 @@ def _review_matches(row):
     need(canonical({k: receipt[k] for k in m06.ANCHOR}) == canonical(expected), "D04_REVIEW_WRONG_ATTEMPT")
 
 
-def _anchor(intent, binding, reviewed, rendered, origin, evidence):
-    return _hash([intent, binding, reviewed, rendered, origin, evidence])
+def _anchor(intent, binding, reviewed, rendered, origin, evidence, *, queue_contract=None, catalog=()):
+    vals = [intent, binding, reviewed, rendered, origin, evidence]
+    if queue_contract is not None:
+        vals.insert(0, {"queue_contract_sha256": queue_contract, "fixture_projects": tuple(catalog)})
+    return _hash(vals)
 
 
 def verify_local_archive(store, task_id):
@@ -139,7 +158,16 @@ def verify_local_archive(store, task_id):
                       and rendered["brief_html_sha256"] is None)),
              "D04_LOCAL_CONSUMPTION")
         body = {k: v for k, v in rendered.items() if k != "archive_sha256"}
-        anchor = _anchor(intent, binding, reviewed, body, origin, evidence)
+        queued = store._fixture_queue_contract(row)
+        if queued is not None:
+            pos, _ = _event(store, task_id, _D04_QUEUED)
+            need(events[0][0] < pos < events[1][0]
+                 and queued == _queue_sha(
+                     subject["project"], task_id, subject["objective_version"], subject["request_digest"],
+                     binding["envelope_sha256"], rendered["selected_path"], rendered["minimum_contents"],
+                     rendered["compare_all"]), "D04_LOCAL_QUEUE_CONTRACT")
+        anchor = _anchor(intent, binding, reviewed, body, origin, evidence, queue_contract=queued,
+                         catalog=store._fixture_catalog() if queued is not None else ())
         need(anchor == rendered["archive_sha256"], "D04_LOCAL_ARCHIVE_CHANGED")
         return {"status": "DEV_ARCHIVE_MATCH_ONLY", "archive_sha256": anchor,
                 "attempt_id": intent["attempt_id"], "review_sha256": reviewed["review_sha256"],
@@ -166,7 +194,8 @@ def read_fixture_receipt(store, task_id, *, expected_anchor):
 def run_fixture_cycle(supervisor, mission):
     """Execute one explicit, already admitted local task or decline without fallback."""
     need(type(mission) is FixtureMission and callable(mission.resolve)
-         and type(mission.objective_version) is int and type(mission.selected_path) is str,
+         and type(mission.objective_version) is int and type(mission.selected_path) is str
+         and type(mission.require_queued) is bool,
          "INVALID_FIXTURE_MISSION")
     store = supervisor.store
     need(store._created_here, "D04_NO_FRESH_LINEAGE")
@@ -226,6 +255,7 @@ class _Attempt:
         self.prepared, self.mission = prepared, mission
         self.admission = prepared._admission
         self.store = self.admission.store
+        self.queue_contract = fixture_order_queue_sha(mission)
         self.attempt_id = os.urandom(32).hex()
         self.intent = dict(project=mission.project, owner=self.admission.expected_owner,
                            generation=1, attempt_id=self.attempt_id)
@@ -388,8 +418,13 @@ class _Attempt:
 
     def archive_locked(self, store, lease, evidence):
         self.assert_locked(store, lease)
+        current = store._active(lease, time.time())
+        queued = store._fixture_queue_contract(current)
+        need(queued == self.queue_contract if self.mission.require_queued else queued is None,
+             "D04_LOCAL_QUEUE_CONTRACT")
         self.archive = _anchor(self.intent, self.binding, self.reviewed, self.rendered,
-                               dict(self.admission.origin), evidence)
+                               dict(self.admission.origin), evidence, queue_contract=queued,
+                               catalog=store._fixture_catalog() if queued is not None else ())
         store.event(_D04_RENDER, lease["id"], **self.rendered, archive_sha256=self.archive)
 
     def consume(self, lease):

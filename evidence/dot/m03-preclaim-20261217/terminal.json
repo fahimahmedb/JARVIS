@@ -1,0 +1,16 @@
+{
+  "document_attempts": 0,
+  "document_receipts": 0,
+  "document_status": "PENDING",
+  "events": [
+    "SUBMITTED",
+    "D04_FIXTURE_QUEUE_ENROLLED"
+  ],
+  "held_catalogues": 1,
+  "ordinary_admission": "ADMITTED",
+  "ordinary_receipts": 1,
+  "ordinary_result": "DONE_VERIFIED",
+  "original_exit": 74,
+  "real_service": false,
+  "reopened_default": "IDLE_NO_ADMISSIBLE_WORK"
+}

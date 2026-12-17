@@ -34,6 +34,9 @@ CAPS = {"local", "mac"}
 MAX_ATTEMPTS = 3
 _D04_BOUND = "D04_FIXTURE_BUNDLE_BOUND"
 _D04_ATTEMPT = "D04_FIXTURE_ATTEMPT"
+_D04_QUEUED = "D04_FIXTURE_QUEUE_ENROLLED"
+_D04_CATALOG = "D04_FIXTURE_CATALOG_ENROLLED"
+_D04_PRECLAIM = "D04_FIXTURE_PRECLAIM_RESERVED"
 _D04_REVIEW = "D04_FIXTURE_REVIEWED"
 _D04_RENDER = "D04_FIXTURE_RENDERED"
 _D04_LOCAL = "D04_DEV_LOCAL_CHECK_ONLY"
@@ -166,8 +169,12 @@ class Store:
                     valid = False
                 if not valid:
                     raise Refusal("RECEIPT_EVIDENCE_INVARIANT_FAILURE")
-            for row in self.db.execute("SELECT id,reason,status FROM tasks"):
+            held = self._fixture_catalog()
+            for row in self.db.execute("SELECT id,project,reason,status FROM tasks"):
                 self.provenance(row["id"])
+                pin = self._fixture_queue_contract(row)
+                if (pin is not None) != (row["project"] in held):
+                    raise Refusal("D04_CATALOG_ROW_MISMATCH")
                 if row["status"] == "DONE_VERIFIED" and self._d04_fixture_bound(row):
                     from .document_service import verify_local_archive
                     verify_local_archive(self, row["id"])
@@ -208,7 +215,8 @@ class Store:
         self.db.execute("INSERT INTO events(at,kind,task_id,detail) VALUES(?,?,?,?)",
                         (time.time(), kind, task_id, canonical(detail)))
 
-    def submit(self, project, op, name, expected, source_sha, label="", priority=0, capability="local", *, origin=None, observed_event_count=None):
+    def submit(self, project, op, name, expected, source_sha, label="", priority=0, capability="local", *, origin=None, observed_event_count=None,
+               _fixture_queue_sha256=None, _fixture_catalog_projects=None):
         if not SAFE_NAME.fullmatch(project) or not SAFE_NAME.fullmatch(name):
             raise Refusal("INVALID_ID_OR_INPUT")
         if op not in OPS or capability not in CAPS or type(priority) is not int:
@@ -231,6 +239,18 @@ class Store:
                 raise Refusal("INVALID_GIT_ORIGIN")
             if type(observed_event_count) is not int or observed_event_count<0:
                 raise Refusal("MISSING_ADMISSION_CAS")
+        if _fixture_queue_sha256 is not None:
+            if (origin is None or not self._created_here or capability != "local"
+                    or type(_fixture_queue_sha256) is not str
+                    or re.fullmatch(r"[a-f0-9]{64}", _fixture_queue_sha256) is None
+                    or type(_fixture_catalog_projects) is not tuple
+                    or not 1 <= len(_fixture_catalog_projects) <= 10
+                    or any(type(p) is not str or not SAFE_NAME.fullmatch(p) for p in _fixture_catalog_projects)
+                    or project not in _fixture_catalog_projects
+                    or _fixture_catalog_projects != tuple(sorted(set(_fixture_catalog_projects)))):
+                raise Refusal("D04_QUEUE_ENROLMENT_REFUSED")
+        elif _fixture_catalog_projects is not None:
+            raise Refusal("D04_QUEUE_ENROLMENT_REFUSED")
         with self.tx():
             if origin is not None:
                 if self.db.execute("SELECT count(*) FROM events").fetchone()[0]!=observed_event_count:
@@ -240,11 +260,25 @@ class Store:
                 p=self.db.execute("SELECT stopped FROM projects WHERE id=?",(project,)).fetchone()
                 if p and p["stopped"]:
                     raise Refusal("PROJECT_STOP")
+            held = self._fixture_catalog()
+            if _fixture_queue_sha256 is not None:
+                if held and held != _fixture_catalog_projects:
+                    raise Refusal("D04_CATALOG_CHANGED")
+                if not held and self.db.execute("SELECT 1 FROM tasks LIMIT 1").fetchone() is not None:
+                    raise Refusal("D04_CATALOG_NOT_FRESH")
+            elif project in held:
+                raise Refusal("D04_CATALOG_RESERVED")
             self.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (project,))
             cursor = self.db.execute(
-                "INSERT OR IGNORE INTO tasks(id,project,op,input,source_sha,expected,label,priority,capability,status) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                (ident, project, op, name, source_sha, canonical(expected), label, priority, capability, "PENDING"))
+                "INSERT OR IGNORE INTO tasks(id,project,op,input,source_sha,expected,label,priority,capability,status,reason) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                (ident, project, op, name, source_sha, canonical(expected), label, priority, capability, "PENDING",
+                 _D04_PRECLAIM if _fixture_queue_sha256 is not None else None))
             if not cursor.rowcount:
+                if _fixture_queue_sha256 is not None:
+                    # An ordinary task or another reserved contract cannot be
+                    # converted or relabelled into this fixture order.
+                    raise Refusal("D04_QUEUE_ALREADY_EXISTS")
                 existing = self.db.execute("SELECT expected,capability FROM tasks WHERE id=?", (ident,)).fetchone()
                 if existing["expected"] != canonical(expected) or existing["capability"] != capability:
                     raise Refusal("CONFLICTING_ADMISSION")
@@ -253,7 +287,11 @@ class Store:
                     if old is None or any(old.get(k)!=origin[k] for k in ("kind","source_name","source_sha","source_blob")):
                         raise Refusal("ORIGIN_NOT_BOUND")
                 return {"status": "NO_CHANGE_REQUIRED", "task_id": ident}
+            if _fixture_queue_sha256 is not None and not held:
+                self.event(_D04_CATALOG, projects=list(_fixture_catalog_projects))
             self.event("SUBMITTED", ident, **({"origin":origin,"origin_sha256":digest(canonical(origin).encode())} if origin is not None else {}))
+            if _fixture_queue_sha256 is not None:
+                self.event(_D04_QUEUED, ident, contract_sha256=_fixture_queue_sha256)
         return {"status": "PENDING", "task_id": ident}
 
     def provenance(self, task_id):
@@ -296,12 +334,51 @@ class Store:
             self.event("CAPABILITY_RESTORED", count=n, capability=capability)
         return n
 
+    def _fixture_catalog(self):
+        rows = self.db.execute("SELECT task_id,detail FROM events WHERE kind=?", (_D04_CATALOG,)).fetchall()
+        if not rows:
+            return ()
+        try:
+            if len(rows) != 1 or rows[0]["task_id"] is not None:
+                raise Refusal("D04_CATALOG_MARKER_MISMATCH")
+            raw = rows[0]["detail"]
+            projects = json.loads(raw)["projects"]
+            if (type(projects) is not list or not 1 <= len(projects) <= 10
+                    or any(type(p) is not str or not SAFE_NAME.fullmatch(p) for p in projects)
+                    or projects != sorted(set(projects)) or raw != canonical({"projects": projects})):
+                raise Refusal("D04_CATALOG_MARKER_MISMATCH")
+            return tuple(projects)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise Refusal("D04_CATALOG_MARKER_MISMATCH") from exc
+
+    def _fixture_queue_contract(self, row):
+        records = self.db.execute("SELECT detail FROM events WHERE task_id=? AND kind=?",
+                                  (row["id"], _D04_QUEUED)).fetchall()
+        tagged = row["reason"] == _D04_PRECLAIM
+        if ((row["status"] == "PENDING" and tagged != bool(records))
+                or (tagged and row["status"] != "PENDING")):
+            raise Refusal("D04_QUEUE_MARKER_MISMATCH")
+        if not records:
+            return None
+        try:
+            if len(records) != 1 or row["project"] not in self._fixture_catalog():
+                raise Refusal("D04_QUEUE_MARKER_MISMATCH")
+            raw = records[0]["detail"]
+            value = json.loads(raw)
+            sha = value["contract_sha256"]
+            if (type(sha) is not str or re.fullmatch(r"[a-f0-9]{64}", sha) is None
+                    or raw != canonical({"contract_sha256": sha})):
+                raise Refusal("D04_QUEUE_MARKER_MISMATCH")
+            return sha
+        except (ValueError, KeyError, TypeError) as exc:
+            raise Refusal("D04_QUEUE_MARKER_MISMATCH") from exc
+
     def _d04_fixture_bound(self, row):
         # Either surviving local marker forbids ordinary credit/replay; neither
         # is a trusted approval. This cannot identify an older complete snapshot.
-        return row["reason"] in (_D04_ROW_INTENT, _D04_LOCAL) or self.db.execute(
-            "SELECT 1 FROM events WHERE task_id=? AND kind IN (?,?,?,?) LIMIT 1",
-            (row["id"], *_D04_MARKERS)).fetchone() is not None
+        return row["reason"] in (_D04_ROW_INTENT, _D04_LOCAL, _D04_PRECLAIM) or self.db.execute(
+            "SELECT 1 FROM events WHERE task_id=? AND kind IN (?,?,?,?,?) LIMIT 1",
+            (row["id"], _D04_QUEUED, *_D04_MARKERS)).fetchone() is not None
 
     def _quarantine_d04_fixture(self, row):
         self.db.execute("UPDATE tasks SET generation=generation+1 WHERE id=?", (row["id"],))
@@ -309,11 +386,17 @@ class Store:
                        "BLOCK", _D04_AMBIGUOUS)
 
     def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None,
-              _required_task_id=None, _fixture_attempt=None):
+              _required_task_id=None, _fixture_attempt=None, _fixture_queue_sha256=None, _require_queued=False):
         if _fixture_attempt is not None and (not self._created_here or _required_task_id is None
                 or type(_fixture_attempt) is not str
                 or re.fullmatch(r"[a-f0-9]{64}", _fixture_attempt) is None):
             raise Refusal("INVALID_DOCUMENT_ATTEMPT")
+        if ((_fixture_queue_sha256 is not None and (_fixture_attempt is None
+                  or type(_fixture_queue_sha256) is not str
+                  or re.fullmatch(r"[a-f0-9]{64}", _fixture_queue_sha256) is None))
+                or type(_require_queued) is not bool
+                or (_require_queued and _fixture_queue_sha256 is None)):
+            raise Refusal("D04_QUEUE_ROUTE_INVALID")
         if not SAFE_NAME.fullmatch(owner) or not 0 < seconds <= 3600 or not set(available) <= CAPS:
             raise Refusal("INVALID_LEASE")
         scoped=allowed_projects is not None
@@ -337,7 +420,14 @@ class Store:
             now = time.time() if now is None else now
             if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
                 return None
-            expired = self.db.execute("SELECT id,attempts,generation,reason FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+selection_args).fetchall()
+            held = self._fixture_catalog()
+            local_exclusion = " AND project NOT IN (" + ",".join("?" for _ in held) + ")" if held else ""
+            # Generic polling cannot reap or repurpose controlled work.
+            generic_exclusion = local_exclusion if _fixture_queue_sha256 is None else ""
+            generic_scope = held if _fixture_queue_sha256 is None else ()
+            expired = self.db.execute("SELECT id,attempts,generation,reason FROM tasks "
+                "WHERE status='LEASED' AND lease_until<=?"+project_where+generic_exclusion,
+                (now,)+selection_args+generic_scope).fetchall()
             for row in expired:
                 if self._d04_fixture_bound(row):
                     self._quarantine_d04_fixture(row)
@@ -348,36 +438,51 @@ class Store:
             # An interrupted or older candidate may have already reaped a bound
             # row back to PENDING. Quarantine it before it can be selected again.
             pending_bound = self.db.execute(
-                """SELECT id,generation FROM tasks WHERE status='PENDING'"""+project_where+"""
+                """SELECT id,generation FROM tasks WHERE status='PENDING'"""+project_where+generic_exclusion+"""
                    AND EXISTS (SELECT 1 FROM projects p WHERE p.id=tasks.project AND p.stopped=0)
                    AND (reason IN (?,?) OR EXISTS (
                         SELECT 1 FROM events e WHERE e.task_id=tasks.id AND e.kind IN (?,?,?,?)))
-                """, selection_args+(_D04_ROW_INTENT,_D04_LOCAL,*_D04_MARKERS)).fetchall()
+                """, selection_args+generic_scope+(_D04_ROW_INTENT,_D04_LOCAL,*_D04_MARKERS)).fetchall()
             for row in pending_bound:
                 self._quarantine_d04_fixture(row)
+            generic = """(COALESCE(t.reason,'') != ? AND NOT EXISTS (
+                SELECT 1 FROM events e WHERE e.task_id=t.id AND e.kind=?))"""
+            if held:
+                generic = "(" + generic + " AND t.project NOT IN (" + ",".join("?" for _ in held) + "))"
+            identity = (_D04_PRECLAIM, _D04_QUEUED) + held
             if not scoped:
-                unavailable = self.db.execute("SELECT t.id,t.capability FROM tasks t JOIN projects p ON t.project=p.id WHERE t.status='PENDING' AND p.stopped=0").fetchall()
+                unavailable = self.db.execute(
+                    "SELECT t.id,t.capability FROM tasks t JOIN projects p ON t.project=p.id "
+                    "WHERE t.status='PENDING' AND p.stopped=0 AND " + generic, identity).fetchall()
                 for row in unavailable:
                     if row["capability"] not in available:
                         self.db.execute("UPDATE tasks SET status='PARK',reason='CAPABILITY_UNAVAILABLE' WHERE id=?", (row["id"],))
                         self.event("PARK", row["id"], reason="CAPABILITY_UNAVAILABLE")
+            queue_where = generic if _fixture_queue_sha256 is None else "(" + generic + " OR t.id=?)"
+            queue_args = identity if _fixture_queue_sha256 is None else identity+(_required_task_id,)
             row = self.db.execute("""
                 SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
                 WHERE t.status='PENDING' AND p.stopped=0
-            """+selection_where+" ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1",selection_args).fetchone()
+            """+selection_where+" AND "+queue_where+" ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1",
+                                  selection_args+queue_args).fetchone()
             # This is compare-and-claim, not an override of the fair selector.
             # Refusal rolls back any expiry/park work from this attempt.
             if _required_task_id is not None and (row is None or row["id"] != _required_task_id):
                 raise Refusal("DOCUMENT_PLAN_NOT_NEXT")
             if row is None:
                 return None
+            reservation = self._fixture_queue_contract(row)
+            if (reservation is not None and reservation != _fixture_queue_sha256) or (
+                    _require_queued and reservation is None):
+                raise Refusal("D04_QUEUE_ORDER_MISMATCH")
             self.db.execute("UPDATE control SET seq=seq+1 WHERE id=1")
             seq = self.db.execute("SELECT seq FROM control WHERE id=1").fetchone()[0]
             self.db.execute("UPDATE projects SET last_served=? WHERE id=?", (seq, row["project"]))
             self.db.execute("UPDATE tasks SET status='LEASED',owner=?,generation=generation+1,lease_until=?,attempts=attempts+1,reason=NULL WHERE id=?",
                             (owner, now+seconds, row["id"]))
             if _fixture_attempt is not None:
-                if row["attempts"] or row["generation"] or row["reason"] is not None:
+                reason = _D04_PRECLAIM if reservation else None
+                if row["attempts"] or row["generation"] or row["reason"] != reason:
                     raise Refusal("DOCUMENT_PLAN_NOT_NEXT")
                 self.db.execute("UPDATE tasks SET reason=? WHERE id=?", (_D04_ROW_INTENT, row["id"]))
             result = dict(self.db.execute("SELECT * FROM tasks WHERE id=?", (row["id"],)).fetchone())
@@ -552,7 +657,9 @@ class Store:
             raise Refusal("INVALID_REQUIRED_TASK")
         try:
             if _required_task_id is not None:
-                kwargs = {} if _service is None else {"_fixture_attempt": _service.attempt_id}
+                kwargs = {} if _service is None else {"_fixture_attempt": _service.attempt_id,
+                    "_fixture_queue_sha256": _service.queue_contract if _service.mission.require_queued else None,
+                    "_require_queued": _service.mission.require_queued}
                 lease = self.claim(owner, available=available, allowed_projects=_allowed_projects,
                                    _required_task_id=_required_task_id, **kwargs)
             else:
