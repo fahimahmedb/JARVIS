@@ -8,6 +8,14 @@ il faut une lecture signée et une fraîcheur admissibles couvrant la fenêtre
 de cet unique résultat fictif. Une ancienne autorisation, un résultat périmé
 ou une durée supérieure à 900 s sont refusés ; aucun renouvellement tacite.
 
+Le futur lanceur doit enregistrer **une seule fois**, juste avant l’activation,
+les horodatages UTC et monotone du départ et l’identité du démarrage de l’hôte,
+dans l’autorisation temporaire protégée. Les mêmes valeurs sont obligatoires en cas
+de reprise ; elles ne viennent jamais d’une URL, d’un clic ou du nouveau processus.
+Redémarrage de l’hôte, autorisation devenue inactive ou heure échue : pas de
+réarmement. Un arrêt anticipé doit rester transmis au serveur par le contrôle
+d’autorité du canal, distinct du compteur local.
+
 La fenêtre applicative optionnelle expire à l’horodatage UTC annoncé, ou
 dès que le compteur monotone atteint 900 s, selon le premier des deux.
 Elle se vérifie avant lecture, avant reprise du droit, puis au dernier dépôt
@@ -19,7 +27,9 @@ pli déjà remis au transport ne peut pas être retiré rétroactivement.
 vrai reçu et droit M03 de fixture et avis signé M04 unique. Le même résultat
 est lisible à 0 et à 899 secondes ; le rendu devient neutre à 900 secondes,
 y compris lorsque la préparation ou la résolution finale étaient déjà
-validées, mais sans émission. SQLite inchangée. Aucun test de route, serveur,
+validées, mais sans émission. Recréer le contrôleur à 300 s ne prolonge pas
+l’échéance ; le créer après échéance ou avec un autre identifiant de démarrage
+est refusé. SQLite inchangée. Aucun test de route, serveur,
 TLS, Safari, iPhone ni opération Oracle. Pour rejouer avec le banc M04 exact
 (`16d050e`, voir la recette du branchement) :
 

@@ -1,6 +1,6 @@
 # M05/R07 — Le seul résultat et le retour du login, sur un vrai HTTPS local
 
-**Manque supprimé en DEV.** Le banc ASGI précédent prouva la garde mais ne
+**Manque supprimé en DEV.** Le banc ASGI précédent prouvait la garde mais ne
 vérifiait pas un vrai listener HTTPS ni le retour automatique d’une ouverture
 unique vers le résultat après connexion. Il montait aussi le vrai tableau de
 bord en mémoire sans lui demander une surface réseau limitée. Ici, un
@@ -14,8 +14,9 @@ page de profil.
   au même lien**. Aucune seconde adresse ni jeton dans le lien. La page de
   connexion reçoit une règle limitée aux ressources de sa propre origine.
 - Avec une session de test valable, la fenêtre et le bon droit, le client
-  TLS reçoit exactement l’avis contradictoire du reçu de test convenu
-  (mêmes octets et mêmes citations, 7 pièces / 19 recherches / 3 occurrences).
+  TLS reçoit exactement le reçu produit par le vrai réveil signé M03, avec
+  l’avis contradictoire et les mêmes citations (7 pièces / 19 recherches / 3 occurrences).
+  Une seule tentative ; le corpus fictif a été retiré avant la lecture.
   Avec cette même session, les autres routes, une méthode d’écriture sur le
   résultat et une sélection de tâche en query restent refusées.
 - La fenêtre locale utilise la garde déjà testée à 899/900 s. À échéance
@@ -49,7 +50,8 @@ L’équipe doit disposer du **backend exact démarré localement sur la cible**
 et vérifier le résultat ainsi que son refus sans session. Une fois prêt,
 le titulaire **déjà habilité** doit attacher seulement ce backend à la
 nouvelle fenêtre privée de 15 minutes, confirmer qu’aucun autre service
-n’est publié et garder sa fermeture vérifiable. Au déclenchement M05
+n’est publié et garder sa fermeture vérifiable. Le lanceur n’enregistre les horodatages de départ qu’une fois : une reprise ne remet
+pas les quinze minutes à zéro. Au déclenchement M05
 vérifie l’URL, le refus hors session et l’heure de fin ; ensuite le
 propriétaire ne reçoit que le lien à ouvrir dans Safari. La page de connexion,
 si Safari n’a pas déjà sa session native, redirige après connexion vers

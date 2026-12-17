@@ -43,7 +43,9 @@ def main():
         age_bound=930
         def bounds(**extra):
             return {"seconds":900,"receipt_created":created,"receipt_max_age":age_bound,
-                    "verified_read_expires":expiry,"wall":lambda:wall[0],"ticks":lambda:ticks[0],**extra}
+                    "verified_read_expires":expiry,"wall":lambda:wall[0],"ticks":lambda:ticks[0],
+                    "authorization_started_utc":opening,"authorization_started_ticks":ticks_start,
+                    "authorization_boot":"fixture-boot","current_boot":"fixture-boot",**extra}
         for overrides in ({"verified_read_expires":int(opening)+120},{"receipt_max_age":110},{"seconds":901}):
             try:
                 PrivateTrialWindow(**bounds(**overrides))
@@ -52,6 +54,18 @@ def main():
             else:
                 raise AssertionError("an incompatible authority window must be refused before opening")
         window=PrivateTrialWindow(**bounds())
+        # This process has independent state; the original stamps still cap
+        # the resumed instance. A new boot is not an implicit authorization.
+        wall[0],ticks[0]=opening+300,ticks_start+300
+        resumed=PrivateTrialWindow(**bounds())
+        assert resumed.active() and resumed.expires_utc==window.expires_utc
+        try:
+            PrivateTrialWindow(**bounds(current_boot="another-fixture-boot"))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("a reboot cannot reuse the old trial")
+        wall[0],ticks[0]=opening,ticks_start
         times=[]
         late_citation=[]
         late_cases=[False]
@@ -98,7 +112,13 @@ def main():
                 # deadline between successful preparation and final handoff.
                 interrupted=bridge.serve(request,after_prepare=lambda:advance(900))
                 assert interrupted==NEUTRAL and x.controller.check_wire(grant.signed_read,"read")
-                assert bridge.serve(request)==NEUTRAL
+                assert bridge.serve(request)==NEUTRAL and not resumed.active()
+                try:
+                    PrivateTrialWindow(**bounds())
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError("starting the controller again must not renew an expired trial")
                 advance(899)
                 assert bridge.serve(request)==NEUTRAL  # both clocks regressing do not reopen it
 
@@ -122,6 +142,7 @@ def main():
         print(json.dumps({"scope":"DEV_CLOUD_SIMULATED_CLOCK_ACTUAL_SIGNED_FIXTURE",
             "requested_seconds":900, "valid_at_seconds":[0,899],"neutral_from_seconds":900,
             "expired_after_prepare":True,"expired_immediately_before_local_acceptance":True, "no_reopened_window_on_clock_regression":True,
+            "restart_keeps_original_expiry":True,"boot_change_rejected":True,
             "earlier_authority_bound_rejected":True,"sqlite_unchanged":True,
             "exact_body_sha256":sha256(early.body).hexdigest(),
             "private_transport_opened":False,"iphone":False},sort_keys=True,indent=2))

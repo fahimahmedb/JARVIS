@@ -2,7 +2,7 @@
 import argparse
 import asyncio
 from contextlib import ExitStack, contextmanager
-from hashlib import sha256
+from hashlib import sha1,sha256
 import json
 import os
 from pathlib import Path
@@ -17,7 +17,7 @@ import threading
 import time
 from unittest.mock import patch
 
-from test_native_browser_http import HERE, S, UPSTREAM, inspect_checkout
+from test_native_browser_http import HERE, REPO, S, UPSTREAM, WAKE_FILES, inspect_checkout, wake_example
 from native_browser_bridge import NEUTRAL, NativeBrowserBridge, OwnerRoute
 from native_browser_response import decision_response
 from native_release import NativeRelease
@@ -40,6 +40,10 @@ def private_loopback_only(event,args):
 
 def setup_fixture(root):
     tests=runpy.run_path(str(HERE/"test_authorized_advice_view.py"))
+    for rel in ("jarvis/authorized_advice_wake.py","jarvis/authorized_advice_readback.py",
+                "tests/test_m03_authorized_advice_wake.py","jarvis/core.py"):
+        body=(REPO/rel).read_bytes()
+        assert sha1(f"blob {len(body)}\0".encode()+body).hexdigest()==WAKE_FILES[rel], rel
     signing=tests["fixture"].signed
     old=signing.claims
     def longer(action,request):
@@ -47,13 +51,13 @@ def setup_fixture(root):
         if action=="read":
             c["expires_at"]=c["issued_at"]+930
         return c
-    path=root/"signed-result"
+    examples={}
     with patch.object(signing,"claims",longer):
-        example=tests["Example"](path,tests["demo"](path,"contradiction","after"),"contradiction")
-    return tests,example
+        witness=wake_example(root,examples,tests)
+    return tests,examples["contradiction"],witness
 
 
-async def run_server(root,checkout):
+async def run_server(root, tests, x, witness):
     from fastapi import Request
     import httpx
     import uvicorn
@@ -61,15 +65,16 @@ async def run_server(root,checkout):
     from hermes_cli.dashboard_auth import register_provider
     from plugins.dashboard_auth.basic import BasicAuthProvider, hash_password
 
-    tests=run_server.fixture_helpers
-    x=run_server.fixture_example
     before=x.snapshot()
     expiry=json.loads(x.original.signed_read)["claims"]["expires_at"]
     with x.store_class(x.db,x.stock) as s:
         created=s.db.execute("SELECT created FROM receipts WHERE task_id=?", (x.original.task_id,)).fetchone()[0]
     offset=[0.0]
+    stamped_wall,stamped_ticks=time.time(),time.monotonic()
     window=PrivateTrialWindow(seconds=900,receipt_created=created,receipt_max_age=930,
-                              verified_read_expires=expiry,ticks=lambda:time.monotonic()+offset[0])
+                              verified_read_expires=expiry,ticks=lambda:time.monotonic()+offset[0],
+                              authorization_started_utc=stamped_wall,authorization_started_ticks=stamped_ticks,
+                              authorization_boot="fixture-boot",current_boot="fixture-boot")
     pwd=secrets.token_urlsafe(27)
     provider=BasicAuthProvider(username=S,password_hash=hash_password(pwd),secret=secrets.token_bytes(32))
     register_provider(provider)
@@ -145,6 +150,7 @@ async def run_server(root,checkout):
                 assert login.status_code==200 and login.json()=={"ok":True,"next":LANDING}
                 assert len(login.headers.get_list("set-cookie"))>=3
                 assert (await browser.get("/api/status")).status_code==404
+                assert (await browser.post("/auth/native/token")).status_code==404
                 assert (await browser.post(LANDING)).status_code==404
                 assert (await browser.get(LANDING,params={"another":"task"})).status_code==404
                 r=await browser.get(login.json()["next"])
@@ -168,7 +174,8 @@ async def run_server(root,checkout):
     return dict(hermes_commit=UPSTREAM, loopback_real_socket=True, tls_test_CA_verified=True,
                 only_localhost_used=True, native_login_returned_to_same_link=True,
                 only_scoped_result_and_login_routes=True, restricted_other_routes_after_login=True,
-                result_sha256=EXPECTED, sqlite_unchanged=True, listener_closed_at_simulated_deadline=True,
+                result_sha256=EXPECTED, sqlite_unchanged=True, verified_wake_receipt=witness,
+                listener_closed_at_simulated_deadline=True,
                 no_oracle_no_iphone=True, private_route_opened=False, deployed=False)
 
 
@@ -190,9 +197,8 @@ def main():
         with patch.dict(os.environ,env,clear=True):
             sys.addaudithook(private_loopback_only)
             fixtures=setup_fixture(root)
-            run_server.fixture_helpers,run_server.fixture_example=fixtures
             sys.path.append(str(stock))
-            print(json.dumps(asyncio.run(run_server(root,stock)),sort_keys=True,indent=2))
+            print(json.dumps(asyncio.run(run_server(root,*fixtures)),sort_keys=True,indent=2))
 
 
 if __name__=="__main__":

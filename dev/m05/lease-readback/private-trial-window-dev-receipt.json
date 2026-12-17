@@ -1,4 +1,5 @@
 {
+  "boot_change_rejected": true,
   "earlier_authority_bound_rejected": true,
   "exact_body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
   "expired_after_prepare": true,
@@ -8,6 +9,7 @@
   "no_reopened_window_on_clock_regression": true,
   "private_transport_opened": false,
   "requested_seconds": 900,
+  "restart_keeps_original_expiry": true,
   "scope": "DEV_CLOUD_SIMULATED_CLOCK_ACTUAL_SIGNED_FIXTURE",
   "sqlite_unchanged": true,
   "valid_at_seconds": [

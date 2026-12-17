@@ -11,5 +11,24 @@
   "restricted_other_routes_after_login": true,
   "result_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
   "sqlite_unchanged": true,
-  "tls_test_CA_verified": true
+  "tls_test_CA_verified": true,
+  "verified_wake_receipt": {
+    "attempts": 1,
+    "exact_m03_receipt": true,
+    "leases": 1,
+    "m03_commit": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+    "read_wire_recipient_memory_only_after_setup": true,
+    "source_removed_before_read": true,
+    "wake": {
+      "companion": [
+        "PRIVATE_COMPANION_CHECKPOINTED"
+      ],
+      "last_result": "DONE_VERIFIED",
+      "phase": "EXITED",
+      "read_wire_absent": true,
+      "verified": 1,
+      "verified_source_reads": 7,
+      "wakes": 1
+    }
+  }
 }
