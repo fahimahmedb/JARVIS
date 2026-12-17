@@ -1,0 +1,46 @@
+{
+  "result": {
+    "choice": [
+      "read-brief-once"
+    ],
+    "citation_control": "proof",
+    "effect": "NONE",
+    "executed_only_in_fixture": true,
+    "fixture_effect": "LOCAL_SYNTHETIC_PROOF_ONLY",
+    "followup_archive": "40fc59468b3c95428c2d5aba27aca5a259644b6123c7b4b24a2d9c623fc4ebbc",
+    "followup_attempts": 1,
+    "followup_completed": "DONE_VERIFIED",
+    "followup_fixture_observations": 2,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "independent_business_claim": "UNKNOWN",
+    "literal_only": true,
+    "old_alpha_bounds": [
+      1,
+      2
+    ],
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "synthetic_fixture": true,
+    "threshold": 2,
+    "updated_alpha_bounds": [
+      1,
+      1
+    ]
+  },
+  "harness_commit": "12d018c5db2b3ef06cc5e68f82082cc8fd967f77",
+  "m03_commit": "d812bb8184f28cdb1092b17c6a28087d48955d6d",
+  "astra_commit": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "astra_git_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+  "process_exit_code": 0,
+  "mode": "isolated Linux x86_64 local Git/SQLite, no model, Oracle, external read or deployment",
+  "prior_archive_and_followup_in_separate_stores": true,
+  "reopen_disables_reuse": true,
+  "comparison_note": "The positive literal 'proof' is an already-known citation control on the same doc; only the absence of 'alpha' contributes new information. A pure 'alpha' only negative had been blocked at M06; not a fix for pure negative rendering."
+}
