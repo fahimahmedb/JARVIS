@@ -44,3 +44,17 @@ Le composant M04 fournit des octets privés canoniques bornés ; le service prop
 **3/3 tests de reprise, 39/39 avec lecture/avis/diff.** Un processus enfant temporaire écrit en 0600, fsync, puis s’arrête par SIGKILL. Après disparition du dépôt de test, la lecture indépendante des octets complets restitue exactement le même avis sous garde. Avec une écriture incomplète suivie du même arrêt, un reçu différent, une tâche non terminée ou une autorité retirée, rien n’est affiché. Aucun contenu source n’est rouvert. La réponse authentifiée du contrôleur est simulée dans ce banc : ni les checkpoints actuels du service M03, ni la persistance du compagnon dans #138, ni un démarrage Oracle réel ne sont qualifiés par ce test.
 
 `python3 -B -m unittest -v dev.m04.test_bound_advice_checkpoint`
+
+## Trois coupures avec le vrai contrôleur signé M03 (banc isolé)
+
+[Reçu de l’essai](evidence/signed-advice-restart-l06.synthetic.json) et [27 fichiers de code épinglés et recalculés](evidence/signed-advice-restart-pins.json). Le lecteur M04 et le vrai gestionnaire de tâche M03 ont vérifié le dossier Git fictif de sept pièces. Trois bases et signatures de test indépendantes, trois processus arrêtés par SIGKILL dans des fenêtres distinctes :
+
+| Arrêt | Après redémarrage du lecteur |
+|---|---|
+| Après production d’un candidat, avant commit M03 | Un bail, zéro reçu, aucune remise d’avis. |
+| Après commit M03, avant sauvegarde du compagnon | Un bail, un reçu et seuls les compteurs authentifiés sont visibles ; aucun avis reconstruit par supposition, aucune relance. |
+| Après sauvegarde complète du compagnon | Un bail, un reçu. Après retrait du dépôt fictif, un **autre processus** relit le reçu signé et récupère la même abstention sur la contre-preuve, sans relecture des sources. STOP bloque ensuite cette récupération. |
+
+Cette preuve concerne un banc Linux local avec checkpoint privé et fsync du fichier, pas l’implémentation actuelle du service déployé, l’atomicité entre deux persistances, la perte d’alimentation, l’isolation contre un acteur qui possède les deux répertoires, la production, un redémarrage d’Oracle ou un usage sur iPhone. Les trois cas n’utilisent ni modèle ni infrastructure réelle. M03 n’a reçu aucune nouvelle table ou commande. Entre reçu et compagnon, un résultat sans avis est un état honnête, pas un motif de rejouer la lecture.
+
+Rejeu : dans un scratch DEV privé, prendre le checkout de cette branche, superposer **seulement** les sept fichiers M03 du commit indiqué dans le manifeste, comparer les 27 blobs, puis lancer `python3 -B -m dev.m04.signed_advice_restart_fixture`. Le script crée et détruit uniquement ses propres dépôts, clés fictives, fichiers et bases temporaires ; ne lui fournir aucun dossier réel.

@@ -1,0 +1,31 @@
+{
+  "after_commit_before_companion": {
+    "advice_released": false,
+    "authenticated_counter_only": true,
+    "killed": true,
+    "leases": 1,
+    "receipts": 1
+  },
+  "after_companion_checkpoint": {
+    "advice_released": true,
+    "authenticated_readback": true,
+    "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+    "killed": true,
+    "leases": 1,
+    "receipts": 1,
+    "source_removed": true,
+    "stop_withheld": true
+  },
+  "before_store_commit": {
+    "advice_released": false,
+    "candidate_only": true,
+    "killed": true,
+    "leases": 1,
+    "receipts": 0
+  },
+  "m03_signed_receipt": true,
+  "model_used": false,
+  "oracle_used": false,
+  "original_files_used": false,
+  "scope": "FILE_BACKED_SYNTHETIC_GIT_WITH_FRESH_SIGNED_M03_READBACK"
+}
