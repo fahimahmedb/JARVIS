@@ -1,0 +1,19 @@
+# M02 · QA DEV : un résultat apparié n’est exploitable que s’il appartient au plan annoncé
+
+17 décembre 2026 · Revue de préparation indépendante du témoin historique ; aucune approbation formelle, aucune qualification.
+
+**Résultat.** Une table complète et cohérente peut encore donner **65/72 missions robustes** sur le **mauvais lot** si tous les bras utilisent ensemble une nouvelle révision de la mission. Elle peut aussi afficher ce chiffre si l’on remplace une tentative en échec, ramenant artificiellement un résultat de 64 à 65. Dans le témoin, vérifier chaque observation par rapport au plan épinglé, et pas seulement par rapport aux autres observations, empêche de publier ces deux chiffres.
+
+| Contre-épreuve sur fixtures | Contrôle relatif entre lignes | Rattachement au plan annoncé |
+|---|---:|---|
+| Nominal, lignes inversées | 65/72 missions robustes | 65/72, simple comptage |
+| Échec système supplémentaire | 64/72 | 64/72 ; première famille à 9/12 |
+| Même nouvelle révision dans les deux bras et toutes les graines | 65/72 | UNKNOWN : identité différente du plan |
+| Échec remplacé par le succès d’une tentative non prévue | 65/72 | UNKNOWN : tentative différente du plan |
+| Annulation externe connue | Incomplet | UNKNOWN ; conserve la case et les échecs système déjà constatés |
+
+**Exécution vérifiée.** [Plan prépublié](https://github.com/fahimahmedb/JARVIS/blob/19b6439259886755e4f0055861defd920eb56601/evidence/dot/m02-qa-gate-20261217/PLAN.md), puis [source exacte](https://github.com/fahimahmedb/JARVIS/blob/605f934e8bef80b5e8e402f1feb5f5dc3177ec69/evidence/dot/m02-qa-gate-20261217/witness.py) (9 317 octets, Git `c78a3182a11c3ee3cc4d6bd16ef0190cb7f7fcb4`, SHA-256 `77a795a7e509d1a9c225ab398baabc19581a6d13f7f1a1fc61ab7591f552045f`), relue et réhachée avant calcul. [Terminal](https://github.com/fahimahmedb/JARVIS/blob/3eb163d2aca0269fd387d7502f54fa64acfda1fb/evidence/dot/m02-qa-gate-20261217/result.txt) : CPython 3.12.16 Linux x86_64, sortie 0, **24** cas ciblés, **3 456** mutations élémentaires (432 cases × 8 champs), **216** dérives communes (72 missions × 3 empreintes). Toutes les dérives communes ont gardé les comptages du contrôle relatif et ont été écartées par le contrôle épinglé. Pour reproduire le témoin isolé : `python3 -I -S -B witness.py`. Le script n'accepte aucun corpus externe.
+
+**Périmètre.** Les [seuils proposés dans PR 5](https://github.com/fahimahmedb/JARVIS/blob/bff2ee0cd8ada57276f949162111e1b838d908d3/docs/oracle/M02_INTELLIGENCE_CAMPAGNE.md#L95-L101) restent inchangés et ne sont pas gelés par cette preuve. Le nominal de 65/72 concerne seulement le minimum de comptage proposé au niveau N4/N5 ; aucun test de Wilson, de référence humaine ou de veto critique n’est remplacé. Le contrôle relatif est un témoin simplifié, pas un scoreur actuellement déployé ni la réexécution des témoins antérieurs. Un plan écrit et des empreintes concordantes ne prouvent **ni le démarrage effectif, ni ce qui a été réellement servi, ni la provenance d’une annulation, ni l’indépendance d’un dépositaire**. Ces preuves doivent venir d'une collecte distincte. Un échec du système est un échec ; une annulation externe ne lui est pas assimilée et ne donne lieu à aucun remplacement après observation.
+
+**Prochain geste QA.** Lors de la prochaine comparaison effectivement admise de PR 5, rattacher la grille au plan scellé par la QA distincte avant observation : identité de mission et version du contenu initial, oracle indépendant, bras, graine et tentative prévue. Les différences de contexte dues au traitement restent possibles si annoncées et attestées, sans imposer leur égalité entre bras. Si une ancienne tentative ou une modification n’est pas reliée à la preuve, laisser le verdict UNKNOWN. Aucun changement de corpus, de seuil ou de dispositif de production ; aucun modèle, accès hôte ou jeu final. C2 **STOP / NON_EXECUTED**.
