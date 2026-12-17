@@ -18,3 +18,15 @@ Pour inclure le test de bout en bout avec **l’ancien moteur exact**, définir 
 **66 tests réussis, avec le test de l’ancien moteur activé.** La vraie opération de STOP de cet ancien moteur a créé la ligne ambiguë. La correction a été exécutée sur une copie : aucun nouveau reçu pour cette ligne, un seul reçu pour la tâche intacte et aucun changement de l’original. Les autres cas couvrent notamment une base déjà reprise, la portée projet, la capacité absente, la restauration et l’expiration normale sans STOP.
 
 Le [diagnostic de M01](https://github.com/fahimahmedb/JARVIS/blob/329e5835973a37a8d26ab051c3a3f6ce87fc4f0b/dev/m01/legacy-stop-snapshot-dev-receipt.json) explique le défaut avant correction. Rien n'est déployé.
+
+## Si l’ancien moteur avait déjà effacé le marqueur
+
+```sh
+python3 -B -m tools.m03_legacy_stop_audit --closed-copy "$COPIE_FERMEE"
+```
+
+Le diagnostic lit une petite copie fermée sans journal SQLite annexe (32 Mio, 5 000 tâches, 50 000 événements de contrôle au maximum), puis analyse les données en mémoire. Il ne modifie pas la copie, n’émet que des compteurs et des empreintes, et ne réadmet rien. Si le journal contient une ancienne prise, un STOP applicable, puis une nouvelle prise, il la signale même si le champ `STOP_REVOKED` a disparu. Le STOP d’un autre projet ou l’expiration déjà enregistrée avant STOP ne suffit pas.
+
+[Reçu synthétique](evidence/legacy-stop-erased-marker.synthetic.json) : zéro marqueur visible mais une tâche réellement reprise par l’ancien moteur après STOP, ensuite marquée terminée. **11 tests combinés verts avec le moteur historique exact**, dont la confirmation que la copie reste intacte, que les cas normaux ne remontent pas et qu’un journal annexe ou corrompu est refusé.
+
+Ce résultat atteste des événements de prise enregistrés, **pas** qu’un effet externe a été rejoué. Et l’absence de signal n’atteste ni l’exhaustivité du journal ni une autorisation d’importer. Garder l’original, arrêter tous les anciens workers et examiner toute alerte avant une migration.
