@@ -1,0 +1,16 @@
+Before the eligible-order precheck. Local source Git blob: 00564f36d28b93453f896bbdacb8c167594b6ae3
+test_orders_rechecked_before_another_admission (test_document_batch_fixture.Batch.test_orders_rechecked_before_another_admission) ... FAIL
+
+======================================================================
+FAIL: test_orders_rechecked_before_another_admission (test_document_batch_fixture.Batch.test_orders_rechecked_before_another_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_document_batch_fixture.py", line 231, in test_orders_rechecked_before_another_admission
+    self.assertEqual(self.db.status(), previous)
+AssertionError: {'glo[76 chars]': 1}, {'id': 'integration', 'stopped': 0, 'la[1744 chars]': 2} != {'glo[76 chars]': 1}], 'tasks': [{'id': '78d3444ee47e5865f9f0[1141 chars]': 2}
+Diff is 2700 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.437s
+
+FAILED (failures=1)

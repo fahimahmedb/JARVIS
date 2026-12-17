@@ -1,0 +1,204 @@
+"""Bounded, single-owner autonomous pass over disjoint synthetic Git jobs.
+
+No new queue, scheduler, model or runtime. This coordinator hands every
+admission to Supervisor and consumes only its existing profiled cycle. An
+incomplete handoff never buys a retry. The in-memory batch is not a trusted
+checkpoint; only Store retains effects. Never pass real task repositories.
+"""
+from __future__ import annotations
+
+import threading
+
+from .core import Store, Refusal, canonical, digest
+from .document_bundle_fixture import current, need, verify_description
+from .document_service import FixtureMission, read_fixture_receipt
+from .memory import GitMemory
+from .model import DeterministicBackend, strict_json
+from .supervisor import Supervisor, task_id
+
+
+class FixtureBatch:
+    """Controller-owned; no queues reconstructed from a snapshot or retry loop."""
+
+    def __init__(self, supervisor, orders):
+        need(type(supervisor) is Supervisor and type(supervisor.backend) is DeterministicBackend
+             and type(supervisor.store) is Store and supervisor.store._created_here
+             and all(type(m) is GitMemory for m in supervisor.memories), "BATCH_FIXTURE_ONLY")
+        self._thread = threading.get_ident()
+        self._sup = supervisor
+        self._db = supervisor.store
+        self._db._scope_file_guard()
+        state = self._db.status()
+        need(not state["tasks"] and not state["receipts"] and not state["global_stop"],
+             "BATCH_FRESH_QUEUE_REQUIRED")
+        self._catalog = tuple(supervisor.memories)
+        self._projects = tuple(m.project for m in self._catalog)
+        need(type(orders) is tuple and 1 <= len(orders) <= 200
+             and all(type(o) is FixtureMission and o.project in self._projects
+                     and type(o.task_id) is str for o in orders), "BATCH_ORDERS")
+        self._orders = {o.task_id: o for o in orders}
+        need(len(self._orders) == len(orders), "BATCH_DUPLICATE_ORDER")
+        # No order may depend on the result of a blocked sibling. Verify this
+        # fixture's read sets are disjoint before admitting a single root.
+        self._snapshots = {}
+        roots = set()
+        for memory in self._catalog:
+            snap = memory.snapshot()
+            self._snapshots[memory.project] = snap
+            claimed_paths = set()
+            for source in snap.tasks:
+                ident = task_id(memory.project, source.spec)
+                order = self._orders.get(ident)
+                need(order is not None and order.project == memory.project
+                     and source.spec["capability"] == "local", "BATCH_CATALOG_MISMATCH")
+                auth = current(order.resolve, order.project, ident)
+                env, grant, specs = verify_description(auth, project=order.project, task_id=ident)
+                paths = {spec.path for spec in specs}
+                need(order.request_digest == digest(auth.request)
+                     and order.envelope_sha256 == digest(auth.envelope)
+                     and order.objective_version == env["objective_version"]
+                     and grant.commit == snap.commit and order.selected_path in paths
+                     and any(spec.path == source.spec["name"] and source.blob == spec.blob_oid
+                             and source.spec["source_sha"] == spec.sha256 for spec in specs),
+                     "BATCH_STALE_ORDER")
+                need(not paths.intersection(claimed_paths), "BATCH_DEPENDENCY_UNRESOLVED")
+                claimed_paths.update(paths)
+                roots.add(ident)
+        need(roots == set(self._orders), "BATCH_CATALOG_MISMATCH")
+        self._ledger = {}
+        self._halted = False
+        self._running = False
+
+    def _checkpoint(self):
+        self._db._scope_file_guard()
+        need(self._db._created_here and self._sup.store is self._db
+             and tuple(self._sup.memories) == self._catalog
+             and tuple(m.project for m in self._catalog) == self._projects
+             and type(self._sup.backend) is DeterministicBackend, "BATCH_BINDING_LOST")
+        state = self._db.status()
+        rows = {r["id"]: r for r in state["tasks"]}
+        # This batch has exclusive use of a fresh fixture. A concurrent claim,
+        # missing receipt or unexplained imported row is a reconciliation gate.
+        need(set(rows) == set(self._ledger), "BATCH_STATE_DIVERGED")
+        for ident, (prior, anchor) in self._ledger.items():
+            need(prior == rows[ident], "BATCH_STATE_DIVERGED")
+            if anchor:
+                read_fixture_receipt(self._db, ident, expected_anchor=anchor)
+        return state
+
+    def _last_global_stop(self):
+        for row in self._db.db.execute("SELECT seq,detail FROM events WHERE kind='STOP' ORDER BY seq DESC"):
+            if strict_json(row["detail"])["project"] is None:
+                return row["seq"]
+        return 0
+
+    def _consume(self, order, state):
+        result = self._sup.cycle(fixture_mission=order)
+        outcome = result["execution"]
+        detail = result["document_observation"]
+        rows = [r for r in self._db.status()["tasks"] if r["id"] == order.task_id]
+        need(len(rows) == 1 and rows[0]["attempts"] == 1 and rows[0]["project"] == order.project
+             and outcome["task_id"] == rows[0]["id"] and rows[0]["reason"] == outcome["reason"]
+             and rows[0]["status"] in {"BLOCK", "DONE_VERIFIED"}, "BATCH_ACK_REQUIRED")
+        row = rows[0]
+        record = {"project": order.project, "task_id": order.task_id, "priority": row["priority"],
+                  "previous_turn": next((p["last_served"] for p in state["projects"]
+                                         if p["id"] == order.project), 0),
+                  "status": row["status"], "reason": row["reason"], "observation": detail["status"]}
+        anchor = None
+        if row["status"] == "BLOCK":
+            need(outcome["status"] in {"BLOCK", "STOP"}
+                 and not {"brief", "brief_html", "consultation"}.intersection(result), "BATCH_ACK_REQUIRED")
+            record["stage"] = detail.get("stage")
+        else:
+            need(outcome["status"] == "DONE_VERIFIED"
+                 and detail["status"] == "DEV_REVIEWED_PREVIEW_RENDERED"
+                 and detail["request_digest"] == order.request_digest
+                 and detail["task_id"] == order.task_id and detail["project"] == order.project
+                 and detail["authority_granted"] is False
+                 and detail["live_mission_finish"] == "NOT_EXECUTED", "BATCH_ACK_REQUIRED")
+            # Consume and hash the actual response. Do not carry private views,
+            # terms or excerpts beyond the call or into the next project.
+            anchor = detail["archive_sha256"]
+            proof = read_fixture_receipt(self._db, order.task_id, expected_anchor=anchor)
+            need(proof["attempt_id"] == detail["attempt_id"]
+                 and proof["html_sha256"] == digest(result["consultation"].encode())
+                 and proof["review_sha256"] == detail["review_sha256"], "BATCH_RESULT_DRIFT")
+            record.update(attempt_id=proof["attempt_id"], review_sha256=proof["review_sha256"],
+                          archive_sha256=anchor, observations=detail["observations"],
+                          cited_paths=detail["cited_paths"])
+            if order.compare_all:
+                need(digest(canonical(result["brief"]).encode()) == detail["brief_sha256"]
+                     and digest(result["brief_html"].encode()) == detail["brief_html_sha256"],
+                     "BATCH_RESULT_DRIFT")
+                hits = [f["verdict"] for f in result["brief"]["findings"]]
+                need(hits and all(v in {"MET", "BELOW", "UNKNOWN"} for v in hits), "BATCH_RESULT_DRIFT")
+                record["findings"] = {key: hits.count(key) for key in ("MET", "BELOW", "UNKNOWN")}
+        self._ledger[order.task_id] = (row, anchor)
+        return record
+
+    def advance(self, *, limit=None):
+        """Continue until exhausted, explicitly yielded, STOP or a safety gate.
+
+        No implicit restart after a STOP, a lost return, preflight refusal or
+        external write. A later *explicit* call may cross a released STOP but
+        cannot repeat an earlier attempt. No scheduler or timer is installed.
+        """
+        need(self._thread == threading.get_ident() and not self._running, "BATCH_OWNER_ONLY")
+        need(not self._halted, "BATCH_RECONCILIATION_REQUIRED")
+        need(limit is None or (type(limit) is int and 1 <= limit <= len(self._orders)),
+             "BATCH_INVALID_BUDGET")
+        self._running = True
+        try:
+            return self._run(len(self._orders) if limit is None else limit)
+        except BaseException:
+            self._halted = True
+            raise
+        finally:
+            self._running = False
+
+    def _run(self, limit):
+        records = []
+        initial_stop = self._last_global_stop()
+        while True:
+            state = self._checkpoint()
+            paused = {p["id"] for p in state["projects"] if p["stopped"]}
+            remaining = set(self._orders) - set(self._ledger)
+            eligible = {i for i in remaining if self._orders[i].project not in paused}
+            if state["global_stop"] or initial_stop != self._last_global_stop():
+                boundary = "STOP"
+            elif not remaining:
+                boundary = "NO_REMAINING_FIXTURE_ORDER"
+            elif not eligible:
+                boundary = "PROJECTS_STOPPED"
+            elif len(records) >= limit:
+                boundary = "YIELD"
+            else:
+                for memory in self._catalog:
+                    if memory.project not in paused:
+                        memory.assert_current(self._snapshots[memory.project])
+                # If an order has already been withdrawn, the planner must
+                # not leave its root in PENDING for a different worker. Check
+                # all eligible orders, not a second copy of deterministic rank.
+                # This is not atomic with external changes: the cycle also
+                # checks the chosen order after admission and through effect.
+                for ident in sorted(eligible):
+                    order = self._orders[ident]
+                    auth = current(order.resolve, order.project, ident)
+                    need(digest(auth.request) == order.request_digest
+                         and digest(auth.envelope) == order.envelope_sha256, "BATCH_STALE_ORDER")
+                if initial_stop != self._last_global_stop():
+                    raise Refusal("BATCH_STOP_DURING_ADMISSION")
+                # Keep the existing planner's project fairness and deterministic
+                # priority choice. Never override Store.claim or pick a substitute.
+                admission = self._sup.admit_next(_allowed_projects=self._projects, _available=("local",))
+                need(admission["status"] == "ADMITTED" and admission["task_id"] in eligible,
+                     "BATCH_ADMISSION_CHANGED")
+                if initial_stop != self._last_global_stop():
+                    raise Refusal("BATCH_STOP_DURING_ADMISSION")
+                records.append(self._consume(self._orders[admission["task_id"]], state))
+                continue
+            return dict(boundary=boundary, steps=records, unattempted=len(remaining),
+                        blocked=sorted(i for i, (row, _) in self._ledger.items() if row["status"] == "BLOCK"),
+                        consumed=sum(1 for _, anchor in self._ledger.values() if anchor),
+                        authority_granted=False, live_mission_finish="NOT_EXECUTED")

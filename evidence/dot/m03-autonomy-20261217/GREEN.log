@@ -1,0 +1,24 @@
+test_comparison_not_requested_by_first_order_is_not_inferred (test_document_batch_fixture.Batch.test_comparison_not_requested_by_first_order_is_not_inferred) ... ok
+test_disjoint_catalog_required_before_admission (test_document_batch_fixture.Batch.test_disjoint_catalog_required_before_admission) ... ok
+test_explicit_budget_does_not_discard_progress (test_document_batch_fixture.Batch.test_explicit_budget_does_not_discard_progress) ... ok
+test_fair_pass_unknown_kept_and_healthy_work_not_replayed (test_document_batch_fixture.Batch.test_fair_pass_unknown_kept_and_healthy_work_not_replayed) ... ok
+test_global_stop_between_admission_and_claim_never_falls_back_to_generic (test_document_batch_fixture.Batch.test_global_stop_between_admission_and_claim_never_falls_back_to_generic) ... ok
+test_lost_ack_after_commit_never_produces_a_second_lease (test_document_batch_fixture.Batch.test_lost_ack_after_commit_never_produces_a_second_lease) ... ok
+test_manifest_drift_before_next_admission_latches (test_document_batch_fixture.Batch.test_manifest_drift_before_next_admission_latches) ... ok
+test_no_block_in_control_with_all_annexes_cited (test_document_batch_fixture.Batch.test_no_block_in_control_with_all_annexes_cited) ... ok
+test_no_fresh_batch_from_restored_database (test_document_batch_fixture.Batch.test_no_fresh_batch_from_restored_database) ... ok
+test_orders_rechecked_before_another_admission (test_document_batch_fixture.Batch.test_orders_rechecked_before_another_admission) ... ok
+test_other_worker_cannot_be_silently_adopted (test_document_batch_fixture.Batch.test_other_worker_cannot_be_silently_adopted) ... ok
+test_owner_thread_and_deterministic_backend_only (test_document_batch_fixture.Batch.test_owner_thread_and_deterministic_backend_only) ... ok
+test_project_stop_does_not_freeze_other_projects (test_document_batch_fixture.Batch.test_project_stop_does_not_freeze_other_projects) ... ok
+test_removed_review_stops_remaining_pass (test_document_batch_fixture.Batch.test_removed_review_stops_remaining_pass) ... ok
+test_short_global_stop_pauses_even_after_resume_before_next_turn (test_document_batch_fixture.Batch.test_short_global_stop_pauses_even_after_resume_before_next_turn) ... ok
+test_stop_during_live_review_never_retries_that_task (test_document_batch_fixture.Batch.test_stop_during_live_review_never_retries_that_task) ... ok
+test_stop_halts_and_resume_is_never_issued_by_dispatch (test_document_batch_fixture.Batch.test_stop_halts_and_resume_is_never_issued_by_dispatch) ... ok
+test_tampered_result_stops_pass_even_with_valid_local_receipt (test_document_batch_fixture.Batch.test_tampered_result_stops_pass_even_with_valid_local_receipt) ... ok
+test_published_command (test_document_batch_fixture.BatchCommands.test_published_command) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 12.610s
+
+OK
