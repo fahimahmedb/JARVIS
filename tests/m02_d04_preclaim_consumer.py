@@ -46,7 +46,18 @@ class TestPreclaimAdvice(unittest.TestCase):
         self.assert_no_authority(out)
         self.assertEqual(len(out["options"]),1)
         self.assertEqual(out["options"][0]["offer_id"],"groupe-non-lu")
+        self.assertEqual(out["options"][0]["prior_positive_terms_on_same_path"],["proof"])
+        self.assertFalse(out["options"][0]["negative_delivery_guaranteed"])
         self.assertTrue(recheck(out))
+
+    def test_no_same_file_positive_term_is_inferred_or_added(self):
+        plan = dict(CONTROLS, offers=[dict(CONTROLS["offers"][0], literals=["alpha"])])
+        out = choose(controls=plan)
+        self.assert_no_authority(out)
+        self.assertEqual(out["options"][0]["prior_positive_terms_on_same_path"],[])
+        self.assertFalse(out["options"][0]["negative_delivery_guaranteed"])
+        self.assertEqual(out["options"][0]["narrowed_queries"],["alpha"])
+        self.assertTrue(recheck(out,controls=plan))
 
     def test_each_stop_is_respected_first(self):
         for key in ("global_stop","project_stop"):
