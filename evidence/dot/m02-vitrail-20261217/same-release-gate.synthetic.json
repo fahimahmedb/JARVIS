@@ -1,0 +1,31 @@
+{
+  "schema": "JARVIS-M02-NATIVE-PAIRED-GATE/1",
+  "scope": "technical release guard only; no model, oracle or expected-answer opening",
+  "pair_terminal": "bac4e76c3f0becd1c0fb1fef811c9279d7770d76",
+  "candidate_code": "1fe35e32ba4341397975717fe64b8febc26c26e7",
+  "arms": {
+    "grouped": {
+      "gate_status": "OPEN_PLAN_BLOCKED",
+      "errors": [
+        "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+      ],
+      "plan_released": false,
+      "plan_formally_admitted": false,
+      "quality_scored": false,
+      "authority_granted": false
+    },
+    "flat": {
+      "gate_status": "OPEN_PLAN_BLOCKED",
+      "errors": [
+        "NEED_TWO_CONDITIONAL_BRANCHES"
+      ],
+      "plan_released": false,
+      "plan_formally_admitted": false,
+      "quality_scored": false,
+      "authority_granted": false
+    }
+  },
+  "novel_model_exec": false,
+  "authority_granted": false,
+  "score": null
+}
