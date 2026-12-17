@@ -1,0 +1,84 @@
+{
+  "result": {
+    "basis_sha256": "2b68e94a165709cac6900622d320a83b0b6b0da5278bd34dba34fe5cc7470807",
+    "business_claim": "UNKNOWN",
+    "choice": [
+      "read-brief-once"
+    ],
+    "effect": "NONE",
+    "evidence_read_back": true,
+    "fixture_effect": "LOCAL_NEGATIVE_OBSERVATION_ONLY",
+    "followup_attempts": 1,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "literal_verdict": "BELOW",
+    "literals_checked": 1,
+    "negative_sha256": "f2e1d96292b4723f45e40c523531e927345751faa8296f08aa950ed247da3880",
+    "observed": [
+      1,
+      1
+    ],
+    "path_count": 1,
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "previous": [
+      1,
+      2
+    ],
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "store_success_receipts": 0,
+    "synthetic_fixture": true,
+    "task_status_observed": "BLOCK",
+    "threshold": 2,
+    "wrong_attempt_refused": true
+  },
+  "mixed_control": {
+    "choice": [
+      "read-brief-once"
+    ],
+    "citation_control": "proof",
+    "effect": "NONE",
+    "executed_only_in_fixture": true,
+    "fixture_effect": "LOCAL_SYNTHETIC_PROOF_ONLY",
+    "followup_archive": "7def7016f7ae94c28253be222e0040d0f48f74cd10dcf2d7fcbc9b118fea96c5",
+    "followup_attempts": 1,
+    "followup_completed": "DONE_VERIFIED",
+    "followup_fixture_observations": 2,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "independent_business_claim": "UNKNOWN",
+    "literal_only": true,
+    "old_alpha_bounds": [
+      1,
+      2
+    ],
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "synthetic_fixture": true,
+    "threshold": 2,
+    "updated_alpha_bounds": [
+      1,
+      1
+    ]
+  },
+  "harness_commit": "eda68e3df419840297989b3b8ac2eb7068f5b006",
+  "m03_integrated_commit": "3356d5c24594f931d80975c20cc5d8abfac8802b",
+  "m03_service_git_blob": "1a974b9c65303cacc5f415bbbfc355e95e710719",
+  "m03_core_git_blob": "a5de23c27aae57e39910572714a0f62931b82cce",
+  "astra_commit": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "numerical_absence_tests": 12,
+  "process_exit_code": 0,
+  "mode": "isolated Linux x86_64 local Git/SQLite, no model, Oracle, external read or deployment",
+  "meaning": "The counted literal is absent from one exact pinned source, not a business conclusion. The current simulated production task is not closed; the local negative disposition is BLOCK with zero successful receipts."
+}
