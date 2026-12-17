@@ -53,7 +53,7 @@ def _counters(envelope, expected_task_id, expected_receipt):
     return tuple(r[k] for k in LABELS)
 
 
-def render_document_check(envelope, *, expected_task_id, expected_receipt, authorized):
+def render_document_check(envelope, *, expected_task_id, expected_receipt, authorized, decision_first=False):
     """Render a verified exact DEV readback or a single neutral view.
 
     Historical, missing, unauthorized or mismatched content never becomes a
@@ -72,6 +72,20 @@ def render_document_check(envelope, *, expected_task_id, expected_receipt, autho
                   if counters[-1] == 0 else
                   "Les comptages ont été recalculés indépendamment dans ce périmètre.")
         body = f"<p>{status}</p><dl>{rows}</dl><p>Ce contrôle littéral ne vaut pas analyse métier ni livraison en production.</p>"
+    if decision_first:
+        if counters is None:
+            decision = "Ne pas conclure sur ce dossier"
+            body = ('<p><strong>Limite :</strong> aucun résultat vérifié n’est disponible pour cette demande.</p>'
+                    '<p><strong>Décision attendue :</strong> aucune. Le travail de JARVIS ne dépend pas de cet écran.</p>')
+        else:
+            decision = ("Ne pas conclure à l’absence des termes hors du périmètre"
+                        if counters[-1]==0 else "Retenir le comptage pour les pièces vérifiées")
+            body = ('<p><strong>Limite :</strong> sept pièces fictives, lecture littérale seulement. '
+                    'Ni analyse métier ni réception en production attestées.</p>'
+                    '<p><strong>Décision attendue :</strong> aucune action depuis cette vue. '
+                    'Pour juger le résultat, ouvrir sa justification.</p>'
+                    f'<details><summary>Justification autorisée</summary>{body}</details>')
+        body = f'<p><strong>Recommandation :</strong> {decision}.</p>{body}'
     return ("""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">

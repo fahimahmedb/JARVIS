@@ -1,0 +1,71 @@
+{
+  "scope": "M05_R07_NATIVE_DOCUMENT_RELEASE_TO_LOCAL_HTTP_FRAME_DEV",
+  "base": "980d12a19462f8238d5ac6f6c58c17344cc18d1e",
+  "m03_engine": "d9d57a2b7a1a86dd0b8b6b1ede50b096cd18331e",
+  "m03_witness": "9e2f85ecac982e4dcc702b8a1df032a89f3ff78f",
+  "m06_zero_witness": "bebe76a23015b6d903a01cae6292b9262754a860",
+  "other_m03_witness_not_substituted": "a39fd386e36f8fa06389a2995bc360aa34033653",
+  "inputs_git_objects": {
+    "jarvis/__main__.py": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b",
+    "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+    "jarvis/authorized_document_reader.py": "930109390fbbea2bb7d244dde6ab0b6a0ab7adbb",
+    "jarvis/authorized_documents.py": "0b670134b234859a57bc097e5828329d224c9a21",
+    "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+    "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f",
+    "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+    "dev/m04/git_document_fixture.py": "e6a48aeb836542518b2929831b5cb5eafb19e7ee",
+    "tests/test_m03_authorized_documents.py": "08b2bfee838cda0d29a683d85cba54ddbf59b642"
+  },
+  "test": {
+    "runtime": "CPython 3.12.16",
+    "pass": 9,
+    "fail": 0,
+    "skip": 0,
+    "time_seconds": 2.423,
+    "checks": [
+      "meme_remise_7_14_nativement_signee_et_aucune_ecriture",
+      "vrai_zero_7_14_distinct",
+      "mauvais_destinataire_ou_recu",
+      "signataire_applicable_et_expiration_signature",
+      "age_du_recu_et_preparation_passee",
+      "revocation_et_reoctroi_apres_preparation",
+      "STOP_et_STOP_RESUME_natifs",
+      "ecrivain_SQLite_bloque_pendant_remise_locale",
+      "acquittement_incertain_sans_rejeu"
+    ]
+  },
+  "counts": {
+    "nominal": [
+      7,
+      14,
+      7,
+      7,
+      14
+    ],
+    "verified_zero": [
+      7,
+      14,
+      0,
+      0,
+      0
+    ],
+    "unavailable": null
+  },
+  "controlled_frame": {
+    "sqlite_write_reservation": true,
+    "one_local_frame": true,
+    "authorize_rechecked": true,
+    "queue_read_only": true
+  },
+  "not_claimed": {
+    "production": false,
+    "private_route": false,
+    "network_listener": false,
+    "ios_test": false,
+    "webkit_replayed": false
+  },
+  "next": "M01/R07 validate an admitted private test route that integrates the real authorization/revocation lock and local-frame handoff"
+}
