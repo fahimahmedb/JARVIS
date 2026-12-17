@@ -106,6 +106,23 @@ def marker(file,obj):
     os.replace(tmp,file)
 
 
+def collected_denial(raw,state,last_trigger):
+    """Classify a finished, already collected gate refusal, never a success."""
+    if state.get("LoadState")!="not-found" or type(last_trigger) is not int or last_trigger<=0:
+        return None
+    if len(raw)>16384 or not raw.endswith(b"\n"):
+        return None
+    try:
+        lines=raw.splitlines()
+        value=json.loads(lines[-1]) if lines else {}
+    except (ValueError,TypeError):
+        return None
+    if not isinstance(value,dict) or value.get("status")!="BLOCK_BEFORE_OPENING_QUEUE":
+        return None
+    reason=value.get("reason")
+    return reason if isinstance(reason,str) and re.fullmatch(r"[A-Z0-9_]{2,80}",reason) else None
+
+
 def observer(root,nonce):
     worker=module(root/"controller/transient_fixture_unit.py","timed_observer_unit")
     env=worker.manager_env()
@@ -126,6 +143,24 @@ def observer(root,nonce):
                        invocation_sha256=hashlib.sha256(state["InvocationID"].encode()).hexdigest(),
                        observer_read_only=True),sort_keys=True),flush=True)
             return
+        if state.get("LoadState")=="not-found":
+            # --collect can remove a failed oneshot before the observer sees
+            # its state. A complete private guard refusal is enough to release
+            # the slot early, but only if this exact timer has triggered.
+            try:
+                raw=worker.verified_file(root/"unit-result.jsonl",16384)
+            except (OSError,ValueError,RuntimeError):
+                raw=b""
+            if collected_denial(raw,state,1):
+                t=props(worker,TIMER,env,"LoadState","Description","Triggers")
+                if t.get("Description")==description(nonce,TIMER) and t.get("Triggers")==worker.UNIT:
+                    last=timer_number(worker,env,"LastTriggerUSecMonotonic")
+                    reason=collected_denial(raw,state,last)
+                    if reason:
+                        print(json.dumps(dict(observer_ready_us=armed,observed_us=t_us(),
+                                   timer_last_trigger_us=last,service_result="collected-refusal",
+                                   gate_reason=reason,observer_read_only=True),sort_keys=True),flush=True)
+                        return
         time.sleep(.15)
     raise ValueError("NO_TIMED_WORKER_TERMINAL_OBSERVED")
 
@@ -283,6 +318,10 @@ def run(capsule):
         out,err=proc.communicate(timeout=36)
         need(proc.returncode==0 and 0<len(out)<=4096,"NO_SEPARATE_OBSERVER_TERMINAL")
         seen=json.loads(out)
+        if seen.get("service_result")=="collected-refusal":
+            need(seen.get("observer_read_only") is True and seen.get("timer_last_trigger_us",0)>closed,
+                 "COLLECTED_REFUSAL_NOT_TIED_TO_THIS_TIMER")
+            raise ValueError("COLLECTED_FIXTURE_REFUSED_BEFORE_QUEUE")
         logs=u.verified_file(root/"unit-result.jsonl",16384).splitlines()
         need(len(logs)==3,"NATIVE_TIMER_OR_WORKER_PROOF_MISSING")
         e=json.loads(logs[0])

@@ -100,5 +100,12 @@ with tempfile.TemporaryDirectory(prefix="jarvis-m01-transient.") as d:
                           timer_entry_recognized=False,before_queue_denial_observed=True,
                           gate_reason="IP_SOCKET_RESTRICTION_UNKNOWN",gate_errno=105)
     assert not (root/"state").exists()
-print(json.dumps(dict(assertions=24,actual_systemd_syntax_verify_exit=q.returncode,real_timers_started=0,
+gone={"LoadState":"not-found"}
+old=b'{"status":"BLOCK_BEFORE_OPENING_QUEUE","reason":"IP_SOCKET_RESTRICTION_UNKNOWN"}\n'
+assert t.collected_denial(old,gone,70)=="IP_SOCKET_RESTRICTION_UNKNOWN"
+assert t.collected_denial(old,gone,0) is None
+assert t.collected_denial(old,{"LoadState":"loaded"},70) is None
+assert t.collected_denial(old[:-1],gone,70) is None
+assert t.collected_denial(b'{"status":"DEV_WAKE_REFUSED","reason":"NATIVE_OR_IO"}\n',gone,70) is None
+print(json.dumps(dict(assertions=29,actual_systemd_syntax_verify_exit=q.returncode,real_timers_started=0,
                       oracle_contacted=False,case="temporary native one-shot; no cold claim"),sort_keys=True))
