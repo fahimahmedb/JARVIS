@@ -1,0 +1,82 @@
+{
+  "archive_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+  "attempts": 1,
+  "controls_simulate_time": true,
+  "delivery": {
+    "actual_private_transport": false,
+    "actual_recipient": false,
+    "creation_at_cutoff_refused": true,
+    "detected_other_boot": true,
+    "frame_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "matching_evidence": "E04:1 TEST/FAIL",
+    "neutral_from_seconds": 900,
+    "router_or_listener": false,
+    "same_absolute_cutoff": true,
+    "same_subject_and_same_recipient": true,
+    "same_verified_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "source_removed_before_read": true,
+    "sqlite_unchanged": true,
+    "still_neutral_on_clock_regression": true,
+    "verified_signed_120s_permission_refused_for_900s": true,
+    "window_frames_at_seconds": [
+      0,
+      899
+    ],
+    "withdrawn_between_prepare_and_delivery": true
+  },
+  "fresh_recipient_process_started_at_offset_20_seconds": {
+    "actual_private_transport": false,
+    "actual_recipient": false,
+    "creation_at_cutoff_refused": true,
+    "detected_other_boot": true,
+    "frame_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "matching_evidence": "E04:1 TEST/FAIL",
+    "neutral_from_seconds": 900,
+    "router_or_listener": false,
+    "same_absolute_cutoff": true,
+    "same_subject_and_same_recipient": true,
+    "same_verified_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "source_removed_before_read": true,
+    "sqlite_unchanged": true,
+    "still_neutral_on_clock_regression": true,
+    "verified_signed_120s_permission_refused_for_900s": true,
+    "window_frames_at_seconds": [
+      20,
+      899
+    ],
+    "withdrawn_between_prepare_and_delivery": true
+  },
+  "fresh_recipient_process_under_project_stop_at_offset_30_seconds": {
+    "existing_attempts": 1,
+    "historical_receipt_preserved": true,
+    "project_stop_withholds_entire_result_in_new_process": true,
+    "same_verified_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "signed_read_still_valid_and_window_active": true,
+    "sqlite_unchanged_on_withheld_read": true
+  },
+  "leases": 1,
+  "m01": "f80cf9d55a4edbbbf113a339ff0dbb241540e8ba",
+  "m03": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090",
+  "m05": "1b097cbb7c378f7c87e6fd2fdc1132bae0b2771c",
+  "native_wake": {
+    "blocked": 0,
+    "companions": [
+      "PRIVATE_COMPANION_CHECKPOINTED"
+    ],
+    "is_non_admin": true,
+    "last_result": "DONE_VERIFIED",
+    "phase": "EXITED",
+    "reason": "WAKE_LIMIT",
+    "recipient_authority_present": false,
+    "verified": 1,
+    "wake": 1,
+    "wall_ms": 537.304
+  },
+  "network_opened": false,
+  "official_trial_subject_unchanged": true,
+  "oracle_or_model": false,
+  "producer_separate_from_worker_and_recipient": true,
+  "schema": "JARVIS-M03-PACKAGED-PRIVATE-TRIAL-DEV/1",
+  "systemd_service": false,
+  "verified_signed_exact_receipt": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a"
+}
