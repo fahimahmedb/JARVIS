@@ -1,20 +1,39 @@
 """Private companion byte format, not a storage service, restore job, or M03 route."""
 from __future__ import annotations
 
-from dev.m04.bound_tool_advice import active, as_bytes, hex64, need, project_for_recipient, resolve_citation
+from dev.m04.bound_tool_advice import (_authorized_companion, active, as_bytes, hex64, need,
+                                       project_for_recipient, resolve_citation)
 from jarvis.core import Refusal
 from jarvis.model import strict_json
 
 MAX_CHECKPOINT_BYTES=32768
 
 
+def _finish(companion, may_checkpoint):
+    raw=as_bytes(companion)
+    need(0<len(raw)<=MAX_CHECKPOINT_BYTES and active(may_checkpoint))
+    return raw
+
+
 def checkpoint_bytes(companion, *, may_checkpoint, **authority):
     """External owner controls storage and durability; the bytes are PRIVATE."""
     need(active(may_checkpoint))
     project_for_recipient(companion,**authority)
-    raw=as_bytes(companion)
-    need(0<len(raw)<=MAX_CHECKPOINT_BYTES and active(may_checkpoint))
-    return raw
+    return _finish(companion,may_checkpoint)
+
+
+def private_checkpoint_bytes(companion, *, may_checkpoint, trusted_lease, trusted_observation_sha256,
+                             trusted_receipt_sha256, trusted_companion_sha256):
+    """Pack an already sealed private companion under producer authority only.
+
+    Does not authenticate a recipient, publish, or return a public view.
+    """
+    need(active(may_checkpoint))
+    # Validation touches the exact same sealed bytes, no caller-added public status.
+    _authorized_companion(companion,trusted_lease=trusted_lease,
+        trusted_observation_sha256=trusted_observation_sha256,trusted_receipt_sha256=trusted_receipt_sha256,
+        trusted_companion_sha256=trusted_companion_sha256,may_release=may_checkpoint)
+    return _finish(companion,may_checkpoint)
 
 
 def _readback_bytes(read_current_result, authority):

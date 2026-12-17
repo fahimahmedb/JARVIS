@@ -78,6 +78,19 @@ def _checkpoint(directory):
         os.close(fd)
 
 
+def _advice_epoch_is_current(fence_store, task_id, generation, project):
+    """The same before-publication epoch check for wake and delivery."""
+    epoch = fence_store.db.execute("""SELECT (
+           SELECT seq FROM events WHERE kind='DONE_VERIFIED' AND task_id=?
+             AND json_extract(detail,'$.generation')=? ORDER BY seq DESC LIMIT 1
+        ) AS done, (
+           SELECT COALESCE(max(seq),0) FROM events WHERE kind IN ('STOP','RESUME')
+             AND (json_type(detail,'$.project')='null' OR json_extract(detail,'$.project')=?)
+        ) AS stopped_after
+        """, (task_id,generation,project)).fetchone()
+    return epoch["done"] is not None and epoch["stopped_after"] <= epoch["done"]
+
+
 def advice_for_current(controller, view_store, fence_store, *, signed_read, current_readback,
                        checkpoint_dir, may_release):
     """Use private V2 bytes only on the current, independently verified attempt.
@@ -138,17 +151,8 @@ def advice_for_current(controller, view_store, fence_store, *, signed_read, curr
     if (verified["task_id"] != task_id or verified["receipt_sha256"] != receipt["receipt_sha256"]
             or canonical(verified["result"]) != canonical(receipt["result"])):
         raise Refusal(_NO_RESULT)
-    # A new read after STOP/RESUME may still consult historical literal
-    # facts. The old advice has no separately admitted post-STOP epoch.
-    epoch = fence_store.db.execute("""SELECT (
-           SELECT seq FROM events WHERE kind='DONE_VERIFIED' AND task_id=?
-             AND json_extract(detail,'$.generation')=? ORDER BY seq DESC LIMIT 1
-        ) AS done, (
-           SELECT COALESCE(max(seq),0) FROM events WHERE kind IN ('STOP','RESUME')
-             AND (json_type(detail,'$.project')='null' OR json_extract(detail,'$.project')=?)
-        ) AS stopped_after
-        """, (task_id,row["generation"],controller.project)).fetchone()
-    if epoch["done"] is None or epoch["stopped_after"] > epoch["done"]:
+    # Facts can survive STOP/RESUME, the previous advice epoch cannot.
+    if not _advice_epoch_is_current(fence_store,task_id,row["generation"],controller.project):
         finish_check()
         return AdviceReadback(verified,None,COUNT_ONLY,None,None)
     # The receipt, not a sidecar, supplies the independently proven identity.

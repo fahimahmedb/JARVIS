@@ -29,6 +29,10 @@ BIND={"schema","mode","lease","observation_sha256","receipt_sha256","view","audi
 MAX_CARD_BYTES=16384
 
 
+class DocumentaryBasisUnavailable(Refusal):
+    """Verified literal reading, but at least one required evidence card is absent."""
+
+
 def need(ok):
     if not ok:
         raise Refusal("M04_BOUND_ADVICE_REFUSED")
@@ -73,11 +77,16 @@ def records(path, raw):
 
 
 def _projection(captured):
+    stages={name:{kind:[(e,locator) for e,locator in captured
+                        if e["tool"]==name and e["stage"]==kind]
+                  for kind in ("PLAN","DELIVERY","TEST")} for name in TOOLS}
+    # Validate all rows first: missing evidence must not hide an ambiguous
+    # declaration elsewhere, and parse failures never reach this branch.
+    need(all(len(s["PLAN"])<=1 and len(s["DELIVERY"])<=1 for s in stages.values()))
+    if any(not s["PLAN"] for s in stages.values()):
+        raise DocumentaryBasisUnavailable("M04_BOUND_ADVICE_REFUSED")
     rows=[]
-    for name in TOOLS:
-        by_stage={kind:[(e,locator) for e,locator in captured if e["tool"]==name and e["stage"]==kind]
-                  for kind in ("PLAN","DELIVERY","TEST")}
-        need(len(by_stage["PLAN"])==1 and len(by_stage["DELIVERY"])<=1)
+    for name,by_stage in stages.items():
         test_rows={}
         for e,locator in by_stage["TEST"]:
             # Descriptor hash is canonical; a copied claim under the same run
@@ -123,9 +132,11 @@ def _audit_items(captured,view):
 
 
 def prepare_with_summary(bound_request, lease_binding, observation, *,
-                       mode, load_exact, is_running, max_file_bytes=MAX_FILE):
+                       mode, load_exact, is_running, max_file_bytes=MAX_FILE,
+                       count_only_if_basis_missing=False):
     """During verification only: produce a private candidate, with no committed receipt yet."""
-    need(mode==MODE and callable(load_exact) and callable(is_running))
+    need(mode==MODE and callable(load_exact) and callable(is_running)
+         and type(count_only_if_basis_missing) is bool)
     rq,ls=bind(bound_request,lease_binding)
     wire=as_bytes(observation)
     need(len(wire)<=MAX_CARD_BYTES)
@@ -140,7 +151,15 @@ def prepare_with_summary(bound_request, lease_binding, observation, *,
     try:
         checked=make_adapter(capture,is_running,max_file_bytes=max_file_bytes).verify(rq,ls,frozen_observation)
         cards=[v for path,body in retained.items() for v in records(path,body)]
-        view=_projection(cards)
+        try:
+            view=_projection(cards)
+        except DocumentaryBasisUnavailable:
+            if not count_only_if_basis_missing:
+                raise
+            # Only absent evidence may degrade the optional advice. All exact
+            # source, signed scope and literal checks already succeeded.
+            need(active(is_running,ls.copy()))
+            return None,checked
         need(active(is_running,ls.copy()))
         body=dict(schema=CANDIDATE,mode=MODE,lease=ls,observation_sha256=frozen_observation["observation_sha256"],
                   counts_sha256=digest(as_bytes(checked)),view=view,audit=_audit_items(cards,view))
@@ -154,10 +173,13 @@ def verify_and_prepare(bound_request,lease_binding,observation,**kwargs):
     return candidate
 
 
-def seal_after_readback(candidate, *, trusted_lease, trusted_candidate_sha256,
-                        trusted_observation_sha256, trusted_receipt_sha256,
-                        verified_readback, may_seal):
-    """After verification/commit: require independent pins and controller readback."""
+def seal_from_committed(candidate, *, trusted_lease, trusted_candidate_sha256,
+                        trusted_observation_sha256, trusted_receipt_sha256, verified_result, may_seal):
+    """Private producer only, using the exact native committed row validated by its controller.
+
+    Neither this API nor the checkpoint it produces grants a recipient read;
+    publication still requires fresh authenticated readback and current rights.
+    """
     need(callable(may_seal) and active(may_seal) and type(candidate) is dict and candidate.keys()==CANDIDATE_KEYS
          and candidate.get("schema")==CANDIDATE and candidate.get("mode")==MODE
          and as_bytes(candidate.get("lease"))==as_bytes(trusted_lease)
@@ -167,15 +189,25 @@ def seal_after_readback(candidate, *, trusted_lease, trusted_candidate_sha256,
     raw=as_bytes({k:v for k,v in candidate.items() if k!="candidate_sha256"})
     need(len(raw)<=MAX_CARD_BYTES and digest(raw)==trusted_candidate_sha256)
     kept=strict_json(raw)
-    need(type(verified_readback) is dict and verified_readback.keys()=={"status","task_id","receipt_sha256","result"}
-         and verified_readback.get("status")=="VERIFIED_DOCUMENT_RESULT_AVAILABLE"
-         and verified_readback.get("task_id")==trusted_lease["task_id"]
-         and verified_readback.get("receipt_sha256")==trusted_receipt_sha256
-         and digest(as_bytes(verified_readback["result"]))==kept["counts_sha256"]
+    need(type(verified_result) is dict and digest(as_bytes(verified_result))==kept["counts_sha256"]
          and active(may_seal))
     body=dict(schema=NAME,mode=MODE,lease=kept["lease"],observation_sha256=trusted_observation_sha256,
               receipt_sha256=trusted_receipt_sha256,view=kept["view"],audit=kept["audit"])
     return dict(body,companion_sha256=digest(as_bytes(body)))
+
+
+def seal_after_readback(candidate, *, trusted_lease, trusted_candidate_sha256,
+                        trusted_observation_sha256, trusted_receipt_sha256,
+                        verified_readback, may_seal):
+    """Compatibility path using separately authenticated controller readback."""
+    need(type(trusted_lease) is dict and type(verified_readback) is dict and
+         verified_readback.keys()=={"status","task_id","receipt_sha256","result"} and
+         verified_readback.get("status")=="VERIFIED_DOCUMENT_RESULT_AVAILABLE" and
+         verified_readback.get("task_id")==trusted_lease.get("task_id") and
+         verified_readback.get("receipt_sha256")==trusted_receipt_sha256)
+    return seal_from_committed(candidate,trusted_lease=trusted_lease,
+        trusted_candidate_sha256=trusted_candidate_sha256,trusted_observation_sha256=trusted_observation_sha256,
+        trusted_receipt_sha256=trusted_receipt_sha256,verified_result=verified_readback["result"],may_seal=may_seal)
 
 
 def _authorized_companion(companion, *, trusted_lease, trusted_observation_sha256, trusted_receipt_sha256,
