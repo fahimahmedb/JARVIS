@@ -28,3 +28,11 @@ python3 -B -m dev.m04.demo_bound_tool_advice
 ## Qu’est-ce qui a changé entre deux avis ?
 
 Le comparateur `compare_companions` relit uniquement les projections déjà scellées sous deux autorisations indépendantes. Une copie qui déplace un repère de citation sans changer la preuve ne produit pas de changement. Une contradiction admissible produit un changement limité à `git.source`, avec les deux repères de la vue actuelle et la prochaine action. Il refuse de réutiliser un historique dont le droit a été retiré, même si le nouvel avis est visible. **3/3 tests**, chacun construit les deux dossiers Git fictifs via le banc éprouvé. Aucune nouvelle fonction exposée au réseau ni lecture à la comparaison.
+
+## Consommation par la file signée et Hermes
+
+[M02, PR #138](https://github.com/fahimahmedb/JARVIS/pull/138) a réellement branché l’API M04 au contrôleur existant en DEV : [reçu immuable f657d36](https://github.com/fahimahmedb/JARVIS/blob/f657d36a9c42d739331357e562a88b0fae5f0425/evidence/dot/m02-l06-native-20261217/signed-advice-native.json). Une lecture initiale et une vérification par dossier ; le compagnon est scellé sur le reçu privé validé de la même tentative, après commit. L’appel au vrai Hermes a lieu **hors bail**, avec fournisseur simulé. Le reçu indique un appel d’outil et deux tours pour la décision, aucun usage actif inventé ni action autorisée.
+
+Ce banc sur **trois fixtures à preuves ajoutées**, identiques entre elles en compteurs (7/19/3), est distinct du [scénario de charge M04 historique fictif 7/19/2](https://github.com/fahimahmedb/JARVIS/blob/dd6fbc170e564190e78615f680379a0e7e8ad3f0/dev/m03/evidence/l06-representative-queue.synthetic.json). Une preuve contradictoire modifie l’action, une copie ne la modifie pas. Les trois propositions adverses sont refusées. STOP bloque le vrai readback du banc M03.
+
+Restent hors preuve : la conservation/relecture du **compagnon de décision** après mort du processus (le [compteur M03](https://github.com/fahimahmedb/JARVIS/blob/2f448d26b397aacdab5a19855fc182afab78f15b/dev/m03/evidence/l06-worker-process-exit.synthetic.json) a sa preuve propre), le modèle Qwen réel avec sources admises, l’acheminement privé sur iPhone et toute autorité de déploiement. La revue indépendante M06 du pin 67a67dd (9/9) s’applique au composant M04, pas à ce raccord complet.
