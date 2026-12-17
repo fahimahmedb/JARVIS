@@ -1,0 +1,1005 @@
+{
+  "scope": "Historical DEV view: local process presence is not a task resumed or a delivery. Not a current signal, not Oracle, not a phone/private channel.",
+  "evidence_repo_commit": "30a6795ca4f714a2761140af99c11cc6c2b1a24c",
+  "evidence_git_blob": "49cdfe8c7341402921a8e84e792fb078d40c1f82",
+  "evidence_receipt_sha256": "d959def3d6c2ea37ccfc96fde3820c2e754e9bdda90f52fed6695b6ab40aa9fd",
+  "producer": "dev/m01/worker_heartbeat.py::observe_worker @ b3545bee01d4ae0bf3eeda5d7825856853e2d398",
+  "replay": "Exact scheduler and producer rerun in scratch. One harmless synthetic result; stop and wrong PID/staleness checked. Normalized result identical to M01 receipt without the manually added worker_commit field.",
+  "summary": {
+    "states": 4,
+    "widths": [
+      320,
+      393,
+      430
+    ],
+    "zooms": [
+      100,
+      200
+    ],
+    "positive_views": 24,
+    "negative_width_controls": 6,
+    "python_groups": 3
+  },
+  "normal": [
+    {
+      "name": "before_receipt",
+      "width": 320,
+      "result": {
+        "h1": "Processus observé avant le résultat",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "0",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "before_receipt",
+        "local": "0",
+        "bounded": true,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "before_receipt",
+      "width": 393,
+      "result": {
+        "h1": "Processus observé avant le résultat",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "0",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "before_receipt",
+        "local": "0",
+        "bounded": true,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "before_receipt",
+      "width": 430,
+      "result": {
+        "h1": "Processus observé avant le résultat",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "0",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "before_receipt",
+        "local": "0",
+        "bounded": true,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_receipt",
+      "width": 320,
+      "result": {
+        "h1": "Processus observé après un résultat local",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "1",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_receipt",
+        "local": "1",
+        "bounded": true,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_receipt",
+      "width": 393,
+      "result": {
+        "h1": "Processus observé après un résultat local",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "1",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_receipt",
+        "local": "1",
+        "bounded": true,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_receipt",
+      "width": 430,
+      "result": {
+        "h1": "Processus observé après un résultat local",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "1",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_receipt",
+        "local": "1",
+        "bounded": true,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_stop",
+      "width": 320,
+      "result": {
+        "h1": "Arrêt observé après STOP",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_stop",
+        "local": null,
+        "bounded": true,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_stop",
+      "width": 393,
+      "result": {
+        "h1": "Arrêt observé après STOP",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_stop",
+        "local": null,
+        "bounded": true,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_stop",
+      "width": 430,
+      "result": {
+        "h1": "Arrêt observé après STOP",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_stop",
+        "local": null,
+        "bounded": true,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown",
+      "width": 320,
+      "result": {
+        "h1": "Signal de présence non confirmé",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "unknown",
+        "local": null,
+        "bounded": true,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown",
+      "width": 393,
+      "result": {
+        "h1": "Signal de présence non confirmé",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "unknown",
+        "local": null,
+        "bounded": true,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown",
+      "width": 430,
+      "result": {
+        "h1": "Signal de présence non confirmé",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "unknown",
+        "local": null,
+        "bounded": true,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ],
+  "zoom200": [
+    {
+      "name": "before_receipt",
+      "width": 320,
+      "result": {
+        "h1": "Processus observé avant le résultat",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "0",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "before_receipt",
+        "local": "0",
+        "bounded": true,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 116,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "before_receipt",
+      "width": 393,
+      "result": {
+        "h1": "Processus observé avant le résultat",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "0",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "before_receipt",
+        "local": "0",
+        "bounded": true,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "before_receipt",
+      "width": 430,
+      "result": {
+        "h1": "Processus observé avant le résultat",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "0",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "before_receipt",
+        "local": "0",
+        "bounded": true,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_receipt",
+      "width": 320,
+      "result": {
+        "h1": "Processus observé après un résultat local",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "1",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_receipt",
+        "local": "1",
+        "bounded": true,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 116,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_receipt",
+      "width": 393,
+      "result": {
+        "h1": "Processus observé après un résultat local",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "1",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_receipt",
+        "local": "1",
+        "bounded": true,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_receipt",
+      "width": 430,
+      "result": {
+        "h1": "Processus observé après un résultat local",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "1",
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_receipt",
+        "local": "1",
+        "bounded": true,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_stop",
+      "width": 320,
+      "result": {
+        "h1": "Arrêt observé après STOP",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_stop",
+        "local": null,
+        "bounded": true,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 116,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_stop",
+      "width": 393,
+      "result": {
+        "h1": "Arrêt observé après STOP",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_stop",
+        "local": null,
+        "bounded": true,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "after_stop",
+      "width": 430,
+      "result": {
+        "h1": "Arrêt observé après STOP",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "after_stop",
+        "local": null,
+        "bounded": true,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown",
+      "width": 320,
+      "result": {
+        "h1": "Signal de présence non confirmé",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "unknown",
+        "local": null,
+        "bounded": true,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 116,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown",
+      "width": 393,
+      "result": {
+        "h1": "Signal de présence non confirmé",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "unknown",
+        "local": null,
+        "bounded": true,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "unknown",
+      "width": 430,
+      "result": {
+        "h1": "Signal de présence non confirmé",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "Non démontrée",
+            "Non démontrée"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "unknown",
+        "local": null,
+        "bounded": true,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ]
+}
