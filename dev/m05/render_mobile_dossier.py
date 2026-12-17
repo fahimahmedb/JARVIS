@@ -1,4 +1,4 @@
-"""M05 DEV · Assemble one static, navigation-ready dossier using five verified views.
+"""M05 DEV · Assemble one static, navigation-ready dossier using six verified views.
 
 The dossier is an offline rendering fixture, not a private response, history
 synchronizer, current worker state, or route live on Oracle.
@@ -23,6 +23,7 @@ FIXTURES={
     "reprise":("67ad663bf1fca2d2825e115c0d72ce3aad4499a0","Reprise après un arrêt"),
     "remise":("8fccf3f1caae69117706014bf831d16bb0bb6cce","Remise documentaire"),
     "copies":("15a07813284789044495fbb0b3d6d3d97f973355","Résultats sur deux copies"),
+    "absence":("bc2173d4d01cab420bad6fe53c8c3135ccc3afdd","Recherche sans occurrence"),
     "relecture":("88393fff0e2957ef65b03ba1c317d76577509506","Réponse relue"),
 }
 MAX_HTML=32768
@@ -86,14 +87,14 @@ def render(pages):
 <meta name="referrer" content="no-referrer">
 <title>JARVIS · Dossier de lecture DEV</title><style>{CSS}</style></head>
 <body><main id="sommaire" tabindex="-1"><header><small>JARVIS / ESSAI DE DÉVELOPPEMENT HORS LIGNE</small>
-<h1>Dossier de lecture JARVIS</h1><p>Cinq vues vérifiées réunies. Ce dossier est figé : pas de nouvelle demande, de statut en direct ni de réception sur le canal privé.</p></header>
+<h1>Dossier de lecture JARVIS</h1><p>Six vues vérifiées réunies. Ce dossier est figé : pas de nouvelle demande, de statut en direct ni de réception sur le canal privé.</p></header>
 <nav aria-label="Sommaire du dossier"><ul>{nav}</ul></nav>
 {"".join(sections)}</main></body></html>"""
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stdin-fixtures",action="store_true",help="Receive the same five pinned views as JSON, without using Git.")
+    parser.add_argument("--stdin-fixtures",action="store_true",help="Receive the same six pinned views as JSON, without using Git.")
     parser.add_argument("--webkit-json",action="store_true")
     args=parser.parse_args()
     try:
@@ -106,7 +107,7 @@ def main():
             pages=read_git()
         html=render(pages)
     except (ValueError,TypeError,KeyError,RecursionError,UnicodeError,OSError,subprocess.SubprocessError):
-        sys.exit("Dossier non affiché : les cinq vues exactes doivent être disponibles.")
+        sys.exit("Dossier non affiché : les six vues exactes doivent être disponibles.")
     raw=html.encode("utf-8")
     if args.webkit_json:
         payload=dict(schema="M05-GENERATED-WEBKIT/1",fixtures={"dossier":dict(html=html,git_blob=git_blob(raw))})
