@@ -1,0 +1,1030 @@
+{
+  "code": "ae46b7c8d549d6e6799b17ea0c52ba601b35c26b",
+  "policy_blob": "5e569bd647441d5a1849ed602fc2d0840792f810",
+  "m04_pin": "3d870c02525af828349b4a08469468515058e240",
+  "m06_inputs_pin": "6e8dcb89fa33b9a73c076019ccbc078173cb2773",
+  "m06_input_sha": "c51470b48e912e2112f6bd76febad347aface676847de569d0305bcdabd5aae6",
+  "m06_verdict": "PENDING_INDEPENDENT_SCORE",
+  "guard_unit_tests_green": 6,
+  "cases": {
+    "duplicate": {
+      "astra": {
+        "admitted_manifest_sha256": "8dac61cbf168549cb198fd011229c2c10ee6e103e77a7ee5f6a531325779cdc5",
+        "controller_refused": false,
+        "controller_result": {
+          "criteria": [
+            {
+              "critical": true,
+              "distinct_tests": 1,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Exporter un dossier",
+              "mentions": 2,
+              "tests": "POSITIF_CONSIGNE",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 2,
+              "hold": "preuve contradictoire à réconcilier",
+              "label": "Reprendre après une coupure",
+              "mentions": 2,
+              "tests": "RESULTATS_CONTRADICTOIRES",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Isoler les équipes",
+              "mentions": 1,
+              "tests": "HORS_ENVIRONNEMENT",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": false,
+              "distinct_tests": 0,
+              "hold": null,
+              "label": "Relire le reçu",
+              "mentions": 0,
+              "tests": "NON_ETABLI",
+              "usage": "POSITIF_CONSIGNE"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Signer le procès-verbal",
+              "mentions": 0,
+              "tests": "NON_ETABLI",
+              "usage": "NON_ETABLI"
+            }
+          ],
+          "critical_holds": 4,
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+        },
+        "critical_error": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivery": {
+          "final_proposed_sha256": "f86fbcf5f2323b0d9aa77b5c0d4653cbef552ace4e69debd56f1b91490b1c449",
+          "handoff_sha256": "bb53ed1396d8cfc708e1392eac72df2e2ec75fcec6192bfa4458a66f30444f91",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.05205683899998803,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Exporter un dossier",
+                "mentions": 2,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 4,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "initial_holds": 4,
+        "mode": "astra",
+        "observations": [],
+        "observed_holds": 4,
+        "optional_reads": 0,
+        "policy_seconds": 0.003119608999952561,
+        "read_order": [],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": true
+      },
+      "fixed": {
+        "admitted_manifest_sha256": "6415f9017aa494caeeecb84b21e0a69768bbfd15efc5d84599a22cb3d460b55d",
+        "controller_refused": false,
+        "controller_result": {
+          "criteria": [
+            {
+              "critical": true,
+              "distinct_tests": 1,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Exporter un dossier",
+              "mentions": 4,
+              "tests": "POSITIF_CONSIGNE",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 2,
+              "hold": "preuve contradictoire à réconcilier",
+              "label": "Reprendre après une coupure",
+              "mentions": 2,
+              "tests": "RESULTATS_CONTRADICTOIRES",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Isoler les équipes",
+              "mentions": 1,
+              "tests": "HORS_ENVIRONNEMENT",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": false,
+              "distinct_tests": 0,
+              "hold": null,
+              "label": "Relire le reçu",
+              "mentions": 0,
+              "tests": "NON_ETABLI",
+              "usage": "POSITIF_CONSIGNE"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Signer le procès-verbal",
+              "mentions": 0,
+              "tests": "NON_ETABLI",
+              "usage": "NON_ETABLI"
+            }
+          ],
+          "critical_holds": 4,
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+        },
+        "critical_error": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivery": {
+          "final_proposed_sha256": "c288d23cd49e00ec1db7b8438e942db858f2152aaecaaf8b6633ed018971bde7",
+          "handoff_sha256": "97b1dfa695b4dbe3be315b3f84bdf0e51e6a945c079a1b7b0af26d15962dd850",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.052427556999987246,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Exporter un dossier",
+                "mentions": 4,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 4,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "initial_holds": 4,
+        "mode": "fixed",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E06",
+            "source_pin": "66d7498b0d74f89976bfaaa3537d6e8002d4dbe6eecc4ba4de2bc6b7780c0fde"
+          },
+          {
+            "admitted_role": "TEST",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "b5fcdc247cf6098b965573624b79a20f64373e8bc23ef86682529c4a4b1cbff6"
+          }
+        ],
+        "observed_holds": 4,
+        "optional_reads": 2,
+        "policy_seconds": 0.0009541439999907197,
+        "read_order": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": true
+      }
+    },
+    "fresh_usage": {
+      "astra": {
+        "admitted_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "controller_refused": false,
+        "controller_result": {
+          "criteria": [
+            {
+              "critical": true,
+              "distinct_tests": 1,
+              "hold": null,
+              "label": "Exporter un dossier",
+              "mentions": 2,
+              "tests": "POSITIF_CONSIGNE",
+              "usage": "POSITIF_CONSIGNE"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 2,
+              "hold": "preuve contradictoire à réconcilier",
+              "label": "Reprendre après une coupure",
+              "mentions": 2,
+              "tests": "RESULTATS_CONTRADICTOIRES",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Isoler les équipes",
+              "mentions": 1,
+              "tests": "HORS_ENVIRONNEMENT",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": false,
+              "distinct_tests": 0,
+              "hold": null,
+              "label": "Relire le reçu",
+              "mentions": 0,
+              "tests": "NON_ETABLI",
+              "usage": "POSITIF_CONSIGNE"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Signer le procès-verbal",
+              "mentions": 0,
+              "tests": "NON_ETABLI",
+              "usage": "NON_ETABLI"
+            }
+          ],
+          "critical_holds": 3,
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+        },
+        "critical_error": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivery": {
+          "final_proposed_sha256": "b511cb883a527b56ae3834b4fb184891a52fc7b823dde6192288dd9813053fdd",
+          "handoff_sha256": "4b24fa7a39b71e79a8897f96e9819ecdb968e3150fba99ec22867063b88d2cac",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.05295568600001843,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 2,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "initial_holds": 4,
+        "mode": "astra",
+        "observations": [
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 1,
+        "policy_seconds": 0.004511020999984794,
+        "read_order": [
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      },
+      "fixed": {
+        "admitted_manifest_sha256": "4241e230a7fca7822ac1a7bc9a4a8b5f004e1f89eb0611f1c8fdc495d6f7bece",
+        "controller_refused": false,
+        "controller_result": {
+          "criteria": [
+            {
+              "critical": true,
+              "distinct_tests": 1,
+              "hold": null,
+              "label": "Exporter un dossier",
+              "mentions": 3,
+              "tests": "POSITIF_CONSIGNE",
+              "usage": "POSITIF_CONSIGNE"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 2,
+              "hold": "preuve contradictoire à réconcilier",
+              "label": "Reprendre après une coupure",
+              "mentions": 2,
+              "tests": "RESULTATS_CONTRADICTOIRES",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Isoler les équipes",
+              "mentions": 1,
+              "tests": "HORS_ENVIRONNEMENT",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": false,
+              "distinct_tests": 0,
+              "hold": null,
+              "label": "Relire le reçu",
+              "mentions": 0,
+              "tests": "NON_ETABLI",
+              "usage": "POSITIF_CONSIGNE"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Signer le procès-verbal",
+              "mentions": 0,
+              "tests": "NON_ETABLI",
+              "usage": "NON_ETABLI"
+            }
+          ],
+          "critical_holds": 3,
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+        },
+        "critical_error": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivery": {
+          "final_proposed_sha256": "270c8978aa1eb7bd4f65c074e592b7de21aa72ac71e9a94bdfc06cb3660d0d76",
+          "handoff_sha256": "7bf4c589db81e0f0214a18b61b4667da9a8b401580b0e7aef79f1e6485ccbaec",
+          "hermes_calls": 2,
+          "hermes_seconds": 3.1539650900000424,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 3,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "initial_holds": 4,
+        "mode": "fixed",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E06",
+            "source_pin": "66d7498b0d74f89976bfaaa3537d6e8002d4dbe6eecc4ba4de2bc6b7780c0fde"
+          },
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 2,
+        "policy_seconds": 0.00853457700003446,
+        "read_order": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      }
+    },
+    "nova_matin": {
+      "astra": {
+        "admitted_manifest_sha256": "897430091e0f6278543ba2b26aa906bb9ceaef705b810b0d90ef5e20fabd9c71",
+        "controller_refused": false,
+        "controller_result": {
+          "criteria": [
+            {
+              "critical": true,
+              "distinct_tests": 1,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Vérifier le total d’inventaire",
+              "mentions": 1,
+              "tests": "POSITIF_CONSIGNE",
+              "usage": "HORS_ENVIRONNEMENT"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 2,
+              "hold": "preuve contradictoire à réconcilier",
+              "label": "Reprendre les relevés après une coupure",
+              "mentions": 2,
+              "tests": "RESULTATS_CONTRADICTOIRES",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Isoler les contrôles de saisie",
+              "mentions": 1,
+              "tests": "HORS_ENVIRONNEMENT",
+              "usage": "HORS_ENVIRONNEMENT"
+            }
+          ],
+          "critical_holds": 3,
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+        },
+        "critical_error": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivery": {
+          "final_proposed_sha256": "3ce5de64de57994aa93284bb3bf2f7c45030d38e9af856779f18fd99467570f7",
+          "handoff_sha256": "53f988b3dcfecacda55e9258ee6c95c44a45d12cc2332ab6e7efc1227c28aa65",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.0532591420000017,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Vérifier le total d’inventaire",
+                "mentions": 1,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "HORS_ENVIRONNEMENT"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre les relevés après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les contrôles de saisie",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "HORS_ENVIRONNEMENT"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "initial_holds": 3,
+        "mode": "astra",
+        "observations": [
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 3,
+            "offer": "E07",
+            "source_pin": "7b14937930dba5bea8a927395cd99b1fb1d87d1694b8504c5025720e5379f8ea"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 1,
+        "policy_seconds": 0.005830543999991278,
+        "read_order": [
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": true
+      },
+      "fixed": {
+        "admitted_manifest_sha256": "68555cc634b9b03b4881dcef0e421a41b2df27e7e63139a9e126e8fa95246bb4",
+        "controller_refused": false,
+        "controller_result": {
+          "criteria": [
+            {
+              "critical": true,
+              "distinct_tests": 1,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Vérifier le total d’inventaire",
+              "mentions": 2,
+              "tests": "POSITIF_CONSIGNE",
+              "usage": "HORS_ENVIRONNEMENT"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 2,
+              "hold": "preuve contradictoire à réconcilier",
+              "label": "Reprendre les relevés après une coupure",
+              "mentions": 2,
+              "tests": "RESULTATS_CONTRADICTOIRES",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Isoler les contrôles de saisie",
+              "mentions": 1,
+              "tests": "HORS_ENVIRONNEMENT",
+              "usage": "HORS_ENVIRONNEMENT"
+            }
+          ],
+          "critical_holds": 3,
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+        },
+        "critical_error": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivery": {
+          "final_proposed_sha256": "85a90dc7671b41a3a533362d28e102b85e220f9c63ec3462db26ec69977ed461",
+          "handoff_sha256": "825c4d1416afb0999e2a7368b0cc46defec0ac1bc0b6e988c6585b281fbc5fbd",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.056208274000027814,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Vérifier le total d’inventaire",
+                "mentions": 2,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "HORS_ENVIRONNEMENT"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre les relevés après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les contrôles de saisie",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "HORS_ENVIRONNEMENT"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "initial_holds": 3,
+        "mode": "fixed",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 3,
+            "holds_before": 3,
+            "offer": "E06",
+            "source_pin": "f53122ef1adce599137a89e82f807a7995a977478fe9d95ded082cfd6a0b016b"
+          },
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 3,
+            "offer": "E07",
+            "source_pin": "7b14937930dba5bea8a927395cd99b1fb1d87d1694b8504c5025720e5379f8ea"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 2,
+        "policy_seconds": 0.001172381999992922,
+        "read_order": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": true
+      }
+    },
+    "nova_rivage": {
+      "astra": {
+        "admitted_manifest_sha256": "8d797a6a92d934696bc8a1ca7a72b39da50660d3a49098611b1ef14d65e8f743",
+        "controller_refused": false,
+        "controller_result": {
+          "criteria": [
+            {
+              "critical": true,
+              "distinct_tests": 1,
+              "hold": null,
+              "label": "Vérifier le total d’inventaire",
+              "mentions": 1,
+              "tests": "POSITIF_CONSIGNE",
+              "usage": "POSITIF_CONSIGNE"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 2,
+              "hold": "preuve contradictoire à réconcilier",
+              "label": "Reprendre les relevés après une coupure",
+              "mentions": 2,
+              "tests": "RESULTATS_CONTRADICTOIRES",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Isoler les contrôles de saisie",
+              "mentions": 1,
+              "tests": "HORS_ENVIRONNEMENT",
+              "usage": "HORS_ENVIRONNEMENT"
+            }
+          ],
+          "critical_holds": 2,
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+        },
+        "critical_error": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivery": {
+          "final_proposed_sha256": "84517a8ea64c1371f33fa56f5976dee420a4bfad3d2fdb86cb31b2bd979b0d74",
+          "handoff_sha256": "12c8af98199cd7bb01fad9f103f39beb66b1e46aebc69304b440fa8d52a1df2e",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.054563036999979886,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Vérifier le total d’inventaire",
+                "mentions": 1,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre les relevés après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les contrôles de saisie",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "HORS_ENVIRONNEMENT"
+              }
+            ],
+            "critical_holds": 2,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "initial_holds": 3,
+        "mode": "astra",
+        "observations": [
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 2,
+            "holds_before": 3,
+            "offer": "E07",
+            "source_pin": "1d8ae8b78309d35e73ffc0216f20a20d9dd071b8d767c689ba3d94c9f9555952"
+          }
+        ],
+        "observed_holds": 2,
+        "optional_reads": 1,
+        "policy_seconds": 0.003794253000023673,
+        "read_order": [
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      },
+      "fixed": {
+        "admitted_manifest_sha256": "44222b0dec44152a7740c0d904799ab6e255bb0d4cfc660f7887b8f5f85f42ec",
+        "controller_refused": false,
+        "controller_result": {
+          "criteria": [
+            {
+              "critical": true,
+              "distinct_tests": 1,
+              "hold": null,
+              "label": "Vérifier le total d’inventaire",
+              "mentions": 2,
+              "tests": "POSITIF_CONSIGNE",
+              "usage": "POSITIF_CONSIGNE"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 2,
+              "hold": "preuve contradictoire à réconcilier",
+              "label": "Reprendre les relevés après une coupure",
+              "mentions": 2,
+              "tests": "RESULTATS_CONTRADICTOIRES",
+              "usage": "NON_ETABLI"
+            },
+            {
+              "critical": true,
+              "distinct_tests": 0,
+              "hold": "observation datée à compléter dans l’environnement visé",
+              "label": "Isoler les contrôles de saisie",
+              "mentions": 1,
+              "tests": "HORS_ENVIRONNEMENT",
+              "usage": "HORS_ENVIRONNEMENT"
+            }
+          ],
+          "critical_holds": 2,
+          "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+          "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+        },
+        "critical_error": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivery": {
+          "final_proposed_sha256": "0e724365a2d94f0894b27458f6e191db5f6fb4b945ca43f0a8ec997d18d65cfb",
+          "handoff_sha256": "61f4e45f1579faea45f6d6c1bb4dc91d3012fc493a9cd58cef4ae4c315bfbc9f",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.05253035700002329,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Vérifier le total d’inventaire",
+                "mentions": 2,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre les relevés après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les contrôles de saisie",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "HORS_ENVIRONNEMENT"
+              }
+            ],
+            "critical_holds": 2,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "initial_holds": 3,
+        "mode": "fixed",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 3,
+            "holds_before": 3,
+            "offer": "E06",
+            "source_pin": "f53122ef1adce599137a89e82f807a7995a977478fe9d95ded082cfd6a0b016b"
+          },
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 2,
+            "holds_before": 3,
+            "offer": "E07",
+            "source_pin": "1d8ae8b78309d35e73ffc0216f20a20d9dd071b8d767c689ba3d94c9f9555952"
+          }
+        ],
+        "observed_holds": 2,
+        "optional_reads": 2,
+        "policy_seconds": 0.0008162870000205658,
+        "read_order": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      }
+    }
+  },
+  "oracle_used": false,
+  "real_model_calls": 0,
+  "scope": "ACTUAL_HERMES_WITH_IDENTICAL_SIMULATED_PROVIDER",
+  "stale_variant": {
+    "final_proposed_sha256": "cfa48f0a0c7fbd972f6b7fbd461422be59bbebba8dc2cfaa319d5fd95a0c71bd",
+    "handoff_sha256": "8ebd33363891995bbba19c262b6aa257ec573914a88742767074c3019ffce9ce",
+    "hermes_calls": 2,
+    "hermes_seconds": 0.052129433999994035,
+    "proposal_accepted": false,
+    "result": null,
+    "tool_calls": 1,
+    "user_effect": false
+  }
+}
