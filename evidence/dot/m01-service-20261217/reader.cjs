@@ -203,7 +203,15 @@ function showReport(v) {
     return at ? at.slice(8,10) + '/' + at.slice(5,7) + '/' + at.slice(0,4)
       + ' à ' + at.slice(11,-1) + ' UTC' : 'aucune date établie';
   }
+  const next = {
+    UNKNOWN_REPRISE: 'Il manque le résultat de la tâche d’origine rattaché à cette session.',
+    WAIT_CONFIRMATION: 'Il manque la confirmation du consommateur sur ce même reçu.',
+    CONSUMER_REPORTED: 'Comparer les preuves primaires avant toute clôture.',
+    FAILED: 'L’échec de la tâche reste à comprendre ; la lecture ne le résout pas.',
+    ON_HOLD: 'La réserve reste ouverte ; ne pas déduire une reprise.'
+  };
   return {
+    next: next[v.consumer],
     asOf: 'Trace arrêtée au ' + date(v.asOf),
     link: transport[v.link], work: consumer[v.consumer],
     linkNote: limits[v.link], workNote: notes[v.consumer],
@@ -219,8 +227,10 @@ function showReport(v) {
 function mount(doc, examples, parse, report) {
   'use strict';
   const by = id => doc.getElementById(id);
-  const fields = ['asOf', 'link', 'work', 'linkNote', 'workNote', 'linkAt', 'workAt', 'detail', 'previous'];
+  const fields = ['asOf', 'link', 'work', 'linkNote', 'workNote', 'linkAt', 'workAt', 'detail', 'previous', 'next'];
   const source = by('source'), mode = by('mode'), step = by('step');
+  const handoff = by('handoff');
+  let finalReport = '';
   function draw(event) {
     const raw = source.value;
     for (const id of fields) by(id).textContent = '';
@@ -229,6 +239,13 @@ function mount(doc, examples, parse, report) {
     by('index').textContent = '';
     by('stage').textContent = '';
     by('finalState').textContent = '';
+    finalReport = '';
+    by('share').hidden = true;
+    by('handoffStatus').textContent = '';
+    if (event?.target !== step) {
+      handoff.value = '';
+      by('handoffBox').hidden = true;
+    }
     try {
       const current = parse(raw);
       const rows = raw.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n');
@@ -246,9 +263,28 @@ function mount(doc, examples, parse, report) {
         by('finalState').textContent = 'À la fin de la trace : ' + end.link + ' · ' + end.work
           + (current.holds.length ? '. ' + end.workNote : '');
       }
+      const end = report(current);
+      const lesson = 'Trace hors ligne ; ni présence actuelle, ni clôture vérifiée.';
+      finalReport = [
+        'JARVIS · Constat M01 — état final de la trace',
+        by('origin').textContent,
+        end.asOf,
+        'Accès : ' + end.link + ' (' + end.linkAt + ').',
+        'Tâche : ' + end.work + ' (' + end.workAt + ').',
+        end.workNote,
+        'Reste à établir : ' + end.next,
+        end.detail,
+        end.previous,
+        lesson
+      ].filter(Boolean).join('\n');
+      by('share').hidden = false;
+      if (!by('handoffBox').hidden) handoff.value = finalReport;
       by('card').hidden = false;
       by('timeline').hidden = count < 2;
     } catch (e) {
+      finalReport = '';
+      handoff.value = '';
+      by('handoffBox').hidden = by('share').hidden = true;
       const line = /^TRACE_INVALIDE_L(\d+)$/.exec(e.message);
       const where = line && line[1] !== '0' ? ' à la ligne ' + line[1] : '';
       by('problem').textContent = 'Trace invalide' + where + '. Vérifie les codes, les dates et l’ordre des observations.';
@@ -265,6 +301,14 @@ function mount(doc, examples, parse, report) {
       by('editor').open = true;
     }
   }
+  by('share').addEventListener('click', () => {
+    if (!finalReport) return;
+    by('handoffBox').hidden = false;
+    handoff.value = finalReport;
+    handoff.focus();
+    handoff.select();
+    by('handoffStatus').textContent = 'Texte sélectionné. Copie-le avec ton raccourci habituel.';
+  });
   mode.addEventListener('change', select);
   source.addEventListener('input', draw);
   step.addEventListener('input', draw);
@@ -291,6 +335,10 @@ const examples = {
   "ambiguity": {
     "title": "Exemple fictif : l’effet de la tâche est resté incertain malgré le retour de la lecture.",
     "trace": "M01/1 D1 P1 O1\n2026-12-01T08:01Z READY D1 P1 S1\n2026-12-01T08:02Z READ D1 P1 S1\n2026-12-01T08:03Z UNCERTAIN O1\n2026-12-01T08:04Z DOWN D1 P1 S1\n2026-12-01T08:05Z READY D1 P1 S2\n2026-12-01T08:06Z READ D1 P1 S2"
+  },
+  "mobile": {
+    "title": "Rejeu du reçu DEV R3 de M05. Seul l’ordre est repris ; les dates affichées sont fictives. Un état affiché ne prouve pas l’accès Oracle.",
+    "trace": "M01/1 D1 P1 O1\n2000-01-01T00:01Z LABEL_READ\n2000-01-01T00:03Z LABEL_READ\n2000-01-01T00:05Z LABEL_READ\n2000-01-01T00:07Z LABEL_DOWN"
   }
 };
 

@@ -1,11 +1,11 @@
 {
   "counts": {
-    "examples": 5,
+    "examples": 7,
     "incident": 45,
     "sequence": 64,
     "bindings": 1024,
     "invalid": 30,
-    "interface": 40
+    "interface": 53
   },
   "confirmed": 1,
   "red": [
@@ -149,6 +149,31 @@
         "otherOperation": 0,
         "staleSession": 0,
         "unbound": 0,
+        "outOfSequence": 0,
+        "duplicate": 0,
+        "latched": 0
+      },
+      "live": false,
+      "closure": "NOT_EVALUATED"
+    },
+    "mobile": {
+      "projection": "M01/1",
+      "asOf": "2000-01-01T00:07Z",
+      "link": "UNKNOWN",
+      "linkAt": "2000-01-01T00:07Z",
+      "lastReadAt": null,
+      "consumer": "UNKNOWN_REPRISE",
+      "consumerAt": null,
+      "lastConfirmationAt": null,
+      "lastFailureAt": null,
+      "holds": [],
+      "barrierAt": null,
+      "skipped": {
+        "otherPath": 0,
+        "profileConflict": 0,
+        "otherOperation": 0,
+        "staleSession": 0,
+        "unbound": 4,
         "outOfSequence": 0,
         "duplicate": 0,
         "latched": 0

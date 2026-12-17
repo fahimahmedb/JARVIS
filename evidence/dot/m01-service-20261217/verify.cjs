@@ -20,12 +20,15 @@ function verify(api, page) {
   const projections = {};
   for (const [k, expected] of Object.entries({
     historique: ['UNKNOWN', no], incident: [ok, no], consumer: [ok, yes],
-    returning: ['SIGNAL_ONLY', no], ambiguity: [ok, 'ON_HOLD']
+    returning: ['SIGNAL_ONLY', no], ambiguity: [ok, 'ON_HOLD'], mobile: ['UNKNOWN', no]
   })) {
     const v = projections[k] = readIncident(examples[k].trace);
     check('examples', k, v.link === expected[0] && v.consumer === expected[1]
       && v.live === false && v.closure === 'NOT_EVALUATED');
   }
+  check('examples', 'R3 replay has no bound operation', projections.mobile.skipped.unbound === 4
+    && projections.mobile.lastReadAt === null && projections.mobile.lastConfirmationAt === null
+    && examples.mobile.title.includes('dates affichées sont fictives'));
   const red = [];
   for (const n of [2, 4, 5]) {
     const part = examples.incident.trace.split('\n').slice(0, n + 1);
@@ -123,7 +126,10 @@ function verify(api, page) {
   const controls = {};
   for (const [, id] of page.matchAll(/ id="([a-zA-Z]+)"/g)) {
     if (Object.hasOwn(controls, id)) throw new Error('duplicate fixture id');
-    controls[id] = { value: '', handlers: {}, addEventListener(type, cb) { this.handlers[type] = cb; } };
+    controls[id] = {
+      value: '', handlers: {}, addEventListener(type, cb) { this.handlers[type] = cb; },
+      focus() { this.focused = true; }, select() { this.selected = this.value; }
+    };
   }
   const emit = (key, event, value) => {
     controls[key].value = value;
@@ -161,6 +167,39 @@ function verify(api, page) {
     && controls.finalState.textContent.includes('arrêt déclaré'));
   emit('source', 'input', 'x'.repeat(32769));
   check('interface', 'clear long trace', controls.card.hidden && controls.finalState.textContent === '');
+
+  const agree = rows(chain);
+  emit('mode', 'change', 'incident');
+  emit('share', 'click', '');
+  check('interface', 'handoff reports exact final status', !controls.handoffBox.hidden
+    && controls.handoff.value.includes('Accès : Lecture constatée')
+    && controls.handoff.value.includes('Tâche : Reprise non démontrée')
+    && controls.handoff.value.includes('pas un journal primaire.'));
+  check('interface', 'local selection only', controls.handoff.focused && controls.handoff.selected === controls.handoff.value
+    && !/(?:navigator\.clipboard|clipboard\.write|document\.execCommand)/.test(page));
+  const packet = controls.handoff.value;
+  emit('step', 'input', '2');
+  check('interface', 'historical position does not change handoff', controls.handoff.value === packet
+    && controls.link.textContent === 'Accès non établi'
+    && controls.finalState.textContent.includes('Lecture constatée'));
+  check('interface', 'handoff contains no raw trace aliases', !/\b(?:D[12]|P[12]|R[12]|A[12]|S[12]|O[12])\b/.test(packet)
+    && !packet.includes('LABEL_DOWN'));
+  emit('mode', 'change', 'manual');
+  check('interface', 'switch clears last handoff', controls.handoffBox.hidden
+    && controls.share.hidden && controls.handoff.value === '');
+  emit('source', 'input', agree + '\n2026-12-01T00:00:09Z UNCERTAIN O1');
+  emit('step', 'input', '4');
+  emit('share', 'click', '');
+  check('interface', 'rewind has visibly different final handoff result', controls.work.textContent === 'Reprise signalée par le consommateur'
+    && controls.handoff.value.includes('Tâche : Conclusion suspendue')
+    && controls.handoff.value.includes('effet incertain'));
+  emit('source', 'input', agree + ' trailing garbage');
+  check('interface', 'invalid edit clears pending handoff', controls.handoffBox.hidden
+    && controls.share.hidden && controls.handoff.value === '');
+  emit('source', 'input', agree);
+  emit('share', 'click', '');
+  check('interface', 'same original result independently observed', controls.handoff.value.includes('Reprise signalée par le consommateur')
+    && controls.handoff.value.includes('ni présence actuelle, ni clôture vérifiée'));
   return { counts, confirmed, red, projections };
 }
 
