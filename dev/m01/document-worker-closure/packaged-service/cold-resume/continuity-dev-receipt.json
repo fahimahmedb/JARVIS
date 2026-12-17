@@ -1,5 +1,5 @@
 {
-  "assertions": 29,
+  "assertions": 30,
   "authenticates_host": false,
   "checks": {
     "another_attempts_receipt": "WRONG_RESULT_RECEIPT",
@@ -12,6 +12,7 @@
     "expired_dossier_not_even_touched": "AUTHORITY_REFUSAL_HAD_SIDE_EFFECT",
     "expired_result_not_a_pass": "AUTHORITY_REFUSAL_HAD_SIDE_EFFECT",
     "expiry_equal_refuse_without_read": "REFUSAL_WITNESS_STRUCTURALLY_MATCHES",
+    "journal_silence_not_continuous_coverage": "OBSERVER_MAY_HAVE_STARTED_OR_MISSED_THE_SERVICE",
     "later_login_start": "RELOGIN_MAY_HAVE_STARTED_OR_FINISHED_THE_WORK",
     "login_while_worker_still_running": "RELOGIN_MAY_HAVE_STARTED_OR_FINISHED_THE_WORK",
     "missing_or_manual_trigger": "AUTOMATIC_POST_BOUNDARY_WORK_NOT_WITNESSED",

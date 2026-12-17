@@ -45,6 +45,7 @@ refuses("observer_started_too_late_after_boot","NO_OBSERVATION_FROM_NEW_BOOT",p=
 refuses("only_terminal_killed","ONLY_TERMINAL_CLOSE_OR_LOGOUT_GRACE_OBSERVED",o=dict(o,manager_inactive_us=1010000))
 refuses("observer_starts_after_logout","OBSERVATION_STARTED_AFTER_LOGOUT",o=dict(o,covered_begin_us=o["last_logout_us"]+1))
 refuses("same_uid_wrapper_used_as_observer","OBSERVER_MAY_HAVE_STARTED_OR_MISSED_THE_SERVICE",o=dict(o,independent=False))
+refuses("journal_silence_not_continuous_coverage","OBSERVER_MAY_HAVE_STARTED_OR_MISSED_THE_SERVICE",o=dict(o,qualification="JOURNAL_ONLY"))
 refuses("later_login_start","RELOGIN_MAY_HAVE_STARTED_OR_FINISHED_THE_WORK",o=dict(o,first_login_us=r["start_us"]))
 refuses("login_while_worker_still_running","RELOGIN_MAY_HAVE_STARTED_OR_FINISHED_THE_WORK",o=dict(o,first_login_us=r["finish_us"]))
 refuses("missing_or_manual_trigger","AUTOMATIC_POST_BOUNDARY_WORK_NOT_WITNESSED",o=dict(o,trigger_origin="MANUAL"))
