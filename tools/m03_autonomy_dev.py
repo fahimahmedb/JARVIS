@@ -24,14 +24,19 @@ PLAN = {"analysis": (90, 80), "integration": (50, 10), "operations": (20,)}
 
 
 class Scenario:
-    def __init__(self, base: Path, *, missing_evidence=True, extra_first_annex=0):
+    def __init__(self, base: Path, *, missing_evidence=True, extra_first_annex=0, layout=None):
         if type(extra_first_annex) is not int or not 0 <= extra_first_annex <= 131_072:
             raise ValueError("USE_FIXED_SYNTHETIC_ANNEX")
+        layout = PLAN if layout is None else layout
+        if (type(layout) is not dict or set(layout) != {"analysis", "integration", "operations"}
+                or any(type(v) is not tuple or not 1 <= len(v) <= 5 or any(type(p) is not int or
+                       not 1 <= p <= 100 for p in v) or len(set(v)) != len(v) for v in layout.values())):
+            raise ValueError("USE_FIXED_SYNTHETIC_LAYOUT")
         self.db = base / "state.sqlite"
         self.cache = base / "cache"
         self.cache.mkdir()
         self.authorizations, self.orders, self.memories = {}, [], []
-        for project, priorities in PLAN.items():
+        for project, priorities in layout.items():
             repo = base / "repos" / project
             repo.mkdir(parents=True)
             git(repo, "init", "-q", "-b", "main")

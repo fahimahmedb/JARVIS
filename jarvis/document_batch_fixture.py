@@ -29,7 +29,8 @@ BATCH_ARCHIVE_FIELDS = ANCHOR + ("archive_sha256", "review_sha256")
 class FixtureBatch:
     """Controller-owned; no queues reconstructed from a snapshot or retry loop."""
 
-    def __init__(self, supervisor, orders, *, requirements=(), observation_budget=None):
+    def __init__(self, supervisor, orders, *, requirements=(), observation_budget=None,
+                 conditional_prerequisites=()):
         need(type(supervisor) is Supervisor and type(supervisor.backend) is DeterministicBackend
              and type(supervisor.store) is Store and supervisor.store._created_here
              and all(type(m) is GitMemory for m in supervisor.memories), "BATCH_FIXTURE_ONLY")
@@ -83,7 +84,8 @@ class FixtureBatch:
                     self._reserved_plans[ident] = plan_fixture_observations(memory, auth=auth, order=order,
                                                                           grant=grant, specs=specs)
         need(roots == set(self._orders), "BATCH_CATALOG_MISMATCH")
-        self._requirements = Requirements.from_catalog(requirements, self._orders, query_terms)
+        self._requirements = Requirements.from_catalog(requirements, self._orders, query_terms,
+                                                      decisions=conditional_prerequisites)
         self._finding_proofs = {}
         self._ledger = {}
         self._acknowledged = {}
@@ -116,7 +118,7 @@ class FixtureBatch:
     def _consume(self, order, state):
         # Recheck dependencies at the normal authority boundary, including the
         # consumer and final local transaction. Not a second rights system.
-        if self._requirements.inputs(order.task_id):
+        if self._requirements.inputs(order.task_id) or self._requirements.decision_uses(order.task_id):
             base_order = order
 
             def resolve_order(project, task_id):
@@ -235,21 +237,37 @@ class FixtureBatch:
                 return False
         return True
 
+    def _finding_state(self, source, literal, checked):
+        if source not in self._ledger:
+            return "NOT_REVIEWED"
+        if source not in self._finding_proofs:
+            return "HAS_NO_RESULT"
+        if source not in checked:
+            if not self._recheck_dependency_source(source) or self._blocked_by_dependency(source, checked):
+                return "STALE"
+            checked.add(source)
+        return dict(self._finding_proofs[source])[literal]
+
     def _blocked_by_dependency(self, task_id, checked=None):
         checked = set() if checked is None else checked
         for edge in self._requirements.inputs(task_id):
-            source = edge.source_task_id
-            if source not in self._ledger:
-                return "PREREQUISITE_NOT_REVIEWED"
-            if source not in self._finding_proofs:
-                return "PREREQUISITE_HAS_NO_RESULT"
-            decision = dict(self._finding_proofs[source])[edge.literal]
-            if decision != "MET":
-                return "PREREQUISITE_" + decision
-            if source not in checked:
-                if not self._recheck_dependency_source(source) or self._blocked_by_dependency(source, checked):
-                    return "PREREQUISITE_STALE"
-                checked.add(source)
+            condition = self._finding_state(edge.source_task_id, edge.literal, checked)
+            if condition != "MET":
+                return "PREREQUISITE_" + condition
+        for rule in self._requirements.decision_uses(task_id):
+            discovery = self._finding_state(rule.detector_task_id, rule.detector_literal, checked)
+            if discovery == "BELOW":
+                # Only a current reviewed result ruling out the threshold may omit the
+                # explicitly optional operation, never UNKNOWN or a failure.
+                if task_id == rule.source_task_id:
+                    return "DISCOVERY_NOT_REQUIRED"
+            elif discovery == "MET":
+                if task_id == rule.dependent_task_id:
+                    evidence = self._finding_state(rule.source_task_id, rule.source_literal, checked)
+                    if evidence != "MET":
+                        return "PREREQUISITE_" + evidence
+            else:
+                return "DISCOVERY_" + discovery
         return None
 
     def retain_archive_anchor(self, *, project, task_id, expected_archive_sha256):
@@ -333,6 +351,7 @@ class FixtureBatch:
                     reason = self._blocked_by_dependency(ident)
                     if reason is not None:
                         withheld[ident] = reason
+            skipped = sorted(i for i, v in withheld.items() if v == "DISCOVERY_NOT_REQUIRED")
             policy_eligible = active - set(withheld)
             budgets = {}
             if self._budget is not None and not stopped:
@@ -347,7 +366,8 @@ class FixtureBatch:
                 boundary = "NO_REMAINING_FIXTURE_ORDER"
             elif not eligible:
                 boundary = ("OBSERVATION_LIMIT" if budgets else
-                            "DEPENDENCY_NOT_MET" if active else "PROJECTS_STOPPED")
+                            "NO_REQUIRED_FIXTURE_WORK" if remaining == set(skipped) else
+                            "DEPENDENCY_NOT_MET" if active - set(skipped) else "PROJECTS_STOPPED")
             elif len(records) >= limit:
                 boundary = "YIELD"
             else:
@@ -369,7 +389,7 @@ class FixtureBatch:
                 # Keep the existing planner's project fairness and deterministic
                 # priority choice. Never override Store.claim or pick a substitute.
                 filters = ({"_fixture_eligible": frozenset(eligible)}
-                           if self._requirements.edges or self._budget is not None else {})
+                           if self._requirements.edges or self._requirements.decisions or self._budget is not None else {})
                 admission = self._sup.admit_next(_allowed_projects=self._projects, _available=("local",), **filters)
                 need(admission["status"] == "ADMITTED" and admission["task_id"] in eligible,
                      "BATCH_ADMISSION_CHANGED")
@@ -390,7 +410,8 @@ class FixtureBatch:
                     total=self._budget.total, reserved=self._budget.reserved, charged=spent,
                     available=self._budget.usable-spent, withheld=budgets)}
             return dict(boundary=boundary, steps=records, unattempted=len(remaining),
-                        withheld_by_dependency=withheld,
+                        withheld_by_dependency={i: v for i, v in withheld.items() if i not in skipped},
+                        skipped_by_condition=skipped,
                         blocked=sorted(i for i, (row, _) in self._ledger.items() if row["status"] == "BLOCK"),
                         consumed=sum(1 for _, anchor in self._ledger.values() if anchor),
                         authority_granted=False, live_mission_finish="NOT_EXECUTED", **budget_report)
