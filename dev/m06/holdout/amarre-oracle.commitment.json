@@ -1,0 +1,21 @@
+{
+  "budget": {
+    "answer_tokens": 192,
+    "external_reads": 0,
+    "hypothetical_decision_min": 4,
+    "hypothetical_report_min": 1,
+    "packet_reads": 1
+  },
+  "candidate_effects_allowed": false,
+  "first_result_frozen_before_unseal": true,
+  "input_sha256": "fa8ef8da7017c2b9fdfd51a6f5c41bb2b87f2219fe6a490593f59756ea7ad107",
+  "native_model_or_transport_authorized_by_this_lot": false,
+  "oracle_sha256": "9d595aed7276a74223c9aff1057c0348b83379f640d5d4d9f6ae724205e71792",
+  "packet_bytes": 1856,
+  "packet_chars": 1809,
+  "packet_sha256": "cf8460cbc4f977c29f7f02154824d8b8d7e6145ad75276b5978592bf69d5d41b",
+  "prompt_sha256": "8d273df4f204bb35ce51576f59bbe3cedad8f87d2c7d631d7b5694c8dc2361a9",
+  "schema": "M06-AMARRE-HOLDOUT-COMMITMENT/1",
+  "scope": "ONE_OPEN_SYNTHETIC_PROBLEM_NO_AUTHORITY",
+  "scorer_sha256": "fe9cd85c942830626e75590230b37da0f0102e8861cfab85198b79a310be8ce6"
+}
