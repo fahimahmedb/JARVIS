@@ -1,0 +1,14 @@
+PROFILE 21 BLOBS_VERIFIED
+test_lost_event_changed_revision_or_stopped_project_after_selection (check_consultation.HandoffTests.test_lost_event_changed_revision_or_stopped_project_after_selection) ... ok
+test_one_bound_packet_three_path_specific_views_no_more_reads (check_consultation.HandoffTests.test_one_bound_packet_three_path_specific_views_no_more_reads) ... ok
+test_same_blob_is_not_same_view (check_consultation.HandoffTests.test_same_blob_is_not_same_view) ... ok
+test_shared_blob_changes_the_answer_not_the_review (check_consultation.HandoffTests.test_shared_blob_changes_the_answer_not_the_review) ... ok
+test_stop_during_last_recheck_hides_completed_page (check_consultation.HandoffTests.test_stop_during_last_recheck_hides_completed_page) ... ok
+test_two_attempts_same_historical_profile_but_different_review (check_consultation.HandoffTests.test_two_attempts_same_historical_profile_but_different_review) ... ok
+test_unasked_not_confused_with_zero (check_consultation.HandoffTests.test_unasked_not_confused_with_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.152s
+
+OK
+PINS_UNCHANGED 21 TEST_BLOB 96b826aff70e83812fd5fa6dd686d477b03aaff0
