@@ -12,7 +12,7 @@ import tempfile
 from time import perf_counter, time
 from types import SimpleNamespace
 
-from dev.m02.l06_tool_judgment import native_judgment, RECONCILE, VERIFY
+from dev.m02.l06_tool_judgment import direct_judgment, native_judgment, RECONCILE, VERIFY
 from dev.m04.bound_tool_advice import (MODE, prepare_with_summary, project_for_recipient,
                                       seal_after_readback)
 from dev.m04.bound_tool_advice_fixture import make
@@ -159,6 +159,10 @@ def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
         else:
             raise Refusal("L06_GENUINE_RECEIPT_OF_OTHER_ATTEMPT_ACCEPTED")
     other_readbacks.append(readback)
+    direct=direct_judgment(view,still_current,intent="L06_NEXT_STEP_FROM_VERIFIED_PROOFS")
+    outside=direct_judgment(view,still_current,intent="L06_CUSTOM_OPEN_ANALYSIS")
+    need(outside["public_action"] is None and outside["wire_calls"]==0 and
+         outside["decision_route"]=="UNSUPPORTED_INTENT","L06_DIRECT_EXTENDED_ITS_SCOPE")
     cases={}
     if scenario=="contradiction":
         adverse=("stale_no_conflict","other_attempt","fabricated_current_use","withheld_counter_citation")
@@ -173,11 +177,16 @@ def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
             need(answer["accepted_exact_proposal"] is False and answer["public_action"] is None,
                  "L06_PROPOSAL_SHOULD_BE_WITHHELD")
         cases[mutation or "normal"]=answer
+    need(direct["decision_route"]=="VERIFIED_RULE_NO_MODEL" and direct["wire_calls"]==0 and
+         all(direct[k]==cases["normal"][k] for k in ("public_action","synthetic_reviewed_evidence",
+                                                    "inferred_live_usage","new_execution_authority")),
+         "L06_DIRECT_AND_NATIVE_DISAGREE")
     with Store(db,cache) as store:
         need(store.status()==before,"L06_HERMES_MUTATED_DOCUMENT_STORE")
         want=saved["receipt_sha256"]
     transient_block=False
     archive_still_available_after_resume=False
+    fresh_judgment_on_retained_companion=None
     if scenario=="contradiction":
         toggles=[]
         def stop_resume():
@@ -195,6 +204,32 @@ def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
             need(archive_still_available_after_resume and not still_current(),
                  "L06_ARCHIVE_AND_FRESH_JUDGMENT_CONFLATED")
             transient_block=True
+            with Store(db,cache) as reopened:
+                fresh_epoch=reopened.status()["event_count"]
+            need(fresh_epoch>epoch and len(physical_reads)==len(records)==1,
+                 "L06_FRESH_CONTROL_BOUNDARY_REQUIRED")
+            def fresh_current():
+                try:
+                    with Store(db,cache) as reopened:
+                        return (reopened.status()["event_count"]==fresh_epoch
+                                and ctrl.read_result(reopened,read)==readback
+                                and reopened.status()["event_count"]==fresh_epoch)
+                except Refusal:
+                    return False
+            # Explicit new local judgment after the revoked turn produced no
+            # deliverable. Only the already verified in-memory companion is
+            # reused. No new document claim and no re-use of the old session.
+            rebased_view=project_for_recipient(companion,**dict(release,may_release=fresh_current))
+            fresh_judgment_on_retained_companion=native_judgment(
+                native,AIAgent,str(root/"fresh-distinct-turn-after-resume"),rebased_view,fresh_current)
+            need(fresh_judgment_on_retained_companion["accepted_exact_proposal"] is True
+                 and fresh_judgment_on_retained_companion["public_action"]==RECONCILE and
+                 fresh_judgment_on_retained_companion["authenticated_facts_payload_sha256"]!=
+                    cases["normal"]["authenticated_facts_payload_sha256"],"L06_FRESH_JUDGMENT_NOT_DISTINCT")
+            with Store(db,cache) as reopened:
+                need(reopened.status()["event_count"]==fresh_epoch
+                     and reopened.db.execute("SELECT count(*) FROM events WHERE kind='LEASED'").fetchone()[0]==1
+                     and len(records)==len(physical_reads)==1,"L06_REFRESH_REPLAYED_DOCUMENT_READ")
         else:
             raise Refusal("L06_STOP_RESUME_PUBLISHED_OLD_MODEL_TURN")
     with Store(db,cache) as store:
@@ -221,6 +256,9 @@ def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
                 refreshed_task_owner_approval=False,
                 transient_stop_resume_withheld_old_turn=transient_block,
                 read_only_archive_still_authenticated_after_resume=archive_still_available_after_resume,
+                fresh_distinct_judgment_on_retained_private_companion=fresh_judgment_on_retained_companion,
+                companion_survives_process_death_demonstrated=False,
+                direct=direct,direct_open_question_declined=True,
                 tests=cases,activated_real_tool=False,oracle_or_real_document_contact=False)
 
 

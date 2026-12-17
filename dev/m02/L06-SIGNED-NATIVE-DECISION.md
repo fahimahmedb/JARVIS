@@ -100,3 +100,22 @@ omet E04 est refusé : ni avis ni références ne sont remis. Les références
 sont des alias fictifs, jamais des chemins réels ; elles ne lient pas à
 elles seules un avis à une session privée de production.
 [Trace](../../evidence/dot/m02-l06-native-20261217/signed-advice-citations.json).
+
+## Choisir une règle directe pour le cas déterminé, nouveau jugement sans nouvelle lecture
+
+Sous la même autorisation relue, la question **fermée** « quelle prochaine
+action découlant des faits déjà vérifiés ? » peut être résolue par la règle
+M04 directe. Les trois dossiers obtiennent le même avis et les mêmes
+références contrôlées que dans le passage Hermes, avec **zéro échange de
+modèle contre deux** par cas. L’analyse ouverte est explicitement refusée
+par cette règle : elle n’autorise pas de modèle de secours ni de nouvelle
+portée. Le gain de requêtes ne constitue pas un gain de justesse, de
+latence réelle ou d’apprentissage.
+
+Après STOP→RESUME, le tour ancien est refusé. Un contrôleur local peut
+ensuite lancer **un nouveau jugement simulé**, distinct en portée, avec le
+même compagnon privé encore en mémoire et une lecture du reçu revalidée.
+Ce tour rend de nouveau l'avis d'abstention et ses deux citations
+sans nouveau bail, lecture ou reçu documentaire. Cette partie **ne
+démontre pas la survie du compagnon à la mort du processus**.
+[Trace](../../evidence/dot/m02-l06-native-20261217/signed-advice-direct-and-resume.json).

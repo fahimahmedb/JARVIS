@@ -143,3 +143,29 @@ def native_judgment(native, agent_class, scope, view, current, *, mutate=None, a
                 final_proposal_sha256=digest(raw.encode()) if type(raw) is str else None,
                 synthetic_reviewed_evidence=expected_fact["test_refs"] if valid else None,
                 inferred_live_usage=False,new_execution_authority=False)
+
+
+def direct_judgment(view, current, *, intent):
+    """Fixed next-step request only; never invoke or authorize an automatic model fallback."""
+    if intent != "L06_NEXT_STEP_FROM_VERIFIED_PROOFS":
+        return {"decision_route":"UNSUPPORTED_INTENT", "public_action":None, "wire_calls":0,
+                "tool_calls":0, "new_execution_authority":False}
+    check(current(), "L06_DIRECT_SCOPE_STOPPED")
+    facts=project(view)
+    allowed={"POSITIF_CONSIGNE","RESULTATS_CONTRADICTOIRES","IDENTITE_CONTRADICTOIRE"}
+    if not all(r["test_state"] in allowed and r["use_state"]=="NON_ETABLI" and r["test_refs"]
+               for r in facts):
+        return {"decision_route":"RULE_NOT_DETERMINATE", "public_action":None, "wire_calls":0,
+                "tool_calls":0, "new_execution_authority":False}
+    contradictions=[r for r in facts if "CONTRADICTOIRE" in r["test_state"]]
+    if len(contradictions)>1 or (contradictions and contradictions[0]["tool"]!="git.source"):
+        # The template handles only this one named, already adjudicated question.
+        return {"decision_route":"RULE_NOT_DETERMINATE", "public_action":None, "wire_calls":0,
+                "tool_calls":0, "new_execution_authority":False}
+    row,=[r for r in facts if r["tool"]=="git.source"]
+    action=RECONCILE if contradictions else VERIFY
+    expected_m04=("ABSTENTION_SUR_PREUVES_CONTRADICTOIRES" if contradictions else "USAGE_REEL_NON_ETABLI")
+    check(view.get("decision")==expected_m04 and current(),"L06_DIRECT_CONFLICT_OR_STOPPED")
+    return {"decision_route":"VERIFIED_RULE_NO_MODEL", "public_action":action, "wire_calls":0,"tool_calls":0,
+            "synthetic_reviewed_evidence":row["test_refs"], "inferred_live_usage":False,
+            "new_execution_authority":False}
