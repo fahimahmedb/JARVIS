@@ -1,7 +1,7 @@
 {
-  "bytes": 116074,
-  "capsule_sha256": "b6d8d273af83da459ed9c12b234cf0c23bc4a1a3ef0e5283d72693bfd36c1a4a",
-  "contract_assertions": 15,
+  "bytes": 116546,
+  "capsule_sha256": "8e5a36cedadbba4852e725dcabce49b0d6eabbf092d80c2d8a11fd0f7bdce19d",
+  "contract_assertions": 23,
   "correct_restore": {
     "bundle_verified": true,
     "file_counts": {

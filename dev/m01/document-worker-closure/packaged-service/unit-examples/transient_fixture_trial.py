@@ -18,6 +18,7 @@ import time
 SELF=Path(__file__).resolve()
 HERE=SELF.parent
 ARM="producer-closed.json"
+EXPECTED_RECEIPT="7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a"
 
 
 def need(ok,message):
@@ -130,14 +131,23 @@ def execute(capsule,expected):
             result=h.separate([d["harness"],"--deliver",d["app"],d["state"],d["reader"],produced["config_sha256"]],
                 d["app"],{producer,proc.pid})
             need(result["local_release_frames"]==1 and result["fixture_results"]==[7,19,3]
-                 and result["decisive_ref"]=="E04:1 TEST/FAIL" and result["source_available"] is False,
+                 and result["decisive_ref"]=="E04:1 TEST/FAIL" and result["source_available"] is False
+                 and result["readback_wrote_store"] is False
+                 and result["verified_same_native_receipt_sha256"]==EXPECTED_RECEIPT,
                  "SIGNED_CONSUMER_DID_NOT_RESUME")
             return dict(base,status="FIXTURE_WAKE_AND_SIGNED_READBACK_VERIFIED",
                 kernel_limits=actual["kernel_limits"],ip_socket_creation_blocked=True,
                 **{k:result[k] for k in ("verified_same_native_receipt_sha256","fixture_results","decisive_ref")})
         unchanged=hashlib.sha256((d["state"]/"native.db").read_bytes()).hexdigest()==old_db
+        no_artifacts=not any(os.path.lexists(d["state"]/n) for n in
+                             ("native.scheduler.lock","sealed-checkpoint","controller-pins"))
         return dict(base,status=actual["outcome"],sqlite_bytes_unchanged=unchanged,
-                    systemd_run_code=actual["systemd_run_code"],guard_reason=actual.get("reason"))
+                    worker_artifact_absent=no_artifacts,
+                    pre_worker_no_effect_confirmed=unchanged and no_artifacts
+                    and actual["outcome"]=="BLOCK_BEFORE_OPENING_QUEUE",
+                    systemd_run_code=actual["systemd_run_code"],guard_reason=actual.get("reason"),
+                    startup_details={k:actual[k] for k in ("start_observation","manager_result","main_exit_status")
+                                     if k in actual})
     except BaseException:
         if not safe_remove:
             # Failed or interrupted client is not consent to retry. Check our

@@ -62,6 +62,20 @@ def test(source):
         (blob({}),"KERNEL_LIMITS_NOT_EFFECTIVE"),
     ):
         refusal(lambda:u.verify_lines(raw),reason)
+    guard=b'{"status":"BLOCK_BEFORE_OPENING_QUEUE","reason":"CGROUP2_MOUNT_MISSING"}'
+    failed=f"Job for {u.UNIT} failed because the control process exited."
+    assert u.terminal_details(1,"",failed,guard)==blocked
+    assert u.terminal_details(2,"","Main processes terminated with: code=exited/status=2",guard)==dict(blocked,main_exit_status=2)
+    refusal(lambda:u.terminal_details(0,"","",guard),"UNIT_AND_PAYLOAD_TERMINALS_DISAGREE")
+    refusal(lambda:u.terminal_details(1,"","Main processes terminated with: code=exited/status=203",guard),
+            "UNIT_AND_PAYLOAD_TERMINALS_DISAGREE")
+    refusal(lambda:u.terminal_details(1,"",failed,good),"UNIT_AND_PAYLOAD_TERMINALS_DISAGREE")
+    assert u.terminal_details(1,"",failed,None)["start_observation"]=="ONESHOT_START_JOB_FAILED_BEFORE_GUARD_REPORT"
+    rejected=u.terminal_details(1,"","Failed to start transient service unit: arbitrary private details",None)
+    assert rejected["start_observation"]=="MANAGER_REFUSED_TRANSIENT_START" and "private" not in json.dumps(rejected)
+    unverified=u.terminal_details(226,"","Main processes terminated with: code=exited/status=226\nFinished with result: exit-code",None)
+    assert unverified==dict(outcome="START_OR_GUARD_NOT_OBSERVED",start_observation="MANAGER_TERMINAL_WITHOUT_GUARD_RECEIPT",
+                            manager_result="exit-code",main_exit_status=226)
     with tempfile.TemporaryDirectory(prefix="m01-local-preparation-") as directory:
         root=Path(directory).resolve()
         one=root/"one.tar.gz"
@@ -77,7 +91,7 @@ def test(source):
         assert not list(negative.iterdir())
         assert not (dest/"state").exists() and not (dest/"unit-result.jsonl").exists()
     assert not root.exists()
-    return dict(receipt,contract_assertions=15,dupe_builds_identical=True,correct_restore=out,
+    return dict(receipt,contract_assertions=23,dupe_builds_identical=True,correct_restore=out,
                 mismatched_digest_refused_without_writes=True,
                 raw_manager_consulted=False,started_unit=False,route_created=False,
                 transient_controller_executed=False,scratch_removed=True)

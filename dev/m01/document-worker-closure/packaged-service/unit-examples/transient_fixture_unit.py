@@ -132,6 +132,37 @@ def verify_lines(raw):
     return {"outcome":"FIXTURE_WAKE_VERIFIED","kernel_limits":first.get("limits"),"wake":last}
 
 
+def terminal_details(code,stdout,stderr,raw):
+    # systemd v255 may fail the Type=oneshot start job before --wait can
+    # return the guard's code 2. The guard's private output is the evidence
+    # here, not a guess from the client's numeric status alone.
+    source=(stdout[-4096:]+"\n"+stderr[-4096:])
+    status=re.findall(r"^Main processes terminated with: code=exited/status=([0-9]{1,3})$",source,re.M)
+    results=re.findall(r"^Finished with result: (success|exit-code|signal|timeout|resources|protocol|oom-kill)$",source,re.M)
+    detail={}
+    if len(status)==1:
+        detail["main_exit_status"]=int(status[0])
+    if len(results)==1:
+        detail["manager_result"]=results[0]
+    if raw:
+        result=verify_lines(raw)
+        if result["outcome"]=="FIXTURE_WAKE_VERIFIED":
+            need(code==0 and detail.get("main_exit_status",0)==0,"UNIT_AND_PAYLOAD_TERMINALS_DISAGREE")
+        else:
+            need(code in (1,2) and detail.get("main_exit_status",2)==2,
+                 "UNIT_AND_PAYLOAD_TERMINALS_DISAGREE")
+        return {**result,**detail}
+    if "Failed to start transient service unit:" in source:
+        reason="MANAGER_REFUSED_TRANSIENT_START"
+    elif f"Job for {UNIT} failed" in source:
+        reason="ONESHOT_START_JOB_FAILED_BEFORE_GUARD_REPORT"
+    elif detail:
+        reason="MANAGER_TERMINAL_WITHOUT_GUARD_RECEIPT"
+    else:
+        reason="NO_KNOWN_MANAGER_TERMINAL"
+    return {"outcome":"START_OR_GUARD_NOT_OBSERVED","start_observation":reason,**detail}
+
+
 def run_single(root,app,pin):
     argv=plan(root,app,pin)
     need(root.resolve(strict=True)==root and app.resolve(strict=True)==app,"NONCANONICAL_STAGE")
@@ -154,10 +185,6 @@ def run_single(root,app,pin):
         raise Refused("UNIT_CLIENT_TIMEOUT_NO_RETRY") from exc
     need(collected(env),"FIXTURE_UNIT_NOT_COLLECTED")
     receipt=root/"unit-result.jsonl"
-    if receipt.stat().st_size==0:
-        return {"outcome":"START_OR_GUARD_NOT_OBSERVED","systemd_run_code":process.returncode,
-                "unit_collected":True}
-    result=verify_lines(verified_file(receipt,16*1024))
-    need(process.returncode==(0 if result["outcome"]=="FIXTURE_WAKE_VERIFIED" else 2),
-         "UNIT_AND_PAYLOAD_TERMINALS_DISAGREE")
+    raw=verified_file(receipt,16*1024) if receipt.stat().st_size else None
+    result=terminal_details(process.returncode,process.stdout,process.stderr,raw)
     return {**result,"systemd_run_code":process.returncode,"unit_collected":True}
