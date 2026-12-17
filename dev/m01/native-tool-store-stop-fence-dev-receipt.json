@@ -1,0 +1,125 @@
+{
+  "exact_ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c",
+  "oracle_used": false,
+  "real_mission": false,
+  "results": [
+    {
+      "case": "green",
+      "final_row_reason": null,
+      "final_row_status": "DONE_VERIFIED",
+      "fixture_store_id": "01b92ad581f8625c3f2996cebcca800cdff4e44f8cc91266f2e587cdf9c28cc7",
+      "model_used": false,
+      "native": [
+        {
+          "final_equals_tool_result": true,
+          "fixture_sha256": "2f3d79e6964dc2b67e311bca88b1d9869896a8cc0a50fd3fc45e8d835a2dbf37",
+          "generation": 1,
+          "scope": "tool canary observations only",
+          "status": "SYNTHETIC_CAUSAL_EXCHANGE",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "tool_calls": 1,
+          "wire_calls": 2,
+          "wire_sha256": [
+            [
+              "8f6ad7840e70f3a1b5c7e2437b0399afedc3816fa012c92cd6618fe01d0c854a",
+              "91b11bf54ab8a6461bba3d8fa1200614647e3b5abdb10fcafc9274d13269e4ee"
+            ],
+            [
+              "1196b1107c07e250d9525af49e494d7dee7356c0eb430a3901a1bbbc8c660a74",
+              "b425c7094818ef5ed16d63e269d9b09e75ed5aebd715d4e5c591298aaf436657"
+            ]
+          ]
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 1,
+      "separate_process_session": true,
+      "worker_result": "DONE_VERIFIED"
+    },
+    {
+      "case": "stop",
+      "final_row_reason": null,
+      "final_row_status": "PENDING",
+      "fixture_store_id": "e3c1ba22ca69d32ad64ad9858918aa831e119d36f23c6b6470f3f52c8c25cf0e",
+      "model_used": false,
+      "native": [],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 0,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 0,
+      "separate_process_session": true,
+      "worker_result": "STOP"
+    },
+    {
+      "case": "midstop",
+      "final_row_reason": "STOP_EFFECT_OUTCOME_UNKNOWN",
+      "final_row_status": "BLOCK",
+      "fixture_store_id": "b4a3b23408b7003f2a3f423c83c9f4c02050f4b0b2b1b79d77660d5d6b0ded68",
+      "model_used": false,
+      "native": [
+        {
+          "final_equals_tool_result": true,
+          "fixture_sha256": "30a5439548baabd6957c07df8d77592d78d899f8b7ba17111208044e7f3740d3",
+          "generation": 1,
+          "scope": "tool canary observations only",
+          "status": "SYNTHETIC_CAUSAL_EXCHANGE",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "tool_calls": 1,
+          "wire_calls": 2,
+          "wire_sha256": [
+            [
+              "4689fca9e3b03d490c4d02e10989a2f3d9be86f961be685c5e00b608a4d0c92c",
+              "91b11bf54ab8a6461bba3d8fa1200614647e3b5abdb10fcafc9274d13269e4ee"
+            ],
+            [
+              "338d766f74ec9690a9d7c776317df73e398bc2b6dea22745affef22a90c97276",
+              "868f7fcda296c48d81d0208fedf0d6193e66919808f19de6544bb92ff9158c8a"
+            ]
+          ]
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 0,
+      "separate_process_session": true,
+      "worker_result": "STOP"
+    },
+    {
+      "case": "forged",
+      "final_row_reason": "PROPOSAL_MISMATCH",
+      "final_row_status": "BLOCK",
+      "fixture_store_id": "0bbc6f0bcc886c4769428a3fc045069cb913fcc528ce2bb45d47fb680034a2d5",
+      "model_used": false,
+      "native": [
+        {
+          "generation": 1,
+          "native_tool_calls": 1,
+          "native_wire_calls": 2,
+          "status": "REFUSED_FORGED_TOOL_RESULT",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01"
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 0,
+      "separate_process_session": true,
+      "worker_result": "BLOCK"
+    }
+  ],
+  "scope": "DEV actual Store, scheduler and Hermes; simulated provider only",
+  "service_installed": false,
+  "code_commit": "6ab0c81076c704324683cf35eb10f1be3fc25159",
+  "worker_commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "python": "3.14.9",
+  "network": "IP sockets blocked; MockTransport only",
+  "notes": "Actual STOP committed by another Store connection after the mock tool round and before worker finish. This proves an output publication fence, not cancellation of code already executing."
+}
