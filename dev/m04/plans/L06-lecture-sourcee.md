@@ -19,3 +19,5 @@
 Pour refaire un contrôle littéral sur une capture de confiance déjà autorisée, voir [la commande unique M03–M04–M06 et ses limites](https://github.com/fahimahmedb/JARVIS/blob/07dad8420873d9a1ba7ab33021e3a6adf5ac9e3e/dev/m03/MANUAL_REVIEW_HANDOFF.md).
 
 Les mêmes niveaux de preuve sont proposés comme [cartes reproductibles M04, sur la chaîne M03–M04–M06](https://github.com/fahimahmedb/JARVIS/blob/b707378804efada0a170d887d1b0de97afe707f9/dev/m04/EVIDENCE-CARDS.md).
+
+**Reproduction indépendante, le 17 décembre 2026.** [M06 a réexécuté les mêmes cinq tests](https://github.com/fahimahmedb/JARVIS/blob/dc2b6bb63a14de97043a34d981630fffd58ea915/dev/m06/L06_REEXECUTION.md) sur le commit cité dans la livraison et sur le commit de la sélection M04 : 5/5 sur chacun, dans deux environnements DEV isolés. Ce ne sont ni dix cas différents ni une activation de L06B. Cette reproduction s’ajoute à l’exécution historique attestée par le journal ; elle ne change pas la portée du dossier.
