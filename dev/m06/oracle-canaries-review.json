@@ -1,0 +1,18 @@
+{
+  "schema": "M06-ORACLE-PUBLISHED-RECEIPTS-COMPARISON/1",
+  "scope": "READ_ONLY_COMPARISON_OF_TWO_PUBLISHED_CANARIES_NOT_NEW_EXECUTION",
+  "earlier_commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+  "repeat_commit": "8495eae80996b624a28a9386e29cec31253849ab",
+  "pilot": "M02",
+  "identical_model_and_runtime_identity": true,
+  "identical_harness_hashes": true,
+  "same_Hermes_source": true,
+  "same_reply_shapes": true,
+  "different_fixture": true,
+  "full_wire_observed": true,
+  "same_fixture_boundary": true,
+  "elapsed_wall_matches_bounds": true,
+  "reported_cleanup_empty": true,
+  "new_runtime_access_by_m06": false,
+  "performance_or_documentary_gain_proven": false
+}
