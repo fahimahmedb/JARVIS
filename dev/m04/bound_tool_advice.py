@@ -147,11 +147,13 @@ def prepare_with_summary(bound_request, lease_binding, observation, *,
          and type(count_only_if_basis_missing) is bool)
     if evidence_profile is None:
         collect=records
+        canonicalize=None
     else:
-        from dev.m04.textual_evidence_cards import PROFILE, records as read_document_records
+        from dev.m04.textual_evidence_cards import PROFILE, merge_archive_labels, records as read_document_records
         # Explicit server profile only, never provided by the request or the model.
         need(type(evidence_profile) is str and evidence_profile==PROFILE)
         collect=read_document_records
+        canonicalize=merge_archive_labels
     rq,ls=bind(bound_request,lease_binding)
     wire=as_bytes(observation)
     need(len(wire)<=MAX_CARD_BYTES)
@@ -166,6 +168,8 @@ def prepare_with_summary(bound_request, lease_binding, observation, *,
     try:
         checked=make_adapter(capture,is_running,max_file_bytes=max_file_bytes).verify(rq,ls,frozen_observation)
         cards=[v for path,body in retained.items() for v in collect(path,body)]
+        if canonicalize is not None:
+            cards=canonicalize(cards)
         try:
             view=_projection(cards)
         except DocumentaryBasisUnavailable:

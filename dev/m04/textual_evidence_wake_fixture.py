@@ -28,11 +28,12 @@ from tests.test_m03_authorized_advice_wake import child_wake
 
 
 CASES=("nominal","archived_copy","separate_failure","quoted_not_tested","legacy_no_profile")
+ARCHIVE_IDENTITY_CASES=("full_archive_relabelled","same_archive_disagrees")
 COUNT_KEYS=("documents","queries","matched_terms","distinct_matched_lines","total_occurrences")
 
 
 def build(root, *, mode):
-    need(mode in CASES)
+    need(mode in (*CASES,*ARCHIVE_IDENTITY_CASES))
     raw=material()
     def line(tool,result):
         return "tests/test_l06_doc.py::test_"+tool.replace(".","_")+" "+result
@@ -47,6 +48,11 @@ def build(root, *, mode):
     if mode in ("archived_copy","separate_failure"):
         run="journal_20261217" if mode=="archived_copy" else "nouvelle_verification"
         context=[HEADINGS["TEST"],"Run: "+run,line("git.source","PASSED" if mode=="archived_copy" else "FAILED")]
+    elif mode=="full_archive_relabelled":
+        context=[HEADINGS["TEST"],"Run: label_change_seulement",
+                 *[line(tool,"PASSED") for tool in reversed(tuple(REQUIREMENTS))]]
+    elif mode=="same_archive_disagrees":
+        context=[HEADINGS["TEST"],"Run: journal_20261217",line("git.source","FAILED")]
     context+=["","L06 : note documentaire sans preuve d’usage."]
     for path,rows in ((SFD,plan),(DELIVERY,delivery),(LOG,log),(CHALLENGE,context)):
         text=("\n".join(rows)+"\n\n").encode()
