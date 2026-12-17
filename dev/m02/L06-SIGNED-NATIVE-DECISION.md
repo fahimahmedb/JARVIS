@@ -4,7 +4,7 @@ Le précédent banc M04 simulait le reçu extérieur. Ici, une nouvelle file
 **SQLite locale** valide de vraies signatures Ed25519 de fixture : un
 déposant autorise les sept fichiers synthétiques, le contrôleur M03 prend
 un bail, M04 fait un passage lecteur + un passage de vérification, puis
-un destinataire distinct retrouve le reçu signé et revalidé après fermeture
+un destinataire distinct authentifie sa lecture du reçu après fermeture
 de la base. Les clés privées de fixture sont supprimées avant la prise de
 tâche. Le lot réutilise `prepare_with_summary` au lieu d’invoquer deux
 vérificateurs. Une seule preuve littérale admise est enregistrée par cas.
@@ -119,3 +119,27 @@ Ce tour rend de nouveau l'avis d'abstention et ses deux citations
 sans nouveau bail, lecture ou reçu documentaire. Cette partie **ne
 démontre pas la survie du compagnon à la mort du processus**.
 [Trace](../../evidence/dot/m02-l06-native-20261217/signed-advice-direct-and-resume.json).
+
+## L’avis déjà vérifié revient après la mort du worker, sans source ni IA
+
+Le consommateur M02 appelle `recover_authorized` dans **un nouveau
+processus** ; il ne récupère pas une affirmation de preuve depuis un
+stdout. Les autorisations du déposant et du destinataire sont signées
+Ed25519. Le reçu est lié à une empreinte et relu sous cette autorisation ;
+le JSON de la route n’est pas à lui seul un reçu signé exportable.
+
+Sur le vrai Store M03 fictif, suppression du dépôt de test après l’arrêt
+effectif du worker dans chacun des trois cas :
+- Avant le commit : aucun résultat.
+- Après le commit, avant le checkpoint du compagnon : les seuls compteurs
+  sont disponibles ; **aucun avis ni appel de modèle**.
+- Après checkpoint complet : la demande authentifiée fournit à nouveau
+  l’avis d’abstention sur `git.source`, accompagné des preuves E04:1 et
+  E03:2, **sans nouvelle lecture, nouveau bail ou appel de modèle**. STOP
+  empêche de nouveau la remise.
+
+Un bail par cas, zéro nouvel effet, zéro accès Oracle/production.
+[Exécution](../../evidence/dot/m02-l06-native-20261217/recovered-direct.json) ;
+[blobs exacts](../../evidence/dot/m02-l06-native-20261217/recovered-direct-pins.json).
+`python -B -m dev.m02.l06_recovered_direct` dans cet assemblage DEV.
+La liaison reste privée et le transport client réel n'est pas activé.

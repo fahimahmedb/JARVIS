@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "document_leases": 1,
+      "document_receipts": 0,
+      "judgment": {
+        "action": null,
+        "model_calls": 0,
+        "status": "NO_AUTHENTICATED_RESULT"
+      },
+      "new_process_consumer": true,
+      "source_fixture_removed": true,
+      "stop_withheld": false,
+      "when": "before",
+      "worker_was_killed": true
+    },
+    {
+      "document_leases": 1,
+      "document_receipts": 1,
+      "judgment": {
+        "action": null,
+        "model_calls": 0,
+        "status": "COUNTERS_ONLY_NO_OPINION"
+      },
+      "new_process_consumer": true,
+      "source_fixture_removed": true,
+      "stop_withheld": false,
+      "when": "between",
+      "worker_was_killed": true
+    },
+    {
+      "document_leases": 1,
+      "document_receipts": 1,
+      "judgment": {
+        "model_calls": 0,
+        "result": {
+          "decision_route": "VERIFIED_RULE_NO_MODEL",
+          "inferred_live_usage": false,
+          "new_execution_authority": false,
+          "public_action": "RECONCILE_SOURCE_TEST",
+          "synthetic_reviewed_evidence": [
+            {
+              "ligne": 1,
+              "source": "E04"
+            },
+            {
+              "ligne": 2,
+              "source": "E03"
+            }
+          ],
+          "tool_calls": 0,
+          "wire_calls": 0
+        },
+        "status": "VERIFIED_RECOVERED_OPINION"
+      },
+      "new_process_consumer": true,
+      "source_fixture_removed": true,
+      "stop_withheld": true,
+      "when": "after",
+      "worker_was_killed": true
+    }
+  ],
+  "model_calls": 0,
+  "oracle_contact": false,
+  "public_delivery_proven": false,
+  "scope": "DEV_SYNTHETIC_GIT_SQLITE_M03_M04_M02"
+}
