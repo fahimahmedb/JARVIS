@@ -1,0 +1,7 @@
+VERIFIED_GIT_BLOBS 30 M03_BASE=5f03821b2587c248bbd070a771729c05287cbd6f
+Python 3.12.16 SQLite 3.55.0
+M06_ARCHIVE=5628e5a191f87c62e1f0fa4accf992eaf667e97e
+M06_DEP_HISTORY=dc9ffb15c5161636e801a6fd413990e8ccd85714
+{"copy_and_custody":"SYNTHETIC_ISOLATED_TEMPORARY_DIRECTORIES","copy_unchanged":true,"model_calls":0,"original_git_cache":"DISCARDED_BEFORE_REVIEW","producer_and_verifier":"SEPARATE_PROCESSES","results":[{"admission_allowed":false,"authority_granted":false,"case":"complete","prerequisites":2,"replay_allowed":false,"resume_allowed":false,"status":"DEV_RETAINED_PREREQUISITE_HISTORY_MATCH","unmet_rules":0,"verified_rules":2},{"case":"different_custody_pin","reason":"M06_TRANSFER_PIN_CHANGED","status":"REFUSED"},{"admission_allowed":false,"authority_granted":false,"case":"below","prerequisites":2,"replay_allowed":false,"resume_allowed":false,"status":"DEV_WITHHELD_WITHOUT_ADMISSION","unmet_rules":1,"verified_rules":2},{"admission_allowed":false,"authority_granted":false,"case":"unknown","prerequisites":2,"replay_allowed":false,"resume_allowed":false,"status":"DEV_WITHHELD_WITHOUT_ADMISSION","unmet_rules":1,"verified_rules":2},{"case":"ignored_policy","reason":"M06_HISTORY_ORDER","status":"REFUSED"}]}
+GIT_BLOBS_UNCHANGED 30
+TEMPORARY_FIXTURES_REMOVED
