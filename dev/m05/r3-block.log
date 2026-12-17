@@ -1,0 +1,114 @@
+=== EXACT M03 GIT/SQLITE PASS ===
+VERSIONS 3.12.16 3.55.0
+PINNED 25 RENDERER fd3072ace22626579d8890924eaa6c7e201a9d67 TEST 990af90e08b042d8d752a2604756e0fbdfb9e7bf
+test_exact_status_not_a_document_or_closure (test_m05_r3_blocked.ReviewGate.test_exact_status_not_a_document_or_closure) ... ok
+test_unknown_status_cannot_borrow_a_row_or_claim_completion (test_m05_r3_blocked.ReviewGate.test_unknown_status_cannot_borrow_a_row_or_claim_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.415s
+
+OK
+CLI 5 33 FIXTURE c507aedf0049fef4999557930d41e173a0ea804c9ecc9e73ef39d04139e0dfae SIZE 2036
+[synthetic capture: r3-block-fixture.json]
+POST_PINS_OK 25 TEST_EXIT 0
+SCRATCH_REMOVED
+
+=== BEFORE ===
+{
+  "profile": "M05_R3_REVIEW_BLOCK",
+  "phase": "BEFORE",
+  "node": "v24.24.0",
+  "babel": "01511e45db7646e2a12890de8d7866caa0754c8799db6407a6345236f4bed0c4",
+  "fixture": "c507aedf0049fef4999557930d41e173a0ea804c9ecc9e73ef39d04139e0dfae",
+  "checks": [
+    "review_reason_hidden_as_generic_unavailable"
+  ],
+  "pins": {
+    "core": "ad781a048db40b3964ae8443d3ffdc5aaa622ec4",
+    "summary": "762346a31754d5ec3eea62209a8bb2a4055f6cdb",
+    "view": "c4c2a6246f4cdbf16d722986e328632b43a4a02e"
+  },
+  "simulatedGET": 2,
+  "bodyReads": 2,
+  "liveNetwork": 0,
+  "device": false
+}
+
+=== AFTER ===
+{
+  "profile": "M05_R3_REVIEW_BLOCK",
+  "phase": "AFTER",
+  "node": "v24.24.0",
+  "babel": "01511e45db7646e2a12890de8d7866caa0754c8799db6407a6345236f4bed0c4",
+  "fixture": "c507aedf0049fef4999557930d41e173a0ea804c9ecc9e73ef39d04139e0dfae",
+  "checks": [
+    "only_selected_blocked_task_with_review_unknown_explanation",
+    "eleven_wrong_or_contaminated_states_refused",
+    "return_to_independent_result_requires_fresh_gesture"
+  ],
+  "pins": {
+    "core": "054b9f76a44b96111cc266dd086c8147d6adfd72",
+    "summary": "762346a31754d5ec3eea62209a8bb2a4055f6cdb",
+    "view": "b68b7748c5675ab4ab2acecb3cb18251a8be4f3f"
+  },
+  "simulatedGET": 3,
+  "bodyReads": 3,
+  "liveNetwork": 0,
+  "device": false
+}
+
+=== HISTORICAL_AFTER ===
+{
+  "fixture": "M05-STATUS-WITHOUT-DOCUMENT-v1",
+  "mode": "green",
+  "node": "v24.24.0",
+  "tool": {
+    "playwrightPackage": "1.62.1",
+    "babelSha256": "01511e45db7646e2a12890de8d7866caa0754c8799db6407a6345236f4bed0c4"
+  },
+  "sourceOverlay": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+  "proposal": "262b772a569f93200af7d250679a31d6da953aeb",
+  "executedPins": {
+    "core": {
+      "git": "054b9f76a44b96111cc266dd086c8147d6adfd72",
+      "sha256": "1fc7acf9b3e4bf493693bb8fd5aca8173bfebd544b8522719cc4668f31827de6"
+    },
+    "summary": {
+      "git": "762346a31754d5ec3eea62209a8bb2a4055f6cdb",
+      "sha256": "5b1c23e86c37dddc862d956017032363a0e67e2a18c8d90e7d30d9f5c5c56d40"
+    },
+    "view": {
+      "git": "b68b7748c5675ab4ab2acecb3cb18251a8be4f3f",
+      "sha256": "55345544179d5579bcea2531cfb29c7a9333fcd0551427d9a44a1ae4f4b3b1c7"
+    }
+  },
+  "checks": [
+    "five_closed_status_reasons_eleven_inadmissible_envelopes",
+    "preclaim_refusal_exposes_pending_state_not_a_projection",
+    "not_requested_is_not_translated_to_explicit_zero",
+    "existing_blocked_task_visible_without_fake_success",
+    "uncertain_effect_does_not_create_resume_control",
+    "unknown_lineage_hides_old_states_and_does_not_schedule_recheck",
+    "unknown_lineage_with_old_rows_is_rejected_not_silently_rendered",
+    "return_to_same_document_does_not_reopen_previous_disclosure"
+  ],
+  "simulatedGET": 8,
+  "simulatedBodyReads": 8,
+  "liveNetwork": 0,
+  "taskChanges": 0,
+  "handlersRemaining": {
+    "window": 0,
+    "document": 0
+  },
+  "timersRemaining": 0
+}
+
+=== COMPOSED PATCHES APPLIED IN THROWAWAY DEV TREE ===
+PATCH_EXACT notice.patch 262b772a569f93200af7d250679a31d6da953aeb
+PATCH_EXACT disclosure.patch b007afca1fc19eff5fd39432de5dd0b5b436736e
+PATCH_EXACT review.patch c8f4726601338dd93a19ae10e0ed767a6bc84e34
+POSTIMAGE core.ts 054b9f76a44b96111cc266dd086c8147d6adfd72
+POSTIMAGE summary.ts 762346a31754d5ec3eea62209a8bb2a4055f6cdb
+POSTIMAGE view.tsx b68b7748c5675ab4ab2acecb3cb18251a8be4f3f
+POSTIMAGE view.test.tsx 45ded22c7ba976ec5c71baa2beb79953a78dc144
+SCRATCH_REMOVED

@@ -1,0 +1,39 @@
+diff --git a/apps/desktop/src/app/shell/m05-consultation-core.ts b/apps/desktop/src/app/shell/m05-consultation-core.ts
+index ad781a048db40b3964ae8443d3ffdc5aaa622ec4..054b9f76a44b96111cc266dd086c8147d6adfd72 100644
+--- a/apps/desktop/src/app/shell/m05-consultation-core.ts
++++ b/apps/desktop/src/app/shell/m05-consultation-core.ts
+@@ -7,6 +7,7 @@
+   'DOCUMENT_BUNDLE_CITATION_REQUIRED',
+   'DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN',
+   'DOCUMENT_LINEAGE_UNKNOWN',
++  'DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN',
+ ] as const
+ export type DocumentNotice = typeof DOCUMENT_NOTICES[number]
+ export type ConsultationSnapshot = {
+@@ -71,6 +72,14 @@
+           'fleet_sentinel','profile_sentinel','raw_tasks','execution','stop_barrier','quiescence','verified_completion']) ||
+         !DOCUMENT_NOTICES.some(reason=>x.document_notice===reason) ||
+         (x.document_notice === 'DOCUMENT_LINEAGE_UNKNOWN' && s.raw_tasks.length !== 0)) return null
++    if (x.document_notice === 'DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN') {
++      // Only a state-only observation of the exact selected synthetic task.
++      // Scope consistency is not authentication or proof of a server-side STOP.
++      const row = s.raw_tasks[0]
++      if (s.raw_tasks.length !== 1 || !digest(x.scope[2]) ||
++          row[0] !== x.scope[2] || row[1] !== 'BLOCK' || row[2] !== 1 ||
++          row[3] !== x.document_notice || row[4] !== null) return null
++    }
+     return x as unknown as ConsultationSnapshot
+   }
+   if (!digest(x.document_sha256) || !record(d)
+diff --git a/apps/desktop/src/app/shell/m05-consultation-view.tsx b/apps/desktop/src/app/shell/m05-consultation-view.tsx
+index c4c2a6246f4cdbf16d722986e328632b43a4a02e..b68b7748c5675ab4ab2acecb3cb18251a8be4f3f 100644
+--- a/apps/desktop/src/app/shell/m05-consultation-view.tsx
++++ b/apps/desktop/src/app/shell/m05-consultation-view.tsx
+@@ -14,6 +14,7 @@
+   DOCUMENT_BUNDLE_CITATION_REQUIRED: 'Preuve de clôture manquante. Aucun achèvement confirmé.',
+   DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN: 'Résultat d’un effet antérieur inconnu. Aucune reprise ni réussite déduite.',
+   DOCUMENT_LINEAGE_UNKNOWN: 'Continuité de la source non vérifiée. Aucun état de tâche ou document antérieur présenté.',
++  DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN: 'La relecture n’a pas confirmé le résultat de cette demande. Aucun document présenté, aucune reprise déduite.',
+ }
+ function DocumentUnavailable({ reason }: { reason: DocumentNotice }) {
+   return (
