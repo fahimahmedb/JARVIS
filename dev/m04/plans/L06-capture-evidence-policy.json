@@ -1,0 +1,43 @@
+{
+  "schema": "JARVIS-M04-EVIDENCE-POLICY/1",
+  "plan_sha256": "81b6542546b6537788abda0eed4bea2649184db25ea0e5428b5a41814cb413b5",
+  "roles": {
+    "docs/lot-06/03_SFD.md": "SPECIFICATION",
+    "evidence/lot-06/DELIVERY.md": "DELIVERY_INDEX",
+    "evidence/lot-06/tests-focused.log": "TEST_LOG"
+  },
+  "cards": [
+    {
+      "id": "contrat-outils-locaux",
+      "kind": "REQUIREMENT",
+      "anchor": {
+        "path": "docs/lot-06/03_SFD.md",
+        "query": "ToolBroker",
+        "line": 2
+      }
+    },
+    {
+      "id": "bilan-tests-cibles-archives",
+      "kind": "ARCHIVED_TEST",
+      "anchor": {
+        "path": "evidence/lot-06/tests-focused.log",
+        "query": "Ran 5 tests",
+        "line": 8
+      }
+    },
+    {
+      "id": "controle-syntaxe-sans-execution",
+      "kind": "ARCHIVED_TEST",
+      "anchor": {
+        "path": "evidence/lot-06/tests-focused.log",
+        "query": "test_syntax_does_not_execute",
+        "line": 4
+      }
+    },
+    {
+      "id": "activation-fonctions-reelles",
+      "kind": "LIVE_OPERATION",
+      "anchor": null
+    }
+  ]
+}
