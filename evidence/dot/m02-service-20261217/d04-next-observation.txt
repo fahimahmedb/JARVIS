@@ -1,0 +1,58 @@
+M02 / DEV / 2026-12-17 / producer 372bf191360f171703d4cae08b22d6dcaf26e5cf
+Actual immutable M03 terminal and fixture source from GitHub used as inputs.
+No product service, producer scenario, Git checkout, native registry, model, or
+remote source was run. The decoder selected only the pinned fixture literals.
+Python dependencies are the existing exact jarvis/memory and core modules.
+M03's original document conclusions and review are unchanged.
+
+[1] Unit suite and exact producer round trip, exit 0
+DEV M02 D04 / 3.12.16 Linux x86_64
+GIT_BLOB 0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51 jarvis/__init__.py SHA256 7bc31157336cfc13b74850691b40743e52c562d9b44ef785c295d6e4a97611c2
+GIT_BLOB c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601 jarvis/core.py SHA256 3e7fa8fac0a0504e6c7b0d35cbdb3e242588586ecdb8d5702e89539386d4e41d
+GIT_BLOB 74fe8113f3512d58450d3342d33ed8cdaebd8d56 jarvis/memory.py SHA256 58ce8fc047babfafd6eebfd9b65273600d0a4e2fc79929a1f0c89e6b63b9c673
+GIT_BLOB 7bb5dae15b35432b3efdf552f57cdeb5cb0722b4 jarvis/model.py SHA256 e28b85bc8af76afd763b6edfabb6eb13f4a51a09d4e1c2066aec71743416a984
+GIT_BLOB 3f0a4f49e0b2bad81e23db338ed7f1e3cdda668d producer/m03_document_cycle_dev.py SHA256 4472b9fa54da592c86f9a285718a30b0589cc537ced6b47660dda07fb405ef01
+GIT_BLOB 0a19c37da808e6dd78cb6485baf1d13abbbc8683 producer/terminal.json SHA256 2c3c0960e7eadf148be9187f9eb0bd24c5661aeb2c932c11bea6c6b0a82369be
+GIT_BLOB b3e0f28fd5f1afbfcc71f03ec5bacb81b25f7069 tests/m02_d04_published_report.py SHA256 13bd3324a62e7b928afc23cb1a8d78ea66292a0daf7d6d8e59ad0672b10c8afd
+GIT_BLOB a8f789efc23516567fc69c7b32450264eddc2841 tests/test_m02_d04_next_observation.py SHA256 d301d8b6455aa43467446110c800267b9ab780396519846782f3187947eb9103
+GIT_BLOB 06884b9cfa4bb4d7a5e5cb1c7166454b06c8fa7a tools/m02_d04_next_observation.py SHA256 cd4655d4f9cef2306ff8a8c28d6b453f4f21ba4ac0e753b4b9241d544d58c521
+test_consumable_next_check_once_and_no_duplicate_reads (test_m02_d04_next_observation.NextObservationTests.test_consumable_next_check_once_and_no_duplicate_reads) ... ok
+test_digest_must_match_known_exact_wire_bytes (test_m02_d04_next_observation.NextObservationTests.test_digest_must_match_known_exact_wire_bytes) ... ok
+test_durable_preview_is_not_live_completion_or_replay_authority (test_m02_d04_next_observation.NextObservationTests.test_durable_preview_is_not_live_completion_or_replay_authority) ... ok
+test_exhaustive_small_counts_against_materialized_completions (test_m02_d04_next_observation.NextObservationTests.test_exhaustive_small_counts_against_materialized_completions) ... ok
+test_incomplete_mapping_does_not_invent_new_content_identity (test_m02_d04_next_observation.NextObservationTests.test_incomplete_mapping_does_not_invent_new_content_identity) ... ok
+test_malformed_wire_refused_even_when_exact_digest_supplied (test_m02_d04_next_observation.NextObservationTests.test_malformed_wire_refused_even_when_exact_digest_supplied) ... ok
+test_no_observation_of_resolved_unrequested_or_unselected_literal (test_m02_d04_next_observation.NextObservationTests.test_no_observation_of_resolved_unrequested_or_unselected_literal) ... ok
+test_observe_only_supplied_matching_bytes_and_return_no_command (test_m02_d04_next_observation.NextObservationTests.test_observe_only_supplied_matching_bytes_and_return_no_command) ... ok
+test_receipt_identity_and_canonical_brief_must_match (test_m02_d04_next_observation.NextObservationTests.test_receipt_identity_and_canonical_brief_must_match) ... ok
+test_selected_literal_is_not_replaced_by_another_candidate (test_m02_d04_next_observation.NextObservationTests.test_selected_literal_is_not_replaced_by_another_candidate) ... ok
+test_supplied_bytes_with_wrong_git_blob_are_not_consumed (test_m02_d04_next_observation.NextObservationTests.test_supplied_bytes_with_wrong_git_blob_are_not_consumed) ... ok
+test_unproven_positive_count_or_duplicate_content_conflict (test_m02_d04_next_observation.NextObservationTests.test_unproven_positive_count_or_duplicate_content_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.008s
+
+OK
+Producer 372bf191360f171703d4cae08b22d6dcaf26e5cf terminal blob 0a19c37da808e6dd78cb6485baf1d13abbbc8683
+"proof" : seuil littéral déjà atteint ; relire le contexte avant d’en tirer une conclusion.
+"alpha" : vérification proposée dans brief.txt (une seule suffit à trancher le seuil).
+"gamma" : seuil irréalisable avec cette sélection ; pas de recherche répétée.
+"delta" : seuil irréalisable avec cette sélection ; pas de recherche répétée.
+Avis sur une capture DEV. Rien n’a été lancé.
+Supplied bytes 80 82111b85fcefb68ddc4f6411cb77e7bf31cecb0f
+{"blob": "82111b85fcefb68ddc4f6411cb77e7bf31cecb0f", "literal_verdict": "BELOW", "matching_lines": 0, "new_max": 1, "new_min": 1, "path": "brief.txt", "previous_max": 2, "previous_min": 1, "query": "alpha", "review": "NOT_REVIEWED_ADDENDUM", "source_sha256": "675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010", "threshold": 2}
+
+[2] Module __main__, true stdin and argv in a separate process, no output files
+CLI --expected-sha256 2c3c0960e7eadf148be9187f9eb0bd24c5661aeb2c932c11bea6c6b0a82369be --texte < terminal.json, exit 0
+"proof" : seuil littéral déjà atteint ; relire le contexte avant d’en tirer une conclusion.
+"alpha" : vérification proposée dans brief.txt (une seule suffit à trancher le seuil).
+"gamma" : seuil irréalisable avec cette sélection ; pas de recherche répétée.
+"delta" : seuil irréalisable avec cette sélection ; pas de recherche répétée.
+Avis sur une capture DEV. Rien n’a été lancé.
+
+CLI --expected-sha256 2c3c0960e7eadf148be9187f9eb0bd24c5661aeb2c932c11bea6c6b0a82369be --texte --query alpha < terminal.json, exit 0
+"alpha" : vérification proposée dans brief.txt (une seule suffit à trancher le seuil).
+Avis sur une capture DEV. Rien n’a été lancé.
+
+CLI --expected-sha256 2c3c0960e7eadf148be9187f9eb0bd24c5661aeb2c932c11bea6c6b0a82369be --texte --query wrong < terminal.json, exit 2
+Conseil indisponible : QUERY_NOT_IN_REVIEWED_REPORT

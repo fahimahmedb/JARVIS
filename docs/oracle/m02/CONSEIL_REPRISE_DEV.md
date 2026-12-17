@@ -61,3 +61,5 @@ python3 -I -S -B tests/m02_native_advice_turn.py /chemin/vers/copie-hermes-eping
 ```
 
 **Limite** : ce service déterministe ne fait pas tourner Hermes–Qwen, ne qualifie ni C1, ni C2, ni un niveau d’intelligence. Pour la recette native complète, M03 doit fournir les faits vérifiés d’une capture cohérente et le contrôleur doit rester l’unique autorité. La boucle agent–fournisseur reste à éprouver dans une recette admise avec M02. M01 conserve le blocage de qualification de boucle. Aucune activation, aucun effet sur Oracle, aucun changement de droit ou du STOP C2. Pour revenir à la référence précédente, ne pas charger le module : aucun composant existant n’a été modifié.
+
+Pour une comparaison documentaire déjà archivée par M03, voir [le prochain contrôle D04](PROCHAINE_OBSERVATION_D04_DEV.md) : sélection d’une seule observation utile et recalcul sur les octets de la fixture épinglée.
