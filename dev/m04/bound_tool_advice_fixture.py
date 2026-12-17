@@ -10,6 +10,7 @@ OTHER_TOOLS={
     "verify_failed":("task.verify","FAIL"),
     "project_conflict":("project.status","CONTRADICTION"),
     "project_conflict_and_verify_failed":("project.status","CONTRADICTION"),
+    "manifest_same_execution_disagrees":("git.manifest","IDENTITY_CONTRADICTION"),
 }
 
 
@@ -43,8 +44,9 @@ def make(root, *, mode="nominal"):
         sections[LOG]=[x for x in sections[LOG] if x["tool"]!="git.source"]
     if mode in OTHER_TOOLS:
         tool,change=OTHER_TOOLS[mode]
-        if change=="CONTRADICTION":
-            sections[CHALLENGE]=[dict(stage="TEST",tool=tool,value="FAIL",execution="retest_other_tool")]
+        if change in ("CONTRADICTION","IDENTITY_CONTRADICTION"):
+            execution="journal_fixture" if change=="IDENTITY_CONTRADICTION" else "retest_other_tool"
+            sections[CHALLENGE]=[dict(stage="TEST",tool=tool,value="FAIL",execution=execution)]
         elif change=="FAIL":
             next(x for x in sections[LOG] if x["tool"]==tool)["value"]="FAIL"
         else:

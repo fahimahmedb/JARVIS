@@ -31,7 +31,7 @@ def need(condition):
         raise AssertionError("M04 cross-tool business acceptance")
 
 
-def scenario(base,mode,example_class):
+def scenario(base,mode,example_class,*,rule=None,capture_html=False):
     root=base/mode
     root.mkdir(mode=0o700)
     db,store_dir,state=fixture.initial(root,mode=mode)
@@ -57,7 +57,7 @@ def scenario(base,mode,example_class):
                            checkpoint_dir=root,may_release=lambda:True)
             need(row.status==BOUND)
             advice=row.advice
-            tool,problem,action_prefix,(stage,outcomes)=CASES[mode]
+            tool,problem,action_prefix,(stage,outcomes)=CASES[mode] if rule is None else rule
             need(advice["prochaine_action"].startswith(action_prefix))
             aim=next(r for r in advice["outils"] if r["outil"]==tool)
             need(all(r["usage"]["etat"]=="NON_ETABLI" and r["actualite"]=="NON_VERIFIEE" for r in advice["outils"]))
@@ -76,9 +76,10 @@ def scenario(base,mode,example_class):
     for private in (x.original.task_id,x.original.receipt_sha256,x.original.recipient):
         need(private.encode() not in raw)
     lead,=re.findall(r"<p><strong>Recommandation :</strong>\s*(.*?)</p>",raw.decode(),re.S)
-    return dict(tool=tool,evidence_state=problem,counters=list(map(int,markers)),authorized_claims=facts,
+    result=dict(tool=tool,evidence_state=problem,counters=list(map(int,markers)),authorized_claims=facts,
                 advice_projection=advice,actual_html_summary=lead,html_sha256=digest(raw),
                 source_removed_before_read=True,marks_current_use=False)
+    return (result,raw) if capture_html else result
 
 
 def main(argv=None):
