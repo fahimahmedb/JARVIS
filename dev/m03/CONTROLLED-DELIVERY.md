@@ -12,6 +12,17 @@ python3 -B -m tools.m03_controlled_delivery_dev
 python3 -B -m tools.m03_controlled_delivery_dev --interrupt-before-release
 ```
 
-[Rapport synthétique de bon fonctionnement](evidence/controlled-delivery.synthetic.json). Les identités de tentative nouvellement créées changent à chaque recette ; c’est normal. **125 tests de non-régression passent ensemble**, couverture complète du service D04 et migration à partir de l’ancien moteur exact comprises. L’option `JARVIS_M03_TEST_LEGACY_CORE` et le blob ancien sont décrits dans [la procédure de migration](https://github.com/fahimahmedb/JARVIS/blob/d38bf64eec7d6efba7a0ad86470fbd53202599eb/dev/m03/LEGACY-STOP-UPGRADE.md).
+[Rapport synthétique de bon fonctionnement](evidence/controlled-delivery.synthetic.json). Les identités de tentative nouvellement créées changent à chaque recette ; c’est normal. **127 tests de non-régression passent ensemble**, couverture complète du service D04 et migration à partir de l’ancien moteur exact comprises. L’option `JARVIS_M03_TEST_LEGACY_CORE` et le blob ancien sont décrits dans [la procédure de migration](https://github.com/fahimahmedb/JARVIS/blob/d38bf64eec7d6efba7a0ad86470fbd53202599eb/dev/m03/LEGACY-STOP-UPGRADE.md).
 
 La preuve de file et la preuve de lecture ne sont pas interchangeables. Le dossier, le modèle et la file de production ne sont pas sollicités, rien n'est installé ou déployé. Ce lot ne code pas l’avis M02 et ne prétend pas avoir exécuté un appel d’outil Qwen.
+
+## Coupure réelle du processus au moment du résultat
+
+Deux tests déclenchent un arrêt immédiat d’un nouveau processus éphémère au lieu de renvoyer une erreur simulée :
+
+- **Avant le commit SQLite** : l’événement négatif vient d’être ajouté dans une transaction qui n’a pas été validée. Après la coupure, ni rapport archivé, ni sortie client, ni reçu de succès. Le worker ordinaire ne peut pas reprendre cet ordre réservé ; un Store rouvert ne peut pas le rejouer comme une nouvelle tentative.
+- **Après le commit, avant la remise** : aucune sortie client et aucun reçu de succès. Le contrôleur d’essai, gardant séparément l’empreinte de son rapport, relit la preuve historique exacte après réouverture ; aucune nouvelle tentative n’est lancée.
+
+```sh
+python3 -B -m unittest -v tests.test_m03_controlled_negative_crash
+```
