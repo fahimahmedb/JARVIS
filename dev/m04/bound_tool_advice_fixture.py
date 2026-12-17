@@ -4,11 +4,19 @@ from dev.m04.l06_representative_fixture import TERMS
 from dev.m04.run_dossier import material,PATHS,SIZES,_prepare
 from jarvis.core import canonical,digest
 
+OTHER_TOOLS={
+    "manifest_failed":("git.manifest","FAIL"),
+    "syntax_missing":("python.syntax",None),
+    "verify_failed":("task.verify","FAIL"),
+    "project_conflict":("project.status","CONTRADICTION"),
+    "project_conflict_and_verify_failed":("project.status","CONTRADICTION"),
+}
+
 
 def make(root, *, mode="nominal"):
     if mode not in ("nominal","contradiction","copy","missing","missing_one_requirement",
                      "missing_with_duplicate","missing_with_malformed_card",
-                     "one_archived_failure","one_archived_test_missing"):
+                     "one_archived_failure","one_archived_test_missing",*OTHER_TOOLS):
         raise ValueError("fixture mode")
     raw=material()
     sections={
@@ -33,6 +41,16 @@ def make(root, *, mode="nominal"):
         next(x for x in sections[LOG] if x["tool"]=="git.source")["value"]="FAIL"
     if mode=="one_archived_test_missing":
         sections[LOG]=[x for x in sections[LOG] if x["tool"]!="git.source"]
+    if mode in OTHER_TOOLS:
+        tool,change=OTHER_TOOLS[mode]
+        if change=="CONTRADICTION":
+            sections[CHALLENGE]=[dict(stage="TEST",tool=tool,value="FAIL",execution="retest_other_tool")]
+        elif change=="FAIL":
+            next(x for x in sections[LOG] if x["tool"]==tool)["value"]="FAIL"
+        else:
+            sections[LOG]=[x for x in sections[LOG] if x["tool"]!=tool]
+        if mode=="project_conflict_and_verify_failed":
+            next(x for x in sections[LOG] if x["tool"]=="task.verify")["value"]="FAIL"
     for path,rows in sections.items():
         new=b"".join(PREFIX+canonical(r).encode()+b"\n" for r in rows)
         if path==CHALLENGE:
