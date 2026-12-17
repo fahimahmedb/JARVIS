@@ -1,11 +1,11 @@
 {
-  "scope": "Offline DEV single page made from the six exact M05 views, including historical synthetic M03 restart and scoped literal absence. Not an iPhone run, private channel, document execution, current status or production deployment.",
+  "scope": "Offline DEV single page made from the six exact M05 views, including M03 queue and scoped literal evidence and typed M04 historical documentary brief. Not an iPhone run, private channel, document execution, current status or production deployment.",
   "inputs": {
     "presence": "31cdfeaff63f8aa08329f529b4678562f5d262ae",
     "reprise": "67ad663bf1fca2d2825e115c0d72ce3aad4499a0",
     "remise": "8fccf3f1caae69117706014bf831d16bb0bb6cce",
     "copies": "15a07813284789044495fbb0b3d6d3d97f973355",
-    "relecture": "88393fff0e2957ef65b03ba1c317d76577509506",
+    "relecture": "c4c6addbc8628ddaa850b2469bcde91c23498bf8",
     "absence": "bc2173d4d01cab420bad6fe53c8c3135ccc3afdd"
   },
   "literal_evidence": {
@@ -16,7 +16,7 @@
     "interpretation": "3 covered paths, 3 literal queries, 0 occurrences. No mission closure or semantic inference."
   },
   "clean_git_replay": "Created transient repo with only six verified blobs; no network. Git-mode output was byte identical to stdin fixture mode and the rendered page.",
-  "html_git_blob": "b4465036d6f1f11148c3f650ddb9b94143623457",
+  "html_git_blob": "d9efa1ec9f2e1774047ff9954a50fe85221ee284",
   "summary": {
     "viewport_profiles": 3,
     "zoom_levels": [
@@ -25,7 +25,7 @@
     ],
     "successful_views": 6,
     "table_of_contents_round_trips": 36,
-    "disclosure_cycles": 48,
+    "disclosure_cycles": 42,
     "detected_overflow_controls": 6,
     "python_groups": 3
   },
@@ -99,11 +99,11 @@
           true,
           true,
           true,
-          true,
           true
         ],
         "queueScope": true,
         "literalScope": true,
+        "briefScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -178,11 +178,11 @@
           true,
           true,
           true,
-          true,
           true
         ],
         "queueScope": true,
         "literalScope": true,
+        "briefScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -257,11 +257,11 @@
           true,
           true,
           true,
-          true,
           true
         ],
         "queueScope": true,
         "literalScope": true,
+        "briefScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -338,11 +338,11 @@
           true,
           true,
           true,
-          true,
           true
         ],
         "queueScope": true,
         "literalScope": true,
+        "briefScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -417,11 +417,11 @@
           true,
           true,
           true,
-          true,
           true
         ],
         "queueScope": true,
         "literalScope": true,
+        "briefScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -496,15 +496,22 @@
           true,
           true,
           true,
-          true,
           true
         ],
         "queueScope": true,
         "literalScope": true,
+        "briefScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
       "controlOverflow": true
     }
-  ]
+  ],
+  "documentary_evidence": {
+    "commit": "6f58c9af6f44db7470496db760d05d5696095779",
+    "path": "dev/m04/evidence/l06-documentary-brief.json",
+    "git_blob": "7372be6f8b653fec8f33273decc198a35fad4642",
+    "sha256": "58797b12c31f315eccadbad438e8c259ca5e8618b72e70c612bbfb1d2596ca62",
+    "interpretation": "The five historical L06 statuses and 7 documents / 18 references are rendered without IDs, source resolvers or current service claims."
+  }
 }
