@@ -1,0 +1,82 @@
+{
+  "changed_transport_refused_by_hash": {
+    "exit": 1,
+    "wrong_pin_refused": true
+  },
+  "declared_300": {
+    "exit": 2,
+    "output": {
+      "configuration_seen": {
+        "HERMES_BUDGET_SECONDS": 660,
+        "SUPERVISOR_SECONDS": 760,
+        "WATCHDOG_SECONDS": 295,
+        "WIRE_SECONDS": 300
+      },
+      "constructor_upper_seconds": 195,
+      "declared_plan": {
+        "admissible": false,
+        "calls": 0,
+        "reason": "invalid response deadline"
+      },
+      "exact_limit_exercised_as_reference": {
+        "admissible": true,
+        "calls": 0,
+        "socket_timeout": 195
+      },
+      "limit_plus_one": {
+        "admissible": false,
+        "calls": 0,
+        "reason": "invalid response deadline"
+      },
+      "model_calls": 0,
+      "outer_wall_time_guarantee_claimed": false,
+      "pins": {
+        "sdk_bind": "ba3f7a5b9bf1ec6d7db7954e1d5f37b543cd159e8713d551f34026da40ab173e",
+        "transport": "8643efe20a8689ce30ae4d36c22736e8c479be988b955d4cd5e43c90bea87a4d"
+      },
+      "sable_manifest_sha256": "0e0f968c0b3cbec8e8651078990ab8628392b3c237ddd5cae4a185d8f80ec012",
+      "schema": "JARVIS-M01-PREBOOT-TIMEOUT-COMPATIBILITY/1",
+      "sdk_timeout_parameter_seconds": 200,
+      "server_started": false,
+      "sockets_opened": 0
+    }
+  },
+  "synthetic_reference_195": {
+    "exit": 0,
+    "output": {
+      "configuration_seen": {
+        "HERMES_BUDGET_SECONDS": 660,
+        "SUPERVISOR_SECONDS": 760,
+        "WATCHDOG_SECONDS": 295,
+        "WIRE_SECONDS": 195
+      },
+      "constructor_upper_seconds": 195,
+      "declared_plan": {
+        "admissible": true,
+        "calls": 0,
+        "socket_timeout": 195
+      },
+      "exact_limit_exercised_as_reference": {
+        "admissible": true,
+        "calls": 0,
+        "socket_timeout": 195
+      },
+      "limit_plus_one": {
+        "admissible": false,
+        "calls": 0,
+        "reason": "invalid response deadline"
+      },
+      "model_calls": 0,
+      "outer_wall_time_guarantee_claimed": false,
+      "pins": {
+        "sdk_bind": "ba3f7a5b9bf1ec6d7db7954e1d5f37b543cd159e8713d551f34026da40ab173e",
+        "transport": "8643efe20a8689ce30ae4d36c22736e8c479be988b955d4cd5e43c90bea87a4d"
+      },
+      "sable_manifest_sha256": "bd217b7c1661d7fe16f3e74f3776cd2f90586f15b99669b908a3fd60b3200d54",
+      "schema": "JARVIS-M01-PREBOOT-TIMEOUT-COMPATIBILITY/1",
+      "sdk_timeout_parameter_seconds": 200,
+      "server_started": false,
+      "sockets_opened": 0
+    }
+  }
+}
