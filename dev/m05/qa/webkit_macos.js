@@ -5,7 +5,8 @@
 // generated-json exercises fresh render outputs with a content check and explicit offline policy.
 // m03-delivery-json applies the same checks to one M03 readback view.
 // m03-delivery-zoom-json checks the same view at 200% zoom.
-// m03-status-json checks the synthetic waiting, interruption, STOP and stale transitions.
+// m03-status-json (and m03-status-zoom-json at 200%) checks waiting, interruption, STOP and stale transitions.
+// m01-copy-json (and m01-copy-zoom-json) checks the pinned ordinary-copy receipt projection.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
 const spec = {
@@ -49,7 +50,7 @@ function git(args, input) {
   if(proc.terminationStatus!==0) throw Error('Cannot read/verify pinned Git object. Use a checkout containing both source commits.');
   return result;
 }
-const measureDOM = "(()=>{const D=document.documentElement;const blocks=[...document.querySelectorAll('details')];const h1=document.querySelector('h1')?.textContent;const status=document.querySelector('main')?.getAttribute('data-state')||null;const proof=!!document.querySelector('dd code')||document.body.textContent.includes('Ce qui a été compté');const before=D.scrollWidth;const states=blocks.map(d=>{const s=d.querySelector(':scope > summary');if(!s)return null;const isClosed=!d.open;const r=s.getBoundingClientRect();const keyboard=s.tabIndex; s.click();const opened=d.open;const sw=D.scrollWidth;const shown=[...d.children].filter(e=>e!==s).some(e=>e.getBoundingClientRect().height>0);s.click();return [isClosed,opened,!d.open,shown,Math.round(r.height),Math.round(r.width),sw,keyboard] });return JSON.stringify({h1,status,proof,viewport:innerWidth,layoutWidth:D.clientWidth,before,toggles:states.length,cycle:states.every(s=>s&&s.slice(0,4).every(Boolean)),minH:states.length?Math.min(...states.map(s=>s[4])):null,minW:states.length?Math.min(...states.map(s=>s[5])):null,openSW:Math.max(before,...states.filter(Boolean).map(s=>s[6])),allFocus:states.every(s=>s&&s[7]>=0)})})()";
+const measureDOM = "(()=>{const D=document.documentElement;const blocks=[...document.querySelectorAll('details')];const h1=document.querySelector('h1')?.textContent;const status=document.querySelector('main')?.getAttribute('data-state')||null;const proof=!!document.querySelector('dd code')||document.body.textContent.includes('Ce qui a été compté');const copyRows=[...document.querySelectorAll('article')].map(a=>[a.querySelector('h2')?.textContent,...[...a.querySelectorAll(':scope > dl dd')].map(e=>e.textContent)]);const before=D.scrollWidth;const states=blocks.map(d=>{const s=d.querySelector(':scope > summary');if(!s)return null;const isClosed=!d.open;const r=s.getBoundingClientRect();const keyboard=s.tabIndex; s.click();const opened=d.open;const sw=D.scrollWidth;const shown=[...d.children].filter(e=>e!==s).some(e=>e.getBoundingClientRect().height>0);s.click();return [isClosed,opened,!d.open,shown,Math.round(r.height),Math.round(r.width),sw,keyboard] });return JSON.stringify({h1,status,proof,copyRows,viewport:innerWidth,layoutWidth:D.clientWidth,before,toggles:states.length,cycle:states.every(s=>s&&s.slice(0,4).every(Boolean)),minH:states.length?Math.min(...states.map(s=>s[4])):null,minW:states.length?Math.min(...states.map(s=>s[5])):null,openSW:Math.max(before,...states.filter(Boolean).map(s=>s[6])),allFocus:states.every(s=>s&&s[7]>=0)})})()";
 function spin(){ $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(0.03)); }
 function makeView(width,height,pool,zoom) {
   const cfg=$.WKWebViewConfiguration.alloc.init; cfg.processPool=pool;
@@ -77,11 +78,12 @@ function measure(html,view,heading){
 }
 function run(argv){
   $.NSApplication.sharedApplication.setActivationPolicy(2); // No visible window or Dock item.
-  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json','m03-status-json'].includes(argv[0]))) throw Error('Unexpected argument.');
-  const zoom=argv[0]==='m03-delivery-zoom-json'?2:1;
-  const handoff=zoom===2||argv[0]==='m03-delivery-json';
-  const states=argv[0]==='m03-status-json';
-  const generated=handoff||states||argv[0]==='generated-json';
+  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json','m03-status-json','m03-status-zoom-json','m01-copy-json','m01-copy-zoom-json'].includes(argv[0]))) throw Error('Unexpected argument.');
+  const states=['m03-status-json','m03-status-zoom-json'].includes(argv[0]);
+  const copies=['m01-copy-json','m01-copy-zoom-json'].includes(argv[0]);
+  const handoff=['m03-delivery-json','m03-delivery-zoom-json'].includes(argv[0]);
+  const zoom=['m03-delivery-zoom-json','m03-status-zoom-json','m01-copy-zoom-json'].includes(argv[0])?2:1;
+  const generated=handoff||states||copies||argv[0]==='generated-json';
   const delivery={heading:'Remise documentaire relue',count:1,status:null,proof:true};
   const check=(heading,status)=>({heading,count:0,status,proof:false});
   const cases=states?{
@@ -91,18 +93,18 @@ function run(argv){
     preuve_refusee:check('Remise à vérifier','RECEIPT_REQUIRED'),
     demande_inconnue:check('Résultat non confirmé','UNCONFIRMED'),
     non_admise:check('Demande pas encore admise','NOT_ADMITTED'),
-  }:handoff?{remise:delivery}:spec;
+  }:handoff?{remise:delivery}:copies?{copies:{heading:'Recherches sur deux documents JARVIS',count:2}}:spec;
   const input=argv.length?JSON.parse(fromData($.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile)):{};
   const fixtures=generated?input.fixtures:input;
   if(generated) {
     if(input.schema!=='M05-GENERATED-WEBKIT/1' || !fixtures || Object.keys(fixtures).sort().join()!==Object.keys(cases).sort().join())
-      throw Error(states?'Eight status fixtures required.':handoff?'One readback fixture required.':'Four generated fixtures required.');
+      throw Error(states?'Eight status fixtures required.':handoff?'One readback fixture required.':copies?'One ordinary-copy fixture required.':'Four generated fixtures required.');
     for(const [name,fixture] of Object.entries(fixtures)){
       const h=fixture?.html, oid=fixture?.git_blob;
       const policy=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`;
       if(typeof h!=='string' || typeof oid!=='string' || !/^[0-9a-f]{40}$/.test(oid) || h.length>65536 ||
          !h.startsWith('<!doctype html>') || !h.endsWith('</html>') || h.split(policy).length!==2 ||
-         !h.includes('ESSAI SYNTHÉTIQUE HORS LIGNE') ||
+         !h.includes(copies?'ESSAI DE DÉVELOPPEMENT HORS LIGNE':'ESSAI SYNTHÉTIQUE HORS LIGNE') ||
          /<(?:script|iframe|frame|object|embed|form|input|img|audio|video|link|base|a)(?:\s|>)/i.test(h) ||
          /<(?!\!)[^>]*\s(?:src|href|srcset|action|poster|on[a-z0-9]+)\s*=/i.test(h) ||
          git(['hash-object','--stdin'],h).trim()!==oid)
@@ -122,7 +124,7 @@ function run(argv){
       }
       const r=measure(h,view,item?item.heading:'Control');
       const viewport=zoom===1?r.viewport===w&&r.layoutWidth===w:Math.abs(r.layoutWidth-w/zoom)<=0.5;
-      const pass=viewport&&(item? r.h1===item.heading&&r.before===r.layoutWidth&&r.openSW===r.layoutWidth&&r.toggles===item.count&&r.cycle&&(item.count===0||(r.minH>=44&&r.minW>=44&&r.allFocus))&&(!states||(r.status===item.status&&r.proof===item.proof)) : r.before>r.layoutWidth&&r.openSW>r.layoutWidth);
+      const pass=viewport&&(item? r.h1===item.heading&&r.before===r.layoutWidth&&r.openSW===r.layoutWidth&&r.toggles===item.count&&r.cycle&&(item.count===0||(r.minH>=44&&r.minW>=44&&r.allFocus))&&(!states||(r.status===item.status&&r.proof===item.proof))&&(!copies||JSON.stringify(r.copyRows)===JSON.stringify([['ROADMAP.md','4 lignes correspondantes','3 lignes correspondantes'],['MANDAT.md','0 ligne correspondante','2 lignes correspondantes']])) : r.before>r.layoutWidth&&r.openSW>r.layoutWidth);
       rows.push({name,width:w,result:r,pass:Boolean(pass)});
     }
   }
