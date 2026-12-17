@@ -1,0 +1,81 @@
+VERSIONS 3.12.16 3.55.0
+PINNED 26 RENDERER 0046504a932ecf2e285f2d2f4425b5cf12802fe8 TEST 1789603cfe9fbea9ff7ccaf3c694cb48b0f3f54f
+test_absence_returns_no_document_while_zero_has_a_real_wire (test_m05_r3.R3Fields.test_absence_returns_no_document_while_zero_has_a_real_wire) ... ok
+test_exact_selection_without_rereading_or_sending_the_bundle (test_m05_r3.R3Fields.test_exact_selection_without_rereading_or_sending_the_bundle) ... ok
+test_stop_after_document_decode_blocks_delivery (test_m05_r3.R3Fields.test_stop_after_document_decode_blocks_delivery) ... ok
+test_wrong_attempt_replaced_review_or_out_of_scope_path (test_m05_r3.R3Fields.test_wrong_attempt_replaced_review_or_out_of_scope_path) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.530s
+
+OK
+EXAMPLE d4617a00dc156936ef165acd36370379d89e3ea68558a0987f6a07708bac2c71 SIZE 3673
+[JSON synthétique de 3673 octets, reproductible avec --fixture]
+POST_PINS_OK 26 TEST_EXIT 0
+SCRATCH_REMOVED
+
+R3 COMPONENT REPLAY - NO HTTP
+{
+  "profile": "M05-R3-COMPARE-OFFLINE/1",
+  "node": "v24.24.0",
+  "tool": {
+    "playwrightPackage": "1.62.1",
+    "babelSha256": "01511e45db7646e2a12890de8d7866caa0754c8799db6407a6345236f4bed0c4"
+  },
+  "pins": {
+    "m05-consultation-core.ts": {
+      "blob": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+      "sha256": "ecf441f55021c5971b8e66fba4f0ffeec4d5eb4f0d4b7df177e1046b39f714a1",
+      "lines": 165
+    },
+    "m05-consultation-summary.ts": {
+      "blob": "920e255b6fe025a6c6880050775bdf6d9957e330",
+      "sha256": "6fa3f34f4f3b1685672ec482d2f41ffb2187d718aad18adf75a0f365bc0a0078",
+      "lines": 334
+    },
+    "m05-consultation-view.tsx": {
+      "blob": "2db8a0ebb6fe8040cc662cf380ca320f43b5fa4c",
+      "sha256": "c073a352135136235ccb42ee73aebced983ae92f7844748f787381fec0d625de",
+      "lines": 186
+    }
+  },
+  "fixture": "d4617a00dc156936ef165acd36370379d89e3ea68558a0987f6a07708bac2c71",
+  "subject": "ed073d3816ec97456f2ce42a2c6ce882c0a8d804a24ade991d6c619d0ce05682",
+  "shown": [
+    {
+      "path": "docs/a.txt",
+      "wire": "978b121f737a056f5ec31de0e59815d2c53b088db35b3d56267af9fc21ee41d3",
+      "counts": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "evidence/b.txt",
+      "wire": "69901e5b6f696ae75f68d1924e0c141faf3aff57990cc3de935268f940ed4af7",
+      "counts": [
+        1,
+        1
+      ]
+    },
+    {
+      "path": "brief.txt",
+      "wire": "f8851af61ec498286e985a081990b585c4d39fc6d40f56e3f4417e89e539d1ce",
+      "counts": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "simulatedGET": 5,
+  "bodyReads": 3,
+  "oldHandlersIgnored": true,
+  "lateSuccessAfterRefusalHidden": true,
+  "network": 0,
+  "realReact": false,
+  "realDOM": false,
+  "device": false
+}

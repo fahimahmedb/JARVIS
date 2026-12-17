@@ -1,5 +1,7 @@
 # M05 · Comparer les résultats de plusieurs documents
 
+[Passage au lecteur et à la vue R3, une source à la fois](R3.md) · [Journal R3](r3.log)
+
 **Nouvelle sortie lisible :** [comparison.html](comparison.html) (à télécharger et ouvrir hors ligne). [Exemple de lecture d’une source](consultation.html) ci-dessous. Les deux exemples proviennent de missions synthétiques différentes. Ils ne constituent pas une session en direct.
 
 Question de l’essai : **quelles expressions figurent dans au moins deux contenus différents ?** Trois fichiers ont été examinés ; deux d’entre eux ont le même contenu.
