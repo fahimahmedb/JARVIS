@@ -1,0 +1,10 @@
+[Unit]
+Description=JARVIS documentary worker synthetic cadence (example only)
+
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+Unit=jarvis-doc-dev.service
+
+# Deliberately no installation stanza. Package carries this as a non-active example.

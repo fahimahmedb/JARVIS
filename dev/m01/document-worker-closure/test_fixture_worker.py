@@ -20,17 +20,26 @@ def require(x):
 
 def main():
     os.umask(0o077)
-    ref,pins=map(Path,sys.argv[1:])
+    require(len(sys.argv) in (3,4))
+    ref,pins=map(Path,sys.argv[1:3])
+    supplied=Path(sys.argv[3]).resolve() if len(sys.argv)==4 else None
     pins=json.loads(pins.read_text())
     require(pins["candidate"]==h.REVISED)
     with tempfile.TemporaryDirectory(prefix="m01-document-fixture-") as tmp:
         cwd=Path(tmp)
-        image=cwd/"app"
-        h.stage(ref.resolve(),pins,image)
-        entry=image/"fixture_worker.py"
-        entry.write_bytes((HERE/"fixture_worker.py").read_bytes())
+        image=supplied or cwd/"app"
+        if supplied is None:
+            h.stage(ref.resolve(),pins,image)
+            entry=image/"fixture_worker.py"
+            entry.write_bytes((HERE/"fixture_worker.py").read_bytes())
+        else:
+            entry=image/"fixture_worker.py"
+            require(not (image/"tests").exists() and all(h.gb((image/n).read_bytes())==oid
+                    for n,oid in pins["files"].items() if not n.startswith("tests/")))
         sys.path.insert(0,str(image))
-        f=h.document_tool_open(image/h.TEST)
+        harness=ref.resolve()/h.TEST
+        require(h.gb(harness.read_bytes())==pins["files"][h.TEST])
+        f=h.document_tool_open(harness)
         reports={}
         for case in ("execute","stop"):
             state=cwd/case
@@ -108,7 +117,7 @@ def main():
             reports[case]={"exit":code,"scheduler":result,"refusals":refusals,"receipt_sha256":receipt}
     require(not cwd.exists())
     print(json.dumps({"candidate":pins["candidate"],"device":"isolated DEV","systemd":False,"oracle":False,
-                      "private_scratch_removed":True,"worker_sha256":hashlib.sha256((HERE/"fixture_worker.py").read_bytes()).hexdigest(),
+                      "private_scratch_removed":True,"using_extracted_archive":supplied is not None,"worker_sha256":hashlib.sha256((HERE/"fixture_worker.py").read_bytes()).hexdigest(),
                       "scenarios":reports},sort_keys=True,indent=2))
 
 

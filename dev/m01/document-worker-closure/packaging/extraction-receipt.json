@@ -1,0 +1,64 @@
+{
+  "archive": "jarvis-doc-dev-rehearsal_0.0.1-1_all.deb",
+  "archive_bytes": 34124,
+  "archive_control_files": [
+    "control"
+  ],
+  "archive_installed": false,
+  "archive_sha256": "1bf3d2f106db5753d117c266f5a304211b0383231e623c6e917424322a3d9ede",
+  "candidate": "7354bf88426ca349b01f10253039593ff5230131",
+  "host_contacted": false,
+  "live_systemd": false,
+  "model_started": false,
+  "package_byte_reproducible": true,
+  "python": "3.12.16",
+  "route_created": false,
+  "schema": "JARVIS-M01-DOCUMENT-DEB-EXTRACTION/1",
+  "source_paths_exact": 14,
+  "systemd_parser": "systemd 257 (257.13-1~deb13u1)",
+  "temporary_archive_and_state_removed": true,
+  "unit_example_verify_exit": 0,
+  "worker_test": {
+    "candidate": "7354bf88426ca349b01f10253039593ff5230131",
+    "device": "isolated DEV",
+    "oracle": false,
+    "private_scratch_removed": true,
+    "scenarios": {
+      "execute": {
+        "exit": 0,
+        "receipt_sha256": "bb4cbba90743a60e16114b53db1eef48a3e897b797d0d49729b956345a5afc41",
+        "refusals": {
+          "bad-pin": "CONFIG_PIN_MISMATCH",
+          "non-fixture-repo": "SYNTHETIC_REQUEST_REQUIRED",
+          "stale-db-anchor": "DATABASE_PIN_MISMATCH",
+          "wrong-bytes-same-label": "SYNTHETIC_DOCUMENT_SET_REQUIRED",
+          "wrong-recipient-key": "TRUST_KEY_PIN_MISMATCH"
+        },
+        "scheduler": {
+          "blocked": 0,
+          "last_result": "DONE_VERIFIED",
+          "phase": "EXITED",
+          "reason": "WAKE_LIMIT",
+          "verified": 1,
+          "wake": 1
+        }
+      },
+      "stop": {
+        "exit": 0,
+        "receipt_sha256": null,
+        "refusals": {},
+        "scheduler": {
+          "blocked": 0,
+          "last_result": "STOP",
+          "phase": "EXITED",
+          "reason": "GLOBAL_STOP",
+          "verified": 0,
+          "wake": 1
+        }
+      }
+    },
+    "systemd": false,
+    "using_extracted_archive": true,
+    "worker_sha256": "75916a96c75f7b7d33be5c1126728932433663fd3fae19ee59e9befcbcc71b76"
+  }
+}
