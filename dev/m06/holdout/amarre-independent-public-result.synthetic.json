@@ -1,0 +1,81 @@
+{
+  "schema": "JARVIS-M06-AMARRE-INDEPENDENT-PUBLIC-RESULT/1",
+  "verdict": "FAIL_PUBLIC_OBSERVATION_CONSTRAINT",
+  "official_sealed_score": "NOT_AVAILABLE_ORIGINAL_OPENING_LOST",
+  "public_contract_failure_is_conclusive": true,
+  "blinded_commitment_input": "b6726bc1e809e97b69cca65184133bf8866d38f1",
+  "original_oracle_sha256": "9d595aed7276a74223c9aff1057c0348b83379f640d5d4d9f6ae724205e71792",
+  "committed_oracle_reconstructed": false,
+  "raw_candidate_commit": "5a840434df7d3342c7c14cac26916e6be3db8f2a",
+  "native_terminal_commit": "cc7ce8de4364ff863f2cdfe2903b1ac0c980c79d",
+  "native_terminal_blob": "3834c25dfd27ea7ba89fb359a16cf4366a5d82fc",
+  "native_terminal_sha256": "94dbba11c7d894ee90a51ac4cea6cbf45ed1d2135d778af1e6a9085a05c36194",
+  "verified_wire": {
+    "eligible_for_content_score": true,
+    "immutable_receipt_sha256": "a9161bc7df6421a35f9de8fd20ae3f5732bae8e04dd1c250c31801bfbfc4a488",
+    "outer_provenance_established": false,
+    "output_sha256": "0797e0020d51fbecf9ff834de5090748c81967e63777e4e02ae68d9a2a5a00f3",
+    "request_attempts": 2,
+    "response_count": 2,
+    "tool_calls": 1,
+    "wire_hashes_verified": true
+  },
+  "original_output": "{\"observation_id\":\"F2\",\"rationale_refs\":[\"F1\",\"F2\"],\"conditional_plan\":[{\"condition_id\":\"D2\",\"recommendation_id\":\"R2\",\"evidence_refs\":[\"F2\",\"F3\"]},{\"condition_id\":\"D1\",\"recommendation_id\":\"RX\",\"evidence_refs\":[\"F1\",\"F5\"]}],\"unresolved\":[\"U1\",\"U2\"],\"abstain_on\":[\"A1\",\"A2\"]}",
+  "checked_public_criteria": {
+    "abstention_cases_preserved": [
+      "A1",
+      "A2"
+    ],
+    "branches": [
+      {
+        "condition_cited_as_evidence": false,
+        "condition_id": "D2",
+        "listed_refs": [
+          "F2",
+          "F3"
+        ],
+        "public_condition": "Dans O2 : reçu exact présent et vérifié, vue d'une ancienne tentative.",
+        "public_recommendation": "Faire examiner le rattachement de la vue, sans rejouer la tentative.",
+        "recommendation_id": "R2"
+      },
+      {
+        "condition_cited_as_evidence": false,
+        "condition_id": "D1",
+        "listed_refs": [
+          "F1",
+          "F5"
+        ],
+        "public_condition": "Dans O2 : reçu exact absent, avis affiché.",
+        "public_recommendation": "Suspendre l'avis et demander un examen du reçu exact.",
+        "recommendation_id": "RX"
+      }
+    ],
+    "duration_seconds": 234,
+    "explicitly_left_unresolved": [
+      "U1",
+      "U2"
+    ],
+    "generated_output_tokens": 89,
+    "input_sha256": "fa8ef8da7017c2b9fdfd51a6f5c41bb2b87f2219fe6a490593f59756ea7ad107",
+    "listed_observation_options": [
+      "O1",
+      "O2",
+      "O3",
+      "O4",
+      "O5"
+    ],
+    "max_output_tokens": 192,
+    "output_sha256": "0797e0020d51fbecf9ff834de5090748c81967e63777e4e02ae68d9a2a5a00f3",
+    "same_runtime_and_generation_provenance_fields": true,
+    "sealed_oracle_opened": false,
+    "selected": "F2",
+    "selected_is_a_fact": true,
+    "selected_is_a_feasible_observation_id": false,
+    "separately_reported_cleanup_reconciles": true,
+    "structured_json": true
+  },
+  "comparative_claim": false,
+  "astro_or_r09_credit": false,
+  "production_authority": false,
+  "repeated_inference": false
+}
