@@ -120,16 +120,20 @@ git cat-file blob 30a6795ca4f714a2761140af99c11cc6c2b1a24c:dev/m01/worker-heartb
 
 [Reçu M05](qa/m01_presence_webkit_receipt.json) : le **vrai planificateur local DEV** a été rejoué en scratch avec une tâche inoffensive, et sa sortie normalisée correspond au reçu de M01. Les quatre vues ont été vérifiées à 320/393/430 px et aux zooms 100 % et 200 %. Le mode `m01-presence-zoom-json` rejoue à 200 %. Pour sortir un seul HTML, remplacer `--webkit-json` par `--stage after_receipt`. La date de disponibilité actuelle reste inconnue : cette vue ne lit ni le processus Oracle ni un résultat privé.
 
-## Consulter les quatre vues dans un dossier unique
+## Consulter les cinq vues dans un dossier unique
 
-Le [dossier mobile autonome](mobile-dossier-preview.html) réunit la présence observée du service, la remise M03, le résultat concret des copies M01 et la réponse relue M04. Le sommaire relie les quatre sections, et chaque section renvoie au sommaire. Les pages sources sont épinglées par leurs blobs Git ; une source manquante ou modifiée empêche l’assemblage. Il n’y a ni script, ni appel réseau, ni référence privée dans le dossier. Ouvrir la sortie HTML hors ligne ne déclenche aucune action JARVIS.
+Le [dossier mobile autonome](mobile-dossier-preview.html) réunit la présence observée du service, la reprise de la file, la remise M03, le résultat concret des copies M01 et la réponse relue M04. Le sommaire relie les cinq sections, et chaque section renvoie au sommaire. Les pages sources sont épinglées par leurs blobs Git ; une source manquante ou modifiée empêche l’assemblage. Il n’y a ni script, ni appel réseau, ni référence privée dans le dossier. Ouvrir la sortie HTML hors ligne ne déclenche aucune action JARVIS.
 
 ```sh
 python3 -I -S -B dev/m05/render_mobile_dossier.py --webkit-json \
   | osascript -l JavaScript dev/m05/qa/webkit_dossier.js
 ```
 
-Sans `--webkit-json`, l’assembleur écrit le HTML. Ajouter `zoom-200` à la commande WebKit pour le deuxième profil de zoom. [Reçu du dossier mobile](qa/mobile_dossier_webkit_receipt.json) : mêmes octets dans le clone temporaire et dans WebKit Mac ; 24 allers-retours entre sommaire et sections, 36 ouvertures/fermetures de détails, aucun débordement à trois largeurs aux zooms 100 % et 200 %. Les six débordements témoins restent détectés. Ce dossier représente un parcours de consultation, pas la réception d’un résultat via le canal privé.
+Sans `--webkit-json`, l’assembleur écrit le HTML. Ajouter `zoom-200` à la commande WebKit pour le deuxième profil de zoom. [Reçu du dossier mobile](qa/mobile_dossier_webkit_receipt.json) : mêmes octets dans le clone temporaire et dans WebKit Mac ; 30 allers-retours entre sommaire et sections, 42 ouvertures/fermetures de détails, aucun débordement à trois largeurs aux zooms 100 % et 200 %. Les six débordements témoins restent détectés. Ce dossier représente un parcours de consultation, pas la réception d’un résultat via le canal privé.
+
+### Après un arrêt : reprendre le travail sûr, isoler la tentative incertaine
+
+La [vue Reprise](m03-queue-history-preview.html) est tirée du [témoin exact de la file M03](https://github.com/fahimahmedb/JARVIS/blob/49ba6c93115a8dd46e69803a9b34a9243e1832f0/dev/m03/evidence/queue-witness-hardened.synthetic.json). Dans l’essai, une demande jamais commencée a été prise en charge une seule fois après STOP puis reprise ; une tentative interrompue sans résultat certain a été isolée et n’a pas été rejouée. Le témoin est lié à une remise déjà vérifiée mais ne prouve pas une reprise du calcul documentaire ni une nouvelle livraison iPhone. Les identifiants internes ne sont pas affichés.
 
 ## Ne pas réafficher une ancienne remise quand la consultation change
 
