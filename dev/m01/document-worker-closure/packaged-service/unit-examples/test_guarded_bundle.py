@@ -12,7 +12,7 @@ import tempfile
 
 HERE=Path(__file__).resolve().parent
 UNITS=("jarvis-advice-user-fixture.service","jarvis-advice-user-fixture.timer")
-NAME="jarvis-guarded-fixture-0.0.4-bundle.tar"
+WAKES={"1fe5bfb2565cbfcf324809ba4a162f9e3ed77a5b":"0.0.4","4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090":"0.0.5"}
 
 
 def need(ok,why="BUNDLE_INTEGRITY"):
@@ -46,7 +46,9 @@ def test(argv):
     source,pins,worker,gate,harness_file=map(lambda s:Path(s).resolve(strict=True),argv)
     h=harness(harness_file)
     raw_pins=json.loads(pins.read_text())
-    need(raw_pins["wake_commit"]=="1fe5bfb2565cbfcf324809ba4a162f9e3ed77a5b")
+    version=WAKES.get(raw_pins["wake_commit"])
+    need(version is not None and h.NAME==f"jarvis-document-wake-fixture_{version}-1_all.deb")
+    name=f"jarvis-guarded-fixture-{version}-bundle.tar"
     needed={k:v for k,v in raw_pins["files"].items() if k not in h.OVERLAY}
     units={p:(HERE/p).read_bytes() for p in UNITS}
     gate_bytes=gate.read_bytes()
@@ -63,7 +65,7 @@ def test(argv):
         files["SCOPE.json"]=(json.dumps({"schema":"JARVIS-M01-GUARDED-EXTRACT-BUNDLE/1",
             "worker":raw_pins["wake_commit"],"admission":"none; synthetic inline fixture only",
             "install":False,"service_activated":False,"model_or_network":False},sort_keys=True)+"\n").encode()
-        one=root/NAME;two=root/"second.tar"
+        one=root/name;two=root/"second.tar"
         emit(one,files);emit(two,files)
         payload=one.read_bytes()
         need(payload==two.read_bytes(),"NONREPRODUCIBLE_BUNDLE")
