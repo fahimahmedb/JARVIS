@@ -1,0 +1,13 @@
+{
+  "additional_controls": 5,
+  "owner_device_used": false,
+  "peer_fields_same_map_per_upstream": true,
+  "positive_under_shields_up_without_policy_change": true,
+  "real_tailscaled_executed": false,
+  "route_opened": false,
+  "sanitized_incident_samples_replayed": 5,
+  "stableid_encoding_mismatch_excluded_for_supported_shape": true,
+  "wire_parser_synthetic_checks": 12,
+  "tailnet_contacted": false,
+  "research_only": true
+}
