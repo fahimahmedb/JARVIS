@@ -120,16 +120,16 @@ git cat-file blob 30a6795ca4f714a2761140af99c11cc6c2b1a24c:dev/m01/worker-heartb
 
 [Reçu M05](qa/m01_presence_webkit_receipt.json) : le **vrai planificateur local DEV** a été rejoué en scratch avec une tâche inoffensive, et sa sortie normalisée correspond au reçu de M01. Les quatre vues ont été vérifiées à 320/393/430 px et aux zooms 100 % et 200 %. Le mode `m01-presence-zoom-json` rejoue à 200 %. Pour sortir un seul HTML, remplacer `--webkit-json` par `--stage after_receipt`. La date de disponibilité actuelle reste inconnue : cette vue ne lit ni le processus Oracle ni un résultat privé.
 
-## Consulter les cinq vues dans un dossier unique
+## Consulter les six vues dans un dossier unique
 
-Le [dossier mobile autonome](mobile-dossier-preview.html) réunit la présence observée du service, la reprise de la file, la remise M03, le résultat concret des copies M01 et la réponse relue M04. Le sommaire relie les cinq sections, et chaque section renvoie au sommaire. Les pages sources sont épinglées par leurs blobs Git ; une source manquante ou modifiée empêche l’assemblage. Il n’y a ni script, ni appel réseau, ni référence privée dans le dossier. Ouvrir la sortie HTML hors ligne ne déclenche aucune action JARVIS.
+Le [dossier mobile autonome](mobile-dossier-preview.html) réunit la présence observée du service, la reprise de la file, la remise M03, le résultat concret des copies M01, une recherche sans occurrence et la réponse relue M04. Le sommaire relie les six sections, et chaque section renvoie au sommaire. Les pages sources sont épinglées par leurs blobs Git ; une source manquante ou modifiée empêche l’assemblage. Il n’y a ni script, ni appel réseau, ni référence privée dans le dossier. Ouvrir la sortie HTML hors ligne ne déclenche aucune action JARVIS.
 
 ```sh
 python3 -I -S -B dev/m05/render_mobile_dossier.py --webkit-json \
   | osascript -l JavaScript dev/m05/qa/webkit_dossier.js
 ```
 
-Sans `--webkit-json`, l’assembleur écrit le HTML. Ajouter `zoom-200` à la commande WebKit pour le deuxième profil de zoom. [Reçu du dossier mobile](qa/mobile_dossier_webkit_receipt.json) : mêmes octets dans le clone temporaire et dans WebKit Mac ; 30 allers-retours entre sommaire et sections, 42 ouvertures/fermetures de détails, aucun débordement à trois largeurs aux zooms 100 % et 200 %. Les six débordements témoins restent détectés. Ce dossier représente un parcours de consultation, pas la réception d’un résultat via le canal privé.
+Sans `--webkit-json`, l’assembleur écrit le HTML. Ajouter `zoom-200` à la commande WebKit pour le deuxième profil de zoom. [Reçu du dossier mobile](qa/mobile_dossier_webkit_receipt.json) : mêmes octets dans le clone temporaire et dans WebKit Mac ; 36 allers-retours entre sommaire et sections, 48 ouvertures/fermetures de détails, aucun débordement à trois largeurs aux zooms 100 % et 200 %. Les six débordements témoins restent détectés. Ce dossier représente un parcours de consultation, pas la réception d’un résultat via le canal privé.
 
 ### Après un arrêt : reprendre le travail sûr, isoler la tentative incertaine
 
@@ -142,10 +142,22 @@ Le [composant de présentation](delivery_presenter.js) efface la remise au débu
 Ce composant ne surveille aucun serveur et n’accorde aucun droit. C’est le futur canal authentifié qui doit fournir une remise déjà vérifiée et l’identité attendue, et rejeter les états périmés en amont. L’affichage seul ne rend ni un service disponible ni une preuve actuelle sur l’appareil.
 
 ```sh
-BLOB=8e5b20e68aa30a414ec29b08d9ff44b68a5fed65
+BLOB=82d08f2af0807c1263864eb55cafeff0408a4276
 GIT_NO_LAZY_FETCH=1 git cat-file blob "$BLOB" \
   | python3 -I -S -B -c 'import json,sys; print(json.dumps({"source":sys.stdin.read(),"git_blob":sys.argv[1]}))' "$BLOB" \
   | osascript -l JavaScript dev/m05/qa/webkit_delivery_presenter.js
 ```
 
-[Reçu des tests de présentation](qa/delivery_presenter_webkit_receipt.json) : 120 vérifications de comportement, sur trois largeurs CSS et deux zooms, plus six expirations observées via le vrai minuteur WebKit avec un délai court de recette. Une version modifiée du composant est refusée avant exécution. Ajouter `zoom-200` à la commande WebKit pour la deuxième série. Les événements testés en DEV Mac ne remplacent pas une recette Safari iOS sur le vrai canal privé.
+[Reçu des tests de présentation](qa/delivery_presenter_webkit_receipt.json) : 186 vérifications de comportement, sur trois largeurs CSS et deux zooms, plus six expirations observées via le vrai minuteur WebKit avec un délai court de recette. Le banc exige le blob exact avant exécution. Ajouter `zoom-200` à la commande WebKit pour la deuxième série. Les événements testés en DEV Mac ne remplacent pas une recette Safari iOS sur le vrai canal privé.
+
+## Zéro occurrence n'est ni une panne, ni une mission terminée
+
+La [vue historique](m03-literal-absence-preview.html) affiche uniquement le [reçu M03 épinglé](https://github.com/fahimahmedb/JARVIS/blob/dc04f315693314ac622bfbeaa55f5cfb65731a20/dev/m03/evidence/literal-absence.synthetic.json) : 3 pièces, 3 recherches couvertes, 0 occurrence. Cela ne conclut rien sur le reste du dossier. Les identifiants, empreintes et causes techniques restent hors de l’écran. Un état `DEV_NEGATIVE_WITHHELD` se traduit par « Lecture suspendue » sans chiffres ni détail ; un ancien reçu joint au message ne change rien au masquage.
+
+```sh
+git cat-file blob dc04f315693314ac622bfbeaa55f5cfb65731a20:dev/m03/evidence/literal-absence.synthetic.json \
+  | python3 -I -S -B dev/m05/render_m03_literal_absence.py --mode history \
+      --receipt-sha256 9c1e6236286ba9358a68ccaab5c62cfc8e5120ee5caff12e4228863d4159ce7c
+```
+
+Le composant de présentation distingue `kind: literal_absence` d’une remise : le prochain affichage attend séparément le type, l’identité et le SHA du rapport, ainsi que l’époque STOP. Il refuse un compte non nul présenté comme un zéro, un pin différent et une réponse arrivée après l'arrêt. Dans le banc Mac, 31 états par profil sont exercés (6 profils), et 6 expirations réelles effacent le résultat sans interaction. La preuve ne qualifie pas un état réel ni le canal privé.
