@@ -1,0 +1,26 @@
+{
+  "attempts": 1,
+  "base": "c716ec12069924eedb0c90ed13ea1154d691d6c4",
+  "facts": [
+    "FAIL",
+    "PASS"
+  ],
+  "generation": 1,
+  "iphone": false,
+  "leases": 1,
+  "mandate": "9f200a97bd3ec0813edf5fa119296fa4509384fb",
+  "missing_question_wrong_scope_and_renewed_read_withheld": true,
+  "native_receipt_unchanged": true,
+  "oracle": false,
+  "question_expired_after_projection_withheld": true,
+  "question_is_not_a_read_grant": true,
+  "receipt_sha256": "96c509ec645b0b1ab5811fa78738bade998f781c132437afa8ef1ed6da316197",
+  "route": false,
+  "schema": "JARVIS-M03-SIGNED-SCOPED-QUESTION-DEV/1",
+  "scope": "SYNTHETIC_EXPLICIT_QUESTION_ONLY",
+  "scope_consumer": "ea5940544e72c3188f0213eaf533cccd366c8b40",
+  "source_removed_before_view": true,
+  "task_id": "9b6a464964a08afea6f383da7edf98b1822485c217b823345c4b9eda0eb54ad8",
+  "tool": "git.source",
+  "view": "RECONCILIER_LES_RESULTATS_CONSIGNES"
+}
