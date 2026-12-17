@@ -1,0 +1,44 @@
+diff --git a/apps/desktop/src/app/shell/m05-consultation-summary.ts b/apps/desktop/src/app/shell/m05-consultation-summary.ts
+index 920e255b6fe025a6c6880050775bdf6d9957e330..762346a31754d5ec3eea62209a8bb2a4055f6cdb 100644
+--- a/apps/desktop/src/app/shell/m05-consultation-summary.ts
++++ b/apps/desktop/src/app/shell/m05-consultation-summary.ts
+@@ -317,10 +317,11 @@
+   if (d.kind !== 'reported') return null
+   return JSON.stringify([snapshot.scope, snapshot.document_sha256, d.commit, d.sourceBlob, d.sourceSha256, documentFingerprint])
+ }
+-export function receiveConsultation(current: ConsultationPresentation, next: ConsultationView): ConsultationPresentation {
+-  const openKey = current.openKey === VIEW_ONLY ? null : next.kind === 'loading' ? current.openKey
+-    : next.kind === 'ready' && disclosureIdentity(next) === current.openKey ? current.openKey : null
+-  return { view: next, openKey }
++export function receiveConsultation(_current: ConsultationPresentation, next: ConsultationView): ConsultationPresentation {
++  // The R3 read envelope does not attest continuity of the controller attempt.
++  // Equal document bytes are not that attestation. Require a fresh gesture for
++  // raw detail after every read, without withholding the authorised summary.
++  return { view: next, openKey: null }
+ }
+ export function isProofOpen(current: ConsultationPresentation): boolean {
+   return current.view.kind === 'ready' && current.openKey !== null && current.openKey === disclosureIdentity(current.view)
+diff --git a/apps/desktop/src/app/shell/m05-consultation-view.test.tsx b/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
+index 5a01cd6f5290f0c82a456b4a774a2434b1387295..45ded22c7ba976ec5c71baa2beb79953a78dc144 100644
+--- a/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
++++ b/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
+@@ -310,7 +310,7 @@
+     rawHidden()
+   })
+ 
+-  it('preserves disclosure preference only for a continuous successful read of the same proof', async () => {
++  it('uses a fresh raw-detail gesture after re-reading identical bytes', async () => {
+     await mountReady()
+     openRaw()
+     const pending = deferred()
+@@ -318,7 +318,9 @@
+     fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+     cleared()
+     await act(async () => { pending.resolve(reply()); await pending.promise })
+-    await waitFor(() => expect(screen.queryByLabelText(projectionLabel)).not.toBeNull())
++    await waitFor(visible)
++    rawHidden()
++    openRaw()
+     expect(JSON.parse(screen.getByLabelText(projectionLabel).textContent!)).toEqual(projection)
+     // A delayed timer callback must not restore the previously opened proof.
+     const expired = deferred()
