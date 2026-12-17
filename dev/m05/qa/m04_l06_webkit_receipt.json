@@ -1,0 +1,336 @@
+{
+  "scope": "DEV desktop WebKit view of exact historical L06 reviewed answers. Private resolution mode and source lines are not rendered. No new analysis, source access, mobile login or production delivery.",
+  "m04_code_commit": "2f8b24e16aae84b5c26b90e62ad5777cb8cf7d33",
+  "independently_replayed": "Called upstream answer() with the actual pinned redacted report and reviewed note in memory. Socket and subprocess audit events denied. Neither originals nor the private-reference mode were used.",
+  "canonical_answer_sha256_including_final_lf": "e7860b275555a6087e925fe90eb913b28286375d80aff49ca71439813e22576e",
+  "html_blob": "88393fff0e2957ef65b03ba1c317d76577509506",
+  "python_test_groups": 3,
+  "normal": [
+    {
+      "name": "l06",
+      "width": 320,
+      "result": {
+        "h1": "Ce que prouve la revue du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": true,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 46,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "l06",
+      "width": 393,
+      "result": {
+        "h1": "Ce que prouve la revue du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": true,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "l06",
+      "width": 430,
+      "result": {
+        "h1": "Ce que prouve la revue du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": true,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ],
+  "zoom200": [
+    {
+      "name": "l06",
+      "width": 320,
+      "result": {
+        "h1": "Ce que prouve la revue du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": true,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 92,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "l06",
+      "width": 393,
+      "result": {
+        "h1": "Ce que prouve la revue du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": true,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 68,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "l06",
+      "width": 430,
+      "result": {
+        "h1": "Ce que prouve la revue du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            null
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": true,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 2,
+        "cycle": true,
+        "minH": 68,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ]
+}
