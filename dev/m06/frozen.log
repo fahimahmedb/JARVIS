@@ -1,0 +1,7 @@
+VERIFIED_GIT_BLOBS 33 M03_BASE=372bf191360f171703d4cae08b22d6dcaf26e5cf
+Python 3.12.16 SQLite 3.55.0
+M06_ARCHIVE=5628e5a191f87c62e1f0fa4accf992eaf667e97e
+M04_PLAN=0aa4a0ac126fe08a767508fb2ff368b5562ac0b2
+{"authority_granted":false,"bounds":[[4,4],[3,3],[0,0],[7,7]],"comparisons":["paths","blobs","queries","bounds","references","LF lines"],"manual_result_sha256":"5f19b55215fec72e84eb2d0349c26cca04bbc916e1710ccca50704aff4d0b906","manual_review":"NO_INDEPENDENT_REVIEW","mission_qualified":false,"plan_sha256":"b13d38134aa8a27f6d696d837b360e6a0c0a6cbd4296bb0e43557af9bf88b357","refused":["same counts with changed line","other attempt"],"replay_allowed":false,"service_review":"DEV_TEXT_REVIEWED","status":"DEV_FROZEN_AND_RECOVERED_FINDINGS_MATCH"}
+GIT_BLOBS_UNCHANGED 33
+TEMPORARY_FIXTURES_REMOVED
