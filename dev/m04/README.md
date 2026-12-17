@@ -2,6 +2,14 @@
 
 **Nouveau parcours utilisable sans modèle, service ni GitHub distant.** Le [pilote manuel existant](../../jarvis/owner_document.py) accepte maintenant `--minimum-contents N` sur checkout local ou capture figée. Pour chaque expression `--find`, il dénombre des **contenus distincts** et donne les références exactes à relire. Deux copies identiques comptent pour un seul contenu. Une mention, même répétée dans deux contenus, ne prouve ni le sens de la phrase ni l'indépendance des sources.
 
+## Reprendre la même demande sans ressaisir la sélection
+
+```sh
+python3 -B -S -m dev.m04.run_plan
+```
+
+[Demande hors ligne figée et reçu](PLAN.md) : le SHA‑256 attendu de la demande vérifie son périmètre avant la lecture. Le reçu ne contient pas les extraits. Voir aussi la [relecture M04 de l’observation supplémentaire M02](M02-CROSS-CHECK.md), dont le résultat ne modifie aucun reçu initial.
+
 ## Lire un résultat en français
 
 ```sh

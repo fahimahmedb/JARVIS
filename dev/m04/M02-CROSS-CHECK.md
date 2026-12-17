@@ -1,0 +1,9 @@
+# M04 | Relecture de l’observation suivante M02
+
+**Jugement indépendant :** la vérification proposée est correcte sur cette fixture, et une seule suffit. Il ne faut pas rouvrir ni remplacer le reçu d’origine.
+
+- [Export M03](https://github.com/fahimahmedb/JARVIS/blob/372bf191360f171703d4cae08b22d6dcaf26e5cf/evidence/dot/m03-service-20261217/terminal.json) : SHA‑256 recalculé `2c3c0960e7eadf148be9187f9eb0bd24c5661aeb2c932c11bea6c6b0a82369be`. Les deux chemins positifs pour `alpha` ont exactement le même blob et le même SHA‑256. Le seul contenu distinct non interrogé pour ce libellé est `brief.txt`.
+- À partir du [producteur M03 figé](https://github.com/fahimahmedb/JARVIS/blob/372bf191360f171703d4cae08b22d6dcaf26e5cf/tools/m03_document_cycle_dev.py), reconstitution **sans exécuter le producteur**, par lecture de la seule expression AST du document synthétique. 80 octets, blob `82111b85fcefb68ddc4f6411cb77e7bf31cecb0f`, SHA‑256 `675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010`, conformes à l’export.
+- Comptage M04 indépendant, une ligne comptée au plus une fois : **0** ligne contenant `alpha` dans ces octets. L’ancien intervalle de **1 à 2** contenus devient **1 à 1**, au-dessous du seuil de 2. Contrôle croisé du vrai module [M02](https://github.com/fahimahmedb/JARVIS/blob/a2826481ec392f15b5bbe24f2e48c060c260df09/tools/m02_d04_next_observation.py) avec l’export exact : il choisit le même chemin, trouve le même résultat et refuse toute substitution essayée avec des octets différents de longueur identique.
+
+Ce résultat porte sur un libellé exact dans un fichier synthétique, pas sur une proposition, un nouveau tour M03 ou la validité présente d’un mandat. C’est une relecture technique distincte ; ni le reçu de M06 d’origine, ni SQLite, ni le dépôt canonique ne sont modifiés. On ne déduit aucune nouvelle autorisation.
