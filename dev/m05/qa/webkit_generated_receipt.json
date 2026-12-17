@@ -1,0 +1,295 @@
+{
+  "scope": "DEV synthetic fixtures only. Desktop macOS WKWebView, not iOS or production.",
+  "source": "Generated afresh using the four modes of the pinned local preview with the unmodified manifest; not the historical HTML snapshots.",
+  "transport": "Cloud transient checkout: python3 -I -S -B dev/m05/qa/webkit_generated.py --emit. WebKit on macOS: webkit_macos.js generated-json via stdin, no fixture written to disk by the harness.",
+  "profiles_css_px": [
+    [
+      320,
+      568
+    ],
+    [
+      393,
+      852
+    ],
+    [
+      430,
+      932
+    ]
+  ],
+  "checks_summary": {
+    "synthetic_render_passes": 12,
+    "summary_open_close_cycles": 27,
+    "overflow_controls_detected": 3,
+    "shortest_summary_height_css_px": 46,
+    "prepared_package_or_production": false
+  },
+  "verified_inputs": {
+    "tournee": "b1400b5a7985be7af3df8cc98ef8e07016ef553e",
+    "mission": "ffdd670a25b1a941951a9f96f2279a71dca20b4f",
+    "comparaison": "31b6790d07469d3303e65d8fdda3c0febccb15de",
+    "copie": "8176cdad0eb6c347bcf44f9c28aba4244f47783b"
+  },
+  "invalid_inputs": [
+    {
+      "case": "missing view",
+      "outcome": "rejected before opening WebKit view",
+      "reason": "Four generated fixtures required."
+    },
+    {
+      "case": "changed fixture, original checksum",
+      "outcome": "rejected before opening WebKit view",
+      "reason": "Generated fixture rejected: mission"
+    }
+  ],
+  "pinned_baseline": {
+    "positive": 8,
+    "overflow_controls_detected": 2
+  },
+  "limits": [
+    "Not Safari iOS nor a device simulator.",
+    "No physical touch, keyboard, VoiceOver or screenshot.",
+    "No R3 build, live/private channel, or production."
+  ],
+  "rows": [
+    {
+      "name": "tournee",
+      "width": 320,
+      "result": {
+        "h1": "Passage autonome de cinq demandes",
+        "viewport": 320,
+        "before": 320,
+        "toggles": 6,
+        "cycle": true,
+        "minH": 46,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "tournee",
+      "width": 393,
+      "result": {
+        "h1": "Passage autonome de cinq demandes",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 6,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "tournee",
+      "width": 430,
+      "result": {
+        "h1": "Passage autonome de cinq demandes",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 6,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "mission",
+      "width": 320,
+      "result": {
+        "h1": "Lecture documentaire",
+        "viewport": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "mission",
+      "width": 393,
+      "result": {
+        "h1": "Lecture documentaire",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "mission",
+      "width": 430,
+      "result": {
+        "h1": "Lecture documentaire",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "comparaison",
+      "width": 320,
+      "result": {
+        "h1": "Comparaison documentaire",
+        "viewport": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 288,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "comparaison",
+      "width": 393,
+      "result": {
+        "h1": "Comparaison documentaire",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 361,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "comparaison",
+      "width": 430,
+      "result": {
+        "h1": "Comparaison documentaire",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 398,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copie",
+      "width": 320,
+      "result": {
+        "h1": "Lire le résultat d’une copie vérifiée",
+        "viewport": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copie",
+      "width": 393,
+      "result": {
+        "h1": "Lire le résultat d’une copie vérifiée",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copie",
+      "width": 430,
+      "result": {
+        "h1": "Lire le résultat d’une copie vérifiée",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "viewport": 320,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "viewport": 393,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "viewport": 430,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ]
+}
