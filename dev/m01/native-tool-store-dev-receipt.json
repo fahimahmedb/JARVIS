@@ -1,0 +1,84 @@
+{
+  "exact_ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c",
+  "oracle_used": false,
+  "real_mission": false,
+  "results": [
+    {
+      "case": "green",
+      "fixture_store_id": "f0ffa26a23dfde55f8b50cd7c59c835a99ebd078015fbdaaa0bce506670cbd3c",
+      "model_used": false,
+      "native": [
+        {
+          "final_equals_tool_result": true,
+          "fixture_sha256": "f576bcafc26d2ad92be326e84484983ced1570b01f8e09501507cecb91694fb8",
+          "generation": 1,
+          "scope": "tool canary observations only",
+          "status": "SYNTHETIC_CAUSAL_EXCHANGE",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "tool_calls": 1,
+          "wire_calls": 2,
+          "wire_sha256": [
+            [
+              "a3f54168cf6b2dcd76cf803819dd3bced99657bf2e49696aa1282b2b71d3ced3",
+              "91b11bf54ab8a6461bba3d8fa1200614647e3b5abdb10fcafc9274d13269e4ee"
+            ],
+            [
+              "7fc387bed99b8f231c1e95d7f9ce893a5f85723148c6f5fb7518afbd0c214f82",
+              "913b5b8cd33a512ce00fa7733c3381cadba7b8d0c8333ddc34e275144bf54f02"
+            ]
+          ]
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 1,
+      "separate_process_session": true,
+      "worker_result": "DONE_VERIFIED"
+    },
+    {
+      "case": "stop",
+      "fixture_store_id": "01179587451016bdfbf023d70b2cbec675293bc403da7b618946158154b0dafd",
+      "model_used": false,
+      "native": [],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 0,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 0,
+      "separate_process_session": true,
+      "worker_result": "STOP"
+    },
+    {
+      "case": "forged",
+      "fixture_store_id": "5152fdf9e8b70eecaf182654bf1451d4a00158d0fc34e73d7dfc1a6c942fb0e1",
+      "model_used": false,
+      "native": [
+        {
+          "generation": 1,
+          "native_tool_calls": 1,
+          "native_wire_calls": 2,
+          "status": "REFUSED_FORGED_TOOL_RESULT",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01"
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 0,
+      "separate_process_session": true,
+      "worker_result": "BLOCK"
+    }
+  ],
+  "scope": "DEV actual Store, scheduler and Hermes; simulated provider only",
+  "service_installed": false,
+  "code_commit": "6e902f8c2ea6c18e79c2e922bd46e9ff9de5d230",
+  "worker_commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "tool_adaptor_commit": "46e71f3d5e6b2ca2c8c00ef6db1a56d4b2fde5b6",
+  "python": "3.14.9",
+  "network": "IP sockets blocked; MockTransport only",
+  "notes": "Three independent temporary Stores intentionally use the same synthetic task bytes; fixture_store_id disambiguates the cases. A DONE_VERIFIED is a local ticket receipt, never live Qwen or user delivery."
+}
