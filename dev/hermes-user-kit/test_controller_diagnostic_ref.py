@@ -35,10 +35,11 @@ class ReferenceTests(unittest.TestCase):
             verified_text_reference(received + b"\n")
 
     def test_native_hermes_mock_does_not_promote_model(self):
-        received = Path(__file__).with_name("native-tool-mock-oracle-arm-20261217.json").read_bytes()
+        received = Path(__file__).with_name("native-tool-mock-causal-20261217.json").read_bytes()
         ref = verified_hermes_mock_reference(received)
         self.assertEqual(ref["evidence_kind"], "PINNED_NATIVE_HERMES_TOOL_WITH_MOCK_PROVIDER")
         self.assertTrue(ref["hermes_tool_handler_observed"])
+        self.assertTrue(ref["stale_or_forged_result_refused"])
         self.assertFalse(ref["model_executed"])
         self.assertFalse(ref["tool_cycle_validated_on_oracle"])
         self.assertFalse(ref["eligible_as_mission_result"])
