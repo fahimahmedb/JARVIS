@@ -131,6 +131,7 @@ class Store:
         self._scope_closed = False
         self._scope_invalid = False
         self._scope_tx_active = False
+        self._scope_tx_cookie = None
         self.db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         try:
@@ -218,6 +219,8 @@ class Store:
         with self._scope_gate:
             self.db.execute("BEGIN IMMEDIATE")
             self._scope_tx_active = True
+            # A local publication/citation scope must end with this exact transaction.
+            self._scope_tx_cookie = object()
             try:
                 yield
                 self.db.execute("COMMIT")
@@ -225,6 +228,7 @@ class Store:
                 self.db.execute("ROLLBACK")
                 raise
             finally:
+                self._scope_tx_cookie = None
                 self._scope_tx_active = False
 
     def event(self, kind, task_id=None, **detail):

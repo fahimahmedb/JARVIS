@@ -1,0 +1,176 @@
+"""M03 server-side release seam for a V2 private M04 companion.
+
+Composes the existing signed document receipt and private checkpoint without
+changing either schema, opening a second writer, or creating execution or
+delivery authority. Nothing here may be populated from browser-controlled
+pins. A caller holds its recipient authority and Store.tx() through the
+one-shot local handoff, or repeats this read under a fresh fence.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import os
+from pathlib import Path
+import stat
+from typing import Callable
+
+from dev.m04.bound_advice_checkpoint import MAX_CHECKPOINT_BYTES, recover_session
+from dev.m04.bound_tool_advice import hex64
+from .authorized_documents import AuthorizedDocuments, validate_receipt, validate_row
+from .core import Refusal, Store, canonical
+from .model import strict_json
+
+BOUND = "BOUND_M04_ADVICE"
+COUNT_ONLY = "COUNT_ONLY"
+_NO_RESULT = "DOCUMENT_RESULT_NOT_AVAILABLE"
+_MAX_PINS = 4096
+
+
+@dataclass(frozen=True)
+class AdviceReadback:
+    """Trusted in-process result, not a wire format or a receipt."""
+    readback: dict = field(repr=False)
+    advice: dict | None
+    status: str
+    resolve: Callable | None = field(repr=False)
+    version: str | None = field(repr=False)
+
+
+def _identity(st):
+    return st.st_dev, st.st_ino, st.st_size, st.st_ctime_ns, st.st_mtime_ns
+
+
+def _read_private(fd, name, maximum):
+    with os.fdopen(os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
+                           dir_fd=fd), "rb") as src:
+        before = os.fstat(src.fileno())
+        if (not stat.S_ISREG(before.st_mode) or before.st_uid != os.geteuid()
+                or before.st_nlink != 1 or before.st_mode & 0o077
+                or not 1 <= before.st_size <= maximum):
+            raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_UNAVAILABLE")
+        raw = src.read(maximum+1)
+        if (len(raw) != before.st_size or _identity(before) != _identity(os.fstat(src.fileno()))
+                or _identity(before) != _identity(os.stat(name, dir_fd=fd, follow_symlinks=False))):
+            raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_UNAVAILABLE")
+        return raw
+
+
+def _checkpoint(directory):
+    # Fixed local files in the *existing* private M04 checkpoint location.
+    # No path from a request, model, proof body or URL is admitted here.
+    p = Path(directory)
+    if not p.is_absolute() or p.resolve(strict=True) != p:
+        raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_UNAVAILABLE")
+    fd = os.open(p, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        st = os.fstat(fd)
+        observed = p.lstat()
+        if (st.st_uid != os.geteuid() or st.st_mode & 0o077
+                or (st.st_dev, st.st_ino) != (observed.st_dev, observed.st_ino)):
+            raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_UNAVAILABLE")
+        private = _read_private(fd, "sealed-checkpoint", MAX_CHECKPOINT_BYTES)
+        evidence = _read_private(fd, "controller-pins", _MAX_PINS)
+        sidecar = strict_json(evidence.decode("utf-8"))
+        if canonical(sidecar).encode("utf-8") != evidence or type(sidecar) is not dict:
+            raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_UNAVAILABLE")
+        return private, sidecar
+    finally:
+        os.close(fd)
+
+
+def advice_for_current(controller, view_store, fence_store, *, signed_read, current_readback,
+                       checkpoint_dir, may_release):
+    """Use private V2 bytes only on the current, independently verified attempt.
+
+    current_readback is the already-obtained M03 public shape. Recheck it using
+    the real reader; never trust its metric values as a subject or advice.
+    A count remains a count if its optional companion is torn, absent or
+    out of scope. An old resolver never regains authority after the fence.
+    """
+    if (type(controller) is not AuthorizedDocuments or type(view_store) is not Store
+            or type(fence_store) is not Store or fence_store.db is view_store.db
+            or not callable(may_release)):
+        raise Refusal(_NO_RESULT)
+    token = fence_store._scope_tx_cookie
+    if token is None:
+        raise Refusal(_NO_RESULT)
+    controller.assert_store(fence_store)
+    controller.assert_store(view_store)
+
+    def alive():
+        try:
+            if (fence_store._scope_tx_cookie is not token or not fence_store.db.in_transaction
+                    or view_store.db.in_transaction or may_release() is not True):
+                return False
+            controller.assert_store(fence_store)
+            controller.assert_store(view_store)
+            return True
+        except Exception:
+            return False
+
+    def current():
+        if not alive():
+            raise Refusal(_NO_RESULT)
+        now = controller.read_result(view_store, signed_read)
+        if not alive() or type(current_readback) is not dict or canonical(now) != canonical(current_readback):
+            raise Refusal(_NO_RESULT)
+        return now
+
+    def finish_check():
+        if not alive():
+            raise Refusal(_NO_RESULT)
+        controller.check_wire(signed_read, "read")
+        if not alive():
+            raise Refusal(_NO_RESULT)
+
+    verified = current()
+    task_id = controller.task_id
+    row = fence_store.db.execute("""SELECT t.*,p.stopped AS project_stop,c.stopped AS global_stop,
+                    r.generation AS receipt_generation,r.evidence AS private_receipt
+           FROM tasks t JOIN projects p ON t.project=p.id CROSS JOIN control c
+           JOIN receipts r ON r.task_id=t.id WHERE t.id=? AND c.id=1""", (task_id,)).fetchone()
+    if (row is None or row["project_stop"] or row["global_stop"] or row["status"] != "DONE_VERIFIED"
+            or row["receipt_generation"] != row["generation"]):
+        raise Refusal(_NO_RESULT)
+    request = validate_row(row, fence_store.provenance(task_id))
+    receipt = strict_json(row["private_receipt"])
+    validate_receipt(receipt, row, request)
+    if (verified["task_id"] != task_id or verified["receipt_sha256"] != receipt["receipt_sha256"]
+            or canonical(verified["result"]) != canonical(receipt["result"])):
+        raise Refusal(_NO_RESULT)
+    # The receipt, not a sidecar, supplies the independently proven identity.
+    facts = dict(trusted_lease=receipt["lease"],
+                 trusted_observation_sha256=receipt["observation_sha256"],
+                 trusted_receipt_sha256=receipt["receipt_sha256"])
+    def read_fenced_snapshot():
+        # The receipt is frozen by this Store reservation. Refresh current
+        # recipient authority (including expiry), not the document or worker.
+        finish_check()
+        return verified
+
+    projected = select = version = None
+    try:
+        raw, side = _checkpoint(checkpoint_dir)
+        if (set(side) != {*facts, "trusted_companion_sha256"}
+                or any(canonical(side[k]) != canonical(v) for k,v in facts.items())
+                or not hex64(side["trusted_companion_sha256"])):
+            raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_SCOPE")
+        version = side["trusted_companion_sha256"]
+        args = {**facts,"trusted_companion_sha256":version,"may_release":alive}
+        projected, select = recover_session(raw,read_current_result=read_fenced_snapshot,**args)
+    except (Refusal, OSError, ValueError, TypeError, RecursionError):
+        # This is not a negative decision, missing evidence is just missing.
+        projected = select = version = None
+
+    finish_check()   # A revoked or expired recipient cannot keep just the counts.
+    if select is None:
+        return AdviceReadback(verified,None,COUNT_ONLY,None,None)
+
+    def resolve(source, line):
+        # The selector refreshes authentication and matches the original
+        # snapshot around lookup, with alive() bound to the exact fence.
+        if not alive():
+            raise Refusal(_NO_RESULT)
+        return select(source,line)
+
+    return AdviceReadback(verified,projected,BOUND,resolve,version)

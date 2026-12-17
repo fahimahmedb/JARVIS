@@ -1,0 +1,38 @@
+"""An explicitly different, evidence-bearing L06 DEV fixture, never the real plan."""
+from dev.m04.bound_tool_advice import CHALLENGE,DELIVERY,LOG,PREFIX,SFD,TOOLS
+from dev.m04.l06_representative_fixture import TERMS
+from dev.m04.run_dossier import material,PATHS,SIZES,_prepare
+from jarvis.core import canonical,digest
+
+
+def make(root, *, mode="nominal"):
+    if mode not in ("nominal","contradiction","copy","missing"):
+        raise ValueError("fixture mode")
+    raw=material()
+    sections={
+        SFD:[dict(stage="PLAN",tool=t,value="SPECIFIE") for t in TOOLS],
+        DELIVERY:[dict(stage="DELIVERY",tool=t,value="DECLARATION_DU_LOT") for t in TOOLS],
+        LOG:[dict(stage="TEST",tool=t,value="PASS",execution="journal_fixture") for t in TOOLS],
+    }
+    if mode in ("contradiction","copy"):
+        sections[CHALLENGE]=[dict(stage="TEST",tool="git.source",
+            value="FAIL" if mode=="contradiction" else "PASS",
+            execution="reprise_autre" if mode=="contradiction" else "journal_fixture")]
+    if mode=="missing":
+        del sections[SFD]
+    for path,rows in sections.items():
+        new=b"".join(PREFIX+canonical(r).encode()+b"\n" for r in rows)
+        if path==CHALLENGE:
+            # Keep the same single requested literal as the original synthetic
+            # ETAT marker; the decision must change without changing counters.
+            new+=b"L06 texte fictif sans autorite.\n"
+        size=SIZES[PATHS.index(path)]
+        if len(new)>size:
+            raise ValueError("fixture marker exceeds planned size")
+        raw[path]=new+b" "*(size-len(new))
+    repo,commit,rows=_prepare(root,raw)
+    request=dict(owner="fixture-owner",recipient="fixture-recipient",repository="fixture/l06-advice",commit=commit,
+                 task_id=digest(canonical([mode,commit]).encode()),
+                 files=[dict(path=x["path"],blob_oid=x["blob_oid"],sha256=x["sha256"],terms=list(terms))
+                        for x,terms in zip(rows,TERMS,strict=True)])
+    return repo,request,tuple(map(len,raw.values()))
