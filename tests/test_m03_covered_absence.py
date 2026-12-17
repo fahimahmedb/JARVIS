@@ -1,14 +1,15 @@
 """One covered negative remains an observation, never a successful task."""
-import json
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from jarvis.core import Store, Refusal, canonical
+from jarvis.core import Store, Refusal, canonical, digest
 from jarvis import m06_review
 from jarvis.document_service import (_Attempt, read_fixture_receipt, read_negative_observation,
-                                     _NEGATIVE_EVENT, _NEGATIVE_REASON)
+                                     _NEGATIVE_EVENT, _NEGATIVE_REASON, fixture_order_queue_sha)
+from jarvis.supervisor import Supervisor
 from tools.m03_document_cycle_dev import A, B, C, Scenario
 
 
@@ -50,6 +51,41 @@ class CoveredAbsence(unittest.TestCase):
                 read_negative_observation(second,self.s.task,expected_report_sha256="0"*64)
             with self.assertRaises(Refusal):
                 read_fixture_receipt(second,self.s.task,expected_anchor=report["report_sha256"])
+
+    def test_genuine_reserved_queue_retains_negative_and_no_success(self):
+        self.s.auth=self.s.authorize(queries={x:[self.missing] for x in (A,B,C)})
+        order=replace(self.s.order(),require_queued=True)
+        contract=fixture_order_queue_sha(order)
+        db=self.s.db.with_name("reserved.sqlite")
+        cache=self.s.cache.with_name("reserved-cache");cache.mkdir()
+        with Store(db,cache,create=True) as queue:
+            supervisor=Supervisor(queue,[self.s.memory])
+            accepted=supervisor.admit_next(_allowed_projects=(order.project,),_available=("local",),
+                     _fixture_eligible=frozenset({order.task_id}),_fixture_reservations={order.task_id:contract})
+            self.assertEqual(accepted["task_id"],order.task_id)
+            r=supervisor.cycle(fixture_mission=order)
+            report=r["document_observation"]
+            self.assertEqual(r["execution"]["reason"],_NEGATIVE_REASON)
+            self.assertEqual(report["queue_contract_sha256"],contract)
+            self.assertFalse(queue.status()["receipts"])
+            self.assertIsNone(queue.claim("no-replay"))
+        with Store(db,cache) as reopened:
+            self.assertEqual(read_negative_observation(reopened,order.task_id,
+                    expected_report_sha256=report["report_sha256"]),report)
+
+    def test_rewritten_origin_in_a_copy_refuses_negative_readback(self):
+        report=self.absence()["document_observation"]
+        path=self.s.db.with_name("altered.sqlite")
+        self.s.store.backup(path)
+        with Store(path,self.s.cache) as second:
+            origin=second.provenance(self.s.task)
+            origin["manifest_blob"]="9"*40
+            event=dict(origin=origin, origin_sha256=digest(canonical(origin).encode()))
+            with second.tx():
+                second.db.execute("UPDATE events SET detail=? WHERE task_id=? AND kind='SUBMITTED'",
+                                  (canonical(event),self.s.task))
+            with self.assertRaisesRegex(Refusal,"D04_NEGATIVE_ORIGIN_MISMATCH"):
+                read_negative_observation(second,self.s.task,expected_report_sha256=report["report_sha256"])
 
     def test_fabricated_absence_cannot_override_a_positive_wire(self):
         def fake(**kwargs):
