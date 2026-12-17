@@ -1,6 +1,6 @@
 {
   "scope": "DEV renderer order and visibility callback tests in desktop macOS WKWebView with ephemeral store. Cases synthetic; no network, server, private transport, production or physical iPhone.",
-  "component_git_blob": "8e5b20e68aa30a414ec29b08d9ff44b68a5fed65",
+  "component_git_blob": "82d08f2af0807c1263864eb55cafeff0408a4276",
   "device_profiles": [
     320,
     393,
@@ -10,15 +10,25 @@
     100,
     200
   ],
-  "behavior_checks_per_profile": 20,
-  "behavior_checks_passed": 120,
+  "behavior_checks_per_profile": 31,
+  "behavior_checks_passed": 186,
   "real_timer_callbacks_passed": 6,
   "test_timer_ms": 120,
   "window_events_exercised": [
     "pagehide",
     "offline"
   ],
-  "modified_component_refused": true,
+  "literal_renderer_unit_groups": 4,
+  "absence_controls": [
+    "wrong kind",
+    "nonzero result",
+    "missing no-retry bound",
+    "wrong hash",
+    "new refresh",
+    "late older result",
+    "STOP",
+    "late result after STOP"
+  ],
   "normal": [
     {
       "width": 320,
@@ -28,6 +38,7 @@
           "name": "initial state",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -36,6 +47,7 @@
           "name": "first bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -44,6 +56,7 @@
           "name": "new request clears immediately",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -52,6 +65,7 @@
           "name": "late first result ignored",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -60,6 +74,7 @@
           "name": "new bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -68,6 +83,7 @@
           "name": "old timer cannot clear newer result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -76,6 +92,7 @@
           "name": "STOP clears the visible result",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -84,6 +101,7 @@
           "name": "late success cannot restore after STOP",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -92,6 +110,7 @@
           "name": "same epoch cannot resume",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -100,6 +119,7 @@
           "name": "newer explicit restart remains unverified",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -108,6 +128,7 @@
           "name": "wrong receipt hash rejected",
           "state": "unconfirmed",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -116,6 +137,7 @@
           "name": "verified for pagehide test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -124,6 +146,7 @@
           "name": "pagehide clears on navigation to background",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -132,6 +155,7 @@
           "name": "late response after pagehide ignored",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -140,6 +164,7 @@
           "name": "verified for lost connection test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -148,6 +173,7 @@
           "name": "offline clears old content",
           "state": "offline",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -156,6 +182,7 @@
           "name": "verified for presentation expiry",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -164,6 +191,7 @@
           "name": "presentation expiry clears result",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -172,6 +200,106 @@
           "name": "higher STOP epoch on expected request wins",
           "state": "stopped",
           "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "later epoch restarts without receipt",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "ordinary delivery cannot be displayed as absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "nonzero counts cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "missing no-retry claim cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "negative proof must have the expected hash",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "covered zero is not ordinary delivery",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "refresh clears the visible zero",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "late older zero ignored",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "newly verified zero is visible",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "STOP clears every negative detail",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
+          "layout": 320,
+          "scroll": 320,
+          "pass": true
+        },
+        {
+          "name": "negative output remains withheld after STOP",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -180,6 +308,7 @@
           "name": "disposed presenter retains no documents",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 320,
           "scroll": 320,
           "pass": true
@@ -197,6 +326,7 @@
           "name": "initial state",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -205,6 +335,7 @@
           "name": "first bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -213,6 +344,7 @@
           "name": "new request clears immediately",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -221,6 +353,7 @@
           "name": "late first result ignored",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -229,6 +362,7 @@
           "name": "new bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -237,6 +371,7 @@
           "name": "old timer cannot clear newer result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -245,6 +380,7 @@
           "name": "STOP clears the visible result",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -253,6 +389,7 @@
           "name": "late success cannot restore after STOP",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -261,6 +398,7 @@
           "name": "same epoch cannot resume",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -269,6 +407,7 @@
           "name": "newer explicit restart remains unverified",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -277,6 +416,7 @@
           "name": "wrong receipt hash rejected",
           "state": "unconfirmed",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -285,6 +425,7 @@
           "name": "verified for pagehide test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -293,6 +434,7 @@
           "name": "pagehide clears on navigation to background",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -301,6 +443,7 @@
           "name": "late response after pagehide ignored",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -309,6 +452,7 @@
           "name": "verified for lost connection test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -317,6 +461,7 @@
           "name": "offline clears old content",
           "state": "offline",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -325,6 +470,7 @@
           "name": "verified for presentation expiry",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -333,6 +479,7 @@
           "name": "presentation expiry clears result",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -341,6 +488,106 @@
           "name": "higher STOP epoch on expected request wins",
           "state": "stopped",
           "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "later epoch restarts without receipt",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "ordinary delivery cannot be displayed as absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "nonzero counts cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "missing no-retry claim cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "negative proof must have the expected hash",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "covered zero is not ordinary delivery",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "refresh clears the visible zero",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "late older zero ignored",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "newly verified zero is visible",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "STOP clears every negative detail",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
+          "layout": 393,
+          "scroll": 393,
+          "pass": true
+        },
+        {
+          "name": "negative output remains withheld after STOP",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -349,6 +596,7 @@
           "name": "disposed presenter retains no documents",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 393,
           "scroll": 393,
           "pass": true
@@ -366,6 +614,7 @@
           "name": "initial state",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -374,6 +623,7 @@
           "name": "first bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -382,6 +632,7 @@
           "name": "new request clears immediately",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -390,6 +641,7 @@
           "name": "late first result ignored",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -398,6 +650,7 @@
           "name": "new bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -406,6 +659,7 @@
           "name": "old timer cannot clear newer result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -414,6 +668,7 @@
           "name": "STOP clears the visible result",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -422,6 +677,7 @@
           "name": "late success cannot restore after STOP",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -430,6 +686,7 @@
           "name": "same epoch cannot resume",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -438,6 +695,7 @@
           "name": "newer explicit restart remains unverified",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -446,6 +704,7 @@
           "name": "wrong receipt hash rejected",
           "state": "unconfirmed",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -454,6 +713,7 @@
           "name": "verified for pagehide test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -462,6 +722,7 @@
           "name": "pagehide clears on navigation to background",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -470,6 +731,7 @@
           "name": "late response after pagehide ignored",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -478,6 +740,7 @@
           "name": "verified for lost connection test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -486,6 +749,7 @@
           "name": "offline clears old content",
           "state": "offline",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -494,6 +758,7 @@
           "name": "verified for presentation expiry",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -502,6 +767,7 @@
           "name": "presentation expiry clears result",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -510,6 +776,106 @@
           "name": "higher STOP epoch on expected request wins",
           "state": "stopped",
           "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "later epoch restarts without receipt",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "ordinary delivery cannot be displayed as absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "nonzero counts cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "missing no-retry claim cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "negative proof must have the expected hash",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "covered zero is not ordinary delivery",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "refresh clears the visible zero",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "late older zero ignored",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "newly verified zero is visible",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "STOP clears every negative detail",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
+          "layout": 430,
+          "scroll": 430,
+          "pass": true
+        },
+        {
+          "name": "negative output remains withheld after STOP",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -518,6 +884,7 @@
           "name": "disposed presenter retains no documents",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 430,
           "scroll": 430,
           "pass": true
@@ -537,6 +904,7 @@
           "name": "initial state",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -545,6 +913,7 @@
           "name": "first bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -553,6 +922,7 @@
           "name": "new request clears immediately",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -561,6 +931,7 @@
           "name": "late first result ignored",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -569,6 +940,7 @@
           "name": "new bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -577,6 +949,7 @@
           "name": "old timer cannot clear newer result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -585,6 +958,7 @@
           "name": "STOP clears the visible result",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -593,6 +967,7 @@
           "name": "late success cannot restore after STOP",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -601,6 +976,7 @@
           "name": "same epoch cannot resume",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -609,6 +985,7 @@
           "name": "newer explicit restart remains unverified",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -617,6 +994,7 @@
           "name": "wrong receipt hash rejected",
           "state": "unconfirmed",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -625,6 +1003,7 @@
           "name": "verified for pagehide test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -633,6 +1012,7 @@
           "name": "pagehide clears on navigation to background",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -641,6 +1021,7 @@
           "name": "late response after pagehide ignored",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -649,6 +1030,7 @@
           "name": "verified for lost connection test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -657,6 +1039,7 @@
           "name": "offline clears old content",
           "state": "offline",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -665,6 +1048,7 @@
           "name": "verified for presentation expiry",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -673,6 +1057,7 @@
           "name": "presentation expiry clears result",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -681,6 +1066,106 @@
           "name": "higher STOP epoch on expected request wins",
           "state": "stopped",
           "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "later epoch restarts without receipt",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "ordinary delivery cannot be displayed as absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "nonzero counts cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "missing no-retry claim cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "negative proof must have the expected hash",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "covered zero is not ordinary delivery",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "refresh clears the visible zero",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "late older zero ignored",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "newly verified zero is visible",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "STOP clears every negative detail",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
+          "layout": 160,
+          "scroll": 160,
+          "pass": true
+        },
+        {
+          "name": "negative output remains withheld after STOP",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -689,6 +1174,7 @@
           "name": "disposed presenter retains no documents",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 160,
           "scroll": 160,
           "pass": true
@@ -706,6 +1192,7 @@
           "name": "initial state",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -714,6 +1201,7 @@
           "name": "first bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -722,6 +1210,7 @@
           "name": "new request clears immediately",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -730,6 +1219,7 @@
           "name": "late first result ignored",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -738,6 +1228,7 @@
           "name": "new bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -746,6 +1237,7 @@
           "name": "old timer cannot clear newer result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -754,6 +1246,7 @@
           "name": "STOP clears the visible result",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -762,6 +1255,7 @@
           "name": "late success cannot restore after STOP",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -770,6 +1264,7 @@
           "name": "same epoch cannot resume",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -778,6 +1273,7 @@
           "name": "newer explicit restart remains unverified",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -786,6 +1282,7 @@
           "name": "wrong receipt hash rejected",
           "state": "unconfirmed",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -794,6 +1291,7 @@
           "name": "verified for pagehide test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -802,6 +1300,7 @@
           "name": "pagehide clears on navigation to background",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -810,6 +1309,7 @@
           "name": "late response after pagehide ignored",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -818,6 +1318,7 @@
           "name": "verified for lost connection test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -826,6 +1327,7 @@
           "name": "offline clears old content",
           "state": "offline",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -834,6 +1336,7 @@
           "name": "verified for presentation expiry",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -842,6 +1345,7 @@
           "name": "presentation expiry clears result",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -850,6 +1354,106 @@
           "name": "higher STOP epoch on expected request wins",
           "state": "stopped",
           "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "later epoch restarts without receipt",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "ordinary delivery cannot be displayed as absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "nonzero counts cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "missing no-retry claim cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "negative proof must have the expected hash",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "covered zero is not ordinary delivery",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "refresh clears the visible zero",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "late older zero ignored",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "newly verified zero is visible",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "STOP clears every negative detail",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
+          "layout": 197,
+          "scroll": 197,
+          "pass": true
+        },
+        {
+          "name": "negative output remains withheld after STOP",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -858,6 +1462,7 @@
           "name": "disposed presenter retains no documents",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 197,
           "scroll": 197,
           "pass": true
@@ -875,6 +1480,7 @@
           "name": "initial state",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -883,6 +1489,7 @@
           "name": "first bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -891,6 +1498,7 @@
           "name": "new request clears immediately",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -899,6 +1507,7 @@
           "name": "late first result ignored",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -907,6 +1516,7 @@
           "name": "new bound result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -915,6 +1525,7 @@
           "name": "old timer cannot clear newer result",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -923,6 +1534,7 @@
           "name": "STOP clears the visible result",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -931,6 +1543,7 @@
           "name": "late success cannot restore after STOP",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -939,6 +1552,7 @@
           "name": "same epoch cannot resume",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -947,6 +1561,7 @@
           "name": "newer explicit restart remains unverified",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -955,6 +1570,7 @@
           "name": "wrong receipt hash rejected",
           "state": "unconfirmed",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -963,6 +1579,7 @@
           "name": "verified for pagehide test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -971,6 +1588,7 @@
           "name": "pagehide clears on navigation to background",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -979,6 +1597,7 @@
           "name": "late response after pagehide ignored",
           "state": "hidden",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -987,6 +1606,7 @@
           "name": "verified for lost connection test",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -995,6 +1615,7 @@
           "name": "offline clears old content",
           "state": "offline",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -1003,6 +1624,7 @@
           "name": "verified for presentation expiry",
           "state": "verified",
           "count": true,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -1011,6 +1633,7 @@
           "name": "presentation expiry clears result",
           "state": "checking",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -1019,6 +1642,106 @@
           "name": "higher STOP epoch on expected request wins",
           "state": "stopped",
           "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "later epoch restarts without receipt",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "ordinary delivery cannot be displayed as absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "nonzero counts cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "missing no-retry claim cannot be labeled absence",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "negative proof must have the expected hash",
+          "state": "unconfirmed",
+          "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "covered zero is not ordinary delivery",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "refresh clears the visible zero",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "late older zero ignored",
+          "state": "checking",
+          "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "newly verified zero is visible",
+          "state": "literal-absence",
+          "count": false,
+          "literal": true,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "STOP clears every negative detail",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
+          "layout": 215,
+          "scroll": 215,
+          "pass": true
+        },
+        {
+          "name": "negative output remains withheld after STOP",
+          "state": "stopped",
+          "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
@@ -1027,6 +1750,7 @@
           "name": "disposed presenter retains no documents",
           "state": "stopped",
           "count": false,
+          "literal": false,
           "layout": 215,
           "scroll": 215,
           "pass": true
