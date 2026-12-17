@@ -52,3 +52,13 @@ Avec un extrait retitré qui répète `git.source PASS`, la sortie existante vé
 Le garde est revérifié en fin de projection ; un cadre révoqué ou fermé ne remet rien. Un vrai test documentaire n’est pas assimilé à un appel d’outil ou à une mise en service. Le [contrat M03 de question signée](https://github.com/fahimahmedb/JARVIS/blob/9dc8d08944a906439d57ea61a9d8f42ddd449508/dev/m03/SIGNED-SCOPED-QUESTION.md) et les deux blobs qu’il appelle restent inchangés. Cette présentation séparée n’est pas branchée à M05.
 
 `python3 -B -m dev.m04.concise_scoped_test_fixture` (Python 3.14.9, [assemblage](evidence/textual-archive-identity-pins.json), M04 `1634e443`, M03 `7663408`, vue M05 `b127269`). Un bail par dossier fictif, sources retirées avant la relecture. Le gain est la lisibilité, pas une baisse du nombre de lectures de preuve. Consommateur possible : M05 si une vraie demande nomme un outil ; aucun changement à l’essai sur appareil.
+
+## Une vraie citation peut ne pas justifier cette réponse
+
+[Témoin M04 sur la question signée M03 `453fdbc` et le consommateur exact M02](evidence/l06-signed-question-provenance.synthetic.json). Dans un seul dossier fictif, le propriétaire signe deux questions distinctes. Les mentions sur `git.source` et `git.manifest` sont réellement accessibles dans leurs vues autorisées ; les deux lignes du journal sont voisines. Un conseil sur `git.source` n’est retenu que s’il cite le résultat positif **et** le négatif de ce même outil.
+
+- Un test de `git.manifest` existe et est restitué pour cet outil, mais ne justifie pas le conseil sur `git.source`.
+- L’exigence `PLAN` de `git.source` existe aussi, mais ne remplace pas son résultat `TEST`.
+- Se limiter au résultat positif, en retirant la contre-preuve pourtant accessible, ne justifie pas le conseil.
+
+Dans les trois cas, aucun avis de remplacement. Le conseil qui cite les deux bons résultats est retenu sans droit d’exécution. `python3 -B -m dev.m04.signed_question_provenance_fixture` (Python 3.14.9, code M03/M02 exact et [fixtures existantes](evidence/l06-scoped-documentary-restart-pins.json)) : sortie 0, un bail, même reçu et SQLite intacte, reprise sous un verrou neuf après **37 s simulées**. Pas de modèle ni de sortie VITRAIL, pièce réelle ou changement de remise. Consommateurs M02 et M03 : cette preuve exerce le sens du renvoi, pas un deuxième raccord.

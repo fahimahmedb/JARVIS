@@ -1,0 +1,53 @@
+{
+  "accepted": {
+    "action": "RECONCILE_SOURCE_TEST",
+    "evidence": [
+      {
+        "ligne": 3,
+        "source": "E04"
+      },
+      {
+        "ligne": 5,
+        "source": "E03"
+      }
+    ],
+    "tool": "git.source",
+    "usage": "NON_ETABLI"
+  },
+  "authorization_granted": false,
+  "iphone": false,
+  "model": false,
+  "native_receipt_and_sqlite_unchanged": true,
+  "other_signed_reference_observed": {
+    "ligne": 4,
+    "source": "E03"
+  },
+  "rejected_without_substitution": [
+    "real_neighboring_test_of_other_tool",
+    "real_plan_of_correct_tool_instead_of_test",
+    "selectively_omit_admitted_counterevidence"
+  ],
+  "route": false,
+  "same_tool_wrong_stage_reference_observed": {
+    "ligne": 5,
+    "source": "E01"
+  },
+  "scope": "FIXTURE_SYNTHETIQUE_DEV",
+  "seconds_outside_transaction_simulated": 37,
+  "single_original_lease": true,
+  "source_removed_before_review": true,
+  "code_pins": {
+    "m03": "453fdbc1b98caa1ebf153a67b7f0eef4632dda23",
+    "m02": "550b4cecad6c32538818811cc13399c2d96a470d",
+    "m04": "d4579832f1e366edc4c87cb64b90c95a30624727",
+    "verified_blobs": {
+      "dev/m03/scoped_signed_question.py": "81db9eb1882a856adfa788f661a2c9829bcabe8d",
+      "tests/test_m03_scoped_signed_question.py": "7ed8c68851602f23de116458aab9d23793c48082",
+      "dev/m02/authorized_closed_advice.py": "4f5d18922114879c5fac4cc1e05819047c3ff5e9",
+      "dev/m04/scoped_documentary_advice.py": "2378b4b78bf0257fd79142e250e30245d2f04c9f",
+      "dev/m04/authorized_decision_facts.py": "22b6b21e393553aa2654086d5ab18ec29e543f97",
+      "jarvis/authorized_advice_readback.py": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+      "jarvis/core.py": "ec895071ccf0accc97dbad4aaf90a96f4baef173"
+    }
+  }
+}
