@@ -1,0 +1,27 @@
+{
+  "scope": "fresh disposable offline DEV only",
+  "observations": {
+    "guard": {
+      "admit_upgrade": false,
+      "reason": "LEGACY_STOP_AMBIGUITY_UNRECONCILED",
+      "scope": "closed disposable backup",
+      "state_changed": false,
+      "status": "BLOCK"
+    },
+    "counterexample_without_guard": {
+      "after_upgrade_resume": "DONE_VERIFIED",
+      "new_attempt": 2,
+      "new_unit_installed": false,
+      "old_status_before_resume": "PENDING",
+      "old_stop_reason": "STOP_REVOKED",
+      "same_task_replayed": true,
+      "scope": "synthetic old state under new worker code, never Oracle"
+    }
+  },
+  "checks": 8,
+  "passed": 8,
+  "old_core_commit": "f4c015a33d55eaba33e0dae5d721d2738740f29a",
+  "new_core_commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+  "recommendation": "Do not reuse a pre-hardening state before reconciling all legacy STOP_REVOKED pending tasks; for the first ordinary install use only a new state after authorized ingress and delivery proof",
+  "production_oracle_quant_touched": false
+}
