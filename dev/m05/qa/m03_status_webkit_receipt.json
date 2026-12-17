@@ -532,5 +532,526 @@
       },
       "pass": true
     }
-  ]
+  ],
+  "zoom_200_percent": {
+    "browser_views": 24,
+    "old_receipt_replacements": 21,
+    "overflow_controls": 3,
+    "scope": "Desktop WebKit page zoom, not iOS",
+    "rows": [
+      {
+        "name": "remise",
+        "width": 320,
+        "result": {
+          "h1": "Remise documentaire relue",
+          "status": null,
+          "proof": true,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 92,
+          "minW": 98,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "remise",
+        "width": 393,
+        "result": {
+          "h1": "Remise documentaire relue",
+          "status": null,
+          "proof": true,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 92,
+          "minW": 135,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "remise",
+        "width": 430,
+        "result": {
+          "h1": "Remise documentaire relue",
+          "status": null,
+          "proof": true,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 68,
+          "minW": 153,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "attente",
+        "width": 320,
+        "result": {
+          "h1": "Aucun résultat disponible",
+          "status": "READ_REGISTERED_NO_RESULT",
+          "proof": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "attente",
+        "width": 393,
+        "result": {
+          "h1": "Aucun résultat disponible",
+          "status": "READ_REGISTERED_NO_RESULT",
+          "proof": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "attente",
+        "width": 430,
+        "result": {
+          "h1": "Aucun résultat disponible",
+          "status": "READ_REGISTERED_NO_RESULT",
+          "proof": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "stop",
+        "width": 320,
+        "result": {
+          "h1": "Lecture suspendue",
+          "status": "STOPPED",
+          "proof": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "stop",
+        "width": 393,
+        "result": {
+          "h1": "Lecture suspendue",
+          "status": "STOPPED",
+          "proof": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "stop",
+        "width": 430,
+        "result": {
+          "h1": "Lecture suspendue",
+          "status": "STOPPED",
+          "proof": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "perime",
+        "width": 320,
+        "result": {
+          "h1": "État trop ancien",
+          "status": "STALE",
+          "proof": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "perime",
+        "width": 393,
+        "result": {
+          "h1": "État trop ancien",
+          "status": "STALE",
+          "proof": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "perime",
+        "width": 430,
+        "result": {
+          "h1": "État trop ancien",
+          "status": "STALE",
+          "proof": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "interruption",
+        "width": 320,
+        "result": {
+          "h1": "Lecture interrompue",
+          "status": "INTERRUPTED_NO_RESULT",
+          "proof": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "interruption",
+        "width": 393,
+        "result": {
+          "h1": "Lecture interrompue",
+          "status": "INTERRUPTED_NO_RESULT",
+          "proof": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "interruption",
+        "width": 430,
+        "result": {
+          "h1": "Lecture interrompue",
+          "status": "INTERRUPTED_NO_RESULT",
+          "proof": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "preuve_refusee",
+        "width": 320,
+        "result": {
+          "h1": "Remise à vérifier",
+          "status": "RECEIPT_REQUIRED",
+          "proof": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "preuve_refusee",
+        "width": 393,
+        "result": {
+          "h1": "Remise à vérifier",
+          "status": "RECEIPT_REQUIRED",
+          "proof": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "preuve_refusee",
+        "width": 430,
+        "result": {
+          "h1": "Remise à vérifier",
+          "status": "RECEIPT_REQUIRED",
+          "proof": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "demande_inconnue",
+        "width": 320,
+        "result": {
+          "h1": "Résultat non confirmé",
+          "status": "UNCONFIRMED",
+          "proof": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "demande_inconnue",
+        "width": 393,
+        "result": {
+          "h1": "Résultat non confirmé",
+          "status": "UNCONFIRMED",
+          "proof": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "demande_inconnue",
+        "width": 430,
+        "result": {
+          "h1": "Résultat non confirmé",
+          "status": "UNCONFIRMED",
+          "proof": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "non_admise",
+        "width": 320,
+        "result": {
+          "h1": "Demande pas encore admise",
+          "status": "NOT_ADMITTED",
+          "proof": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "non_admise",
+        "width": 393,
+        "result": {
+          "h1": "Demande pas encore admise",
+          "status": "NOT_ADMITTED",
+          "proof": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "non_admise",
+        "width": 430,
+        "result": {
+          "h1": "Demande pas encore admise",
+          "status": "NOT_ADMITTED",
+          "proof": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 320,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 393,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 430,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      }
+    ]
+  }
 }
