@@ -1,0 +1,22 @@
+{
+  "mandate": {
+    "path": "docs/JARVIS-Realignement-Agents-2026-12-17.md",
+    "blob": "8892008c24d335f1de054f56235dbee350e92921"
+  },
+  "base": "3d870c02525af828349b4a08469468515058e240",
+  "python": "3.14.9",
+  "tests_passed": 6,
+  "source_pins": {
+    "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "dev/m04/evidence_synthesis.py": "357d561b4af8f83bb5b2428ee3e0325253aa70d8",
+    "dev/m04/document_brief.py": "8dcb91cd53f21e0b0ddf656c65f93682599dcd3b",
+    "dev/m04/l06_review_answer.py": "4318d6834e5945aafb67d46bac3a0766d53a2f29",
+    "dev/m04/decision_read_scope.py": "d60356c3a9f8ddc2f3ef86c05a2bead8cf08fd62",
+    "dev/m04/decision_read_scope_lock.py": "6f2de8971e958ad8e0293770099d1fe2793d99e2",
+    "dev/m04/test_decision_read_scope.py": "32374f845fa9817cb60d173e8ab6abdbec345990"
+  },
+  "fixture_design_frozen_before_run_sha256": "2f0a015f14557d904ad6206e3e02a91589bca707e5d1978e462bfcdc268fd55e",
+  "budget_reads_per_decision": 1,
+  "evaluator": "M04_author_regression_only"
+}
