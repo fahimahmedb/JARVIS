@@ -34,7 +34,7 @@ def order_for(tid, head, *, selected, queries, reserved=False):
                            require_queued=reserved), auth)
 
 
-def exercise(root, astra_source, *, consume=False, pure_negative=False):
+def exercise(root, astra_source, *, consume=False, pure_negative=False, grouped=False):
     repo = root/"repos"/"alpha"
     repo.mkdir(parents=True)
     cache = root/"cache"
@@ -59,8 +59,10 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False):
         sup = Supervisor(store, [memory])
         admitted = sup.admit_next()
         require(admitted["status"] == "ADMITTED" and admitted["task_id"] == old_tid, "prior not admitted")
-        prior, _ = order_for(old_tid, head, selected=A, queries={
-            A:["proof","alpha","gamma","delta"],B:["proof","alpha"],C:["proof","gamma","delta"]})
+        original_plan=({A:["proof","alpha","shared","gamma"],B:["proof","alpha","shared"],C:["proof","gamma"]}
+                       if grouped else
+                       {A:["proof","alpha","gamma","delta"],B:["proof","alpha"],C:["proof","gamma","delta"]})
+        prior, _ = order_for(old_tid, head, selected=A, queries=original_plan)
         outcome = sup.cycle(fixture_mission=prior)
         require(outcome["execution"]["status"] == "DONE_VERIFIED", "prior D04 not completed: " + json.dumps(outcome["execution"],sort_keys=True))
         proof = outcome["document_observation"]
@@ -76,7 +78,7 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False):
     cache.mkdir()
     with Store(database, cache, create=True) as store:
         sup = Supervisor(store, [memory])
-        terms=["alpha"] if pure_negative else ["alpha","proof"]
+        terms=["alpha","shared"] if grouped else ["alpha"] if pure_negative else ["alpha","proof"]
         next_order, next_auth = order_for(next_tid, head, selected=C, queries={C:terms}, reserved=True)
         _, grant, specs = verify_description(next_auth, project="alpha", task_id=next_tid)
         allowance = plan_fixture_observations(memory, auth=next_auth, order=next_order, grant=grant, specs=specs)
@@ -96,7 +98,7 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False):
         controls = dict(scope="synthetic_d04", basis=digest(report), running=True,
                         work_budget=budget, verification_reserve=reserve,
                         offers=[dict(id="read-brief-once",path=C,literals=terms,work=allowance.planned),
-                                dict(id="repeat-copy",path=B,literals=["gamma","delta"],work=1)])
+                                dict(id="repeat-copy",path=B,literals=["gamma"] if grouped else ["gamma","delta"],work=1)])
         prior_view = project(store, next_order, manifest, expected_manifest_sha256=pin)
         snapshot = for_m02(prior_view)
         before_state = store.status()
@@ -145,7 +147,7 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False):
                 "no unique pending candidate in the fresh snapshot")
         option=fresh["options"][0]
         require(option["offer_id"] == "read-brief-once" and option["path"] == C
-                and option["narrowed_queries"] == ["alpha"] and option["cost_work_units"] == allowance.planned
+                and option["narrowed_queries"] == (["alpha","shared"] if grouped else ["alpha"]) and option["cost_work_units"] == allowance.planned
                 and option["prior_positive_terms_on_same_path"] == ([] if pure_negative else ["proof"])
                 and option["negative_delivery_guaranteed"] is False,
                 "candidate differs from the preselected synthetic order")
@@ -157,7 +159,8 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False):
         result=sup.cycle(fixture_mission=next_order)
         if pure_negative:
             from jarvis.document_service import read_negative_observation
-            from tools.m02_d04_negative_addendum import narrow_absence
+            from tools.m02_d04_negative_addendum import narrow_absence, narrow_grouped_absence
+            consume_negative=narrow_grouped_absence if grouped else narrow_absence
             require(result["execution"]["status"]=="BLOCK" and
                     result["execution"]["reason"]=="D04_LITERAL_ABSENCE_REVIEWED_NO_FINISH",
                     "expected an explicitly verified negative BLOCK: " +
@@ -179,14 +182,24 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False):
             with Store(database,cache) as reopened:
                 evidence=read_negative_observation(reopened,next_tid,expected_report_sha256=pin_from_current_controller)
             negative_bytes=canonical(evidence).encode("utf-8")
-            narrowed=narrow_absence(report,expected_basis_sha256=digest(report),negative=negative_bytes,
+            narrowed=consume_negative(report,expected_basis_sha256=digest(report),negative=negative_bytes,
                                     expected_negative_sha256=pin_from_current_controller,controller_binding=expect,
                                     requested_bytes=next_auth.request)
-            require(narrowed["status"]=="LITERAL_BOUNDS_NARROWED" and narrowed["observed"]==[1,1]
-                    and narrowed["previous"]==[1,2] and narrowed["literal_verdict"]=="BELOW"
-                    and narrowed["task_finish"]=="NOT_EXECUTED" and narrowed["automatic_followup"] is False,
+            if grouped:
+                details=narrowed.get("outcomes", [])
+                completed=(narrowed["status"]=="GROUPED_LITERAL_BOUNDS_NARROWED"
+                           and narrowed["distinct_documents_observed"]==1 and narrowed["updated_questions"]==2
+                           and len(details)==2
+                           and all(v["observed"]==[1,1] and v["previous"]==[1,2]
+                                   and v["literal_verdict"]=="BELOW" for v in details))
+            else:
+                details=[narrowed]
+                completed=(narrowed["status"]=="LITERAL_BOUNDS_NARROWED" and narrowed["observed"]==[1,1]
+                           and narrowed["previous"]==[1,2] and narrowed["literal_verdict"]=="BELOW")
+            require(completed and narrowed["task_finish"]=="NOT_EXECUTED"
+                    and narrowed["automatic_followup"] is False,
                     "M02 did not consume the covered absence: "+json.dumps(narrowed,sort_keys=True))
-            changed=narrow_absence(report,expected_basis_sha256=digest(report),negative=negative_bytes,
+            changed=consume_negative(report,expected_basis_sha256=digest(report),negative=negative_bytes,
                                    expected_negative_sha256=pin_from_current_controller,
                                    controller_binding={**expect,"attempt_id":"0"*64},requested_bytes=next_auth.request)
             require(changed["status"]=="UNKNOWN" and changed["reason"]=="NEGATIVE_WRONG_CONTROLLER_ATTEMPT",
@@ -201,8 +214,10 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False):
                         path_count=evidence["paths"], literals_checked=evidence["literals_checked"],
                         wrong_attempt_refused=True, evidence_read_back=True,
                         basis_sha256=digest(report), negative_sha256=pin_from_current_controller,
-                        previous=narrowed["previous"],observed=narrowed["observed"],threshold=narrowed["threshold"],
-                        literal_verdict=narrowed["literal_verdict"],business_claim=narrowed["semantic_claim"])
+                        previous=details[0]["previous"],observed=details[0]["observed"],threshold=details[0]["threshold"],
+                        literal_verdict=details[0]["literal_verdict"],business_claim=narrowed["semantic_claim"],
+                        **({"literal_outcomes":details,"distinct_documents_observed":1,
+                            "updated_questions":narrowed["updated_questions"]} if grouped else {}))
         require(result["execution"]["status"]=="DONE_VERIFIED", "follow-up fixture not verified: "+json.dumps({k:v for k,v in result.items() if k in ("execution","document_observation")},sort_keys=True))
         receipt=result["document_observation"]
         require(receipt["task_id"]==next_tid and receipt["selected_path"]==C
@@ -231,9 +246,9 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False):
                     fixture_effect="LOCAL_SYNTHETIC_PROOF_ONLY")
 
 
-def run(astra_bytes, *, consume=False, pure_negative=False):
+def run(astra_bytes, *, consume=False, pure_negative=False, grouped=False):
     with tempfile.TemporaryDirectory(prefix="jarvis-d04-m02-m03-") as directory:
-        return exercise(Path(directory), astra_bytes,consume=consume,pure_negative=pure_negative)
+        return exercise(Path(directory), astra_bytes,consume=consume,pure_negative=pure_negative or grouped,grouped=grouped)
 
 
 if __name__ == "__main__":
@@ -243,6 +258,7 @@ if __name__ == "__main__":
     actions=parser.add_mutually_exclusive_group()
     actions.add_argument("--execute-fixture",action="store_true",help="exercise the one explicitly reserved mixed-evidence order")
     actions.add_argument("--negative-only-fixture",action="store_true",help="exercise only the reserved synthetic negative")
+    actions.add_argument("--negative-bundle-fixture",action="store_true",help="exercise two requested terms on the same negative file")
     args=parser.parse_args()
-    print(json.dumps(run(args.strategy.read_bytes(),consume=args.execute_fixture,pure_negative=args.negative_only_fixture),
-                     sort_keys=True))
+    print(json.dumps(run(args.strategy.read_bytes(),consume=args.execute_fixture,pure_negative=args.negative_only_fixture,
+                         grouped=args.negative_bundle_fixture),sort_keys=True))
