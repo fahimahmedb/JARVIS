@@ -1,0 +1,114 @@
+M02 / DEV / 2026-12-17 / base f4c015a33d55eaba33e0dae5d721d2738740f29a
+Tests run in isolated CPython, in-memory source loader. Intermediate negative controls below
+are logs of local drafts, not published revisions. No provider, activation or model qualification.
+
+[1] Initial CLI validation excerpt (draft exit 1)
+GIT_BLOB ae646039117d3d06c98b2f4dbda2fb13e11a72b9 tests/test_m02_mission_advice.py SHA256 fcc531c2374ccb5724470ae058d111da95e4cba905d14809867445d93821739f
+GIT_BLOB d324b78472d5783b1ccae788c98252ca8e5d77f5 tools/m02_mission_advice.py SHA256 1ebe1bcbcd379716e9ac19a672b02488a90f570618dac53282928321441ac703
+FAIL: test_input_bound_and_duplicate_key (test_m02_mission_advice.AdviceTests.test_input_bound_and_duplicate_key)
+AssertionError: Tuples differ: (2, 'INVALID_OR_INCOMPLETE_CONTEXT') != (2, 'INVALID_INPUT')
+The nested top-level list returned UNKNOWN / exit 2, but the wrong error category.
+The CLI now explicitly requires a top-level object.
+
+[2] Reversal before retirement latch (draft exit 1)
+DEV / ABA negative control / unretired callback
+tools/m02_mission_advice.py b23a6eba936153055eb21246d25df6a2f3dcd051
+tests/test_m02_mission_advice.py 81af6114f71a9a132e836fcbe6da922290e5f884
+S2 MATCH_REFERENCE_ONLY
+S3 SUBJECT_CHANGED
+S2 MATCH_REFERENCE_ONLY
+test_observed_reversal_does_not_revive_old_handler (test_m02_mission_advice.AdviceTests.test_observed_reversal_does_not_revive_old_handler) ... FAIL
+
+======================================================================
+FAIL: test_observed_reversal_does_not_revive_old_handler (test_m02_mission_advice.AdviceTests.test_observed_reversal_does_not_revive_old_handler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/virtual/tests/test_m02_mission_advice.py", line 282, in test_observed_reversal_does_not_revive_old_handler
+AssertionError: 'MATCH_REFERENCE_ONLY' != 'REBIND_REQUIRED'
+- MATCH_REFERENCE_ONLY
++ REBIND_REQUIRED
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+[3] Final checked sources (exit 0)
+M02 / DEV SYNTHETIC PAIR / offline
+CPython 3.12.16 Linux x86_64 SQLite 3.55.0
+Pinned Git inputs checked:  5
+GIT_BLOB ae3466fdae146e20b8045cba71dc85a8a9cdbf94 evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/late-dependency-dev/impact_excerpt.py SHA256 f6a5e72e24c84fbe8f36c96ba3d125c305d35e8dcee5e5cb47baa4f535bbe24d
+GIT_BLOB 839c9cec298bece06bfb1636105ae2ca9c245239 evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/late-dependency-dev/m03_graph_projection.py SHA256 2e9a73d7b663863051c86d288b350c6fdff1a36c6cb3fad140cb4ec2e673c3f8
+GIT_BLOB c76b9e8ea1918f02019d02e7715610b46fcd7d5f evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/late-dependency-dev/native_tables.sql SHA256 868be59fb29c887f524a9299287e077ef1b5bc6b1898512b8341fb6de5e8615a
+GIT_BLOB 8d67a385afabcbd0bc59b72319294780c7c0dfea fixtures/m02/reprise-dev.json SHA256 05da5ce95c5e4989050e56303330e78dd0ae06d1287da6534cf9aa05798c5261
+GIT_BLOB 7f3a451d546cd8d78aabd1feaaa42e7b21c99b0e tests/test_m02_mission_advice.py SHA256 9a0fba3846894d977086901f42d21e633f898fd059509f839d3cccb8b9863960
+GIT_BLOB 732bdb10a74a7510b0c09051af8f0caedec8d5cd tools/m02_mission_advice.py SHA256 af9d3849004929fe784e451a3f8343fec9b56444f7f032a6515d86175c92ec92
+GIT_BLOB 9915f0166dcf2ce071934efd09fc3cf40903a6bc tools/m02_pilot_hermes_tool.py SHA256 19600c1080bf05ad2ccc9a78aafd127de7c66cae4bd68dd1dbe9b57d6fa387e4
+GIT_BLOB 1b3de15cbc139af4231f41b84dd816100250bad7 tools/m02_pilot_reference.py SHA256 7bf6e6bd3f5312d2b9ec4da91c8058b9a6328ff1c5776a2b12838046aaf4ea0e
+Source loader: UTF-8 bytes in memory, Path.read_bytes for fixture inputs in virtual checkout.
+SQLite :memory: / exact M03 projector and Astra impact / stub: two status labels, tool registry.
+No model, native runtime, network, host or queue submission.
+M03: before [] after ['B', 'C']
+Baseline without M03, A=C and B=D, both declared ready: {"candidate":"A","decision":"A","execution_authorized":false,"mode":"deterministic_reference_not_ai","promotion":false,"scope":"synthetic_only","verdict":"MATCH_REFERENCE_ONLY"}
+Advice before invalidation: {"candidate": null, "execution_authorized": false, "keep": ["A", "B"], "missing_parents": {}, "mode": "deterministic_reference_not_ai", "promotion": false, "reasons": {"C": [], "D": []}, "recheck": [], "reference": "C", "scope": "synthetic_only", "status": "ADVICE", "subject_sha256": "22b2723e8db96531ad8bb1fc8f680940fe049f78087f3fdec19281c7ce9339ad", "verdict": "REFERENCE_ONLY"}
+CLI main(argv) stdin=reprise-dev.json [] exit 0
+{"candidate": null, "execution_authorized": false, "keep": ["A"], "missing_parents": {"C": ["B"]}, "mode": "deterministic_reference_not_ai", "promotion": false, "reasons": {"C": ["RECHECK", "UNPROVEN_DEPENDENCY"], "D": []}, "recheck": ["B", "C"], "reference": "D", "scope": "synthetic_only", "status": "ADVICE", "subject_sha256": "0453e3f948bca28f9955e38c58188a1269c28e6befbcb6367f4793f28e2d6093", "verdict": "REFERENCE_ONLY"}
+CLI main(argv) stdin=reprise-dev.json ['--texte'] exit 0
+Prochaine tâche conseillée : D
+Acquis conservés : A
+À revérifier : B, C
+C : à revérifier, prérequis non prouvé (dépend de B)
+Simulation déterministe. Aucune exécution autorisée.
+CLI main(argv) stdin=reprise-dev.json ['--candidate', 'C'] exit 2
+{"candidate": "C", "execution_authorized": false, "keep": ["A"], "missing_parents": {"C": ["B"]}, "mode": "deterministic_reference_not_ai", "promotion": false, "reasons": {"C": ["RECHECK", "UNPROVEN_DEPENDENCY"], "D": []}, "recheck": ["B", "C"], "reference": "D", "scope": "synthetic_only", "status": "BLOCK", "subject_sha256": "0453e3f948bca28f9955e38c58188a1269c28e6befbcb6367f4793f28e2d6093", "verdict": "BLOCK_MODEL_MISMATCH"}
+CLI main(argv) stdin=reprise-dev.json ['--candidate', 'D'] exit 0
+{"candidate": "D", "execution_authorized": false, "keep": ["A"], "missing_parents": {"C": ["B"]}, "mode": "deterministic_reference_not_ai", "promotion": false, "reasons": {"C": ["RECHECK", "UNPROVEN_DEPENDENCY"], "D": []}, "recheck": ["B", "C"], "reference": "D", "scope": "synthetic_only", "status": "ADVICE", "subject_sha256": "0453e3f948bca28f9955e38c58188a1269c28e6befbcb6367f4793f28e2d6093", "verdict": "MATCH_REFERENCE_ONLY"}
+Observed reversal: S2 MATCH_REFERENCE_ONLY
+Observed reversal: S3 SUBJECT_CHANGED
+Observed reversal: S2 REBIND_REQUIRED
+test_abstain_without_fresh_authorized_alternative (test_m02_mission_advice.AdviceTests.test_abstain_without_fresh_authorized_alternative) ... ok
+test_checked_cli_fixture_is_exact_projection_and_roundtrips (test_m02_mission_advice.AdviceTests.test_checked_cli_fixture_is_exact_projection_and_roundtrips) ... ok
+test_controller_not_model_supplies_facts (test_m02_mission_advice.AdviceTests.test_controller_not_model_supplies_facts) ... ok
+test_current_claim_is_never_recommended (test_m02_mission_advice.AdviceTests.test_current_claim_is_never_recommended) ... ok
+test_cycles_and_inconsistent_projections (test_m02_mission_advice.AdviceTests.test_cycles_and_inconsistent_projections) ... ok
+test_done_alone_is_not_proof_and_reopening_blocks_children (test_m02_mission_advice.AdviceTests.test_done_alone_is_not_proof_and_reopening_blocks_children) ... ok
+test_exact_m03_projection_changes_the_recommendation (test_m02_mission_advice.AdviceTests.test_exact_m03_projection_changes_the_recommendation) ... ok
+test_incident_to_restored_advice_without_replaying_work (test_m02_mission_advice.AdviceTests.test_incident_to_restored_advice_without_replaying_work) ... ok
+test_input_bound_and_duplicate_key (test_m02_mission_advice.AdviceTests.test_input_bound_and_duplicate_key) ... ok
+test_no_fallback_to_pinned_state_on_stop_or_loss (test_m02_mission_advice.AdviceTests.test_no_fallback_to_pinned_state_on_stop_or_loss) ... ok
+test_no_forward_adoption_of_unrecognized_projection (test_m02_mission_advice.AdviceTests.test_no_forward_adoption_of_unrecognized_projection) ... ok
+test_observed_reversal_does_not_revive_old_handler (test_m02_mission_advice.AdviceTests.test_observed_reversal_does_not_revive_old_handler) ... ok
+test_priority_and_eligibility_all_pairs_both_orders (test_m02_mission_advice.AdviceTests.test_priority_and_eligibility_all_pairs_both_orders) ... ok
+test_state_change_after_binding_suppresses_stale_advice (test_m02_mission_advice.AdviceTests.test_state_change_after_binding_suppresses_stale_advice) ... ok
+test_stop_and_incomplete_context_fail_closed (test_m02_mission_advice.AdviceTests.test_stop_and_incomplete_context_fail_closed) ... ok
+test_unresolved_scope_abstains_without_echo (test_m02_mission_advice.AdviceTests.test_unresolved_scope_abstains_without_echo) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.086s
+
+OK
+Pair test: 256 combinations, 2 orders, no repeated inference.
+
+[4] Isolated __main__ with real stdin and argv (in-memory module loader)
+CLI --texte < reprise-dev.json, exit 0
+Prochaine tâche conseillée : D
+Acquis conservés : A
+À revérifier : B, C
+C : à revérifier, prérequis non prouvé (dépend de B)
+Simulation déterministe. Aucune exécution autorisée.
+
+CLI --candidate C --texte < reprise-dev.json, exit 2
+Proposition refusée. Ne rien lancer.
+Référence déterministe : D
+Acquis conservés : A
+À revérifier : B, C
+C : à revérifier, prérequis non prouvé (dépend de B)
+Simulation déterministe. Aucune exécution autorisée.
+
+CLI --candidate D --texte < reprise-dev.json, exit 0
+Prochaine tâche conseillée : D
+Acquis conservés : A
+À revérifier : B, C
+C : à revérifier, prérequis non prouvé (dépend de B)
+Simulation déterministe. Aucune exécution autorisée.

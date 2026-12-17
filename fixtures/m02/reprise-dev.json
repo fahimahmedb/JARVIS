@@ -1,0 +1,63 @@
+{
+  "done_receipts": {
+    "A": "082a3cee684d286260c1862a08fda9400b14562bb7cd8d9aff9d4d7f5e05d230",
+    "B": "b58bd80f66c6d41d3fb77831749f2aba72406138f08bdb78f8802dfa5a1c9ee5"
+  },
+  "objective_version": "O1",
+  "options": {
+    "C": {
+      "permitted": true,
+      "priority": 3,
+      "readiness": "4f1bb12749d434d001d3092b3dc0f8380024b33a3d47a0b0214f43404d6394cc"
+    },
+    "D": {
+      "permitted": true,
+      "priority": 1,
+      "readiness": "923d9ec9eb5626c688b0f0752949e3b4aae82385ab9b83846fd6f21472f647b8"
+    }
+  },
+  "project_id": "demo",
+  "projection": {
+    "business_value": null,
+    "dependency_conflicts": [],
+    "execution_authorized": false,
+    "graph": {
+      "A": [],
+      "B": [
+        "A"
+      ],
+      "C": [
+        "B"
+      ],
+      "D": []
+    },
+    "graph_complete_within_scope": true,
+    "invalid_run_tasks": [],
+    "native_states": {
+      "A": "done",
+      "B": "done",
+      "C": "ready",
+      "D": "ready"
+    },
+    "not_affected_in_visible_graph": [
+      "A",
+      "D"
+    ],
+    "open_claims": [],
+    "quiescence": "UNKNOWN",
+    "recheck_lower_bound": [
+      "B",
+      "C"
+    ],
+    "remaining_budget": null,
+    "remaining_duration": null,
+    "status": "DEV_GRAPH_ONLY",
+    "unresolved_parent_children": [],
+    "verified_completion": "UNKNOWN"
+  },
+  "running": true,
+  "same_snapshot_attested": true,
+  "scope": "synthetic_only",
+  "snapshot_id": "S2",
+  "tenant": "lab"
+}
