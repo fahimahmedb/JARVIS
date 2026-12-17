@@ -15,10 +15,10 @@ if same_controller_context(prior, fresh):
     pass
 ```
 
-Le contrôle supplémentaire après calcul est nécessaire : **STOP → RESUME peut laisser les quinze champs identiques** si la tâche n’a jamais été prise. Le marqueur du snapshot M03 détecte tout événement intervenu depuis la première lecture et refuse la réutilisation, même si STOP a déjà été levé. Ce refus est volontairement conservateur. Un appel de modèle, un effet, une réservation et une reprise sont hors de portée de la projection. Le contrôleur doit toujours refaire ses propres vérifications au moment d’une action ; un snapshot ne bloque pas la file.
+Le contrôle supplémentaire après calcul est nécessaire : **STOP → RESUME peut laisser les quinze champs identiques** si la tâche n’a jamais été prise. Le marqueur du snapshot M03 détecte tout événement intervenu depuis la première lecture et refuse la réutilisation, même si STOP a déjà été levé. Ce refus est volontairement conservateur. Un appel de modèle, un effet, une réservation et une reprise sont hors de portée de la projection. Un nouveau contrôleur (réouverture de la base, redémarrage ou restauration) reçoit aussi une identité éphémère différente. Même si la copie restaurée présente les mêmes quinze champs **et** le même nombre d’événements, un conseil de l’ancienne instance est refusé. Ne restaure pas cette identité et n’extrapole pas ce contrôle à une modification en place hors du contrôleur. Le contrôleur doit toujours refaire ses propres vérifications au moment d’une action ; un snapshot ne bloque pas la file.
 
 ```sh
 python3 -B -m unittest -v tests.test_m03_advisory_preclaim
 ```
 
-**5 tests réussis** sur le vrai Store DEV durci avec un dépôt fictif, dont STOP déclenché depuis une autre connexion, STOP→RESUME, budget non mesuré, origine incorrecte et tentative d’utiliser une admission ordinaire. Le code a produit une projection stable à quinze champs ; aucun dossier réel ni modèle n’a été exécuté et aucune autorisation n’a été accordée.
+**6 tests réussis** sur le vrai Store DEV durci avec un dépôt fictif, dont STOP déclenché depuis une autre connexion, STOP→RESUME, réouverture de la même base sans événement supplémentaire, budget non mesuré, origine incorrecte et tentative d’utiliser une admission ordinaire. Le code a produit une projection stable à quinze champs ; aucun dossier réel ni modèle n’a été exécuté et aucune autorisation n’a été accordée.
