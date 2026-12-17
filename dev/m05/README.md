@@ -8,6 +8,8 @@
 
 [Le lecteur R3 explique désormais pourquoi une remise est bloquée, sans ancien texte](BLOCKED.md).
 
+[Sources R3 composées et verrouillées pour le prochain renderer](R3-SOURCE.md), sans lancer le build.
+
 **Dernière intégration : [parcours exécutable M03 et recette M05](M03.md)** · [Comparaison](https://github.com/fahimahmedb/JARVIS/blob/372bf191360f171703d4cae08b22d6dcaf26e5cf/evidence/dot/m03-service-20261217/comparaison.html) et [lecture de A](https://github.com/fahimahmedb/JARVIS/blob/372bf191360f171703d4cae08b22d6dcaf26e5cf/evidence/dot/m03-service-20261217/consultation.html) de la même tentative, vérifiées face au [résultat](https://github.com/fahimahmedb/JARVIS/blob/372bf191360f171703d4cae08b22d6dcaf26e5cf/evidence/dot/m03-service-20261217/terminal.json). Les captures locales ci-dessous documentent les étapes antérieures.
 
 **Sortie de la vue seule :** [comparison.html](comparison.html) (à télécharger et ouvrir hors ligne). [Exemple de lecture d’une source](consultation.html) ci-dessous. Les deux exemples proviennent de missions synthétiques différentes. Ils ne constituent pas une session en direct.

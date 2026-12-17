@@ -1,0 +1,71 @@
+diff --git a/apps/desktop/src/app/shell/m05-consultation-view.test.tsx b/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
+index 5a01cd6f5290f0c82a456b4a774a2434b1387295..3ca9eae9b88788ac90a3fad9425aa790b433978a 100644
+--- a/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
++++ b/apps/desktop/src/app/shell/m05-consultation-view.test.tsx
+@@ -310,7 +310,7 @@
+     rawHidden()
+   })
+ 
+-  it('preserves disclosure preference only for a continuous successful read of the same proof', async () => {
++  it('uses a fresh raw-detail gesture after re-reading identical bytes', async () => {
+     await mountReady()
+     openRaw()
+     const pending = deferred()
+@@ -318,7 +318,9 @@
+     fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+     cleared()
+     await act(async () => { pending.resolve(reply()); await pending.promise })
+-    await waitFor(() => expect(screen.queryByLabelText(projectionLabel)).not.toBeNull())
++    await waitFor(visible)
++    rawHidden()
++    openRaw()
+     expect(JSON.parse(screen.getByLabelText(projectionLabel).textContent!)).toEqual(projection)
+     // A delayed timer callback must not restore the previously opened proof.
+     const expired = deferred()
+@@ -482,5 +484,46 @@
+     fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
+     await waitFor(visible)
+     expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('réponse reçue')
++
++    // A readable status is not a document and an empty plan is not a zero result.
++    openRaw()
++    const statusOnly = { ...structuredClone(sample), document: null, document_sha256: null,
++      document_notice: 'DOCUMENT_NOT_REQUESTED' }
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => statusOnly } as Response)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await screen.findByText('Aucune recherche documentaire demandée pour la source sélectionnée. Ce n’est pas un résultat à zéro.')
++    expect(screen.getByLabelText('Disponibilité de la source').textContent).toContain('état seul')
++    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
++    cleared()
++
++    fetcher.mockResolvedValueOnce(reply())
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await waitFor(visible)
++    rawHidden()
++    expect(fetcher).toHaveBeenCalledTimes(4)
++
++    const selectedTask = '8'.repeat(64)
++    const scope = ['owned', 'p1', selectedTask]
++    const reason = 'DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN'
++    const reviewBlocked = { ...statusOnly, scope, document_notice: reason,
++      status: { ...statusOnly.status, scope, raw_tasks: [[selectedTask, 'BLOCK', 1, reason, null]] } }
++    openRaw()
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => reviewBlocked } as Response)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    const notice = await screen.findByText('La relecture n’a pas confirmé le résultat de cette demande. Aucun document présenté, aucune reprise déduite.')
++    expect(notice).not.toBeNull()
++    expect(screen.getByLabelText('Tâches').textContent).toContain(selectedTask)
++    expect(screen.getByLabelText('Tâches').textContent).toContain('achèvement vérifié : UNKNOWN')
++    expect(screen.queryByRole('button', { name: 'Afficher la preuve brute' })).toBeNull()
++    cleared()
++
++    const drift = { ...reviewBlocked, status: { ...reviewBlocked.status,
++      raw_tasks: [['9'.repeat(64), 'BLOCK', 1, reason, null]] } }
++    fetcher.mockResolvedValueOnce({ status: 200, json: async () => drift } as Response)
++    fireEvent.click(screen.getByRole('button', { name: 'Actualiser' }))
++    await screen.findByText('Source indisponible — état UNKNOWN, aucune donnée affichée.')
++    expect(screen.queryByLabelText('Tâches')).toBeNull()
++    cleared()
++    expect(fetcher).toHaveBeenCalledTimes(6)
+   })
+ })
