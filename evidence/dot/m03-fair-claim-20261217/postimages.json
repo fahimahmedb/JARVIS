@@ -1,0 +1,5 @@
+{
+  "jarvis/core.py": "06c80617c2ee1d2de9c1f59bbc0122cf47b5bf53",
+  "jarvis/document_bundle_fixture.py": "471a79d989c14c1114922d9b393d09ec4a50388e",
+  "tests/test_document_fair_claim.py": "d50d7771ba5bd20fc13e201a38737f8f51e4a3a1"
+}

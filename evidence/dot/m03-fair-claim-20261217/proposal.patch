@@ -1,0 +1,85 @@
+--- a/jarvis/core.py
++++ b/jarvis/core.py
+@@ -297,10 +297,15 @@
+         self._terminal({"id": row["id"], "generation": row["generation"]+1},
+                        "BLOCK", _D04_AMBIGUOUS)
+ 
+-    def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None):
++    def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None,
++              _required_task_id=None):
+         if not SAFE_NAME.fullmatch(owner) or not 0 < seconds <= 3600 or not set(available) <= CAPS:
+             raise Refusal("INVALID_LEASE")
+         scoped=allowed_projects is not None
++        if _required_task_id is not None and (not scoped
++                or type(_required_task_id) is not str
++                or re.fullmatch(r"[a-f0-9]{64}", _required_task_id) is None):
++            raise Refusal("INVALID_REQUIRED_TASK")
+         if scoped:
+             if not isinstance(allowed_projects,(tuple,list,frozenset)) or not 1<=len(allowed_projects)<=10 or not all(isinstance(p,str) and SAFE_NAME.fullmatch(p) for p in allowed_projects) or not available:
+                 raise Refusal("INVALID_WORKER_SCOPE")
+@@ -344,6 +349,10 @@
+                 SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
+                 WHERE t.status='PENDING' AND p.stopped=0
+             """+selection_where+" ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1",selection_args).fetchone()
++            # This is compare-and-claim, not an override of the fair selector.
++            # Refusal rolls back any expiry/park work from this attempt.
++            if _required_task_id is not None and (row is None or row["id"] != _required_task_id):
++                raise Refusal("DOCUMENT_PLAN_NOT_NEXT")
+             if row is None:
+                 return None
+             self.db.execute("UPDATE control SET seq=seq+1 WHERE id=1")
+@@ -495,11 +504,23 @@
+             evidence = {"op": row["op"], "input": row["input"], "expected": json.loads(row["expected"]), **actual}
+             return self._terminal(row, "DONE_VERIFIED", None, evidence)
+ 
+-    def run_once(self, owner="local-worker", available=("local",), *, _prepare_claim=None, _allowed_projects=None):
++    def run_once(self, owner="local-worker", available=("local",), *, _prepare_claim=None,
++                 _allowed_projects=None, _required_task_id=None):
+         if _prepare_claim is not None and not callable(_prepare_claim):
+             raise Refusal("DOCUMENT_OBSERVER_INVALID")
+-        lease = (self.claim(owner, available=available) if _allowed_projects is None else
+-                 self.claim(owner, available=available, allowed_projects=_allowed_projects))
++        if _required_task_id is not None and (_prepare_claim is None or _allowed_projects is None):
++            raise Refusal("INVALID_REQUIRED_TASK")
++        try:
++            if _required_task_id is not None:
++                lease = self.claim(owner, available=available, allowed_projects=_allowed_projects,
++                                   _required_task_id=_required_task_id)
++            else:
++                lease = (self.claim(owner, available=available) if _allowed_projects is None else
++                         self.claim(owner, available=available, allowed_projects=_allowed_projects))
++        except Refusal as exc:
++            if _required_task_id is None or str(exc) != "DOCUMENT_PLAN_NOT_NEXT":
++                raise
++            return {"status": "DEFERRED_DOCUMENT_PLAN_NOT_NEXT", "task_id": _required_task_id}
+         if lease is None:
+             return {"status": "STOP" if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0] else "IDLE_NO_ADMISSIBLE_WORK"}
+         try:
+--- a/jarvis/document_bundle_fixture.py
++++ b/jarvis/document_bundle_fixture.py
+@@ -163,6 +163,25 @@
+         row = next((t for t in state["tasks"] if t["id"] == admission.selected_task), None)
+         need(row is not None and row["status"] == "PENDING" and row["attempts"] == row["generation"] == 0,
+              "BUNDLE_INITIAL_PENDING_ONLY")
++
++    def run_profiled_fixture_probe(self):
++        """Try the same fair next-task selector, without substituting a task.
++
++        Evidence-only probe: no observer, service or completion credit.
++        """
++        admission = self._admission
++        self.assert_ready()
++        need(admission.profile_gate is not None, "BUNDLE_PROFILE_NOT_SELECTED")
++        proof = []
++
++        def hold(lease):
++            proof.append(self.bind(lease).describe())
++            raise Refusal("D04_FIXTURE_PROBE_NO_FINISH")
++
++        execution = admission.store.run_once(
++            owner=admission.expected_owner, available=("local",), _prepare_claim=hold,
++            _allowed_projects=(admission.grant.project,), _required_task_id=admission.selected_task)
++        return {"execution": execution, "binding": proof[0] if proof else None}
+ 
+     def bind(self, lease):
+         admission = self._admission

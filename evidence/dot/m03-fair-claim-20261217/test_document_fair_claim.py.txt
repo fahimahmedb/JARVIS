@@ -1,0 +1,125 @@
+"""Fair compare-and-claim of a profiled plan, no effect or external worker."""
+import time
+import unittest
+from unittest.mock import patch
+
+from jarvis.core import Refusal, Store, digest
+from test_document_preclaim_profile import ProfileChecks
+from test_document_bundle_fixture import OWNER
+
+
+class FairClaim(unittest.TestCase):
+    git = ProfileChecks.git
+    write_commit = ProfileChecks.write_commit
+    create = ProfileChecks.create
+    init = ProfileChecks.init
+    make_auth = ProfileChecks.make_auth
+    resolve = ProfileChecks.resolve
+    lease = ProfileChecks.lease
+    events = ProfileChecks.events
+    setUp = ProfileChecks.setUp
+    tearDown = ProfileChecks.tearDown
+    prepare = ProfileChecks.prepare
+
+    def side(self, priority):
+        data = b"other authorized local fixture\n"
+        (self.cache/"side.txt").write_bytes(data)
+        return self.store.submit("alpha", "line_count", "side.txt", 1,
+                                 digest(data), priority=priority)["task_id"]
+
+    def probe(self, prepared):
+        newest = getattr(prepared, "run_profiled_fixture_probe", None)
+        if newest is not None:
+            return newest()
+        # RED uses the exact previous profiled preparation with the historical
+        # Store selector, then the same held-fence check at handoff.
+        prepared.assert_ready()
+        proof = []
+
+        def hold(lease):
+            proof.append(prepared.bind(lease).describe())
+            raise Refusal("D04_FIXTURE_PROBE_NO_FINISH")
+
+        execution = self.store.run_once(OWNER, _prepare_claim=hold, _allowed_projects=("alpha",))
+        return {"execution":execution, "binding":proof[0] if proof else None}
+
+    def deferred(self, result):
+        self.assertEqual(result, {"execution": {"status": "DEFERRED_DOCUMENT_PLAN_NOT_NEXT",
+                                                "task_id": self.ident}, "binding": None})
+
+    def test_higher_priority_independent_task_unchanged_then_can_progress(self):
+        self.init()
+        side = self.side(priority=100)
+        p = self.prepare()
+        stable = self.store.status()
+        self.deferred(self.probe(p))
+        self.assertEqual(self.store.status(), stable)
+        intermediate = self.store.run_once(OWNER, _allowed_projects=("alpha",))
+        self.assertEqual((intermediate["status"], intermediate["task_id"]), ("DONE_VERIFIED", side))
+        r = self.probe(p)
+        self.assertEqual((r["execution"]["task_id"], r["execution"]["status"]), (self.ident,"BLOCK"))
+        self.assertIsNotNone(r["binding"])
+        self.assertEqual([x["task_id"] for x in self.store.status()["receipts"]], [side])
+        self.assertEqual([e["generation"] for e in self.events()], [1])
+
+    def test_unrelated_expiry_transition_rolls_back_on_candidate_mismatch(self):
+        self.init()
+        side = self.side(priority=100)
+        old = self.store.claim("expired-fixture", seconds=1, now=time.time()-60,
+                               allowed_projects=("alpha",))
+        self.assertEqual(old["id"], side)
+        p = self.prepare()
+        state = self.store.status()
+        self.deferred(self.probe(p))
+        self.assertEqual(self.store.status(), state)
+        self.assertEqual(self.store.db.execute("SELECT COUNT(*) FROM events WHERE kind='LEASE_EXPIRED'").fetchone()[0],0)
+
+    def test_another_connection_wins_after_ready_no_wrong_task_is_claimed(self):
+        self.init()
+        side = self.side(priority=-1)
+        p = self.prepare()
+        actual_claim = self.store.claim
+        view = []
+
+        def before(*args, **kwargs):
+            with Store(self.db, self.cache) as second:
+                won = second.claim("other-fixture", allowed_projects=("alpha",))
+                self.assertEqual(won["id"], self.ident)
+                view.append(second.status())
+            return actual_claim(*args, **kwargs)
+
+        with patch.object(self.store, "claim", side_effect=before):
+            self.deferred(self.probe(p))
+        self.assertEqual(self.store.status(), view[0])
+        records = {t["id"]: t for t in self.store.status()["tasks"]}
+        self.assertEqual((records[side]["status"], records[side]["attempts"]), ("PENDING", 0))
+        self.assertEqual(self.events(), [])
+
+    def test_matching_plan_only_one_lease_and_no_finish(self):
+        self.init()
+        side = self.side(priority=-1)
+        p = self.prepare()
+        with patch.object(self.store, "claim", wraps=self.store.claim) as acq, \
+                patch.object(self.store, "finish", side_effect=AssertionError("unexpected finish")):
+            r = self.probe(p)
+        self.assertEqual(acq.call_count, 1)
+        self.assertEqual((r["execution"]["status"], r["execution"]["task_id"]), ("BLOCK", self.ident))
+        self.assertEqual((r["binding"]["compatibility"]["observations"],self.events()[0]["generation"]),(8,1))
+        self.assertEqual(self.store.status()["receipts"], [])
+        other = next(x for x in self.store.status()["tasks"] if x["id"] == side)
+        self.assertEqual((other["status"], other["attempts"]), ("PENDING", 0))
+
+    def test_stop_at_scheduler_boundary_creates_no_lease(self):
+        self.init()
+        p = self.prepare()
+        actual = self.store.claim
+
+        def stop(*args, **kwargs):
+            self.store.stop()
+            return actual(*args, **kwargs)
+
+        with patch.object(self.store, "claim", side_effect=stop):
+            r = self.probe(p)
+        self.assertEqual(r, {"execution": {"status": "STOP"}, "binding": None})
+        self.assertEqual(self.events(), [])
+        self.assertEqual(self.store.status()["tasks"][0]["attempts"], 0)

@@ -1,0 +1,16 @@
+GREEN PINS {"jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51", "jarvis/core.py": "06c80617c2ee1d2de9c1f59bbc0122cf47b5bf53", "jarvis/document_bundle_fixture.py": "471a79d989c14c1114922d9b393d09ec4a50388e", "jarvis/hermes_document.py": "0fb21b03a364f84774ef4c25f3697fefb11547b9", "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56", "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4", "jarvis/supervisor.py": "c96bd43fce9ea9127fceeff18bc77f6eeb53315d", "tests/consumer_m04.py": "aacb6c05b2c581988a15d2b218b828246a1f51b5", "tests/preflight_m04.py": "1529e16d8b26785590626b78113cf9d97335b133", "tests/profile.json": "3dc109c60b23243b169597583009a7438f082003", "tests/test_document_bundle_fixture.py": "f07424feb1f1db98993995208dfc891149003010", "tests/test_document_fair_claim.py": "d50d7771ba5bd20fc13e201a38737f8f51e4a3a1", "tests/test_document_preclaim_profile.py": "890e2d7b9d4ddb1424bc5d99d65bfa0ef683f14f", "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"}
+test_another_connection_wins_after_ready_no_wrong_task_is_claimed (test_document_fair_claim.FairClaim.test_another_connection_wins_after_ready_no_wrong_task_is_claimed) ... ok
+test_higher_priority_independent_task_unchanged_then_can_progress (test_document_fair_claim.FairClaim.test_higher_priority_independent_task_unchanged_then_can_progress) ... ok
+test_matching_plan_only_one_lease_and_no_finish (test_document_fair_claim.FairClaim.test_matching_plan_only_one_lease_and_no_finish) ... ok
+test_stop_at_scheduler_boundary_creates_no_lease (test_document_fair_claim.FairClaim.test_stop_at_scheduler_boundary_creates_no_lease) ... ok
+test_unrelated_expiry_transition_rolls_back_on_candidate_mismatch (test_document_fair_claim.FairClaim.test_unrelated_expiry_transition_rolls_back_on_candidate_mismatch) ... ok
+test_model_cannot_bypass_priority (test_supervisor.SupervisorTests.test_model_cannot_bypass_priority) ... ok
+test_existing_pending_preferred_and_project_stop_isolated (test_supervisor.SupervisorTests.test_existing_pending_preferred_and_project_stop_isolated) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.665s
+
+OK
+RESULT GREEN 7 0 0 0
+EXIT 0
+POST_PINS_OK

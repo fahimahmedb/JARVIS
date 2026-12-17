@@ -1,0 +1,92 @@
+"""Reproduce the exact evidence-only D04 fair compare-and-claim without network."""
+from pathlib import Path
+import hashlib, json, os, shutil, sqlite3, subprocess, sys, tempfile, unittest
+
+ROOT=Path(__file__).resolve().parent
+PINS=json.loads((ROOT/'pins.json').read_text())
+TEST='tests/test_document_fair_claim.py'
+CORE='jarvis/core.py'
+MODULE='jarvis/document_bundle_fixture.py'
+RED_CASES={
+    'test_higher_priority_independent_task_unchanged_then_can_progress',
+    'test_unrelated_expiry_transition_rolls_back_on_candidate_mismatch',
+    'test_another_connection_wins_after_ready_no_wrong_task_is_claimed'}
+
+def blob(file):
+    b=file.read_bytes()
+    return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+
+def verify(root, pins):
+    for name,pin in pins.items():
+        actual=blob(root/name)
+        if actual!=pin: raise RuntimeError((name,pin,actual))
+
+def child(phase):
+    def offline(event, args):
+        if event.startswith("socket.") or event=="os.system":
+            raise RuntimeError("local Git only")
+        if event=="subprocess.Popen" and args[0]!="git":
+            raise RuntimeError("only local fixture Git")
+    sys.addaudithook(offline)
+    sys.path[:0]=[str(Path.cwd()),str(Path.cwd()/"tests")]
+    import test_document_fair_claim as t
+    import test_supervisor
+    suite=unittest.defaultTestLoader.loadTestsFromTestCase(t.FairClaim)
+    if phase=="GREEN":
+        suite.addTests(test_supervisor.SupervisorTests(name) for name in (
+            "test_model_cannot_bypass_priority", "test_existing_pending_preferred_and_project_stop_isolated"))
+    result=unittest.TextTestRunner(verbosity=2,stream=sys.stdout).run(suite)
+    print('RESULT',phase,result.testsRun,len(result.failures),len(result.errors),len(result.skipped))
+    expect=RED_CASES if phase=="RED" else set()
+    actual={t._testMethodName for t,_ in result.failures}
+    if (result.errors or result.skipped or result.expectedFailures or result.unexpectedSuccesses
+            or result.testsRun!=(5 if phase=="RED" else 7)
+            or actual!=expect or len(result.failures)!=len(expect)):
+        raise SystemExit(2)
+    raise SystemExit(1 if result.failures else 0)
+
+if len(sys.argv)>1:
+    child(sys.argv[1])
+
+print('VERSIONS',sys.version.split()[0],sqlite3.sqlite_version,sqlite3.threadsafety,
+      subprocess.check_output(['git','--version'],text=True).strip(),flush=True)
+verify(ROOT/'base',PINS)
+postimage=json.loads((ROOT/'postimages.json').read_text())
+for phase in ('RED','GREEN'):
+    with tempfile.TemporaryDirectory(prefix='m03-fair-claim-test-',dir=ROOT) as folder:
+        d=Path(folder)
+        shutil.copytree(ROOT/'base',d,dirs_exist_ok=True)
+        verify(d,PINS)
+        (d/TEST).write_bytes((ROOT/'test_document_fair_claim.py').read_bytes())
+        pins=dict(PINS)
+        pins[TEST]=postimage[TEST]
+        if phase=='GREEN':
+            patch=ROOT/'proposal.patch'
+            subprocess.run(['git','apply','--check',str(patch)],cwd=d,check=True)
+            subprocess.run(['git','apply',str(patch)],cwd=d,check=True)
+            pins[CORE]=postimage[CORE]
+            pins[MODULE]=postimage[MODULE]
+        verify(d,pins)
+        home=d/'home'; home.mkdir(mode=0o700)
+        tmp=d/'tmp'; tmp.mkdir(mode=0o700)
+        config={"PATH":os.defpath,"HOME":str(home),"TMPDIR":str(tmp),
+                "GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null",
+                "GIT_CONFIG_COUNT":"2","GIT_CONFIG_KEY_0":"core.hooksPath",
+                "GIT_CONFIG_VALUE_0":"/dev/null","GIT_CONFIG_KEY_1":"protocol.allow",
+                "GIT_CONFIG_VALUE_1":"never","GIT_TERMINAL_PROMPT":"0","LC_ALL":"C",
+                "GIT_AUTHOR_DATE":"2000-01-01T00:00:00+00:00",
+                "GIT_COMMITTER_DATE":"2000-01-01T00:00:00+00:00","M03_TEST_PHASE":phase}
+        p=subprocess.run([sys.executable,'-I','-S','-B',str(ROOT/'run.py'),phase],
+            cwd=d,env=config,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+        verify(d,pins)
+        if list(tmp.iterdir()):raise RuntimeError('fixture residue')
+        output=phase+' PINS '+json.dumps(pins,sort_keys=True)+'\n'+p.stdout+'EXIT '+str(p.returncode)+'\nPOST_PINS_OK\n'
+        (ROOT/(phase+'.log')).write_text(output)
+        print(phase,'exit',p.returncode,'post-pins OK',len(pins),flush=True)
+        print('\n'.join(x for x in p.stdout.splitlines() if x.startswith(('RESULT','FAIL:','ERROR:','Ran '))),flush=True)
+        if p.returncode!=(1 if phase=='RED' else 0):
+            print(p.stdout[-6000:])
+            raise SystemExit(3)
+    print(phase,'cleaned',not d.exists(),flush=True)
+verify(ROOT/'base',PINS)
+print('COMPLETE: baseline unchanged; only synthetic local Git and SQLite fixtures.')
