@@ -4,6 +4,7 @@
 // stdin-json reads the four snapshots and verifies their original Git blob IDs.
 // generated-json exercises fresh render outputs with a content check and explicit offline policy.
 // m03-delivery-json applies the same checks to one M03 readback view.
+// m03-delivery-zoom-json checks the same view at 200% zoom.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
 const spec = {
@@ -47,13 +48,14 @@ function git(args, input) {
   if(proc.terminationStatus!==0) throw Error('Cannot read/verify pinned Git object. Use a checkout containing both source commits.');
   return result;
 }
-const measureDOM = "(()=>{const D=document.documentElement;const blocks=[...document.querySelectorAll('details')];const h1=document.querySelector('h1')?.textContent;const before=D.scrollWidth;const states=blocks.map(d=>{const s=d.querySelector(':scope > summary');if(!s)return null;const isClosed=!d.open;const r=s.getBoundingClientRect();const keyboard=s.tabIndex; s.click();const opened=d.open;const sw=D.scrollWidth;const shown=[...d.children].filter(e=>e!==s).some(e=>e.getBoundingClientRect().height>0);s.click();return [isClosed,opened,!d.open,shown,Math.round(r.height),Math.round(r.width),sw,keyboard] });return JSON.stringify({h1,viewport:innerWidth,before,toggles:states.length,cycle:states.every(s=>s&&s.slice(0,4).every(Boolean)),minH:states.length?Math.min(...states.map(s=>s[4])):null,minW:states.length?Math.min(...states.map(s=>s[5])):null,openSW:Math.max(before,...states.filter(Boolean).map(s=>s[6])),allFocus:states.every(s=>s&&s[7]>=0)})})()";
+const measureDOM = "(()=>{const D=document.documentElement;const blocks=[...document.querySelectorAll('details')];const h1=document.querySelector('h1')?.textContent;const before=D.scrollWidth;const states=blocks.map(d=>{const s=d.querySelector(':scope > summary');if(!s)return null;const isClosed=!d.open;const r=s.getBoundingClientRect();const keyboard=s.tabIndex; s.click();const opened=d.open;const sw=D.scrollWidth;const shown=[...d.children].filter(e=>e!==s).some(e=>e.getBoundingClientRect().height>0);s.click();return [isClosed,opened,!d.open,shown,Math.round(r.height),Math.round(r.width),sw,keyboard] });return JSON.stringify({h1,viewport:innerWidth,layoutWidth:D.clientWidth,before,toggles:states.length,cycle:states.every(s=>s&&s.slice(0,4).every(Boolean)),minH:states.length?Math.min(...states.map(s=>s[4])):null,minW:states.length?Math.min(...states.map(s=>s[5])):null,openSW:Math.max(before,...states.filter(Boolean).map(s=>s[6])),allFocus:states.every(s=>s&&s[7]>=0)})})()";
 function spin(){ $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(0.03)); }
-function measure(html,width,height,pool){
+function measure(html,width,height,pool,zoom){
   const cfg=$.WKWebViewConfiguration.alloc.init; cfg.processPool=pool;
   cfg.websiteDataStore=$.WKWebsiteDataStore.nonPersistentDataStore;
   if(cfg.websiteDataStore.persistent) throw Error('Persistent session refused');
   const view=$.WKWebView.alloc.initWithFrameConfiguration($.NSMakeRect(0,0,width,height),cfg);
+  if(zoom!==1) view.pageZoom=zoom;
   view.loadHTMLStringBaseURL(html,$.NSURL.URLWithString('about:blank'));
   let until=Date.now()+6500;
   while(Date.now()<until){spin();if(ObjC.unwrap(view.title))break;}
@@ -66,8 +68,9 @@ function measure(html,width,height,pool){
 }
 function run(argv){
   $.NSApplication.sharedApplication.setActivationPolicy(2); // No visible window or Dock item.
-  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json'].includes(argv[0]))) throw Error('Unexpected argument.');
-  const handoff=argv[0]==='m03-delivery-json';
+  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json'].includes(argv[0]))) throw Error('Unexpected argument.');
+  const zoom=argv[0]==='m03-delivery-zoom-json'?2:1;
+  const handoff=zoom===2||argv[0]==='m03-delivery-json';
   const generated=handoff||argv[0]==='generated-json';
   const cases=handoff?{remise:{heading:'Remise documentaire relue',count:1}}:spec;
   const input=argv.length?JSON.parse(fromData($.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile)):{};
@@ -92,8 +95,9 @@ function run(argv){
     const item=cases[name], h=item?(generated?fixtures[name].html:argv.length?input[name]:git(['cat-file','blob',item.blob])):control;
     if(item && !generated && (typeof h!=='string' || git(['hash-object','--stdin'],h).trim()!==item.blob))throw Error('Fixture mismatch: '+name);
     for(const [w,ht] of (generated?[[320,568],...sizes]:sizes)){
-      const r=measure(h,w,ht,pool);
-      const pass=item? r.h1===item.heading&&r.viewport===w&&r.before===w&&r.openSW===w&&r.toggles===item.count&&r.cycle&&r.minH>=44&&r.minW>=44&&r.allFocus : r.viewport===w&&r.before>w&&r.openSW>w;
+      const r=measure(h,w,ht,pool,zoom);
+      const viewport=zoom===1?r.viewport===w&&r.layoutWidth===w:Math.abs(r.layoutWidth-w/zoom)<=0.5;
+      const pass=viewport&&(item? r.h1===item.heading&&r.before===r.layoutWidth&&r.openSW===r.layoutWidth&&r.toggles===item.count&&r.cycle&&r.minH>=44&&r.minW>=44&&r.allFocus : r.before>r.layoutWidth&&r.openSW>r.layoutWidth);
       rows.push({name,width:w,result:r,pass:Boolean(pass)});
     }
   }
