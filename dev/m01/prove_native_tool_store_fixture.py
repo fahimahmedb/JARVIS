@@ -130,7 +130,7 @@ def producer(root):
                     source_sha=EXPECTED, label="synthetic mock Hermes custody ticket", priority=1, capability="local")
     print(canonical(expected))
 
-def worker(root, case, task):
+def worker(root, case, task, *, probe=None):
     db, files = checked(root)
     require(case in ("green", "forged", "stop", "midstop"), "unexpected case")
     require(os.geteuid() != 0, "test requires a non-root worker")
@@ -153,7 +153,7 @@ def worker(root, case, task):
         require((lease["project"], lease["id"], lease["input"]) == (PROJECT, task, INPUT_NAME),
                 "wrong lease reached the fixture")
         def callback():
-            evidence = native_mock(case)
+            evidence = native_mock(case) if probe is None else probe(case, lease, home)
             attempts.append({"task_id": lease["id"], "generation": lease["generation"], **evidence})
             if evidence["status"] != "SYNTHETIC_CAUSAL_EXCHANGE":
                 raise Refusal("NATIVE_TOOL_MOCK_EVIDENCE_REFUSED")
@@ -171,7 +171,8 @@ def worker(root, case, task):
     w = serve(db, files, 0.1, 1, 1, step=step)
     print(canonical({"worker": w, "native": attempts, "separate_session": os.getpid() == os.getsid(0)}))
 
-def prove(case):
+def prove(case, *, entry=None):
+    entry = __file__ if entry is None else str(Path(entry).resolve(strict=True))
     with tempfile.TemporaryDirectory(prefix="m01-native-queue-", dir=BASE_DIR) as name:
         d=Path(name).resolve()
         (d/"marker").write_text(MARKER, encoding="ascii")
@@ -180,14 +181,14 @@ def prove(case):
         db=d/"proof.sqlite"
         with Store(db,files,create=True):
             pass
-        start = subprocess.run([sys.executable,"-B",__file__,"--producer",str(d)], check=True,
+        start = subprocess.run([sys.executable,"-B",entry,"--producer",str(d)], check=True,
                                capture_output=True,text=True,timeout=8)
         admitted=json.loads(start.stdout)
         require(admitted["status"]=="PENDING","fixture not queued")
         with Store(db,files) as s:
             if case=="stop": s.stop()
             require(not s.status()["receipts"], "fixture began before its producer exited")
-        run = subprocess.run([sys.executable,"-B",__file__,"--worker",str(d),case,admitted["task_id"]],
+        run = subprocess.run([sys.executable,"-B",entry,"--worker",str(d),case,admitted["task_id"]],
                              capture_output=True,text=True,timeout=24,stdin=subprocess.DEVNULL,start_new_session=True)
         if run.returncode:
             raise RuntimeError(run.stdout[-3500:] + run.stderr[-2500:])
