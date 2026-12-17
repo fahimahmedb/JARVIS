@@ -1,0 +1,154 @@
+{
+  "result": {
+    "basis_sha256": "52b8238e07f8dd60c41f6c0511c33749f1f7684ae2debe42c624eeb6074bb536",
+    "business_claim": "UNKNOWN",
+    "choice": [
+      "read-brief-once"
+    ],
+    "distinct_documents_observed": 1,
+    "effect": "NONE",
+    "evidence_read_back": true,
+    "fixture_effect": "LOCAL_NEGATIVE_OBSERVATION_ONLY",
+    "followup_attempts": 1,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "literal_outcomes": [
+      {
+        "literal_verdict": "BELOW",
+        "observed": [
+          1,
+          1
+        ],
+        "previous": [
+          1,
+          2
+        ],
+        "request_literal_ordinal": 1,
+        "status": "LITERAL_BOUNDS_NARROWED",
+        "threshold": 2
+      },
+      {
+        "literal_verdict": "BELOW",
+        "observed": [
+          1,
+          1
+        ],
+        "previous": [
+          1,
+          2
+        ],
+        "request_literal_ordinal": 2,
+        "status": "LITERAL_BOUNDS_NARROWED",
+        "threshold": 2
+      }
+    ],
+    "literal_verdict": "BELOW",
+    "literals_checked": 2,
+    "negative_sha256": "7376127b1ddbfa0ff0f414e468a79f1e096c711caa192778031e4c019bccad43",
+    "observed": [
+      1,
+      1
+    ],
+    "path_count": 1,
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "previous": [
+      1,
+      2
+    ],
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "store_success_receipts": 0,
+    "synthetic_fixture": true,
+    "task_status_observed": "BLOCK",
+    "threshold": 2,
+    "updated_questions": 2,
+    "wrong_attempt_refused": true
+  },
+  "single_control": {
+    "basis_sha256": "affd2a504190b7590cff7fde16980108246c9be0721e312fa4718fe888806c25",
+    "business_claim": "UNKNOWN",
+    "choice": [
+      "read-brief-once"
+    ],
+    "effect": "NONE",
+    "evidence_read_back": true,
+    "fixture_effect": "LOCAL_NEGATIVE_OBSERVATION_ONLY",
+    "followup_attempts": 1,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "literal_verdict": "BELOW",
+    "literals_checked": 1,
+    "negative_sha256": "28084516e05737dcb6fff6132f383bf434c620c51d271c71df582d681330f1a2",
+    "observed": [
+      1,
+      1
+    ],
+    "path_count": 1,
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "previous": [
+      1,
+      2
+    ],
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "store_success_receipts": 0,
+    "synthetic_fixture": true,
+    "task_status_observed": "BLOCK",
+    "threshold": 2,
+    "wrong_attempt_refused": true
+  },
+  "mixed_control": {
+    "choice": [
+      "read-brief-once"
+    ],
+    "citation_control": "proof",
+    "effect": "NONE",
+    "executed_only_in_fixture": true,
+    "fixture_effect": "LOCAL_SYNTHETIC_PROOF_ONLY",
+    "followup_archive": "4e9cd2a4687770017aee7954e6b3fd30db744ea7754b1f9467d8fcff04e00171",
+    "followup_attempts": 1,
+    "followup_completed": "DONE_VERIFIED",
+    "followup_fixture_observations": 2,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "independent_business_claim": "UNKNOWN",
+    "literal_only": true,
+    "old_alpha_bounds": [
+      1,
+      2
+    ],
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "synthetic_fixture": true,
+    "threshold": 2,
+    "updated_alpha_bounds": [
+      1,
+      1
+    ]
+  },
+  "harness_commit": "14c0911b1c747420f33285987dc1a95455b04c89",
+  "m03_integrated_commit": "3356d5c24594f931d80975c20cc5d8abfac8802b",
+  "m03_service_git_blob": "1a974b9c65303cacc5f415bbbfc355e95e710719",
+  "m03_core_git_blob": "a5de23c27aae57e39910572714a0f62931b82cce",
+  "astra_commit": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "numerical_absence_tests": 15,
+  "process_exit_code": 0,
+  "mode": "isolated Linux x86_64 local Git/SQLite, no model, Oracle, external read or deployment",
+  "meaning": "One pinned source and the same two units of work refine two independent literal bounds. Positive and unsearched terms are never manufactured; the pure negative task remains BLOCK with zero successful receipts."
+}
