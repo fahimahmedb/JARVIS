@@ -1,0 +1,55 @@
+diff --git a/tools/m02_pilot_hermes_tool.py b/tools/m02_pilot_hermes_tool.py
+index 9915f0166dcf2ce071934efd09fc3cf40903a6bc..43c86cfc804c27beac1407b4aafd8d4d2e56c2d4 100644
+--- a/tools/m02_pilot_hermes_tool.py
++++ b/tools/m02_pilot_hermes_tool.py
+@@ -15,6 +15,11 @@
+         "properties": {
+             "tasks": {
+                 "type": "array", "minItems": 2, "maxItems": 2,
++                "allOf": [
++                    {"contains": {"type": "object", "required": ["id"],
++                                  "properties": {"id": {"const": task_id}}}}
++                    for task_id in ("A", "B")
++                ],
+                 "items": {
+                     "type": "object",
+                     "properties": {
+@@ -42,7 +47,12 @@
+             raise ValueError("unexpected tool arguments")
+         if "candidate" in args and args["candidate"] not in CHOICES:
+             raise ValueError("invalid candidate")
+-        rows = parse_pilot_json(json.dumps(args["tasks"], ensure_ascii=False, allow_nan=False))
++        tasks = args["tasks"]
++        if (type(tasks) is list and len(tasks) == 2
++                and all(type(row) is dict for row in tasks)
++                and [row.get("id") for row in tasks] == ["B", "A"]):
++            tasks = tasks[::-1]
++        rows = parse_pilot_json(json.dumps(tasks, ensure_ascii=False, allow_nan=False))
+         result = reference(rows, args.get("candidate"))
+     except (ValueError, TypeError, RecursionError):
+         result = {
+diff --git a/tests/test_m02_pilot_hermes_tool.py b/tests/test_m02_pilot_hermes_tool.py
+index 61593a685a3012ea1554ad6795f59b483ee02537..de25b450072ba2165cc4189f860dbe6dd5ab73e7 100644
+--- a/tests/test_m02_pilot_hermes_tool.py
++++ b/tests/test_m02_pilot_hermes_tool.py
+@@ -83,7 +83,6 @@
+             {"tasks": valid, "candidate": True},
+             {"tasks": valid, "candidate": ["B"]},
+             {"tasks": valid, "candidate": "C"},
+-            {"tasks": [valid[1], valid[0]]},
+             {"tasks": [valid[0], dict(valid[1], priorite=True)]},
+             {"tasks": [valid[0], dict(valid[1], note="x" * 121)]},
+         )
+@@ -93,6 +92,12 @@
+                 self.assertEqual(result["verdict"], "BLOCK_INVALID_INPUT")
+                 self.assertFalse(result["execution_authorized"])
+                 self.assertFalse(result["promotion"])
++
++    def test_task_order_is_nonsemantic_in_adapter(self):
++        rows = tasks()
++        permuted = [rows[1], rows[0]]
++        self.assertEqual(adapter.handle({"tasks": rows}), adapter.handle({"tasks": permuted}))
++        self.assertEqual([row["id"] for row in permuted], ["B", "A"])
+ 
+     def test_circular_input_fails_closed(self):
+         circular = []
