@@ -1,0 +1,59 @@
+M02 / DEV / 2026-12-17 / continuation of 0c382773df0a5c5142efd723eed20b3158fee5c9
+Native registry component loaded in an isolated CPython process from pinned bytes.
+SQLite synthetic :memory:, exact M03 projector and Astra impact. No agent or model.
+Nine Hermes blobs verified before loading. See pins in tests/m02_native_advice_turn.py.
+Module package stubs only supply namespaces and export the original utils.env
+function; dispatch/validation/scope code is the exact upstream code. No provider,
+native agent startup, network, host workspace, CLI activation, or privileged work.
+
+[1] Baseline plain register() on 0c382773df0a5c5142efd723eed20b3158fee5c9 / expected-red exit 1
+Negative on 0c38277: plain registration in a scope leaks to the whole process.
+Inside turn: MATCH_REFERENCE_ONLY global True
+Outside turn: MATCH_REFERENCE_ONLY has reference True
+
+[2] Draft scope loss after callback / expected-red exit 1
+GIT_BLOB 70c0885cbca9582a66a7ff5e334a26a5993535b4 tools/m02_mission_advice.py SHA256 f187453d09fb721f0b5178bc70c0f331d2d2300e2cd4c442da98be7146a71f73
+GIT_BLOB 9db1c92e994c0fee117b9b75f0a8a6d07611a480 tests/test_m02_mission_advice.py SHA256 d253f4f1cb953386ce1904d98d52479d22ba3d3cb76eee807802e5d59fe786a1
+GIT_BLOB ca1c0c9fc247f19f5e779ebaeaa75cb3d9091e55 tests/m02_native_advice_turn.py SHA256 3c295102cce5528c2512cd488520d57fe38f6cf7b09201330827b37d70b1abcf
+FAIL: test_scope_revocation_during_reader_discards_late_result (m02_native_advice_turn.ExactRegistryTests.test_scope_revocation_during_reader_discards_late_result)
+AssertionError: 'MATCH_REFERENCE_ONLY' != 'REBIND_REQUIRED'
+FAILED (failures=1)
+The result was suppressed at the scope transition, but the prior callback was
+reusable if the old scope returned. The fix retires a previously admitted call
+when it observes the loss; a foreign call refused at entry does not retire it.
+
+[3] Real registry component suite / final exit 0
+GIT_BLOB 241152bc19ba8cb09f02f88ec065acdee2ae4439 tools/m02_mission_advice.py SHA256 d11672d5137037a0109735c30425025c8609b0690fe3fe2b0656b0e3cd29b666
+GIT_BLOB 9db1c92e994c0fee117b9b75f0a8a6d07611a480 tests/test_m02_mission_advice.py SHA256 d253f4f1cb953386ce1904d98d52479d22ba3d3cb76eee807802e5d59fe786a1
+GIT_BLOB 9d5ade740206dca3e32072af644fcac51b313cf2 tests/m02_native_advice_turn.py SHA256 eafc6a2ffc86f856f833b0242f2eb63d8cd622ea98c5e0c451e566833ac53044
+M02 / pinned registry DEV / 3.12.16 Linux x86_64 SQLite 3.55.0
+Hermes commit 750c82d8c6ea29fe0d431cd71d4baef86692eb64 verified modules 9
+test_cas_cleanup_preserves_new_entry_and_revokes_old_handle (m02_native_advice_turn.ExactRegistryTests.test_cas_cleanup_preserves_new_entry_and_revokes_old_handle) ... ok
+test_cleanup_if_body_raises_and_read_error_does_not_echo (m02_native_advice_turn.ExactRegistryTests.test_cleanup_if_body_raises_and_read_error_does_not_echo) ... ok
+test_cleanup_race_after_the_precheck_does_not_remove_replacement (m02_native_advice_turn.ExactRegistryTests.test_cleanup_race_after_the_precheck_does_not_remove_replacement) ... ok
+test_hosted_refusal_occurs_before_any_controller_read (m02_native_advice_turn.ExactRegistryTests.test_hosted_refusal_occurs_before_any_controller_read) ... ok
+test_native_argument_rejection_cannot_read_or_supply_facts (m02_native_advice_turn.ExactRegistryTests.test_native_argument_rejection_cannot_read_or_supply_facts) ... ok
+test_native_dispatch_and_no_entry_after_exit (m02_native_advice_turn.ExactRegistryTests.test_native_dispatch_and_no_entry_after_exit) ... ok
+test_nested_sessions_and_changed_profile_refuse_old_callback (m02_native_advice_turn.ExactRegistryTests.test_nested_sessions_and_changed_profile_refuse_old_callback) ... ok
+test_no_global_registration_and_collision_does_not_read (m02_native_advice_turn.ExactRegistryTests.test_no_global_registration_and_collision_does_not_read) ... ok
+test_priority_change_then_same_subject_id_requires_new_turn (m02_native_advice_turn.ExactRegistryTests.test_priority_change_then_same_subject_id_requires_new_turn) ... ok
+test_scope_revocation_during_reader_discards_late_result (m02_native_advice_turn.ExactRegistryTests.test_scope_revocation_during_reader_discards_late_result) ... ok
+test_stop_does_not_resume_old_native_handle (m02_native_advice_turn.ExactRegistryTests.test_stop_does_not_resume_old_native_handle) ... ok
+test_two_simultaneous_consumers_keep_their_own_slots (m02_native_advice_turn.ExactRegistryTests.test_two_simultaneous_consumers_keep_their_own_slots) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.039s
+
+OK
+
+[4] Reused deterministic service/priority regressions from same final source / exit 0
+GIT_BLOB ae3466fdae146e20b8045cba71dc85a8a9cdbf94 evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/late-dependency-dev/impact_excerpt.py SHA256 f6a5e72e24c84fbe8f36c96ba3d125c305d35e8dcee5e5cb47baa4f535bbe24d
+GIT_BLOB 839c9cec298bece06bfb1636105ae2ca9c245239 evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/late-dependency-dev/m03_graph_projection.py SHA256 2e9a73d7b663863051c86d288b350c6fdff1a36c6cb3fad140cb4ec2e673c3f8
+GIT_BLOB c76b9e8ea1918f02019d02e7715610b46fcd7d5f evidence/oracle/reuse/m03-native-restore-20261213/strategic-run-boundary/late-dependency-dev/native_tables.sql SHA256 868be59fb29c887f524a9299287e077ef1b5bc6b1898512b8341fb6de5e8615a
+GIT_BLOB 8d67a385afabcbd0bc59b72319294780c7c0dfea fixtures/m02/reprise-dev.json SHA256 05da5ce95c5e4989050e56303330e78dd0ae06d1287da6534cf9aa05798c5261
+GIT_BLOB 9db1c92e994c0fee117b9b75f0a8a6d07611a480 tests/test_m02_mission_advice.py SHA256 d253f4f1cb953386ce1904d98d52479d22ba3d3cb76eee807802e5d59fe786a1
+GIT_BLOB 241152bc19ba8cb09f02f88ec065acdee2ae4439 tools/m02_mission_advice.py SHA256 d11672d5137037a0109735c30425025c8609b0690fe3fe2b0656b0e3cd29b666
+GIT_BLOB 9915f0166dcf2ce071934efd09fc3cf40903a6bc tools/m02_pilot_hermes_tool.py SHA256 19600c1080bf05ad2ccc9a78aafd127de7c66cae4bd68dd1dbe9b57d6fa387e4
+GIT_BLOB 1b3de15cbc139af4231f41b84dd816100250bad7 tools/m02_pilot_reference.py SHA256 7bf6e6bd3f5312d2b9ec4da91c8058b9a6328ff1c5776a2b12838046aaf4ea0e
+Ran 21 tests in 0.104s
+OK

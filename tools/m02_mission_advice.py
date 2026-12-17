@@ -9,12 +9,18 @@ import json
 import re
 import sqlite3
 import sys
+from contextlib import contextmanager
+from dataclasses import dataclass
 from graphlib import TopologicalSorter
+from pathlib import Path
+from threading import RLock
+from uuid import uuid4
 
 from m02_pilot_hermes_tool import handle as pilot
 from m02_pilot_reference import pilot_task
 
 NAME = "m02_advise_synthetic_pair"
+TOOLSET = "m02_synthetic_advice"
 MAX_BYTES = 131072
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
 SHA = re.compile(r"[0-9a-f]{64}")
@@ -202,45 +208,49 @@ def advise(context, candidate=None):
         return _result("UNKNOWN", "INVALID_OR_INCOMPLETE_CONTEXT")
 
 
-def register(registry, read_current):
-    """Bind one explicit DEV turn to current controller facts, not model input.
-
-    read_current() is a trusted caller's read-only, coherent snapshot callback.
-    The digest detects a change, not the authenticity of the underlying facts.
-    """
-    if registry.get_entry(NAME) is not None:
-        raise RuntimeError("M02_TOOL_COLLISION")
-    initial = advise(read_current())
+def _prepare(read_current, *, available, opaque):
+    """Prepare a turn callback. A malformed invocation never reads the board."""
+    if not callable(read_current):
+        raise ValueError("CURRENT_SNAPSHOT_READER_REQUIRED")
+    try:
+        initial = advise(read_current())
+    except Exception:
+        raise ValueError("NO_CURRENT_SUBJECT") from None
     if initial["status"] not in ("ADVICE", "PARK"):
         raise ValueError("NO_CURRENT_SUBJECT")
-    choices = (*sorted(initial["reasons"]), "PARK")
+    choices = tuple(sorted(initial["reasons"]))
+    labels = dict(zip(("A", "B") if opaque else choices, choices))
+    to_label = {key: label for label, key in labels.items()}
     schema = {
         "name": NAME,
         "description": "Check a synthetic choice against current controller evidence. Advice only.",
         "parameters": {
             "type": "object",
-            "properties": {"candidate": {"type": "string", "enum": list(choices)}},
+            "properties": {"candidate": {"type": "string", "enum": [*labels, "PARK"]}},
             "required": ["candidate"], "additionalProperties": False,
         },
     }
 
-    # Retire this turn after *observed* invalidation, even if a restoration
-    # later returns identical bytes. No durable history or invisible-ABA claim.
+    # Retire this turn after observed invalidation. Do not revive it if an
+    # old snapshot reappears. This is not a durable or atomic authority guard.
     retired = False
+    lock = RLock()
 
     def check(args):
         nonlocal retired
         if retired:
             return _result("BLOCK", "REBIND_REQUIRED")
         if (type(args) is not dict or args.keys() != {"candidate"}
-                or type(args["candidate"]) is not str or args["candidate"] not in choices):
+                or type(args["candidate"]) is not str
+                or (args["candidate"] not in labels and args["candidate"] != "PARK")):
             return _result("BLOCK", "INVALID_TOOL_ARGUMENTS")
+        candidate = args["candidate"]
         try:
             live = read_current()
         except Exception:
             retired = True
             return _result("UNKNOWN", "CURRENT_SNAPSHOT_UNAVAILABLE")
-        result = advise(live, args["candidate"])
+        result = advise(live, labels.get(candidate, candidate))
         if result["status"] in ("STOP", "UNKNOWN"):
             retired = True
             return result
@@ -249,13 +259,93 @@ def register(registry, read_current):
             return _result("BLOCK", "SUBJECT_CHANGED")
         if retired:
             return _result("BLOCK", "REBIND_REQUIRED")
-        # No unrelated board identifiers in the response to the caller's model.
-        return {k: v for k, v in result.items() if k not in ("keep", "recheck", "missing_parents")}
+        wire = {k: v for k, v in result.items() if k not in ("keep", "recheck", "missing_parents")}
+        if opaque:
+            wire["candidate"] = candidate
+            wire["reference"] = ("PARK" if result["reference"] == "PARK"
+                                 else to_label[result["reference"]])
+            wire["reasons"] = {to_label[key]: value for key, value in result["reasons"].items()}
+        return wire
 
     def handle(args):
-        return json.dumps(check(args), sort_keys=True, separators=(",", ":"))
+        nonlocal retired
+        with lock:
+            if available() is not True:
+                result = _result("BLOCK", "TURN_UNAVAILABLE")
+            else:
+                result = check(args)
+                if available() is not True:
+                    retired = True
+                    result = _result("BLOCK", "TURN_UNAVAILABLE")
+            return json.dumps(result, sort_keys=True, separators=(",", ":"))
 
-    registry.register(NAME, "m02_synthetic_advice", schema, handle, override=False)
+    return schema, handle, tuple(labels.items()), initial["subject_sha256"]
+
+
+def register(registry, read_current):
+    """Bind to an isolated registry double. Real Hermes uses bind_hermes_turn."""
+    if hasattr(registry, "snapshot_registration") or hasattr(registry, "restore_registration"):
+        raise RuntimeError("NATIVE_HERMES_SCOPED_BINDING_REQUIRED")
+    if registry.get_entry(NAME) is not None:
+        raise RuntimeError("M02_TOOL_COLLISION")
+    schema, handler, _, _ = _prepare(read_current, available=lambda: True, opaque=False)
+    registry.register(NAME, TOOLSET, schema, handler, override=False)
+
+
+@dataclass(frozen=True)
+class HermesAdviceTurn:
+    """Controller-only mapping. The tool schema and reply use A/B/PARK."""
+    name: str
+    alternatives: tuple[tuple[str, str], ...]
+    subject_sha256: str
+
+
+@contextmanager
+def bind_hermes_turn(native, read_current):
+    """DEV only. Bind to a fresh session overlay on the existing native registry.
+
+    Uses an in-memory registry key, not a directory or a profile change.
+    Caller supplies trustworthy, coherent synthetic controller facts.
+    """
+    if native.hosted_tool_refusal(NAME) is not None:
+        raise RuntimeError("M02_HOSTED_TOOL_REFUSED")
+    registry = native.registry
+    profile = registry.current_scope_key()
+    scope = native.normalize_scope(Path(profile) / ".m02-dev-turns" / uuid4().hex)
+    if not scope or scope == profile:
+        raise RuntimeError("M02_SESSION_SCOPE_INVALID")
+    active = False
+    entry = None
+
+    def same_scope():
+        return (native.current_session_tool_scope() == scope
+                and registry.current_scope_key() == profile
+                and native.hosted_tool_refusal(NAME) is None)
+
+    def available():
+        return (active and same_scope()
+                and registry.snapshot_registration(NAME, scope=scope) is entry
+                and registry.get_entry(NAME) is entry)
+
+    with native.session_tool_scope(scope):
+        if not same_scope() or registry.get_entry(NAME) is not None:
+            raise RuntimeError("M02_TOOL_COLLISION_OR_SCOPE_CHANGED")
+        schema, handler, alternatives, digest = _prepare(read_current, available=available, opaque=True)
+        if not same_scope() or registry.get_entry(NAME) is not None:
+            raise RuntimeError("M02_TOOL_COLLISION_OR_SCOPE_CHANGED")
+        registry.register(NAME, TOOLSET, schema, handler, scope=scope, override=False)
+        entry = registry.snapshot_registration(NAME, scope=scope)
+        if entry is None or entry.handler is not handler:
+            raise RuntimeError("M02_TOOL_REGISTRATION_REFUSED")
+        active = True
+        try:
+            yield HermesAdviceTurn(NAME, alternatives, digest)
+        finally:
+            active = False
+            # CAS cleanup: a newer same-toolset registration belongs to its
+            # author and must never be removed when this turn ends.
+            if registry.snapshot_registration(NAME, scope=scope) is entry:
+                registry.restore_registration(NAME, entry, None, scope=scope)
 
 
 def _unique(items):
