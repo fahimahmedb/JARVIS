@@ -64,3 +64,17 @@ git cat-file blob 5f1c2e2c4a89887f8044738a18e732875d4968d8:dev/m03/fixtures/hist
 Sans l’option `--webkit-json`, le renderer écrit la vue HTML seule. Pour reproduire les contrôles d’identité et de périmètre, passer le même reçu à `python3 -I -S -B dev/m05/test_render_m03_delivery.py`. [Résultats vérifiés](qa/m03_delivery_webkit_receipt.json) : trois largeurs 320/393/430 px macOS WebKit, pas de débordement ; 3 témoins détectés et 5 groupes de tests Python. Rien n’est installé ou déployé.
 
 La même enveloppe peut être passée à `m03-delivery-zoom-json` au lieu de `m03-delivery-json` pour la recette à **200 % de zoom de page**. Les trois largeurs restent lisibles sans défilement horizontal. À 393 px, WebKit arrondit les deux métriques de largeur différemment ; la vérification compare désormais largeur de mise en page et largeur de défilement. Les trois témoins volontairement trop larges sont toujours détectés. Ce test n’est pas un pincement tactile ni un réglage d’accessibilité d’iOS.
+
+## Afficher l’attente et le STOP sans recycler une remise
+
+L’adaptateur [render_m03_status.py](render_m03_status.py) présente huit cas : remise vérifiée, attente, STOP, réponse trop ancienne, interruption, remise non prouvée, demande non reconnue ou demande non admise. Seule la remise reliée à la demande et à la tentative attendues affiche les preuves et chiffres. Les autres cas remplacent l’écran avec un statut explicite, même si le transport contient encore l’ancienne remise.
+
+Le futur canal fournit l’identité attendue, les empreintes et le dernier numéro de STOP accepté **indépendamment** du contenu à afficher. Le contrôle ci-dessous ne simule ni ne remplace la vérification serveur du STOP et n’ajoute aucun déploiement. La perte ou le retard d’un état courant n’est jamais présenté comme une nouvelle exécution.
+
+```sh
+git cat-file blob 5f1c2e2c4a89887f8044738a18e732875d4968d8:dev/m03/fixtures/historical-readback.synthetic.json \
+  | python3 -I -S -B dev/m05/test_render_m03_status.py --emit \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m03-status-json
+```
+
+[Reçu de vérification](qa/m03_status_webkit_receipt.json) : 24 affichages WebKit macOS aux largeurs CSS 320, 393 et 430 px, dont 21 remplacements d’une remise déjà visible dans la même vue. Aucun ancien chiffre ni empreinte dans le DOM stabilisé des écrans d’attente, de refus ou d’arrêt. Trois débordements témoins détectés. Sans `--emit`, le test Python vérifie les quatre groupes de contrats déclarés.
