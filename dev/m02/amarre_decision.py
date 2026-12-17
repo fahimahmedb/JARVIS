@@ -15,8 +15,9 @@ _SCHEMA = {"name": _NAME, "description": "Returns only the pinned synthetic plan
            "parameters": {"type": "object", "properties": {
                "reference": {"type": "string", "enum": [_REFERENCE]}},
                "required": ["reference"], "additionalProperties": False}}
-_BUDGET = {"answer_tokens": 192, "external_reads": 0, "hypothetical_decision_min": 4,
-           "hypothetical_report_min": 1, "packet_reads": 1}
+_FIXTURE_BUDGET = {"max_packet_reads": 1, "max_external_reads": 0, "max_model_calls": 0,
+                   "optional_native_protocol_requires_new_admission": True,
+                   "event_supplied_fixture_only": True}
 _PREFACE = ("Appelle exactement une fois jarvis_amarre_packet avec reference=amarre-pinned-packet. "
             "Ensuite réponds selon la consigne ci-dessous sans exécuter le plan. "
             "Aucun autre accès ou outil n’est proposé.\n\n")
@@ -28,7 +29,7 @@ def frozen_amarre(input_bytes):
     doc = _json(input_bytes)
     require(type(doc) is dict and doc.keys() == {"schema", "scope", "case", "prompt", "packet", "budget"}
             and doc["schema"] == "M06-OPEN-DECISION-HOLDOUT/1" and doc["scope"] == "FOR_TEST_ONLY_NO_ACTION"
-            and doc["budget"] == _BUDGET, "unexpected AMARRE scope/contract")
+            and doc["budget"] == _FIXTURE_BUDGET, "unexpected AMARRE scope/contract")
     original_prompt = doc["prompt"]
     exact_packet = _compact(doc["packet"])
     require(type(original_prompt) is str and _sha(original_prompt.encode("utf-8")) == PROMPT_SHA256

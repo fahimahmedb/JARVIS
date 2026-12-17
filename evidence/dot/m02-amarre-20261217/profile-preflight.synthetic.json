@@ -1,0 +1,12 @@
+{
+  "composed_prompt_chars": 1005,
+  "composed_prompt_sha256": "bed4ad0c0c56ea0ba5e491a91eca18ed4d2b9fee2d0c56e9a2a982a58db3933b",
+  "input_sha256": "fa8ef8da7017c2b9fdfd51a6f5c41bb2b87f2219fe6a490593f59756ea7ad107",
+  "knowledge_of_expected": false,
+  "model_requests": 0,
+  "oracle_used": false,
+  "packet_bytes": 1856,
+  "packet_chars": 1809,
+  "packet_sha256": "cf8460cbc4f977c29f7f02154824d8b8d7e6145ad75276b5978592bf69d5d41b",
+  "profile": "AMARRE_READY_NO_MODEL_NOT_SCORED"
+}
