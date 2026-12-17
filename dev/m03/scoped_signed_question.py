@@ -145,32 +145,68 @@ def capture_signed_question_basis(controller,view,fence,*,signed_read,current_re
         return None
 
 
-def revalidate_signed_question_basis(basis,controller,view,fence,*,signed_read,current_readback,signed_question,
+def _resume(basis,controller,view,fence,*,signed_read,current_readback,signed_question,
         checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
-    """Reopen only the same evidence under a fresh read transaction.
-
-    Never publishes a saved proposal. The optional view gives the caller
-    current facts for the original question; independent review still decides
-    if a proposal is correct. A different signed question requires new work.
-    """
     if (type(basis) is not SignedQuestionBasis or type(signed_question) is not bytes
             or not 1 <= len(signed_question) <= QUESTION_MAX
             or digest(signed_question) != basis._question_sha256):
-        return None
+        raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
+    state, claims, current = _prepare(controller,view,fence,signed_read=signed_read,
+        current_readback=current_readback,signed_question=signed_question,may_release=may_release,
+        textual_evidence_request_sha256=textual_evidence_request_sha256)
+    if claims["tool"] != basis._tool:
+        raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
+    admitted = revalidate_advice_basis(basis._native,controller,view,fence,signed_read=signed_read,
+        current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
+        textual_evidence_request_sha256=textual_evidence_request_sha256,
+        authority_revision=authority_revision)
+    return state, claims, current, admitted
+
+
+def revalidate_signed_question_basis(basis,controller,view,fence,*,signed_read,current_readback,signed_question,
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
+    """Reopen the same question's evidence under a fresh read transaction."""
     try:
-        state, claims, current = _prepare(controller,view,fence,signed_read=signed_read,
-            current_readback=current_readback,signed_question=signed_question,may_release=may_release,
-            textual_evidence_request_sha256=textual_evidence_request_sha256)
-        if claims["tool"] != basis._tool:
-            return None
-        admitted = revalidate_advice_basis(basis._native,controller,view,fence,signed_read=signed_read,
-            current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
-            textual_evidence_request_sha256=textual_evidence_request_sha256,
+        state, claims, current, admitted = _resume(basis,controller,view,fence,signed_read=signed_read,
+            current_readback=current_readback,signed_question=signed_question,checkpoint_dir=checkpoint_dir,
+            may_release=may_release,textual_evidence_request_sha256=textual_evidence_request_sha256,
             authority_revision=authority_revision)
         packet = _project(admitted,claims,current)
         if packet is not None and _finish(controller,view,fence,state=state,claims=claims,current=current,
                 signed_question=signed_question,signed_read=signed_read,verified=admitted.readback):
             return packet
+        return None
+    except (Refusal,ValueError,RuntimeError,TypeError,OSError):
+        return None
+
+
+def check_deferred_scoped_proposal(basis,controller,view,fence,*,signed_read,current_readback,signed_question,
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision,proposal):
+    """Use the existing M02 verifier, never its no-proposal fallback.
+
+    Target and citations are governed by the refreshed signed question, not
+    by the proposed JSON. A matching proposal is read-only advice, not an
+    order. This function neither calls a model nor delivers the result.
+    """
+    from dev.m02.authorized_closed_advice import after_authorized_readback
+
+    if type(proposal) is not str or not 1 <= len(proposal) <= 2048:
+        return None
+    try:
+        state, claims, current, admitted = _resume(basis,controller,view,fence,signed_read=signed_read,
+            current_readback=current_readback,signed_question=signed_question,checkpoint_dir=checkpoint_dir,
+            may_release=may_release,textual_evidence_request_sha256=textual_evidence_request_sha256,
+            authority_revision=authority_revision)
+        checked = after_authorized_readback(admitted,admitted.readback,tool=claims["tool"],
+                                             may_release=current,proposal=proposal)
+        if (checked.get("status") != "NON_AUTHORIZING_ADVICE"
+                or checked.get("origin") != "CHECKED_PROPOSAL"
+                or checked.get("authority_granted") is not False
+                or type(checked.get("advice")) is not dict):
+            return None
+        if _finish(controller,view,fence,state=state,claims=claims,current=current,
+                   signed_question=signed_question,signed_read=signed_read,verified=admitted.readback):
+            return checked
         return None
     except (Refusal,ValueError,RuntimeError,TypeError,OSError):
         return None

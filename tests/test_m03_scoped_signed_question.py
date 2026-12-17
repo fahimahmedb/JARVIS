@@ -7,6 +7,7 @@ import time
 import unittest
 from unittest.mock import patch
 
+from dev.m02 import authorized_closed_advice as m02
 from dev.m03 import scoped_signed_question as q
 from dev.m04 import signed_advice_restart_fixture as fixture
 from jarvis.core import Refusal, Store, canonical, digest
@@ -177,3 +178,71 @@ class SignedQuestionTest(unittest.TestCase):
             "same_tool_renewed_question_reused":False,"changed_revision_reused":False,
             "different_question_allowed_under_own_signature":True,"sqlite_unchanged":True,
             "model":False,"oracle":False,"iphone":False,"route":False}
+
+    def test_m02_checks_only_a_proposal_for_the_current_signed_question(self):
+        root, state, wire, pin, signers, db, before, controller, t0 = self.prepare_signed_question_fixture()
+        clock=[float(t0)]
+        expected = {
+            "action":"RECONCILE_SOURCE_TEST", "tool":"git.source", "usage":"NON_ETABLI",
+            # Marker-free fixture: heading, run name, then the result line.
+            "evidence":[{"source":"E04","ligne":3},{"source":"E03","ligne":3}],
+        }
+        with patch.object(time,"time",side_effect=lambda:clock[0]), Store(db,root/"fixtures") as view, \
+                Store(db,root/"fixtures") as fence:
+            with fence.tx():
+                read = controller.read_result(view,wire)
+                claims = {"action":q.QUESTION_ACTION,"owner":state["request"]["owner"],
+                    "recipient":state["request"]["recipient"],"task_id":controller.task_id,
+                    "audience":controller.audience,"project":controller.project,
+                    "request_sha256":pin,"receipt_sha256":read["receipt_sha256"],
+                    "signed_read_sha256":digest(wire),"tool":"git.source",
+                    "issued_at":t0,"expires_at":t0+70}
+                question = owner_question(signers/"owner",claims,signers)
+                ctx = dict(signed_read=wire,current_readback=read,signed_question=question,
+                           checkpoint_dir=root,may_release=lambda:True,textual_evidence_request_sha256=pin,
+                           authority_revision=1)
+                basis = q.capture_signed_question_basis(controller,view,fence,**ctx)
+                self.assertIs(type(basis),q.SignedQuestionBasis)
+            self.assertFalse(fence.db.in_transaction or view.db.in_transaction)
+            # The proposed object is a local inert fixture, not model output.
+            clock[0]+=37
+            with fence.tx():
+                self.assertEqual(controller.read_result(view,wire),read)
+                ok=q.check_deferred_scoped_proposal(basis,controller,view,fence,proposal=canonical(expected),**ctx)
+                self.assertEqual(ok,{"status":"NON_AUTHORIZING_ADVICE","advice":expected,
+                                     "origin":"CHECKED_PROPOSAL","authority_granted":False})
+                bad = {
+                    "action":{**expected,"action":"VERIFY_REAL_PILOT_USE"},
+                    "tool":{**expected,"tool":"git.manifest"},
+                    "citation":{**expected,"evidence":[{"source":"E04","ligne":2},expected["evidence"][1]]},
+                    "unsupported_use":{**expected,"usage":"OBSERVE"},
+                }
+                for name,item in bad.items():
+                    with self.subTest(case=name):
+                        self.assertIsNone(q.check_deferred_scoped_proposal(
+                            basis,controller,view,fence,proposal=canonical(item),**ctx))
+                self.assertIsNone(q.check_deferred_scoped_proposal(basis,controller,view,fence,proposal=None,**ctx))
+                still_allowed=[True]
+                original=m02.after_authorized_readback
+                def revoke_after_check(*args,**kwargs):
+                    checked=original(*args,**kwargs)
+                    self.assertEqual(checked,ok)
+                    still_allowed[0]=False
+                    return checked
+                with patch.object(m02,"after_authorized_readback",side_effect=revoke_after_check):
+                    self.assertIsNone(q.check_deferred_scoped_proposal(basis,controller,view,fence,
+                        proposal=canonical(expected),**{**ctx,"may_release":lambda:still_allowed[0]}))
+                self.assertEqual(controller.read_result(view,wire),read)
+            self.assertEqual(view.db.execute("SELECT count(*) FROM events WHERE kind='LEASED'").fetchone()[0],1)
+            native=view.db.execute("SELECT generation,evidence FROM receipts").fetchone()
+            self.assertEqual(native["generation"],1)
+            self.assertEqual(json.loads(native["evidence"])["receipt_sha256"],read["receipt_sha256"])
+            self.assertEqual(view.db.execute("SELECT attempts FROM tasks").fetchone()[0],1)
+        self.assertEqual(db.read_bytes(),before)
+        self.synthetic_proof={
+            "task_id":read["task_id"],"receipt_sha256":read["receipt_sha256"],
+            "generation":native["generation"],"attempts":1,"leases":1,"seconds_outside_transaction":37,
+            "verified_proposal":ok["advice"],"authority_granted":False,
+            "rejected_without_replacement":sorted(list(bad)+["absent","authority_revoked_after_check"]),
+            "sqlite_unchanged":True,"model":False,"oracle":False,"iphone":False,"route":False,
+        }

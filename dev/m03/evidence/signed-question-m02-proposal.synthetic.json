@@ -1,0 +1,44 @@
+{
+  "attempts": 1,
+  "authority_granted": false,
+  "base": "5b567d2ac45deeb5a1583605740360382a9762d8",
+  "consumer_blob": "4f5d18922114879c5fac4cc1e05819047c3ff5e9",
+  "consumer_commit": "550b4cecad6c32538818811cc13399c2d96a470d",
+  "generation": 1,
+  "iphone": false,
+  "leases": 1,
+  "mandate": "9f200a97bd3ec0813edf5fa119296fa4509384fb",
+  "model": false,
+  "oracle": false,
+  "project": "JARVIS",
+  "receipt_sha256": "96c509ec645b0b1ab5811fa78738bade998f781c132437afa8ef1ed6da316197",
+  "rejected_without_replacement": [
+    "absent",
+    "action",
+    "authority_revoked_after_check",
+    "citation",
+    "tool",
+    "unsupported_use"
+  ],
+  "route": false,
+  "schema": "JARVIS-M03-M02-SIGNED-PROPOSAL-DEV/1",
+  "scope": "SYNTHETIC_ONLY",
+  "seconds_outside_transaction": 37,
+  "sqlite_unchanged": true,
+  "task_id": "9b6a464964a08afea6f383da7edf98b1822485c217b823345c4b9eda0eb54ad8",
+  "verified_proposal": {
+    "action": "RECONCILE_SOURCE_TEST",
+    "evidence": [
+      {
+        "ligne": 3,
+        "source": "E04"
+      },
+      {
+        "ligne": 3,
+        "source": "E03"
+      }
+    ],
+    "tool": "git.source",
+    "usage": "NON_ETABLI"
+  }
+}
