@@ -1,0 +1,17 @@
+{
+  "candidate": "7354bf88426ca349b01f10253039593ff5230131",
+  "files": {
+    "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+    "dev/m04/git_document_fixture.py": "606b15f3397bbe7053683aaa4d3ee0959795b189",
+    "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+    "jarvis/__main__.py": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b",
+    "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+    "jarvis/authorized_documents.py": "692bf6349edf881a49b707cf86013a3e4df3c210",
+    "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+    "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f",
+    "tests/test_m03_authorized_documents.py": "b1f819049aeb589f2e2ee2b7dd37f888153fedd3"
+  }
+}

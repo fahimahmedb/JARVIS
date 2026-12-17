@@ -1,0 +1,304 @@
+[
+  {
+    "candidate": "d9d57a2b7a1a86dd0b8b6b1ede50b096cd18331e",
+    "cleanup": {
+      "all_subprocess_groups_ended": true,
+      "fixture_removed": true
+    },
+    "envelope": {
+      "address_space_per_process": 134217728,
+      "cpu_per_process": 5,
+      "total_children_cpu_seconds": 1.2336,
+      "wall_per_process": 20
+    },
+    "ordinary": {
+      "archive_blob": "c29c3918c4c56ccebe13f861d138e01f699d2de9",
+      "authorized_document_route_importable": false,
+      "loaded_core_blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "worker_exit": 0
+    },
+    "runtime": {
+      "model_used": false,
+      "non_admin": true,
+      "oracle_used": false,
+      "production_qualified": false,
+      "python": "3.12.16",
+      "repository_is_synthetic": true,
+      "systemd_tested": false
+    },
+    "scenarios": {
+      "L06-default": {
+        "attempts": 1,
+        "durable_result": 0,
+        "fixture_bytes": [
+          9306,
+          9702,
+          661023,
+          13688,
+          1219,
+          559,
+          565
+        ],
+        "per_file_limit": 524288,
+        "processes": [
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.1787
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.1659
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": "DOCUMENT_RESULT_NOT_AVAILABLE",
+            "wall_s": 0.136
+          }
+        ],
+        "queries": 19,
+        "reason": "DOCUMENT_REVIEW_OR_SOURCE_REFUSED",
+        "separate_signed_readback": null,
+        "terminal": "BLOCK",
+        "total_bytes": 696062,
+        "worker_loaded_git_blobs": {
+          "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+          "dev/m04/git_document_fixture.py": "e6a48aeb836542518b2929831b5cb5eafb19e7ee",
+          "jarvis/authorized_document_reader.py": "930109390fbbea2bb7d244dde6ab0b6a0ab7adbb",
+          "jarvis/authorized_documents.py": "0b670134b234859a57bc097e5828329d224c9a21",
+          "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+          "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+          "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f"
+        }
+      },
+      "bound-positive": {
+        "attempts": 1,
+        "durable_result": 1,
+        "fixture_bytes": [
+          9306,
+          9702,
+          524288,
+          13688,
+          1219,
+          559,
+          565
+        ],
+        "per_file_limit": 524288,
+        "processes": [
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.1881
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.2174
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.1997
+          }
+        ],
+        "queries": 19,
+        "reason": "AUTHORIZED_DOCUMENT_LITERAL_REVIEW",
+        "separate_signed_readback": "4a41b006a08c7ef496aeb2edbb33b81268f2323601a3ee3974b3749c612fcf54",
+        "terminal": "DONE_VERIFIED",
+        "total_bytes": 559327,
+        "worker_loaded_git_blobs": {
+          "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+          "dev/m04/git_document_fixture.py": "e6a48aeb836542518b2929831b5cb5eafb19e7ee",
+          "jarvis/authorized_document_reader.py": "930109390fbbea2bb7d244dde6ab0b6a0ab7adbb",
+          "jarvis/authorized_documents.py": "0b670134b234859a57bc097e5828329d224c9a21",
+          "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+          "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+          "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f"
+        }
+      }
+    },
+    "schema": "JARVIS-M01-DOCUMENT-WORKER-CLOSURE/1"
+  },
+  {
+    "candidate": "7354bf88426ca349b01f10253039593ff5230131",
+    "cleanup": {
+      "all_subprocess_groups_ended": true,
+      "fixture_removed": true
+    },
+    "envelope": {
+      "address_space_per_process": 134217728,
+      "cpu_per_process": 5,
+      "total_children_cpu_seconds": 1.7697,
+      "wall_per_process": 20
+    },
+    "ordinary": {
+      "archive_blob": "c29c3918c4c56ccebe13f861d138e01f699d2de9",
+      "authorized_document_route_importable": false,
+      "loaded_core_blob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+      "worker_exit": 0
+    },
+    "runtime": {
+      "model_used": false,
+      "non_admin": true,
+      "oracle_used": false,
+      "production_qualified": false,
+      "python": "3.12.16",
+      "repository_is_synthetic": true,
+      "systemd_tested": false
+    },
+    "scenarios": {
+      "L06-default": {
+        "attempts": 0,
+        "durable_result": 0,
+        "fixture_bytes": [
+          9306,
+          9702,
+          661023,
+          13688,
+          1219,
+          559,
+          565
+        ],
+        "per_file_limit": 524288,
+        "processes": [
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": "DOCUMENT_FILE_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM",
+            "wall_s": 0.1895
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.2031
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": "DOCUMENT_RESULT_NOT_AVAILABLE",
+            "wall_s": 0.1532
+          }
+        ],
+        "queries": 19,
+        "reason": "DOCUMENT_FILE_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM",
+        "separate_signed_readback": null,
+        "terminal": "NO_TASK_ADMITTED",
+        "total_bytes": 696062,
+        "worker_loaded_git_blobs": {
+          "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+          "dev/m04/git_document_fixture.py": "606b15f3397bbe7053683aaa4d3ee0959795b189",
+          "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+          "jarvis/authorized_documents.py": "692bf6349edf881a49b707cf86013a3e4df3c210",
+          "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+          "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+          "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f"
+        }
+      },
+      "L06-explicit-DEV": {
+        "attempts": 1,
+        "durable_result": 1,
+        "fixture_bytes": [
+          9306,
+          9702,
+          661023,
+          13688,
+          1219,
+          559,
+          565
+        ],
+        "per_file_limit": 661023,
+        "processes": [
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.1692
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.2532
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.1575
+          }
+        ],
+        "queries": 19,
+        "reason": "AUTHORIZED_DOCUMENT_LITERAL_REVIEW",
+        "separate_signed_readback": "94fe4bb25e28cbbd956bfb8736fe8a12de8ade26d14a9ed23645e1dd2f0370bf",
+        "terminal": "DONE_VERIFIED",
+        "total_bytes": 696062,
+        "worker_loaded_git_blobs": {
+          "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+          "dev/m04/git_document_fixture.py": "606b15f3397bbe7053683aaa4d3ee0959795b189",
+          "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+          "jarvis/authorized_documents.py": "692bf6349edf881a49b707cf86013a3e4df3c210",
+          "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+          "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+          "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f"
+        }
+      },
+      "L06-plus-one": {
+        "attempts": 0,
+        "durable_result": 0,
+        "fixture_bytes": [
+          9306,
+          9702,
+          661024,
+          13688,
+          1219,
+          559,
+          565
+        ],
+        "per_file_limit": 661023,
+        "processes": [
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": "DOCUMENT_FILE_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM",
+            "wall_s": 0.1715
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": null,
+            "wall_s": 0.1312
+          },
+          {
+            "exit": 0,
+            "process_group_clean": true,
+            "refused": "DOCUMENT_RESULT_NOT_AVAILABLE",
+            "wall_s": 0.1345
+          }
+        ],
+        "queries": 19,
+        "reason": "DOCUMENT_FILE_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM",
+        "separate_signed_readback": null,
+        "terminal": "NO_TASK_ADMITTED",
+        "total_bytes": 696063,
+        "worker_loaded_git_blobs": {
+          "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+          "dev/m04/git_document_fixture.py": "606b15f3397bbe7053683aaa4d3ee0959795b189",
+          "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+          "jarvis/authorized_documents.py": "692bf6349edf881a49b707cf86013a3e4df3c210",
+          "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+          "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+          "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f"
+        }
+      }
+    },
+    "schema": "JARVIS-M01-DOCUMENT-WORKER-CLOSURE/1"
+  }
+]
