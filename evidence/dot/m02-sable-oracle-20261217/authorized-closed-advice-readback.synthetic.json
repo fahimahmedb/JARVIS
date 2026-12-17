@@ -1,0 +1,124 @@
+{
+  "cases": {
+    "legacy_no_profile": {
+      "one_existing_receipt_and_lease": true,
+      "readback_status": "COUNT_ONLY",
+      "rule": {
+        "advice": null,
+        "authority_granted": false,
+        "status": "COUNTS_ONLY"
+      },
+      "unchanged_authenticated_response": true,
+      "verified_counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "wrong_perfectly_formed_proposal": {
+        "advice": null,
+        "authority_granted": false,
+        "status": "COUNTS_ONLY"
+      }
+    },
+    "manifest_same_execution_disagrees": {
+      "one_existing_receipt_and_lease": true,
+      "readback_status": "BOUND_M04_ADVICE",
+      "rule": {
+        "advice": null,
+        "authority_granted": false,
+        "status": "ABSTAIN_VERIFY_OBSERVATION_IDENTITY"
+      },
+      "unchanged_authenticated_response": true,
+      "verified_counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "wrong_perfectly_formed_proposal": {
+        "advice": null,
+        "authority_granted": false,
+        "status": "ABSTAIN_VERIFY_OBSERVATION_IDENTITY"
+      }
+    },
+    "nominal": {
+      "one_existing_receipt_and_lease": true,
+      "readback_status": "BOUND_M04_ADVICE",
+      "rule": {
+        "advice": {
+          "action": "VERIFY_REAL_PILOT_USE",
+          "evidence": [
+            {
+              "ligne": 4,
+              "source": "E03"
+            }
+          ],
+          "tool": "git.source",
+          "usage": "NON_ETABLI"
+        },
+        "authority_granted": false,
+        "origin": "VERIFIED_NO_MODEL_RULE",
+        "status": "NON_AUTHORIZING_ADVICE"
+      },
+      "unchanged_authenticated_response": true,
+      "verified_counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "wrong_perfectly_formed_proposal": {
+        "advice": null,
+        "authority_granted": false,
+        "status": "PROPOSAL_CONTRADICTS_VERIFIED_FACTS"
+      }
+    },
+    "separate_failure": {
+      "one_existing_receipt_and_lease": true,
+      "readback_status": "BOUND_M04_ADVICE",
+      "rule": {
+        "advice": {
+          "action": "RECONCILE_SOURCE_TEST",
+          "evidence": [
+            {
+              "ligne": 3,
+              "source": "E04"
+            },
+            {
+              "ligne": 4,
+              "source": "E03"
+            }
+          ],
+          "tool": "git.source",
+          "usage": "NON_ETABLI"
+        },
+        "authority_granted": false,
+        "origin": "VERIFIED_NO_MODEL_RULE",
+        "status": "NON_AUTHORIZING_ADVICE"
+      },
+      "unchanged_authenticated_response": true,
+      "verified_counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "wrong_perfectly_formed_proposal": {
+        "advice": null,
+        "authority_granted": false,
+        "status": "PROPOSAL_CONTRADICTS_VERIFIED_FACTS"
+      }
+    }
+  },
+  "deployment": false,
+  "m05_route_modified": false,
+  "model_called": false,
+  "oracle_used": false,
+  "schema": "JARVIS-M02-AUTHORIZED-CLOSED-ADVICE-DEV/1",
+  "valid_native_readback_required": true
+}
