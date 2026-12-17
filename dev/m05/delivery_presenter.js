@@ -21,8 +21,13 @@ function createDeliveryPresenter(root, options={}) {
     const nodes=[header,body];
     if(detail){
       const stat=doc.createElement('p');
-      stat.setAttribute('data-delivery-count','');
-      stat.textContent='Références relues : '+detail.count;
+      if(detail.kind==='literal_absence'){
+        stat.setAttribute('data-literal-counts','');
+        stat.textContent=detail.paths+' pièces · '+detail.queries+' recherches · 0 occurrence.';
+      } else {
+        stat.setAttribute('data-delivery-count','');
+        stat.textContent='Références relues : '+detail.count;
+      }
       nodes.push(stat);
     }
     root.setAttribute('data-presentation',state);
@@ -50,15 +55,17 @@ function createDeliveryPresenter(root, options={}) {
   function begin(expected){
     if(disposed||stopped)return null;
     neutral();
+    const kind=expected?.kind===undefined?'delivery':expected.kind;
+    const digest=kind==='literal_absence'?expected?.report_sha256:expected?.delivery_sha256;
     if(!expected||typeof expected.request_id!=='string'||!key.test(expected.request_id)||
        !natural(expected.attempt)||expected.attempt===0||
-       typeof expected.delivery_sha256!=='string'||!pin.test(expected.delivery_sha256)||
+       !['delivery','literal_absence'].includes(kind)||typeof digest!=='string'||!pin.test(digest)||
        !natural(expected.min_stop_epoch)||expected.min_stop_epoch<stopFloor){
       neutral('unconfirmed');return null;
     }
     stopFloor=expected.min_stop_epoch;
     const token=generation;
-    pending={token,request_id:expected.request_id,attempt:expected.attempt,delivery_sha256:expected.delivery_sha256};
+    pending={token,request_id:expected.request_id,attempt:expected.attempt,kind,digest};
     return token;
   }
   function stop(epoch){
@@ -81,13 +88,25 @@ function createDeliveryPresenter(root, options={}) {
     if(same&&value.stopped===true&&natural(value.stop_epoch)&&value.stop_epoch>=stopFloor){
       stop(value.stop_epoch);return false;
     }
-    if(!same||value.stopped!==false||!natural(value.stop_epoch)||value.stop_epoch!==stopFloor||
-       value.delivery_sha256!==pending.delivery_sha256||!natural(value.count)){
+    const kind=value?.kind===undefined?'delivery':value.kind;
+    if(!same||kind!==pending.kind||value.stopped!==false||!natural(value.stop_epoch)||value.stop_epoch!==stopFloor){
       neutral('unconfirmed');return false;
     }
+    const negative=kind==='literal_absence';
+    const good=negative?value.report_sha256===pending.digest&&natural(value.paths)&&value.paths>0&&
+       natural(value.queries)&&value.queries>0&&value.matched_lines===0&&value.no_retry===true&&
+       value.mission_executed===false&&value.review_status==='DEV_REQUESTED_LITERALS_ABSENT':
+       value.delivery_sha256===pending.digest&&natural(value.count);
+    if(!good){neutral('unconfirmed');return false;}
     const shown=++generation;
     pending=null;
-    replace('verified','Remise vérifiée','Demande '+value.request_id+', tentative '+value.attempt+'.',value);
+    if(negative){
+      replace('literal-absence','Aucune occurrence dans les recherches couvertes',
+              'Ce constat ne conclut ni sur le reste du dossier, ni à une mission terminée.',
+              {kind,paths:value.paths,queries:value.queries});
+    } else {
+      replace('verified','Remise vérifiée','Demande '+value.request_id+', tentative '+value.attempt+'.',value);
+    }
     timer=schedule(()=>{if(!disposed&&generation===shown)neutral();});
     return true;
   }
