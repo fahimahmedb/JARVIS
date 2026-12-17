@@ -7,7 +7,8 @@ from jarvis.core import canonical,digest
 
 def make(root, *, mode="nominal"):
     if mode not in ("nominal","contradiction","copy","missing","missing_one_requirement",
-                     "missing_with_duplicate","missing_with_malformed_card"):
+                     "missing_with_duplicate","missing_with_malformed_card",
+                     "one_archived_failure","one_archived_test_missing"):
         raise ValueError("fixture mode")
     raw=material()
     sections={
@@ -28,6 +29,10 @@ def make(root, *, mode="nominal"):
         sections[DELIVERY][-1]=sections[DELIVERY][-2].copy()
     if mode=="missing_with_malformed_card":
         sections[SFD][-1]["value"]="INVALID_CARD"
+    if mode=="one_archived_failure":
+        next(x for x in sections[LOG] if x["tool"]=="git.source")["value"]="FAIL"
+    if mode=="one_archived_test_missing":
+        sections[LOG]=[x for x in sections[LOG] if x["tool"]!="git.source"]
     for path,rows in sections.items():
         new=b"".join(PREFIX+canonical(r).encode()+b"\n" for r in rows)
         if path==CHALLENGE:

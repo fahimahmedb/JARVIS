@@ -107,8 +107,16 @@ def _projection(captured):
               test={"etat":test["etat"],"sources":test["preuves"],"preuves_distinctes":test["preuves_distinctes"]},
               usage={"etat":"NON_ETABLI"},actualite="NON_VERIFIEE"))
     conflicts=[x["outil"] for x in rows if "CONTRADICTOIRE" in x["test"]["etat"]]
-    action=("Réconcilier la preuve contradictoire pour : "+", ".join(conflicts)+"."
-            if conflicts else "Vérifier l’usage sur une demande admise avant d’annoncer un outil opérationnel.")
+    failures=[x["outil"] for x in rows if x["test"]["etat"]=="ECHEC_CONSIGNE"]
+    missing=[x["outil"] for x in rows if x["test"]["etat"]=="NON_ETABLI"]
+    if conflicts:
+        action="Réconcilier la preuve contradictoire pour : "+", ".join(conflicts)+"."
+    elif failures:
+        action="Expliquer l’échec de test consigné avant de vérifier l’usage : "+", ".join(failures)+"."
+    elif missing:
+        action="Retrouver une preuve de test avant de vérifier l’usage : "+", ".join(missing)+"."
+    else:
+        action="Vérifier l’usage sur une demande admise avant d’annoncer un outil opérationnel."
     return dict(schema=VIEW,perimetre="FIXTURE_SYNTHETIQUE_DEV",outils=rows,
                 decision="ABSTENTION_SUR_PREUVES_CONTRADICTOIRES" if conflicts else "USAGE_REEL_NON_ETABLI",
                 prochaine_action=action)

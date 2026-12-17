@@ -102,3 +102,17 @@ Une seule vérification de sept objets ; aucune relecture des sources à la remi
 Pour son futur wake, M03 réutilise `seal_from_committed(..., verified_result=..., may_seal=...)` **après** validation interne de la ligne réellement commitée, des épingles du bail/de la preuve et du droit producteur encore valide. Le résultat ne provient ni du modèle ni d’un faux readback public. `private_checkpoint_bytes(..., may_checkpoint=...)` produit les mêmes octets privés, sans exiger que le service possède le wire signé destinataire ; il ne constitue jamais une autorisation de lecture. Le vrai `advice_for_current` et le droit destinataire demeurent obligatoires pour la remise. Rien à écrire si le candidat vaut `None`. Aucun writer ou mécanisme de stockage nouveau dans M04.
 
 [Recette DEV et empreintes](evidence/optional-documentary-basis.synthetic.json) : 5 nouveaux tests, 27 au total sur le même assemblage et rejeu du renvoi décisif (exit 0). Le test privé prouve l’égalité octet à octet avec le chemin antérieur et le refus en cas de compteurs/autorité discordants. Le futur wake automatique appartient à M03 et n’est pas revendiqué ici. Aucun corpus réel, usage réel, modèle, Oracle, iPhone ou déploiement.
+
+## Engagement métier : test consigné en échec, test non établi et test positif
+
+« Vérifier l’usage » n'est pas la prochaine action si la recette est absente ou si un TEST/FAIL est déjà consigné. L'avis énonce ce qui manque ou ce que montre la pièce, sans transformer une preuve de test en disponibilité réelle du service. Le schéma V1 et les motifs de refus ne changent pas.
+
+| Même comptage (7/19/3/3/3) | Fait disponible dans cette vue Git | Action M04, sur `git.source` |
+|---|---|---|
+| Test positif consigné | TEST/PASS E03:2 | Vérifier l'usage sur demande admise ; ne pas l'annoncer opérationnel. |
+| Seul test en échec | TEST/FAIL E03:2 | Expliquer l'échec consigné avant de vérifier l'usage. |
+| Aucun test consigné dans les pièces admises | Pas de référence TEST pour `git.source`. E01:2 prouve l'exigence seule, ce n'est pas une preuve d'absence universelle. | Retrouver une preuve de test avant de vérifier l'usage. |
+
+[Projections expurgées et renvois exacts](evidence/first-documentary-test-gap.synthetic.json), [empreintes](evidence/first-documentary-test-gap-pins.json). Trois dossiers recréés et trois processus récepteurs distincts sur la même API native M03 signée ; pas de source rouverte ni de bail supplémentaire. La règle directe M02 actuelle ne choisit pas d'action pour les deux nouveaux cas (`RULE_NOT_DETERMINATE`, aucune autorité). L'interface M05 doit conserver son comportement neutre si son profil n'admet pas encore ces statuts ; un ancien repère peut désigner une autre ligne dans la nouvelle vue et ne doit pas servir de référence pour une autre demande.
+
+[Premier wake M03 autonome](https://github.com/fahimahmedb/JARVIS/blob/8d737a42c9fd0047417918cc059df92f3078d971/dev/m03/evidence/authorized-advice-wake.synthetic.json) : consommation séparément attestée des API et du mode optionnel **au pin précédent c080e55**. Ce lot ne change pas le wake ni le contrat de transport. Pas de modèle, Oracle, iPhone, dossier réel ou disponibilité de production démontrés. Rejeu du nouveau lot `python3 -B -m dev.m04.first_documentary_test_gap_fixture` sur les overlays du manifeste ; la contre-épreuve historique PASS+FAIL du renvoi décisif passe encore.
