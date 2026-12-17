@@ -1,0 +1,273 @@
+{
+  "banc_contradictoire": {
+    "decision": "ABSTENTION_SUR_GIT_SOURCE",
+    "journaux_archives_independants": 1,
+    "limite": "Note déjà relue : ni nouvelle lecture des pièces, ni nouveau test, ni état actuel.",
+    "origine": "CONTRE_EPREUVE_SYNTHETIQUE",
+    "outils": [
+      {
+        "exigence": {
+          "constat": "Lire le manifeste au commit exact.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "git.manifest",
+        "test": {
+          "constat": "Manifeste et source exacts.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      },
+      {
+        "exigence": {
+          "constat": "Lire uniquement une source déclarée au commit exact.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "git.source",
+        "test": {
+          "constat": "Une contre-preuve contredit la lecture au commit exact.",
+          "etat": "EN_DESACCORD",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02",
+            "X01"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      },
+      {
+        "exigence": {
+          "constat": "Vérifier la syntaxe Python sans exécution.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "python.syntax",
+        "test": {
+          "constat": "Contrôle de syntaxe sans exécuter le code.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      },
+      {
+        "exigence": {
+          "constat": "Relire la preuve d’une tâche sans écriture.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "task.verify",
+        "test": {
+          "constat": "Vérification et état sans écriture.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      },
+      {
+        "exigence": {
+          "constat": "Consulter l’état d’un seul projet.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "project.status",
+        "test": {
+          "constat": "Vérification et état sans écriture.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      }
+    ],
+    "prochaine_action": "Suspendre l’avis sur git.source : réconcilier la contre-preuve sur le refus d’un commit obsolète.",
+    "schema": "JARVIS-M04-L06-TOOL-ADVICE/1"
+  },
+  "historique": {
+    "decision": "USAGE_REEL_NON_ETABLI",
+    "journaux_archives_independants": 1,
+    "limite": "Note déjà relue : ni nouvelle lecture des pièces, ni nouveau test, ni état actuel.",
+    "origine": "NOTE_HISTORIQUE_RELUE",
+    "outils": [
+      {
+        "exigence": {
+          "constat": "Lire le manifeste au commit exact.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "git.manifest",
+        "test": {
+          "constat": "Manifeste et source exacts.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      },
+      {
+        "exigence": {
+          "constat": "Lire uniquement une source déclarée au commit exact.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "git.source",
+        "test": {
+          "constat": "Source exacte ; source non déclarée et commit obsolète refusés.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      },
+      {
+        "exigence": {
+          "constat": "Vérifier la syntaxe Python sans exécution.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "python.syntax",
+        "test": {
+          "constat": "Contrôle de syntaxe sans exécuter le code.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      },
+      {
+        "exigence": {
+          "constat": "Relire la preuve d’une tâche sans écriture.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "task.verify",
+        "test": {
+          "constat": "Vérification et état sans écriture.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      },
+      {
+        "exigence": {
+          "constat": "Consulter l’état d’un seul projet.",
+          "etat": "SPECIFIE",
+          "ref": "R01"
+        },
+        "inconnue": "Activation ou fonctionnement actuels non vérifiés.",
+        "livraison": {
+          "etat": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+          "ref": "R03"
+        },
+        "outil": "project.status",
+        "test": {
+          "constat": "Vérification et état sans écriture.",
+          "etat": "POSITIF_ARCHIVE",
+          "groupe": "JOURNAL_ARCHIVE_UNIQUE",
+          "refs": [
+            "R02"
+          ]
+        },
+        "usage_prouve": {
+          "constat": "Aucune preuve d’usage par le service dans ces pièces.",
+          "etat": "NON_ETABLI"
+        }
+      }
+    ],
+    "prochaine_action": "Ne pas annoncer les cinq outils comme opérationnels. Vérifier d’abord git.source au commit exact sur une demande admise.",
+    "schema": "JARVIS-M04-L06-TOOL-ADVICE/1"
+  }
+}
