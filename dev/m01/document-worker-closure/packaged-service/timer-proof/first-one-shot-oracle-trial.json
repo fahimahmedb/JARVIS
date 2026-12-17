@@ -1,0 +1,70 @@
+{
+  "schema": "JARVIS-M01-NATIVE-TIMER-TRIAL-1/1",
+  "date": "2026-12-17",
+  "scope": "existing ordinary Oracle ARM; one transient native user timer and one fictitious worker; no route or install",
+  "native_manager": {
+    "exit": "1",
+    "loads": {
+      "jarvis-advice-user-fixture.service": "not-found",
+      "jarvis-advice-user-fixture.timer": "not-found"
+    },
+    "terminal_ready": true,
+    "timer_journal": [
+      {
+        "job_result": "done",
+        "phase": "STARTED"
+      }
+    ],
+    "trial_dirs": 0,
+    "unit_journal": [
+      {
+        "phase": "STARTING"
+      },
+      {
+        "phase": "OTHER"
+      },
+      {
+        "execution": "exited",
+        "exit_code": "exited",
+        "exit_status": "2",
+        "phase": "MAIN_EXIT",
+        "status_code": 2
+      },
+      {
+        "phase": "UNIT_FAILED"
+      },
+      {
+        "job_result": "failed",
+        "phase": "START_FAILED"
+      }
+    ]
+  },
+  "postcheck": {
+    "attempt_markers": 1,
+    "selected_diagnostics": [
+      {
+        "reason": "SANDBOX_CONFIGURATION_WARNING"
+      }
+    ],
+    "timer_absent": true,
+    "transfer_scratch_removed": true,
+    "trial_dirs": 0,
+    "unit_absent": true
+  },
+  "namespace_metadata": [
+    "jarvis-advice-user-fixture.service: PrivateNetwork=yes is configured, but the kernel does not support or we lack privileges for network namespace, proceeding without."
+  ],
+  "argument_defect_local_reproduction": {
+    "any_fixture_path_opened": false,
+    "observed": {
+      "reason": "OUTSIDE_FIXED_FIXTURE_SCRATCH",
+      "status": "BLOCK_BEFORE_OPENING_QUEUE"
+    },
+    "old_entry_as_executed": "3e4485713c0a92b2c8ddd3a303a97fc4fac057660350e602bcb9c7d6c8c21305",
+    "oracle": false,
+    "script_exit": 2
+  },
+  "worker_receipt_proven": false,
+  "last_logout_or_reboot": false,
+  "repeated": false
+}
