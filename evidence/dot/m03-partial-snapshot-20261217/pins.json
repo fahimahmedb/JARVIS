@@ -1,0 +1,11 @@
+{
+  "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+  "jarvis/core.py": "3a6081115f5e616ccfd66a6b84ca446a709d7ac5",
+  "jarvis/document_bundle_fixture.py": "5ab66c564fd71b944480cef04347ce8340cb8736",
+  "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+  "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+  "jarvis/supervisor.py": "c96bd43fce9ea9127fceeff18bc77f6eeb53315d",
+  "tests/test_document_bundle_closure.py": "9e6a6cd705115f42e0c274ae63e0900306218b0e",
+  "tests/test_document_bundle_fixture.py": "f07424feb1f1db98993995208dfc891149003010",
+  "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"
+}

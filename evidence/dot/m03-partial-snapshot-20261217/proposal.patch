@@ -1,0 +1,97 @@
+--- a/jarvis/core.py
++++ b/jarvis/core.py
+@@ -33,6 +33,7 @@
+ CAPS = {"local", "mac"}
+ MAX_ATTEMPTS = 3
+ _D04_BOUND = "D04_FIXTURE_BUNDLE_BOUND"
++_D04_ROW_INTENT = "D04_FIXTURE_BOUND_REQUIRES_RECONCILIATION"
+ _D04_AMBIGUOUS = "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN"
+ _D04_CITATION_REQUIRED = "DOCUMENT_BUNDLE_CITATION_REQUIRED"
+ MAX_BYTES = 1024 * 1024
+@@ -284,12 +285,12 @@
+             self.event("CAPABILITY_RESTORED", count=n, capability=capability)
+         return n
+ 
+-    def _d04_fixture_bound(self, task_id):
+-        # Presence prevents ordinary replay/finish, even if the metadata is
+-        # malformed. A binding event is not a trusted approval or effect proof.
+-        return self.db.execute(
++    def _d04_fixture_bound(self, row):
++        # Either surviving local marker forbids ordinary credit/replay; neither
++        # is a trusted approval. This cannot identify an older complete snapshot.
++        return row["reason"] == _D04_ROW_INTENT or self.db.execute(
+             "SELECT 1 FROM events WHERE task_id=? AND kind=? LIMIT 1",
+-            (task_id, _D04_BOUND)).fetchone() is not None
++            (row["id"], _D04_BOUND)).fetchone() is not None
+ 
+     def _quarantine_d04_fixture(self, row):
+         self.db.execute("UPDATE tasks SET generation=generation+1 WHERE id=?", (row["id"],))
+@@ -316,9 +317,9 @@
+             now = time.time() if now is None else now
+             if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+                 return None
+-            expired = self.db.execute("SELECT id,attempts,generation FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+selection_args).fetchall()
++            expired = self.db.execute("SELECT id,attempts,generation,reason FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+selection_args).fetchall()
+             for row in expired:
+-                if self._d04_fixture_bound(row["id"]):
++                if self._d04_fixture_bound(row):
+                     self._quarantine_d04_fixture(row)
+                     continue
+                 status = "BLOCK" if row["attempts"] >= MAX_ATTEMPTS else "PENDING"
+@@ -329,8 +330,8 @@
+             pending_bound = self.db.execute(
+                 """SELECT id,generation FROM tasks WHERE status='PENDING'"""+project_where+"""
+                    AND EXISTS (SELECT 1 FROM projects p WHERE p.id=tasks.project AND p.stopped=0)
+-                   AND EXISTS (SELECT 1 FROM events e WHERE e.task_id=tasks.id AND e.kind=?)
+-                """, selection_args+(_D04_BOUND,)).fetchall()
++                   AND (reason=? OR EXISTS (SELECT 1 FROM events e WHERE e.task_id=tasks.id AND e.kind=?))
++                """, selection_args+(_D04_ROW_INTENT,_D04_BOUND)).fetchall()
+             for row in pending_bound:
+                 self._quarantine_d04_fixture(row)
+             if not scoped:
+@@ -473,7 +474,7 @@
+             row = self._active(lease, time.time() if now is None else now)
+             # This prototype has no verified citation or approval finalizer. A
+             # valid local fixture proposal alone cannot complete a bound bundle.
+-            if self._d04_fixture_bound(row["id"]):
++            if self._d04_fixture_bound(row):
+                 return self._terminal(row, "BLOCK", _D04_CITATION_REQUIRED)
+             try:
+                 actual = observe(self.fixtures, row["op"], row["input"])
+--- a/jarvis/document_bundle_fixture.py
++++ b/jarvis/document_bundle_fixture.py
+@@ -12,7 +12,7 @@
+ import time
+ from dataclasses import dataclass
+ 
+-from .core import MAX_BYTES, SAFE_NAME, Refusal, canonical, digest
++from .core import MAX_BYTES, SAFE_NAME, Refusal, _D04_ROW_INTENT, canonical, digest
+ from .memory import DocumentGrant, GitMemory, HEX40, HEX64, pinned_document_from_bytes, valid_document_query
+ from .model import strict_json
+ from .supervisor import origin_for, task_id as git_task_id
+@@ -168,7 +168,10 @@
+             active = store._active(lease, time.time())
+             need(active["project"] == admission.grant.project
+                  and active["attempts"] == 1, "BUNDLE_LEASE_IDENTITY")
+-            need(not binding_rows(store, admission.selected_task), "BUNDLE_DURABLE_HANDOFF_EXISTS")
++            need(active["reason"] is None and not binding_rows(store, admission.selected_task),
++                 "BUNDLE_DURABLE_HANDOFF_EXISTS")
++            store.db.execute("UPDATE tasks SET reason=? WHERE id=?",
++                             (_D04_ROW_INTENT, admission.selected_task))
+             store.event(BIND_EVENT, admission.selected_task, **bound._event)
+         bound.assert_current()
+         return bound
+@@ -203,8 +206,11 @@
+         try:
+             self._admission.assert_authority()
+             need(self._scope.is_running() is True, "BUNDLE_REVOKED")
+-            rows = binding_rows(self._admission.store, self._admission.selected_task)
+-            need(len(rows) == 1 and rows[0]["detail"] == canonical(self._event),
++            store = self._admission.store
++            active = store._active(self._lease, time.time())
++            rows = binding_rows(store, self._admission.selected_task)
++            need(active["reason"] == _D04_ROW_INTENT
++                 and len(rows) == 1 and rows[0]["detail"] == canonical(self._event),
+                  "BUNDLE_DURABLE_HANDOFF_INVALID")
+         except Exception:
+             self._revoked = True

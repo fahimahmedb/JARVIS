@@ -1,0 +1,5 @@
+{
+  "jarvis/core.py": "22ae4d8beb417c20e33fdd6d02c106dd428d9ab5",
+  "jarvis/document_bundle_fixture.py": "502341a6c69ce52ef4c95ae536229258477fdc77",
+  "tests/test_document_partial_snapshot.py": "e8d7b722b2086adf13d38c6c031dc51d6841ac30"
+}

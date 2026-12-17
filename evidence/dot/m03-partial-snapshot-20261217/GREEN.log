@@ -1,0 +1,15 @@
+GREEN PINS {"jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51", "jarvis/core.py": "22ae4d8beb417c20e33fdd6d02c106dd428d9ab5", "jarvis/document_bundle_fixture.py": "502341a6c69ce52ef4c95ae536229258477fdc77", "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56", "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4", "jarvis/supervisor.py": "c96bd43fce9ea9127fceeff18bc77f6eeb53315d", "tests/test_document_bundle_closure.py": "9e6a6cd705115f42e0c274ae63e0900306218b0e", "tests/test_document_bundle_fixture.py": "f07424feb1f1db98993995208dfc891149003010", "tests/test_document_partial_snapshot.py": "e8d7b722b2086adf13d38c6c031dc51d6841ac30", "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"}
+test_healthy_binding_retains_one_row_marker_and_one_event (test_document_partial_snapshot.PartialSnapshot.test_healthy_binding_retains_one_row_marker_and_one_event) ... ok
+test_interrupted_write_rolls_back_both_local_markers (test_document_partial_snapshot.PartialSnapshot.test_interrupted_write_rolls_back_both_local_markers) ... ok
+test_missing_row_marker_denies_handoff_even_with_correct_event (test_document_partial_snapshot.PartialSnapshot.test_missing_row_marker_denies_handoff_even_with_correct_event) ... ok
+test_partial_copy_does_not_replay_expired_lease_if_event_is_absent (test_document_partial_snapshot.PartialSnapshot.test_partial_copy_does_not_replay_expired_lease_if_event_is_absent) ... ok
+test_partial_copy_does_not_select_an_already_pending_bound_task (test_document_partial_snapshot.PartialSnapshot.test_partial_copy_does_not_select_an_already_pending_bound_task) ... ok
+test_partial_copy_no_citation_no_finish_even_if_event_is_absent (test_document_partial_snapshot.PartialSnapshot.test_partial_copy_no_citation_no_finish_even_if_event_is_absent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.585s
+
+OK
+RESULT GREEN 6 0 0 0
+EXIT 0
+POST_PINS_OK

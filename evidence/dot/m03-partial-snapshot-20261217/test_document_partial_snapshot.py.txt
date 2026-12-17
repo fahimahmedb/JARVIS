@@ -1,0 +1,104 @@
+"""Classify partial local snapshot loss without inventing a later effect history."""
+import unittest
+from unittest.mock import patch
+
+from jarvis.core import Store, Refusal, observe
+import jarvis.document_bundle_fixture as bundle
+from test_document_bundle_closure import BoundClosure
+from test_document_bundle_fixture import OWNER
+
+ROW_INTENT = "D04_FIXTURE_BOUND_REQUIRES_RECONCILIATION"
+
+
+class PartialSnapshot(unittest.TestCase):
+    git = BoundClosure.git
+    write_commit = BoundClosure.write_commit
+    create = BoundClosure.create
+    make_auth = BoundClosure.make_auth
+    resolve = BoundClosure.resolve
+    prepare = BoundClosure.prepare
+    lease = BoundClosure.lease
+    events = BoundClosure.events
+    bound = BoundClosure.bound
+    row = BoundClosure.row
+    counts = BoundClosure.counts
+
+    def setUp(self):
+        BoundClosure.setUp(self)
+
+    def tearDown(self):
+        BoundClosure.tearDown(self)
+
+    def copy_without_one_record(self, *, modeled_pending=False):
+        lease = self.bound()
+        # Real SQLite backup and reopen, then model omission of one record in
+        # only the isolated copy. The original source is not modified.
+        duplicate = self.base / "partial-history.sqlite"
+        self.store.backup(duplicate)
+        self.store.close()
+        self.store = Store(duplicate, self.cache)
+        with self.store.tx():
+            self.assertEqual(self.store.db.execute("DELETE FROM events WHERE task_id=? AND kind=?",
+                                                  (self.ident, bundle.BIND_EVENT)).rowcount, 1)
+            if modeled_pending:
+                self.store.db.execute("UPDATE tasks SET status='PENDING',owner=NULL,lease_until=NULL WHERE id=?",
+                                      (self.ident,))
+        self.store.close()
+        self.store = Store(duplicate, self.cache)
+        self.assertEqual(self.events(), [])
+        return lease
+
+    def test_partial_copy_no_citation_no_finish_even_if_event_is_absent(self):
+        lease = self.copy_without_one_record()
+        proposal = observe(self.cache, lease["op"], lease["input"])
+        outcome = self.store.finish(lease, proposal)
+        self.assertEqual((outcome["status"], outcome["reason"]),
+                         ("BLOCK", "DOCUMENT_BUNDLE_CITATION_REQUIRED"))
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_partial_copy_does_not_replay_expired_lease_if_event_is_absent(self):
+        lease = self.copy_without_one_record()
+        result = self.store.claim(OWNER, now=lease["lease_until"]+1, allowed_projects=("alpha",))
+        self.assertIsNone(result)
+        self.assertEqual((self.row()["status"], self.row()["reason"], self.row()["attempts"]),
+                         ("BLOCK", "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN", 1))
+        self.assertEqual(self.counts()["LEASED"], 1)
+
+    def test_partial_copy_does_not_select_an_already_pending_bound_task(self):
+        self.copy_without_one_record(modeled_pending=True)
+        self.assertIsNone(self.store.claim(OWNER, allowed_projects=("alpha",)))
+        self.assertEqual((self.row()["status"], self.row()["reason"], self.row()["attempts"]),
+                         ("BLOCK", "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN", 1))
+
+    def test_missing_row_marker_denies_handoff_even_with_correct_event(self):
+        prepared = self.prepare()
+        bound = prepared.bind(self.lease())
+        self.store.db.execute("UPDATE tasks SET reason=NULL WHERE id=?", (self.ident,))
+        self.assertEqual(len(self.events()), 1)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_DURABLE_HANDOFF_INVALID"):
+            bound.adapter_inputs()
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_healthy_binding_retains_one_row_marker_and_one_event(self):
+        self.bound()
+        self.assertEqual(self.row()["reason"], ROW_INTENT)
+        self.assertEqual(self.row()["attempts"], 1)
+        self.assertEqual(len(self.events()), 1)
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_interrupted_write_rolls_back_both_local_markers(self):
+        prepared = self.prepare()
+        real = self.store.event
+
+        def interrupted(kind, ident=None, **detail):
+            real(kind, ident, **detail)
+            if kind == bundle.BIND_EVENT:
+                raise Refusal("FIXTURE_BIND_ROLLBACK")
+
+        with patch.object(self.store, "event", side_effect=interrupted):
+            with self.assertRaisesRegex(Refusal, "FIXTURE_BIND_ROLLBACK"):
+                prepared.bind(self.lease())
+        self.assertEqual(self.events(), [])
+        self.assertEqual(self.row()["status"], "LEASED")
+        self.assertIsNone(self.row()["reason"])
+        self.assertEqual(self.store.status()["receipts"], [])
