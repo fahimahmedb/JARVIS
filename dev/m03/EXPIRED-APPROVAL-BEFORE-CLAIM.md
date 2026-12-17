@@ -1,0 +1,11 @@
+# M03 DEV : une autorisation expirée ne prend plus de bail
+
+Mandat M03 du commit `eec852a9579c343bd26b391ebfaa1d9864e9fd73` (18 h 05 Paris). Le [parcours après déconnexion](https://github.com/fahimahmedb/JARVIS/blob/c324f8c7ea67a1de9f4aa7dae22f0d5a93276f0a/dev/m03/evidence/packaged-pty-to-hermes-asgi.synthetic.json) est déjà démontré, pas rejoué ici.
+
+**Écart constaté.** Une demande réellement signée pouvait rester en file jusqu’à expiration. Après reprise, le système ne lisait pas les documents, mais prenait quand même un bail et déclarait ensuite un refus de finalisation. Cette tentative n’aurait pas dû exister. Pour un lecteur configuré, la vérification des tailles pouvait aussi commencer après expiration.
+
+**Correction.** Le même contrôleur vérifie l’autorisation conservée avant la lecture des métadonnées et au moment de prendre le bail sous le verrou existant. Un refus est terminal sans tentative et sans reçu. Une autorisation devenue périmée après la prise du bail reste distincte et conserve sa raison actuelle. Conserver STOP, les schémas, la durée de 30 secondes et l’idempotence : aucun redémarrage du dossier par un nouvel envoi identique.
+
+**Preuve avec le vrai daemon.** Le soumis et le réveil sont deux vrais processus distincts. Le premier est terminé ; clés et copie Git fictives sont retirées. Au moment contrôlé de l’échéance, le worker refuse sans métadonnées ni acquisition (génération 0, aucune tentative, aucun reçu) puis termine une autre tâche admissible dans la même veille. L’unique reçu appartient à cette autre tâche. Adaptation de l’horloge en test seulement. Les cas limites couvrent l’expiration pendant la lecture de taille, au retour de la vraie vérification Ed25519 et à la date effective du début du bail.
+
+**Tests** : 65 contrôles de file, daemon, vérification et remise + 7 signatures au candidat `e811fa9adce6c703f538b42a30f4c64c143b1c99`. [Reçu expurgé](evidence/expired-approval-before-claim.synthetic.json). Aucun paquet opérationnel remplacé, ni déploiement, droit, modèle, Oracle, corpus réel, route privée, C2 ou Quant-Trade modifié. M01 pourra épingler ce code lors de la prochaine construction qui consomme le moteur ; M05 n’a pas à refaire son interface pour ce changement. M06 peut vérifier le refus dans le processus détaché sans réexécuter le nominal.
