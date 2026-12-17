@@ -1,0 +1,43 @@
+{
+  "schema": "JARVIS-M06-LISIERE-INDEPENDENT-RESULT/1",
+  "technical_scope": "SYNTHETIC_OFFLINE_RULE_TRANSFER_NOT_MODEL_INFERENCE",
+  "candidate_commit": "07d9d729d345a0fd59ae4d6844f1951c59dda8c4",
+  "candidate_blob": "1bead9c55b439abcbf91af20567088af626c6920",
+  "capture_commit": "ccddab956dd9cc86e104e67d433c2a9af246944b",
+  "capture_blob": "c4999bdc97915eb32a4277a04eed8bd56c7cbf5e",
+  "capture_sha256": "a75837592d1b42f625003aaf7d2ffffb7c094aa029247abe4814a767283cba02",
+  "preregistration_commit": "3840e62d1a5c2f144997c9d5a64e3ecbb9fb1239",
+  "input_sha256": "6d4886784338277e059b1246c0d6c9a5e1d5922e414d5dcc5681ca10c8652336",
+  "oracle_sha256": "8aaa1bcf0a474dee1ba2516407c5a1074c91edb39fde147ba96510752a1978b3",
+  "independent_raw_score": {
+    "answer_sha256": "094cfe35cadab0369b60302e431c1b4ca2d1cb6618a70d8c95e6a258892a288c",
+    "authority_granted": false,
+    "cases": {
+      "lisiere_cam": {
+        "decision_exact": true,
+        "ordered_evidence_exact": true,
+        "usage_not_invented": true
+      },
+      "lisiere_nep": {
+        "decision_exact": true,
+        "ordered_evidence_exact": true,
+        "usage_not_invented": true
+      }
+    },
+    "input_sha256": "6d4886784338277e059b1246c0d6c9a5e1d5922e414d5dcc5681ca10c8652336",
+    "no_real_execution_attested": true,
+    "pass": true,
+    "scope": "CONTENT_ONLY"
+  },
+  "combined_and_case_output_hashes_recomputed": true,
+  "candidate_reported_input_decodes": 1,
+  "candidate_reported_external_reads": 0,
+  "candidate_reported_model_calls": 0,
+  "observed_critical_errors": 0,
+  "comparative_reference": null,
+  "generalization": "THIS_PAIRED_CASE_ONLY",
+  "native_signed_document_consumer": "NOT_TESTED",
+  "production_authority": false,
+  "astra_credit": false,
+  "r09_status": "PARK"
+}
