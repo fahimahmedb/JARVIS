@@ -204,6 +204,17 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False, grouped=
                                    controller_binding={**expect,"attempt_id":"0"*64},requested_bytes=next_auth.request)
             require(changed["status"]=="UNKNOWN" and changed["reason"]=="NEGATIVE_WRONG_CONTROLLER_ATTEMPT",
                     "replacement attempt was accepted")
+            from tools.m02_d04_post_absence import assess_followup
+            recheck=assess_followup(report,expected_basis_sha256=digest(report),controls=controls,
+                                    astra_source=astra_source,expected_advice_sha256=fresh["advice_sha256"],
+                                    offer_id="read-brief-once",negative=negative_bytes,
+                                    expected_negative_sha256=pin_from_current_controller,controller_binding=expect,
+                                    requested_bytes=next_auth.request)
+            require(recheck["status"]=="NO_RECHECK_NEEDED" and
+                    recheck["covered_original_literals"]==len(terms)
+                    and recheck["remaining_original_literals"]==0
+                    and recheck["recommend_repeating_same_offer"] is False
+                    and recheck["authority_granted"] is False,"old advice could be repeated")
             after_task = next(row for row in store.status()["tasks"] if row["id"] == next_tid)
             require(after_task["status"]=="BLOCK" and after_task["attempts"]==1 and not store.status()["receipts"],
                     "negative changed task closure")
@@ -213,6 +224,8 @@ def exercise(root, astra_source, *, consume=False, pure_negative=False, grouped=
                         followup_attempts=after_task["attempts"], store_success_receipts=0,
                         path_count=evidence["paths"], literals_checked=evidence["literals_checked"],
                         wrong_attempt_refused=True, evidence_read_back=True,
+                        old_offer_reassessment=recheck["status"],
+                        original_questions_already_answered=recheck["covered_original_literals"],
                         basis_sha256=digest(report), negative_sha256=pin_from_current_controller,
                         previous=details[0]["previous"],observed=details[0]["observed"],threshold=details[0]["threshold"],
                         literal_verdict=details[0]["literal_verdict"],business_claim=narrowed["semantic_claim"],
