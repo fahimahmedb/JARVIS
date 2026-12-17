@@ -1,0 +1,69 @@
+{
+  "closed_no_model_reference_matches_old_reveal_cases": 2,
+  "new_model_requests": 0,
+  "other_contract_checks": [
+    "wrong_revision_citation",
+    "invented_usage",
+    "transitive_alias",
+    "same_identity_conflict",
+    "independent_conflict",
+    "scope_mismatch",
+    "real_usage_out_of_contract",
+    "duplicate_fact_id",
+    "duplicate_json_keys"
+  ],
+  "promotion_authorized": false,
+  "raw_native_advice": {
+    "authority_granted": false,
+    "cases": {
+      "sable_est": {
+        "errors": [
+          "RECOMMENDATION_CONTRADICTS_FACTS",
+          "REFERENCES_MUST_BE_AN_ARRAY_OF_IDENTIFIERS"
+        ],
+        "observation_groups": [
+          [
+            "K45",
+            "K63"
+          ]
+        ],
+        "reason": "CONCORDANT_ARCHIVED_TESTS_USAGE_UNKNOWN",
+        "reference": {
+          "recommendation": "VERIFIER_USAGE",
+          "references": [
+            "K45",
+            "K63"
+          ],
+          "usage": "NON_ETABLI"
+        }
+      },
+      "sable_nord": {
+        "errors": [
+          "RECOMMENDATION_CONTRADICTS_FACTS",
+          "REFERENCES_MUST_BE_AN_ARRAY_OF_IDENTIFIERS"
+        ],
+        "observation_groups": [
+          [
+            "K45"
+          ],
+          [
+            "K63"
+          ]
+        ],
+        "reason": "CONTRADICTORY_INDEPENDENT_TESTS",
+        "reference": {
+          "recommendation": "RECONCILIER",
+          "references": [
+            "K45",
+            "K63"
+          ],
+          "usage": "NON_ETABLI"
+        }
+      }
+    },
+    "status": "MODEL_PROPOSAL_BLOCKED",
+    "validated_suggestion": null
+  },
+  "scope": "SABLE_REVEALED_REGRESSION_ONLY",
+  "type_only_repair_does_not_change_bad_recommendations": true
+}
