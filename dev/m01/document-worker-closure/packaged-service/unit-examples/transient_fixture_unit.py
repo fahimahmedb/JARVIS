@@ -117,7 +117,11 @@ def verify_lines(raw):
     need(len(lines) in (1,2),"UNIT_REPORT_COUNT_WRONG")
     first=json.loads(lines[0])
     if len(lines)==1 and first.get("status")=="BLOCK_BEFORE_OPENING_QUEUE":
-        return {"outcome":"BLOCK_BEFORE_OPENING_QUEUE","reason":first.get("reason")}
+        result={"outcome":"BLOCK_BEFORE_OPENING_QUEUE","reason":first.get("reason")}
+        number=first.get("ip_probe_errno")
+        if first.get("reason")=="IP_SOCKET_RESTRICTION_UNKNOWN" and type(number) is int and 1<=number<=4095:
+            result["ip_probe_errno"]=number
+        return result
     need(len(lines)==2 and first.get("status")=="FIXTURE_RUNTIME_OBSERVED"
          and first.get("ip_socket_creation_blocked") is True,"MISSING_KERNEL_GUARD_PASS")
     limits=first.get("limits")

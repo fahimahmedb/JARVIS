@@ -40,10 +40,16 @@ assert str(gate.parse_group("0::"+need))==need
 negative(lambda:gate.parse_group("0::/"),"NOT_THE_EXACT_FIXTURE_UNIT")
 negative(lambda:gate.parse_group("0::"+need+"\n0::/"),"UNIFIED_CGROUP_UNKNOWN")
 negative(lambda:gate.parse_group("0::/other/../jarvis-advice-user-fixture.service"),"NOT_THE_EXACT_FIXTURE_UNIT")
-with patch.object(gate.socket,"socket",side_effect=PermissionError(errno.EPERM,"filtered")) as denied:
-    assert gate.no_ip() is True and denied.call_count==4
-with patch.object(gate.socket,"socket",side_effect=OSError(errno.EAFNOSUPPORT,"unknown")):
-    negative(gate.no_ip,"IP_SOCKET_RESTRICTION_UNKNOWN")
+for code in (errno.EPERM,errno.EACCES,errno.EAFNOSUPPORT):
+    with patch.object(gate.socket,"socket",side_effect=OSError(code,"filtered")) as denied:
+        assert gate.no_ip() is True and denied.call_count==4
+with patch.object(gate.socket,"socket",side_effect=OSError(errno.ENOBUFS,"not a known refusal")):
+    try:
+        gate.no_ip()
+    except gate.Block as exc:
+        assert str(exc)=="IP_SOCKET_RESTRICTION_UNKNOWN" and exc.ip_errno==errno.ENOBUFS
+    else:
+        raise AssertionError("unknown error must block")
 class MockSocket:
     closed=False
     def close(self):
@@ -67,4 +73,4 @@ with tempfile.TemporaryDirectory(prefix="m01-cloud-runtime-refusal-") as tmp:
     assert run.returncode==2 and result["status"]=="BLOCK_BEFORE_OPENING_QUEUE" and not absent.exists()
     assert result["reason"] in ("CGROUP2_MOUNT_MISSING","KERNEL_METADATA_UNAVAILABLE","NOT_THE_EXACT_FIXTURE_UNIT")
 print(json.dumps({"schema":"JARVIS-M01-UNIT-RUNTIME-GATE/1","pure_cgroup_assertions":11,
-    "simulated_socket_assertions":3,"guarded_sample_verify_exit":verify.returncode,"actual_cloud_refusal":result,"queue_opened":False,"unit_started":False,"oracle":False},indent=2,sort_keys=True))
+    "simulated_socket_assertions":5,"guarded_sample_verify_exit":verify.returncode,"actual_cloud_refusal":result,"queue_opened":False,"unit_started":False,"oracle":False},indent=2,sort_keys=True))

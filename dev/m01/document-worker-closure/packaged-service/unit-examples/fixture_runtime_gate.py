@@ -19,7 +19,9 @@ MAX_PIDS=8
 
 
 class Block(RuntimeError):
-    pass
+    def __init__(self,reason,ip_errno=None):
+        super().__init__(reason)
+        self.ip_errno=ip_errno
 
 
 def need(ok,reason):
@@ -85,7 +87,11 @@ def no_ip():
             try:
                 s=socket.socket(fam,kind)
             except OSError as exc:
-                need(exc.errno in (errno.EPERM,errno.EACCES),"IP_SOCKET_RESTRICTION_UNKNOWN")
+                # systemd v255 RestrictAddressFamilies uses EAFNOSUPPORT
+                # through seccomp. This is a refusal, not a usable socket.
+                if exc.errno not in (errno.EPERM,errno.EACCES,errno.EAFNOSUPPORT):
+                    number=exc.errno if type(exc.errno) is int and 1<=exc.errno<=4095 else None
+                    raise Block("IP_SOCKET_RESTRICTION_UNKNOWN",ip_errno=number) from exc
             else:
                 s.close()
                 raise Block("IP_SOCKET_NOT_BLOCKED")
@@ -106,8 +112,11 @@ def main():
         need(worker.is_file() and worker.resolve()==worker,"WORKER_ENTRY_INVALID")
         os.execv(sys.executable,[sys.executable,"-IBS",str(worker),*sys.argv[1:]])
     except (Block,OSError) as exc:
-        print(json.dumps({"status":"BLOCK_BEFORE_OPENING_QUEUE",
-                          "reason":str(exc) if isinstance(exc,Block) else "EXEC_REFUSED"},sort_keys=True))
+        report={"status":"BLOCK_BEFORE_OPENING_QUEUE",
+                "reason":str(exc) if isinstance(exc,Block) else "EXEC_REFUSED"}
+        if isinstance(exc,Block) and exc.ip_errno is not None:
+            report["ip_probe_errno"]=exc.ip_errno
+        print(json.dumps(report,sort_keys=True))
         return 2
     return 2
 

@@ -17,7 +17,7 @@ import tempfile
 
 HERE=Path(__file__).resolve().parent
 BASE=HERE.parent
-BUNDLE_SHA="c7cbfbc4005a9a1461bba580cff05af4c791d1549251700cfceb35379f898775"
+BUNDLE_SHA="e2b367b0a9489e1a87341f42a51f3ee749041d8580d938f57ac58604f51ad037"
 ARCHIVE="jarvis-document-wake-fixture_0.0.5-1_all.deb"
 PIN="4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090"
 RUNTIME=Path("usr/lib/jarvis-doc-advice-wake-dev")

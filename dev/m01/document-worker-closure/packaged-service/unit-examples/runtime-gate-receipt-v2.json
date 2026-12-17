@@ -1,0 +1,13 @@
+{
+  "actual_cloud_refusal": {
+    "reason": "CGROUP2_MOUNT_MISSING",
+    "status": "BLOCK_BEFORE_OPENING_QUEUE"
+  },
+  "guarded_sample_verify_exit": 0,
+  "oracle": false,
+  "pure_cgroup_assertions": 11,
+  "queue_opened": false,
+  "schema": "JARVIS-M01-UNIT-RUNTIME-GATE/1",
+  "simulated_socket_assertions": 5,
+  "unit_started": false
+}

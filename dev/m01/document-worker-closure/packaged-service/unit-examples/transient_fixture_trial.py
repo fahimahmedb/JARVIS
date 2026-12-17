@@ -146,7 +146,7 @@ def execute(capsule,expected):
                     pre_worker_no_effect_confirmed=unchanged and no_artifacts
                     and actual["outcome"]=="BLOCK_BEFORE_OPENING_QUEUE",
                     systemd_run_code=actual["systemd_run_code"],guard_reason=actual.get("reason"),
-                    startup_details={k:actual[k] for k in ("start_observation","manager_result","main_exit_status")
+                    startup_details={k:actual[k] for k in ("start_observation","manager_result","main_exit_status","ip_probe_errno")
                                      if k in actual})
     except BaseException:
         if not safe_remove:
