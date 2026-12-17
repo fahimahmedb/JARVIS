@@ -1,0 +1,22 @@
+VERIFIED_GIT_BLOBS 29 M03_BASE=5f03821b2587c248bbd070a771729c05287cbd6f
+Python 3.12.16 SQLite 3.55.0
+M06_ARCHIVE=5628e5a191f87c62e1f0fa4accf992eaf667e97e
+test_cannot_use_result_from_a_different_attempt (dev.m06.check_dependency_history.HistoryCases.test_cannot_use_result_from_a_different_attempt) ... ok
+test_complete_order_survives_without_origin_or_cache (dev.m06.check_dependency_history.HistoryCases.test_complete_order_survives_without_origin_or_cache) ... ok
+test_local_success_but_below_or_unknown_does_not_admit_target (dev.m06.check_dependency_history.HistoryCases.test_local_success_but_below_or_unknown_does_not_admit_target) ... ok
+test_no_evidence_based_admission_on_copy (dev.m06.check_dependency_history.HistoryCases.test_no_evidence_based_admission_on_copy) ... ok
+test_policy_cycle_refused_before_any_comparison (dev.m06.check_dependency_history.HistoryCases.test_policy_cycle_refused_before_any_comparison) ... ok
+test_real_archives_and_met_finding_do_not_explain_wrong_order (dev.m06.check_dependency_history.HistoryCases.test_real_archives_and_met_finding_do_not_explain_wrong_order) ... ok
+test_recent_copy_cannot_replace_the_frozen_policy (dev.m06.check_dependency_history.HistoryCases.test_recent_copy_cannot_replace_the_frozen_policy) ... ok
+test_recheck_external_ancestor_authority_during_comparison (dev.m06.check_dependency_history.HistoryCases.test_recheck_external_ancestor_authority_during_comparison) ... ok
+test_refuse_archivally_correct_but_shifted_event_receipt (dev.m06.check_dependency_history.HistoryCases.test_refuse_archivally_correct_but_shifted_event_receipt) ... ok
+test_refuse_missing_bytes_in_transitive_ancestor (dev.m06.check_dependency_history.HistoryCases.test_refuse_missing_bytes_in_transitive_ancestor) ... ok
+test_unreconciled_ancestor_stops_the_whole_review (dev.m06.check_dependency_history.HistoryCases.test_unreconciled_ancestor_stops_the_whole_review) ... ok
+test_withheld_requires_no_actual_admission (dev.m06.check_dependency_history.HistoryCases.test_withheld_requires_no_actual_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.223s
+
+OK
+GIT_BLOBS_UNCHANGED 29
+TEMPORARY_FIXTURES_REMOVED
