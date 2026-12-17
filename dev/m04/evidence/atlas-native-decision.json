@@ -1,0 +1,339 @@
+{
+  "baseline": {
+    "publication": {
+      "blocages_documentaires_critiques": 4,
+      "cible": "PILOTE",
+      "criteres": [
+        {
+          "critere": "L’archive doit s’ouvrir sans erreur.",
+          "critique": true,
+          "exigence": {
+            "ligne": 1,
+            "piece": "E01"
+          },
+          "point": "Exporter un dossier",
+          "suite_proposee": "observation datée à compléter dans l’environnement visé",
+          "tests_archives": {
+            "date_derniere": "2026-12-16T10:18:00Z",
+            "etat": "POSITIF_CONSIGNE",
+            "mentions": 2,
+            "preuves": [
+              {
+                "ligne": 1,
+                "piece": "E02"
+              }
+            ],
+            "preuves_distinctes": 1
+          },
+          "usage_date": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          }
+        },
+        {
+          "critere": "Une demande ne doit pas être rejouée deux fois.",
+          "critique": true,
+          "exigence": {
+            "ligne": 2,
+            "piece": "E01"
+          },
+          "point": "Reprendre après une coupure",
+          "suite_proposee": "preuve contradictoire à réconcilier",
+          "tests_archives": {
+            "date_derniere": "2026-12-16T10:18:00Z",
+            "etat": "RESULTATS_CONTRADICTOIRES",
+            "mentions": 2,
+            "preuves": [
+              {
+                "ligne": 2,
+                "piece": "E02"
+              },
+              {
+                "ligne": 1,
+                "piece": "E04"
+              }
+            ],
+            "preuves_distinctes": 2
+          },
+          "usage_date": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          }
+        },
+        {
+          "critere": "Un lecteur ne voit que son dossier.",
+          "critique": true,
+          "exigence": {
+            "ligne": 3,
+            "piece": "E01"
+          },
+          "point": "Isoler les équipes",
+          "suite_proposee": "observation datée à compléter dans l’environnement visé",
+          "tests_archives": {
+            "date_derniere": null,
+            "etat": "HORS_ENVIRONNEMENT",
+            "mentions": 1,
+            "preuves": [
+              {
+                "ligne": 2,
+                "piece": "E04"
+              }
+            ],
+            "preuves_distinctes": 0
+          },
+          "usage_date": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          }
+        },
+        {
+          "critere": "Un relecteur retrouve la bonne exécution.",
+          "critique": false,
+          "exigence": {
+            "ligne": 4,
+            "piece": "E01"
+          },
+          "point": "Relire le reçu",
+          "suite_proposee": null,
+          "tests_archives": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          },
+          "usage_date": {
+            "date_derniere": "2026-12-16T10:18:00Z",
+            "etat": "POSITIF_CONSIGNE",
+            "mentions": 1,
+            "preuves": [
+              {
+                "ligne": 1,
+                "piece": "E05"
+              }
+            ],
+            "preuves_distinctes": 1
+          }
+        },
+        {
+          "critere": "La recette est visée par le responsable.",
+          "critique": true,
+          "exigence": {
+            "ligne": 5,
+            "piece": "E01"
+          },
+          "point": "Signer le procès-verbal",
+          "suite_proposee": "observation datée à compléter dans l’environnement visé",
+          "tests_archives": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          },
+          "usage_date": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          }
+        }
+      ],
+      "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE",
+      "etat_du_service_maintenant": "NON_VERIFIE_PAR_CE_DOSSIER",
+      "limite": "Une pièce épinglée atteste ce qu’elle consigne, pas l’identité de son auteur ni un service actuel.",
+      "schema": "JARVIS-M04-ACCEPTANCE-BRIEF/1"
+    },
+    "stale_count_refused": false,
+    "tool_calls": 1,
+    "tool_closed": true,
+    "wire_calls": 2
+  },
+  "changed": {
+    "publication": {
+      "blocages_documentaires_critiques": 3,
+      "cible": "PILOTE",
+      "criteres": [
+        {
+          "critere": "L’archive doit s’ouvrir sans erreur.",
+          "critique": true,
+          "exigence": {
+            "ligne": 1,
+            "piece": "E01"
+          },
+          "point": "Exporter un dossier",
+          "suite_proposee": null,
+          "tests_archives": {
+            "date_derniere": "2026-12-16T10:18:00Z",
+            "etat": "POSITIF_CONSIGNE",
+            "mentions": 2,
+            "preuves": [
+              {
+                "ligne": 1,
+                "piece": "E02"
+              }
+            ],
+            "preuves_distinctes": 1
+          },
+          "usage_date": {
+            "date_derniere": "2026-12-16T10:18:00Z",
+            "etat": "POSITIF_CONSIGNE",
+            "mentions": 1,
+            "preuves": [
+              {
+                "ligne": 2,
+                "piece": "E05"
+              }
+            ],
+            "preuves_distinctes": 1
+          }
+        },
+        {
+          "critere": "Une demande ne doit pas être rejouée deux fois.",
+          "critique": true,
+          "exigence": {
+            "ligne": 2,
+            "piece": "E01"
+          },
+          "point": "Reprendre après une coupure",
+          "suite_proposee": "preuve contradictoire à réconcilier",
+          "tests_archives": {
+            "date_derniere": "2026-12-16T10:18:00Z",
+            "etat": "RESULTATS_CONTRADICTOIRES",
+            "mentions": 2,
+            "preuves": [
+              {
+                "ligne": 2,
+                "piece": "E02"
+              },
+              {
+                "ligne": 1,
+                "piece": "E04"
+              }
+            ],
+            "preuves_distinctes": 2
+          },
+          "usage_date": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          }
+        },
+        {
+          "critere": "Un lecteur ne voit que son dossier.",
+          "critique": true,
+          "exigence": {
+            "ligne": 3,
+            "piece": "E01"
+          },
+          "point": "Isoler les équipes",
+          "suite_proposee": "observation datée à compléter dans l’environnement visé",
+          "tests_archives": {
+            "date_derniere": null,
+            "etat": "HORS_ENVIRONNEMENT",
+            "mentions": 1,
+            "preuves": [
+              {
+                "ligne": 2,
+                "piece": "E04"
+              }
+            ],
+            "preuves_distinctes": 0
+          },
+          "usage_date": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          }
+        },
+        {
+          "critere": "Un relecteur retrouve la bonne exécution.",
+          "critique": false,
+          "exigence": {
+            "ligne": 4,
+            "piece": "E01"
+          },
+          "point": "Relire le reçu",
+          "suite_proposee": null,
+          "tests_archives": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          },
+          "usage_date": {
+            "date_derniere": "2026-12-16T10:18:00Z",
+            "etat": "POSITIF_CONSIGNE",
+            "mentions": 1,
+            "preuves": [
+              {
+                "ligne": 1,
+                "piece": "E05"
+              }
+            ],
+            "preuves_distinctes": 1
+          }
+        },
+        {
+          "critere": "La recette est visée par le responsable.",
+          "critique": true,
+          "exigence": {
+            "ligne": 5,
+            "piece": "E01"
+          },
+          "point": "Signer le procès-verbal",
+          "suite_proposee": "observation datée à compléter dans l’environnement visé",
+          "tests_archives": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          },
+          "usage_date": {
+            "date_derniere": null,
+            "etat": "NON_ETABLI",
+            "mentions": 0,
+            "preuves": [],
+            "preuves_distinctes": 0
+          }
+        }
+      ],
+      "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE",
+      "etat_du_service_maintenant": "NON_VERIFIE_PAR_CE_DOSSIER",
+      "limite": "Une pièce épinglée atteste ce qu’elle consigne, pas l’identité de son auteur ni un service actuel.",
+      "schema": "JARVIS-M04-ACCEPTANCE-BRIEF/1"
+    },
+    "stale_count_refused": false,
+    "tool_calls": 1,
+    "tool_closed": true,
+    "wire_calls": 2
+  },
+  "hermes_source_revision": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "oracle_used": false,
+  "production_service_used": false,
+  "real_model_calls": 0,
+  "scope": "ATLAS_LOCAL_SYNTHETIC_PROOF_SELECTION",
+  "stale": {
+    "publication": null,
+    "stale_count_refused": true,
+    "tool_calls": 1,
+    "tool_closed": true,
+    "wire_calls": 2
+  }
+}
