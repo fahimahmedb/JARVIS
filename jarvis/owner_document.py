@@ -186,6 +186,8 @@ def main(argv=None):
     p.add_argument("--limit", type=int, default=5)
     p.add_argument("--minimum-contents", type=int, metavar="N",
                    help="offline only: check each --find in at least N distinct contents")
+    p.add_argument("--compare-fr", action="store_true",
+                   help="offline: compare first two --find markers as text; requires --minimum-contents")
     p.add_argument("--page", action="append", default=[], metavar="PATH=INDEX",
                    help="return up to two exact pages (zero-based)")
     args = p.parse_args(argv)
@@ -196,6 +198,11 @@ def main(argv=None):
         if args.minimum_contents is not None and (
                 args.github_live or not args.find or not 1 <= args.minimum_contents <= len(grant.sources)):
             raise Refusal("OWNER_LITERAL_BRIEF_SCOPE")
+        if args.compare_fr:
+            from .m04_comparison import check_pair, compare_fr
+            if args.minimum_contents is None or pages:
+                raise Refusal("OWNER_COMPARISON_SCOPE")
+            check_pair(args.find)
         if args.github_live:
             result = inspect_live(grant, scope_confirmed=args.confirm_read_only,
                                   queries=tuple(args.find), limit=args.limit, pages=pages)
@@ -218,7 +225,10 @@ def main(argv=None):
         if args.minimum_contents is not None:
             from .m04_findings import owner_brief
             result = {"literal_brief": owner_brief(result, minimum_contents=args.minimum_contents), **result}
-        print(json.dumps(result, indent=2, ensure_ascii=True))
+        if args.compare_fr:
+            print(compare_fr(result["literal_brief"]))
+        else:
+            print(json.dumps(result, indent=2, ensure_ascii=True))
         return 0
     except (Refusal, OSError, ValueError, TypeError, RecursionError, EOFError, KeyboardInterrupt, getpass.GetPassWarning):
         print('{"status":"BLOCK","reason":"OWNER_DOCUMENT_INSPECTION_REFUSED"}',

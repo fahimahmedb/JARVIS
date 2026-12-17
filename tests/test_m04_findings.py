@@ -88,6 +88,55 @@ class OwnerBriefTests(unittest.TestCase):
         self.assertEqual(self.git("status", "--porcelain"), initial)
         self.assertEqual(self.git("rev-parse", "HEAD"), self.commit)
 
+    def test_compare_disagreement_visible_even_below_threshold_without_document_text(self):
+        # The second literal occurs once, not enough to pass 2. Never discard it.
+        proc = self.cli("--minimum-contents", "2", "--compare-fr", "--find", "Lecture : oui",
+                        "--find", "Lecture : observée", "--find", "Déploiement", "--limit", "1")
+        self.assertEqual((proc.returncode, proc.stderr), (0, ""))
+        self.assertTrue(proc.stdout.startswith("À rapprocher"))
+        self.assertIn(self.commit, proc.stdout)
+        self.assertIn("3 chemins ; 2 contenus distincts", proc.stdout)
+        self.assertIn("decision.md:3 (+1 non affichée)", proc.stdout)
+        self.assertIn("copie.md:3 (+1 non affichée)", proc.stdout)
+        self.assertIn("preuve.txt:1", proc.stdout)
+        self.assertIn("seuil non atteint", proc.stdout)
+        self.assertIn("Complément", proc.stdout)
+        self.assertIn("aucune autorisation", proc.stdout)
+        self.assertNotIn("Déploiement : non", proc.stdout)  # raw source stays out
+
+    def test_compare_alternatives_and_terminal_controls(self):
+        for left, right, expected in (("Lecture", "Absent", "Premier libellé seul"),
+                                      ("Absent", "Lecture", "Second libellé seul"),
+                                      ("Absent", "Autre", "Aucun des deux libellés")):
+            proc = self.cli("--minimum-contents", "1", "--compare-fr", "--find", left, "--find", right)
+            self.assertEqual((proc.returncode, proc.stderr), (0, ""))
+            self.assertTrue(proc.stdout.startswith(expected))
+            self.assertIn("sens non vérifié", proc.stdout)
+        controls = "non\u202eVISIBLE\u2028X\x85"
+        proc = self.cli("--minimum-contents", "1", "--compare-fr", "--find", controls, "--find", "Lecture")
+        self.assertEqual((proc.returncode, proc.stderr), (0, ""))
+        self.assertIn(repr(controls), proc.stdout)
+        for invisible in ("\u202e", "\u2028", "\x85"):
+            self.assertNotIn(invisible, proc.stdout)
+
+    def test_compare_refuses_ambiguous_pairs_live_or_lost_pages_before_read(self):
+        base = ["--compare-fr", "--minimum-contents", "2"]
+        pair = ["--find", "Lecture", "--find", "Déploiement"]
+        for args in [self.args + base + ["--find", "Lecture"],
+                     self.args + base + ["--find", "Lecture", "--find", "Lecture : non"],
+                     self.args + base + ["--find", " ", "--find", "Autre"],
+                     self.args + base + pair + ["--page", "copie.md=0"],
+                     self.args + pair + ["--compare-fr"],
+                     ["--github-live", "--confirm-read-only", *self.args[2:], *base, *pair]]:
+            with self.subTest(args=args):
+                out, err = io.StringIO(), io.StringIO()
+                with patch.object(owner_document, "inspect_live", side_effect=AssertionError("not offline")), \
+                        patch.object(owner_document, "GitMemory", side_effect=AssertionError("unnecessary access")), \
+                        contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    code = owner_document.main(args)
+                self.assertEqual((code, out.getvalue()), (2, ""))
+                self.assertEqual(json.loads(err.getvalue())["status"], "BLOCK")
+
     def test_no_partial_output_on_failed_source_or_invalid_threshold(self):
         for extra in [("--find", "Lecture", "--source", "missing.md=" + "0" * 40),
                       ("--find", "Lecture", "--minimum-contents", "0"),
@@ -123,6 +172,10 @@ class OwnerBriefTests(unittest.TestCase):
         self.assertEqual(result["remote_freshness"], "NOT_ESTABLISHED_BY_THIS_COMMAND")
         self.assertEqual(result["literal_brief"]["review"], "NO_INDEPENDENT_REVIEW")
         self.assertEqual(result["literal_brief"]["findings"][0]["verdict"], "MET")
+        text = self.cli("--compare-fr", "--minimum-contents", "1", "--find", "BLOCK_LATE", "--find", "Absent")
+        self.assertEqual((text.returncode, text.stderr), (0, ""))
+        self.assertIn("capture historique", text.stdout)
+        self.assertIn("actualité distante non vérifiée", text.stdout)
 
     def test_same_content_cannot_disagree_on_matching_line_count(self):
         from jarvis.m04_findings import owner_brief

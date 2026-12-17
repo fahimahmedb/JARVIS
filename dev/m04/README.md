@@ -2,6 +2,14 @@
 
 **Nouveau parcours utilisable sans modèle, service ni GitHub distant.** Le [pilote manuel existant](../../jarvis/owner_document.py) accepte maintenant `--minimum-contents N` sur checkout local ou capture figée. Pour chaque expression `--find`, il dénombre des **contenus distincts** et donne les références exactes à relire. Deux copies identiques comptent pour un seul contenu. Une mention, même répétée dans deux contenus, ne prouve ni le sens de la phrase ni l'indépendance des sources.
 
+## Lire un résultat en français
+
+```sh
+python3 -B -S -m dev.m04.owner_scenario
+```
+
+Cette démonstration temporaire présente les deux libellés divergents et leurs lignes dans sept pièces fictives. [Mode d’emploi de `--compare-fr`, preuve et cycle M03 → M04 → M06 → M05](SCENARIO.md). Pour une sélection autorisée, `--compare-fr` s’ajoute à `--minimum-contents` et compare les deux premiers `--find` sans décider à la majorité.
+
 ## Essayer la commande hors ligne
 
 Sur cette branche, à la racine du dépôt, ces tests appellent le véritable point d'entrée dans un Git synthétique temporaire. Pas d'installation ni de jeton :

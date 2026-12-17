@@ -82,6 +82,17 @@ class ReviewedFindings(unittest.TestCase):
             self.assertEqual(result["task_finish"], "NOT_EXECUTED")
             self.assertIn("alpha shared proof", render(cases.A))
 
+    def test_comparison_keeps_partial_alternative_open(self):
+        from jarvis.m04_comparison import compare_fr
+        queries = {cases.A: ["alpha", "ABSENT_A"], cases.B: ["alpha"], cases.C: ["gamma"]}
+        with reviewed(queries) as (packet, receipt, keys, _):
+            summary = compare_fr(reviewed_brief(packet, receipt, **keys))
+            self.assertTrue(summary.startswith("Comparaison incomplète"))
+            self.assertIn("Non interrogés : " + cases.C, summary)
+            self.assertIn("seuil indéterminé", summary)
+            self.assertIn("de 1 à 2 contenus", summary)
+            self.assertNotIn("gamma unique proof", summary)
+
     def test_two_distinct_contents_but_only_one_path_shown(self):
         with reviewed({p: ["proof"] for p in cases.SOURCES}) as (packet, receipt, keys, render):
             finding, = reviewed_brief(packet, receipt, **keys)["findings"]
