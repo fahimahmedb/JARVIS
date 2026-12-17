@@ -1,0 +1,47 @@
+{
+  "node": "v24.24.0",
+  "overlay": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+  "archive": "72bcbbd641f82dde6f9735da55ce3357a3c4c7d93ff92746deb33d7232e60e37",
+  "pins": {
+    "m05-consultation-core.ts": {
+      "blob": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+      "sha256": "ecf441f55021c5971b8e66fba4f0ffeec4d5eb4f0d4b7df177e1046b39f714a1",
+      "lines": 165
+    },
+    "m05-consultation-summary.ts": {
+      "blob": "920e255b6fe025a6c6880050775bdf6d9957e330",
+      "sha256": "6fa3f34f4f3b1685672ec482d2f41ffb2187d718aad18adf75a0f365bc0a0078",
+      "lines": 334
+    }
+  },
+  "nominal": [
+    [
+      "docs/a.txt",
+      "5c6fad84e11384dc839cede8ce67d651ff856a22ac376e2bab2e2f5777b34185"
+    ],
+    [
+      "evidence/b.txt",
+      "bbb367d676dc2c42d0d19d0cb87b9b066cbd457db5185b7a7f75cf6a6e17c01d"
+    ],
+    [
+      "brief.txt",
+      "3de7f711bf3e91aa0dfe69cf7a2ca6e4d1d9bd280918af23287b337410c6256e"
+    ]
+  ],
+  "events": [
+    "loading",
+    "ready",
+    "loading",
+    "ready",
+    "loading",
+    "ready",
+    "loading",
+    "signed-out"
+  ],
+  "resumeSignalsForB": 3,
+  "readsForB": 1,
+  "syntheticReads": 4,
+  "bodyReads": 3,
+  "rejected401Aborted": true,
+  "disclosureAfter401": false
+}
