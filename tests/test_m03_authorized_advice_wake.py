@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,7 @@ import unittest
 from dev.m04 import signed_advice_restart_fixture as fixture
 from dev.m04.git_document_fixture import make_local_git_adapter, make_local_git_exact_loader
 from jarvis.authorized_advice_readback import BOUND, COUNT_ONLY, advice_for_current
+from jarvis import authorized_advice_wake as native_wake
 from jarvis.authorized_advice_wake import AdviceWake, FACTS, NONE, READY
 from jarvis.core import Store, canonical, digest
 from jarvis.daemon import serve
@@ -34,7 +36,7 @@ def result(root):
     return strict_json((root/"state").read_bytes())
 
 
-def child_wake(root, *, intervene_after_commit=False):
+def child_wake(root, *, intervene_after_commit=False, cut=None):
     state=result(root)
     req=state["request"]
     git=Path(state["checkout"])
@@ -64,6 +66,21 @@ def child_wake(root, *, intervene_after_commit=False):
                 brake.stop(ctrl.project,value=False)
             return original(store,controller,slot)
         wake._seal=stop_after_commit
+    if cut=="torn":
+        write=native_wake._write_once
+        def kill_after_first(fd,name,raw):
+            write(fd,name,raw)
+            if name=="sealed-checkpoint":
+                need(not (root/"controller-pins").exists())
+                os.kill(os.getpid(),signal.SIGKILL)
+        native_wake._write_once=kill_after_first
+    elif cut=="pair":
+        commit=native_wake._commit_private_pair
+        def kill_after_pair(*args):
+            commit(*args)
+            need((root/"sealed-checkpoint").is_file() and (root/"controller-pins").is_file())
+            os.kill(os.getpid(),signal.SIGKILL)
+        native_wake._commit_private_pair=kill_after_pair
     reports=[]
     def step(store):
         r=wake.cycle(fixture.signed.supervisor(store),ctrl)
@@ -105,7 +122,7 @@ def child_read(root):
     print(canonical(proof))
 
 
-def run(action,root):
+def run(action,root,*,expected_exit=0):
     p=subprocess.Popen([sys.executable,"-B",str(Path(__file__).resolve()),action,str(root)],
         cwd=HERE,env={**os.environ,"PYTHONPATH":str(HERE)},stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
@@ -115,8 +132,11 @@ def run(action,root):
         p.kill()
         p.communicate()
         raise
-    if p.returncode!=0:
+    if p.returncode!=expected_exit:
         raise AssertionError(err.decode(errors="replace")[-2000:] or f"child exit {p.returncode}")
+    if expected_exit!=0:
+        need(not out)
+        return None,p.pid
     return strict_json(out),p.pid
 
 
@@ -184,6 +204,48 @@ class AdviceWakeDevTest(unittest.TestCase):
         self.assertEqual((read["status"],read["decision"]),(COUNT_ONLY,None))
         self.assertEqual(self.snapshot()[1],1)
 
+    def checkpoint_exit(self,label):
+        db,state,wire=self.prepare("contradiction")
+        _,pid=run("wake_"+label,self.root,expected_exit=-signal.SIGKILL)
+        snap,leases,receipt=self.snapshot()
+        self.assertEqual((leases,len(receipt),snap["tasks"][0]["attempts"]),(1,1,1))
+        self.assertEqual(receipt[0][1],1)
+        files={}
+        for name in ("sealed-checkpoint","controller-pins"):
+            f=self.root/name
+            if f.exists():
+                files[name]=f.read_bytes()
+        self.assertEqual(set(files),{"sealed-checkpoint","controller-pins"} if label=="pair"
+                         else {"sealed-checkpoint"})
+        examined=strict_json(files["sealed-checkpoint"])
+        self.assertEqual(examined["receipt_sha256"],strict_json(receipt[0][2])["receipt_sha256"])
+        new,newpid=run("wake",self.root)
+        self.assertNotEqual(pid,newpid)
+        self.assertEqual((new["companion"],new["verified"]),([NONE],0))
+        self.assertEqual(self.snapshot()[1:],(leases,receipt))
+        for name in ("sealed-checkpoint","controller-pins"):
+            p=self.root/name
+            self.assertEqual(p.read_bytes() if p.exists() else None,files.get(name))
+        shutil.rmtree(state["checkout"])
+        fixture.private_write(self.root/"read-wire",wire)
+        before=db.read_bytes()
+        got,receiver=run("read",self.root)
+        self.assertNotIn(receiver,(pid,newpid))
+        self.assertEqual(got["status"],BOUND if label=="pair" else COUNT_ONLY)
+        self.assertEqual(got["receipt_sha256"],examined["receipt_sha256"])
+        self.assertEqual(db.read_bytes(),before)
+        self.cut_report=dict(scope="SYNTHETIC_L06_ACTUAL_OPTIONAL_WRITER_SIGKILL",cut=label,
+                             worker_exit=-signal.SIGKILL,receipt_generation=1, attempts=1, leases=1,
+                             checkpoint_files_preserved=len(files),task_replayed=False,
+                             recipient_wire_absent_at_wake=True,readback=got,source_removed_before_read=True,
+                             host_reboot=False,oracle=False)
+
+    def test_actual_death_after_first_fsync_preserves_count_and_never_completes_the_pair(self):
+        self.checkpoint_exit("torn")
+
+    def test_actual_death_after_pair_fsync_keeps_the_same_signed_advice(self):
+        self.checkpoint_exit("pair")
+
     def test_existing_partial_private_checkpoint_is_not_replaced_or_healed(self):
         _,state,wire=self.prepare("contradiction")
         old=b"previous incomplete private checkpoint"
@@ -223,11 +285,12 @@ class AdviceWakeDevTest(unittest.TestCase):
 
 
 if __name__=="__main__":
-    if len(sys.argv)==3 and sys.argv[1] in ("wake","wake_revoke","read"):
+    if len(sys.argv)==3 and sys.argv[1] in ("wake","wake_revoke","wake_torn","wake_pair","read"):
         root=Path(sys.argv[2]).resolve(strict=True)
         if sys.argv[1]=="read":
             child_read(root)
         else:
-            child_wake(root,intervene_after_commit=sys.argv[1]=="wake_revoke")
+            child_wake(root,intervene_after_commit=sys.argv[1]=="wake_revoke",
+                       cut={"wake_torn":"torn","wake_pair":"pair"}.get(sys.argv[1]))
     else:
         unittest.main()

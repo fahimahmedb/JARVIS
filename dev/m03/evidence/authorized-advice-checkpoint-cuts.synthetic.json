@@ -1,0 +1,58 @@
+{
+  "schema": "JARVIS-M03-AUTHORIZED-ADVICE-WRITER-CUTS/1",
+  "test_blob": "512796c130df5ee4751c5a01ab8fe7b41d853eec",
+  "wake_implementation": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+  "tests_passed": 7,
+  "test_seconds": 6.412,
+  "scopes": [
+    {
+      "attempts": 1,
+      "checkpoint_files_preserved": 1,
+      "cut": "torn",
+      "host_reboot": false,
+      "leases": 1,
+      "oracle": false,
+      "readback": {
+        "decision": null,
+        "documents": 7,
+        "occurrences": 3,
+        "queries": 19,
+        "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+        "status": "COUNT_ONLY",
+        "task_id": "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7"
+      },
+      "receipt_generation": 1,
+      "recipient_wire_absent_at_wake": true,
+      "scope": "SYNTHETIC_L06_ACTUAL_OPTIONAL_WRITER_SIGKILL",
+      "source_removed_before_read": true,
+      "task_replayed": false,
+      "worker_exit": -9
+    },
+    {
+      "attempts": 1,
+      "checkpoint_files_preserved": 2,
+      "cut": "pair",
+      "host_reboot": false,
+      "leases": 1,
+      "oracle": false,
+      "readback": {
+        "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+        "decisive_reference": "E04:1 TEST/FAIL",
+        "documents": 7,
+        "occurrences": 3,
+        "queries": 19,
+        "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+        "status": "BOUND_M04_ADVICE",
+        "task_id": "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7"
+      },
+      "receipt_generation": 1,
+      "recipient_wire_absent_at_wake": true,
+      "scope": "SYNTHETIC_L06_ACTUAL_OPTIONAL_WRITER_SIGKILL",
+      "source_removed_before_read": true,
+      "task_replayed": false,
+      "worker_exit": -9
+    }
+  ],
+  "tests": 7,
+  "local_signal_only": true
+}
