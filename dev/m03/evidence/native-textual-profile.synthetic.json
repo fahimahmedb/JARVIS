@@ -1,0 +1,65 @@
+{
+  "admission_or_wire_format_changed": false,
+  "attempts_per_admitted_fixture": 1,
+  "checkout_removed_before_authenticated_read": true,
+  "exact_opt_in": {
+    "case_evidence": [
+      "FAIL",
+      "PASS"
+    ],
+    "counts": [
+      7,
+      19,
+      2,
+      2,
+      2
+    ],
+    "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+    "receipt_sha256": "96c509ec645b0b1ab5811fa78738bade998f781c132437afa8ef1ed6da316197",
+    "status": "BOUND_M04_ADVICE"
+  },
+  "host": false,
+  "leases_per_admitted_fixture": 1,
+  "model": false,
+  "monkeypatch_in_worker_decision": false,
+  "oracle": false,
+  "scope": "DEV_SYNTHETIC_L06_EXPLICIT_PROFILE",
+  "without_opt_in": {
+    "case_evidence": [],
+    "counts": [
+      7,
+      19,
+      2,
+      2,
+      2
+    ],
+    "decision": null,
+    "receipt_sha256": "96c509ec645b0b1ab5811fa78738bade998f781c132437afa8ef1ed6da316197",
+    "status": "COUNT_ONLY"
+  },
+  "wrong_subject_initially_refused_before_any_lease": true,
+  "implementation": "7663408aa4e011efa1aab95f09d136c6304c309c",
+  "mandate": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "m04_exact_profile_origin": "08717c5e5558ee6e04aaedb6feb5332166ecd867",
+  "blobs": {
+    "jarvis/authorized_advice_wake.py": "74c83c37ef19743be2af7b430e23d345bc93aadc",
+    "tests/test_m03_authorized_advice_wake.py": "0b3b9f7c27321c61862962db7ea5ce1b8a74d7cd",
+    "tests/test_m03_authorized_textual_profile.py": "ffff743e870bbe2b869bf18310cd3b621f8215c7",
+    "dev/m04/textual_evidence_cards.py": "48308d1e0702d7c2b51432cf8fb26410e976111d",
+    "dev/m04/bound_tool_advice.py": "1ac677855c21a9964d125043e95f46dddc3dff9b",
+    "dev/m04/l06_tool_advice.py": "fbbf895f0e6c4ac0717c21c1e24110232dbe5b81"
+  },
+  "wrong_repository_with_correct_digest_refused_without_lease": true,
+  "regression_commands": [
+    {
+      "cmd": "python3 -B -m unittest -q tests.test_m03_authorized_textual_profile tests.test_m03_authorized_documents tests.test_m03_authorized_advice_wake tests.test_m03_authorized_advice_readback tests.test_core tests.test_daemon",
+      "passed": 70,
+      "exit": 0
+    },
+    {
+      "cmd": "python3 -B -m unittest discover -q -s dev/m01 -p 'test_document_ed25519.py'",
+      "passed": 7,
+      "exit": 0
+    }
+  ]
+}
