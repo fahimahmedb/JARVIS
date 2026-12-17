@@ -6,7 +6,8 @@ from jarvis.core import canonical,digest
 
 
 def make(root, *, mode="nominal"):
-    if mode not in ("nominal","contradiction","copy","missing"):
+    if mode not in ("nominal","contradiction","copy","missing","missing_one_requirement",
+                     "missing_with_duplicate","missing_with_malformed_card"):
         raise ValueError("fixture mode")
     raw=material()
     sections={
@@ -20,6 +21,13 @@ def make(root, *, mode="nominal"):
             execution="reprise_autre" if mode=="contradiction" else "journal_fixture")]
     if mode=="missing":
         del sections[SFD]
+    if mode in ("missing_one_requirement","missing_with_duplicate","missing_with_malformed_card"):
+        # Full same-size SFD, only one admitted semantic marker is absent.
+        sections[SFD]=[r for r in sections[SFD] if r["tool"]!="git.source"]
+    if mode=="missing_with_duplicate":
+        sections[DELIVERY][-1]=sections[DELIVERY][-2].copy()
+    if mode=="missing_with_malformed_card":
+        sections[SFD][-1]["value"]="INVALID_CARD"
     for path,rows in sections.items():
         new=b"".join(PREFIX+canonical(r).encode()+b"\n" for r in rows)
         if path==CHALLENGE:

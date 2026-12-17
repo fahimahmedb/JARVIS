@@ -84,3 +84,21 @@ La [route M03 #140](https://github.com/fahimahmedb/JARVIS/pull/140) vérifie la 
 - Le lecteur est un nouveau processus, aucun dépôt fictif n’est encore présent. Les cinq compteurs restent 7/19/3/3/3. Le renvoi devient indisponible après révocation et dès la fermeture de sa transaction, même si une nouvelle transaction autorisée s’ouvre. Une tentative et un reçu par cas, base inchangée. Aucun modèle, iPhone, réseau, Oracle ou dossier réel.
 
 [32 blobs superposés et empreinte du témoin](evidence/m03-decisive-citation-pins.json). Rejouer sur cet assemblage avec `python3 -B -m dev.m04.m03_decisive_citation_fixture`. M03 peut citer cette recette comme consommation métier ; M05 peut refaire le lien visuel exact, en DEV seulement.
+
+## Avis indisponible dès la lecture : sept pièces valides, une exigence absente
+
+La première génération de ce banc bloquait **tout** si le dossier n’incluait pas une exigence structurée pour chacun des cinq outils. C’est utile quand un avis complet est imposé, pas quand le contrat demande de rendre les seuls faits vérifiés. `prepare_with_summary(..., count_only_if_basis_missing=True)` permet au contrôleur DEV d’opter explicitement pour le second cas. Le mode strict reste le défaut. La demande et le modèle ne peuvent pas activer l’option.
+
+| Même volume et mêmes compteurs, un bail et un reçu par demande | Ce que le destinataire authentifié reçoit |
+|---|---|
+| Les cinq exigences existent | `BOUND_M04_ADVICE`, avis et preuves limitées à cette vue. |
+| Git vérifié mais la carte d’exigence `git.source` manque | `COUNT_ONLY` : 7 pièces, 19 recherches, 3 termes, 3 lignes, 3 occurrences. Aucun avis, checkpoint, citation ou contrôle du service déduit. |
+| Blob modifié, garde STOP, repère malformé ou double déclaration ailleurs | Refus. Le mode optionnel ne transforme pas ces erreurs en comptage. |
+
+Une seule vérification de sept objets ; aucune relecture des sources à la remise. Le résultat sans preuve garde le reçu littéral natif intact, sans replay. Message possible pour le destinataire : « Lecture vérifiée. L’avis n’est pas disponible pour cette demande ; ces chiffres ne permettent pas de conclure sur l’usage. » Aucun nom de pièce privée n’est nécessaire dans le rendu générique.
+
+### Scellage privé avant accès du destinataire
+
+Pour son futur wake, M03 réutilise `seal_from_committed(..., verified_result=..., may_seal=...)` **après** validation interne de la ligne réellement commitée, des épingles du bail/de la preuve et du droit producteur encore valide. Le résultat ne provient ni du modèle ni d’un faux readback public. `private_checkpoint_bytes(..., may_checkpoint=...)` produit les mêmes octets privés, sans exiger que le service possède le wire signé destinataire ; il ne constitue jamais une autorisation de lecture. Le vrai `advice_for_current` et le droit destinataire demeurent obligatoires pour la remise. Rien à écrire si le candidat vaut `None`. Aucun writer ou mécanisme de stockage nouveau dans M04.
+
+[Recette DEV et empreintes](evidence/optional-documentary-basis.synthetic.json) : 5 nouveaux tests, 27 au total sur le même assemblage et rejeu du renvoi décisif (exit 0). Le test privé prouve l’égalité octet à octet avec le chemin antérieur et le refus en cas de compteurs/autorité discordants. Le futur wake automatique appartient à M03 et n’est pas revendiqué ici. Aucun corpus réel, usage réel, modèle, Oracle, iPhone ou déploiement.

@@ -87,7 +87,8 @@ def worker(root, branch):
         raw=make_local_git_exact_loader(git,rq["commit"],max_file_bytes=L06_MAX_FILE)
         def verify(req,lease,observation):
             proposal,result=prepare_with_summary(req,lease,observation,mode=MODE,load_exact=raw,
-                     is_running=guard,max_file_bytes=L06_MAX_FILE)
+                     is_running=guard,max_file_bytes=L06_MAX_FILE,
+                     count_only_if_basis_missing=branch=="missing-basis")
             got.append((proposal,lease,observation["observation_sha256"]))
             if branch=="before":
                 # Prepared candidate is NOT a committed companion. Kill only
@@ -106,6 +107,9 @@ def worker(root, branch):
     readback=current_read(root,state,db,cache)
     need(saved["schema"]==RECEIPT and saved["lease"]==lease and saved["observation_sha256"]==observed
          and saved["receipt_sha256"]==readback["receipt_sha256"])
+    if branch=="missing-basis":
+        need(proposed is None and not (root/"sealed-checkpoint").exists() and not (root/"controller-pins").exists())
+        return
     if branch=="between":
         # The signed counter is already visible but no companion checkpoint
         # ever existed. Do not infer the decision from that counter.
@@ -212,7 +216,7 @@ def main():
             if action=="recover":
                 recover(root)
             else:
-                need(action in ("before","between","after"))
+                need(action in ("before","between","after","missing-basis"))
                 worker(root,action)
         except (Refusal,OSError,ValueError,TypeError):
             return 2
