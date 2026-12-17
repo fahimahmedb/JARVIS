@@ -1,0 +1,22 @@
+{
+  "deploy/hermes/upstream-reference/MANIFEST.json": "f74b68036915ae1d359068860e4eebada03d9fe6",
+  "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py": "072f4680c4fdf8059ca68c7930f303023ee92411",
+  "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+  "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+  "jarvis/core.py": "06c80617c2ee1d2de9c1f59bbc0122cf47b5bf53",
+  "jarvis/dashboard.py": "2276d25f294c5bbd294b9927b8c5ca99bb4926a2",
+  "jarvis/document_bundle_fixture.py": "471a79d989c14c1114922d9b393d09ec4a50388e",
+  "jarvis/hermes_document.py": "0fb21b03a364f84774ef4c25f3697fefb11547b9",
+  "jarvis/m04_mission.py": "f9d38ab796ef86615db8819935361319b8e41949",
+  "jarvis/m06_review.py": "e1a06120cdcbbcd84120bfcbbcaa447b84f7c8e3",
+  "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+  "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+  "jarvis/supervisor.py": "c96bd43fce9ea9127fceeff18bc77f6eeb53315d",
+  "preflight_m04.py": "bd2ac6456c997e482144587b9e0605918cb33929",
+  "test_document_bundle_fixture.py": "f07424feb1f1db98993995208dfc891149003010",
+  "test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566",
+  "tools/m06_l10_native_find_dev.py": "b378c99e4814f1982f9f681756fd27730f98653a",
+  "tools/m06_l10_receipt_dev.py": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+  "tools/m06_l10_transferred_receipt_dev.py": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+  "tools/recovered_skill_guards.py": "33bf7ffaeac5e7147f5584022d64919c3bed4c21"
+}
