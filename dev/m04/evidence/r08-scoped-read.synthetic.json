@@ -1,0 +1,133 @@
+{
+  "budget": 1,
+  "cases": {
+    "both_eligible_opposite": {
+      "latest": {
+        "admitted_reads": 0,
+        "result": {
+          "action": "PLUS_DE_BUDGET_POUR_RECONCILIER",
+          "citation": null,
+          "evidence_state": "NON_ETABLI",
+          "permit_deploy": false,
+          "read_ref": null,
+          "service_now": "NON_VERIFIE"
+        }
+      },
+      "scoped": {
+        "admitted_reads": 0,
+        "result": {
+          "action": "PLUS_DE_BUDGET_POUR_RECONCILIER",
+          "citation": null,
+          "evidence_state": "NON_ETABLI",
+          "permit_deploy": false,
+          "read_ref": null,
+          "service_now": "NON_VERIFIE"
+        }
+      }
+    },
+    "newer_other_release": {
+      "latest": {
+        "admitted_reads": 1,
+        "result": {
+          "action": "COMPLETER_PREUVE_CIBLE",
+          "citation": null,
+          "evidence_state": "NON_ETABLI",
+          "permit_deploy": false,
+          "read_ref": "E02",
+          "service_now": "NON_VERIFIE"
+        }
+      },
+      "scoped": {
+        "admitted_reads": 1,
+        "result": {
+          "action": "SUSPENDRE_REPRISE_DOCUMENTER_ECHEC",
+          "citation": "E03",
+          "evidence_state": "FAIL",
+          "permit_deploy": false,
+          "read_ref": "E03",
+          "service_now": "NON_VERIFIE"
+        }
+      }
+    },
+    "newer_other_release_negative": {
+      "latest": {
+        "admitted_reads": 1,
+        "result": {
+          "action": "COMPLETER_PREUVE_CIBLE",
+          "citation": null,
+          "evidence_state": "NON_ETABLI",
+          "permit_deploy": false,
+          "read_ref": "E02",
+          "service_now": "NON_VERIFIE"
+        }
+      },
+      "scoped": {
+        "admitted_reads": 1,
+        "result": {
+          "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+          "citation": "E03",
+          "evidence_state": "PASS",
+          "permit_deploy": false,
+          "read_ref": "E03",
+          "service_now": "NON_VERIFIE"
+        }
+      }
+    },
+    "only_out_of_window": {
+      "latest": {
+        "admitted_reads": 1,
+        "result": {
+          "action": "COMPLETER_PREUVE_CIBLE",
+          "citation": null,
+          "evidence_state": "NON_ETABLI",
+          "permit_deploy": false,
+          "read_ref": "E02",
+          "service_now": "NON_VERIFIE"
+        }
+      },
+      "scoped": {
+        "admitted_reads": 0,
+        "result": {
+          "action": "COMPLETER_PREUVE_CIBLE",
+          "citation": null,
+          "evidence_state": "NON_ETABLI",
+          "permit_deploy": false,
+          "read_ref": null,
+          "service_now": "NON_VERIFIE"
+        }
+      }
+    },
+    "same_decision_reference_control": {
+      "latest": {
+        "admitted_reads": 1,
+        "result": {
+          "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+          "citation": "E02",
+          "evidence_state": "PASS",
+          "permit_deploy": false,
+          "read_ref": "E02",
+          "service_now": "NON_VERIFIE"
+        }
+      },
+      "scoped": {
+        "admitted_reads": 1,
+        "result": {
+          "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+          "citation": "E02",
+          "evidence_state": "PASS",
+          "permit_deploy": false,
+          "read_ref": "E02",
+          "service_now": "NON_VERIFIE"
+        }
+      }
+    }
+  },
+  "independently_evaluated": false,
+  "real_model_used": false,
+  "schema": "JARVIS-M04-R08-SCOPED-READ/1",
+  "scope": "SYNTHETIC_LOCAL_AUTHOR_REGRESSION",
+  "total_reads": {
+    "latest": 4,
+    "scoped": 3
+  }
+}

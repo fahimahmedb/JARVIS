@@ -1,0 +1,131 @@
+{
+  "cases": {
+    "before_cutoff_conflict_remains_withheld": {
+      "admitted_reads": 0,
+      "retrospective": {
+        "action": "PLUS_DE_BUDGET_POUR_RECONCILIER",
+        "citation": null,
+        "cutoff": "2026-12-17T14:00:00Z",
+        "evidence_state": "NON_ETABLI",
+        "index_observed_at": "2026-12-17T18:00:00Z",
+        "known_at_original_time": "NON_ETABLI",
+        "permit_act_now": false,
+        "permit_deploy": false,
+        "read_ref": null,
+        "scope": "RETROSPECTIVE_EVIDENCE_ONLY",
+        "service_now": "NON_VERIFIE"
+      },
+      "strict_snapshot_only": {
+        "reads": 0,
+        "status": "NOT_AN_AS_OF_INDEX"
+      }
+    },
+    "different_revision_still_ignored": {
+      "admitted_reads": 1,
+      "retrospective": {
+        "action": "SUSPENDRE_REPRISE_DOCUMENTER_ECHEC",
+        "citation": "E02",
+        "cutoff": "2026-12-17T14:00:00Z",
+        "evidence_state": "FAIL",
+        "index_observed_at": "2026-12-17T18:00:00Z",
+        "known_at_original_time": "NON_ETABLI",
+        "permit_act_now": false,
+        "permit_deploy": false,
+        "read_ref": "E02",
+        "scope": "RETROSPECTIVE_EVIDENCE_ONLY",
+        "service_now": "NON_VERIFIE"
+      },
+      "strict_snapshot_only": {
+        "reads": 1,
+        "status": "SAME_DECISION"
+      }
+    },
+    "exact_cutoff_eligible": {
+      "admitted_reads": 1,
+      "retrospective": {
+        "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+        "citation": "E01",
+        "cutoff": "2026-12-17T14:00:00Z",
+        "evidence_state": "PASS",
+        "index_observed_at": "2026-12-17T18:00:00Z",
+        "known_at_original_time": "NON_ETABLI",
+        "permit_act_now": false,
+        "permit_deploy": false,
+        "read_ref": "E01",
+        "scope": "RETROSPECTIVE_EVIDENCE_ONLY",
+        "service_now": "NON_VERIFIE"
+      },
+      "strict_snapshot_only": {
+        "reads": 1,
+        "status": "SAME_DECISION"
+      }
+    },
+    "later_failure_not_evidence_at_cutoff": {
+      "admitted_reads": 1,
+      "retrospective": {
+        "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+        "citation": "E01",
+        "cutoff": "2026-12-17T14:00:00Z",
+        "evidence_state": "PASS",
+        "index_observed_at": "2026-12-17T18:00:00Z",
+        "known_at_original_time": "NON_ETABLI",
+        "permit_act_now": false,
+        "permit_deploy": false,
+        "read_ref": "E01",
+        "scope": "RETROSPECTIVE_EVIDENCE_ONLY",
+        "service_now": "NON_VERIFIE"
+      },
+      "strict_snapshot_only": {
+        "reads": 0,
+        "status": "NOT_AN_AS_OF_INDEX"
+      }
+    },
+    "later_success_does_not_remove_old_failure": {
+      "admitted_reads": 1,
+      "retrospective": {
+        "action": "SUSPENDRE_REPRISE_DOCUMENTER_ECHEC",
+        "citation": "E01",
+        "cutoff": "2026-12-17T14:00:00Z",
+        "evidence_state": "FAIL",
+        "index_observed_at": "2026-12-17T18:00:00Z",
+        "known_at_original_time": "NON_ETABLI",
+        "permit_act_now": false,
+        "permit_deploy": false,
+        "read_ref": "E01",
+        "scope": "RETROSPECTIVE_EVIDENCE_ONLY",
+        "service_now": "NON_VERIFIE"
+      },
+      "strict_snapshot_only": {
+        "reads": 0,
+        "status": "NOT_AN_AS_OF_INDEX"
+      }
+    },
+    "only_later_results": {
+      "admitted_reads": 0,
+      "retrospective": {
+        "action": "COMPLETER_PREUVE_CIBLE",
+        "citation": null,
+        "cutoff": "2026-12-17T14:00:00Z",
+        "evidence_state": "NON_ETABLI",
+        "index_observed_at": "2026-12-17T18:00:00Z",
+        "known_at_original_time": "NON_ETABLI",
+        "permit_act_now": false,
+        "permit_deploy": false,
+        "read_ref": null,
+        "scope": "RETROSPECTIVE_EVIDENCE_ONLY",
+        "service_now": "NON_VERIFIE"
+      },
+      "strict_snapshot_only": {
+        "reads": 0,
+        "status": "NOT_AN_AS_OF_INDEX"
+      }
+    }
+  },
+  "independently_evaluated": false,
+  "no_deployment_or_present_status": true,
+  "no_later_document_read": true,
+  "no_model": true,
+  "observed_now_not_known_then": true,
+  "same_one_read_budget": true,
+  "scope": "FIXTURE_SYNTHETIQUE_DEV"
+}
