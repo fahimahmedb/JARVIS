@@ -1,0 +1,90 @@
+{
+  "fixture_asgi_route_registered_in_memory": true,
+  "host_system_service": false,
+  "m01": "92aa4066097564974b1e420a3b23df1db88ebba7",
+  "m03": "1fe5bfb2565cbfcf324809ba4a162f9e3ed77a5b",
+  "m05": "736e66d2300281a179407638920c09e64953544b",
+  "network_listener": false,
+  "private_live_route": false,
+  "real_recipient": false,
+  "result": {
+    "all_scratch_removed": true,
+    "archive_sha256": "6f05b42572f1f08bf61a4b9e1bd2d96c5b7e0f274f38fd3dff16f6ce40589087",
+    "manual_worker_start_after_disconnect": false,
+    "milliseconds_between_disconnect_and_dispatch": 823.681,
+    "oracle_or_model": false,
+    "persistent_reboot_test": false,
+    "producer_exit": "SIGHUP (-1)",
+    "producer_or_native_worker_opened_route": false,
+    "producer_tty": true,
+    "real_service_manager": false,
+    "recipient_result": {
+      "decisive_ref": "E04:1 TEST/FAIL",
+      "fixture_results": [
+        7,
+        19,
+        3
+      ],
+      "http": {
+        "asgi_only": true,
+        "authenticated_frames_no_store": true,
+        "database_scope": "signed M03/M04 synthetic fixtures",
+        "deployed": false,
+        "exact_matches_to_7819bd0": true,
+        "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+        "native_login": true,
+        "native_wake": {
+          "attempts": 1,
+          "leases": 1,
+          "m03_commit": "1fe5bfb2565cbfcf324809ba4a162f9e3ed77a5b",
+          "recipient_wire_removed_from_disk_before_auth": true,
+          "same_native_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+          "source": "EXISTING_SIGNED_PACKAGED_RECEIPT"
+        },
+        "real_private_ingress": false,
+        "real_recipient": false,
+        "results": {
+          "detached_wake_decision": {
+            "body_bytes": 2253,
+            "body_git_blob": "0e31ddba0b10e752c1bf7e9b50bfe6987cf2c110",
+            "body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+            "status": 200
+          },
+          "no_login": {
+            "body_bytes": 0,
+            "body_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "status": 302
+          }
+        },
+        "safari_ios": false,
+        "sqlite_unchanged": true,
+        "tls_exercised": false
+      },
+      "local_release_frames": 1,
+      "native_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+      "readback_wrote_store": false,
+      "receiver_body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685"
+    },
+    "scheduler_armed_before_admission": true,
+    "schema": "JARVIS-M01-REAL-PTY-LOSS-DEV/1",
+    "wake_commit": "1fe5bfb2565cbfcf324809ba4a162f9e3ed77a5b",
+    "worker_dispatched_after_pty_closed": true,
+    "worker_result": {
+      "blocked": 0,
+      "companions": [
+        "PRIVATE_COMPANION_CHECKPOINTED"
+      ],
+      "is_non_admin": true,
+      "last_result": "DONE_VERIFIED",
+      "phase": "EXITED",
+      "reason": "WAKE_LIMIT",
+      "recipient_authority_present": false,
+      "verified": 1,
+      "wake": 1,
+      "wall_ms": 565.044
+    }
+  },
+  "safari_ios": false,
+  "schema": "JARVIS-M03-PACKAGED-PTY-TO-HERMES-ASGI-DEV/1"
+}
