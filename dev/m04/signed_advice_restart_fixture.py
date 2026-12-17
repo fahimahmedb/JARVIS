@@ -11,12 +11,12 @@ import tempfile
 from types import SimpleNamespace
 
 from dev.m04.bound_advice_checkpoint import checkpoint_bytes,recover_view
-from dev.m04.bound_tool_advice import MODE,prepare_with_summary,seal_after_readback
+from dev.m04.bound_tool_advice import MODE,prepare_with_summary,project_for_recipient,seal_after_readback
 from dev.m04.bound_tool_advice_fixture import make
 from dev.m04.git_document_fixture import make_local_git_adapter,make_local_git_exact_loader
 from jarvis.authorized_document_reader import L06_MAX_FILE
 from jarvis.authorized_documents import build_request,RECEIPT
-from jarvis.core import Store,Refusal,canonical
+from jarvis.core import Store,Refusal,canonical,digest
 from jarvis.model import strict_json
 from tests import test_m03_authorized_documents as signed
 
@@ -122,10 +122,14 @@ def worker(root, branch):
     pins["trusted_companion_sha256"]=sealed["companion_sha256"]
     private_write(root/"sealed-checkpoint",checkpoint_bytes(sealed,**pins,may_release=current,may_checkpoint=current))
     private_write(root/"controller-pins",canonical(pins).encode())
+    first=project_for_recipient(sealed,**pins,may_release=current)
+    private_write(root/"expected-public-shape",digest(canonical(first).encode()).encode())
     os.kill(os.getpid(),signal.SIGKILL)
 
 
-def recover(root):
+def recover_authorized(root):
+    """Return the verified public view and a callback that revalidates the same receipt."""
+    root=Path(root)
     db,cache=root/"native.db",root/"fixtures"
     state=strict_json((root/"state").read_bytes())
     pins=strict_json((root/"controller-pins").read_bytes())
@@ -139,8 +143,16 @@ def recover(root):
         except Refusal:
             return False
     visible=recover_view(checkpoint,**pins,read_current_result=current_result,may_release=authorized)
-    need(visible["decision"]=="ABSTENTION_SUR_PREUVES_CONTRADICTOIRES")
-    print(canonical(dict(decision=visible["decision"],source_removed=True,authenticated_readback=True)))
+    need(visible["decision"]=="ABSTENTION_SUR_PREUVES_CONTRADICTOIRES"
+         and digest(canonical(visible).encode()).encode()==(root/"expected-public-shape").read_bytes())
+    return visible,authorized
+
+
+def recover(root):
+    visible,authorized=recover_authorized(root)
+    need(authorized() is True)
+    print(canonical(dict(decision=visible["decision"],source_removed=True,authenticated_readback=True,
+                         exact_pre_crash_public_view=True,public_view=visible)))
 
 
 def fork(action,root):
@@ -174,12 +186,16 @@ def test(root,when):
         return dict(killed=True,leases=1,receipts=1,authenticated_counter_only=True,advice_released=False)
     need(resumed.returncode==0)
     visible=strict_json(resumed.stdout)
+    extra_view,authorized=recover_authorized(root)
+    need(extra_view==visible["public_view"] and authorized() is True)
     with Store(db,cache) as store:
         need(store.status()==status)
         store.stop(project=signed.PROJECT)
+    need(authorized() is False)
     stopped=fork("recover",root)
     need(stopped.returncode==2 and not stopped.stdout)
-    return dict(killed=True,leases=1,receipts=1,advice_released=True,stop_withheld=True,**visible)
+    return dict(killed=True,leases=1,receipts=1,advice_released=True,stop_withheld=True,
+                retained_closure_refuses_after_stop=True,**visible)
 
 
 def main():
