@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import runpy
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,6 +24,16 @@ from native_browser_response import decision_response
 from native_release import NativeRelease
 
 UPSTREAM = "750c82d8c6ea29fe0d431cd71d4baef86692eb64"
+WAKE_COMMIT = "1d5a19acfa530162ad04e29efa6b6d20b7ace788"
+WAKE_FILES = {
+    "jarvis/authorized_advice_wake.py": "5693d4562ebb1346bae993c5f71abd7f7123bc1d",
+    "jarvis/authorized_advice_readback.py": "b6914e64912fccad8b7444c1c7be2e9df9519514",
+    "tests/test_m03_authorized_advice_wake.py": "94aa46984817787e3ec0611883265570ae928cc5",
+    "jarvis/core.py": "93ce9301261317927ae2f0798c360364833ef037",
+    "dev/m04/bound_advice_checkpoint.py": "571339f13e7507cb276be9a53478caa85bc276d8",
+    "dev/m04/bound_tool_advice.py": "9c80eafddc42b2224b1762a76980a4c54dd2fa11",
+}
+
 ORIGIN = "https://decision.example.invalid"
 ROUTE = "/jarvis-dev-decision"
 S = "fixture-recipient"
@@ -51,7 +62,7 @@ def origin_headers():
     return {"Origin": ORIGIN, "Sec-Fetch-Site": "same-origin"}
 
 
-def test_in_app(app, root, examples, sign, provider):
+def test_in_app(app, root, examples, sign, provider, *, wake_only):
     from fastapi import Request
     from httpx import ASGITransport, AsyncClient
 
@@ -62,7 +73,7 @@ def test_in_app(app, root, examples, sign, provider):
     app.state.trusted_public_hosts = frozenset({"decision.example.invalid"})
     app.state.loopback_companion = True
     # Authority is test configuration, not read from headers or query params.
-    example = [examples["nominal"]]
+    example = [examples["contradiction" if wake_only else "nominal"]]
     active_private_ingress = [True]
     calls = []
     arm = []
@@ -159,6 +170,13 @@ def test_in_app(app, root, examples, sign, provider):
             principal = await client.get("/api/auth/me")
             assert principal.status_code == 200
 
+            if wake_only:
+                result = record("detached_wake_decision", await client.get(ROUTE), "contradiction")
+                scoped(result, examples["contradiction"], [7, 19, 3, 3, 3])
+                assert "Un résultat négatif est consigné pour git.source.".encode() in result.content
+                assert b"#avis-justification-2" in result.content and len(calls) == 1
+                return
+
             first = record("nominal", await client.get(ROUTE), "nominal")
             scoped(first, examples["nominal"], [7, 19, 3, 3, 3])
             assert "Vérifier l’usage de git.source".encode() in first.content
@@ -200,11 +218,55 @@ def test_in_app(app, root, examples, sign, provider):
     return receipts
 
 
+def wake_example(root, examples, subjects):
+    from tests import test_m03_authorized_advice_wake as runner
+
+    case = root / "detached-wake"
+    case.mkdir(mode=0o700)
+    db, stock, state = runner.fixture.initial(case, mode="contradiction")
+    read_wire = (case / "read-wire").read_bytes()
+    (case / "read-wire").unlink()
+
+    wake, pid = runner.run("wake", case)
+    assert pid != os.getpid()
+    assert wake == {"wakes": 1, "verified": 1, "last_result": "DONE_VERIFIED", "phase": "EXITED",
+                    "companion": [runner.READY], "read_wire_absent": True, "verified_source_reads": 7}
+    src = Path(state["checkout"]).resolve(strict=True)
+    src.relative_to(case.resolve(strict=True))
+    assert src != case
+    shutil.rmtree(src)
+    # The read wire never goes back on disk or to the terminated worker.
+    x = subjects["Example"](case, (db, stock, state), "contradiction", signed_wire=read_wire)
+    with x.store_class(x.db, x.stock) as s:
+        leases = s.db.execute("SELECT COUNT(*) FROM events WHERE kind='LEASED'").fetchone()[0]
+        tasks = s.status()["tasks"]
+        receipts = s.status()["receipts"]
+        assert leases == len(tasks) == len(receipts) == tasks[0]["attempts"] == 1
+    assert x.original is not None
+    assert x.original.receipt_sha256 == "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a"
+    assert not src.exists() and not (case / "read-wire").exists()
+    examples["contradiction"] = x
+    return dict(m03_commit=WAKE_COMMIT, wake=wake, leases=leases, attempts=1,
+                read_wire_recipient_memory_only_after_setup=True, source_removed_before_read=True,
+                exact_m03_receipt=True)
+
+
+def check_wake_files():
+    for path, want in WAKE_FILES.items():
+        data = (REPO / path).read_bytes()
+        observed = sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        if observed != want:
+            raise ValueError(f"use exact module for detached wake: {path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hermes", required=True, type=Path)
     parser.add_argument("--scratch", required=True, type=Path)
+    parser.add_argument("--native-wake", action="store_true", help="consume the exact independent M03 worker once")
     args = parser.parse_args()
+    if args.native_wake:
+        check_wake_files()
     checkout = args.hermes.resolve(strict=True)
     scratch = args.scratch.resolve(strict=True)
     inspect_checkout(checkout)
@@ -248,17 +310,25 @@ def main():
             with provider.authority_gate:
                 browser_credential.rotate(secrets.token_urlsafe(32))
             examples = {"api": tests["advice_for_current"], "counts": tests["COUNTS"]}
-            for name in ("nominal", "contradiction"):
-                p = root / name
-                examples[name] = tests["Example"](p, tests["demo"](p, name, "after"), name)
-            receipts = test_in_app(web_server.app, home, examples, webapp_sign_in, provider)
-            print(json.dumps({"hermes_commit": UPSTREAM, "results": receipts,
-                              "native_login": True, "native_logout_after_prepare": True,
-                              "exact_matches_to_7819bd0": True, "authenticated_frames_no_store": True,
-                              "database_scope": "signed M03/M04 synthetic fixtures",
-                              "sqlite_unchanged": True, "asgi_only": True, "tls_exercised": False,
-                              "real_private_ingress": False, "safari_ios": False,
-                              "real_recipient": False, "deployed": False}, sort_keys=True, indent=2))
+            wake_receipt = None
+            if args.native_wake:
+                wake_receipt = wake_example(root, examples, tests)
+            else:
+                for name in ("nominal", "contradiction"):
+                    p = root / name
+                    examples[name] = tests["Example"](p, tests["demo"](p, name, "after"), name)
+            receipts = test_in_app(web_server.app, home, examples, webapp_sign_in, provider,
+                                   wake_only=args.native_wake)
+            proof = {"hermes_commit": UPSTREAM, "results": receipts, "native_login": True,
+                     "exact_matches_to_7819bd0": True, "authenticated_frames_no_store": True,
+                     "database_scope": "signed M03/M04 synthetic fixtures", "sqlite_unchanged": True,
+                     "asgi_only": True, "tls_exercised": False, "real_private_ingress": False,
+                     "safari_ios": False, "real_recipient": False, "deployed": False}
+            if args.native_wake:
+                proof["native_wake"] = wake_receipt
+            else:
+                proof["native_logout_after_prepare"] = True
+            print(json.dumps(proof, sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":

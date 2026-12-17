@@ -23,3 +23,21 @@ Le runner crée et détruit son propre home de test. L’application est appelé
 `decision_response` est une adaptation de cadre : pas de serveur, pas de registre, pas d’autorité obtenue du client, pas de publication de route, pas de nouveau login, pas de retry. Si la préparation locale n’a pas donné de cadre accepté, renvoyer un 503 vide sans relancer le lecteur. Une fois le cadre accepté localement, l’envoi ASGI est distinct : on ne peut pas reprendre une donnée déjà remise, ni déduire qu’elle a été lue sur un appareil. La simulation ne prouve ni le verrou du vrai gateway sur **tous** ses chemins de révocation ni le réseau privé, TLS, Safari iOS ou iPhone. Pas de modèle, d’Oracle, de Mac ou de projet réel actionné.
 
 **Prochain consommateur** : M01/M03 peuvent brancher la même réponse dans le gateway privé **admis** uniquement lorsque l’ingress authentifié et son autorité serveur commune existent vraiment. Instant avant remise locale, même reçu et génération. Le jour où le bon résultat est accessible sur cette route, l’iPhone n’a plus qu’à ouvrir l’URL vérifiée pour constater la réception ; ne pas répéter l’ancien test d’accès seul.
+
+### Raccord au vrai réveil de la file M03
+
+Pour la nouvelle preuve, assembler le paquet M03 au pin
+[`1d5a19a`](https://github.com/fahimahmedb/JARVIS/tree/1d5a19acfa530162ad04e29efa6b6d20b7ace788) et les dépendances producteur M04
+[`c080e55`](https://github.com/fahimahmedb/JARVIS/tree/c080e55dd670edd427ce723198617bacd53a8a69).
+Le runner `--native-wake` (même commande) contrôle les sources décisives par leur blob avant
+exécution ; les six contrôles d’authentification ci-dessus restent indépendants et ne sont pas
+rejoués dans ce mode.
+
+Le processus de travail utilise la vraie boucle M03 et quitte après **un réveil, un bail et
+une tentative**. Il ne dispose pas de l’autorisation signée de lecture du destinataire ;
+celle-ci ne quitte pas sa mémoire côté consommateur après préparation. Le banc retire ensuite
+le corpus de test avant d’ouvrir l’application au seul client ASGI autorisé. Le lecteur
+retrouve le reçu M03 exact et la citation déterminante du test négatif, sans nouvelle
+lecture des pièces ni nouvelle soumission. Le client reçoit les mêmes octets HTML que la
+contradiction déjà testée. Voir [le reçu expurgé du raccord](native-wake-browser-receipt.json).
+Ce n’est ni le service systemd installé ni un passage dans le tunnel privé.

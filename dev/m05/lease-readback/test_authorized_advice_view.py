@@ -39,7 +39,7 @@ def demo(root,variant,where):
     return db,stock,state
 
 class Example:
-    def __init__(self, path, setup, case):
+    def __init__(self, path, setup, case, *, signed_wire=None):
         self.path,self.checkpoint=path,path
         db,stock,state=setup
         self.case=case
@@ -47,7 +47,7 @@ class Example:
         self.stock=stock
         self.state=state
         self.gate_mutex=threading.RLock()
-        wire=(path/"read-wire").read_bytes()
+        wire=(path/"read-wire").read_bytes() if signed_wire is None else signed_wire
         from jarvis.core import Store, Refusal
         self.store_class=Store
         def unreadable(*args):

@@ -1,0 +1,47 @@
+{
+  "asgi_only": true,
+  "authenticated_frames_no_store": true,
+  "database_scope": "signed M03/M04 synthetic fixtures",
+  "deployed": false,
+  "exact_matches_to_7819bd0": true,
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "native_login": true,
+  "native_wake": {
+    "attempts": 1,
+    "exact_m03_receipt": true,
+    "leases": 1,
+    "m03_commit": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+    "read_wire_recipient_memory_only_after_setup": true,
+    "source_removed_before_read": true,
+    "wake": {
+      "companion": [
+        "PRIVATE_COMPANION_CHECKPOINTED"
+      ],
+      "last_result": "DONE_VERIFIED",
+      "phase": "EXITED",
+      "read_wire_absent": true,
+      "verified": 1,
+      "verified_source_reads": 7,
+      "wakes": 1
+    }
+  },
+  "real_private_ingress": false,
+  "real_recipient": false,
+  "results": {
+    "detached_wake_decision": {
+      "body_bytes": 2253,
+      "body_git_blob": "0e31ddba0b10e752c1bf7e9b50bfe6987cf2c110",
+      "body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+      "status": 200
+    },
+    "no_login": {
+      "body_bytes": 0,
+      "body_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": 302
+    }
+  },
+  "safari_ios": false,
+  "sqlite_unchanged": true,
+  "tls_exercised": false
+}
