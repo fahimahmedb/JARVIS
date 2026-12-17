@@ -96,7 +96,7 @@ class SimulatedProvider:
             "usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}})
 
 
-def make_fixture_agent(agent_class, provider):
+def make_fixture_agent(agent_class, provider, *, toolset=TOOLSET, tool_name=TOOL_NAME):
     import httpx
     class FixtureAgent(agent_class):
         def _create_openai_client(self,kwargs,*,reason,shared):
@@ -111,10 +111,10 @@ def make_fixture_agent(agent_class, provider):
                 raise
     agent=FixtureAgent(base_url=BASE,api_key=KEY,provider="custom",api_mode="chat_completions",
         model=ALIAS,max_iterations=2,max_tokens=256,run_budget_seconds=60,
-        enabled_toolsets=[TOOLSET],skip_context_files=True,load_soul_identity=False,
+        enabled_toolsets=[toolset],skip_context_files=True,load_soul_identity=False,
         skip_memory=True,skip_background_review=True,save_trajectories=False,quiet_mode=True,
         fallback_model={},credential_pool=None,checkpoints_enabled=False,session_id="m04-"+secrets.token_hex(12))
-    require(agent.valid_tool_names=={TOOL_NAME} and agent._disable_streaming is True and not agent._fallback_chain)
+    require(agent.valid_tool_names=={tool_name} and agent._disable_streaming is True and not agent._fallback_chain)
     return agent
 
 
@@ -159,14 +159,21 @@ def main(argv=None):
     p.add_argument("--private-work-dir",required=True,help="existing private disposable directory")
     p.add_argument("--check-fixture-attempt",action="store_true",help="also bind a new synthetic attempt to a local fixture ticket")
     p.add_argument("--check-fixture-instance", action="store_true", help="also test two independently named fixture stores")
+    p.add_argument("--historical-reviewed-note", help="optional exact M04 reviewed L06 note, with redacted report")
     p.add_argument("--historical-redacted-receipt",help="optional exact M03 redacted report, no original dossier")
     args=p.parse_args(argv)
     derived_raw=None
+    historical_note=None
     if args.historical_redacted_receipt:
         from dev.m04.l06_review_answer import read_bounded
         from dev.m04.derived_receipt_agent import counters_from_receipt
         derived_raw=read_bounded(args.historical_redacted_receipt)
         counters_from_receipt(derived_raw)
+    if args.historical_reviewed_note:
+        require(derived_raw is not None)
+        from dev.m04.l06_review_answer import answer, read_bounded
+        historical_note=read_bounded(args.historical_reviewed_note)
+        answer(historical_note,derived_raw)
     upstream=Path(args.hermes_src).resolve(strict=True)
     work=Path(args.private_work_dir).resolve(strict=True)
     require(work.is_dir() and work.stat().st_uid==os.getuid() and work.stat().st_mode & 0o077==0)
@@ -202,6 +209,10 @@ def main(argv=None):
                 if args.check_fixture_instance:
                     from dev.m04.instance_bound_document_rehearsal import run_instance_pair
                     instances=run_instance_pair(native,AIAgent,home)
+                review=None
+                if historical_note is not None:
+                    from dev.m04.native_documentary_review import run_historical_review
+                    review=run_historical_review(native,AIAgent,home,derived_raw,historical_note)
                 binding=None
                 if args.check_fixture_attempt:
                     from dev.m04.scoped_document_attempt import check,run_document_attempt
@@ -218,7 +229,7 @@ def main(argv=None):
     print(canonical(dict(scope="LOCAL_ACTUAL_HERMES_WITH_DOCUMENT_TOOL_AND_MOCK_PROVIDER",
                          hermes_source_revision=UPSTREAM,observed=rows,stale_count_rejected_after_two_turns=True,real_model_calls=0,
                          oracle_used=False,original_dossier_used=False,service_used=False,fixture_attempt=binding,
-                         instance_pair=instances,redacted_historical_receipt=derived)))
+                         instance_pair=instances,redacted_historical_receipt=derived,historical_review=review)))
     return 0
 
 
