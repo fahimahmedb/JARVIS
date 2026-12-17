@@ -10,7 +10,7 @@ from time import perf_counter
 
 from dev.m04.acceptance_decision import AcceptanceDecision
 from dev.m04.evidence_synthesis import compile_brief
-from tools.m02_document_judgment import Offer, atlas_cases, choose
+from dev.m02.m02_document_judgment import Offer, atlas_cases, choose
 from jarvis.core import Refusal, canonical, digest
 from jarvis.model import strict_json
 

@@ -1,0 +1,2 @@
+Initial frozen-code reconstruction: RED before any comparison, Astra artifact absent from the isolated scratch; repair restored its pinned bytes.
+After restoring that artifact: controller-only comparison executed; four paired cases retained. Native step: RED before Hermes/model/registry, because python -m tools.m02_atlas_hermes_decision cached a conflicting namespace. Module relocation changes only the native wrapper import; the selector's Git blob is unchanged.
