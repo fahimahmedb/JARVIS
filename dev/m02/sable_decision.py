@@ -47,13 +47,13 @@ def _sha(value):
     return sha256(value).hexdigest()
 
 
-def _surface(tools):
+def _surface(tools, *, name=NAME, schema=SCHEMA):
     require(type(tools) is list and len(tools) == 1, "wrong tool surface")
     entry = tools[0]
     require(type(entry) is dict and entry.get("type") == "function", "not a function surface")
     fn = entry.get("function")
-    require(type(fn) is dict and fn.get("name") == NAME
-            and fn.get("parameters") == SCHEMA["parameters"], "wrong tool or arguments")
+    require(type(fn) is dict and fn.get("name") == name
+            and fn.get("parameters") == schema["parameters"], "wrong tool or arguments")
 
 
 def frozen_input(input_bytes):
@@ -74,9 +74,17 @@ def frozen_input(input_bytes):
 
 
 class DecisionCapture(httpx.BaseTransport):
+    tool_name = NAME
+    toolset = TOOLSET
+    tool_schema = SCHEMA
+    reference = REFERENCE
+    input_sha256 = INPUT_SHA256
+    capture_schema = "JARVIS-M02-SABLE-NATIVE-CAPTURE/1"
+    input_profile = staticmethod(frozen_input)
+
     def __init__(self, transport, input_bytes):
         self.transport = transport
-        self.prompt, self.tool_value = frozen_input(input_bytes)
+        self.prompt, self.tool_value = self.input_profile(input_bytes)
         self.lock = RLock()
         self.state = "start"
         self.attempts = self.calls = 0
@@ -91,7 +99,7 @@ class DecisionCapture(httpx.BaseTransport):
     def lookup(self, args):
         # The complete tool has no other behavior, file handles or network access.
         with self.lock:
-            if self.pending or self.state != "requested_tool" or args != {"reference": REFERENCE}:
+            if self.pending or self.state != "requested_tool" or args != {"reference": self.reference}:
                 self.state = "invalid"
                 require(False, "wrong state or reference")
             self.calls += 1
@@ -105,8 +113,8 @@ class DecisionCapture(httpx.BaseTransport):
         cid, fn = c.get("id"), c.get("function")
         require(c.get("type") == "function" and isinstance(cid, str)
                 and re.fullmatch(r"[a-zA-Z0-9_-]{1,96}", cid) and type(fn) is dict
-                and fn.get("name") == NAME
-                and _json(fn.get("arguments")) == {"reference": REFERENCE}, "wrong call")
+                and fn.get("name") == self.tool_name
+                and _json(fn.get("arguments")) == {"reference": self.reference}, "wrong call")
         require(not match_id or cid == self.call_id, "tool call identifier changed")
         return cid
 
@@ -122,7 +130,7 @@ class DecisionCapture(httpx.BaseTransport):
                 and type(body.get("max_tokens")) is int and body["max_tokens"] == MAX_OUTPUT_TOKENS
                 and not (body.get("max_completion_tokens") or body.get("max_output_tokens"))
                 and not (body.get("functions") or body.get("function_call")), "wrong request budget")
-        _surface(body.get("tools"))
+        _surface(body.get("tools"), name=self.tool_name, schema=self.tool_schema)
         messages = body.get("messages")
         require(type(messages) is list and all(type(msg) is dict for msg in messages), "bad messages")
         i = 0
@@ -138,7 +146,7 @@ class DecisionCapture(httpx.BaseTransport):
             self._call(tail[1].get("tool_calls"), match_id=True)
             require(tail[1].get("content") in ("", None)
                     and tail[2].get("tool_call_id") == self.call_id
-                    and tail[2].get("name", NAME) == NAME
+                    and tail[2].get("name", self.tool_name) == self.tool_name
                     and tail[2].get("content") == self.tool_value, "wrong/stale fact payload")
         return raw
 
@@ -204,9 +212,9 @@ class DecisionCapture(httpx.BaseTransport):
                 and agent_result.get("final_response") == self.native_final
             )
             return {
-                "schema": "JARVIS-M02-SABLE-NATIVE-CAPTURE/1",
+                "schema": self.capture_schema,
                 "status": "CAPTURED_NOT_SCORED" if consumed else "INCOMPLETE_NOT_SCORED",
-                "input_sha256": INPUT_SHA256,
+                "input_sha256": self.input_sha256,
                 "tool_payload_sha256": _sha(self.tool_value.encode("utf-8")),
                 "request_attempts": self.attempts,
                 "tool_calls": self.calls,
@@ -223,26 +231,31 @@ class DecisionCapture(httpx.BaseTransport):
 
 def capture_with_hermes(agent_class, registry, witness):
     """Use only the pinned AIAgent supplied by the separately admitted caller."""
-    require(type(witness) is DecisionCapture and witness.state == "start" and witness.attempts == 0,
-            "expected one clean witness")
-    require(registry.get_entry(NAME) is None and not registry.get_tool_names_for_toolset(TOOLSET),
+    require(type(witness) is DecisionCapture, "wrong SABLE witness profile")
+    return _capture_structured(agent_class, registry, witness)
+
+
+def _capture_structured(agent_class, registry, witness):
+    require(witness.state == "start" and witness.attempts == 0, "expected one clean witness")
+    name, toolset, schema = witness.tool_name, witness.toolset, witness.tool_schema
+    require(registry.get_entry(name) is None and not registry.get_tool_names_for_toolset(toolset),
             "reserved tool surface already occupied")
     handler = witness.lookup
-    registry.register(NAME, TOOLSET, deepcopy(SCHEMA), handler, max_result_size_chars=MAX_TOOL_CHARS)
+    registry.register(name, toolset, deepcopy(schema), handler, max_result_size_chars=MAX_TOOL_CHARS)
     agent = None
     try:
-        require(getattr(registry.get_entry(NAME), "handler", None) is handler,
+        require(getattr(registry.get_entry(name), "handler", None) is handler,
                 "native registry did not grant the exact handler")
         agent = _bind(agent_class, witness)(
             base_url=BASE, api_key=KEY, provider="custom", api_mode="chat_completions", model=MODEL,
             max_iterations=2, max_tokens=MAX_OUTPUT_TOKENS, run_budget_seconds=HERMES_BUDGET_SECONDS,
-            enabled_toolsets=[TOOLSET], skip_context_files=True, load_soul_identity=False,
+            enabled_toolsets=[toolset], skip_context_files=True, load_soul_identity=False,
             skip_memory=True, skip_background_review=True, save_trajectories=False, quiet_mode=True,
             fallback_model={}, credential_pool=None, checkpoints_enabled=False,
             session_id="jv-sable-" + sha256(witness.tool_value.encode()).hexdigest()[:24],
         )
-        _surface(agent.tools)
-        require(agent.valid_tool_names == {NAME} and agent._disable_streaming is True
+        _surface(agent.tools, name=name, schema=schema)
+        require(agent.valid_tool_names == {name} and agent._disable_streaming is True
                 and agent._fallback_chain == [] and agent.provider == "custom"
                 and agent.api_mode == "chat_completions" and agent.model == MODEL, "wrong effective agent surface")
         return witness.freeze(agent.run_conversation(witness.prompt, conversation_history=[]))
@@ -252,8 +265,8 @@ def capture_with_hermes(agent_class, registry, witness):
                 agent.close()
         finally:
             try:
-                if getattr(registry.get_entry(NAME), "handler", None) is handler:
-                    registry.deregister(NAME)
+                if getattr(registry.get_entry(name), "handler", None) is handler:
+                    registry.deregister(name)
             finally:
                 witness.close()
 
@@ -264,6 +277,11 @@ def capture_on_admitted_fixture(process, identity, agent_class, registry, log_pa
     The caller still owes independent process/socket cleanup. The returned bytes
     are an unscored snapshot to freeze before the independent expected is opened.
     """
+    return _capture_admitted(process, identity, agent_class, registry, log_path, input_bytes,
+                             DecisionCapture, capture_with_hermes)
+
+
+def _capture_admitted(process, identity, agent_class, registry, log_path, input_bytes, factory, consume):
     import os
     from native_tool_evidence import read_server_log
     from server_generation_witness import reduce_generation
@@ -277,9 +295,9 @@ def capture_on_admitted_fixture(process, identity, agent_class, registry, log_pa
     initial_log = read_server_log(identity.pid, log_path)
     require(b"| processing task, is_child" not in initial_log, "expected a fresh dedicated fixture")
     transport = IdentifiedFixtureTransport(identity, process, os.geteuid(), count=2, timeout=WIRE_SECONDS)
-    witness = DecisionCapture(transport, input_bytes)
+    witness = factory(transport, input_bytes)
     try:
-        frozen = capture_with_hermes(agent_class, registry, witness)
+        frozen = consume(agent_class, registry, witness)
     except Exception as exc:
         # Keep test output even when a refusal/invalid response aborts Hermes.
         # Error messages can include process data, so only a class is projected.
