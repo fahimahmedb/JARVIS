@@ -67,3 +67,30 @@ def after_authorized_readback(admitted, native_recheck, *, tool, may_release, pr
     return {"status": "NON_AUTHORIZING_ADVICE", "advice": reference,
             "origin": "VERIFIED_NO_MODEL_RULE" if proposal is _NO_MODEL else "CHECKED_PROPOSAL",
             "authority_granted": False}
+
+
+def after_deferred_calculation(basis, controller, view, fence, *, authority_revision,
+                               signed_read, current_readback, checkpoint_dir, may_release,
+                               tool, proposal):
+    """Apply the opinion after a fresh readback fence, not during inference.
+
+    This requires a proposal: there is no automatic fallback after a stale,
+    refused or incorrect opinion. Neither an old resolver nor an old authority
+    callback is carried across the long calculation.
+    """
+    # Local import lets existing consumers of the immediate path keep their
+    # current M03 pin until they adopt the separate deferred contract.
+    from jarvis.authorized_advice_readback import COUNT_ONLY, revalidate_advice_basis
+
+    try:
+        released = revalidate_advice_basis(
+            basis, controller, view, fence, authority_revision=authority_revision,
+            signed_read=signed_read, current_readback=current_readback, checkpoint_dir=checkpoint_dir,
+            may_release=may_release,
+        )
+    except Refusal:
+        return _none("READBACK_REFUSED")
+    if released.status == COUNT_ONLY:
+        return _none("COUNTS_ONLY")
+    return after_authorized_readback(released, current_readback, tool=tool,
+                                     may_release=may_release, proposal=proposal)
