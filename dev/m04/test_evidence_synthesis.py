@@ -1,5 +1,4 @@
 from contextlib import redirect_stderr, redirect_stdout
-from copy import deepcopy
 from io import StringIO
 from pathlib import Path
 import tempfile
@@ -48,6 +47,11 @@ class DecisionFromObservation(unittest.TestCase):
 
     def test_future_or_receipt_rebound_to_another_criterion_refused_even_when_pinned(self):
         for case in ("cross_topic_replay","future"):
+            with self.subTest(case=case),self.assertRaises(Refusal):
+                self.compute(case)
+
+    def test_same_test_does_not_count_as_usage_even_with_a_new_alias_or_hash(self):
+        for case in ("archive_reclassified_as_usage","archive_execution_rebranded"):
             with self.subTest(case=case),self.assertRaises(Refusal):
                 self.compute(case)
 

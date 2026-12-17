@@ -46,6 +46,10 @@ def exact_inputs(change=None):
         exhibits["E03"][1][0].update(observed_at="2026-12-18T15:00:00Z")
     elif change=="required_pass":
         exhibits["E05"][1].append(observation("export","export_usage_1","PASS","SYNTH-ATLAS-USAGE-1"))
+    elif change=="archive_reclassified_as_usage":
+        exhibits["E05"][1].append(exports | {"execution":"export_usage_1"})
+    elif change=="archive_execution_rebranded":
+        exhibits["E05"][1].append(exports | {"observation_sha256":digest(b"relabelled-test")})
     files={eid:b"\n".join(canonical_bytes(row) for row in rows)+b"\n"
            for eid,(_,rows) in exhibits.items()}
     manifest={"schema":"JARVIS-M04-ACCEPTANCE-DOSSIER/1","case":"atlas_fixture","checked_at":NOW,"target":"PILOTE",

@@ -138,14 +138,16 @@ def compile_brief(raw_manifest, manifest_pin, exhibits):
             else:
                 evidence[(row["topic"],role)].append((row,coord))
     need(1 <= len(requirements) <= 16 and all(key in requirements for key,_ in evidence))
-    # A globally shared receipt must not assert different observations within one evidence role.
-    for role in ("TEST","USAGE"):
-        reused=defaultdict(set)
-        for (key, kind), entries in evidence.items():
-            if kind==role:
-                for row,_ in entries:
-                    reused[row["observation_sha256"]].add(key)
-        need(all(len(v)==1 for v in reused.values()))
+    # The same observation cannot establish an archived test *and* actual use.
+    # Require globally scoped execution IDs from the trusted owner of the exhibits.
+    digest_topics=defaultdict(set)
+    execution_tiers=defaultdict(set)
+    for (key,kind),entries in evidence.items():
+        for row,_ in entries:
+            digest_topics[row["observation_sha256"]].add((key,kind))
+            execution_tiers[row["execution"]].add(kind)
+    need(all(len(v)==1 for v in digest_topics.values())
+         and all(len(v)==1 for v in execution_tiers.values()))
     outgoing=[]
     for key,(row,ref) in requirements.items():
         t=summarize(evidence[(key,"TEST")],doc["target"])
