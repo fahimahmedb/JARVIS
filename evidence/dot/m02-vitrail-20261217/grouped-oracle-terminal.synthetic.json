@@ -1,0 +1,30 @@
+{
+  "schema": "JARVIS-M02-NATIVE-PAIRED-ARM-TERMINAL/1",
+  "arm": "grouped",
+  "terminal_utc": "2026-12-17T19:24:08.000Z",
+  "started_utc": "2026-12-17T19:20:15.000Z",
+  "exit_status": 0,
+  "wall_seconds": 233,
+  "independent_cleanup": {
+    "utc": "2026-12-17T19:24:11Z",
+    "models_remaining": 0,
+    "own_socket_exists": false,
+    "hermes_tracked_clean": true
+  },
+  "exact_capture": {
+    "commit": "dad9c70b750f87ee210a5003a1c863d91b5936a2",
+    "blob": "5b02e86b12ff897c2c4274db5e72819552b6a56a",
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/dad9c70b750f87ee210a5003a1c863d91b5936a2/evidence/dot/m02-vitrail-20261217/grouped-native-capture.synthetic.json",
+    "sha256": "4ca19a6f4aba207550dd1a9deee613be48e17cb5cc1568ab17be9bae32286cf3"
+  },
+  "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+  "http_statuses": [
+    200,
+    200
+  ],
+  "native_tool_calls": 1,
+  "model_requests": 2,
+  "final_record_available": true,
+  "authority_granted": false,
+  "score": null
+}
