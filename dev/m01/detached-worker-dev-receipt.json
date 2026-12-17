@@ -1,0 +1,37 @@
+{
+  "completed_receipts": 1,
+  "fresh_store": true,
+  "host_reboot_tested": false,
+  "model_used": false,
+  "producer_exited_before_receipt": true,
+  "real_mission_submitted": false,
+  "scheduler_observed_own_bounded_exit": true,
+  "scope": "local runtime process lifecycle on a synthetic Store",
+  "sha256": "f663decae3b63814485e793db244b73e396c971b1f0ec66f7a805843c2332080",
+  "system_service_installed": false,
+  "test_source_sha256": "98bc0fe8394abe35ce3bd811123c2685996203c08e2ac3fa309df4ed8b44b13a",
+  "verification": "DONE_VERIFIED",
+  "worker_had_independent_session": true,
+  "code_commit": "50d6b8d899a4dfce82be0c6848ec4f36ce52085d",
+  "worker_commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+  "git_blobs": [
+    {
+      "path": "jarvis/core.py",
+      "blob": "9c914a02b8f8eeab79556da94d29b55ba4b4269e"
+    },
+    {
+      "path": "jarvis/daemon.py",
+      "blob": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169"
+    },
+    {
+      "path": "jarvis/__main__.py",
+      "blob": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b"
+    },
+    {
+      "path": "jarvis/__init__.py",
+      "blob": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51"
+    }
+  ],
+  "observed_on": "isolated Linux x86_64 cloud scratch",
+  "scope_note": "One direct verified synthetic Store ticket after submitter exit; no system unit, protected ingress, physical reboot, tool or model used"
+}
