@@ -253,9 +253,7 @@ class AuthorizedDocumentTest(unittest.TestCase):
             native=supervisor(store).cycle(authorized_documents=self.ctrl)["execution"]
             self.assertEqual(native["task_id"],self.req["task_id"])
             self.assertEqual(native["status"],"DONE_VERIFIED")
-            ordinary_again=store.submit(PROJECT,"sha256","a.txt",digest(b"fixture
-"),digest(b"fixture
-"))
+            ordinary_again=store.submit(PROJECT,"sha256","a.txt",digest(b"fixture\n"),digest(b"fixture\n"))
             fallback=supervisor(store).cycle(authorized_documents=self.ctrl)["execution"]
             self.assertEqual((fallback["task_id"],fallback["status"]),(ordinary_again["task_id"],"DONE_VERIFIED"))
             self.assertEqual(len(store.status()["receipts"]),3)
