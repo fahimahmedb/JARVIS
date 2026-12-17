@@ -1,0 +1,18 @@
+{
+  "name": "M05-COMPONENT-LIFECYCLE-v1",
+  "path": "proof/visible.txt",
+  "source": "ligne d’ouverture\npréfixe 🧭 témoin <em>lecture</em> 🚀",
+  "query": "témoin",
+  "scope": [
+    "fixture-mobile",
+    "objectif-lecture",
+    "stock-indetermine"
+  ],
+  "rawTask": [
+    "tache-44",
+    "running",
+    2,
+    null,
+    180
+  ]
+}

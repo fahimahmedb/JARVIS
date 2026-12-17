@@ -1,0 +1,195 @@
+{
+  "scope": "calculated source handoff only; no staging, build, renderer or native authority",
+  "python": "3.12.16",
+  "original": {
+    "writer": {
+      "git": "4d7f4fbf94e70cdee617ae8bd19c45c852b845a3",
+      "sha256": "223bdad74c596aa2b995b6ac4cf951141c8bcdec3d4d1da5b8a3133ed0c95e3b",
+      "bytes": 137221
+    },
+    "builder": {
+      "git": "aefe4821baa340620edb6049d60aef9b656832ce",
+      "sha256": "6a55da88c04470f4de377cd314fd3c3e8880ab5a95341403ce5826227a2df106",
+      "bytes": 33848
+    },
+    "overlay": {
+      "git": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+      "sha256": "60a1e5b127a5ea461946bd933060868a1225e2b1cec7993b5a00cdae245518c1",
+      "bytes": 84999
+    },
+    "transition": {
+      "git": "c17d21c70c4f0d8bcc43e723f642825c3f4241da",
+      "sha256": "a4cfcffe5e18556e31a199210a86014d4899dcd639399948672c2e3ebe833b2b",
+      "bytes": 2956
+    },
+    "archive": {
+      "git": "e16178729e544076e2c2e190e1b207705a449c2a",
+      "sha256": "fdd8646cd267119d18e0ebcf7e45b51993bbc8d55e060cd435599e045658d7ec",
+      "bytes": 134803
+    }
+  },
+  "source_parts": {
+    "unchanged_sections": 6,
+    "replaced_sections": 3,
+    "files_new_in_overlay": {
+      "apps/desktop/src/app/shell/m05-consultation-core.ts": {
+        "old": {
+          "git": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+          "sha256": "ecf441f55021c5971b8e66fba4f0ffeec4d5eb4f0d4b7df177e1046b39f714a1",
+          "bytes": 7630
+        },
+        "next": {
+          "git": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+          "sha256": "ecf441f55021c5971b8e66fba4f0ffeec4d5eb4f0d4b7df177e1046b39f714a1",
+          "bytes": 7630
+        }
+      },
+      "apps/desktop/src/app/shell/m05-consultation-summary.ts": {
+        "old": {
+          "git": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+          "sha256": "81b44ddac543194c8194be7c7e6fc5a1cc080b2d4d954fdbb32fc7c2fd91d57a",
+          "bytes": 19570
+        },
+        "next": {
+          "git": "920e255b6fe025a6c6880050775bdf6d9957e330",
+          "sha256": "6fa3f34f4f3b1685672ec482d2f41ffb2187d718aad18adf75a0f365bc0a0078",
+          "bytes": 20443
+        }
+      },
+      "apps/desktop/src/app/shell/m05-consultation-view.tsx": {
+        "old": {
+          "git": "17f0ba74e647e8b2afe6842d79a1cf873f842272",
+          "sha256": "5068d14d00e2dc0afa95238967dbe795610bd2edf5943ea2b5dd9951dfacfc5e",
+          "bytes": 10512
+        },
+        "next": {
+          "git": "2db8a0ebb6fe8040cc662cf380ca320f43b5fa4c",
+          "sha256": "c073a352135136235ccb42ee73aebced983ae92f7844748f787381fec0d625de",
+          "bytes": 10668
+        }
+      },
+      "apps/desktop/src/app/shell/m05-consultation-view.test.tsx": {
+        "old": {
+          "git": "ba42e9ff78b43a5c8866006ee41455c157b3e5db",
+          "sha256": "556891da792b5fa7a023608a55bb4d829cc54057c5e8e064775cfe574bc2f349",
+          "bytes": 28628
+        },
+        "next": {
+          "git": "5a01cd6f5290f0c82a456b4a774a2434b1387295",
+          "sha256": "d713a6d9e3ac69ece242aca8746b673fcb272e621db94cbb95fdf7366934248a",
+          "bytes": 28838
+        }
+      },
+      "apps/desktop/src/app/shell/m05-consultation-projection.fixture.json": {
+        "old": {
+          "git": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+          "sha256": "f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61",
+          "bytes": 1141
+        },
+        "next": {
+          "git": "979100eaf07db4b9183ea510e83e01c0e26cbf1e",
+          "sha256": "f9efbcdc7b2935dafb3b4b1cfaed19ecd115385bb7098619c1172971f63fdb61",
+          "bytes": 1141
+        }
+      }
+    }
+  },
+  "calculated_candidate": {
+    "candidate_writer": {
+      "git": "8cf7fe436d30bd47c41154b3ca538b21a90a71ab",
+      "sha256": "cdfa013b5ff2018ae30c74291707986b486293d1f50e172b140222b201ed9b26",
+      "bytes": 138502
+    },
+    "candidate_builder": {
+      "git": "fcf919862eb168f67a298c450264b6027c324e79",
+      "sha256": "3e443937b1e44e03db7360f40564582a431214b853fbad26b00092e690e4a7c0",
+      "bytes": 33848
+    },
+    "candidate_preparer": {
+      "git": "273c8bfed9caddab53b7a2aa6451e17a94440a14",
+      "sha256": "0bfcc05648badbe6af0afc9c0fc7dd0321dbc1f6bac0833736310a7ae62cf24a",
+      "bytes": 5668
+    },
+    "candidate_stage_runner": {
+      "git": "461ecb9799261b6ec2e59f85a2e62193f9e1f71d",
+      "sha256": "aae659839bc15c1f669175fc93e65c5afe8f655f8804c03b71a3366ca43bf96f",
+      "bytes": 8144
+    },
+    "candidate_build_runner": {
+      "git": "8eb07a1121cc54d69e3e940e343f0bf6e399711c",
+      "sha256": "e8133eaa69cae5d0ea25d56e669d527f6c48c12313815b54ca8411f016758fdc",
+      "bytes": 10281
+    }
+  },
+  "maps": {
+    "stage_preparer_terminal_and_builder": 16,
+    "changed": [
+      "apps/desktop/src/app/shell/m05-consultation-summary.ts",
+      "apps/desktop/src/app/shell/m05-consultation-view.test.tsx",
+      "apps/desktop/src/app/shell/m05-consultation-view.tsx"
+    ],
+    "writer_lines": [
+      165,
+      166,
+      167,
+      298
+    ],
+    "builder_lines": [
+      303
+    ]
+  },
+  "inventory": {
+    "files": 6754,
+    "prior_calculated_bytes": 81679949,
+    "next_calculated_bytes": 81681188,
+    "delta": 1239,
+    "observed": false
+  },
+  "compiled_syntax_only": [
+    "candidate_build_runner",
+    "candidate_builder",
+    "candidate_preparer",
+    "candidate_stage_runner",
+    "candidate_writer",
+    "original_builder",
+    "original_writer",
+    "unchanged_archive_budget",
+    "unchanged_source_slice"
+  ],
+  "native_test_titles_checked": 11,
+  "native_test_run": false,
+  "historical_archive": {
+    "entries": [
+      "ARTIFACT_PASS",
+      "DEPS_PASS",
+      "STAGE_PASS",
+      "TEST_PASS",
+      "deps-outer-r2.log",
+      "deps-outer.log",
+      "hermes-167835-pinned.patch",
+      "jarvis-m05-build-1oddgvku.log",
+      "jarvis-m05-deps-6v8agy2_.log",
+      "jarvis-m05-test-6s9q96fz.log",
+      "m05_renderer_preflight.mjs",
+      "renderer-manifest.json",
+      "seal.json",
+      "sourceHash.txt",
+      "stage.log",
+      "hermes-build.json"
+    ],
+    "bytes_gzip": 99787,
+    "gzip_sha256": "e1a8090ccf3e41743c983adc5ad51465d2a9b3129648f01831ebf09e5b78cd9e",
+    "receipt_sha256": "cd33f667e5e1ed91a2a584f8fc1a4e654c733a1193862ac6d12f0c4011f69fd4",
+    "receipt_keys": [
+      "arch",
+      "inputs",
+      "node",
+      "outputHash",
+      "platform",
+      "product",
+      "schema"
+    ],
+    "manifest_keys": [],
+    "renderer_payload_present": false
+  }
+}
