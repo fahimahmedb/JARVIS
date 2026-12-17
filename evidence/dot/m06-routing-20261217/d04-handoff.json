@@ -1,0 +1,43 @@
+{
+  "fixture": "D04-v1",
+  "status": "SYNTHETIC_CITATIONS_VERIFIED_SEPARATELY_NO_TASK_FINISH",
+  "producer": {
+    "commit": "1ec00377396180782e5871f97a9a45653ecaed1d",
+    "path": "evidence/dot/m04-d04-v1-20261217/terminal.log",
+    "blob": "ca5c0c921bfe3cc71205859d109988354cbc507e"
+  },
+  "envelope_sha256": "b34168e0e9a4e3898488ff25049964c66c5ac333628ed8eedf92144295ef7017",
+  "fence_sha256": "a87bd3117a319cf122fd282990edfed67d7ada00a61cfe7edb3e34d2426830ce",
+  "paths": [
+    {
+      "path": "docs/a.txt",
+      "blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+      "text_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99",
+      "wire_sha256": "1a6d1b802b3980162ba9af356bbe98f4f2c488927fed5b90f4d853d82cd896e7",
+      "citation_sha256": "1c42ad46b27a9ca7685626e3dd6d7d030217ad0cb38e90db479bb4c7f449241a",
+      "raw_wire_sha256": "5c6fad84e11384dc839cede8ce67d651ff856a22ac376e2bab2e2f5777b34185"
+    },
+    {
+      "path": "evidence/b.txt",
+      "blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+      "text_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99",
+      "wire_sha256": "77ffe6d45e22202740a40922e65810804878e965f01a39441eef301dea6991cd",
+      "citation_sha256": "7a4109b30a4c9ed4a6d1b3d31687044f84e831f22746f521d18a63c64ec17672",
+      "raw_wire_sha256": "bbb367d676dc2c42d0d19d0cb87b9b066cbd457db5185b7a7f75cf6a6e17c01d"
+    },
+    {
+      "path": "brief.txt",
+      "blob": "82111b85fcefb68ddc4f6411cb77e7bf31cecb0f",
+      "text_sha256": "675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010",
+      "wire_sha256": "38823b0df03c0f878d251e0d3dd8b3c730ef065bb0bee9b34e17904e1d149960",
+      "citation_sha256": "9b62f6b019e2f9271d2201ec27b9e341396932c491f14bdb5af00787b54222b5",
+      "raw_wire_sha256": "3de7f711bf3e91aa0dfe69cf7a2ca6e4d1d9bd280918af23287b337410c6256e"
+    }
+  ],
+  "claim": "UNKNOWN",
+  "authority_granted": false,
+  "reader": {
+    "commit": "b6a33d4d5fc91cf1e0dcc6d74e8557db50f3efd7",
+    "directory": "evidence/dot/m04-m05-consumer-20261217/"
+  }
+}
