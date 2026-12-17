@@ -1,0 +1,7 @@
+# Reçus documentaires liés à une instance de dépôt et à un bail
+
+Deux dépôts de file fictifs peuvent porter le même identifiant de tâche, la même génération et le même ticket. Le reçu documentaire V1 ne les distingue pas. La V2 associe les valeurs du contrôleur `store_instance_id` et `lease_instance_id` au reçu avant de le sceller. Les fonctions strictes `run_document_attempt_v2` et `check_v2` refusent un contexte absent ou incomplet, et n’ont aucun repli sur la V1. Le contrôleur doit tenir l’identité et le pin de référence à part, jamais les choisir depuis le document, la réponse du modèle ou le reçu présenté. Le reçu est privé, non destiné à l’interface mobile.
+
+**Exécuté :** [preuve du banc réel Hermes](evidence/native-document-instance-pair.json), Python 3.14.9 et révision Hermes `750c82d8c6ea29fe0d431cd71d4baef86692eb64`. Le vrai AIAgent et le vrai lecteur M04 ont produit deux reçus légitimes sur deux pièces fictives, résultats 3 et 8. Les 3 anciens champs étaient identiques. Les six réutilisations avec magasin différent, bail différent ou les deux ont été refusées. Tests de contrat associés : 11/11 passants. Ajouter `--check-fixture-instance` au [banc documentaire](NATIVE-DOCUMENT-AGENT.md) pour reproduire.
+
+**Limites :** identités injectées par un banc, fournisseur simulé dans le cloud. La création et la détention effectives du contexte par un vrai contrôleur sont un essai distinct M01. Le format n’établit ni signature, provenance indépendante ou identité durable après restauration, ni passage par Qwen, Oracle ou un service de production.
