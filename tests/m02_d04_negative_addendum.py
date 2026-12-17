@@ -17,7 +17,8 @@ def fixture(query="alpha", path="brief.txt"):
                             "manifest":[dict(path=path,blob_oid=ref["blob"],sha256=ref["source_sha256"],queries=[query])]})
     binding=dict(task_id="a"*64,project=old["project"], source_commit=old["commit"],
                  attempt_id="b"*64,generation=1,request_digest=d04._hash(request),
-                 objective_version=old["objective_version"], envelope_sha256="c"*64)
+                 objective_version=old["objective_version"], envelope_sha256="c"*64,
+                 origin_sha256="d"*64, queue_contract_sha256="e"*64)
     body=dict(binding, schema=addendum.ABSENCE_SCHEMA, status="DEV_REQUESTED_LITERALS_ABSENT",
               profiled_fence_sha256="d"*64,review_sha256="e"*64,observations_sha256="f"*64,scope_sha256="c"*64,
               paths=1,literals_checked=1,matched_lines=0,citations=0,authority_granted=False,
@@ -58,6 +59,11 @@ class NegativeBounds(unittest.TestCase):
     def test_unrelated_attempt_not_reused(self):
         self.assertEqual(compare(binding_change=lambda x:x.update(attempt_id="0"*64))["reason"],
                          "NEGATIVE_WRONG_CONTROLLER_ATTEMPT")
+
+    def test_queue_and_origin_are_bound_independently(self):
+        for name in ("origin_sha256","queue_contract_sha256"):
+            self.assertEqual(compare(binding_change=lambda x:x.update({name:"0"*64}))["reason"],
+                             "NEGATIVE_WRONG_CONTROLLER_ATTEMPT")
 
     def test_report_id_must_be_pinned_independently(self):
         self.assertEqual(compare(dial="0"*64)["reason"],"NEGATIVE_REPORT_CHANGED")
