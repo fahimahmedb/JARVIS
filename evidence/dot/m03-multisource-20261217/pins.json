@@ -1,0 +1,8 @@
+{
+  "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+  "jarvis/core.py": "b9b480dbcf5847aefcf73803223a67473f65b57d",
+  "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+  "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+  "jarvis/supervisor.py": "4be0ec9cee0976e6d5ea779a7c73b6a48155864f",
+  "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"
+}

@@ -1,0 +1,386 @@
+"""Exact local Git and SQLite fixtures; no model, service, network or real data."""
+import json
+import threading
+import time
+import unittest
+from unittest.mock import patch
+
+from jarvis.core import Refusal, Store, canonical, digest
+from jarvis.memory import GitMemory, document_matches, document_page, verify_document_pages
+from jarvis.supervisor import Supervisor
+from test_supervisor import SupervisorTests as Base
+
+A, B, C = "docs/a.txt", "evidence/b.txt", "brief.txt"
+SOURCES = {
+    A: b"alpha shared proof\n" + b"x" * (17000 - 19),
+    B: b"alpha shared proof\n" + b"x" * (17000 - 19),
+    C: b"gamma unique proof\n" + b"y" * (80 - 19),
+}
+QUERIES = {A: ["alpha", "ABSENT_A"], B: ["alpha", "ABSENT_B"], C: ["gamma", "ABSENT_C"]}
+OWNER = "supervisor-worker"
+
+
+def start(fixture):
+    repo = fixture.repos / "alpha"
+    repo.mkdir()
+    fixture.git(repo, "init", "-q", "-b", "main")
+    for path, data in SOURCES.items():
+        name = repo / path
+        name.parent.mkdir(parents=True, exist_ok=True)
+        name.write_bytes(data)
+    spec = dict(op="sha256", name=C, expected=digest(SOURCES[C]), source_sha=digest(SOURCES[C]),
+                label="local source", priority=1, capability="local")
+    fixture.write_commit(repo, "alpha", [spec], "synthetic alpha")
+    memory = GitMemory(fixture.repos, "alpha", "alpha")
+    admit = Supervisor(fixture.store, [memory]).admit_next()
+    fixture.assertEqual(admit["status"], "ADMITTED")
+    return repo, memory, admit
+
+
+class LegacyCapability(unittest.TestCase):
+    setUp = Base.setUp
+    tearDown = Base.tearDown
+    git = Base.git
+    write_commit = Base.write_commit
+
+    def test_existing_producer_does_not_express_d04(self):
+        _, memory, admit = start(self)
+        lease = self.store.claim(OWNER, allowed_projects=("alpha",))
+        self.assertEqual(lease["id"], admit["task_id"])
+        grant, pair = Supervisor(self.store, [memory]).document_scope_for_lease(lease)
+        self.assertEqual(pair[0], lease)
+        self.assertIs(pair[1](), True)
+        # Expected to be RED for D04; old scope remains intentionally mono-source.
+        self.assertEqual(tuple(p for p, _ in grant.sources), (A, B, C))
+
+
+def setUpModule():
+    # Keep RED runnable against exact historical sources without the proposed module.
+    import os
+    if os.environ.get("M03_TEST_PHASE") != "RED":
+        global candidate
+        import jarvis.document_bundle_fixture as candidate
+
+
+class BundleTests(unittest.TestCase):
+    setUp = Base.setUp
+    tearDown = Base.tearDown
+    git = Base.git
+    write_commit = Base.write_commit
+    create = Base.create
+
+    def init(self):
+        repo, memory, admit = start(self)
+        self.repo, self.memory, self.admit = repo, memory, admit
+        self.ident = admit["task_id"]
+        self.rows = [{"path": p, "blob_oid": candidate.oid(data), "sha256": digest(data),
+                      "queries": QUERIES[p]} for p, data in SOURCES.items()]
+        self.request = {"task": "D04-v1", "objective": "Observe the three distinct path-bound proofs",
+                        "manifest": self.rows}
+        self.env = {"project": "alpha", "task_id": self.ident, "request_origin": "fixture-only",
+                    "objective_version": 1, "commit": memory.head(),
+                    "citation_policy": candidate.POLICY}
+        self.authorization = self.make_auth()
+        return Supervisor(self.store, [memory])
+
+    def make_auth(self, *, rows=None, **edits):
+        rows = self.rows if rows is None else rows
+        request = dict(self.request, manifest=rows)
+        rb = candidate.encoded(request)
+        env = dict(self.env, sources=rows, manifest_blob=candidate.oid(candidate.encoded(rows)),
+                   request_digest=digest(rb))
+        return candidate.Authorization(rb, candidate.encoded(dict(env, **edits)))
+
+    def resolve(self, project, task):
+        self.assertEqual((project, task), ("alpha", self.ident))
+        return self.authorization
+
+    def prepare(self):
+        return candidate.prepare_fixture_document_bundle(
+            self.store, self.memory, task_id=self.ident, expected_owner=OWNER, resolve=self.resolve)
+
+    def lease(self):
+        return self.store.claim(OWNER, allowed_projects=("alpha",))
+
+    def events(self):
+        return [json.loads(r["detail"]) for r in candidate.binding_rows(self.store, self.ident)]
+
+    def test_held_lease_moves_to_durable_bundle_no_citation_no_finish_no_replay(self):
+        self.init()
+        stable = self.store.status()
+        with patch.object(self.store, "claim", side_effect=AssertionError("premature claim")), \
+                patch.object(self.store, "finish", side_effect=AssertionError("premature finish")):
+            prepared = self.prepare()
+            self.assertEqual(self.store.status(), stable)
+        seen = []
+
+        def hold(lease):
+            bound = prepared.bind(lease)
+            grant, (original, running) = bound.adapter_inputs()
+            meta = bound.describe()
+            self.assertEqual(original, lease)
+            self.assertIs(running(), True)
+            self.assertIs(running.__self__._store, self.store)
+            self.assertEqual(tuple(grant.sources), tuple((r["path"], r["blob_oid"]) for r in self.rows))
+            self.assertEqual([s.queries for s in meta["sources"]], [tuple(QUERIES[p]) for p in (A, B, C)])
+            self.assertEqual(len(set(dict(grant.sources).values())), 2)
+            events = self.events()
+            self.assertEqual(len(events), 1)
+            exact = events[0]
+            self.assertEqual(exact["id"], self.ident)
+            self.assertEqual(exact["owner"], OWNER)
+            self.assertEqual(exact["generation"], 1)
+            self.assertEqual(exact["envelope_sha256"], digest(self.authorization.envelope))
+            self.assertEqual(exact["fence_sha256"], meta["fence_sha256"])
+            self.assertEqual(exact["objective_version"], 1)
+            print("VECTOR " + canonical({"request": json.loads(self.authorization.request),
+                       "envelope": json.loads(self.authorization.envelope), "binding_event": exact,
+                       "root_task_manifest_blob": self.admit["origin"]["manifest_blob"],
+                       "scope": "synthetic-only, no native dispatch, no citation, no finish"}), flush=True)
+            seen.append(running)
+            # Witness disposition, not a new product completion gate.
+            raise Refusal("FIXTURE_NO_CITATION_NO_FINISH")
+
+        with patch.object(self.store, "claim", wraps=self.store.claim) as claim, \
+                patch.object(self.store, "renew", side_effect=AssertionError("unexpected renewal")), \
+                patch.object(self.store, "finish", side_effect=AssertionError("unexpected finish")), \
+                patch.object(self.memory, "read_document", side_effect=AssertionError("unexpected read")):
+            result = self.store.run_once(OWNER, _prepare_claim=hold, _allowed_projects=("alpha",))
+        self.assertEqual(claim.call_count, 1)
+        self.assertEqual(result["status"], "BLOCK")
+        self.assertEqual(result["reason"], "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED")
+        self.assertEqual(len(seen), 1)
+        self.assertIs(seen[0](), False)
+        self.assertEqual(self.store.status()["receipts"], [])
+        self.assertEqual([r[0] for r in self.store.db.execute("SELECT kind FROM events ORDER BY seq")],
+                         ["SUBMITTED", "LEASED", candidate.BIND_EVENT, "BLOCK"])
+        event = self.events()
+        permanent = self.store.status()
+        self.store.close()
+        self.store = Store(self.db, self.cache)
+        self.assertEqual(self.events(), event)
+        self.assertEqual(self.store.status(), permanent)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_INITIAL_PENDING_ONLY"):
+            self.prepare()
+        self.assertEqual(self.store.run_once(OWNER, _prepare_claim=self.fail,
+                                             _allowed_projects=("alpha",))["status"], "IDLE_NO_ADMISSIBLE_WORK")
+        self.assertEqual(self.store.status(), permanent)
+
+    def test_second_preparation_cannot_record_same_held_lease(self):
+        self.init()
+        p, second = self.prepare(), self.prepare()
+        lease = self.lease()
+        p.bind(lease)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_ALREADY_USED"):
+            p.bind(lease)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_DURABLE_HANDOFF_EXISTS"):
+            second.bind(lease)
+        self.assertEqual(len(self.events()), 1)
+        self.assertEqual(self.store.status()["tasks"][0]["attempts"], 1)
+
+    def test_same_blob_is_two_distinct_verified_paths(self):
+        self.init()
+        bound = self.prepare().bind(self.lease())
+        grant, _ = bound.adapter_inputs()
+        pages = {}
+        for path in (A, B, C):
+            doc = self.memory.read_document(grant, path)
+            pages[path] = [document_page(doc, i) for i in range(len(doc.segments))]
+        for source in bound.describe()["sources"]:
+            doc = verify_document_pages(grant, source.path, pages[source.path])
+            self.assertEqual(doc.sha256, source.sha256)
+            self.assertEqual([document_matches(doc, q)["matching_lines"] for q in source.queries], [1, 0])
+        with self.assertRaisesRegex(Refusal, "DOCUMENT_COVERAGE_SCOPE"):
+            verify_document_pages(grant, B, pages[A])
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_request_disagrees_even_when_canonical_source_digest_matches(self):
+        self.init()
+        rows = [dict(r) for r in self.rows]
+        rows[1] = dict(rows[1], queries=QUERIES[A])
+        auth = self.make_auth(rows=rows, request_digest=digest(self.authorization.request))
+        self.authorization = candidate.Authorization(self.authorization.request, auth.envelope)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_DOCUMENT_MANIFEST"):
+            self.prepare()
+        self.assertEqual(self.store.status()["tasks"][0]["status"], "PENDING")
+
+    def test_wrong_blob_and_changed_sha_fail_membership_before_claim(self):
+        self.init()
+        for change, reason in (({"blob_oid": self.rows[2]["blob_oid"]}, "DOCUMENT"),
+                               ({"sha256": "0"*64}, "BUNDLE_SOURCE_HASH")):
+            with self.subTest(change=change):
+                rows = [dict(r) for r in self.rows]
+                rows[0] = dict(rows[0], **change)
+                self.authorization = self.make_auth(rows=rows)
+                with self.assertRaisesRegex(Refusal, reason):
+                    self.prepare()
+        self.assertEqual(self.store.status()["tasks"][0]["attempts"], 0)
+
+    def test_bundle_requires_already_admitted_root_and_rejects_duplicate_path(self):
+        self.init()
+        for rows, reason in ((self.rows[:2], "BUNDLE_ROOT_SOURCE"),
+                             (self.rows + [self.rows[0]], "INVALID_DOCUMENT_GRANT")):
+            with self.subTest(reason=reason):
+                self.authorization = self.make_auth(rows=rows)
+                with self.assertRaisesRegex(Refusal, reason):
+                    self.prepare()
+        self.assertEqual(self.store.status()["tasks"][0]["attempts"], 0)
+
+    def test_rejects_unavailable_authority_and_noncanonical_encoding(self):
+        self.init()
+        healthy = self.authorization
+        for invalid, reason in (
+                (None, "BUNDLE_AUTHORIZATION_UNAVAILABLE"),
+                (candidate.Authorization(healthy.request+b"\n", healthy.envelope), "BUNDLE_ENCODING")):
+            with self.subTest(reason=reason):
+                self.authorization = invalid
+                with self.assertRaisesRegex(Refusal, reason):
+                    self.prepare()
+        self.assertEqual(self.events(), [])
+
+    def test_new_objective_between_prepare_and_claim_refuses_without_binding(self):
+        self.init()
+        prepared = self.prepare()
+        self.authorization = self.make_auth(objective_version=2)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_AUTHORIZATION_CHANGED"):
+            prepared.bind(self.lease())
+        self.assertEqual(self.events(), [])
+
+    def test_same_unchanged_sources_at_new_head_do_not_reauthorize(self):
+        self.init()
+        prepared = self.prepare()
+        before = self.memory.snapshot()
+        (self.repo/"note.txt").write_text("new canonical HEAD")
+        self.write_commit(self.repo, "alpha", [before.tasks[0].spec], "unrelated")
+        after = self.memory.snapshot()
+        self.assertEqual(after.manifest_blob, before.manifest_blob)
+        self.assertEqual(after.tasks, before.tasks)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_HEAD_DRIFT"):
+            prepared.bind(self.lease())
+        self.assertEqual(self.events(), [])
+
+    def test_durable_binding_remains_revoked_after_observed_authority_change(self):
+        self.init()
+        bound = self.prepare().bind(self.lease())
+        old = self.authorization
+        self.authorization = self.make_auth(objective_version=2)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_AUTHORIZATION_CHANGED"):
+            bound.adapter_inputs()
+        self.authorization = old
+        with self.assertRaisesRegex(Refusal, "BUNDLE_REVOKED"):
+            bound.adapter_inputs()
+        self.assertEqual(len(self.events()), 1)
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_partial_identity_event_rolls_back_and_cycle_blocks(self):
+        self.init()
+        prepared = self.prepare()
+        real_event = self.store.event
+
+        def interrupted(kind, ident=None, **detail):
+            real_event(kind, ident, **detail)
+            if kind == candidate.BIND_EVENT:
+                raise Refusal("FIXTURE_BIND_INTERRUPTED")
+
+        with patch.object(self.store, "event", side_effect=interrupted), \
+                patch.object(self.store, "finish", side_effect=AssertionError("unexpected finish")):
+            result = self.store.run_once(OWNER, _prepare_claim=prepared.bind, _allowed_projects=("alpha",))
+        self.assertEqual(result["status"], "BLOCK")
+        self.assertEqual(self.events(), [])
+        self.assertEqual(self.store.status()["receipts"], [])
+        self.assertEqual(self.store.status()["tasks"][0]["attempts"], 1)
+
+    def test_other_project_and_owner_cannot_bind(self):
+        self.init()
+        p, q = self.prepare(), self.prepare()
+        beta, _, _ = self.create("beta", two=False)
+        self.assertEqual(Supervisor(self.store, [beta]).admit_next(
+            _allowed_projects=("beta",), _available=("local",))["status"], "ADMITTED")
+        foreign = self.store.claim(OWNER, allowed_projects=("beta",))
+        with self.assertRaisesRegex(Refusal, "BUNDLE_LEASE_IDENTITY"):
+            p.bind(foreign)
+        wrong_owner = self.store.claim("other-worker", allowed_projects=("alpha",))
+        with self.assertRaisesRegex(Refusal, "BUNDLE_LEASE_IDENTITY"):
+            q.bind(wrong_owner)
+        self.assertEqual(self.events(), [])
+
+    def test_replacement_generation_cannot_rebind_after_synthetic_expiry(self):
+        self.init()
+        p = self.prepare()
+        old = self.store.claim(OWNER, seconds=1, now=time.time()-60, allowed_projects=("alpha",))
+        new = self.lease()
+        self.assertEqual((old["generation"], new["generation"]), (1, 2))
+        with self.assertRaisesRegex(Refusal, "BUNDLE_LEASE_IDENTITY"):
+            p.bind(new)
+        self.assertEqual(self.events(), [])
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_stop_resume_keeps_exact_event_but_refuses_handoff_and_reacquire(self):
+        self.init()
+        bound = self.prepare().bind(self.lease())
+        event = self.events()
+        self.store.stop("alpha")
+        self.store.stop("alpha", value=False)
+        with self.assertRaisesRegex(Refusal, "BUNDLE_REVOKED"):
+            bound.adapter_inputs()
+        self.assertIsNone(self.lease())
+        self.assertEqual(self.events(), event)
+        self.assertEqual(self.store.status()["tasks"][0]["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
+
+    def test_thread_affinity_is_retained_and_mutating_copy_never_retargets_bail(self):
+        self.init()
+        bound = self.prepare().bind(self.lease())
+        _, (copy, live) = bound.adapter_inputs()
+        copy["generation"] = 999
+        copy["owner"] = "elsewhere"
+        errors = []
+
+        def foreign():
+            try:
+                bound.adapter_inputs()
+            except Refusal as exc:
+                errors.append(str(exc))
+
+        t = threading.Thread(target=foreign)
+        t.start()
+        t.join(timeout=3)
+        self.assertFalse(t.is_alive())
+        self.assertEqual(errors, ["BUNDLE_THREAD"])
+        self.assertTrue(live())
+        self.assertEqual((self.events()[0]["owner"], self.events()[0]["generation"]), (OWNER, 1))
+        self.assertEqual((live.__self__._owner, live.__self__._generation), (OWNER, 1))
+        with self.assertRaisesRegex(Refusal, "BUNDLE_HANDOFF_ALREADY_EMITTED"):
+            bound.adapter_inputs()
+        self.assertEqual(len(self.events()), 1)
+
+    def test_corrupted_identity_event_never_credits_or_reactivates(self):
+        self.init()
+        bound = self.prepare().bind(self.lease())
+        key = self.store.db.execute("SELECT seq FROM events WHERE task_id=? AND kind=?",
+                                    (self.ident, candidate.BIND_EVENT)).fetchone()[0]
+        self.store.db.execute("UPDATE events SET detail=? WHERE seq=?", ("{}", key))
+        with self.assertRaisesRegex(Refusal, "BUNDLE_DURABLE_HANDOFF_INVALID"):
+            bound.adapter_inputs()
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_change_during_binding_transaction_never_emits_and_never_rebinds(self):
+        self.init()
+        prepared, spare = self.prepare(), self.prepare()
+        previous = self.authorization
+        real_event = self.store.event
+
+        def change_during_write(kind, ident=None, **detail):
+            real_event(kind, ident, **detail)
+            if kind == candidate.BIND_EVENT:
+                self.authorization = self.make_auth(objective_version=2)
+
+        lease = self.lease()
+        with patch.object(self.store, "event", side_effect=change_during_write):
+            with self.assertRaisesRegex(Refusal, "BUNDLE_AUTHORIZATION_CHANGED"):
+                prepared.bind(lease)
+        self.assertEqual(len(self.events()), 1)
+        self.assertEqual(self.events()[0]["objective_version"], 1)
+        self.assertEqual(self.store.status()["receipts"], [])
+        self.authorization = previous
+        with self.assertRaisesRegex(Refusal, "BUNDLE_DURABLE_HANDOFF_EXISTS"):
+            spare.bind(lease)

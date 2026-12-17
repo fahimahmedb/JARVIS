@@ -1,0 +1,85 @@
+{
+  "binding_event": {
+    "envelope_sha256": "b179079f5ca31099916fe471b2aecbcbe93670461d8bd840b0fb435d356d68ff",
+    "fence_sha256": "fc683269fad550af86926cef2e3f63e074e87a75eb7500cc91a9f8937352cc78",
+    "generation": 1,
+    "id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "objective_version": 1,
+    "owner": "supervisor-worker",
+    "project": "alpha"
+  },
+  "envelope": {
+    "citation_policy": "require-separate-M06-review-before-finish",
+    "commit": "98c75a6fc237ce70d589f29ca2c8e6904d03697b",
+    "manifest_blob": "d95283d7a60bad52b8a7a3b3a9fb3a98c60e9222",
+    "objective_version": 1,
+    "project": "alpha",
+    "request_digest": "6318a138bac2b264728f17df0f3c47698efbea2f81227e4266f34163ffddd4a6",
+    "request_origin": "fixture-only",
+    "sources": [
+      {
+        "blob_oid": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+        "path": "docs/a.txt",
+        "queries": [
+          "alpha",
+          "ABSENT_A"
+        ],
+        "sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99"
+      },
+      {
+        "blob_oid": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+        "path": "evidence/b.txt",
+        "queries": [
+          "alpha",
+          "ABSENT_B"
+        ],
+        "sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99"
+      },
+      {
+        "blob_oid": "82111b85fcefb68ddc4f6411cb77e7bf31cecb0f",
+        "path": "brief.txt",
+        "queries": [
+          "gamma",
+          "ABSENT_C"
+        ],
+        "sha256": "675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010"
+      }
+    ],
+    "task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f"
+  },
+  "request": {
+    "manifest": [
+      {
+        "blob_oid": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+        "path": "docs/a.txt",
+        "queries": [
+          "alpha",
+          "ABSENT_A"
+        ],
+        "sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99"
+      },
+      {
+        "blob_oid": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+        "path": "evidence/b.txt",
+        "queries": [
+          "alpha",
+          "ABSENT_B"
+        ],
+        "sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99"
+      },
+      {
+        "blob_oid": "82111b85fcefb68ddc4f6411cb77e7bf31cecb0f",
+        "path": "brief.txt",
+        "queries": [
+          "gamma",
+          "ABSENT_C"
+        ],
+        "sha256": "675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010"
+      }
+    ],
+    "objective": "Observe the three distinct path-bound proofs",
+    "task": "D04-v1"
+  },
+  "root_task_manifest_blob": "a4c7a8d3c0f86165f81d58e6d2338fd79ff08caa",
+  "scope": "synthetic-only, no native dispatch, no citation, no finish"
+}

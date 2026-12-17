@@ -1,0 +1,29 @@
+RED PINS {"jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51", "jarvis/core.py": "b9b480dbcf5847aefcf73803223a67473f65b57d", "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56", "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4", "jarvis/supervisor.py": "4be0ec9cee0976e6d5ea779a7c73b6a48155864f", "tests/test_document_bundle_fixture.py": "f07424feb1f1db98993995208dfc891149003010", "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"}
+test_existing_producer_does_not_express_d04 (test_document_bundle_fixture.LegacyCapability.test_existing_producer_does_not_express_d04) ... FAIL
+
+======================================================================
+FAIL: test_existing_producer_does_not_express_d04 (test_document_bundle_fixture.LegacyCapability.test_existing_producer_does_not_express_d04)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_bundle_fixture.py", line 54, in test_existing_producer_does_not_express_d04
+    self.assertEqual(tuple(p for p, _ in grant.sources), (A, B, C))
+AssertionError: Tuples differ: ('brief.txt',) != ('docs/a.txt', 'evidence/b.txt', 'brief.txt')
+
+First differing element 0:
+'brief.txt'
+'docs/a.txt'
+
+Second tuple contains 2 additional elements.
+First extra element 1:
+'evidence/b.txt'
+
+- ('brief.txt',)
++ ('docs/a.txt', 'evidence/b.txt', 'brief.txt')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.091s
+
+FAILED (failures=1)
+RESULT RED 1 1 0 0
+EXIT 1
+POST_PINS_OK
