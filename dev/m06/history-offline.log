@@ -1,0 +1,39 @@
+NO_REPOSITORY Un clone Git local complet de JARVIS est nécessaire.
+NO_OBJECTS Objet local indisponible : deploy/hermes/upstream-reference/MANIFEST.json (f74b68036915ae1d359068860e4eebada03d9fe6). Aucun téléchargement.
+python3 -I -S -B dev/m06/verify_history_offline.py
+JARVIS · Vérification hors ligne des copies d’essai
+Prérequis fixes, après fermeture du processus initial :
+Deux prérequis, dans le bon ordre.
+Seuil non atteint : cible non admise.
+Résultat inconnu : cible non admise.
+Empreinte de garde différente : comparaison refusée.
+Bonne preuve, mauvais ordre : comparaison refusée.
+Auxiliaire conditionnelle, après disparition des sources d’essai :
+Auxiliaire nécessaire et exécutée avant la cible.
+Auxiliaire non nécessaire ; cible présente.
+Décision inconnue ; ni auxiliaire ni cible admise.
+Auxiliaire sous le seuil ; cible non admise.
+Auxiliaire non vérifiable après le plafond ; aucun résultat négatif déduit.
+Trois reçus valides mais ordre incohérent : comparaison refusée.
+Aucun droit de reprise, d’admission ou de rejeu.
+python3 -I -S -B dev/m06/verify_history_offline.py --check
+JARVIS · Vérification hors ligne des copies d’essai
+Prérequis fixes, après fermeture du processus initial :
+Deux prérequis, dans le bon ordre.
+Seuil non atteint : cible non admise.
+Résultat inconnu : cible non admise.
+Empreinte de garde différente : comparaison refusée.
+Bonne preuve, mauvais ordre : comparaison refusée.
+12 contrôles détaillés réussis.
+Auxiliaire conditionnelle, après disparition des sources d’essai :
+Auxiliaire nécessaire et exécutée avant la cible.
+Auxiliaire non nécessaire ; cible présente.
+Décision inconnue ; ni auxiliaire ni cible admise.
+Auxiliaire sous le seuil ; cible non admise.
+Auxiliaire non vérifiable après le plafond ; aucun résultat négatif déduit.
+Trois reçus valides mais ordre incohérent : comparaison refusée.
+8 contrôles détaillés réussis.
+Aucun droit de reprise, d’admission ou de rejeu.
+WORKTREE_AND_GIT_OBJECTS_UNCHANGED 36
+CHANGED_MANIFEST Inventaire différent de la version vérifiée.
+TEMPORARY_FIXTURES_REMOVED
