@@ -21,10 +21,10 @@
   },
   "test": {
     "runtime": "CPython 3.12.16",
-    "pass": 9,
+    "pass": 11,
     "fail": 0,
     "skip": 0,
-    "time_seconds": 2.423,
+    "time_seconds": 2.575,
     "checks": [
       "meme_remise_7_14_nativement_signee_et_aucune_ecriture",
       "vrai_zero_7_14_distinct",
@@ -34,7 +34,9 @@
       "revocation_et_reoctroi_apres_preparation",
       "STOP_et_STOP_RESUME_natifs",
       "ecrivain_SQLite_bloque_pendant_remise_locale",
-      "acquittement_incertain_sans_rejeu"
+      "acquittement_incertain_sans_rejeu",
+      "STOP_global_natif_neutralise_lecture",
+      "consultation_mobile_indisponible_file_ordinaire_termine_quand_meme"
     ]
   },
   "counts": {
@@ -67,5 +69,20 @@
     "ios_test": false,
     "webkit_replayed": false
   },
-  "next": "M01/R07 validate an admitted private test route that integrates the real authorization/revocation lock and local-frame handoff"
+  "next": "M01/R07 validate an admitted private test route that integrates the real authorization/revocation lock and local-frame handoff",
+  "separate_projection_check": {
+    "m03_witness": "a39fd386e36f8fa06389a2995bc360aa34033653",
+    "renderer_only": true,
+    "associated_counts": [
+      7,
+      19
+    ],
+    "old_fixture_kept_as": [
+      7,
+      14
+    ],
+    "mutual_substitution": "neutral_both_directions",
+    "only_memory": true
+  },
+  "next_supporting_pr": 133
 }

@@ -220,6 +220,29 @@ class Review(unittest.TestCase):
         self.assertEqual(HTML(calls[0][2]).fields,[7,14,7,7,14])
         self.assertEqual(len(self.state()["receipts"]),1)
 
+    def test_unavailable_reader_does_not_stop_ordinary_follow_on(self):
+        before=self.state()
+        self.gate.change(None)
+        self.assert_neutral(self.serve())
+        self.assertEqual(self.state(),before)
+        with self.fixture.store() as s:
+            raw=M03["digest"](b"fixture\n")
+            ordinary=s.submit(PROJECT,"line_count","a.txt",1,raw)
+            completed=s.run_once()
+            self.assertEqual((completed["task_id"],completed["status"]),
+                             (ordinary["task_id"],"DONE_VERIFIED"))
+        self.assert_neutral(self.serve())
+        self.assertEqual(len(self.state()["receipts"]),2)
+        self.assertEqual(self.state()["control"][0][1],0)
+
+    def test_global_stop_withholds_a_project_read(self):
+        def stop():
+            with self.fixture.store() as s:
+                s.stop()
+        self.assert_neutral(self.serve(after_prepare=stop))
+        self.assert_neutral(self.serve())
+        self.assertEqual(len(self.state()["receipts"]),1)
+
     def test_writer_cannot_change_stop_during_frame_handoff(self):
         staged=self.release.prepare(RECIPIENT)
         with sqlite3.connect(self.fixture.path,isolation_level=None,timeout=0) as writer:

@@ -12,11 +12,11 @@ L’appelant de confiance doit vérifier qui consulte, fournir le grant courant 
 
 **M03 a relu la frontière côté contrôleur :** aucune admission, reprise ou mutation de file. Réserver SQLite retarde un STOP concurrent pendant la courte section : `emit` doit être strictement borné, local et non bloquant. Il ne doit jamais attendre un socket, Safari, ni un appareil. La garde ne constitue pas un reçu d’arrivée extérieur. Les délais de 30 s de fraîcheur et de 4 s de préparation sont exclusivement des paramètres de la recette ; aucun seuil produit n’est fixé ici.
 
-L’ancien accès Safari authentifié reste acquis; les anciens tests WebKit macOS ne sont pas rejoués. Aucun endpoint, appareil ou iPhone réel n’a été exercé pour cet incrément. Aucun C2, STOP réel, droit, système distant, Quant-Trade ni coût modifié. La prochaine dépendance unique pour le consommateur M01/R07 est une **route de test privée déjà admise**, dont l’implémentation atteste le raccord à l’autorité courante du lecteur et à la remise non rejouable ; alors seulement ouvrir l’URL vérifiée sur l’iPhone. Le téléphone indisponible ne doit pas suspendre la file.
+L’ancien accès Safari authentifié reste acquis ; les anciens tests WebKit macOS ne sont pas rejoués. Aucun endpoint, appareil ou iPhone réel n’a été exercé pour cet incrément. La vérification M01 de la [PR d’infrastructure DEV #133](https://github.com/fahimahmedb/JARVIS/pull/133) confirme que la présence de l’hôte et le paquet historique ne constituent pas une route de ce nouveau reçu. Quand on retire le seul droit de consultation et que l’écran devient neutre, une tâche ordinaire continue et se termine dans le même Store de test. STOP global, lui, masque la lecture sans effacer le reçu. Aucun C2, STOP réel, droit, système distant, Quant-Trade ni coût modifié. La prochaine dépendance unique pour le consommateur M01/R07 est une **route de test privée déjà admise**, dont l’implémentation atteste le raccord à l’autorité courante du lecteur et à la remise non rejouable ; alors seulement ouvrir l’URL vérifiée sur l’iPhone. Le téléphone indisponible ne doit pas suspendre la file.
 
 ## Rejouer sans réseau
 
-Depuis une copie DEV qui détient déjà les objets Git, avec Python standard, Git et OpenSSL Ed25519. Aucun clone/fetch ni processus réseau n'est lancé par le test. `<r07-commit>` désigne le commit de cette révision :
+Depuis une copie DEV qui détient déjà les objets Git, avec Python standard, Git et OpenSSL Ed25519. Aucun clone/fetch ni processus réseau n'est lancé par le test. la branche `dot/m05-r07-native-readback-20261217` désigne la révision de la recette :
 
 ```sh
 work=$(mktemp -d)
@@ -33,7 +33,7 @@ git archive d9d57a2b7a1a86dd0b8b6b1ede50b096cd18331e \
   dev/m01/document_ed25519.py \
   dev/m04/git_document_fixture.py \
   tests/test_m03_authorized_documents.py | tar -xf - -C "$work"
-git archive <r07-commit> \
+git archive dot/m05-r07-native-readback-20261217 \
   dev/m05/lease-readback/native_release.py \
   dev/m05/lease-readback/test_native_release.py \
   dev/m05/lease-readback/render_lease_document_check.py \
