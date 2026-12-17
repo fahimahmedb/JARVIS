@@ -1,0 +1,99 @@
+{
+  "scope": "M03_SYNTHETIC_L06_SAME_RECEIPT_OPTIONAL_ADVICE_PUBLICATION_FENCE",
+  "mandate_commit": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "baseline": "fcc27e2da1073692b567982b29303c3ba6414759",
+  "implementation": "1fe5bfb2565cbfcf324809ba4a162f9e3ed77a5b",
+  "git_blobs": {
+    "jarvis/authorized_advice_wake.py": "efb82cff9efc4d8fe5baba0f4562113a48b53989",
+    "jarvis/authorized_advice_readback.py": "0bfb32004858bb58b19d9f4167107390c17c5283",
+    "tests/test_m03_authorized_advice_wake.py": "fd937171e5ed7b17a40dd1d11710d4fa8b72578e"
+  },
+  "observed_baseline": "One defensive regression reproduced unexpected publication at the controlled producer deadline before correction.",
+  "changed": "Data and deferred marker are durable before visibility; require live producer expiry/Store fence again. Pending marker is never a successful advice, even in a snapshot with flattened hardlinks. No repair or replay.",
+  "results": {
+    "test_actual_death_with_private_sidecar_still_linked_exposes_no_advice": {
+      "attempts": 1,
+      "checkpoint_files_preserved": 2,
+      "copied_link_withheld": true,
+      "cut": "linked",
+      "host_reboot": false,
+      "leases": 1,
+      "oracle": false,
+      "readback": {
+        "decision": null,
+        "documents": 7,
+        "occurrences": 3,
+        "queries": 19,
+        "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+        "status": "COUNT_ONLY"
+      },
+      "receipt_generation": 1,
+      "recipient_wire_absent_at_wake": true,
+      "scope": "SYNTHETIC_L06_ACTUAL_OPTIONAL_WRITER_SIGKILL",
+      "source_removed_before_read": true,
+      "task_replayed": false,
+      "worker_exit": -9
+    },
+    "test_owner_expiry_after_companion_fsync_preserves_only_the_signed_count": {
+      "attempts": 1,
+      "before_completion_historical_receipt": true,
+      "generation": 1,
+      "leases": 1,
+      "oracle": false,
+      "owner_expired_recipient_valid": true,
+      "replayed": false,
+      "same_recipient_readback": {
+        "decision": null,
+        "documents": 7,
+        "occurrences": 3,
+        "queries": 19,
+        "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+        "status": "COUNT_ONLY"
+      },
+      "scope": "SYNTHETIC_L06_PRODUCER_EXPIRY_AT_CONTROLLED_CLOCK",
+      "service_active": false,
+      "source_removed_before_read": true,
+      "transition": "wake_expire_body",
+      "unpublished_staging_retained": false
+    },
+    "test_owner_expiry_after_pin_fsync_does_not_make_advice_visible": {
+      "attempts": 1,
+      "before_completion_historical_receipt": true,
+      "generation": 1,
+      "leases": 1,
+      "oracle": false,
+      "owner_expired_recipient_valid": true,
+      "replayed": false,
+      "same_recipient_readback": {
+        "decision": null,
+        "documents": 7,
+        "occurrences": 3,
+        "queries": 19,
+        "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+        "status": "COUNT_ONLY"
+      },
+      "scope": "SYNTHETIC_L06_PRODUCER_EXPIRY_AT_CONTROLLED_CLOCK",
+      "service_active": false,
+      "source_removed_before_read": true,
+      "transition": "wake_expire_pins",
+      "unpublished_staging_retained": true
+    }
+  },
+  "commands": [
+    {
+      "cmd": "python3 -B -m unittest -q tests.test_m03_authorized_advice_wake tests.test_m03_authorized_advice_readback tests.test_m03_authorized_documents tests.test_core tests.test_daemon",
+      "passed": 60,
+      "exit": 0
+    },
+    {
+      "cmd": "python3 -B -m unittest discover -q -s dev/m01 -p 'test_document_ed25519.py'",
+      "passed": 7,
+      "exit": 0
+    }
+  ],
+  "schema_or_receipt_changes": false,
+  "additional_lease": false,
+  "controller_external_changes": false,
+  "production_or_oracle": false,
+  "hybrid_or_model_calls": false
+}
