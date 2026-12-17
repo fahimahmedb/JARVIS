@@ -1,0 +1,67 @@
+{
+  "commit": "d00c6e9b414171df5ad04dff1cd30f4418b2e358",
+  "path": "evidence/oracle/reuse/m02-dedicated-model-20261213/native-exclusive-arm-cold-outer.log",
+  "blob": "876704a4fc8f733312dc3bd224f52d2f6146b3d4",
+  "result": "PASS_HISTORICAL_NATIVE_LOOP_ONLY",
+  "date_utc": "2026-12-13T16:21:43.000Z",
+  "response_times_sec": [
+    67.036,
+    17.948
+  ],
+  "counted_messages": [
+    2,
+    4
+  ],
+  "counted_assistant_tool_calls": 1,
+  "recorded_cleanup": true,
+  "checks": [
+    "two_ordered_actual_http_success_records",
+    "observed_callback_between_exact_requests",
+    "same_model_fingerprint_distinct_responses",
+    "tool_call_identity_matches_callback",
+    "handler_receipt_and_second_render",
+    "response_binds_same_fixture_result",
+    "render_usage_and_server_counters_cohere",
+    "terminal_exit_and_recorded_cleanup"
+  ],
+  "current_qualification": "NOT_ESTABLISHED",
+  "complete_second_request_body": "NOT_ARCHIVED_IN_LOG",
+  "challenges": [
+    {
+      "name": "other_callback_id",
+      "rejected": true
+    },
+    {
+      "name": "different_runtime",
+      "rejected": true
+    },
+    {
+      "name": "wrong_receipt",
+      "rejected": true
+    },
+    {
+      "name": "missing_model_reply",
+      "rejected": true
+    },
+    {
+      "name": "nonterminal_app",
+      "rejected": true
+    },
+    {
+      "name": "no_cleanup",
+      "rejected": true
+    },
+    {
+      "name": "same_message_count",
+      "rejected": true
+    },
+    {
+      "name": "synthetic_result_not_equal",
+      "rejected": true
+    },
+    {
+      "name": "render_conflict",
+      "rejected": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "local_socketpair": {
+    "arch": "x86_64",
+    "nonroot": true,
+    "python_packages": {
+      "httpx": true,
+      "openai": false,
+      "yaml": true,
+      "rich": false,
+      "hermes_agent": false,
+      "dotenv": true
+    },
+    "memory_rlimit": [
+      -1,
+      -1
+    ],
+    "denied": {
+      "AF_INET": 13,
+      "AF_INET6": 13
+    },
+    "unix_return": "JARVIS-local-test",
+    "process_envelope": {
+      "NoNewPrivs": "1",
+      "Seccomp": "2"
+    },
+    "outbound_network_connections_attempted": 0,
+    "tested": "socketpair_only"
+  },
+  "path_listener": {
+    "status": "BLOCK",
+    "errno": "EPERM",
+    "stage": "socket(AF_UNIX,SOCK_STREAM)",
+    "bindAttempted": false
+  },
+  "public_artifacts": {
+    "weights": {
+      "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+      "expected_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+      "expected_bytes": 3032091584,
+      "metadataPublic": true,
+      "rangeRead": "TIMEOUT",
+      "verifiedLocalCopy": false
+    },
+    "server_x86_64": {
+      "tag": "b11742",
+      "expected_sha256": "81b7895ec1730a33da6f9973a65ec5be5a83147768e290b6405779e0707422c1",
+      "head": 200,
+      "advertised_bytes": 17996119,
+      "download": "TIMEOUT",
+      "verifiedLocalCopy": false
+    },
+    "hermes": {
+      "source": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+      "requiredPython": "3.14",
+      "localPython": "3.12.16",
+      "verifiedEnvironment": false
+    }
+  },
+  "native_run": false,
+  "oracle_access": false,
+  "C1": "NOT_EXECUTED",
+  "C2": "STOP"
+}
