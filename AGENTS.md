@@ -1,6 +1,9 @@
 # JARVIS — instructions actives
 Décision OWNER 2026-12-13, étendue le 14 : **un titulaire = un chat = un jalon M01–M06**. Six responsables autonomes sous OWNER, aucun rôle intermédiaire. Trois renforts techniques expérimentaux R07–R09 sont distincts des titulaires ; voir la décision finale et roles/README.md. Les anciens profils sont historiques.
 
+> **Reprise du pilote documentaire L06 · 17 décembre 2026**
+> Pour une session confiée à M01–M06, suivre le [prompt du poste concerné](docs/JARVIS-Realignement-Agents-2026-12-17.md) après vérification des dernières preuves. Sur ce lot, il remplace les anciennes premières actions devenues incompatibles. Les contributions transverses sont regroupées dans les six consignes. Aucune création de fil, relance d’inactif, modification du routage Dot ou extension de droits ne découle de ce texte. Les autres critères, STOP et admissions restent en vigueur.
+
 1. Lire MANDAT.md, ROADMAP.md, ETAT.md et les contrats utiles à son jalon ; reprendre les acquis et le dernier état réel.
 2. Chaque responsable conçoit, construit, teste, corrige, livre et actualise directement son périmètre dans ETAT.md. Aucune délégation, attribution ou validation de routine à attendre. Préserver les travaux concurrents.
 3. DEV fonctionnel d'abord : REUSE > CONNECT > REPAIR > BUILD. Lancer les essais réels réversibles dès que leurs prérequis matériels et permissions sont réunis. Corriger sur erreur réelle. Regrouper les preuves par lot significatif ; pas de nouvel audit sans impact décisionnel. Ne pas exiger le succès d'un test avant de l'exécuter.
