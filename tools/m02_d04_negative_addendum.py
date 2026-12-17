@@ -4,7 +4,7 @@ from tools import m02_d04_next_observation as d04
 ABSENCE_SCHEMA = "JARVIS-M03-D04-LITERAL-ABSENCE/1"
 BINDING = {
     "task_id", "project", "source_commit", "attempt_id", "generation",
-    "request_digest", "objective_version", "envelope_sha256",
+    "request_digest", "objective_version", "envelope_sha256", "origin_sha256", "queue_contract_sha256",
 }
 PIN_FIELDS = ("profiled_fence_sha256", "review_sha256", "observations_sha256", "scope_sha256")
 REPORT_KEYS = frozenset(BINDING) | frozenset(PIN_FIELDS) | {
@@ -33,7 +33,8 @@ def _negative(raw, expected_sha, binding):
     d04.need(type(binding) is dict and set(binding) == BINDING
              and d04.canonical(binding) == d04.canonical({k:a[k] for k in BINDING})
              and all(d04.matches(d04.HEX64, binding[k]) for k in
-                     ("task_id", "attempt_id", "request_digest", "envelope_sha256"))
+                     ("task_id", "attempt_id", "request_digest", "envelope_sha256", "origin_sha256",
+                      "queue_contract_sha256"))
              and type(binding["generation"]) is int and binding["generation"] == 1
              and type(binding["objective_version"]) is int and binding["objective_version"] > 0
              and d04.matches(d04.PROJECT, binding["project"])
