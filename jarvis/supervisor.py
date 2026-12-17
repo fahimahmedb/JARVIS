@@ -232,15 +232,26 @@ class Supervisor:
             return {"result": result, "source_sha256": doc.sha256, "source_bytes": doc.size}
         return read
 
-    def cycle(self, *, document_observer=None, fixture_mission=None):
-        """Bounded synthetic cycle; optional trusted document observation.
+    def cycle(self, *, document_observer=None, fixture_mission=None, authorized_documents=None,
+              owner_approval=None):
+        """Dispatch the configured document or legacy path through this Store.
 
-        No document observer is configured by the default/native runtime path.
-        The observer returns complete ordered document pages, not an asserted
-        result. Existing coverage verification reconstructs the pinned bytes;
-        Store.finish independently reobserves the local fixture. Neither proves
-        native transport authenticity or a real document mission.
+        An explicit authenticated controller is required for the document
+        route. The default CLI/scheduler still only admits legacy work.
         """
+        if authorized_documents is not None:
+            from .authorized_documents import AuthorizedDocuments
+            if (type(authorized_documents) is not AuthorizedDocuments or document_observer is not None
+                    or fixture_mission is not None):
+                raise Refusal("DOCUMENT_ROUTE_CONFLICT")
+            authorized = authorized_documents.cycle(self.store, owner_approval)
+            if authorized["execution"]["status"] == "IDLE_NO_ADMISSIBLE_WORK":
+                # Same scheduler can continue ordinary queued work without
+                # staging new fixtures through the legacy catalog.
+                authorized["execution"] = self.store.run_once(owner="supervisor-worker")
+            return authorized
+        if owner_approval is not None:
+            raise Refusal("DOCUMENT_RUNTIME_NOT_CONFIGURED")
         if fixture_mission is not None:
             if document_observer is not None:
                 raise Refusal("DOCUMENT_ROUTE_CONFLICT")

@@ -1,0 +1,428 @@
+"""One explicitly authorized documentary request through the native queue.
+
+The configured controller lacks any default identity/transport. Approval and
+readback signatures come from separate trusted entry adapters, not model input.
+The Git reader receives only the frozen request and an active lease callback.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import stat
+import time
+import unicodedata
+from pathlib import Path
+from typing import Callable
+
+from .core import Refusal, canonical, digest
+
+OP = "authorized_document_read"
+ORIGIN = "owner-authorized-document/v1"
+RECEIPT = "JARVIS-M03-AUTHORIZED-DOCUMENT-RECEIPT/1"
+INPUT_NAME = "authorized-seven-files"
+POLICY = "authorized-7-literal-files-v1"
+DOMAIN = b"jarvis-m03-authorized-documents/v1\n"
+M04_SUMMARY = "JARVIS-M04-LEASE-DOCUMENT-CHECK/1"
+L06_PLAN_SHA256 = "81b6542546b6537788abda0eed4bea2649184db25ea0e5428b5a41814cb413b5"
+HEX = {n: re.compile(r"[0-9a-f]{%d}\Z" % n) for n in (40, 64, 128)}
+PRINCIPAL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_:@.-]{0,127}\Z")
+PROJECT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\Z")
+REPOSITORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*\Z")
+FILE_PART = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}\Z")
+MAX_WIRE = 16384
+MAX_TTL = 3600
+MAX_FILES = 7
+LEASE_OWNER = "authorized-document-worker"
+MAX_QUERIES_PER_FILE = 8
+_COUNTS = {"documents", "queries", "matched_terms", "distinct_matched_lines", "total_occurrences"}
+
+
+def _hex(value, size):
+    return type(value) is str and HEX[size].fullmatch(value) is not None
+
+
+def _match(value, pattern):
+    return type(value) is str and pattern.fullmatch(value) is not None
+
+
+def _copy(value):
+    return json.loads(canonical(value))
+
+
+def _digest(value):
+    return digest(canonical(value).encode("utf-8"))
+
+
+def _pairs(items):
+    result = {}
+    for key, value in items:
+        if key in result:
+            raise ValueError("duplicate key")
+        result[key] = value
+    return result
+
+
+def _parse(raw):
+    if type(raw) is not bytes or not 1 <= len(raw) <= MAX_WIRE:
+        raise Refusal("DOCUMENT_APPROVAL_WIRE_INVALID")
+    try:
+        candidate = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs)
+        if canonical(candidate).encode("utf-8") != raw or type(candidate) is not dict:
+            raise ValueError("not canonical")
+        return candidate
+    except (ValueError, TypeError, RecursionError, UnicodeError) as exc:
+        raise Refusal("DOCUMENT_APPROVAL_WIRE_INVALID") from exc
+
+
+def _checked_files(files):
+    if type(files) is not list or len(files) != MAX_FILES:
+        raise Refusal("DOCUMENT_REQUEST_SCOPE_INVALID")
+    seen = set()
+    for entry in files:
+        if (type(entry) is not dict or set(entry) not in (
+                {"path", "blob_oid", "terms"}, {"path", "blob_oid", "terms", "sha256"})):
+            raise Refusal("DOCUMENT_REQUEST_SCOPE_INVALID")
+        p, b, q = entry["path"], entry["blob_oid"], entry["terms"]
+        if (type(p) is not str or len(p) > 384
+                or not all(_match(part, FILE_PART) for part in p.split("/"))
+                or p in seen or not _hex(b, 40)
+                or ("sha256" in entry and not _hex(entry["sha256"], 64))
+                or type(q) is not list or not 1 <= len(q) <= MAX_QUERIES_PER_FILE
+                or any(type(term) is not str or not 1 <= len(term) <= 120
+                       or term != term.strip() or any(unicodedata.category(c)[0] == "C" for c in term)
+                       for term in q)
+                or len(set(q)) != len(q)):
+            raise Refusal("DOCUMENT_REQUEST_SCOPE_INVALID")
+        seen.add(p)
+    return _copy(files)
+
+
+def build_request(*, project, owner, repository, commit, recipient, files):
+    if (not _match(project, PROJECT) or not _match(owner, PRINCIPAL)
+            or not _match(recipient, PRINCIPAL) or not _match(repository, REPOSITORY)
+            or len(repository) > 180
+            or not _hex(commit, 40)):
+        raise Refusal("DOCUMENT_REQUEST_SCOPE_INVALID")
+    request = dict(owner=owner, repository=repository, commit=commit,
+                   recipient=recipient, files=_checked_files(files))
+    request["task_id"] = _digest([POLICY, project, request])
+    return request
+
+
+def request_from_pinned_plan(raw, *, expected_sha256, project, owner, recipient):
+    """Project exact, previously reviewed M04 plan metadata; grants no access."""
+    if type(raw) is not bytes or not _hex(expected_sha256, 64) or digest(raw) != expected_sha256:
+        raise Refusal("DOCUMENT_PLAN_PIN_MISMATCH")
+    try:
+        plan = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs)
+        if (type(plan) is not dict or plan["schema"] != "JARVIS-M04-DOSSIER/1"
+                or plan["mode"] != "HISTORICAL_CAPTURE_ONLY"):
+            raise ValueError("not a reviewed plan")
+        files = []
+        for source in plan["sources"]:
+            if set(source) != {"path", "blob_oid", "sha256", "queries"}:
+                raise ValueError("bad source")
+            files.append(dict(path=source["path"], blob_oid=source["blob_oid"],
+                              sha256=source["sha256"], terms=source["queries"]))
+        return build_request(project=project, owner=owner, repository=plan["repository"],
+                             commit=plan["commit"], recipient=recipient, files=files)
+    except (KeyError, ValueError, TypeError, UnicodeError, RecursionError) as exc:
+        raise Refusal("DOCUMENT_PLAN_INVALID") from exc
+
+
+def _check_times(claims, now, *, historical=False):
+    a, b = claims["issued_at"], claims["expires_at"]
+    return (type(a) is int and type(b) is int and 0 <= a < b <= a + MAX_TTL
+            and (historical or a <= now < b))
+
+
+def _approval_wire(raw, action, verify, now, *, historical=False):
+    envelope = _parse(raw)
+    if set(envelope) != {"claims", "signature"} or not _hex(envelope["signature"], 128):
+        raise Refusal("DOCUMENT_APPROVAL_REQUIRED")
+    claims = envelope["claims"]
+    keys = {"action", "audience", "principal", "project", "issued_at", "expires_at",
+            "request" if action == "admit" else "task_id"}
+    if (type(claims) is not dict or set(claims) != keys or claims["action"] != action
+            or not _match(claims["audience"], PRINCIPAL) or not _match(claims["principal"], PRINCIPAL)
+            or not _match(claims["project"], PROJECT)):
+        raise Refusal("DOCUMENT_APPROVAL_REQUIRED")
+    if not _check_times(claims, now, historical=historical):
+        raise Refusal("DOCUMENT_APPROVAL_EXPIRED_OR_INVALID")
+    try:
+        trusted = verify(DOMAIN + canonical(claims).encode("utf-8"),
+                         bytes.fromhex(envelope["signature"]))
+    except (OSError, RuntimeError, TypeError, ValueError) as exc:
+        raise Refusal("DOCUMENT_APPROVAL_REQUIRED") from exc
+    if trusted is not True:
+        raise Refusal("DOCUMENT_APPROVAL_REQUIRED")
+    return envelope
+
+
+def _expected(stored_sha):
+    return {"policy": POLICY, "request_sha256": stored_sha}
+
+
+def _request_shape(request, project):
+    if type(request) is not dict or set(request) != {
+            "owner", "repository", "commit", "recipient", "files", "task_id"}:
+        raise Refusal("DOCUMENT_REQUEST_SCOPE_INVALID")
+    correct = build_request(project=project, **{k: v for k, v in request.items() if k != "task_id"})
+    if canonical(correct) != canonical(request):
+        raise Refusal("DOCUMENT_REQUEST_SCOPE_INVALID")
+    return correct
+
+
+def validate_row(row, origin):
+    """Store structural fail-closed check, not a persisted signature trust decision."""
+    if (type(origin) is not dict or set(origin) != {"kind", "envelope", "request_sha256"}
+            or origin["kind"] != ORIGIN or not _hex(origin["request_sha256"], 64)):
+        raise Refusal("DOCUMENT_AUTHORIZED_ORIGIN_MISMATCH")
+    env = origin["envelope"]
+    if (type(env) is not dict or set(env) != {"claims", "signature"}
+            or not _hex(env["signature"], 128) or type(env["claims"]) is not dict):
+        raise Refusal("DOCUMENT_AUTHORIZED_ORIGIN_MISMATCH")
+    claims = env["claims"]
+    if (set(claims) != {"action", "audience", "principal", "project", "issued_at", "expires_at", "request"}
+            or claims["action"] != "admit" or claims["project"] != row["project"]
+            or not _match(claims["audience"], PRINCIPAL)
+            or not _check_times(claims, 0, historical=True)):
+        raise Refusal("DOCUMENT_AUTHORIZED_ORIGIN_MISMATCH")
+    request = _request_shape(claims["request"], row["project"])
+    if (claims["principal"] != request["owner"] or row["id"] != request["task_id"]
+            or row["op"] != OP or row["input"] != INPUT_NAME or row["capability"] != "local"
+            or origin["request_sha256"] != _digest(request) or row["source_sha"] != origin["request_sha256"]
+            or row["expected"] != canonical(_expected(row["source_sha"]))):
+        raise Refusal("DOCUMENT_AUTHORIZED_ORIGIN_MISMATCH")
+    return request
+
+
+def _binding(row):
+    return dict(task_id=row["id"], generation=row["generation"], attempt_count=row["attempts"],
+                request_sha256=row["source_sha"], lease_id=_digest(
+                    ["document-lease-v1", row["id"], row["generation"], row["attempts"],
+                     row["owner"], row["source_sha"]]))
+
+
+def _summary(summary, request):
+    if (type(summary) is not dict or set(summary) != {"schema", "status", *_COUNTS}
+            or summary["schema"] != M04_SUMMARY or summary["status"] != "LITERAL_FIELDS_RECOMPUTED"
+            or any(type(summary[k]) is not int or not 0 <= summary[k] <= 16_777_216 for k in _COUNTS)
+            or summary["documents"] != MAX_FILES
+            or summary["queries"] != sum(len(f["terms"]) for f in request["files"])
+            or summary["matched_terms"] > summary["queries"]
+            or summary["distinct_matched_lines"] > summary["total_occurrences"]
+            or summary["matched_terms"] > summary["total_occurrences"]
+            or (summary["total_occurrences"] > 0) != (summary["distinct_matched_lines"] > 0)):
+        raise Refusal("DOCUMENT_REVIEW_INVALID")
+    return _copy(summary)
+
+
+def validate_receipt(receipt, row, request):
+    if (type(receipt) is not dict or set(receipt) != {
+            "schema", "result", "lease", "observation_sha256", "receipt_sha256"}
+            or receipt["schema"] != RECEIPT or not _hex(receipt["observation_sha256"], 64)
+            or receipt["receipt_sha256"] != _digest({k: v for k, v in receipt.items() if k != "receipt_sha256"})):
+        raise Refusal("DOCUMENT_RECEIPT_INVARIANT_FAILURE")
+    bound = receipt["lease"]
+    if (type(bound) is not dict or set(bound) != {"task_id", "generation", "attempt_count", "request_sha256", "lease_id"}
+            or bound["task_id"] != row["id"] or type(bound["generation"]) is not int
+            or bound["generation"] != row["generation"] or bound["generation"] != 1
+            or type(bound["attempt_count"]) is not int or bound["attempt_count"] != row["attempts"]
+            or bound["attempt_count"] != 1 or bound["request_sha256"] != row["source_sha"]
+            or bound["lease_id"] != _binding(dict(row, owner=LEASE_OWNER))["lease_id"]):
+        raise Refusal("DOCUMENT_RECEIPT_INVARIANT_FAILURE")
+    _summary(receipt["result"], request)
+
+
+def record_admission(store, runtime, raw):
+    env = runtime.check_wire(raw, "admit")
+    req = env["claims"]["request"]
+    sha = _digest(req)
+    origin = dict(kind=ORIGIN, envelope=env, request_sha256=sha)
+    with store.tx():
+        runtime.assert_store(store)
+        runtime.check_wire(raw, "admit")
+        if store.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+            raise Refusal("GLOBAL_STOP")
+        project = runtime.project
+        state = store.db.execute("SELECT stopped FROM projects WHERE id=?", (project,)).fetchone()
+        if state is not None and state["stopped"]:
+            raise Refusal("PROJECT_STOP")
+        if project in store._fixture_catalog():
+            raise Refusal("D04_CATALOG_RESERVED")
+        old = store.db.execute("SELECT * FROM tasks WHERE id=?", (req["task_id"],)).fetchone()
+        if old is not None:
+            if validate_row(old, store.provenance(req["task_id"])) != req:
+                raise Refusal("CONFLICTING_ADMISSION")
+            return {"status": "NO_CHANGE_REQUIRED", "task_id": req["task_id"]}
+        store.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (project,))
+        store.db.execute(
+            "INSERT INTO tasks(id,project,op,input,source_sha,expected,label,priority,capability,status) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?)",
+            (req["task_id"], project, OP, INPUT_NAME, sha, canonical(_expected(sha)),
+             POLICY, 0, "local", "PENDING"))
+        store.event("SUBMITTED", req["task_id"], origin=origin, origin_sha256=_digest(origin))
+        return {"status": "PENDING", "task_id": req["task_id"]}
+
+
+class AuthorizedDocuments:
+    """Explicit trusted composition; no default signing key, repository, or path."""
+    def __init__(self, *, project, request, audience, db_path, db_identity,
+                 service_uid, trusted_owner_verify: Callable, trusted_recipient_verify: Callable,
+                 reader_factory: Callable):
+        if (not _match(project, PROJECT) or not _match(audience, PRINCIPAL)
+                or not all(callable(value) for value in (trusted_owner_verify, trusted_recipient_verify, reader_factory))
+                or type(service_uid) is not int or service_uid <= 0
+                or type(db_identity) is not tuple or len(db_identity) != 2
+                or any(type(n) is not int or n < 0 for n in db_identity)):
+            raise Refusal("DOCUMENT_RUNTIME_CONFIG_INVALID")
+        self.project = project
+        self.audience = audience
+        self._request_wire = canonical(_request_shape(request, project))
+        self.request_sha256 = digest(self._request_wire.encode("utf-8"))
+        self.task_id = request["task_id"]
+        self._db_path = Path(db_path).absolute()
+        self._db_identity = db_identity
+        self._service_uid = service_uid
+        self._owner_verify = trusted_owner_verify
+        self._recipient_verify = trusted_recipient_verify
+        self._reader_factory = reader_factory
+
+    def assert_store(self, store):
+        if (store.path.absolute() != self._db_path or store._scope_identity != self._db_identity):
+            raise Refusal("DOCUMENT_STORE_IDENTITY_MISMATCH")
+        store._scope_file_guard()
+        try:
+            visible = self._db_path.lstat()
+            parent = self._db_path.parent.stat()
+            canonical_path = self._db_path.resolve(strict=True) == self._db_path
+        except OSError as exc:
+            raise Refusal("DOCUMENT_STORE_IDENTITY_MISMATCH") from exc
+        if (not canonical_path or not stat.S_ISREG(visible.st_mode)
+                or (visible.st_dev, visible.st_ino) != self._db_identity or visible.st_nlink != 1
+                or os.geteuid() != self._service_uid or visible.st_uid != self._service_uid
+                or visible.st_mode & 0o077 or parent.st_uid != self._service_uid
+                or parent.st_mode & 0o077):
+            raise Refusal("DOCUMENT_STORE_IDENTITY_MISMATCH")
+
+    def check_wire(self, raw, action):
+        verify = self._owner_verify if action == "admit" else self._recipient_verify
+        env = _approval_wire(raw, action, verify, int(time.time()))
+        c = env["claims"]
+        request = json.loads(self._request_wire)
+        principal = request["owner" if action == "admit" else "recipient"]
+        if (c["principal"] != principal or c["project"] != self.project or c["audience"] != self.audience
+                or (action == "admit" and canonical(c["request"]) != self._request_wire)
+                or (action == "read" and c["task_id"] != self.task_id)):
+            raise Refusal("DOCUMENT_APPROVAL_SCOPE_MISMATCH")
+        return env
+
+    def admit(self, store, raw):
+        return record_admission(store, self, raw)
+
+    def cycle(self, store, approval=None):
+        self.assert_store(store)
+        admission = ({"status": "NO_NEW_REQUEST"} if approval is None else self.admit(store, approval))
+        lease = store.claim(LEASE_OWNER, available=("local",),
+                            allowed_projects=(self.project,), _authorized_documents=self)
+        if lease is None:
+            return dict(admission=admission, execution={"status":
+                "STOP" if store.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]
+                else "IDLE_NO_ADMISSIBLE_WORK"})
+        try:
+            execution = self._complete(store, lease)
+        except Refusal as exc:
+            if str(exc) != "STALE_OR_STOPPED_LEASE":
+                raise
+            with store.tx():
+                row = store.db.execute("SELECT * FROM tasks WHERE id=?", (lease["id"],)).fetchone()
+                if (row["status"] == "LEASED" and row["generation"] == lease["generation"]
+                        and row["owner"] == lease["owner"] and row["lease_until"] <= time.time()):
+                    return dict(admission=admission, execution=store._quarantine_authorized_document(row))
+                if (row["status"] != "BLOCK" or row["generation"] != lease["generation"] + 1
+                        or row["reason"] not in {"STOP_EFFECT_OUTCOME_UNKNOWN", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY"}):
+                    raise
+                execution = {"status": "BLOCK", "task_id": lease["id"], "reason": row["reason"]}
+        return dict(admission=admission, execution=execution)
+
+    def _complete(self, store, lease):
+        origin = store.provenance(lease["id"])
+        req = validate_row(lease, origin)
+        bound = _binding(lease)
+        scope = store.scope_for_lease(lease, expected_project=self.project)
+
+        def running(candidate):
+            return (candidate == bound and _check_times(origin["envelope"]["claims"], time.time())
+                    and scope.is_running())
+
+        rec = None
+        reason = "DOCUMENT_REVIEW_OR_SOURCE_REFUSED"
+        try:
+            # Recheck the approved bytes/signature after reopen. Unavailable,
+            # changed or newly expired approval does not grant renewed work.
+            self.check_wire(canonical(origin["envelope"]).encode("utf-8"), "admit")
+            if not running(bound):
+                raise Refusal("STALE_OR_STOPPED_LEASE")
+            adapter = self._reader_factory(_copy(req), running)
+            obs = adapter.read(_copy(req), _copy(bound))
+            if (type(obs) is not dict or type(obs.get("lease")) is not dict
+                    or canonical(obs["lease"]) != canonical(bound)
+                    or not _hex(obs.get("observation_sha256"), 64)
+                    or obs["observation_sha256"] != _digest(
+                        {k: v for k, v in obs.items() if k != "observation_sha256"})):
+                raise Refusal("DOCUMENT_OBSERVATION_LEASE_MISMATCH")
+            if not running(bound):
+                raise Refusal("STALE_OR_STOPPED_LEASE")
+            observation_sha256 = obs["observation_sha256"]
+            verified = _summary(adapter.verify(_copy(req), _copy(bound), _copy(obs)), req)
+            rec = dict(schema=RECEIPT, result=verified, lease=bound,
+                       observation_sha256=observation_sha256)
+            rec["receipt_sha256"] = _digest(rec)
+        except (Refusal, ValueError, TypeError, KeyError, OSError) as exc:
+            if isinstance(exc, Refusal) and str(exc) == "DOCUMENT_APPROVAL_EXPIRED_OR_INVALID":
+                reason = "DOCUMENT_APPROVAL_EXPIRED_BEFORE_FINISH"
+        # Readers work outside the write transaction. STOP and lease identity
+        # are checked again under its writer lock before a result becomes durable.
+        with store.tx():
+            self.assert_store(store)
+            row = store._active(lease, time.time())
+            if _binding(row) != bound or store.provenance(row["id"]) != origin:
+                raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+            if not _check_times(origin["envelope"]["claims"], time.time()):
+                return store._terminal(row, "BLOCK", "DOCUMENT_APPROVAL_EXPIRED_BEFORE_FINISH")
+            if rec is None:
+                return store._terminal(row, "BLOCK", reason)
+            validate_receipt(rec, row, req)
+            return store._terminal(row, "DONE_VERIFIED", "AUTHORIZED_DOCUMENT_LITERAL_REVIEW", rec)
+
+    def read_result(self, store, raw):
+        # Private channel authenticates recipient separately. Exposes only
+        # the expurgated result, never path, term, signature or lease internals.
+        self.assert_store(store)
+        self.check_wire(raw, "read")
+        store.db.execute("BEGIN")
+        try:
+            row = store.db.execute("SELECT t.*,p.stopped AS project_stop,c.stopped AS global_stop "
+                "FROM tasks t JOIN projects p ON t.project=p.id CROSS JOIN control c "
+                "WHERE t.id=? AND c.id=1", (self.task_id,)).fetchone()
+            if row is None or row["status"] != "DONE_VERIFIED" or row["project_stop"] or row["global_stop"]:
+                raise Refusal("DOCUMENT_RESULT_NOT_AVAILABLE")
+            origin = store.provenance(self.task_id)
+            req = validate_row(row, origin)
+            _approval_wire(canonical(origin["envelope"]).encode("utf-8"), "admit", self._owner_verify,
+                           int(time.time()), historical=True)
+            if canonical(req) != self._request_wire:
+                raise Refusal("DOCUMENT_APPROVAL_SCOPE_MISMATCH")
+            receipt = store.db.execute("SELECT evidence FROM receipts WHERE task_id=?", (self.task_id,)).fetchone()
+            rec = json.loads(receipt["evidence"])
+            validate_receipt(rec, row, req)
+            self.assert_store(store)
+            self.check_wire(raw, "read")
+            store.db.execute("COMMIT")
+            return {"status": "VERIFIED_DOCUMENT_RESULT_AVAILABLE", "task_id": self.task_id,
+                    "receipt_sha256": rec["receipt_sha256"], "result": rec["result"]}
+        except BaseException:
+            store.db.execute("ROLLBACK")
+            raise

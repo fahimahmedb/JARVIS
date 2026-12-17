@@ -30,6 +30,8 @@ INSERT INTO quota VALUES('synthetic',2);
 PRAGMA user_version=1;
 """
 OPS = {"sha256", "line_count"}
+# Separate from OPS: the legacy/general submit endpoint cannot mint this type.
+_AUTH_DOC_OP = "authorized_document_read"
 CAPS = {"local", "mac"}
 MAX_ATTEMPTS = 3
 _D04_BOUND = "D04_FIXTURE_BUNDLE_BOUND"
@@ -150,10 +152,17 @@ class Store:
                   WHERE (t.status='DONE_VERIFIED' AND (r.task_id IS NULL OR r.generation<>t.generation))
                      OR (t.status<>'DONE_VERIFIED' AND r.task_id IS NOT NULL) LIMIT 1""").fetchone():
                 raise Refusal("DATABASE_RECEIPT_INVARIANT_FAILURE")
-            for row in self.db.execute("""SELECT t.op,t.input,t.source_sha,t.expected,r.evidence
+            for row in self.db.execute("""SELECT t.*,r.evidence
                    FROM tasks t JOIN receipts r ON r.task_id=t.id"""):
                 try:
                     e = json.loads(row["evidence"])
+                    if row["op"] == _AUTH_DOC_OP:
+                        from .authorized_documents import validate_receipt, validate_row
+                        req = validate_row(row, self.provenance(row["id"]))
+                        validate_receipt(e, row, req)
+                        if canonical(e) != row["evidence"]:
+                            raise Refusal("DOCUMENT_RECEIPT_INVARIANT_FAILURE")
+                        continue
                     valid = (
                         isinstance(e, dict)
                         and set(e) == {"op","input","expected","result","source_sha256","source_bytes"}
@@ -170,11 +179,18 @@ class Store:
                 if not valid:
                     raise Refusal("RECEIPT_EVIDENCE_INVARIANT_FAILURE")
             held = self._fixture_catalog()
-            for row in self.db.execute("SELECT id,project,reason,status FROM tasks"):
-                self.provenance(row["id"])
+            for row in self.db.execute("SELECT * FROM tasks"):
+                origin = self.provenance(row["id"])
                 pin = self._fixture_queue_contract(row)
                 if (pin is not None) != (row["project"] in held):
                     raise Refusal("D04_CATALOG_ROW_MISMATCH")
+                if row["op"] == _AUTH_DOC_OP:
+                    from .authorized_documents import validate_row
+                    validate_row(row, origin)
+                    if pin is not None:
+                        raise Refusal("DOCUMENT_AUTHORIZED_ORIGIN_MISMATCH")
+                elif origin is not None and origin.get("kind") != "git-synthetic":
+                    raise Refusal("ORIGIN_EVIDENCE_INVARIANT_FAILURE")
                 if row["status"] == "DONE_VERIFIED" and self._d04_fixture_bound(row):
                     from .document_service import verify_local_archive
                     verify_local_archive(self, row["id"])
@@ -410,8 +426,24 @@ class Store:
         self._terminal({"id": row["id"], "generation": row["generation"]+1},
                        "BLOCK", _D04_AMBIGUOUS)
 
+    def _quarantine_authorized_document(self, row):
+        if not self.db.in_transaction or row["op"] != _AUTH_DOC_OP or row["status"] != "LEASED":
+            raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+        self.db.execute("UPDATE tasks SET generation=generation+1 WHERE id=?", (row["id"],))
+        return self._terminal({"id": row["id"], "generation": row["generation"]+1},
+                              "BLOCK", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY")
+
     def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None,
-              _required_task_id=None, _fixture_attempt=None, _fixture_queue_sha256=None, _require_queued=False):
+              _required_task_id=None, _fixture_attempt=None, _fixture_queue_sha256=None, _require_queued=False,
+              _authorized_documents=None):
+        if _authorized_documents is not None:
+            from .authorized_documents import AuthorizedDocuments, LEASE_OWNER
+            if (type(_authorized_documents) is not AuthorizedDocuments or owner != LEASE_OWNER
+                    or allowed_projects != (_authorized_documents.project,) or available != ("local",)
+                    or now is not None or _required_task_id is not None or _fixture_attempt is not None
+                    or _fixture_queue_sha256 is not None or _require_queued):
+                raise Refusal("DOCUMENT_ROUTE_CONFLICT")
+            _authorized_documents.assert_store(self)
         if _fixture_attempt is not None and (not self._created_here or _required_task_id is None
                 or type(_fixture_attempt) is not str
                 or re.fullmatch(r"[a-f0-9]{64}", _fixture_attempt) is None):
@@ -455,10 +487,20 @@ class Store:
             # ordinary scoped workers still cannot touch the held catalog.
             self._quarantine_legacy_stop_locked(project_where+generic_exclusion,
                                                 selection_args+generic_scope, running_only=True)
-            expired = self.db.execute("SELECT id,attempts,generation,reason FROM tasks "
-                "WHERE status='LEASED' AND lease_until<=?"+project_where+generic_exclusion,
-                (now,)+selection_args+generic_scope).fetchall()
+            if _authorized_documents is not None:
+                _authorized_documents.assert_store(self)
+            expiry_lane = (" AND op!=?" if _authorized_documents is None else " AND op=? AND id=?")
+            expiry_args = ((_AUTH_DOC_OP,) if _authorized_documents is None else
+                           (_AUTH_DOC_OP, _authorized_documents.task_id))
+            expired = self.db.execute("SELECT * FROM tasks "
+                "WHERE status='LEASED' AND lease_until<=?"+project_where+generic_exclusion+expiry_lane,
+                (now,)+selection_args+generic_scope+expiry_args).fetchall()
             for row in expired:
+                if row["op"] == _AUTH_DOC_OP:
+                    # Even a read could have completed before the receipt.
+                    # Never silently give this authorized request another lease.
+                    self._quarantine_authorized_document(row)
+                    continue
                 if self._d04_fixture_bound(row):
                     self._quarantine_d04_fixture(row)
                     continue
@@ -475,11 +517,11 @@ class Store:
                 """, selection_args+generic_scope+(_D04_ROW_INTENT,_D04_LOCAL,*_D04_MARKERS)).fetchall()
             for row in pending_bound:
                 self._quarantine_d04_fixture(row)
-            generic = """(COALESCE(t.reason,'') != ? AND NOT EXISTS (
+            generic = """(t.op != ? AND COALESCE(t.reason,'') != ? AND NOT EXISTS (
                 SELECT 1 FROM events e WHERE e.task_id=t.id AND e.kind=?))"""
             if held:
                 generic = "(" + generic + " AND t.project NOT IN (" + ",".join("?" for _ in held) + "))"
-            identity = (_D04_PRECLAIM, _D04_QUEUED) + held
+            identity = (_AUTH_DOC_OP, _D04_PRECLAIM, _D04_QUEUED) + held
             if not scoped:
                 unavailable = self.db.execute(
                     "SELECT t.id,t.capability FROM tasks t JOIN projects p ON t.project=p.id "
@@ -490,6 +532,9 @@ class Store:
                         self.event("PARK", row["id"], reason="CAPABILITY_UNAVAILABLE")
             queue_where = generic if _fixture_queue_sha256 is None else "(" + generic + " OR t.id=?)"
             queue_args = identity if _fixture_queue_sha256 is None else identity+(_required_task_id,)
+            if _authorized_documents is not None:
+                queue_where = "(t.op=? AND t.id=? AND t.source_sha=?)"
+                queue_args = (_AUTH_DOC_OP, _authorized_documents.task_id, _authorized_documents.request_sha256)
             row = self.db.execute("""
                 SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
 WHERE t.status='PENDING' AND p.stopped=0
@@ -506,6 +551,11 @@ WHERE t.status='PENDING' AND p.stopped=0
             if (reservation is not None and reservation != _fixture_queue_sha256) or (
                     _require_queued and reservation is None):
                 raise Refusal("D04_QUEUE_ORDER_MISMATCH")
+            if _authorized_documents is not None:
+                from .authorized_documents import validate_row
+                validate_row(row, self.provenance(row["id"]))
+                if row["attempts"] or row["generation"] or row["reason"] is not None or reservation is not None:
+                    raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
             self.db.execute("UPDATE control SET seq=seq+1 WHERE id=1")
             seq = self.db.execute("SELECT seq FROM control WHERE id=1").fetchone()[0]
             self.db.execute("UPDATE projects SET last_served=? WHERE id=?", (seq, row["project"]))
@@ -641,6 +691,8 @@ WHERE t.status='PENDING' AND p.stopped=0
     def finish(self, lease, proposal, *, now=None, _reviewed=None):
         with self.tx():
             row = self._active(lease, time.time() if now is None else now)
+            if row["op"] == _AUTH_DOC_OP:
+                raise Refusal("AUTHORIZED_DOCUMENT_REVIEW_REQUIRED")
             # Only a consumed, independently reviewed fixture can release its
             # original local check. An ordinary proposal can never stand in.
             if _reviewed is not None:
