@@ -1,0 +1,53 @@
+{
+  "schema": "JARVIS-M03-AUTHORIZED-ADVICE-WAKE-WITNESS/1",
+  "implementation": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+  "mandate_blob": "8892008c24d335f1de054f56235dbee350e92921",
+  "m04_private_seal_source": "c080e55dd670edd427ce723198617bacd53a8a69",
+  "tests": {
+    "wake_cases": 5,
+    "readback_cases": 3,
+    "core_daemon_regressions": 30,
+    "total": 38
+  },
+  "verified_cases": {
+    "missing_proof_keeps_count_only": true,
+    "existing_incomplete_pair_not_repaired": true,
+    "stop_before_wake": [
+      0,
+      0
+    ],
+    "stop_resume_after_native_commit_withholds_advice": true
+  },
+  "attempts": 1,
+  "checkpoint_preserved_no_replay": true,
+  "leases": 1,
+  "model_calls": 0,
+  "native_generation": 1,
+  "no_recipient_wire_at_work": true,
+  "oracle": false,
+  "same_receipt": {
+    "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+    "decisive_reference": "E04:1 TEST/FAIL",
+    "documents": 7,
+    "occurrences": 3,
+    "queries": 19,
+    "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "status": "BOUND_M04_ADVICE",
+    "task_id": "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7"
+  },
+  "scope": "SYNTHETIC_L06_NATIVE_M03_WAKE_AND_PRIVATE_CHECKPOINT",
+  "separate_wake_and_receiver": true,
+  "source_removed_before_read": true,
+  "wake": {
+    "companion": [
+      "PRIVATE_COMPANION_CHECKPOINTED"
+    ],
+    "last_result": "DONE_VERIFIED",
+    "phase": "EXITED",
+    "read_wire_absent": true,
+    "verified": 1,
+    "verified_source_reads": 7,
+    "wakes": 1
+  },
+  "writer_reopen_of_store_proven": true
+}
