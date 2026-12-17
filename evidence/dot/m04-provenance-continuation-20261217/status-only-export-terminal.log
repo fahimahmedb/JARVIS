@@ -1,0 +1,5 @@
+START 3.12.16 PINS 20 POST_M03 62c05be7aafcfe07a97480ef10742a36feac77d8
+SELECTED {"authority_granted":false,"path":"brief.txt","profiled_fence_sha256":"0f4392a95f9d4b4ba063f5b28ec4d431b07dacb58b831a53fe41669c605597cb","projection":null,"status":"NOT_REQUESTED","task_finish":"NOT_EXECUTED"}
+PROJECTION_COUNT 2 OBSERVATIONS 7 STORE_RECEIPTS 0
+REFUSED stale_projection_on_nonrequested_path NO_SEARCH_DOES_NOT_YIELD_PROJECTION
+POST_PINS_OK SCRATCH_CLEANED
