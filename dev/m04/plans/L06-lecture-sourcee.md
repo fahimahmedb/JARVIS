@@ -1,6 +1,6 @@
 # Lot 06 — ce qui est livré, ce qui ne l’est pas
 
-**Réponse courte :** le dossier atteste **cinq outils locaux en lecture seule et cinq tests ciblés réussis à l’époque**. Il n’atteste **ni un terminal général, ni le web, ni le navigateur, ni des accès réels activés**. La livraison maintient ces capacités hors du lot testé et soumises à L11.
+**Réponse courte :** le dossier **documente la livraison de cinq outils locaux en lecture seule et consigne cinq tests ciblés réussis à l’époque**. Il n’atteste **ni un terminal général, ni le web, ni le navigateur, ni des accès réels activés**. La livraison maintient ces capacités hors du lot testé et soumises à L11.
 
 | Question | Ce que les pièces permettent de répondre | Preuve |
 | --- | --- | --- |
@@ -14,6 +14,8 @@
 2. **Recouper, pas compter les mentions** : rattacher le journal à la livraison par son empreinte. Les deux pièces qui le mentionnent ne rendent pas le test indépendant. Des mentions de `L06A` ou `L06B` non recherchées dans les autres pièces restent inconnues, jamais « absentes ».
 3. **Ne pas confondre portée et actualité** : les termes retenus éclairent ce lot et ce commit. Une conclusion d’activation exige une preuve plus récente et d’une autre nature, pas davantage d’occurrences de « qualification ».
 
-**Contrôle M04 :** références LF comparées aux octets au commit `f4c015a33d55eaba33e0dae5d721d2738740f29a`. Le SHA-256 du journal correspond à celui cité par la livraison. Cinq lignes de tests distinctes et un bilan `OK` ont été relevés. Ce brief est une lecture de préparation DEV à partir des documents épinglés, distincte du [plan de capture](L06-capture-f4c015a.json). Il n’est ni un reçu du service, ni une revue sémantique indépendante, ni une preuve de fraîcheur distante ou de production. Aucun accès opérationnel, bail ou modèle n’a été utilisé.
+**Contrôle M04 et relecture indépendante M06 :** les références LF ont été comparées aux octets au commit `f4c015a33d55eaba33e0dae5d721d2738740f29a`. Le SHA-256 du journal correspond à celui cité par la livraison. Cinq lignes de tests distinctes et un bilan `OK` ont été relevés. Ce brief est une lecture de préparation DEV à partir des documents épinglés, distincte du [plan de capture](L06-capture-f4c015a.json). Il n’est ni un reçu du service, ni une revue sémantique indépendante, ni une preuve de fraîcheur distante ou de production. Aucun accès opérationnel, bail ou modèle n’a été utilisé.
 
 Pour refaire un contrôle littéral sur une capture de confiance déjà autorisée, voir [la commande unique M03–M04–M06 et ses limites](https://github.com/fahimahmedb/JARVIS/blob/07dad8420873d9a1ba7ab33021e3a6adf5ac9e3e/dev/m03/MANUAL_REVIEW_HANDOFF.md).
+
+Les mêmes niveaux de preuve sont proposés comme [cartes reproductibles M04, sur la chaîne M03–M04–M06](https://github.com/fahimahmedb/JARVIS/blob/b707378804efada0a170d887d1b0de97afe707f9/dev/m04/EVIDENCE-CARDS.md).
