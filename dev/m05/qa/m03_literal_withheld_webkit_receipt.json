@@ -1,0 +1,608 @@
+{
+  "scope": "DEV desktop WebKit transition from two exact M03 outputs. No production service, current device or private channel.",
+  "before": {
+    "commit": "dc04f315693314ac622bfbeaa55f5cfb65731a20",
+    "path": "dev/m03/evidence/literal-absence.synthetic.json",
+    "git_blob": "2ab0747f1c6ad6b084dcbecd22392d5cb5f60ae4",
+    "html_git_blob": "bc2173d4d01cab420bad6fe53c8c3135ccc3afdd"
+  },
+  "after": {
+    "commit": "3356d5c24594f931d80975c20cc5d8abfac8802b",
+    "path": "dev/m03/evidence/controlled-delivery-withheld.synthetic.json",
+    "git_blob": "c247e4f7e756accc545fe8b5ae0910b3f6f9db07",
+    "html_git_blob": "5db4b689a9ee370400e2ea04948f587dde7965c3"
+  },
+  "contract": "Both outputs independently verified from local Git objects; producer task ID matches. In the actual M03 DEV fixture, STOP then RESUME between validation and delivery returns DEV_NEGATIVE_WITHHELD. This stage does not re-run the scheduler.",
+  "exact_git_replay": true,
+  "same_ephemeral_view": true,
+  "absent_counts_after_withholding": true,
+  "summary": {
+    "viewport_profiles": 3,
+    "zooms": [
+      100,
+      200
+    ],
+    "withheld_replacements": 6,
+    "detected_overflows": 6
+  },
+  "normal": [
+    {
+      "name": "absence",
+      "width": 320,
+      "result": {
+        "h1": "Aucune occurrence dans les recherches couvertes",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "3",
+            "3",
+            "0"
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "absence",
+        "local": null,
+        "bounded": false,
+        "literalValues": [
+          "3",
+          "3",
+          "0"
+        ],
+        "withheldLeaks": true,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "absence",
+      "width": 393,
+      "result": {
+        "h1": "Aucune occurrence dans les recherches couvertes",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "3",
+            "3",
+            "0"
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "absence",
+        "local": null,
+        "bounded": false,
+        "literalValues": [
+          "3",
+          "3",
+          "0"
+        ],
+        "withheldLeaks": true,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "absence",
+      "width": 430,
+      "result": {
+        "h1": "Aucune occurrence dans les recherches couvertes",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "3",
+            "3",
+            "0"
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "absence",
+        "local": null,
+        "bounded": false,
+        "literalValues": [
+          "3",
+          "3",
+          "0"
+        ],
+        "withheldLeaks": true,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "withheld",
+      "width": 320,
+      "result": {
+        "h1": "Lecture suspendue",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "withheld",
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "withheld",
+      "width": 393,
+      "result": {
+        "h1": "Lecture suspendue",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "withheld",
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "withheld",
+      "width": 430,
+      "result": {
+        "h1": "Lecture suspendue",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "withheld",
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ],
+  "zoom200": [
+    {
+      "name": "absence",
+      "width": 320,
+      "result": {
+        "h1": "Aucune occurrence dans les recherches couvertes",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "3",
+            "3",
+            "0"
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "absence",
+        "local": null,
+        "bounded": false,
+        "literalValues": [
+          "3",
+          "3",
+          "0"
+        ],
+        "withheldLeaks": true,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "absence",
+      "width": 393,
+      "result": {
+        "h1": "Aucune occurrence dans les recherches couvertes",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "3",
+            "3",
+            "0"
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "absence",
+        "local": null,
+        "bounded": false,
+        "literalValues": [
+          "3",
+          "3",
+          "0"
+        ],
+        "withheldLeaks": true,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "absence",
+      "width": 430,
+      "result": {
+        "h1": "Aucune occurrence dans les recherches couvertes",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null,
+            "3",
+            "3",
+            "0"
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "absence",
+        "local": null,
+        "bounded": false,
+        "literalValues": [
+          "3",
+          "3",
+          "0"
+        ],
+        "withheldLeaks": true,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "withheld",
+      "width": 320,
+      "result": {
+        "h1": "Lecture suspendue",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "withheld",
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "withheld",
+      "width": 393,
+      "result": {
+        "h1": "Lecture suspendue",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "withheld",
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "withheld",
+      "width": 430,
+      "result": {
+        "h1": "Lecture suspendue",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": "withheld",
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ]
+}
