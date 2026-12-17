@@ -1,0 +1,182 @@
+{
+  "python": "3.12.16",
+  "pins": {
+    "jarvis": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+    "jarvis.core": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "jarvis.model": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "jarvis.memory": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "jarvis.hermes_document": "e77afaed5b0722eb708af82a577d1851cda19d8b",
+    "double": "c866f6f65bff21f01abed3d7513b81d9db1de047"
+  },
+  "fixture": {
+    "project": "fixture-m04",
+    "commit": "1111111111111111111111111111111111111111",
+    "paths": [
+      "docs/a.txt",
+      "evidence/b.txt",
+      "brief.txt"
+    ],
+    "queries": [
+      [
+        "alpha",
+        "ABSENT_A"
+      ],
+      [
+        "alpha",
+        "ABSENT_B"
+      ],
+      [
+        "gamma",
+        "ABSENT_C"
+      ]
+    ]
+  },
+  "pages": 5,
+  "reads": 8,
+  "stop": "REFUSED_NO_ADDITIONAL_READ",
+  "cleanup": true,
+  "m04_negative": [
+    "DOCUMENT_PROJECTION_INVALID",
+    "DOCUMENT_PROJECTION_INVALID"
+  ],
+  "binder_rejections": 2,
+  "sha256": [
+    "5c6fad84e11384dc839cede8ce67d651ff856a22ac376e2bab2e2f5777b34185",
+    "bbb367d676dc2c42d0d19d0cb87b9b066cbd457db5185b7a7f75cf6a6e17c01d",
+    "3de7f711bf3e91aa0dfe69cf7a2ca6e4d1d9bd280918af23287b337410c6256e"
+  ],
+  "sizes": [
+    792,
+    796,
+    788
+  ],
+  "canonical_sha256": [
+    "1a6d1b802b3980162ba9af356bbe98f4f2c488927fed5b90f4d853d82cd896e7",
+    "77ffe6d45e22202740a40922e65810804878e965f01a39441eef301dea6991cd",
+    "38823b0df03c0f878d251e0d3dd8b3c730ef065bb0bee9b34e17904e1d149960"
+  ],
+  "wires": [
+    "{\"commit\":\"1111111111111111111111111111111111111111\",\"path\":\"docs/a.txt\",\"source_blob\":\"6ef9325846fb3a0992fc1e061ad678f3b42c6e37\",\"source_sha256\":\"4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99\",\"source_bytes\":17000,\"segment_count\":2,\"controller_coverage\":\"COMPLETE_VERIFIED\",\"model_coverage\":\"EXCERPTS_ONLY\",\"search_semantics\":\"CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE\",\"searches\":[{\"query\":\"alpha\",\"matching_lines\":1,\"shown\":1,\"omitted\":0,\"selection\":\"LAST_MATCHING_LINES_IN_FILE_ORDER\",\"matches\":[{\"line\":1,\"column\":1,\"excerpt_start_column\":1,\"excerpt\":\"alpha shared proof\",\"excerpt_truncated\":false,\"start_byte\":0,\"end_byte\":18,\"pages\":[0]}]},{\"query\":\"ABSENT_A\",\"matching_lines\":0,\"shown\":0,\"omitted\":0,\"selection\":\"LAST_MATCHING_LINES_IN_FILE_ORDER\",\"matches\":[]}]}",
+    "{\"commit\":\"1111111111111111111111111111111111111111\",\"path\":\"evidence/b.txt\",\"source_blob\":\"6ef9325846fb3a0992fc1e061ad678f3b42c6e37\",\"source_sha256\":\"4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99\",\"source_bytes\":17000,\"segment_count\":2,\"controller_coverage\":\"COMPLETE_VERIFIED\",\"model_coverage\":\"EXCERPTS_ONLY\",\"search_semantics\":\"CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE\",\"searches\":[{\"query\":\"alpha\",\"matching_lines\":1,\"shown\":1,\"omitted\":0,\"selection\":\"LAST_MATCHING_LINES_IN_FILE_ORDER\",\"matches\":[{\"line\":1,\"column\":1,\"excerpt_start_column\":1,\"excerpt\":\"alpha shared proof\",\"excerpt_truncated\":false,\"start_byte\":0,\"end_byte\":18,\"pages\":[0]}]},{\"query\":\"ABSENT_B\",\"matching_lines\":0,\"shown\":0,\"omitted\":0,\"selection\":\"LAST_MATCHING_LINES_IN_FILE_ORDER\",\"matches\":[]}]}",
+    "{\"commit\":\"1111111111111111111111111111111111111111\",\"path\":\"brief.txt\",\"source_blob\":\"82111b85fcefb68ddc4f6411cb77e7bf31cecb0f\",\"source_sha256\":\"675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010\",\"source_bytes\":80,\"segment_count\":1,\"controller_coverage\":\"COMPLETE_VERIFIED\",\"model_coverage\":\"EXCERPTS_ONLY\",\"search_semantics\":\"CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE\",\"searches\":[{\"query\":\"gamma\",\"matching_lines\":1,\"shown\":1,\"omitted\":0,\"selection\":\"LAST_MATCHING_LINES_IN_FILE_ORDER\",\"matches\":[{\"line\":1,\"column\":1,\"excerpt_start_column\":1,\"excerpt\":\"gamma unique proof\",\"excerpt_truncated\":false,\"start_byte\":0,\"end_byte\":18,\"pages\":[0]}]},{\"query\":\"ABSENT_C\",\"matching_lines\":0,\"shown\":0,\"omitted\":0,\"selection\":\"LAST_MATCHING_LINES_IN_FILE_ORDER\",\"matches\":[]}]}"
+  ],
+  "variations": [
+    {
+      "commit": "1111111111111111111111111111111111111111",
+      "path": "evidence/b.txt",
+      "source_blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+      "source_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99",
+      "source_bytes": 17000,
+      "segment_count": 2,
+      "controller_coverage": "COMPLETE_VERIFIED",
+      "model_coverage": "EXCERPTS_ONLY",
+      "search_semantics": "CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE",
+      "searches": [
+        {
+          "query": "alpha",
+          "matching_lines": 1,
+          "shown": 1,
+          "omitted": 0,
+          "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+          "matches": [
+            {
+              "line": 1,
+              "column": 1,
+              "excerpt_start_column": 1,
+              "excerpt": "alpha shared proof",
+              "excerpt_truncated": false,
+              "start_byte": 0,
+              "end_byte": 18,
+              "pages": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "query": "ABSENT_A",
+          "matching_lines": 0,
+          "shown": 0,
+          "omitted": 0,
+          "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+          "matches": []
+        }
+      ]
+    },
+    {
+      "commit": "1111111111111111111111111111111111111111",
+      "path": "evidence/b.txt",
+      "source_blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+      "source_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99",
+      "source_bytes": 17000,
+      "segment_count": 2,
+      "controller_coverage": "COMPLETE_VERIFIED",
+      "model_coverage": "EXCERPTS_ONLY",
+      "search_semantics": "CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE",
+      "searches": [
+        {
+          "query": "ABSENT_B",
+          "matching_lines": 0,
+          "shown": 0,
+          "omitted": 0,
+          "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+          "matches": []
+        },
+        {
+          "query": "alpha",
+          "matching_lines": 1,
+          "shown": 1,
+          "omitted": 0,
+          "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+          "matches": [
+            {
+              "line": 1,
+              "column": 1,
+              "excerpt_start_column": 1,
+              "excerpt": "alpha shared proof",
+              "excerpt_truncated": false,
+              "start_byte": 0,
+              "end_byte": 18,
+              "pages": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_comparison": {
+    "nominal": 3,
+    "false_zero": "RESULT_VS_PAGES"
+  },
+  "false_zero": {
+    "commit": "1111111111111111111111111111111111111111",
+    "path": "evidence/b.txt",
+    "source_blob": "6ef9325846fb3a0992fc1e061ad678f3b42c6e37",
+    "source_sha256": "4a07d98e74145d5ff84bf07de9e7c02cb164b4b18dd1a869daee2439c3ed2c99",
+    "source_bytes": 17000,
+    "segment_count": 2,
+    "controller_coverage": "COMPLETE_VERIFIED",
+    "model_coverage": "EXCERPTS_ONLY",
+    "search_semantics": "CASE_SENSITIVE_LITERAL_FIRST_MATCH_PER_LINE",
+    "searches": [
+      {
+        "query": "alpha",
+        "matching_lines": 0,
+        "shown": 0,
+        "omitted": 0,
+        "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+        "matches": []
+      },
+      {
+        "query": "ABSENT_B",
+        "matching_lines": 0,
+        "shown": 0,
+        "omitted": 0,
+        "selection": "LAST_MATCHING_LINES_IN_FILE_ORDER",
+        "matches": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+D04-v1 | DEV SYNTHETIC | 2026-12-17 10:19 UTC
+Execution receipt generated from the two commands' observed outputs.
+Full unedited stdout files: producer-output.json, consumer-output.json.
+Inputs delivered in memory over stdin (--source-stdin). No checkout,
+installation, network transport, server or device exercised by the tests.
+
+python3 -ISB -c <exact producer.py> --source-stdin
+Python 3.12.16; exit=0
+node --disable-warning=ExperimentalWarning --input-type=module -e <exact consumer.mjs> -- --source-stdin
+Node v24.24.0; exit=0
+
+File | SHA-256 | bytes | Git blob SHA-1
+producer.py 775d8815cd0a9e26479f2f95502b73a719c4cc687682a2aea7c440a07d81e5ef 7229 33ca59b2c7e771a1d296a920304108f823aa0756
+consumer.mjs 22365ca8014371be6759c1740d09d5e79234d1e1091b8bd776d22781e9992851 9485 291bc1935c31d0a5031d6fab5624d4e27f512cb3
+producer-output.json 72bcbbd641f82dde6f9735da55ce3357a3c4c7d93ff92746deb33d7232e60e37 7727 55c8921364e9320654301ccce9839a388cf63322
+consumer-output.json b570000daa673294a2120eedb1af1b974641e58ded563ac250452393311e7b9c 1629 110ef80410c3539bf450447b9aa5b4063e723158
+wire-a.json 5c6fad84e11384dc839cede8ce67d651ff856a22ac376e2bab2e2f5777b34185 792 077f238ac1772e3e01c20982914a3ee54a64b377
+wire-b.json bbb367d676dc2c42d0d19d0cb87b9b066cbd457db5185b7a7f75cf6a6e17c01d 796 8b44490b4409dae40e108c97d3b7b4174611d2c6
+wire-c.json 3de7f711bf3e91aa0dfe69cf7a2ca6e4d1d9bd280918af23287b337410c6256e 788 84ef64368dbf81dac03f081d5e19be7fb2fbedab

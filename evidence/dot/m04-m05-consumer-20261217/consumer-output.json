@@ -1,0 +1,87 @@
+{
+  "node": "v24.24.0",
+  "pins": {
+    "m05-consultation-summary.ts": "3731b4306767f8c4592f65c8c0a6f54d77aedb56",
+    "m05-consultation-core.ts": "3199bb1029367c2a2d446aaf3c827e304f358c06"
+  },
+  "nominal": [
+    [
+      "docs/a.txt",
+      "5c6fad84e11384dc839cede8ce67d651ff856a22ac376e2bab2e2f5777b34185",
+      [
+        "alpha",
+        "ABSENT_A"
+      ],
+      true
+    ],
+    [
+      "evidence/b.txt",
+      "bbb367d676dc2c42d0d19d0cb87b9b066cbd457db5185b7a7f75cf6a6e17c01d",
+      [
+        "alpha",
+        "ABSENT_B"
+      ],
+      true
+    ],
+    [
+      "brief.txt",
+      "3de7f711bf3e91aa0dfe69cf7a2ca6e4d1d9bd280918af23287b337410c6256e",
+      [
+        "gamma",
+        "ABSENT_C"
+      ],
+      true
+    ]
+  ],
+  "negatives": [
+    [
+      "A_on_B",
+      [
+        "alpha",
+        "ABSENT_A"
+      ],
+      "shape_accepted",
+      "request_bound_refused"
+    ],
+    [
+      "B_reordered",
+      [
+        "ABSENT_B",
+        "alpha"
+      ],
+      "shape_accepted",
+      "request_bound_refused"
+    ],
+    [
+      "false_zero",
+      "shape_and_request_match",
+      "producer_page_comparison_refused"
+    ]
+  ],
+  "checks": [
+    "extension_raw_detail_refused",
+    "inconsistent_geometry_raw_detail_refused",
+    "status_scope_mismatch_unavailable",
+    "response_401_clears_detail",
+    "document_refused_unavailable"
+  ],
+  "fakeRequests": 8,
+  "events": [
+    "loading",
+    "ready",
+    "loading",
+    "ready",
+    "loading",
+    "ready",
+    "loading",
+    "ready",
+    "loading",
+    "unavailable",
+    "loading",
+    "ready",
+    "loading",
+    "signed-out",
+    "loading",
+    "unavailable"
+  ]
+}
