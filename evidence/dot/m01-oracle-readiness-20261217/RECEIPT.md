@@ -12,6 +12,12 @@
 | OCI en transition | Attendre un état stable ; pas de geste sur l’instance. Les observations contradictoires se réconcilient avant tout effet. |
 | Refus effectif de l’action demandée | Arrêt de cette action. Ni Mac ni console n’autorisent à répéter ailleurs une action refusée. Aucun élargissement de droit. |
 
+### Si l’OWNER est déjà dans son terminal Ubuntu sur Oracle
+
+1. Depuis cette session ouverte sous le compte habituel non privilégié, vérifier seulement `hostname` : il doit correspondre à la VM JARVIS (`quant-p0-targer`), pas au Mac. Si le connecteur y tourne déjà, ne pas lancer de doublon.
+2. Pour **relancer le connecteur existant** s’il est arrêté : `npx @wonderwhy-er/desktop-commander@latest remote`, sans `sudo`. Attendre `Device ready` et laisser ce terminal ouvert. Pas de redémarrage de la VM, pas de réassociation, de nouvelle clé ni de droits supplémentaires. Si `npx` est absent, si une nouvelle association est demandée ou si le démarrage échoue, s’arrêter et transmettre uniquement le message expurgé, jamais de code ou de secret.
+3. Preuves du geste déjà réussi : [relance OWNER et lecture Oracle constatée le 14 à 00:46:57 UTC](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7683900733), puis [signalement de relance le 16](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7775767514) suivi d’une [lecture effective à 15:28:34 UTC](https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7776163877). Le [guide Desktop Commander](https://desktopcommander.app/help/devices/connect-computer) confirme l’indication d’état et le terminal à garder ouvert. Cela rétablit éventuellement le transport, jamais les autorisations propres à C1.
+
 ### Preuves réutilisables et limites
 
 - [Accès direct historique](https://github.com/fahimahmedb/JARVIS/blob/f4c015a33d55eaba33e0dae5d721d2738740f29a/evidence/oracle/reuse/DIRECT_ACCESS_20261212.md#L2-L5) : Oracle a été ciblé comme appareil distinct après confirmation OWNER. Pas un passage par le Mac ni une preuve de droit permanent.
