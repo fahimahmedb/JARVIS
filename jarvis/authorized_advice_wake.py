@@ -15,7 +15,9 @@ import time
 
 from dev.m04.bound_advice_checkpoint import private_checkpoint_bytes
 from dev.m04.bound_tool_advice import MODE, hex64, prepare_with_summary, seal_from_committed
-from .authorized_advice_readback import _PINS_STAGING, _advice_epoch_is_current
+from .authorized_advice_readback import (
+    TEXTUAL_ADVICE_POLICY, _PINS_STAGING, _advice_epoch_is_current, check_textual_advice_scope,
+)
 from .authorized_documents import AuthorizedDocuments, validate_receipt, validate_row
 from .core import Refusal, canonical, digest
 from .model import strict_json
@@ -134,12 +136,7 @@ class AdviceWake:
         if (self._active or type(supervisor) is not Supervisor
                 or type(controller) is not AuthorizedDocuments):
             raise Refusal("INVALID_DOCUMENT_COMPANION_RUNTIME")
-        if self._textual_request_sha256 is not None:
-            request = strict_json(controller._request_wire)
-            if (controller.request_sha256 != self._textual_request_sha256
-                    or request["repository"] != "fixture/l06-advice"
-                    or request["owner"] != "fixture-owner" or request["recipient"] != "fixture-recipient"):
-                raise Refusal("DOCUMENT_COMPANION_PROFILE_SUBJECT_MISMATCH")
+        check_textual_advice_scope(controller,self._textual_request_sha256)
         self._active = True
         self._prepared = None
         try:
@@ -196,4 +193,8 @@ class AdviceWake:
                                       verified_result=receipt["result"],may_seal=permitted)
             pins["trusted_companion_sha256"]=sealed["companion_sha256"]
             body=private_checkpoint_bytes(sealed,**pins,may_checkpoint=permitted)
+            # Version only the private companion lineage. Existing default
+            # checkpoints and the signed native receipt stay byte-identical.
+            if self._textual_request_sha256 is not None:
+                pins["trusted_textual_policy"] = TEXTUAL_ADVICE_POLICY
             _commit_private_pair(store,self._directory,body,pins,permitted)

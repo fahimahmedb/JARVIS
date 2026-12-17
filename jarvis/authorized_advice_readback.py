@@ -26,6 +26,19 @@ COUNT_ONLY = "COUNT_ONLY"
 _NO_RESULT = "DOCUMENT_RESULT_NOT_AVAILABLE"
 _MAX_PINS = 4096
 _PINS_STAGING = "controller-pins.pending"
+# Rule lineage for the optional fixture-only textual evidence. Keep this
+# separate from the signed native receipt and from default marker evidence.
+TEXTUAL_ADVICE_POLICY = "ad446375f3be52e7cd0c94e1799bcc3f653b43fa"
+
+
+def check_textual_advice_scope(controller, textual_evidence_request_sha256):
+    if textual_evidence_request_sha256 is not None:
+        request = strict_json(controller._request_wire)
+        if (not hex64(textual_evidence_request_sha256)
+                or controller.request_sha256 != textual_evidence_request_sha256
+                or request["repository"] != "fixture/l06-advice"
+                or request["owner"] != "fixture-owner" or request["recipient"] != "fixture-recipient"):
+            raise Refusal("DOCUMENT_COMPANION_PROFILE_SUBJECT_MISMATCH")
 
 
 @dataclass(frozen=True)
@@ -103,7 +116,7 @@ def _advice_epoch_is_current(fence_store, task_id, generation, project):
 
 
 def advice_for_current(controller, view_store, fence_store, *, signed_read, current_readback,
-                       checkpoint_dir, may_release):
+                       checkpoint_dir, may_release, textual_evidence_request_sha256=None):
     """Use private V2 bytes only on the current, independently verified attempt.
 
     current_readback is the already-obtained M03 public shape. Recheck it using
@@ -121,6 +134,9 @@ def advice_for_current(controller, view_store, fence_store, *, signed_read, curr
         raise Refusal(_NO_RESULT)
     controller.assert_store(fence_store)
     controller.assert_store(view_store)
+    # This is the server's previously admitted fixture profile, never a
+    # read-wire field or the sidecar's own claim to a newer rule.
+    check_textual_advice_scope(controller,textual_evidence_request_sha256)
 
     def alive():
         try:
@@ -181,7 +197,14 @@ def advice_for_current(controller, view_store, fence_store, *, signed_read, curr
     projected = select = version = None
     try:
         raw, side = _checkpoint(checkpoint_dir)
-        if (set(side) != {*facts, "trusted_companion_sha256"}
+        expected = {*facts, "trusted_companion_sha256"}
+        if textual_evidence_request_sha256 is not None:
+            expected.add("trusted_textual_policy")
+            if side.get("trusted_textual_policy") != TEXTUAL_ADVICE_POLICY:
+                raise Refusal("DOCUMENT_COMPANION_POLICY_SUPERSEDED")
+        # No guessing which rule produced an unlabelled checkpoint. The
+        # default path also can't adopt one tagged for the textual profile.
+        if (set(side) != expected
                 or any(canonical(side[k]) != canonical(v) for k,v in facts.items())
                 or not hex64(side["trusted_companion_sha256"])):
             raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_SCOPE")
@@ -222,6 +245,7 @@ class AdviceBasis:
     _companion: str
     _wire_sha256: str
     _authority_revision: int
+    _textual_request: str | None
 
 
 def _advice_scope(controller):
@@ -229,7 +253,8 @@ def _advice_scope(controller):
 
 
 def capture_advice_basis(controller, view_store, fence_store, *, authority_revision,
-                         signed_read, current_readback, checkpoint_dir, may_release):
+                         signed_read, current_readback, checkpoint_dir, may_release,
+                         textual_evidence_request_sha256=None):
     """Capture pins for verified advice while the caller holds a live fence.
 
     The caller must close that fence *before* doing the optional calculation.
@@ -240,16 +265,17 @@ def capture_advice_basis(controller, view_store, fence_store, *, authority_revis
         raise Refusal(_NO_RESULT)
     result = advice_for_current(controller,view_store,fence_store,signed_read=signed_read,
                                 current_readback=current_readback,checkpoint_dir=checkpoint_dir,
-                                may_release=may_release)
+                                may_release=may_release,textual_evidence_request_sha256=textual_evidence_request_sha256)
     if result.status != BOUND:
         return None
     return AdviceBasis(fence_store._scope_tx_cookie,fence_store._scope_identity,
                        _advice_scope(controller),result.readback["receipt_sha256"],
-                       result.version,digest(signed_read),authority_revision)
+                       result.version,digest(signed_read),authority_revision,textual_evidence_request_sha256)
 
 
 def revalidate_advice_basis(basis, controller, view_store, fence_store, *, authority_revision,
-                            signed_read, current_readback, checkpoint_dir, may_release):
+                            signed_read, current_readback, checkpoint_dir, may_release,
+                            textual_evidence_request_sha256=None):
     """Revalidate the same subject and advice in a *fresh* release fence.
 
     Missing/revoked current read authority is still refused. If the signed
@@ -264,10 +290,11 @@ def revalidate_advice_basis(basis, controller, view_store, fence_store, *, autho
         raise Refusal(_NO_RESULT)
     result = advice_for_current(controller,view_store,fence_store,signed_read=signed_read,
                                 current_readback=current_readback,checkpoint_dir=checkpoint_dir,
-                                may_release=may_release)
+                                may_release=may_release,textual_evidence_request_sha256=textual_evidence_request_sha256)
     if result.readback["receipt_sha256"] != basis._receipt:
         raise Refusal(_NO_RESULT)
     if (result.status != BOUND or result.version != basis._companion
-            or authority_revision != basis._authority_revision or digest(signed_read) != basis._wire_sha256):
+            or authority_revision != basis._authority_revision or digest(signed_read) != basis._wire_sha256
+            or textual_evidence_request_sha256 != basis._textual_request):
         return AdviceReadback(result.readback,None,COUNT_ONLY,None,None)
     return result

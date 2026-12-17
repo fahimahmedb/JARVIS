@@ -32,6 +32,10 @@ def marker_free(root, *, mode):
     ship=[HEADINGS["DELIVERY"],*[f"- \x60{k}\x60 : déclaré livré dans le lot." for k in REQUIREMENTS]]
     pos=[HEADINGS["TEST"],"Run: independent_good","tests/test_l06_doc.py::test_git_source PASSED"]
     neg=[HEADINGS["TEST"],"Run: independent_bad","tests/test_l06_doc.py::test_git_source FAILED"]
+    if mode=="relabelled":
+        records=["tests/test_l06_doc.py::test_"+name.replace(".","_")+" PASSED" for name in REQUIREMENTS]
+        pos=[HEADINGS["TEST"],"Run: original_archive",*records]
+        neg=[HEADINGS["TEST"],"Run: copied_archive",*reversed(records)]
     for path,rows in ((SFD,plan),(DELIVERY,ship),(LOG,pos),(CHALLENGE,neg)):
         text=("\n".join(rows)+"\n\n").encode()
         target=SIZES[PATHS.index(path)]
@@ -40,12 +44,12 @@ def marker_free(root, *, mode):
     assert sum(map(len,raw.values()))==696062 and all(PREFIX not in v for v in raw.values())
     repo,commit,rows=_prepare(root,raw)
     return repo,dict(owner="fixture-owner",recipient="fixture-recipient",commit=commit,
-         repository="fixture/l06-advice" if mode=="scoped" else "fixture/other-profile",
+         repository="fixture/l06-advice" if mode in {"scoped","relabelled"} else "fixture/other-profile",
          files=[dict(path=x["path"],blob_oid=x["blob_oid"],sha256=x["sha256"],terms=list(terms))
                 for x,terms in zip(rows,TERMS,strict=True)]),tuple(map(len,raw.values()))
 
 
-def read_subject(root):
+def read_subject(root,pin=None):
     state=result(root)
     assert not Path(state["checkout"]).exists()
     def no_source(*_):
@@ -58,15 +62,17 @@ def read_subject(root):
         with fence.tx():
             live=ctrl.read_result(view,wire)
             answer=advice_for_current(ctrl,view,fence,signed_read=wire,current_readback=live,
-                                       checkpoint_dir=root,may_release=lambda:True)
+                                       checkpoint_dir=root,may_release=lambda:True,
+                                       textual_evidence_request_sha256=pin)
             facts=[]
+            test=None
             if answer.advice is not None:
                 item=next(x for x in answer.advice["outils"] if x["outil"]=="git.source")
                 for ref in item["test"]["sources"]:
                     got=answer.resolve(ref["source"],ref["ligne"])
                     assert got["outil"]=="git.source"
                     facts.append(got["constat"])
-                assert item["test"]["etat"]=="RESULTATS_CONTRADICTOIRES"
+                test=item["test"]
             else:
                 assert answer.resolve is None and answer.version is None
             receipt=live["receipt_sha256"]
@@ -74,7 +80,7 @@ def read_subject(root):
     assert db.read_bytes()==before
     print(canonical(dict(status=answer.status,counts=counts,receipt_sha256=receipt,
                          decision=answer.advice["decision"] if answer.advice else None,
-                         case_evidence=sorted(facts))))
+                         case_evidence=sorted(facts),test=test)))
 
 
 def run(root,mode,pin=None):
@@ -127,7 +133,7 @@ class NativeTextualSelectionTest(unittest.TestCase):
         saved=strict_json(rr[0]["evidence"])
         shutil.rmtree(state["checkout"])
         fixture.private_write(root/"read-wire",wire)
-        out=run(root,"read")
+        out=run(root,"read",pin)
         self.assertEqual(out.returncode,0,out.stderr.decode())
         answer=strict_json(out.stdout)
         self.assertEqual(answer["receipt_sha256"],saved["receipt_sha256"])
@@ -141,6 +147,11 @@ class NativeTextualSelectionTest(unittest.TestCase):
         self.assertEqual(candidate["status"],BOUND)
         self.assertEqual(candidate["case_evidence"],["FAIL","PASS"])
         self.assertEqual(candidate["decision"],"ABSTENTION_SUR_PREUVES_CONTRADICTOIRES")
+        unconfigured=run(chosen,"read")
+        self.assertEqual(unconfigured.returncode,0,unconfigured.stderr.decode())
+        downgraded=strict_json(unconfigured.stdout)
+        self.assertEqual((downgraded["status"],downgraded["receipt_sha256"],downgraded["counts"]),
+                         (COUNT_ONLY,candidate["receipt_sha256"],candidate["counts"]))
 
         default,s,w,_pin=self.prepare("default")
         previous=self.wake_and_read(default,s,w,None)
@@ -166,7 +177,7 @@ if __name__=="__main__":
             if mode=="wake":
                 child_wake(root,textual_evidence_request_sha256=sys.argv[3] if len(sys.argv)==4 else None)
             elif mode=="read":
-                read_subject(root)
+                read_subject(root,sys.argv[3] if len(sys.argv)==4 else None)
             else:
                 raise ValueError(mode)
         except Refusal as exc:
