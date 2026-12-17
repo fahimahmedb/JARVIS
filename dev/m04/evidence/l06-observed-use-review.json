@@ -1,0 +1,59 @@
+{
+  "nature": "REVUE_DE_PREUVES_ARCHIVEES_PAS_ETAT_COURANT",
+  "date_des_preuves": "2026-12-17",
+  "dossier_fictif": {
+    "lecture_oracle_apres_coupure_du_producteur": true,
+    "relecture_signee_du_recu": true,
+    "avis": "Suspendre la conclusion sur git.source : les résultats de test consignés ne concordent pas.",
+    "vue_https_authentifiee_en_boucle_locale": true,
+    "note": "La citation est un fait de la fixture, pas un échec observé de git.source sur Oracle."
+  },
+  "canari_modele_independant": "Un outil de test en mémoire, hors mission documentaire.",
+  "note_historique_distincte": [
+    {
+      "outil": "git.manifest",
+      "exigence": "SPECIFIE",
+      "livraison": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+      "recette_historique": "POSITIF_ARCHIVE",
+      "renvoi_note_historique": "R02"
+    },
+    {
+      "outil": "git.source",
+      "exigence": "SPECIFIE",
+      "livraison": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+      "recette_historique": "POSITIF_ARCHIVE",
+      "renvoi_note_historique": "R02"
+    },
+    {
+      "outil": "python.syntax",
+      "exigence": "SPECIFIE",
+      "livraison": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+      "recette_historique": "POSITIF_ARCHIVE",
+      "renvoi_note_historique": "R02"
+    },
+    {
+      "outil": "task.verify",
+      "exigence": "SPECIFIE",
+      "livraison": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+      "recette_historique": "POSITIF_ARCHIVE",
+      "renvoi_note_historique": "R02"
+    },
+    {
+      "outil": "project.status",
+      "exigence": "SPECIFIE",
+      "livraison": "DECLAREE_DANS_LE_DOSSIER_DU_LOT",
+      "recette_historique": "POSITIF_ARCHIVE",
+      "renvoi_note_historique": "R02"
+    }
+  ],
+  "usage_natif_sur_une_demande_reelle": {
+    "git.manifest": "NON_ETABLI",
+    "git.source": "NON_ETABLI",
+    "python.syntax": "NON_ETABLI",
+    "task.verify": "NON_ETABLI",
+    "project.status": "NON_ETABLI"
+  },
+  "independance_apres_derniere_deconnexion_ou_redemarrage": "NON_ETABLIE",
+  "remise_iphone": "NON_OBSERVEE_DANS_CES_PREUVES",
+  "prochaine_observation": "Sur l’essai déjà convenu, constater que le destinataire retrouve le même avis sous droit sur son iPhone. Cela vérifierait la remise, pas l’usage des cinq outils sur des pièces réelles."
+}
