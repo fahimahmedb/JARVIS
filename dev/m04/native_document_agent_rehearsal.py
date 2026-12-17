@@ -49,6 +49,14 @@ class SimulatedProvider:
         self.posts=[]
         self.final=None
 
+    def answer_from_returned_page(self,page):
+        found=[(i,m) for i,line in enumerate(page["text"].split("\n"),1)
+               if (m:=re.fullmatch(r"VERIFIE=([0-9]) TEMOIN=([a-f0-9]{32})",line))]
+        require(len(found)==1)
+        line,m=found[0]
+        return canonical(dict(passed=(3 if self.stale_count else int(m[1])),witness=m[2],path=page["path"],
+                                  line=line,source_sha256=page["source_sha256"]))
+
     def send(self, req):
         import httpx
         require(str(req.url)==BASE+"/chat/completions" and req.method=="POST"
@@ -79,12 +87,7 @@ class SimulatedProvider:
             require(page["commit"]==self.selection["commit"] and page["path"]==self.selection["path"]
                     and page["index"]==0 and page["start"]==0
                     and digest(page["text"].encode())==page["source_sha256"])
-            found=[(i,m) for i,line in enumerate(page["text"].split("\n"),1)
-                   if (m:=re.fullmatch(r"VERIFIE=([0-9]) TEMOIN=([a-f0-9]{32})",line))]
-            require(len(found)==1)
-            line,m=found[0]
-            self.final=canonical(dict(passed=(3 if self.stale_count else int(m[1])),witness=m[2],path=page["path"],
-                                      line=line,source_sha256=page["source_sha256"]))
+            self.final=self.answer_from_returned_page(page)
             msg={"role":"assistant","content":self.final}
             reason="stop"
         self.posts.append(body)  # process-local diagnostic; never serialize private transcripts
@@ -93,8 +96,29 @@ class SimulatedProvider:
             "usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}})
 
 
-def scenario(native, agent_class, case, scope, *, stale_count=False):
+def make_fixture_agent(agent_class, provider):
     import httpx
+    class FixtureAgent(agent_class):
+        def _create_openai_client(self,kwargs,*,reason,shared):
+            require(reason in ("agent_init","chat_completion_request")
+                    and str(kwargs.get("base_url","")).rstrip("/")==BASE and kwargs.get("api_key")==KEY)
+            cli=httpx.Client(transport=httpx.MockTransport(provider.send),trust_env=False,follow_redirects=False)
+            try:
+                return super()._create_openai_client({**kwargs,"http_client":cli,"max_retries":0},
+                                                     reason=reason,shared=shared)
+            except BaseException:
+                cli.close()
+                raise
+    agent=FixtureAgent(base_url=BASE,api_key=KEY,provider="custom",api_mode="chat_completions",
+        model=ALIAS,max_iterations=2,max_tokens=256,run_budget_seconds=60,
+        enabled_toolsets=[TOOLSET],skip_context_files=True,load_soul_identity=False,
+        skip_memory=True,skip_background_review=True,save_trajectories=False,quiet_mode=True,
+        fallback_model={},credential_pool=None,checkpoints_enabled=False,session_id="m04-"+secrets.token_hex(12))
+    require(agent.valid_tool_names=={TOOL_NAME} and agent._disable_streaming is True and not agent._fallback_chain)
+    return agent
+
+
+def scenario(native, agent_class, case, scope, *, stale_count=False):
     raw=case.bytes()
     sha=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest()
     call=case.expected_call()
@@ -108,26 +132,10 @@ def scenario(native, agent_class, case, scope, *, stale_count=False):
         require(active_grant is grant and path==selection["path"] and len(provider.posts)==1 and not consumed)
         consumed.append(path)
         return pinned_document_from_bytes(grant,path,sha,raw)
-    class FixtureAgent(agent_class):
-        def _create_openai_client(self,kwargs,*,reason,shared):
-            require(reason in ("agent_init","chat_completion_request")
-                    and str(kwargs.get("base_url","")).rstrip("/")==BASE and kwargs.get("api_key")==KEY)
-            cli=httpx.Client(transport=httpx.MockTransport(provider.send),trust_env=False,follow_redirects=False)
-            try:
-                return super()._create_openai_client({**kwargs,"http_client":cli,"max_retries":0},
-                                                     reason=reason,shared=shared)
-            except BaseException:
-                cli.close()
-                raise
     agent=None
     with bind_document_tool(native,scope=str(scope),grant=grant,reader=reader,is_running=lambda:True):
         try:
-            agent=FixtureAgent(base_url=BASE,api_key=KEY,provider="custom",api_mode="chat_completions",
-                model=ALIAS,max_iterations=2,max_tokens=256,run_budget_seconds=60,
-                enabled_toolsets=[TOOLSET],skip_context_files=True,load_soul_identity=False,
-                skip_memory=True,skip_background_review=True,save_trajectories=False,quiet_mode=True,
-                fallback_model={},credential_pool=None,checkpoints_enabled=False,session_id="m04-"+secrets.token_hex(12))
-            require(agent.valid_tool_names=={TOOL_NAME} and agent._disable_streaming is True and not agent._fallback_chain)
+            agent=make_fixture_agent(agent_class,provider)
             result=agent.run_conversation(prompt,conversation_history=[])
             require(len(provider.posts)==2 and len(consumed)==1 and result.get("completed") is True
                     and result.get("api_calls")==2 and result.get("final_response")==provider.final
@@ -150,7 +158,14 @@ def main(argv=None):
     p.add_argument("--hermes-src",required=True)
     p.add_argument("--private-work-dir",required=True,help="existing private disposable directory")
     p.add_argument("--check-fixture-attempt",action="store_true",help="also bind a new synthetic attempt to a local fixture ticket")
+    p.add_argument("--historical-redacted-receipt",help="optional exact M03 redacted report, no original dossier")
     args=p.parse_args(argv)
+    derived_raw=None
+    if args.historical_redacted_receipt:
+        from dev.m04.l06_review_answer import read_bounded
+        from dev.m04.derived_receipt_agent import counters_from_receipt
+        derived_raw=read_bounded(args.historical_redacted_receipt)
+        counters_from_receipt(derived_raw)
     upstream=Path(args.hermes_src).resolve(strict=True)
     work=Path(args.private_work_dir).resolve(strict=True)
     require(work.is_dir() and work.stat().st_uid==os.getuid() and work.stat().st_mode & 0o077==0)
@@ -178,6 +193,10 @@ def main(argv=None):
                     require(native.registry.get_entry(TOOL_NAME,scope=str(negative_scope)) is None)
                 else:
                     raise RuntimeError("stale answer accepted")
+                derived=None
+                if derived_raw is not None:
+                    from dev.m04.derived_receipt_agent import run_derived_receipt
+                    derived=run_derived_receipt(native,AIAgent,home/"scope-historical-redacted",derived_raw)
                 binding=None
                 if args.check_fixture_attempt:
                     from dev.m04.scoped_document_attempt import check,run_document_attempt
@@ -193,7 +212,8 @@ def main(argv=None):
             os.chdir(old)
     print(canonical(dict(scope="LOCAL_ACTUAL_HERMES_WITH_DOCUMENT_TOOL_AND_MOCK_PROVIDER",
                          hermes_source_revision=UPSTREAM,observed=rows,stale_count_rejected_after_two_turns=True,real_model_calls=0,
-                         oracle_used=False,real_source_used=False,service_used=False,fixture_attempt=binding)))
+                         oracle_used=False,original_dossier_used=False,service_used=False,fixture_attempt=binding,
+                         redacted_historical_receipt=derived)))
     return 0
 
 
