@@ -1,0 +1,34 @@
+{
+  "both_7_19_3_3_3": true,
+  "cases": {
+    "one_archived_failure": {
+      "body_git_blob": "9bf67b405ff8cf295dde17ca47351c7c0986bd65",
+      "m02_prior_rule": "RULE_NOT_DETERMINATE",
+      "m02_wire_calls": 0,
+      "native_wake": "EXITED",
+      "observation": "FAIL",
+      "one_attempt": true,
+      "one_lease": true,
+      "reference_type": "TEST",
+      "sources_removed_before_read": true,
+      "store_unchanged": true
+    },
+    "one_archived_test_missing": {
+      "body_git_blob": "a36de604bdd51158d4ba9abae0774d3e3c33e2e7",
+      "m02_prior_rule": "RULE_NOT_DETERMINATE",
+      "m02_wire_calls": 0,
+      "native_wake": "EXITED",
+      "observation": "SPECIFIE",
+      "one_attempt": true,
+      "one_lease": true,
+      "reference_type": "PLAN",
+      "sources_removed_before_read": true,
+      "store_unchanged": true
+    }
+  },
+  "matched_m05_bytes": true,
+  "model_calls": 0,
+  "real_gateway_or_device": false,
+  "scope": "ISOLATED_DEV_TRUE_WAKE_SIGNED_READBACK_AND_TWO_NEW_VIEW_CLASSES",
+  "service_deployed": false
+}
