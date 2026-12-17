@@ -1,0 +1,63 @@
+{
+  "schema": "JARVIS-M05-NATIVE-BROWSER-BRIDGE-DEV/1",
+  "previous_candidate": "0b41f41ca79d740bf32ba8cd4c7739b84816dafa",
+  "runtime_inputs": {
+    "hermes_provider_and_binding": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "jarvis_reader": "d9d57a2b7a1a86dd0b8b6b1ede50b096cd18331e",
+    "historical_test_probe": "276b565b0a62bccc9672f043a4131dbd591794af",
+    "git_blobs": {
+      "jarvis/__main__.py": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b",
+      "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+      "jarvis/authorized_document_reader.py": "930109390fbbea2bb7d244dde6ab0b6a0ab7adbb",
+      "jarvis/authorized_documents.py": "0b670134b234859a57bc097e5828329d224c9a21",
+      "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+      "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+      "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+      "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+      "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f",
+      "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+      "dev/m04/git_document_fixture.py": "e6a48aeb836542518b2929831b5cb5eafb19e7ee",
+      "tests/test_m03_authorized_documents.py": "08b2bfee838cda0d29a683d85cba54ddbf59b642",
+      "dev/m05/mobile_readback_response.py": "fc3a808858284451b6722cd4bb9427c0da970799",
+      "dev/m05/lease-readback/render_lease_document_check.py": "0df0ba972d327a0a3b94cc31602529face4da2aa",
+      "dev/m05/lease-readback/native_release.py": "cc66fa5029b8973f88211dc3fa2dd65f94645be1",
+      "dev/m05/lease-readback/test_native_release.py": "3e4cd7fd0dcb8ecddba38c810f29bfcbd9f50cf3",
+      "auth-source/plugins/dashboard_auth/basic/__init__.py": "5e430a38fb680b2d18b9e849af1c408bccadb51e",
+      "auth-source/plugins/dashboard_auth/_shared.py": "fbdeecb7005061120c9b47d875d0d121630423ca",
+      "auth-source/hermes_cli/web_server_boundary.py": "4cd1aee5a80170aa921783e00edf5d9dff870bd4",
+      "auth-source/hermes_cli/dashboard_auth/ws_tickets.py": "e7b1098c7308d431aa03309c071700dcdd9cd3b2",
+      "auth-source/hermes_cli/webapp_sign_in.py": "903e029f625e8b21d727a7b226fa4066090dc6b6",
+      "auth-source/hermes_cli/browser_credential.py": "c7580598b1ec49fc30ddb275d7307d40fcc3e178",
+      "auth-source/hermes_cli/dashboard_auth/cookies.py": "4e3bfee0f5e090f0f502ac2e079e9f633a1a6a5e",
+      "auth-source/m05_native_auth_probe.py": "2e156c59edcd8120d1926f12ed490cc3f361e304"
+    }
+  },
+  "pass": 6,
+  "fail": 0,
+  "skip": 0,
+  "time_seconds": 2.027,
+  "checks": [
+    "cookie_authentifie_natif_et_relecture_M03_signee_meme_destinataire_aucune_mutation",
+    "retrait_natif_apres_preparation_ne_restitue_rien",
+    "rotation_credential_browser_masque_meme_si_session_basic_valide",
+    "route_ou_grant_revoques_apres_preparation",
+    "autres_modes_auth_ne_fournissent_pas_identite_browser",
+    "un_seul_cadre_local"
+  ],
+  "logical_boundary": {
+    "native_provider_and_cookie_binding_functions": true,
+    "synthetic_request_and_home": true,
+    "registered_native_gateway_route": false,
+    "no_second_login_or_key": true,
+    "no_wait_under_store_writer_reservation": true
+  },
+  "unexercised": [
+    "route_privee",
+    "TLS_externe",
+    "auth_Middleware_entier",
+    "exclusivite_real_host_gate",
+    "Safari_iOS",
+    "production"
+  ],
+  "next": "Register only on an admitted route under the actual native auth mutation fence, attach the M01/M03 worker and verify private delivery. Do not reopen the consumed historical iPhone window."
+}
