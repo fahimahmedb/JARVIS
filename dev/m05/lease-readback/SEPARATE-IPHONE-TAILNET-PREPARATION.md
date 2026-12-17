@@ -1,0 +1,15 @@
+# M05 — Préparer un accès Tailscale séparé, sans ouvrir de fenêtre
+
+Cette préparation a reçu le feu vert pour un seul résultat fictif, quinze minutes au plus. **Aucun nœud créé, aucune route ouverte, aucune commande d’activation disponible à transmettre à ce stade.** Le nœud Oracle actuel garde ses protections, son daemon et sa configuration. Le lanceur 02 reste consommé.
+
+## Le point précis à régler dans le compte Tailscale
+
+La politique historique identifie l’iPhone et l’ancien nœud par leurs adresses exactes. Un deuxième nœud ne les hérite pas. Dans **Tailscale Admin Console → Access controls**, depuis le compte opérateur déjà autorisé, il faut pouvoir réserver `tag:jarvis-iphone-test` au futur nœud, n’autoriser que les adresses Tailscale exactes de l’iPhone vers le **TCP 443** de cette seule identité, et s’assurer qu’aucune règle cumulative, même ancienne, n’accorde d’autre accès au tag. [Fonctionnement officiel des règles cumulatives](https://tailscale.com/docs/features/access-control/grants/grants-explained). Rien ne justifie une modification de l’autorité de l’ancien nœud. Aucun identifiant, clé ni IP n’a à être renvoyé ; une confirmation de l’existence de cette politique dédiée suffit pour préparer l’étape suivante. Si une règle large s’applique déjà au tag, refuser l’essai au lieu de modifier les protections générales.
+
+Le binaire déjà installé sur Oracle ARM annonce le mode **userspace** et l’état mémoire éphémère `mem:` ([documentation](https://tailscale.com/docs/reference/tailscaled)). Ils constituent une option pour le futur lanceur, avec un répertoire à part et une socket de contrôle propre ; **les options ont été vérifiées, pas l’enrôlement**. L’ancien daemon ne doit jamais recevoir de commande d’écriture. Il reste à exercer le vrai passage du proxy privé vers la connexion native et le résultat de [la recette Oracle locale](ORACLE-ARM-SINGLE-RESULT-LOOPBACK.md), puis la fermeture des deux côtés. La visite Safari n’intervient qu’après vérification du lien depuis la vraie route.
+
+## Contrôle avant ouverture préparé hors réseau
+
+`detached_tailnet_guard.py` ne lance aucune commande : il exige les snapshots publics minimisés collectés par un futur lanceur depuis deux sockets locales différentes. Il refuse notamment l’ancien nœud, une répétition d’identité réseau, un nœud sans tag, un téléphone différent, une protection de l’ancien nœud non confirmée, une route déjà ouverte et tout filtre différent d’une seule règle pour l’iPhone sur HTTPS. Il ne s’agit pas d’un pare-feu ou d’une preuve d’admission ; si le futur lanceur ne peut pas lui fournir les **deux** représentations de la politique réellement appliquée, l’ouverture reste interdite.
+
+`python3 -B dev/m05/lease-readback/test_detached_tailnet_guard.py` : **17/17 contrôles synthétiques** exécutés sans connexion ni changement d’autorité. Ce contrôle ne déclenche pas l’essai, n’injecte aucun secret, ne replace ni l’authentification Hermes ni les tests d’accès effectif, et ne produit pas de lien. Aucun décompte des quinze minutes.
