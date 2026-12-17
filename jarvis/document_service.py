@@ -21,6 +21,7 @@ from .document_bundle_fixture import (
     D04_PROFILE_SHA256, current, encoded, hex_value, need, oid,
     prepare_profiled_fixture_document_bundle, verify_description,
 )
+from .document_observation_budget import ObservationAllowance
 from .memory import HEX64
 from .model import strict_json
 
@@ -37,6 +38,7 @@ class FixtureMission:
     resolve: object
     minimum_contents: int | None = None
     compare_all: bool = False
+    observation_allowance: ObservationAllowance | None = None
 
 
 def _check_profile():
@@ -186,6 +188,12 @@ def run_fixture_cycle(supervisor, mission):
         store, memories[mission.project], task_id=mission.task_id, expected_owner="supervisor-worker",
         resolve=mission.resolve, profile_bytes=encoded(m04.PROFILE))
     need(prepared._admission.authority == auth, "D04_STALE_ORDER")
+    allowance = mission.observation_allowance
+    if allowance is not None:
+        compatibility = prepared._admission.compatibility
+        need(type(allowance) is ObservationAllowance and type(compatibility) is bytes
+             and allowance.planned == strict_json(compatibility)["observations"]
+             and allowance.compatibility_sha256 == digest(compatibility), "D04_ALLOWANCE_CHANGED")
     attempt = _Attempt(prepared, mission)
     execution = store.run_once(owner="supervisor-worker", available=("local",),
                                _allowed_projects=tuple(memories), _required_task_id=mission.task_id,
@@ -224,6 +232,7 @@ class _Attempt:
         self.detail = {"status": "NOT_EXECUTED", "stage": "PLAN"}
         self.sources = {}
         self.reads = []
+        self.observation_attempts = 0
         self.reviewed = None
         self.rendered = None
         self.markup = None
@@ -248,6 +257,9 @@ class _Attempt:
     def _reader(self, grant, path):
         self.current()
         need(grant == self.admission.grant, "D04_SCOPE_CHANGED")
+        allowance = self.mission.observation_allowance
+        need(allowance is None or self.observation_attempts < allowance.planned, "D04_ALLOWANCE_SPENT")
+        self.observation_attempts += 1
         doc = self.admission.memory.read_document(grant, path)
         raw = "".join(s.text for s in doc.segments).encode("utf-8")
         need(self.sources.setdefault(path, raw) == raw and doc.sha256 == digest(raw),
@@ -278,7 +290,8 @@ class _Attempt:
             self.bound, auth, project=self.mission.project, task_id=lease["id"],
             expected_profiled_fence=fence, reader=self._reader)
         handoff, wires = m04.review_inputs(packet)
-        need(self.reads == [o["path"] for o in handoff["observations"]]
+        need(self.observation_attempts == len(self.reads)
+             and self.reads == [o["path"] for o in handoff["observations"]]
              and handoff["observed_read_count"] == len(self.reads)
              and handoff["envelope_sha256"] == self.mission.envelope_sha256,
              "D04_OBSERVATIONS_MISSING")

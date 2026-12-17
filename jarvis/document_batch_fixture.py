@@ -16,6 +16,7 @@ from .core import Store, Refusal, canonical, digest
 from .m06_review import ANCHOR
 from .document_bundle_fixture import current, need, verify_description
 from .document_findings_policy import Requirements
+from .document_observation_budget import ObservationBudget, plan_fixture_observations
 from .document_service import FixtureMission, read_fixture_receipt, verify_local_archive
 from .memory import GitMemory, HEX64
 from .model import DeterministicBackend, strict_json
@@ -28,7 +29,7 @@ BATCH_ARCHIVE_FIELDS = ANCHOR + ("archive_sha256", "review_sha256")
 class FixtureBatch:
     """Controller-owned; no queues reconstructed from a snapshot or retry loop."""
 
-    def __init__(self, supervisor, orders, *, requirements=()):
+    def __init__(self, supervisor, orders, *, requirements=(), observation_budget=None):
         need(type(supervisor) is Supervisor and type(supervisor.backend) is DeterministicBackend
              and type(supervisor.store) is Store and supervisor.store._created_here
              and all(type(m) is GitMemory for m in supervisor.memories), "BATCH_FIXTURE_ONLY")
@@ -39,11 +40,16 @@ class FixtureBatch:
         state = self._db.status()
         need(not state["tasks"] and not state["receipts"] and not state["global_stop"],
              "BATCH_FRESH_QUEUE_REQUIRED")
+        need(observation_budget is None or type(observation_budget) is ObservationBudget,
+             "BATCH_OBSERVATION_BUDGET")
+        self._budget = observation_budget
+        self._reserved_plans = {}
+        self._charged = {}
         self._catalog = tuple(supervisor.memories)
         self._projects = tuple(m.project for m in self._catalog)
         need(type(orders) is tuple and 1 <= len(orders) <= 200
              and all(type(o) is FixtureMission and o.project in self._projects
-                     and type(o.task_id) is str for o in orders), "BATCH_ORDERS")
+                     and type(o.task_id) is str and o.observation_allowance is None for o in orders), "BATCH_ORDERS")
         self._orders = {o.task_id: o for o in orders}
         need(len(self._orders) == len(orders), "BATCH_DUPLICATE_ORDER")
         # Read sets stay disjoint, even for an explicit result dependency.
@@ -73,6 +79,9 @@ class FixtureBatch:
                 claimed_paths.update(paths)
                 roots.add(ident)
                 query_terms[ident] = frozenset(q for spec in specs for q in spec.queries)
+                if self._budget is not None:
+                    self._reserved_plans[ident] = plan_fixture_observations(memory, auth=auth, order=order,
+                                                                          grant=grant, specs=specs)
         need(roots == set(self._orders), "BATCH_CATALOG_MISMATCH")
         self._requirements = Requirements.from_catalog(requirements, self._orders, query_terms)
         self._finding_proofs = {}
@@ -117,6 +126,9 @@ class FixtureBatch:
 
             order = replace(order, resolve=resolve_order)
 
+        allowance = self._reserved_plans.get(order.task_id)
+        if allowance is not None:
+            order = replace(order, observation_allowance=allowance)
         result = self._sup.cycle(fixture_mission=order)
         outcome = result["execution"]
         detail = result["document_observation"]
@@ -187,6 +199,9 @@ class FixtureBatch:
             self._acknowledged[order.task_id] = canonical(observed)
         if decisions is not None:
             self._finding_proofs[order.task_id] = decisions
+        if allowance is not None:
+            need(anchor is None or detail["observations"] == allowance.planned, "BATCH_OBSERVATION_ACCOUNTING")
+            record["observations_charged"] = allowance.planned
         return record
 
     def _check_archive_subject(self, task_id, anchor):
@@ -318,13 +333,21 @@ class FixtureBatch:
                     reason = self._blocked_by_dependency(ident)
                     if reason is not None:
                         withheld[ident] = reason
-            eligible = active - set(withheld)
+            policy_eligible = active - set(withheld)
+            budgets = {}
+            if self._budget is not None and not stopped:
+                left = self._budget.usable - sum(self._charged.values())
+                need(left >= 0, "BATCH_OBSERVATION_ACCOUNTING")
+                budgets = {i: self._reserved_plans[i].planned for i in sorted(policy_eligible)
+                           if self._reserved_plans[i].planned > left}
+            eligible = policy_eligible - set(budgets)
             if stopped:
                 boundary = "STOP"
             elif not remaining:
                 boundary = "NO_REMAINING_FIXTURE_ORDER"
             elif not eligible:
-                boundary = "DEPENDENCY_NOT_MET" if active else "PROJECTS_STOPPED"
+                boundary = ("OBSERVATION_LIMIT" if budgets else
+                            "DEPENDENCY_NOT_MET" if active else "PROJECTS_STOPPED")
             elif len(records) >= limit:
                 boundary = "YIELD"
             else:
@@ -345,16 +368,29 @@ class FixtureBatch:
                     raise Refusal("BATCH_STOP_DURING_ADMISSION")
                 # Keep the existing planner's project fairness and deterministic
                 # priority choice. Never override Store.claim or pick a substitute.
-                filters = {"_fixture_eligible": frozenset(eligible)} if self._requirements.edges else {}
+                filters = ({"_fixture_eligible": frozenset(eligible)}
+                           if self._requirements.edges or self._budget is not None else {})
                 admission = self._sup.admit_next(_allowed_projects=self._projects, _available=("local",), **filters)
                 need(admission["status"] == "ADMITTED" and admission["task_id"] in eligible,
                      "BATCH_ADMISSION_CHANGED")
                 if initial_stop != self._last_global_stop():
                     raise Refusal("BATCH_STOP_DURING_ADMISSION")
-                records.append(self._consume(self._orders[admission["task_id"]], state))
+                selected = admission["task_id"]
+                if self._budget is not None:
+                    allowance = self._reserved_plans[selected].planned
+                    need(selected not in self._charged and allowance <= left, "BATCH_OBSERVATION_ACCOUNTING")
+                    # No refund after uncertain effects, even with no caller result.
+                    self._charged[selected] = allowance
+                records.append(self._consume(self._orders[selected], state))
                 continue
+            budget_report = {}
+            if self._budget is not None:
+                spent = sum(self._charged.values())
+                budget_report = {"observation_budget": dict(unit="LOCAL_M04_OBSERVATION",
+                    total=self._budget.total, reserved=self._budget.reserved, charged=spent,
+                    available=self._budget.usable-spent, withheld=budgets)}
             return dict(boundary=boundary, steps=records, unattempted=len(remaining),
                         withheld_by_dependency=withheld,
                         blocked=sorted(i for i, (row, _) in self._ledger.items() if row["status"] == "BLOCK"),
                         consumed=sum(1 for _, anchor in self._ledger.values() if anchor),
-                        authority_granted=False, live_mission_finish="NOT_EXECUTED")
+                        authority_granted=False, live_mission_finish="NOT_EXECUTED", **budget_report)

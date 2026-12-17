@@ -24,7 +24,9 @@ PLAN = {"analysis": (90, 80), "integration": (50, 10), "operations": (20,)}
 
 
 class Scenario:
-    def __init__(self, base: Path, *, missing_evidence=True):
+    def __init__(self, base: Path, *, missing_evidence=True, extra_first_annex=0):
+        if type(extra_first_annex) is not int or not 0 <= extra_first_annex <= 131_072:
+            raise ValueError("USE_FIXED_SYNTHETIC_ANNEX")
         self.db = base / "state.sqlite"
         self.cache = base / "cache"
         self.cache.mkdir()
@@ -38,6 +40,8 @@ class Scenario:
                 root, extra = f"brief-{priority}.txt", f"annex-{priority}.txt"
                 first = f"confirmed action in brief {priority}\n".encode()
                 second = f"confirmed in annex {priority}\n".encode()
+                if project == "analysis" and priority == 90:
+                    second += b"x" * extra_first_annex
                 if missing_evidence and priority == 50:
                     second = b"no matching line here\n"
                 (repo / root).write_bytes(first)

@@ -1,0 +1,100 @@
+{
+  "local_cap_10": {
+    "authority_granted": false,
+    "boundary": "OBSERVATION_LIMIT",
+    "budget": {
+      "available": 0,
+      "charged": 8,
+      "reserved": 2,
+      "total": 10,
+      "unit": "LOCAL_M04_OBSERVATION",
+      "withheld": {
+        "23e47eadf7d28827aa0707e3dac4a7f07ef2c307666d084fbaaa07c1a67b1270": 4,
+        "78d3444ee47e5865f9f0c10f48a026c9188ce4c0e410812a5219f5afc8d35e37": 9,
+        "c5d186a2e08b5e221286cb04eb206a239fa33024633157e1021ffd7ceebe8c55": 4
+      }
+    },
+    "expensive_task_id": "78d3444ee47e5865f9f0c10f48a026c9188ce4c0e410812a5219f5afc8d35e37",
+    "fresh_after_repeat": 0,
+    "leases": 2,
+    "runtime_quota_measured": false,
+    "turns": [
+      {
+        "archive_sha256": "ce6a75e9f779eadeccfd6e93e9f25cb785ac5d614e5e44ffd1c421536945e34b",
+        "attempt_id": "7d8da2be6cf5cb372eb96820b2f92727f4de7b4780730eb5669373e2acf60e76",
+        "cited_paths": 2,
+        "findings": {
+          "BELOW": 1,
+          "MET": 1,
+          "UNKNOWN": 0
+        },
+        "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+        "observations": 4,
+        "observations_charged": 4,
+        "previous_turn": 0,
+        "priority": 80,
+        "project": "analysis",
+        "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+        "review_sha256": "7826b28d8158cc19f4ecd2433445055ce193442493c347630a5b09f1095e0ca4",
+        "status": "DONE_VERIFIED",
+        "task_id": "9a4fd2b742a8464fdc27acc06afd6110fee5d71811ade388c61b90cf6ae280fd"
+      },
+      {
+        "observation": "UNKNOWN",
+        "observations_charged": 4,
+        "previous_turn": 0,
+        "priority": 50,
+        "project": "integration",
+        "reason": "DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN",
+        "stage": "M06",
+        "status": "BLOCK",
+        "task_id": "3c0bc3c9c4ce26c918885401946ef30d75043063290bae4a057e3bfca77be172"
+      }
+    ],
+    "unattempted": 3
+  },
+  "local_cap_11": {
+    "authority_granted": false,
+    "boundary": "OBSERVATION_LIMIT",
+    "budget": {
+      "available": 0,
+      "charged": 9,
+      "reserved": 2,
+      "total": 11,
+      "unit": "LOCAL_M04_OBSERVATION",
+      "withheld": {
+        "23e47eadf7d28827aa0707e3dac4a7f07ef2c307666d084fbaaa07c1a67b1270": 4,
+        "3c0bc3c9c4ce26c918885401946ef30d75043063290bae4a057e3bfca77be172": 4,
+        "9a4fd2b742a8464fdc27acc06afd6110fee5d71811ade388c61b90cf6ae280fd": 4,
+        "c5d186a2e08b5e221286cb04eb206a239fa33024633157e1021ffd7ceebe8c55": 4
+      }
+    },
+    "expensive_task_id": "78d3444ee47e5865f9f0c10f48a026c9188ce4c0e410812a5219f5afc8d35e37",
+    "fresh_after_repeat": 0,
+    "leases": 1,
+    "runtime_quota_measured": false,
+    "turns": [
+      {
+        "archive_sha256": "5c5220ddb51bc6c739201fa629e066a7d95c2c8c3fec28bc170ed5786e45ef57",
+        "attempt_id": "cb7de5b588aa36f1f55253d3b31387106c88057327b4bbaae3ed963f46090f94",
+        "cited_paths": 2,
+        "findings": {
+          "BELOW": 1,
+          "MET": 1,
+          "UNKNOWN": 0
+        },
+        "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+        "observations": 9,
+        "observations_charged": 9,
+        "previous_turn": 0,
+        "priority": 90,
+        "project": "analysis",
+        "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+        "review_sha256": "d4c6bf1d13316108a8d310e3475fb41cec9f756b648c7b419457f708a0405879",
+        "status": "DONE_VERIFIED",
+        "task_id": "78d3444ee47e5865f9f0c10f48a026c9188ce4c0e410812a5219f5afc8d35e37"
+      }
+    ],
+    "unattempted": 4
+  }
+}
