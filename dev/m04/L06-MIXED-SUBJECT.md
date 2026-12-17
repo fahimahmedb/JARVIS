@@ -38,3 +38,17 @@ Une ligne ajoutée décale le renvoi au résultat positif dans la nouvelle deman
 Un seul bail, SQLite et compagnon inchangés. Cette continuité ne prouve ni usage réel d’un outil, ni disponibilité, ni fermeture de la route iPhone. La question est fixée en mémoire de banc par l’empreinte au moment de l’admission fictive ; ce n’est pas un nouveau champ du contrat signé M03. La future entrée devra fournir sa propre autorisation de question, sans assimiler le droit de relire aux droits de produire ou de décider.
 
 `python3 -B -m dev.m04.scoped_documentary_restart` (Python 3.14.9, [assemblage](evidence/l06-scoped-documentary-restart-pins.json)). Consommateur suivant : M03/M05 quand une demande effectivement ciblée sera disponible ; pas de changement à la remise iPhone en cours.
+
+## Un extrait partiel n’est pas une deuxième justification nécessaire
+
+Avec un extrait retitré qui répète `git.source PASS`, la sortie existante vérifie correctement **deux mentions**, mais ne sait pas si elles viennent d’une même exécution. La [vue courte facultative](concise_scoped_test_advice.py) fournit une seule citation vérifiée par fait de même catégorie et de même résultat, juste pour expliquer l’avis ciblé. Elle ne modifie ni les archives, ni les vérifications, ni le nombre de preuves utilisé par le lecteur signé. Rien ne laisse entendre qu’une deuxième exécution a été établie.
+
+[Cinq cas exécutés](evidence/l06-concise-scoped-test.synthetic.json) :
+
+- Même résultat positif dans le journal et un extrait retitré : **2 mentions → 1 renvoi** ; même avis, même renvoi que le nominal.
+- Même extrait et un nouveau résultat sur `python.syntax` : la question sur `git.source` garde seulement son propre constat.
+- PASS et FAIL sur `git.source` : deux renvois conservés. Une identité incertaine exige de vérifier le journal ; des résultats contradictoires exigent de les réconcilier.
+
+Le garde est revérifié en fin de projection ; un cadre révoqué ou fermé ne remet rien. Un vrai test documentaire n’est pas assimilé à un appel d’outil ou à une mise en service. Le [contrat M03 de question signée](https://github.com/fahimahmedb/JARVIS/blob/9dc8d08944a906439d57ea61a9d8f42ddd449508/dev/m03/SIGNED-SCOPED-QUESTION.md) et les deux blobs qu’il appelle restent inchangés. Cette présentation séparée n’est pas branchée à M05.
+
+`python3 -B -m dev.m04.concise_scoped_test_fixture` (Python 3.14.9, [assemblage](evidence/textual-archive-identity-pins.json), M04 `1634e443`, M03 `7663408`, vue M05 `b127269`). Un bail par dossier fictif, sources retirées avant la relecture. Le gain est la lisibilité, pas une baisse du nombre de lectures de preuve. Consommateur possible : M05 si une vraie demande nomme un outil ; aucun changement à l’essai sur appareil.
