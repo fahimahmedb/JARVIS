@@ -1,0 +1,88 @@
+"""Offline test driver for the exact M03 Git/SQLite capsule; no product checkout."""
+from pathlib import Path
+import hashlib, json, os, shutil, sqlite3, subprocess, sys, tempfile, unittest
+
+ROOT=Path(__file__).resolve().parent
+PINS=json.loads((ROOT/'pins.json').read_text())
+TEST='tests/test_document_continuation.py'
+J='jarvis/supervisor.py'
+EXPECTED_RED={
+    'test_idle_reports_block_after_reopen_without_new_lease',
+    'test_removed_source_still_reports_durable_block',
+    'test_new_independent_work_advances_once',
+    'test_already_pending_independent_work_advances_once',
+    'test_resume_reports_ambiguous_effect_without_reclaim',
+}
+def blob(file):
+    b=file.read_bytes()
+    return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+
+def verify(root, pins):
+    for name,pin in pins.items():
+        actual=blob(root/name)
+        if actual!=pin: raise RuntimeError((name,pin,actual))
+
+def child(phase):
+    def offline(event, args):
+        if event.startswith("socket.") or event=="os.system":
+            raise RuntimeError("local Git only")
+        if event=="subprocess.Popen" and args[0]!="git":
+            raise RuntimeError("only local fixture Git")
+    sys.addaudithook(offline)
+    sys.path[:0]=[str(Path.cwd()),str(Path.cwd()/"tests")]
+    import test_document_continuation, test_supervisor
+    suite=unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(
+            test_document_continuation.DocumentContinuity)])
+    if phase=="GREEN":
+        suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(test_supervisor.SupervisorTests))
+    result=unittest.TextTestRunner(verbosity=2,stream=sys.stdout).run(suite)
+    expect=EXPECTED_RED if phase=="RED" else set()
+    actual={t._testMethodName for t,_ in result.failures}
+    print('RESULT',phase,result.testsRun,len(result.failures),len(result.errors),len(result.skipped))
+    if (actual!=expect or result.errors or result.skipped or result.expectedFailures
+            or result.unexpectedSuccesses or len(result.failures)!=len(expect)
+            or result.testsRun!=(9 if phase=='RED' else 39)):
+        raise SystemExit(2)
+    raise SystemExit(1 if result.failures else 0)
+
+if len(sys.argv)>1:
+    child(sys.argv[1])
+
+print('Versions',sys.version.split()[0],sqlite3.sqlite_version,sqlite3.threadsafety,
+      subprocess.check_output(['git','--version'],text=True).strip(),flush=True)
+verify(ROOT/'base',PINS)
+for phase in ('RED','GREEN'):
+    with tempfile.TemporaryDirectory(prefix='m03-isolated-',dir=ROOT) as folder:
+        d=Path(folder)
+        shutil.copytree(ROOT/'base',d,dirs_exist_ok=True)
+        verify(d,PINS)
+        (d/TEST).write_bytes((ROOT/'test_document_continuation.py').read_bytes())
+        pins=dict(PINS)
+        pins[TEST]=blob(ROOT/'test_document_continuation.py')
+        if phase=='GREEN':
+            patch=ROOT/'supervisor.patch'
+            subprocess.run(['git','apply','--check',str(patch)],cwd=d,check=True)
+            subprocess.run(['git','apply',str(patch)],cwd=d,check=True)
+            pins[J]=(ROOT/'postimage.txt').read_text().strip()
+        verify(d,pins)
+        home=d/'home'; home.mkdir(mode=0o700)
+        tmp=d/'tmp'; tmp.mkdir(mode=0o700)
+        config={"PATH":os.defpath,"HOME":str(home),"TMPDIR":str(tmp),
+                "GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null",
+                "GIT_CONFIG_COUNT":"2","GIT_CONFIG_KEY_0":"core.hooksPath",
+                "GIT_CONFIG_VALUE_0":"/dev/null","GIT_CONFIG_KEY_1":"protocol.allow",
+                "GIT_CONFIG_VALUE_1":"never","GIT_TERMINAL_PROMPT":"0","LC_ALL":"C"}
+        p=subprocess.run([sys.executable,'-I','-S','-B',str(ROOT/'run.py'),phase],
+            cwd=d,env=config,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+        verify(d,pins)
+        if list(tmp.iterdir()):raise RuntimeError('fixture residue')
+        output=phase+' PINS '+json.dumps(pins,sort_keys=True)+'\n'+p.stdout+'EXIT '+str(p.returncode)+'\nPOST_PINS_OK\n'
+        (ROOT/(phase+'.log')).write_text(output)
+        print(phase,'exit',p.returncode,'post-pins OK',pins[J],flush=True)
+        print('\n'.join(x for x in p.stdout.splitlines() if x.startswith(('RESULT','FAIL:','ERROR:','Ran '))),flush=True)
+        if p.returncode!=(1 if phase=='RED' else 0):
+            print(p.stdout[-3000:])
+            raise SystemExit(3)
+    print(phase,'cleaned',not d.exists(),flush=True)
+verify(ROOT/'base',PINS)
+print('COMPLETE: baseline unchanged; only synthetic local Git and SQLite fixtures.')

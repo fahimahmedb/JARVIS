@@ -1,0 +1,169 @@
+"""Document-only continuation: a refused task stays visible, never rearmed."""
+import unittest
+from unittest.mock import patch
+
+from jarvis.core import Store
+from jarvis.supervisor import Supervisor
+
+if __package__:
+    from . import test_supervisor as fixtures
+else:
+    import test_supervisor as fixtures
+
+
+class DocumentContinuity(unittest.TestCase):
+    # Reuse the pinned local Git/SQLite fixtures, not the inherited test roster.
+    setUp = fixtures.SupervisorTests.setUp
+    tearDown = fixtures.SupervisorTests.tearDown
+    git = fixtures.SupervisorTests.git
+    write_commit = fixtures.SupervisorTests.write_commit
+    create = fixtures.SupervisorTests.create
+    _read_document_pages = fixtures.SupervisorTests._read_document_pages
+
+    def forbidden(self, *_):
+        self.fail("unexpected observation of blocked or out-of-scope work")
+
+    def block_alpha(self, *, withdraw=False):
+        a, repo, specs = self.create("alpha", two=False)
+        sup = Supervisor(self.store, [a])
+        before = a.snapshot()
+        ident = sup.admit_next()["task_id"]
+        (repo / "note.txt").write_text("unrelated change")
+        self.write_commit(repo, "alpha", [] if withdraw else specs, "new HEAD")
+        after = a.snapshot()
+        self.assertNotEqual(before.commit, after.commit)
+        if not withdraw:
+            self.assertEqual(before.manifest_blob, after.manifest_blob)
+            self.assertEqual(before.tasks[0].blob, after.tasks[0].blob)
+        with patch.object(self.store, "finish", side_effect=AssertionError("premature finish")):
+            first = sup.cycle(document_observer=self.forbidden)
+        self.assertEqual(first["document_observation"],
+                         {"status": "PRE_EFFECT_REFUSED", "reason": "DOCUMENT_LEASE_ORIGIN_MISMATCH"})
+        self.assertEqual(first["execution"]["reason"], "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED")
+        self.assertEqual(self.store.status()["receipts"], [])
+        return a, repo, specs, {"project": "alpha", "task_id": ident,
+                               "reason": "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED"}
+
+    def test_idle_reports_block_after_reopen_without_new_lease(self):
+        a, _, _, block = self.block_alpha()
+        frozen = self.store.status()
+        self.store.close()
+        self.store = Store(self.db, self.cache)
+        sup = Supervisor(self.store, [a])
+        for _ in range(2):
+            r = sup.cycle(document_observer=self.forbidden)
+            self.assertEqual(r["admission"], {"status": "BLOCK", "blocks": [block]})
+            self.assertEqual(r["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+            self.assertEqual(r["document_observation"], {"status": "NOT_EXECUTED"})
+            self.assertEqual(self.store.status(), frozen)
+        self.assertEqual(frozen["tasks"][0]["generation"], 1)
+        self.assertEqual(frozen["tasks"][0]["attempts"], 1)
+
+    def test_removed_source_still_reports_durable_block(self):
+        a, _, _, block = self.block_alpha(withdraw=True)
+        frozen = self.store.status()
+        r = Supervisor(self.store, [a]).cycle(document_observer=self.forbidden)
+        self.assertEqual(r["admission"], {"status": "BLOCK", "blocks": [block]})
+        self.assertEqual(self.store.status(), frozen)
+
+    def check_progress(self, *, pending):
+        a, _, _, block = self.block_alpha()
+        frozen = self.store.status()["tasks"][0]
+        b, _, _ = self.create("beta", two=False)
+        if pending:
+            self.assertEqual(Supervisor(self.store, [b]).admit_next()["status"], "ADMITTED")
+        sup = Supervisor(self.store, [a, b])
+        seen = []
+
+        def observe(grant, claim):
+            seen.append((grant.project, claim[0].copy(), claim[1]))
+            return self._read_document_pages(b, grant, claim)
+
+        with patch.object(self.store, "claim", wraps=self.store.claim) as acquire, \
+                patch.object(self.store, "finish", wraps=self.store.finish) as finish:
+            r = sup.cycle(document_observer=observe)
+        self.assertEqual((acquire.call_count, finish.call_count, len(seen)), (1, 1, 1))
+        project, lease, live = seen[0]
+        self.assertEqual(project, "beta")
+        self.assertEqual(finish.call_args.args[0], lease)
+        self.assertFalse(live())
+        self.assertEqual(r["admission"]["status"], "EXISTING_WORK" if pending else "ADMITTED")
+        self.assertEqual(r["execution"]["status"], "DONE_VERIFIED")
+        state = self.store.status()
+        self.assertEqual({t["id"]: t for t in state["tasks"]}[block["task_id"]], frozen)
+        self.assertEqual([(t["task_id"], t["generation"]) for t in state["receipts"]],
+                         [(lease["id"], lease["generation"])])
+        self.assertEqual(r["admission"]["blocks"], [block])
+
+    def test_new_independent_work_advances_once(self):
+        self.check_progress(pending=False)
+
+    def test_already_pending_independent_work_advances_once(self):
+        self.check_progress(pending=True)
+
+    def test_scope_and_stop_take_precedence(self):
+        a, _, _, _ = self.block_alpha()
+        b, _, _ = self.create("beta", two=False)
+        r = Supervisor(self.store, [b]).cycle(
+            document_observer=lambda g, c: self._read_document_pages(b, g, c))
+        self.assertEqual(r["admission"]["blocks"], [])
+        self.assertEqual(r["execution"]["status"], "DONE_VERIFIED")
+        sup = Supervisor(self.store, [a])
+        self.store.stop("alpha")
+        self.assertEqual(sup.cycle(document_observer=self.forbidden)["admission"]["blocks"], [])
+        self.store.stop()
+        r = sup.cycle(document_observer=self.forbidden)
+        self.assertEqual(r["admission"], {"status": "STOP", "blocks": []})
+        self.assertEqual(r["execution"]["status"], "STOP")
+
+    def test_resume_reports_ambiguous_effect_without_reclaim(self):
+        a, _, _ = self.create("alpha", two=False)
+        sup = Supervisor(self.store, [a])
+
+        def stop(grant, claim):
+            pages = self._read_document_pages(a, grant, claim)
+            self.store.stop("alpha")
+            return pages
+
+        first = sup.cycle(document_observer=stop)
+        self.assertEqual(first["execution"]["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
+        self.store.stop("alpha", value=False)
+        frozen = self.store.status()
+        r = sup.cycle(document_observer=self.forbidden)
+        self.assertEqual(r["admission"], {"status": "BLOCK", "blocks": [
+            {"project": "alpha", "task_id": first["execution"]["task_id"],
+             "reason": "STOP_EFFECT_OUTCOME_UNKNOWN"}]})
+        self.assertEqual(r["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+        self.assertEqual(self.store.status(), frozen)
+        self.assertEqual(frozen["receipts"], [])
+
+    def test_unavailable_capability_is_not_disclosed(self):
+        a, repo, specs = self.create("alpha", two=False)
+        self.write_commit(repo, "alpha", [dict(specs[0], capability="mac")])
+        sup = Supervisor(self.store, [a])
+        self.assertEqual(sup.admit_next()["status"], "ADMITTED")
+        lease = self.store.claim("fixture-worker", available=("mac",))
+        self.assertEqual(lease["capability"], "mac")
+        self.store.stop("alpha")
+        self.store.stop("alpha", value=False)
+        frozen = self.store.status()
+        r = sup.cycle(document_observer=self.forbidden)
+        self.assertEqual(r["admission"], {"status": "IDLE_NO_ADMISSIBLE_WORK", "blocks": []})
+        self.assertEqual(self.store.status(), frozen)
+
+    def test_conflict_retains_specific_reason_without_double_count(self):
+        a, repo, specs, block = self.block_alpha()
+        self.write_commit(repo, "alpha", [dict(specs[0], expected=9)])
+        frozen = self.store.status()
+        r = Supervisor(self.store, [a]).cycle(document_observer=self.forbidden)
+        self.assertEqual(r["admission"], {"status": "BLOCK", "blocks": [
+            dict(block, reason="CONFLICTING_EXISTING_ADMISSION")]})
+        self.assertEqual(self.store.status(), frozen)
+
+    def test_default_cycle_output_unchanged(self):
+        a, _, _, _ = self.block_alpha()
+        frozen = self.store.status()
+        r = Supervisor(self.store, [a]).cycle()
+        self.assertEqual(r, {"admission": {"status": "IDLE_NO_ADMISSIBLE_WORK", "blocks": []},
+                             "execution": {"status": "IDLE_NO_ADMISSIBLE_WORK"}})
+        self.assertEqual(self.store.status(), frozen)

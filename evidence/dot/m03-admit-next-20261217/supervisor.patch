@@ -1,0 +1,39 @@
+--- a/jarvis/supervisor.py
++++ b/jarvis/supervisor.py
+@@ -109,10 +109,22 @@
+             return {"status":"STOP","blocks":[]}
+         projects={p["id"]:p for p in state["projects"]}
+         existing={t["id"]:t for t in state["tasks"]}
++        # Document-only: carry durable, unresolved dispositions into this snapshot.
++        # They are not candidates and never authorize a retry, even after RESUME.
++        unresolved = {}
++        if _allowed_projects is not None and _available is not None:
++            unresolved = {
++                t["id"]: {"project": t["project"], "task_id": t["id"], "reason": t["reason"]}
++                for t in existing.values()
++                if t["status"] == "BLOCK" and t["reason"] in {
++                    "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED", "STOP_EFFECT_OUTCOME_UNKNOWN"}
++                and t["project"] in _allowed_projects and t["capability"] in _available
++                and not projects[t["project"]]["stopped"]
++            }
+         if any(t["status"] in {"PENDING","LEASED"} and not projects[t["project"]]["stopped"]
+                and (_allowed_projects is None or t["project"] in _allowed_projects)
+                and (_available is None or t["capability"] in _available) for t in existing.values()):
+-            return {"status":"EXISTING_WORK","blocks":[]}
++            return {"status":"EXISTING_WORK","blocks":list(unresolved.values())}
+         candidates=[]
+         blocks=[]
+         for memory in self.memories:
+@@ -135,10 +147,12 @@
+                     old_origin=self.store.provenance(ident)
+                     if (old["expected"]!=canonical(spec["expected"]) or old["capability"]!=spec["capability"]
+                         or old_origin is None or any(old_origin.get(k)!=origin[k] for k in ("kind","source_name","source_sha","source_blob"))):
++                        unresolved.pop(ident, None)  # Keep the more specific conflict only.
+                         blocks.append({"project":memory.project,"reason":"CONFLICTING_EXISTING_ADMISSION","task_id":ident})
+                     continue
+                 rank=(project["last_served"],-spec["priority"])
+                 candidates.append((rank,ident,memory,snap,source))
++        blocks.extend(unresolved.values())
+         if not candidates:
+             return {"status":"BLOCK" if blocks else "IDLE_NO_ADMISSIBLE_WORK","blocks":blocks}
+         candidates.sort(key=lambda x:(x[0],x[1]))

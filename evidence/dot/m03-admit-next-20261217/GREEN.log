@@ -1,0 +1,48 @@
+GREEN PINS {"jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51", "jarvis/core.py": "b9b480dbcf5847aefcf73803223a67473f65b57d", "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56", "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4", "jarvis/supervisor.py": "dddb0c240a92589a97fef5c3ee83c691b5852986", "tests/test_document_continuation.py": "3432e34881b9819d14f6cb4e173f2e792a91559b", "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"}
+test_already_pending_independent_work_advances_once (test_document_continuation.DocumentContinuity.test_already_pending_independent_work_advances_once) ... ok
+test_conflict_retains_specific_reason_without_double_count (test_document_continuation.DocumentContinuity.test_conflict_retains_specific_reason_without_double_count) ... ok
+test_default_cycle_output_unchanged (test_document_continuation.DocumentContinuity.test_default_cycle_output_unchanged) ... ok
+test_idle_reports_block_after_reopen_without_new_lease (test_document_continuation.DocumentContinuity.test_idle_reports_block_after_reopen_without_new_lease) ... ok
+test_new_independent_work_advances_once (test_document_continuation.DocumentContinuity.test_new_independent_work_advances_once) ... ok
+test_removed_source_still_reports_durable_block (test_document_continuation.DocumentContinuity.test_removed_source_still_reports_durable_block) ... ok
+test_resume_reports_ambiguous_effect_without_reclaim (test_document_continuation.DocumentContinuity.test_resume_reports_ambiguous_effect_without_reclaim) ... ok
+test_scope_and_stop_take_precedence (test_document_continuation.DocumentContinuity.test_scope_and_stop_take_precedence) ... ok
+test_unavailable_capability_is_not_disclosed (test_document_continuation.DocumentContinuity.test_unavailable_capability_is_not_disclosed) ... ok
+test_backend_park_and_injection_refused (test_supervisor.SupervisorTests.test_backend_park_and_injection_refused) ... ok
+test_bad_project_isolated (test_supervisor.SupervisorTests.test_bad_project_isolated) ... ok
+test_cache_tampering_refused (test_supervisor.SupervisorTests.test_cache_tampering_refused) ... ok
+test_challenge_failed_cache_publication_leaves_no_final_file (test_supervisor.SupervisorTests.test_challenge_failed_cache_publication_leaves_no_final_file) ... ok
+test_challenge_single_field_origin_corruption_refused (test_supervisor.SupervisorTests.test_challenge_single_field_origin_corruption_refused) ... ok
+test_changed_expected_not_new_work (test_supervisor.SupervisorTests.test_changed_expected_not_new_work) ... ok
+test_claim_document_scope_claims_only_grant_project_and_returns_callback (test_supervisor.SupervisorTests.test_claim_document_scope_claims_only_grant_project_and_returns_callback) ... ok
+test_claim_document_scope_rejects_untrusted_grant_or_memory (test_supervisor.SupervisorTests.test_claim_document_scope_rejects_untrusted_grant_or_memory) ... ok
+test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop (test_supervisor.SupervisorTests.test_claim_document_scope_returns_none_without_pending_task_or_under_global_stop) ... ok
+test_cycle_document_both_existing_fixture_operations (test_supervisor.SupervisorTests.test_cycle_document_both_existing_fixture_operations) ... ok
+test_cycle_document_global_stop_prevents_observer (test_supervisor.SupervisorTests.test_cycle_document_global_stop_prevents_observer) ... ok
+test_cycle_document_head_drift_after_observation_blocks (test_supervisor.SupervisorTests.test_cycle_document_head_drift_after_observation_blocks) ... ok
+test_cycle_document_incomplete_pages_refused (test_supervisor.SupervisorTests.test_cycle_document_incomplete_pages_refused) ... ok
+test_cycle_document_invalid_observer_does_not_admit (test_supervisor.SupervisorTests.test_cycle_document_invalid_observer_does_not_admit) ... ok
+test_cycle_document_observer_cannot_retarget_finish_lease (test_supervisor.SupervisorTests.test_cycle_document_observer_cannot_retarget_finish_lease) ... ok
+test_cycle_document_plain_proposal_without_read_refused (test_supervisor.SupervisorTests.test_cycle_document_plain_proposal_without_read_refused) ... ok
+test_cycle_document_refuses_unbound_origin (test_supervisor.SupervisorTests.test_cycle_document_refuses_unbound_origin) ... ok
+test_cycle_document_refuses_withdrawn_manifest (test_supervisor.SupervisorTests.test_cycle_document_refuses_withdrawn_manifest) ... ok
+test_cycle_document_single_claim_same_fence_and_fixture_receipt (test_supervisor.SupervisorTests.test_cycle_document_single_claim_same_fence_and_fixture_receipt) ... ok
+test_cycle_document_stop_during_observation_fences_finish (test_supervisor.SupervisorTests.test_cycle_document_stop_during_observation_fences_finish) ... ok
+test_cycle_document_valid_pages_do_not_bypass_fixture_verification (test_supervisor.SupervisorTests.test_cycle_document_valid_pages_do_not_bypass_fixture_verification) ... ok
+test_cycle_document_wrong_blob_refused (test_supervisor.SupervisorTests.test_cycle_document_wrong_blob_refused) ... ok
+test_cycle_document_wrong_page_cannot_credit_fixture (test_supervisor.SupervisorTests.test_cycle_document_wrong_page_cannot_credit_fixture) ... ok
+test_end_to_end_four_tasks_exact_origin_and_reopen (test_supervisor.SupervisorTests.test_end_to_end_four_tasks_exact_origin_and_reopen) ... ok
+test_existing_pending_preferred_and_project_stop_isolated (test_supervisor.SupervisorTests.test_existing_pending_preferred_and_project_stop_isolated) ... ok
+test_head_drift_during_proposal (test_supervisor.SupervisorTests.test_head_drift_during_proposal) ... ok
+test_model_cannot_bypass_priority (test_supervisor.SupervisorTests.test_model_cannot_bypass_priority) ... ok
+test_no_relabeling_unproven_existing_task (test_supervisor.SupervisorTests.test_no_relabeling_unproven_existing_task) ... ok
+test_queue_cas_drift_during_proposal (test_supervisor.SupervisorTests.test_queue_cas_drift_during_proposal) ... ok
+test_stop_during_plan_and_durable (test_supervisor.SupervisorTests.test_stop_during_plan_and_durable) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 3.389s
+
+OK
+RESULT GREEN 39 0 0 0
+EXIT 0
+POST_PINS_OK
