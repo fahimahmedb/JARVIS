@@ -12,10 +12,11 @@ import re
 import stat
 import time
 import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from .core import Refusal, canonical, digest
+from .core import MAX_BYTES, Refusal, canonical, digest
 
 OP = "authorized_document_read"
 ORIGIN = "owner-authorized-document/v1"
@@ -236,11 +237,64 @@ def validate_receipt(receipt, row, request):
     _summary(receipt["result"], request)
 
 
+@dataclass(frozen=True)
+class DocumentSizePolicy:
+    """Optional preflight using byte counts from the exact commit/path/blob.
+
+    The provider is trusted controller configuration, not signed request
+    metadata or a second grant. Its scope and limit must match the reader.
+    The latter still checks actual bytes after a lease is acquired.
+    """
+    inspect_exact_size: Callable
+    max_file_bytes: int = 524288
+    max_total_bytes: int = 2097152
+
+    def __post_init__(self):
+        if (not callable(self.inspect_exact_size) or type(self.max_file_bytes) is not int
+                or type(self.max_total_bytes) is not int
+                or not 1 <= self.max_file_bytes <= MAX_BYTES
+                or not self.max_file_bytes <= self.max_total_bytes <= 2097152):
+            raise Refusal("DOCUMENT_SIZE_POLICY_INVALID")
+
+    def check(self, request):
+        total = 0
+        for file in request["files"]:
+            try:
+                size = self.inspect_exact_size(file["path"], file["blob_oid"])
+            except (Refusal, ValueError, TypeError, OSError) as exc:
+                raise Refusal("DOCUMENT_SIZE_METADATA_UNAVAILABLE_BEFORE_CLAIM") from exc
+            if type(size) is not int or size < 1:
+                raise Refusal("DOCUMENT_SIZE_METADATA_UNAVAILABLE_BEFORE_CLAIM")
+            if size > self.max_file_bytes:
+                raise Refusal("DOCUMENT_FILE_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM")
+            total += size
+            if total > self.max_total_bytes:
+                raise Refusal("DOCUMENT_TOTAL_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM")
+
+
 def record_admission(store, runtime, raw):
+    runtime.assert_store(store)
     env = runtime.check_wire(raw, "admit")
     req = env["claims"]["request"]
     sha = _digest(req)
     origin = dict(kind=ORIGIN, envelope=env, request_sha256=sha)
+    # This is read-only pinned object metadata, outside the queue lock.
+    # A previously admitted identical request needs no size lookup to dedupe.
+    preflight_refusal = None
+    # STOP still has priority; the later writer repeats these checks.
+    initial = store.db.execute("""SELECT c.stopped AS global_stop,
+           COALESCE((SELECT stopped FROM projects WHERE id=?),0) AS project_stop,
+           EXISTS(SELECT 1 FROM tasks WHERE id=?) AS already_queued
+           FROM control c WHERE c.id=1""", (runtime.project, req["task_id"])).fetchone()
+    if initial["global_stop"]:
+        raise Refusal("GLOBAL_STOP")
+    if initial["project_stop"]:
+        raise Refusal("PROJECT_STOP")
+    if runtime.size_policy is not None and not initial["already_queued"]:
+        try:
+            runtime.size_policy.check(req)
+        except Refusal as exc:
+            preflight_refusal = exc
     with store.tx():
         runtime.assert_store(store)
         runtime.check_wire(raw, "admit")
@@ -257,6 +311,8 @@ def record_admission(store, runtime, raw):
             if validate_row(old, store.provenance(req["task_id"])) != req:
                 raise Refusal("CONFLICTING_ADMISSION")
             return {"status": "NO_CHANGE_REQUIRED", "task_id": req["task_id"]}
+        if preflight_refusal is not None:
+            raise preflight_refusal
         store.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (project,))
         store.db.execute(
             "INSERT INTO tasks(id,project,op,input,source_sha,expected,label,priority,capability,status) "
@@ -271,10 +327,11 @@ class AuthorizedDocuments:
     """Explicit trusted composition; no default signing key, repository, or path."""
     def __init__(self, *, project, request, audience, db_path, db_identity,
                  service_uid, trusted_owner_verify: Callable, trusted_recipient_verify: Callable,
-                 reader_factory: Callable):
+                 reader_factory: Callable, size_policy: DocumentSizePolicy | None = None):
         if (not _match(project, PROJECT) or not _match(audience, PRINCIPAL)
                 or not all(callable(value) for value in (trusted_owner_verify, trusted_recipient_verify, reader_factory))
                 or type(service_uid) is not int or service_uid <= 0
+                or (size_policy is not None and type(size_policy) is not DocumentSizePolicy)
                 or type(db_identity) is not tuple or len(db_identity) != 2
                 or any(type(n) is not int or n < 0 for n in db_identity)):
             raise Refusal("DOCUMENT_RUNTIME_CONFIG_INVALID")
@@ -289,6 +346,7 @@ class AuthorizedDocuments:
         self._owner_verify = trusted_owner_verify
         self._recipient_verify = trusted_recipient_verify
         self._reader_factory = reader_factory
+        self.size_policy = size_policy
 
     def assert_store(self, store):
         if (store.path.absolute() != self._db_path or store._scope_identity != self._db_identity):
@@ -322,9 +380,39 @@ class AuthorizedDocuments:
     def admit(self, store, raw):
         return record_admission(store, self, raw)
 
+    def _pending_size_check(self, store):
+        # Account for a changed configured limit or an unavailable cache
+        # after queue admission/reopen. No claim has taken place here.
+        pending_sql = """SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
+                     CROSS JOIN control c WHERE t.id=? AND t.project=? AND t.source_sha=?
+                     AND t.op=? AND t.status='PENDING' AND p.stopped=0 AND c.id=1 AND c.stopped=0"""
+        if self.size_policy is None:
+            return None
+        args = (self.task_id, self.project, self.request_sha256, OP)
+        row = store.db.execute(pending_sql, args).fetchone()
+        if row is None:
+            return None
+        origin = store.provenance(self.task_id)
+        req = validate_row(row, origin)
+        try:
+            self.size_policy.check(req)
+        except Refusal as exc:
+            with store.tx():
+                self.assert_store(store)
+                current = store.db.execute(pending_sql, args).fetchone()
+                if current is None or store.provenance(self.task_id) != origin:
+                    return None
+                if current["generation"] != 0 or current["attempts"] != 0:
+                    raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+                return store._terminal(current, "BLOCK", str(exc))
+        return None
+
     def cycle(self, store, approval=None):
         self.assert_store(store)
         admission = ({"status": "NO_NEW_REQUEST"} if approval is None else self.admit(store, approval))
+        size_block = (None if admission["status"] == "PENDING" else self._pending_size_check(store))
+        if size_block is not None:
+            return dict(admission=admission, execution=size_block)
         lease = store.claim(LEASE_OWNER, available=("local",),
                             allowed_projects=(self.project,), _authorized_documents=self)
         if lease is None:
