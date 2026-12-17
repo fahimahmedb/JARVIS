@@ -1,0 +1,563 @@
+{
+  "contradictoire": {
+    "counts": {
+      "distinct_matched_lines": 3,
+      "documents": 7,
+      "matched_terms": 3,
+      "queries": 19,
+      "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+      "status": "LITERAL_FIELDS_RECOMPUTED",
+      "total_occurrences": 3
+    },
+    "sizes": [
+      9306,
+      9702,
+      661023,
+      13688,
+      1219,
+      559,
+      565
+    ],
+    "stop_refused": true,
+    "view": {
+      "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+      "outils": [
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 1,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 1,
+              "source": "E02"
+            }
+          },
+          "outil": "git.manifest",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 1,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 2,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 2,
+              "source": "E02"
+            }
+          },
+          "outil": "git.source",
+          "test": {
+            "etat": "RESULTATS_CONTRADICTOIRES",
+            "preuves_distinctes": 2,
+            "sources": [
+              {
+                "ligne": 1,
+                "source": "E04"
+              },
+              {
+                "ligne": 2,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 3,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 3,
+              "source": "E02"
+            }
+          },
+          "outil": "python.syntax",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 3,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 4,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 4,
+              "source": "E02"
+            }
+          },
+          "outil": "task.verify",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 4,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 5,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 5,
+              "source": "E02"
+            }
+          },
+          "outil": "project.status",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 5,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        }
+      ],
+      "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+      "prochaine_action": "Réconcilier la preuve contradictoire pour : git.source.",
+      "schema": "JARVIS-M04-BOUND-ADVICE-VIEW/1"
+    }
+  },
+  "model_calls": 0,
+  "nominal": {
+    "counts": {
+      "distinct_matched_lines": 3,
+      "documents": 7,
+      "matched_terms": 3,
+      "queries": 19,
+      "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+      "status": "LITERAL_FIELDS_RECOMPUTED",
+      "total_occurrences": 3
+    },
+    "sizes": [
+      9306,
+      9702,
+      661023,
+      13688,
+      1219,
+      559,
+      565
+    ],
+    "stop_refused": true,
+    "view": {
+      "decision": "USAGE_REEL_NON_ETABLI",
+      "outils": [
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 1,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 1,
+              "source": "E02"
+            }
+          },
+          "outil": "git.manifest",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 1,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 2,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 2,
+              "source": "E02"
+            }
+          },
+          "outil": "git.source",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 2,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 3,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 3,
+              "source": "E02"
+            }
+          },
+          "outil": "python.syntax",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 3,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 4,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 4,
+              "source": "E02"
+            }
+          },
+          "outil": "task.verify",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 4,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 5,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 5,
+              "source": "E02"
+            }
+          },
+          "outil": "project.status",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 5,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        }
+      ],
+      "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+      "prochaine_action": "Vérifier l’usage sur une demande admise avant d’annoncer un outil opérationnel.",
+      "schema": "JARVIS-M04-BOUND-ADVICE-VIEW/1"
+    }
+  },
+  "oracle": false,
+  "original_files": false,
+  "redondant": {
+    "counts": {
+      "distinct_matched_lines": 3,
+      "documents": 7,
+      "matched_terms": 3,
+      "queries": 19,
+      "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+      "status": "LITERAL_FIELDS_RECOMPUTED",
+      "total_occurrences": 3
+    },
+    "sizes": [
+      9306,
+      9702,
+      661023,
+      13688,
+      1219,
+      559,
+      565
+    ],
+    "stop_refused": true,
+    "view": {
+      "decision": "USAGE_REEL_NON_ETABLI",
+      "outils": [
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 1,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 1,
+              "source": "E02"
+            }
+          },
+          "outil": "git.manifest",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 1,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 2,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 2,
+              "source": "E02"
+            }
+          },
+          "outil": "git.source",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 1,
+                "source": "E04"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 3,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 3,
+              "source": "E02"
+            }
+          },
+          "outil": "python.syntax",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 3,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 4,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 4,
+              "source": "E02"
+            }
+          },
+          "outil": "task.verify",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 4,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        },
+        {
+          "actualite": "NON_VERIFIEE",
+          "exigence": {
+            "etat": "SPECIFIE",
+            "source": {
+              "ligne": 5,
+              "source": "E01"
+            }
+          },
+          "livraison": {
+            "etat": "DECLAREE",
+            "source": {
+              "ligne": 5,
+              "source": "E02"
+            }
+          },
+          "outil": "project.status",
+          "test": {
+            "etat": "POSITIF_CONSIGNE",
+            "preuves_distinctes": 1,
+            "sources": [
+              {
+                "ligne": 5,
+                "source": "E03"
+              }
+            ]
+          },
+          "usage": {
+            "etat": "NON_ETABLI"
+          }
+        }
+      ],
+      "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+      "prochaine_action": "Vérifier l’usage sur une demande admise avant d’annoncer un outil opérationnel.",
+      "schema": "JARVIS-M04-BOUND-ADVICE-VIEW/1"
+    }
+  },
+  "scope": "SYNTHETIC_GIT_READ_AND_SIMULATED_M03_READBACK_ONLY",
+  "signed_store_used": false
+}
