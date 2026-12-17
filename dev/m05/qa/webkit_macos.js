@@ -11,7 +11,7 @@
 // m01-presence-json (and m01-presence-zoom-json) separates historical worker presence from task delivery.
 // m03-literal-json exercises the exact negative view followed by a withheld view in the same page controller.
 // m04-brief-json checks typed documentary results, source limits and case separation.
-// m04-publication-json tests a verified brief replaced by an actual null publication.
+// m04-publication-json and m04-readback-publication-json test a verified brief replaced by actual null publication.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
 const spec = {
@@ -83,16 +83,17 @@ function measure(html,view,heading){
 }
 function run(argv){
   $.NSApplication.sharedApplication.setActivationPolicy(2); // No visible window or Dock item.
-  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json','m03-status-json','m03-status-zoom-json','m01-copy-json','m01-copy-zoom-json','m04-l06-json','m04-l06-zoom-json','m01-presence-json','m01-presence-zoom-json','m03-literal-json','m03-literal-zoom-json','m04-brief-json','m04-brief-zoom-json','m04-publication-json','m04-publication-zoom-json'].includes(argv[0]))) throw Error('Unexpected argument.');
+  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json','m03-status-json','m03-status-zoom-json','m01-copy-json','m01-copy-zoom-json','m04-l06-json','m04-l06-zoom-json','m01-presence-json','m01-presence-zoom-json','m03-literal-json','m03-literal-zoom-json','m04-brief-json','m04-brief-zoom-json','m04-publication-json','m04-publication-zoom-json','m04-readback-publication-json','m04-readback-publication-zoom-json'].includes(argv[0]))) throw Error('Unexpected argument.');
   const states=['m03-status-json','m03-status-zoom-json'].includes(argv[0]);
   const copies=['m01-copy-json','m01-copy-zoom-json'].includes(argv[0]);
   const presence=['m01-presence-json','m01-presence-zoom-json'].includes(argv[0]);
   const literalMode=['m03-literal-json','m03-literal-zoom-json'].includes(argv[0]);
   const briefMode=['m04-brief-json','m04-brief-zoom-json'].includes(argv[0]);
-  const publicationMode=['m04-publication-json','m04-publication-zoom-json'].includes(argv[0]);
+  const readbackPubMode=['m04-readback-publication-json','m04-readback-publication-zoom-json'].includes(argv[0]);
+  const publicationMode=readbackPubMode||['m04-publication-json','m04-publication-zoom-json'].includes(argv[0]);
   const l06=['m04-l06-json','m04-l06-zoom-json'].includes(argv[0]);
   const handoff=['m03-delivery-json','m03-delivery-zoom-json'].includes(argv[0]);
-  const zoom=['m03-delivery-zoom-json','m03-status-zoom-json','m01-copy-zoom-json','m04-l06-zoom-json','m01-presence-zoom-json','m03-literal-zoom-json','m04-brief-zoom-json','m04-publication-zoom-json'].includes(argv[0])?2:1;
+  const zoom=['m03-delivery-zoom-json','m03-status-zoom-json','m01-copy-zoom-json','m04-l06-zoom-json','m01-presence-zoom-json','m03-literal-zoom-json','m04-brief-zoom-json','m04-publication-zoom-json','m04-readback-publication-zoom-json'].includes(argv[0])?2:1;
   const generated=handoff||states||copies||l06||presence||literalMode||briefMode||publicationMode||argv[0]==='generated-json';
   const delivery={heading:'Remise documentaire relue',count:1,status:null,proof:true};
   const check=(heading,status)=>({heading,count:0,status,proof:false});
@@ -108,7 +109,10 @@ function run(argv){
     after_receipt:{heading:'Processus observé après un résultat local',count:1,local:'1'},
     after_stop:{heading:'Arrêt observé après STOP',count:1,local:null},
     unknown:{heading:'Signal de présence non confirmé',count:1,local:null},
-  }:literalMode?{absence:{heading:'Aucune occurrence dans les recherches couvertes',count:1},withheld:{heading:'Lecture suspendue',count:0}}:briefMode||publicationMode?{
+  }:literalMode?{absence:{heading:'Aucune occurrence dans les recherches couvertes',count:1},withheld:{heading:'Lecture suspendue',count:0}}:readbackPubMode?{
+    readback:{heading:'Brief d’une remise de test',count:1,states:['COMPTAGE_HISTORIQUE','SOURCE_NON_FOURNIE','SOURCE_NON_FOURNIE','SOURCE_NON_FOURNIE','ACTUALITE_NON_VERIFIEE'],n:7},
+    unavailable:{heading:'Brief non disponible pour cette demande',count:0,states:[],n:null},
+  }:briefMode||publicationMode?{
     l06:{heading:'Brief du lot 06',count:1,states:['COMPTAGE_HISTORIQUE','PREVU','TEST_ARCHIVE','NON_ETABLI','ACTUALITE_NON_VERIFIEE'],n:18},
     ...(publicationMode?{unavailable:{heading:'Brief non disponible pour cette demande',count:0,states:[],n:null}}:
     {readback:{heading:'Brief d’une remise de test',count:1,states:['COMPTAGE_HISTORIQUE','SOURCE_NON_FOURNIE','SOURCE_NON_FOURNIE','SOURCE_NON_FOURNIE','ACTUALITE_NON_VERIFIEE'],n:7}}),
