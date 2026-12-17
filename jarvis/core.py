@@ -556,10 +556,17 @@ WHERE t.status='PENDING' AND p.stopped=0
                     _require_queued and reservation is None):
                 raise Refusal("D04_QUEUE_ORDER_MISMATCH")
             if _authorized_documents is not None:
-                from .authorized_documents import validate_row
-                validate_row(row, self.provenance(row["id"]))
+                from .authorized_documents import DocumentClaimBlock, validate_row
+                origin = self.provenance(row["id"])
+                validate_row(row, origin)
                 if row["attempts"] or row["generation"] or row["reason"] is not None or reservation is not None:
                     raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+                reason = _authorized_documents._before_claim_refusal(origin)
+                now = time.time()  # native lease begins after approval verification
+                if reason is None and not _authorized_documents._owner_grant_is_current(origin, now):
+                    reason = "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM"
+                if reason is not None:
+                    return DocumentClaimBlock(self._terminal(row, "BLOCK", reason))
             self.db.execute("UPDATE control SET seq=seq+1 WHERE id=1")
             seq = self.db.execute("SELECT seq FROM control WHERE id=1").fetchone()[0]
             self.db.execute("UPDATE projects SET last_served=? WHERE id=?", (seq, row["project"]))

@@ -323,6 +323,12 @@ def record_admission(store, runtime, raw):
         return {"status": "PENDING", "task_id": req["task_id"]}
 
 
+@dataclass(frozen=True)
+class DocumentClaimBlock:
+    """An authenticated-document dispatch reached a refusal, never a lease."""
+    execution: dict
+
+
 class AuthorizedDocuments:
     """Explicit trusted composition; no default signing key, repository, or path."""
     def __init__(self, *, project, request, audience, db_path, db_identity,
@@ -380,9 +386,28 @@ class AuthorizedDocuments:
     def admit(self, store, raw):
         return record_admission(store, self, raw)
 
+    @staticmethod
+    def _owner_grant_is_current(origin, now):
+        return _check_times(origin["envelope"]["claims"], now)
+
+    def _before_claim_refusal(self, origin):
+        expired = "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM"
+        if not self._owner_grant_is_current(origin, time.time()):
+            return expired
+        try:
+            self.check_wire(canonical(origin["envelope"]).encode("utf-8"), "admit")
+        except Refusal as exc:
+            if str(exc) == "DOCUMENT_APPROVAL_EXPIRED_OR_INVALID":
+                return expired
+            return "DOCUMENT_APPROVAL_REFUSED_BEFORE_CLAIM"
+        # Auth verification can complete after the deadline that it began
+        # under. Check again before the caller may acquire its one lease.
+        return None if self._owner_grant_is_current(origin, time.time()) else expired
+
     def _pending_size_check(self, store):
-        # Account for a changed configured limit or an unavailable cache
-        # after queue admission/reopen. No claim has taken place here.
+        # Account for a changed limit/cache after admission/reopen. An
+        # expired or untrusted persisted grant doesn't even enter the size
+        # inspector. Store.claim repeats current authority under its lock.
         pending_sql = """SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
                      CROSS JOIN control c WHERE t.id=? AND t.project=? AND t.source_sha=?
                      AND t.op=? AND t.status='PENDING' AND p.stopped=0 AND c.id=1 AND c.stopped=0"""
@@ -394,18 +419,25 @@ class AuthorizedDocuments:
             return None
         origin = store.provenance(self.task_id)
         req = validate_row(row, origin)
-        try:
-            self.size_policy.check(req)
-        except Refusal as exc:
-            with store.tx():
-                self.assert_store(store)
-                current = store.db.execute(pending_sql, args).fetchone()
-                if current is None or store.provenance(self.task_id) != origin:
-                    return None
-                if current["generation"] != 0 or current["attempts"] != 0:
-                    raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
-                return store._terminal(current, "BLOCK", str(exc))
-        return None
+        reason = self._before_claim_refusal(origin)
+        if reason is None:
+            try:
+                self.size_policy.check(req)
+            except Refusal as exc:
+                reason = str(exc)
+        if reason is None:
+            return None
+        with store.tx():
+            self.assert_store(store)
+            current = store.db.execute(pending_sql, args).fetchone()
+            if current is None or store.provenance(self.task_id) != origin:
+                return None
+            if current["generation"] != 0 or current["attempts"] != 0:
+                raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+            # Authority has priority over configuration errors before a lease.
+            if not self._owner_grant_is_current(origin, time.time()):
+                reason = "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM"
+            return store._terminal(current, "BLOCK", reason)
 
     def cycle(self, store, approval=None):
         self.assert_store(store)
@@ -415,6 +447,8 @@ class AuthorizedDocuments:
             return dict(admission=admission, execution=size_block)
         lease = store.claim(LEASE_OWNER, available=("local",),
                             allowed_projects=(self.project,), _authorized_documents=self)
+        if type(lease) is DocumentClaimBlock:
+            return dict(admission=admission, execution=lease.execution)
         if lease is None:
             return dict(admission=admission, execution={"status":
                 "STOP" if store.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]
