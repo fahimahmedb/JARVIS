@@ -90,3 +90,13 @@ un client réel. Le compteur d’événements est conservateur : un événement
 sans rapport peut faire recommencer le jugement, jamais la lecture déjà
 confirmée. Ce banc ne démontre ni publication atomique vers un client
 réel, ni reprise automatique d’un modèle ou d’un avis antérieur.
+
+## Une conclusion exacte sans la contre-preuve ne passe pas
+
+Le fournisseur doit maintenant citer les références de test exactes.
+Avec une contradiction, les alias du banc **E04 ligne 1** et **E03 ligne 2**
+sont exigés ensemble. Un fournisseur qui propose la bonne action mais
+omet E04 est refusé : ni avis ni références ne sont remis. Les références
+sont des alias fictifs, jamais des chemins réels ; elles ne lient pas à
+elles seules un avis à une session privée de production.
+[Trace](../../evidence/dot/m02-l06-native-20261217/signed-advice-citations.json).

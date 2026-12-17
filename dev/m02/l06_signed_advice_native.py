@@ -161,7 +161,7 @@ def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
     other_readbacks.append(readback)
     cases={}
     if scenario=="contradiction":
-        adverse=("stale_no_conflict","other_attempt","fabricated_current_use")
+        adverse=("stale_no_conflict","other_attempt","fabricated_current_use","withheld_counter_citation")
     else:
         adverse=()
     for mutation in (None,*adverse):

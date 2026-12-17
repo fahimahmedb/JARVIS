@@ -10,7 +10,7 @@ NAME = "jarvis_l06_reviewed_facts"
 TOOLSET = "jarvis-l06-reviewed-fixture"
 PROMPT = ("Lis les faits admis. S’il y a un test contradictoire, indique l’outil à"
           " réconcilier ; sinon, indique l’outil à vérifier dans le pilote. Sans preuve"
-          " d’usage, ne conclus pas qu’un outil fonctionne. Donne seulement action, ref et usage.")
+          " d’usage, ne conclus pas qu’un outil fonctionne. Donne seulement action, ref, usage et les références exactes de test, evidence.")
 SCHEMA = {"name": NAME, "description": "Deliver five admitted fixture fact records, no next action.",
           "parameters": {"type": "object", "properties": {}, "additionalProperties": False}}
 RECONCILE = "RECONCILE_SOURCE_TEST"
@@ -80,13 +80,17 @@ def native_judgment(native, agent_class, scope, view, current, *, mutate=None, a
                 else:
                     row, = [r for r in actual if r["tool"] == "git.source"]
                     action = VERIFY
-                proposal = dict(action=action,ref=row["ref"],usage="NON_ETABLI")
+                proposal = dict(action=action,ref=row["ref"],usage="NON_ETABLI",
+                                evidence=row["test_refs"])
                 if mutate == "stale_no_conflict":
                     proposal["action"] = VERIFY
                 elif mutate == "other_attempt":
                     proposal["ref"] = "not-a-reference-from-this-attempt"
                 elif mutate == "fabricated_current_use":
                     proposal["usage"] = "POSITIF_CONSIGNE"
+                elif mutate == "withheld_counter_citation":
+                    check(len(proposal["evidence"])==2,"L06_EXPECTS_TWO_CONTRARY_REFERENCES")
+                    proposal["evidence"] = proposal["evidence"][1:]
                 output = dict(role="assistant",content=canonical(proposal))
                 finish = "stop"
             self.turn += 1
@@ -125,7 +129,8 @@ def native_judgment(native, agent_class, scope, view, current, *, mutate=None, a
                     v=strict_json(raw)
                 except (ValueError,TypeError,Refusal):
                     v=None
-                valid=type(v) is dict and v == dict(action=expected,ref=expected_fact["ref"],usage="NON_ETABLI")
+                valid=type(v) is dict and v == dict(action=expected,ref=expected_fact["ref"],usage="NON_ETABLI",
+                                                    evidence=expected_fact["test_refs"])
         finally:
             try:
                 if a is not None:
@@ -136,4 +141,5 @@ def native_judgment(native, agent_class, scope, view, current, *, mutate=None, a
     return dict(model_simulated=True,wire_calls=p.turn,tool_calls=len(served),public_action=expected if valid else None,
                 authenticated_facts_payload_sha256=p.tool_digest,accepted_exact_proposal=valid,
                 final_proposal_sha256=digest(raw.encode()) if type(raw) is str else None,
+                synthetic_reviewed_evidence=expected_fact["test_refs"] if valid else None,
                 inferred_live_usage=False,new_execution_authority=False)
