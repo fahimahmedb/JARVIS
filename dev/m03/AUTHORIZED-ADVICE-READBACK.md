@@ -42,8 +42,12 @@ d'autorité de production.
   résultat numérique reste consultable au titre de **sa propre lecture**,
   pas comme une recommandation. `advice`, `resolve` et `version` valent
   tous `None`. Ce n'est pas un avis négatif.
-- Destinataire non courant, signature expirée ou STOP : refus, **y
-  compris du comptage**. La garde de remise M05 garde la responsabilité
+- Destinataire non courant, signature expirée ou STOP courant : refus,
+  **y compris du comptage**. Après RESUME, si un STOP/RESUME global ou du
+  projet est plus récent que le reçu, les faits historiques peuvent être
+  relus mais l'ancien avis reste indisponible : aucune époque du jugement
+  n'a été réadmise. Le STOP d'un autre projet ne révoque pas ce sujet. La
+  garde de remise M05 garde la responsabilité
   de l'émission unique locale, du STOP entre préparation et remise, et
   de ne pas réessayer après une remise incertaine.
 

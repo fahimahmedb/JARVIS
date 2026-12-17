@@ -199,6 +199,13 @@ class AuthorizedAdviceReadbackTest(unittest.TestCase):
         self.assertEqual(db.read_bytes(),before)
         with Store(db,cache) as view,Store(db,cache) as fence:
             with Store(db,cache) as stop:
+                stop.submit("unrelated-fixture", "line_count", "inert.txt", 0, "0"*64)
+                stop.stop("unrelated-fixture")
+                stop.stop("unrelated-fixture",value=False)
+            with fence.tx():
+                self.assertEqual(advice_for_current(c,view,fence,signed_read=wire,current_readback=live,
+                    checkpoint_dir=self.a,may_release=lambda:True).status,BOUND)
+            with Store(db,cache) as stop:
                 stop.stop(c.project)
             with fence.tx():
                 with self.assertRaises(Refusal):
@@ -207,8 +214,11 @@ class AuthorizedAdviceReadbackTest(unittest.TestCase):
             with Store(db,cache) as stop:
                 stop.stop(c.project,value=False)
             with fence.tx():
-                need(advice_for_current(c,view,fence,signed_read=wire,current_readback=live,
-                                        checkpoint_dir=self.a,may_release=lambda:True).status==BOUND)
+                historical=advice_for_current(c,view,fence,signed_read=wire,current_readback=live,
+                                              checkpoint_dir=self.a,may_release=lambda:True)
+                self.assertEqual((historical.status,historical.advice,historical.resolve,historical.version),
+                                 (COUNT_ONLY,None,None,None))
+                self.assertEqual(historical.readback,live)
 
 
 if __name__=="__main__":
