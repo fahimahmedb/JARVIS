@@ -1,0 +1,40 @@
+--- a/tests/test_ordinary_service.py
++++ b/tests/test_ordinary_service.py
+@@ -123,7 +123,7 @@
+         self.assertEqual(self.runcli("resume")["status"], "RESUME")
+         self.assertEqual(self.runcli("wake")["task_id"], ident)
+ 
+-    def test_stop_fences_the_old_generation_even_after_resume(self):
++    def test_stop_fences_and_quarantines_ambiguous_generation_after_resume(self):
+         ident, _ = self.queue("midflight.txt")
+         take = """
+ import json,sys
+@@ -150,8 +150,15 @@
+  except Refusal as e: print(e)
+ """
+         self.assertEqual(self.raw(attempt, json.dumps(lease)).stdout.strip(), "STALE_OR_STOPPED_LEASE")
+-        self.assertEqual(self.runcli("receipt", ident)["status"], "PENDING")
+-        self.assertGreater(self.runcli("wake")["generation"], lease["generation"])
++        blocked = self.runcli("receipt", ident)
++        self.assertEqual((blocked["status"], blocked["reason"], blocked["receipt"]),
++                         ("BLOCK", "STOP_EFFECT_OUTCOME_UNKNOWN", None))
++        self.assertGreater(blocked["generation"], lease["generation"])
++        self.assertEqual(self.runcli("wake")["status"], "IDLE")
++        independent, _ = self.queue("independent.txt")
++        self.assertNotEqual(independent, ident)
++        self.assertEqual(self.runcli("wake")["task_id"], independent)
++        self.assertIsNone(self.runcli("receipt", ident)["receipt"])
+ 
+     def test_simultaneous_ticks_never_publish_two_receipts(self):
+         ident, _ = self.queue("concurrent.txt")
+--- a/deploy/ordinary/CORE-PIN.json
++++ b/deploy/ordinary/CORE-PIN.json
+@@ -1,6 +1,5 @@
+ {
+-  "commit": "f4c015a33d55eaba33e0dae5d721d2738740f29a",
++  "commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+   "path": "jarvis/core.py",
+-  "gitBlob": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601"
++  "gitBlob": "9c914a02b8f8eeab79556da94d29b55ba4b4269e"
+ }
+-
