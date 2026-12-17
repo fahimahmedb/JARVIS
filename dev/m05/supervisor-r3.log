@@ -1,0 +1,14 @@
+VERSIONS 3.12.16 3.55.0
+PINNED 23 RENDERER 0046504a932ecf2e285f2d2f4425b5cf12802fe8 TEST 8f67e988ab537c31a6c2c74cedcd883b91814ec1
+test_one_independently_ordered_path_per_service_cycle (test_m05_supervisor_r3.ServiceRead.test_one_independently_ordered_path_per_service_cycle) ... PREVIEW docs/a.txt 978b121f737a056f5ec31de0e59815d2c53b088db35b3d56267af9fc21ee41d3 POST_CLOSE_REFUSED
+PREVIEW evidence/b.txt 69901e5b6f696ae75f68d1924e0c141faf3aff57990cc3de935268f940ed4af7 POST_CLOSE_REFUSED
+PREVIEW brief.txt f8851af61ec498286e985a081990b585c4d39fc6d40f56e3f4417e89e539d1ce POST_CLOSE_REFUSED
+ok
+test_stop_after_decode_withholds_both_pages (test_m05_supervisor_r3.ServiceRead.test_stop_after_decode_withholds_both_pages) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.331s
+
+OK
+POST_PINS_OK 23 TEST_EXIT 0
+SCRATCH_REMOVED
