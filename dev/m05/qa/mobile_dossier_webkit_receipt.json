@@ -1,0 +1,381 @@
+{
+  "scope": "Offline DEV single page made from the exact published M05 views, not an iPhone run, live channel, current status or production deployment.",
+  "inputs": {
+    "presence": "31cdfeaff63f8aa08329f529b4678562f5d262ae",
+    "remise": "8fccf3f1caae69117706014bf831d16bb0bb6cce",
+    "copies": "15a07813284789044495fbb0b3d6d3d97f973355",
+    "relecture": "88393fff0e2957ef65b03ba1c317d76577509506"
+  },
+  "clean_git_replay": "Created transient repo with only four verified blobs; no network. Git-mode output was byte identical to stdin fixture mode and the rendered page.",
+  "html_git_blob": "b6187c895cb47c63f18c89eb49a91c4113e0d116",
+  "summary": {
+    "viewport_profiles": 3,
+    "zoom_levels": [
+      100,
+      200
+    ],
+    "successful_views": 6,
+    "table_of_contents_round_trips": 24,
+    "disclosure_cycles": 36,
+    "detected_overflow_controls": 6,
+    "python_groups": 3
+  },
+  "normal": [
+    {
+      "width": 320,
+      "zoom": 1,
+      "row": {
+        "h1": "Dossier de lecture JARVIS",
+        "layout": 320,
+        "closedWidth": 320,
+        "openWidth": 320,
+        "anchors": 4,
+        "links": 8,
+        "sections": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ]
+        ],
+        "details": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "privateReferenceExposed": false
+      },
+      "pass": true,
+      "controlOverflow": true
+    },
+    {
+      "width": 393,
+      "zoom": 1,
+      "row": {
+        "h1": "Dossier de lecture JARVIS",
+        "layout": 393,
+        "closedWidth": 393,
+        "openWidth": 393,
+        "anchors": 4,
+        "links": 8,
+        "sections": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ]
+        ],
+        "details": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "privateReferenceExposed": false
+      },
+      "pass": true,
+      "controlOverflow": true
+    },
+    {
+      "width": 430,
+      "zoom": 1,
+      "row": {
+        "h1": "Dossier de lecture JARVIS",
+        "layout": 430,
+        "closedWidth": 430,
+        "openWidth": 430,
+        "anchors": 4,
+        "links": 8,
+        "sections": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ]
+        ],
+        "details": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "privateReferenceExposed": false
+      },
+      "pass": true,
+      "controlOverflow": true
+    }
+  ],
+  "zoom200": [
+    {
+      "width": 320,
+      "zoom": 2,
+      "row": {
+        "h1": "Dossier de lecture JARVIS",
+        "layout": 160,
+        "closedWidth": 160,
+        "openWidth": 160,
+        "anchors": 4,
+        "links": 8,
+        "sections": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "journeys": [
+          [
+            50,
+            48,
+            true,
+            true,
+            true
+          ],
+          [
+            50,
+            48,
+            true,
+            true,
+            true
+          ],
+          [
+            50,
+            48,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            48,
+            true,
+            true,
+            true
+          ]
+        ],
+        "details": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "privateReferenceExposed": false
+      },
+      "pass": true,
+      "controlOverflow": true
+    },
+    {
+      "width": 393,
+      "zoom": 2,
+      "row": {
+        "h1": "Dossier de lecture JARVIS",
+        "layout": 197,
+        "closedWidth": 197,
+        "openWidth": 197,
+        "anchors": 4,
+        "links": 8,
+        "sections": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            50,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            50,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ]
+        ],
+        "details": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "privateReferenceExposed": false
+      },
+      "pass": true,
+      "controlOverflow": true
+    },
+    {
+      "width": 430,
+      "zoom": 2,
+      "row": {
+        "h1": "Dossier de lecture JARVIS",
+        "layout": 215,
+        "closedWidth": 215,
+        "openWidth": 215,
+        "anchors": 4,
+        "links": 8,
+        "sections": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            50,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ]
+        ],
+        "details": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "privateReferenceExposed": false
+      },
+      "pass": true,
+      "controlOverflow": true
+    }
+  ]
+}
