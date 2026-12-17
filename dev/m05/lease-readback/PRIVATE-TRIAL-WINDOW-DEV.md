@@ -14,7 +14,12 @@ dans l’autorisation temporaire protégée. Les mêmes valeurs sont obligatoire
 de reprise ; elles ne viennent jamais d’une URL, d’un clic ou du nouveau processus.
 Redémarrage de l’hôte, autorisation devenue inactive ou heure échue : pas de
 réarmement. Un arrêt anticipé doit rester transmis au serveur par le contrôle
-d’autorité du canal, distinct du compteur local.
+d’autorité du canal, distinct du compteur local. Le même mandat de fenêtre porte
+en privé le sujet du navigateur, le destinataire, la tâche et l’empreinte du
+**seul** reçu autorisé. Une autre demande authentique du même destinataire
+reste interdite, sans changer l’autorité M03. Rien de cela n’est placé dans
+l’URL ni le rendu.
+
 
 La fenêtre applicative optionnelle expire à l’horodatage UTC annoncé, ou
 dès que le compteur monotone atteint 900 s, selon le premier des deux.
@@ -29,7 +34,8 @@ est lisible à 0 et à 899 secondes ; le rendu devient neutre à 900 secondes,
 y compris lorsque la préparation ou la résolution finale étaient déjà
 validées, mais sans émission. Recréer le contrôleur à 300 s ne prolonge pas
 l’échéance ; le créer après échéance ou avec un autre identifiant de démarrage
-est refusé. SQLite inchangée. Aucun test de route, serveur,
+est refusé. Un autre résultat valide du même destinataire reste neutre dans cette
+fenêtre. SQLite inchangée. Aucun test de route, serveur,
 TLS, Safari, iPhone ni opération Oracle. Pour rejouer avec le banc M04 exact
 (`16d050e`, voir la recette du branchement) :
 

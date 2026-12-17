@@ -7,6 +7,7 @@
   "iphone": false,
   "neutral_from_seconds": 900,
   "no_reopened_window_on_clock_regression": true,
+  "other_verified_result_for_same_recipient_rejected": true,
   "private_transport_opened": false,
   "requested_seconds": 900,
   "restart_keeps_original_expiry": true,

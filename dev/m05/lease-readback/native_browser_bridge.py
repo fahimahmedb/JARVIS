@@ -67,7 +67,8 @@ class NativeBrowserBridge:
     def __init__(self, *, owner_route, browser_gate, verify_basic, recheck_generation,
                  private_ingress_admits, resolve_grant, make_release, trial_window=None):
         if (type(owner_route) is not OwnerRoute
-                or (trial_window is not None and type(trial_window) is not PrivateTrialWindow)
+                or (trial_window is not None and (type(trial_window) is not PrivateTrialWindow
+                    or not trial_window.matches_route(owner_route.subject,owner_route.recipient)))
                 or not all(callable(v) for v in
                 (browser_gate,verify_basic,recheck_generation,private_ingress_admits,resolve_grant,make_release))):
             raise ValueError("explicit native authority is required")
@@ -101,7 +102,9 @@ class NativeBrowserBridge:
                         and _same(getattr(current,"user_id",None),self.cfg.subject)
                         and _same(self.generation(request),generation)):
                     candidate=self.grant(current.user_id)
-                    if type(candidate) is Grant and _same(candidate.recipient,self.cfg.recipient):
+                    if (type(candidate) is Grant and _same(candidate.recipient,self.cfg.recipient)
+                            and (self.window is None or self.window.permits_result(
+                                candidate.recipient,candidate.task_id,candidate.receipt_sha256))):
                         permit=candidate
                 yield permit
 

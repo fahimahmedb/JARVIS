@@ -31,6 +31,8 @@ def main():
         # under the existing M03 maximum, without changing production limits.
         with patch.object(signing,"claims",claims):
             x=BASE["Example"](path,BASE["demo"](path,"contradiction","after"),"contradiction")
+            other=path.with_name("another-signed-attempt")
+            y=BASE["Example"](other,BASE["demo"](other,"nominal","after"),"nominal")
         grant=x.original
         expiry=json.loads(grant.signed_read)["claims"]["expires_at"]
         with x.store_class(x.db,x.stock) as s:
@@ -45,7 +47,9 @@ def main():
             return {"seconds":900,"receipt_created":created,"receipt_max_age":age_bound,
                     "verified_read_expires":expiry,"wall":lambda:wall[0],"ticks":lambda:ticks[0],
                     "authorization_started_utc":opening,"authorization_started_ticks":ticks_start,
-                    "authorization_boot":"fixture-boot","current_boot":"fixture-boot",**extra}
+                    "authorization_boot":"fixture-boot","current_boot":"fixture-boot",
+                    "authorized_browser_subject":BASE["S"],"authorized_recipient":grant.recipient,
+                    "authorized_task_id":grant.task_id,"authorized_receipt_sha256":grant.receipt_sha256,**extra}
         for overrides in ({"verified_read_expires":int(opening)+120},{"receipt_max_age":110},{"seconds":901}):
             try:
                 PrivateTrialWindow(**bounds(**overrides))
@@ -78,6 +82,8 @@ def main():
         with ExitStack() as cleanup:
             read=cleanup.enter_context(x.store_class(x.db,x.stock))
             fence=cleanup.enter_context(x.store_class(x.db,x.stock))
+            other_read=cleanup.enter_context(y.store_class(y.db,y.stock))
+            other_fence=cleanup.enter_context(y.store_class(y.db,y.stock))
             def advice(ctrl,v,g,**pins):
                 value=BASE["advice_for_current"](ctrl,v,g,checkpoint_dir=x.path,**pins)
                 if late_cases[0]:
@@ -102,7 +108,21 @@ def main():
                 wall[0]=opening+n
                 ticks[0]=ticks_start+n
 
+            def other_release(auth):
+                return NativeRelease(y.controller,other_read,other_fence,locked_authority=auth,
+                    max_receipt_age=age_bound,max_prepared_age=4,
+                    wall_time=lambda:wall[0],ticks=lambda:ticks[0])
+            def other_bridge(window_bound):
+                return NativeBrowserBridge(owner_route=OwnerRoute(BASE["S"],BASE["S"],scope),
+                    browser_gate=lambda:lock,verify_basic=lambda **_:identity,
+                    recheck_generation=lambda _:"fixture-generation",
+                    private_ingress_admits=lambda _:True,resolve_grant=lambda _:y.original,
+                    make_release=other_release,trial_window=window_bound)
+
             with patch.object(time,"time",lambda:wall[0]):
+                assert y.original.task_id!=grant.task_id and y.original.receipt_sha256!=grant.receipt_sha256
+                assert other_bridge(None).serve(request)!=NEUTRAL
+                assert other_bridge(window).serve(request)==NEUTRAL
                 early=bridge.serve(request)
                 assert early!=NEUTRAL and b"#avis-justification-2" in early.body
                 advance(899)
@@ -143,6 +163,7 @@ def main():
             "requested_seconds":900, "valid_at_seconds":[0,899],"neutral_from_seconds":900,
             "expired_after_prepare":True,"expired_immediately_before_local_acceptance":True, "no_reopened_window_on_clock_regression":True,
             "restart_keeps_original_expiry":True,"boot_change_rejected":True,
+            "other_verified_result_for_same_recipient_rejected":True,
             "earlier_authority_bound_rejected":True,"sqlite_unchanged":True,
             "exact_body_sha256":sha256(early.body).hexdigest(),
             "private_transport_opened":False,"iphone":False},sort_keys=True,indent=2))

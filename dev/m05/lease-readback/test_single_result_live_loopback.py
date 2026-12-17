@@ -74,7 +74,10 @@ async def run_server(root, tests, x, witness):
     window=PrivateTrialWindow(seconds=900,receipt_created=created,receipt_max_age=930,
                               verified_read_expires=expiry,ticks=lambda:time.monotonic()+offset[0],
                               authorization_started_utc=stamped_wall,authorization_started_ticks=stamped_ticks,
-                              authorization_boot="fixture-boot",current_boot="fixture-boot")
+                              authorization_boot="fixture-boot",current_boot="fixture-boot",
+                              authorized_browser_subject=S,authorized_recipient=x.original.recipient,
+                              authorized_task_id=x.original.task_id,
+                              authorized_receipt_sha256=x.original.receipt_sha256)
     pwd=secrets.token_urlsafe(27)
     provider=BasicAuthProvider(username=S,password_hash=hash_password(pwd),secret=secrets.token_bytes(32))
     register_provider(provider)
