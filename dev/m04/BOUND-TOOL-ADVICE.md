@@ -36,3 +36,11 @@ Le comparateur `compare_companions` relit uniquement les projections déjà scel
 Ce banc sur **trois fixtures à preuves ajoutées**, identiques entre elles en compteurs (7/19/3), est distinct du [scénario de charge M04 historique fictif 7/19/2](https://github.com/fahimahmedb/JARVIS/blob/dd6fbc170e564190e78615f680379a0e7e8ad3f0/dev/m03/evidence/l06-representative-queue.synthetic.json). Une preuve contradictoire modifie l’action, une copie ne la modifie pas. Les trois propositions adverses sont refusées. STOP bloque le vrai readback du banc M03.
 
 Restent hors preuve : la conservation/relecture du **compagnon de décision** après mort du processus (le [compteur M03](https://github.com/fahimahmedb/JARVIS/blob/2f448d26b397aacdab5a19855fc182afab78f15b/dev/m03/evidence/l06-worker-process-exit.synthetic.json) a sa preuve propre), le modèle Qwen réel avec sources admises, l’acheminement privé sur iPhone et toute autorité de déploiement. La revue indépendante M06 du pin 67a67dd (9/9) s’applique au composant M04, pas à ce raccord complet.
+
+## Reprise de l’avis : format portable, pas une nouvelle base
+
+Le composant M04 fournit des octets privés canoniques bornés ; le service propriétaire décidera séparément de la conservation des pins, de l’ordre de publication et du mécanisme de stockage. La réouverture ne donne jamais autorité : elle exige une nouvelle lecture authentifiée du résultat, le même reçu et une autorisation toujours valide.
+
+**3/3 tests de reprise, 39/39 avec lecture/avis/diff.** Un processus enfant temporaire écrit en 0600, fsync, puis s’arrête par SIGKILL. Après disparition du dépôt de test, la lecture indépendante des octets complets restitue exactement le même avis sous garde. Avec une écriture incomplète suivie du même arrêt, un reçu différent, une tâche non terminée ou une autorité retirée, rien n’est affiché. Aucun contenu source n’est rouvert. La réponse authentifiée du contrôleur est simulée dans ce banc : ni les checkpoints actuels du service M03, ni la persistance du compagnon dans #138, ni un démarrage Oracle réel ne sont qualifiés par ce test.
+
+`python3 -B -m unittest -v dev.m04.test_bound_advice_checkpoint`
