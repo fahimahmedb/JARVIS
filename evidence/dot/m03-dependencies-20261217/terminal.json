@@ -1,0 +1,201 @@
+{
+  "insufficient": {
+    "dependent": "78d3444ee47e5865f9f0c10f48a026c9188ce4c0e410812a5219f5afc8d35e37",
+    "dependent_admissions": 0,
+    "dependent_leases": 0,
+    "prerequisite": "9a4fd2b742a8464fdc27acc06afd6110fee5d71811ade388c61b90cf6ae280fd",
+    "real_service": false,
+    "report": {
+      "authority_granted": false,
+      "blocked": [
+        "3c0bc3c9c4ce26c918885401946ef30d75043063290bae4a057e3bfca77be172"
+      ],
+      "boundary": "DEPENDENCY_NOT_MET",
+      "consumed": 3,
+      "live_mission_finish": "NOT_EXECUTED",
+      "steps": [
+        {
+          "archive_sha256": "b12efb583ecac5c95e36b20c95241c8c510bdb426032b12b935f08d62e05747d",
+          "attempt_id": "79eca15ed825e8953d7a9bc20a852e52ad8e36443dc53c7bcffc85be200e5f8f",
+          "cited_paths": 2,
+          "findings": {
+            "BELOW": 1,
+            "MET": 1,
+            "UNKNOWN": 0
+          },
+          "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+          "observations": 4,
+          "previous_turn": 0,
+          "priority": 80,
+          "project": "analysis",
+          "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+          "review_sha256": "8cece593d644c307051b7e7498cad2a2937e58be3c7ec02da70135a6af55e6f7",
+          "status": "DONE_VERIFIED",
+          "task_id": "9a4fd2b742a8464fdc27acc06afd6110fee5d71811ade388c61b90cf6ae280fd"
+        },
+        {
+          "observation": "UNKNOWN",
+          "previous_turn": 0,
+          "priority": 50,
+          "project": "integration",
+          "reason": "DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN",
+          "stage": "M06",
+          "status": "BLOCK",
+          "task_id": "3c0bc3c9c4ce26c918885401946ef30d75043063290bae4a057e3bfca77be172"
+        },
+        {
+          "archive_sha256": "6f4524500f018c704e36820be0dcf7816843466a0b3ee73760bd3056a11c985c",
+          "attempt_id": "12b5cbcfb22ec9603850a555ca56d272d0f957984793f6eb4418e1fe79bb147e",
+          "cited_paths": 2,
+          "findings": {
+            "BELOW": 1,
+            "MET": 1,
+            "UNKNOWN": 0
+          },
+          "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+          "observations": 4,
+          "previous_turn": 0,
+          "priority": 20,
+          "project": "operations",
+          "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+          "review_sha256": "27cafc4194ddc26720992d4f072ec2aba52111e301dc482685519da42bc17b8d",
+          "status": "DONE_VERIFIED",
+          "task_id": "23e47eadf7d28827aa0707e3dac4a7f07ef2c307666d084fbaaa07c1a67b1270"
+        },
+        {
+          "archive_sha256": "6de6ba8c519cbc4f72404f2a2f5a446241eaa745a5d0b94c9c342c9cb764532c",
+          "attempt_id": "74bbbbf0bf07d1d7b968a91e221b0094123ff86c50c55c16bd9e01348019fed9",
+          "cited_paths": 2,
+          "findings": {
+            "BELOW": 1,
+            "MET": 1,
+            "UNKNOWN": 0
+          },
+          "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+          "observations": 4,
+          "previous_turn": 2,
+          "priority": 10,
+          "project": "integration",
+          "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+          "review_sha256": "3bf6362311783c6f5ffdee89e407ffcc7897ecfe4f68a79120e6da3e2c742de6",
+          "status": "DONE_VERIFIED",
+          "task_id": "c5d186a2e08b5e221286cb04eb206a239fa33024633157e1021ffd7ceebe8c55"
+        }
+      ],
+      "unattempted": 1,
+      "withheld_by_dependency": {
+        "78d3444ee47e5865f9f0c10f48a026c9188ce4c0e410812a5219f5afc8d35e37": "PREREQUISITE_BELOW"
+      }
+    },
+    "second_pass_effects": 0,
+    "synthetic_only": true
+  },
+  "sufficient": {
+    "dependent": "78d3444ee47e5865f9f0c10f48a026c9188ce4c0e410812a5219f5afc8d35e37",
+    "dependent_admissions": 1,
+    "dependent_leases": 1,
+    "prerequisite": "9a4fd2b742a8464fdc27acc06afd6110fee5d71811ade388c61b90cf6ae280fd",
+    "real_service": false,
+    "report": {
+      "authority_granted": false,
+      "blocked": [
+        "3c0bc3c9c4ce26c918885401946ef30d75043063290bae4a057e3bfca77be172"
+      ],
+      "boundary": "NO_REMAINING_FIXTURE_ORDER",
+      "consumed": 4,
+      "live_mission_finish": "NOT_EXECUTED",
+      "steps": [
+        {
+          "archive_sha256": "717412d23ab02731c753c64cae78c905af889820c75a7eb574c08daa2ec4eb88",
+          "attempt_id": "30c80cf1830c0e4ff5b09adb0b6e036830abfb8c60638241837781b54fbef27c",
+          "cited_paths": 2,
+          "findings": {
+            "BELOW": 1,
+            "MET": 1,
+            "UNKNOWN": 0
+          },
+          "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+          "observations": 4,
+          "previous_turn": 0,
+          "priority": 80,
+          "project": "analysis",
+          "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+          "review_sha256": "21c98db4be02142116e4ef40ab3e18fd1087f8b144dfcff03dc5e33d43eedb98",
+          "status": "DONE_VERIFIED",
+          "task_id": "9a4fd2b742a8464fdc27acc06afd6110fee5d71811ade388c61b90cf6ae280fd"
+        },
+        {
+          "observation": "UNKNOWN",
+          "previous_turn": 0,
+          "priority": 50,
+          "project": "integration",
+          "reason": "DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN",
+          "stage": "M06",
+          "status": "BLOCK",
+          "task_id": "3c0bc3c9c4ce26c918885401946ef30d75043063290bae4a057e3bfca77be172"
+        },
+        {
+          "archive_sha256": "e7d221e100c132fc128c94686f260d8bc6512db9904d933331e99926d9b50a36",
+          "attempt_id": "04249466dba7919cd9b0f7bf25b29be07873ac39b0b12ae1a52e21d05a962475",
+          "cited_paths": 2,
+          "findings": {
+            "BELOW": 1,
+            "MET": 1,
+            "UNKNOWN": 0
+          },
+          "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+          "observations": 4,
+          "previous_turn": 0,
+          "priority": 20,
+          "project": "operations",
+          "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+          "review_sha256": "87e17d0de3377125198f4e9c0c51f8fde6007cc41e1ad1ba98c5f35905ce2270",
+          "status": "DONE_VERIFIED",
+          "task_id": "23e47eadf7d28827aa0707e3dac4a7f07ef2c307666d084fbaaa07c1a67b1270"
+        },
+        {
+          "archive_sha256": "6b9621f1f32704b5a34a8ec1188da9f62a4a6e8fb7d838dc76f96307c8d9bc4f",
+          "attempt_id": "46e40595925ff61e3826559126e288fff2569e359e14cd23aaddc5da3e02dccc",
+          "cited_paths": 2,
+          "findings": {
+            "BELOW": 1,
+            "MET": 1,
+            "UNKNOWN": 0
+          },
+          "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+          "observations": 4,
+          "previous_turn": 1,
+          "priority": 90,
+          "project": "analysis",
+          "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+          "review_sha256": "f29a8b31dd5e09bd2a04560240ff6bf7ee8c16af48b53bc6ee6e2416a50e0850",
+          "status": "DONE_VERIFIED",
+          "task_id": "78d3444ee47e5865f9f0c10f48a026c9188ce4c0e410812a5219f5afc8d35e37"
+        },
+        {
+          "archive_sha256": "7a745e44749e8e72c7c3416f51342b5d2841e9c507902b1903b616379d2a424e",
+          "attempt_id": "dd0d3db97a74bdab5df70bbe427d80e3ebc24a9a6affac5ff1cfade977d624fe",
+          "cited_paths": 2,
+          "findings": {
+            "BELOW": 1,
+            "MET": 1,
+            "UNKNOWN": 0
+          },
+          "observation": "DEV_REVIEWED_PREVIEW_RENDERED",
+          "observations": 4,
+          "previous_turn": 2,
+          "priority": 10,
+          "project": "integration",
+          "reason": "D04_DEV_LOCAL_CHECK_ONLY",
+          "review_sha256": "b412ed19e1afcbd76fa02f705e05e1249753126ed0b04388a16bda86fe75b861",
+          "status": "DONE_VERIFIED",
+          "task_id": "c5d186a2e08b5e221286cb04eb206a239fa33024633157e1021ffd7ceebe8c55"
+        }
+      ],
+      "unattempted": 0,
+      "withheld_by_dependency": {}
+    },
+    "second_pass_effects": 0,
+    "synthetic_only": true
+  }
+}

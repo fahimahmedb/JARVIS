@@ -7,13 +7,16 @@ checkpoint; only Store retains effects. Never pass real task repositories.
 """
 from __future__ import annotations
 
+from dataclasses import replace
+
 import sqlite3
 import threading
 
 from .core import Store, Refusal, canonical, digest
 from .m06_review import ANCHOR
 from .document_bundle_fixture import current, need, verify_description
-from .document_service import FixtureMission, read_fixture_receipt
+from .document_findings_policy import Requirements
+from .document_service import FixtureMission, read_fixture_receipt, verify_local_archive
 from .memory import GitMemory, HEX64
 from .model import DeterministicBackend, strict_json
 from .supervisor import Supervisor, task_id
@@ -25,7 +28,7 @@ BATCH_ARCHIVE_FIELDS = ANCHOR + ("archive_sha256", "review_sha256")
 class FixtureBatch:
     """Controller-owned; no queues reconstructed from a snapshot or retry loop."""
 
-    def __init__(self, supervisor, orders):
+    def __init__(self, supervisor, orders, *, requirements=()):
         need(type(supervisor) is Supervisor and type(supervisor.backend) is DeterministicBackend
              and type(supervisor.store) is Store and supervisor.store._created_here
              and all(type(m) is GitMemory for m in supervisor.memories), "BATCH_FIXTURE_ONLY")
@@ -43,10 +46,10 @@ class FixtureBatch:
                      and type(o.task_id) is str for o in orders), "BATCH_ORDERS")
         self._orders = {o.task_id: o for o in orders}
         need(len(self._orders) == len(orders), "BATCH_DUPLICATE_ORDER")
-        # No order may depend on the result of a blocked sibling. Verify this
-        # fixture's read sets are disjoint before admitting a single root.
+        # Read sets stay disjoint, even for an explicit result dependency.
         self._snapshots = {}
         roots = set()
+        query_terms = {}
         for memory in self._catalog:
             snap = memory.snapshot()
             self._snapshots[memory.project] = snap
@@ -69,7 +72,10 @@ class FixtureBatch:
                 need(not paths.intersection(claimed_paths), "BATCH_DEPENDENCY_UNRESOLVED")
                 claimed_paths.update(paths)
                 roots.add(ident)
+                query_terms[ident] = frozenset(q for spec in specs for q in spec.queries)
         need(roots == set(self._orders), "BATCH_CATALOG_MISMATCH")
+        self._requirements = Requirements.from_catalog(requirements, self._orders, query_terms)
+        self._finding_proofs = {}
         self._ledger = {}
         self._acknowledged = {}
         self._halted = False
@@ -99,6 +105,18 @@ class FixtureBatch:
         return 0
 
     def _consume(self, order, state):
+        # Recheck dependencies at the normal authority boundary, including the
+        # consumer and final local transaction. Not a second rights system.
+        if self._requirements.inputs(order.task_id):
+            base_order = order
+
+            def resolve_order(project, task_id):
+                need((project, task_id) == (base_order.project, base_order.task_id), "BATCH_DEPENDENCY_SCOPE")
+                need(self._blocked_by_dependency(task_id) is None, "BATCH_DEPENDENCY_WITHHELD")
+                return current(base_order.resolve, project, task_id)
+
+            order = replace(order, resolve=resolve_order)
+
         result = self._sup.cycle(fixture_mission=order)
         outcome = result["execution"]
         detail = result["document_observation"]
@@ -112,6 +130,7 @@ class FixtureBatch:
                                          if p["id"] == order.project), 0),
                   "status": row["status"], "reason": row["reason"], "observation": detail["status"]}
         anchor = None
+        decisions = None
         if row["status"] == "BLOCK":
             need(outcome["status"] in {"BLOCK", "STOP"}
                  and not {"brief", "brief_html", "consultation"}.intersection(result), "BATCH_ACK_REQUIRED")
@@ -145,9 +164,29 @@ class FixtureBatch:
                 hits = [f["verdict"] for f in result["brief"]["findings"]]
                 need(hits and all(v in {"MET", "BELOW", "UNKNOWN"} for v in hits), "BATCH_RESULT_DRIFT")
                 record["findings"] = {key: hits.count(key) for key in ("MET", "BELOW", "UNKNOWN")}
+                terms = self._requirements.required_terms(order.task_id)
+                if terms:
+                    brief = result["brief"]
+                    rendered = self._db.db.execute(
+                        "SELECT detail FROM events WHERE task_id=? AND kind='D04_FIXTURE_RENDERED'",
+                        (order.task_id,)).fetchall()
+                    need(len(rendered) == 1 and strict_json(rendered[0]["detail"])["brief_sha256"]
+                         == detail["brief_sha256"], "BATCH_FINDING_DRIFT")
+                    need(canonical({k: brief[k] for k in ("project", "task_id", "request_digest",
+                                                         "review_sha256", "attempt_id", "objective_version")})
+                         == canonical({k: observed[k] for k in ("project", "task_id", "request_digest",
+                                                             "review_sha256", "attempt_id", "objective_version")}),
+                         "BATCH_FINDING_DRIFT")
+                    marks = [(entry["query"], entry["verdict"]) for entry in brief["findings"]
+                             if entry["query"] in terms]
+                    need(len(marks) == len(terms) and len({q for q, _ in marks}) == len(terms),
+                         "BATCH_FINDING_DRIFT")
+                    decisions = tuple(marks)
         self._ledger[order.task_id] = (row, anchor)
         if anchor is not None:
             self._acknowledged[order.task_id] = canonical(observed)
+        if decisions is not None:
+            self._finding_proofs[order.task_id] = decisions
         return record
 
     def _check_archive_subject(self, task_id, anchor):
@@ -159,6 +198,44 @@ class FixtureBatch:
         need(canonical(review["expected"]) == canonical({k: anchor[k] for k in ANCHOR})
              and review["review_sha256"] == anchor["review_sha256"], "BATCH_ACK_LINEAGE")
         return reviews[0]["seq"]
+
+    def _recheck_dependency_source(self, task_id):
+        # May run in the finalizer's existing writer transaction: do not
+        # start your own BEGIN or consume a second observer/lease.
+        order = self._orders[task_id]
+        self._db._scope_file_guard()
+        expected = strict_json(self._acknowledged[task_id])
+        try:
+            auth = current(order.resolve, order.project, task_id)
+        except Refusal:
+            return False
+        if digest(auth.request) != order.request_digest or digest(auth.envelope) != order.envelope_sha256:
+            return False
+        receipt = verify_local_archive(self._db, task_id)
+        need(all(receipt[k] == expected[k] for k in ("archive_sha256", "attempt_id", "review_sha256")),
+             "BATCH_FINDING_DRIFT")
+        seq = self._check_archive_subject(task_id, expected)
+        for record in self._db.db.execute("SELECT detail FROM events WHERE kind='STOP' AND seq>?", (seq,)):
+            if strict_json(record[0])["project"] in (None, order.project):
+                return False
+        return True
+
+    def _blocked_by_dependency(self, task_id, checked=None):
+        checked = set() if checked is None else checked
+        for edge in self._requirements.inputs(task_id):
+            source = edge.source_task_id
+            if source not in self._ledger:
+                return "PREREQUISITE_NOT_REVIEWED"
+            if source not in self._finding_proofs:
+                return "PREREQUISITE_HAS_NO_RESULT"
+            decision = dict(self._finding_proofs[source])[edge.literal]
+            if decision != "MET":
+                return "PREREQUISITE_" + decision
+            if source not in checked:
+                if not self._recheck_dependency_source(source) or self._blocked_by_dependency(source, checked):
+                    return "PREREQUISITE_STALE"
+                checked.add(source)
+        return None
 
     def retain_archive_anchor(self, *, project, task_id, expected_archive_sha256):
         """One successful acknowledgement, delivered to its original controller.
@@ -233,13 +310,21 @@ class FixtureBatch:
             state = self._checkpoint()
             paused = {p["id"] for p in state["projects"] if p["stopped"]}
             remaining = set(self._orders) - set(self._ledger)
-            eligible = {i for i in remaining if self._orders[i].project not in paused}
-            if state["global_stop"] or initial_stop != self._last_global_stop():
+            active = {i for i in remaining if self._orders[i].project not in paused}
+            stopped = state["global_stop"] or initial_stop != self._last_global_stop()
+            withheld = {}
+            if not stopped:
+                for ident in sorted(active):
+                    reason = self._blocked_by_dependency(ident)
+                    if reason is not None:
+                        withheld[ident] = reason
+            eligible = active - set(withheld)
+            if stopped:
                 boundary = "STOP"
             elif not remaining:
                 boundary = "NO_REMAINING_FIXTURE_ORDER"
             elif not eligible:
-                boundary = "PROJECTS_STOPPED"
+                boundary = "DEPENDENCY_NOT_MET" if active else "PROJECTS_STOPPED"
             elif len(records) >= limit:
                 boundary = "YIELD"
             else:
@@ -260,7 +345,8 @@ class FixtureBatch:
                     raise Refusal("BATCH_STOP_DURING_ADMISSION")
                 # Keep the existing planner's project fairness and deterministic
                 # priority choice. Never override Store.claim or pick a substitute.
-                admission = self._sup.admit_next(_allowed_projects=self._projects, _available=("local",))
+                filters = {"_fixture_eligible": frozenset(eligible)} if self._requirements.edges else {}
+                admission = self._sup.admit_next(_allowed_projects=self._projects, _available=("local",), **filters)
                 need(admission["status"] == "ADMITTED" and admission["task_id"] in eligible,
                      "BATCH_ADMISSION_CHANGED")
                 if initial_stop != self._last_global_stop():
@@ -268,6 +354,7 @@ class FixtureBatch:
                 records.append(self._consume(self._orders[admission["task_id"]], state))
                 continue
             return dict(boundary=boundary, steps=records, unattempted=len(remaining),
+                        withheld_by_dependency=withheld,
                         blocked=sorted(i for i, (row, _) in self._ledger.items() if row["status"] == "BLOCK"),
                         consumed=sum(1 for _, anchor in self._ledger.values() if anchor),
                         authority_granted=False, live_mission_finish="NOT_EXECUTED")

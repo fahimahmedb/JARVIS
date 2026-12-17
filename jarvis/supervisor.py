@@ -4,7 +4,7 @@ import os
 import tempfile
 from pathlib import Path
 from .core import Store, Refusal, digest, canonical, read_fixture
-from .memory import DocumentGrant, GitMemory, verify_document_pages
+from .memory import DocumentGrant, GitMemory, HEX64, verify_document_pages
 from .model import DeterministicBackend, validate_proposal
 
 def cache_name(spec):
@@ -103,7 +103,17 @@ class Supervisor:
             raise Refusal("STALE_OR_STOPPED_LEASE")
         return grant, (lease, scope.is_running)
 
-    def admit_next(self, *, _allowed_projects=None, _available=None):
+    def admit_next(self, *, _allowed_projects=None, _available=None, _fixture_eligible=None):
+        # The fixture caller can withhold work that has an unmet dependency.
+        # This is not a rank override, grant or dispatch by ID. The default
+        # and deployed paths do not send a filter.
+        if _fixture_eligible is not None and (
+                type(_fixture_eligible) is not frozenset or not 1 <= len(_fixture_eligible) <= 200
+                or any(type(i) is not str or not HEX64.fullmatch(i) for i in _fixture_eligible)
+                or _allowed_projects != tuple(m.project for m in self.memories)
+                or _available != ("local",) or not self.store._created_here
+                or type(self.backend) is not DeterministicBackend):
+            raise Refusal("FIXTURE_SELECTION_REFUSED")
         state=self.store.status()
         if state["global_stop"]:
             return {"status":"STOP","blocks":[]}
@@ -143,6 +153,8 @@ class Supervisor:
                 if _available is not None and spec["capability"] not in _available:
                     continue
                 ident=task_id(snap.project,spec)
+                if _fixture_eligible is not None and ident not in _fixture_eligible:
+                    continue
                 origin=origin_for(snap,source)
                 old=existing.get(ident)
                 if old:
