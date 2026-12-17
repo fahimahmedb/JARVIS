@@ -1,0 +1,917 @@
+{
+  "scope": "DEV actual Python HTTP framing and parsing over memory streams, no socket; ephemeral fake credentials; M03/M04 archived synthetic receipt",
+  "checks": {
+    "bounded_delivery": {
+      "http_status": 200,
+      "verified_brief": true,
+      "neutral": false,
+      "sha256": "6fa261e32f876a0935d02b47aac5a685e942c3f8f6df44c1c3d21690ecbcf706"
+    },
+    "no_credential": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "another_recipient": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "another_request": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "wrong_route": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "stop_prevents_even_reading": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "epoch_race": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "attempt_race": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "wrong_scope": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "wrong_body": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "error": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "no_publication": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "historical_capsule_cannot_be_a_live_candidate": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "revocation_race": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "changed_recipient": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "auth_fault": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "late_stop": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "late_epoch": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "late_revoke": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "late_recipient": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    },
+    "no_304_when_identity_revalidated": {
+      "http_status": 200,
+      "verified_brief": true,
+      "neutral": false,
+      "sha256": "6fa261e32f876a0935d02b47aac5a685e942c3f8f6df44c1c3d21690ecbcf706"
+    },
+    "no_304_when_projection_disappears": {
+      "http_status": 200,
+      "verified_brief": false,
+      "neutral": true,
+      "sha256": "73a91447fea8377626581af431c87b1bb6605573cedf11262caf7c054118e2d5"
+    },
+    "revoked_no_304": {
+      "http_status": 404,
+      "verified_brief": false,
+      "neutral": false,
+      "sha256": "5e8cc1a43283b9b514ceb682462dae4c88dd4a508656561ba70dfcaae001166d"
+    }
+  },
+  "historical_capsule_checked": true,
+  "failed_sink_not_retried": true,
+  "socket_created": false,
+  "network_listener": false,
+  "physical_iphone": false,
+  "renderer_base": "71e223c79b2a7ec1a01b4c83f5c6fddbb3680f8a",
+  "dependency": {
+    "commit": "606ea52773d55394c4e801acc1d47e247c278cdf",
+    "path": "dev/m04/evidence/dossier-readback-publication-fixture.json",
+    "git_blob": "ad9fe10849c23631a4f4daf523c901b433ba463c",
+    "historical_producer": "M03→M04 local SQLite bridge"
+  },
+  "separate_history": {
+    "commit": "6f2a0d2973d2c7e7c5205094e937f969dc8133c6",
+    "path": "dev/m03/evidence/l06-history-capsule.redacted.json",
+    "git_blob": "61b47dc05d48df3b2439a1923b2a383a1e6e08fd",
+    "sha256": "342d1ac156e28ead4d6b127621c6a6ded6bde45b6df712b8b87465387644663e",
+    "another_archive_cannot_replace_the_expected_projection": true
+  },
+  "capture": {
+    "ready_html_blob": "c74574253484b3b1658769574e90b862bf5cac40",
+    "neutral_html_blob": "890677fb995af8d16062018a302686ed5ee11eea"
+  },
+  "permission_note": "The selected cloud refused AF_UNIX socket creation. This test deliberately uses only memory streams and both real stdlib HTTP framing/parsers; no network equivalent claimed.",
+  "verified_headers": [
+    "Cache-Control: private, no-store, max-age=0",
+    "Vary: Authorization",
+    "CSP",
+    "Referrer-Policy",
+    "X-Content-Type-Options"
+  ],
+  "webkit": {
+    "engine": "macOS WKWebView with ephemeral storage; captured bodies (not headers) loaded in the same view",
+    "sizes": [
+      320,
+      393,
+      430
+    ],
+    "zoom": [
+      100,
+      200
+    ],
+    "replacements": 6,
+    "normal": [
+      {
+        "name": "readback",
+        "width": 320,
+        "result": {
+          "h1": "Brief d’une remise de test",
+          "status": null,
+          "proof": false,
+          "copyRows": [
+            [
+              "Combien de documents et de références ont été relevés ?"
+            ],
+            [
+              "Que prévoyait ce lot ?"
+            ],
+            [
+              "Quelle vérification est attestée ?"
+            ],
+            [
+              "Cela démontre-t-il une activation réelle ?"
+            ],
+            [
+              "Que fait le système aujourd’hui ?"
+            ],
+            [
+              null
+            ]
+          ],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "readback",
+          "briefStates": [
+            "COMPTAGE_HISTORIQUE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "ACTUALITE_NON_VERIFIEE"
+          ],
+          "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+          "noCurrent": true,
+          "oldBrief": true,
+          "viewport": 320,
+          "layoutWidth": 320,
+          "before": 320,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 46,
+          "minW": 258,
+          "openSW": 320,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "readback",
+        "width": 393,
+        "result": {
+          "h1": "Brief d’une remise de test",
+          "status": null,
+          "proof": false,
+          "copyRows": [
+            [
+              "Combien de documents et de références ont été relevés ?"
+            ],
+            [
+              "Que prévoyait ce lot ?"
+            ],
+            [
+              "Quelle vérification est attestée ?"
+            ],
+            [
+              "Cela démontre-t-il une activation réelle ?"
+            ],
+            [
+              "Que fait le système aujourd’hui ?"
+            ],
+            [
+              null
+            ]
+          ],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "readback",
+          "briefStates": [
+            "COMPTAGE_HISTORIQUE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "ACTUALITE_NON_VERIFIEE"
+          ],
+          "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+          "noCurrent": true,
+          "oldBrief": true,
+          "viewport": 393,
+          "layoutWidth": 393,
+          "before": 393,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 46,
+          "minW": 331,
+          "openSW": 393,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "readback",
+        "width": 430,
+        "result": {
+          "h1": "Brief d’une remise de test",
+          "status": null,
+          "proof": false,
+          "copyRows": [
+            [
+              "Combien de documents et de références ont été relevés ?"
+            ],
+            [
+              "Que prévoyait ce lot ?"
+            ],
+            [
+              "Quelle vérification est attestée ?"
+            ],
+            [
+              "Cela démontre-t-il une activation réelle ?"
+            ],
+            [
+              "Que fait le système aujourd’hui ?"
+            ],
+            [
+              null
+            ]
+          ],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "readback",
+          "briefStates": [
+            "COMPTAGE_HISTORIQUE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "ACTUALITE_NON_VERIFIEE"
+          ],
+          "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+          "noCurrent": true,
+          "oldBrief": true,
+          "viewport": 430,
+          "layoutWidth": 430,
+          "before": 430,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 46,
+          "minW": 368,
+          "openSW": 430,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "unavailable",
+        "width": 320,
+        "result": {
+          "h1": "Brief non disponible pour cette demande",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "unavailable",
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 320,
+          "layoutWidth": 320,
+          "before": 320,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 320,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "unavailable",
+        "width": 393,
+        "result": {
+          "h1": "Brief non disponible pour cette demande",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "unavailable",
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 393,
+          "layoutWidth": 393,
+          "before": 393,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 393,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "unavailable",
+        "width": 430,
+        "result": {
+          "h1": "Brief non disponible pour cette demande",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "unavailable",
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 430,
+          "layoutWidth": 430,
+          "before": 430,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 430,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 320,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": null,
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 320,
+          "layoutWidth": 320,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 393,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": null,
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 393,
+          "layoutWidth": 393,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 430,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": null,
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 430,
+          "layoutWidth": 430,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      }
+    ],
+    "zoom200": [
+      {
+        "name": "readback",
+        "width": 320,
+        "result": {
+          "h1": "Brief d’une remise de test",
+          "status": null,
+          "proof": false,
+          "copyRows": [
+            [
+              "Combien de documents et de références ont été relevés ?"
+            ],
+            [
+              "Que prévoyait ce lot ?"
+            ],
+            [
+              "Quelle vérification est attestée ?"
+            ],
+            [
+              "Cela démontre-t-il une activation réelle ?"
+            ],
+            [
+              "Que fait le système aujourd’hui ?"
+            ],
+            [
+              null
+            ]
+          ],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "readback",
+          "briefStates": [
+            "COMPTAGE_HISTORIQUE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "ACTUALITE_NON_VERIFIEE"
+          ],
+          "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+          "noCurrent": true,
+          "oldBrief": true,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 68,
+          "minW": 98,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "readback",
+        "width": 393,
+        "result": {
+          "h1": "Brief d’une remise de test",
+          "status": null,
+          "proof": false,
+          "copyRows": [
+            [
+              "Combien de documents et de références ont été relevés ?"
+            ],
+            [
+              "Que prévoyait ce lot ?"
+            ],
+            [
+              "Quelle vérification est attestée ?"
+            ],
+            [
+              "Cela démontre-t-il une activation réelle ?"
+            ],
+            [
+              "Que fait le système aujourd’hui ?"
+            ],
+            [
+              null
+            ]
+          ],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "readback",
+          "briefStates": [
+            "COMPTAGE_HISTORIQUE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "ACTUALITE_NON_VERIFIEE"
+          ],
+          "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+          "noCurrent": true,
+          "oldBrief": true,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 68,
+          "minW": 135,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "readback",
+        "width": 430,
+        "result": {
+          "h1": "Brief d’une remise de test",
+          "status": null,
+          "proof": false,
+          "copyRows": [
+            [
+              "Combien de documents et de références ont été relevés ?"
+            ],
+            [
+              "Que prévoyait ce lot ?"
+            ],
+            [
+              "Quelle vérification est attestée ?"
+            ],
+            [
+              "Cela démontre-t-il une activation réelle ?"
+            ],
+            [
+              "Que fait le système aujourd’hui ?"
+            ],
+            [
+              null
+            ]
+          ],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "readback",
+          "briefStates": [
+            "COMPTAGE_HISTORIQUE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "SOURCE_NON_FOURNIE",
+            "ACTUALITE_NON_VERIFIEE"
+          ],
+          "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+          "noCurrent": true,
+          "oldBrief": true,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 1,
+          "cycle": true,
+          "minH": 68,
+          "minW": 153,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "unavailable",
+        "width": 320,
+        "result": {
+          "h1": "Brief non disponible pour cette demande",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "unavailable",
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 160,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 160,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "unavailable",
+        "width": 393,
+        "result": {
+          "h1": "Brief non disponible pour cette demande",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "unavailable",
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 197,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 197,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "unavailable",
+        "width": 430,
+        "result": {
+          "h1": "Brief non disponible pour cette demande",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": "unavailable",
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 215,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 215,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 320,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": null,
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 160,
+          "layoutWidth": 160,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 393,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": null,
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 196,
+          "layoutWidth": 197,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      },
+      {
+        "name": "overflow_control",
+        "width": 430,
+        "result": {
+          "h1": "Control",
+          "status": null,
+          "proof": false,
+          "copyRows": [],
+          "privateLeak": false,
+          "noActivation": false,
+          "observation": null,
+          "local": null,
+          "bounded": false,
+          "literalValues": [],
+          "withheldLeaks": false,
+          "briefProfile": null,
+          "briefStates": [],
+          "briefCount": null,
+          "noCurrent": false,
+          "oldBrief": false,
+          "viewport": 215,
+          "layoutWidth": 215,
+          "before": 1008,
+          "toggles": 0,
+          "cycle": true,
+          "minH": null,
+          "minW": null,
+          "openSW": 1008,
+          "allFocus": true
+        },
+        "pass": true
+      }
+    ]
+  }
+}

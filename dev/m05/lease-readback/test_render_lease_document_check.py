@@ -94,5 +94,19 @@ class TestRender(unittest.TestCase):
         self.assertNotIn(e["task_id"],out)
         self.assertNotIn(e["receipt_sha256"],out)
 
+    def test_native_m06_verified_zero_and_isolation(self):
+        path=Path(__file__).with_name("m06-native-zero-readback.synthetic.json")
+        zero=json.loads(path.read_bytes())
+        side=json.loads(path.with_name("m06-native-zero-expectation.synthetic.json").read_bytes())
+        actual=json.loads(path.with_name("m03-live-worker-public-readback.synthetic.json").read_bytes())
+        expected=json.loads(path.with_name("m03-live-worker-readback-expectation.synthetic.json").read_bytes())
+        def render(obj,s):
+            return render_document_check(obj, expected_task_id=s["expected_task_id"], expected_receipt=s["expected_receipt_sha256"], authorized=True).decode()
+        self.assertIn("Aucune occurrence dans le périmètre",render(zero,side))
+        self.assertEqual(render(zero,side).count("<dd>0</dd>"),3)
+        self.assertNotIn("<dd>0</dd>",render(actual,expected))
+        self.assertEqual(render(zero,expected), render(None,side))
+        self.assertEqual(render(actual,side), render(None,expected))
+
 if __name__=="__main__":
     unittest.main()

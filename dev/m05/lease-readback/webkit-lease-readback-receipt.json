@@ -2,7 +2,7 @@
   "schema": "JARVIS-M05-DEV-LEASE-READBACK/1",
   "m03_commit": "d9d57a2b7a1a86dd0b8b6b1ede50b096cd18331e",
   "cases_m03_reported": 12,
-  "cases_m05_passed": 10,
+  "cases_m05_passed": 11,
   "cases_m05_skipped": 0,
   "fixtures": {
     "readback_sha256": "c893bed179ec7b721cafed6a7d7a58b75be09b9f380d7ddec59b136f8693f4e0",
@@ -11,6 +11,7 @@
   },
   "html": {
     "fixture_sha256": "7e24c069b5f7636c1fe93905eca89c0bf31fa906c6087929440aa66832750582",
+    "zero_sha256": "0e47f97dd2519d753dcd36852853d455b3e9b0fd4c3e7eb1cb72d0175d0a3381",
     "neutral_sha256": "b5cdb1d7f42a4cb27e350b882f72773e8f030b5911534e737aa3b48c1ad128d3"
   },
   "negative_case": "neutral_from_absent_result_not_a_new_Oracle_or_iPhone_STOP",
@@ -24,6 +25,7 @@
   "webkit": {
     "test": "M05_MACOS_WEBKIT_DEV_LEASE_READBACK",
     "nominal_git_blob": "9e7d7511ac3dff9ad0c37d8fd9d931c8b33ae86e",
+    "zero_git_blob": "3d188d48eafda2ac6d51f2c3e4fbab00fb2e8335",
     "neutral_git_blob": "61beb2d66bc7640f4a0e1a81134926935034989c",
     "rows": [
       {
@@ -42,6 +44,25 @@
             "7",
             "14"
           ],
+          "zeroStatement": false,
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "zero": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 320,
+          "scrollWidth": 320,
+          "counters": [
+            "7",
+            "14",
+            "0",
+            "0",
+            "0"
+          ],
+          "zeroStatement": true,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -53,6 +74,7 @@
           "bodyWidth": 320,
           "scrollWidth": 320,
           "counters": [],
+          "zeroStatement": false,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -75,6 +97,25 @@
             "7",
             "14"
           ],
+          "zeroStatement": false,
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "zero": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 393,
+          "scrollWidth": 393,
+          "counters": [
+            "7",
+            "14",
+            "0",
+            "0",
+            "0"
+          ],
+          "zeroStatement": true,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -86,6 +127,7 @@
           "bodyWidth": 393,
           "scrollWidth": 393,
           "counters": [],
+          "zeroStatement": false,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -108,6 +150,25 @@
             "7",
             "14"
           ],
+          "zeroStatement": false,
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "zero": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 430,
+          "scrollWidth": 430,
+          "counters": [
+            "7",
+            "14",
+            "0",
+            "0",
+            "0"
+          ],
+          "zeroStatement": true,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -119,6 +180,7 @@
           "bodyWidth": 430,
           "scrollWidth": 430,
           "counters": [],
+          "zeroStatement": false,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -141,6 +203,25 @@
             "7",
             "14"
           ],
+          "zeroStatement": false,
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "zero": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 160,
+          "scrollWidth": 160,
+          "counters": [
+            "7",
+            "14",
+            "0",
+            "0",
+            "0"
+          ],
+          "zeroStatement": true,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -152,6 +233,7 @@
           "bodyWidth": 160,
           "scrollWidth": 160,
           "counters": [],
+          "zeroStatement": false,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -174,6 +256,25 @@
             "7",
             "14"
           ],
+          "zeroStatement": false,
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "zero": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 197,
+          "scrollWidth": 197,
+          "counters": [
+            "7",
+            "14",
+            "0",
+            "0",
+            "0"
+          ],
+          "zeroStatement": true,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -185,6 +286,7 @@
           "bodyWidth": 197,
           "scrollWidth": 197,
           "counters": [],
+          "zeroStatement": false,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -207,6 +309,25 @@
             "7",
             "14"
           ],
+          "zeroStatement": false,
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "zero": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 215,
+          "scrollWidth": 215,
+          "counters": [
+            "7",
+            "14",
+            "0",
+            "0",
+            "0"
+          ],
+          "zeroStatement": true,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -218,6 +339,7 @@
           "bodyWidth": 215,
           "scrollWidth": 215,
           "counters": [],
+          "zeroStatement": false,
           "mainCount": 1,
           "unsafe": 0,
           "network": 0,
@@ -228,5 +350,11 @@
     "webkit_macos": true,
     "safari_ios": false,
     "live_channel": false
+  },
+  "m03_witness_commit": "9e2f85ecac982e4dcc702b8a1df032a89f3ff78f",
+  "m06_verified_zero": {
+    "witness_commit": "bebe76a23015b6d903a01cae6292b9262754a860",
+    "readback_sha256": "54a09e0fbef0c2095bad2eab7e8ec1de6300dbf1f41731c8a1c2867d48dc4db1",
+    "expectation_sha256": "35c2d7b937d818d4b54cbb3e7c7a2aaeb1305067ad16f200a3261c129c1b0cf5"
   }
 }
