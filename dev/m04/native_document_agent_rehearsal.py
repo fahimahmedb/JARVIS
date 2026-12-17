@@ -17,7 +17,7 @@ import tempfile
 
 from dev.m04.document_canary import Case
 from dev.m04.native_document_bridge_rehearsal import get_registry, require, UPSTREAM
-from jarvis.core import canonical, digest
+from jarvis.core import Refusal, canonical, digest
 from jarvis.hermes_document import bind_document_tool, TOOL_NAME, TOOLSET
 from jarvis.memory import DocumentGrant, pinned_document_from_bytes
 from jarvis.model import strict_json
@@ -139,7 +139,8 @@ def scenario(native, agent_class, case, scope, *, stale_count=False):
                 agent.close()
     require(native.registry.get_entry(TOOL_NAME,scope=str(scope)) is None)
     answer=strict_json(provider.final)
-    return dict(observed=answer["passed"],line=answer["line"],native_document_reads=len(consumed),
+    return dict(observed=answer["passed"],line=answer["line"],source_sha256=answer["source_sha256"],
+                verified_answer_sha256=digest(provider.final.encode("utf-8")),native_document_reads=len(consumed),
                 observed_model_api_posts=len(provider.posts),second_turn_used_first_tool_result=True,
                 fixture_witness_not_in_first_request=True,registration_removed=True)
 
@@ -148,6 +149,7 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--hermes-src",required=True)
     p.add_argument("--private-work-dir",required=True,help="existing private disposable directory")
+    p.add_argument("--check-fixture-attempt",action="store_true",help="also bind a new synthetic attempt to a local fixture ticket")
     args=p.parse_args(argv)
     upstream=Path(args.hermes_src).resolve(strict=True)
     work=Path(args.private_work_dir).resolve(strict=True)
@@ -176,11 +178,22 @@ def main(argv=None):
                     require(native.registry.get_entry(TOOL_NAME,scope=str(negative_scope)) is None)
                 else:
                     raise RuntimeError("stale answer accepted")
+                binding=None
+                if args.check_fixture_attempt:
+                    from dev.m04.scoped_document_attempt import check,run_document_attempt
+                    ctx=dict(task_id=digest(b"synthetic-M04-task"),generation=1,ticket_sha256=digest(b"redacted-M04-test-ticket"))
+                    binding=run_document_attempt(native,AIAgent,home/"scope-ticket",**ctx,observed_count=8)
+                    try:
+                        check(binding,**{**ctx,"generation":2},expected_receipt_sha256=binding["receipt_sha256"])
+                    except Refusal:
+                        pass
+                    else:
+                        raise RuntimeError("other generation accepted")
         finally:
             os.chdir(old)
     print(canonical(dict(scope="LOCAL_ACTUAL_HERMES_WITH_DOCUMENT_TOOL_AND_MOCK_PROVIDER",
                          hermes_source_revision=UPSTREAM,observed=rows,stale_count_rejected_after_two_turns=True,real_model_calls=0,
-                         oracle_used=False,real_source_used=False,service_used=False)))
+                         oracle_used=False,real_source_used=False,service_used=False,fixture_attempt=binding)))
     return 0
 
 
