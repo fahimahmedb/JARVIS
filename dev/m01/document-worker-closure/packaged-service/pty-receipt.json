@@ -1,0 +1,45 @@
+{
+  "all_scratch_removed": true,
+  "archive_sha256": "9379117615b1b59a69be155c31cd0742e74b332724cb88ab01d1846b6ebc935a",
+  "manual_worker_start_after_disconnect": false,
+  "milliseconds_between_disconnect_and_dispatch": 808.929,
+  "oracle_or_model": false,
+  "persistent_reboot_test": false,
+  "producer_exit": "SIGHUP (-1)",
+  "producer_tty": true,
+  "real_service_manager": false,
+  "recipient_result": {
+    "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+    "decisive_ref": "E04:1 TEST/FAIL",
+    "fixture_results": [
+      7,
+      19,
+      3
+    ],
+    "local_release_frames": 1,
+    "readback_wrote_store": false,
+    "receiver_body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "source_available": false,
+    "verified_same_native_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "wall_ms": 452.046
+  },
+  "route_created": false,
+  "scheduler_armed_before_admission": true,
+  "schema": "JARVIS-M01-REAL-PTY-LOSS-DEV/1",
+  "wake_commit": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+  "worker_dispatched_after_pty_closed": true,
+  "worker_result": {
+    "blocked": 0,
+    "companions": [
+      "PRIVATE_COMPANION_CHECKPOINTED"
+    ],
+    "is_non_admin": true,
+    "last_result": "DONE_VERIFIED",
+    "phase": "EXITED",
+    "reason": "WAKE_LIMIT",
+    "recipient_authority_present": false,
+    "verified": 1,
+    "wake": 1,
+    "wall_ms": 287.572
+  }
+}
