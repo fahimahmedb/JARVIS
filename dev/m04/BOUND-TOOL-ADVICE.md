@@ -24,3 +24,7 @@ python3 -B -m dev.m04.demo_bound_tool_advice
 - **9/9 tests directs à ce pin**. Le schéma privé est V2 et la forme de la projection visible est inchangée. Aucun nouveau candidat M03 signé n’est revendiqué par ce module ; M02 peut reprendre l’interface dans son propre raccord DEV.
 
 **Garde de remise et contenu re-scellé : 11/11.** Deux contrôles supplémentaires reproduisent une révocation entre contrôles et retour, un candidat édité puis re-haché et un reçu non confirmé même si ses compteurs concordent. Les trois refus ne nécessitent aucune modification du lecteur ni du produit ; le terminal reste local au banc.
+
+## Qu’est-ce qui a changé entre deux avis ?
+
+Le comparateur `compare_companions` relit uniquement les projections déjà scellées sous deux autorisations indépendantes. Une copie qui déplace un repère de citation sans changer la preuve ne produit pas de changement. Une contradiction admissible produit un changement limité à `git.source`, avec les deux repères de la vue actuelle et la prochaine action. Il refuse de réutiliser un historique dont le droit a été retiré, même si le nouvel avis est visible. **3/3 tests**, chacun construit les deux dossiers Git fictifs via le banc éprouvé. Aucune nouvelle fonction exposée au réseau ni lecture à la comparaison.
