@@ -5,6 +5,7 @@
 // generated-json exercises fresh render outputs with a content check and explicit offline policy.
 // m03-delivery-json applies the same checks to one M03 readback view.
 // m03-delivery-zoom-json checks the same view at 200% zoom.
+// m03-status-json checks the synthetic waiting, interruption, STOP and stale transitions.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
 const spec = {
@@ -48,36 +49,54 @@ function git(args, input) {
   if(proc.terminationStatus!==0) throw Error('Cannot read/verify pinned Git object. Use a checkout containing both source commits.');
   return result;
 }
-const measureDOM = "(()=>{const D=document.documentElement;const blocks=[...document.querySelectorAll('details')];const h1=document.querySelector('h1')?.textContent;const before=D.scrollWidth;const states=blocks.map(d=>{const s=d.querySelector(':scope > summary');if(!s)return null;const isClosed=!d.open;const r=s.getBoundingClientRect();const keyboard=s.tabIndex; s.click();const opened=d.open;const sw=D.scrollWidth;const shown=[...d.children].filter(e=>e!==s).some(e=>e.getBoundingClientRect().height>0);s.click();return [isClosed,opened,!d.open,shown,Math.round(r.height),Math.round(r.width),sw,keyboard] });return JSON.stringify({h1,viewport:innerWidth,layoutWidth:D.clientWidth,before,toggles:states.length,cycle:states.every(s=>s&&s.slice(0,4).every(Boolean)),minH:states.length?Math.min(...states.map(s=>s[4])):null,minW:states.length?Math.min(...states.map(s=>s[5])):null,openSW:Math.max(before,...states.filter(Boolean).map(s=>s[6])),allFocus:states.every(s=>s&&s[7]>=0)})})()";
+const measureDOM = "(()=>{const D=document.documentElement;const blocks=[...document.querySelectorAll('details')];const h1=document.querySelector('h1')?.textContent;const status=document.querySelector('main')?.getAttribute('data-state')||null;const proof=!!document.querySelector('dd code')||document.body.textContent.includes('Ce qui a été compté');const before=D.scrollWidth;const states=blocks.map(d=>{const s=d.querySelector(':scope > summary');if(!s)return null;const isClosed=!d.open;const r=s.getBoundingClientRect();const keyboard=s.tabIndex; s.click();const opened=d.open;const sw=D.scrollWidth;const shown=[...d.children].filter(e=>e!==s).some(e=>e.getBoundingClientRect().height>0);s.click();return [isClosed,opened,!d.open,shown,Math.round(r.height),Math.round(r.width),sw,keyboard] });return JSON.stringify({h1,status,proof,viewport:innerWidth,layoutWidth:D.clientWidth,before,toggles:states.length,cycle:states.every(s=>s&&s.slice(0,4).every(Boolean)),minH:states.length?Math.min(...states.map(s=>s[4])):null,minW:states.length?Math.min(...states.map(s=>s[5])):null,openSW:Math.max(before,...states.filter(Boolean).map(s=>s[6])),allFocus:states.every(s=>s&&s[7]>=0)})})()";
 function spin(){ $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(0.03)); }
-function measure(html,width,height,pool,zoom){
+function makeView(width,height,pool,zoom) {
   const cfg=$.WKWebViewConfiguration.alloc.init; cfg.processPool=pool;
   cfg.websiteDataStore=$.WKWebsiteDataStore.nonPersistentDataStore;
   if(cfg.websiteDataStore.persistent) throw Error('Persistent session refused');
   const view=$.WKWebView.alloc.initWithFrameConfiguration($.NSMakeRect(0,0,width,height),cfg);
   if(zoom!==1) view.pageZoom=zoom;
+  return view;
+}
+function measure(html,view,heading){
   view.loadHTMLStringBaseURL(html,$.NSURL.URLWithString('about:blank'));
-  let until=Date.now()+6500;
-  while(Date.now()<until){spin();if(ObjC.unwrap(view.title))break;}
-  let val='',err='';
-  view.evaluateJavaScriptCompletionHandler(measureDOM,function(result,error){
-    if(result)val=ObjC.unwrap(result);if(error)try{err=ObjC.unwrap(error.localizedDescription)}catch(ex){}
-  });
-  until=Date.now()+3500;while(Date.now()<until&&!val&&!err){spin();}
-  if(!val)throw Error(err||'No WebKit response');return JSON.parse(val);
+  const time=Date.now()+6500;
+  while(Date.now()<time){
+    spin();
+    if(view.loading||!ObjC.unwrap(view.title))continue;
+    let val='',err='';
+    view.evaluateJavaScriptCompletionHandler(measureDOM,function(result,error){
+      if(result)val=ObjC.unwrap(result);if(error)try{err=ObjC.unwrap(error.localizedDescription)}catch(ex){}
+    });
+    let until=Math.min(time,Date.now()+1000);
+    while(Date.now()<until&&!val&&!err)spin();
+    if(val){const row=JSON.parse(val);if(!heading||row.h1===heading)return row;}
+  }
+  throw Error('No matching WebKit response');
 }
 function run(argv){
   $.NSApplication.sharedApplication.setActivationPolicy(2); // No visible window or Dock item.
-  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json'].includes(argv[0]))) throw Error('Unexpected argument.');
+  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json','m03-status-json'].includes(argv[0]))) throw Error('Unexpected argument.');
   const zoom=argv[0]==='m03-delivery-zoom-json'?2:1;
   const handoff=zoom===2||argv[0]==='m03-delivery-json';
-  const generated=handoff||argv[0]==='generated-json';
-  const cases=handoff?{remise:{heading:'Remise documentaire relue',count:1}}:spec;
+  const states=argv[0]==='m03-status-json';
+  const generated=handoff||states||argv[0]==='generated-json';
+  const delivery={heading:'Remise documentaire relue',count:1,status:null,proof:true};
+  const check=(heading,status)=>({heading,count:0,status,proof:false});
+  const cases=states?{
+    remise:delivery, attente:check('Aucun résultat disponible','READ_REGISTERED_NO_RESULT'),
+    stop:check('Lecture suspendue','STOPPED'), perime:check('État trop ancien','STALE'),
+    interruption:check('Lecture interrompue','INTERRUPTED_NO_RESULT'),
+    preuve_refusee:check('Remise à vérifier','RECEIPT_REQUIRED'),
+    demande_inconnue:check('Résultat non confirmé','UNCONFIRMED'),
+    non_admise:check('Demande pas encore admise','NOT_ADMITTED'),
+  }:handoff?{remise:delivery}:spec;
   const input=argv.length?JSON.parse(fromData($.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile)):{};
   const fixtures=generated?input.fixtures:input;
   if(generated) {
     if(input.schema!=='M05-GENERATED-WEBKIT/1' || !fixtures || Object.keys(fixtures).sort().join()!==Object.keys(cases).sort().join())
-      throw Error(handoff?'One readback fixture required.':'Four generated fixtures required.');
+      throw Error(states?'Eight status fixtures required.':handoff?'One readback fixture required.':'Four generated fixtures required.');
     for(const [name,fixture] of Object.entries(fixtures)){
       const h=fixture?.html, oid=fixture?.git_blob;
       const policy=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`;
@@ -90,14 +109,20 @@ function run(argv){
         throw Error('Generated fixture rejected: '+name);
     }
   }
-  const pool=$.WKProcessPool.alloc.init, rows=[];
+  const pool=$.WKProcessPool.alloc.init, rows=[], displayViews={};
   for(const name of Object.keys(cases).concat(['overflow_control'])){
     const item=cases[name], h=item?(generated?fixtures[name].html:argv.length?input[name]:git(['cat-file','blob',item.blob])):control;
     if(item && !generated && (typeof h!=='string' || git(['hash-object','--stdin'],h).trim()!==item.blob))throw Error('Fixture mismatch: '+name);
     for(const [w,ht] of (generated?[[320,568],...sizes]:sizes)){
-      const r=measure(h,w,ht,pool,zoom);
+      const view=states?(displayViews[w]||(displayViews[w]=makeView(w,ht,pool,zoom))):makeView(w,ht,pool,zoom);
+      // Ensure each negative status replaces a view that DID contain a prior receipt.
+      if(states&&item&&name!=='remise'){
+        const previous=measure(fixtures.remise.html,view,delivery.heading);
+        if(!previous.proof)throw Error('Missing previous visible receipt');
+      }
+      const r=measure(h,view,item?item.heading:'Control');
       const viewport=zoom===1?r.viewport===w&&r.layoutWidth===w:Math.abs(r.layoutWidth-w/zoom)<=0.5;
-      const pass=viewport&&(item? r.h1===item.heading&&r.before===r.layoutWidth&&r.openSW===r.layoutWidth&&r.toggles===item.count&&r.cycle&&r.minH>=44&&r.minW>=44&&r.allFocus : r.before>r.layoutWidth&&r.openSW>r.layoutWidth);
+      const pass=viewport&&(item? r.h1===item.heading&&r.before===r.layoutWidth&&r.openSW===r.layoutWidth&&r.toggles===item.count&&r.cycle&&(item.count===0||(r.minH>=44&&r.minW>=44&&r.allFocus))&&(!states||(r.status===item.status&&r.proof===item.proof)) : r.before>r.layoutWidth&&r.openSW>r.layoutWidth);
       rows.push({name,width:w,result:r,pass:Boolean(pass)});
     }
   }
