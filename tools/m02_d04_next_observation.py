@@ -194,20 +194,25 @@ def _next(row, got, absent, unasked, identity, minimum):
     return item
 
 
+def _open_capture(raw, expected):
+    """Shared bounded D04 consumer, not a new authority or snapshot storage."""
+    need(type(raw) is bytes and 0 < len(raw) <= MAX_BYTES and matches(HEX64, expected),
+         "EXPECTED_REPORT_SHA_REQUIRED")
+    need(_hash(raw) == expected, "REPORT_BYTES_CHANGED")
+    report = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_nonfinite)
+    brief = _check_envelope(report)
+    findings, identity = _findings(brief, _recover_paths(brief))
+    return brief, findings, identity
+
+
 def advise(raw, *, expected_report_sha256, query=None):
     """Consume only the caller's known immutable DEV report."""
     reply = {"status": "UNKNOWN", "advice_scope": "offline_synthetic_d04",
              "execution_authorized": False, "authority_granted": False,
              "task_finish": "NOT_EXECUTED", "semantic_claim": "UNKNOWN"}
     try:
-        need(type(raw) is bytes and 0 < len(raw) <= MAX_BYTES and matches(HEX64, expected_report_sha256),
-             "EXPECTED_REPORT_SHA_REQUIRED")
-        need(_hash(raw) == expected_report_sha256, "REPORT_BYTES_CHANGED")
+        brief, findings, identity = _open_capture(raw, expected_report_sha256)
         need(query is None or query_valid(query), "INVALID_REQUESTED_QUERY")
-        report = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=_nonfinite)
-        brief = _check_envelope(report)
-        paths = _recover_paths(brief)
-        findings, identity = _findings(brief, paths)
         need(query is None or query in findings, "QUERY_NOT_IN_REVIEWED_REPORT")
         checks = [_next(*f, identity, brief["minimum_distinct_contents"])
                   for q, f in findings.items() if query is None or q == query]

@@ -1,0 +1,35 @@
+{
+  "scope": "synthetic_d04",
+  "basis": "2c3c0960e7eadf148be9187f9eb0bd24c5661aeb2c932c11bea6c6b0a82369be",
+  "running": true,
+  "work_budget": 2,
+  "verification_reserve": 1,
+  "offers": [
+    {
+      "id": "groupe-non-lu",
+      "path": "brief.txt",
+      "literals": [
+        "alpha",
+        "proof"
+      ],
+      "work": 1
+    },
+    {
+      "id": "copie-deja-representee",
+      "path": "evidence/b.txt",
+      "literals": [
+        "gamma",
+        "delta"
+      ],
+      "work": 1
+    },
+    {
+      "id": "meme-lecture-plus-chere",
+      "path": "brief.txt",
+      "literals": [
+        "alpha"
+      ],
+      "work": 2
+    }
+  ]
+}
