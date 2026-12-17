@@ -1,0 +1,10 @@
+# Retest inédit de décision ouverte · profil M02 figé avant le nouveau dossier
+
+Le trajet natif AMARRE est attesté mais son conseil ne l’est pas. Pour la prochaine première sortie, tester une correction **non spécifique au nouveau cas** : dire explicitement que `observation_id` est un ID du catalogue d’options, jamais un fait, et que chaque branche cite son propre `condition_id`. Aucun indice sur la bonne option ou l’attendu. Conserver le paquet et la consigne de M06 inchangés (préfixe candidat neutre haché séparément).
+
+- [Profil](open_retest_decision.py) : un seul outil en mémoire, réponse bornée à 192 tokens, même Qwen non-admin, même garde transport 195 s ; non réutilisable sans fichier de pins publics (entrée, consigne, paquet). Ne mettre ni politique de notation, ni sel, ni oracle dans l'outil, le prompt ou le banc.
+- [Superviseur](run_open_retest_oracle.py) : même enveloppe que le test Oracle AMARRE, `--preflight` ne démarre rien ; `--execute` n'a de sens que sous l'admission précise et après la fermeture vérifiée du pilote M01. Un seul pilote. Figer même une mauvaise première sortie, puis vérifier l'arrêt avant de transmettre la preuve à M06.
+- [Garde postérieure](open_decision_gate.py) : l'appliquer sans réécrire le brut, à l’aide d'un contrat public en dehors de Qwen, fourni par le contrôleur pour les contrôles hypothétiques en lecture seule, l'horizon, les conditions et les références. Elle ne note pas la qualité, ne remet rien et ne donne aucune autorité. M06 évalue indépendamment le résultat brut ; le score et le refus/acceptation technique de la garde se rapportent séparément.
+- Aucun rejeu AMARRE, aucune inférence pendant le pilote plateforme ou avant vérification de la conservation durable de l’attendu sous accès séparé. Un résultat sur un seul nouveau cas ne donne pas une mesure comparative de gain générale (le cas et le préfixe diffèrent de la tentative AMARRE), ni autorisation de déploiement.
+
+Syntaxe vérifiée uniquement ; les octets de la nouvelle entrée n'ont pas encore été lus à ce commit.
