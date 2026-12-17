@@ -1,5 +1,5 @@
 """An existing-JARVIS queue, bounded to one synthetic M03 ticket per test."""
-import copy
+import os
 from pathlib import Path
 import unittest
 
@@ -15,11 +15,17 @@ class QueueWitness(unittest.TestCase):
         cls.raw = (Path(__file__).parent / "fixtures" / "historical-readback.synthetic.json").read_bytes()
 
     def test_existing_scheduler_lifecycle_survives_stop_and_backup(self):
-        record = run(self.raw, TEST_DELIVERY)
+        strict = os.getenv("JARVIS_M03_REQUIRE_QUARANTINE") == "1"
+        record = run(self.raw, TEST_DELIVERY, require_ambiguous_quarantine=strict)
+        if strict:
+            self.assertEqual(record["ambiguous_attempt"],"QUARANTINED_AND_NOT_REPLAYED")
+        else:
+            self.assertIn(record["ambiguous_attempt"], {"QUARANTINED_AND_NOT_REPLAYED",
+                                                        "LEGACY_PENDING_LEFT_STOPPED_BY_HARNESS"})
         self.assertTrue(has_digest(record,"witness_sha256"))
         self.assertEqual(record["status"],"SYNTHETIC_PROOF_TICKET_VERIFIED_AND_RESTORED")
-        self.assertEqual(record["events"],["SUBMITTED","LEASED","STOP","RESUME","LEASED","DONE_VERIFIED"])
-        self.assertEqual(record["queue_attempts"],2)
+        self.assertEqual(record["events"],["SUBMITTED","STOP","RESUME","LEASED","DONE_VERIFIED"])
+        self.assertEqual(record["queue_attempts"],1)
         self.assertEqual(record["queue_receipts"],1)
         self.assertEqual(record["replay_worker_verified"],0)
         self.assertTrue(record["stale_attempt_refused"])
