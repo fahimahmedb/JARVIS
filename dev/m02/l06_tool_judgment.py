@@ -35,7 +35,7 @@ def project(reply):
     return values
 
 
-def native_judgment(native, agent_class, scope, view, current, *, mutate=None):
+def native_judgment(native, agent_class, scope, view, current, *, mutate=None, after_observed=None):
     """Local only. Real Hermes/registry, caller-owned simulated provider, current guard."""
     import httpx
     from dev.m04.native_document_agent_rehearsal import ALIAS, BASE, KEY, make_fixture_agent
@@ -101,6 +101,9 @@ def native_judgment(native, agent_class, scope, view, current, *, mutate=None):
               and p.turn==1 and type(args) is dict and not args,"L06_UNADMITTED_FACT_DELIVERY")
         payload=canonical(facts)
         served.append(digest(payload.encode()))
+        if after_observed is not None:
+            # Experiment-only injection; the ordinary harness never supplies it.
+            after_observed()
         return payload
 
     reg=native.registry

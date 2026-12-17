@@ -42,7 +42,7 @@ def m03_fixture_module(path, blob):
     return mod
 
 
-def run_case(root, scenario, signing, native, AIAgent):
+def run_case(root, scenario, signing, native, AIAgent, other_readbacks):
     started=perf_counter()
     root.mkdir(mode=0o700)
     repo, provisional, sizes = make(root, mode=scenario)
@@ -112,10 +112,16 @@ def run_case(root, scenario, signing, native, AIAgent):
              and again.db.execute("SELECT count(*) FROM events WHERE kind='LEASED'").fetchone()[0]==1,
              "L06_NATIVE_RECEIPT_DOES_NOT_MATCH_PRIVATE_ATTEMPT")
         before=again.status()
+        epoch=before["event_count"]
+    def read_authenticated():
+        with Store(db,cache) as reopened:
+            return ctrl.read_result(reopened,read)
     def still_current():
         try:
             with Store(db,cache) as reopened:
-                return ctrl.read_result(reopened,read)==readback
+                return (reopened.status()["event_count"]==epoch
+                        and ctrl.read_result(reopened,read)==readback
+                        and reopened.status()["event_count"]==epoch)
         except Refusal:
             return False
     stage=dict(trusted_lease=rec["lease"],trusted_observation_sha256=rec["observation_sha"],
@@ -124,6 +130,19 @@ def run_case(root, scenario, signing, native, AIAgent):
                                    verified_readback=readback,may_seal=still_current)
     release=dict(**stage,trusted_companion_sha256=companion["companion_sha256"],may_release=still_current)
     view=project_for_recipient(companion,**release)
+    wrong_signed_attempt_refused=False
+    if other_readbacks:
+        old=other_readbacks[0]
+        need(old["result"]==readback["result"] and old["task_id"]!=readback["task_id"],
+             "L06_COUNTEREXAMPLE_NEEDS_EQUIVALENT_COUNTS")
+        try:
+            seal_after_readback(rec["candidate"],**stage,trusted_candidate_sha256=rec["candidate_pin"],
+                                verified_readback=old,may_seal=still_current)
+        except Refusal:
+            wrong_signed_attempt_refused=True
+        else:
+            raise Refusal("L06_GENUINE_RECEIPT_OF_OTHER_ATTEMPT_ACCEPTED")
+    other_readbacks.append(readback)
     cases={}
     if scenario=="contradiction":
         adverse=("stale_no_conflict","other_attempt","fabricated_current_use")
@@ -141,6 +160,28 @@ def run_case(root, scenario, signing, native, AIAgent):
     with Store(db,cache) as store:
         need(store.status()==before,"L06_HERMES_MUTATED_DOCUMENT_STORE")
         want=saved["receipt_sha256"]
+    transient_block=False
+    archive_still_available_after_resume=False
+    if scenario=="contradiction":
+        toggles=[]
+        def stop_resume():
+            with Store(db,cache) as other:
+                other.stop(project=signing.PROJECT)
+                other.stop(project=signing.PROJECT,value=False)
+            toggles.append(True)
+        try:
+            native_judgment(native,AIAgent,str(root/"stop-resume-inflight"),view,still_current,
+                            after_observed=stop_resume)
+        except Refusal as fault:
+            need(str(fault) in {"L06_INCOMPLETE_OR_STALE_HERMES_EXCHANGE","L06_ROUTE_OR_STOP"}
+                 and len(toggles)==1,"L06_TRANSIENT_TEST_FAILED_PREMATURELY")
+            archive_still_available_after_resume=read_authenticated()==readback
+            need(archive_still_available_after_resume and not still_current(),
+                 "L06_ARCHIVE_AND_FRESH_JUDGMENT_CONFLATED")
+            transient_block=True
+        else:
+            raise Refusal("L06_STOP_RESUME_PUBLISHED_OLD_MODEL_TURN")
+    with Store(db,cache) as store:
         store.stop(project=signing.PROJECT)
     try:
         project_for_recipient(companion,**release)
@@ -157,8 +198,11 @@ def run_case(root, scenario, signing, native, AIAgent):
                 document_generation=rr["generation"],native_read_passes=len(physical_reads),
                 native_verification_passes=len(records),documents=len(sizes),bytes_total=sum(sizes),
                 document_wall_s=worker_wall,document_lease_seconds=30,
-                native_model_outside_document_lease=True,stop_withheld=stop_withheld,tests=cases,
-                activated_real_tool=False,oracle_or_real_document_contact=False)
+                native_model_outside_document_lease=True,stop_withheld=stop_withheld,
+                wrong_signed_attempt_refused=wrong_signed_attempt_refused,
+                transient_stop_resume_withheld_old_turn=transient_block,
+                read_only_archive_still_authenticated_after_resume=archive_still_available_after_resume,
+                tests=cases,activated_real_tool=False,oracle_or_real_document_contact=False)
 
 
 def main():
@@ -184,14 +228,16 @@ def main():
                 PATH="/usr/bin:/bin", LANG="C.UTF-8",HF_HUB_OFFLINE="1",DO_NOT_TRACK="1",
                 GIT_CONFIG_NOSYSTEM="1",GIT_CONFIG_GLOBAL="/dev/null",GIT_TERMINAL_PROMPT="0"))
             (home/".hermes").mkdir(mode=0o700)
-            (home/".hermes"/"config.yaml").write_text('model:\n  streaming: false\ntools:\n  tool_search:\n    enabled: "off"\n')
+            (home/".hermes"/"config.yaml").write_text('model:\n  streaming: false\ntools:\n  tool_search:\n    enabled: "off"\nagent:\n  api_max_retries: 1\n  auto_recovery_cycles: 0\n')
             sys.dont_write_bytecode=True
             sys.addaudithook(no_network)
             signing=m03_fixture_module(sign,opt.m03_fixture_blob)
             with redirect_stdout(sys.stderr):
                 native=get_registry(up)
                 from run_agent import AIAgent
-                rows=[run_case(home/x,x,signing,native,AIAgent) for x in ("nominal","copy","contradiction")]
+                previous=[]
+                rows=[run_case(home/x,x,signing,native,AIAgent,previous)
+                      for x in ("nominal","copy","contradiction")]
             need(all(x["counts"]==rows[0]["counts"] for x in rows),"L06_MATCHING_LITERAL_RESULT_REQUIRED")
         finally:
             os.chdir(before)

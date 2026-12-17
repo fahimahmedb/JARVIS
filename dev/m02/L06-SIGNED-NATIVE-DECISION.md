@@ -51,3 +51,22 @@ distincts est couverte par M03, pas rejouée ici : ce banc exécute la vraie
 route authentifiée dans un processus de fixture puis la relit depuis un
 Store réouvert. L’activation d’une capacité live et le transport privé iPhone
 ne sont pas démontrés.
+
+## Reprise et tentative croisée
+
+Deux vrais reçus authentifiés issus d’autres demandes sont refusés, même
+quand leurs compteurs sont strictement identiques aux compteurs courants.
+La comparaison s’appuie sur l'identité et les empreintes des preuves du
+contrôleur, pas sur les décomptes ou une nouvelle signature appliquée au
+candidat.
+
+Sur le cas contradictoire, un STOP suivi de RESUME est injecté après le
+retour de l’outil mais avant la réponse du deuxième échange Hermes. Dans
+ce banc, la garde suit le compteur d’événements du Store concerné avant
+et après la lecture authentifiée. L'ancien tour est invalidé, sans nouvelle
+remise ni modification du reçu. Le reçu archivé reste consultable après
+reprise si l'autorité de lecture est fraîche ; ce n’est pas un droit de
+livrer l’ancien avis. Hermes voit une erreur de connexion délibérée dans
+cette dernière simulation, pas une panne du réseau. Le banc n'a pas
+d’envoi externe : la preuve ne garantit pas la publication atomique d'une
+future route réelle. [Trace des deux contrôles](../../evidence/dot/m02-l06-native-20261217/signed-advice-fence.json).
