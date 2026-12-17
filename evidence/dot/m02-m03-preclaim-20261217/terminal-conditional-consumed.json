@@ -1,0 +1,44 @@
+{
+  "d04_m03_engine": "3356d5c24594f931d80975c20cc5d8abfac8802b",
+  "astra_information_blob": "1427f314f6e9a252d89c5e34ab61c243d893ce49",
+  "astra_frontier_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+  "command": "python -B -S -m tools.m02_d04_conditional_dev strategy.source information.source --execute-local-follow-up",
+  "basis_sha256": "5081de2f4d4775c822e1508cd18e3dc4e66bd9aac0d4162ad7a45fecfd9d3aaa",
+  "cheap_first": 2,
+  "completed_controlled_branch": {
+    "archive_sha256": "273552d44daa00b0ad1bb8d786adb98e84e3f0e2c052f7727a1c944e05686952",
+    "both_attempts": 1,
+    "final_bounds": [
+      2,
+      2
+    ],
+    "final_literal_verdict": "MET_ON_SYNTHETIC_CONTENTS",
+    "historical_report_unchanged": true,
+    "real_mission_finished": false,
+    "reserve_not_spent": 1,
+    "same_old_task_remained_blocked": true,
+    "second_archive_reopened": true,
+    "second_observed_work": 3,
+    "total_work": 5
+  },
+  "initial_bounds": [
+    1,
+    3
+  ],
+  "known_negative_narrows_bounds": [
+    1,
+    2
+  ],
+  "match_skips_second": true,
+  "negative_sha256": "1f7f8ee5379615f48e727f75bbbdb83e457fe0ef46925a42136625e5463b367a",
+  "no_authority": true,
+  "observed_negative_task": "BLOCK",
+  "one_remaining_work_cost": 3,
+  "proof_reopened": true,
+  "raw_remaining_budget_without_negative": "D04_NO_GUARANTEE_IN_TWO_READS",
+  "scope": "three synthetic documents on true local Git/SQLite only",
+  "second_is_only_advice": false,
+  "successful_receipts_before_followup": 0,
+  "verification_reserve": 1,
+  "worst_case_before": 5
+}

@@ -101,3 +101,16 @@ python -B -S -m tools.m02_d04_conditional_dev strategy.source information.source
 ```
 [Reçu](../../../evidence/dot/m02-m03-preclaim-20261217/terminal-conditional.json).
 21 tests unitaires (dont 6 pour le nouveau certificat), aucun modèle ou service réel.
+
+#### Exécution contrôlée de la branche dont la preuve négative appelle une seconde lecture
+
+Sans option, la CLI reste en mode conseil, où la seconde lecture n'est pas
+exécutée. Avec `--execute-local-follow-up`, la recette autorise séparément
+un second ordre **synthétique**, à condition qu'il corresponde au contenu et
+au coût du seul choix restant. Le même Store reçoit deux tentatives
+distinctes. La première lecture confirme l'absence et reste `BLOCK` ; la
+seconde confirme la présence sur sa propre pièce et sa preuve est relue après
+réouverture. Le décompte final est exactement 2, pour 5 unités mesurées
+(2 + 3) et 1 de réserve intacte. Aucune répétition, aucune promotion de
+l'ancien résultat en réussite, aucune mission réelle. 
+[Reçu](../../../evidence/dot/m02-m03-preclaim-20261217/terminal-conditional-consumed.json).

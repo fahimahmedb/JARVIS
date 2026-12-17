@@ -12,7 +12,9 @@ from jarvis.m03_advisory_preclaim import DECL
 from jarvis.memory import GitMemory
 from jarvis.supervisor import Supervisor, task_id
 from tools.m02_d04_redecision import CoveredAbsence, certify_current, redecide
-from tools.m03_document_cycle_dev import SOURCES, A, B, C, git
+from tools.m03_document_cycle_dev import SOURCES, A, B as NESTED_B, C, git
+
+B = "conditional-alt.txt"
 
 
 def order_for(tid, head, *, selected, queries, reserved=False, sources):
@@ -34,8 +36,9 @@ def require(ok, label):
         raise AssertionError(label)
 
 
-def run(root, strategy, information):
-    sources = {**SOURCES, B:b"alpha proof alternate\n"+b"z"*16975}
+def run(root, strategy, information, *, complete_branch=False):
+    sources = {path:raw for path,raw in SOURCES.items() if path!=NESTED_B}
+    sources[B] = b"alpha proof alternate\n"+b"z"*16975
     repo=root/"repos"/"alpha"
     repo.mkdir(parents=True)
     git(repo,"init","-q","-b","main")
@@ -46,14 +49,9 @@ def run(root, strategy, information):
     def spec(path, op, expected, priority):
         return dict(name=path,source_sha=digest(sources[path]),capability="local",op=op,
                     expected=expected,priority=priority,label="One branch of a synthetic conditional")
-    # The Git supervisor's task seed is top-level; the separate document grant
-    # may hold nested paths. The third seed declares a candidate, not a read.
-    seed="task-seed.txt"
-    (repo/seed).write_bytes(b"synthetic candidate seed\n")
-    seed_sha=digest(b"synthetic candidate seed\n")
+    # Each reserved observation can prove it includes its own root source.
     tasks=[spec(C,"sha256",digest(sources[C]),3),spec(C,"line_count",len(sources[C].splitlines()),2),
-           dict(name=seed,source_sha=seed_sha,op="sha256",expected=seed_sha,priority=1,
-                capability="local",label="Retained fixture candidate")]
+           spec(B,"sha256",digest(sources[B]),1)]
     (repo/"jarvis.json").write_text(json.dumps({"project":"alpha","tasks":tasks}),encoding="utf-8")
     git(repo,"add","-A")
     git(repo,"commit","-qm","Three genuinely distinct local synthetic documents")
@@ -81,11 +79,13 @@ def run(root, strategy, information):
 
     def candidate(tid,p):
         order,auth=order_for(tid,head,selected=p,queries={p:["alpha"]},reserved=True,sources=sources)
+        if p==B:
+            order=replace(order,minimum_contents=1,compare_all=True)
         _,grant,specs=verify_description(auth,project="alpha",task_id=tid)
         plan=plan_fixture_observations(memory,auth=auth,order=order,grant=grant,specs=specs)
         return replace(order,observation_allowance=plan),auth,plan.planned
     co,ca,cp=candidate(ctid,C)
-    _,_,bp=candidate(btid,B)
+    bo,_,bp=candidate(btid,B)
     require(0<cp<bp,"not actually testing two different measured reading costs")
     control=dict(scope="synthetic_d04",basis=basis_sha,running=True,
                  work_budget=cp+bp+1,verification_reserve=1,
@@ -145,18 +145,67 @@ def run(root, strategy, information):
                 "after verified negative it should use only the genuinely unresolved observation")
         require(store.status()==previous and all(r["id"]!=btid for r in previous["tasks"]),
                 "conditional recommendation changed the real fixture Store")
+        completed = None
+        if complete_branch:
+            # One independently prepared B-only controller order holds all
+            # authority. The advisory merely agrees with its content and cost.
+            first_only,=after["choices"]["possible_reads"]
+            require(first_only["equivalent_offers"]==[dict(offer_id="next-b",path=B)]
+                    and first_only["source_sha256"]==digest(sources[B])
+                    and first_only["work_units"]==bo.observation_allowance.planned
+                    and after["execution_authorized"] is False,
+                    "the result does not match the already independent second fixture order")
+            admitted=sup.admit_next(_allowed_projects=("alpha",),_available=("local",),
+                                    _fixture_eligible=frozenset({btid}),
+                                    _fixture_reservations={btid:fixture_order_queue_sha(bo)})
+            require(admitted["status"]=="ADMITTED" and admitted["task_id"]==btid,
+                    "the independent second fixture was not admitted")
+            executed=sup.cycle(fixture_mission=bo)
+            require(executed["execution"]["status"]=="DONE_VERIFIED"
+                    and executed["execution"]["task_id"]==btid and executed["brief"]["task_finish"]=="NOT_EXECUTED",
+                    "the second synthetic observation was not independently verified")
+            expected=executed["document_observation"]["archive_sha256"]
+            with Store(db,cache) as reopened:
+                reread=read_fixture_receipt(reopened,btid,expected_anchor=expected)
+            require(reread["status"]=="DEV_ARCHIVE_MATCH_ONLY" and reread["archive_sha256"]==expected,
+                    "readback failed")
+            row,=executed["brief"]["findings"]
+            require(row["query"]=="alpha" and row["matching_paths"]==[B]
+                    and len(row["references"])==1 and row["references"][0]["source_sha256"]==digest(sources[B]),
+                    "positive observation disagrees with that exact admitted source")
+            state=store.status()
+            byid={r["id"]:r for r in state["tasks"]}
+            require(byid[ctid]["status"]=="BLOCK" and byid[ctid]["attempts"]==1
+                    and byid[btid]["status"]=="DONE_VERIFIED" and byid[btid]["attempts"]==1,
+                    "expected one attempt on each exact request, no repeat")
+            require(len(state["receipts"])==1 and executed["document_observation"]["observations"]==bp,
+                    "unexpected receipt/work budget")
+            lower, upper = after["bounds_before"]
+            minimum = executed["brief"]["minimum_distinct_contents"]
+            require(lower+1==upper==2 and minimum==1,"unexpected current bounds or second local scope")
+            completed=dict(final_literal_verdict="MET_ON_SYNTHETIC_CONTENTS",
+                           final_bounds=[lower+1,upper],second_observed_work=bp,total_work=cp+bp,
+                           both_attempts=1,second_archive_reopened=True,reserve_not_spent=1,
+                           same_old_task_remained_blocked=True,historical_report_unchanged=True,
+                           archive_sha256=expected,real_mission_finished=False)
     return dict(scope="three synthetic documents on true local Git/SQLite only",
                 initial_bounds=before["bounds_before"],worst_case_before=before["worst_case_work_units"],
                 cheap_first=before["least_first_work_units"],match_skips_second=True,
                 raw_remaining_budget_without_negative=low["status"],
                 known_negative_narrows_bounds=after["bounds_before"],one_remaining_work_cost=bp,
-                proof_reopened=True,second_is_only_advice=True,verification_reserve=1,
+                proof_reopened=True,second_is_only_advice=not complete_branch,verification_reserve=1,
                 observed_negative_task="BLOCK",successful_receipts_before_followup=0,no_authority=True,
-                basis_sha256=basis_sha,negative_sha256=witness_pin)
+                basis_sha256=basis_sha,negative_sha256=witness_pin,completed_controlled_branch=completed)
 
 
 if __name__=="__main__":
-    import sys
-    strategy,information=[Path(p).read_bytes() for p in sys.argv[1:]]
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("strategy",type=Path)
+    parser.add_argument("information",type=Path)
+    parser.add_argument("--execute-local-follow-up",action="store_true")
+    args=parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="jarvis-d04-private-conditional-") as work:
-        print(json.dumps(run(Path(work),strategy,information),sort_keys=True))
+        result=run(Path(work),args.strategy.read_bytes(),args.information.read_bytes(),
+                   complete_branch=args.execute_local_follow_up)
+        print(json.dumps(result,sort_keys=True))
