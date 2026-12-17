@@ -121,3 +121,20 @@ def for_m02(view):
          and digest(canonical({k:v for k,v in view.items() if k!="projection_sha256"}).encode("utf-8"))
          == view["projection_sha256"],"PROJECTION_DIGEST")
     return {k:view[k] for k in M02_FIELDS}
+
+
+def same_controller_context(prior, fresh):
+    """Fence advice even across a transient STOP; does not fence actual claims.
+
+    Both records must come from the trusted controller's fresh Store reads.
+    The persisted event marker is deliberately conservative: even an
+    unrelated event invalidates an advice comparison rather than carrying it
+    across a queue edit, rollback, or STOP followed by RESUME.
+    """
+    before=for_m02(prior)
+    now=for_m02(fresh)
+    return (before==now and now["phase"]=="PENDING_PRECLAIM"
+            and now["global_stop"] is False and now["project_stop"] is False
+            and type(prior.get("snapshot_event_count")) is int
+            and prior["snapshot_event_count"]==fresh.get("snapshot_event_count")
+            and prior["projection_sha256"]==fresh["projection_sha256"])
