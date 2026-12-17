@@ -1,0 +1,137 @@
+"""Cross-role DEV harness: a real local Store queues two synthetic tasks from one commit."""
+from dataclasses import replace
+import json
+from pathlib import Path
+import tempfile
+
+from jarvis.core import Store, canonical, digest
+from jarvis.document_bundle_fixture import Authorization, POLICY, encoded, oid, verify_description
+from jarvis.document_observation_budget import plan_fixture_observations
+from jarvis.document_service import FixtureMission, fixture_order_queue_sha, read_fixture_receipt
+from jarvis.m03_advisory_preclaim import DECL, for_m02, project, same_controller_context
+from jarvis.memory import GitMemory
+from jarvis.supervisor import Supervisor, task_id
+from tools.m02_d04_preclaim_consumer import advise_preclaim, still_same_preclaim
+from tools.m03_document_cycle_dev import SOURCES, A, B, C, git
+
+
+def require(ok, label):
+    if not ok:
+        raise AssertionError(label)
+
+
+def order_for(tid, head, *, selected, queries, reserved=False):
+    rows = [dict(path=p, blob_oid=oid(SOURCES[p]), sha256=digest(SOURCES[p]), queries=q)
+            for p, q in queries.items()]
+    request = encoded(dict(task="D04-v1", objective="Synthetic observations only", manifest=rows))
+    auth = Authorization(request, encoded(dict(project="alpha", task_id=tid, request_origin="fixture-only",
+        objective_version=1, commit=head, citation_policy=POLICY, sources=rows,
+        manifest_blob=oid(encoded(rows)), request_digest=digest(request))))
+    def resolver(project_id, task):
+        return auth if project_id == "alpha" and task == tid else None
+    return (FixtureMission("alpha", tid, selected, 1, digest(auth.request), digest(auth.envelope), resolver,
+                           minimum_contents=2 if not reserved else None, compare_all=not reserved,
+                           require_queued=reserved), auth)
+
+
+def exercise(root, astra_source):
+    repo = root/"repos"/"alpha"
+    repo.mkdir(parents=True)
+    cache = root/"cache"
+    cache.mkdir()
+    git(repo, "init", "-q", "-b", "main")
+    for path, data in SOURCES.items():
+        local = repo/path
+        local.parent.mkdir(parents=True, exist_ok=True)
+        local.write_bytes(data)
+    blocks = dict(name=C, source_sha=digest(SOURCES[C]), capability="local")
+    first = dict(**blocks, op="sha256", expected=digest(SOURCES[C]), priority=2, label="Prior reviewed comparison")
+    second = dict(**blocks, op="line_count", expected=len(SOURCES[C].splitlines()), priority=1, label="Pending follow-up")
+    (repo/"jarvis.json").write_text(json.dumps({"project":"alpha","tasks":[first,second]}), encoding="utf-8")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "One synthetic project, two distinct D04 tasks")
+    memory = GitMemory(repo.parent, "alpha", "alpha")
+    head = memory.head()
+    old_tid, next_tid = task_id("alpha",first), task_id("alpha",second)
+    require(old_tid != next_tid, "distinct tasks required")
+    database = root/"state.sqlite"
+    with Store(database, cache, create=True) as store:
+        sup = Supervisor(store, [memory])
+        admitted = sup.admit_next()
+        require(admitted["status"] == "ADMITTED" and admitted["task_id"] == old_tid, "prior not admitted")
+        prior, _ = order_for(old_tid, head, selected=A, queries={
+            A:["proof","alpha","gamma","delta"],B:["proof","alpha"],C:["proof","gamma","delta"]})
+        outcome = sup.cycle(fixture_mission=prior)
+        require(outcome["execution"]["status"] == "DONE_VERIFIED", "prior D04 not completed")
+        proof = outcome["document_observation"]
+        events = [row[0] for row in store.db.execute("SELECT kind FROM events WHERE task_id=? ORDER BY seq", (old_tid,))]
+        with Store(database, cache) as reviewed:
+            readback = read_fixture_receipt(reviewed, old_tid, expected_anchor=proof["archive_sha256"])
+        report = canonical(dict(source_commit=head, events=events, local_check=outcome["execution"],
+                                service=proof, readback=readback, brief=outcome["brief"])).encode("utf-8")
+        next_order, next_auth = order_for(next_tid, head, selected=C, queries={C:["alpha"]}, reserved=True)
+        _, grant, specs = verify_description(next_auth, project="alpha", task_id=next_tid)
+        allowance = plan_fixture_observations(memory, auth=next_auth, order=next_order, grant=grant, specs=specs)
+        next_order = replace(next_order, observation_allowance=allowance)
+        reserved = sup.admit_next(_allowed_projects=("alpha",), _available=("local",),
+                                  _fixture_eligible=frozenset({next_tid}),
+                                  _fixture_reservations={next_tid:fixture_order_queue_sha(next_order)})
+        require(reserved["status"]=="ADMITTED" and reserved["task_id"]==next_tid, "follow-up not reserved")
+        origin_sha = digest(canonical(store.provenance(next_tid)).encode("utf-8"))
+        budget, reserve = allowance.planned + 1, 1
+        manifest = canonical(dict(schema=DECL, project="alpha", task_id=next_tid, source_commit=head,
+            objective_version=1, request_digest=next_order.request_digest,
+            queue_order_sha256=fixture_order_queue_sha(next_order), origin_sha256=origin_sha,
+            work_budget=budget, verification_reserve=reserve, basis_task_id=old_tid,
+            basis_report_sha256=digest(report))).encode("utf-8")
+        pin = digest(manifest)
+        controls = dict(scope="synthetic_d04", basis=digest(report), running=True,
+                        work_budget=budget, verification_reserve=reserve,
+                        offers=[dict(id="read-brief-once",path=C,literals=["alpha"],work=allowance.planned),
+                                dict(id="repeat-copy",path=B,literals=["gamma","delta"],work=1)])
+        prior_view = project(store, next_order, manifest, expected_manifest_sha256=pin)
+        snapshot = for_m02(prior_view)
+        before_state = store.status()
+        choice = advise_preclaim(report, snapshot=snapshot, expected_manifest_sha256=pin,
+                                 controls=controls, astra_source=astra_source)
+        require(choice["status"]=="D04_PRECLAIM_OBSERVATION_ADVICE", choice.get("reason",choice["status"]))
+        require([option["offer_id"] for option in choice["options"]] == ["read-brief-once"], "wrong next observation")
+        require(choice["authority_granted"] is choice["execution_authorized"] is False
+                and choice["task_finish"]=="NOT_EXECUTED", "advice looks like authority")
+        require(same_controller_context(prior_view,project(store,next_order,manifest,expected_manifest_sha256=pin)),
+                "failed unchanged snapshot")
+        require(store.status()==before_state, "advice modified the Store")
+        with Store(database,cache) as other_session:
+            other_session.stop()
+            paused = project(store,next_order,manifest,expected_manifest_sha256=pin)
+            require(advise_preclaim(report,snapshot=for_m02(paused),expected_manifest_sha256=pin,
+                                    controls=controls,astra_source=astra_source)["status"]=="STOP",
+                    "STOP failed")
+            other_session.stop(value=False)
+        after = project(store,next_order,manifest,expected_manifest_sha256=pin)
+        require(for_m02(after)==snapshot and not same_controller_context(prior_view,after),
+                "transient STOP replay not rejected")
+        fresh_only = still_same_preclaim(choice,report=report,fresh_snapshot=for_m02(after),
+                                         expected_manifest_sha256=pin,controls=controls,astra_source=astra_source)
+        require(fresh_only, "test didn't isolate the outer STOP/resume fence")
+        require(after["attempts"]==0 and after["phase"]=="PENDING_PRECLAIM", "follow-up unexpectedly ran")
+        with Store(database,cache) as reopened:
+            require(not same_controller_context(after,project(reopened,next_order,manifest,expected_manifest_sha256=pin)),
+                    "reopen should require fresh advice")
+        return {"source_commit":head,"prior_task_id":old_tid,"followup_task_id":next_tid,
+                "prior_received":"DONE_VERIFIED","followup_phase":after["phase"],"followup_attempts":after["attempts"],
+                "choice":[x["offer_id"] for x in choice["options"]],"planned_work":allowance.planned,
+                "reserved_for_verification":reserve,"stale_stop_resume_rejected":True,
+                "same_15_fields_after_resume":True,"effect":"NONE","synthetic_fixture":True}
+
+
+def run(astra_bytes):
+    with tempfile.TemporaryDirectory(prefix="jarvis-d04-m02-m03-") as directory:
+        return exercise(Path(directory), astra_bytes)
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv)!=2:
+        raise SystemExit("expects a local copy of the exact pinned Astra strategy")
+    print(json.dumps(run(Path(sys.argv[1]).read_bytes()),sort_keys=True))
