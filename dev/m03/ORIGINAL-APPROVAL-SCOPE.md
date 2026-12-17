@@ -1,0 +1,12 @@
+# M03 DEV – conserver la portée signée à la relecture
+
+Mandat relu sur `main` à `9f200a97bd3ec0813edf5fa119296fa4509384fb`. Base de travail : #140 `bb3f2600e96a3c559c7529cd4c91c6c143e64de9`. Première frontière traitée : remettre le résultat autorisé, y compris si le lecteur est reconfiguré après la sortie du producteur.
+
+La tâche et le reçu natif nomment le travail, pas l'audience qui l'avait admis. Le contrôleur appliquait la portée configurée à la signature de relecture, mais ne revérifiait que la signature et la forme de l'autorisation historique. La remise compare maintenant la portée signée d'origine à la configuration courante. L'échéance passée du droit de produire n'efface pas un reçu acquis, mais ne lui donne jamais une autre audience. Une soumission du même travail ne change pas la portée de l'admission conservée. Aucun changement de schéma, migration, rejeu, clé, minuteur ou durée.
+
+Le seul nouveau témoin exécute M04 sur sept pièces fictives, dans la file signée existante. Il ferme puis rouvre le Store, retire les sources, puis fait avancer l'horloge au-delà de l'autorisation de produire. Une autre audience du banc ne peut ni adopter l'admission ni remettre le reçu. Dans l'audience initiale, une signature destinataire fraîche obtient exactement le reçu déjà validé ; une soumission identique reste sans effet. Une tentative et une prise de tâche, SQLite inchangée. [Témoin expurgé](evidence/original-approval-scope.synthetic.json). Les identités et les clés du banc ne sont pas publiées.
+
+- Témoin : `python3 -B -m unittest -v tests.test_m03_authorized_documents.AuthorizedDocumentTest.test_reopened_result_keeps_its_original_service_audience`.
+- Régression du code : 43 tests (documents, relecture, réveil, profil) et 7 tests Ed25519 verts ; le témoin exact a ensuite été rejoué pour émettre son reçu expurgé.
+- M05 appelle déjà `read_result` et garde son rendu neutre sur un refus. Les formes publiques, le sujet iPhone et le parcours de remise autorisé ne changent pas. Prochain consommateur : revue M05 et M06 au passage en version commune.
+- Pas de vrai dossier, hôte, service, modèle ou route testé par ce lot. Le pilote ARM éphémère et le HTTPS loopback déjà prouvés ne démontrent pas un lien privé effectivement joignable. Le dépôt d'un lien privé relève du canal déjà autorisé et de l'opérateur qui peut effectivement l'attacher, pas d'une modification du reçu.

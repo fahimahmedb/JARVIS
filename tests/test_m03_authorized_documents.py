@@ -102,7 +102,7 @@ def signed(private, c):
     return canonical(dict(claims=c, signature=sig.hex())).encode()
 
 
-def runtime(directory, state, *, factory=None):
+def runtime(directory, state, *, factory=None, audience=AUDIENCE):
     bare = bool(state.get("bare"))
     cache = directory / state.get("checkout", "git-bare" if bare else "git")
     limit = state.get("max_file_bytes", 524288)
@@ -115,7 +115,7 @@ def runtime(directory, state, *, factory=None):
         def factory(req, is_running):
             return make_local_git_adapter(cache, req["repository"], req["commit"], is_running,
                                           bare=bare, max_file_bytes=limit)
-    return AuthorizedDocuments(project=PROJECT, request=rq, audience=AUDIENCE,
+    return AuthorizedDocuments(project=PROJECT, request=rq, audience=audience,
         db_path=directory/"native.db", db_identity=tuple(state["db_identity"]), service_uid=os.geteuid(),
         trusted_owner_verify=make_verifier(directory/"owner.public.pem"),
         trusted_recipient_verify=make_verifier(directory/"recipient.public.pem"), reader_factory=factory,
@@ -752,6 +752,55 @@ class AuthorizedDocumentTest(unittest.TestCase):
                 self.assertEqual(self.ctrl.read_result(store,fresh),genuine)
             self.assertEqual(calls,[True,True])
             self.assertEqual(self.path.read_bytes(),before)
+
+    def test_reopened_result_keeps_its_original_service_audience(self):
+        grant = self.wire()
+        expiration = json.loads(grant)["claims"]["expires_at"]
+        with self.store() as producer:
+            self.assertEqual(self.ctrl.admit(producer, grant)["status"], "PENDING")
+        with self.store() as worker:
+            self.assertEqual(supervisor(worker).cycle(authorized_documents=self.ctrl)["execution"]["status"],
+                             "DONE_VERIFIED")
+            row = worker.db.execute("SELECT generation,evidence FROM receipts").fetchone()
+            expected = json.loads(row["evidence"])["receipt_sha256"]
+            self.assertEqual(row["generation"], 1)
+        shutil.rmtree(self.root/"git")
+
+        def no_source(*_):
+            self.fail("archived receipt opened source or started work")
+
+        base = runtime(self.root, self.state, factory=no_source)
+        alternate = runtime(self.root, self.state, factory=no_source, audience="jarvis-document-dev:other")
+        before = self.path.read_bytes()
+        with patch.object(time, "time", return_value=float(expiration + 1)), self.store() as recipient:
+            read = claims("read", self.req)
+            alt_read = signed(self.receiver, {**read, "audience": alternate.audience})
+            admissible_only_for_alternate = signed(self.owner, {
+                **claims("admit", self.req), "audience": alternate.audience})
+            with self.assertRaisesRegex(Refusal, "DOCUMENT_APPROVAL_SCOPE_MISMATCH"):
+                alternate.read_result(recipient, alt_read)
+            with self.assertRaisesRegex(Refusal, "DOCUMENT_APPROVAL_SCOPE_MISMATCH"):
+                alternate.admit(recipient, admissible_only_for_alternate)
+            same = base.read_result(recipient, signed(self.receiver, read))
+            self.assertEqual((same["task_id"], same["receipt_sha256"]), (self.req["task_id"], expected))
+            self.assertEqual(base.admit(recipient, self.wire())["status"], "NO_CHANGE_REQUIRED")
+            self.assertEqual(recipient.db.execute("SELECT count(*) FROM receipts").fetchone()[0], 1)
+            self.assertEqual(recipient.db.execute("SELECT attempts FROM tasks").fetchone()[0], 1)
+            self.assertEqual(recipient.db.execute("SELECT count(*) FROM events WHERE kind='LEASED'").fetchone()[0], 1)
+        self.assertEqual(self.path.read_bytes(), before)
+        self.synthetic_proof = {
+            "scope": "SYNTHETIC_HISTORICAL_RECEIPT_ONLY",
+            "policy": "authorized-7-literal-files-v1",
+            "project": PROJECT, "task_id": same["task_id"],
+            "receipt_sha256": same["receipt_sha256"],
+            "generation": row["generation"], "attempt_count": 1, "lease_count": 1,
+            "original_audience_after_owner_expiry": "SAME_VERIFIED_RECEIPT",
+            "other_audience_existing_task": "SCOPE_REFUSED",
+            "other_audience_receipt": "SCOPE_REFUSED",
+            "same_audience_duplicate": "NO_CHANGE_REQUIRED",
+            "source_removed_before_readback": True, "sqlite_unchanged": True,
+            "route_opened": False, "oracle": False, "iphone_scope_changed": False,
+        }
 
     def test_mangled_receipt_or_untrusted_persisted_signature_cannot_read_as_verified(self):
         with self.store() as store:

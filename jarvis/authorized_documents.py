@@ -308,8 +308,12 @@ def record_admission(store, runtime, raw):
             raise Refusal("D04_CATALOG_RESERVED")
         old = store.db.execute("SELECT * FROM tasks WHERE id=?", (req["task_id"],)).fetchone()
         if old is not None:
-            if validate_row(old, store.provenance(req["task_id"])) != req:
+            old_origin = store.provenance(req["task_id"])
+            if validate_row(old, old_origin) != req:
                 raise Refusal("CONFLICTING_ADMISSION")
+            # A matching workload id is not a request to transfer an earlier
+            # admission to a different configured service audience.
+            runtime._check_claim_scope(old_origin["envelope"]["claims"], "admit")
             return {"status": "NO_CHANGE_REQUIRED", "task_id": req["task_id"]}
         if preflight_refusal is not None:
             raise preflight_refusal
@@ -371,16 +375,19 @@ class AuthorizedDocuments:
                 or parent.st_mode & 0o077):
             raise Refusal("DOCUMENT_STORE_IDENTITY_MISMATCH")
 
-    def check_wire(self, raw, action):
-        verify = self._owner_verify if action == "admit" else self._recipient_verify
-        env = _approval_wire(raw, action, verify, int(time.time()))
-        c = env["claims"]
+    def _check_claim_scope(self, c, action):
         request = json.loads(self._request_wire)
         principal = request["owner" if action == "admit" else "recipient"]
         if (c["principal"] != principal or c["project"] != self.project or c["audience"] != self.audience
                 or (action == "admit" and canonical(c["request"]) != self._request_wire)
                 or (action == "read" and c["task_id"] != self.task_id)):
             raise Refusal("DOCUMENT_APPROVAL_SCOPE_MISMATCH")
+
+    def check_wire(self, raw, action):
+        verify = self._owner_verify if action == "admit" else self._recipient_verify
+        env = _approval_wire(raw, action, verify, int(time.time()))
+        c = env["claims"]
+        self._check_claim_scope(c, action)
         # Signature verification (often a subprocess) is not instantaneous.
         # Neither admission nor delivery may use the clock before it started.
         if not _check_times(c, time.time()):
@@ -535,10 +542,12 @@ class AuthorizedDocuments:
                 raise Refusal("DOCUMENT_RESULT_NOT_AVAILABLE")
             origin = store.provenance(self.task_id)
             req = validate_row(row, origin)
-            _approval_wire(canonical(origin["envelope"]).encode("utf-8"), "admit", self._owner_verify,
-                           int(time.time()), historical=True)
-            if canonical(req) != self._request_wire:
-                raise Refusal("DOCUMENT_APPROVAL_SCOPE_MISMATCH")
+            original = _approval_wire(canonical(origin["envelope"]).encode("utf-8"), "admit",
+                                      self._owner_verify, int(time.time()), historical=True)
+            # Ignore elapsed production authority, not its signed scope. A
+            # service restart may change configuration without changing the
+            # workload id, DB inode, recipient key or the recorded result.
+            self._check_claim_scope(original["claims"], "admit")
             receipt = store.db.execute("SELECT evidence FROM receipts WHERE task_id=?", (self.task_id,)).fetchone()
             rec = json.loads(receipt["evidence"])
             validate_receipt(rec, row, req)
