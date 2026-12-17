@@ -1,0 +1,34 @@
+{
+  "cloud_observed": {
+    "decision": "NO_SYSTEMD_HOST_EVIDENCE",
+    "effectively_enforced_resource_limits": false,
+    "observed": {
+      "controller_candidates": [],
+      "current_user_manager_reachable": false,
+      "current_user_socket_valid": false,
+      "delegate": "UNKNOWN",
+      "linger": "UNKNOWN",
+      "ordinary_nonroot": true,
+      "system_manager_seen": false
+    },
+    "reboot_persistence_proven": false,
+    "schema": "JARVIS-M01-USER-SERVICE-PREFLIGHT/1",
+    "unit_started": false,
+    "user_manager_changed": false
+  },
+  "synthetic_matrix": {
+    "duplicate_and_unknown_properties_refused": true,
+    "fixture_matrix": {
+      "admissible_next_fixture_only": "ELIGIBLE_FOR_SEPARATELY_ADMITTED_FIXTURE_START",
+      "cpu_only": "BLOCK_RESOURCE_SCOPE_CANDIDATE_NOT_PROVEN",
+      "linger_off": "BLOCK_BOOT_PERSISTENCE_NOT_ENABLED",
+      "linger_unknown": "BLOCK_BOOT_PERSISTENCE_UNKNOWN",
+      "no_delegate": "BLOCK_RESOURCE_SCOPE_CANDIDATE_NOT_PROVEN",
+      "no_unit_socket": "BLOCK_EXISTING_USER_MANAGER_NOT_PROVEN",
+      "non_systemd": "NO_SYSTEMD_HOST_EVIDENCE",
+      "nonordinary": "BLOCK_NON_ADMIN_IDENTITY_REQUIRED",
+      "stale_socket": "BLOCK_EXISTING_USER_MANAGER_NOT_PROVEN"
+    },
+    "tests": 11
+  }
+}

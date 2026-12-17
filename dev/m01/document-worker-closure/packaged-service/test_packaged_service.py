@@ -15,12 +15,12 @@ import threading
 import time
 
 HERE=Path(__file__).resolve().parent
-NAME="jarvis-document-wake-fixture_0.0.3-1_all.deb"
+NAME="jarvis-document-wake-fixture_0.0.4-1_all.deb"
 DIR=Path("usr/lib/jarvis-doc-advice-wake-dev")
 OVERLAY={"tests/test_m03_authorized_documents.py","tests/test_m03_authorized_advice_wake.py",
          "dev/m04/signed_advice_restart_fixture.py","dev/m04/bound_tool_advice_fixture.py",
          "dev/m04/l06_representative_fixture.py","dev/m05/lease-readback/test_authorized_advice_view.py"}
-BOOT="1d5a19acfa530162ad04e29efa6b6d20b7ace788"
+WAKES={"1d5a19acfa530162ad04e29efa6b6d20b7ace788","1fe5bfb2565cbfcf324809ba4a162f9e3ed77a5b"}
 
 
 def need(ok,message="SERVICE_REHEARSAL_EXPECTATION"):
@@ -42,7 +42,7 @@ def pkg(root,files,entry,deb):
         meta=base/"DEBIAN"
         meta.mkdir(parents=True)
         (meta/"control").write_text("""Package: jarvis-document-wake-fixture
-Version: 0.0.3-1
+Version: 0.0.4-1
 Architecture: all
 Maintainer: JARVIS DEV <dev@example.invalid>
 Section: devel
@@ -208,7 +208,7 @@ def run():
     need(os.geteuid()>0 and sys.flags.isolated)
     src,manifest,entry=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
     pins=json.loads(manifest.read_text())
-    need(pins["wake_commit"]==BOOT)
+    need(pins["wake_commit"] in WAKES)
     files=pins["files"]
     need(OVERLAY<=files.keys())
     product={k:v for k,v in files.items() if k not in OVERLAY}
@@ -262,7 +262,7 @@ def run():
         count=len(used)
     need(not work.exists())
     print(json.dumps({"schema":"JARVIS-M01-PACKAGED-ADVICE-SERVICE-DEV/1","archive_sha256":archive_id,
-      "archive_bytes":len(raw),"source_wake":BOOT,"entry_sha256":sha(source),"modules":product,
+      "archive_bytes":len(raw),"source_wake":pins["wake_commit"],"entry_sha256":sha(source),"modules":product,
       "different_process_groups_cleaned":count,"scratch_removed":True,"archive_installed":False,
       "systemd_manager":False,"model_or_oracle":False,"private_live_route":False,
       "cases":records},indent=2,sort_keys=True))
