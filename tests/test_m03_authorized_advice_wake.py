@@ -13,7 +13,9 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest.mock import patch
 
 from dev.m04 import signed_advice_restart_fixture as fixture
 from dev.m04.git_document_fixture import make_local_git_adapter, make_local_git_exact_loader
@@ -36,7 +38,13 @@ def result(root):
     return strict_json((root/"state").read_bytes())
 
 
-def child_wake(root, *, intervene_after_commit=False, cut=None):
+def producer_expiry(root):
+    with Store(root/"native.db",root/"fixtures") as store:
+        origin=store.provenance(result(root)["request"]["task_id"])
+        return origin["envelope"]["claims"]["expires_at"]
+
+
+def child_wake(root, *, intervene_after_commit=False, cut=None, expire_after=None):
     state=result(root)
     req=state["request"]
     git=Path(state["checkout"])
@@ -81,6 +89,23 @@ def child_wake(root, *, intervene_after_commit=False, cut=None):
             need((root/"sealed-checkpoint").is_file() and (root/"controller-pins").is_file())
             os.kill(os.getpid(),signal.SIGKILL)
         native_wake._commit_private_pair=kill_after_pair
+    elif cut=="linked":
+        link=native_wake.os.link
+        def kill_after_link(*args,**kwargs):
+            link(*args,**kwargs)
+            if args[1]=="controller-pins":
+                need((root/"controller-pins").stat().st_nlink==2)
+                os.kill(os.getpid(),signal.SIGKILL)
+        native_wake.os.link=kill_after_link
+    if expire_after is not None:
+        write=native_wake._write_once
+        expires=producer_expiry(root)
+        need(time.time()<expires)
+        def advance_after_fsync(fd,name,raw):
+            write(fd,name,raw)
+            if name==expire_after:
+                time.time=lambda: float(expires)
+        native_wake._write_once=advance_after_fsync
     reports=[]
     def step(store):
         r=wake.cycle(fixture.signed.supervisor(store),ctrl)
@@ -93,8 +118,11 @@ def child_wake(root, *, intervene_after_commit=False, cut=None):
         read_wire_absent=True,verified_source_reads=len(read_paths))))
 
 
-def child_read(root):
+def child_read(root, *, at_producer_expiry=False):
     state=result(root)
+    if at_producer_expiry:
+        expires=producer_expiry(root)
+        time.time=lambda: float(expires)
     need(not Path(state["checkout"]).exists())
     def forbidden(*_):
         raise AssertionError("recipient reopened a source")
@@ -146,8 +174,18 @@ class AdviceWakeDevTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root=Path(tmp.name).resolve()
 
-    def prepare(self,mode):
-        db,_,request=fixture.initial(self.root,mode=mode)
+    def prepare(self,mode,*,shorter_owner_grant=False):
+        if shorter_owner_grant:
+            claims=fixture.signed.claims
+            def lifetimes(action,subject):
+                c=claims(action,subject)
+                if action=="admit":
+                    c["expires_at"]=c["issued_at"]+45
+                return c
+            with patch.object(fixture.signed,"claims",side_effect=lifetimes):
+                db,_,request=fixture.initial(self.root,mode=mode)
+        else:
+            db,_,request=fixture.initial(self.root,mode=mode)
         signed_read=(self.root/"read-wire").read_bytes()
         (self.root/"read-wire").unlink()
         return db,request,signed_read
@@ -215,8 +253,11 @@ class AdviceWakeDevTest(unittest.TestCase):
             f=self.root/name
             if f.exists():
                 files[name]=f.read_bytes()
-        self.assertEqual(set(files),{"sealed-checkpoint","controller-pins"} if label=="pair"
+        self.assertEqual(set(files),{"sealed-checkpoint","controller-pins"} if label in {"pair","linked"}
                          else {"sealed-checkpoint"})
+        if label=="linked":
+            self.assertEqual((self.root/"controller-pins").stat().st_nlink,2)
+            self.assertEqual((self.root/"controller-pins.pending").read_bytes(),files["controller-pins"])
         examined=strict_json(files["sealed-checkpoint"])
         self.assertEqual(examined["receipt_sha256"],strict_json(receipt[0][2])["receipt_sha256"])
         new,newpid=run("wake",self.root)
@@ -234,17 +275,70 @@ class AdviceWakeDevTest(unittest.TestCase):
         self.assertEqual(got["status"],BOUND if label=="pair" else COUNT_ONLY)
         self.assertEqual(got["receipt_sha256"],examined["receipt_sha256"])
         self.assertEqual(db.read_bytes(),before)
+        copied_link_withheld=False
+        if label=="linked":
+            # A copy operation might preserve bytes but flatten hardlinks.
+            # The pending marker alone must still prevent publication.
+            visible=self.root/"controller-pins"
+            visible.unlink()
+            fixture.private_write(visible,files["controller-pins"])
+            self.assertEqual(visible.stat().st_nlink,1)
+            copied,_=run("read",self.root)
+            self.assertEqual(copied,got)
+            self.assertEqual(db.read_bytes(),before)
+            copied_link_withheld=True
         self.cut_report=dict(scope="SYNTHETIC_L06_ACTUAL_OPTIONAL_WRITER_SIGKILL",cut=label,
                              worker_exit=-signal.SIGKILL,receipt_generation=1, attempts=1, leases=1,
                              checkpoint_files_preserved=len(files),task_replayed=False,
                              recipient_wire_absent_at_wake=True,readback=got,source_removed_before_read=True,
-                             host_reboot=False,oracle=False)
+                             copied_link_withheld=copied_link_withheld,host_reboot=False,oracle=False)
 
     def test_actual_death_after_first_fsync_preserves_count_and_never_completes_the_pair(self):
         self.checkpoint_exit("torn")
 
     def test_actual_death_after_pair_fsync_keeps_the_same_signed_advice(self):
         self.checkpoint_exit("pair")
+
+    def test_actual_death_with_private_sidecar_still_linked_exposes_no_advice(self):
+        self.checkpoint_exit("linked")
+
+    def permission_boundary(self,action,expect_staging):
+        db,state,wire=self.prepare("contradiction",shorter_owner_grant=True)
+        deadline=producer_expiry(self.root)
+        self.assertLess(deadline,strict_json(wire)["claims"]["expires_at"])
+        wake,_=run(action,self.root)
+        self.assertEqual((wake["verified"],wake["companion"]),(1,[FACTS]))
+        sealed=self.root/"sealed-checkpoint"
+        self.assertTrue(sealed.is_file())
+        self.assertFalse((self.root/"controller-pins").exists())
+        pending=self.root/"controller-pins.pending"
+        self.assertEqual(pending.is_file(),expect_staging)
+        pinned=self.snapshot()
+        self.assertEqual((pinned[1],len(pinned[2]),pinned[0]["tasks"][0]["attempts"]),(1,1,1))
+        files={p.name:p.read_bytes() for p in (sealed,pending) if p.is_file()}
+        backup,_=run("wake",self.root)
+        self.assertEqual((backup["verified"],backup["companion"]),(0,[NONE]))
+        self.assertEqual(self.snapshot()[1:],pinned[1:])
+        self.assertFalse((self.root/"controller-pins").exists())
+        self.assertEqual({p.name:p.read_bytes() for p in (sealed,pending) if p.is_file()},files)
+        shutil.rmtree(state["checkout"])
+        fixture.private_write(self.root/"read-wire",wire)
+        before=db.read_bytes()
+        got,_=run("read_owner_expired",self.root)
+        self.assertEqual((got["status"],got["decision"]),(COUNT_ONLY,None))
+        self.assertEqual(got["receipt_sha256"],strict_json(pinned[2][0][2])["receipt_sha256"])
+        self.assertEqual(db.read_bytes(),before)
+        self.expiry_report=dict(scope="SYNTHETIC_L06_PRODUCER_EXPIRY_AT_CONTROLLED_CLOCK",
+                                transition=action,owner_expired_recipient_valid=True,
+                                before_completion_historical_receipt=True,unpublished_staging_retained=expect_staging,
+                                same_recipient_readback=got,attempts=1,generation=1,leases=1,replayed=False,
+                                source_removed_before_read=True,oracle=False,service_active=False)
+
+    def test_owner_expiry_after_companion_fsync_preserves_only_the_signed_count(self):
+        self.permission_boundary("wake_expire_body",False)
+
+    def test_owner_expiry_after_pin_fsync_does_not_make_advice_visible(self):
+        self.permission_boundary("wake_expire_pins",True)
 
     def test_existing_partial_private_checkpoint_is_not_replaced_or_healed(self):
         _,state,wire=self.prepare("contradiction")
@@ -285,12 +379,16 @@ class AdviceWakeDevTest(unittest.TestCase):
 
 
 if __name__=="__main__":
-    if len(sys.argv)==3 and sys.argv[1] in ("wake","wake_revoke","wake_torn","wake_pair","read"):
+    if len(sys.argv)==3 and sys.argv[1] in ("wake","wake_revoke","wake_torn","wake_pair","wake_linked",
+                                           "wake_expire_body","wake_expire_pins","read","read_owner_expired"):
         root=Path(sys.argv[2]).resolve(strict=True)
-        if sys.argv[1]=="read":
-            child_read(root)
+        action=sys.argv[1]
+        if action in ("read","read_owner_expired"):
+            child_read(root,at_producer_expiry=action=="read_owner_expired")
         else:
-            child_wake(root,intervene_after_commit=sys.argv[1]=="wake_revoke",
-                       cut={"wake_torn":"torn","wake_pair":"pair"}.get(sys.argv[1]))
+            child_wake(root,intervene_after_commit=action=="wake_revoke",
+                       cut={"wake_torn":"torn","wake_pair":"pair","wake_linked":"linked"}.get(action),
+                       expire_after={"wake_expire_body":"sealed-checkpoint",
+                                     "wake_expire_pins":"controller-pins.pending"}.get(action))
     else:
         unittest.main()

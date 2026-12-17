@@ -15,7 +15,7 @@ import time
 
 from dev.m04.bound_advice_checkpoint import private_checkpoint_bytes
 from dev.m04.bound_tool_advice import MODE, prepare_with_summary, seal_from_committed
-from .authorized_advice_readback import _advice_epoch_is_current
+from .authorized_advice_readback import _PINS_STAGING, _advice_epoch_is_current
 from .authorized_documents import AuthorizedDocuments, validate_receipt, validate_row
 from .core import Refusal, canonical
 from .model import strict_json
@@ -36,8 +36,11 @@ def _write_once(dir_fd, name, raw):
         os.fsync(out.fileno())
 
 
-def _commit_private_pair(store, directory, body, pins):
-    """Use the existing private checkpoint files. If incomplete, count only."""
+def _commit_private_pair(store, directory, body, pins, may_publish):
+    """Fsync the existing private pair before granting visibility to its pin."""
+    def require_current():
+        if may_publish() is not True:
+            raise Refusal("DOCUMENT_COMPANION_EPOCH_REVOKED")
     p = Path(directory)
     base = store.path.resolve(strict=True).parent
     if not p.is_absolute() or p.resolve(strict=True) != p or not p.is_relative_to(base):
@@ -50,14 +53,24 @@ def _commit_private_pair(store, directory, body, pins):
                 or (protected.st_dev, protected.st_ino) != (observed.st_dev, observed.st_ino)):
             raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_UNAVAILABLE")
         # Do not fill the missing half of a potentially older checkpoint.
-        for name in ("sealed-checkpoint", "controller-pins"):
+        for name in ("sealed-checkpoint", "controller-pins", _PINS_STAGING):
             try:
                 os.stat(name, dir_fd=fd, follow_symlinks=False)
             except FileNotFoundError:
                 continue
             raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_ALREADY_EXISTS")
+        require_current()
         _write_once(fd, "sealed-checkpoint", body)
-        _write_once(fd, "controller-pins", canonical(pins).encode("utf-8"))
+        require_current()
+        _write_once(fd, _PINS_STAGING, canonical(pins).encode("utf-8"))
+        # Flush staging before publication so a slow write cannot straddle
+        # expiry and make the result visible. Readers refuse a pending name.
+        os.fsync(fd)
+        require_current()
+        os.link(_PINS_STAGING, "controller-pins", src_dir_fd=fd, dst_dir_fd=fd,
+                follow_symlinks=False)  # never replaces an existing pin
+        require_current()
+        os.unlink(_PINS_STAGING, dir_fd=fd)
         os.fsync(fd)
     finally:
         os.close(fd)
@@ -161,6 +174,4 @@ class AdviceWake:
                                       verified_result=receipt["result"],may_seal=permitted)
             pins["trusted_companion_sha256"]=sealed["companion_sha256"]
             body=private_checkpoint_bytes(sealed,**pins,may_checkpoint=permitted)
-            if not permitted():
-                raise Refusal("DOCUMENT_COMPANION_EPOCH_REVOKED")
-            _commit_private_pair(store,self._directory,body,pins)
+            _commit_private_pair(store,self._directory,body,pins,permitted)

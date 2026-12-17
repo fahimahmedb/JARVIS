@@ -24,6 +24,7 @@ BOUND = "BOUND_M04_ADVICE"
 COUNT_ONLY = "COUNT_ONLY"
 _NO_RESULT = "DOCUMENT_RESULT_NOT_AVAILABLE"
 _MAX_PINS = 4096
+_PINS_STAGING = "controller-pins.pending"
 
 
 @dataclass(frozen=True)
@@ -67,6 +68,15 @@ def _checkpoint(directory):
         observed = p.lstat()
         if (st.st_uid != os.geteuid() or st.st_mode & 0o077
                 or (st.st_dev, st.st_ino) != (observed.st_dev, observed.st_ino)):
+            raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_UNAVAILABLE")
+        # A writer interrupted during publication has no trusted sidecar.
+        # This also fails closed if a snapshot copied the two hardlinks as
+        # separate files and lost their relationship.
+        try:
+            os.stat(_PINS_STAGING, dir_fd=fd, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
             raise Refusal("DOCUMENT_COMPANION_CHECKPOINT_UNAVAILABLE")
         private = _read_private(fd, "sealed-checkpoint", MAX_CHECKPOINT_BYTES)
         evidence = _read_private(fd, "controller-pins", _MAX_PINS)
