@@ -1,6 +1,8 @@
 # M05 — Premier geste opérateur vérifiable, sans ouvrir l’accès
 
 [Accord du propriétaire déjà pris en compte](IPHONE-PRIVATE-RECEIPT-TRIAL.md).
+> **Mis à jour après essai sur Oracle ARM :** le stock ordinaire suffit et le backend exact a réussi en loopback. [Le reçu sur l’hôte cible et le seul geste restant](ORACLE-ARM-SINGLE-RESULT-LOOPBACK.md) remplacent l’inventaire du stock protégé ci-dessous en tant que préalable.
+
 Aucune nouvelle autorisation identique n’est demandée, aucun décompte public
 n’est commencé. À 18:12 UTC le compte du connecteur Oracle utilisait Python
 3.12 ; Python 3.14, Uvicorn et l’outillage de l’environnement natif n’étaient

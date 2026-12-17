@@ -1,0 +1,56 @@
+{
+  "schema": "JARVIS-M05-ORACLE-ARM-SINGLE-RESULT-LOOPBACK/1",
+  "observed_utc": "2026-12-17T18:25:00Z",
+  "time_is_approximate": true,
+  "tested_m05_commit": "91151350b37b713eacd14fbbbcde68ae4c848123",
+  "archive_source_sha256": "c552ec8d01f1499534dd77f6578bc0e2f289a24d9c4ca04432286d0ca65a6f8d",
+  "archive_source_bytes": 217037,
+  "stock_used": "existing_ordinary_ARM_qualification_runtime",
+  "target_modules_verified_in_clean_scratch": [
+    "fastapi",
+    "httpx",
+    "uvicorn",
+    "hermes_cli.web_server",
+    "hermes_cli.dashboard_auth.middleware",
+    "hermes_cli.dashboard_auth.routes",
+    "plugins.dashboard_auth.basic"
+  ],
+  "arm_wrapper_exit": 0,
+  "isolated_synthetic_scratch_absent_after_exit": true,
+  "deployed": false,
+  "executed_on_oracle_arm": true,
+  "fixture_runner_raw_receipt_sha256": "2439c9bc867ae037d84686de3f5c280985c92bf761faf54ff69c3095b6e29f1d",
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "hostname_published": false,
+  "iphone_exercised": false,
+  "listener_closed_at_simulated_deadline": true,
+  "loopback_real_socket": true,
+  "native_login_returned_to_same_link": true,
+  "only_localhost_used": true,
+  "only_scoped_result_and_login_routes": true,
+  "owner_operator_used": false,
+  "private_route_opened": false,
+  "restricted_other_routes_after_login": true,
+  "result_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+  "sqlite_unchanged": true,
+  "tls_test_CA_verified": true,
+  "verified_wake_receipt": {
+    "attempts": 1,
+    "exact_m03_receipt": true,
+    "leases": 1,
+    "m03_commit": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+    "read_wire_recipient_memory_only_after_setup": true,
+    "source_removed_before_read": true,
+    "wake": {
+      "companion": [
+        "PRIVATE_COMPANION_CHECKPOINTED"
+      ],
+      "last_result": "DONE_VERIFIED",
+      "phase": "EXITED",
+      "read_wire_absent": true,
+      "verified": 1,
+      "verified_source_reads": 7,
+      "wakes": 1
+    }
+  }
+}
