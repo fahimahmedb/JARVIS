@@ -56,8 +56,7 @@ def parse(raw, expected):
          and all(hex64(m[k]) for k in ("task_id","request_digest","queue_order_sha256","origin_sha256"))
          and type(m["objective_version"]) is int and 0 < m["objective_version"] < 2**31
          and type(m["work_budget"]) is int and type(m["verification_reserve"]) is int
-         and 1 <= m["work_budget"] and 1 <= m["verification_reserve"]
-         and m["work_budget"] + m["verification_reserve"] <= 128,"MANIFEST_SHAPE")
+         and 0 <= m["verification_reserve"] < m["work_budget"] <= 128,"MANIFEST_SHAPE")
     task,report=m["basis_task_id"],m["basis_report_sha256"]
     need((task is None and report is None) or (hex64(task) and hex64(report) and task!=m["task_id"]),
          "BASIS_IDENTITY")
@@ -71,7 +70,8 @@ def project(store, mission, raw_manifest, *, expected_manifest_sha256):
          "TRUSTED_FIXTURE_ORDER_REQUIRED")
     allowance=mission.observation_allowance
     need(type(allowance) is ObservationAllowance
-         and allowance.planned <= m["work_budget"],"MEASURED_WORK_NOT_WITHIN_BUDGET")
+         and allowance.planned <= m["work_budget"] - m["verification_reserve"],
+         "MEASURED_WORK_NOT_WITHIN_BUDGET")
     need(m["project"]==mission.project and m["task_id"]==mission.task_id
          and m["objective_version"]==mission.objective_version and m["request_digest"]==mission.request_digest
          and m["queue_order_sha256"]==fixture_order_queue_sha(mission),"ORDER_MISMATCH")
@@ -97,8 +97,10 @@ def project(store, mission, raw_manifest, *, expected_manifest_sha256):
         count=db.execute("SELECT count(*) FROM events").fetchone()[0]
         if row["global_stop"] or row["project_stop"]:
             phase="STOPPED_NO_ADVICE"
-        elif row["status"]=="PENDING":
+        elif row["status"]=="PENDING" and row["attempts"]==0:
             phase="PENDING_PRECLAIM"
+        elif row["status"]=="PENDING":
+            phase="RETRY_PENDING_NO_ADVICE"
         elif row["status"]=="LEASED":
             phase="ALREADY_CLAIMED_NO_ADVICE"
         else:
