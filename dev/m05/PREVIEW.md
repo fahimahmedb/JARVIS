@@ -130,3 +130,18 @@ python3 -I -S -B dev/m05/render_mobile_dossier.py --webkit-json \
 ```
 
 Sans `--webkit-json`, l’assembleur écrit le HTML. Ajouter `zoom-200` à la commande WebKit pour le deuxième profil de zoom. [Reçu du dossier mobile](qa/mobile_dossier_webkit_receipt.json) : mêmes octets dans le clone temporaire et dans WebKit Mac ; 24 allers-retours entre sommaire et sections, 36 ouvertures/fermetures de détails, aucun débordement à trois largeurs aux zooms 100 % et 200 %. Les six débordements témoins restent détectés. Ce dossier représente un parcours de consultation, pas la réception d’un résultat via le canal privé.
+
+## Ne pas réafficher une ancienne remise quand la consultation change
+
+Le [composant de présentation](delivery_presenter.js) efface la remise au début d’une nouvelle consultation, à la perte de connexion, quand la page est masquée, à expiration ou sur STOP. Une réponse arrivée en retard ne peut plus remettre l’ancien contenu à l’écran. Revenir après STOP exige une époque plus récente et **n’affiche rien** jusqu’à une nouvelle vérification. La demande, la tentative, l’empreinte et l’époque attendues restent distinctes du résultat présenté.
+
+Ce composant ne surveille aucun serveur et n’accorde aucun droit. C’est le futur canal authentifié qui doit fournir une remise déjà vérifiée et l’identité attendue, et rejeter les états périmés en amont. L’affichage seul ne rend ni un service disponible ni une preuve actuelle sur l’appareil.
+
+```sh
+BLOB=8e5b20e68aa30a414ec29b08d9ff44b68a5fed65
+GIT_NO_LAZY_FETCH=1 git cat-file blob "$BLOB" \
+  | python3 -I -S -B -c 'import json,sys; print(json.dumps({"source":sys.stdin.read(),"git_blob":sys.argv[1]}))' "$BLOB" \
+  | osascript -l JavaScript dev/m05/qa/webkit_delivery_presenter.js
+```
+
+[Reçu des tests de présentation](qa/delivery_presenter_webkit_receipt.json) : 120 vérifications de comportement, sur trois largeurs CSS et deux zooms, plus six expirations observées via le vrai minuteur WebKit avec un délai court de recette. Une version modifiée du composant est refusée avant exécution. Ajouter `zoom-200` à la commande WebKit pour la deuxième série. Les événements testés en DEV Mac ne remplacent pas une recette Safari iOS sur le vrai canal privé.
