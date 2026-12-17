@@ -1,0 +1,35 @@
+{
+  "condition_citation_validation": [
+    {
+      "cites_its_condition": false,
+      "condition_id": "D1"
+    },
+    {
+      "cites_its_condition": false,
+      "condition_id": "D2"
+    }
+  ],
+  "digests": {
+    "capture": "4eb02ff2a00a694105332d44df79cb7feead179ca2b55a3d3e8d7607119e3997",
+    "policy": "4152e9f6b8c7e2f5697f61711e598cf73f32962f72a2eeecbbdc7aa9c3db3368",
+    "source": "f9058fb03be21f55ffe36fe2700aad8078bf52e232e46a25e04d66f887bda3b4"
+  },
+  "gated_raw_guard_result": {
+    "authority_granted": false,
+    "errors": [
+      "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+    ],
+    "plan": null,
+    "quality_scored": false,
+    "status": "OPEN_PLAN_BLOCKED"
+  },
+  "model_calls_this_check": 0,
+  "no_side_effect": true,
+  "observation_id": "O3",
+  "quality_score_pending_independent": true,
+  "raw_normalized_or_replaced": false,
+  "replay_of_model": false,
+  "schema": "JARVIS-M02-CADRAN-POST-BOUNDARY/1",
+  "selected_catalogued_control": true,
+  "selected_control_present_in_readonly_policy": true
+}
