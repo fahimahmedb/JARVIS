@@ -64,7 +64,7 @@ class Example:
         with self.gate_mutex:
             yield self.permit
 
-    def serve(self,after_prepare=None,failed_acceptance=False):
+    def serve(self,after_prepare=None,failed_acceptance=False,*,decision_rule=None):
         result=[]
         with ExitStack() as stack:
             read=stack.enter_context(self.store_class(self.db,self.stock))
@@ -72,7 +72,7 @@ class Example:
             def read_advice(ctrl,view,guard,**pins):
                 return advice_for_current(ctrl,view,guard,checkpoint_dir=self.checkpoint,**pins)
             delivery=NativeRelease(self.controller,read,fence,locked_authority=self.lock,advice_for_current=read_advice,
-                                  max_receipt_age=110,max_prepared_age=4)
+                                  max_receipt_age=110,max_prepared_age=4,decision_rule=decision_rule)
             ready=delivery.prepare(S)
             if after_prepare is not None:
                 after_prepare()

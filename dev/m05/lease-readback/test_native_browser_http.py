@@ -37,6 +37,9 @@ WAKE_FILES = {
 ORIGIN = "https://decision.example.invalid"
 ROUTE = "/jarvis-dev-decision"
 S = "fixture-recipient"
+M02_COMMIT = "a117d225dc83be01f8982c6a80d63bca101ec580"
+M02_BLOB = "ed197865ef7ffc14ecb312b7c3519f662ab90cf4"
+M02_LABEL = ", confirmé par la règle M02 sans modèle".encode()
 PREVIOUS_BODIES = {
     # Git blob identities from 7819bd0's verified WebKit input and local frame.
     "nominal": "6708132d0ad5f230a86b9932d282ce0a8bc023a3",
@@ -62,7 +65,7 @@ def origin_headers():
     return {"Origin": ORIGIN, "Sec-Fetch-Site": "same-origin"}
 
 
-def test_in_app(app, root, examples, sign, provider, *, wake_only):
+def test_in_app(app, root, examples, sign, provider, *, wake_only, decision_rule=None):
     from fastapi import Request
     from httpx import ASGITransport, AsyncClient
 
@@ -102,7 +105,7 @@ def test_in_app(app, root, examples, sign, provider, *, wake_only):
                 resolve_grant=lambda _: x.permit,
                 make_release=lambda auth: NativeRelease(
                     x.controller, read, fence, locked_authority=auth, advice_for_current=advice,
-                    max_receipt_age=110, max_prepared_age=4),
+                    max_receipt_age=110, max_prepared_age=4, decision_rule=decision_rule),
             )
             if arm:
                 # The production response adapter never receives test controls.
@@ -171,7 +174,12 @@ def test_in_app(app, root, examples, sign, provider, *, wake_only):
             assert principal.status_code == 200
 
             if wake_only:
-                result = record("detached_wake_decision", await client.get(ROUTE), "contradiction")
+                result = record("detached_wake_decision", await client.get(ROUTE),
+                                "contradiction" if decision_rule is None else None)
+                if decision_rule is not None:
+                    assert result.content.count(M02_LABEL) == 1
+                    bare = result.content.replace(M02_LABEL, b"")
+                    assert sha1(f"blob {len(bare)}\0".encode()+bare).hexdigest()==PREVIOUS_BODIES["contradiction"]
                 scoped(result, examples["contradiction"], [7, 19, 3, 3, 3])
                 assert "Un résultat négatif est consigné pour git.source.".encode() in result.content
                 assert b"#avis-justification-2" in result.content and len(calls) == 1
@@ -264,7 +272,10 @@ def main():
     parser.add_argument("--hermes", required=True, type=Path)
     parser.add_argument("--scratch", required=True, type=Path)
     parser.add_argument("--native-wake", action="store_true", help="consume the exact independent M03 worker once")
+    parser.add_argument("--m02-rule", action="store_true", help="confirm the real wake under the pinned local M02 rule")
     args = parser.parse_args()
+    if args.m02_rule and not args.native_wake:
+        parser.error("--m02-rule requires --native-wake")
     if args.native_wake:
         check_wake_files()
     checkout = args.hermes.resolve(strict=True)
@@ -317,8 +328,20 @@ def main():
                 for name in ("nominal", "contradiction"):
                     p = root / name
                     examples[name] = tests["Example"](p, tests["demo"](p, name, "after"), name)
+            decision_rule=None
+            invocations=[]
+            if args.m02_rule:
+                data=(REPO/"dev/m02/l06_tool_judgment.py").read_bytes()
+                if sha1(f"blob {len(data)}\0".encode()+data).hexdigest()!=M02_BLOB:
+                    raise ValueError("use exact M02 deterministic rule")
+                from dev.m02.l06_tool_judgment import direct_judgment
+                def decision_rule(advice,current,*,intent):
+                    r=direct_judgment(advice,current,intent=intent)
+                    assert r["public_action"]=="RECONCILE_SOURCE_TEST" and r["wire_calls"]==r["tool_calls"]==0
+                    invocations.append(r["public_action"])
+                    return r
             receipts = test_in_app(web_server.app, home, examples, webapp_sign_in, provider,
-                                   wake_only=args.native_wake)
+                                   wake_only=args.native_wake, decision_rule=decision_rule)
             proof = {"hermes_commit": UPSTREAM, "results": receipts, "native_login": True,
                      "exact_matches_to_7819bd0": True, "authenticated_frames_no_store": True,
                      "database_scope": "signed M03/M04 synthetic fixtures", "sqlite_unchanged": True,
@@ -328,6 +351,12 @@ def main():
                 proof["native_wake"] = wake_receipt
             else:
                 proof["native_logout_after_prepare"] = True
+            if args.m02_rule:
+                assert invocations==["RECONCILE_SOURCE_TEST","RECONCILE_SOURCE_TEST"]
+                proof["exact_matches_to_7819bd0"]=False
+                proof["matches_previous_body_excluding_m02_label"]=True
+                proof["current_m02"]={"commit":M02_COMMIT,"wire_calls":0,"tool_calls":0,
+                    "decision":invocations[-1],"current_checks":len(invocations),"model_calls":0}
             print(json.dumps(proof, sort_keys=True, indent=2))
 
 

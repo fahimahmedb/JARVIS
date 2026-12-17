@@ -71,10 +71,12 @@ def _same_hex(a,b):
 
 class NativeRelease:
     def __init__(self, controller, view_store, fence_store, *, locked_authority,
-                 max_receipt_age, max_prepared_age, wall_time=time.time, ticks=time.monotonic, advice_for_current=None):
+                 max_receipt_age, max_prepared_age, wall_time=time.time, ticks=time.monotonic,
+                 advice_for_current=None, decision_rule=None):
         if (type(controller) is not AuthorizedDocuments or type(view_store) is not Store
                 or type(fence_store) is not Store or fence_store.db is view_store.db
                 or not callable(locked_authority) or (advice_for_current is not None and not callable(advice_for_current)) or
+                (decision_rule is not None and (advice_for_current is None or not callable(decision_rule))) or
                 not all(type(n) in (float,int) and math.isfinite(n) and 0<n<=3600
                         for n in (max_receipt_age,max_prepared_age))):
             raise ValueError("invalid DEV release configuration")
@@ -85,6 +87,7 @@ class NativeRelease:
         self.max_receipt_age,self.max_prepared_age=max_receipt_age,max_prepared_age
         self.wall,self.ticks=wall_time,ticks
         self.advice_reader=advice_for_current
+        self.decision_rule=decision_rule
         self.advice_impl=(runpy.run_path(str(HERE/"documentary_advice_view.py")) if advice_for_current is not None else None)
 
     def _fresh(self, created):
@@ -147,7 +150,8 @@ class NativeRelease:
             # COUNT_ONLY. An authority Refusal is never converted to old counts.
             option=self.advice_reader(self.ctrl,self.view,self.fence,signed_read=grant.signed_read,
                                       current_readback=json.loads(wire),may_release=may_release)
-            choice=self.advice_impl["present"](option,json.loads(wire))
+            choice=self.advice_impl["present"](option,json.loads(wire),
+                      decision_rule=self.decision_rule,current=may_release)
             # Citation lookup may conclude that the read grant is no longer
             # current. Do not retain counts from the pre-citation check.
             self.ctrl.assert_store(self.fence)
