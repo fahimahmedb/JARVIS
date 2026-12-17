@@ -1,0 +1,104 @@
+{
+  "oracle_used": false,
+  "real_mission": false,
+  "results": [
+    {
+      "case": "green",
+      "final_row_reason": null,
+      "final_row_status": "DONE_VERIFIED",
+      "fixture_store_id": "5360f78f5430ecd4ead248e10ef9f4e6b6bc57336c05580693a7eb7830f9ce57",
+      "model_used": false,
+      "native": [
+        {
+          "document_attempt": {
+            "generation": 1,
+            "kind": "ACTUAL_HERMES_SYNTHETIC_DOCUMENT_MOCK_PROVIDER",
+            "line": 3,
+            "observed": 8,
+            "receipt_sha256": "c35f35c3b4c53ca9de7c5d620b86ceba13016da35d4b8c521d5cb856786ee55d",
+            "schema": "JARVIS-M04-DOCUMENT-ATTEMPT/1",
+            "source_sha256": "51b3d517f05ea7e3b7768367fd843795208f6cf9afa723440025dac710fe7619",
+            "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+            "ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c",
+            "verified_answer_sha256": "e37281bbc3f6094dac260519a32c686ba40c6225fcb481ae23fb0875c51bdc9d"
+          },
+          "final_equals_tool_result": true,
+          "generation": 1,
+          "reuse_as_next_generation_refused": true,
+          "status": "SYNTHETIC_CAUSAL_EXCHANGE",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 1,
+      "separate_process_session": true,
+      "worker_result": "DONE_VERIFIED"
+    },
+    {
+      "case": "stop",
+      "final_row_reason": null,
+      "final_row_status": "PENDING",
+      "fixture_store_id": "0c6d537b573f9c92f2e34edefc53e933bd00e1c80b407683e8082b65f03ab0a9",
+      "model_used": false,
+      "native": [],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 0,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 0,
+      "separate_process_session": true,
+      "worker_result": "STOP"
+    },
+    {
+      "case": "midstop",
+      "final_row_reason": "STOP_EFFECT_OUTCOME_UNKNOWN",
+      "final_row_status": "BLOCK",
+      "fixture_store_id": "69f72a9cbdc58a93db669a96a02f50918278dd91da07b0a7d0d3659db183ef13",
+      "model_used": false,
+      "native": [
+        {
+          "document_attempt": {
+            "generation": 1,
+            "kind": "ACTUAL_HERMES_SYNTHETIC_DOCUMENT_MOCK_PROVIDER",
+            "line": 3,
+            "observed": 8,
+            "receipt_sha256": "38ff7febdd9902eca0581e17868b6709c7fc128ee19224c3dce1ea1c3f12a47e",
+            "schema": "JARVIS-M04-DOCUMENT-ATTEMPT/1",
+            "source_sha256": "578dea0644780be73f57c3a649298b4700c2f2c3465e5bdbd1f877a3f810399a",
+            "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+            "ticket_sha256": "4f681cee55293125808b6f45c7e2262be3a00423a6015afaaf0e4edc5609464c",
+            "verified_answer_sha256": "a529a093dc44f36092d1c4e1f909beabf04da7da36f82588eca9745ae9557685"
+          },
+          "final_equals_tool_result": true,
+          "generation": 1,
+          "reuse_as_next_generation_refused": true,
+          "status": "SYNTHETIC_CAUSAL_EXCHANGE",
+          "task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      ],
+      "network_model_endpoint": false,
+      "producer_closed_before_worker": true,
+      "queue_attempts": 1,
+      "queue_task_id": "dc1a0dd463367c171afc3a48c620b40d9c7dae0f0a7d643ca5e845e053317a01",
+      "receipts": 0,
+      "separate_process_session": true,
+      "worker_result": "STOP"
+    }
+  ],
+  "scope": "DEV actual M03 scheduler + actual Hermes / M04 reader; mock provider only",
+  "service_installed": false,
+  "code_commit": "79e2c1fd097839648ae7e47e0dc985712787787f",
+  "worker_commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "document_fixture_commit": "40a020a277c11a121d78d813951dd2c8cfa10948",
+  "python": "3.14.9",
+  "network": "IP sockets blocked; MockTransport only",
+  "notes": "Read an independent synthetic in-memory M04 source inside the leased callback. The queue receives only a local ticket. A STOP committed after the native read fences publication; no claim of operational authority, live model or user delivery."
+}
