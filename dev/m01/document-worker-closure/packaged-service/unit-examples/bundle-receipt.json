@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "6f05b42572f1f08bf61a4b9e1bd2d96c5b7e0f274f38fd3dff16f6ce40589087",
+  "bundle_bytes": 92160,
+  "bundle_sha256": "fe0e13f16a1922a0965fa6d975eac8ece31262c389bc128070c6722f1da48466",
+  "cloud_queue_opened": false,
+  "cloud_staged_gate_outcome": {
+    "reason": "CGROUP2_MOUNT_MISSING",
+    "status": "BLOCK_BEFORE_OPENING_QUEUE"
+  },
+  "installed": false,
+  "oracle_contacted": false,
+  "outer_path_pins": {
+    "archive/jarvis-document-wake-fixture_0.0.4-1_all.deb": "6f05b42572f1f08bf61a4b9e1bd2d96c5b7e0f274f38fd3dff16f6ce40589087",
+    "examples/jarvis-advice-user-fixture.service": "4923142cda8dfd5b8b79bb48b116449fd39c3467ac13f52780f347a2dd62ddc2",
+    "examples/jarvis-advice-user-fixture.timer": "d43f3401110c73c6d9e458e910555daebe539562b24f85cab40b0be72902fa60",
+    "overlay/fixture_runtime_gate.py": "44d1a4ba58d646df3734a5d0d463ce1bbc7a9ca6122c1b478037ee08d139903c"
+  },
+  "schema": "JARVIS-M01-GUARDED-EXTRACT-BUNDLE-TEST/1",
+  "scratch_removed": true,
+  "sealed_builds_exactly_equal": true,
+  "started_systemd_unit": false,
+  "state_or_route_created": false,
+  "unit_verify_exit": 0,
+  "worker_pin": "1fe5bfb2565cbfcf324809ba4a162f9e3ed77a5b"
+}
