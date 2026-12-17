@@ -1,0 +1,22 @@
+VERSIONS 3.12.16 3.55.0
+PINNED 25 RENDERER 5b71f661a9b8dce4058a8e402ce9a56bf3cd5b3d TEST 44f4002492e34ea141b416c845ac624ce66165be
+test_cli_writes_both_outputs_of_one_run_and_only_that_run (test_m05_autonomy.Pass.test_cli_writes_both_outputs_of_one_run_and_only_that_run) ... ok
+test_contrasting_all_five_still_only_a_synthetic_result (test_m05_autonomy.Pass.test_contrasting_all_five_still_only_a_synthetic_result) ... ok
+test_drift_partial_resume_and_invalid_lineage_are_refused (test_m05_autonomy.Pass.test_drift_partial_resume_and_invalid_lineage_are_refused) ... ok
+test_incomplete_pass_is_usable_without_promoting_blocked_work (test_m05_autonomy.Pass.test_incomplete_pass_is_usable_without_promoting_blocked_work) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.529s
+
+OK
+CLI 5 4 HTML 9c2d8ddd404ce83579bcaae3d769fbb1c65cd8a60d0c8c3dd134a8f5b532c523 REPORT 20626c1b614bbbb745525c1be9097aaaba6c13d10b51b83e3531e6a195dffb17
+[synthetic capture: autonomy.html + autonomy-result.json]
+POST_PINS_OK 25 TEST_EXIT 0
+SCRATCH_REMOVED
+
+STATIC REFERENCE AND LAYOUT CHECK
+BUNDLE 9c2d8ddd404ce83579bcaae3d769fbb1c65cd8a60d0c8c3dd134a8f5b532c523 20626c1b614bbbb745525c1be9097aaaba6c13d10b51b83e3531e6a195dffb17 cards 5 refs 18
+STATIC_ONLY 1.26.6 (6, 1, 1, 0)
+WIDTH 320 TEXT_PAGES 2 OK
+WIDTH 393 TEXT_PAGES 2 OK
+WIDTH 430 TEXT_PAGES 2 OK
