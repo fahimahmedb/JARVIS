@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 
 from detached_tailnet_guard import TAG, diagnose
 from owner_trial_backend import Backend, require
+from candidate_peer_observer import sample_existing
 from single_result_surface import LANDING
 from test_native_browser_http import inspect_checkout
 
@@ -110,7 +111,7 @@ def require_integrity(root):
                         for k,v in n.items()),"STAGED_PYTHON_CHANGED")
 
 
-def one_shot(root,stock,stage):
+def one_shot(root,stock,stage,*,diagnostic_only=False):
     daemon=relay=app=None
     sock=root/"new.sock"
     require(sock.resolve()!=OLD,"CONTROL_SOCKET_NOT_DISTINCT")
@@ -134,6 +135,9 @@ def one_shot(root,stock,stage):
         cli(sock,"up","--hostname="+name,"--advertise-tags="+TAG,"--shields-up","--ssh=false",
             "--accept-dns=false","--accept-routes=false","--netfilter-mode=off","--timeout=120s",
             seconds=125,show=True)
+        if diagnostic_only:
+            print("M05_PREOPEN_DIAGNOSTIC="+json.dumps(sample_existing(sock),sort_keys=True),flush=True)
+            return
         hostname=status_samples(sock)
         require(hostname.split(".",1)[0]==name,"CANDIDATE_NAME_CHANGED")
         cli(sock,"cert","--cert-file",str(cert),"--key-file",str(key),hostname,seconds=30)
@@ -180,7 +184,7 @@ def one_shot(root,stock,stage):
         # Reachability ends even if the logout command fails, because Serve and the listener are stopped.
         if app is not None:
             app.window.close()
-        if sock.is_socket():
+        if sock.is_socket() and not diagnostic_only:
             try:
                 cli(sock,"set","--shields-up=true",seconds=3)
             except RuntimeError:
@@ -206,13 +210,13 @@ def main():
     require(sys.version_info[:2]==(3,14) and os.geteuid()!=0 and platform.machine()=="aarch64",
             "UTILISER_LE_TERMINAL_ORACLE_ARM_COMPTE_ORDINAIRE")
     args=sys.argv[1:]
-    require(args in ([],["--verify-only"]),"UNKNOWN_MODE")
+    require(args in ([],["--verify-only"],["--diagnose-only"]),"UNKNOWN_MODE")
     stage=arm_state_root()
     require_integrity(stage)
     home=Path.home()
     stock=(home/"jarvis-qual-dev.mTYujGp0"/"app").resolve(strict=True)
     inspect_checkout(stock)
-    if args:
+    if args==["--verify-only"]:
         require(query(OLD,"debug","prefs").get("ShieldsUp") is True,"LEGACY_BASELINE_NOT_CONFIRMED")
         require(not (stage/"USED").exists(),"TRIAL_ALREADY_ATTEMPTED")
         require(all(Path(p).is_file() and os.access(p,os.X_OK) for p in (TS,TSD,TIMEOUT)),"REQUIRED_BINARIES_MISSING")
@@ -227,7 +231,7 @@ def main():
         env.update(PATH="/usr/bin:/bin",HOME=scratch,HERMES_HOME=scratch,XDG_CONFIG_HOME=scratch,
                    XDG_CACHE_HOME=scratch,GIT_OPTIONAL_LOCKS="0",PYTHONDONTWRITEBYTECODE="1")
         with patch.dict(os.environ,env,clear=True):
-            one_shot(Path(scratch),stock,stage)
+            one_shot(Path(scratch),stock,stage,diagnostic_only=args==["--diagnose-only"])
 
 
 if __name__=="__main__":
