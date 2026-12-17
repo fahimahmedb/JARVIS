@@ -1,0 +1,69 @@
+{
+  "schema": "JARVIS-M03-L06-REPRESENTATIVE-QUEUE-WITNESS/1",
+  "code_commit": "f05650fceb5bf92142e70a553216ba315360894a",
+  "controller_parent": "7354bf88426ca349b01f10253039593ff5230131",
+  "m04_reader_and_fixture_commit": "e5f0f2bb9603a8084b2667a52bc5abf2e9759dde",
+  "attempt": 1,
+  "file_bytes": [
+    9306,
+    9702,
+    661023,
+    13688,
+    1219,
+    559,
+    565
+  ],
+  "generation": 1,
+  "owner_process_exited": true,
+  "policy": "authorized-7-literal-files-v1",
+  "project": "JARVIS",
+  "queries_by_file": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    3,
+    4
+  ],
+  "receipt_sha256": "a51ddc95ae2a15abb17ce6deb684a757477b0ceb2ac267a1a3b1d745756e4e89",
+  "response": {
+    "receipt_sha256": "a51ddc95ae2a15abb17ce6deb684a757477b0ceb2ac267a1a3b1d745756e4e89",
+    "result": {
+      "distinct_matched_lines": 2,
+      "documents": 7,
+      "matched_terms": 2,
+      "queries": 19,
+      "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+      "status": "LITERAL_FIELDS_RECOMPUTED",
+      "total_occurrences": 2
+    },
+    "status": "VERIFIED_DOCUMENT_RESULT_AVAILABLE",
+    "task_id": "7ccebda63601407bf9af88393661554a2c622305b1ecbe06dd80193a3c71328c"
+  },
+  "scope": "SYNTHETIC_DETACHED_LITERALS_ONLY",
+  "source": "exact_M04_synthetic_generator_and_L06_questions_not_actual_corpus",
+  "task_id": "7ccebda63601407bf9af88393661554a2c622305b1ecbe06dd80193a3c71328c",
+  "total_source_bytes": 696062,
+  "validation": {
+    "focused_passed": 17,
+    "legacy_regression_passed_on_same_controller": 125,
+    "ed25519_passed_on_same_controller": 7,
+    "m04_byte_counter_agrees": true,
+    "independent_geometry_and_lease_review": "7354bf88426ca349b01f10253039593ff5230131",
+    "lease_seconds": 30,
+    "controlled_finish_seconds": 29.999,
+    "controlled_refusals_seconds": [
+      30,
+      147
+    ],
+    "stop_resume_no_replay": true,
+    "previous_receipt_retained": true,
+    "independent_task_completed": true,
+    "strict_size_rejected_before_claim": true,
+    "release_requires_recipient_authority": true
+  },
+  "real_corpus_opened": false,
+  "model_used": false,
+  "oracle_deployed_or_contacted": false
+}

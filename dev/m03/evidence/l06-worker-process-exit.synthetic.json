@@ -1,0 +1,47 @@
+{
+  "schema": "JARVIS-M03-AUTHORIZED-WORKER-PROCESS-EXIT-WITNESS/1",
+  "test_blob": "c5ef017942b87b2cb88329dcf0bc6a33ac61be82",
+  "tests_passed": 2,
+  "test_seconds": 31.63,
+  "natural_lease_expiry": true,
+  "scenarios": [
+    {
+      "attempts": 1,
+      "boundary": "receipt_committed_before_worker_return",
+      "final_status": "DONE_VERIFIED",
+      "generation": 1,
+      "independent_task_verified": true,
+      "lease_seconds_approx": 29.999,
+      "phase": "after",
+      "previous_receipt_retained": true,
+      "project": "JARVIS",
+      "recipient_readback_sha256": "a51ddc95ae2a15abb17ce6deb684a757477b0ceb2ac267a1a3b1d745756e4e89",
+      "restart_elapsed_seconds": 0.213,
+      "restarted_exit": 0,
+      "scope": "SYNTHETIC_L06_ACTUAL_PROCESS_EXIT_DEV",
+      "sigkill_exit": -9,
+      "source_commit": "f05650fceb5bf92142e70a553216ba315360894a",
+      "task_id": "7ccebda63601407bf9af88393661554a2c622305b1ecbe06dd80193a3c71328c"
+    },
+    {
+      "attempts": 1,
+      "boundary": "receipt_sql_written_not_committed",
+      "final_status": "BLOCK",
+      "generation": 2,
+      "independent_task_verified": true,
+      "lease_seconds_approx": 29.999,
+      "phase": "before",
+      "previous_receipt_retained": true,
+      "project": "JARVIS",
+      "recipient_readback_sha256": null,
+      "restart_elapsed_seconds": 29.958,
+      "restarted_exit": 0,
+      "scope": "SYNTHETIC_L06_ACTUAL_PROCESS_EXIT_DEV",
+      "sigkill_exit": -9,
+      "source_commit": "f05650fceb5bf92142e70a553216ba315360894a",
+      "task_id": "7ccebda63601407bf9af88393661554a2c622305b1ecbe06dd80193a3c71328c"
+    }
+  ],
+  "operational_host_contacted": false,
+  "corpus_read_real": false
+}

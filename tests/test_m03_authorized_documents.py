@@ -9,11 +9,12 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 from dev.m01.document_ed25519 import make_verifier
-from dev.m04.git_document_fixture import make_local_git_adapter
+from dev.m04.git_document_fixture import make_local_git_adapter, make_local_git_size_inspector
 from jarvis.authorized_documents import (
-    AuthorizedDocuments, DOMAIN, LEASE_OWNER, L06_PLAN_SHA256, OP, build_request,
+    AuthorizedDocuments, DocumentSizePolicy, DOMAIN, LEASE_OWNER, L06_PLAN_SHA256, OP, build_request,
     request_from_pinned_plan,
 )
 from jarvis.core import Refusal, Store, canonical, digest
@@ -28,13 +29,16 @@ REPO = "fixture/jarvis-documents"
 HERE = Path(__file__).resolve().parents[1]
 GIT = "/usr/bin/git"
 SSL = "/usr/bin/openssl"
+L06_SIZES = [9306,9702,661023,13688,1219,559,565]
+L06_QUERY_COUNTS = [2,2,2,2,4,3,4]
+L06_LITERAL_FIXTURE = ["alpha", "gamma", "beta", "delta"]
 
 
 def _command(argv, cwd=None):
     return subprocess.check_output(argv, cwd=cwd, stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=12)
 
 
-def source(root):
+def source(root, *, representative=False):
     root.mkdir()
     def git(*args):
         return _command([GIT, "-C", str(root), *args])
@@ -43,12 +47,17 @@ def source(root):
     for i in range(7):
         name = f"doc/{i}.txt"
         raw = f"fixture {i}\nalpha alpha\nbeta\n".encode()
+        terms = ["alpha", "gamma"]
+        if representative:
+            target = L06_SIZES[i]
+            raw += b"z" * (target - len(raw) - 1) + bytes([10])
+            terms = L06_LITERAL_FIXTURE[:L06_QUERY_COUNTS[i]]
         path = root / name
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(raw)
         git("add", name)
         files.append(dict(path=name, blob_oid=git("hash-object", name).decode().strip(),
-                          sha256=digest(raw), terms=["alpha", "gamma"]))
+                          sha256=digest(raw), terms=terms))
     git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
         "commit", "--quiet", "-m", "seven synthetic files")
     commit = git("rev-parse", "HEAD").decode().strip()
@@ -94,15 +103,23 @@ def signed(private, c):
 
 
 def runtime(directory, state, *, factory=None):
+    bare = bool(state.get("bare"))
+    cache = directory / state.get("checkout", "git-bare" if bare else "git")
+    limit = state.get("max_file_bytes", 524288)
+    rq = state["request"]
+    policy = None
+    if state.get("scope_sizes"):
+        inspect = make_local_git_size_inspector(cache, rq["repository"], rq["commit"], bare=bare)
+        policy = DocumentSizePolicy(inspect, max_file_bytes=limit)
     if factory is None:
         def factory(req, is_running):
-            cache = directory/("git-bare" if state.get("bare") else "git")
             return make_local_git_adapter(cache, req["repository"], req["commit"], is_running,
-                                          bare=bool(state.get("bare")))
-    return AuthorizedDocuments(project=PROJECT, request=state["request"], audience=AUDIENCE,
+                                          bare=bare, max_file_bytes=limit)
+    return AuthorizedDocuments(project=PROJECT, request=rq, audience=AUDIENCE,
         db_path=directory/"native.db", db_identity=tuple(state["db_identity"]), service_uid=os.geteuid(),
         trusted_owner_verify=make_verifier(directory/"owner.public.pem"),
-        trusted_recipient_verify=make_verifier(directory/"recipient.public.pem"), reader_factory=factory)
+        trusted_recipient_verify=make_verifier(directory/"recipient.public.pem"), reader_factory=factory,
+        size_policy=policy)
 
 
 def supervisor(store):
@@ -165,13 +182,16 @@ class AuthorizedDocumentTest(unittest.TestCase):
         self.assertEqual(snap["receipts"], [])
         return snap
 
-    def test_auth_admission_persists_detached_worker_and_signed_private_readback(self):
+
+    def _detached_readback(self, state, expected_counts, worktree):
         _command([GIT, "-c", "protocol.file.allow=always", "clone", "--bare", "--no-local",
-                  str(self.root/"git"), str(self.root/"git-bare")])
-        self.state["bare"]=True
-        self.ctrl=runtime(self.root,self.state)
-        (self.root/"state.json").write_text(canonical(self.state))
-        wire, read = self.wire(), self.wire("read")
+                  str(self.root/worktree), str(self.root/"git-bare")])
+        state={**state, "bare": True, "checkout": "git-bare"}
+        req=state["request"]
+        ctrl=runtime(self.root,state)
+        (self.root/"state.json").write_text(canonical(state))
+        wire=signed(self.owner,claims("admit",req))
+        read=signed(self.receiver,claims("read",req))
         (self.root/"owner.approval").write_bytes(wire)
         def run_child(mode):
             return subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()), mode, str(self.root)],
@@ -192,20 +212,176 @@ class AuthorizedDocumentTest(unittest.TestCase):
         self.assertEqual(daemon["verified"],1)
         self.assertEqual(daemon["blocked"],0)
         with self.store() as store:
-            response=self.ctrl.read_result(store,read)
+
+            native_row=store.db.execute("SELECT generation,evidence FROM receipts WHERE task_id=?", (req["task_id"],)).fetchone()
+            expected_sha=json.loads(native_row["evidence"])["receipt_sha256"]
+            response=ctrl.read_result(store,read)
+            self.assertEqual(response["task_id"],req["task_id"])
+            self.assertEqual(response["receipt_sha256"],expected_sha)
             counts=response["result"]
             self.assertEqual({k: counts[k] for k in ("documents","queries","matched_terms","distinct_matched_lines","total_occurrences")},
-                     {"documents":7,"queries":14,"matched_terms":7,"distinct_matched_lines":7,"total_occurrences":14})
+                     expected_counts)
             public=canonical(response)
-            for needle in (OWNER,RECIPIENT,REPO,"alpha","gamma","doc/0.txt","lease_id","signature",self.req["commit"]):
+            for needle in (OWNER, RECIPIENT, REPO, "lease_id", "signature", req["commit"],
+                           *(f["path"] for f in req["files"]),
+                           *(q for f in req["files"] for q in f["terms"])):
+                self.assertNotIn(needle,json.dumps(response["result"],ensure_ascii=False))
                 self.assertNotIn(needle,public)
-            self.assertEqual(self.ctrl.admit(store,wire)["status"],"NO_CHANGE_REQUIRED")
-            self.assertEqual(supervisor(store).cycle(authorized_documents=self.ctrl)["execution"]["status"],"IDLE_NO_ADMISSIBLE_WORK")
+            self.assertEqual(ctrl.admit(store,wire)["status"],"NO_CHANGE_REQUIRED")
+            self.assertEqual(supervisor(store).cycle(authorized_documents=ctrl)["execution"]["status"],"IDLE_NO_ADMISSIBLE_WORK")
             full=store.status()
             self.assertEqual(len(full["tasks"]),1)
             self.assertEqual(len(full["receipts"]),1)
             self.assertEqual(full["tasks"][0]["attempts"],1)
-            self.assertEqual(json.loads(full["receipts"][0]["evidence"])["receipt_sha256"],response["receipt_sha256"])
+            evidence=json.loads(full["receipts"][0]["evidence"])
+            self.assertEqual(evidence["receipt_sha256"],response["receipt_sha256"])
+            self.assertEqual(evidence["lease"]["attempt_count"],1)
+            self.assertEqual(evidence["lease"]["generation"],native_row["generation"])
+            self.assertEqual(len([v for v in store.db.execute("SELECT kind FROM events") if v["kind"]=="LEASED"]),1)
+            self.synthetic_proof=dict(scope="SYNTHETIC_DETACHED_LITERALS_ONLY",
+               policy="authorized-7-literal-files-v1", project=PROJECT, task_id=req["task_id"],
+               attempt=evidence["lease"]["attempt_count"], generation=native_row["generation"],
+               receipt_sha256=expected_sha, response=response)
+
+    def test_auth_admission_persists_detached_worker_and_signed_private_readback(self):
+        self._detached_readback(self.state,
+            {"documents":7,"queries":14,"matched_terms":7,"distinct_matched_lines":7,"total_occurrences":14},"git")
+
+    def _l06(self, **kw):
+        request, _, _, _=source(self.root/"l06-git",representative=True)
+        return {**self.state, "request": request, "checkout":"l06-git", "scope_sizes":True,
+                "max_file_bytes":max(L06_SIZES), **kw}
+
+    def test_l06_representative_signed_detached_19_queries(self):
+        from dev.m04.l06_representative_fixture import make_request, oracle_counts
+        parent=self.root/"m04-stock"
+        parent.mkdir()
+        repo, original, synthetic=make_request(parent,owner=OWNER,recipient=RECIPIENT,repository=REPO)
+        req=build_request(project=PROJECT, **{k:v for k,v in original.items() if k!="task_id"})
+        plan_path=HERE/"dev/m04/plans/L06-capture-f4c015a.json"
+        plan=request_from_pinned_plan(plan_path.read_bytes(),expected_sha256=L06_PLAN_SHA256,
+                                    project=PROJECT,owner=OWNER,recipient=RECIPIENT)
+        self.assertEqual([(i["path"],i["terms"]) for i in req["files"]],
+                         [(i["path"],i["terms"]) for i in plan["files"]])
+        self.assertNotEqual(req["commit"],plan["commit"])
+        self.assertTrue(all(i["blob_oid"]!=j["blob_oid"] for i,j in zip(req["files"],plan["files"],strict=True)))
+        checkout=str(repo.relative_to(self.root))
+        state={**self.state,"request":req,"checkout":checkout,"scope_sizes":True,
+                              "max_file_bytes":max(L06_SIZES)}
+        inspect=make_local_git_size_inspector(repo,REPO,req["commit"])
+        self.assertEqual([inspect(f["path"],f["blob_oid"]) for f in req["files"]],L06_SIZES)
+        self.assertEqual(sum(L06_SIZES),696062)
+        counts=oracle_counts(req,synthetic)
+        self.assertEqual(counts,{"documents":7,"queries":19,"matched_terms":2,
+                                 "distinct_matched_lines":2,"total_occurrences":2})
+        self._detached_readback(state,counts,checkout)
+        self.synthetic_proof.update(file_bytes=L06_SIZES,total_source_bytes=sum(L06_SIZES),
+                                    queries_by_file=L06_QUERY_COUNTS, owner_process_exited=True,
+                                    source="exact_M04_synthetic_generator_and_L06_questions_not_actual_corpus")
+
+    def test_l06_strict_policy_refuses_before_claim_and_rechecks_after_reopen(self):
+        state=self._l06()
+        req=state["request"]
+        strict=runtime(self.root,{**state,"max_file_bytes":524288})
+        extended=runtime(self.root,state)
+        wire=signed(self.owner,claims("admit",req))
+        with self.store() as store:
+            with self.assertRaisesRegex(Refusal,"DOCUMENT_FILE_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM"):
+                strict.admit(store,wire)
+            self.assertEqual(store.status()["tasks"],[])
+            self.assertEqual(store.status()["event_count"],0)
+            self.assertEqual(extended.admit(store,wire)["status"],"PENDING")
+        with self.store() as store:
+            block=supervisor(store).cycle(authorized_documents=strict)["execution"]
+            self.assertEqual(block["reason"],"DOCUMENT_FILE_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM")
+            self.assertEqual(self.assert_no_credit(store)["tasks"][0]["attempts"],0)
+            self.assertEqual([v for v in store.db.execute("SELECT kind FROM events WHERE kind='LEASED'")],[])
+
+    def test_l06_metadata_not_a_substitute_for_bound_reader_limit(self):
+        state=self._l06()
+        req=state["request"]
+        # Exact preflight passes. Inject a misconfigured, stricter reader:
+        # it must refuse actual read instead of crediting metadata as work.
+        def narrow(incoming, running):
+            return make_local_git_adapter(self.root/state["checkout"], incoming["repository"],
+                                          incoming["commit"], running, max_file_bytes=524288)
+        ctrl=runtime(self.root,state,factory=narrow)
+        with self.store() as store:
+            r=supervisor(store).cycle(authorized_documents=ctrl,
+                owner_approval=signed(self.owner,claims("admit",req)))["execution"]
+            self.assertEqual(r["reason"],"DOCUMENT_REVIEW_OR_SOURCE_REFUSED")
+            self.assertEqual(self.assert_no_credit(store)["tasks"][0]["attempts"],1)
+
+    def _l06_prior_and_interrupt(self, seconds, *, issue_stop=False):
+        target=self._l06()
+        before_req=self.req
+        target_req=target["request"]
+        clock=[float(int(time.time()))]
+        observed={}
+        with patch.object(time, "time", side_effect=lambda: clock[0]):
+            c=claims("admit",target_req)
+            # Approval remains current at 147 s; the 30 s lease must be the blocker.
+            c["expires_at"]=c["issued_at"]+240
+            wire=signed(self.owner,c)
+            self.read_before=signed(self.receiver,claims("read",before_req))
+            with self.store() as store:
+                proof=supervisor(store).cycle(authorized_documents=self.ctrl,owner_approval=self.wire())["execution"]
+                self.assertEqual(proof["status"],"DONE_VERIFIED")
+                previous=store.db.execute("SELECT evidence FROM receipts WHERE task_id=?",(before_req["task_id"],)).fetchone()[0]
+                store.submit("independent","line_count","a.txt",1,digest(b"fixture"+bytes([10])))
+                def factory(incoming,running):
+                    actual=make_local_git_adapter(self.root/target["checkout"],incoming["repository"],
+                                incoming["commit"],running,max_file_bytes=max(L06_SIZES))
+                    class InterruptAfterVerification:
+                        def read(self, req, lease):
+                            deadline=store.db.execute("SELECT lease_until FROM tasks WHERE id=?",(lease["task_id"],)).fetchone()[0]
+                            observed.update(lease_seconds=deadline-clock[0],binding=deepcopy(lease))
+                            return actual.read(req,lease)
+                        def verify(self, req, lease, obs):
+                            self_outer.assertEqual(observed["binding"],lease)
+                            result=actual.verify(req,lease,obs)
+                            if issue_stop:
+                                with self_outer.store() as revoker:
+                                    revoker.stop(PROJECT)
+                                    revoker.stop(PROJECT,value=False)
+                            clock[0]+=seconds
+                            return result
+                    return InterruptAfterVerification()
+                self_outer=self
+                ctrl=runtime(self.root,target,factory=factory)
+                terminal=supervisor(store).cycle(authorized_documents=ctrl,owner_approval=wire)["execution"]
+                self.assertEqual(observed["lease_seconds"],30)
+                self.assertLess(clock[0],c["expires_at"])
+                if not issue_stop and seconds < 30:
+                    self.assertEqual(terminal["status"],"DONE_VERIFIED")
+                else:
+                    self.assertEqual(terminal["status"],"BLOCK")
+                    self.assertEqual(terminal["reason"],"STOP_EFFECT_OUTCOME_UNKNOWN" if issue_stop
+                                     else "DOCUMENT_LEASE_EXPIRED_NO_REPLAY")
+                    self.assertIsNone(store.db.execute("SELECT 1 FROM receipts WHERE task_id=?",(target_req["task_id"],)).fetchone())
+                clock[0]+=1
+                self.assertEqual(ctrl.admit(store,wire)["status"],"NO_CHANGE_REQUIRED")
+                independent=supervisor(store).cycle(authorized_documents=ctrl)["execution"]
+                self.assertEqual(independent["status"],"DONE_VERIFIED")
+                tasks=store.status()["tasks"]
+                self.assertEqual({t["id"]:t["project"] for t in tasks}[independent["task_id"]],"independent")
+                self.assertEqual(next(t["attempts"] for t in tasks if t["id"]==target_req["task_id"]),1)
+                self.assertEqual(store.db.execute("SELECT evidence FROM receipts WHERE task_id=?",(before_req["task_id"],)).fetchone()[0],previous)
+                self.assertEqual(len(list(store.db.execute("SELECT 1 FROM events WHERE kind='LEASED' AND task_id=?",(target_req["task_id"],)))),1)
+
+    def test_l06_configured_lease_is_30s_under_controlled_clock(self):
+        for seconds in (29.999,30,147):
+            # Each subcase has independent signed identities and native Store.
+            with self.subTest(seconds=seconds):
+                sub=AuthorizedDocumentTest()
+                try:
+                    sub.setUp()
+                    sub._l06_prior_and_interrupt(seconds)
+                finally:
+                    sub.doCleanups()
+
+    def test_l06_stop_then_resume_revokes_only_current_bail(self):
+        self._l06_prior_and_interrupt(1,issue_stop=True)
 
     def test_no_default_route_forged_principal_or_cross_scope(self):
         good=self.wire()

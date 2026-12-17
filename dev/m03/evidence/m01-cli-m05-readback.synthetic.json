@@ -1,0 +1,42 @@
+{
+  "schema": "JARVIS-M03-M01-CLI-M05-LOCAL-COMPOSITION/1",
+  "test_blob": "725899a789326f2ee105d7d3615ddcb6b5dad61d",
+  "attempts": 1,
+  "distinct_process_groups": true,
+  "generation": 1,
+  "input_total_bytes": 696062,
+  "local_frame_sha256": {
+    "accepted": "5e108d91ba18a19f623041b66d5358e387af48e1744dec78204af1e72cce4d75",
+    "revoked": "8adc6c98897851c409838e93d898e7829f398638374c0aa552d48bb1ed33e904",
+    "stop_then_resume": "8adc6c98897851c409838e93d898e7829f398638374c0aa552d48bb1ed33e904",
+    "wrong_recipient": "8adc6c98897851c409838e93d898e7829f398638374c0aa552d48bb1ed33e904"
+  },
+  "m01_cli": "EXIT_0",
+  "m01_source": "69c563b24d2f38fb39428df4cdb7d8fe842b4a8f",
+  "m03_source": "7354bf88426ca349b01f10253039593ff5230131",
+  "m05_protocol": "memory-frame only",
+  "m05_read_only_nominal": true,
+  "m05_source": "0b41f41ca79d740bf32ba8cd4c7739b84816dafa",
+  "observed": {
+    "distinct_matched_lines": 7,
+    "documents": 7,
+    "matched_terms": 7,
+    "queries": 19,
+    "total_occurrences": 14
+  },
+  "oracle": false,
+  "private_scratch_removed": true,
+  "private_transport": false,
+  "producer_finished_before_wake": true,
+  "project": "JARVIS",
+  "receipt_after_stop_resume_unchanged": true,
+  "receipt_sha256": "5193eda6695bbed221c04b4d2fae66573898ffdbe1363be9daf31390d0ceb4bc",
+  "recorded_leases": 1,
+  "repeated_handoff_refused": true,
+  "same_store_inode": true,
+  "scope": "M01_FIXED_SYNTHETIC_L06_SHAPE",
+  "signed_worker_closed_before_m05": true,
+  "sink": "LOCAL_MEMORY_ONLY",
+  "synthetic_server_authority": true,
+  "task_id": "232214467ae11007faf5cec004b7ff6c29bdadb532284a7232ad953075b8c52a"
+}

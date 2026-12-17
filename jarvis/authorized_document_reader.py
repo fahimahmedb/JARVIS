@@ -21,6 +21,8 @@ V1_OBSERVATION="JARVIS-M04-LEASE-DOCUMENT-OBSERVATION/1"
 V1_PUBLIC="JARVIS-M04-LEASE-DOCUMENT-CHECK/1"
 PRIVATE_KEYS={"schema","lease","source_vector_sha256","found","observation_sha256"}
 MAX_FILE=524288
+# Only a controller-authorized L06 DEV evaluation needs this bounded opt-in.
+L06_MAX_FILE=661023
 MAX_TOTAL=2097152
 MAX_TERMS=8
 
@@ -79,12 +81,18 @@ def bind(request,binding):
     return rq,lease
 
 
+def check_file_limit(max_file_bytes):
+    need(type(max_file_bytes) is int and MAX_FILE <= max_file_bytes <= L06_MAX_FILE)
+    return max_file_bytes
+
+
 class BoundedDocumentAdapter:
-    def __init__(self,load_exact,is_running, *, repo_scope=None):
+    def __init__(self,load_exact,is_running, *, repo_scope=None, max_file_bytes=MAX_FILE):
         need(callable(load_exact) and callable(is_running))
         self._load=load_exact
         self._is_running=is_running
         self._repo_scope=repo_scope
+        self._max_file_bytes=check_file_limit(max_file_bytes)
 
     def _active(self,binding):
         try:
@@ -108,7 +116,7 @@ class BoundedDocumentAdapter:
             except Exception:
                 raise Refusal("M04_BOUND_DOCUMENT_REFUSED") from None
             self._active(binding)
-            need(type(raw) is bytes and 0<len(raw)<=MAX_FILE and size+len(raw)<=MAX_TOTAL)
+            need(type(raw) is bytes and 0<len(raw)<=self._max_file_bytes and size+len(raw)<=MAX_TOTAL)
             size+=len(raw)
             got=hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\x00"+raw).hexdigest()
             sha=digest(raw)
@@ -157,5 +165,5 @@ class BoundedDocumentAdapter:
         return {"schema":V1_PUBLIC,"status":"LITERAL_FIELDS_RECOMPUTED",**exact["found"]}
 
 
-def make_adapter(load_exact,is_running):
-    return BoundedDocumentAdapter(load_exact,is_running)
+def make_adapter(load_exact,is_running, *, max_file_bytes=MAX_FILE):
+    return BoundedDocumentAdapter(load_exact,is_running,max_file_bytes=max_file_bytes)
