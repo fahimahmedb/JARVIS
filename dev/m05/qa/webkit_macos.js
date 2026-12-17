@@ -10,6 +10,7 @@
 // m04-l06-json (and m04-l06-zoom-json) checks the redacted historical response.
 // m01-presence-json (and m01-presence-zoom-json) separates historical worker presence from task delivery.
 // m03-literal-json exercises the exact negative view followed by a withheld view in the same page controller.
+// m04-brief-json checks typed documentary results, source limits and case separation.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
 const spec = {
@@ -53,7 +54,7 @@ function git(args, input) {
   if(proc.terminationStatus!==0) throw Error('Cannot read/verify pinned Git object. Use a checkout containing both source commits.');
   return result;
 }
-const measureDOM = "(()=>{const D=document.documentElement;const blocks=[...document.querySelectorAll('details')];const h1=document.querySelector('h1')?.textContent;const status=document.querySelector('main')?.getAttribute('data-state')||null;const proof=!!document.querySelector('dd code')||document.body.textContent.includes('Ce qui a été compté');const copyRows=[...document.querySelectorAll('article')].map(a=>[a.querySelector('h2')?.textContent,...[...a.querySelectorAll(':scope > dl dd')].map(e=>e.textContent)]);const privateLeak=['R01','R02','R03','note_de_relecture','revision_note','ligne_LF'].some(t=>D.innerHTML.includes(t));const noActivation=(document.querySelector('article>p')?.textContent||'').includes('Non. Les pièces ne prouvent pas');const observation=document.querySelector('main')?.getAttribute('data-observation')||null;const literalValues=[...document.querySelectorAll('[data-literal-counts] dd')].map(e=>e.textContent);const withheldLeaks=['Pièces couvertes','Recherches couvertes','Occurrences','D04_LITERAL_ABSENCE','bf307ac4'].some(t=>document.body.textContent.includes(t));const local=document.querySelector('[data-local]')?.getAttribute('data-local')||null;const bounded=observation?['pas un état en direct','Reprise d’une tâche','Remise sur iPhone'].every(t=>document.body.textContent.includes(t))&&[...document.querySelectorAll('dd')].filter(e=>e.textContent==='Non démontrée').length===2:false;const before=D.scrollWidth;const states=blocks.map(d=>{const s=d.querySelector(':scope > summary');if(!s)return null;const isClosed=!d.open;const r=s.getBoundingClientRect();const keyboard=s.tabIndex; s.click();const opened=d.open;const sw=D.scrollWidth;const shown=[...d.children].filter(e=>e!==s).some(e=>e.getBoundingClientRect().height>0);s.click();return [isClosed,opened,!d.open,shown,Math.round(r.height),Math.round(r.width),sw,keyboard] });return JSON.stringify({h1,status,proof,copyRows,privateLeak,noActivation,observation,local,bounded,literalValues,withheldLeaks,viewport:innerWidth,layoutWidth:D.clientWidth,before,toggles:states.length,cycle:states.every(s=>s&&s.slice(0,4).every(Boolean)),minH:states.length?Math.min(...states.map(s=>s[4])):null,minW:states.length?Math.min(...states.map(s=>s[5])):null,openSW:Math.max(before,...states.filter(Boolean).map(s=>s[6])),allFocus:states.every(s=>s&&s[7]>=0)})})()";
+const measureDOM = "(()=>{const D=document.documentElement;const blocks=[...document.querySelectorAll('details')];const h1=document.querySelector('h1')?.textContent;const status=document.querySelector('main')?.getAttribute('data-state')||null;const proof=!!document.querySelector('dd code')||document.body.textContent.includes('Ce qui a été compté');const copyRows=[...document.querySelectorAll('article')].map(a=>[a.querySelector('h2')?.textContent,...[...a.querySelectorAll(':scope > dl dd')].map(e=>e.textContent)]);const privateLeak=['R01','R02','R03','note_de_relecture','revision_note','ligne_LF'].some(t=>D.innerHTML.includes(t));const noActivation=(document.querySelector('article>p')?.textContent||'').includes('Non. Les pièces ne prouvent pas');const observation=document.querySelector('main')?.getAttribute('data-observation')||null;const briefProfile=document.querySelector('main')?.getAttribute('data-brief-profile')||null;const briefStates=[...document.querySelectorAll('[data-brief-status]')].map(e=>e.getAttribute('data-brief-status'));const briefCount=document.querySelector('[data-brief-status=COMPTAGE_HISTORIQUE]>p')?.textContent||null;const noCurrent=document.body.textContent.includes('Ce brief ne vérifie pas ce qui fonctionne aujourd’hui');const literalValues=[...document.querySelectorAll('[data-literal-counts] dd')].map(e=>e.textContent);const withheldLeaks=['Pièces couvertes','Recherches couvertes','Occurrences','D04_LITERAL_ABSENCE','bf307ac4'].some(t=>document.body.textContent.includes(t));const local=document.querySelector('[data-local]')?.getAttribute('data-local')||null;const bounded=observation?['pas un état en direct','Reprise d’une tâche','Remise sur iPhone'].every(t=>document.body.textContent.includes(t))&&[...document.querySelectorAll('dd')].filter(e=>e.textContent==='Non démontrée').length===2:false;const before=D.scrollWidth;const states=blocks.map(d=>{const s=d.querySelector(':scope > summary');if(!s)return null;const isClosed=!d.open;const r=s.getBoundingClientRect();const keyboard=s.tabIndex; s.click();const opened=d.open;const sw=D.scrollWidth;const shown=[...d.children].filter(e=>e!==s).some(e=>e.getBoundingClientRect().height>0);s.click();return [isClosed,opened,!d.open,shown,Math.round(r.height),Math.round(r.width),sw,keyboard] });return JSON.stringify({h1,status,proof,copyRows,privateLeak,noActivation,observation,local,bounded,literalValues,withheldLeaks,briefProfile,briefStates,briefCount,noCurrent,viewport:innerWidth,layoutWidth:D.clientWidth,before,toggles:states.length,cycle:states.every(s=>s&&s.slice(0,4).every(Boolean)),minH:states.length?Math.min(...states.map(s=>s[4])):null,minW:states.length?Math.min(...states.map(s=>s[5])):null,openSW:Math.max(before,...states.filter(Boolean).map(s=>s[6])),allFocus:states.every(s=>s&&s[7]>=0)})})()";
 function spin(){ $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(0.03)); }
 function makeView(width,height,pool,zoom) {
   const cfg=$.WKWebViewConfiguration.alloc.init; cfg.processPool=pool;
@@ -81,15 +82,16 @@ function measure(html,view,heading){
 }
 function run(argv){
   $.NSApplication.sharedApplication.setActivationPolicy(2); // No visible window or Dock item.
-  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json','m03-status-json','m03-status-zoom-json','m01-copy-json','m01-copy-zoom-json','m04-l06-json','m04-l06-zoom-json','m01-presence-json','m01-presence-zoom-json','m03-literal-json','m03-literal-zoom-json'].includes(argv[0]))) throw Error('Unexpected argument.');
+  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json','m03-delivery-zoom-json','m03-status-json','m03-status-zoom-json','m01-copy-json','m01-copy-zoom-json','m04-l06-json','m04-l06-zoom-json','m01-presence-json','m01-presence-zoom-json','m03-literal-json','m03-literal-zoom-json','m04-brief-json','m04-brief-zoom-json'].includes(argv[0]))) throw Error('Unexpected argument.');
   const states=['m03-status-json','m03-status-zoom-json'].includes(argv[0]);
   const copies=['m01-copy-json','m01-copy-zoom-json'].includes(argv[0]);
   const presence=['m01-presence-json','m01-presence-zoom-json'].includes(argv[0]);
   const literalMode=['m03-literal-json','m03-literal-zoom-json'].includes(argv[0]);
+  const briefMode=['m04-brief-json','m04-brief-zoom-json'].includes(argv[0]);
   const l06=['m04-l06-json','m04-l06-zoom-json'].includes(argv[0]);
   const handoff=['m03-delivery-json','m03-delivery-zoom-json'].includes(argv[0]);
-  const zoom=['m03-delivery-zoom-json','m03-status-zoom-json','m01-copy-zoom-json','m04-l06-zoom-json','m01-presence-zoom-json','m03-literal-zoom-json'].includes(argv[0])?2:1;
-  const generated=handoff||states||copies||l06||presence||literalMode||argv[0]==='generated-json';
+  const zoom=['m03-delivery-zoom-json','m03-status-zoom-json','m01-copy-zoom-json','m04-l06-zoom-json','m01-presence-zoom-json','m03-literal-zoom-json','m04-brief-zoom-json'].includes(argv[0])?2:1;
+  const generated=handoff||states||copies||l06||presence||literalMode||briefMode||argv[0]==='generated-json';
   const delivery={heading:'Remise documentaire relue',count:1,status:null,proof:true};
   const check=(heading,status)=>({heading,count:0,status,proof:false});
   const cases=states?{
@@ -104,18 +106,21 @@ function run(argv){
     after_receipt:{heading:'Processus observé après un résultat local',count:1,local:'1'},
     after_stop:{heading:'Arrêt observé après STOP',count:1,local:null},
     unknown:{heading:'Signal de présence non confirmé',count:1,local:null},
-  }:literalMode?{absence:{heading:'Aucune occurrence dans les recherches couvertes',count:1},withheld:{heading:'Lecture suspendue',count:0}}:spec;
+  }:literalMode?{absence:{heading:'Aucune occurrence dans les recherches couvertes',count:1},withheld:{heading:'Lecture suspendue',count:0}}:briefMode?{
+    l06:{heading:'Brief du lot 06',count:1,states:['COMPTAGE_HISTORIQUE','PREVU','TEST_ARCHIVE','NON_ETABLI','ACTUALITE_NON_VERIFIEE'],n:18},
+    readback:{heading:'Brief d’une remise de test',count:1,states:['COMPTAGE_HISTORIQUE','SOURCE_NON_FOURNIE','SOURCE_NON_FOURNIE','SOURCE_NON_FOURNIE','ACTUALITE_NON_VERIFIEE'],n:7},
+  }:spec;
   const input=argv.length?JSON.parse(fromData($.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile)):{};
   const fixtures=generated?input.fixtures:input;
   if(generated) {
     if(input.schema!=='M05-GENERATED-WEBKIT/1' || !fixtures || Object.keys(fixtures).sort().join()!==Object.keys(cases).sort().join())
-      throw Error(states?'Eight status fixtures required.':handoff?'One readback fixture required.':copies?'One ordinary-copy fixture required.':l06?'One L06 answer fixture required.':presence?'Four historical worker fixtures required.':literalMode?'Two literal outcome fixtures required.':'Four generated fixtures required.');
+      throw Error(states?'Eight status fixtures required.':handoff?'One readback fixture required.':copies?'One ordinary-copy fixture required.':l06?'One L06 answer fixture required.':presence?'Four historical worker fixtures required.':literalMode?'Two literal outcome fixtures required.':briefMode?'Two different brief cases required.':'Four generated fixtures required.');
     for(const [name,fixture] of Object.entries(fixtures)){
       const h=fixture?.html, oid=fixture?.git_blob;
       const policy=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`;
       if(typeof h!=='string' || typeof oid!=='string' || !/^[0-9a-f]{40}$/.test(oid) || h.length>65536 ||
          !h.startsWith('<!doctype html>') || !h.endsWith('</html>') || h.split(policy).length!==2 ||
-         !h.includes((copies||l06||presence||literalMode)?'ESSAI DE DÉVELOPPEMENT HORS LIGNE':'ESSAI SYNTHÉTIQUE HORS LIGNE') ||
+         !h.includes((copies||l06||presence||literalMode||briefMode)?'ESSAI DE DÉVELOPPEMENT HORS LIGNE':'ESSAI SYNTHÉTIQUE HORS LIGNE') ||
          /<(?:script|iframe|frame|object|embed|form|input|img|audio|video|link|base|a)(?:\s|>)/i.test(h) ||
          /<(?!\!)[^>]*\s(?:src|href|srcset|action|poster|on[a-z0-9]+)\s*=/i.test(h) ||
          git(['hash-object','--stdin'],h).trim()!==oid)
@@ -135,7 +140,7 @@ function run(argv){
       }
       const r=measure(h,view,item?item.heading:'Control');
       const viewport=zoom===1?r.viewport===w&&r.layoutWidth===w:Math.abs(r.layoutWidth-w/zoom)<=0.5;
-      const pass=viewport&&(item? r.h1===item.heading&&r.before===r.layoutWidth&&r.openSW===r.layoutWidth&&r.toggles===item.count&&r.cycle&&(item.count===0||(r.minH>=44&&r.minW>=44&&r.allFocus))&&(!states||(r.status===item.status&&r.proof===item.proof))&&(!literalMode||(r.observation===name&&(name==='absence'?r.literalValues.join()==='3,3,0':r.literalValues.length===0&&!r.withheldLeaks)))&&(!presence||(r.observation===name&&r.local===item.local&&r.bounded&&!r.proof))&&(!l06||(!r.privateLeak&&r.noActivation))&&(!copies||JSON.stringify(r.copyRows)===JSON.stringify([['ROADMAP.md','4 lignes correspondantes','3 lignes correspondantes'],['MANDAT.md','0 ligne correspondante','2 lignes correspondantes']])) : r.before>r.layoutWidth&&r.openSW>r.layoutWidth);
+      const pass=viewport&&(item? r.h1===item.heading&&r.before===r.layoutWidth&&r.openSW===r.layoutWidth&&r.toggles===item.count&&r.cycle&&(item.count===0||(r.minH>=44&&r.minW>=44&&r.allFocus))&&(!states||(r.status===item.status&&r.proof===item.proof))&&(!briefMode||(r.briefProfile===name&&r.briefStates.join()===item.states.join()&&r.briefCount==='La lecture manuelle a relevé 7 documents et '+item.n+' références.'&&r.noCurrent&&!r.privateLeak))&&(!literalMode||(r.observation===name&&(name==='absence'?r.literalValues.join()==='3,3,0':r.literalValues.length===0&&!r.withheldLeaks)))&&(!presence||(r.observation===name&&r.local===item.local&&r.bounded&&!r.proof))&&(!l06||(!r.privateLeak&&r.noActivation))&&(!copies||JSON.stringify(r.copyRows)===JSON.stringify([['ROADMAP.md','4 lignes correspondantes','3 lignes correspondantes'],['MANDAT.md','0 ligne correspondante','2 lignes correspondantes']])) : r.before>r.layoutWidth&&r.openSW>r.layoutWidth);
       rows.push({name,width:w,result:r,pass:Boolean(pass)});
     }
   }
