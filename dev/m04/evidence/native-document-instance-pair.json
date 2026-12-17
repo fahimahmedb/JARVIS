@@ -1,0 +1,20 @@
+{
+  "scope": "M04_HERMES_LOCAL_DOCUMENT_V2_WITH_TEST_IDENTITIES",
+  "fixture_identity_pair": true,
+  "foreign_store_or_lease_refusals": 6,
+  "legitimate_receipts": 2,
+  "observed": [
+    3,
+    8
+  ],
+  "proves_controller_ownership": false,
+  "real_AIAgent": true,
+  "real_model_calls": 0,
+  "same_legacy_fields": true,
+  "python": "3.14.9",
+  "upstream": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "ordinary_and_instance_contract_tests": 11,
+  "oracle_used": false,
+  "production_service_used": false,
+  "original_documentation_used": false
+}
