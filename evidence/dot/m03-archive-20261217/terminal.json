@@ -1,0 +1,20 @@
+{
+  "comparisons": {
+    "matching": "DEV_ARCHIVE_MATCH_ONLY",
+    "no_permission": "REFUSED",
+    "wrong_attempt": "REFUSED",
+    "wrong_scope": "REFUSED"
+  },
+  "digest_after": "5922becb10dfd5e5e964582adf27face5ed656e4597ff603e473b77316da92b9",
+  "dispatched": false,
+  "fresh_authority": false,
+  "held_keys": 10,
+  "leases_in_copy": 5,
+  "replayed": false,
+  "reviewed_in_separate_process": true,
+  "scope": [
+    "operations",
+    "23e47eadf7d28827aa0707e3dac4a7f07ef2c307666d084fbaaa07c1a67b1270"
+  ],
+  "writes_in_review": 0
+}

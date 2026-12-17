@@ -7,14 +7,19 @@ checkpoint; only Store retains effects. Never pass real task repositories.
 """
 from __future__ import annotations
 
+import sqlite3
 import threading
 
 from .core import Store, Refusal, canonical, digest
+from .m06_review import ANCHOR
 from .document_bundle_fixture import current, need, verify_description
 from .document_service import FixtureMission, read_fixture_receipt
-from .memory import GitMemory
+from .memory import GitMemory, HEX64
 from .model import DeterministicBackend, strict_json
 from .supervisor import Supervisor, task_id
+
+
+BATCH_ARCHIVE_FIELDS = ANCHOR + ("archive_sha256", "review_sha256")
 
 
 class FixtureBatch:
@@ -66,6 +71,7 @@ class FixtureBatch:
                 roots.add(ident)
         need(roots == set(self._orders), "BATCH_CATALOG_MISMATCH")
         self._ledger = {}
+        self._acknowledged = {}
         self._halted = False
         self._running = False
 
@@ -124,6 +130,11 @@ class FixtureBatch:
             need(proof["attempt_id"] == detail["attempt_id"]
                  and proof["html_sha256"] == digest(result["consultation"].encode())
                  and proof["review_sha256"] == detail["review_sha256"], "BATCH_RESULT_DRIFT")
+            observed = {k: detail[k] for k in BATCH_ARCHIVE_FIELDS}
+            need(observed["objective_version"] == order.objective_version
+                 and observed["generation"] == row["generation"]
+                 and observed["owner"] == "supervisor-worker", "BATCH_ACK_WRONG_ATTEMPT")
+            self._check_archive_subject(order.task_id, observed)
             record.update(attempt_id=proof["attempt_id"], review_sha256=proof["review_sha256"],
                           archive_sha256=anchor, observations=detail["observations"],
                           cited_paths=detail["cited_paths"])
@@ -135,7 +146,65 @@ class FixtureBatch:
                 need(hits and all(v in {"MET", "BELOW", "UNKNOWN"} for v in hits), "BATCH_RESULT_DRIFT")
                 record["findings"] = {key: hits.count(key) for key in ("MET", "BELOW", "UNKNOWN")}
         self._ledger[order.task_id] = (row, anchor)
+        if anchor is not None:
+            self._acknowledged[order.task_id] = canonical(observed)
         return record
+
+    def _check_archive_subject(self, task_id, anchor):
+        reviews = self._db.db.execute(
+            "SELECT seq,detail FROM events WHERE task_id=? AND kind='D04_FIXTURE_REVIEWED'", (task_id,)
+        ).fetchall()
+        need(len(reviews) == 1, "BATCH_ACK_LINEAGE")
+        review = strict_json(reviews[0]["detail"])
+        need(canonical(review["expected"]) == canonical({k: anchor[k] for k in ANCHOR})
+             and review["review_sha256"] == anchor["review_sha256"], "BATCH_ACK_LINEAGE")
+        return reviews[0]["seq"]
+
+    def retain_archive_anchor(self, *, project, task_id, expected_archive_sha256):
+        """One successful acknowledgement, delivered to its original controller.
+
+        Not part of advance()'s response and not derived from a backup. This
+        method issues no read permission or repeatable capability. It does
+        not run the M06 copy review, and custody is the caller's responsibility.
+        """
+        try:
+            need(self._thread == threading.get_ident() and not self._running and not self._halted
+                 and self._db._created_here and self._sup.store is self._db
+                 and type(task_id) is str and type(project) is str
+                 and type(expected_archive_sha256) is str and HEX64.fullmatch(expected_archive_sha256),
+                 "BATCH_ARCHIVE_UNAVAILABLE")
+            order = self._orders.get(task_id)
+            raw = self._acknowledged.get(task_id)
+            need(order is not None and order.project == project and raw is not None, "BATCH_ARCHIVE_UNAVAILABLE")
+            anchor = strict_json(raw)
+            need(anchor["archive_sha256"] == expected_archive_sha256, "BATCH_ARCHIVE_UNAVAILABLE")
+            memory = next(m for m in self._catalog if m.project == project)
+            db = self._db.db
+            self._db._scope_file_guard()
+            need(not db.in_transaction, "BATCH_ARCHIVE_UNAVAILABLE")
+
+            def observation():
+                self._db._scope_file_guard()
+                auth = current(order.resolve, project, task_id)
+                memory.assert_current(self._snapshots[project])
+                guard = db.execute("""SELECT p.stopped,c.stopped FROM projects AS p
+                    CROSS JOIN control AS c WHERE p.id=? AND c.id=1""", (project,)).fetchone()
+                need(guard is not None and tuple(guard) == (0, 0)
+                     and digest(auth.request) == order.request_digest
+                     and digest(auth.envelope) == order.envelope_sha256, "BATCH_ARCHIVE_UNAVAILABLE")
+                return db.total_changes, db.execute("PRAGMA data_version").fetchone()[0]
+
+            before = observation()
+            proof = read_fixture_receipt(self._db, task_id, expected_anchor=expected_archive_sha256)
+            need(proof["attempt_id"] == anchor["attempt_id"]
+                 and proof["review_sha256"] == anchor["review_sha256"], "BATCH_ARCHIVE_UNAVAILABLE")
+            seq = self._check_archive_subject(task_id, anchor)
+            for record in db.execute("SELECT detail FROM events WHERE kind='STOP' AND seq>?", (seq,)):
+                need(strict_json(record[0])["project"] not in (None, project), "BATCH_ARCHIVE_UNAVAILABLE")
+            need(observation() == before and not db.in_transaction, "BATCH_ARCHIVE_UNAVAILABLE")
+            return anchor
+        except (ValueError, TypeError, KeyError, AttributeError, OSError, StopIteration, RuntimeError, sqlite3.Error):
+            raise Refusal("BATCH_ARCHIVE_UNAVAILABLE") from None
 
     def advance(self, *, limit=None):
         """Continue until exhausted, explicitly yielded, STOP or a safety gate.

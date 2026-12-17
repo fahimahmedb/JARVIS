@@ -1,0 +1,11 @@
+{"comparisons":{"matching":"REFUSED:M06_ARCHIVE_OBSERVATION","no_permission":"REFUSED:M06_ARCHIVE_OBSERVATION","wrong_attempt":"REFUSED:M06_ARCHIVE_OBSERVATION","wrong_scope":"REFUSED:M06_ARCHIVE_OBSERVATION"},"dispatched":false,"held_keys":10,"leases_in_copy":5,"replayed":false,"scope":["operations","23e47eadf7d28827aa0707e3dac4a7f07ef2c307666d084fbaaa07c1a67b1270"],"writes_in_review":0}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "tools/m03_archive_roundtrip_dev.py", line 115, in <module>
+    print(canonical(run()))
+                    ^^^^^
+  File "tools/m03_archive_roundtrip_dev.py", line 109, in run
+    print(canonical(proof)); raise RuntimeError("UNEXPECTED_COPY_REVIEW")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: UNEXPECTED_COPY_REVIEW
