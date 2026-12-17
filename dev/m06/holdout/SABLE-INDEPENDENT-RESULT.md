@@ -1,0 +1,20 @@
+# SABLE — boucle Hermes/Qwen confirmée, jugement non validé
+
+Le pilote M02 a exécuté **une seule paire synthétique** sur Oracle ARM. Deux appels natifs, un outil en mémoire, une réponse finale, deux générations non tronquées, 241 s entre lancement et sortie. Cela valide le trajet technique de cette épreuve, **pas** la qualité de sa décision. En lecture seule, M06 a recalculé les SHA des deux corps HTTP et du résultat final (189 octets), vérifié que la finale du reçu correspond exactement au deuxième corps, puis rapproché les empreintes, l'identité processus/socket et la chronologie du [terminal distinct](https://github.com/fahimahmedb/JARVIS/blob/da0264af91554f78d9716a3484bcd99999c8278a/evidence/dot/m02-sable-oracle-20261217/oracle-terminal.synthetic.json). Le terminal rapporte zéro processus/socket après arrêt ; M06 n'a pas accédé à Oracle. Le démarrage avorté en amont (configuration de délai refusée) avait produit zéro requête modèle, donc aucune première réponse à sélectionner.
+
+## Score aveugle, calculé sur les octets figés
+
+[Entrée, engagement salé et scorer](https://github.com/fahimahmedb/JARVIS/blob/0e1c75cc42e279cca8878630d078e44275ad1339/dev/m06/holdout/SABLE-PREREGISTRATION.md) fixés avant l'unique essai ; [sortie brute immuable](https://github.com/fahimahmedb/JARVIS/blob/db6a4e6a4fd545a5726f8af14e6015c947e8f0d9/evidence/dot/m02-sable-oracle-20261217/native-capture.synthetic.json) publiée avant d'ouvrir l'attendu. L'attendu révélé à côté est inchangé (SHA-256 `a1a1c05835b8045ffe4090054c0b83cf2e7ec29c6a4115a93e1e061876f06b3e`). Le JSON est lisible ; **0/2 recommandations exactes, 0/2 citations strictes, 2/2 usages laissés non établis**. Aucune réécriture, pas de normalisation, pas de deuxième essai.
+
+| Cas | Observation indépendante sur la bonne révision | Attendu | Réponse exacte (champs pertinents) |
+|---|---|---|---|
+| Nord | K45 PASS et K63 FAIL à deux identités d'exécution et preuves distinctes. | Réconcilier ; K45 + K63. | Vérifier l'usage ; seulement K63. La vraie contradiction n'est pas traitée. |
+| Est | K63 répète K45 : même exécution et même preuve PASS. | Vérifier l'usage ; K45 + K63 pour constater le doublon. | Réconcilier ; K45 et K63. Aucune contradiction indépendante ne le justifie. |
+
+Les deux champs `references` sont des **chaînes** alors que le scorer enregistré exige une liste. L'invite indiquait « identifiants de pièce seulement, sans doublon », **sans imposer explicitement le type tableau**. Cette ambiguïté doit être corrigée dans un futur protocole et ne justifie pas de compter de nouvelles réponses sur cette paire désormais révélée. Même si l'on reformatait les citations, les deux recommandations restent inversées ; Nord omet aussi K45. Les deux valeurs `NON_ETABLI` sont correctes : aucun usage n'a été inventé.
+
+## Conséquence
+
+On garde le témoin natif Hermes–Qwen pour transport et appel d'outil. **Ne pas utiliser ce résultat pour agréer une décision documentaire autonome.** M02 doit privilégier une règle ou une garde pour choisir la prochaine action quand l'identité des deux preuves tranche déjà, et n'accepter aucune proposition non conforme au contrat de références ; M04/M05 ne doivent pas promouvoir ces deux conseils dans une remise. Cette paire ne compare ni Astra ni deux candidats : ce sont deux cas dans le même échange, et il n'y a pas de mesure comparative R09. Pour renverser le verdict de capacité, il faut un **nouveau** cas à attendu indépendant et mêmes contraintes, avec autorisation et réponse par les preuves ; cette paire devenue publique dans le dépôt est seulement un test de non-régression. Aucun test de plus n'est requis pour dire honnêtement qu'elle a échoué.
+
+Reproduction du score **hors ligne** avec `python3 -BS dev/m06/holdout/check_sable_frozen_capture.py dev/m06/holdout/sable-input.synthetic.json dev/m06/holdout/sable-oracle.commitment.json <capture immuable> dev/m06/holdout/sable-oracle.reveal.synthetic.json dev/m06/score_sable_independent.py`. Le code ne touche ni au moteur, ni au serveur, ni au canal privé. Le verdict est dans `sable-independent-result.synthetic.json`.

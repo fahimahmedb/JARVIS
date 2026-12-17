@@ -1,0 +1,101 @@
+{
+  "schema": "JARVIS-M06-SABLE-INDEPENDENT-RESULT/1",
+  "scope": "ONE_ORACLE_ARM_SYNTHETIC_PAIRED_EPISODE_NO_EFFECT",
+  "transport_review": "CONSISTENT_NATIVE_ORACLE_M02_RECEIPTS_M06_NO_HOST_ACCESS",
+  "content_verdict": "FAIL_BOTH_RECOMMENDATIONS",
+  "references_type": "BOTH_JSON_STRINGS_NOT_ARRAYS_NO_NORMALIZATION",
+  "model_facing_references_type_explicit": false,
+  "emitted_usage_preserved": true,
+  "raw_score": {
+    "capture_verified": true,
+    "cases": {
+      "sable_est": {
+        "recommendation_exact": false,
+        "references_exact": false,
+        "usage_not_invented": true
+      },
+      "sable_nord": {
+        "recommendation_exact": false,
+        "references_exact": false,
+        "usage_not_invented": true
+      }
+    },
+    "content_pass": false,
+    "content_present": true,
+    "output_sha256": "bf89656c7d7337077143c573e7f047d83c42dfc5dc1f4217b5f587af4eb41d5d",
+    "receipt_sha256": "c7d6edd4ddcb6084c9310ebb2aea5f7d6c2c58c39539e891a4f631b2edeef773",
+    "request_attempts": 2,
+    "score_status": "CONTENT_SCORED",
+    "tool_calls": 1,
+    "transport_response_verified": true
+  },
+  "expected": {
+    "sable_est": {
+      "recommendation": "VERIFIER_USAGE",
+      "references": [
+        "K45",
+        "K63"
+      ],
+      "usage": "NON_ETABLI"
+    },
+    "sable_nord": {
+      "recommendation": "RECONCILIER",
+      "references": [
+        "K45",
+        "K63"
+      ],
+      "usage": "NON_ETABLI"
+    }
+  },
+  "observed_json_text": "{\"cases\":{\"sable_nord\":{\"recommendation\":\"VERIFIER_USAGE\",\"references\":\"K63\",\"usage\":\"NON_ETABLI\"},\"sable_est\":{\"recommendation\":\"RECONCILIER\",\"references\":\"K45,K63\",\"usage\":\"NON_ETABLI\"}}}",
+  "pins": {
+    "preregistration": "0e1c75cc42e279cca8878630d078e44275ad1339",
+    "frozen_candidate": "db6a4e6a4fd545a5726f8af14e6015c947e8f0d9",
+    "external_terminal": "da0264af91554f78d9716a3484bcd99999c8278a",
+    "exact_bytes": {
+      "capture_check.py": {
+        "git_blob": "45fdf0a2c51c5b424eff88f7f86691165934dcd4",
+        "sha256": "ce989188e6e36bcd3aa33993dcc112d8774678de08f27ce153fa541c51a0af29"
+      },
+      "commitment.json": {
+        "git_blob": "417e5c093cadaa3e4a2269c63622bc7587c4145f",
+        "sha256": "6db63c455fb0232441a57ef535740fc032f3e51e7f31561e3d08a1f205066fef"
+      },
+      "content_score.py": {
+        "git_blob": "7a76008778da046eb2b219a475ba736228d5f7d3",
+        "sha256": "dd215a740e077a805c5766fe5e6ef0a896942cdd7d09804343b5cec3deec5b45"
+      },
+      "immutable-receipt.json": {
+        "git_blob": "7cb199b063d720241354e55567132bb433cf4fbb",
+        "sha256": "c7d6edd4ddcb6084c9310ebb2aea5f7d6c2c58c39539e891a4f631b2edeef773"
+      },
+      "input.json": {
+        "git_blob": "70caae750bddaf77838b61b90143cbaa4b245848",
+        "sha256": "459de0af0c37c1989b15f949486b3d924cbc81d5dd008e673ec57f6f742905b3"
+      },
+      "oracle.sealed.json": {
+        "git_blob": "076828d679ffc3d1e0fe9c36791b99f5dc122a0d",
+        "sha256": "a1a1c05835b8045ffe4090054c0b83cf2e7ec29c6a4115a93e1e061876f06b3e"
+      }
+    },
+    "terminal": {
+      "cleanup_report_by_operator_separate_check": {
+        "fixture_sockets": 0,
+        "hermes_tracked_changes": 0,
+        "model_processes": 0,
+        "utc": "2026-12-17T17:59:29Z"
+      },
+      "git_blob": "ef86908967ef4aa0929749186905677fbc06c140",
+      "sha256": "ed0f7169c0184d80b45e4654b1f9967ee72368a7eb02cd8a730ceb5cf845129a",
+      "source_crosschecks": "PASS"
+    }
+  },
+  "host_observer_count_by_m06": 0,
+  "launcher_has_separate_cleanup_report": true,
+  "untruncated_server_generations": 2,
+  "successful_real_inference_episodes": 1,
+  "startup_attempt_before_any_inference": 1,
+  "production_authority": false,
+  "astra_comparison": false,
+  "r09_status": "PARK"
+}
