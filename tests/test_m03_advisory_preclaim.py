@@ -102,6 +102,16 @@ class PreclaimAdvice(unittest.TestCase):
             self.assertFalse(scoped["global_stop"])
             self.assertEqual(scoped["phase"],"STOPPED_NO_ADVICE")
 
+    def test_reopening_same_snapshot_does_not_revive_a_stale_advice(self):
+        m=self.admit()
+        earlier=self.observe(m)
+        with Store(self.db,self.cache) as second:
+            later=self.observe(m,store=second)
+        self.assertEqual(for_m02(earlier),for_m02(later))
+        self.assertEqual(earlier["snapshot_event_count"],later["snapshot_event_count"])
+        self.assertNotEqual(earlier["controller_instance"],later["controller_instance"])
+        self.assertFalse(same_controller_context(earlier,later))
+
     def test_ordinary_queue_cannot_be_promoted(self):
         m=self.admit(reserved=False)
         before=self.store.status()
