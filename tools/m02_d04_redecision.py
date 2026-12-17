@@ -73,6 +73,47 @@ def _apply_current_absence(current, pin, a, findings, identity, results, observa
     return updated
 
 
+def _prepare(current, expected_current_sha256, controls, astra_source, addendum):
+    brief, findings, identity = d04._open_capture(current, expected_current_sha256)
+    budget, reserve, offers = astra._controls(controls, expected_current_sha256, identity, findings)
+    results = {q: d04._next(*f, identity, brief["minimum_distinct_contents"])
+               for q, f in findings.items()}
+    observations = {q: {identity[p] for p in set(got) | absent}
+                    for q, (_, got, absent, _) in findings.items()}
+    updates, witness_pin, context = 0, None, "CURRENT_EXPORT_ONLY"
+    if addendum is not None:
+        manifest = _manifest(addendum)
+        if manifest["basis_report_sha256"] == expected_current_sha256:
+            b = addendum.controller_binding
+            d04.need(manifest["basis_task_id"] == brief["task_id"]
+                     and d04.canonical([manifest[k] for k in ("project", "task_id", "source_commit",
+                                                               "objective_version", "request_digest", "origin_sha256")])
+                     == d04.canonical([b[k] for k in ("project", "task_id", "source_commit",
+                                                     "objective_version", "request_digest", "origin_sha256")])
+                     and manifest["queue_order_sha256"] == b["queue_contract_sha256"],
+                     "ADDENDUM_MANIFEST_SUBJECT_CHANGED")
+            updates = _apply_current_absence(current, expected_current_sha256, addendum, findings,
+                                               identity, results, observations)
+            witness_pin, context = addendum.witness_pin, "CURRENT_EXPORT_WITH_VERIFIED_ADDENDUM"
+        else:
+            # Not even a matching path/literal or task/generation can bridge
+            # independently pinned exports. Ignore rather than apply it.
+            context = "CHANGED_EXPORT_RECOMPUTED_WITHOUT_OLD_ADDENDUM"
+    options, skipped = astra._rank(offers, budget - reserve, identity, results, observations, astra_source)
+    unresolved = sum(f["literal_verdict"] == "UNKNOWN" for f in results.values())
+    status = ("D04_REDECISION_ADVICE_ONLY" if options else
+              "PARK_UNRESOLVED_WITHOUT_USEFUL_OFFER" if unresolved else "NO_NEW_LITERAL_READ_NEEDED")
+    body = proof._out(status, context=context, current_report_sha256=expected_current_sha256,
+                      project=brief["project"], source_commit=brief["commit"],
+                      objective_version=brief["objective_version"], task_id=brief["task_id"],
+                      request_digest=brief["request_digest"], astra_blob=astra.ASTRA_BLOB,
+                      verified_current_addendum_sha256=witness_pin, newly_covered_terms=updates,
+                      unresolved_literal_count=unresolved, work_budget=budget, verification_reserve=reserve,
+                      options=options, skipped=skipped)
+    state = dict(body, redecision_sha256=d04._hash(d04.canonical((body, offers))))
+    return state, brief, identity, offers, results, observations
+
+
 def redecide(current, *, expected_current_sha256, controls, astra_source, addendum=None):
     """Offer only a fresh recommendation; an unresolved question stays unresolved.
 
@@ -83,44 +124,43 @@ def redecide(current, *, expected_current_sha256, controls, astra_source, addend
     if type(controls) is dict and controls.get("running") is False:
         return proof._out("STOP")
     try:
-        brief, findings, identity = d04._open_capture(current, expected_current_sha256)
-        budget, reserve, offers = astra._controls(controls, expected_current_sha256, identity, findings)
-        results = {q: d04._next(*f, identity, brief["minimum_distinct_contents"])
-                   for q, f in findings.items()}
-        observations = {q: {identity[p] for p in set(got) | absent}
-                        for q, (_, got, absent, _) in findings.items()}
-        updates, witness_pin, context = 0, None, "CURRENT_EXPORT_ONLY"
-        if addendum is not None:
-            manifest = _manifest(addendum)
-            if manifest["basis_report_sha256"] == expected_current_sha256:
-                b = addendum.controller_binding
-                d04.need(manifest["basis_task_id"] == brief["task_id"]
-                         and d04.canonical([manifest[k] for k in ("project", "task_id", "source_commit",
-                                                                   "objective_version", "request_digest", "origin_sha256")])
-                         == d04.canonical([b[k] for k in ("project", "task_id", "source_commit",
-                                                         "objective_version", "request_digest", "origin_sha256")])
-                         and manifest["queue_order_sha256"] == b["queue_contract_sha256"],
-                         "ADDENDUM_MANIFEST_SUBJECT_CHANGED")
-                updates = _apply_current_absence(current, expected_current_sha256, addendum, findings,
-                                                   identity, results, observations)
-                witness_pin, context = addendum.witness_pin, "CURRENT_EXPORT_WITH_VERIFIED_ADDENDUM"
-            else:
-                # Not even a matching path/literal or task/generation can bridge
-                # independently pinned exports. Ignore rather than apply it.
-                context = "CHANGED_EXPORT_RECOMPUTED_WITHOUT_OLD_ADDENDUM"
-        options, skipped = astra._rank(offers, budget - reserve, identity, results, observations, astra_source)
-        unresolved = sum(f["literal_verdict"] == "UNKNOWN" for f in results.values())
-        status = ("D04_REDECISION_ADVICE_ONLY" if options else
-                  "PARK_UNRESOLVED_WITHOUT_USEFUL_OFFER" if unresolved else "NO_NEW_LITERAL_READ_NEEDED")
-        body = proof._out(status, context=context, current_report_sha256=expected_current_sha256,
-                          project=brief["project"], source_commit=brief["commit"],
-                          objective_version=brief["objective_version"], task_id=brief["task_id"],
-                          request_digest=brief["request_digest"], astra_blob=astra.ASTRA_BLOB,
-                          verified_current_addendum_sha256=witness_pin, newly_covered_terms=updates,
-                          unresolved_literal_count=unresolved, work_budget=budget, verification_reserve=reserve,
-                          options=options, skipped=skipped)
-        return dict(body, redecision_sha256=d04._hash(d04.canonical((body, offers))))
+        return _prepare(current, expected_current_sha256, controls, astra_source, addendum)[0]
     except d04.Refusal as exc:
         return proof._out("UNKNOWN", reason=str(exc))
     except (ValueError, KeyError, TypeError, RecursionError, OverflowError, AttributeError):
         return proof._out("UNKNOWN", reason="UNREPRESENTABLE_D04_CURRENT_CONTEXT")
+
+
+def certify_current(current, *, expected_current_sha256, controls, astra_source, addendum=None,
+                    expected_redecision_sha256, query, astra_information):
+    """Certify a named current question, never schedule its conditional reads."""
+    if type(controls) is dict and controls.get("running") is False:
+        return proof._out("STOP")
+    try:
+        redecision, brief, identity, offers, results, observations = _prepare(
+            current, expected_current_sha256, controls, astra_source, addendum)
+        d04.need(d04.matches(d04.HEX64, expected_redecision_sha256)
+                 and redecision["redecision_sha256"] == expected_redecision_sha256,
+                 "CONDITIONAL_REDECISION_CHANGED")
+        d04.need(d04.query_valid(query) and query in results, "CONDITIONAL_LITERAL_NOT_IN_CURRENT_REPORT")
+        p = astra._certify_facts(brief, identity, offers, results[query], observations[query],
+                                 query=query, report_pin=expected_current_sha256,
+                                 budget=redecision["work_budget"], reserve=redecision["verification_reserve"],
+                                 astra_information=astra_information)
+        p.update(redecision_sha256=expected_redecision_sha256,
+                 verified_current_addendum_sha256=redecision["verified_current_addendum_sha256"],
+                 planned_reads_are_conditional=True, automatic_followup=False)
+        if p["status"] == "D04_ADAPTIVE_CERTIFICATE_ONLY":
+            # Every disclosed first read has the same worst-case optimal cost.
+            # Report lower immediate work among ties, without deleting alternatives.
+            first = p["choices"]["possible_reads"]
+            d04.need(bool(first), "CONDITIONAL_CERTIFICATE_HAS_NO_FIRST_READ")
+            least = min(x["work_units"] for x in first)
+            p["least_first_work_units"] = least
+            p["least_first_offers"] = sorted({o["offer_id"] for x in first if x["work_units"] == least
+                                              for o in x["equivalent_offers"]})
+        return p
+    except d04.Refusal as exc:
+        return proof._out("UNKNOWN", reason=str(exc))
+    except (ValueError, KeyError, TypeError, RecursionError, OverflowError, AttributeError):
+        return proof._out("UNKNOWN", reason="UNREPRESENTABLE_D04_CONDITIONAL_CONTEXT")

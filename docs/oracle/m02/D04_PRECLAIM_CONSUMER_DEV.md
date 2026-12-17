@@ -72,3 +72,32 @@ production ni mission réelle.
 
 Référence locale : `evidence/dot/m02-m03-preclaim-20261217/terminal-revised-subject.json`.
 Huit tests exercés sur le nouveau consommateur, sept sur l’ancien.
+
+### Choisir une première lecture et ne faire la seconde que si elle distingue encore deux résultats
+
+`certify_current` applique l’algorithme d’information conditionnelle Astra
+épinglé (blob Git `1427f314f6e9a252d89c5e34ab61c243d893ce49`, SHA-256
+`ae172620163a03c34a8b0e979a9b34300d387cff8d3da4668c4f57ebd0e9cc31`) au
+même état vérifié que `redecide`, pas au passé. L’empreinte de cette
+réévaluation doit encore correspondre exactement. Le certificat compare
+toutes les possibilités d’un terme littéral, sans probabilité présumée, puis
+expose les premières lectures de coût minimal parmi celles qui conservent
+la même garantie au pire. Une source inaccessible reste une inconnue.
+Aucune activation, lecture automatique, transition de file ou conclusion métier.
+
+Sur trois pièces fictives différentes (vraie fixture DEV Git/SQLite), le
+moteur recommande d’abord la lecture qui coûte 2 unités ; si elle suffit,
+la lecture à 3 unités est inutile. Dans la branche négative effectivement
+observée, l’attestation relue après réouverture réduit les bornes de 1–3 à
+1–2. La suite à 3 unités devient l’unique recommandation et conserve 1
+unité de réserve. Avec ce même budget mais sans la preuve négative, rien
+ne garantit qu’on pourra trancher. La seconde lecture n’a pas été exécutée.
+La première, négative, ne crée aucun reçu de mission réussie.
+
+Pour reproduire, utiliser le même assemblage M03 `3356d5c...` plus les
+deux blobs Astra séparément épinglés, puis :
+```sh
+python -B -S -m tools.m02_d04_conditional_dev strategy.source information.source
+```
+[Reçu](../../../evidence/dot/m02-m03-preclaim-20261217/terminal-conditional.json).
+21 tests unitaires (dont 6 pour le nouveau certificat), aucun modèle ou service réel.

@@ -216,6 +216,59 @@ def _policy_tree(node, actions):
                         for i, _, continuation in node["branches"]])
 
 
+def _certify_facts(brief, identity, offers, initial, observed, *, query, report_pin,
+                   budget, reserve, astra_information):
+    """Run the pinned Astra policy on the verified current finite worlds."""
+    if initial["literal_verdict"] != "UNKNOWN":
+        return _base("D04_LITERAL_ALREADY_DECIDED", literal_verdict=initial["literal_verdict"],
+                     report_sha256=report_pin, query=query, work_budget_used=0)
+    # Include genuinely unresolved contents even if none is offered: not
+    # being able to inspect a group does not remove its possible match.
+    unknown = sorted(set(identity.values()) - observed)
+    _require(1 <= len(unknown) <= 3, "ASTRA_FINITE_WORLD_BOUND")
+    room = budget - reserve
+    actions = []
+    for obj in unknown:
+        options = sorted((item["work"], name, item["path"]) for name, item in offers.items()
+                         if identity[item["path"]] == obj and query in item["literals"]
+                         and item["work"] <= room)
+        if options:
+            fee = options[0][0]
+            actions.append((obj, fee, [dict(offer_id=key, path=path)
+                                       for amount, key, path in options if amount == fee]))
+    source = _pinned_functions(astra_information, INFORMATION_SHA256, INFORMATION_BLOB,
+                               {"advise"}, {"lru_cache": lru_cache})["advise"]
+    worlds = list(product((0, 1), repeat=len(unknown)))
+    lower = initial["matching_contents_min"]
+    threshold = initial["threshold"]
+    met = [lower + sum(bits) >= threshold for bits in worlds]
+    reward = budget + 1
+    # A wrong decision must be worse than abstention, regardless of cost.
+    # A correct conclusion wins over abstention for every in-budget route.
+    # This integer encoding is lexicographic priority, not an economic
+    # utility estimate or a conversion between cognition and money.
+    utility = ((0,) * len(worlds),
+               tuple(-reward if pass_ else reward for pass_ in met),
+               tuple(reward if pass_ else -reward for pass_ in met))
+    coordinates = {obj: i for i, obj in enumerate(unknown)}
+    signals = tuple((tuple(bits[coordinates[obj]] for bits in worlds), work)
+                    for obj, work, _ in actions)
+    result = source(utility, signals, budget, reserve, confirmed=True, current=True,
+                    running=True, objective="maximin", depth=2)
+    _require(result["status"] == "DEV_ADVICE" and result["execution_authorized"] is False,
+             "ASTRA_CONDITIONAL_VALUE_UNKNOWN")
+    shared = dict(report_sha256=report_pin, query=query,
+                  source_commit=brief["commit"], objective_version=brief["objective_version"],
+                  astra_information_blob=INFORMATION_BLOB, bounds_before=[lower, lower + len(unknown)],
+                  work_budget=budget, verification_reserve=reserve, worlds=len(worlds))
+    if result["guarantee"] <= 0:
+        return _base("D04_NO_GUARANTEE_IN_TWO_READS", **shared)
+    fee = reward - result["guarantee"]
+    _require(1 <= fee <= room, "ASTRA_BUDGET_CONTRADICTION")
+    return _base("D04_ADAPTIVE_CERTIFICATE_ONLY", worst_case_work_units=fee,
+                 choices=_policy_tree(result, actions), **shared)
+
+
 def certify_literal(report, *, expected_report_sha256, controls, query, astra_information):
     """Can one named literal be settled with at most two available observations?
 
@@ -231,56 +284,11 @@ def certify_literal(report, *, expected_report_sha256, controls, query, astra_in
         _require(d04.query_valid(query) and query in findings, "QUERY_NOT_IN_REVIEWED_REPORT")
         f = findings[query]
         initial = d04._next(*f, identity, brief["minimum_distinct_contents"])
-        if initial["literal_verdict"] != "UNKNOWN":
-            return _base("D04_LITERAL_ALREADY_DECIDED", literal_verdict=initial["literal_verdict"],
-                         report_sha256=expected_report_sha256, query=query, work_budget_used=0)
         _, got, absent, _ = f
         observed = {identity[p] for p in set(got) | absent}
-        # Include genuinely unresolved contents even if none is offered: not
-        # being able to inspect a group does not remove its possible match.
-        unknown = sorted(set(identity.values()) - observed)
-        _require(1 <= len(unknown) <= 3, "ASTRA_FINITE_WORLD_BOUND")
-        room = budget - reserve
-        actions = []
-        for obj in unknown:
-            options = sorted((item["work"], name, item["path"]) for name, item in offers.items()
-                             if identity[item["path"]] == obj and query in item["literals"]
-                             and item["work"] <= room)
-            if options:
-                fee = options[0][0]
-                actions.append((obj, fee, [dict(offer_id=key, path=path)
-                                           for amount, key, path in options if amount == fee]))
-        source = _pinned_functions(astra_information, INFORMATION_SHA256, INFORMATION_BLOB,
-                                   {"advise"}, {"lru_cache": lru_cache})["advise"]
-        worlds = list(product((0, 1), repeat=len(unknown)))
-        lower = initial["matching_contents_min"]
-        threshold = initial["threshold"]
-        met = [lower + sum(bits) >= threshold for bits in worlds]
-        reward = budget + 1
-        # A wrong decision must be worse than abstention, regardless of cost.
-        # A correct conclusion wins over abstention for every in-budget route.
-        # This integer encoding is lexicographic priority, not an economic
-        # utility estimate or a conversion between cognition and money.
-        utility = ((0,) * len(worlds),
-                   tuple(-reward if pass_ else reward for pass_ in met),
-                   tuple(reward if pass_ else -reward for pass_ in met))
-        coordinates = {obj: i for i, obj in enumerate(unknown)}
-        signals = tuple((tuple(bits[coordinates[obj]] for bits in worlds), work)
-                        for obj, work, _ in actions)
-        result = source(utility, signals, budget, reserve, confirmed=True, current=True,
-                        running=True, objective="maximin", depth=2)
-        _require(result["status"] == "DEV_ADVICE" and result["execution_authorized"] is False,
-                 "ASTRA_CONDITIONAL_VALUE_UNKNOWN")
-        shared = dict(report_sha256=expected_report_sha256, query=query,
-                      source_commit=brief["commit"], objective_version=brief["objective_version"],
-                      astra_information_blob=INFORMATION_BLOB, bounds_before=[lower, lower + len(unknown)],
-                      work_budget=budget, verification_reserve=reserve, worlds=len(worlds))
-        if result["guarantee"] <= 0:
-            return _base("D04_NO_GUARANTEE_IN_TWO_READS", **shared)
-        fee = reward - result["guarantee"]
-        _require(1 <= fee <= room, "ASTRA_BUDGET_CONTRADICTION")
-        return _base("D04_ADAPTIVE_CERTIFICATE_ONLY", worst_case_work_units=fee,
-                     choices=_policy_tree(result, actions), **shared)
+        return _certify_facts(brief, identity, offers, initial, observed, query=query,
+                              report_pin=expected_report_sha256, budget=budget, reserve=reserve,
+                              astra_information=astra_information)
     except d04.Refusal as exc:
         return _base("UNKNOWN", reason=str(exc))
     except (ValueError, KeyError, TypeError, RecursionError, OverflowError):

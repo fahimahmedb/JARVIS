@@ -1,0 +1,29 @@
+{
+  "d04_m03_engine": "3356d5c24594f931d80975c20cc5d8abfac8802b",
+  "astra_information_blob": "1427f314f6e9a252d89c5e34ab61c243d893ce49",
+  "astra_frontier_blob": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+  "command": "python -B -S -m tools.m02_d04_conditional_dev strategy.source information.source",
+  "unit_tests_green": 21,
+  "basis_sha256": "605d404b1fad55f809c5b7ca114cad0e3c23adfa0a8610ae7d6e0c76ec2772f9",
+  "cheap_first": 2,
+  "initial_bounds": [
+    1,
+    3
+  ],
+  "known_negative_narrows_bounds": [
+    1,
+    2
+  ],
+  "match_skips_second": true,
+  "negative_sha256": "0865d80af974c9a8a74033342ad63b36225e2f0c4c171a17317669a429b5dc9e",
+  "no_authority": true,
+  "observed_negative_task": "BLOCK",
+  "one_remaining_work_cost": 3,
+  "proof_reopened": true,
+  "raw_remaining_budget_without_negative": "D04_NO_GUARANTEE_IN_TWO_READS",
+  "scope": "three synthetic documents on true local Git/SQLite only",
+  "second_is_only_advice": true,
+  "successful_receipts_before_followup": 0,
+  "verification_reserve": 1,
+  "worst_case_before": 5
+}
