@@ -3,6 +3,7 @@
 // No installation, file writes, browser-profile access or external requests.
 // stdin-json reads the four snapshots and verifies their original Git blob IDs.
 // generated-json exercises fresh render outputs with a content check and explicit offline policy.
+// m03-delivery-json applies the same checks to one M03 readback view.
 ObjC.import('Cocoa');
 ObjC.import('WebKit');
 const spec = {
@@ -65,13 +66,15 @@ function measure(html,width,height,pool){
 }
 function run(argv){
   $.NSApplication.sharedApplication.setActivationPolicy(2); // No visible window or Dock item.
-  if(argv.length>1 || (argv.length && !['stdin-json','generated-json'].includes(argv[0]))) throw Error('Unexpected argument.');
-  const generated=argv[0]==='generated-json';
+  if(argv.length>1 || (argv.length && !['stdin-json','generated-json','m03-delivery-json'].includes(argv[0]))) throw Error('Unexpected argument.');
+  const handoff=argv[0]==='m03-delivery-json';
+  const generated=handoff||argv[0]==='generated-json';
+  const cases=handoff?{remise:{heading:'Remise documentaire relue',count:1}}:spec;
   const input=argv.length?JSON.parse(fromData($.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile)):{};
   const fixtures=generated?input.fixtures:input;
   if(generated) {
-    if(input.schema!=='M05-GENERATED-WEBKIT/1' || !fixtures || Object.keys(fixtures).sort().join()!==Object.keys(spec).sort().join())
-      throw Error('Four generated fixtures required.');
+    if(input.schema!=='M05-GENERATED-WEBKIT/1' || !fixtures || Object.keys(fixtures).sort().join()!==Object.keys(cases).sort().join())
+      throw Error(handoff?'One readback fixture required.':'Four generated fixtures required.');
     for(const [name,fixture] of Object.entries(fixtures)){
       const h=fixture?.html, oid=fixture?.git_blob;
       const policy=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">`;
@@ -85,8 +88,8 @@ function run(argv){
     }
   }
   const pool=$.WKProcessPool.alloc.init, rows=[];
-  for(const name of Object.keys(spec).concat(['overflow_control'])){
-    const item=spec[name], h=item?(generated?fixtures[name].html:argv.length?input[name]:git(['cat-file','blob',item.blob])):control;
+  for(const name of Object.keys(cases).concat(['overflow_control'])){
+    const item=cases[name], h=item?(generated?fixtures[name].html:argv.length?input[name]:git(['cat-file','blob',item.blob])):control;
     if(item && !generated && (typeof h!=='string' || git(['hash-object','--stdin'],h).trim()!==item.blob))throw Error('Fixture mismatch: '+name);
     for(const [w,ht] of (generated?[[320,568],...sizes]:sizes)){
       const r=measure(h,w,ht,pool);
