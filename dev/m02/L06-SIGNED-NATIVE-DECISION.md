@@ -54,8 +54,8 @@ ne sont pas démontrés.
 
 ## Reprise et tentative croisée
 
-Deux vrais reçus authentifiés issus d’autres demandes sont refusés, même
-quand leurs compteurs sont strictement identiques aux compteurs courants.
+Un même reçu authentique de la demande nominale est refusé pour les deux
+autres demandes, même quand les compteurs sont strictement identiques.
 La comparaison s’appuie sur l'identité et les empreintes des preuves du
 contrôleur, pas sur les décomptes ou une nouvelle signature appliquée au
 candidat.
