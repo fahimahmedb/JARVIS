@@ -1,0 +1,896 @@
+{
+  "scope": "Typed M04 brief with two exact inputs, tested on macOS WKWebView DEV only. No raw documents opened, no model called, no channel or current state.",
+  "m04_program_commit": "272f733f66d8f599301dade24fa7419581bf51ce",
+  "original_l06": {
+    "commit": "6f58c9af6f44db7470496db760d05d5696095779",
+    "path": "dev/m04/evidence/l06-documentary-brief.json",
+    "git_blob": "7372be6f8b653fec8f33273decc198a35fad4642",
+    "raw_sha256": "58797b12c31f315eccadbad438e8c259ca5e8618b72e70c612bbfb1d2596ca62",
+    "html_git_blob": "c4c6addbc8628ddaa850b2469bcde91c23498bf8"
+  },
+  "m03_readback_input": {
+    "commit": "5f1c2e2c4a89887f8044738a18e732875d4968d8",
+    "path": "dev/m03/fixtures/historical-readback.synthetic.json",
+    "passed_independent_pins": true
+  },
+  "replayed_readback_brief": {
+    "git_blob": "3c8e66c98f59ded3adf2e489f8bd5c991521390b",
+    "raw_sha256": "4a4ccf0f740cac9be6990a524e1d67fa5108fbc5e58fa5baa0356be6698ae671",
+    "html_git_blob": "c74574253484b3b1658769574e90b862bf5cac40"
+  },
+  "exact_replay_of_both_inputs": true,
+  "l06_bytes_equal_m04_publication": true,
+  "clean_git_render_replay": true,
+  "summary": {
+    "viewport_profiles": 3,
+    "zooms": [
+      100,
+      200
+    ],
+    "rendered_cases": 12,
+    "overflow_controls_detected": 6,
+    "python_groups": 4
+  },
+  "normal": [
+    {
+      "name": "l06",
+      "width": 320,
+      "result": {
+        "h1": "Brief du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "l06",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "PREVU",
+          "TEST_ARCHIVE",
+          "NON_ETABLI",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 18 références.",
+        "noCurrent": true,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "l06",
+      "width": 393,
+      "result": {
+        "h1": "Brief du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "l06",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "PREVU",
+          "TEST_ARCHIVE",
+          "NON_ETABLI",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 18 références.",
+        "noCurrent": true,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "l06",
+      "width": 430,
+      "result": {
+        "h1": "Brief du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "l06",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "PREVU",
+          "TEST_ARCHIVE",
+          "NON_ETABLI",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 18 références.",
+        "noCurrent": true,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "readback",
+      "width": 320,
+      "result": {
+        "h1": "Brief d’une remise de test",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "readback",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+        "noCurrent": true,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "readback",
+      "width": 393,
+      "result": {
+        "h1": "Brief d’une remise de test",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "readback",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+        "noCurrent": true,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "readback",
+      "width": 430,
+      "result": {
+        "h1": "Brief d’une remise de test",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "readback",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+        "noCurrent": true,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": null,
+        "briefStates": [],
+        "briefCount": null,
+        "noCurrent": false,
+        "viewport": 320,
+        "layoutWidth": 320,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": null,
+        "briefStates": [],
+        "briefCount": null,
+        "noCurrent": false,
+        "viewport": 393,
+        "layoutWidth": 393,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": null,
+        "briefStates": [],
+        "briefCount": null,
+        "noCurrent": false,
+        "viewport": 430,
+        "layoutWidth": 430,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ],
+  "zoom200": [
+    {
+      "name": "l06",
+      "width": 320,
+      "result": {
+        "h1": "Brief du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "l06",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "PREVU",
+          "TEST_ARCHIVE",
+          "NON_ETABLI",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 18 références.",
+        "noCurrent": true,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "l06",
+      "width": 393,
+      "result": {
+        "h1": "Brief du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "l06",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "PREVU",
+          "TEST_ARCHIVE",
+          "NON_ETABLI",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 18 références.",
+        "noCurrent": true,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "l06",
+      "width": 430,
+      "result": {
+        "h1": "Brief du lot 06",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "l06",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "PREVU",
+          "TEST_ARCHIVE",
+          "NON_ETABLI",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 18 références.",
+        "noCurrent": true,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "readback",
+      "width": 320,
+      "result": {
+        "h1": "Brief d’une remise de test",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "readback",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+        "noCurrent": true,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "readback",
+      "width": 393,
+      "result": {
+        "h1": "Brief d’une remise de test",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "readback",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+        "noCurrent": true,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "readback",
+      "width": 430,
+      "result": {
+        "h1": "Brief d’une remise de test",
+        "status": null,
+        "proof": false,
+        "copyRows": [
+          [
+            "Combien de documents et de références ont été relevés ?"
+          ],
+          [
+            "Que prévoyait ce lot ?"
+          ],
+          [
+            "Quelle vérification est attestée ?"
+          ],
+          [
+            "Cela démontre-t-il une activation réelle ?"
+          ],
+          [
+            "Que fait le système aujourd’hui ?"
+          ],
+          [
+            null
+          ]
+        ],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": "readback",
+        "briefStates": [
+          "COMPTAGE_HISTORIQUE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "SOURCE_NON_FOURNIE",
+          "ACTUALITE_NON_VERIFIEE"
+        ],
+        "briefCount": "La lecture manuelle a relevé 7 documents et 7 références.",
+        "noCurrent": true,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": null,
+        "briefStates": [],
+        "briefCount": null,
+        "noCurrent": false,
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": null,
+        "briefStates": [],
+        "briefCount": null,
+        "noCurrent": false,
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "status": null,
+        "proof": false,
+        "copyRows": [],
+        "privateLeak": false,
+        "noActivation": false,
+        "observation": null,
+        "local": null,
+        "bounded": false,
+        "literalValues": [],
+        "withheldLeaks": false,
+        "briefProfile": null,
+        "briefStates": [],
+        "briefCount": null,
+        "noCurrent": false,
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ]
+}
