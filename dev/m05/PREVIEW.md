@@ -195,3 +195,13 @@ git cat-file blob bbe7b046213b962421da1623158a2824899a0e85:dev/m04/evidence/nati
 ```
 
 [Reçu de vérification](qa/m04_brief_publication_webkit_receipt.json) : chacun des six remplacements se fait dans la **même vue** après l’affichage du brief nominal. Aucune réponse, aucun compteur et aucun renvoi précédents ne subsistent dans le DOM stabilisé. Utiliser `m04-publication-zoom-json` pour 200 %. Le refus de publier n’établit pas l’état d’un service et ne provoque aucune relance.
+
+La même vue vide est vérifiée quand le [raccord SQLite M03→M04](https://github.com/fahimahmedb/JARVIS/blob/606ea52773d55394c4e801acc1d47e247c278cdf/dev/m04/evidence/dossier-readback-publication-fixture.json) ne publie rien après un STOP puis une reprise entre lecture et retour. Dans le cas nominal il restitue le brief **7/7** sans seconde tentative ; le résultat est identique à la vue de remise de test et n’est pas le L06. Dans le cas interrompu, la réponse précédente est retirée sans afficher sa cause, son comptage ou ses références. C’est le second cas réel de recette menant à la même vue neutre, distinct du rejet de références par Hermes.
+
+```sh
+git cat-file blob 606ea52773d55394c4e801acc1d47e247c278cdf:dev/m04/evidence/dossier-readback-publication-fixture.json \
+  | python3 -I -S -B dev/m05/render_m04_publication.py --receipt-sha256 5b280f2d56c9d2593c13dae8d2b3615a26bf642a215e4fcee51591de981f2318 --webkit-json \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m04-readback-publication-json
+```
+
+[Reçu de vérification du raccord](qa/m03_m04_readback_publication_webkit_receipt.json) ; le mode `m04-readback-publication-zoom-json` teste à 200 %. Le contrôle du producteur est local et non atomique avec un futur envoi : le canal privé devra revalider son autorisation et STOP au moment de publier.
