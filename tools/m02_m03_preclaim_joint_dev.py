@@ -144,7 +144,9 @@ def exercise(root, astra_source, *, consume=False):
                 "no unique pending candidate in the fresh snapshot")
         option=fresh["options"][0]
         require(option["offer_id"] == "read-brief-once" and option["path"] == C
-                and option["narrowed_queries"] == ["alpha"] and option["cost_work_units"] == allowance.planned,
+                and option["narrowed_queries"] == ["alpha"] and option["cost_work_units"] == allowance.planned
+                and option["prior_positive_terms_on_same_path"] == ["proof"]
+                and option["negative_delivery_guaranteed"] is False,
                 "candidate differs from the preselected synthetic order")
         reread=project(store,next_order,manifest,expected_manifest_sha256=pin)
         require(same_controller_context(trusted,reread) and
