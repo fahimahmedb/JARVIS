@@ -1,13 +1,13 @@
 {
   "schema": "JARVIS-M03-AUTHORIZED-ADVICE-READBACK-WITNESS/1",
-  "implementation": "dfd954597a85625d6d4e7fdf7118d39c2157c802",
+  "implementation": "f5f1f7c2122d5f564f838785f766c9154e055307",
   "mandate_blob": "8892008c24d335f1de054f56235dbee350e92921",
   "m04_checkpoint_source": "0e976bdc2f500710ff7e299ac2d656acb5b62c27",
   "m02_direct_consumer_source": "5114d18b001045bcbd17c2a1f5afc7cb1341aa66",
   "server_context_fence": "private M05 authority lock + exact Store transaction",
   "tests": {
     "targeted": 3,
-    "native_regressions": 142,
+    "native_regressions_same_store": 142,
     "ed25519": 7
   },
   "authentic_subjects": [
@@ -69,6 +69,8 @@
   ],
   "no_new_store_or_model": true,
   "scope": "SYNTHETIC_L06_M03_SERVER_VIEW_AFTER_PROCESS_EXIT",
+  "after_applicable_stop_resume": "COUNT_ONLY_NO_PRE_STOP_ADVICE",
+  "unrelated_project_stop_advice_retained": true,
   "actual_private_transport": false,
   "oracle": false,
   "model_calls": 0
