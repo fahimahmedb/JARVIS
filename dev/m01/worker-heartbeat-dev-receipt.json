@@ -1,0 +1,27 @@
+{
+  "after_receipt": {
+    "availability": "OBSERVED_ACTIVE",
+    "scope": "local DEV worker heartbeat only",
+    "task_delivery": "NOT_ESTABLISHED",
+    "task_resume": "NOT_ESTABLISHED",
+    "worker_local_completions": 1
+  },
+  "after_stop": {
+    "availability": "STOPPED",
+    "scope": "local DEV worker heartbeat only",
+    "task_delivery": "NOT_ESTABLISHED",
+    "task_resume": "NOT_ESTABLISHED"
+  },
+  "before_receipt": {
+    "availability": "OBSERVED_ACTIVE",
+    "scope": "local DEV worker heartbeat only",
+    "task_delivery": "NOT_ESTABLISHED",
+    "task_resume": "NOT_ESTABLISHED",
+    "worker_local_completions": 0
+  },
+  "exact_local_receipts": 1,
+  "no_production_or_phone_reception": true,
+  "refused_stale_and_wrong_pid": true,
+  "scope": "synthetic receipt and actual local scheduler heartbeat only",
+  "worker_commit": "140a8675c4dabe33fc54e55e479613f9bb9f902d"
+}
