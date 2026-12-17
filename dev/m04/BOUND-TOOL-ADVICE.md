@@ -16,3 +16,9 @@ M03 conserve le format signé de comptage. Le consommateur éventuel doit faire 
 python3 -B -m unittest -v dev.m04.test_bound_tool_advice
 python3 -B -m dev.m04.demo_bound_tool_advice
 ```
+
+## Suite V2 : consommation sans une troisième lecture et citation limitée
+
+- `prepare_with_summary(...)` rend **le même** objet littéral déjà vérifié, plus le candidat privé distinct. Un test instrumenté compte exactement sept lectures pendant cette vérification ; il n’y a pas une seconde passe de vérification. La passe de lecture initiale du worker reste distincte.
+- `resolve_citation(...,source="E04",line=1)` ne renvoie qu’un fait structuré cité dans cette vue, par exemple `git.source / TEST / FAIL` dans le banc de contradiction. L’alias reste local à la remise. Un résultat d’une autre tentative, un alias non cité et STOP sont refusés ; aucun audit privé, URL, extrait ni identité dans la vue générale.
+- **9/9 tests directs à ce pin**. Le schéma privé est V2 et la forme de la projection visible est inchangée. Aucun nouveau candidat M03 signé n’est revendiqué par ce module ; M02 peut reprendre l’interface dans son propre raccord DEV.

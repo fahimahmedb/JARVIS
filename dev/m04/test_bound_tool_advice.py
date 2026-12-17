@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from dev.m04.bound_tool_advice import MODE,project_for_recipient,seal_after_readback,verify_and_prepare
+from dev.m04.bound_tool_advice import MODE,prepare_with_summary,project_for_recipient,resolve_citation,seal_after_readback,verify_and_prepare
 from dev.m04.bound_tool_advice_fixture import make
 from dev.m04.git_document_fixture import make_local_git_adapter,make_local_git_exact_loader
 from dev.m04.l06_representative_fixture import fixture_lease,SIZES
@@ -103,3 +103,42 @@ class JustificationFromTheSameRead(unittest.TestCase):
         self.open=False
         with self.assertRaises(Refusal):
             seal_after_readback(candidate,**gate)
+
+    def test_select_one_cited_factual_claim_with_no_raw_excerpt_or_public_path(self):
+        companion,gate=self.bundle("contradiction")
+        fact=resolve_citation(companion,source="E04",line=1,**gate)
+        self.assertEqual(fact,dict(perimetre="FIXTURE_SYNTHETIQUE_DEV",
+            repere=dict(source="E04",ligne=1),outil="git.source",etape="TEST",constat="FAIL"))
+        self.assertNotIn("audit",project_for_recipient(companion,**gate))
+        self.assertNotIn("JARVIS_FIXTURE_EVIDENCE",canonical(fact))
+        self.assertNotIn("lease",canonical(fact))
+
+    def test_not_cited_claim_and_citation_of_another_attempt_are_refused(self):
+        duplicate,gate=self.bundle("copy")
+        # E04/1 exists in the source but is not either retained distinct proof
+        # row chosen by the view in this case.
+        ref=project_for_recipient(duplicate,**gate)["outils"][1]["test"]["sources"][0]["source"]
+        other="E03" if ref=="E04" else "E04"
+        line=2 if other=="E03" else 1
+        with self.assertRaises(Refusal):
+            resolve_citation(duplicate,source=other,line=line,**gate)
+        conflict,foreign=self.bundle("contradiction")
+        with self.assertRaises(Refusal):
+            resolve_citation(conflict,source="E04",line=1,**gate)
+        self.open=False
+        with self.assertRaises(Refusal):
+            resolve_citation(conflict,source="E04",line=1,**foreign)
+
+    def test_return_exact_existing_summary_after_one_verification_not_a_second_scan(self):
+        rq,ls,obs,args=self.make("nominal")
+        reads=[]
+        old=args["load_exact"]
+        def count(path,blob):
+            reads.append((path,blob))
+            return old(path,blob)
+        expected=self.outer["result"]
+        candidate,checked=prepare_with_summary(rq,ls,obs,**{**args,"load_exact":count})
+        self.assertEqual(len(reads),7)
+        self.assertEqual(checked,expected)
+        self.assertEqual(candidate["counts_sha256"],digest(canonical(checked).encode()))
+        self.assertNotIn("view",checked)
