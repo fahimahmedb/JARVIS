@@ -101,3 +101,64 @@ def evaluate(original, previous_prefs, candidate, candidate_prefs, netmap, serve
     except (AttributeError, KeyError, TypeError, ValueError, IndexError):
         return "EFFECTIVE_SNAPSHOT_INCOMPLETE"
     return "OFFLINE_GATE_PASSED_NOT_OPENED"
+
+
+def diagnose(original, previous_prefs, candidate, candidate_prefs, netmap, serve, funnel):
+    """Refine refusals without accepting anything the exact gate did not accept.
+
+    Output is a fixed classification, never a node identifier, address, URL,
+    netmap, owner, policy value, tag owner's login, or local secret.
+    """
+    verdict=evaluate(original,previous_prefs,candidate,candidate_prefs,netmap,serve,funnel)
+    if verdict not in {"EFFECTIVE_SNAPSHOT_INCOMPLETE","EFFECTIVE_POLICY_NOT_EXACT"}:
+        return verdict
+    try:
+        _node_addresses(original["Self"])
+        legacy_peers=original["Peer"]
+        legacy_phone=next(x for x in legacy_peers.values() if x.get("OS")=="iOS")
+        _node_addresses(legacy_phone)
+    except (AttributeError,KeyError,TypeError,ValueError,StopIteration):
+        return "LEGACY_OWNER_PHONE_SNAPSHOT_INCOMPLETE"
+    try:
+        _node_addresses(candidate["Self"])
+    except (AttributeError,KeyError,TypeError,ValueError):
+        return "CANDIDATE_DUAL_STACK_SNAPSHOT_INCOMPLETE"
+    peers=candidate.get("Peer")
+    if type(peers) is not dict:
+        return "CANDIDATE_PEER_SNAPSHOT_NOT_AVAILABLE"
+    target=next((p for p in peers.values() if isinstance(p,dict)
+                 and p.get("ID")==legacy_phone.get("ID") and p.get("OS")=="iOS"),None)
+    if target is None:
+        return "CANDIDATE_OWNER_IPHONE_NOT_VISIBLE"
+    try:
+        _node_addresses(target)
+    except (AttributeError,KeyError,TypeError,ValueError):
+        return "CANDIDATE_IPHONE_ADDRESSES_INCOMPLETE"
+    if not isinstance(candidate["Self"].get("DNSName"),str) or not isinstance(candidate.get("CertDomains"),list):
+        return "CANDIDATE_HTTPS_DOMAIN_SNAPSHOT_INCOMPLETE"
+    if type(netmap) is not dict:
+        return "EFFECTIVE_TAILNET_FILTER_NOT_AVAILABLE"
+    if "PacketFilter" not in netmap:
+        return "EFFECTIVE_COMPILED_FILTER_FIELD_MISSING"
+    if "PacketFilterRules" not in netmap:
+        return "EFFECTIVE_CONTROL_FILTER_FIELD_MISSING"
+    if any(netmap[k] is None or netmap[k]==[] for k in ("PacketFilter","PacketFilterRules")):
+        return "EFFECTIVE_TAILNET_RULES_EMPTY"
+    for fields in (("PacketFilter","Srcs","Dsts","Net"),("PacketFilterRules","SrcIPs","DstPorts","IP")):
+        key,src,dst,addr=fields
+        rules=netmap[key]
+        if type(rules) is not list:
+            return "EFFECTIVE_FILTER_FORMAT_NOT_RECOGNIZED"
+        for row in rules:
+            if type(row) is not dict or type(row.get(src)) is not list or type(row.get(dst)) is not list:
+                return "EFFECTIVE_FILTER_FORMAT_NOT_RECOGNIZED"
+            if "IPProto" not in row:
+                return "EFFECTIVE_FILTER_TCP_NOT_EXPLICIT"
+            try:
+                src_net=[ipaddress.ip_network(value,strict=True) for value in row[src]]
+                dst_net=[ipaddress.ip_network(value[addr],strict=True) for value in row[dst]]
+            except (KeyError,TypeError,ValueError):
+                return "EFFECTIVE_FILTER_ADDRESS_NOT_PARSEABLE"
+            if any(p.num_addresses!=1 for p in (*src_net,*dst_net)):
+                return "EFFECTIVE_FILTER_CONTAINS_A_RANGE"
+    return verdict

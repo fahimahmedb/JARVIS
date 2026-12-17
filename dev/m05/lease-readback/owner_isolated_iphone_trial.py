@@ -13,7 +13,7 @@ import tempfile
 import time
 from datetime import datetime, timezone
 
-from detached_tailnet_guard import TAG, evaluate
+from detached_tailnet_guard import TAG, diagnose
 from owner_trial_backend import Backend, require
 from single_result_surface import LANDING
 from test_native_browser_http import inspect_checkout
@@ -68,7 +68,7 @@ def status_samples(sock,*,forward_port=None,unshield=False):
         serve,funnel={},{}
     require(p_now.get("ShieldsUp") is not unshield and type(p_now.get("ShieldsUp")) is bool,
             "EPHEMERAL_SHIELD_WRONG_PHASE")
-    expected=evaluate(old,p_old,now,dict(p_now,ShieldsUp=True),net,serve,funnel)
+    expected=diagnose(old,p_old,now,dict(p_now,ShieldsUp=True),net,serve,funnel)
     require(expected=="OFFLINE_GATE_PASSED_NOT_OPENED",expected)
     return now["Self"]["DNSName"].rstrip(".")
 

@@ -1,5 +1,5 @@
 import ipaddress
-from detached_tailnet_guard import TAG, evaluate
+from detached_tailnet_guard import TAG, diagnose, evaluate
 
 # Synthetic snapshots, no shell, network, existing address or owner data.
 from copy import deepcopy
@@ -37,3 +37,22 @@ case(lambda x:x[4].pop("PacketFilterRules"),"EFFECTIVE_SNAPSHOT_INCOMPLETE")
 case(lambda x:x[5].update(Web={}),"CANDIDATE_NOT_CLOSED_BEFORE_OPEN")
 case(lambda x:x[6].update(AllowFunnel={}),"CANDIDATE_NOT_CLOSED_BEFORE_OPEN")
 print(f"{1+len(points)} synthetic guard checks passed; no enrollment, port, network or protection change")
+
+def detail(change,want):
+    copy=deepcopy(args)
+    change(copy)
+    assert evaluate(*copy)!="OFFLINE_GATE_PASSED_NOT_OPENED"
+    actual=diagnose(*copy)
+    assert actual==want,(want,actual)
+
+assert diagnose(*args)==evaluate(*args)
+detail(lambda x:x[2]["Self"].update(TailscaleIPs=["192.0.2.3"]),"CANDIDATE_DUAL_STACK_SNAPSHOT_INCOMPLETE")
+detail(lambda x:x[2].update(Peer=None),"CANDIDATE_PEER_SNAPSHOT_NOT_AVAILABLE")
+detail(lambda x:x.__setitem__(4,None),"EFFECTIVE_TAILNET_FILTER_NOT_AVAILABLE")
+detail(lambda x:x[4].pop("PacketFilter"),"EFFECTIVE_COMPILED_FILTER_FIELD_MISSING")
+detail(lambda x:x[4].pop("PacketFilterRules"),"EFFECTIVE_CONTROL_FILTER_FIELD_MISSING")
+detail(lambda x:x[4].update(PacketFilter=[],PacketFilterRules=[]),"EFFECTIVE_TAILNET_RULES_EMPTY")
+detail(lambda x:x[4]["PacketFilter"][0].pop("IPProto"),"EFFECTIVE_FILTER_TCP_NOT_EXPLICIT")
+detail(lambda x:x[4]["PacketFilterRules"][0].update(SrcIPs=["0.0.0.0/0","::/0"]),"EFFECTIVE_FILTER_CONTAINS_A_RANGE")
+detail(lambda x:x[4]["PacketFilterRules"][0]["DstPorts"][0]["Ports"].update(Last=444),"EFFECTIVE_POLICY_NOT_EXACT")
+print("10 redacted diagnostics checked including exact nominal; no broader policy accepted")
