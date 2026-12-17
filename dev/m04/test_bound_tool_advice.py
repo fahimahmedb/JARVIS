@@ -142,3 +142,26 @@ class JustificationFromTheSameRead(unittest.TestCase):
         self.assertEqual(checked,expected)
         self.assertEqual(candidate["counts_sha256"],digest(canonical(checked).encode()))
         self.assertNotIn("view",checked)
+
+    def test_revocation_after_initial_guard_before_return_is_not_a_release(self):
+        companion,gate=self.bundle("contradiction")
+        moment=iter((True,False))
+        with self.assertRaises(Refusal):
+            project_for_recipient(companion,**{**gate,"may_release":lambda:next(moment)})
+        moment=iter((True,True,False))
+        with self.assertRaises(Refusal):
+            resolve_citation(companion,source="E04",line=1,**{**gate,"may_release":lambda:next(moment)})
+
+    def test_resigned_candidate_or_unavailable_receipt_is_not_an_authority(self):
+        rq,ls,obs,args=self.make("nominal")
+        candidate=verify_and_prepare(rq,ls,obs,**args)
+        gate=dict(trusted_lease=ls,trusted_candidate_sha256=candidate["candidate_sha256"],
+            trusted_observation_sha256=obs["observation_sha256"],trusted_receipt_sha256=self.outer["receipt_sha256"],
+            verified_readback=self.outer,may_seal=lambda:self.open)
+        edited={k:v for k,v in candidate.items() if k!="candidate_sha256"}
+        edited["view"]={**edited["view"],"decision":"PRODUCTION_OK"}
+        edited["candidate_sha256"]=digest(canonical(edited).encode())
+        with self.assertRaises(Refusal):
+            seal_after_readback(edited,**gate)
+        with self.assertRaises(Refusal):
+            seal_after_readback(candidate,**{**gate,"verified_readback":dict(self.outer,status="BLOCK")})
