@@ -1,0 +1,24 @@
+NO_REPOSITORY: Un clone Git local complet de JARVIS est nécessaire.
+NO_PINNED_OBJECTS: Objet local indisponible : deploy/hermes/upstream-reference/MANIFEST.json (f74b68036915ae1d359068860e4eebada03d9fe6). Aucun téléchargement.
+python3 -I -S -B dev/m06/verify_offline.py
+JARVIS · DEV hors ligne · 7 documents fictifs
+ADMIS : 4 sur 7
+REFUSÉ : 3 sur 7
+REPORTÉ : 0 sur 7
+L06 : 7 sur 7
+Les deux avis subsistent. Aucune décision à la majorité.
+Copie vérifiée sans dépôt ni cache d’origine. Pièce manquante : refus.
+Aucun droit de reprise ni de rejeu.
+python3 -I -S -B dev/m06/verify_offline.py --check
+JARVIS · DEV hors ligne · 7 documents fictifs
+ADMIS : 4 sur 7
+REFUSÉ : 3 sur 7
+REPORTÉ : 0 sur 7
+L06 : 7 sur 7
+Les deux avis subsistent. Aucune décision à la majorité.
+Copie vérifiée sans dépôt ni cache d’origine. Pièce manquante : refus.
+Aucun droit de reprise ni de rejeu.
+18 contrôles de copie et 7 contrôles multi-projets réussis.
+WORKTREE_AND_GIT_OBJECTS_UNCHANGED 32
+CHANGED_MANIFEST: Empreinte de manifeste différente. Aucun essai.
+TEMPORARY_FIXTURES_REMOVED
