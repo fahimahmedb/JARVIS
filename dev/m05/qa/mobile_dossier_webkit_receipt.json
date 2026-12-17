@@ -1,13 +1,21 @@
 {
-  "scope": "Offline DEV single page made from the exact published M05 views, not an iPhone run, live channel, current status or production deployment.",
+  "scope": "Offline DEV single page made from the exact published M05 views, including a historical synthetic queue restart witness. Not an iPhone run, live channel, document execution, current status or production deployment.",
   "inputs": {
     "presence": "31cdfeaff63f8aa08329f529b4678562f5d262ae",
     "remise": "8fccf3f1caae69117706014bf831d16bb0bb6cce",
     "copies": "15a07813284789044495fbb0b3d6d3d97f973355",
-    "relecture": "88393fff0e2957ef65b03ba1c317d76577509506"
+    "relecture": "88393fff0e2957ef65b03ba1c317d76577509506",
+    "reprise": "67ad663bf1fca2d2825e115c0d72ce3aad4499a0"
   },
-  "clean_git_replay": "Created transient repo with only four verified blobs; no network. Git-mode output was byte identical to stdin fixture mode and the rendered page.",
-  "html_git_blob": "b6187c895cb47c63f18c89eb49a91c4113e0d116",
+  "queue_evidence": {
+    "commit": "49ba6c93115a8dd46e69803a9b34a9243e1832f0",
+    "path": "dev/m03/evidence/queue-witness-hardened.synthetic.json",
+    "git_blob": "24836c256858756f882ac96f08a30819b727458b",
+    "sha256": "cfb342d43dd2068a815fef448df9e3131625927137ab0fa5282436fb86d75486",
+    "interpretation": "Never-started request claimed once after resume; interrupted ambiguous attempt quarantined and not rerun. No documentary calculation, no private delivery."
+  },
+  "clean_git_replay": "Created transient repo with only five verified blobs; no network. Git-mode output was byte identical to stdin fixture mode and the rendered page.",
+  "html_git_blob": "940f6434098220e1a941a99437504c606571ac76",
   "summary": {
     "viewport_profiles": 3,
     "zoom_levels": [
@@ -15,8 +23,8 @@
       200
     ],
     "successful_views": 6,
-    "table_of_contents_round_trips": 24,
-    "disclosure_cycles": 36,
+    "table_of_contents_round_trips": 30,
+    "disclosure_cycles": 42,
     "detected_overflow_controls": 6,
     "python_groups": 3
   },
@@ -29,15 +37,23 @@
         "layout": 320,
         "closedWidth": 320,
         "openWidth": 320,
-        "anchors": 4,
-        "links": 8,
+        "anchors": 5,
+        "links": 10,
         "sections": [
+          true,
           true,
           true,
           true,
           true
         ],
         "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
           [
             46,
             44,
@@ -73,8 +89,10 @@
           true,
           true,
           true,
+          true,
           true
         ],
+        "queueScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -88,15 +106,23 @@
         "layout": 393,
         "closedWidth": 393,
         "openWidth": 393,
-        "anchors": 4,
-        "links": 8,
+        "anchors": 5,
+        "links": 10,
         "sections": [
+          true,
           true,
           true,
           true,
           true
         ],
         "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
           [
             46,
             44,
@@ -132,8 +158,10 @@
           true,
           true,
           true,
+          true,
           true
         ],
+        "queueScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -147,15 +175,23 @@
         "layout": 430,
         "closedWidth": 430,
         "openWidth": 430,
-        "anchors": 4,
-        "links": 8,
+        "anchors": 5,
+        "links": 10,
         "sections": [
+          true,
           true,
           true,
           true,
           true
         ],
         "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
           [
             46,
             44,
@@ -191,8 +227,10 @@
           true,
           true,
           true,
+          true,
           true
         ],
+        "queueScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -208,15 +246,23 @@
         "layout": 160,
         "closedWidth": 160,
         "openWidth": 160,
-        "anchors": 4,
-        "links": 8,
+        "anchors": 5,
+        "links": 10,
         "sections": [
+          true,
           true,
           true,
           true,
           true
         ],
         "journeys": [
+          [
+            50,
+            48,
+            true,
+            true,
+            true
+          ],
           [
             50,
             48,
@@ -252,8 +298,10 @@
           true,
           true,
           true,
+          true,
           true
         ],
+        "queueScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -267,9 +315,10 @@
         "layout": 197,
         "closedWidth": 197,
         "openWidth": 197,
-        "anchors": 4,
-        "links": 8,
+        "anchors": 5,
+        "links": 10,
         "sections": [
+          true,
           true,
           true,
           true,
@@ -278,6 +327,13 @@
         "journeys": [
           [
             46,
+            44,
+            true,
+            true,
+            true
+          ],
+          [
+            50,
             44,
             true,
             true,
@@ -311,8 +367,10 @@
           true,
           true,
           true,
+          true,
           true
         ],
+        "queueScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
@@ -326,15 +384,23 @@
         "layout": 215,
         "closedWidth": 215,
         "openWidth": 215,
-        "anchors": 4,
-        "links": 8,
+        "anchors": 5,
+        "links": 10,
         "sections": [
+          true,
           true,
           true,
           true,
           true
         ],
         "journeys": [
+          [
+            46,
+            44,
+            true,
+            true,
+            true
+          ],
           [
             46,
             44,
@@ -370,8 +436,10 @@
           true,
           true,
           true,
+          true,
           true
         ],
+        "queueScope": true,
         "privateReferenceExposed": false
       },
       "pass": true,
