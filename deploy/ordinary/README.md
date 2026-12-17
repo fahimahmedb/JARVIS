@@ -1,8 +1,10 @@
 # JARVIS · service ordinaire Oracle V0.1
 
-**Paquet préparé et testé en environnement isolé. Pas installé sur Oracle.** Il traite les tâches locales vérifiables de JARVIS : SHA‑256 et nombre de lignes d’un fichier d’entrée admis. Il ne rend pas la boucle Hermes–Qwen opérationnelle. Il ne lance ni modèles, ni diagnostic, ni Quant, ni tunnel, ni commande arbitraire.
+**Paquet préparé et testé en environnement isolé. Pas installé sur Oracle.** La mise en service est retenue : il manque un producteur ordinaire autorisé et capable d’alimenter durablement le service. Il traite les tâches locales vérifiables de JARVIS : SHA‑256 et nombre de lignes d’un fichier d’entrée admis. Il ne rend pas la boucle Hermes–Qwen opérationnelle. Il ne lance ni modèles, ni diagnostic, ni Quant, ni tunnel, ni commande arbitraire.
 
-## Une seule mise en service initiale
+## Procédure conservée pour après admission du producteur
+
+**Ne pas installer ce candidat pour l’instant.** Il ne recevrait pas encore de missions ordinaires. Voir la [recette sur de vraies copies et le verrou de mise en service](../../evidence/dot/m01-ordinary-service-20261217/REAL-DOCUMENT-BOUNDARY.md).
 
 1. Télécharger le [paquet](dist/jarvis-ordinary_0.1.0-1_all.deb) et le déposer sur Oracle dans un dossier contrôlé par le propriétaire, non modifiable par un autre compte.
 2. **Le propriétaire administrateur exécute une seule commande d’installation** dans ce dossier :
@@ -25,4 +27,4 @@ Le gestionnaire natif n’est pas appelé par le worker. Le paquet exige Python 
 
 Si un retour arrière est nécessaire, **le propriétaire peut retirer ce seul paquet** (`sudo dpkg --remove jarvis-ordinary`). Le retrait désactive le timer, arrête cette unité et conserve la file, les reçus et STOP. Il ne modifie aucun autre service. Le paquet n’effectue pas de migration ou de mise à jour automatique.
 
-[Recette et état réel](../../evidence/dot/m01-ordinary-service-20261217/RECEIPT.md)
+[Recette du paquet](../../evidence/dot/m01-ordinary-service-20261217/RECEIPT.md) · [Prérequis Oracle](../../evidence/dot/m01-ordinary-service-20261217/PREDEPLOY-READINESS.md) · [Parcours documentaire vérifié et verrou d’entrée](../../evidence/dot/m01-ordinary-service-20261217/REAL-DOCUMENT-BOUNDARY.md)

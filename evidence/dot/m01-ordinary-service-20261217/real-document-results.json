@@ -1,0 +1,55 @@
+{
+  "scope": "jarvis-ordinary-document-copy",
+  "commit": "f4c015a33d55eaba33e0dae5d721d2738740f29a",
+  "mode": "CLOSED_REAL_PROJECT_COPY",
+  "observations": [
+    "two_real_project_files_yield_bound_local_find_receipts",
+    "other_path_receipt_refused",
+    "changed_capture_bytes_refused"
+  ],
+  "results": [
+    {
+      "path": "ROADMAP.md",
+      "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+      "source_sha256": "61315b51f79bc8ba5c5b8ddf51e0032240a63b5a39b7f74f4a5a9d6ccc9c19fa",
+      "bytes": 9702,
+      "task_id": "ba94a71887032c896ea0c250fc909f4d0f02d16ec33204ad154ec6f4bda389b2",
+      "generation": 1,
+      "queries": [
+        {
+          "query": "M03",
+          "matching_lines": 4,
+          "evidence_sha256": "1c097c2595cc3f2a102dba6fa8bb69a87222b6c20ad34864f27bc7784f4607c2"
+        },
+        {
+          "query": "INT01",
+          "matching_lines": 3,
+          "evidence_sha256": "ec160c1941f7f2e2e63b5a355e889919a4e05d767d698e0189ff1d7404fe2f0f"
+        }
+      ]
+    },
+    {
+      "path": "MANDAT.md",
+      "blob": "7e70cc8ad2c11bf31135ba49f27c8f24862b2224",
+      "source_sha256": "eb238126e9fdde829ab1505cd92a5f729becc0b5802abb109489d0a3760e4305",
+      "bytes": 9306,
+      "task_id": "d8f2fea4ba78e16d15df9976a186a40d9d83c957e4c030df4a884dffd4bc34c4",
+      "generation": 1,
+      "queries": [
+        {
+          "query": "M03",
+          "matching_lines": 0,
+          "evidence_sha256": "d409ec6b60f283696b0229591d5143ce4ac944a8f516a4479680d0b7211f511d"
+        },
+        {
+          "query": "INT01",
+          "matching_lines": 2,
+          "evidence_sha256": "b7f6db15aa7c324886b574dbe844bc5ae1526a9679b968156794c7e34452bc30"
+        }
+      ]
+    }
+  ],
+  "runtime_producer": "NOT_ADMITTED",
+  "external_effects": 0,
+  "oracle_writes": 0
+}
