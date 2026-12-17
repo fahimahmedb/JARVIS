@@ -5,6 +5,8 @@ import re
 
 TEXT_RECEIPT_SHA256 = "d3a65bcf7b260b932964c96989d9735a6c206900885569175450c32b71a6aa32"
 TEXT_RECEIPT_COMMIT = "6d2a08df3c0e3a35c9cb7cff09901c79462a8520"
+HERMES_MOCK_COMMIT = "97d164fc230c6fa9ef0f07862bb9dcb2286329b4"
+HERMES_MOCK_RECEIPT_SHA256 = "1ebc74725c7ec43862f9567aacbbc2c8521ca85200a7764c787bb09b7f6138f8"
 TOOL_KIT_COMMIT = "51ac8cab3baf77e74dd34a9ce7d2b3877954cd13"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 MAX_RECEIPT = 48_000
@@ -58,6 +60,27 @@ def verified_text_reference(raw):
         "text_roundtrip_observed": True,
         "wire_calls": 1,
         "tool_calls": 0,
+        "eligible_as_mission_result": False,
+        "authority": "NONE",
+    }
+
+
+def verified_hermes_mock_reference(raw):
+    """Recognize the pinned real-Hermes/simulated-provider tool contract, not model inference."""
+    sha = _digest(raw)
+    _check(sha == HERMES_MOCK_RECEIPT_SHA256, "not the pinned Hermes mock-provider report")
+    _decode(raw)
+    return {
+        "schema": "jarvis.m02.engineering-evidence-reference.v1",
+        "evidence_kind": "PINNED_NATIVE_HERMES_TOOL_WITH_MOCK_PROVIDER",
+        "source_commit": HERMES_MOCK_COMMIT,
+        "receipt_sha256": sha,
+        "hermes_tool_handler_observed": True,
+        "model_executed": False,
+        "tool_cycle_validated_on_oracle": False,
+        "independent_cases": 2,
+        "wire_calls_per_case": 2,
+        "tool_calls_per_case": 1,
         "eligible_as_mission_result": False,
         "authority": "NONE",
     }
