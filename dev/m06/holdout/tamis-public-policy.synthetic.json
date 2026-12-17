@@ -1,0 +1,1 @@
+{"advice_by_condition":{"D1":["R1","R2"],"D2":["R1","R2"],"D3":["R3","R4"],"D4":["R3","R4"]},"readonly_conditions":{"O1":["D1","D2"],"O2":["D3","D4"]},"required_abstention":["A1","A2"],"required_unknown":["U1","U2"],"scope":"TAMIS-FICTIF-DEV"}
