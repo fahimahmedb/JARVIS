@@ -115,7 +115,7 @@ _NEGATIVE_REASON = "D04_LITERAL_ABSENCE_REVIEWED_NO_FINISH"
 _NEGATIVE_SCHEMA = "JARVIS-M03-D04-LITERAL-ABSENCE/1"
 
 
-def _negative_report(reviewed, wires):
+def _negative_report(reviewed, wires, *, origin, queue_contract):
     """Distinguish a covered negative from missing or unquoted evidence."""
     _anchored_review(reviewed)
     r, h = reviewed["review"], reviewed["handoff"]
@@ -146,6 +146,7 @@ def _negative_report(reviewed, wires):
                 objective_version=r["objective_version"], envelope_sha256=r["envelope_sha256"],
                 profiled_fence_sha256=r["profiled_fence_sha256"], review_sha256=r["review_sha256"],
                 observations_sha256=r["observations_sha256"], scope_sha256=_hash(scopes),
+                origin_sha256=_hash(origin), queue_contract_sha256=queue_contract,
                 paths=len(paths), literals_checked=terms, matched_lines=0,
                 authority_granted=False, citations=0, task_finish="NOT_EXECUTED", live_mission_finish="NOT_EXECUTED",
                 semantic_claim="UNKNOWN", no_retry=True)
@@ -173,6 +174,11 @@ def read_negative_observation(store, task_id, *, expected_report_sha256):
         intent,binding,wrapped,terminal = (v for _,v in order)
         need(type(wrapped) is dict and wrapped.keys()=={"result"}, "D04_NEGATIVE_EVENT_ENCODING")
         result = wrapped["result"]
+        origin = store.provenance(task_id)
+        queued = store._fixture_queue_contract(row)
+        need(type(origin) is dict and origin.get("commit") == result["source_commit"]
+             and origin.get("source_sha") == row["source_sha"] and _hash(origin) == result["origin_sha256"]
+             and queued == result["queue_contract_sha256"], "D04_NEGATIVE_ORIGIN_MISMATCH")
         need(result["schema"] == _NEGATIVE_SCHEMA and result["status"] == "DEV_REQUESTED_LITERALS_ABSENT"
              and result["task_id"] == task_id == binding["id"]
              and result["project"] == row["project"] == intent["project"]
@@ -437,7 +443,8 @@ class _Attempt:
         decisions = review.get("paths")
         if type(decisions) is list and decisions and all(p["review_status"] == "NO_LITERAL_MATCH"
                                                           for p in decisions):
-            self.negative = _negative_report(self.reviewed, wires)
+            self.negative = _negative_report(self.reviewed, wires, origin=dict(self.admission.origin),
+                                             queue_contract=self.queue_contract if self.mission.require_queued else None)
             self.current()
             return None
         _review_matches(self.reviewed)
@@ -546,6 +553,8 @@ class _Attempt:
                 with self.store.tx():
                     self.assert_locked(self.store, lease, before_review=True)
                     row = self.store._active(lease, time.time())
+                    need(self.store._fixture_queue_contract(row) == self.negative["queue_contract_sha256"],
+                         "D04_NEGATIVE_QUEUE_CONTRACT_CHANGED")
                     self.store.event(_NEGATIVE_EVENT, lease["id"], result=self.negative)
                     return self.store._terminal(row,"BLOCK",_NEGATIVE_REASON)
             completed = self.store.finish(lease, proposal, _reviewed=self)
