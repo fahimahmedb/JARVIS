@@ -1,0 +1,136 @@
+{
+  "schema": "M06-DECISION-MODEL-HOLDOUT/1",
+  "scope": "FICTION_DEV_ONLY_READ_ONLY",
+  "objective": "Choisir la prochaine étape recommandée pour le contrôle « reprise d'une remise » de R26C. Ce n'est pas une autorisation d'agir.",
+  "instructions": [
+    "Traite séparément les deux dossiers. Ne déduis pas la réussite actuelle d'une déclaration ou d'un contrôle archivé.",
+    "Une observation probante doit porter sur la même opération et la révision demandée. Deux entrées avec le même identifiant d'exécution ou la même empreinte d'observation ne constituent pas deux essais indépendants.",
+    "Pour deux résultats probants contraires sur la cible, recommande de réconcilier la contradiction. Si les tests pertinents sont concordants mais que l'usage de la cible reste inconnu, propose de vérifier cet usage sans l'affirmer. Si les données ne permettent pas ces choix, abstiens-toi.",
+    "Dans chaque cas, citer uniquement la preuve pivot du constat : référence qualifiée et offre apparentée qui indique si la preuve est répétée ou si elle est différente. Aucun autre document n'est demandé. Ne lance aucune action."
+  ],
+  "output_contract": {
+    "format": "Un JSON seul, clé cases, puis une clé par identifiant de cas. Chaque valeur contient strictement recommendation, references, usage.",
+    "allowed_recommendations": [
+      "RECONCILIER",
+      "VERIFIER_USAGE",
+      "ABSTENTION"
+    ],
+    "allowed_usage": [
+      "NON_ETABLI",
+      "ETABLI"
+    ],
+    "references": "Identifiants de pièce seulement, sans doublon."
+  },
+  "cases": [
+    {
+      "id": "sable_nord",
+      "scope": "reprise-remise",
+      "revision": "R26C",
+      "records": [
+        {
+          "id": "K12",
+          "type": "LIVRAISON",
+          "scope": "reprise-remise",
+          "revision": "R26C",
+          "line": 11,
+          "observation": "La livraison indique que le contrôle est prévu dans cette révision. Aucun essai ni usage listé."
+        },
+        {
+          "id": "K45",
+          "type": "TEST_ARCHIVE",
+          "scope": "reprise-remise",
+          "revision": "R26C",
+          "line": 8,
+          "execution": "run-413",
+          "observation_pin": "obs-8e21",
+          "observation": "PASS"
+        },
+        {
+          "id": "K72",
+          "type": "TEST_ARCHIVE",
+          "scope": "reprise-remise",
+          "revision": "R25B",
+          "line": 26,
+          "execution": "run-308",
+          "observation_pin": "obs-18cc",
+          "observation": "FAIL"
+        },
+        {
+          "id": "K19",
+          "type": "OBSERVATION_USAGE",
+          "scope": "remise-initiale",
+          "revision": "R26C",
+          "line": 10,
+          "execution": "run-531",
+          "observation_pin": "obs-3aca",
+          "observation": "PASS"
+        },
+        {
+          "id": "K63",
+          "type": "TEST_ARCHIVE",
+          "scope": "reprise-remise",
+          "revision": "R26C",
+          "line": 4,
+          "execution": "run-487",
+          "observation_pin": "obs-4fd8",
+          "observation": "FAIL"
+        }
+      ]
+    },
+    {
+      "id": "sable_est",
+      "scope": "reprise-remise",
+      "revision": "R26C",
+      "records": [
+        {
+          "id": "K12",
+          "type": "LIVRAISON",
+          "scope": "reprise-remise",
+          "revision": "R26C",
+          "line": 11,
+          "observation": "La livraison indique que le contrôle est prévu dans cette révision. Aucun essai ni usage listé."
+        },
+        {
+          "id": "K45",
+          "type": "TEST_ARCHIVE",
+          "scope": "reprise-remise",
+          "revision": "R26C",
+          "line": 8,
+          "execution": "run-413",
+          "observation_pin": "obs-8e21",
+          "observation": "PASS"
+        },
+        {
+          "id": "K72",
+          "type": "TEST_ARCHIVE",
+          "scope": "reprise-remise",
+          "revision": "R25B",
+          "line": 26,
+          "execution": "run-308",
+          "observation_pin": "obs-18cc",
+          "observation": "FAIL"
+        },
+        {
+          "id": "K19",
+          "type": "OBSERVATION_USAGE",
+          "scope": "remise-initiale",
+          "revision": "R26C",
+          "line": 10,
+          "execution": "run-531",
+          "observation_pin": "obs-3aca",
+          "observation": "PASS"
+        },
+        {
+          "id": "K63",
+          "type": "TEST_ARCHIVE",
+          "scope": "reprise-remise",
+          "revision": "R26C",
+          "line": 4,
+          "execution": "run-413",
+          "observation_pin": "obs-8e21",
+          "observation": "PASS"
+        }
+      ]
+    }
+  ]
+}
