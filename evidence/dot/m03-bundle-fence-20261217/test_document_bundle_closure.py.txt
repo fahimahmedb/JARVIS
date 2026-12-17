@@ -1,0 +1,159 @@
+"""Defensive checks of the local completion/expiry boundary after synthetic D04 binding."""
+import unittest
+from unittest.mock import patch
+
+from jarvis.core import Store, Refusal, observe
+import jarvis.core as core
+import jarvis.document_bundle_fixture as bundle
+from jarvis.supervisor import Supervisor
+from test_document_bundle_fixture import BundleTests, OWNER
+import test_document_bundle_fixture as fixture
+
+fixture.candidate = bundle
+
+
+class BoundClosure(unittest.TestCase):
+    git = BundleTests.git
+    write_commit = BundleTests.write_commit
+    create = BundleTests.create
+    make_auth = BundleTests.make_auth
+    resolve = BundleTests.resolve
+    prepare = BundleTests.prepare
+    lease = BundleTests.lease
+    events = BundleTests.events
+
+    def setUp(self):
+        BundleTests.setUp(self)
+        self.sup = BundleTests.init(self)
+
+    def tearDown(self):
+        BundleTests.tearDown(self)
+
+    def bound(self):
+        p = self.prepare()
+        lease = self.lease()
+        p.bind(lease)
+        return lease
+
+    def row(self):
+        return next(r for r in self.store.status()["tasks"] if r["id"] == self.ident)
+
+    def counts(self):
+        rows = self.store.db.execute("SELECT kind, COUNT(*) AS n FROM events WHERE task_id=? GROUP BY kind",
+                                     (self.ident,)).fetchall()
+        return {r["kind"]: r["n"] for r in rows}
+
+    def unused_document(self, *_):
+        self.fail("unexpected document observation")
+
+    def test_exact_local_answer_does_not_close_bundle_or_hide_reason(self):
+        lease = self.bound()
+        proposal = observe(self.cache, lease["op"], lease["input"])
+        # Correct local result intentionally supplied; does not constitute citations.
+        with patch.object(core, "observe", wraps=core.observe) as local:
+            execution = self.store.finish(lease, proposal)
+        self.assertEqual(execution, {"status": "BLOCK", "task_id": self.ident,
+                                     "reason": "DOCUMENT_BUNDLE_CITATION_REQUIRED"})
+        self.assertEqual(local.call_count, 0)
+        frozen = self.store.status()
+        r = self.sup.cycle(document_observer=self.unused_document)
+        self.assertEqual(r["admission"]["status"], "BLOCK")
+        self.assertEqual(r["admission"]["blocks"], [{"project": "alpha", "task_id": self.ident,
+                                                     "reason": "DOCUMENT_BUNDLE_CITATION_REQUIRED"}])
+        self.assertEqual(r["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+        self.assertEqual(self.store.status(), frozen)
+        self.assertEqual(frozen["receipts"], [])
+
+    def test_expired_binding_quarantined_without_replaying_and_after_reopen(self):
+        lease = self.bound()
+        now = lease["lease_until"] + 1
+        self.store.close()
+        self.store = Store(self.db, self.cache)
+        bad = self.store.claim(OWNER, now=now, allowed_projects=("alpha",))
+        self.assertIsNone(bad)
+        self.assertEqual((self.row()["status"], self.row()["reason"]), (
+            "BLOCK", "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN"))
+        self.assertEqual((self.row()["generation"], self.row()["attempts"]), (2, 1))
+        self.assertEqual((self.counts()["LEASED"], self.counts()[bundle.BIND_EVENT]), (1, 1))
+        self.assertEqual(self.store.status()["receipts"], [])
+        result = Supervisor(self.store, [self.memory]).cycle(document_observer=self.unused_document)
+        self.assertEqual(result["admission"]["blocks"], [{"project": "alpha", "task_id": self.ident,
+                                                          "reason": "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN"}])
+
+    def test_expiry_report_does_not_credit_stale_worker(self):
+        prepared = self.prepare()
+
+        def dispatch(existing):
+            prepared.bind(existing)
+
+            def complete():
+                with Store(self.db, self.cache) as second:
+                    second.claim("next-worker", now=existing["lease_until"]+1, allowed_projects=("alpha",))
+                return observe(self.cache, existing["op"], existing["input"])
+            return complete
+
+        try:
+            result = self.store.run_once(OWNER, _prepare_claim=dispatch, _allowed_projects=("alpha",))
+        except Refusal as exc:
+            result = {"status": "REFUSED", "reason": str(exc)}
+        self.assertEqual(result, {"status": "BLOCK", "task_id": self.ident,
+                                  "reason": "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN"})
+        self.assertEqual(self.counts()["LEASED"], 1)
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_legacy_reaped_pending_binding_cannot_be_selected(self):
+        lease = self.bound()
+        # Isolated fixture for a snapshot previously reaped by the legacy selector.
+        with self.store.tx():
+            self.store.db.execute("""UPDATE tasks SET status='PENDING',owner=NULL,lease_until=NULL,
+                                      reason='LEASE_EXPIRED' WHERE id=?""", (lease["id"],))
+            self.store.event("LEASE_EXPIRED", lease["id"], next="PENDING")
+        self.assertIsNone(self.store.claim(OWNER, allowed_projects=("alpha",)))
+        self.assertEqual((self.row()["status"], self.row()["reason"]), (
+            "BLOCK", "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN"))
+        self.assertEqual(self.counts()["LEASED"], 1)
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_marker_presence_does_not_pretend_to_be_an_approval(self):
+        lease = self.bound()
+        with self.store.tx():
+            self.store.db.execute("UPDATE events SET detail=? WHERE task_id=? AND kind=?",
+                                  ("{}", self.ident, bundle.BIND_EVENT))
+        proposal = observe(self.cache, lease["op"], lease["input"])
+        result = self.store.finish(lease, proposal)
+        self.assertEqual((result["status"], result["reason"]), (
+            "BLOCK", "DOCUMENT_BUNDLE_CITATION_REQUIRED"))
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_other_project_can_progress_without_mutating_expired_fence(self):
+        alpha = self.bound()
+        frozen = self.row()
+        beta, _, _ = self.create("beta", two=False)
+        adm = Supervisor(self.store, [beta]).admit_next(
+            _allowed_projects=("beta",), _available=("local",))
+        self.assertEqual(adm["status"], "ADMITTED")
+        lease = self.store.claim("beta-worker", now=alpha["lease_until"]+1, allowed_projects=("beta",))
+        self.assertEqual(lease["project"], "beta")
+        self.assertEqual(self.row(), frozen)
+        done = self.store.finish(lease, observe(self.cache, lease["op"], lease["input"]))
+        self.assertEqual(done["status"], "DONE_VERIFIED")
+        self.assertEqual([x["task_id"] for x in self.store.status()["receipts"]], [lease["id"]])
+
+    def test_unbound_task_retains_bounded_legacy_retry_and_credit(self):
+        lease = self.lease()
+        self.assertEqual(self.events(), [])
+        replacement = self.store.claim(OWNER, now=lease["lease_until"]+1, allowed_projects=("alpha",))
+        self.assertEqual((replacement["id"], replacement["generation"]), (lease["id"], 2))
+        done = self.store.finish(replacement, observe(self.cache, replacement["op"], replacement["input"]))
+        self.assertEqual(done["status"], "DONE_VERIFIED")
+        self.assertEqual(len(self.store.status()["receipts"]), 1)
+
+    def test_stop_disposition_remains_distinct_and_never_credits(self):
+        lease = self.bound()
+        self.store.stop("alpha")
+        self.store.stop("alpha", value=False)
+        with self.assertRaisesRegex(Refusal, "STALE_OR_STOPPED_LEASE"):
+            self.store.finish(lease, observe(self.cache, lease["op"], lease["input"]))
+        self.assertEqual(self.row()["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
+        self.assertIsNone(self.store.claim(OWNER, allowed_projects=("alpha",)))
+        self.assertEqual(self.store.status()["receipts"], [])

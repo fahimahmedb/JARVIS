@@ -1,0 +1,73 @@
+RED PINS {"jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51", "jarvis/core.py": "b9b480dbcf5847aefcf73803223a67473f65b57d", "jarvis/document_bundle_fixture.py": "5ab66c564fd71b944480cef04347ce8340cb8736", "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56", "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4", "jarvis/supervisor.py": "dddb0c240a92589a97fef5c3ee83c691b5852986", "tests/test_core.py": "2ed196168e2d2e905e7a651cfa4942d1ed564b64", "tests/test_document_bundle_closure.py": "9e6a6cd705115f42e0c274ae63e0900306218b0e", "tests/test_document_bundle_fixture.py": "f07424feb1f1db98993995208dfc891149003010", "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"}
+test_exact_local_answer_does_not_close_bundle_or_hide_reason (test_document_bundle_closure.BoundClosure.test_exact_local_answer_does_not_close_bundle_or_hide_reason) ... FAIL
+test_expired_binding_quarantined_without_replaying_and_after_reopen (test_document_bundle_closure.BoundClosure.test_expired_binding_quarantined_without_replaying_and_after_reopen) ... FAIL
+test_expiry_report_does_not_credit_stale_worker (test_document_bundle_closure.BoundClosure.test_expiry_report_does_not_credit_stale_worker) ... FAIL
+test_legacy_reaped_pending_binding_cannot_be_selected (test_document_bundle_closure.BoundClosure.test_legacy_reaped_pending_binding_cannot_be_selected) ... FAIL
+test_marker_presence_does_not_pretend_to_be_an_approval (test_document_bundle_closure.BoundClosure.test_marker_presence_does_not_pretend_to_be_an_approval) ... FAIL
+test_other_project_can_progress_without_mutating_expired_fence (test_document_bundle_closure.BoundClosure.test_other_project_can_progress_without_mutating_expired_fence) ... ok
+test_stop_disposition_remains_distinct_and_never_credits (test_document_bundle_closure.BoundClosure.test_stop_disposition_remains_distinct_and_never_credits) ... ok
+test_unbound_task_retains_bounded_legacy_retry_and_credit (test_document_bundle_closure.BoundClosure.test_unbound_task_retains_bounded_legacy_retry_and_credit) ... ok
+
+======================================================================
+FAIL: test_exact_local_answer_does_not_close_bundle_or_hide_reason (test_document_bundle_closure.BoundClosure.test_exact_local_answer_does_not_close_bundle_or_hide_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_bundle_closure.py", line 55, in test_exact_local_answer_does_not_close_bundle_or_hide_reason
+    self.assertEqual(execution, {"status": "BLOCK", "task_id": self.ident,
+AssertionError: {'status': 'DONE_VERIFIED', 'task_id': 'bf307ac4fda2d[64 chars]None} != {'status': 'BLOCK', 'task_id': 'bf307ac4fda2dae37e034[87 chars]RED'}
+- {'reason': None,
+-  'status': 'DONE_VERIFIED',
++ {'reason': 'DOCUMENT_BUNDLE_CITATION_REQUIRED',
++  'status': 'BLOCK',
+   'task_id': 'bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f'}
+
+======================================================================
+FAIL: test_expired_binding_quarantined_without_replaying_and_after_reopen (test_document_bundle_closure.BoundClosure.test_expired_binding_quarantined_without_replaying_and_after_reopen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_bundle_closure.py", line 73, in test_expired_binding_quarantined_without_replaying_and_after_reopen
+    self.assertIsNone(bad)
+AssertionError: {'id': 'bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f', 'project': 'alpha', 'op': 'sha256', 'input': 'c6f95829b09338f5fca0960e62759c011af5f2e08b8870c14d1185a23d041002.fixture', 'source_sha': '675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010', 'expected': '"675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010"', 'label': 'local source', 'priority': 1, 'capability': 'local', 'status': 'LEASED', 'owner': 'supervisor-worker', 'generation': 2, 'lease_until': 1797503891.5774045, 'attempts': 2, 'reason': None} is not None
+
+======================================================================
+FAIL: test_expiry_report_does_not_credit_stale_worker (test_document_bundle_closure.BoundClosure.test_expiry_report_does_not_credit_stale_worker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_bundle_closure.py", line 99, in test_expiry_report_does_not_credit_stale_worker
+    self.assertEqual(result, {"status": "BLOCK", "task_id": self.ident,
+AssertionError: {'status': 'REFUSED', 'reason': 'STALE_OR_STOPPED_LEASE'} != {'status': 'BLOCK', 'task_id': 'bf307ac4fda2dae37e034[92 chars]OWN'}
+- {'reason': 'STALE_OR_STOPPED_LEASE', 'status': 'REFUSED'}
++ {'reason': 'DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN',
++  'status': 'BLOCK',
++  'task_id': 'bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f'}
+
+======================================================================
+FAIL: test_legacy_reaped_pending_binding_cannot_be_selected (test_document_bundle_closure.BoundClosure.test_legacy_reaped_pending_binding_cannot_be_selected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_bundle_closure.py", line 111, in test_legacy_reaped_pending_binding_cannot_be_selected
+    self.assertIsNone(self.store.claim(OWNER, allowed_projects=("alpha",)))
+AssertionError: {'id': 'bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f', 'project': 'alpha', 'op': 'sha256', 'input': 'c6f95829b09338f5fca0960e62759c011af5f2e08b8870c14d1185a23d041002.fixture', 'source_sha': '675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010', 'expected': '"675f511d7e0d98f18f9b9083ae46bce457462cf2e1a30b5dcb555176b643c010"', 'label': 'local source', 'priority': 1, 'capability': 'local', 'status': 'LEASED', 'owner': 'supervisor-worker', 'generation': 2, 'lease_until': 1797503860.822386, 'attempts': 2, 'reason': None} is not None
+
+======================================================================
+FAIL: test_marker_presence_does_not_pretend_to_be_an_approval (test_document_bundle_closure.BoundClosure.test_marker_presence_does_not_pretend_to_be_an_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_bundle_closure.py", line 124, in test_marker_presence_does_not_pretend_to_be_an_approval
+    self.assertEqual((result["status"], result["reason"]), (
+AssertionError: Tuples differ: ('DONE_VERIFIED', None) != ('BLOCK', 'DOCUMENT_BUNDLE_CITATION_REQUIRED')
+
+First differing element 0:
+'DONE_VERIFIED'
+'BLOCK'
+
+- ('DONE_VERIFIED', None)
++ ('BLOCK', 'DOCUMENT_BUNDLE_CITATION_REQUIRED')
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.931s
+
+FAILED (failures=5)
+RESULT RED 8 5 0 0
+EXIT 1
+POST_PINS_OK

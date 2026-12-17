@@ -1,0 +1,29 @@
+GREEN PINS {"jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51", "jarvis/core.py": "3a6081115f5e616ccfd66a6b84ca446a709d7ac5", "jarvis/document_bundle_fixture.py": "5ab66c564fd71b944480cef04347ce8340cb8736", "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56", "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4", "jarvis/supervisor.py": "c96bd43fce9ea9127fceeff18bc77f6eeb53315d", "tests/test_core.py": "2ed196168e2d2e905e7a651cfa4942d1ed564b64", "tests/test_document_bundle_closure.py": "9e6a6cd705115f42e0c274ae63e0900306218b0e", "tests/test_document_bundle_fixture.py": "f07424feb1f1db98993995208dfc891149003010", "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"}
+test_exact_local_answer_does_not_close_bundle_or_hide_reason (test_document_bundle_closure.BoundClosure.test_exact_local_answer_does_not_close_bundle_or_hide_reason) ... ok
+test_expired_binding_quarantined_without_replaying_and_after_reopen (test_document_bundle_closure.BoundClosure.test_expired_binding_quarantined_without_replaying_and_after_reopen) ... ok
+test_expiry_report_does_not_credit_stale_worker (test_document_bundle_closure.BoundClosure.test_expiry_report_does_not_credit_stale_worker) ... ok
+test_legacy_reaped_pending_binding_cannot_be_selected (test_document_bundle_closure.BoundClosure.test_legacy_reaped_pending_binding_cannot_be_selected) ... ok
+test_marker_presence_does_not_pretend_to_be_an_approval (test_document_bundle_closure.BoundClosure.test_marker_presence_does_not_pretend_to_be_an_approval) ... ok
+test_other_project_can_progress_without_mutating_expired_fence (test_document_bundle_closure.BoundClosure.test_other_project_can_progress_without_mutating_expired_fence) ... ok
+test_stop_disposition_remains_distinct_and_never_credits (test_document_bundle_closure.BoundClosure.test_stop_disposition_remains_distinct_and_never_credits) ... ok
+test_unbound_task_retains_bounded_legacy_retry_and_credit (test_document_bundle_closure.BoundClosure.test_unbound_task_retains_bounded_legacy_retry_and_credit) ... ok
+test_expired_lease_retry_limit (test_core.CoreTests.test_expired_lease_retry_limit) ... ok
+test_heartbeat_renew_and_expiry (test_core.CoreTests.test_heartbeat_renew_and_expiry) ... ok
+test_scope_for_lease_fails_closed_on_expiry (test_core.CoreTests.test_scope_for_lease_fails_closed_on_expiry) ... ok
+test_scope_for_lease_fails_closed_after_completion (test_core.CoreTests.test_scope_for_lease_fails_closed_after_completion) ... ok
+test_T04_simulated_quota_isolated_and_no_network (test_core.CoreTests.test_T04_simulated_quota_isolated_and_no_network) ... ok
+test_T06_capability_park_and_resume (test_core.CoreTests.test_T06_capability_park_and_resume) ... ok
+test_T08_false_success_refused (test_core.CoreTests.test_T08_false_success_refused) ... ok
+test_T09_rotation_priority_and_distinct_receipts (test_core.CoreTests.test_T09_rotation_priority_and_distinct_receipts) ... ok
+test_T10_global_stop_quarantines_ambiguous_lease (test_core.CoreTests.test_T10_global_stop_quarantines_ambiguous_lease) ... ok
+test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others (test_core.CoreTests.test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others) ... ok
+test_T16_empty_and_terminal_idle_without_new_work (test_core.CoreTests.test_T16_empty_and_terminal_idle_without_new_work) ... ok
+test_T15_dedupe_and_conflicting_admission (test_core.CoreTests.test_T15_dedupe_and_conflicting_admission) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.682s
+
+OK
+RESULT GREEN 20 0 0 0
+EXIT 0
+POST_PINS_OK

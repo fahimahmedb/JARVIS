@@ -1,0 +1,97 @@
+--- a/jarvis/core.py
++++ b/jarvis/core.py
+@@ -32,6 +32,9 @@
+ OPS = {"sha256", "line_count"}
+ CAPS = {"local", "mac"}
+ MAX_ATTEMPTS = 3
++_D04_BOUND = "D04_FIXTURE_BUNDLE_BOUND"
++_D04_AMBIGUOUS = "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN"
++_D04_CITATION_REQUIRED = "DOCUMENT_BUNDLE_CITATION_REQUIRED"
+ MAX_BYTES = 1024 * 1024
+ SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,100}\Z")
+ 
+@@ -281,6 +284,18 @@
+             self.event("CAPABILITY_RESTORED", count=n, capability=capability)
+         return n
+ 
++    def _d04_fixture_bound(self, task_id):
++        # Presence prevents ordinary replay/finish, even if the metadata is
++        # malformed. A binding event is not a trusted approval or effect proof.
++        return self.db.execute(
++            "SELECT 1 FROM events WHERE task_id=? AND kind=? LIMIT 1",
++            (task_id, _D04_BOUND)).fetchone() is not None
++
++    def _quarantine_d04_fixture(self, row):
++        self.db.execute("UPDATE tasks SET generation=generation+1 WHERE id=?", (row["id"],))
++        self._terminal({"id": row["id"], "generation": row["generation"]+1},
++                       "BLOCK", _D04_AMBIGUOUS)
++
+     def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None):
+         if not SAFE_NAME.fullmatch(owner) or not 0 < seconds <= 3600 or not set(available) <= CAPS:
+             raise Refusal("INVALID_LEASE")
+@@ -301,11 +316,23 @@
+             now = time.time() if now is None else now
+             if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+                 return None
+-            expired = self.db.execute("SELECT id,attempts FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+selection_args).fetchall()
++            expired = self.db.execute("SELECT id,attempts,generation FROM tasks WHERE status='LEASED' AND lease_until<=?"+project_where, (now,)+selection_args).fetchall()
+             for row in expired:
++                if self._d04_fixture_bound(row["id"]):
++                    self._quarantine_d04_fixture(row)
++                    continue
+                 status = "BLOCK" if row["attempts"] >= MAX_ATTEMPTS else "PENDING"
+                 self.db.execute("UPDATE tasks SET status=?, owner=NULL, lease_until=NULL, reason='LEASE_EXPIRED' WHERE id=?", (status, row["id"]))
+                 self.event("LEASE_EXPIRED", row["id"], next=status)
++            # An interrupted or older candidate may have already reaped a bound
++            # row back to PENDING. Quarantine it before it can be selected again.
++            pending_bound = self.db.execute(
++                """SELECT id,generation FROM tasks WHERE status='PENDING'"""+project_where+"""
++                   AND EXISTS (SELECT 1 FROM projects p WHERE p.id=tasks.project AND p.stopped=0)
++                   AND EXISTS (SELECT 1 FROM events e WHERE e.task_id=tasks.id AND e.kind=?)
++                """, selection_args+(_D04_BOUND,)).fetchall()
++            for row in pending_bound:
++                self._quarantine_d04_fixture(row)
+             if not scoped:
+                 unavailable = self.db.execute("SELECT t.id,t.capability FROM tasks t JOIN projects p ON t.project=p.id WHERE t.status='PENDING' AND p.stopped=0").fetchall()
+                 for row in unavailable:
+@@ -444,6 +471,10 @@
+     def finish(self, lease, proposal, *, now=None):
+         with self.tx():
+             row = self._active(lease, time.time() if now is None else now)
++            # This prototype has no verified citation or approval finalizer. A
++            # valid local fixture proposal alone cannot complete a bound bundle.
++            if self._d04_fixture_bound(row["id"]):
++                return self._terminal(row, "BLOCK", _D04_CITATION_REQUIRED)
+             try:
+                 actual = observe(self.fixtures, row["op"], row["input"])
+             except (Refusal, OSError):
+@@ -496,7 +527,7 @@
+         except Refusal as exc:
+             if str(exc) != "STALE_OR_STOPPED_LEASE":
+                 raise
+-            # STOP may have quarantined this exact lease after observation.
++            # STOP or an expired D04 binding may have quarantined this exact lease.
+             # Report only the already-persisted outcome; never finish or retry it.
+             row = self.db.execute("""
+                 SELECT t.status,t.reason,t.generation,t.owner,t.lease_until,
+@@ -505,7 +536,7 @@
+                 WHERE t.id=? AND c.id=1
+             """, (lease["id"],)).fetchone()
+             if (row is None or row["status"] != "BLOCK"
+-                    or row["reason"] != "STOP_EFFECT_OUTCOME_UNKNOWN"
++                    or row["reason"] not in {"STOP_EFFECT_OUTCOME_UNKNOWN", _D04_AMBIGUOUS}
+                     or row["generation"] != lease["generation"] + 1
+                     or row["owner"] is not None or row["lease_until"] is not None):
+                 raise
+--- a/jarvis/supervisor.py
++++ b/jarvis/supervisor.py
+@@ -117,7 +117,8 @@
+                 t["id"]: {"project": t["project"], "task_id": t["id"], "reason": t["reason"]}
+                 for t in existing.values()
+                 if t["status"] == "BLOCK" and t["reason"] in {
+-                    "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED", "STOP_EFFECT_OUTCOME_UNKNOWN"}
++                    "DOCUMENT_SCOPE_PRE_EFFECT_REFUSED", "STOP_EFFECT_OUTCOME_UNKNOWN",
++                    "DOCUMENT_BUNDLE_CITATION_REQUIRED", "DOCUMENT_BUNDLE_EFFECT_OUTCOME_UNKNOWN"}
+                 and t["project"] in _allowed_projects and t["capability"] in _available
+                 and not projects[t["project"]]["stopped"]
+             }

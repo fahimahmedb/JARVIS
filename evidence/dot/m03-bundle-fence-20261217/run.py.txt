@@ -1,0 +1,100 @@
+"""Reproduce the exact evidence-only D04 terminal/expiry fence without network."""
+from pathlib import Path
+import hashlib, json, os, shutil, sqlite3, subprocess, sys, tempfile, unittest
+
+ROOT=Path(__file__).resolve().parent
+PINS=json.loads((ROOT/'pins.json').read_text())
+TEST='tests/test_document_bundle_closure.py'
+CORE='jarvis/core.py'
+SUP='jarvis/supervisor.py'
+MAINTAINED=(
+    'test_expired_lease_retry_limit', 'test_heartbeat_renew_and_expiry',
+    'test_scope_for_lease_fails_closed_on_expiry', 'test_scope_for_lease_fails_closed_after_completion',
+    'test_T04_simulated_quota_isolated_and_no_network', 'test_T06_capability_park_and_resume',
+    'test_T08_false_success_refused', 'test_T09_rotation_priority_and_distinct_receipts',
+    'test_T10_global_stop_quarantines_ambiguous_lease', 'test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others',
+    'test_T16_empty_and_terminal_idle_without_new_work', 'test_T15_dedupe_and_conflicting_admission')
+RED_CASES={
+    'test_exact_local_answer_does_not_close_bundle_or_hide_reason',
+    'test_expired_binding_quarantined_without_replaying_and_after_reopen',
+    'test_expiry_report_does_not_credit_stale_worker',
+    'test_legacy_reaped_pending_binding_cannot_be_selected',
+    'test_marker_presence_does_not_pretend_to_be_an_approval'}
+
+def blob(file):
+    b=file.read_bytes()
+    return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+
+def verify(root, pins):
+    for name,pin in pins.items():
+        actual=blob(root/name)
+        if actual!=pin: raise RuntimeError((name,pin,actual))
+
+def child(phase):
+    def offline(event, args):
+        if event.startswith("socket.") or event=="os.system":
+            raise RuntimeError("local Git only")
+        if event=="subprocess.Popen" and args[0]!="git":
+            raise RuntimeError("only local fixture Git")
+    sys.addaudithook(offline)
+    sys.path[:0]=[str(Path.cwd()),str(Path.cwd()/"tests")]
+    import test_document_bundle_closure as t
+    import test_core
+    suite=unittest.defaultTestLoader.loadTestsFromTestCase(t.BoundClosure)
+    if phase=="GREEN":
+        suite.addTests(test_core.CoreTests(name) for name in MAINTAINED)
+    result=unittest.TextTestRunner(verbosity=2,stream=sys.stdout).run(suite)
+    print('RESULT',phase,result.testsRun,len(result.failures),len(result.errors),len(result.skipped))
+    expect=RED_CASES if phase=="RED" else set()
+    actual={t._testMethodName for t,_ in result.failures}
+    if (result.errors or result.skipped or result.expectedFailures or result.unexpectedSuccesses
+            or result.testsRun!=(8 if phase=='RED' else 20) or actual!=expect
+            or len(result.failures)!=len(expect)):
+        raise SystemExit(2)
+    raise SystemExit(1 if result.failures else 0)
+
+if len(sys.argv)>1:
+    child(sys.argv[1])
+
+print('VERSIONS',sys.version.split()[0],sqlite3.sqlite_version,sqlite3.threadsafety,
+      subprocess.check_output(['git','--version'],text=True).strip(),flush=True)
+verify(ROOT/'base',PINS)
+postimage=json.loads((ROOT/'postimages.json').read_text())
+for phase in ('RED','GREEN'):
+    with tempfile.TemporaryDirectory(prefix='m03-bundle-fence-test-',dir=ROOT) as folder:
+        d=Path(folder)
+        shutil.copytree(ROOT/'base',d,dirs_exist_ok=True)
+        verify(d,PINS)
+        (d/TEST).write_bytes((ROOT/'test_document_bundle_closure.py').read_bytes())
+        pins=dict(PINS)
+        pins[TEST]=postimage[TEST]
+        if phase=='GREEN':
+            patch=ROOT/'proposal.patch'
+            subprocess.run(['git','apply','--check',str(patch)],cwd=d,check=True)
+            subprocess.run(['git','apply',str(patch)],cwd=d,check=True)
+            pins[CORE]=postimage[CORE]
+            pins[SUP]=postimage[SUP]
+        verify(d,pins)
+        home=d/'home'; home.mkdir(mode=0o700)
+        tmp=d/'tmp'; tmp.mkdir(mode=0o700)
+        config={"PATH":os.defpath,"HOME":str(home),"TMPDIR":str(tmp),
+                "GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null",
+                "GIT_CONFIG_COUNT":"2","GIT_CONFIG_KEY_0":"core.hooksPath",
+                "GIT_CONFIG_VALUE_0":"/dev/null","GIT_CONFIG_KEY_1":"protocol.allow",
+                "GIT_CONFIG_VALUE_1":"never","GIT_TERMINAL_PROMPT":"0","LC_ALL":"C",
+                "GIT_AUTHOR_DATE":"2000-01-01T00:00:00+00:00",
+                "GIT_COMMITTER_DATE":"2000-01-01T00:00:00+00:00","M03_TEST_PHASE":phase}
+        p=subprocess.run([sys.executable,'-I','-S','-B',str(ROOT/'run.py'),phase],
+            cwd=d,env=config,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90)
+        verify(d,pins)
+        if list(tmp.iterdir()):raise RuntimeError('fixture residue')
+        output=phase+' PINS '+json.dumps(pins,sort_keys=True)+'\n'+p.stdout+'EXIT '+str(p.returncode)+'\nPOST_PINS_OK\n'
+        (ROOT/(phase+'.log')).write_text(output)
+        print(phase,'exit',p.returncode,'post-pins OK',len(pins),flush=True)
+        print('\n'.join(x for x in p.stdout.splitlines() if x.startswith(('RESULT','FAIL:','ERROR:','Ran '))),flush=True)
+        if p.returncode!=(1 if phase=='RED' else 0):
+            print(p.stdout[-6000:])
+            raise SystemExit(3)
+    print(phase,'cleaned',not d.exists(),flush=True)
+verify(ROOT/'base',PINS)
+print('COMPLETE: baseline unchanged; only synthetic local Git and SQLite fixtures.')
