@@ -1,0 +1,134 @@
+{
+  "schema": "JARVIS-M02-ORACLE-ARM-PURE-TOOL-REPLAY/1",
+  "scope": "Oracle ARM; independent disposable fixture; deterministic, in-memory only",
+  "verdict": "PASS",
+  "pilot": "M02",
+  "coordination": "M01 shared exact previously proven assets without launching a model; M03 reported no incompatible load; M02 ran and released the unique slot",
+  "previous_receipt_commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+  "mandate_commit": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "anti_deviation_commit": "44ce6dcb45d5dfc6a12b3862bbb9e8abd073db62",
+  "start_utc": "2026-12-17T17:28:20Z",
+  "end_utc": "2026-12-17T17:31:18Z",
+  "wall_seconds_from_inference_envelope_start": 178,
+  "remote_terminal_total_seconds": 180.06,
+  "attempts": 1,
+  "terminal_exit": 0,
+  "preflight": {
+    "arch": "aarch64",
+    "non_admin": true,
+    "ram_available_kib": 11294660,
+    "disk_available_kib": 37355372,
+    "llama_server_before": 0,
+    "tracked_hermes_changes": 0,
+    "source_pins_verified": 8
+  },
+  "pins": {
+    "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "python": "3.14.9",
+    "runtime": "llama.cpp b11742/4c3c5810f ARM64",
+    "supervisor_sha256": "f35b4fe37fcb2670ced178dd50fcc7ed62f51f94a7b528796a71f27ab0acfa24",
+    "hermes_tool_turn_sha256": "ba3f7a5b9bf1ec6d7db7954e1d5f37b543cd159e8713d551f34026da40ab173e",
+    "verified_unix_transport_sha256": "8643efe20a8689ce30ae4d36c22736e8c479be988b955d4cd5e43c90bea87a4d",
+    "native_tool_evidence_sha256": "01be23456b45d98fc982eeabf9b7533f1ef769bb141a1e2c3e96b54767b4a336",
+    "client_witness_blob": "445c35f3d1aae5b5751059fcdfe3c0813ac5ed02",
+    "tool_witness_blob": "2568bf1b323cc52ef942e1c0e3a7ca39d2e7e1bd",
+    "server_identity_blob": "8760c85814d100de6fb0041aa320c4eac5ba5108",
+    "server_generation_witness_blob": "2194e78327344ce43f7bb95f9692801743eaa3c5"
+  },
+  "timing_bounds_seconds": {
+    "real_nonstream_watchdog": 185,
+    "private_unix_transport": 195,
+    "sdk": 200,
+    "hermes_budget": 420,
+    "outer_supervisor": 465,
+    "outer_kill_grace": 15
+  },
+  "reply_shapes": [
+    {
+      "content_bytes": 0,
+      "finish_reason": "tool_calls",
+      "native_tool_calls": 1,
+      "status": 200
+    },
+    {
+      "content_bytes": 49,
+      "finish_reason": "stop",
+      "native_tool_calls": 0,
+      "status": 200
+    }
+  ],
+  "model_used": true,
+  "native_actual_hermes": true,
+  "external_ip_sockets_blocked": true,
+  "fresh_fixture": {
+    "sha256": "87afdeb5cdbcacae1163f6fcae99964de6fe78b4335924904b15df417e67de0e",
+    "differs_from_previous": true
+  },
+  "native_identity": {
+    "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "private_socket_peer_matches_process": true,
+    "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+    "source": "direct Linux process/socket verification",
+    "verified_model_is_mapped_by_process": true
+  },
+  "native_tool_evidence": {
+    "final_equals_tool_result": true,
+    "fixture_sha256": "87afdeb5cdbcacae1163f6fcae99964de6fe78b4335924904b15df417e67de0e",
+    "scope": "tool canary observations only",
+    "tool_calls": 1,
+    "wire_calls": 2,
+    "wire_sha256": [
+      [
+        "6210d26308f6eede14cf3f5e58aee1feb013e78fc6c87ae36173b5ad8304be0a",
+        "14893d3159d29f00381654319cf4ee9f38538c958a31adb34ac3dc82f3897f18"
+      ],
+      [
+        "9a0e02e8a586d85fa993facb769db2b973e98486f480a94dead35d9ccb261fde",
+        "ed98fcf64fd899969e5e7482e60d573ccc854144599f99568e8b180d0561b35d"
+      ]
+    ]
+  },
+  "native_server_evidence": {
+    "completed_tasks": 2,
+    "generations": [
+      {
+        "generated_tokens": 35,
+        "generation_ms": "6869.87",
+        "prompt_ms": "138630.52",
+        "prompt_tokens": 1950,
+        "slot": 0,
+        "task": 0,
+        "total_ms": "145500.40",
+        "truncated": false
+      },
+      {
+        "generated_tokens": 37,
+        "generation_ms": "7353.02",
+        "prompt_ms": "9474.84",
+        "prompt_tokens": 125,
+        "slot": 0,
+        "task": 39,
+        "total_ms": "16827.85",
+        "truncated": false
+      }
+    ],
+    "scope": "server generation observations only"
+  },
+  "cleanup": {
+    "owner_supervisor_reported_stopped": true,
+    "supervisor_and_shell_verified": true,
+    "fixture_socket_removed": true,
+    "independent_process_recheck_utc": "2026-12-17T17:31:39Z",
+    "independent_llama_server_count": 0,
+    "independent_fixture_socket_count": 0,
+    "independent_hermes_tracked_change_count": 0
+  },
+  "boundaries": {
+    "documentary_scenario": "NOT_RUN",
+    "production": "NOT_CHANGED_OR_QUALIFIED",
+    "C2": "NOT_RUN",
+    "historical_launcher": "NOT_USED",
+    "quant": "NOT_CHANGED",
+    "service_deployment": "NOT_RUN"
+  }
+}

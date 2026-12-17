@@ -1,0 +1,119 @@
+{
+  "schema": "JARVIS-M02-ORACLE-CADRAN-EXECUTION/1",
+  "scope": "one admitted synthetic open retest, private ordinary Oracle ARM; one in-memory tool, advisory only",
+  "transport": "ATTESTED_OUTPUT_NOT_SCORED",
+  "decision": "PENDING_INDEPENDENT_M06",
+  "exclusive_coordination": {
+    "role": "M02",
+    "m01_platform_finished_and_verified_closed_before_start": true,
+    "m01_no_reservation_remaining": true,
+    "other_model_processes_at_preflight": 0
+  },
+  "precommitted": {
+    "case_commit": "50c3331f89d569fdf2b8940db7836771fc691a05",
+    "profile_frozen_commit": "53c450371febcfa1aa5c088b5479d844015b61ef",
+    "m06_transport_confirmation_commit": "4b0befe",
+    "input_sha256": "f9058fb03be21f55ffe36fe2700aad8078bf52e232e46a25e04d66f887bda3b4",
+    "packet_sha256": "4370d6812f03462f3f3d14931d1f9dde5bf73e3e71508b8da66e697e4f8484fa",
+    "packet_codepoints": 1500,
+    "packet_bytes": 1558,
+    "prompt_sha256": "4b38ea125f1975debae38a007eac455a24ade56200286a397d871ab343ef21f5",
+    "composed_prompt_sha256": "9aa84b6742ee288956ecdc59d49faa49818f3df121450a274490ffef8193a24e",
+    "public_policy_sha256": "4152e9f6b8c7e2f5697f61711e598cf73f32962f72a2eeecbbdc7aa9c3db3368",
+    "policy_out_of_model_context": true,
+    "oracle_commitment_sha256": "3187343399410ec2d8f1296431d1cb2b488570b3afe1d7aa0cd6d753b73ae846",
+    "m06_confirmed_durable_separate_storage_and_reread_before_execution": true
+  },
+  "hardware": {
+    "arch": "ARM64",
+    "non_admin": true,
+    "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "python": "3.14.9",
+    "model_identity": {
+      "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+      "private_socket_peer_matches_process": true,
+      "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+      "source": "direct Linux process/socket verification",
+      "verified_model_is_mapped_by_process": true
+    },
+    "available_ram_kib": 11215848,
+    "available_disk_kib": 37351980
+  },
+  "run": {
+    "episodes": 1,
+    "frozen_first_result_before_review": true,
+    "launch_utc": "2026-12-17T18:53:26Z",
+    "end_utc": "2026-12-17T18:57:20Z",
+    "wall_seconds": 234,
+    "tool_terminal_runtime_seconds": 234.3,
+    "exit_code": 0,
+    "model_post_count": 2,
+    "tool_invocation_count": 1,
+    "reply_chars_on_terminal": 273,
+    "output_token_budget": 192,
+    "verified_unix_socket_timeout_seconds": 195,
+    "hermes_nonstream_watchdog_seconds": 295,
+    "episode_budget_seconds": 660,
+    "outer_supervisor_seconds": 760,
+    "outer_kill_grace_seconds": 15,
+    "replies": [
+      {
+        "status": 200,
+        "finish_reason": "tool_calls",
+        "native_tool_calls": 1,
+        "content_bytes": 0
+      },
+      {
+        "status": 200,
+        "finish_reason": "stop",
+        "native_tool_calls": 0,
+        "content_bytes": 273
+      }
+    ],
+    "server": {
+      "completed_tasks": 2,
+      "generations": [
+        {
+          "generated_tokens": 37,
+          "generation_ms": "7237.77",
+          "prompt_ms": "156304.44",
+          "prompt_tokens": 2165,
+          "slot": 0,
+          "task": 0,
+          "total_ms": "163542.20",
+          "truncated": false
+        },
+        {
+          "generated_tokens": 90,
+          "generation_ms": "18873.58",
+          "prompt_ms": "33916.11",
+          "prompt_tokens": 449,
+          "slot": 0,
+          "task": 41,
+          "total_ms": "52789.69",
+          "truncated": false
+        }
+      ],
+      "scope": "server generation observations only"
+    }
+  },
+  "independent_cleanup": {
+    "utc": "2026-12-17T18:57:31Z",
+    "remaining_socket_count": 0,
+    "model_process_count": 0,
+    "hermes_tracked_changes": 0
+  },
+  "frozen_capture": {
+    "commit": "db03b26bae155970f924f5e5ec9259ab8d3fddb1",
+    "git_blob": "c470d66374f128954e18237375094b8df6c29cc2",
+    "sha256": "4eb02ff2a00a694105332d44df79cb7feead179ca2b55a3d3e8d7607119e3997"
+  },
+  "boundaries": {
+    "authorized_fictional_packet_only": true,
+    "hypothetical_control_not_executed": true,
+    "external_network_access": false,
+    "real_documents_read": false,
+    "production_or_auth_changes": false,
+    "deployment": false
+  }
+}

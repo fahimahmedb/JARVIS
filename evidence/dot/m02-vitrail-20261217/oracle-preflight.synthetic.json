@@ -1,0 +1,54 @@
+{
+  "schema": "JARVIS-M02-NATIVE-PAIRED-PREFLIGHT/1",
+  "scope": "fictitious, no deployment, non-admin",
+  "code": "3b4c5656ea06e144bb2f959bb7be746493e6a93e",
+  "protocol": "f0586aa8fcbf9a3ee6592ed5ee3490b0fc951b78",
+  "holdout": "a0a31fc75a44d246dc838c08653139f30dad886d",
+  "oracle_commitment": "9e9444e04a2eeb41898bdffd9c34962f7db3e407d8003efe2107978739161044",
+  "order": [
+    "grouped",
+    "flat"
+  ],
+  "source_sha256": "0b226d4adb6c24209eef18326e73a6c9e643c79710da712e70f594ec405d147d",
+  "policy_sha256": "87bab243aff60940ca068a17c954ae6d3dc5a7115982692b69e1687fff787b27",
+  "effective_prompt_sha256": "dfcf06ec6d57d06050172afaea36fd64453a1c0c8a0b96c7ca4f54308a421ce9",
+  "arms": {
+    "flat": {
+      "input_sha256": "8584df5498858dad5d2a7131ac48b3db42468a94647d86896bb2ed235fd646e4",
+      "prompt_sha256": "f24ffa3242b8345f901ac1ec4deab3124a84482918bd7fc443f48f06dddf5933",
+      "packet_sha256": "25ce33730821185f386ac3eebf8d62f6a8d99ab02e03bfbcf30ab3b71815b7a6",
+      "packet_chars": 1660,
+      "packet_bytes": 1687
+    },
+    "grouped": {
+      "input_sha256": "4d3082ca16db7eb09d1c17af3f7546fccbc7df2af87ccd7366b661740aefd899",
+      "prompt_sha256": "f24ffa3242b8345f901ac1ec4deab3124a84482918bd7fc443f48f06dddf5933",
+      "packet_sha256": "37a0a197e4718abc323fdad645cfe5a84b3bcae32cab3fe72186e244a22e5e12",
+      "packet_chars": 1609,
+      "packet_bytes": 1636
+    }
+  },
+  "package_blobs": {
+    "run_open_retest_oracle.py": "9d1447780c93d00a6a1094db98aec5cc71eb2aa7",
+    "open_retest_decision.py": "16852f910bfc6c88fd91d16aa3c7749920da706f",
+    "sable_decision.py": "d43090eb2477826d97b43ae07f318e7c0169c1da",
+    "client_witness.py": "445c35f3d1aae5b5751059fcdfe3c0813ac5ed02",
+    "tool_witness.py": "2568bf1b323cc52ef942e1c0e3a7ca39d2e7e1bd",
+    "hermes_tool_turn.py": "89baac206bab01bd7ad3834a26ba88aae8c23c5a",
+    "native_tool_evidence.py": "fa9167966cfecd6d949d2602806ace5864c0af8b",
+    "verified_unix_transport.py": "d498122e98e459dbe5ee15c1cbe6bb51b1c0b924",
+    "server_identity.py": "8760c85814d100de6fb0041aa320c4eac5ba5108",
+    "server_generation_witness.py": "2194e78327344ce43f7bb95f9692801743eaa3c5"
+  },
+  "budget": {
+    "tokens": 192,
+    "max_model_posts": 2,
+    "max_memory_tools": 1,
+    "uds_timeout_seconds": 195,
+    "watchdog_seconds": 295,
+    "episode_seconds": 660,
+    "supervisor_seconds": 760
+  },
+  "target_preflight_model_posts": 0,
+  "authority_granted": false
+}

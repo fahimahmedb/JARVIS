@@ -1,0 +1,64 @@
+{
+  "capture": {
+    "authority_granted": false,
+    "input_sha256": "459de0af0c37c1989b15f949486b3d924cbc81d5dd008e673ec57f6f742905b3",
+    "native_final": "{\"cases\":{\"sable_nord\":{\"recommendation\":\"VERIFIER_USAGE\",\"references\":\"K63\",\"usage\":\"NON_ETABLI\"},\"sable_est\":{\"recommendation\":\"RECONCILIER\",\"references\":\"K45,K63\",\"usage\":\"NON_ETABLI\"}}}",
+    "raw_replies": [
+      {
+        "request_sha256": "51facef1f55b791e869c8da9f3c6c56a535c9bc9c8e76ed3f824cb6ef580620d",
+        "response_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoidG9vbF9jYWxscyIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiIiwidG9vbF9jYWxscyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImphcnZpc19zYWJsZV9mYWN0cyIsImFyZ3VtZW50cyI6IntcInJlZmVyZW5jZVwiOlwic2FibGUtcGlubmVkLWZhY3RzXCJ9In0sImlkIjoiQmFUdWJTTWljZzdzaFIxdk01V0kyMEtLcFVKSzVuZHoifV19fV0sImNyZWF0ZWQiOjE3OTc1MzAyOTgsIm1vZGVsIjoiamFydmlzLXF3ZW4zNS00YiIsInN5c3RlbV9maW5nZXJwcmludCI6ImIxMTc0Mi00YzNjNTgxMGYiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJ1c2FnZSI6eyJjb21wbGV0aW9uX3Rva2VucyI6MzYsInByb21wdF90b2tlbnMiOjIyNTYsInRvdGFsX3Rva2VucyI6MjI5MiwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjB9fSwiaWQiOiJjaGF0Y21wbC1pTk01bkFBWDBlakEweko0dUtUWUN3WU9vY2UweThuVSIsInRpbWluZ3MiOnsiY2FjaGVfbiI6MCwicHJvbXB0X24iOjIyNTYsInByb21wdF9tcyI6MTYwMTMzLjIzNSwicHJvbXB0X3Blcl90b2tlbl9tcyI6NzAuOTgxMDQzODgyOTc4NzEsInByb21wdF9wZXJfc2Vjb25kIjoxNC4wODgyNjg0MzQ3MTkzNzgsInByZWRpY3RlZF9uIjozNiwicHJlZGljdGVkX21zIjo3MDk3LjM4MiwicHJlZGljdGVkX3Blcl90b2tlbl9tcyI6MjAyLjc4MjM0Mjg1NzE0Mjg1LCJwcmVkaWN0ZWRfcGVyX3NlY29uZCI6NC45MzEzOTU4MzAxODA3NjI2fX0=",
+        "response_sha256": "9f878374c4e60356180ca7cbaab3ea0fab8ea1930cfe8a6c3d4f0543b2c53b13",
+        "status": 200,
+        "step": 1
+      },
+      {
+        "request_sha256": "d56cbafe2538fe3b8ce0b7feaa4db2315d5f2345424a5856f9f4b18ea1f9225e",
+        "response_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1wiY2FzZXNcIjp7XCJzYWJsZV9ub3JkXCI6e1wicmVjb21tZW5kYXRpb25cIjpcIlZFUklGSUVSX1VTQUdFXCIsXCJyZWZlcmVuY2VzXCI6XCJLNjNcIixcInVzYWdlXCI6XCJOT05fRVRBQkxJXCJ9LFwic2FibGVfZXN0XCI6e1wicmVjb21tZW5kYXRpb25cIjpcIlJFQ09OQ0lMSUVSXCIsXCJyZWZlcmVuY2VzXCI6XCJLNDUsSzYzXCIsXCJ1c2FnZVwiOlwiTk9OX0VUQUJMSVwifX19In19XSwiY3JlYXRlZCI6MTc5NzUzMDM1NywibW9kZWwiOiJqYXJ2aXMtcXdlbjM1LTRiIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjExNzQyLTRjM2M1ODEwZiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjo1OCwicHJvbXB0X3Rva2VucyI6Mjg5MiwidG90YWxfdG9rZW5zIjoyOTUwLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MjI5MX19LCJpZCI6ImNoYXRjbXBsLVhFRURPYVNoeVg5ZXZRMXhxMU9TbDlic3JYekJkeXJ4IiwidGltaW5ncyI6eyJjYWNoZV9uIjoyMjkxLCJwcm9tcHRfbiI6NjAxLCJwcm9tcHRfbXMiOjQ2NTI1LjU3LCJwcm9tcHRfcGVyX3Rva2VuX21zIjo3Ny40MTM1OTQwMDk5ODMzNiwicHJvbXB0X3Blcl9zZWNvbmQiOjEyLjkxNzYyNzg3NjQ1NTg5MiwicHJlZGljdGVkX24iOjU4LCJwcmVkaWN0ZWRfbXMiOjEyMTc4LjExNywicHJlZGljdGVkX3Blcl90b2tlbl9tcyI6MjEzLjY1MTE3NTQzODU5NjQ4LCJwcmVkaWN0ZWRfcGVyX3NlY29uZCI6NC42ODA1MjY1NTQzMTA0ODk1fX0=",
+        "response_sha256": "86b727b5524374b4971cfb866118f4a416fa7cb14c3195adf9555e07c33b25f2",
+        "status": 200,
+        "step": 2
+      }
+    ],
+    "request_attempts": 2,
+    "schema": "JARVIS-M02-SABLE-NATIVE-CAPTURE/1",
+    "score": null,
+    "status": "CAPTURED_NOT_SCORED",
+    "tool_calls": 1,
+    "tool_payload_sha256": "e20b3209c4d7bf1508741e259067e460e75dfca2004f9882fcfb362321a50bf4"
+  },
+  "cleanup_attested": false,
+  "identity": {
+    "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "private_socket_peer_matches_process": true,
+    "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+    "source": "direct Linux process/socket verification",
+    "verified_model_is_mapped_by_process": true
+  },
+  "outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+  "server": {
+    "completed_tasks": 2,
+    "generations": [
+      {
+        "generated_tokens": 36,
+        "generation_ms": "7097.38",
+        "prompt_ms": "160133.23",
+        "prompt_tokens": 2256,
+        "slot": 0,
+        "task": 0,
+        "total_ms": "167230.62",
+        "truncated": false
+      },
+      {
+        "generated_tokens": 58,
+        "generation_ms": "12178.12",
+        "prompt_ms": "46525.57",
+        "prompt_tokens": 601,
+        "slot": 0,
+        "task": 40,
+        "total_ms": "58703.69",
+        "truncated": false
+      }
+    ],
+    "scope": "server generation observations only"
+  }
+}

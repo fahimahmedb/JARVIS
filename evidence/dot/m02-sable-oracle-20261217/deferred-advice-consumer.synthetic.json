@@ -1,0 +1,44 @@
+{
+  "active_stop": "READBACK_REFUSED_AT_SOURCE",
+  "actual_wait_performed": false,
+  "authority_granted": false,
+  "clock_offset_seconds": 35,
+  "correct_current_proposal": {
+    "advice": {
+      "action": "VERIFY_REAL_PILOT_USE",
+      "evidence": [
+        {
+          "ligne": 4,
+          "source": "E03"
+        }
+      ],
+      "tool": "git.source",
+      "usage": "NON_ETABLI"
+    },
+    "authority_granted": false,
+    "origin": "CHECKED_PROPOSAL",
+    "status": "NON_AUTHORIZING_ADVICE"
+  },
+  "different_revision": "COUNTS_ONLY",
+  "m05_activation": false,
+  "model_calls": 0,
+  "oracle": false,
+  "same_fence": "READBACK_REFUSED",
+  "same_literal_read_preserved": true,
+  "sample": "single native signed synthetic nominal case",
+  "schema": "JARVIS-M02-DEFERRED-ADVICE-CONSUMER-DEV/1",
+  "stop_then_resume": {
+    "advice": null,
+    "authority_granted": false,
+    "status": "COUNTS_ONLY"
+  },
+  "total_attempts": 1,
+  "total_receipts": 1,
+  "transaction_or_lease_during_calculation": false,
+  "withdrawn_permission": "READBACK_REFUSED",
+  "wrong_perfectly_formed_proposal": {
+    "advice": null,
+    "authority_granted": false,
+    "status": "PROPOSAL_CONTRADICTS_VERIFIED_FACTS"
+  }
+}

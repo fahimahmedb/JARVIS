@@ -1,0 +1,11 @@
+{
+  "case_already_used_for_guard_only": true,
+  "external_reads": 0,
+  "flat_chars": 1699,
+  "flat_sha256": "e7bdf13af8ee4074d8fc60c47517fd10ae766c93b1080137a4b8a01e15bfb820",
+  "grouped_chars": 1648,
+  "grouped_sha256": "d15cbd025f40438fd4d82cf69acaf43fb50d0292f974dfc70f50492c57dc74f9",
+  "identical_information": true,
+  "model_calls": 0,
+  "quality_scored": false
+}

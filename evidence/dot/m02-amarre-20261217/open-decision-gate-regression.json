@@ -1,0 +1,24 @@
+{
+  "authority_granted": false,
+  "changing_only_identifier_still_blocked": [
+    "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+  ],
+  "effect_control_refused": true,
+  "missing_abstention_refused": true,
+  "native_result_guard": {
+    "authority_granted": false,
+    "errors": [
+      "OBSERVATION_ID_IS_NOT_A_CONTROL"
+    ],
+    "plan": null,
+    "quality_scored": false,
+    "status": "OPEN_PLAN_BLOCKED"
+  },
+  "new_model_calls": 0,
+  "oracle": false,
+  "over_time_control_refused": true,
+  "positive_control_only_formally_eligible": true,
+  "raw_capture_changed": false,
+  "scope": "AMARRE_FROZEN_NATIVE_REGRESSION",
+  "wrong_condition_citation_refused": true
+}

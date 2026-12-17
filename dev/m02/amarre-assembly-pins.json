@@ -1,0 +1,107 @@
+{
+  "schema": "JARVIS-M02-AMARRE-OPT-IN-ASSEMBLY/1",
+  "scope": "synthetic fixture preparation only; no model permission, no service and no real documents",
+  "stage_pins": [
+    {
+      "stage": "run_amarre_oracle.py",
+      "commit": "190cbe61c5f408cb29e0dd48af69b1a68c50c813",
+      "path": "dev/m02/run_amarre_oracle.py",
+      "git_blob": "1769d3c6b7dbae4572af4fd84e88e5e0896d5d4b"
+    },
+    {
+      "stage": "amarre_decision.py",
+      "commit": "190cbe61c5f408cb29e0dd48af69b1a68c50c813",
+      "path": "dev/m02/amarre_decision.py",
+      "git_blob": "e4a24e17eedd2398e503489e546a483c74eaa541"
+    },
+    {
+      "stage": "sable_decision.py",
+      "commit": "190cbe61c5f408cb29e0dd48af69b1a68c50c813",
+      "path": "dev/m02/sable_decision.py",
+      "git_blob": "d43090eb2477826d97b43ae07f318e7c0169c1da"
+    },
+    {
+      "stage": "amarre-input.synthetic.json",
+      "commit": "b6726bc1e809e97b69cca65184133bf8866d38f1",
+      "path": "dev/m06/holdout/amarre-input.synthetic.json",
+      "git_blob": "599d41da841b7a5a104952fdcae3bb02344e8d2e"
+    },
+    {
+      "stage": "client_witness.py",
+      "commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+      "path": "dev/hermes-user-kit/client_witness.py",
+      "git_blob": "445c35f3d1aae5b5751059fcdfe3c0813ac5ed02"
+    },
+    {
+      "stage": "tool_witness.py",
+      "commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+      "path": "dev/hermes-user-kit/tool_witness.py",
+      "git_blob": "2568bf1b323cc52ef942e1c0e3a7ca39d2e7e1bd"
+    },
+    {
+      "stage": "hermes_tool_turn.py",
+      "commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+      "path": "dev/hermes-user-kit/arm-tool-rehearsal/hermes_tool_turn.py",
+      "git_blob": "89baac206bab01bd7ad3834a26ba88aae8c23c5a"
+    },
+    {
+      "stage": "verified_unix_transport.py",
+      "commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+      "path": "dev/hermes-user-kit/arm-tool-rehearsal/verified_unix_transport.py",
+      "git_blob": "d498122e98e459dbe5ee15c1cbe6bb51b1c0b924"
+    },
+    {
+      "stage": "native_tool_evidence.py",
+      "commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+      "path": "dev/hermes-user-kit/arm-tool-rehearsal/native_tool_evidence.py",
+      "git_blob": "fa9167966cfecd6d949d2602806ace5864c0af8b"
+    },
+    {
+      "stage": "server_identity.py",
+      "commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+      "path": "dev/hermes-user-kit/server_identity.py",
+      "git_blob": "8760c85814d100de6fb0041aa320c4eac5ba5108"
+    },
+    {
+      "stage": "server_generation_witness.py",
+      "commit": "6bb56c221ce0989dc4b1e47ed421b1837f770f8f",
+      "path": "dev/hermes-user-kit/server_generation_witness.py",
+      "git_blob": "2194e78327344ce43f7bb95f9692801743eaa3c5"
+    },
+    {
+      "stage": "preboot_timeouts.py",
+      "commit": "842588c641e7ee489cdb59f831d2c00c01a494d5",
+      "path": "dev/m01/preboot/preboot_timeouts.py",
+      "git_blob": "7a588e71e5cdbac358ff7d05923c40865ca91363"
+    }
+  ],
+  "hardware_preflight_at_future_launch": {
+    "platform": "Oracle ARM aarch64",
+    "ordinary_uid_only": true,
+    "distinct_private_fixture": true,
+    "concurrent_model_processes_required": 0,
+    "minimum_available_ram_kib": 8000000,
+    "minimum_available_disk_kib": 8000000,
+    "active_service_coordination": "confirm M01 has no conflicting action",
+    "verify_after_exit": true
+  },
+  "runtime_pins": {
+    "hermes": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "python": "3.14.9",
+    "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+    "qwen_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "runtime_archive_sha256": "263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e"
+  },
+  "budget": {
+    "native_wire_limit": 2,
+    "tool_invocation_limit": 1,
+    "output_tokens": 192,
+    "verified_socket_timeout_seconds": 195,
+    "watchdog_seconds": 295,
+    "episode_budget_seconds": 660,
+    "supervisor_wall_timeout_seconds": 760,
+    "term_grace_seconds": 15
+  },
+  "preboot": "module compatibility check with no server, model, HTTP request or scratch modified on Oracle",
+  "raw_output": "preserve first exact output or failure with SHA before M06 independent score; then clean up and recheck"
+}

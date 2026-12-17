@@ -1,0 +1,84 @@
+{
+  "schema": "JARVIS-M02-NATIVE-PAIRED-TERMINAL/1",
+  "scope": "fictitious, no deployment, non-admin",
+  "preflight": "52786007da13ba2519d9e77814b88a78e949231c",
+  "holdout": "a0a31fc75a44d246dc838c08653139f30dad886d",
+  "order": [
+    "grouped",
+    "flat"
+  ],
+  "arms": {
+    "grouped": {
+      "arm": "grouped",
+      "terminal_utc": "2026-12-17T19:24:08.000Z",
+      "started_utc": "2026-12-17T19:20:15.000Z",
+      "exit_status": 0,
+      "wall_seconds": 233,
+      "independent_cleanup": {
+        "utc": "2026-12-17T19:24:11Z",
+        "models_remaining": 0,
+        "own_socket_exists": false,
+        "hermes_tracked_clean": true
+      },
+      "exact_capture": {
+        "commit": "dad9c70b750f87ee210a5003a1c863d91b5936a2",
+        "blob": "5b02e86b12ff897c2c4274db5e72819552b6a56a",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/dad9c70b750f87ee210a5003a1c863d91b5936a2/evidence/dot/m02-vitrail-20261217/grouped-native-capture.synthetic.json",
+        "sha256": "4ca19a6f4aba207550dd1a9deee613be48e17cb5cc1568ab17be9bae32286cf3"
+      },
+      "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+      "http_statuses": [
+        200,
+        200
+      ],
+      "native_tool_calls": 1,
+      "model_requests": 2,
+      "final_record_available": true,
+      "authority_granted": false,
+      "score": null,
+      "terminal_receipt": {
+        "commit": "550b4cecad6c32538818811cc13399c2d96a470d",
+        "blob": "3e8ffeeefe314b24c4634eecfc9849d2bc7652a1",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/550b4cecad6c32538818811cc13399c2d96a470d/evidence/dot/m02-vitrail-20261217/grouped-oracle-terminal.synthetic.json"
+      }
+    },
+    "flat": {
+      "arm": "flat",
+      "terminal_utc": "2026-12-17T19:28:21.000Z",
+      "started_utc": "2026-12-17T19:24:16.000Z",
+      "exit_status": 0,
+      "wall_seconds": 245,
+      "independent_cleanup": {
+        "utc": "2026-12-17T19:28:26Z",
+        "models_remaining": 0,
+        "own_socket_exists": false,
+        "hermes_tracked_clean": true
+      },
+      "exact_capture": {
+        "commit": "341d1347fce7ffccdceceb5500f27edbbe53d9a5",
+        "blob": "b67e0c1a056649ccd6e67e9425b3a5c103571778",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/341d1347fce7ffccdceceb5500f27edbbe53d9a5/evidence/dot/m02-vitrail-20261217/flat-native-capture.synthetic.json",
+        "sha256": "999a01b637ada9e9ac7b4b27cfca359360f5b1d73e30514125d20ae70fa39555"
+      },
+      "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+      "http_statuses": [
+        200,
+        200
+      ],
+      "native_tool_calls": 1,
+      "model_requests": 2,
+      "final_record_available": true,
+      "authority_granted": false,
+      "score": null,
+      "terminal_receipt": {
+        "commit": "60af9c066d032ea91da00d61a850d906e9199429",
+        "blob": "a91e70142710c4d090495b2c875aab6949dca708",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/60af9c066d032ea91da00d61a850d906e9199429/evidence/dot/m02-vitrail-20261217/flat-oracle-terminal.synthetic.json"
+      }
+    }
+  },
+  "third_arm": false,
+  "overlap": false,
+  "authority_granted": false,
+  "score": null
+}

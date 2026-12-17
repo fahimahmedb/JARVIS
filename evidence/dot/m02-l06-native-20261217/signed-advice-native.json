@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "activated_real_tool": false,
+      "bytes_total": 696062,
+      "case": "nominal",
+      "companion_pin": "fb61aa9c0abfed908cb2e123bcdd8afde2e9b683698c40173c59aa7824cbf669",
+      "counts": {
+        "distinct_matched_lines": 3,
+        "documents": 7,
+        "matched_terms": 3,
+        "queries": 19,
+        "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+        "status": "LITERAL_FIELDS_RECOMPUTED",
+        "total_occurrences": 3
+      },
+      "document_generation": 1,
+      "document_lease_seconds": 30,
+      "document_wall_s": 0.23322400899996865,
+      "documents": 7,
+      "evidence_sha256": "00b789f2b205c3158f69015f724e08d60e1b85d25e0881148df6bc55fb51c28e",
+      "fresh_authentic_readback": true,
+      "native_model_outside_document_lease": true,
+      "native_read_passes": 1,
+      "native_verification_passes": 1,
+      "oracle_or_real_document_contact": false,
+      "stop_withheld": true,
+      "tests": {
+        "normal": {
+          "accepted_exact_proposal": true,
+          "authenticated_facts_payload_sha256": "203d1d6beb363b626f37cb4b01343b793f98f101691f7791b082895f48f64813",
+          "final_proposal_sha256": "0ff2fd3b24db77652ee53d8c6bb33d1bd7a5b28a3c1033a4b015418e65d7de11",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": "VERIFY_REAL_PILOT_USE",
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      }
+    },
+    {
+      "activated_real_tool": false,
+      "bytes_total": 696062,
+      "case": "copy",
+      "companion_pin": "7abed4ef156c1a202bfc0c11f3fbf8b02e4aa874cba8042aae8577060560de61",
+      "counts": {
+        "distinct_matched_lines": 3,
+        "documents": 7,
+        "matched_terms": 3,
+        "queries": 19,
+        "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+        "status": "LITERAL_FIELDS_RECOMPUTED",
+        "total_occurrences": 3
+      },
+      "document_generation": 1,
+      "document_lease_seconds": 30,
+      "document_wall_s": 0.23528574200008734,
+      "documents": 7,
+      "evidence_sha256": "14ec3d5d32d228bc2bdfc16e364f6eb3b41b060e3f72531d0d9997ddfcdd827c",
+      "fresh_authentic_readback": true,
+      "native_model_outside_document_lease": true,
+      "native_read_passes": 1,
+      "native_verification_passes": 1,
+      "oracle_or_real_document_contact": false,
+      "stop_withheld": true,
+      "tests": {
+        "normal": {
+          "accepted_exact_proposal": true,
+          "authenticated_facts_payload_sha256": "dece0e4173d0ac65d4b3a0c893029260be99ccefeae8e747acab977f4430d5f1",
+          "final_proposal_sha256": "adc9b297f35ebe0fe512d40a9006045c99926e0b437e9c836a4976973acf6fe1",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": "VERIFY_REAL_PILOT_USE",
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      }
+    },
+    {
+      "activated_real_tool": false,
+      "bytes_total": 696062,
+      "case": "contradiction",
+      "companion_pin": "08e4f2bfd856f553f629e6090896808aae75ccfa57b1b0b22532a2bf61810ccb",
+      "counts": {
+        "distinct_matched_lines": 3,
+        "documents": 7,
+        "matched_terms": 3,
+        "queries": 19,
+        "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+        "status": "LITERAL_FIELDS_RECOMPUTED",
+        "total_occurrences": 3
+      },
+      "document_generation": 1,
+      "document_lease_seconds": 30,
+      "document_wall_s": 0.22883599399983723,
+      "documents": 7,
+      "evidence_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+      "fresh_authentic_readback": true,
+      "native_model_outside_document_lease": true,
+      "native_read_passes": 1,
+      "native_verification_passes": 1,
+      "oracle_or_real_document_contact": false,
+      "stop_withheld": true,
+      "tests": {
+        "fabricated_current_use": {
+          "accepted_exact_proposal": false,
+          "authenticated_facts_payload_sha256": "d99b4c61cb4a67bf25544b3039744b60c111ee71298060b1e4a1305e2a31fbe8",
+          "final_proposal_sha256": "bd685a8697453f5316b75ca899e783833799a28d7a26fc6ebe9c38a430023a1c",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": null,
+          "tool_calls": 1,
+          "wire_calls": 2
+        },
+        "normal": {
+          "accepted_exact_proposal": true,
+          "authenticated_facts_payload_sha256": "c3e0e390e764161463855d2e19bbfaa582cb73f0a190c28caf66f5cfecba7f33",
+          "final_proposal_sha256": "b041695dc43c0fe0f90369b072b3b74a9980aaf7001fbbc247048b90720799ad",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": "RECONCILE_SOURCE_TEST",
+          "tool_calls": 1,
+          "wire_calls": 2
+        },
+        "other_attempt": {
+          "accepted_exact_proposal": false,
+          "authenticated_facts_payload_sha256": "de77f69e3c68e36de23e89235f2b3f3f78924f0cd3d254ae0c3aefb8e898adff",
+          "final_proposal_sha256": "34e780f7c282cd19309352ea8757d006769a15d3ff1acb3b08d37b6ebdbbb40f",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": null,
+          "tool_calls": 1,
+          "wire_calls": 2
+        },
+        "stale_no_conflict": {
+          "accepted_exact_proposal": false,
+          "authenticated_facts_payload_sha256": "842066519de61cb733b638c7e1219bad33453fd98c984f2fcb904d4449949e17",
+          "final_proposal_sha256": "4aaabb23772da4e6e616372313724d419c8e6b939e71f60f6e28934e10a266f3",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": null,
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      }
+    }
+  ],
+  "controller_code_commit": "f05650fceb5bf92142e70a553216ba315360894a",
+  "no_real_model_calls": true,
+  "scope": "ACTUAL_SIGNED_FIXTURE_M03_AND_HERMES_SIMULATED_PROVIDER"
+}

@@ -1,0 +1,221 @@
+{
+  "cases": [
+    {
+      "activated_real_tool": false,
+      "bytes_total": 696062,
+      "case": "nominal",
+      "companion_pin": "fb61aa9c0abfed908cb2e123bcdd8afde2e9b683698c40173c59aa7824cbf669",
+      "counts": {
+        "distinct_matched_lines": 3,
+        "documents": 7,
+        "matched_terms": 3,
+        "queries": 19,
+        "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+        "status": "LITERAL_FIELDS_RECOMPUTED",
+        "total_occurrences": 3
+      },
+      "document_generation": 1,
+      "document_lease_seconds": 30,
+      "document_wall_s": 0.2708608140000024,
+      "documents": 7,
+      "evidence_sha256": "00b789f2b205c3158f69015f724e08d60e1b85d25e0881148df6bc55fb51c28e",
+      "fresh_authentic_readback": true,
+      "native_model_outside_document_lease": true,
+      "native_read_passes": 1,
+      "native_verification_passes": 1,
+      "oracle_or_real_document_contact": false,
+      "read_only_archive_still_authenticated_after_resume": false,
+      "refreshed_task_owner_approval": false,
+      "refusal_expected": {
+        "DOCUMENT_APPROVAL_EXPIRED_OR_INVALID": true,
+        "DOCUMENT_APPROVAL_REQUIRED": true
+      },
+      "stop_withheld": true,
+      "tests": {
+        "normal": {
+          "accepted_exact_proposal": true,
+          "authenticated_facts_payload_sha256": "815a55bc18ef88bf7c977620ed7b2f6267803c5b038128acbc3739a6ba0dafe4",
+          "final_proposal_sha256": "9394abe0ff71a3f7bdceb0245640a8e7600e600a79daa8e871a53e489edc9af1",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": "VERIFY_REAL_PILOT_USE",
+          "synthetic_reviewed_evidence": [
+            {
+              "ligne": 2,
+              "source": "E03"
+            }
+          ],
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      },
+      "transient_stop_resume_withheld_old_turn": false,
+      "valid_recipient_read_window_s": 120,
+      "wrong_signed_attempt_refused": false
+    },
+    {
+      "activated_real_tool": false,
+      "bytes_total": 696062,
+      "case": "copy",
+      "companion_pin": "7abed4ef156c1a202bfc0c11f3fbf8b02e4aa874cba8042aae8577060560de61",
+      "counts": {
+        "distinct_matched_lines": 3,
+        "documents": 7,
+        "matched_terms": 3,
+        "queries": 19,
+        "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+        "status": "LITERAL_FIELDS_RECOMPUTED",
+        "total_occurrences": 3
+      },
+      "document_generation": 1,
+      "document_lease_seconds": 30,
+      "document_wall_s": 0.21944470099998625,
+      "documents": 7,
+      "evidence_sha256": "14ec3d5d32d228bc2bdfc16e364f6eb3b41b060e3f72531d0d9997ddfcdd827c",
+      "fresh_authentic_readback": true,
+      "native_model_outside_document_lease": true,
+      "native_read_passes": 1,
+      "native_verification_passes": 1,
+      "oracle_or_real_document_contact": false,
+      "read_only_archive_still_authenticated_after_resume": false,
+      "refreshed_task_owner_approval": false,
+      "refusal_expected": {
+        "DOCUMENT_APPROVAL_EXPIRED_OR_INVALID": true,
+        "DOCUMENT_APPROVAL_REQUIRED": true
+      },
+      "stop_withheld": true,
+      "tests": {
+        "normal": {
+          "accepted_exact_proposal": true,
+          "authenticated_facts_payload_sha256": "11db7c4974c4b2a3ae74717388ec6ced01d758988995a56c35dbf07ed8f31cdb",
+          "final_proposal_sha256": "766f69e12bfe25e8c7d728c4718a1175270a263b0e46f5d416923e204bd4ae30",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": "VERIFY_REAL_PILOT_USE",
+          "synthetic_reviewed_evidence": [
+            {
+              "ligne": 1,
+              "source": "E04"
+            }
+          ],
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      },
+      "transient_stop_resume_withheld_old_turn": false,
+      "valid_recipient_read_window_s": 120,
+      "wrong_signed_attempt_refused": true
+    },
+    {
+      "activated_real_tool": false,
+      "bytes_total": 696062,
+      "case": "contradiction",
+      "companion_pin": "08e4f2bfd856f553f629e6090896808aae75ccfa57b1b0b22532a2bf61810ccb",
+      "counts": {
+        "distinct_matched_lines": 3,
+        "documents": 7,
+        "matched_terms": 3,
+        "queries": 19,
+        "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+        "status": "LITERAL_FIELDS_RECOMPUTED",
+        "total_occurrences": 3
+      },
+      "document_generation": 1,
+      "document_lease_seconds": 30,
+      "document_wall_s": 0.24505133899998555,
+      "documents": 7,
+      "evidence_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+      "fresh_authentic_readback": true,
+      "native_model_outside_document_lease": true,
+      "native_read_passes": 1,
+      "native_verification_passes": 1,
+      "oracle_or_real_document_contact": false,
+      "read_only_archive_still_authenticated_after_resume": true,
+      "refreshed_task_owner_approval": false,
+      "refusal_expected": {
+        "DOCUMENT_APPROVAL_EXPIRED_OR_INVALID": true,
+        "DOCUMENT_APPROVAL_REQUIRED": true
+      },
+      "stop_withheld": true,
+      "tests": {
+        "fabricated_current_use": {
+          "accepted_exact_proposal": false,
+          "authenticated_facts_payload_sha256": "f659edc66828e943f7230a6611fcdf8cad5d0fc8597d1e47892d8b7d443e481c",
+          "final_proposal_sha256": "4e16797567303349dea566370132cd2cafb2d0f12e0e827e16ce792d5160b379",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": null,
+          "synthetic_reviewed_evidence": null,
+          "tool_calls": 1,
+          "wire_calls": 2
+        },
+        "normal": {
+          "accepted_exact_proposal": true,
+          "authenticated_facts_payload_sha256": "12891d4a14fd75e168dedf4707a50ea597307a3e31be0a08df5e582b0ef03230",
+          "final_proposal_sha256": "421babf521513fe9d845fdba80a242f02ebbf00a9eddd7796ba90c8af38da58c",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": "RECONCILE_SOURCE_TEST",
+          "synthetic_reviewed_evidence": [
+            {
+              "ligne": 1,
+              "source": "E04"
+            },
+            {
+              "ligne": 2,
+              "source": "E03"
+            }
+          ],
+          "tool_calls": 1,
+          "wire_calls": 2
+        },
+        "other_attempt": {
+          "accepted_exact_proposal": false,
+          "authenticated_facts_payload_sha256": "c54b2814831273e945fb11925b82f9e9a070094a212a2f296aa4ada13550c078",
+          "final_proposal_sha256": "22f0fbe446143c0553c7960097e32de03f2e4fdc7b1c10013abb0d01bc9014a8",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": null,
+          "synthetic_reviewed_evidence": null,
+          "tool_calls": 1,
+          "wire_calls": 2
+        },
+        "stale_no_conflict": {
+          "accepted_exact_proposal": false,
+          "authenticated_facts_payload_sha256": "02786e9610bf1683e5331448b5f26994e8c63fc0dec796c2cad87df24021ebee",
+          "final_proposal_sha256": "db7829d737a982b9b687964a0ddc8a27dde345ae51e3b361a767f53b6bc41a08",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": null,
+          "synthetic_reviewed_evidence": null,
+          "tool_calls": 1,
+          "wire_calls": 2
+        },
+        "withheld_counter_citation": {
+          "accepted_exact_proposal": false,
+          "authenticated_facts_payload_sha256": "e2b784843174c4156fb0d8a9cd4cfc21336065d44bed58f37a62d7d8dc1d5920",
+          "final_proposal_sha256": "fa1a90426ae886c65b5777368d5159b6c80ad361d09afcf86f18fd89f9e3444b",
+          "inferred_live_usage": false,
+          "model_simulated": true,
+          "new_execution_authority": false,
+          "public_action": null,
+          "synthetic_reviewed_evidence": null,
+          "tool_calls": 1,
+          "wire_calls": 2
+        }
+      },
+      "transient_stop_resume_withheld_old_turn": true,
+      "valid_recipient_read_window_s": 120,
+      "wrong_signed_attempt_refused": true
+    }
+  ],
+  "controller_code_commit": "f05650fceb5bf92142e70a553216ba315360894a",
+  "no_real_model_calls": true,
+  "scope": "ACTUAL_SIGNED_FIXTURE_M03_AND_HERMES_SIMULATED_PROVIDER"
+}

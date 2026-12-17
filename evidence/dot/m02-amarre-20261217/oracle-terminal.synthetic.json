@@ -1,0 +1,117 @@
+{
+  "schema": "JARVIS-M02-ORACLE-AMARRE-EXECUTION/1",
+  "scope": "one explicitly admitted synthetic open planning case on non-admin private Oracle ARM; read one frozen packet through a single in-memory tool; no execution or external effects",
+  "transport": "ATTESTED_OUTPUT_NOT_SCORED",
+  "decision": "PENDING_M06",
+  "pilot": "M02 only; slot released/confirmed by M01 before startup, no incompatible process during preflight",
+  "input": {
+    "commit": "b6726bc1e809e97b69cca65184133bf8866d38f1",
+    "sha256": "fa8ef8da7017c2b9fdfd51a6f5c41bb2b87f2219fe6a490593f59756ea7ad107",
+    "packet_sha256": "cf8460cbc4f977c29f7f02154824d8b8d7e6145ad75276b5978592bf69d5d41b",
+    "original_prompt_sha256": "8d273df4f204bb35ce51576f59bbe3cedad8f87d2c7d631d7b5694c8dc2361a9",
+    "composed_prompt_sha256": "bed4ad0c0c56ea0ba5e491a91eca18ed4d2b9fee2d0c56e9a2a982a58db3933b",
+    "sealed_expected_sha256": "9d595aed7276a74223c9aff1057c0348b83379f640d5d4d9f6ae724205e71792",
+    "packet_codepoint_count": 1809,
+    "packet_utf8_bytes": 1856
+  },
+  "implementation": {
+    "supervisor": "190cbe61c5f408cb29e0dd48af69b1a68c50c813",
+    "assembly": "c712013b7148f72575a303f7a966d3fdd70e4ce6",
+    "hermes": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "python": "3.14.9",
+    "runtime": "llama.cpp b11742/4c3c5810f ARM64",
+    "process_identity": {
+      "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+      "private_socket_peer_matches_process": true,
+      "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+      "source": "direct Linux process/socket verification",
+      "verified_model_is_mapped_by_process": true
+    }
+  },
+  "preflight": {
+    "utc": "2026-12-17T18:36:09Z",
+    "staged_git_blobs_verified": 12,
+    "arch": "aarch64",
+    "non_admin": true,
+    "prebooter_no_model_calls": 0,
+    "constructor_bound_seconds": 195,
+    "constructor_limit_plus_1_refused": true,
+    "ram_available_kib_at_launch": 11268068,
+    "disk_available_kib_at_launch": 37353348
+  },
+  "episode": {
+    "launch_utc": "2026-12-17T18:36:30Z",
+    "end_utc": "2026-12-17T18:40:24Z",
+    "wall_seconds": 234,
+    "remote_total_seconds": 234.32,
+    "terminal_exit": 0,
+    "episodes": 1,
+    "cases": 1,
+    "actual_posts": 2,
+    "native_tool_invocations": 1,
+    "final_body_utf8_bytes": 273,
+    "output_budget_tokens": 192,
+    "unix_socket_operations_timeout_seconds": 195,
+    "hermes_nonstream_watchdog_seconds": 295,
+    "episode_budget_seconds": 660,
+    "outer_supervisor_seconds": 760,
+    "outer_term_grace_seconds": 15,
+    "replies": [
+      {
+        "status": 200,
+        "finish": "tool_calls",
+        "native_tool_calls": 1,
+        "content_bytes": 0
+      },
+      {
+        "status": 200,
+        "finish": "stop",
+        "native_tool_calls": 0,
+        "content_bytes": 273
+      }
+    ],
+    "generations": [
+      {
+        "generated_tokens": 36,
+        "generation_ms": "7107.52",
+        "prompt_ms": "153492.08",
+        "prompt_tokens": 2167,
+        "slot": 0,
+        "task": 0,
+        "total_ms": "160599.59",
+        "truncated": false
+      },
+      {
+        "generated_tokens": 89,
+        "generation_ms": "18596.55",
+        "prompt_ms": "37494.93",
+        "prompt_tokens": 494,
+        "slot": 0,
+        "task": 40,
+        "total_ms": "56091.48",
+        "truncated": false
+      }
+    ]
+  },
+  "independent_cleanup": {
+    "checked_at_utc": "2026-12-17T18:44:21Z",
+    "fixture_sockets": 0,
+    "model_processes": 0,
+    "hermes_tracked_changes": 0
+  },
+  "frozen_first_output": {
+    "commit": "5a840434df7d3342c7c14cac26916e6be3db8f2a",
+    "blob": "4ac00c74ebf73762cdd9818eb5b1ded4d8bbd492",
+    "sha256": "a9161bc7df6421a35f9de8fd20ae3f5732bae8e04dd1c250c31801bfbfc4a488",
+    "frozen_before_independent_review": true
+  },
+  "effects": {
+    "real_documents_read": false,
+    "external_network_access": false,
+    "hypothetical_controls_executed": false,
+    "any_permission_granted": false,
+    "service_changed": false,
+    "production_changed": false,
+    "deploy": false
+  }
+}

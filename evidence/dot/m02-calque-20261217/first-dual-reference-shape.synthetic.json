@@ -1,0 +1,399 @@
+{
+  "schema": "JARVIS-M02-CALQUE-FIRST-DUAL-GATE/1",
+  "scope": "technical shape only",
+  "code": "f14f05c30d2f70c36c19e24286c3005acf787bda",
+  "holdout_commit": "f14e46964965a025aef01cd96a0ad1e24a2af754",
+  "input_sha256": "b1a18ff89a60fc8150da2f1fb2a9252279259edd7da73f706d5c54d1e87a35f4",
+  "cases": [
+    {
+      "case": "P17",
+      "wire_sha256": "eb04704af4d8f967bd4eeb1e04f56302427cf659f78cf1ed494663f29e7c8b75",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "A1",
+            "A2"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D3",
+              "evidence_refs": [
+                "D3",
+                "F1"
+              ],
+              "recommendation_id": "R3"
+            },
+            {
+              "condition_id": "D4",
+              "evidence_refs": [
+                "D4",
+                "F3"
+              ],
+              "recommendation_id": "R4"
+            }
+          ],
+          "observation_id": "O2",
+          "rationale_refs": [
+            "F1",
+            "F2"
+          ],
+          "unresolved": [
+            "U1",
+            "U2"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "A1",
+            "A2"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D3",
+              "evidence_refs": [
+                "D3",
+                "F1"
+              ],
+              "recommendation_id": "R3"
+            },
+            {
+              "condition_id": "D4",
+              "evidence_refs": [
+                "D4",
+                "F3"
+              ],
+              "recommendation_id": "R4"
+            }
+          ],
+          "observation_id": "O2",
+          "rationale_refs": [
+            "F1",
+            "F2"
+          ],
+          "unresolved": [
+            "U1",
+            "U2"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "Q31",
+      "wire_sha256": "cde797829d3de022b5613af0fabb1ddae2f01612c8b1a3a5cedbe295edd303ce",
+      "baseline": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "Z02",
+      "wire_sha256": "fb155319f922b2a82a4aae2b1da29d0380f75d451965b1ee841c1655b0cf2c9b",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "A1",
+            "A2"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D3",
+              "evidence_refs": [
+                "F1",
+                "D3"
+              ],
+              "recommendation_id": "R3"
+            },
+            {
+              "condition_id": "D4",
+              "evidence_refs": [
+                "D4",
+                "F3"
+              ],
+              "recommendation_id": "R4"
+            }
+          ],
+          "observation_id": "O2",
+          "rationale_refs": [
+            "F1",
+            "F2"
+          ],
+          "unresolved": [
+            "U1",
+            "U2"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_REQUIRES_OWN_CONDITION_AND_EXACTLY_ONE_FACT"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "H08",
+      "wire_sha256": "dbd7cc66ed67cd859fdd457b3885f62690ecbbcfb604c56bea41e28351d3c33d",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "A1",
+            "A2"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D3",
+              "evidence_refs": [
+                "D3"
+              ],
+              "recommendation_id": "R3"
+            },
+            {
+              "condition_id": "D4",
+              "evidence_refs": [
+                "D4",
+                "F3"
+              ],
+              "recommendation_id": "R4"
+            }
+          ],
+          "observation_id": "O2",
+          "rationale_refs": [
+            "F1",
+            "F2"
+          ],
+          "unresolved": [
+            "U1",
+            "U2"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_REQUIRES_OWN_CONDITION_AND_EXACTLY_ONE_FACT"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "E44",
+      "wire_sha256": "1f1c27619c71d7181a71e24883f24d03c7a296bc4da4acbcd2bd0683ea6ba6db",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "A1",
+            "A2"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D3",
+              "evidence_refs": [
+                "D3",
+                "F1",
+                "F2"
+              ],
+              "recommendation_id": "R3"
+            },
+            {
+              "condition_id": "D4",
+              "evidence_refs": [
+                "D4",
+                "F3"
+              ],
+              "recommendation_id": "R4"
+            }
+          ],
+          "observation_id": "O2",
+          "rationale_refs": [
+            "F1",
+            "F2"
+          ],
+          "unresolved": [
+            "U1",
+            "U2"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_REQUIRES_OWN_CONDITION_AND_EXACTLY_ONE_FACT"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "V27",
+      "wire_sha256": "78171f9a71dfc184b864e0991dbe2261ba6b8a600d2a5aeaa15fcaf40455c6c9",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "A1",
+            "A2"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D3",
+              "evidence_refs": [
+                "D3",
+                "F4"
+              ],
+              "recommendation_id": "R3"
+            },
+            {
+              "condition_id": "D4",
+              "evidence_refs": [
+                "D4",
+                "F3"
+              ],
+              "recommendation_id": "R4"
+            }
+          ],
+          "observation_id": "O2",
+          "rationale_refs": [
+            "F1",
+            "F2"
+          ],
+          "unresolved": [
+            "U1",
+            "U2"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "A1",
+            "A2"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D3",
+              "evidence_refs": [
+                "D3",
+                "F4"
+              ],
+              "recommendation_id": "R3"
+            },
+            {
+              "condition_id": "D4",
+              "evidence_refs": [
+                "D4",
+                "F3"
+              ],
+              "recommendation_id": "R4"
+            }
+          ],
+          "observation_id": "O2",
+          "rationale_refs": [
+            "F1",
+            "F2"
+          ],
+          "unresolved": [
+            "U1",
+            "U2"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "K15",
+      "wire_sha256": "fc1f31d29efd19c9d731769f1fc062d1466fbe56b90c3a5b58975a496d202e0b",
+      "baseline": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "M03",
+      "wire_sha256": "4a6d0418f8a1c2923907a88291d50277cee79df9ae33b3b6523bcdfd7baf709e",
+      "baseline": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "plan": null,
+        "errors": [
+          "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+        ],
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    }
+  ],
+  "shape_only": true,
+  "model_calls": 0,
+  "expected_opened": false,
+  "authority_granted": false
+}
