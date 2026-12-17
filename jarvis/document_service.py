@@ -92,10 +92,10 @@ def _event(store, task, kind):
     return records[0]["seq"], value
 
 
-def _review_matches(row):
+def _anchored_review(row):
     receipt = row["review"]
     expected = row["expected"]
-    need(receipt["status"] == "DEV_TEXT_REVIEWED" and receipt["all_cited"] is True
+    need(receipt["status"] == "DEV_TEXT_REVIEWED"
          and receipt["authority_granted"] is False and receipt["claim"] == "UNKNOWN"
          and receipt["task_finish"] == "NOT_EXECUTED", "D04_REVIEW_NOT_COMPLETE")
     need(m06.check_review(receipt, handoff=row["handoff"],
@@ -103,6 +103,103 @@ def _review_matches(row):
     need(_hash({k: v for k, v in receipt.items() if k != "review_sha256"}) == row["review_sha256"],
          "D04_REVIEW_DIGEST")
     need(canonical({k: receipt[k] for k in m06.ANCHOR}) == canonical(expected), "D04_REVIEW_WRONG_ATTEMPT")
+
+
+def _review_matches(row):
+    _anchored_review(row)
+    need(row["review"]["all_cited"] is True, "D04_REVIEW_NOT_COMPLETE")
+
+
+_NEGATIVE_EVENT = "D04_LITERAL_ABSENCE_REVIEWED"
+_NEGATIVE_REASON = "D04_LITERAL_ABSENCE_REVIEWED_NO_FINISH"
+_NEGATIVE_SCHEMA = "JARVIS-M03-D04-LITERAL-ABSENCE/1"
+
+
+def _negative_report(reviewed, wires, *, origin, queue_contract):
+    """Distinguish a covered negative from missing or unquoted evidence."""
+    _anchored_review(reviewed)
+    r, h = reviewed["review"], reviewed["handoff"]
+    paths = r["paths"]
+    need(r["all_cited"] is False and type(paths) is list and paths
+         and {p["path"] for p in paths} == wires.keys(), "D04_NEGATIVE_COVERAGE")
+    scopes, terms = [], 0
+    for p in paths:
+        raw = wires[p["path"]]
+        need(p["review_status"] == "NO_LITERAL_MATCH" and p["citation_sha256"] is None
+             and digest(raw) == p["raw_wire_sha256"], "D04_NEGATIVE_WIRE")
+        w = strict_json(raw.decode("utf-8"))
+        searches = w["searches"]
+        need(w["commit"] == h["commit"] and w["path"] == p["path"]
+             and w["source_blob"] == p["blob"] and w["source_sha256"] == p["source_sha256"]
+             and w["controller_coverage"] == "COMPLETE_VERIFIED"
+             and _hash(w) == p["wire_sha256"] and type(searches) is list and searches
+             and all(v["matches"] == [] and type(v["matching_lines"]) is int and v["matching_lines"] == 0
+                     and v["omitted"] == v["shown"] == 0 for v in searches), "D04_NEGATIVE_NOT_EMPTY")
+        terms += len(searches)
+        # Keep the exact covered request/source/wire identity without revealing
+        # names, literal terms, excerpts, or implementation arguments.
+        scopes.append({k: p[k] for k in ("blob", "source_sha256", "path_request_sha256",
+                                         "raw_wire_sha256", "profiled_text_sha256")})
+    body = dict(schema=_NEGATIVE_SCHEMA, status="DEV_REQUESTED_LITERALS_ABSENT",
+                task_id=r["task_id"], project=r["project"], source_commit=h["commit"], attempt_id=r["attempt_id"],
+                generation=r["generation"], request_digest=r["request_digest"],
+                objective_version=r["objective_version"], envelope_sha256=r["envelope_sha256"],
+                profiled_fence_sha256=r["profiled_fence_sha256"], review_sha256=r["review_sha256"],
+                observations_sha256=r["observations_sha256"], scope_sha256=_hash(scopes),
+                origin_sha256=_hash(origin), queue_contract_sha256=queue_contract,
+                paths=len(paths), literals_checked=terms, matched_lines=0,
+                authority_granted=False, citations=0, task_finish="NOT_EXECUTED", live_mission_finish="NOT_EXECUTED",
+                semantic_claim="UNKNOWN", no_retry=True)
+    return dict(body, report_sha256=_hash(body))
+
+
+def read_negative_observation(store, task_id, *, expected_report_sha256):
+    """Read an expurgated historical result with an independent controller pin.
+
+    It is not a successful Store receipt, authority, freshness, or release of
+    the current attempt. The caller does the ordinary live release checks.
+    """
+    need(hex_value(HEX64, expected_report_sha256), "D04_NEGATIVE_EXTERNAL_PIN_REQUIRED")
+    store._scope_file_guard()
+    store.db.execute("BEGIN")
+    try:
+        row = store.db.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
+        need(row is not None and row["status"] == "BLOCK" and row["reason"] == _NEGATIVE_REASON
+             and row["generation"] == row["attempts"] == 1
+             and row["owner"] is None and row["lease_until"] is None
+             and store.db.execute("SELECT 1 FROM receipts WHERE task_id=?", (task_id,)).fetchone() is None,
+             "D04_NEGATIVE_NOT_TERMINAL")
+        order = [_event(store,task_id,kind) for kind in (_D04_ATTEMPT,_D04_BOUND,_NEGATIVE_EVENT,"BLOCK")]
+        need([seq for seq,_ in order] == sorted(seq for seq,_ in order), "D04_NEGATIVE_EVENT_ORDER")
+        intent,binding,wrapped,terminal = (v for _,v in order)
+        need(type(wrapped) is dict and wrapped.keys()=={"result"}, "D04_NEGATIVE_EVENT_ENCODING")
+        result = wrapped["result"]
+        origin = store.provenance(task_id)
+        queued = store._fixture_queue_contract(row)
+        need(type(origin) is dict and origin.get("commit") == result["source_commit"]
+             and origin.get("source_sha") == row["source_sha"] and _hash(origin) == result["origin_sha256"]
+             and queued == result["queue_contract_sha256"], "D04_NEGATIVE_ORIGIN_MISMATCH")
+        need(result["schema"] == _NEGATIVE_SCHEMA and result["status"] == "DEV_REQUESTED_LITERALS_ABSENT"
+             and result["task_id"] == task_id == binding["id"]
+             and result["project"] == row["project"] == intent["project"]
+             and result["attempt_id"] == intent["attempt_id"] == binding["attempt_id"]
+             and result["profiled_fence_sha256"] == binding["profiled_fence_sha256"]
+             and result["envelope_sha256"] == binding["envelope_sha256"]
+             and result["objective_version"] == binding["objective_version"]
+             and result["matched_lines"] == result["citations"] == 0
+             and result["authority_granted"] is False and result["semantic_claim"] == "UNKNOWN"
+             and result["task_finish"] == result["live_mission_finish"] == "NOT_EXECUTED"
+             and result["no_retry"] is True and result["generation"] == intent["generation"] == 1
+             and terminal == {"reason":_NEGATIVE_REASON,"generation":1}
+             and result["report_sha256"] == expected_report_sha256
+             and _hash({k:v for k,v in result.items() if k != "report_sha256"}) == expected_report_sha256,
+             "D04_NEGATIVE_READBACK_MISMATCH")
+        store._scope_file_guard()
+        return result
+    except (ValueError,TypeError,KeyError,AttributeError) as exc:
+        raise Refusal("D04_NEGATIVE_READBACK_INVALID") from exc
+    finally:
+        store.db.execute("ROLLBACK")
 
 
 def _anchor(intent, binding, reviewed, rendered, origin, evidence, *, queue_contract=None, catalog=()):
@@ -229,6 +326,17 @@ def run_fixture_cycle(supervisor, mission):
                                _service=attempt)
     result = {"admission": {"status": "EXISTING_WORK", "task_id": mission.task_id},
               "execution": execution, "document_observation": attempt.detail}
+    if execution["status"] == "BLOCK" and execution.get("reason") == _NEGATIVE_REASON:
+        try:
+            negative = read_negative_observation(store, mission.task_id,
+                                                 expected_report_sha256=attempt.negative["report_sha256"])
+            attempt.check_release(terminal_event="BLOCK")
+        except (Refusal, ValueError, OSError, TypeError, KeyError):
+            result["document_observation"] = {
+                "status": "DEV_NEGATIVE_WITHHELD", "stage": "READBACK",
+                "authority_granted": False, "live_mission_finish": "NOT_EXECUTED"}
+            return result
+        result["document_observation"] = negative
     if execution["status"] == "DONE_VERIFIED":
         # No raw view in the result until the original transaction has committed
         # and a separate read has matched the controller's retained anchor.
@@ -269,6 +377,7 @@ class _Attempt:
         self.brief = None
         self.brief_markup = None
         self.archive = None
+        self.negative = None
 
     def ready(self, store, owner, task):
         need(store is self.store and self.admission.expected_owner == owner
@@ -331,6 +440,13 @@ class _Attempt:
                             current=self.current, expected=self.expected.copy())
         pin = _hash({k: v for k, v in review.items() if k != "review_sha256"})
         self.reviewed = dict(expected=self.expected, handoff=handoff, review=review, review_sha256=pin)
+        decisions = review.get("paths")
+        if type(decisions) is list and decisions and all(p["review_status"] == "NO_LITERAL_MATCH"
+                                                          for p in decisions):
+            self.negative = _negative_report(self.reviewed, wires, origin=dict(self.admission.origin),
+                                             queue_contract=self.queue_contract if self.mission.require_queued else None)
+            self.current()
+            return None
         _review_matches(self.reviewed)
         self.current()
         # Persist the independent decision before allowing the M05 preview.
@@ -430,6 +546,17 @@ class _Attempt:
     def consume(self, lease):
         try:
             proposal = self._observe(lease)
+            if self.negative is not None:
+                # A covered negative is not a success or a second executable
+                # route: preserve it in a separate event and block automatic
+                # retry before the original scope/lease can be lost.
+                with self.store.tx():
+                    self.assert_locked(self.store, lease, before_review=True)
+                    row = self.store._active(lease, time.time())
+                    need(self.store._fixture_queue_contract(row) == self.negative["queue_contract_sha256"],
+                         "D04_NEGATIVE_QUEUE_CONTRACT_CHANGED")
+                    self.store.event(_NEGATIVE_EVENT, lease["id"], result=self.negative)
+                    return self.store._terminal(row,"BLOCK",_NEGATIVE_REASON)
             completed = self.store.finish(lease, proposal, _reviewed=self)
             if completed["status"] != "DONE_VERIFIED":
                 self.detail["status"] = "LOCAL_CHECK_FAILED"
@@ -451,13 +578,14 @@ class _Attempt:
                 row = self.store._active(lease, time.time())
                 return self.store._terminal(row, "BLOCK", reason)
 
-    def check_release(self):
+    def check_release(self, *, terminal_event="DONE_VERIFIED"):
         # The lease is over. Only release the frozen preview to this caller if
         # its authorization and HEAD are still current, with no intervening STOP.
         # This is not a distributed/OS fence and never authorizes fresh reads.
         self.admission.assert_authority()
         db = self.store.db
-        seq, _ = _event(self.store, self.mission.task_id, "DONE_VERIFIED")
+        need(terminal_event in {"DONE_VERIFIED","BLOCK"}, "D04_RELEASE_EVENT")
+        seq, _ = _event(self.store, self.mission.task_id, terminal_event)
         row = db.execute("SELECT c.stopped,p.stopped FROM control c CROSS JOIN projects p "
                          "WHERE c.id=1 AND p.id=?", (self.mission.project,)).fetchone()
         need(row is not None and tuple(row) == (0, 0), "D04_RELEASE_STOPPED")

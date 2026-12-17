@@ -310,6 +310,26 @@ class Store:
         except (ValueError,TypeError,KeyError) as exc:
             raise Refusal("ORIGIN_EVIDENCE_INVARIANT_FAILURE") from exc
 
+    def _quarantine_legacy_stop_locked(self, where="", args=(), *, running_only=False):
+        """A retained legacy STOP marker is evidence, not permission to retry.
+
+        Only call from the resume/claim writer transaction. Merely opening,
+        reviewing or backing up an older Store must not mutate it.
+        """
+        if not self.db.in_transaction:
+            raise Refusal("LEGACY_STOP_RECONCILIATION_REQUIRES_TRANSACTION")
+        if running_only:
+            where += " AND EXISTS (SELECT 1 FROM projects p WHERE p.id=tasks.project AND p.stopped=0)"
+        rows = self.db.execute(
+            "SELECT id,generation FROM tasks WHERE status='PENDING' AND reason='STOP_REVOKED'"
+            + where + " ORDER BY project,id", args).fetchall()
+        for row in rows:
+            self.db.execute("UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, "
+                            "generation=generation+1, reason='STOP_EFFECT_OUTCOME_UNKNOWN' WHERE id=?",
+                            (row["id"],))
+            self.event("BLOCK", row["id"], reason="STOP_EFFECT_OUTCOME_UNKNOWN",
+                       generation=row["generation"]+1, reconciled_marker="STOP_REVOKED")
+
     def stop(self, project=None, value=True):
         with self.tx():
             if project is None:
@@ -324,6 +344,11 @@ class Store:
                 # A lease may already have produced an external effect without a durable receipt.
                 # Quarantine it; RESUME must not automatically retry an ambiguous effect.
                 self.db.execute("UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_EFFECT_OUTCOME_UNKNOWN' WHERE status='LEASED'" + where, args)
+            else:
+                # A database stopped by an older worker can retain PENDING
+                # tasks whose outcome is unknown. Block these before making
+                # any resumed work visible to concurrent workers.
+                self._quarantine_legacy_stop_locked(where, args)
             self.event("STOP" if value else "RESUME", project=project)
 
     def unpark(self, capability):
@@ -425,6 +450,11 @@ class Store:
             # Generic polling cannot reap or repurpose controlled work.
             generic_exclusion = local_exclusion if _fixture_queue_sha256 is None else ""
             generic_scope = held if _fixture_queue_sha256 is None else ()
+            # The old controller might have resumed before this upgrade.
+            # Do not let selection or capability parking erase the marker;
+            # ordinary scoped workers still cannot touch the held catalog.
+            self._quarantine_legacy_stop_locked(project_where+generic_exclusion,
+                                                selection_args+generic_scope, running_only=True)
             expired = self.db.execute("SELECT id,attempts,generation,reason FROM tasks "
                 "WHERE status='LEASED' AND lease_until<=?"+project_where+generic_exclusion,
                 (now,)+selection_args+generic_scope).fetchall()
@@ -462,7 +492,8 @@ class Store:
             queue_args = identity if _fixture_queue_sha256 is None else identity+(_required_task_id,)
             row = self.db.execute("""
                 SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
-                WHERE t.status='PENDING' AND p.stopped=0
+WHERE t.status='PENDING' AND p.stopped=0
+                  AND COALESCE(t.reason,'') != 'STOP_REVOKED'
             """+selection_where+" AND "+queue_where+" ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1",
                                   selection_args+queue_args).fetchone()
             # This is compare-and-claim, not an override of the fair selector.

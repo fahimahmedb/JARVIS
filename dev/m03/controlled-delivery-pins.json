@@ -1,0 +1,46 @@
+{
+  "schema": "JARVIS-M03-COMPOSED-CODE/1",
+  "base": "140a8675c4dabe33fc54e55e479613f9bb9f902d",
+  "files": [
+    {
+      "path": "jarvis/document_service.py",
+      "ref": "36756beec3f1f19f6cc8006ba260eadd5b8d9761",
+      "sha": "1a974b9c65303cacc5f415bbbfc355e95e710719"
+    },
+    {
+      "path": "tests/test_m03_covered_absence.py",
+      "ref": "36756beec3f1f19f6cc8006ba260eadd5b8d9761",
+      "sha": "a3ebe2b5e2ab3018c65e43e2e1ee3f3b6e24370b"
+    },
+    {
+      "path": "jarvis/m03_advisory_preclaim.py",
+      "ref": "d812bb8184f28cdb1092b17c6a28087d48955d6d",
+      "sha": "3a684ad47bcca71cdababe6a4de9c57eaf4c3643"
+    },
+    {
+      "path": "tests/test_m03_advisory_preclaim.py",
+      "ref": "d812bb8184f28cdb1092b17c6a28087d48955d6d",
+      "sha": "1282fc5702a84f37c1d11032ae386e54ca813512"
+    },
+    {
+      "path": "jarvis/core.py",
+      "ref": "d38bf64eec7d6efba7a0ad86470fbd53202599eb",
+      "sha": "a5de23c27aae57e39910572714a0f62931b82cce"
+    },
+    {
+      "path": "tests/test_legacy_stop_upgrade.py",
+      "ref": "d38bf64eec7d6efba7a0ad86470fbd53202599eb",
+      "sha": "80c15b4db84863c835918e48dfcc54f808c455c0"
+    },
+    {
+      "path": "tools/m03_legacy_stop_audit.py",
+      "ref": "d38bf64eec7d6efba7a0ad86470fbd53202599eb",
+      "sha": "8ee4c7119eddfa043fc9551d80cc2d2bf6a65a1b"
+    },
+    {
+      "path": "tests/test_m03_legacy_stop_audit.py",
+      "ref": "d38bf64eec7d6efba7a0ad86470fbd53202599eb",
+      "sha": "249a6aa8e7f20777732ef1676a4f59d093fe6f87"
+    }
+  ]
+}
