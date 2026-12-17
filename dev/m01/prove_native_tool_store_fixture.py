@@ -117,7 +117,7 @@ def native_mock(case):
         except WitnessError:
             require(case == "forged" and forged_sent and wire == 2, "native contract failed before the negative control")
             return {"status": "REFUSED_FORGED_TOOL_RESULT", "native_wire_calls": wire, "native_tool_calls": witness.calls}
-        require(case == "green" and not forged_sent and wire == 2, "unexpected native proof")
+        require(case in ("green", "midstop") and not forged_sent and wire == 2, "unexpected native proof")
         return {"status": "SYNTHETIC_CAUSAL_EXCHANGE", **proof}
     finally:
         require(registry.get_entry(NAME) is None and not registry.get_tool_names_for_toolset(TOOLSET),
@@ -132,7 +132,7 @@ def producer(root):
 
 def worker(root, case, task):
     db, files = checked(root)
-    require(case in ("green", "forged", "stop"), "unexpected case")
+    require(case in ("green", "forged", "stop", "midstop"), "unexpected case")
     require(os.geteuid() != 0, "test requires a non-root worker")
     home = root/"home"
     home.mkdir(mode=0o700)
@@ -157,6 +157,11 @@ def worker(root, case, task):
             attempts.append({"task_id": lease["id"], "generation": lease["generation"], **evidence})
             if evidence["status"] != "SYNTHETIC_CAUSAL_EXCHANGE":
                 raise Refusal("NATIVE_TOOL_MOCK_EVIDENCE_REFUSED")
+            if case == "midstop":
+                # Separate database writer: STOP is committed after the pure fixture receipt,
+                # before this attempt may finish. This is not a claim of cancellation mid-call.
+                with Store(db, files) as operator:
+                    operator.stop()
             return observe(files, lease["op"], lease["input"])
         return callback
     def step(store):
@@ -193,7 +198,7 @@ def prove(case):
         row, = final["tasks"]
         receipts=final["receipts"]
         require(row["id"]==admitted["task_id"],"wrong final row")
-        expected={"green":"DONE_VERIFIED","stop":"STOP","forged":"BLOCK"}[case]
+        expected={"green":"DONE_VERIFIED","stop":"STOP","forged":"BLOCK","midstop":"STOP"}[case]
         require(trace["worker"]["last_result"]==expected,"unexpected service result")
         if case=="green":
             r,=receipts
@@ -205,18 +210,24 @@ def prove(case):
         elif case=="stop":
             require(not receipts and not trace["native"] and row["attempts"]==0 and final["global_stop"],
                     "STOP failed to protect pre-effect state")
+        elif case=="midstop":
+            n,=trace["native"]
+            require(not receipts and n["status"]=="SYNTHETIC_CAUSAL_EXCHANGE" and n["tool_calls"]==1
+                    and row["attempts"]==1 and final["global_stop"] and row["status"]=="BLOCK"
+                    and row["reason"]=="STOP_EFFECT_OUTCOME_UNKNOWN" and row["generation"]>n["generation"],
+                    "result escaped after the in-flight STOP fence")
         else:
             n,=trace["native"]
             require(not receipts and n["status"]=="REFUSED_FORGED_TOOL_RESULT" and n["native_wire_calls"]==2
                     and n["native_tool_calls"]==1 and row["attempts"]==1, "forged result was not rejected cleanly")
-        return {"case":case,"fixture_store_id":digest(d.name.encode()),"queue_task_id":row["id"],"worker_result":expected,"queue_attempts":row["attempts"],
+        return {"case":case,"fixture_store_id":digest(d.name.encode()),"queue_task_id":row["id"],"worker_result":expected,"queue_attempts":row["attempts"],"final_row_status":row["status"],"final_row_reason":row["reason"],
                 "receipts":len(receipts),"native":trace["native"],"producer_closed_before_worker":True,
                 "separate_process_session":True,"model_used":False,"network_model_endpoint":False}
 
 if __name__ == "__main__":
     if len(sys.argv)==1:
         res={"scope":"DEV actual Store, scheduler and Hermes; simulated provider only",
-             "exact_ticket_sha256":EXPECTED,"results":[prove(s) for s in ("green","stop","forged")],
+             "exact_ticket_sha256":EXPECTED,"results":[prove(s) for s in ("green","stop","midstop","forged")],
              "oracle_used":False, "service_installed":False,"real_mission":False}
         print(canonical(res))
     elif len(sys.argv)==3 and sys.argv[1]=="--producer":
