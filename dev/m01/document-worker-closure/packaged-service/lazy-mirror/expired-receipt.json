@@ -1,0 +1,52 @@
+{
+  "after": {
+    "process_exit": 0,
+    "reply": {
+      "blocked": 1,
+      "companions": [
+        "COMPANION_NOT_ATTEMPTED"
+      ],
+      "is_non_admin": true,
+      "last_result": "BLOCK",
+      "phase": "EXITED",
+      "reason": "WAKE_LIMIT",
+      "recipient_authority_present": false,
+      "verified": 0,
+      "wake": 1,
+      "wall_ms": 125.395
+    },
+    "state": {
+      "attempts": 0,
+      "leases": 0,
+      "reason": "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM",
+      "receipts": 0,
+      "status": "BLOCK"
+    }
+  },
+  "archive_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+  "before": {
+    "process_exit": 2,
+    "reply": {
+      "reason": "NATIVE_OR_IO",
+      "status": "DEV_WAKE_REFUSED",
+      "wall_ms": 120.225
+    },
+    "state": {
+      "attempts": 0,
+      "leases": 0,
+      "reason": null,
+      "receipts": 0,
+      "status": "PENDING"
+    },
+    "store_bytes_unchanged": true
+  },
+  "mirror_absent_in_both_runs": true,
+  "new_entry_sha256": "55a78f4e1c96133a0349ba82a4bfd7562c7e2ce36d8d9679dbf220a584e736e4",
+  "old_entry_sha256": "996280ead28cf1e195dc789028b00d01f33e9a882950e97f76e60cc5a978ece5",
+  "oracle_or_model": false,
+  "producer_grant_expired_before_both_runs": true,
+  "schema": "JARVIS-M01-LAZY-MIRROR-BOOT-DEV/1",
+  "systemd_real": false,
+  "test_workspaces_cleaned": true,
+  "worker_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090"
+}

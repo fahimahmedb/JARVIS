@@ -1,0 +1,108 @@
+{
+  "archive_bytes": 78256,
+  "archive_installed": false,
+  "archive_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+  "cases": {
+    "nominal": {
+      "awake": {
+        "blocked": 0,
+        "companions": [
+          "PRIVATE_COMPANION_CHECKPOINTED"
+        ],
+        "is_non_admin": true,
+        "last_result": "DONE_VERIFIED",
+        "phase": "EXITED",
+        "reason": "WAKE_LIMIT",
+        "recipient_authority_present": false,
+        "verified": 1,
+        "wake": 1,
+        "wall_ms": 263.525
+      },
+      "readback": {
+        "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+        "decisive_ref": "E04:1 TEST/FAIL",
+        "fixture_results": [
+          7,
+          19,
+          3
+        ],
+        "local_release_frames": 1,
+        "readback_wrote_store": false,
+        "receiver_body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+        "source_available": false,
+        "verified_same_native_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+        "wall_ms": 426.582
+      },
+      "reopen_no_replay": {
+        "blocked": 0,
+        "companions": [
+          "COMPANION_NOT_ATTEMPTED"
+        ],
+        "is_non_admin": true,
+        "last_result": "IDLE_NO_ADMISSIBLE_WORK",
+        "phase": "EXITED",
+        "reason": "WAKE_LIMIT",
+        "recipient_authority_present": false,
+        "verified": 0,
+        "wake": 1,
+        "wall_ms": 96.762
+      },
+      "wrong_pin_refused": true
+    },
+    "stop": {
+      "blocked": 0,
+      "companions": [
+        "COMPANION_NOT_ATTEMPTED"
+      ],
+      "is_non_admin": true,
+      "last_result": "IDLE_NO_ADMISSIBLE_WORK",
+      "phase": "EXITED",
+      "reason": "WAKE_LIMIT",
+      "recipient_authority_present": false,
+      "verified": 0,
+      "wake": 1,
+      "wall_ms": 102.77
+    }
+  },
+  "different_process_groups_cleaned": 7,
+  "entry_sha256": "55a78f4e1c96133a0349ba82a4bfd7562c7e2ce36d8d9679dbf220a584e736e4",
+  "model_or_oracle": false,
+  "modules": {
+    "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+    "dev/m04/bound_advice_checkpoint.py": "571339f13e7507cb276be9a53478caa85bc276d8",
+    "dev/m04/bound_tool_advice.py": "9c80eafddc42b2224b1762a76980a4c54dd2fa11",
+    "dev/m04/document_brief.py": "8dcb91cd53f21e0b0ddf656c65f93682599dcd3b",
+    "dev/m04/evidence_synthesis.py": "357d561b4af8f83bb5b2428ee3e0325253aa70d8",
+    "dev/m04/git_document_fixture.py": "58ad1792aeaa8ad4ee4e6cf48fe416d250857e3c",
+    "dev/m04/l06_review_answer.py": "4318d6834e5945aafb67d46bac3a0766d53a2f29",
+    "dev/m04/owner_scenario.py": "e3b357eef8d361cc05aeb782828be13de5767cc0",
+    "dev/m04/run_dossier.py": "08d4d144413b67f1d6eec91aaa34a758a3ae9b41",
+    "dev/m05/lease-readback/documentary_advice_view.py": "8476424672c43be88e8f5c390f5daf8be636b3ed",
+    "dev/m05/lease-readback/native_release.py": "5b9a33a0cfe626fc933676954ceb8ac3caf7e565",
+    "dev/m05/lease-readback/render_lease_document_check.py": "8ff935533b812126f385af8a8791a05dd5d41959",
+    "dev/m05/mobile_readback_response.py": "fc3a808858284451b6722cd4bb9427c0da970799",
+    "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+    "jarvis/__main__.py": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b",
+    "jarvis/authorized_advice_readback.py": "0bfb32004858bb58b19d9f4167107390c17c5283",
+    "jarvis/authorized_advice_wake.py": "efb82cff9efc4d8fe5baba0f4562113a48b53989",
+    "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+    "jarvis/authorized_documents.py": "bb0c6790e9edad415f6439193249377a843ec62b",
+    "jarvis/core.py": "7f5aa278268eb3a60720dbdedd2e8add80f33d27",
+    "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+    "jarvis/github_document.py": "13b895e77c469aac565068a063cf4ee0d8c9cd27",
+    "jarvis/hermes_document.py": "0fb21b03a364f84774ef4c25f3697fefb11547b9",
+    "jarvis/m04_comparison.py": "49de29ad026db4f00f0a484b0c2009f678c51cd1",
+    "jarvis/m04_dossier.py": "a9ec8c499b5da315d880fef7a7c00c02fe7ee56f",
+    "jarvis/m04_findings.py": "bbd4c454c793e120cd938c5b8af3df951063513f",
+    "jarvis/m04_plan.py": "f87397112ca196ded8356145635ee6e9591568f5",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "jarvis/owner_document.py": "d799b845013d5b5e3c98d4a777f6da9523e5ee24",
+    "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f"
+  },
+  "private_live_route": false,
+  "schema": "JARVIS-M01-PACKAGED-ADVICE-SERVICE-DEV/1",
+  "scratch_removed": true,
+  "source_wake": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090",
+  "systemd_manager": false
+}

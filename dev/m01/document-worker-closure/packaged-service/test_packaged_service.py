@@ -15,7 +15,8 @@ import threading
 import time
 
 HERE=Path(__file__).resolve().parent
-NAME="jarvis-document-wake-fixture_0.0.4-1_all.deb"
+PACKAGE_VERSION="0.0.4-1"
+NAME=f"jarvis-document-wake-fixture_{PACKAGE_VERSION}_all.deb"
 DIR=Path("usr/lib/jarvis-doc-advice-wake-dev")
 OVERLAY={"tests/test_m03_authorized_documents.py","tests/test_m03_authorized_advice_wake.py",
          "dev/m04/signed_advice_restart_fixture.py","dev/m04/bound_tool_advice_fixture.py",
@@ -41,8 +42,8 @@ def pkg(root,files,entry,deb):
         base=Path(tmp)/"pkg"
         meta=base/"DEBIAN"
         meta.mkdir(parents=True)
-        (meta/"control").write_text("""Package: jarvis-document-wake-fixture
-Version: 0.0.4-1
+        (meta/"control").write_text(f"""Package: jarvis-document-wake-fixture
+Version: {PACKAGE_VERSION}
 Architecture: all
 Maintainer: JARVIS DEV <dev@example.invalid>
 Section: devel
