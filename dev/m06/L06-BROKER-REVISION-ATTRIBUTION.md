@@ -22,3 +22,5 @@
 - `dev/m04/observed_tool_use_fixture.py` / `5bcea08631cd2f4e9ad7a170fcc814abe6ff2a00`
 
 **Ce que ça ne prouve pas.** C’est une liaison d’observation mémoire à la requête exacte du banc, pas un format d’attestation persistant, une autorisation, un contrôle temps réel sur iPhone, ni l’intégration d’un appel au worker documentaire. Un vrai consommateur doit vérifier l’identité d’exécution et la portée courante, pas déduire une preuve de l’égalité de contenu ou d’un succès rédigé. Destinataires M04/M03 ; performance et production non qualifiées.
+
+[Reproduction indépendante](m06_check_l06_broker_revision.py), même résultat sur une deuxième paire de bacs jetables : `GIT_CONFIG_NOSYSTEM=1 python3 -IBS m06_check_l06_broker_revision.py RACINE_DES_SOURCES_EPINGLÉES`. Le script vérifie les onze blobs, n’accepte que des sources épinglées et ne lit aucune donnée projet ; les dépôts et bases d’essai sont créés par la fixture.
