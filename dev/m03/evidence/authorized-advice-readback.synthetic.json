@@ -1,0 +1,75 @@
+{
+  "schema": "JARVIS-M03-AUTHORIZED-ADVICE-READBACK-WITNESS/1",
+  "implementation": "dfd954597a85625d6d4e7fdf7118d39c2157c802",
+  "mandate_blob": "8892008c24d335f1de054f56235dbee350e92921",
+  "m04_checkpoint_source": "0e976bdc2f500710ff7e299ac2d656acb5b62c27",
+  "m02_direct_consumer_source": "5114d18b001045bcbd17c2a1f5afc7cb1341aa66",
+  "server_context_fence": "private M05 authority lock + exact Store transaction",
+  "tests": {
+    "targeted": 3,
+    "native_regressions": 142,
+    "ed25519": 7
+  },
+  "authentic_subjects": [
+    {
+      "advice": "RECONCILE_SOURCE_TEST",
+      "citation_source": "E01",
+      "counts_sha256": "f08b1056ccd2ca06ee4bdc1c24b6ed3244a73d5e563f226683c21bf8d7a19587",
+      "documents": 7,
+      "no_new_execution": true,
+      "occurrences": 3,
+      "queries": 19,
+      "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+      "source_removed": true,
+      "status": "BOUND_M04_ADVICE",
+      "task_id": "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7"
+    },
+    {
+      "advice": "VERIFY_REAL_PILOT_USE",
+      "citation_source": "E01",
+      "counts_sha256": "f08b1056ccd2ca06ee4bdc1c24b6ed3244a73d5e563f226683c21bf8d7a19587",
+      "documents": 7,
+      "no_new_execution": true,
+      "occurrences": 3,
+      "queries": 19,
+      "receipt_sha256": "14ec3d5d32d228bc2bdfc16e364f6eb3b41b060e3f72531d0d9997ddfcdd827c",
+      "source_removed": true,
+      "status": "BOUND_M04_ADVICE",
+      "task_id": "b5b3e0dc9b8ebc5f511c0296ea2759890ee8640dc4a167a2aea3610e1d50883a"
+    }
+  ],
+  "distinct_signed_subjects_equal_counts": true,
+  "foreign_checkpoint_and_sidecar": [
+    {
+      "advice": null,
+      "citation_source": null,
+      "counts_sha256": "f08b1056ccd2ca06ee4bdc1c24b6ed3244a73d5e563f226683c21bf8d7a19587",
+      "documents": 7,
+      "no_new_execution": true,
+      "occurrences": 3,
+      "queries": 19,
+      "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+      "source_removed": true,
+      "status": "COUNT_ONLY",
+      "task_id": "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7"
+    },
+    {
+      "advice": null,
+      "citation_source": null,
+      "counts_sha256": "f08b1056ccd2ca06ee4bdc1c24b6ed3244a73d5e563f226683c21bf8d7a19587",
+      "documents": 7,
+      "no_new_execution": true,
+      "occurrences": 3,
+      "queries": 19,
+      "receipt_sha256": "14ec3d5d32d228bc2bdfc16e364f6eb3b41b060e3f72531d0d9997ddfcdd827c",
+      "source_removed": true,
+      "status": "COUNT_ONLY",
+      "task_id": "b5b3e0dc9b8ebc5f511c0296ea2759890ee8640dc4a167a2aea3610e1d50883a"
+    }
+  ],
+  "no_new_store_or_model": true,
+  "scope": "SYNTHETIC_L06_M03_SERVER_VIEW_AFTER_PROCESS_EXIT",
+  "actual_private_transport": false,
+  "oracle": false,
+  "model_calls": 0
+}
