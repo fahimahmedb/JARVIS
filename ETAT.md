@@ -3,6 +3,12 @@
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
 
+### M05/R07 · Réalignement 18 h 05, restitution de la décision (17 décembre 2026)
+
+- **Vérifié en DEV, non fusionné :** [PR #131, `736e66d`](https://github.com/fahimahmedb/JARVIS/pull/131). Le [banc signé](https://github.com/fahimahmedb/JARVIS/blob/736e66d2300281a179407638920c09e64953544b/dev/m05/lease-readback/cross-tool-corrected-receipt.json) confirme six cas M04/M03 à compteurs égaux : la contradiction est traitée avant l’échec ou la preuve manquante sur les cinq outils. Plus de conseil générique sur `git.source` quand un autre outil porte la preuve décisive. Les quatre vues précédentes sans option restent inchangées.
+- **Raccord vérifié, pas livré sur appareil :** le [worker M03 et le vrai middleware Hermes](https://github.com/fahimahmedb/JARVIS/blob/736e66d2300281a179407638920c09e64953544b/dev/m05/lease-readback/native-wake-m02-browser-receipt.json) délivrent en ASGI local le même avis justifié après sortie et retrait de la source fictive, en un bail et une tentative. La règle M02 confirme à la relecture le reçu courant sans outil ni modèle ; ce n’est pas un avis Qwen. Le retrait du droit neutralise le résultat. Pas de canal privé, iPhone, déploiement, service Oracle ni dossier réel.
+- **Prochain maillon :** M01 et M05 attendent la disponibilité d’un vrai gateway privé admis pour cette remise et autorité en cours. Quand cet accès et le résultat exact sont vérifiés, ouvrir uniquement la bonne URL sur l’iPhone, sans répéter la preuve historique d’accès au navigateur. Voir [conditions et rejeu DEV](https://github.com/fahimahmedb/JARVIS/blob/736e66d2300281a179407638920c09e64953544b/dev/m05/lease-readback/MANDATE-1805-ALIGNMENT.md).
+
 ### Réconciliation opérationnelle ciblée — 15 décembre 2026, 14 h 51 CET (coupure des observations)
 
 Actualisation de coordination sur base main `b6efae1fdc6cbc9824930b95c6a68a7d07e8cc13`, ETAT antérieur `806cb0f49b31d36d5599e2008eac6e57438f74d5`. Les entrées historiques suivantes sont conservées dans leur périmètre et leur date ; pour les sujets ci-dessous, le présent delta prévaut sur un statut historique contradictoire. Réconciliation ciblée pour M04-T03, sans prétention de fraîcheur permanente ni de qualification globale. Les références aux commentaires sont des reçus, non un second canon. Aucun résultat de test nouveau revendiqué par cette actualisation.
