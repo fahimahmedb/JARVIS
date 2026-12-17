@@ -1,0 +1,87 @@
+{
+  "jarvis/__init__.py": [
+    "0368c7cc2661c09f43cd033e37a2e78dff332b5b",
+    "jarvis/__init__.py",
+    "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51"
+  ],
+  "jarvis/core.py": [
+    "072b166c1936a3065cd025dfa57a66f8c18a09a9",
+    "evidence/m03/catalog-consumer-regression-relay1714-20261216/source/jarvis/core.py",
+    "b9b480dbcf5847aefcf73803223a67473f65b57d"
+  ],
+  "jarvis/model.py": [
+    "0368c7cc2661c09f43cd033e37a2e78dff332b5b",
+    "jarvis/model.py",
+    "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4"
+  ],
+  "jarvis/memory.py": [
+    "0368c7cc2661c09f43cd033e37a2e78dff332b5b",
+    "jarvis/memory.py",
+    "74fe8113f3512d58450d3342d33ed8cdaebd8d56"
+  ],
+  "jarvis/hermes_document.py": [
+    "0368c7cc2661c09f43cd033e37a2e78dff332b5b",
+    "jarvis/hermes_document.py",
+    "0fb21b03a364f84774ef4c25f3697fefb11547b9"
+  ],
+  "tools/m06_l10_native_find_dev.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "tools/m06_l10_native_find_dev.py",
+    "b378c99e4814f1982f9f681756fd27730f98653a"
+  ],
+  "tools/m06_l10_transferred_receipt_dev.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "tools/m06_l10_transferred_receipt_dev.py",
+    "e494599e204e6dbd5f1a30ae8210a467f2412a6a"
+  ],
+  "tools/m06_l10_receipt_dev.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "tools/m06_l10_receipt_dev.py",
+    "c6dad37397d7aa2853b3b05822baff6bb5d619f8"
+  ],
+  "tools/recovered_skill_guards.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "tools/recovered_skill_guards.py",
+    "33bf7ffaeac5e7147f5584022d64919c3bed4c21"
+  ],
+  "deploy/hermes/upstream-reference/MANIFEST.json": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "deploy/hermes/upstream-reference/MANIFEST.json",
+    "f74b68036915ae1d359068860e4eebada03d9fe6"
+  ],
+  "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py",
+    "e824ef56bb7b4092e82c80af9cac0c957abd2caf"
+  ],
+  "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py": [
+    "282082a2888d10457f11be44f089ce669499c860",
+    "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py",
+    "072f4680c4fdf8059ca68c7930f303023ee92411"
+  ],
+  "jarvis/supervisor.py": [
+    "072b166c1936a3065cd025dfa57a66f8c18a09a9",
+    "evidence/m03/catalog-consumer-regression-relay1714-20261216/source/jarvis/supervisor.py",
+    "4be0ec9cee0976e6d5ea779a7c73b6a48155864f"
+  ],
+  "material/m03-proposal.patch": [
+    "b058db6d56f4720603cd9c9644e546b3abef36d2",
+    "evidence/dot/m03-multisource-20261217/proposal.patch",
+    "3ad729ac64014e6ce5cc158c59b49d07a873794e"
+  ],
+  "material/m03-vector.json": [
+    "b058db6d56f4720603cd9c9644e546b3abef36d2",
+    "evidence/dot/m03-multisource-20261217/fixture_vector.json",
+    "e805e5053e23449496055b76e8de6807c90b38ff"
+  ],
+  "material/m03-green.log": [
+    "b058db6d56f4720603cd9c9644e546b3abef36d2",
+    "evidence/dot/m03-multisource-20261217/GREEN.log",
+    "b0996d64bd753732a06bdf3163b8423f5a180c94"
+  ],
+  "material/old-placeholder-proof.json": [
+    "8f8d59c456c13cc0cd26163313c7a5f95c8e65c2",
+    "evidence/dot/m04-provenance-20261217/proof.json",
+    "a1b5fd994c9688b0104ed4e39fc7f9348856819d"
+  ]
+}
