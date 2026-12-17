@@ -1,0 +1,9 @@
+{
+  "schema": "M06-INDEPENDENT-HOLDOUT-COMMITMENT/1",
+  "scope": "fictitious unconsumed evidence-choice inputs; no result, no qualification",
+  "inputs_sha256": "c51470b48e912e2112f6bd76febad347aface676847de569d0305bcdabd5aae6",
+  "oracle_canonicalization": "UTF-8 sorted keys compact JSON plus LF",
+  "case_count": 2,
+  "paired_work_budget": 2,
+  "reveal": "after exact candidate/reference traces are frozen"
+}
