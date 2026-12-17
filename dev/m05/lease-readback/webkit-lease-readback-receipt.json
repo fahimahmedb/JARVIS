@@ -1,0 +1,232 @@
+{
+  "schema": "JARVIS-M05-DEV-LEASE-READBACK/1",
+  "m03_commit": "d9d57a2b7a1a86dd0b8b6b1ede50b096cd18331e",
+  "cases_m03_reported": 12,
+  "cases_m05_passed": 10,
+  "cases_m05_skipped": 0,
+  "fixtures": {
+    "readback_sha256": "c893bed179ec7b721cafed6a7d7a58b75be09b9f380d7ddec59b136f8693f4e0",
+    "expectation_sha256": "139db22c6f25f6e7ca7ce55860f7fc1f2fcd9ed5424682c08796ed7796500030",
+    "data": "synthetic_detached_verified_worker_only"
+  },
+  "html": {
+    "fixture_sha256": "7e24c069b5f7636c1fe93905eca89c0bf31fa906c6087929440aa66832750582",
+    "neutral_sha256": "b5cdb1d7f42a4cb27e350b882f72773e8f030b5911534e737aa3b48c1ad128d3"
+  },
+  "negative_case": "neutral_from_absent_result_not_a_new_Oracle_or_iPhone_STOP",
+  "boundaries": {
+    "server_started": false,
+    "device_installation": false,
+    "real_iphone": false,
+    "private_route": false,
+    "production": false
+  },
+  "webkit": {
+    "test": "M05_MACOS_WEBKIT_DEV_LEASE_READBACK",
+    "nominal_git_blob": "9e7d7511ac3dff9ad0c37d8fd9d931c8b33ae86e",
+    "neutral_git_blob": "61beb2d66bc7640f4a0e1a81134926935034989c",
+    "rows": [
+      {
+        "width": 320,
+        "height": 568,
+        "zoom": 1,
+        "positive": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 320,
+          "scrollWidth": 320,
+          "counters": [
+            "7",
+            "14",
+            "7",
+            "7",
+            "14"
+          ],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "neutral": {
+          "h1": "Contrôle non disponible pour cette demande",
+          "mode": "unavailable",
+          "bodyWidth": 320,
+          "scrollWidth": 320,
+          "counters": [],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": false
+        }
+      },
+      {
+        "width": 393,
+        "height": 852,
+        "zoom": 1,
+        "positive": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 393,
+          "scrollWidth": 393,
+          "counters": [
+            "7",
+            "14",
+            "7",
+            "7",
+            "14"
+          ],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "neutral": {
+          "h1": "Contrôle non disponible pour cette demande",
+          "mode": "unavailable",
+          "bodyWidth": 393,
+          "scrollWidth": 393,
+          "counters": [],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": false
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "zoom": 1,
+        "positive": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 430,
+          "scrollWidth": 430,
+          "counters": [
+            "7",
+            "14",
+            "7",
+            "7",
+            "14"
+          ],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "neutral": {
+          "h1": "Contrôle non disponible pour cette demande",
+          "mode": "unavailable",
+          "bodyWidth": 430,
+          "scrollWidth": 430,
+          "counters": [],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": false
+        }
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "zoom": 2,
+        "positive": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 160,
+          "scrollWidth": 160,
+          "counters": [
+            "7",
+            "14",
+            "7",
+            "7",
+            "14"
+          ],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "neutral": {
+          "h1": "Contrôle non disponible pour cette demande",
+          "mode": "unavailable",
+          "bodyWidth": 160,
+          "scrollWidth": 160,
+          "counters": [],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": false
+        }
+      },
+      {
+        "width": 393,
+        "height": 852,
+        "zoom": 2,
+        "positive": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 197,
+          "scrollWidth": 197,
+          "counters": [
+            "7",
+            "14",
+            "7",
+            "7",
+            "14"
+          ],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "neutral": {
+          "h1": "Contrôle non disponible pour cette demande",
+          "mode": "unavailable",
+          "bodyWidth": 197,
+          "scrollWidth": 197,
+          "counters": [],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": false
+        }
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "zoom": 2,
+        "positive": {
+          "h1": "Comptage documentaire vérifié",
+          "mode": "verified-dev",
+          "bodyWidth": 215,
+          "scrollWidth": 215,
+          "counters": [
+            "7",
+            "14",
+            "7",
+            "7",
+            "14"
+          ],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": true
+        },
+        "neutral": {
+          "h1": "Contrôle non disponible pour cette demande",
+          "mode": "unavailable",
+          "bodyWidth": 215,
+          "scrollWidth": 215,
+          "counters": [],
+          "mainCount": 1,
+          "unsafe": 0,
+          "network": 0,
+          "oldReady": false
+        }
+      }
+    ],
+    "webkit_macos": true,
+    "safari_ios": false,
+    "live_channel": false
+  }
+}
