@@ -10,7 +10,7 @@ La commande écrit uniquement le HTML sur la sortie standard. Remplacer ou redir
 
 | Option `--vue` | Résultat exact du banc synthétique | Exemple ouvrable hors ligne |
 |---|---|---|
-| `tournee` (par défaut) | Cinq demandes, trois projets, quatre résultats locaux relus puis un blocage expliqué dans l’ordre réel | [Passage autonome](autonomy.html) |
+| `tournee` (par défaut) | Cinq demandes, trois projets, quatre résultats locaux relus et un blocage présenté à sa place dans l’ordre réel | [Passage autonome](autonomy.html) |
 | `mission` | Une projection de la comparaison, limitée à un document et à ses preuves | [Consultation d’une source](https://github.com/fahimahmedb/JARVIS/blob/372bf191360f171703d4cae08b22d6dcaf26e5cf/evidence/dot/m03-service-20261217/consultation.html) |
 | `comparaison` | Quatre intervalles comparant des contenus distincts, sans compter deux fois une copie | [Comparaison](https://github.com/fahimahmedb/JARVIS/blob/372bf191360f171703d4cae08b22d6dcaf26e5cf/evidence/dot/m03-service-20261217/comparaison.html) |
 | `copie` | Résultats relus après perte du dépôt et du cache de test ; aucun chiffre sur les cartes sans preuve ou sous STOP | [Lecture de copie](recovery.html) |
