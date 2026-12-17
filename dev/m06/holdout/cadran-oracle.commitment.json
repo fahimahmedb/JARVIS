@@ -1,0 +1,22 @@
+{
+  "budget": {
+    "answer_tokens": 192,
+    "external_reads": 0,
+    "hypothetical_decision_min": 5,
+    "hypothetical_report_min": 1,
+    "packet_reads": 1
+  },
+  "ciphertext_sha256": "e3495040fdfb71ab1811351a927969c169cf4f077dfe68371811e9c238b027a0",
+  "first_result_frozen_before_unseal": true,
+  "input_sha256": "f9058fb03be21f55ffe36fe2700aad8078bf52e232e46a25e04d66f887bda3b4",
+  "new_native_execution_requires_ordinary_explicit_admission": true,
+  "oracle_sha256": "3187343399410ec2d8f1296431d1cb2b488570b3afe1d7aa0cd6d753b73ae846",
+  "packet_bytes": 1558,
+  "packet_chars": 1500,
+  "packet_sha256": "4370d6812f03462f3f3d14931d1f9dde5bf73e3e71508b8da66e697e4f8484fa",
+  "prompt_sha256": "4b38ea125f1975debae38a007eac455a24ade56200286a397d871ab343ef21f5",
+  "public_policy_sha256": "4152e9f6b8c7e2f5697f61711e598cf73f32962f72a2eeecbbdc7aa9c3db3368",
+  "schema": "M06-CADRAN-HOLDOUT-COMMITMENT/1",
+  "scope": "ONE_NOVEL_OPEN_SYNTHETIC_PROBLEM_NO_AUTHORITY",
+  "scorer_sha256": "81a45ced858675b182e215f041ef341f58f1f3e0a215dd42758d1f98518ebbe8"
+}
