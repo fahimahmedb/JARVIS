@@ -1,0 +1,55 @@
+{
+  "changed_input_refused": true,
+  "home_socket_model_log_and_capture_absent": true,
+  "model_requests": 0,
+  "new_authority": false,
+  "oracle_access": false,
+  "profile": {
+    "composed_prompt_sha256": "bed4ad0c0c56ea0ba5e491a91eca18ed4d2b9fee2d0c56e9a2a982a58db3933b",
+    "episode_seconds": 660,
+    "input_sha256": "fa8ef8da7017c2b9fdfd51a6f5c41bb2b87f2219fe6a490593f59756ea7ad107",
+    "max_output_tokens": 192,
+    "model_requests_in_preflight": 0,
+    "packet_chars": 1809,
+    "packet_sha256": "cf8460cbc4f977c29f7f02154824d8b8d7e6145ad75276b5978592bf69d5d41b",
+    "preflight_confers_no_admission": true,
+    "supervisor_seconds": 760,
+    "watchdog_seconds": 295,
+    "wire_socket_seconds": 195
+  },
+  "transport_preflight": {
+    "configuration_seen": {
+      "HERMES_BUDGET_SECONDS": 660,
+      "SUPERVISOR_SECONDS": 760,
+      "WATCHDOG_SECONDS": 295,
+      "WIRE_SECONDS": 195
+    },
+    "constructor_upper_seconds": 195,
+    "declared_plan": {
+      "admissible": true,
+      "calls": 0,
+      "socket_timeout": 195
+    },
+    "exact_limit_exercised_as_reference": {
+      "admissible": true,
+      "calls": 0,
+      "socket_timeout": 195
+    },
+    "limit_plus_one": {
+      "admissible": false,
+      "calls": 0,
+      "reason": "invalid response deadline"
+    },
+    "model_calls": 0,
+    "outer_wall_time_guarantee_claimed": false,
+    "pins": {
+      "sdk_bind": "ba3f7a5b9bf1ec6d7db7954e1d5f37b543cd159e8713d551f34026da40ab173e",
+      "transport": "8643efe20a8689ce30ae4d36c22736e8c479be988b955d4cd5e43c90bea87a4d"
+    },
+    "sable_manifest_sha256": "5879567a9d5d57c8705e3a657babbbf6721b186c2e4649227286163bb52d7d41",
+    "schema": "JARVIS-M01-PREBOOT-TIMEOUT-COMPATIBILITY/1",
+    "sdk_timeout_parameter_seconds": 200,
+    "server_started": false,
+    "sockets_opened": 0
+  }
+}
