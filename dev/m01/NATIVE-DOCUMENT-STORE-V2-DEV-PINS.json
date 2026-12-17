@@ -1,0 +1,27 @@
+{
+  "base_manifest": "NATIVE-DOCUMENT-STORE-DEV-PINS.json",
+  "base_manifest_commit": "f2e46287d7c3832dd6573330f2d0011df20b63d1",
+  "replace": [
+    {
+      "commit": "4726e2c9e79756579852efb207047a3884338098",
+      "path": "dev/m04/scoped_document_attempt.py",
+      "blob": "ca10dd9d07a138d8aec370982d1e6eab38daa25b"
+    }
+  ],
+  "append": [
+    {
+      "commit": "78149eb677a2f38f39456d2550c1ea34628e0b3c",
+      "path": "dev/m01/dev_lease_identity.py",
+      "local_path": "dev_lease_identity.py",
+      "blob": "67776dbe4ab3e0e1821f595c9c1fdd3ae39d61be"
+    },
+    {
+      "commit": "9d52582cb8ea8c94a3cb6fe785621803a38e450d",
+      "path": "dev/m01/prove_document_store_identity_v2.py",
+      "local_path": "prove_document_store_identity_v2.py",
+      "blob": "9e29de23881ec0708fb56a3e5cbad3bfe4b39ffb"
+    }
+  ],
+  "receipt_commit": "8264763be994b872277dc2c41aec19c1fa63fe0d",
+  "scope": "MockTransport, closed cloud DEV environment, no Oracle, no model, no restore admission"
+}
