@@ -1,0 +1,45 @@
+{
+  "candidate_output_exact": "{\"cases\":{\"lisiere_nep\":{\"recommendation\":\"RECONCILIER\",\"references\":[\"E10\",\"T67\"],\"usage\":\"NON_ETABLI\"},\"lisiere_cam\":{\"recommendation\":\"ABSTENTION\",\"references\":[\"E10\",\"M28\",\"P43\",\"T67\"],\"usage\":\"NON_ETABLI\"}}}\n",
+  "candidate_output_sha256": "094cfe35cadab0369b60302e431c1b4ca2d1cb6618a70d8c95e6a258892a288c",
+  "each_output_sha256": {
+    "lisiere_nep": "72e6c7098f0d5de9730eec80235058b0e2bc514417942c5d0205b3c96bc2f1bf",
+    "lisiere_cam": "aa3ff234f1997a0d4e20b13e45eb6a72c5c225eeaf58ef9ef87c8e457b367f57"
+  },
+  "diagnostics_before_scoring": {
+    "lisiere_nep": {
+      "reason": "CONTRADICTORY_INDEPENDENT_TESTS",
+      "groups": [
+        [
+          "E10",
+          "M28",
+          "P43"
+        ],
+        [
+          "T67"
+        ]
+      ]
+    },
+    "lisiere_cam": {
+      "reason": "CONFLICT_WITHIN_SAME_OBSERVATION_IDENTITY",
+      "groups": [
+        [
+          "E10",
+          "M28",
+          "P43",
+          "T67"
+        ]
+      ]
+    }
+  },
+  "input_sha256": "6d4886784338277e059b1246c0d6c9a5e1d5922e414d5dcc5681ca10c8652336",
+  "code_commit": "07d9d729d345a0fd59ae4d6844f1951c59dda8c4",
+  "code_blob": "1bead9c55b439abcbf91af20567088af626c6920",
+  "input_commit": "3840e62d1a5c2f144997c9d5a64e3ecbb9fb1239",
+  "input_blob": "0b1e65aa4e308c7b9e29796d82bc82e089fdc814",
+  "scope": "FIRST_CLOSED_RULE_CANDIDATE_NO_MODEL_NOT_SCORED",
+  "whole_input_decodes": 1,
+  "external_reads": 0,
+  "model_calls": 0,
+  "authority_granted": false,
+  "comparative_reference": null
+}
