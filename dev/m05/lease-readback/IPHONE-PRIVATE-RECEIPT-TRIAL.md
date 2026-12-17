@@ -14,3 +14,9 @@
 3. **Seul geste iPhone après ce signal :** ouvrir l’URL reçue dans Safari avec la connexion privée du test et dire si la décision « réconcilier les deux résultats contradictoires » et sa justification affichent bien un résultat positif et un négatif concernant `git.source`. Les compteurs de ce témoin sont 7 pièces, 19 recherches et 3 occurrences. Une simple page de connexion ou de consultation ne compte pas comme remise. Aucun mot de passe, lien privé ou screenshot contenant des coordonnées du service à retransmettre. Après confirmation ou expiration, contrôler la fermeture côté service ; jamais de relance automatique en cas de réponse incertaine.
 
 **Aujourd’hui :** pas d’URL vérifiable, pas de geste sur iPhone, pas de mise en route. Contrôle de statut uniquement, aucun état modifié.
+
+## Mise à jour après accord du propriétaire
+
+L’essai temporaire privé, en lecture seule sur le seul résultat fictif convenu, est **autorisé**. Durée demandée : quinze minutes si possible et lien vérifié communiqué dès l’ouverture avec son heure de fin. Ne pas redemander cet accord. [La durée a été éprouvée côté application en DEV](PRIVATE-TRIAL-WINDOW-DEV.md).
+
+[Relevé récent M01](https://github.com/fahimahmedb/JARVIS/blob/ae8a4d65eeedb04d0a167d1b52740e0fc90da7c2/dev/m01/document-worker-closure/packaged-service/host-readiness/READINESS-20261217.md), concordant avec M05 : Tailscale fonctionne mais aucun opérateur n’est configuré pour le connecteur, aucune route et aucun service JARVIS actif. Aucun nouveau lanceur opérateur adapté à ce résultat n’est vérifié. L’ancien essai ne peut pas être réarmé et aucune autorité du connecteur ou protection réseau ne sera modifiée pour accélérer. Aucun timer réel, aucun lien et aucun geste iPhone aujourd’hui.

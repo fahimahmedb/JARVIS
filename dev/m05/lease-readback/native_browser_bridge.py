@@ -8,6 +8,7 @@ import hmac
 import sqlite3
 
 from native_release import AlreadyHandedOff, Grant, HEADERS, NativeRelease, UNAVAILABLE
+from private_trial_window import PrivateTrialWindow
 
 @dataclass(frozen=True)
 class OwnerRoute:
@@ -64,17 +65,26 @@ class NativeBrowserBridge:
     No default gate/provider/route and no user-supplied scope.
     """
     def __init__(self, *, owner_route, browser_gate, verify_basic, recheck_generation,
-                 private_ingress_admits, resolve_grant, make_release):
-        if (type(owner_route) is not OwnerRoute or not all(callable(v) for v in
+                 private_ingress_admits, resolve_grant, make_release, trial_window=None):
+        if (type(owner_route) is not OwnerRoute
+                or (trial_window is not None and type(trial_window) is not PrivateTrialWindow)
+                or not all(callable(v) for v in
                 (browser_gate,verify_basic,recheck_generation,private_ingress_admits,resolve_grant,make_release))):
             raise ValueError("explicit native authority is required")
         self.cfg,self.gate,self.verify,self.generation,self.private,self.grant,self.release=(
             owner_route,browser_gate,verify_basic,recheck_generation,private_ingress_admits,resolve_grant,make_release)
+        self.window=trial_window
+
+    def _active(self):
+        return self.window is None or self.window.active()
+
+    def _ingress(self,request):
+        return self._active() and self.private(request) is True
 
     def serve(self,request,*, after_prepare=None):
         """Return at most one bounded frame. after_prepare is a fixture seam."""
         try:
-            captured=_browser_request(request,self.cfg) if self.private(request) is True else None
+            captured=_browser_request(request,self.cfg) if self._ingress(request) else None
         except (OSError, RuntimeError, AttributeError, TypeError, ValueError):
             return NEUTRAL
         if captured is None:
@@ -86,7 +96,7 @@ class NativeBrowserBridge:
             with self.gate():
                 permit=None
                 # Previously authenticated request.state is not current authority.
-                current=self.verify(access_token=token) if self.private(request) is True else None
+                current=self.verify(access_token=token) if self._ingress(request) else None
                 if (getattr(current,"provider",None)=="basic"
                         and _same(getattr(current,"user_id",None),self.cfg.subject)
                         and _same(self.generation(request),generation)):
@@ -103,7 +113,13 @@ class NativeBrowserBridge:
             prepared=release.prepare(self.cfg.recipient)
             if after_prepare is not None:
                 after_prepare()
-            release.handoff(self.cfg.recipient,prepared,handoff.append)
+            def accept(status,headers,body):
+                # Last local handoff under the same controller fence. A request
+                # already in progress cannot disclose a frame at/after expiry.
+                if not self._active():
+                    body=UNAVAILABLE
+                handoff.append(status,headers,body)
+            release.handoff(self.cfg.recipient,prepared,accept)
             return handoff.frame
         except (AlreadyHandedOff, OSError, sqlite3.Error, RuntimeError, TypeError, ValueError, AttributeError):
             # Unknown or failed acceptance: forbid a fallback or second write.
