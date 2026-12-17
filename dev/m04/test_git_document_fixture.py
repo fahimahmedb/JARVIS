@@ -28,7 +28,7 @@ class ExactGitTree(unittest.TestCase):
         self.git("commit","-qm","Subject fixture A")
         self.req={**request,"commit":self.git("rev-parse","HEAD").decode().strip()}
         # An alternative blob really exists in the same object store, under the same name at HEAD.
-        different=b"VALIDÉ autre révision\n"
+        different="VALIDÉ autre révision\n".encode("utf-8")
         (self.root/"sample/p0.md").write_bytes(different)
         self.git("add","--","sample/p0.md")
         self.git("commit","-qm","Different content fixture B")
@@ -58,3 +58,15 @@ class ExactGitTree(unittest.TestCase):
         for changed in ({**self.req,"commit":self.alt_commit},{**self.req,"repository":"other/atlas"}):
             with self.assertRaises(Refusal):
                 self.adapter.read(changed,self.binding(changed))
+
+    def test_explicit_private_bare_mirror_is_equivalent_to_worktree(self):
+        with tempfile.TemporaryDirectory() as out:
+            copy=Path(out)/"fixture.git"
+            self.git("clone","--bare","--no-hardlinks","--",str(self.root),str(copy))
+            accepted=make_local_git_adapter(copy,self.req["repository"],self.req["commit"],lambda _:True,bare=True)
+            binding=self.binding(self.req)
+            out=accepted.verify(self.req,binding,accepted.read(self.req,binding))
+            self.assertEqual(out["documents"],7)
+            self.assertEqual(out["total_occurrences"],14)
+            with self.assertRaises(Refusal):
+                make_local_git_adapter(copy,self.req["repository"],self.req["commit"],lambda _:True)
