@@ -107,8 +107,16 @@ def _projection(captured):
               test={"etat":test["etat"],"sources":test["preuves"],"preuves_distinctes":test["preuves_distinctes"]},
               usage={"etat":"NON_ETABLI"},actualite="NON_VERIFIEE"))
     conflicts=[x["outil"] for x in rows if "CONTRADICTOIRE" in x["test"]["etat"]]
-    action=("Réconcilier la preuve contradictoire pour : "+", ".join(conflicts)+"."
-            if conflicts else "Vérifier l’usage sur une demande admise avant d’annoncer un outil opérationnel.")
+    failures=[x["outil"] for x in rows if x["test"]["etat"]=="ECHEC_CONSIGNE"]
+    missing=[x["outil"] for x in rows if x["test"]["etat"]=="NON_ETABLI"]
+    if conflicts:
+        action="Réconcilier la preuve contradictoire pour : "+", ".join(conflicts)+"."
+    elif failures:
+        action="Expliquer l’échec de test consigné avant de vérifier l’usage : "+", ".join(failures)+"."
+    elif missing:
+        action="Retrouver une preuve de test avant de vérifier l’usage : "+", ".join(missing)+"."
+    else:
+        action="Vérifier l’usage sur une demande admise avant d’annoncer un outil opérationnel."
     return dict(schema=VIEW,perimetre="FIXTURE_SYNTHETIQUE_DEV",outils=rows,
                 decision="ABSTENTION_SUR_PREUVES_CONTRADICTOIRES" if conflicts else "USAGE_REEL_NON_ETABLI",
                 prochaine_action=action)
@@ -133,10 +141,17 @@ def _audit_items(captured,view):
 
 def prepare_with_summary(bound_request, lease_binding, observation, *,
                        mode, load_exact, is_running, max_file_bytes=MAX_FILE,
-                       count_only_if_basis_missing=False):
+                       count_only_if_basis_missing=False, evidence_profile=None):
     """During verification only: produce a private candidate, with no committed receipt yet."""
     need(mode==MODE and callable(load_exact) and callable(is_running)
          and type(count_only_if_basis_missing) is bool)
+    if evidence_profile is None:
+        collect=records
+    else:
+        from dev.m04.textual_evidence_cards import PROFILE, records as read_document_records
+        # Explicit server profile only, never provided by the request or the model.
+        need(type(evidence_profile) is str and evidence_profile==PROFILE)
+        collect=read_document_records
     rq,ls=bind(bound_request,lease_binding)
     wire=as_bytes(observation)
     need(len(wire)<=MAX_CARD_BYTES)
@@ -150,7 +165,7 @@ def prepare_with_summary(bound_request, lease_binding, observation, *,
         return raw
     try:
         checked=make_adapter(capture,is_running,max_file_bytes=max_file_bytes).verify(rq,ls,frozen_observation)
-        cards=[v for path,body in retained.items() for v in records(path,body)]
+        cards=[v for path,body in retained.items() for v in collect(path,body)]
         try:
             view=_projection(cards)
         except DocumentaryBasisUnavailable:

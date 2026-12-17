@@ -44,7 +44,8 @@ def producer_expiry(root):
         return origin["envelope"]["claims"]["expires_at"]
 
 
-def child_wake(root, *, intervene_after_commit=False, cut=None, expire_after=None):
+def child_wake(root, *, intervene_after_commit=False, cut=None, expire_after=None,
+               textual_evidence_request_sha256=None):
     state=result(root)
     req=state["request"]
     git=Path(state["checkout"])
@@ -63,7 +64,8 @@ def child_wake(root, *, intervene_after_commit=False, cut=None, expire_after=Non
             return raw(path,oid)
         return counted
     wake=AdviceWake(checkpoint_dir=root,reader_factory=reader,load_exact=exact,
-                    maximum=maximum,count_only_if_basis_missing=True)
+                    maximum=maximum,count_only_if_basis_missing=True,
+                    textual_evidence_request_sha256=textual_evidence_request_sha256)
     ctrl=fixture.signed.runtime(root,state,factory=wake.reader_factory)
     if intervene_after_commit:
         original=wake._seal

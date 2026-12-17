@@ -14,10 +14,10 @@ from types import SimpleNamespace
 import time
 
 from dev.m04.bound_advice_checkpoint import private_checkpoint_bytes
-from dev.m04.bound_tool_advice import MODE, prepare_with_summary, seal_from_committed
+from dev.m04.bound_tool_advice import MODE, hex64, prepare_with_summary, seal_from_committed
 from .authorized_advice_readback import _PINS_STAGING, _advice_epoch_is_current
 from .authorized_documents import AuthorizedDocuments, validate_receipt, validate_row
-from .core import Refusal, canonical
+from .core import Refusal, canonical, digest
 from .model import strict_json
 from .supervisor import Supervisor
 
@@ -85,15 +85,28 @@ class AdviceWake:
     """
 
     def __init__(self, *, checkpoint_dir, reader_factory, load_exact, maximum,
-                 count_only_if_basis_missing=False):
+                 count_only_if_basis_missing=False, textual_evidence_request_sha256=None):
         if (not callable(reader_factory) or not callable(load_exact) or type(maximum) is not int
-                or type(count_only_if_basis_missing) is not bool):
+                or type(count_only_if_basis_missing) is not bool
+                or (textual_evidence_request_sha256 is not None
+                    and not hex64(textual_evidence_request_sha256))):
             raise Refusal("INVALID_DOCUMENT_COMPANION_RUNTIME")
         self._directory = checkpoint_dir
         self._reader = reader_factory
         self._loader = load_exact
         self._maximum = maximum
         self._count_only = count_only_if_basis_missing
+        self._textual_request_sha256 = textual_evidence_request_sha256
+        self._textual_options = {}
+        if textual_evidence_request_sha256 is not None:
+            # Explicit trusted fixture policy, never a request field. A
+            # package with only the old reader still works in default mode;
+            # opting in without the pinned parser fails before any claim.
+            try:
+                from dev.m04.textual_evidence_cards import PROFILE
+            except ImportError as exc:
+                raise Refusal("DOCUMENT_COMPANION_PROFILE_UNAVAILABLE") from exc
+            self._textual_options = {"evidence_profile": PROFILE}
         self._active = False
         self._prepared = None
 
@@ -106,9 +119,12 @@ class AdviceWake:
         def verify(request, lease, observation):
             if not self._active or self._prepared is not None or request != bound:
                 raise Refusal("DOCUMENT_COMPANION_ATTEMPT_MISMATCH")
+            if (self._textual_request_sha256 is not None
+                    and digest(canonical(request).encode("utf-8")) != self._textual_request_sha256):
+                raise Refusal("DOCUMENT_COMPANION_PROFILE_SUBJECT_MISMATCH")
             proposal, result = prepare_with_summary(request, lease, observation,
                     mode=MODE, load_exact=raw, is_running=running, max_file_bytes=self._maximum,
-                    count_only_if_basis_missing=self._count_only)
+                    count_only_if_basis_missing=self._count_only, **self._textual_options)
             # Never keep observation bytes, raw material or a copied authority.
             self._prepared = (proposal, dict(lease), observation["observation_sha256"])
             return result
@@ -118,6 +134,12 @@ class AdviceWake:
         if (self._active or type(supervisor) is not Supervisor
                 or type(controller) is not AuthorizedDocuments):
             raise Refusal("INVALID_DOCUMENT_COMPANION_RUNTIME")
+        if self._textual_request_sha256 is not None:
+            request = strict_json(controller._request_wire)
+            if (controller.request_sha256 != self._textual_request_sha256
+                    or request["repository"] != "fixture/l06-advice"
+                    or request["owner"] != "fixture-owner" or request["recipient"] != "fixture-recipient"):
+                raise Refusal("DOCUMENT_COMPANION_PROFILE_SUBJECT_MISMATCH")
         self._active = True
         self._prepared = None
         try:
