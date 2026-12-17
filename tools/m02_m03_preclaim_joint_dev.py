@@ -34,7 +34,7 @@ def order_for(tid, head, *, selected, queries, reserved=False):
                            require_queued=reserved), auth)
 
 
-def exercise(root, astra_source):
+def exercise(root, astra_source, *, consume=False):
     repo = root/"repos"/"alpha"
     repo.mkdir(parents=True)
     cache = root/"cache"
@@ -76,7 +76,7 @@ def exercise(root, astra_source):
     cache.mkdir()
     with Store(database, cache, create=True) as store:
         sup = Supervisor(store, [memory])
-        next_order, next_auth = order_for(next_tid, head, selected=C, queries={C:["alpha"]}, reserved=True)
+        next_order, next_auth = order_for(next_tid, head, selected=C, queries={C:["alpha","proof"]}, reserved=True)
         _, grant, specs = verify_description(next_auth, project="alpha", task_id=next_tid)
         allowance = plan_fixture_observations(memory, auth=next_auth, order=next_order, grant=grant, specs=specs)
         next_order = replace(next_order, observation_allowance=allowance)
@@ -94,7 +94,7 @@ def exercise(root, astra_source):
         pin = digest(manifest)
         controls = dict(scope="synthetic_d04", basis=digest(report), running=True,
                         work_budget=budget, verification_reserve=reserve,
-                        offers=[dict(id="read-brief-once",path=C,literals=["alpha"],work=allowance.planned),
+                        offers=[dict(id="read-brief-once",path=C,literals=["alpha","proof"],work=allowance.planned),
                                 dict(id="repeat-copy",path=B,literals=["gamma","delta"],work=1)])
         prior_view = project(store, next_order, manifest, expected_manifest_sha256=pin)
         snapshot = for_m02(prior_view)
@@ -125,20 +125,70 @@ def exercise(root, astra_source):
         with Store(database,cache) as reopened:
             require(not same_controller_context(after,project(reopened,next_order,manifest,expected_manifest_sha256=pin)),
                     "reopen should require fresh advice")
-        return {"source_commit":head,"prior_task_id":old_tid,"followup_task_id":next_tid,
+        report_out = {"source_commit":head,"prior_task_id":old_tid,"followup_task_id":next_tid,
                 "prior_received":"DONE_VERIFIED","followup_phase":after["phase"],"followup_attempts":after["attempts"],
                 "choice":[x["offer_id"] for x in choice["options"]],"planned_work":allowance.planned,
                 "reserved_for_verification":reserve,"stale_stop_resume_rejected":True,
                 "same_15_fields_after_resume":True,"effect":"NONE","synthetic_fixture":True}
+        if not consume:
+            return report_out
+        # The operator explicitly elects the fixture action. Never claim from
+        # the adviser. The fresh, already reserved controller order chose the
+        # *only* permitted document; compare rather than infer one.
+        # The grouped request includes an already-known positive literal 'proof'
+        # on that same file as a citation control. It does not answer 'alpha'.
+        trusted = project(store,next_order,manifest,expected_manifest_sha256=pin)
+        fresh = advise_preclaim(report,snapshot=for_m02(trusted),expected_manifest_sha256=pin,
+                               controls=controls,astra_source=astra_source)
+        require(fresh.get("status") == "D04_PRECLAIM_OBSERVATION_ADVICE" and len(fresh["options"]) == 1,
+                "no unique pending candidate in the fresh snapshot")
+        option=fresh["options"][0]
+        require(option["offer_id"] == "read-brief-once" and option["path"] == C
+                and option["narrowed_queries"] == ["alpha"] and option["cost_work_units"] == allowance.planned,
+                "candidate differs from the preselected synthetic order")
+        reread=project(store,next_order,manifest,expected_manifest_sha256=pin)
+        require(same_controller_context(trusted,reread) and
+                still_same_preclaim(fresh,report=report,fresh_snapshot=for_m02(reread),
+                    expected_manifest_sha256=pin,controls=controls,astra_source=astra_source),
+                "advice changed before the controller fixture call")
+        result=sup.cycle(fixture_mission=next_order)
+        require(result["execution"]["status"]=="DONE_VERIFIED", "follow-up fixture not verified: "+json.dumps({k:v for k,v in result.items() if k in ("execution","document_observation")},sort_keys=True))
+        receipt=result["document_observation"]
+        require(receipt["task_id"]==next_tid and receipt["selected_path"]==C
+                and receipt["observations"]==allowance.planned and receipt["path_count"]==1,
+                "the follow-up did not use only the authorized file")
+        with Store(database,cache) as reopened:
+            after_receipt=read_fixture_receipt(reopened,next_tid,expected_anchor=receipt["archive_sha256"])
+        require(after_receipt["attempt_id"]==receipt["attempt_id"], "follow-up archive differs")
+        from tools.m02_d04_information import observe_supplied
+        local=observe_supplied(report,expected_report_sha256=digest(report),controls=controls,astra_source=astra_source,
+                              expected_advice_sha256=fresh["advice_sha256"],selected_offer="read-brief-once",
+                              fixture_bytes=SOURCES[C])
+        require(local["status"]=="D04_LOCAL_BUNDLE_OBSERVATION" and local["literal_results"]==[
+            dict(query="alpha",literal_lines=0,previous_min=1,previous_max=2,new_min=1,new_max=1,
+                 threshold=2,literal_verdict="BELOW")], "M02 didn't narrow the old report to one distinct literal match")
+        after_task = next(row for row in store.status()["tasks"] if row["id"] == next_tid)
+        require(after_task["status"]=="DONE_VERIFIED" and after_task["attempts"]==1,
+                "follow-up was not completed in exactly one attempt")
+        report_out["preclaim_phase"] = report_out.pop("followup_phase")
+        report_out["preclaim_attempts"] = report_out.pop("followup_attempts")
+        return dict(report_out,executed_only_in_fixture=True,followup_archive=receipt["archive_sha256"],
+                    followup_completed=after_task["status"],followup_attempts=after_task["attempts"],
+                    followup_fixture_observations=receipt["observations"],
+                    old_alpha_bounds=[1,2],updated_alpha_bounds=[1,1],threshold=2,literal_only=True,
+                    independent_business_claim="UNKNOWN",citation_control="proof",
+                    fixture_effect="LOCAL_SYNTHETIC_PROOF_ONLY")
 
 
-def run(astra_bytes):
+def run(astra_bytes, *, consume=False):
     with tempfile.TemporaryDirectory(prefix="jarvis-d04-m02-m03-") as directory:
-        return exercise(Path(directory), astra_bytes)
+        return exercise(Path(directory), astra_bytes,consume=consume)
 
 
 if __name__ == "__main__":
-    import sys
-    if len(sys.argv)!=2:
-        raise SystemExit("expects a local copy of the exact pinned Astra strategy")
-    print(json.dumps(run(Path(sys.argv[1]).read_bytes()),sort_keys=True))
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("strategy",type=Path,help="local copy of the exact pinned Astra strategy")
+    parser.add_argument("--execute-fixture",action="store_true",help="exercise the one explicitly reserved synthetic order")
+    args=parser.parse_args()
+    print(json.dumps(run(args.strategy.read_bytes(),consume=args.execute_fixture),sort_keys=True))
