@@ -1,0 +1,17 @@
+{
+  "schema": "JARVIS-M01-COLD-RESUME-ORACLE-READINESS/1",
+  "date": "2026-12-17",
+  "scope": "one read-only query on the existing ordinary Oracle ARM account",
+  "observed": {
+    "target_session_count": 2,
+    "linger": "no",
+    "user_stop_delay_us": 10000000,
+    "historical_timer_load": "not-found",
+    "historical_service_load": "not-found",
+    "previous_transient_unit_load": "not-found"
+  },
+  "automatic_start_entrypoint_among_queried_units": "NOT_FOUND",
+  "last_logout_performed": false,
+  "reboot_performed": false,
+  "access_or_runtime_changed": false
+}
