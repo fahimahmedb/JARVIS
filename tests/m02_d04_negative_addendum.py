@@ -11,17 +11,18 @@ BASIS = None
 
 
 def fixture(query="alpha", path="brief.txt"):
+    queries = query if isinstance(query,list) else [query]
     old=json.loads(BASIS)["brief"]
     ref=next(r for row in old["findings"] for r in row["references"] if r["path"]==path)
     request=d04.canonical({"task":"D04-v1","objective":"One synthetic count",
-                            "manifest":[dict(path=path,blob_oid=ref["blob"],sha256=ref["source_sha256"],queries=[query])]})
+                            "manifest":[dict(path=path,blob_oid=ref["blob"],sha256=ref["source_sha256"],queries=queries)]})
     binding=dict(task_id="a"*64,project=old["project"], source_commit=old["commit"],
                  attempt_id="b"*64,generation=1,request_digest=d04._hash(request),
                  objective_version=old["objective_version"], envelope_sha256="c"*64,
                  origin_sha256="d"*64, queue_contract_sha256="e"*64)
     body=dict(binding, schema=addendum.ABSENCE_SCHEMA, status="DEV_REQUESTED_LITERALS_ABSENT",
               profiled_fence_sha256="d"*64,review_sha256="e"*64,observations_sha256="f"*64,scope_sha256="c"*64,
-              paths=1,literals_checked=1,matched_lines=0,citations=0,authority_granted=False,
+              paths=1,literals_checked=len(queries),matched_lines=0,citations=0,authority_granted=False,
               task_finish="NOT_EXECUTED",live_mission_finish="NOT_EXECUTED",semantic_claim="UNKNOWN",no_retry=True)
     return request,binding,body
 
@@ -32,12 +33,13 @@ def stamped(body):
 
 
 def compare(*, query="alpha", path="brief.txt", change=lambda body:None, binding_change=lambda b:None,
-            request_override=None, dial=None):
+            request_override=None, dial=None, grouped=False):
     req, binding, body=fixture(query,path)
     change(body)
     binding_change(binding)
     report,pin=stamped(body)
-    return addendum.narrow_absence(BASIS,expected_basis_sha256=d04._hash(BASIS),negative=report,
+    runner=addendum.narrow_grouped_absence if grouped else addendum.narrow_absence
+    return runner(BASIS,expected_basis_sha256=d04._hash(BASIS),negative=report,
                                   expected_negative_sha256=pin if dial is None else dial,
                                   controller_binding=binding,requested_bytes=req if request_override is None else request_override)
 
@@ -81,7 +83,7 @@ class NegativeBounds(unittest.TestCase):
 
     def test_no_multi_path_or_bools(self):
         for mutation in (dict(paths=2),dict(literals_checked=2),dict(paths=True),dict(matched_lines=False)):
-            self.assertEqual(compare(change=lambda b:b.update(mutation))["reason"],"NEGATIVE_NOT_ONE_EXACT_LITERAL")
+            self.assertEqual(compare(change=lambda b:b.update(mutation))["reason"],"NEGATIVE_REQUEST_SCOPE_DIFFERS")
 
     def test_same_content_cannot_override_a_positive_through_duplicate(self):
         self.assertEqual(compare(path="evidence/b.txt")["reason"],"NEGATIVE_CONTRADICTS_POSITIVE")
@@ -104,6 +106,29 @@ class NegativeBounds(unittest.TestCase):
         r=compare(change=lambda b:b.update(project="different"),
                   binding_change=lambda b:b.update(project="different"))
         self.assertEqual(r["reason"],"NEGATIVE_WRONG_BASIS_OR_REUSED_ATTEMPT")
+
+    def test_group_one_file_one_new_question_only(self):
+        r=compare(query=["alpha","delta"],grouped=True)
+        self.assertEqual(r["status"],"GROUPED_LITERAL_BOUNDS_NARROWED")
+        self.assertEqual(r["distinct_documents_observed"],1)
+        self.assertEqual(r["updated_questions"],1)
+        self.assertEqual([(o["request_literal_ordinal"],o["status"]) for o in r["outcomes"]],
+                         [(1,"LITERAL_BOUNDS_NARROWED"),(2,"NO_NEW_LITERAL_INFORMATION")])
+        self.assertNotIn("brief.txt",json.dumps(r))
+        self.assert_no_authority(r)
+
+    def test_group_rejects_conflict_atomically(self):
+        r=compare(query=["alpha","proof"],grouped=True)
+        self.assertEqual(r["reason"],"NEGATIVE_CONTRADICTS_POSITIVE")
+        self.assertNotIn("outcomes",r)
+        self.assert_no_authority(r)
+
+    def test_group_controls_cardinality_and_duplicates(self):
+        for terms in (["alpha"],["alpha","alpha"],["alpha","delta","gamma","proof","other"]):
+            self.assertEqual(compare(query=terms,grouped=True)["status"],"UNKNOWN")
+        self.assertEqual(compare(query=["alpha","delta"],grouped=True,
+                                 change=lambda x:x.update(literals_checked=1))["reason"],
+                         "NEGATIVE_REQUEST_SCOPE_DIFFERS")
 
     def test_status_is_never_action_or_business_claim(self):
         r=compare()
