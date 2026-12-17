@@ -1,0 +1,125 @@
+{
+  "scope": "Offline DEV projection of M03's original synthetic Delivery.readback envelope. No live mission, browser session, authentication or current STOP.",
+  "m03_fixture": {
+    "commit": "5f1c2e2c4a89887f8044738a18e732875d4968d8",
+    "path": "dev/m03/fixtures/historical-readback.synthetic.json",
+    "request": "D04-synthetic-readback",
+    "attempt": 1,
+    "report_sha256": "cd3d34c99a399ddcf515c37a7153a18046c2811a91f7a7524b4506c5a801355a",
+    "delivery_sha256": "ce5cd449229cfce6b68440746b1ef39cd0d4a3607ee536a1eb0cf14210da60c7"
+  },
+  "html_git_blob": "8fccf3f1caae69117706014bf831d16bb0bb6cce",
+  "validation": {
+    "groups_passed": 5,
+    "wrong_request_cli_exit": 1,
+    "positive_webkit_widths": [
+      320,
+      393,
+      430
+    ],
+    "overflow_controls": [
+      320,
+      393,
+      430
+    ],
+    "render_engine": "macOS WKWebView with ephemeral store; not iOS or production"
+  },
+  "browser": [
+    {
+      "name": "remise",
+      "width": 320,
+      "result": {
+        "h1": "Remise documentaire relue",
+        "viewport": 320,
+        "before": 320,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 258,
+        "openSW": 320,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "remise",
+      "width": 393,
+      "result": {
+        "h1": "Remise documentaire relue",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "remise",
+      "width": 430,
+      "result": {
+        "h1": "Remise documentaire relue",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "viewport": 320,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "viewport": 393,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "viewport": 430,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ]
+}
