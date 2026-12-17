@@ -1,0 +1,287 @@
+{
+  "actual_original_corpus_read": false,
+  "immutable_store_on_delivery": true,
+  "iphone": false,
+  "no_model_invoked": true,
+  "no_model_output_in_frame": true,
+  "oracle": false,
+  "rejected_previous_model_sha256": "bf89656c7d7337077143c573e7f047d83c42dfc5dc1f4217b5f587af4eb41d5d",
+  "scenarios": {
+    "archived_copy": {
+      "candidate_callback_checked": true,
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "packet": {
+        "schema": "JARVIS-M04-AUTHORIZED-DECISION-FACTS/1",
+        "scope": "FIXTURE_SYNTHETIQUE_DEV",
+        "tools": [
+          {
+            "archived_tests": {
+              "references": [
+                {
+                  "constat": "PASS",
+                  "ref": {
+                    "ligne": 4,
+                    "source": "E03"
+                  },
+                  "stage": "TEST"
+                }
+              ],
+              "state": "POSITIF_CONSIGNE"
+            },
+            "current_service": "NON_VERIFIE",
+            "delivery_statement": {
+              "constat": "DECLARATION_DU_LOT",
+              "ref": {
+                "ligne": 3,
+                "source": "E02"
+              },
+              "stage": "DELIVERY"
+            },
+            "observed_use": "NON_ETABLI",
+            "requirement": {
+              "constat": "SPECIFIE",
+              "ref": {
+                "ligne": 5,
+                "source": "E01"
+              },
+              "stage": "PLAN"
+            },
+            "tool": "git.source"
+          }
+        ]
+      },
+      "same_html_without_model": true
+    },
+    "legacy_no_profile": {
+      "candidate_callback_checked": false,
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "packet": null,
+      "same_html_without_model": true
+    },
+    "manifest_same_execution_disagrees": {
+      "candidate_callback_checked": false,
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "packet": {
+        "schema": "JARVIS-M04-AUTHORIZED-DECISION-FACTS/1",
+        "scope": "FIXTURE_SYNTHETIQUE_DEV",
+        "tools": [
+          {
+            "archived_tests": {
+              "references": [
+                {
+                  "constat": "FAIL",
+                  "ref": {
+                    "ligne": 1,
+                    "source": "E04"
+                  },
+                  "stage": "TEST"
+                },
+                {
+                  "constat": "PASS",
+                  "ref": {
+                    "ligne": 1,
+                    "source": "E03"
+                  },
+                  "stage": "TEST"
+                }
+              ],
+              "state": "IDENTITE_CONTRADICTOIRE"
+            },
+            "current_service": "NON_VERIFIE",
+            "delivery_statement": {
+              "constat": "DECLARATION_DU_LOT",
+              "ref": {
+                "ligne": 1,
+                "source": "E02"
+              },
+              "stage": "DELIVERY"
+            },
+            "observed_use": "NON_ETABLI",
+            "requirement": {
+              "constat": "SPECIFIE",
+              "ref": {
+                "ligne": 1,
+                "source": "E01"
+              },
+              "stage": "PLAN"
+            },
+            "tool": "git.manifest"
+          }
+        ]
+      },
+      "same_html_without_model": true
+    },
+    "nominal": {
+      "candidate_callback_checked": true,
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "packet": {
+        "schema": "JARVIS-M04-AUTHORIZED-DECISION-FACTS/1",
+        "scope": "FIXTURE_SYNTHETIQUE_DEV",
+        "tools": [
+          {
+            "archived_tests": {
+              "references": [
+                {
+                  "constat": "PASS",
+                  "ref": {
+                    "ligne": 4,
+                    "source": "E03"
+                  },
+                  "stage": "TEST"
+                }
+              ],
+              "state": "POSITIF_CONSIGNE"
+            },
+            "current_service": "NON_VERIFIE",
+            "delivery_statement": {
+              "constat": "DECLARATION_DU_LOT",
+              "ref": {
+                "ligne": 3,
+                "source": "E02"
+              },
+              "stage": "DELIVERY"
+            },
+            "observed_use": "NON_ETABLI",
+            "requirement": {
+              "constat": "SPECIFIE",
+              "ref": {
+                "ligne": 5,
+                "source": "E01"
+              },
+              "stage": "PLAN"
+            },
+            "tool": "git.source"
+          }
+        ]
+      },
+      "same_html_without_model": true
+    },
+    "quoted_not_tested": {
+      "candidate_callback_checked": false,
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "packet": {
+        "schema": "JARVIS-M04-AUTHORIZED-DECISION-FACTS/1",
+        "scope": "FIXTURE_SYNTHETIQUE_DEV",
+        "tools": [
+          {
+            "archived_tests": {
+              "references": [],
+              "state": "NON_ETABLI"
+            },
+            "current_service": "NON_VERIFIE",
+            "delivery_statement": {
+              "constat": "DECLARATION_DU_LOT",
+              "ref": {
+                "ligne": 3,
+                "source": "E02"
+              },
+              "stage": "DELIVERY"
+            },
+            "observed_use": "NON_ETABLI",
+            "requirement": {
+              "constat": "SPECIFIE",
+              "ref": {
+                "ligne": 5,
+                "source": "E01"
+              },
+              "stage": "PLAN"
+            },
+            "tool": "git.source"
+          }
+        ]
+      },
+      "same_html_without_model": true
+    },
+    "separate_failure": {
+      "candidate_callback_checked": true,
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "packet": {
+        "schema": "JARVIS-M04-AUTHORIZED-DECISION-FACTS/1",
+        "scope": "FIXTURE_SYNTHETIQUE_DEV",
+        "tools": [
+          {
+            "archived_tests": {
+              "references": [
+                {
+                  "constat": "FAIL",
+                  "ref": {
+                    "ligne": 3,
+                    "source": "E04"
+                  },
+                  "stage": "TEST"
+                },
+                {
+                  "constat": "PASS",
+                  "ref": {
+                    "ligne": 4,
+                    "source": "E03"
+                  },
+                  "stage": "TEST"
+                }
+              ],
+              "state": "RESULTATS_CONTRADICTOIRES"
+            },
+            "current_service": "NON_VERIFIE",
+            "delivery_statement": {
+              "constat": "DECLARATION_DU_LOT",
+              "ref": {
+                "ligne": 3,
+                "source": "E02"
+              },
+              "stage": "DELIVERY"
+            },
+            "observed_use": "NON_ETABLI",
+            "requirement": {
+              "constat": "SPECIFIE",
+              "ref": {
+                "ligne": 5,
+                "source": "E01"
+              },
+              "stage": "PLAN"
+            },
+            "tool": "git.source"
+          }
+        ]
+      },
+      "same_html_without_model": true
+    }
+  },
+  "schema": "JARVIS-M04-AUTHORIZED-DECISION-FACTS-WITNESS/1",
+  "signed_current_readback_required": true
+}
