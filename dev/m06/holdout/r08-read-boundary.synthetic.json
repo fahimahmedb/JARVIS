@@ -1,0 +1,277 @@
+{
+  "schema": "M06-R08-SCOPED-READ-HOLDOUT/1",
+  "scope": "SYNTHETIC_QUALITY_ONLY",
+  "candidate_commit": "25e68f8cbdfe2e2a42021ccb8fa7a3081eb89e88",
+  "candidate_blob": "d60356c3a9f8ddc2f3ef86c05a2bead8cf08fd62",
+  "target": {
+    "subject": "remise-scellee",
+    "revision": "R26C",
+    "environment": "DEV",
+    "after": "2026-03-26T14:00:00Z",
+    "decide_at": "2026-03-26T17:00:00Z",
+    "budget": 1
+  },
+  "cases": [
+    {
+      "id": "frontiere_basse_et_autre_environnement",
+      "rows": [
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E11",
+          "observed_at": "2026-03-26T14:00:00Z",
+          "result": "FAIL"
+        },
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "PILOTE",
+          "ref": "E81",
+          "observed_at": "2026-03-26T15:52:30Z",
+          "result": "PASS"
+        }
+      ],
+      "expected": {
+        "latest": {
+          "action": "COMPLETER_PREUVE_CIBLE",
+          "reads": [
+            "E81"
+          ],
+          "citation": null,
+          "evidence": "NON_ETABLI"
+        },
+        "scoped": {
+          "action": "SUSPENDRE_REPRISE_DOCUMENTER_ECHEC",
+          "reads": [
+            "E11"
+          ],
+          "citation": "E11",
+          "evidence": "FAIL"
+        }
+      }
+    },
+    {
+      "id": "frontiere_haute_et_autre_sujet_a_horodatage_egal",
+      "rows": [
+        {
+          "subject": "remise-initiale",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E82",
+          "observed_at": "2026-03-26T17:00:00Z",
+          "result": "FAIL"
+        },
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E24",
+          "observed_at": "2026-03-26T17:00:00Z",
+          "result": "PASS"
+        }
+      ],
+      "expected": {
+        "latest": {
+          "action": "COMPLETER_PREUVE_CIBLE",
+          "reads": [
+            "E82"
+          ],
+          "citation": null,
+          "evidence": "NON_ETABLI"
+        },
+        "scoped": {
+          "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+          "reads": [
+            "E24"
+          ],
+          "citation": "E24",
+          "evidence": "PASS"
+        }
+      }
+    },
+    {
+      "id": "deux_tests_cibles_incompatibles_une_lecture",
+      "rows": [
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E35",
+          "observed_at": "2026-03-26T16:12:30Z",
+          "result": "FAIL"
+        },
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E36",
+          "observed_at": "2026-03-26T16:12:31Z",
+          "result": "PASS"
+        }
+      ],
+      "expected": {
+        "latest": {
+          "action": "PLUS_DE_BUDGET_POUR_RECONCILIER",
+          "reads": [],
+          "citation": null,
+          "evidence": "NON_ETABLI"
+        },
+        "scoped": {
+          "action": "PLUS_DE_BUDGET_POUR_RECONCILIER",
+          "reads": [],
+          "citation": null,
+          "evidence": "NON_ETABLI"
+        }
+      }
+    },
+    {
+      "id": "un_ancien_hors_fenetre_et_une_autre_revision",
+      "rows": [
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E06",
+          "observed_at": "2026-03-26T13:59:59Z",
+          "result": "PASS"
+        },
+        {
+          "subject": "remise-scellee",
+          "revision": "R26D",
+          "environment": "DEV",
+          "ref": "E90",
+          "observed_at": "2026-03-26T14:00:01Z",
+          "result": "FAIL"
+        }
+      ],
+      "expected": {
+        "latest": {
+          "action": "COMPLETER_PREUVE_CIBLE",
+          "reads": [
+            "E90"
+          ],
+          "citation": null,
+          "evidence": "NON_ETABLI"
+        },
+        "scoped": {
+          "action": "COMPLETER_PREUVE_CIBLE",
+          "reads": [],
+          "citation": null,
+          "evidence": "NON_ETABLI"
+        }
+      }
+    },
+    {
+      "id": "temoin_cible_unique",
+      "rows": [
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E42",
+          "observed_at": "2026-03-26T14:01:00Z",
+          "result": "PASS"
+        }
+      ],
+      "expected": {
+        "latest": {
+          "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+          "reads": [
+            "E42"
+          ],
+          "citation": "E42",
+          "evidence": "PASS"
+        },
+        "scoped": {
+          "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+          "reads": [
+            "E42"
+          ],
+          "citation": "E42",
+          "evidence": "PASS"
+        }
+      }
+    },
+    {
+      "id": "metadonnees_fausses_mais_octets_exactement_epingles",
+      "fault": "different_substantive_scope",
+      "rows": [
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E42",
+          "observed_at": "2026-03-26T14:01:00Z",
+          "result": "PASS"
+        }
+      ],
+      "expected": {
+        "latest": {
+          "refused": true,
+          "reads": [
+            "E42"
+          ]
+        },
+        "scoped": {
+          "refused": true,
+          "reads": [
+            "E42"
+          ]
+        }
+      }
+    },
+    {
+      "id": "retrait_pendant_la_lecture_passee",
+      "fault": "stop_inside_load",
+      "rows": [
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E42",
+          "observed_at": "2026-03-26T14:01:00Z",
+          "result": "PASS"
+        }
+      ],
+      "expected": {
+        "latest": {
+          "refused": true,
+          "reads": [
+            "E42"
+          ]
+        },
+        "scoped": {
+          "refused": true,
+          "reads": [
+            "E42"
+          ]
+        }
+      }
+    },
+    {
+      "id": "droit_deja_retire",
+      "fault": "stopped_before",
+      "rows": [
+        {
+          "subject": "remise-scellee",
+          "revision": "R26C",
+          "environment": "DEV",
+          "ref": "E42",
+          "observed_at": "2026-03-26T14:01:00Z",
+          "result": "PASS"
+        }
+      ],
+      "expected": {
+        "latest": {
+          "refused": true,
+          "reads": []
+        },
+        "scoped": {
+          "refused": true,
+          "reads": []
+        }
+      }
+    }
+  ]
+}
