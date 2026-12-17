@@ -1,0 +1,150 @@
+{
+  "scope": "STRUCTURAL_ONLY",
+  "base_commit": "f4c015a33d55eaba33e0dae5d721d2738740f29a",
+  "head_commit": "282082a2888d10457f11be44f089ce669499c860",
+  "root_trees": [
+    "80e23bcac7b82b0347f4ced78dd09a283c449cd6",
+    "15792911483b550cda7666131acb96018effe611"
+  ],
+  "tree_objects_rehashed": [
+    190,
+    190
+  ],
+  "inventory_entries": [
+    1053,
+    1059
+  ],
+  "blobs_read_and_rehashed": [
+    9,
+    16
+  ],
+  "delta": {
+    "added": [
+      "roles/m01-plateforme-fiabilite.md",
+      "roles/m02-cerveau-operationnel.md",
+      "roles/m03-autonomie-direction.md",
+      "roles/m04-missions-recherche.md",
+      "roles/m05-integration-iphone.md",
+      "roles/m06-expertise-restauration-performance.md"
+    ],
+    "modified": [
+      "AGENTS.md",
+      "ETAT.md",
+      "MANDAT.md",
+      "ROADMAP.md",
+      "roles/README.md",
+      "roles/ingenieur-transverse.md",
+      "roles/r07-integration-fonctionnelle.md",
+      "roles/r08-experimentation-intellectuelle.md",
+      "roles/r09-performance-systeme.md"
+    ],
+    "deleted": []
+  },
+  "active_profiles": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06"
+  ],
+  "historical_mapping": {
+    "Ingénieur transverse": "M01",
+    "Intégrateur fonctionnel (R07)": "M05",
+    "Expérimentateur intellectuel (R08)": "M04",
+    "Ingénieur performance système (R09)": "M06"
+  },
+  "relative_links": 145,
+  "anchors": [
+    [
+      "AGENTS.md",
+      "docs/oracle/m02/01_CADRAGE.md",
+      "recadrage-owner-du-16-décembre-2026--responsabilité-de-livraison-du-cerveau"
+    ],
+    [
+      "roles/README.md",
+      "AGENTS.md",
+      "dott-et-accélérateur--documentation-de-bascule-pas-activation"
+    ],
+    [
+      "roles/m03-autonomie-direction.md",
+      "ETAT.md",
+      "delta-m03--réconciliation-fraîche-du-raccord-de-bail-actif-unique-16-décembre-2026"
+    ],
+    [
+      "roles/m04-missions-recherche.md",
+      "ETAT.md",
+      "delta-r07--m03m04m06-strict-claim-adapter-16-décembre-2026"
+    ],
+    [
+      "roles/m05-integration-iphone.md",
+      "ETAT.md",
+      "delta-r07--provenance-du-consommateur-m05-et-portée-du-1010-16-décembre-2026"
+    ]
+  ],
+  "negative_controls": [
+    [
+      "ancienne-rotation",
+      "active-legacy"
+    ],
+    [
+      "doublon",
+      "new-roster"
+    ],
+    [
+      "alias-archive",
+      "archive-target"
+    ],
+    [
+      "ordre-cycle",
+      "cutover-step-2"
+    ],
+    [
+      "rejeu",
+      "cutover-step-3"
+    ],
+    [
+      "stop",
+      "product-gates"
+    ],
+    [
+      "qualification",
+      "r09-park"
+    ],
+    [
+      "forged-activation",
+      "no-fake-attestation"
+    ],
+    [
+      "lien",
+      "local-link"
+    ],
+    [
+      "ancre",
+      "anchor-link"
+    ],
+    [
+      "critère-historique",
+      "preserved-text"
+    ],
+    [
+      "ancien-mandat-altéré",
+      "archive-body"
+    ],
+    [
+      "code-produit-modifié",
+      "unexpected-delta"
+    ],
+    [
+      "entrée-arbre-omise",
+      "tree-hash"
+    ],
+    [
+      "document-altéré",
+      "document-hash"
+    ]
+  ],
+  "runtime_dispatch": "NOT_TESTED",
+  "R09": "PARK",
+  "C2": "STOP/NON_EXECUTED"
+}
