@@ -1,0 +1,65 @@
+{
+  "date_utc": "2026-12-17",
+  "scope": "pinned actual Hermes Python process with mock provider only, no Qwen",
+  "source_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "architecture": "Oracle ARM64 unprivileged private development scratch",
+  "python": "3.14.9",
+  "model_executed": false,
+  "server_started": false,
+  "outbound_ip_sockets_blocked": true,
+  "legacy_launcher_or_c2_used": false,
+  "first_native_exception": "default deferred tool bridge exposed three tools; fail-closed before request",
+  "repair": "tools.tool_search.enabled=off only in the fresh fixture, which exposes just the reserved in-memory tool",
+  "exit_code": 0,
+  "wall_seconds": 5.54,
+  "observed": [
+    {
+      "actual_pinned_hermes": true,
+      "mock_provider": true,
+      "model_executed": false,
+      "result": {
+        "scope": "tool canary observations only",
+        "wire_calls": 2,
+        "tool_calls": 1,
+        "final_equals_tool_result": true,
+        "fixture_sha256": "8b00af1306200861554ea2a1465bb6b8c2e5c64a549c6810baa3ee3c1da15ca4",
+        "wire_sha256": [
+          [
+            "798c10b325a8945f6770042576df98dcecf1cc3357b40c3bbd737d4c2bbc046c",
+            "620d974575794364d848b0d5e7c1593f2dcf340ad644398c17f4ac9c53155898"
+          ],
+          [
+            "63c0b927e8778eacc72cee55feb9881a5af2e0aa02a3afa0ca87a3ddb086df39",
+            "122c35246dd1462b5b93ac33e9bdd2debbd761b77333056410333c1a43c85a76"
+          ]
+        ],
+        "mock_count": 3,
+        "fixture_registry_removed": true
+      }
+    },
+    {
+      "actual_pinned_hermes": true,
+      "mock_provider": true,
+      "model_executed": false,
+      "result": {
+        "scope": "tool canary observations only",
+        "wire_calls": 2,
+        "tool_calls": 1,
+        "final_equals_tool_result": true,
+        "fixture_sha256": "fd9217f7134ad107873f0582c48eed19986d55292e8b2597dbe82da87986ed5e",
+        "wire_sha256": [
+          [
+            "798c10b325a8945f6770042576df98dcecf1cc3357b40c3bbd737d4c2bbc046c",
+            "620d974575794364d848b0d5e7c1593f2dcf340ad644398c17f4ac9c53155898"
+          ],
+          [
+            "d6bf8174e11fc5846ac06d3badcc2e74f8705d0400686aa0b66b380432d99701",
+            "f58c90f946a1b1aaedc80ddfdf72418e4e5645585dabd41309576845428dc1af"
+          ]
+        ],
+        "mock_count": 8,
+        "fixture_registry_removed": true
+      }
+    }
+  ]
+}
