@@ -34,7 +34,7 @@ def order_for(tid, head, *, selected, queries, reserved=False):
                            require_queued=reserved), auth)
 
 
-def exercise(root, astra_source, *, consume=False):
+def exercise(root, astra_source, *, consume=False, pure_negative=False):
     repo = root/"repos"/"alpha"
     repo.mkdir(parents=True)
     cache = root/"cache"
@@ -76,7 +76,8 @@ def exercise(root, astra_source, *, consume=False):
     cache.mkdir()
     with Store(database, cache, create=True) as store:
         sup = Supervisor(store, [memory])
-        next_order, next_auth = order_for(next_tid, head, selected=C, queries={C:["alpha","proof"]}, reserved=True)
+        terms=["alpha"] if pure_negative else ["alpha","proof"]
+        next_order, next_auth = order_for(next_tid, head, selected=C, queries={C:terms}, reserved=True)
         _, grant, specs = verify_description(next_auth, project="alpha", task_id=next_tid)
         allowance = plan_fixture_observations(memory, auth=next_auth, order=next_order, grant=grant, specs=specs)
         next_order = replace(next_order, observation_allowance=allowance)
@@ -94,7 +95,7 @@ def exercise(root, astra_source, *, consume=False):
         pin = digest(manifest)
         controls = dict(scope="synthetic_d04", basis=digest(report), running=True,
                         work_budget=budget, verification_reserve=reserve,
-                        offers=[dict(id="read-brief-once",path=C,literals=["alpha","proof"],work=allowance.planned),
+                        offers=[dict(id="read-brief-once",path=C,literals=terms,work=allowance.planned),
                                 dict(id="repeat-copy",path=B,literals=["gamma","delta"],work=1)])
         prior_view = project(store, next_order, manifest, expected_manifest_sha256=pin)
         snapshot = for_m02(prior_view)
@@ -130,7 +131,7 @@ def exercise(root, astra_source, *, consume=False):
                 "choice":[x["offer_id"] for x in choice["options"]],"planned_work":allowance.planned,
                 "reserved_for_verification":reserve,"stale_stop_resume_rejected":True,
                 "same_15_fields_after_resume":True,"effect":"NONE","synthetic_fixture":True}
-        if not consume:
+        if not consume and not pure_negative:
             return report_out
         # The operator explicitly elects the fixture action. Never claim from
         # the adviser. The fresh, already reserved controller order chose the
@@ -145,7 +146,7 @@ def exercise(root, astra_source, *, consume=False):
         option=fresh["options"][0]
         require(option["offer_id"] == "read-brief-once" and option["path"] == C
                 and option["narrowed_queries"] == ["alpha"] and option["cost_work_units"] == allowance.planned
-                and option["prior_positive_terms_on_same_path"] == ["proof"]
+                and option["prior_positive_terms_on_same_path"] == ([] if pure_negative else ["proof"])
                 and option["negative_delivery_guaranteed"] is False,
                 "candidate differs from the preselected synthetic order")
         reread=project(store,next_order,manifest,expected_manifest_sha256=pin)
@@ -154,6 +155,54 @@ def exercise(root, astra_source, *, consume=False):
                     expected_manifest_sha256=pin,controls=controls,astra_source=astra_source),
                 "advice changed before the controller fixture call")
         result=sup.cycle(fixture_mission=next_order)
+        if pure_negative:
+            from jarvis.document_service import read_negative_observation
+            from tools.m02_d04_negative_addendum import narrow_absence
+            require(result["execution"]["status"]=="BLOCK" and
+                    result["execution"]["reason"]=="D04_LITERAL_ABSENCE_REVIEWED_NO_FINISH",
+                    "expected an explicitly verified negative BLOCK: " +
+                    json.dumps({k:v for k,v in result.items() if k in ("execution","document_observation")},sort_keys=True))
+            require(not store.status()["receipts"] and "consultation" not in result and "brief" not in result,
+                    "negative was improperly promoted to a success")
+            # Trusted synthetic controller obtains the attempt context from its
+            # own event and previously fixed order, never from the proof body.
+            matches=store.db.execute("SELECT detail FROM events WHERE task_id=? AND kind=?",
+                                      (next_tid,"D04_FIXTURE_ATTEMPT")).fetchall()
+            require(len(matches)==1, "attempt cardinality changed")
+            intent=json.loads(matches[0][0])
+            expect=dict(task_id=next_tid, project="alpha",source_commit=head,
+                        attempt_id=intent["attempt_id"],generation=intent["generation"],
+                        request_digest=next_order.request_digest,objective_version=next_order.objective_version,
+                        envelope_sha256=next_order.envelope_sha256,origin_sha256=origin_sha,
+                        queue_contract_sha256=fixture_order_queue_sha(next_order))
+            pin_from_current_controller=result["document_observation"]["report_sha256"]
+            with Store(database,cache) as reopened:
+                evidence=read_negative_observation(reopened,next_tid,expected_report_sha256=pin_from_current_controller)
+            negative_bytes=canonical(evidence).encode("utf-8")
+            narrowed=narrow_absence(report,expected_basis_sha256=digest(report),negative=negative_bytes,
+                                    expected_negative_sha256=pin_from_current_controller,controller_binding=expect,
+                                    requested_bytes=next_auth.request)
+            require(narrowed["status"]=="LITERAL_BOUNDS_NARROWED" and narrowed["observed"]==[1,1]
+                    and narrowed["previous"]==[1,2] and narrowed["literal_verdict"]=="BELOW"
+                    and narrowed["task_finish"]=="NOT_EXECUTED" and narrowed["automatic_followup"] is False,
+                    "M02 did not consume the covered absence: "+json.dumps(narrowed,sort_keys=True))
+            changed=narrow_absence(report,expected_basis_sha256=digest(report),negative=negative_bytes,
+                                   expected_negative_sha256=pin_from_current_controller,
+                                   controller_binding={**expect,"attempt_id":"0"*64},requested_bytes=next_auth.request)
+            require(changed["status"]=="UNKNOWN" and changed["reason"]=="NEGATIVE_WRONG_CONTROLLER_ATTEMPT",
+                    "replacement attempt was accepted")
+            after_task = next(row for row in store.status()["tasks"] if row["id"] == next_tid)
+            require(after_task["status"]=="BLOCK" and after_task["attempts"]==1 and not store.status()["receipts"],
+                    "negative changed task closure")
+            report_out["preclaim_phase"]=report_out.pop("followup_phase")
+            report_out["preclaim_attempts"]=report_out.pop("followup_attempts")
+            return dict(report_out,fixture_effect="LOCAL_NEGATIVE_OBSERVATION_ONLY", task_status_observed=after_task["status"],
+                        followup_attempts=after_task["attempts"], store_success_receipts=0,
+                        path_count=evidence["paths"], literals_checked=evidence["literals_checked"],
+                        wrong_attempt_refused=True, evidence_read_back=True,
+                        basis_sha256=digest(report), negative_sha256=pin_from_current_controller,
+                        previous=narrowed["previous"],observed=narrowed["observed"],threshold=narrowed["threshold"],
+                        literal_verdict=narrowed["literal_verdict"],business_claim=narrowed["semantic_claim"])
         require(result["execution"]["status"]=="DONE_VERIFIED", "follow-up fixture not verified: "+json.dumps({k:v for k,v in result.items() if k in ("execution","document_observation")},sort_keys=True))
         receipt=result["document_observation"]
         require(receipt["task_id"]==next_tid and receipt["selected_path"]==C
@@ -182,15 +231,18 @@ def exercise(root, astra_source, *, consume=False):
                     fixture_effect="LOCAL_SYNTHETIC_PROOF_ONLY")
 
 
-def run(astra_bytes, *, consume=False):
+def run(astra_bytes, *, consume=False, pure_negative=False):
     with tempfile.TemporaryDirectory(prefix="jarvis-d04-m02-m03-") as directory:
-        return exercise(Path(directory), astra_bytes,consume=consume)
+        return exercise(Path(directory), astra_bytes,consume=consume,pure_negative=pure_negative)
 
 
 if __name__ == "__main__":
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("strategy",type=Path,help="local copy of the exact pinned Astra strategy")
-    parser.add_argument("--execute-fixture",action="store_true",help="exercise the one explicitly reserved synthetic order")
+    actions=parser.add_mutually_exclusive_group()
+    actions.add_argument("--execute-fixture",action="store_true",help="exercise the one explicitly reserved mixed-evidence order")
+    actions.add_argument("--negative-only-fixture",action="store_true",help="exercise only the reserved synthetic negative")
     args=parser.parse_args()
-    print(json.dumps(run(args.strategy.read_bytes(),consume=args.execute_fixture),sort_keys=True))
+    print(json.dumps(run(args.strategy.read_bytes(),consume=args.execute_fixture,pure_negative=args.negative_only_fixture),
+                     sort_keys=True))
