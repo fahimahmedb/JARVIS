@@ -1,0 +1,76 @@
+RED PINS {"jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51", "jarvis/core.py": "22ae4d8beb417c20e33fdd6d02c106dd428d9ab5", "jarvis/document_bundle_fixture.py": "502341a6c69ce52ef4c95ae536229258477fdc77", "jarvis/hermes_document.py": "0fb21b03a364f84774ef4c25f3697fefb11547b9", "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56", "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4", "jarvis/supervisor.py": "c96bd43fce9ea9127fceeff18bc77f6eeb53315d", "tests/consumer_m04.py": "aacb6c05b2c581988a15d2b218b828246a1f51b5", "tests/preflight_m04.py": "1529e16d8b26785590626b78113cf9d97335b133", "tests/profile.json": "3dc109c60b23243b169597583009a7438f082003", "tests/test_document_bundle_fixture.py": "f07424feb1f1db98993995208dfc891149003010", "tests/test_document_preclaim_profile.py": "890e2d7b9d4ddb1424bc5d99d65bfa0ef683f14f", "tests/test_supervisor.py": "5113c36aaec67afd23169413f7a253ce60b92566"}
+test_five_queries_refused_before_any_source_prepare_or_claim (test_document_preclaim_profile.ProfileChecks.test_five_queries_refused_before_any_source_prepare_or_claim) ... FAIL
+test_module_profile_change_after_prepare_refused_before_claim (test_document_preclaim_profile.ProfileChecks.test_module_profile_change_after_prepare_refused_before_claim) ... FAIL
+test_observed_authority_withdrawal_denies_preclaim_ready_even_with_same_profile (test_document_preclaim_profile.ProfileChecks.test_observed_authority_withdrawal_denies_preclaim_ready_even_with_same_profile) ... FAIL
+test_over_budget_refused_before_claim_even_when_two_paths_share_bytes (test_document_preclaim_profile.ProfileChecks.test_over_budget_refused_before_claim_even_when_two_paths_share_bytes) ... FAIL
+test_selected_profile_and_plan_are_durable_on_already_owned_lease_only (test_document_preclaim_profile.ProfileChecks.test_selected_profile_and_plan_are_durable_on_already_owned_lease_only) ... FAIL
+test_weaker_or_changed_profile_refused_without_claim_or_source_prepare (test_document_preclaim_profile.ProfileChecks.test_weaker_or_changed_profile_refused_without_claim_or_source_prepare) ... FAIL
+
+======================================================================
+FAIL: test_five_queries_refused_before_any_source_prepare_or_claim (test_document_preclaim_profile.ProfileChecks.test_five_queries_refused_before_any_source_prepare_or_claim)
+----------------------------------------------------------------------
+jarvis.core.Refusal: UNEXPECTED_GIT_PREPARATION
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_preclaim_profile.py", line 76, in test_five_queries_refused_before_any_source_prepare_or_claim
+    with self.assertRaisesRegex(Refusal, "M04_QUERY_PROFILE_UNSUPPORTED"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "M04_QUERY_PROFILE_UNSUPPORTED" does not match "UNEXPECTED_GIT_PREPARATION"
+
+======================================================================
+FAIL: test_module_profile_change_after_prepare_refused_before_claim (test_document_preclaim_profile.ProfileChecks.test_module_profile_change_after_prepare_refused_before_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_preclaim_profile.py", line 96, in test_module_profile_change_after_prepare_refused_before_claim
+    with self.assertRaisesRegex(Refusal, "BUNDLE_PROFILE_CHANGED"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_observed_authority_withdrawal_denies_preclaim_ready_even_with_same_profile (test_document_preclaim_profile.ProfileChecks.test_observed_authority_withdrawal_denies_preclaim_ready_even_with_same_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_preclaim_profile.py", line 132, in test_observed_authority_withdrawal_denies_preclaim_ready_even_with_same_profile
+    with self.assertRaisesRegex(Refusal, "BUNDLE_AUTHORIZATION_CHANGED"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_over_budget_refused_before_claim_even_when_two_paths_share_bytes (test_document_preclaim_profile.ProfileChecks.test_over_budget_refused_before_claim_even_when_two_paths_share_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_preclaim_profile.py", line 111, in test_over_budget_refused_before_claim_even_when_two_paths_share_bytes
+    with self.assertRaisesRegex(Refusal, "M04_OBSERVATION_PLAN_EXCEEDS_BUDGET"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Refusal not raised
+
+======================================================================
+FAIL: test_selected_profile_and_plan_are_durable_on_already_owned_lease_only (test_document_preclaim_profile.ProfileChecks.test_selected_profile_and_plan_are_durable_on_already_owned_lease_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_preclaim_profile.py", line 55, in test_selected_profile_and_plan_are_durable_on_already_owned_lease_only
+    self.assertIsNotNone(counted)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_weaker_or_changed_profile_refused_without_claim_or_source_prepare (test_document_preclaim_profile.ProfileChecks.test_weaker_or_changed_profile_refused_without_claim_or_source_prepare)
+----------------------------------------------------------------------
+jarvis.core.Refusal: UNEXPECTED_GIT_PREPARATION
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<SYNTHETIC>/tests/test_document_preclaim_profile.py", line 86, in test_weaker_or_changed_profile_refused_without_claim_or_source_prepare
+    with self.assertRaisesRegex(Refusal, "BUNDLE_PROFILE_NOT_SELECTED"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "BUNDLE_PROFILE_NOT_SELECTED" does not match "UNEXPECTED_GIT_PREPARATION"
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.655s
+
+FAILED (failures=6)
+RESULT RED 6 6 0 0
+EXIT 1
+POST_PINS_OK

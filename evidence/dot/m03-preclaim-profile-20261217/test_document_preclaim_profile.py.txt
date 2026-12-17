@@ -1,0 +1,134 @@
+"""Observe pre-claim compatibility, preserving existing D04 authority and fence boundaries."""
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+from jarvis.core import Refusal
+import jarvis.document_bundle_fixture as bundle
+from test_document_bundle_fixture import A, B, C, OWNER, BundleTests
+import test_document_bundle_fixture as fixture
+import preflight_m04
+
+fixture.candidate = bundle
+PROFILE = Path(__file__).with_name("profile.json").read_bytes()
+PROFILE_SHA = "6e726098a3e71ac40bb0a0cc117217aba70b5b34b7675a9142e007915764c415"
+
+
+class ProfileChecks(unittest.TestCase):
+    git = BundleTests.git
+    write_commit = BundleTests.write_commit
+    create = BundleTests.create
+    init = BundleTests.init
+    make_auth = BundleTests.make_auth
+    resolve = BundleTests.resolve
+    lease = BundleTests.lease
+    events = BundleTests.events
+    setUp = BundleTests.setUp
+    tearDown = BundleTests.tearDown
+
+    def prepare(self, profile=PROFILE):
+        # The RED comparison is the same exact historical source, without the
+        # new pre-claim seam, not importing a differently implemented checker.
+        args = dict(task_id=self.ident, expected_owner=OWNER, resolve=self.resolve)
+        profiled = getattr(bundle, "prepare_profiled_fixture_document_bundle", None)
+        if profiled is None:
+            return bundle.prepare_fixture_document_bundle(self.store, self.memory, **args)
+        return profiled(self.store, self.memory, profile_bytes=profile, **args)
+
+    def verify_ready(self, p):
+        ready = getattr(p, "assert_ready", None)
+        if ready is not None:
+            ready()
+
+    def test_selected_profile_and_plan_are_durable_on_already_owned_lease_only(self):
+        self.init()
+        frozen = self.store.status()
+        with patch.object(self.store, "claim", side_effect=AssertionError("unexpected claim")):
+            p = self.prepare()
+            self.verify_ready(p)
+        self.assertEqual(self.store.status(), frozen)
+        self.assertEqual(self.events(), [])
+        lease = self.lease()
+        bound = p.bind(lease)
+        fields = bound.describe()
+        counted = fields.get("compatibility")
+        self.assertIsNotNone(counted)
+        self.assertEqual((counted["profile_sha256"], counted["observations"], counted["limit"]),
+                         (PROFILE_SHA, 8, 128))
+        self.assertEqual(counted["authority_granted"], False)
+        self.assertEqual(counted["task_finish"], "NOT_EXECUTED")
+        event = self.events()[0]
+        self.assertEqual(event["generation"], 1)
+        self.assertEqual(event["compatibility"], counted)
+        self.assertEqual(event["compatibility_sha256"], bundle.digest(bundle.encoded(counted)))
+        self.assertEqual(event["profiled_fence_sha256"], fields["profiled_fence_sha256"])
+        self.assertEqual(counted["envelope_sha256"], fields["envelope_sha256"])
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_five_queries_refused_before_any_source_prepare_or_claim(self):
+        self.init()
+        rows = [dict(r) for r in self.rows]
+        rows[1]["queries"] = ["alpha", "X", "Y", "Z", "Q"]
+        self.authorization = self.make_auth(rows=rows)
+        frozen = self.store.status()
+        with patch.object(self.memory, "snapshot", side_effect=Refusal("UNEXPECTED_GIT_PREPARATION")), \
+                patch.object(self.store, "claim", side_effect=AssertionError("unexpected claim")):
+            with self.assertRaisesRegex(Refusal, "M04_QUERY_PROFILE_UNSUPPORTED"):
+                self.prepare()
+        self.assertEqual(self.store.status(), frozen)
+
+    def test_weaker_or_changed_profile_refused_without_claim_or_source_prepare(self):
+        self.init()
+        frozen = self.store.status()
+        alternate = bundle.encoded(dict(preflight_m04.PROFILE, max_queries_per_source=6))
+        with patch.object(self.memory, "snapshot", side_effect=Refusal("UNEXPECTED_GIT_PREPARATION")), \
+                patch.object(self.store, "claim", side_effect=AssertionError("unexpected claim")):
+            with self.assertRaisesRegex(Refusal, "BUNDLE_PROFILE_NOT_SELECTED"):
+                self.prepare(alternate)
+        self.assertEqual(self.store.status(), frozen)
+
+    def test_module_profile_change_after_prepare_refused_before_claim(self):
+        self.init()
+        p = self.prepare()
+        frozen = self.store.status()
+        with patch.object(preflight_m04, "PROFILE", dict(preflight_m04.PROFILE, max_observations=129)), \
+                patch.object(self.store, "claim", side_effect=AssertionError("unexpected claim")):
+            with self.assertRaisesRegex(Refusal, "BUNDLE_PROFILE_CHANGED"):
+                self.verify_ready(p)
+        self.assertEqual(self.store.status(), frozen)
+
+    def test_over_budget_refused_before_claim_even_when_two_paths_share_bytes(self):
+        # Canonical segmentation, two paths × 63 pages, one empty root page,
+        # two search groups. One extra search makes 129 observations.
+        data = b"x" * (16_384 * 63)
+        with patch.object(fixture, "SOURCES", {A:data, B:data, C:b""}):
+            self.init()
+        rows = [dict(r) for r in self.rows]
+        rows[2]["queries"] = []
+        self.authorization = self.make_auth(rows=rows)
+        frozen = self.store.status()
+        with patch.object(self.store, "claim", side_effect=AssertionError("unexpected claim")):
+            with self.assertRaisesRegex(Refusal, "M04_OBSERVATION_PLAN_EXCEEDS_BUDGET"):
+                self.prepare()
+        self.assertEqual(self.store.status(), frozen)
+        rows[1]["queries"] = []
+        self.authorization = self.make_auth(rows=rows)
+        p = self.prepare()
+        self.verify_ready(p)
+        bound = p.bind(self.lease())
+        counted = bound.describe()["compatibility"]
+        self.assertEqual(counted["observations"], 128)
+        self.assertEqual([x["pages"] for x in counted["counts_by_path"]], [63, 63, 1])
+        self.assertEqual([x["search_status"] for x in counted["counts_by_path"]],
+                         ["PLANNED", "NOT_REQUESTED", "NOT_REQUESTED"])
+        self.assertEqual(self.store.status()["receipts"], [])
+
+    def test_observed_authority_withdrawal_denies_preclaim_ready_even_with_same_profile(self):
+        self.init()
+        p = self.prepare()
+        frozen = self.store.status()
+        self.authorization = self.make_auth(objective_version=2)
+        with patch.object(self.store, "claim", side_effect=AssertionError("unexpected claim")):
+            with self.assertRaisesRegex(Refusal, "BUNDLE_AUTHORIZATION_CHANGED"):
+                self.verify_ready(p)
+        self.assertEqual(self.store.status(), frozen)

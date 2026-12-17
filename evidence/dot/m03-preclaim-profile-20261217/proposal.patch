@@ -1,0 +1,149 @@
+--- a/jarvis/document_bundle_fixture.py
++++ b/jarvis/document_bundle_fixture.py
+@@ -26,6 +26,7 @@
+ MAX_ENVELOPE_BYTES = 16_384
+ MAX_SOURCES = 7
+ MAX_QUERIES_PER_SOURCE = 6
++D04_PROFILE_SHA256 = "6e726098a3e71ac40bb0a0cc117217aba70b5b34b7675a9142e007915764c415"
+ 
+ 
+ def encoded(value) -> bytes:
+@@ -126,12 +127,16 @@
+     expected_owner: str
+     objective_version: int
+     owner_thread: int
++    profile_gate: object = None
++    compatibility: bytes | None = None
+ 
+     def assert_owner_thread(self):
+         need(threading.get_ident() == self.owner_thread, "BUNDLE_THREAD")
+ 
+     def assert_authority(self):
+         self.assert_owner_thread()
++        if self.profile_gate is not None:
++            self.profile_gate.assert_pinned()
+         need(current(self.resolve, self.grant.project, self.selected_task)
+              == self.authority, "BUNDLE_AUTHORIZATION_CHANGED")
+         need(self.memory.head() == self.grant.commit, "BUNDLE_HEAD_DRIFT")
+@@ -146,6 +151,18 @@
+     def __init__(self, admission):
+         self._admission = admission
+         self._attempted = False
++
++    def assert_ready(self):
++        admission = self._admission
++        admission.assert_owner_thread()
++        need(not self._attempted, "BUNDLE_ALREADY_USED")
++        admission.assert_authority()
++        state = admission.store.status()
++        project = next((p for p in state["projects"] if p["id"] == admission.grant.project), None)
++        need(not state["global_stop"] and project is not None and not project["stopped"], "BUNDLE_STOP")
++        row = next((t for t in state["tasks"] if t["id"] == admission.selected_task), None)
++        need(row is not None and row["status"] == "PENDING" and row["attempts"] == row["generation"] == 0,
++             "BUNDLE_INITIAL_PENDING_ONLY")
+ 
+     def bind(self, lease):
+         admission = self._admission
+@@ -198,6 +215,12 @@
+         self._fence_digest = digest(encoded(fence))
+         self._event = {**fence, "fence_sha256": self._fence_digest,
+                        "objective_version": admission.objective_version}
++        if admission.compatibility is not None:
++            extra = {"fence_sha256": self._fence_digest,
++                     "compatibility_sha256": digest(admission.compatibility)}
++            self._event.update({"profiled_fence_sha256": digest(encoded(extra)),
++                                "compatibility": strict_json(admission.compatibility),
++                                "compatibility_sha256": extra["compatibility_sha256"]})
+ 
+     def assert_current(self):
+         # Do not let a foreign thread touch the SQLite writer or mutate the latch.
+@@ -226,12 +249,45 @@
+ 
+     def describe(self):
+         self.assert_current()
+-        return {"sources": self._admission.sources,
+-                "objective_version": self._admission.objective_version,
+-                "envelope_sha256": self._digest, "fence_sha256": self._fence_digest}
+-
+-
+-def prepare_fixture_document_bundle(store, memory, *, task_id, expected_owner, resolve):
++        result = {"sources": self._admission.sources,
++                  "objective_version": self._admission.objective_version,
++                  "envelope_sha256": self._digest, "fence_sha256": self._fence_digest}
++        if self._admission.compatibility is not None:
++            # Fresh copy: a consumer does not get to rewrite the frozen proof.
++            result["compatibility"] = strict_json(self._admission.compatibility)
++            result["profiled_fence_sha256"] = self._event["profiled_fence_sha256"]
++        return result
++
++
++@dataclass(frozen=True)
++class ProfileGate:
++    preflight: object
++    raw_profile: bytes
++
++    def assert_pinned(self):
++        need(type(self.raw_profile) is bytes and digest(self.raw_profile) == D04_PROFILE_SHA256,
++             "BUNDLE_PROFILE_NOT_SELECTED")
++        try:
++            actual = encoded(self.preflight.PROFILE)
++        except (AttributeError, ValueError, RecursionError) as exc:
++            raise Refusal("BUNDLE_PROFILE_CHANGED") from exc
++        need(actual == self.raw_profile, "BUNDLE_PROFILE_CHANGED")
++
++
++def prepare_profiled_fixture_document_bundle(store, memory, *, task_id, expected_owner,
++                                             resolve, profile_bytes):
++    """Selected D04_DEV route. Use the pinned M04 preflight, not a second parser."""
++    # The DEV controller materializes the exact pinned M04 files; this is not a
++    # dynamic import requested by a user, an authorization or a product hook.
++    import preflight_m04
++    profile_gate = ProfileGate(preflight_m04, profile_bytes)
++    profile_gate.assert_pinned()
++    return prepare_fixture_document_bundle(store, memory, task_id=task_id,
++                                           expected_owner=expected_owner, resolve=resolve,
++                                           _profile_gate=profile_gate)
++
++
++def prepare_fixture_document_bundle(store, memory, *, task_id, expected_owner, resolve, _profile_gate=None):
+     """Prepare from a real DEV Store, synthetic Git memory and an enrolled authority.
+ 
+     Source membership is verified from local Git objects while still PENDING.
+@@ -251,6 +307,9 @@
+          "BUNDLE_INITIAL_PENDING_ONLY")
+     authorization = current(resolve, project, task_id)
+     envelope, grant, sources = verify_description(authorization, project=project, task_id=task_id)
++    if _profile_gate is not None:
++        _profile_gate.assert_pinned()
++        plan = _profile_gate.preflight.query_plan(authorization, project=project, task_id=task_id)
+     snap = memory.snapshot()
+     need(snap.commit == grant.commit, "BUNDLE_HEAD_DRIFT")
+     origin = store.provenance(task_id)
+@@ -260,12 +319,26 @@
+     root = roots[0]
+     need(any(s.path == root.spec["name"] and s.blob_oid == root.blob
+              and s.sha256 == root.spec["source_sha"] for s in sources), "BUNDLE_ROOT_SOURCE")
++    verified = {}
+     for s in sources:
+         actual_oid, data = memory._blob(grant.commit, s.path, MAX_BYTES, nested=True)
+         pinned = pinned_document_from_bytes(grant, s.path, actual_oid, data)
+         need(pinned.sha256 == s.sha256, "BUNDLE_SOURCE_HASH")
++        if _profile_gate is not None:
++            verified[s.path] = data
++    compatibility = None
++    if _profile_gate is not None:
++        _profile_gate.assert_pinned()
++        counted = _profile_gate.preflight.observation_plan(
++            plan, authorization, project=project, task_id=task_id, verified_source_bytes=verified)
++        need(counted["status"] == "FIXTURE_PLAN_WITHIN_M04_BUDGET_NOT_ADMITTED"
++             and counted["authority_granted"] is False
++             and counted["profile_sha256"] == D04_PROFILE_SHA256
++             and counted["plan_sha256"] == digest(encoded(plan))
++             and plan["envelope_sha256"] == digest(authorization.envelope), "BUNDLE_PROFILE_PROOF")
++        compatibility = encoded({**counted, "envelope_sha256": plan["envelope_sha256"]})
+     admission = Admission(resolve, authorization, grant, sources, tuple(sorted(origin.items())),
+                           store, memory, task_id, expected_owner, envelope["objective_version"],
+-                          threading.get_ident())
++                          threading.get_ident(), _profile_gate, compatibility)
+     admission.assert_authority()
+     return Prepared(admission)
