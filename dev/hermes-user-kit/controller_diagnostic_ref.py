@@ -5,8 +5,8 @@ import re
 
 TEXT_RECEIPT_SHA256 = "d3a65bcf7b260b932964c96989d9735a6c206900885569175450c32b71a6aa32"
 TEXT_RECEIPT_COMMIT = "6d2a08df3c0e3a35c9cb7cff09901c79462a8520"
-HERMES_MOCK_COMMIT = "97d164fc230c6fa9ef0f07862bb9dcb2286329b4"
-HERMES_MOCK_RECEIPT_SHA256 = "1ebc74725c7ec43862f9567aacbbc2c8521ca85200a7764c787bb09b7f6138f8"
+HERMES_MOCK_COMMIT = "5794006af6e647742ccf53699a61725dcb6cec81"
+HERMES_MOCK_RECEIPT_SHA256 = "9d93093ffe29d536fc9538ec547130e44935633a6ce5430b81fe56dec3d56893"
 TOOL_KIT_COMMIT = "51ac8cab3baf77e74dd34a9ce7d2b3877954cd13"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 MAX_RECEIPT = 48_000
@@ -79,6 +79,7 @@ def verified_hermes_mock_reference(raw):
         "model_executed": False,
         "tool_cycle_validated_on_oracle": False,
         "independent_cases": 2,
+        "stale_or_forged_result_refused": True,
         "wire_calls_per_case": 2,
         "tool_calls_per_case": 1,
         "eligible_as_mission_result": False,
