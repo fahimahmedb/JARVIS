@@ -1,0 +1,157 @@
+{
+  "result": {
+    "basis_sha256": "eb7f448a30d5a7f154602872934199936e01aa60a0cdb151836a6ad453ee1db9",
+    "business_claim": "UNKNOWN",
+    "choice": [
+      "read-brief-once"
+    ],
+    "distinct_documents_observed": 1,
+    "effect": "NONE",
+    "evidence_read_back": true,
+    "fixture_effect": "LOCAL_NEGATIVE_OBSERVATION_ONLY",
+    "followup_attempts": 1,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "literal_outcomes": [
+      {
+        "literal_verdict": "BELOW",
+        "observed": [
+          1,
+          1
+        ],
+        "previous": [
+          1,
+          2
+        ],
+        "request_literal_ordinal": 1,
+        "status": "LITERAL_BOUNDS_NARROWED",
+        "threshold": 2
+      },
+      {
+        "literal_verdict": "BELOW",
+        "observed": [
+          1,
+          1
+        ],
+        "previous": [
+          1,
+          2
+        ],
+        "request_literal_ordinal": 2,
+        "status": "LITERAL_BOUNDS_NARROWED",
+        "threshold": 2
+      }
+    ],
+    "literal_verdict": "BELOW",
+    "literals_checked": 2,
+    "negative_sha256": "2200688b32117114c8e9bd4d74e7fd54f06de5d138aadf26201a6740725c5571",
+    "observed": [
+      1,
+      1
+    ],
+    "old_offer_reassessment": "NO_RECHECK_NEEDED",
+    "original_questions_already_answered": 2,
+    "path_count": 1,
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "previous": [
+      1,
+      2
+    ],
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "store_success_receipts": 0,
+    "synthetic_fixture": true,
+    "task_status_observed": "BLOCK",
+    "threshold": 2,
+    "updated_questions": 2,
+    "wrong_attempt_refused": true
+  },
+  "single_control": {
+    "basis_sha256": "81a01ada122ebf21795044c8870d7d25c5c1145538b4ed562884ace50b9c3529",
+    "business_claim": "UNKNOWN",
+    "choice": [
+      "read-brief-once"
+    ],
+    "effect": "NONE",
+    "evidence_read_back": true,
+    "fixture_effect": "LOCAL_NEGATIVE_OBSERVATION_ONLY",
+    "followup_attempts": 1,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "literal_verdict": "BELOW",
+    "literals_checked": 1,
+    "negative_sha256": "bd90e19c117946d8902c9c9bce4ad472a479d60d3696ee630cfa5dacaa1c3cb8",
+    "observed": [
+      1,
+      1
+    ],
+    "old_offer_reassessment": "NO_RECHECK_NEEDED",
+    "original_questions_already_answered": 1,
+    "path_count": 1,
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "previous": [
+      1,
+      2
+    ],
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "store_success_receipts": 0,
+    "synthetic_fixture": true,
+    "task_status_observed": "BLOCK",
+    "threshold": 2,
+    "wrong_attempt_refused": true
+  },
+  "mixed_control": {
+    "choice": [
+      "read-brief-once"
+    ],
+    "citation_control": "proof",
+    "effect": "NONE",
+    "executed_only_in_fixture": true,
+    "fixture_effect": "LOCAL_SYNTHETIC_PROOF_ONLY",
+    "followup_archive": "ac32a1ae7d376077361d6b646abdee5318def27c774499bbd55bfc9da02eb4d5",
+    "followup_attempts": 1,
+    "followup_completed": "DONE_VERIFIED",
+    "followup_fixture_observations": 2,
+    "followup_task_id": "acd7fe98b7e5ec422da8fa3ed12852fd82b01362e48ef2779ca340408936076a",
+    "independent_business_claim": "UNKNOWN",
+    "literal_only": true,
+    "old_alpha_bounds": [
+      1,
+      2
+    ],
+    "planned_work": 2,
+    "preclaim_attempts": 0,
+    "preclaim_phase": "PENDING_PRECLAIM",
+    "prior_received": "DONE_VERIFIED",
+    "prior_task_id": "bf307ac4fda2dae37e0346a47123059945763bd4b2d4ff109af7a5a23617d75f",
+    "reserved_for_verification": 1,
+    "same_15_fields_after_resume": true,
+    "source_commit": "1d0c0a57b50d958d36defb344c37d4ab7e2faa77",
+    "stale_stop_resume_rejected": true,
+    "synthetic_fixture": true,
+    "threshold": 2,
+    "updated_alpha_bounds": [
+      1,
+      1
+    ]
+  },
+  "harness_commit": "7350564dc5087daea5e8ea31467e8623fa6100a5",
+  "m03_integrated_commit": "3356d5c24594f931d80975c20cc5d8abfac8802b",
+  "astra_commit": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+  "numerical_absence_tests": 15,
+  "non_repeat_tests": 7,
+  "process_exit_code": 0,
+  "mode": "isolated Linux x86_64 local Git/SQLite, no model, Oracle, external read or deployment",
+  "meaning": "The two proven negatives answer the original offer. It is not recommended again; the Store still shows one actual follow-up, BLOCK, and zero successful receipts."
+}
