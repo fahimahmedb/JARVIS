@@ -1,0 +1,66 @@
+{
+  "schema": "JARVIS-M03-L06-REPRESENTATIVE-QUEUE-WITNESS/1",
+  "code_commit": "7354bf88426ca349b01f10253039593ff5230131",
+  "m04_reader_commit": "e5f0f2bb9603a8084b2667a52bc5abf2e9759dde",
+  "attempt": 1,
+  "file_bytes": [
+    9306,
+    9702,
+    661023,
+    13688,
+    1219,
+    559,
+    565
+  ],
+  "generation": 1,
+  "owner_process_exited": true,
+  "policy": "authorized-7-literal-files-v1",
+  "project": "JARVIS",
+  "queries_by_file": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    3,
+    4
+  ],
+  "receipt_sha256": "10a07645eafd9470e03989d87ed6e406d089bc803284249e3fbfaf8f8bd19047",
+  "response": {
+    "receipt_sha256": "10a07645eafd9470e03989d87ed6e406d089bc803284249e3fbfaf8f8bd19047",
+    "result": {
+      "distinct_matched_lines": 10,
+      "documents": 7,
+      "matched_terms": 10,
+      "queries": 19,
+      "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+      "status": "LITERAL_FIELDS_RECOMPUTED",
+      "total_occurrences": 17
+    },
+    "status": "VERIFIED_DOCUMENT_RESULT_AVAILABLE",
+    "task_id": "0ed435b6e1bc91dbafd89eb2e25b44529dce785039a75d64c28e1c358b94d0d6"
+  },
+  "scope": "SYNTHETIC_DETACHED_LITERALS_ONLY",
+  "source": "synthetic_l06_shape_not_actual_corpus",
+  "task_id": "0ed435b6e1bc91dbafd89eb2e25b44529dce785039a75d64c28e1c358b94d0d6",
+  "total_source_bytes": 696062,
+  "validation": {
+    "focused_passed": 17,
+    "legacy_regression_passed": 125,
+    "ed25519_passed": 7,
+    "lease_seconds": 30,
+    "controlled_finish_seconds": 29.999,
+    "controlled_refusals_seconds": [
+      30,
+      147
+    ],
+    "stop_resume_no_replay": true,
+    "previous_receipt_retained": true,
+    "independent_task_completed": true,
+    "strict_size_rejected_before_claim": true,
+    "release_requires_recipient_authority": true
+  },
+  "real_corpus_opened": false,
+  "model_used": false,
+  "oracle_deployed_or_contacted": false
+}
