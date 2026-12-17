@@ -1,0 +1,70 @@
+M04 dossier ciblé avec sources synthétiques, accès et orchestration réels exclus.
+3.12.16 3.55.0 Linux x86_64
+git version 2.56.1
+Client pilote initial : SHA des deux reçus de référence inchangés.
+22 + 1 composants M03, 7 M04, 2 M02 et 2 Astra épinglés.
+Zone reproductible : voir dossier-pins.json.
+RED : ModuleNotFoundError: No module named 'jarvis.m04_dossier'.
+GREEN : python3 -B -S -m unittest discover -s tests -p 'test_m04_*.py' -v
+test_a_global_query_can_be_legal_but_has_no_citable_hit (test_m04_dossier.TargetedDossierTests.test_a_global_query_can_be_legal_but_has_no_citable_hit) ... ok
+test_missing_query_not_the_same_as_no_match (test_m04_dossier.TargetedDossierTests.test_missing_query_not_the_same_as_no_match) ... ok
+test_one_missing_term_is_not_erased_by_positive_result_on_same_piece (test_m04_dossier.TargetedDossierTests.test_one_missing_term_is_not_erased_by_positive_result_on_same_piece) ... ok
+test_profile_screen_refuses_extra_paths_or_pages_not_the_manual_result (test_m04_dossier.TargetedDossierTests.test_profile_screen_refuses_extra_paths_or_pages_not_the_manual_result) ... ok
+test_request_shape_ambiguity_fails_closed_even_with_a_hash (test_m04_dossier.TargetedDossierTests.test_request_shape_ambiguity_fails_closed_even_with_a_hash) ... ok
+test_same_commit_same_counts_do_not_mean_the_same_request (test_m04_dossier.TargetedDossierTests.test_same_commit_same_counts_do_not_mean_the_same_request) ... ok
+test_selective_dossier_has_precise_unknown_and_stable_receipt (test_m04_dossier.TargetedDossierTests.test_selective_dossier_has_precise_unknown_and_stable_receipt) ... ok
+test_source_disagreement_or_revoked_root_withholds_result (test_m04_dossier.TargetedDossierTests.test_source_disagreement_or_revoked_root_withholds_result) ... ok
+test_unknown_copy_does_not_inflate_evidence (test_m04_dossier.TargetedDossierTests.test_unknown_copy_does_not_inflate_evidence) ... ok
+test_wrong_mode_wrong_pin_and_unapproved_cli_option_do_not_read (test_m04_dossier.TargetedDossierTests.test_wrong_mode_wrong_pin_and_unapproved_cli_option_do_not_read) ... ok
+test_compare_alternatives_and_terminal_controls (test_m04_findings.OwnerBriefTests.test_compare_alternatives_and_terminal_controls) ... ok
+test_compare_disagreement_visible_even_below_threshold_without_document_text (test_m04_findings.OwnerBriefTests.test_compare_disagreement_visible_even_below_threshold_without_document_text) ... ok
+test_compare_refuses_ambiguous_pairs_live_or_lost_pages_before_read (test_m04_findings.OwnerBriefTests.test_compare_refuses_ambiguous_pairs_live_or_lost_pages_before_read) ... ok
+test_historical_capture_scope_and_provenance (test_m04_findings.OwnerBriefTests.test_historical_capture_scope_and_provenance) ... ok
+test_live_request_refused_before_any_reader (test_m04_findings.OwnerBriefTests.test_live_request_refused_before_any_reader) ... ok
+test_no_partial_output_on_failed_source_or_invalid_threshold (test_m04_findings.OwnerBriefTests.test_no_partial_output_on_failed_source_or_invalid_threshold) ... ok
+test_questions_on_three_paths_two_contents_and_no_duplicate_credit (test_m04_findings.OwnerBriefTests.test_questions_on_three_paths_two_contents_and_no_duplicate_credit) ... ok
+test_same_content_cannot_disagree_on_matching_line_count (test_m04_findings.OwnerBriefTests.test_same_content_cannot_disagree_on_matching_line_count) ... ok
+test_concrete_command_get_only_and_explicit_env (test_m04_github_reader.GhGetTests.test_concrete_command_get_only_and_explicit_env) ... ok
+test_explicit_total_budget_and_invalid_json (test_m04_github_reader.GhGetTests.test_explicit_total_budget_and_invalid_json) ... ok
+test_response_limit_and_errors_do_not_leak (test_m04_github_reader.GhGetTests.test_response_limit_and_errors_do_not_leak) ... ok
+test_drift_before_and_after (test_m04_github_reader.GitHubReaderTests.test_drift_before_and_after) ... ok
+test_exact_membership_and_pagination (test_m04_github_reader.GitHubReaderTests.test_exact_membership_and_pagination) ... ok
+test_same_blob_other_path_not_granted (test_m04_github_reader.GitHubReaderTests.test_same_blob_other_path_not_granted) ... ok
+test_symlink_and_empty (test_m04_github_reader.GitHubReaderTests.test_symlink_and_empty) ... ok
+test_tree_forgery_truncation_and_duplicate (test_m04_github_reader.GitHubReaderTests.test_tree_forgery_truncation_and_duplicate) ... ok
+test_wrong_blob_and_size (test_m04_github_reader.GitHubReaderTests.test_wrong_blob_and_size) ... ok
+test_wrong_grant_and_commit_mapping (test_m04_github_reader.GitHubReaderTests.test_wrong_grant_and_commit_mapping) ... ok
+test_capture_reader_with_real_git_objects_and_scope (test_m04_owner_document.OwnerDocumentTests.test_capture_reader_with_real_git_objects_and_scope) ... ok
+test_cli_json_escapes_control_characters (test_m04_owner_document.OwnerDocumentTests.test_cli_json_escapes_control_characters) ... ok
+test_cli_refusal_has_no_partial_success (test_m04_owner_document.OwnerDocumentTests.test_cli_refusal_has_no_partial_success) ... ok
+test_complete_inventory_and_bounded_late_matches (test_m04_owner_document.OwnerDocumentTests.test_complete_inventory_and_bounded_late_matches) ... ok
+test_page_scope_and_limits_fail_closed (test_m04_owner_document.OwnerDocumentTests.test_page_scope_and_limits_fail_closed) ... ok
+test_ref_drift_across_documents_refuses (test_m04_owner_document.OwnerDocumentTests.test_ref_drift_across_documents_refuses) ... ok
+test_request_limits_and_bad_blob (test_m04_owner_document.OwnerDocumentTests.test_request_limits_and_bad_blob) ... ok
+test_search_page_navigation_and_exact_page (test_m04_owner_document.OwnerDocumentTests.test_search_page_navigation_and_exact_page) ... ok
+test_actual_reader_gets_only_the_selected_members_once (test_m04_plan.FrozenPlan.test_actual_reader_gets_only_the_selected_members_once) ... ok
+test_capture_is_not_a_local_substitute_before_any_data_access (test_m04_plan.FrozenPlan.test_capture_is_not_a_local_substitute_before_any_data_access) ... ok
+test_change_in_plan_bytes_is_refused_before_any_source_access (test_m04_plan.FrozenPlan.test_change_in_plan_bytes_is_refused_before_any_source_access) ... ok
+test_exact_pinned_capture_returns_no_current_authority (test_m04_plan.FrozenPlan.test_exact_pinned_capture_returns_no_current_authority) ... ok
+test_real_entrypoint_freezes_scope_and_produces_deterministic_receipt (test_m04_plan.FrozenPlan.test_real_entrypoint_freezes_scope_and_produces_deterministic_receipt) ... ok
+test_shape_refuses_extra_policy_and_invalid_selection_even_with_matching_digest (test_m04_plan.FrozenPlan.test_shape_refuses_extra_policy_and_invalid_selection_even_with_matching_digest) ... ok
+test_symlink_fifo_and_extra_input_not_read (test_m04_plan.FrozenPlan.test_symlink_fifo_and_extra_input_not_read) ... ok
+test_unmatched_main_or_blob_has_no_partial_report (test_m04_plan.FrozenPlan.test_unmatched_main_or_blob_has_no_partial_report) ... ok
+Ran 44 tests in 4.924s
+OK
+Demande : b13d38134aa8a27f6d696d837b360e6a0c0a6cbd4296bb0e43557af9bf88b357
+Résultat : 5f19b55215fec72e84eb2d0349c26cca04bbc916e1710ccca50704aff4d0b906
+Demande : a7cc25c36b0ddf8ebff541937d18b75dbca753f0e9b102902ccd901c14cfd0f8
+Résultat : 92743f9a66fae4a67b27f6384e581f88d933d97e97cc649b3fa1a3876e940643
+DEV : même périmètre et mêmes références, un bail ; 54 observations, 7 pièces citées.
+Astra : {"certificate":"D04_ADAPTIVE_CERTIFICATE_ONLY","confirmation":"MET","foreign_bytes":"REFUSED","new_bounds":[3,3],"one_source":"docs/lot-06/03_SFD.md","prior_bounds":[2,3],"scope":"NOT_REVIEWED_ADDENDUM","worst_case_work_units":1}
+Demande : 9195a7d8501e29a43c8eaaf2f52d4e5d1514f35da49af16d903fc349bd91a02f
+Résultat : 102c75c92b698913277db58e3ed22b0ffdd50b79270c9cae12d4d53481b206a1
+DEV : même périmètre et mêmes références, un bail ; 54 observations, 7 pièces citées.
+Astra : {"certificate":"D04_ADAPTIVE_CERTIFICATE_ONLY","confirmation":"BELOW","foreign_bytes":"REFUSED","new_bounds":[2,2],"one_source":"docs/lot-06/03_SFD.md","prior_bounds":[2,3],"scope":"NOT_REVIEWED_ADDENDUM","worst_case_work_units":1}
+Demande : 8526ccd9c14c3468cc0a379fc023efc49fe59583e5e8de46930a7d6f9667bfbf
+Résultat : 203325f1f090423c1c316cd6289a0a8b00e4cf3b8b948569613ea387ef5564eb
+DEV : BLOCK_WITHOUT_PREVIEW | DOCUMENT_REVIEW_OR_CONSUMPTION_UNKNOWN
+PRECONDITION : python3 -B -S -m dev.m04.dossier_dependency
+{"unknown":{"commit":"19abdb65e4fe4ecf734fe4ab5d8744ef58f5d622","request_digest":"5b5de4df1feac588d63e1bc1a9d3aeab8badb2067efe06c88f916a46182a9abc","attempt":"248e1c1a5511ba4649148653cc1a47b897d8e56bc7e5e9d2775de497338e8597","priorities":[80],"boundary":["DEPENDENCY_NOT_MET","PREREQUISITE_UNKNOWN"],"child_admissions":0,"child_leases":0,"parent_leases":1,"second_pass_effects":0},"reviewed_present":{"commit":"19abdb65e4fe4ecf734fe4ab5d8744ef58f5d622","request_digest":"de5ed1c4197bd3747835122773193ae9293c5300dbd30353b6a545bbe577b3b1","attempt":"dda2d3561c32605769ec71642b807e736be7533d5d69f9b9ec45dce6e323e68d","priorities":[80,90],"boundary":["NO_REMAINING_FIXTURE_ORDER",null],"child_admissions":1,"child_leases":1,"parent_leases":1,"second_pass_effects":0},"reviewed_absent":{"commit":"5af002f2989678f245c07fedf519ab5bc9d502f9","request_digest":"ea037694971bb08334411fa69925f2f95f1eb8f14dbffff1299a35e38f1e909b","attempt":"9aadfe6beb48a4c1e6f6e7e2dd8e219baeee97e17852a4443af7931e9f68b362","priorities":[80],"boundary":["DEPENDENCY_NOT_MET","PREREQUISITE_BELOW"],"child_admissions":0,"child_leases":0,"parent_leases":1,"second_pass_effects":0}}
+FOOTER : aucune modification des sources testées, aucun déploiement partagé. Le constat M02 reste une observation locale non revue.

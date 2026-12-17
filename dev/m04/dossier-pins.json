@@ -1,0 +1,62 @@
+{
+  "components": [
+    {
+      "role": "M03, includes the reviewed M05/M06 service components",
+      "commit": "5f03821b2587c248bbd070a771729c05287cbd6f",
+      "files": {
+        "deploy/hermes/upstream-reference/MANIFEST.json": "f74b68036915ae1d359068860e4eebada03d9fe6",
+        "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/_hermes_home.py": "072f4680c4fdf8059ca68c7930f303023ee92411",
+        "deploy/hermes/upstream-reference/skills/research/grounded-citations/scripts/sources.py": "e824ef56bb7b4092e82c80af9cac0c957abd2caf",
+        "dev/m05/render_brief.py": "2812bb6143ff55e98d010a3103dddf90d4af2619",
+        "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+        "jarvis/core.py": "7ff19ce120450959d5b77255d3a77b53b183c4f0",
+        "jarvis/dashboard.py": "2276d25f294c5bbd294b9927b8c5ca99bb4926a2",
+        "jarvis/document_bundle_fixture.py": "7e62702c9c95bc690cc8131dc18228e491acff8c",
+        "jarvis/document_findings_policy.py": "2f59b78f0a8a685907108b01a52449c139ffa3a1",
+        "jarvis/document_service.py": "800af6796749fd8385efef2acec78a208b6263f8",
+        "jarvis/github_document.py": "13b895e77c469aac565068a063cf4ee0d8c9cd27",
+        "jarvis/hermes_document.py": "0fb21b03a364f84774ef4c25f3697fefb11547b9",
+        "jarvis/m04_findings.py": "bbd4c454c793e120cd938c5b8af3df951063513f",
+        "jarvis/m04_mission.py": "f9d38ab796ef86615db8819935361319b8e41949",
+        "jarvis/m06_review.py": "e1a06120cdcbbcd84120bfcbbcaa447b84f7c8e3",
+        "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+        "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+        "jarvis/supervisor.py": "e752ab5c04c530ab23bba210bbffde9018914a91",
+        "tools/m06_l10_native_find_dev.py": "b378c99e4814f1982f9f681756fd27730f98653a",
+        "tools/m06_l10_receipt_dev.py": "c6dad37397d7aa2853b3b05822baff6bb5d619f8",
+        "tools/m06_l10_transferred_receipt_dev.py": "e494599e204e6dbd5f1a30ae8210a467f2412a6a",
+        "tools/recovered_skill_guards.py": "33bf7ffaeac5e7147f5584022d64919c3bed4c21",
+        "jarvis/document_batch_fixture.py": "30c2d0f97813feafec6448e934774f6ac55d08ce"
+      }
+    },
+    {
+      "role": "M02, for --astra only",
+      "commit": "bd78023abb257308899017726f5a4b86597d6d85",
+      "files": {
+        "tools/m02_d04_next_observation.py": "2c0136c14205a85f8b334edda7353d1e272647d0",
+        "tools/m02_d04_information.py": "d0e22a380ae81d428a7fef29afce694be03cca48"
+      }
+    },
+    {
+      "role": "Astra source functions, for --astra only",
+      "commit": "44661d5efa3892cd41492a4eeab87c9da9242ea4",
+      "files": {
+        "research/astra-intelligence/phase2/astra2/strategy.py": "37b5a6e3e5b631ede7cb9b7160a07f8571165e9e",
+        "research/astra-intelligence/prototypes/information.py": "1427f314f6e9a252d89c5e34ab61c243d893ce49"
+      }
+    },
+    {
+      "role": "M04 files at this delivery",
+      "files": {
+        "jarvis/owner_document.py": "4aa638fcee6a1de7a0f057d35772daafabb3d665",
+        "jarvis/m04_comparison.py": "49de29ad026db4f00f0a484b0c2009f678c51cd1",
+        "jarvis/m04_plan.py": "f87397112ca196ded8356145635ee6e9591568f5",
+        "dev/m04/owner_scenario.py": "e3b357eef8d361cc05aeb782828be13de5767cc0",
+        "dev/m04/run_dossier.py": "08d4d144413b67f1d6eec91aaa34a758a3ae9b41",
+        "jarvis/m04_dossier.py": "a9ec8c499b5da315d880fef7a7c00c02fe7ee56f",
+        "dev/m04/dossier_dependency.py": "0e970050c97cfd3fd9973357ea3ceb8e99fd37fe"
+      }
+    }
+  ],
+  "scope": "Synthetic DEV only; no runtime, network, authorization or real project."
+}

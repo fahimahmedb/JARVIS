@@ -2,6 +2,14 @@
 
 **Nouveau parcours utilisable sans modèle, service ni GitHub distant.** Le [pilote manuel existant](../../jarvis/owner_document.py) accepte maintenant `--minimum-contents N` sur checkout local ou capture figée. Pour chaque expression `--find`, il dénombre des **contenus distincts** et donne les références exactes à relire. Deux copies identiques comptent pour un seul contenu. Une mention, même répétée dans deux contenus, ne prouve ni le sens de la phrase ni l'indépendance des sources.
 
+## Poser les bonnes questions à chaque pièce
+
+```sh
+python3 -B -S -m dev.m04.run_dossier
+```
+
+[Dossier ciblé, comparaisons et preuve](DOSSIER.md). Le nouveau pilote choisit avant la lecture des termes différents par document et affiche ce qui demeure non recherché. Sur le banc DEV, Astra aide à repérer une seule observation utile ; une demande dépendante attend toujours le résultat revu. La demande figée initiale ci-dessous reste inchangée.
+
 ## Reprendre la même demande sans ressaisir la sélection
 
 ```sh
