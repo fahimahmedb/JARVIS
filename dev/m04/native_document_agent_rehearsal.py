@@ -158,6 +158,7 @@ def main(argv=None):
     p.add_argument("--hermes-src",required=True)
     p.add_argument("--private-work-dir",required=True,help="existing private disposable directory")
     p.add_argument("--check-fixture-attempt",action="store_true",help="also bind a new synthetic attempt to a local fixture ticket")
+    p.add_argument("--check-fixture-instance", action="store_true", help="also test two independently named fixture stores")
     p.add_argument("--historical-redacted-receipt",help="optional exact M03 redacted report, no original dossier")
     args=p.parse_args(argv)
     derived_raw=None
@@ -197,6 +198,10 @@ def main(argv=None):
                 if derived_raw is not None:
                     from dev.m04.derived_receipt_agent import run_derived_receipt
                     derived=run_derived_receipt(native,AIAgent,home/"scope-historical-redacted",derived_raw)
+                instances=None
+                if args.check_fixture_instance:
+                    from dev.m04.instance_bound_document_rehearsal import run_instance_pair
+                    instances=run_instance_pair(native,AIAgent,home)
                 binding=None
                 if args.check_fixture_attempt:
                     from dev.m04.scoped_document_attempt import check,run_document_attempt
@@ -213,7 +218,7 @@ def main(argv=None):
     print(canonical(dict(scope="LOCAL_ACTUAL_HERMES_WITH_DOCUMENT_TOOL_AND_MOCK_PROVIDER",
                          hermes_source_revision=UPSTREAM,observed=rows,stale_count_rejected_after_two_turns=True,real_model_calls=0,
                          oracle_used=False,original_dossier_used=False,service_used=False,fixture_attempt=binding,
-                         redacted_historical_receipt=derived)))
+                         instance_pair=instances,redacted_historical_receipt=derived)))
     return 0
 
 
