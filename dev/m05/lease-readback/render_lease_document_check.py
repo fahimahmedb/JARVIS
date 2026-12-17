@@ -53,7 +53,7 @@ def _counters(envelope, expected_task_id, expected_receipt):
     return tuple(r[k] for k in LABELS)
 
 
-def render_document_check(envelope, *, expected_task_id, expected_receipt, authorized, decision_first=False):
+def render_document_check(envelope, *, expected_task_id, expected_receipt, authorized, decision_first=False, advice_lead=None):
     """Render a verified exact DEV readback or a single neutral view.
 
     Historical, missing, unauthorized or mismatched content never becomes a
@@ -72,7 +72,11 @@ def render_document_check(envelope, *, expected_task_id, expected_receipt, autho
                   if counters[-1] == 0 else
                   "Les comptages ont été recalculés indépendamment dans ce périmètre.")
         body = f"<p>{status}</p><dl>{rows}</dl><p>Ce contrôle littéral ne vaut pas analyse métier ni livraison en production.</p>"
-    if decision_first:
+    if decision_first and counters is not None and type(advice_lead) is str:
+        # Only the server’s strict advice renderer creates these bytes. No
+        # producer free text or browser field is accepted as markup.
+        body = advice_lead + '<details><summary>Faits du contrôle documentaire</summary>' + body + '</details>'
+    elif decision_first:
         if counters is None:
             decision = "Ne pas conclure sur ce dossier"
             body = ('<p><strong>Limite :</strong> aucun résultat vérifié n’est disponible pour cette demande.</p>'

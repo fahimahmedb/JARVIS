@@ -5,7 +5,7 @@ mutex, and a synchronous one-shot local frame handoff. No claimed iOS/HTTPS.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import hmac
 import json
 import math
@@ -46,6 +46,7 @@ class Snapshot:
     created: float
     signature_expires: int
     wire: str = field(repr=False)
+    advice: object = field(default=None,repr=False)
 
 class Prepared:
     """In-process attempt; cannot be consumed twice after uncertain output."""
@@ -70,10 +71,10 @@ def _same_hex(a,b):
 
 class NativeRelease:
     def __init__(self, controller, view_store, fence_store, *, locked_authority,
-                 max_receipt_age, max_prepared_age, wall_time=time.time, ticks=time.monotonic):
+                 max_receipt_age, max_prepared_age, wall_time=time.time, ticks=time.monotonic, advice_for_current=None):
         if (type(controller) is not AuthorizedDocuments or type(view_store) is not Store
                 or type(fence_store) is not Store or fence_store.db is view_store.db
-                or not callable(locked_authority) or
+                or not callable(locked_authority) or (advice_for_current is not None and not callable(advice_for_current)) or
                 not all(type(n) in (float,int) and math.isfinite(n) and 0<n<=3600
                         for n in (max_receipt_age,max_prepared_age))):
             raise ValueError("invalid DEV release configuration")
@@ -83,6 +84,8 @@ class NativeRelease:
         self.authority=locked_authority
         self.max_receipt_age,self.max_prepared_age=max_receipt_age,max_prepared_age
         self.wall,self.ticks=wall_time,ticks
+        self.advice_reader=advice_for_current
+        self.advice_impl=(runpy.run_path(str(HERE/"documentary_advice_view.py")) if advice_for_current is not None else None)
 
     def _fresh(self, created):
         now=self.wall()
@@ -128,13 +131,45 @@ class NativeRelease:
         expiry=json.loads(grant.signed_read)["claims"]["expires_at"]
         if type(expiry) is not int or time.time()>=expiry:
             return None
-        return Snapshot(grant,epoch,row["generation"],row["attempts"],row["receipt_created"],expiry,canonical(e))
+
+        wire=canonical(e)
+        choice=None
+        completion=db.execute("""SELECT COALESCE(MAX(seq),0) FROM events
+                                  WHERE kind='DONE_VERIFIED' AND task_id=?""",(grant.task_id,)).fetchone()[0] if self.advice_reader is not None else 0
+        # A fresh visit after STOP -> RESUME may still read the old native
+        # counts. The V2 companion has no newly admitted decision epoch: it
+        # cannot become the current advice again just because STOP is lifted.
+        if self.advice_reader is not None and type(completion) is int and completion>epoch:
+            def may_release():
+                return (self.fence.db.in_transaction and self._fresh(row["receipt_created"])
+                        and time.time()<expiry)
+            # The authority API alone turns missing/stale OPTIONAL advice into
+            # COUNT_ONLY. An authority Refusal is never converted to old counts.
+            option=self.advice_reader(self.ctrl,self.view,self.fence,signed_read=grant.signed_read,
+                                      current_readback=json.loads(wire),may_release=may_release)
+            choice=self.advice_impl["present"](option,json.loads(wire))
+            # Citation lookup may conclude that the read grant is no longer
+            # current. Do not retain counts from the pre-citation check.
+            self.ctrl.assert_store(self.fence)
+            self.ctrl.assert_store(self.view)
+            self.ctrl.check_wire(grant.signed_read,"read")
+            if not may_release():
+                return None
+        return Snapshot(grant,epoch,row["generation"],row["attempts"],row["receipt_created"],expiry,wire,choice)
 
     def _capture(self, grant, recipient):
         try:
             return self._snapshot(grant,recipient)
         except (Refusal, ValueError, OSError, sqlite3.Error, KeyError, TypeError):
             return None
+
+
+    def _render_snapshot(self,snap,*,facts_only=False):
+        e=json.loads(snap.wire)
+        lead=None if self.advice_reader is None else self.advice_impl["render_lead"](None if facts_only else snap.advice)
+        return RENDER(e,expected_task_id=snap.grant.task_id,
+                      expected_receipt=snap.grant.receipt_sha256,authorized=True,
+                      decision_first=True,advice_lead=lead)
 
     def prepare(self, recipient):
         snap=None
@@ -148,9 +183,7 @@ class NativeRelease:
             snap=None
         body=UNAVAILABLE
         if snap is not None:
-            e=json.loads(snap.wire)
-            body=RENDER(e,expected_task_id=snap.grant.task_id,
-                        expected_receipt=snap.grant.receipt_sha256,authorized=True,decision_first=True)
+            body=self._render_snapshot(snap)
         return Prepared(self,snap,body,start+self.max_prepared_age)
 
     def handoff(self, recipient, prepared, emit):
@@ -165,10 +198,14 @@ class NativeRelease:
             with self.authority() as grant, self.fence.tx():
                 new=self._capture(grant,recipient)
                 ticks=self.ticks()
-                if (new is None or new!=prev or not self._fresh(new.created)
-                        or time.time()>=new.signature_expires
+                if (new is None or replace(new,advice=None)!=replace(prev,advice=None)
+                        or not self._fresh(new.created) or time.time()>=new.signature_expires
                         or not math.isfinite(ticks) or ticks>=deadline):
                     body=UNAVAILABLE
+                elif new.advice!=prev.advice:
+                    # Same verified, authorized document, but a different or
+                    # unavailable advisory version. Old advice never crosses.
+                    body=self._render_snapshot(new,facts_only=True)
                 emitted=True
                 return emit(200,HEADERS,body)
         except (Refusal, OSError, sqlite3.Error, RuntimeError):
