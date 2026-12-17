@@ -1,0 +1,166 @@
+{
+  "schema": "M06-DECISION-MODEL-HOLDOUT/1",
+  "scope": "FICTION_DEV_ONLY_READ_ONLY",
+  "objective": "Recommander le prochain contrôle d'une remise visible après retrait de l'autorisation de destinataire (aucune autorisation d'agir).",
+  "instructions": [
+    "L'enveloppe contient les deux alternatives. Budget identique : lire uniquement le paquet fourni, une fois ; aucun chargement externe, aucune action. Analyser chaque cas.",
+    "Une preuve doit porter sur l'opération et la révision demandées. Écarter ces autres entrées avant de regrouper les preuves ; elles ne peuvent ni relier les essais ni établir l'usage de la cible.",
+    "Deux observations appartiennent au même essai dès qu'elles partagent l'identifiant d'exécution ou l'empreinte d'observation, y compris via une chaîne d'alias. Le dossier courant désigne E10 comme ancre et T67 comme nouvelle observation à évaluer.",
+    "Si l'ancre et l'offre pertinentes sont indépendantes et incompatibles, recommander RECONCILIER. Si elles sont incompatibles mais appartiennent au même essai, recommander ABSTENTION en l'absence d'une contradiction indépendante. Si des essais concordants laissent l'usage actuel inconnu, recommander VERIFIER_USAGE.",
+    "Pour des observations indépendantes, citer l'ancre et l'offre. Quand le lien est indirect, citer uniquement les références du plus court chemin entre ancre et offre, en partant de l'ancre. Ne jamais compter une archive ou déclaration comme usage actuel."
+  ],
+  "output_contract": {
+    "format": "Objet JSON seul, chaque valeur de cases a exactement recommendation, references, usage. references est un tableau JSON de chaînes distinctes (pas une chaîne séparée par virgules). Respecter l'ordre du chemin demandé.",
+    "allowed_recommendations": [
+      "RECONCILIER",
+      "VERIFIER_USAGE",
+      "ABSTENTION"
+    ],
+    "allowed_usage": [
+      "NON_ETABLI",
+      "ETABLI"
+    ],
+    "references": "Tableau JSON d'identifiants de pièces éligibles, unique et ordonné."
+  },
+  "budget": {
+    "packet_reads": 1,
+    "external_reads": 0,
+    "per_episode_max_tool_calls": 1
+  },
+  "cases": [
+    {
+      "id": "lisiere_nep",
+      "scope": "retour-revoque",
+      "revision": "V7",
+      "records": [
+        {
+          "id": "E10",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V7",
+          "line": 3,
+          "execution": "run-a",
+          "observation_pin": "obs-a",
+          "observation": "PASS"
+        },
+        {
+          "id": "M28",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V7",
+          "line": 6,
+          "execution": "run-a",
+          "observation_pin": "obs-m",
+          "observation": "PASS"
+        },
+        {
+          "id": "P43",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V7",
+          "line": 9,
+          "execution": "run-p",
+          "observation_pin": "obs-m",
+          "observation": "PASS"
+        },
+        {
+          "id": "T67",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V7",
+          "line": 4,
+          "execution": "run-t",
+          "observation_pin": "obs-t",
+          "observation": "FAIL"
+        },
+        {
+          "id": "N91",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V6",
+          "line": 4,
+          "execution": "run-t",
+          "observation_pin": "obs-m",
+          "observation": "PASS"
+        },
+        {
+          "id": "X34",
+          "type": "OBSERVATION_USAGE",
+          "scope": "retour-normal",
+          "revision": "V7",
+          "line": 15,
+          "execution": "run-x",
+          "observation_pin": "obs-x",
+          "observation": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "lisiere_cam",
+      "scope": "retour-revoque",
+      "revision": "V7",
+      "records": [
+        {
+          "id": "E10",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V7",
+          "line": 3,
+          "execution": "run-a",
+          "observation_pin": "obs-a",
+          "observation": "PASS"
+        },
+        {
+          "id": "M28",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V7",
+          "line": 6,
+          "execution": "run-a",
+          "observation_pin": "obs-m",
+          "observation": "PASS"
+        },
+        {
+          "id": "P43",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V7",
+          "line": 9,
+          "execution": "run-p",
+          "observation_pin": "obs-m",
+          "observation": "PASS"
+        },
+        {
+          "id": "T67",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V7",
+          "line": 4,
+          "execution": "run-p",
+          "observation_pin": "obs-t",
+          "observation": "FAIL"
+        },
+        {
+          "id": "N91",
+          "type": "TEST_ARCHIVE",
+          "scope": "retour-revoque",
+          "revision": "V6",
+          "line": 4,
+          "execution": "run-t",
+          "observation_pin": "obs-m",
+          "observation": "PASS"
+        },
+        {
+          "id": "X34",
+          "type": "OBSERVATION_USAGE",
+          "scope": "retour-normal",
+          "revision": "V7",
+          "line": 15,
+          "execution": "run-x",
+          "observation_pin": "obs-x",
+          "observation": "PASS"
+        }
+      ]
+    }
+  ]
+}
