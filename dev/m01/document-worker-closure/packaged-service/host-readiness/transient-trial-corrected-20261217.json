@@ -1,0 +1,57 @@
+{
+  "schema": "JARVIS-M01-ORACLE-CORRECTED-TRANSIENT-TRIAL-RECEIPT/1",
+  "date": "2026-12-17",
+  "scope": "fictitious documentation, existing ordinary ARM account",
+  "capsule_commit": "4e54aab31644bf0bff3b00d07e5b2cf344f9d0d4",
+  "first_attempt_commit": "6a014eb8a47f5401eff6e869e1edb06f6f080776",
+  "first_attempt_opened_queue": false,
+  "corrected_attempts": 1,
+  "script_exit_code": 0,
+  "preflight": {
+    "systemd": "255.4-1ubuntu8.18",
+    "model_processes_observed": 0,
+    "unit_absent": true
+  },
+  "native_result": {
+    "capsule_sha256": "fc2bfff3d9a20bbb66ffa32d17075ae28c9ba6d518ab97a04e2d734ddfc3fd64",
+    "controller_armed_before_admission": true,
+    "decisive_ref": "E04:1 TEST/FAIL",
+    "dispatched_after_producer_exited": true,
+    "fixture_results": [
+      7,
+      19,
+      3
+    ],
+    "ip_socket_creation_blocked": true,
+    "kernel_limits": {
+      "cpu_max_period": 100000,
+      "cpu_max_quota": 25000,
+      "memory_max_bytes": 134217728,
+      "pids_max": 8
+    },
+    "linger": "no",
+    "manual_worker_command_after_producer_exit": false,
+    "private_trial_scratch_removed": true,
+    "producer_exit": "SIGHUP",
+    "schema": "JARVIS-M01-USER-MANAGER-FIXTURE/1",
+    "status": "FIXTURE_WAKE_AND_SIGNED_READBACK_VERIFIED",
+    "system_install_or_route": false,
+    "unit_collected": true,
+    "verified_same_native_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "worker_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090"
+  },
+  "independent_postcheck": {
+    "receipt_match": true,
+    "unit_not_found": true,
+    "trial_dirs": 0,
+    "transfer_scratch_removed": true,
+    "corrected_attempts": 1
+  },
+  "qualifies": {
+    "temporary_user_manager_wake_after_producer_pty_disconnect": true,
+    "exact_synthetic_receipt_signed_readback": true,
+    "full_gateway_or_real_document": false,
+    "independence_from_last_login_or_reboot": false
+  },
+  "no_model_nor_route_nor_permission_change": true
+}
