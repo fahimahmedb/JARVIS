@@ -107,3 +107,15 @@ python3 -I -S -B dev/m05/render_m04_l06_answer.py \
 ```
 
 [Reçu de vérification](qa/m04_l06_webkit_receipt.json) : trois largeurs CSS, zoom de page 100 % et 200 %, deux rubriques manipulables à chaque largeur ; la réponse sur l’absence de preuve d’activation reste visible sans ouvrir les détails. Ni les références privées ni les champs de résolution n’entrent dans le DOM. Supprimer `--webkit-json` pour produire le HTML, ou utiliser `m04-l06-zoom-json` pour refaire la mesure à 200 %.
+
+## Distinguer présence du service, reprise et remise
+
+La [vue historique du processus JARVIS](m01-presence-preview.html) montre séparément trois preuves. M01 a observé un processus local avant résultat, puis le même processus après un résultat de test, puis son arrêt sur STOP. Une observation périmée ou liée à un autre processus a été refusée. Aucun de ces signaux n’atteste la reprise d’une tâche interrompue, ni l’arrivée d’une remise sur iPhone.
+
+```sh
+git cat-file blob 30a6795ca4f714a2761140af99c11cc6c2b1a24c:dev/m01/worker-heartbeat-dev-receipt.json \
+  | python3 -I -S -B dev/m05/render_m01_presence.py --receipt-sha256 d959def3d6c2ea37ccfc96fde3820c2e754e9bdda90f52fed6695b6ab40aa9fd --webkit-json \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m01-presence-json
+```
+
+[Reçu M05](qa/m01_presence_webkit_receipt.json) : le **vrai planificateur local DEV** a été rejoué en scratch avec une tâche inoffensive, et sa sortie normalisée correspond au reçu de M01. Les quatre vues ont été vérifiées à 320/393/430 px et aux zooms 100 % et 200 %. Le mode `m01-presence-zoom-json` rejoue à 200 %. Pour sortir un seul HTML, remplacer `--webkit-json` par `--stage after_receipt`. La date de disponibilité actuelle reste inconnue : cette vue ne lit ni le processus Oracle ni un résultat privé.
