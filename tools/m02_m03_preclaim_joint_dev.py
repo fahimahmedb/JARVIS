@@ -62,13 +62,20 @@ def exercise(root, astra_source):
         prior, _ = order_for(old_tid, head, selected=A, queries={
             A:["proof","alpha","gamma","delta"],B:["proof","alpha"],C:["proof","gamma","delta"]})
         outcome = sup.cycle(fixture_mission=prior)
-        require(outcome["execution"]["status"] == "DONE_VERIFIED", "prior D04 not completed")
+        require(outcome["execution"]["status"] == "DONE_VERIFIED", "prior D04 not completed: " + json.dumps(outcome["execution"],sort_keys=True))
         proof = outcome["document_observation"]
         events = [row[0] for row in store.db.execute("SELECT kind FROM events WHERE task_id=? ORDER BY seq", (old_tid,))]
         with Store(database, cache) as reviewed:
             readback = read_fixture_receipt(reviewed, old_tid, expected_anchor=proof["archive_sha256"])
         report = canonical(dict(source_commit=head, events=events, local_check=outcome["execution"],
                                 service=proof, readback=readback, brief=outcome["brief"])).encode("utf-8")
+    # The current preclaim uses a fresh dedicated catalogue. Never reclassify
+    # a previously admitted ordinary task or inherit the historical Store.
+    database = root/"dedicated.sqlite"
+    cache = root/"followup-cache"
+    cache.mkdir()
+    with Store(database, cache, create=True) as store:
+        sup = Supervisor(store, [memory])
         next_order, next_auth = order_for(next_tid, head, selected=C, queries={C:["alpha"]}, reserved=True)
         _, grant, specs = verify_description(next_auth, project="alpha", task_id=next_tid)
         allowance = plan_fixture_observations(memory, auth=next_auth, order=next_order, grant=grant, specs=specs)
@@ -76,7 +83,7 @@ def exercise(root, astra_source):
         reserved = sup.admit_next(_allowed_projects=("alpha",), _available=("local",),
                                   _fixture_eligible=frozenset({next_tid}),
                                   _fixture_reservations={next_tid:fixture_order_queue_sha(next_order)})
-        require(reserved["status"]=="ADMITTED" and reserved["task_id"]==next_tid, "follow-up not reserved")
+        require(reserved["status"]=="ADMITTED" and reserved["task_id"]==next_tid, "follow-up not reserved: " + json.dumps(reserved,sort_keys=True))
         origin_sha = digest(canonical(store.provenance(next_tid)).encode("utf-8"))
         budget, reserve = allowance.planned + 1, 1
         manifest = canonical(dict(schema=DECL, project="alpha", task_id=next_tid, source_commit=head,
