@@ -1,0 +1,27 @@
+{
+  "node": "v24.24.0",
+  "observations": [
+    "exact_R3_accepts_B_and_can_open_previous_proof",
+    "transport_recovers_but_documentary_effect_remains_uncertain",
+    "human_constat_is_not_a_document_projection",
+    "old_R3_rejects_status_only_new_candidate_accepts",
+    "unknown_readout_preserves_raw_pending_and_does_not_assert_execution",
+    "machine_snapshot_rejects_incident_note_as_an_extra_field",
+    "no_old_detail_visible_on_uncertain_effect",
+    "matching_document_does_not_reopen_detail",
+    "no_substitute_scope",
+    "no_inferred_success",
+    "no_document_with_refusal_notice"
+  ],
+  "pins": {
+    "overlay": "59778c3d3cb49ac29ff8e44cc5d911c836a53ea0",
+    "status": "262b772a569f93200af7d250679a31d6da953aeb",
+    "produced": "55c8921364e9320654301ccce9839a388cf63322",
+    "core": "b98e569f635597d8f5cf5a63660de4f85ee58592",
+    "amended": "ad781a048db40b3964ae8443d3ffdc5aaa622ec4",
+    "summary": "920e255b6fe025a6c6880050775bdf6d9957e330"
+  },
+  "disposition": "DEV_PRESENTATION_ONLY",
+  "hostActions": 0,
+  "networkReads": 0
+}
