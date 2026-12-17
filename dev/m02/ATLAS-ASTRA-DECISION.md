@@ -66,3 +66,19 @@ provenance attestée n’est pas écarté et coûte 2 lectures. Faute de budget,
 un doute non vérifié bloque une recommandation qui lèverait une réserve.
 Les premiers résultats et l’absence de preuve de gain en conditions
 réelles restent inchangés. [Reçu du contrôleur](../../evidence/dot/m02-atlas-20261217/counterexamples-controller.json).
+
+La même contre-épreuve a aussi été exécutée dans le vrai Hermes, fournisseur
+identique simulé : 9/9 réponses transmises ; une erreur métier critique
+délibérément conservée, dans la V1. Le contrôleur ne pouvait pas déduire
+l’existence du TEST qu’on ne lui avait pas remis : c’est bien la stratégie
+de sélection, non la syntaxe du modèle, qui a créé l’erreur. Parmi les 3
+cas corrigés, aucune erreur critique observée : 4 lectures contre 6, mais
+seulement parce qu’un vrai doublon et une contradiction suffisante sont
+identifiés. Avec un alias non prouvé, aucun gain. [Trace native](../../evidence/dot/m02-atlas-20261217/counterexamples-native.json).
+`--contradiction-tests` reproduit le test.
+
+M06 rapporte séparément pour **V1 et NOVA seulement** : deux lectures au
+lieu de quatre, décisions égales et zéro divergence critique sur ces deux
+cas. Cet attendu indépendant ne blanchit pas la V1 sur la contre-épreuve
+et ne constitue pas un score V2. Pas d’amélioration de justesse, de
+latence réelle, de coût ou d’apprentissage humain démontrée.

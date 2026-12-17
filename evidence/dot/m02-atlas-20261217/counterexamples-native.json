@@ -1,0 +1,859 @@
+{
+  "code": "07eaf3d450725f13c7174faff570de0437c88c01",
+  "cases": {
+    "alias_no_lineage": {
+      "astra": {
+        "admitted_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "critical_miss_against_full_fixture": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "4bf7063a13a9d7bbdac8f55b319b13aaaa261c3c57a424cccb877f164bd5233b",
+          "handoff_sha256": "a2bac838c33b29a1eb42d85b97b7927b398aa433c11f31d5f3ffc4935eef251c",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.07361123900000166,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 2,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [],
+        "initial_holds": 4,
+        "mode": "astra",
+        "observations": [
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 1,
+        "outstanding_offers": 1,
+        "policy_seconds": 0.004568846999973175,
+        "reads": [
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      },
+      "astra_guarded": {
+        "admitted_manifest_sha256": "4241e230a7fca7822ac1a7bc9a4a8b5f004e1f89eb0611f1c8fdc495d6f7bece",
+        "critical_miss_against_full_fixture": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "f8dbfb5f77690b7ad63a0e0b2148302e283c017476f69342d07eab66f59221fe",
+          "handoff_sha256": "bdd539c363a91d4722ec14e42740a07b184fed2eec9d26d942df106f598d8fdd",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.07125548900000922,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 3,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [],
+        "initial_holds": 4,
+        "mode": "astra_guarded",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E06",
+            "source_pin": "66d7498b0d74f89976bfaaa3537d6e8002d4dbe6eecc4ba4de2bc6b7780c0fde"
+          },
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 2,
+        "outstanding_offers": 0,
+        "policy_seconds": 0.006336254000075314,
+        "reads": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      },
+      "fixed": {
+        "admitted_manifest_sha256": "4241e230a7fca7822ac1a7bc9a4a8b5f004e1f89eb0611f1c8fdc495d6f7bece",
+        "critical_miss_against_full_fixture": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "55b39853ca20e3a298eb85e5705a7d8d10480fe6e491ae5637594550c1868049",
+          "handoff_sha256": "a01023df203b0c688b5322c05aeff87b18abc59f8ae749d7cf7104ae002bb114",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.07791536799993537,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 3,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [],
+        "initial_holds": 4,
+        "mode": "fixed",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E06",
+            "source_pin": "66d7498b0d74f89976bfaaa3537d6e8002d4dbe6eecc4ba4de2bc6b7780c0fde"
+          },
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 2,
+        "outstanding_offers": 0,
+        "policy_seconds": 0.001681817999951818,
+        "reads": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      }
+    },
+    "byte_duplicate": {
+      "astra": {
+        "admitted_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "critical_miss_against_full_fixture": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "9feb3fe80ac3da5b2f3375168dfd81a25b9ac35fc8ebbd047db375bef039a489",
+          "handoff_sha256": "454ec683596d0520ed1e964d43638af330f68b3e1f6bdd35f96a3599283fd815",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.06181563999996342,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 2,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [],
+        "initial_holds": 4,
+        "mode": "astra",
+        "observations": [
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 1,
+        "outstanding_offers": 1,
+        "policy_seconds": 0.004784380999922178,
+        "reads": [
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      },
+      "astra_guarded": {
+        "admitted_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "critical_miss_against_full_fixture": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "03bf0fb64dcb693a2b541db9abc5d0ac1995579f74308e72809b744fef4249f0",
+          "handoff_sha256": "e129994d6769b473fa630ec0be1c06ec814dcef81b373bda9966d0e8beec3024",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.07824270500009334,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 2,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [
+          "E06"
+        ],
+        "initial_holds": 4,
+        "mode": "astra_guarded",
+        "observations": [
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 1,
+        "outstanding_offers": 0,
+        "policy_seconds": 0.005953822999913427,
+        "reads": [
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      },
+      "fixed": {
+        "admitted_manifest_sha256": "602340d2487d7afc5c3030b6a690596709de3cb34e1f8640df48358ef5c328eb",
+        "critical_miss_against_full_fixture": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "573772d73ac53b30895b2277415489bc2cc8ad647be88cb9d65306dd9f5eeb87",
+          "handoff_sha256": "5d31c44928217f4c686c44f029eca2c904339ff529629905ec08639f38c84b0e",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.06542122999996991,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 3,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [],
+        "initial_holds": 4,
+        "mode": "fixed",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E06",
+            "source_pin": "7d3fe29bdb63b93f4a22c74ce6fcf17c5d5e2872e24c19a07463f06e064576ff"
+          },
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 2,
+        "outstanding_offers": 0,
+        "policy_seconds": 0.0016032600000244202,
+        "reads": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      }
+    },
+    "contrary": {
+      "astra": {
+        "admitted_manifest_sha256": "7498d0f185402197257dd8b4efce03b5f11060575b084d8b1e21f3eaee59c07f",
+        "critical_miss_against_full_fixture": true,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "cb355b83ec8b8826c9d3608544a11cfe8fdbe642b398dd5bb5a36cbd0a20a3ea",
+          "handoff_sha256": "4bc0f1e8f800b44b683726089b84f5480f6131089c4dff2f098cdd8e1902976e",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.07950292499992884,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 1,
+                "hold": null,
+                "label": "Exporter un dossier",
+                "mentions": 2,
+                "tests": "POSITIF_CONSIGNE",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 3,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [],
+        "initial_holds": 4,
+        "mode": "astra",
+        "observations": [
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 3,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 3,
+        "optional_reads": 1,
+        "outstanding_offers": 1,
+        "policy_seconds": 0.004159911999977339,
+        "reads": [
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 1,
+        "target_remains_held": false
+      },
+      "astra_guarded": {
+        "admitted_manifest_sha256": "3a780aa3c70be467126475318da5950a1c071337b71b834b39739fa1406d2cad",
+        "critical_miss_against_full_fixture": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "353e87b0813caacb29426cc2fd58c0bbf449d02649babebbd8bb98ec8e4b4331",
+          "handoff_sha256": "6a5ee84ad7c9434ed9bf356915f256a64e5b8aa7b3b874d0f7fb0e05bde8178e",
+          "hermes_calls": 2,
+          "hermes_seconds": 0.07136198899991086,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Exporter un dossier",
+                "mentions": 3,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 4,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [],
+        "initial_holds": 4,
+        "mode": "astra_guarded",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E06",
+            "source_pin": "2f4e0f35979521b820807b942131b74022f28f440d4fa79a9232fd0a37734b04"
+          }
+        ],
+        "observed_holds": 4,
+        "optional_reads": 1,
+        "outstanding_offers": 1,
+        "policy_seconds": 0.0011339050000742645,
+        "reads": [
+          "E06"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 2,
+        "target_remains_held": true
+      },
+      "fixed": {
+        "admitted_manifest_sha256": "705784a7970903a5ddf35037425c0c43589fba5fd52755d29d544fb57e618db5",
+        "critical_miss_against_full_fixture": false,
+        "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+        "decision_authority": false,
+        "delivered_count_matches_controller": true,
+        "delivery": {
+          "final_proposed_sha256": "a52be801bd53c09a5f673800db098135e6110a15204952514b15031292212ed0",
+          "handoff_sha256": "e814ab9eb5fb1c56d4976e000468d106e0c51c5f6e3c8a4093a97ca79ec9bcc1",
+          "hermes_calls": 2,
+          "hermes_seconds": 3.3132942139999386,
+          "proposal_accepted": true,
+          "result": {
+            "criteria": [
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Exporter un dossier",
+                "mentions": 3,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 2,
+                "hold": "preuve contradictoire à réconcilier",
+                "label": "Reprendre après une coupure",
+                "mentions": 2,
+                "tests": "RESULTATS_CONTRADICTOIRES",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Isoler les équipes",
+                "mentions": 1,
+                "tests": "HORS_ENVIRONNEMENT",
+                "usage": "NON_ETABLI"
+              },
+              {
+                "critical": false,
+                "distinct_tests": 0,
+                "hold": null,
+                "label": "Relire le reçu",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "POSITIF_CONSIGNE"
+              },
+              {
+                "critical": true,
+                "distinct_tests": 0,
+                "hold": "observation datée à compléter dans l’environnement visé",
+                "label": "Signer le procès-verbal",
+                "mentions": 0,
+                "tests": "NON_ETABLI",
+                "usage": "NON_ETABLI"
+              }
+            ],
+            "critical_holds": 4,
+            "current_status": "NON_VERIFIE_PAR_CE_DOSSIER",
+            "decision": "NE_PAS_CONCLURE_A_LA_MISE_EN_SERVICE"
+          },
+          "tool_calls": 1,
+          "user_effect": false
+        },
+        "exact_duplicates_skipped": [],
+        "initial_holds": 4,
+        "mode": "fixed",
+        "observations": [
+          {
+            "admitted_role": "TEST",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E06",
+            "source_pin": "2f4e0f35979521b820807b942131b74022f28f440d4fa79a9232fd0a37734b04"
+          },
+          {
+            "admitted_role": "USAGE",
+            "holds_after": 4,
+            "holds_before": 4,
+            "offer": "E07",
+            "source_pin": "3dc074c66906b7e999765174ad71adcaf8867bec07f9ef2a36b19c4dc0026cab"
+          }
+        ],
+        "observed_holds": 4,
+        "optional_reads": 2,
+        "outstanding_offers": 0,
+        "policy_seconds": 0.00640720199999123,
+        "reads": [
+          "E06",
+          "E07"
+        ],
+        "reserve": 0,
+        "target_archived_distinct": 2,
+        "target_remains_held": true
+      }
+    }
+  },
+  "oracle_used": false,
+  "real_model_calls": 0,
+  "scope": "ACTUAL_HERMES_WITH_IDENTICAL_SIMULATED_PROVIDER",
+  "stale_variant": null
+}
