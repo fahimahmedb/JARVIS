@@ -23,6 +23,7 @@ from native_browser_response import decision_response
 from native_release import NativeRelease
 from private_trial_window import PrivateTrialWindow
 from single_result_surface import LANDING, SingleResultSurface
+from fixed_trial_origin import FixedTrialOrigin
 
 EXPECTED = "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685"
 
@@ -57,7 +58,49 @@ def setup_fixture(root):
     return tests,examples["contradiction"],witness
 
 
-async def run_server(root, tests, x, witness):
+FIXTURE_DNS="m05-closed-fixture.invalid-example.ts.net"
+
+
+async def raw_forwarder(backend_port):
+    """Only bytes cross this loopback test relay; no TLS termination."""
+    counters={"connections":0,"tls_client_record":False}
+    async def pipe(src,dst,observe=False):
+        first=True
+        try:
+            while data:=await src.read(32768):
+                if first and observe and data[:1]==bytes([22]):
+                    counters["tls_client_record"]=True
+                first=False
+                dst.write(data)
+                await dst.drain()
+        except (ConnectionResetError,BrokenPipeError):
+            pass
+        finally:
+            dst.close()
+    async def send(reader,writer):
+        peer_reader,peer_writer=await asyncio.open_connection("127.0.0.1",backend_port)
+        counters["connections"]+=1
+        try:
+            async with asyncio.TaskGroup() as group:
+                group.create_task(pipe(reader,peer_writer,observe=True))
+                group.create_task(pipe(peer_reader,writer))
+        finally:
+            writer.close()
+            peer_writer.close()
+    return await asyncio.start_server(send,"127.0.0.1",0),counters
+
+
+def fixture_dns():
+    loop=asyncio.get_running_loop()
+    base=loop.getaddrinfo
+    async def local_name(host,port,*args,**kwargs):
+        if host in {FIXTURE_DNS,FIXTURE_DNS.encode()}:
+            host="127.0.0.1"
+        return await base(host,port,*args,**kwargs)
+    return patch.object(loop,"getaddrinfo",local_name)
+
+
+async def run_server(root, tests, x, witness, *, named=False):
     from fastapi import Request
     import httpx
     import uvicorn
@@ -112,8 +155,10 @@ async def run_server(root, tests, x, witness):
     app.router.routes.insert(0,app.router.routes.pop())
 
     cert,key=root/"fixture-cert.pem",root/"fixture-key.pem"
+    server_name=FIXTURE_DNS if named else "127.0.0.1"
+    san_type="DNS" if named else "IP"
     subprocess.run(["openssl","req","-x509","-sha256","-newkey","rsa:2048","-nodes","-days","1",
-                    "-subj","/CN=127.0.0.1","-addext","subjectAltName=IP:127.0.0.1",
+                    "-subj",f"/CN={server_name}","-addext",f"subjectAltName={san_type}:{server_name}",
                     "-keyout",str(key),"-out",str(cert)],capture_output=True,timeout=10,check=True)
     key.chmod(0o600)
     ssl_context=ssl.create_default_context(cafile=str(cert))
@@ -121,8 +166,16 @@ async def run_server(root, tests, x, witness):
     with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as listener:
         listener.bind(("127.0.0.1",0))
         port=listener.getsockname()[1]
-        origin=f"https://127.0.0.1:{port}"
-        c=uvicorn.Config(SingleResultSurface(app,window),host="127.0.0.1",port=port,
+        front,counters=(await raw_forwarder(port)) if named else (None,None)
+        outer_port=front.sockets[0].getsockname()[1] if named else port
+        origin=f"https://{server_name}:{outer_port}"
+        surface=SingleResultSurface(app,window)
+        if named:
+            app.state.listener_public_url=origin
+            web_server._configure_auth_gate("127.0.0.1",False,None,None)
+            assert app.state.auth_required is True and app.state.trusted_public_hosts==frozenset({server_name})
+            surface=FixedTrialOrigin(surface,server_name,outer_port)
+        c=uvicorn.Config(surface,host="127.0.0.1",port=port,
                          ssl_certfile=str(cert),ssl_keyfile=str(key),lifespan="off",
                          proxy_headers=False,access_log=False,log_level="error",
                          timeout_graceful_shutdown=1)
@@ -133,14 +186,31 @@ async def run_server(root, tests, x, witness):
                 await asyncio.sleep(.035)
             server.should_exit=True
         watchdog=asyncio.create_task(expire_listener())
+        dns_patch=fixture_dns() if named else None
+        if dns_patch:
+            dns_patch.start()
         try:
             async with asyncio.timeout(6):
                 while not server.started:
                     assert not running.done()
                     await asyncio.sleep(.02)
 
+            if named:
+                try:
+                    _,wrong=await asyncio.open_connection("127.0.0.1",outer_port,ssl=ssl_context,
+                                                          server_hostname="unrelated.invalid")
+                except ssl.SSLCertVerificationError:
+                    pass
+                else:
+                    wrong.close()
+                    raise AssertionError("different SNI unexpectedly accepted")
             async with httpx.AsyncClient(base_url=origin,verify=ssl_context,trust_env=False,
                                           follow_redirects=False,timeout=3) as browser:
+                if named:
+                    bad=await browser.get(LANDING,headers={"Host":"unrelated.invalid"})
+                    forged=await browser.get(LANDING,headers={"X-Forwarded-Host":FIXTURE_DNS})
+                    assert bad.status_code==forged.status_code==421 and not bad.content and not forged.content
+                    assert not calls
                 begin=await browser.get(LANDING)
                 assert begin.status_code==302 and not calls
                 local_login=begin.headers["location"]
@@ -162,6 +232,11 @@ async def run_server(root, tests, x, witness):
                 assert sha256(r.content).hexdigest()==EXPECTED
                 assert b'#avis-justification-2' in r.content and r.content!=NEUTRAL.body
         finally:
+            if dns_patch:
+                dns_patch.stop()
+            if front:
+                front.close()
+                await front.wait_closed()
             offset[0]=900.0                          # test monotonic cutoff, not a real 15 min wait
             async with asyncio.timeout(4):
                 await watchdog
@@ -173,19 +248,28 @@ async def run_server(root, tests, x, witness):
         assert probe.connect_ex(("127.0.0.1",port))!=0
     finally:
         probe.close()
+    if named:
+        assert counters["connections"]>=2 and counters["tls_client_record"]
+        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as closed:
+            closed.settimeout(.75)
+            assert closed.connect_ex(("127.0.0.1",outer_port))!=0
     assert before==x.snapshot()
     return dict(hermes_commit=UPSTREAM, loopback_real_socket=True, tls_test_CA_verified=True,
                 only_localhost_used=True, native_login_returned_to_same_link=True,
                 only_scoped_result_and_login_routes=True, restricted_other_routes_after_login=True,
                 result_sha256=EXPECTED, sqlite_unchanged=True, verified_wake_receipt=witness,
                 listener_closed_at_simulated_deadline=True,
-                no_oracle_no_iphone=True, private_route_opened=False, deployed=False)
+                no_oracle_no_iphone=True, private_route_opened=False, deployed=False,
+                **(dict(raw_tcp_forwarder=True,tls_certificate_name_verified=True,
+                       mismatched_sni_and_host_rejected=True,forwarded_host_rejected=True,
+                       closed_raw_forwarder=True) if named else {}))
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hermes",type=Path,required=True)
     parser.add_argument("--scratch",type=Path,required=True)
+    parser.add_argument("--named-raw-forwarder",action="store_true",help="local opaque TCP relay and fixture TLS name")
     args=parser.parse_args()
     stock=args.hermes.resolve(strict=True)
     inspect_checkout(stock)
@@ -201,7 +285,7 @@ def main():
             sys.addaudithook(private_loopback_only)
             fixtures=setup_fixture(root)
             sys.path.append(str(stock))
-            print(json.dumps(asyncio.run(run_server(root,*fixtures)),sort_keys=True,indent=2))
+            print(json.dumps(asyncio.run(run_server(root,*fixtures,named=args.named_raw_forwarder)),sort_keys=True,indent=2))
 
 
 if __name__=="__main__":

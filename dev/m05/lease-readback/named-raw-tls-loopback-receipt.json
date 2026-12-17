@@ -1,0 +1,42 @@
+{
+  "schema": "JARVIS-M05-NAMED-RAW-TLS-LOOPBACK/1",
+  "exit_code": 0,
+  "scope": "DEV_CLOUD_SYNTHETIC_ONLY",
+  "closed_raw_forwarder": true,
+  "deployed": false,
+  "forwarded_host_rejected": true,
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "listener_closed_at_simulated_deadline": true,
+  "loopback_real_socket": true,
+  "mismatched_sni_and_host_rejected": true,
+  "native_login_returned_to_same_link": true,
+  "no_oracle_no_iphone": true,
+  "only_localhost_used": true,
+  "only_scoped_result_and_login_routes": true,
+  "private_route_opened": false,
+  "raw_tcp_forwarder": true,
+  "restricted_other_routes_after_login": true,
+  "result_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+  "sqlite_unchanged": true,
+  "tls_certificate_name_verified": true,
+  "tls_test_CA_verified": true,
+  "verified_wake_receipt": {
+    "attempts": 1,
+    "exact_m03_receipt": true,
+    "leases": 1,
+    "m03_commit": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+    "read_wire_recipient_memory_only_after_setup": true,
+    "source_removed_before_read": true,
+    "wake": {
+      "companion": [
+        "PRIVATE_COMPANION_CHECKPOINTED"
+      ],
+      "last_result": "DONE_VERIFIED",
+      "phase": "EXITED",
+      "read_wire_absent": true,
+      "verified": 1,
+      "verified_source_reads": 7,
+      "wakes": 1
+    }
+  }
+}
