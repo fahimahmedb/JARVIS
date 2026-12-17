@@ -1,0 +1,28 @@
+PYTHON 3.12.16 Linux x86_64
+SOURCE_BYTES 9317 GIT_BLOB c78a3182a11c3ee3cc4d6bd16ef0190cb7f7fcb4 SHA256 77a795a7e509d1a9c225ab398baabc19581a6d13f7f1a1fc61ab7591f552045f
+nominal ["COUNTS_ONLY_NOT_QUALIFICATION",65,[10,11,11,11,11,11],21]
+reverse_row_order ["COUNTS_ONLY_NOT_QUALIFICATION",65,[10,11,11,11,11,11],21]
+same_valid_grid_weak ["COUNTS_ONLY_NOT_QUALIFICATION",65,[10,11,11,11,11,11],21]
+extra_real_system_failure ["COUNTS_ONLY_NOT_QUALIFICATION",64,[9,11,11,11,11,11],22]
+retry_replacement_weak ["COUNTS_ONLY_NOT_QUALIFICATION",65,[10,11,11,11,11,11],21]
+retry_replacement_pinned ["UNKNOWN_PLAN_DRIFT"]
+one_arm_drift_weak ["UNKNOWN_INCONSISTENT_PAIR"]
+one_arm_drift_pinned ["UNKNOWN_PLAN_DRIFT"]
+common_revision_weak ["COUNTS_ONLY_NOT_QUALIFICATION",65,[10,11,11,11,11,11],21]
+common_revision_pinned ["UNKNOWN_PLAN_DRIFT"]
+rubric_change_pinned ["UNKNOWN_PLAN_DRIFT"]
+whole_campaign_relabelled_weak ["COUNTS_ONLY_NOT_QUALIFICATION",65,[10,11,11,11,11,11],21]
+whole_campaign_relabelled_pinned ["UNKNOWN_PLAN_DRIFT"]
+treatment_relabelled ["UNKNOWN_PLAN_DRIFT"]
+external_cancellation_not_replaced ["UNKNOWN_EXTERNAL_CANCELLATION",1,21]
+external_cancellation_and_system_failure ["UNKNOWN_EXTERNAL_CANCELLATION",1,22]
+unknown_outcome ["UNKNOWN_ROW"]
+outcome_type_invalid ["UNKNOWN_ROW"]
+seed_type_invalid ["UNKNOWN_ROW"]
+missing_slot ["UNKNOWN_MISSING_SLOT"]
+duplicated_slot_replacing_another_slot ["UNKNOWN_DUPLICATE_OR_UNPLANNED_SLOT"]
+unscheduled_seed ["UNKNOWN_DUPLICATE_OR_UNPLANNED_SLOT"]
+attempt_id_reuse_across_arms ["UNKNOWN_DUPLICATE_OR_UNPLANNED_SLOT"]
+coercible_but_wrong_family_type ["UNKNOWN_PLAN_DRIFT"]
+SLOTS=432 FIXED_CASES=24 SINGLE_FIELD_CASES=3456 COMMON_DRIFT_CASES=216
+PASS_SCOPE_PROSPECTIVE_DESIGN_ATTACHMENT_ONLY
