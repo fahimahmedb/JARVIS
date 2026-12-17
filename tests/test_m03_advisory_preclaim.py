@@ -55,7 +55,7 @@ class PreclaimAdvice(unittest.TestCase):
         origin=self.store.provenance(self.tid)
         return dict(schema=DECL,project=self.name,task_id=self.tid,source_commit=self.commit,
                     objective_version=2,request_digest="1"*64,queue_order_sha256=fixture_order_queue_sha(self.order),
-                    origin_sha256=digest(canonical(origin).encode()),work_budget=6,verification_reserve=2,
+                    origin_sha256=digest(canonical(origin).encode()),work_budget=7,verification_reserve=2,
                     basis_task_id="a"*64,basis_report_sha256="b"*64)
 
     def observe(self, manifest, *, store=None,order=None,pin=None):
@@ -67,7 +67,7 @@ class PreclaimAdvice(unittest.TestCase):
         r=self.observe(m)
         self.assertEqual(r["phase"],"PENDING_PRECLAIM")
         self.assertEqual((r["generation"],r["attempts"]), (0,0))
-        self.assertEqual((r["work_budget"],r["verification_reserve"],r["planned_observations"]),(6,2,5))
+        self.assertEqual((r["work_budget"],r["verification_reserve"],r["planned_observations"]),(7,2,5))
         self.assertEqual((r["basis_task_id"],r["basis_report_sha256"]),("a"*64,"b"*64))
         self.assertFalse(r["authority_granted"] or r["lease_issued"] or r["basis_verified_by_projection"])
         self.assertEqual(r["projection_sha256"],
@@ -123,13 +123,21 @@ class PreclaimAdvice(unittest.TestCase):
         m=self.admit(); before=self.store.status()
         cases=(("objective_version",3,"ORDER_MISMATCH"),("request_digest","0"*64,"ORDER_MISMATCH"),
                ("source_commit","0"*40,"ORIGIN_MISMATCH"),("origin_sha256","3"*64,"ORIGIN_MISMATCH"),
-               ("work_budget",4,"MEASURED_WORK_NOT_WITHIN_BUDGET"))
+               ("work_budget",6,"MEASURED_WORK_NOT_WITHIN_BUDGET"))
         for k,v,code in cases:
             with self.subTest(k=k), self.assertRaisesRegex(Refusal,code):
                 self.observe(dict(m,**{k:v}))
         with self.assertRaisesRegex(Refusal,"MANIFEST_PIN"):
             self.observe(m,pin="9"*64)
         self.assertEqual(before,self.store.status())
+
+    def test_pending_retry_is_not_a_fresh_preclaim(self):
+        m=self.admit()
+        # Isolated fixture: draw the edge state that the observer must not
+        # reinterpret as a first attempt, without exercising any effect.
+        with self.store.tx():
+            self.store.db.execute("UPDATE tasks SET attempts=1,generation=1 WHERE id=?", (self.tid,))
+        self.assertEqual(self.observe(m)["phase"],"RETRY_PENDING_NO_ADVICE")
 
     def test_missing_measured_budget_and_stale_self_reference_refuse(self):
         m=self.admit()
