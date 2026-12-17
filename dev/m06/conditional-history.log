@@ -1,0 +1,18 @@
+VERIFIED_GIT_BLOBS 32 M03_BASE=4e44df90a7c1677e8041229c675e3b838d419070
+Python 3.12.16 SQLite 3.55.0
+M06_ARCHIVE=5628e5a191f87c62e1f0fa4accf992eaf667e97e
+test_budget_is_not_a_negative_finding_or_a_skip (dev.m06.check_conditional_history.ConditionalCases.test_budget_is_not_a_negative_finding_or_a_skip) ... ok
+test_cannot_infer_absence_without_current_scope (dev.m06.check_conditional_history.ConditionalCases.test_cannot_infer_absence_without_current_scope) ... ok
+test_exact_conditional_path_and_unattempted_branches (dev.m06.check_conditional_history.ConditionalCases.test_exact_conditional_path_and_unattempted_branches) ... ok
+test_receipts_from_an_unconditional_pass_do_not_fit_order (dev.m06.check_conditional_history.ConditionalCases.test_receipts_from_an_unconditional_pass_do_not_fit_order) ... ok
+test_revocation_after_a_previous_current_read (dev.m06.check_conditional_history.ConditionalCases.test_revocation_after_a_previous_current_read) ... ok
+test_same_role_name_with_other_task_is_not_the_detector (dev.m06.check_conditional_history.ConditionalCases.test_same_role_name_with_other_task_is_not_the_detector) ... ok
+test_stale_policy_pin_even_if_both_words_exist (dev.m06.check_conditional_history.ConditionalCases.test_stale_policy_pin_even_if_both_words_exist) ... ok
+test_synthetic_activity_on_unneeded_branch_refused (dev.m06.check_conditional_history.ConditionalCases.test_synthetic_activity_on_unneeded_branch_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.603s
+
+OK
+GIT_BLOBS_UNCHANGED 32
+TEMPORARY_FIXTURES_REMOVED
