@@ -129,7 +129,7 @@ python3 -I -S -B dev/m05/render_mobile_dossier.py --webkit-json \
   | osascript -l JavaScript dev/m05/qa/webkit_dossier.js
 ```
 
-Sans `--webkit-json`, l’assembleur écrit le HTML. Ajouter `zoom-200` à la commande WebKit pour le deuxième profil de zoom. [Reçu du dossier mobile](qa/mobile_dossier_webkit_receipt.json) : mêmes octets dans le clone temporaire et dans WebKit Mac ; 36 allers-retours entre sommaire et sections, 48 ouvertures/fermetures de détails, aucun débordement à trois largeurs aux zooms 100 % et 200 %. Les six débordements témoins restent détectés. Ce dossier représente un parcours de consultation, pas la réception d’un résultat via le canal privé.
+Sans `--webkit-json`, l’assembleur écrit le HTML. Ajouter `zoom-200` à la commande WebKit pour le deuxième profil de zoom. [Reçu du dossier mobile](qa/mobile_dossier_webkit_receipt.json) : mêmes octets dans le clone temporaire et dans WebKit Mac ; 36 allers-retours entre sommaire et sections, 42 ouvertures/fermetures de détails, aucun débordement à trois largeurs aux zooms 100 % et 200 %. Les six débordements témoins restent détectés. Ce dossier représente un parcours de consultation, pas la réception d’un résultat via le canal privé.
 
 ### Après un arrêt : reprendre le travail sûr, isoler la tentative incertaine
 
@@ -172,3 +172,14 @@ python3 -I -S -B dev/m05/prepare_m03_literal_views.py \
 ```
 
 [Reçu de la transition](qa/m03_literal_withheld_webkit_receipt.json). Ajouter le suffixe `-zoom` **avant** `-json` (`m03-literal-zoom-json`) pour la mesure à 200 %. Ce n’est ni la suppression d’une copie exportée, ni une assertion d’état actuel, ni une livraison iPhone.
+
+## Restituer les cinq états documentaires M04 sans les confondre
+
+Le [brief L06](m04-l06-brief-preview.html) distingue prévu, testé dans un journal archivé, activation non établie, comptage historique et état actuel non vérifié. Le [brief de la remise de test](m04-readback-brief-preview.html) est un autre périmètre : 7 documents/7 références au lieu de 7/18. En l’absence de note, les trois réponses de fond restent « Source non fournie ». Les renvois éditoriaux du producteur et les chemins privés ne sont pas rendus.
+
+```sh
+python3 -I -S -B dev/m05/prepare_m04_brief_views.py \
+  | osascript -l JavaScript dev/m05/qa/webkit_macos.js m04-brief-json
+```
+
+[Reçu de vérification](qa/m04_documentary_brief_webkit_receipt.json). Le JSON éditorial L06 [publié par M04](https://github.com/fahimahmedb/JARVIS/blob/6f58c9af6f44db7470496db760d05d5696095779/dev/m04/evidence/l06-documentary-brief.json) a été reproduit octet pour octet ; le second JSON provient effectivement du reçu expurgé de lecture M03, sans note. Les deux vues ont été testées à 320/393/430 px, à 100 % et 200 % (`m04-brief-zoom-json`), sans référence privée visible. Le dossier mobile principal inclut le brief L06 et non le brief synthétique. Rien n’est produit sur le canal privé, et aucun état actuel n’est déduit.
