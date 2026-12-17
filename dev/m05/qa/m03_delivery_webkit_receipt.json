@@ -22,7 +22,13 @@
       393,
       430
     ],
-    "render_engine": "macOS WKWebView with ephemeral store; not iOS or production"
+    "render_engine": "macOS WKWebView with ephemeral store; not iOS or production",
+    "positive_200_percent_webkit_widths": [
+      320,
+      393,
+      430
+    ],
+    "overflow_controls_200_percent_detected": 3
   },
   "browser": [
     {
@@ -31,6 +37,7 @@
       "result": {
         "h1": "Remise documentaire relue",
         "viewport": 320,
+        "layoutWidth": 320,
         "before": 320,
         "toggles": 1,
         "cycle": true,
@@ -47,6 +54,7 @@
       "result": {
         "h1": "Remise documentaire relue",
         "viewport": 393,
+        "layoutWidth": 393,
         "before": 393,
         "toggles": 1,
         "cycle": true,
@@ -63,6 +71,7 @@
       "result": {
         "h1": "Remise documentaire relue",
         "viewport": 430,
+        "layoutWidth": 430,
         "before": 430,
         "toggles": 1,
         "cycle": true,
@@ -79,6 +88,7 @@
       "result": {
         "h1": "Control",
         "viewport": 320,
+        "layoutWidth": 320,
         "before": 1008,
         "toggles": 0,
         "cycle": true,
@@ -95,6 +105,7 @@
       "result": {
         "h1": "Control",
         "viewport": 393,
+        "layoutWidth": 393,
         "before": 1008,
         "toggles": 0,
         "cycle": true,
@@ -111,6 +122,7 @@
       "result": {
         "h1": "Control",
         "viewport": 430,
+        "layoutWidth": 430,
         "before": 1008,
         "toggles": 0,
         "cycle": true,
@@ -121,5 +133,110 @@
       },
       "pass": true
     }
-  ]
+  ],
+  "browser_200_percent": [
+    {
+      "name": "remise",
+      "width": 320,
+      "result": {
+        "h1": "Remise documentaire relue",
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 160,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 98,
+        "openSW": 160,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "remise",
+      "width": 393,
+      "result": {
+        "h1": "Remise documentaire relue",
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 197,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 92,
+        "minW": 135,
+        "openSW": 197,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "remise",
+      "width": 430,
+      "result": {
+        "h1": "Remise documentaire relue",
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 215,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 68,
+        "minW": 153,
+        "openSW": 215,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 320,
+      "result": {
+        "h1": "Control",
+        "viewport": 160,
+        "layoutWidth": 160,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "viewport": 196,
+        "layoutWidth": 197,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "viewport": 215,
+        "layoutWidth": 215,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ],
+  "zoom_measurement": "At odd widths use documentElement.clientWidth to compare WebKit layout and scrollWidth: at 393/2, innerWidth rounds down to 196 while both clientWidth and scrollWidth round to 197. A 1000px unbreakable negative control still overflows. Desktop page zoom, not iOS pinch or Dynamic Type."
 }
