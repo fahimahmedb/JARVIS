@@ -1,0 +1,174 @@
+{
+  "scope": "DEV synthetic fixtures only; desktop macOS WKWebView, not iOS or production",
+  "procedure": "From any checkout positioned at this branch with the source objects present: osascript -l JavaScript dev/m05/qa/webkit_macos.js No credentials, registration, installation or download are part of the harness.",
+  "authoritative_input": "Two DEV commits listed in the harness; SHA-1 Git blob IDs verified before each render. The receipt was obtained with the same harness using equivalent stdin-json fixtures.",
+  "conditions": "A fresh nonpersistent WKWebView, no browser window, portrait CSS widths 393 and 430, default zoom, each details element opened singly and closed via DOM click().",
+  "semantics": "The keyboard value is focusability via tabIndex, not a physical keyboard trial. Visual target geometry is measured, not actual touch input. Positive fixtures loaded: 8/8; section toggle cycles: 18/18. Negative control (1000px unbreakable element): overflow observed at both widths, so pass=true for those rows means detection.",
+  "limitations": [
+    "No physical iPhone, iOS Simulator or Safari iOS",
+    "No touch event, VoiceOver, visual screenshot or safe-area claim",
+    "No R3 compiled bundle, private connection or production deployment"
+  ],
+  "rows": [
+    {
+      "name": "tournee",
+      "width": 393,
+      "result": {
+        "h1": "Passage autonome de cinq demandes",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 6,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "tournee",
+      "width": 430,
+      "result": {
+        "h1": "Passage autonome de cinq demandes",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 6,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "mission",
+      "width": 393,
+      "result": {
+        "h1": "Lecture documentaire",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "mission",
+      "width": 430,
+      "result": {
+        "h1": "Lecture documentaire",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "comparaison",
+      "width": 393,
+      "result": {
+        "h1": "Comparaison documentaire",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 361,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "comparaison",
+      "width": 430,
+      "result": {
+        "h1": "Comparaison documentaire",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 48,
+        "minW": 398,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copie",
+      "width": 393,
+      "result": {
+        "h1": "Lire le résultat d’une copie vérifiée",
+        "viewport": 393,
+        "before": 393,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 331,
+        "openSW": 393,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "copie",
+      "width": 430,
+      "result": {
+        "h1": "Lire le résultat d’une copie vérifiée",
+        "viewport": 430,
+        "before": 430,
+        "toggles": 1,
+        "cycle": true,
+        "minH": 46,
+        "minW": 368,
+        "openSW": 430,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 393,
+      "result": {
+        "h1": "Control",
+        "viewport": 393,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    },
+    {
+      "name": "overflow_control",
+      "width": 430,
+      "result": {
+        "h1": "Control",
+        "viewport": 430,
+        "before": 1008,
+        "toggles": 0,
+        "cycle": true,
+        "minH": null,
+        "minW": null,
+        "openSW": 1008,
+        "allFocus": true
+      },
+      "pass": true
+    }
+  ]
+}
