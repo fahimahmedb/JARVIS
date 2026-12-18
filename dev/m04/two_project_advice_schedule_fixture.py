@@ -13,7 +13,10 @@ from jarvis.authorized_advice_readback import BOUND, COUNT_ONLY, advice_for_curr
 from jarvis import authorized_advice_wake as companion_runtime
 from jarvis.authorized_advice_wake import AdviceWake, AdviceWakeSchedule, READY
 from jarvis.authorized_document_reader import L06_MAX_FILE
-from jarvis.authorized_documents import AuthorizedDocuments, DocumentSizePolicy, build_request
+from jarvis.authorized_documents import (
+    LEASE_OWNER, _ALTERNATIVE_EVENT, AuthorizedDocuments, DocumentSizePolicy, admit_document_alternative,
+    build_request, capture_document_alternative_basis,
+)
 from jarvis.core import Store, Refusal, canonical
 from tests import test_m03_authorized_documents as signed
 
@@ -208,8 +211,65 @@ def after_prepared_candidate_then_stop():
             one_lease_per_subject=True, source_reopened=False, replay=False, model=False, oracle=False, delivery=False)
 
 
+def separately_signed_continuation():
+    with tempfile.TemporaryDirectory(prefix="m04-advice-prj-independent-") as directory:
+        root=Path(directory).resolve()
+        db=root/"native.db"
+        fixtures=root/"fixtures"
+        fixtures.mkdir(mode=0o700)
+        with Store(db,fixtures,create=True):
+            pass
+        alpha=setup_scope(root,db,"fixture-alpha","contradiction")
+        beta=setup_scope(root,db,"fixture-beta","copy")
+        a,b=alpha["controller"],beta["controller"]
+        group=AdviceWakeSchedule(((a,alpha["wake"]),(b,beta["wake"])))
+        with Store(db,fixtures) as store:
+            assert a.admit(store,alpha["admit_wire"])["status"]=="PENDING"
+            leased=store.claim(LEASE_OWNER,allowed_projects=(a.project,),_authorized_documents=a)
+            assert leased["id"]==a.task_id
+            store.stop(a.project)
+            basis=capture_document_alternative_basis(store,a)
+            old_status=store.db.execute("SELECT status,attempts,generation,reason FROM tasks WHERE id=?",
+                                        (a.task_id,)).fetchone()
+            assert old_status["status"]=="BLOCK" and old_status["reason"]=="STOP_EFFECT_OUTCOME_UNKNOWN"
+            assert admit_document_alternative(store,b,beta["admit_wire"],basis)["status"]=="PENDING"
+            store.stop(a.project,False)
+            out=group.cycle(signed.supervisor(store))
+            assert out["execution"]["task_id"]==b.task_id and out["companion"]==READY
+            assert group.cycle(signed.supervisor(store))["companion"]==companion_runtime.NONE
+            assert not any(alpha["checkpoint"].iterdir())
+            assert {r["task_id"] for r in store.status()["receipts"]}=={b.task_id}
+            assert store.db.execute("SELECT COUNT(*) FROM events WHERE kind='LEASED'").fetchone()[0]==2
+            assert store.db.execute("SELECT status,attempts,generation,reason FROM tasks WHERE id=?",
+                                    (a.task_id,)).fetchone()==old_status
+            link=store.db.execute("SELECT detail FROM events WHERE task_id=? AND kind=?",
+                                  (b.task_id,_ALTERNATIVE_EVENT)).fetchone()
+            from jarvis.model import strict_json
+            context=strict_json(link["detail"])
+            assert context["blocked_task_id"]==a.task_id and context["blocked_effect"]=="UNKNOWN_NOT_REPLAYED"
+        shutil.rmtree(alpha["repo"])
+        shutil.rmtree(beta["repo"])
+        with Store(db,fixtures) as view,Store(db,fixtures) as fence,fence.tx():
+            live=b.read_result(view,beta["read"])
+            matched=advice_for_current(b,view,fence,signed_read=beta["read"],current_readback=live,
+                checkpoint_dir=beta["checkpoint"],may_release=lambda:True)
+            assert matched.status==BOUND and matched.advice["decision"]=="USAGE_REEL_NON_ETABLI"
+            item=next(row for row in matched.advice["outils"] if row["outil"]=="git.source")
+            [one]=item["test"]["sources"]
+            assert matched.resolve(one["source"],one["ligne"])["constat"]=="PASS"
+            with unittest.TestCase().assertRaises(Refusal):
+                advice_for_current(a,view,fence,signed_read=alpha["read"],current_readback=live,
+                    checkpoint_dir=beta["checkpoint"],may_release=lambda:True)
+        return dict(scope="TWO_SYNTHETIC_L06_SUBJECTS_SAME_DEV_STORE", independent_signed_successor_only=True,
+            predecessor_effect_unknown=True, predecessor_result_not_replayed_or_inferred=True,
+            substitute_scope_advice_refused=True,successor_archival_fact="PASS",
+            successor_use_not_established=True, one_lease_per_subject=True, native_receipts=1,
+            source_reopened=False, model=False, oracle=False, delivery=False)
+
+
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
-    assert sys.argv[1:] in ([],["--stop-before-seal"])
-    print(canonical(after_prepared_candidate_then_stop() if sys.argv[1:] else test_group()))
+    modes={():test_group,("--stop-before-seal",):after_prepared_candidate_then_stop,
+           ("--signed-independent-continuation",):separately_signed_continuation}
+    print(canonical(modes[tuple(sys.argv[1:])]()))
