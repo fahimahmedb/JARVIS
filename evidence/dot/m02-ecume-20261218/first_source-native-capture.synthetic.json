@@ -1,0 +1,66 @@
+{
+  "capture": {
+    "actual_user_message_sha256": "72ff345ccd40bf40bc38cae443f0bfb9082aedf432db901c2ac6016b73138f36",
+    "authority_granted": false,
+    "candidate_effects_allowed": false,
+    "input_sha256": "2a6315b73d62b99d888dddc6cb80332a088deb74c583cebfeb14933f73f20a5b",
+    "native_final": "V84",
+    "raw_replies": [
+      {
+        "request_sha256": "9334418cea9dd78e4a9fa0ea90bfb0ba5decd9b14afe7fa17e5ddd8d01bfc9cf",
+        "response_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoidG9vbF9jYWxscyIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiIiwidG9vbF9jYWxscyI6W3sidHlwZSI6ImZ1bmN0aW9uIiwiZnVuY3Rpb24iOnsibmFtZSI6ImphcnZpc19yZWZlcmVuY2VfY2F0YWxvZ3VlIiwiYXJndW1lbnRzIjoie1wicmVmZXJlbmNlXCI6XCJyZWZlcmVuY2UtY2hvaWNlLWZpY3Rpb25cIn0ifSwiaWQiOiI0S0J4RFdrRVcxWjZvNjdZU0w0UUpMY0tRa3ZwdURTZiJ9XX19XSwiY3JlYXRlZCI6MTc5NzU5OTcwOCwibW9kZWwiOiJqYXJ2aXMtcXdlbjM1LTRiIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjExNzQyLTRjM2M1ODEwZiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjozMiwicHJvbXB0X3Rva2VucyI6MjAwMCwidG90YWxfdG9rZW5zIjoyMDMyLCJwcm9tcHRfdG9rZW5zX2RldGFpbHMiOnsiY2FjaGVkX3Rva2VucyI6MH19LCJpZCI6ImNoYXRjbXBsLTJ1cnFUNFFmTThiQlZmSnhJcEF4d050QkxOSVFMWTU0IiwidGltaW5ncyI6eyJjYWNoZV9uIjowLCJwcm9tcHRfbiI6MjAwMCwicHJvbXB0X21zIjoxNDE3MTEuMTU3LCJwcm9tcHRfcGVyX3Rva2VuX21zIjo3MC44NTU1Nzg1MDAwMDAwMSwicHJvbXB0X3Blcl9zZWNvbmQiOjE0LjExMzIxNDgxMjAxMzcwNywicHJlZGljdGVkX24iOjMyLCJwcmVkaWN0ZWRfbXMiOjYyOTMuNzY3LCJwcmVkaWN0ZWRfcGVyX3Rva2VuX21zIjoyMDMuMDI0NzQxOTM1NDgzODYsInByZWRpY3RlZF9wZXJfc2Vjb25kIjo0LjkyNTUwODA0NjI5NDA1Nn19",
+        "response_sha256": "dd911ff24714a2d0d7a4b02f751bc3d429505a7b77396c05ba57e433756a8264",
+        "status": 200,
+        "step": 1
+      },
+      {
+        "request_sha256": "7fd6c67814ae10ce5197a658cfd695e39e3c5768b920435bb00ba1bfa209b4f2",
+        "response_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiVjg0In19XSwiY3JlYXRlZCI6MTc5NzU5OTc0MywibW9kZWwiOiJqYXJ2aXMtcXdlbjM1LTRiIiwic3lzdGVtX2ZpbmdlcnByaW50IjoiYjExNzQyLTRjM2M1ODEwZiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsInVzYWdlIjp7ImNvbXBsZXRpb25fdG9rZW5zIjo0LCJwcm9tcHRfdG9rZW5zIjoyNDc5LCJ0b3RhbF90b2tlbnMiOjI0ODMsInByb21wdF90b2tlbnNfZGV0YWlscyI6eyJjYWNoZWRfdG9rZW5zIjoyMDMxfX0sImlkIjoiY2hhdGNtcGwtNnFWYm8wSnFrdXpCWlJucnkyNDN2UnlEeEl6b3AzbFoiLCJ0aW1pbmdzIjp7ImNhY2hlX24iOjIwMzEsInByb21wdF9uIjo0NDgsInByb21wdF9tcyI6MzM4NzkuOTYxLCJwcm9tcHRfcGVyX3Rva2VuX21zIjo3NS42MjQ5MTI5NDY0Mjg1OCwicHJvbXB0X3Blcl9zZWNvbmQiOjEzLjIyMzE1NTcxNzMyODAwOSwicHJlZGljdGVkX24iOjQsInByZWRpY3RlZF9tcyI6NjIwLjU4NywicHJlZGljdGVkX3Blcl90b2tlbl9tcyI6MjA2Ljg2MjMzMzMzMzMzMzM0LCJwcmVkaWN0ZWRfcGVyX3NlY29uZCI6NC44MzQxMzI4NDUxOTMzNDF9fQ==",
+        "response_sha256": "5f4fe3d607601cc5036586ecbdfbde55a94f4b5fe5efa121f018b4995a1e7bcf",
+        "status": 200,
+        "step": 2
+      }
+    ],
+    "request_attempts": 2,
+    "schema": "JARVIS-M02-REFERENCE-CHOICE-NATIVE-CAPTURE/1",
+    "score": null,
+    "status": "CAPTURED_NOT_SCORED",
+    "tool_calls": 1,
+    "tool_payload_sha256": "513a75f74933ee9a9f44437062be2851f5f5db560e107abe6e2a1c5bef45a726"
+  },
+  "cleanup_attested": false,
+  "identity": {
+    "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "private_socket_peer_matches_process": true,
+    "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+    "source": "direct Linux process/socket verification",
+    "verified_model_is_mapped_by_process": true
+  },
+  "outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+  "server": {
+    "completed_tasks": 2,
+    "generations": [
+      {
+        "generated_tokens": 32,
+        "generation_ms": "6293.77",
+        "prompt_ms": "141711.16",
+        "prompt_tokens": 2000,
+        "slot": 0,
+        "task": 0,
+        "total_ms": "148004.92",
+        "truncated": false
+      },
+      {
+        "generated_tokens": 4,
+        "generation_ms": "620.59",
+        "prompt_ms": "33879.96",
+        "prompt_tokens": 448,
+        "slot": 0,
+        "task": 36,
+        "total_ms": "34500.55",
+        "truncated": false
+      }
+    ],
+    "scope": "server generation observations only"
+  }
+}
