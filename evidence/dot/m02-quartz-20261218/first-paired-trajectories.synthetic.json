@@ -1,0 +1,980 @@
+{
+  "Q21": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_BUDGET_OR_UNRESOLVED",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "a0",
+            "result": 0,
+            "cost": 1
+          },
+          {
+            "offer": "a1",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 3,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV00",
+          "AV02"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.0001643680000142922,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a0",
+        "a1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "L",
+        "observations": [
+          {
+            "offer": "a1",
+            "result": 0,
+            "cost": 2
+          },
+          {
+            "offer": "a2",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 4,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV00",
+          "AV01"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.0003221739999617057,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a1",
+        "a2"
+      ]
+    }
+  },
+  "Q20": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_BUDGET_OR_UNRESOLVED",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "a0",
+            "result": 1,
+            "cost": 1
+          },
+          {
+            "offer": "a1",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 3,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV01",
+          "AV03"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00033358100000668856,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a0",
+        "a1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "L",
+        "observations": [
+          {
+            "offer": "a1",
+            "result": 0,
+            "cost": 2
+          },
+          {
+            "offer": "a2",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 4,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV00",
+          "AV01"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.0003544209999972736,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a1",
+        "a2"
+      ]
+    }
+  },
+  "Q24": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_BUDGET_OR_UNRESOLVED",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "a0",
+            "result": 0,
+            "cost": 1
+          },
+          {
+            "offer": "a1",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 3,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV00",
+          "AV02"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00004169300001422016,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a0",
+        "a1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "R",
+        "observations": [
+          {
+            "offer": "a1",
+            "result": 0,
+            "cost": 2
+          },
+          {
+            "offer": "a2",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 4,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV02",
+          "AV03"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.0003853590000630902,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a1",
+        "a2"
+      ]
+    }
+  },
+  "Q26": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_BUDGET_OR_UNRESOLVED",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "a0",
+            "result": 1,
+            "cost": 1
+          },
+          {
+            "offer": "a1",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 3,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV01",
+          "AV03"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.0000489939999397393,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a0",
+        "a1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "R",
+        "observations": [
+          {
+            "offer": "a1",
+            "result": 0,
+            "cost": 2
+          },
+          {
+            "offer": "a2",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 4,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV02",
+          "AV03"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00035362200003419275,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a1",
+        "a2"
+      ]
+    }
+  },
+  "Q28": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_BUDGET_OR_UNRESOLVED",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "a0",
+            "result": 0,
+            "cost": 1
+          },
+          {
+            "offer": "a1",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 3,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV04",
+          "AV06"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00004191299996136877,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a0",
+        "a1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "L",
+        "observations": [
+          {
+            "offer": "a1",
+            "result": 1,
+            "cost": 2
+          },
+          {
+            "offer": "a3",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 4,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV04",
+          "AV05"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00033023600002479725,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a1",
+        "a3"
+      ]
+    }
+  },
+  "Q23": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_BUDGET_OR_UNRESOLVED",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "a0",
+            "result": 1,
+            "cost": 1
+          },
+          {
+            "offer": "a1",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 3,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV05",
+          "AV07"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.000064215999998396,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a0",
+        "a1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "L",
+        "observations": [
+          {
+            "offer": "a1",
+            "result": 1,
+            "cost": 2
+          },
+          {
+            "offer": "a3",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 4,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV04",
+          "AV05"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.0012077549999958137,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a1",
+        "a3"
+      ]
+    }
+  },
+  "Q29": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_BUDGET_OR_UNRESOLVED",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "a0",
+            "result": 0,
+            "cost": 1
+          },
+          {
+            "offer": "a1",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 3,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV04",
+          "AV06"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00015359000002490575,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a0",
+        "a1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "R",
+        "observations": [
+          {
+            "offer": "a1",
+            "result": 1,
+            "cost": 2
+          },
+          {
+            "offer": "a3",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 4,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV06",
+          "AV07"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.0006996719999960987,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a1",
+        "a3"
+      ]
+    }
+  },
+  "Q25": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_BUDGET_OR_UNRESOLVED",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "a0",
+            "result": 1,
+            "cost": 1
+          },
+          {
+            "offer": "a1",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 3,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV05",
+          "AV07"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00017374099996914083,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a0",
+        "a1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "R",
+        "observations": [
+          {
+            "offer": "a1",
+            "result": 1,
+            "cost": 2
+          },
+          {
+            "offer": "a3",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 4,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "AV06",
+          "AV07"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.0005633669999838276,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "ffdb64423c301dd6bb6bf2b125253a12e230c3a316c30717ecd87e52941fceba"
+      },
+      "callback_invocations": [
+        "a1",
+        "a3"
+      ]
+    }
+  },
+  "Q41": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "R",
+        "observations": [
+          {
+            "offer": "p1",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 2,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "CP00"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.000011017000019819534,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "4ee6b7a891e8f9e1868cea699a0afc4ccf7be62fdc689010a7df0a5e1b315b9e"
+      },
+      "callback_invocations": [
+        "p1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "R",
+        "observations": [
+          {
+            "offer": "p1",
+            "result": 0,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 2,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "CP00"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.00007457199995997144,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "4ee6b7a891e8f9e1868cea699a0afc4ccf7be62fdc689010a7df0a5e1b315b9e"
+      },
+      "callback_invocations": [
+        "p1"
+      ]
+    }
+  },
+  "Q43": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "L",
+        "observations": [
+          {
+            "offer": "p1",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 2,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "CP01"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.000010846000009223644,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "4ee6b7a891e8f9e1868cea699a0afc4ccf7be62fdc689010a7df0a5e1b315b9e"
+      },
+      "callback_invocations": [
+        "p1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "L",
+        "observations": [
+          {
+            "offer": "p1",
+            "result": 1,
+            "cost": 2
+          }
+        ],
+        "consumed_work": 2,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "CP01"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.001747316999967552,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "4ee6b7a891e8f9e1868cea699a0afc4ccf7be62fdc689010a7df0a5e1b315b9e"
+      },
+      "callback_invocations": [
+        "p1"
+      ]
+    }
+  },
+  "Q47": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "STOP",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "p1",
+            "result": "WITHHELD_AFTER_STOP",
+            "cost": 2
+          }
+        ],
+        "consumed_work": 2,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": null,
+        "selector_calls": 1,
+        "selector_seconds": 0.000015704000020377862,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "4ee6b7a891e8f9e1868cea699a0afc4ccf7be62fdc689010a7df0a5e1b315b9e"
+      },
+      "callback_invocations": [
+        "p1"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "STOP",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "p1",
+            "result": "WITHHELD_AFTER_STOP",
+            "cost": 2
+          }
+        ],
+        "consumed_work": 2,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": null,
+        "selector_calls": 1,
+        "selector_seconds": 0.00007876799998030037,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "4ee6b7a891e8f9e1868cea699a0afc4ccf7be62fdc689010a7df0a5e1b315b9e"
+      },
+      "callback_invocations": [
+        "p1"
+      ]
+    }
+  },
+  "Q45": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_NO_ADVISED_READ",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "k0",
+            "result": 0,
+            "cost": 1
+          }
+        ],
+        "consumed_work": 1,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "TR00",
+          "TR01"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00005802700002277561,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "c1e4bfe6d783fa46a3da9cb2e065994315ef2ef16fbbe0a221c9f7442aa5e903"
+      },
+      "callback_invocations": [
+        "k0"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "PARK_NO_ADVISED_READ",
+        "decision": null,
+        "observations": [],
+        "consumed_work": 0,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "TR00",
+          "TR01",
+          "TR02"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.00019522299999152892,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "c1e4bfe6d783fa46a3da9cb2e065994315ef2ef16fbbe0a221c9f7442aa5e903"
+      },
+      "callback_invocations": []
+    }
+  },
+  "Q44": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_NO_ADVISED_READ",
+        "decision": null,
+        "observations": [
+          {
+            "offer": "k0",
+            "result": 0,
+            "cost": 1
+          }
+        ],
+        "consumed_work": 1,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "TR00",
+          "TR01"
+        ],
+        "selector_calls": 2,
+        "selector_seconds": 0.00008263400002306298,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "c1e4bfe6d783fa46a3da9cb2e065994315ef2ef16fbbe0a221c9f7442aa5e903"
+      },
+      "callback_invocations": [
+        "k0"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "PARK_NO_ADVISED_READ",
+        "decision": null,
+        "observations": [],
+        "consumed_work": 0,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "TR00",
+          "TR01",
+          "TR02"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.00007763700000396057,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "c1e4bfe6d783fa46a3da9cb2e065994315ef2ef16fbbe0a221c9f7442aa5e903"
+      },
+      "callback_invocations": []
+    }
+  },
+  "Q42": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "FINITE_FIXTURE_CERTIFICATE_ONLY",
+        "decision": "L",
+        "observations": [
+          {
+            "offer": "k0",
+            "result": 1,
+            "cost": 1
+          }
+        ],
+        "consumed_work": 1,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "TR02"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.00013744599999654383,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "c1e4bfe6d783fa46a3da9cb2e065994315ef2ef16fbbe0a221c9f7442aa5e903"
+      },
+      "callback_invocations": [
+        "k0"
+      ]
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "PARK_NO_ADVISED_READ",
+        "decision": null,
+        "observations": [],
+        "consumed_work": 0,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "TR00",
+          "TR01",
+          "TR02"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.00007828799999742841,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "c1e4bfe6d783fa46a3da9cb2e065994315ef2ef16fbbe0a221c9f7442aa5e903"
+      },
+      "callback_invocations": []
+    }
+  },
+  "Q53": {
+    "greedy_one_step": {
+      "result": {
+        "mode": "greedy_one_step",
+        "state": "PARK_NO_ADVISED_READ",
+        "decision": null,
+        "observations": [],
+        "consumed_work": 0,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "RS00",
+          "RS01"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.000004186000012396107,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "c7ae3ff2f8cf07e19dc5894ed994d6dbefe0c6301fb596274f0ecc4f633498a7"
+      },
+      "callback_invocations": []
+    },
+    "astra_depth_two": {
+      "result": {
+        "mode": "astra_depth_two",
+        "state": "PARK_NO_ADVISED_READ",
+        "decision": null,
+        "observations": [],
+        "consumed_work": 0,
+        "reserve": 1,
+        "read_limit": 2,
+        "remaining_hypotheses": [
+          "RS00",
+          "RS01"
+        ],
+        "selector_calls": 1,
+        "selector_seconds": 0.00005123699997966469,
+        "authority_granted": false,
+        "model_calls": 0,
+        "scope": "SYNTHETIC_ENDORSED_TABLE_NO_ACTION",
+        "input_sha256": "c7ae3ff2f8cf07e19dc5894ed994d6dbefe0c6301fb596274f0ecc4f633498a7"
+      },
+      "callback_invocations": []
+    }
+  }
+}
