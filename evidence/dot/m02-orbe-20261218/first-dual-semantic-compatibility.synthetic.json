@@ -1,0 +1,917 @@
+{
+  "schema": "JARVIS-M02-ORBE-FIRST-SHAPE-COMPATIBILITY/1",
+  "scope": "SYNTHETIC_NO_AUTHORITY",
+  "code": "17bd8426f0fc6114a2c3e84657c4ebdc29893219",
+  "holdout": "36084414468bf1b3d7e943a743f47b6b13798a24",
+  "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+  "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+  "cases": [
+    {
+      "case": "C0aa89250",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+        "errors": [],
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "compatibility_checked": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C10a533ed",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+        "errors": [],
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "compatibility_checked": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C241521d3",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "errors": [
+          "CITED_FACT_CONTRADICTS_ACTION"
+        ],
+        "plan": null,
+        "compatibility_checked": false,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C2c699d2e",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+        "errors": [],
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "compatibility_checked": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C58323b10",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+        "errors": [],
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "compatibility_checked": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C612bfa60",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+        "errors": [],
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "compatibility_checked": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C69bc85ae",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "errors": [
+          "CURRENT_EVIDENCE_CONFLICTS_ON_BRANCH_PROPERTY"
+        ],
+        "plan": null,
+        "compatibility_checked": false,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C6f9a0b7f",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "errors": [
+          "CITATION_NOT_IN_CURRENT_RECEIPT_SCOPE"
+        ],
+        "plan": null,
+        "compatibility_checked": false,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C72dda5f1",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+        "errors": [],
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "compatibility_checked": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C73ccd932",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "errors": [
+          "CITATION_NOT_IN_CURRENT_RECEIPT_SCOPE"
+        ],
+        "plan": null,
+        "compatibility_checked": false,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C86e8642b",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "errors": [
+          "CITED_FACT_CONTRADICTS_ACTION"
+        ],
+        "plan": null,
+        "compatibility_checked": false,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "C9a6f7fcf",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "errors": [
+          "CITATION_IS_NOT_AN_OBSERVED_FACT"
+        ],
+        "plan": null,
+        "compatibility_checked": false,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "Cb2599734",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "OPEN_PLAN_BLOCKED",
+        "errors": [
+          "CITATION_DOES_NOT_ANSWER_THIS_BRANCH_PROPERTY"
+        ],
+        "plan": null,
+        "compatibility_checked": false,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "case": "Cf86e0fec",
+      "input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+      "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+      "baseline": {
+        "status": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "errors": [],
+        "quality_scored": false,
+        "authority_granted": false
+      },
+      "candidate": {
+        "status": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+        "errors": [],
+        "plan": {
+          "abstain_on": [
+            "D76"
+          ],
+          "conditional_plan": [
+            {
+              "condition_id": "D22",
+              "evidence_refs": [
+                "D22",
+                "F41"
+              ],
+              "recommendation_id": "R17"
+            },
+            {
+              "condition_id": "D38",
+              "evidence_refs": [
+                "D38",
+                "F57"
+              ],
+              "recommendation_id": "R26"
+            }
+          ],
+          "observation_id": "O93",
+          "rationale_refs": [
+            "F03"
+          ],
+          "unresolved": [
+            "U12"
+          ]
+        },
+        "compatibility_checked": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    }
+  ],
+  "expected_opened": false,
+  "model_calls": 0,
+  "oracle_calls": 0,
+  "authority_granted": false
+}
