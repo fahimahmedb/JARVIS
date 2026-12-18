@@ -1,0 +1,63 @@
+{
+  "archive_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+  "m01_packaging": "f80cf9d55a4edbbbf113a339ff0dbb241540e8ba",
+  "m05_frame_component": "1b097cbb7c378f7c87e6fd2fdc1132bae0b2771c",
+  "no_model_no_route_no_iphone_no_oracle": true,
+  "old_runner_git_blob": "75342e1849f0b83e1c2c772ffe9975ebf099e3e4",
+  "packaged_worker": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090",
+  "private_scratch_removed": true,
+  "producer_worker_recipient_distinct": true,
+  "result": {
+    "activation_sha256": "ec5b5cf27c8a64049a94a1d56c59334450920af322039a14ab0c01b2a607a0b6",
+    "admission_sha256": "f53d75a78a762058fc6cc121246afd5970b7679a435e1568f8ce596e88f8f1e4",
+    "attempts": 1,
+    "decision": {
+      "action": "RECONCILE_SOURCE_TEST",
+      "evidence": [
+        {
+          "ligne": 1,
+          "source": "E04"
+        },
+        {
+          "ligne": 2,
+          "source": "E03"
+        }
+      ],
+      "tool": "git.source",
+      "usage": "NON_ETABLI"
+    },
+    "displayed_m02_layer": "Avis documentaire M04, confirm\u00e9 par la r\u00e8gle M02 sans mod\u00e8le",
+    "displayed_verified_action": "Ne pas conclure sur git.source : r\u00e9concilier d\u2019abord les deux r\u00e9sultats contradictoires.",
+    "displayed_verified_citations": [
+      "Un r\u00e9sultat n\u00e9gatif est consign\u00e9 pour git.source.",
+      "Un r\u00e9sultat positif est consign\u00e9 pour git.source."
+    ],
+    "fixture_commit": "58410c055e0432d40f6f85b081948800067c124e",
+    "generation": 1,
+    "incompatible_action_or_citation_withheld": true,
+    "independent_bad_recipient_refused": true,
+    "leases": 1,
+    "local_m05_frame_sha256": "f22f3057667c228ca59f839acdf2ef72f821401c4e32a6638ca5c18192c5f7f1",
+    "matched_companion_sha256": "08e4f2bfd856f553f629e6090896808aae75ccfa57b1b0b22532a2bf61810ccb",
+    "missing_visible_anchors_withheld": true,
+    "prior_iphone_frame_unchanged_and_not_used": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "project": "JARVIS",
+    "proposal_process_outside_fence": true,
+    "question_sha256": "440a5dc29c7650c737cddbfd5a744f2959b1b68e23412f3e2b671543549257f8",
+    "questioned_advice_withheld_on_final_recheck": true,
+    "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "request_sha256": "0bef575ae466fdf46ebde0a6ac77ccdfa14d59e9dfc8bd769fd18aa0ad2d39fd",
+    "same_recipient": true,
+    "scope_disabled_without_opt_in": true,
+    "signed_question_explicit": true,
+    "signed_read_sha256": "499aa739c5aca0a13f5ce9993c47b91963b7af212d809ab4d1a0348084b28492",
+    "source_removed_before_read": true,
+    "sqlite_unchanged": true,
+    "task_id": "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7",
+    "valid_signature_for_unsubmitted_admission_refused": true,
+    "wall_ms": 4309.348
+  },
+  "schema": "JARVIS-M03-M05-CHECKED-PROJECTION-DEV/2",
+  "scope": "SYNTHETIC_ONLY",
+  "wake_verified": 1
+}

@@ -47,11 +47,11 @@ class ProposalTicket:
 
 
 def prepare_worker_proposal(controller,view,fence,*,signed_read,current_readback,signed_question,
-        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision,common_marker_pilot=False):
     """Prepare a bounded IPC input inside the existing authorization fence."""
     read = dict(signed_read=signed_read,current_readback=current_readback,signed_question=signed_question,
                 checkpoint_dir=checkpoint_dir,may_release=may_release,
-                textual_evidence_request_sha256=textual_evidence_request_sha256)
+                textual_evidence_request_sha256=textual_evidence_request_sha256,common_marker_pilot=common_marker_pilot)
     facts = view_for_signed_question(controller,view,fence,**read)
     if facts is None:
         return None
@@ -69,7 +69,7 @@ def prepare_worker_proposal(controller,view,fence,*,signed_read,current_readback
 
 
 def finish_worker_proposal(ticket,controller,view,fence,*,worker_reply,signed_read,current_readback,
-        signed_question,checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
+        signed_question,checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision,common_marker_pilot=False):
     """Finish once under a fresh fence. An absent reply closes this attempt.
 
     The transport caller supplies one bounded frame or None, never retries a
@@ -88,6 +88,7 @@ def finish_worker_proposal(ticket,controller,view,fence,*,worker_reply,signed_re
         return check_deferred_scoped_proposal(ticket._basis,controller,view,fence,signed_read=signed_read,
                 current_readback=current_readback,signed_question=signed_question,checkpoint_dir=checkpoint_dir,
                 may_release=may_release,textual_evidence_request_sha256=textual_evidence_request_sha256,
-                authority_revision=authority_revision,proposal=canonical(envelope["proposal"]))
+                authority_revision=authority_revision,proposal=canonical(envelope["proposal"]),
+                common_marker_pilot=common_marker_pilot)
     except (Refusal,ValueError,RuntimeError,TypeError,OSError):
         return None

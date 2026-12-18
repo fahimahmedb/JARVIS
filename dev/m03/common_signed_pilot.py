@@ -52,25 +52,34 @@ def produce(stage,app,data,reader):
         wire=original(key,claims)
         if claims["action"]=="admit":
             operator_key.append(key)
-            scopes.append(claims)
+            scopes.append((claims,wire))
         else:
             assert len(operator_key)==len(scopes)==1
-            r=scopes[0]["request"]
+            owner_claims, admission_wire=scopes[0]
+            r=owner_claims["request"]
             assert r["task_id"]==claims["task_id"] and r["commit"]==PILOT_COMMIT
             question=dict(action=QUESTION_ACTION,owner=r["owner"],recipient=r["recipient"],
                 task_id=r["task_id"],audience=claims["audience"],project=claims["project"],tool=TOOL,
                 request_sha256=digest(canonical(r).encode()),receipt_sha256=pack.RECEIPT,
-                signed_read_sha256=digest(wire),issued_at=claims["issued_at"],expires_at=claims["expires_at"])
+                admission_sha256=digest(admission_wire),signed_read_sha256=digest(wire),
+                issued_at=claims["issued_at"],expires_at=claims["expires_at"])
             # Ephemeral test operator, during submission only. The existing
             # fixture removes both private keys before returning to the worker.
-            input_file=reader/"question-to-sign"
-            fixture.private_write(input_file,QUESTION_DOMAIN+canonical(question).encode())
-            try:
-                sig=fixture.signed._command([fixture.signed.SSL,"pkeyutl","-sign","-rawin","-inkey",
-                    str(operator_key[0]),"-in",str(input_file)])
-            finally:
-                input_file.unlink()
-            fixture.private_write(reader/"signed-question",canonical(dict(claims=question,signature=sig.hex())).encode())
+            def signed_question(claims,name):
+                input_file=reader/"question-to-sign"
+                fixture.private_write(input_file,QUESTION_DOMAIN+canonical(claims).encode())
+                try:
+                    sig=fixture.signed._command([fixture.signed.SSL,"pkeyutl","-sign","-rawin","-inkey",
+                        str(operator_key[0]),"-in",str(input_file)])
+                finally:
+                    input_file.unlink()
+                fixture.private_write(reader/name,canonical(dict(claims=claims,signature=sig.hex())).encode())
+            signed_question(question,"signed-question")
+            # A second valid owner signature over the same work, but not the
+            # approval actually submitted. Do not submit or run it.
+            unrelated=original(operator_key[0],{**owner_claims,"expires_at":owner_claims["expires_at"]-1})
+            assert digest(unrelated)!=digest(admission_wire)
+            signed_question({**question,"admission_sha256":digest(unrelated)},"other-admission-question")
         return wire
     with patch.object(fixture.signed,"signed",authorize_stock):
         pack.harness(stage/"harness").configure(app,data,reader,False)
@@ -84,7 +93,7 @@ def consume(stage,root,reader,config_pin,*,explicit_view=False):
     pack.pinned(browser,pack.BROWSER)
     sys.path[:0]=[str(SOURCE),str(browser/"dev/m05/lease-readback"),str(browser)]
     from dev.m01.document_ed25519 import make_verifier
-    from dev.m03 import scoped_signed_question as q
+    from dev.m03 import scoped_signed_question as q, scoped_proposal_ipc as ipc
     from jarvis.authorized_advice_readback import AdviceReadback, COUNT_ONLY, advice_for_current
     from jarvis.authorized_documents import AuthorizedDocuments
     from jarvis.core import Store, digest, canonical
@@ -99,6 +108,7 @@ def consume(stage,root,reader,config_pin,*,explicit_view=False):
     db,stock=root/"native.db",root/"fixtures"
     before=db.read_bytes()
     raw_question=(reader/"signed-question").read_bytes()
+    wrong_question=(reader/"other-admission-question").read_bytes()
     signed_read=(reader/"read-wire").read_bytes()
     def no_source(*_):
         raise AssertionError("PILOT_REOPENED_SOURCE")
@@ -117,8 +127,37 @@ def consume(stage,root,reader,config_pin,*,explicit_view=False):
             assert q.capture_signed_question_basis(ctrl,view,fence,**context) is None
             basis=q.capture_signed_question_basis(ctrl,view,fence,**context,common_marker_pilot=True)
             assert type(basis) is q.SignedQuestionBasis and basis._native._companion==q.PILOT_COMPANION
+            origin=view.provenance(ctrl.task_id)
+            admission=digest(canonical(origin["envelope"]).encode())
+            assert admission==strict_json(raw_question)["claims"]["admission_sha256"]
+            bad=strict_json(wrong_question)
+            assert bad["claims"]["admission_sha256"]!=admission
+            assert ctrl._owner_verify(QUESTION_DOMAIN+canonical(bad["claims"]).encode(),
+                                      bytes.fromhex(bad["signature"]))
+            assert ipc.prepare_worker_proposal(ctrl,view,fence,
+                **{**context,"signed_question":wrong_question},common_marker_pilot=True) is None
+            ticket=ipc.prepare_worker_proposal(ctrl,view,fence,**context,common_marker_pilot=True) if explicit_view else None
         assert not fence.db.in_transaction and not view.db.in_transaction
-        proposal=canonical(EXPECTED)  # fixed, independently known test facts; no model.
+        proposal=canonical(EXPECTED)  # independently known test facts, not a model.
+        evaluated_child=False
+        if explicit_view:
+            from tests.test_m03_scoped_proposal_ipc import run_one
+            assert type(ticket) is ipc.ProposalTicket
+            request=ticket.take_worker_request()
+            assert ticket.take_worker_request() is None
+            assert all(x.encode() not in request for x in (admission,ctrl.task_id,live["receipt_sha256"],str(root)))
+            with tempfile.TemporaryDirectory(prefix="m03-pilot-proposal-") as cwd:
+                def free_writer():
+                    assert not fence.db.in_transaction and not view.db.in_transaction
+                    with Store(db,stock) as concurrent, concurrent.tx():
+                        assert concurrent.db.in_transaction
+                _,response=run_one(request,cwd,free_writer)
+            with fence.tx():
+                checks=ipc.finish_worker_proposal(ticket,ctrl,view,fence,worker_reply=response,
+                                                  **context,common_marker_pilot=True)
+                assert checks["advice"]==EXPECTED and checks["authority_granted"] is False
+                proposal=canonical(checks["advice"])
+            evaluated_child=True
         recipient=req["recipient"]
         grant=m05.Grant(recipient,ctrl.task_id,live["receipt_sha256"],1,signed_read)
         @contextmanager
@@ -195,13 +234,20 @@ def consume(stage,root,reader,config_pin,*,explicit_view=False):
         assert ctrl.read_result(view,signed_read)==live
         assert len(set(checked))==1
         row=view.db.execute("SELECT generation, evidence FROM receipts").fetchone()
-        assert row["generation"]==1 and strict_json(row["evidence"])["receipt_sha256"]==live["receipt_sha256"]
+        native_receipt = strict_json(row["evidence"])
+        assert row["generation"]==1 and native_receipt["receipt_sha256"]==live["receipt_sha256"]
         assert view.db.execute("SELECT count(*) FROM events WHERE kind='LEASED'").fetchone()[0]==1
         assert view.db.execute("SELECT attempts FROM tasks").fetchone()[0]==1
     assert db.read_bytes()==before
+    link = dict(admission_sha256=admission,question_sha256=digest(raw_question),
+                signed_read_sha256=digest(signed_read),native_lease=native_receipt["lease"],
+                receipt_sha256=live["receipt_sha256"],local_m05_frame_sha256=frame_sha)
+    activation = digest(canonical(link).encode())
     print(json.dumps(dict(project=PROJECT,fixture_commit=PILOT_COMMIT,request_sha256=ctrl.request_sha256,
         task_id=ctrl.task_id,question_sha256=digest(raw_question),receipt_sha256=live["receipt_sha256"],
         matched_companion_sha256=checked[0],same_recipient=True,generation=1,attempts=1,leases=1,
+        admission_sha256=admission,activation_sha256=activation,signed_read_sha256=digest(signed_read),
+        valid_signature_for_unsubmitted_admission_refused=True,proposal_process_outside_fence=evaluated_child,
         signed_question_explicit=True,scope_disabled_without_opt_in=True,independent_bad_recipient_refused=True,
         questioned_advice_withheld_on_final_recheck=True,sqlite_unchanged=True,source_removed_before_read=True,
         decision=EXPECTED,local_m05_frame_sha256=frame_sha,**explicit_proof)))
@@ -241,7 +287,8 @@ def prove(stage,*,explicit_view=False):
         result=h.separate([PATH,mode,stage,data,reader,pin],SOURCE,used)
         assert len(used)==3
     assert not root.exists()
-    return dict(schema="JARVIS-M03-COMMON-SIGNED-PILOT-DEV/1",scope="SYNTHETIC_ONLY",
+    schema="JARVIS-M03-M05-CHECKED-PROJECTION-DEV/2" if explicit_view else "JARVIS-M03-COMMON-SIGNED-PILOT-DEV/2"
+    return dict(schema=schema,scope="SYNTHETIC_ONLY",
                 archive_sha256=pack.ARCHIVE,old_runner_git_blob=OLD_RUNNER,m01_packaging=pack.M01,
                 packaged_worker=pack.M03,m05_frame_component=pack.M05,
                 producer_worker_recipient_distinct=True,private_scratch_removed=True,

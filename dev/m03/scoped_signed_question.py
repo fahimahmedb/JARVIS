@@ -38,7 +38,7 @@ def _current(claims):
             and 0 <= issued <= time.time() < until <= issued + QUESTION_TTL)
 
 
-def _authorized_question(controller, state, raw, signed_read, verified):
+def _authorized_question(controller, state, raw, signed_read, verified, *, admission_sha256=None):
     if type(raw) is not bytes or not 1 <= len(raw) <= QUESTION_MAX:
         raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
     env = _parse(raw)
@@ -51,6 +51,8 @@ def _authorized_question(controller, state, raw, signed_read, verified):
         "task_id": controller.task_id, "request_sha256": controller.request_sha256,
         "receipt_sha256": verified["receipt_sha256"], "signed_read_sha256": digest(signed_read),
     }
+    if admission_sha256 is not None:
+        expected["admission_sha256"]=admission_sha256
     if (type(c) is not dict or c.keys() != expected.keys() | {"tool","issued_at","expires_at"}
             or any(c[k] != v for k,v in expected.items())
             or type(c["tool"]) is not str or c["tool"] not in TOOLS or not _current(c)):
@@ -69,6 +71,16 @@ class SignedQuestionBasis:
     _question_sha256: str
     _tool: str
     _common_marker_pilot: bool
+
+
+def _admission_identity(controller,fence):
+    # The fingerprint originates from the existing Store, not the incoming
+    # question or an independent log. The native read re-verifies its owner.
+    controller.assert_store(fence)
+    origin=fence.provenance(controller.task_id)
+    if type(origin) is not dict or type(origin.get("envelope")) is not dict:
+        raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
+    return digest(canonical(origin["envelope"]).encode())
 
 
 def _prepare(controller,view,fence,*,signed_read,current_readback,signed_question,may_release,
@@ -96,7 +108,9 @@ def _prepare(controller,view,fence,*,signed_read,current_readback,signed_questio
             raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
         check_textual_advice_scope(controller,textual_evidence_request_sha256)
     state = strict_json(controller._request_wire)
-    claims = _authorized_question(controller,state,signed_question,signed_read,current_readback)
+    admission = _admission_identity(controller,fence) if common_marker_pilot else None
+    claims = _authorized_question(controller,state,signed_question,signed_read,current_readback,
+                                  admission_sha256=admission)
     if common_marker_pilot and claims["tool"] != "git.source":
         raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
     def current():
@@ -105,8 +119,11 @@ def _prepare(controller,view,fence,*,signed_read,current_readback,signed_questio
 
 
 def _finish(controller,view,fence,*,state,claims,current,signed_question,signed_read,verified):
-    if (not current() or
-            _authorized_question(controller,state,signed_question,signed_read,verified) != claims):
+    if not current():
+        return False
+    admission = _admission_identity(controller,fence) if "admission_sha256" in claims else None
+    if _authorized_question(controller,state,signed_question,signed_read,verified,
+                            admission_sha256=admission) != claims:
         return False
     controller.assert_store(fence)
     controller.assert_store(view)
