@@ -1,0 +1,66 @@
+{
+  "schema": "JARVIS-M02-ECUME-TARGET-PREFLIGHT/1",
+  "scope": "fictitious narrow selection, non-admin Oracle ARM; no production, C2 or files for tool",
+  "source_sha256": [
+    "2a6315b73d62b99d888dddc6cb80332a088deb74c583cebfeb14933f73f20a5b",
+    "fcb84c248145dc296910ba090fd4e2bf09cbabcb8cc756bb0e926cc35211f30e"
+  ],
+  "holdout": "bf72eacb7bd3f4531542e239f5536be27c9ecc58",
+  "expectation_seal": "89f941d6e1f38c5ff062b8417ca2703b8ab8353e814dfea1d79af849561c0039",
+  "code": "ccf7a8a938f43f66e324382877d1898341646b6a",
+  "metadata_profile": "3e2c52e3c4d5329f57900c324c6546973082a9d8",
+  "dev_preflight": "2e6e0b17fb7895ed5cd6aa24d743014ea23cd97a",
+  "order": [
+    "first_source",
+    "second_source"
+  ],
+  "staged_preflights": {
+    "first_source": {
+      "composed_prompt_sha256": "72ff345ccd40bf40bc38cae443f0bfb9082aedf432db901c2ac6016b73138f36",
+      "episode_seconds": 660,
+      "input_sha256": "2a6315b73d62b99d888dddc6cb80332a088deb74c583cebfeb14933f73f20a5b",
+      "max_output_tokens": 192,
+      "model_requests_in_preflight": 0,
+      "packet_chars": 1559,
+      "packet_sha256": "513a75f74933ee9a9f44437062be2851f5f5db560e107abe6e2a1c5bef45a726",
+      "preflight_confers_no_admission": true,
+      "supervisor_seconds": 760,
+      "watchdog_seconds": 295,
+      "wire_socket_seconds": 195
+    },
+    "second_source": {
+      "composed_prompt_sha256": "72ff345ccd40bf40bc38cae443f0bfb9082aedf432db901c2ac6016b73138f36",
+      "episode_seconds": 660,
+      "input_sha256": "fcb84c248145dc296910ba090fd4e2bf09cbabcb8cc756bb0e926cc35211f30e",
+      "max_output_tokens": 192,
+      "model_requests_in_preflight": 0,
+      "packet_chars": 1560,
+      "packet_sha256": "0346e06ea40a7dcaa22068f922db933e225bad1f4fb54e2c04f7c54e95d75cb4",
+      "preflight_confers_no_admission": true,
+      "supervisor_seconds": 760,
+      "watchdog_seconds": 295,
+      "wire_socket_seconds": 195
+    }
+  },
+  "passed_module_git_blobs": {
+    "run_open_retest_oracle.py": "9d1447780c93d00a6a1094db98aec5cc71eb2aa7",
+    "open_retest_decision.py": "51e439c57ff37d670235c8fa0c5f2cce88daa47b",
+    "sable_decision.py": "d43090eb2477826d97b43ae07f318e7c0169c1da",
+    "client_witness.py": "445c35f3d1aae5b5751059fcdfe3c0813ac5ed02",
+    "tool_witness.py": "2568bf1b323cc52ef942e1c0e3a7ca39d2e7e1bd",
+    "hermes_tool_turn.py": "89baac206bab01bd7ad3834a26ba88aae8c23c5a",
+    "native_tool_evidence.py": "fa9167966cfecd6d949d2602806ace5864c0af8b",
+    "verified_unix_transport.py": "d498122e98e459dbe5ee15c1cbe6bb51b1c0b924",
+    "server_identity.py": "8760c85814d100de6fb0041aa320c4eac5ba5108",
+    "server_generation_witness.py": "2194e78327344ce43f7bb95f9692801743eaa3c5",
+    "open_retest_support.py": "16852f910bfc6c88fd91d16aa3c7749920da706f",
+    "evidence_choice_profile.py": "81370170237186a25912cab589d5f47bcd537d76",
+    "closed_evidence_gate.py": "1bead9c55b439abcbf91af20567088af626c6920",
+    "open_decision_gate.py": "651be5a971f9decba2236f045957654e565d84dc",
+    "branch_bound_open.py": "fcdbfc22c934b7f3463d0b7e25567de58887ad99",
+    "open_branch_comparison.py": "52e949335a903ac4eefeffecef834aa1ba0fdf48",
+    "native_pair_input.py": "a606b6a02d50aeb2f3914aad601e4736fc756a3e"
+  },
+  "model_requests_in_preflights": 0,
+  "authority_granted": false
+}
