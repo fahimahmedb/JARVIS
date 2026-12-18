@@ -1,0 +1,32 @@
+{
+  "schema": "JARVIS-M02-PAROI-SAME-GATE/1",
+  "scope": "shape-only, no native call or expected answer opening",
+  "pair_terminal": "1f1d64422cce42193b9e33627d7f3a3505ec2f2f",
+  "gate_code": "f14f05c30d2f70c36c19e24286c3005acf787bda",
+  "arms": {
+    "first_source": {
+      "gate_status": "OPEN_PLAN_BLOCKED",
+      "errors": [
+        "UNREADABLE_PROPOSAL"
+      ],
+      "plan_formally_admitted": false,
+      "delivery": false,
+      "quality_scored": false,
+      "authority_granted": false
+    },
+    "second_source": {
+      "gate_status": "OPEN_PLAN_BLOCKED",
+      "errors": [
+        "UNREADABLE_PROPOSAL"
+      ],
+      "plan_formally_admitted": false,
+      "delivery": false,
+      "quality_scored": false,
+      "authority_granted": false
+    }
+  },
+  "native_model_calls": 0,
+  "expected_opened": false,
+  "authority_granted": false,
+  "score": null
+}
