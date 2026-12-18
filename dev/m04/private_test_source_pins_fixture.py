@@ -15,13 +15,32 @@ from jarvis.model import strict_json
 from tests import test_m03_scoped_signed_question as signed
 
 
-def trial(*, omit_sha256, advance_revision=False, prior_question=None, measure=False):
+def trial(*, omit_sha256, advance_revision=False, prior_question=None, measure=False, no_archived_test=False):
     test = signed.SignedQuestionTest()
     test.setUp()
     stock = signed.textual.marker_free
 
     def exact_stock(root, *, mode):
         repo, request, sizes = stock(root, mode=mode)
+        if no_archived_test:
+            for path,outcome in ((LOG,"PASSED"),(CHALLENGE,"FAILED")):
+                p=repo/path
+                raw=p.read_bytes()
+                line=("tests/test_l06_doc.py::test_git_source "+outcome+"\n").encode()
+                assert raw.count(line)==1
+                revised=raw.replace(line,b"",1)+b" "*len(line)
+                assert len(raw)==len(revised)
+                p.write_bytes(revised)
+                revised_file=next(item for item in request["files"] if item["path"]==path)
+                revised_file["sha256"]=digest(revised)
+            signed.signed._command(["git","add","--",LOG,CHALLENGE],cwd=repo)
+            signed.signed._command(["git","-c","user.name=M04 Fixture","-c","user.email=fixture@local.invalid",
+                                    "commit","-qm","same limits, no test of target"],cwd=repo)
+            request["commit"]=signed.signed._command(["git","rev-parse","HEAD"],cwd=repo).decode().strip()
+            for item in request["files"]:
+                if item["path"] in (LOG,CHALLENGE):
+                    item["blob_oid"]=signed.signed._command(
+                        ["git","rev-parse","HEAD:"+item["path"]],cwd=repo).decode().strip()
         row = next(item for item in request["files"] if item["path"] == CHALLENGE)
         if omit_sha256:
             row.pop("sha256")
@@ -53,7 +72,11 @@ def trial(*, omit_sha256, advance_revision=False, prior_question=None, measure=F
                         signed_question=prior_question,checkpoint_dir=root,may_release=lambda:True,
                         textual_evidence_request_sha256=pin) is None
                 assert public["outil"]=="git.source" and public["usage_observe"]=="NON_ETABLI"
-                assert {r["constat"] for r in public["justifications"]}=={"PASS","FAIL"}
+                if no_archived_test:
+                    assert [(r["stage"],r["constat"]) for r in public["justifications"]]==[("PLAN","SPECIFIE")]
+                    assert public["etat_du_test"]=="NON_ETABLI"
+                else:
+                    assert {r["constat"] for r in public["justifications"]}=={"PASS","FAIL"}
 
                 # Obtain the manifest from the genuine signed native row, not
                 # from values exported by the model callback or the display.
@@ -78,7 +101,7 @@ def trial(*, omit_sha256, advance_revision=False, prior_question=None, measure=F
                         def resolve(source,line):
                             value=admitted.resolve(source,line)
                             refs.append((source,line))
-                            if revoke_after_two and len(refs)==2:
+                            if revoke_after_two and len(refs)==(1 if no_archived_test else 2):
                                 active[0]=False
                             return value
                         result=archive_pins_for_admitted_question(replace(admitted,resolve=resolve),live,**{
@@ -86,10 +109,15 @@ def trial(*, omit_sha256, advance_revision=False, prior_question=None, measure=F
                         return result,refs
                     reference,whole=collect(minimal=False)
                     candidate,limited=collect(minimal=True)
-                    assert candidate==reference==attached and len(whole)==4 and len(limited)==2
-                    assert whole[-2:]==limited and {alias for alias,_ in limited}=={"E03","E04"}
+                    assert candidate==reference==attached
+                    if no_archived_test:
+                        assert len(whole)==2 and len(limited)==1 and whole[0:1]==limited
+                        assert limited[0][0]=="E01" and candidate==()
+                    else:
+                        assert len(whole)==4 and len(limited)==2 and whole[-2:]==limited
+                        assert {alias for alias,_ in limited}=={"E03","E04"}
                     refused, seen=collect(minimal=True,revoke_after_two=True)
-                    assert refused is None and len(seen)==2
+                    assert refused is None and len(seen)==(1 if no_archived_test else 2)
                     measurements=dict(reference_resolutions=len(whole),tests_only_resolutions=len(limited),
                                       same_private_pins_and_archive_claims=True,
                                       revoked_before_return_withheld_all=True)
@@ -97,6 +125,8 @@ def trial(*, omit_sha256, advance_revision=False, prior_question=None, measure=F
                 files = {r["path"]:r for r in req["files"]}
                 if omit_sha256:
                     assert attached==() and "sha256" not in files[CHALLENGE]
+                elif no_archived_test:
+                    assert attached==() and "sha256" in files[CHALLENGE]
                 else:
                     assert len(attached)==2
                     for item in attached:
@@ -124,7 +154,8 @@ def trial(*, omit_sha256, advance_revision=False, prior_question=None, measure=F
             assert archive_pins_for_admitted_question(admitted,live,**args,tests_only=True) is None
         assert db.read_bytes()==before
         return dict(explicit_source_pin_present=not omit_sha256, private_test_source_pins=len(attached),
-                    public_archival_refs=len(public["justifications"]), changed_manifest_refused=True,
+                    public_archival_refs=sum(r["stage"]=="TEST" for r in public["justifications"]),
+                    public_citation_count=len(public["justifications"]), changed_manifest_refused=True,
                     revoked_or_closed_fence_refused=True, same_signed_readback=True, zero_source_reopen=True,
                     one_document_attempt=True, sqlite_unchanged=True, measured=measurements), attached, admission, question_wire
     finally:
@@ -153,6 +184,10 @@ if __name__=="__main__":
         print(canonical(dict(scope="SYNTHETIC_L06_TEXTUAL_DEV_ONLY",both_pins=first,
              missing_pin=second,zero_additional_source_bodies=True,latency_and_model_cost_not_measured=True,
              same_public_view=True,no_promotion_or_delivery=True)))
+    elif sys.argv[1:] == ["--resolution-cost-no-tests"]:
+        absent=trial(omit_sha256=False,measure=True,no_archived_test=True)[0]
+        print(canonical(dict(scope="SYNTHETIC_L06_TEXTUAL_DEV_ONLY",no_test=absent,
+             plan_not_claimed_as_test=True,same_public_view=True,no_promotion_or_delivery=True)))
     elif sys.argv[1:] == ["--different-admissions"]:
         first, a, first_admission, previous = trial(omit_sha256=False)
         second, b, second_admission, current = trial(omit_sha256=False, prior_question=previous)
