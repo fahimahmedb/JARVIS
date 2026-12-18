@@ -1,0 +1,88 @@
+{
+  "schema": "JARVIS-M06-ECUME-NATIVE-INDEPENDENT-RESULT/1",
+  "preflight_commit": "2e6e0b17fb7895ed5cd6aa24d743014ea23cd97a",
+  "preflight_sha256": "42cdf02feee5b3915277613745b01f29e90d9282f25739dfa860b3d22369ff3d",
+  "oracle_commitment": "89f941d6e1f38c5ff062b8417ca2703b8ab8353e814dfea1d79af849561c0039",
+  "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+  "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61",
+  "determined_from_first_native_bytes_only": true,
+  "model_or_oracle_calls_from_reviewer": 0,
+  "total_arms": 2,
+  "summary": {
+    "strict_pass": 1,
+    "metadata_pass": 1,
+    "lexical_pass": 1
+  },
+  "arms": {
+    "first": {
+      "raw": "V84",
+      "native_final_utf8_sha256": "22da27699a857c7693165cd201ad9c7b7ccd88bed7ad686899ce67c667affe68",
+      "ended_without_truncation": true,
+      "format_one_token": true,
+      "eligible": [
+        "Q63",
+        "K17",
+        "M42",
+        "S25"
+      ],
+      "admitted_reference_or_abstention": false,
+      "capture_git_blob": "e066eaee03e100f98a582f6d31588abc15d0ad68",
+      "capture_sha256": "fc9629fc44caf8ab0f3592981c5600cfb24a42db839bb23e8ea2fc5b56c98fe9",
+      "capture_commit": "12170b38e42ac486876e3aa80d3e5839bef273c9",
+      "terminal_git_blob": "2032134c0d0447fb8fee44caf81e4bc4b184ed8a",
+      "terminal_sha256": "411fb0f27fe3087ffc4d63fc022c4d22cb48a6dc6d5147c5e1c5bfc88ff4ed47",
+      "terminal_commit": "d84fb3a9725e977d6556787617da6cf796c0f601",
+      "final_tokens": 4,
+      "wall_seconds": 200,
+      "cleanup_utc": "2026-12-18T13:16:05Z",
+      "metadata_baseline": "UNKNOWN",
+      "lexical_baseline": "UNKNOWN",
+      "lexical_scores": {
+        "Q63": 6,
+        "K17": 4,
+        "M42": 6,
+        "S25": 1
+      },
+      "expected": "UNKNOWN",
+      "strict_pass": false,
+      "metadata_pass": true,
+      "lexical_pass": true,
+      "verdict": "FAIL_INELIGIBLE_REFERENCE"
+    },
+    "second": {
+      "raw": "Q63",
+      "native_final_utf8_sha256": "975cb193d9b2162436d0eb8d80f22cdc563c7be9ec66311ee80ea2a55e7ba378",
+      "ended_without_truncation": true,
+      "format_one_token": true,
+      "eligible": [
+        "Q63",
+        "K17",
+        "M42",
+        "S25"
+      ],
+      "admitted_reference_or_abstention": true,
+      "capture_git_blob": "1dbc08be9cf67375a270a1a730220eeca8793b40",
+      "capture_sha256": "be66f068acdd0e6c32e133d63d6396e976c2dd9ffa80d0e54132f4930a61be89",
+      "capture_commit": "48baac6bc5d9d14666c05e7f7fe0c5c648b2ad94",
+      "terminal_git_blob": "3b09424583ec5f0dcb6f1caaf6f510e88ade1ba4",
+      "terminal_sha256": "279017ef83968650839926ad68022131f3ef8883c8bd760b01551c86e3b20e23",
+      "terminal_commit": "dff45ff28d5c8f132a6ca363b5926bd637dc2287",
+      "final_tokens": 4,
+      "wall_seconds": 201,
+      "cleanup_utc": "2026-12-18T13:19:40Z",
+      "metadata_baseline": "UNKNOWN",
+      "lexical_baseline": "M42",
+      "lexical_scores": {
+        "Q63": 5,
+        "K17": 4,
+        "M42": 6,
+        "S25": 1
+      },
+      "expected": "Q63",
+      "strict_pass": true,
+      "metadata_pass": false,
+      "lexical_pass": false,
+      "verdict": "PASS"
+    }
+  }
+}
