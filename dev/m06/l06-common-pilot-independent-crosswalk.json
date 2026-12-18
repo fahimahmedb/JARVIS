@@ -1,0 +1,23 @@
+{
+  "approved_documentary_source_pins_match": true,
+  "positive_local_chain_through_common_store": true,
+  "valid_checked_proposal_gates_view": true,
+  "program_returns_existing_advice_readback_not_checked_proposal": true,
+  "projected_action_lineage_proven_by_same_receipt_or_old_html_sha": false,
+  "quality_model_not_measured": true,
+  "still_not_an_iphone_proof": true,
+  "sources_rehashed": 3,
+  "native_or_model_reruns": 0,
+  "code_points": {
+    "check_deferred_scoped_proposal": [
+      "decision",
+      132
+    ],
+    "advice_for_current": [
+      "admitted",
+      137
+    ]
+  },
+  "render_callback_line": 144,
+  "python": "3.12.16"
+}
