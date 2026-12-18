@@ -253,7 +253,7 @@ def consume(stage,root,reader,config_pin,*,explicit_view=False):
         decision=EXPECTED,local_m05_frame_sha256=frame_sha,**explicit_proof)))
 
 
-def prove(stage,*,explicit_view=False):
+def prove(stage,*,explicit_view=False,after_worker=None):
     pack=old(stage)
     package_source=stage/"package-source"
     hdir=stage/"harness"
@@ -283,9 +283,12 @@ def prove(stage,*,explicit_view=False):
         assert wake["verified"]==1 and wake["companions"]==["PRIVATE_COMPANION_CHECKPOINTED"]
         assert not wake["recipient_authority_present"]
         shutil.rmtree(data/"mirror.git")
-        mode="--explicit-consume" if explicit_view else "--consume"
-        result=h.separate([PATH,mode,stage,data,reader,pin],SOURCE,used)
-        assert len(used)==3
+        if after_worker is not None:
+            result=after_worker(stage,data,reader,pin,h,used)
+        else:
+            mode="--explicit-consume" if explicit_view else "--consume"
+            result=h.separate([PATH,mode,stage,data,reader,pin],SOURCE,used)
+            assert len(used)==3
     assert not root.exists()
     schema="JARVIS-M03-M05-CHECKED-PROJECTION-DEV/2" if explicit_view else "JARVIS-M03-COMMON-SIGNED-PILOT-DEV/2"
     return dict(schema=schema,scope="SYNTHETIC_ONLY",
