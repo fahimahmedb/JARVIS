@@ -1,0 +1,30 @@
+{
+  "schema": "JARVIS-M02-PAROI-ARM-TERMINAL/1",
+  "arm": "first_source",
+  "terminal_utc": "2026-12-18T12:58:36.000Z",
+  "started_utc": "2026-12-18T12:54:32.000Z",
+  "exit_status": 0,
+  "wall_seconds": 244,
+  "independent_cleanup": {
+    "utc": "2026-12-18T12:59:05Z",
+    "models_remaining": 0,
+    "own_socket_exists": false,
+    "hermes_tracked_clean": true
+  },
+  "exact_capture": {
+    "commit": "65b9cb3061b5004139183e199ea5d5b89cb44337",
+    "blob": "91eb918cc42f1b977b817cfced8a4de896da71c4",
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/65b9cb3061b5004139183e199ea5d5b89cb44337/evidence/dot/m02-paroi-20261218/first_source-native-capture.synthetic.json",
+    "sha256": "34f06bdc7a4449efd29e70bb5d2f8e787eeb48b448235e09b453510d6cd094d7"
+  },
+  "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+  "http_statuses": [
+    200,
+    200
+  ],
+  "native_tool_calls": 1,
+  "model_requests": 2,
+  "final_record_available": true,
+  "authority_granted": false,
+  "score": null
+}
