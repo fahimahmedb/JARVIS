@@ -102,7 +102,7 @@ def signed(private, c):
     return canonical(dict(claims=c, signature=sig.hex())).encode()
 
 
-def runtime(directory, state, *, factory=None):
+def runtime(directory, state, *, factory=None, audience=AUDIENCE):
     bare = bool(state.get("bare"))
     cache = directory / state.get("checkout", "git-bare" if bare else "git")
     limit = state.get("max_file_bytes", 524288)
@@ -115,7 +115,7 @@ def runtime(directory, state, *, factory=None):
         def factory(req, is_running):
             return make_local_git_adapter(cache, req["repository"], req["commit"], is_running,
                                           bare=bare, max_file_bytes=limit)
-    return AuthorizedDocuments(project=PROJECT, request=rq, audience=AUDIENCE,
+    return AuthorizedDocuments(project=PROJECT, request=rq, audience=audience,
         db_path=directory/"native.db", db_identity=tuple(state["db_identity"]), service_uid=os.geteuid(),
         trusted_owner_verify=make_verifier(directory/"owner.public.pem"),
         trusted_recipient_verify=make_verifier(directory/"recipient.public.pem"), reader_factory=factory,
@@ -139,13 +139,26 @@ def child(mode, directory, state):
             result = ctrl.admit(store, (directory/"owner.approval").read_bytes())
         (directory/"submitted.json").write_text(canonical(result))
         return
-    if mode == "daemon":
+    if mode in {"daemon", "daemon-expired"}:
         # No private key, approval file, interactive terminal or owner process
         # available. The only approval is the signed durable native Store event.
         assert not (directory/"owner.approval").exists()
+        assert not (directory/"separate-producer").exists()
         assert not sys.stdin.isatty() and not sys.stdout.isatty() and not sys.stderr.isatty()
-        result = serve(directory/"native.db", directory/"fixtures", 0.1, 2, 1,
-            step=lambda store: supervisor(store).cycle(authorized_documents=ctrl))
+        def wake():
+            return serve(directory/"native.db", directory/"fixtures", 0.1, 2, 1,
+                step=lambda store: supervisor(store).cycle(authorized_documents=ctrl))
+        if mode == "daemon-expired":
+            def no_read(*_):
+                raise AssertionError("expired consultation touched Git")
+            ctrl._reader_factory=no_read
+            ctrl.size_policy=DocumentSizePolicy(no_read)
+            with Store(directory/"native.db",directory/"fixtures") as store:
+                expires=store.provenance(ctrl.task_id)["envelope"]["claims"]["expires_at"]
+            with patch.object(time,"time",return_value=float(expires)):
+                result=wake()
+        else:
+            result=wake()
         (directory/"daemon.json").write_text(canonical(result))
         return
     raise AssertionError(mode)
@@ -545,21 +558,328 @@ class AuthorizedDocumentTest(unittest.TestCase):
             self.assert_no_credit(store)
             self.assertEqual(store.status()["tasks"][0]["attempts"],0)
 
+    def _no_expired_acquisition(self, store, res):
+        self.assertEqual((res["status"],res["reason"]),("BLOCK","DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM"))
+        rid=self.req["task_id"]
+        row=next(row for row in store.status()["tasks"] if row["id"]==rid)
+        self.assertEqual((row["status"],row["attempts"],row["generation"]),("BLOCK",0,0))
+        self.assertIsNone(store.db.execute("SELECT 1 FROM events WHERE task_id=? AND kind='LEASED'",(rid,)).fetchone())
+        self.assertIsNone(store.db.execute("SELECT 1 FROM receipts WHERE task_id=?",(rid,)).fetchone())
+
+    def test_detached_expired_document_never_claims_but_another_project_finishes(self):
+        domain=self.req["task_id"]
+        with self.store() as store:
+            other=store.submit("independent-project","line_count","a.txt",1,digest(b"fixture\n"))["task_id"]
+        (self.root/"state.json").write_text(canonical(self.state))
+        (self.root/"owner.approval").write_bytes(self.wire())
+        run=lambda mode: subprocess.run([sys.executable,"-B",str(Path(__file__).resolve()),mode,str(self.root)],
+                    cwd=HERE,env={**os.environ,"PYTHONPATH":str(HERE)},stdin=subprocess.DEVNULL,
+                    stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True,timeout=22)
+        p=run("submit")
+        self.assertEqual(p.returncode,0,p.stderr.decode())
+        self.assertEqual(json.loads((self.root/"submitted.json").read_text())["status"],"PENDING")
+        shutil.rmtree(self.signers)
+        (self.root/"owner.approval").unlink()
+        shutil.rmtree(self.root/"git")
+        w=run("daemon-expired")
+        self.assertEqual(w.returncode,0,w.stderr.decode())
+        daemon=json.loads((self.root/"daemon.json").read_text())
+        self.assertEqual((daemon["phase"],daemon["verified"],daemon["blocked"]),("EXITED",1,1))
+        with self.store() as store:
+            tasks={row["id"]:row for row in store.status()["tasks"]}
+            doc=tasks[domain]
+            self._no_expired_acquisition(store,{"status":doc["status"],"reason":doc["reason"]})
+            self.assertEqual((tasks[other]["attempts"],tasks[other]["status"]),(1,"DONE_VERIFIED"))
+            self.assertEqual([r["task_id"] for r in store.status()["receipts"]],[other])
+            digest_row=store.db.execute("SELECT generation,evidence FROM receipts WHERE task_id=?",(other,)).fetchone()
+            ordinary=canonical({"generation":digest_row["generation"],"evidence":json.loads(digest_row["evidence"])})
+            receipts=[r["task_id"] for r in store.status()["receipts"]]
+        self.preclaim_proof={"scope":"DEV_SYNTHETIC_SEPARATE_ADMISSION_AND_DAEMON",
+            "producer_exited_before_worker":True,"producer_keys_removed":True,
+            "source_removed_before_wake":True,"clock":"at signed producer expiry",
+            "document_status":"BLOCK","document_reason":"DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM",
+            "document_generation":0,"document_attempts":0,"document_leases":0,"document_receipts":0,
+            "unrelated_task_status":"DONE_VERIFIED","unrelated_task_attempts":1,
+            "unrelated_receipts":len(receipts),"unrelated_receipt_sha256":digest(ordinary.encode()),
+            "one_existing_store":True,"one_daemon_wake":daemon["wake"],"worker_exit":w.returncode,
+            "service_installed":False,"oracle":False,"model":False}
+
     def test_expired_approval_survives_as_no_credit_without_source_reads(self):
         wire=self.wire()
+        deadline=json.loads(wire)["claims"]["expires_at"]
+        def unavailable(*_):
+            raise AssertionError("an expired approval must not invoke the reader")
+        override=runtime(self.root,self.state,factory=unavailable)
         with self.store() as store:
             self.ctrl.admit(store,wire)
-            # Controlled fixture clock advances after signing, before daemon wake.
-            # time.time is shared by the queue and its scope reader intentionally.
-            from unittest.mock import patch
-            from jarvis import authorized_documents as auth
-            def unavailable(*_):
-                raise AssertionError("an expired approval must not invoke the reader")
-            override=runtime(self.root,self.state,factory=unavailable)
-            with patch.object(auth.time,"time",return_value=time.time()+180):
-                res=supervisor(store).cycle(authorized_documents=override)["execution"]
-            self.assertEqual(res["reason"],"DOCUMENT_APPROVAL_EXPIRED_BEFORE_FINISH")
-            self.assert_no_credit(store)
+            independent=store.submit("independent-project","line_count","a.txt",1,digest(b"fixture\n"))
+        # Reopen the native queue after the admission producer has finished.
+        with self.store() as store, patch.object(time,"time",return_value=float(deadline)):
+            res=supervisor(store).cycle(authorized_documents=override)["execution"]
+            self._no_expired_acquisition(store,res)
+            other=supervisor(store).cycle(authorized_documents=override)["execution"]
+            self.assertEqual((other["task_id"],other["status"]),(independent["task_id"],"DONE_VERIFIED"))
+            self.assertEqual(override.admit(store,self.wire())["status"],"NO_CHANGE_REQUIRED")
+            self.assertEqual(supervisor(store).cycle(authorized_documents=override)["execution"]["status"],
+                             "IDLE_NO_ADMISSIBLE_WORK")
+            self._no_expired_acquisition(store,res)
+
+    def test_admission_expired_before_reopened_preflight_never_loads_metadata(self):
+        wire=self.wire()
+        deadline=json.loads(wire)["claims"]["expires_at"]
+        def no_metadata(*_):
+            self.fail("expired request touched Git metadata")
+        override=runtime(self.root,self.state,factory=lambda *_:self.fail("expired request loaded data"))
+        override.size_policy=DocumentSizePolicy(no_metadata)
+        with self.store() as store:
+            self.ctrl.admit(store,wire)
+        with self.store() as store, patch.object(time,"time",return_value=float(deadline)):
+            self._no_expired_acquisition(store,supervisor(store).cycle(authorized_documents=override)["execution"])
+
+    def test_expiry_during_preflight_cannot_take_a_lease(self):
+        wire=self.wire()
+        deadline=json.loads(wire)["claims"]["expires_at"]
+        override=runtime(self.root,self.state,factory=lambda *_:self.fail("expired request loaded data"))
+        touched=[]
+        now=[float(deadline)-1]
+        def bounded_metadata(*_):
+            touched.append(True)
+            if len(touched)==7:
+                now[0]=float(deadline)
+            return 50
+        override.size_policy=DocumentSizePolicy(bounded_metadata)
+        with self.store() as store:
+            self.ctrl.admit(store,wire)
+        with self.store() as store, patch.object(time,"time",side_effect=lambda: now[0]):
+            self._no_expired_acquisition(store,supervisor(store).cycle(authorized_documents=override)["execution"])
+        self.assertEqual(len(touched),7)
+
+    def test_expiry_on_signature_verification_cannot_start_the_lease(self):
+        wire=self.wire()
+        deadline=json.loads(wire)["claims"]["expires_at"]
+        override=runtime(self.root,self.state,factory=lambda *_:self.fail("expired request loaded data"))
+        now=[float(deadline)-1]
+        real=override._owner_verify
+        called=[]
+        def finish_verification(data,sig):
+            valid=real(data,sig)
+            called.append(valid)
+            now[0]=float(deadline)
+            return valid
+        override._owner_verify=finish_verification
+        with self.store() as store:
+            self.ctrl.admit(store,wire)
+        with self.store() as store, patch.object(time,"time",side_effect=lambda: now[0]):
+            self._no_expired_acquisition(store,supervisor(store).cycle(authorized_documents=override)["execution"])
+        self.assertEqual(called,[True])
+
+    def test_approval_is_also_live_at_the_native_lease_start_timestamp(self):
+        wire=self.wire()
+        deadline=json.loads(wire)["claims"]["expires_at"]
+        override=runtime(self.root,self.state,factory=lambda *_:self.fail("expired request loaded data"))
+        real=override._owner_verify
+        dates=[]
+        def finish_verification(data,sig):
+            valid=real(data,sig)
+            self.assertTrue(valid)
+            dates.extend([float(deadline)-1,float(deadline)])
+            return valid
+        def at():
+            return dates.pop(0) if dates else float(deadline)-1
+        override._owner_verify=finish_verification
+        with self.store() as store:
+            self.ctrl.admit(store,wire)
+        with self.store() as store, patch.object(time,"time",side_effect=at):
+            self._no_expired_acquisition(store,supervisor(store).cycle(authorized_documents=override)["execution"])
+        self.assertEqual(dates,[])
+
+    def _owner_deadline_while_confirming(self, at_check):
+        wire=self.wire()
+        deadline=json.loads(wire)["claims"]["expires_at"]
+        controller=runtime(self.root,self.state)
+        real=controller._owner_verify
+        called=[]
+        now=[float(deadline)-1]
+        sizes=[]
+        def finish_verification(data,sig):
+            valid=real(data,sig)
+            called.append(valid)
+            if len(called)==at_check:
+                now[0]=float(deadline)
+            return valid
+        def size_observer(*_):
+            sizes.append(True)
+            return 50
+        controller._owner_verify=finish_verification
+        controller.size_policy=DocumentSizePolicy(size_observer)
+        with self.store() as store, patch.object(time,"time",side_effect=lambda: now[0]):
+            with self.assertRaisesRegex(Refusal,"DOCUMENT_APPROVAL_EXPIRED_OR_INVALID"):
+                controller.admit(store,wire)
+            self.assertEqual(self.assert_no_credit(store)["tasks"],[])
+            self.assertIsNone(store.db.execute("SELECT 1 FROM events WHERE kind IN ('SUBMITTED','LEASED')").fetchone())
+        self.assertEqual(called,[True]*at_check)
+        self.assertEqual(len(sizes),0 if at_check==1 else 7)
+
+    def test_owner_expired_as_initial_auth_returns_neither_enqueues_nor_checks_metadata(self):
+        self._owner_deadline_while_confirming(1)
+
+    def test_owner_expired_as_locked_auth_returns_never_enqueues(self):
+        self._owner_deadline_while_confirming(2)
+
+    def test_recipient_expired_on_final_signature_keeps_receipt_but_withholds_delivery(self):
+        read=self.wire("read")
+        deadline=json.loads(read)["claims"]["expires_at"]
+        with self.store() as store:
+            result=supervisor(store).cycle(authorized_documents=self.ctrl,owner_approval=self.wire())
+            self.assertEqual(result["execution"]["status"],"DONE_VERIFIED")
+            genuine=self.ctrl.read_result(store,read)
+            before=self.path.read_bytes()
+            real=self.ctrl._recipient_verify
+            now=[float(deadline)-1]
+            calls=[]
+            def finish_verification(data,sig):
+                valid=real(data,sig)
+                calls.append(valid)
+                if len(calls)==2:
+                    now[0]=float(deadline)
+                return valid
+            self.ctrl._recipient_verify=finish_verification
+            with patch.object(time,"time",side_effect=lambda: now[0]):
+                with self.assertRaisesRegex(Refusal,"DOCUMENT_APPROVAL_EXPIRED_OR_INVALID"):
+                    self.ctrl.read_result(store,read)
+                fresh=self.wire("read")
+                self.ctrl._recipient_verify=real
+                self.assertEqual(self.ctrl.read_result(store,fresh),genuine)
+            self.assertEqual(calls,[True,True])
+            self.assertEqual(self.path.read_bytes(),before)
+
+    def test_reopened_result_keeps_its_original_service_audience(self):
+        grant = self.wire()
+        expiration = json.loads(grant)["claims"]["expires_at"]
+        with self.store() as producer:
+            self.assertEqual(self.ctrl.admit(producer, grant)["status"], "PENDING")
+        with self.store() as worker:
+            self.assertEqual(supervisor(worker).cycle(authorized_documents=self.ctrl)["execution"]["status"],
+                             "DONE_VERIFIED")
+            row = worker.db.execute("SELECT generation,evidence FROM receipts").fetchone()
+            expected = json.loads(row["evidence"])["receipt_sha256"]
+            self.assertEqual(row["generation"], 1)
+        shutil.rmtree(self.root/"git")
+
+        def no_source(*_):
+            self.fail("archived receipt opened source or started work")
+
+        base = runtime(self.root, self.state, factory=no_source)
+        alternate = runtime(self.root, self.state, factory=no_source, audience="jarvis-document-dev:other")
+        before = self.path.read_bytes()
+        with patch.object(time, "time", return_value=float(expiration + 1)), self.store() as recipient:
+            read = claims("read", self.req)
+            alt_read = signed(self.receiver, {**read, "audience": alternate.audience})
+            admissible_only_for_alternate = signed(self.owner, {
+                **claims("admit", self.req), "audience": alternate.audience})
+            with self.assertRaisesRegex(Refusal, "DOCUMENT_APPROVAL_SCOPE_MISMATCH"):
+                alternate.read_result(recipient, alt_read)
+            with self.assertRaisesRegex(Refusal, "DOCUMENT_APPROVAL_SCOPE_MISMATCH"):
+                alternate.admit(recipient, admissible_only_for_alternate)
+            same = base.read_result(recipient, signed(self.receiver, read))
+            self.assertEqual((same["task_id"], same["receipt_sha256"]), (self.req["task_id"], expected))
+            self.assertEqual(base.admit(recipient, self.wire())["status"], "NO_CHANGE_REQUIRED")
+            self.assertEqual(recipient.db.execute("SELECT count(*) FROM receipts").fetchone()[0], 1)
+            self.assertEqual(recipient.db.execute("SELECT attempts FROM tasks").fetchone()[0], 1)
+            self.assertEqual(recipient.db.execute("SELECT count(*) FROM events WHERE kind='LEASED'").fetchone()[0], 1)
+        self.assertEqual(self.path.read_bytes(), before)
+        self.synthetic_proof = {
+            "scope": "SYNTHETIC_HISTORICAL_RECEIPT_ONLY",
+            "policy": "authorized-7-literal-files-v1",
+            "project": PROJECT, "task_id": same["task_id"],
+            "receipt_sha256": same["receipt_sha256"],
+            "generation": row["generation"], "attempt_count": 1, "lease_count": 1,
+            "original_audience_after_owner_expiry": "SAME_VERIFIED_RECEIPT",
+            "other_audience_existing_task": "SCOPE_REFUSED",
+            "other_audience_receipt": "SCOPE_REFUSED",
+            "same_audience_duplicate": "NO_CHANGE_REQUIRED",
+            "source_removed_before_readback": True, "sqlite_unchanged": True,
+            "route_opened": False, "oracle": False, "iphone_scope_changed": False,
+        }
+
+    def _wake_scope_snapshot(self, store):
+        row = store.db.execute("SELECT * FROM tasks WHERE id=?", (self.req["task_id"],)).fetchone()
+        events = tuple(map(tuple, store.db.execute(
+            "SELECT kind,detail FROM events WHERE task_id=? ORDER BY seq", (self.req["task_id"],))))
+        receipts = tuple(map(tuple, store.db.execute(
+            "SELECT generation,evidence FROM receipts WHERE task_id=?", (self.req["task_id"],))))
+        return dict(row), events, receipts
+
+    def test_other_service_wake_preserves_pending_document_and_can_finish_ordinary_work(self):
+        def no_document(*_):
+            self.fail("worker from another service touched the document")
+
+        with self.store() as producer:
+            self.assertEqual(self.ctrl.admit(producer, self.wire())["status"], "PENDING")
+            ordinary = producer.submit("other-project", "line_count", "a.txt", 1, digest(b"fixture\n"))
+            before = self._wake_scope_snapshot(producer)
+
+        for use_preflight in (True, False):
+            with self.subTest(use_preflight=use_preflight), self.store() as worker:
+                other = runtime(self.root, self.state, audience="jarvis-document-dev:other", factory=no_document)
+                other.size_policy = DocumentSizePolicy(no_document) if use_preflight else None
+                # One of the two wakes runs ordinary work; neither can close
+                # the document or call its metadata provider.
+                result = supervisor(worker).cycle(authorized_documents=other)["execution"]
+                if use_preflight:
+                    self.assertEqual((result["status"], result["task_id"]), ("DONE_VERIFIED", ordinary["task_id"]))
+                else:
+                    self.assertEqual(result["status"], "IDLE_NO_ADMISSIBLE_WORK")
+                self.assertEqual(self._wake_scope_snapshot(worker), before)
+
+        with self.store() as worker:
+            self.assertEqual(supervisor(worker).cycle(authorized_documents=self.ctrl)["execution"]["status"],
+                             "DONE_VERIFIED")
+            row, events, receipts = self._wake_scope_snapshot(worker)
+            self.assertEqual((row["attempts"], row["generation"], len(receipts)), (1, 1, 1))
+            self.assertEqual(sum(kind == "LEASED" for kind, _ in events), 1)
+        shutil.rmtree(self.root/"git")
+        with self.store() as recipient:
+            got = self.ctrl.read_result(recipient, self.wire("read"))
+            self.assertEqual(got["receipt_sha256"], json.loads(receipts[0][1])["receipt_sha256"])
+        self.synthetic_proof = {
+            "task_id": got["task_id"], "receipt_sha256": got["receipt_sha256"],
+            "foreign_preflight": "DOCUMENT_UNCHANGED", "foreign_claim": "DOCUMENT_UNCHANGED",
+            "ordinary_work": "DONE_VERIFIED", "original_worker": "SAME_DOCUMENT_DONE_VERIFIED",
+            "attempts": row["attempts"], "generation": row["generation"], "leases": 1,
+        }
+
+    def test_other_service_wake_cannot_close_a_foreign_expired_lease(self):
+        def no_document(*_):
+            self.fail("expired lease was sent back to the reader")
+
+        with self.store() as producer:
+            self.assertEqual(self.ctrl.admit(producer, self.wire())["status"], "PENDING")
+            lease = producer.claim(LEASE_OWNER, allowed_projects=(PROJECT,), _authorized_documents=self.ctrl)
+            self.assertEqual((lease["status"], lease["attempts"], lease["generation"]), ("LEASED", 1, 1))
+            before = self._wake_scope_snapshot(producer)
+
+        other = runtime(self.root, self.state, audience="jarvis-document-dev:other", factory=no_document)
+        original = runtime(self.root, self.state, factory=no_document)
+        with patch.object(time, "time", return_value=float(lease["lease_until"])+1), self.store() as worker:
+            initial = self.path.read_bytes()
+            self.assertEqual(other.cycle(worker)["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+            self.assertEqual(self._wake_scope_snapshot(worker), before)
+            self.assertEqual(self.path.read_bytes(), initial)
+            self.assertEqual(original.cycle(worker)["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+            row, events, receipts = self._wake_scope_snapshot(worker)
+            self.assertEqual((row["status"], row["reason"], row["attempts"], row["generation"]),
+                ("BLOCK", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY", 1, 2))
+            self.assertEqual(sum(kind == "LEASED" for kind, _ in events), 1)
+            self.assertEqual(receipts, ())
+            self.assertEqual(original.cycle(worker)["execution"]["status"], "IDLE_NO_ADMISSIBLE_WORK")
+            self.assertEqual(self._wake_scope_snapshot(worker), (row, events, receipts))
+        self.synthetic_proof = {
+            "task_id": row["id"], "foreign_reaper": "DOCUMENT_UNCHANGED",
+            "original_reaper": "DOCUMENT_LEASE_EXPIRED_NO_REPLAY",
+            "attempts": row["attempts"], "generation": row["generation"],
+            "leases": 1, "receipts": 0,
+        }
 
     def test_mangled_receipt_or_untrusted_persisted_signature_cannot_read_as_verified(self):
         with self.store() as store:

@@ -24,6 +24,10 @@ RECEIPT = "JARVIS-M03-AUTHORIZED-DOCUMENT-RECEIPT/1"
 INPUT_NAME = "authorized-seven-files"
 POLICY = "authorized-7-literal-files-v1"
 DOMAIN = b"jarvis-m03-authorized-documents/v1\n"
+WITHDRAW_DOMAIN = b"jarvis-m03-authorized-document-withdrawal/v1\n"
+_WITHDRAW_EVENT = "M03_AUTHORIZED_DOCUMENT_WITHDRAWN"
+_WITHDRAW_PENDING = "DOCUMENT_OWNER_WITHDRAWN_BEFORE_CLAIM"
+_WITHDRAW_UNCERTAIN = "DOCUMENT_OWNER_WITHDRAWN_EFFECT_UNKNOWN"
 M04_SUMMARY = "JARVIS-M04-LEASE-DOCUMENT-CHECK/1"
 L06_PLAN_SHA256 = "81b6542546b6537788abda0eed4bea2649184db25ea0e5428b5a41814cb413b5"
 HEX = {n: re.compile(r"[0-9a-f]{%d}\Z" % n) for n in (40, 64, 128)}
@@ -161,6 +165,29 @@ def _approval_wire(raw, action, verify, now, *, historical=False):
     return envelope
 
 
+def _withdraw_wire(raw, verify, now):
+    envelope = _parse(raw)
+    if set(envelope) != {"claims", "signature"} or not _hex(envelope["signature"],128):
+        raise Refusal("DOCUMENT_WITHDRAWAL_REQUIRED")
+    claims=envelope["claims"]
+    if (type(claims) is not dict or set(claims) != {
+            "action","audience","principal","project","issued_at","expires_at","task_id","origin_sha256"}
+            or claims["action"] != "withdraw" or not _match(claims["project"],PROJECT)
+            or not _match(claims["principal"],PRINCIPAL) or not _match(claims["audience"],PRINCIPAL)
+            or not _hex(claims["task_id"],64) or not _hex(claims["origin_sha256"],64)):
+        raise Refusal("DOCUMENT_WITHDRAWAL_REQUIRED")
+    if not _check_times(claims,now):
+        raise Refusal("DOCUMENT_WITHDRAWAL_EXPIRED")
+    try:
+        trusted=verify(WITHDRAW_DOMAIN + canonical(claims).encode("utf-8"),
+                       bytes.fromhex(envelope["signature"]))
+    except (OSError, RuntimeError, TypeError, ValueError) as exc:
+        raise Refusal("DOCUMENT_WITHDRAWAL_REQUIRED") from exc
+    if trusted is not True:
+        raise Refusal("DOCUMENT_WITHDRAWAL_REQUIRED")
+    return envelope
+
+
 def _expected(stored_sha):
     return {"policy": POLICY, "request_sha256": stored_sha}
 
@@ -272,7 +299,62 @@ class DocumentSizePolicy:
                 raise Refusal("DOCUMENT_TOTAL_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM")
 
 
-def record_admission(store, runtime, raw):
+_ALTERNATIVE_EVENT = "M03_DOCUMENT_ALTERNATIVE_RECORDED"
+_AMBIGUOUS_BLOCKS = {"STOP_EFFECT_OUTCOME_UNKNOWN", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY",
+                     _WITHDRAW_UNCERTAIN}
+
+
+@dataclass(frozen=True)
+class DocumentAlternativeBasis:
+    """Proof of an ambiguous blocked task, not authorization to touch it."""
+    runtime: AuthorizedDocuments
+    origin_sha256: str
+    generation: int
+    attempts: int
+    reason: str
+
+
+def _blocked_document_basis(store, runtime):
+    runtime.assert_store(store)
+    row = store.db.execute("SELECT * FROM tasks WHERE id=?", (runtime.task_id,)).fetchone()
+    if (row is None or row["project"] != runtime.project or row["source_sha"] != runtime.request_sha256
+            or row["status"] != "BLOCK" or row["attempts"] != 1
+            or row["generation"] != 2 or row["reason"] not in _AMBIGUOUS_BLOCKS
+            or store.db.execute("SELECT 1 FROM receipts WHERE task_id=?", (runtime.task_id,)).fetchone()):
+        raise Refusal("DOCUMENT_ALTERNATIVE_BASIS_NOT_AMBIGUOUS")
+    origin = store.provenance(runtime.task_id)
+    validate_row(row, origin)
+    # Authenticating the past scope does NOT renew the expired/stopped
+    # authority to work on that source. This path never opens its repository.
+    original = _approval_wire(canonical(origin["envelope"]).encode("utf-8"), "admit",
+                              runtime._owner_verify, int(time.time()), historical=True)
+    runtime._check_claim_scope(original["claims"], "admit")
+    return DocumentAlternativeBasis(runtime, _digest(origin), row["generation"],
+                                    row["attempts"], row["reason"])
+
+
+def capture_document_alternative_basis(store, blocked):
+    """Snapshot an already known blocked scope through its trusted controller."""
+    if type(blocked) is not AuthorizedDocuments:
+        raise Refusal("DOCUMENT_ALTERNATIVE_BASIS_REQUIRED")
+    with store.tx():
+        return _blocked_document_basis(store, blocked)
+
+
+def admit_document_alternative(store, approved, owner_wire, basis):
+    """Record the blocked-context link while admitting independent signed work.
+
+    No model, source reader, notification, or authority for the blocked task.
+    A valid B approval is required even if A is authentically uncertain.
+    """
+    if (type(approved) is not AuthorizedDocuments or type(basis) is not DocumentAlternativeBasis
+            or type(basis.runtime) is not AuthorizedDocuments
+            or approved.project == basis.runtime.project):
+        raise Refusal("DOCUMENT_ALTERNATIVE_MUST_BE_INDEPENDENT")
+    return record_admission(store, approved, owner_wire, _alternative=basis)
+
+
+def record_admission(store, runtime, raw, *, _alternative=None):
     runtime.assert_store(store)
     env = runtime.check_wire(raw, "admit")
     req = env["claims"]["request"]
@@ -308,11 +390,23 @@ def record_admission(store, runtime, raw):
             raise Refusal("D04_CATALOG_RESERVED")
         old = store.db.execute("SELECT * FROM tasks WHERE id=?", (req["task_id"],)).fetchone()
         if old is not None:
-            if validate_row(old, store.provenance(req["task_id"])) != req:
+            old_origin = store.provenance(req["task_id"])
+            if validate_row(old, old_origin) != req:
                 raise Refusal("CONFLICTING_ADMISSION")
+            # A matching workload id is not a request to transfer an earlier
+            # admission to a different configured service audience.
+            runtime._check_claim_scope(old_origin["envelope"]["claims"], "admit")
             return {"status": "NO_CHANGE_REQUIRED", "task_id": req["task_id"]}
         if preflight_refusal is not None:
             raise preflight_refusal
+        if _alternative is not None:
+            if (type(_alternative) is not DocumentAlternativeBasis
+                    or type(_alternative.runtime) is not AuthorizedDocuments
+                    or runtime.project == _alternative.runtime.project
+                    or _blocked_document_basis(store, _alternative.runtime) != _alternative):
+                raise Refusal("DOCUMENT_ALTERNATIVE_BASIS_CHANGED")
+            if not _check_times(env["claims"],time.time()):
+                raise Refusal("DOCUMENT_APPROVAL_EXPIRED_OR_INVALID")
         store.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (project,))
         store.db.execute(
             "INSERT INTO tasks(id,project,op,input,source_sha,expected,label,priority,capability,status) "
@@ -320,7 +414,18 @@ def record_admission(store, runtime, raw):
             (req["task_id"], project, OP, INPUT_NAME, sha, canonical(_expected(sha)),
              POLICY, 0, "local", "PENDING"))
         store.event("SUBMITTED", req["task_id"], origin=origin, origin_sha256=_digest(origin))
+        if _alternative is not None:
+            store.event(_ALTERNATIVE_EVENT, req["task_id"], blocked_task_id=_alternative.runtime.task_id,
+                        blocked_origin_sha256=_alternative.origin_sha256, blocked_reason=_alternative.reason,
+                        blocked_generation=_alternative.generation, blocked_attempts=_alternative.attempts,
+                        approved_origin_sha256=_digest(origin), blocked_effect="UNKNOWN_NOT_REPLAYED")
         return {"status": "PENDING", "task_id": req["task_id"]}
+
+
+@dataclass(frozen=True)
+class DocumentClaimBlock:
+    """An authenticated-document dispatch reached a refusal, never a lease."""
+    execution: dict
 
 
 class AuthorizedDocuments:
@@ -365,24 +470,117 @@ class AuthorizedDocuments:
                 or parent.st_mode & 0o077):
             raise Refusal("DOCUMENT_STORE_IDENTITY_MISMATCH")
 
-    def check_wire(self, raw, action):
-        verify = self._owner_verify if action == "admit" else self._recipient_verify
-        env = _approval_wire(raw, action, verify, int(time.time()))
-        c = env["claims"]
+    def _check_claim_scope(self, c, action):
         request = json.loads(self._request_wire)
         principal = request["owner" if action == "admit" else "recipient"]
         if (c["principal"] != principal or c["project"] != self.project or c["audience"] != self.audience
                 or (action == "admit" and canonical(c["request"]) != self._request_wire)
                 or (action == "read" and c["task_id"] != self.task_id)):
             raise Refusal("DOCUMENT_APPROVAL_SCOPE_MISMATCH")
+
+    def check_wire(self, raw, action):
+        verify = self._owner_verify if action == "admit" else self._recipient_verify
+        env = _approval_wire(raw, action, verify, int(time.time()))
+        c = env["claims"]
+        self._check_claim_scope(c, action)
+        # Signature verification (often a subprocess) is not instantaneous.
+        # Neither admission nor delivery may use the clock before it started.
+        if not _check_times(c, time.time()):
+            raise Refusal("DOCUMENT_APPROVAL_EXPIRED_OR_INVALID")
         return env
 
     def admit(self, store, raw):
         return record_admission(store, self, raw)
 
-    def _pending_size_check(self, store):
-        # Account for a changed configured limit or an unavailable cache
-        # after queue admission/reopen. No claim has taken place here.
+    def _checked_withdrawal(self, raw):
+        env=_withdraw_wire(raw,self._owner_verify,time.time())
+        c=env["claims"]
+        request=json.loads(self._request_wire)
+        if (c["principal"] != request["owner"] or c["project"] != self.project
+                or c["audience"] != self.audience or c["task_id"] != self.task_id):
+            raise Refusal("DOCUMENT_WITHDRAWAL_SCOPE_MISMATCH")
+        if not _check_times(c,time.time()):
+            raise Refusal("DOCUMENT_WITHDRAWAL_EXPIRED")
+        return env
+
+    def withdraw(self, store, raw):
+        """Close the exact old admission, never reauthorize time, read, or replay."""
+        self.assert_store(store)
+        env=self._checked_withdrawal(raw)
+        c=env["claims"]
+        with store.tx():
+            self.assert_store(store)
+            row=store.db.execute("SELECT * FROM tasks WHERE id=?", (self.task_id,)).fetchone()
+            if row is None:
+                raise Refusal("DOCUMENT_WITHDRAWAL_TARGET_NOT_ADMITTED")
+            origin=store.provenance(self.task_id)
+            req=validate_row(row,origin)
+            if (row["project"] != self.project or row["source_sha"] != self.request_sha256
+                    or c["origin_sha256"] != _digest(origin) or not self._is_original_audience(origin)):
+                raise Refusal("DOCUMENT_WITHDRAWAL_SCOPE_MISMATCH")
+            historical=_approval_wire(canonical(origin["envelope"]).encode("utf-8"),"admit",
+                                      self._owner_verify,time.time(),historical=True)
+            self._check_claim_scope(historical["claims"],"admit")
+            if req["task_id"] != self.task_id:
+                raise Refusal("DOCUMENT_WITHDRAWAL_SCOPE_MISMATCH")
+            # Verify the live owner wire again at the actual serialization
+            # point. Nothing is renewed if the withdrawal itself expired.
+            if self._checked_withdrawal(raw) != env:
+                raise Refusal("DOCUMENT_WITHDRAWAL_SCOPE_MISMATCH")
+            if row["status"] == "BLOCK":
+                return dict(status="NO_CHANGE_REQUIRED",task_id=self.task_id,reason=row["reason"])
+            if row["status"] == "DONE_VERIFIED":
+                # Preserve the exact past evidence. This owner change
+                # withdraws only current advice, not the historical facts.
+                if store.db.execute("SELECT 1 FROM events WHERE task_id=? AND kind=? LIMIT 1",
+                                    (self.task_id,_WITHDRAW_EVENT)).fetchone():
+                    return dict(status="NO_CHANGE_REQUIRED",task_id=self.task_id,
+                                reason="DOCUMENT_ADVICE_RETIRED")
+                store.event(_WITHDRAW_EVENT,self.task_id,original_origin_sha256=c["origin_sha256"],
+                            withdrawal_sha256=_digest(env),generation=row["generation"],
+                            attempts=row["attempts"],effect="HISTORY_PRESERVED_ADVICE_RETIRED")
+                return dict(status="RETIRED_HISTORY_PRESERVED",task_id=self.task_id,
+                            reason="DOCUMENT_ADVICE_RETIRED")
+            if row["status"] == "PENDING" and row["generation"] == row["attempts"] == 0:
+                reason, result = _WITHDRAW_PENDING, "WITHDRAWN_BEFORE_CLAIM"
+                terminal=row
+            elif row["status"] == "LEASED" and row["generation"] == row["attempts"] == 1:
+                reason, result = _WITHDRAW_UNCERTAIN, "WITHDRAWN_EFFECT_UNKNOWN"
+                terminal={"id":self.task_id,"generation":row["generation"]+1}
+                store.db.execute("UPDATE tasks SET generation=generation+1 WHERE id=?", (self.task_id,))
+            else:
+                raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+            store._terminal(terminal,"BLOCK",reason)
+            store.event(_WITHDRAW_EVENT,self.task_id,original_origin_sha256=c["origin_sha256"],
+                        withdrawal_sha256=_digest(env),generation=terminal["generation"],
+                        attempts=row["attempts"],effect="NOT_STARTED" if reason==_WITHDRAW_PENDING else "UNKNOWN")
+            return dict(status=result,task_id=self.task_id,reason=reason)
+
+    def _is_original_audience(self, origin):
+        # A caller validates the stored row against this origin first.
+        # Service configuration can drift on reopen without changing task ID.
+        return origin["envelope"]["claims"]["audience"] == self.audience
+
+    @staticmethod
+    def _owner_grant_is_current(origin, now):
+        return _check_times(origin["envelope"]["claims"], now)
+
+    def _before_claim_refusal(self, origin):
+        expired = "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM"
+        if not self._owner_grant_is_current(origin, time.time()):
+            return expired
+        try:
+            self.check_wire(canonical(origin["envelope"]).encode("utf-8"), "admit")
+        except Refusal as exc:
+            if str(exc) == "DOCUMENT_APPROVAL_EXPIRED_OR_INVALID":
+                return expired
+            return "DOCUMENT_APPROVAL_REFUSED_BEFORE_CLAIM"
+        return None  # check_wire also rechecks time after signature verification
+
+    def _pending_size_check(self, store, schedule=None):
+        # Account for a changed limit/cache after admission/reopen. An
+        # expired or untrusted persisted grant doesn't even enter the size
+        # inspector. Store.claim repeats current authority under its lock.
         pending_sql = """SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
                      CROSS JOIN control c WHERE t.id=? AND t.project=? AND t.source_sha=?
                      AND t.op=? AND t.status='PENDING' AND p.stopped=0 AND c.id=1 AND c.stopped=0"""
@@ -394,27 +592,44 @@ class AuthorizedDocuments:
             return None
         origin = store.provenance(self.task_id)
         req = validate_row(row, origin)
-        try:
-            self.size_policy.check(req)
-        except Refusal as exc:
-            with store.tx():
-                self.assert_store(store)
-                current = store.db.execute(pending_sql, args).fetchone()
-                if current is None or store.provenance(self.task_id) != origin:
-                    return None
-                if current["generation"] != 0 or current["attempts"] != 0:
-                    raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
-                return store._terminal(current, "BLOCK", str(exc))
-        return None
+        if not self._is_original_audience(origin):
+            return None
+        reason = self._before_claim_refusal(origin)
+        if reason is None:
+            try:
+                self.size_policy.check(req)
+            except Refusal as exc:
+                reason = str(exc)
+        if reason is None:
+            return None
+        with store.tx():
+            self.assert_store(store)
+            current = store.db.execute(pending_sql, args).fetchone()
+            if (current is None or store.provenance(self.task_id) != origin
+                    or not self._is_original_audience(origin)):
+                return None
+            if schedule is not None:
+                schedule._assert_selected_locked(store, self)
+            if current["generation"] != 0 or current["attempts"] != 0:
+                raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+            # Authority has priority over configuration errors before a lease.
+            if not self._owner_grant_is_current(origin, time.time()):
+                reason = "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM"
+            return store._terminal(current, "BLOCK", reason)
 
-    def cycle(self, store, approval=None):
+    def cycle(self, store, approval=None, *, _schedule=None):
+        if _schedule is not None and (type(_schedule) is not AuthorizedDocumentSchedule or approval is not None):
+            raise Refusal("DOCUMENT_ROUTE_CONFLICT")
         self.assert_store(store)
         admission = ({"status": "NO_NEW_REQUEST"} if approval is None else self.admit(store, approval))
-        size_block = (None if admission["status"] == "PENDING" else self._pending_size_check(store))
+        size_block = (None if admission["status"] == "PENDING" else self._pending_size_check(store, _schedule))
         if size_block is not None:
             return dict(admission=admission, execution=size_block)
         lease = store.claim(LEASE_OWNER, available=("local",),
-                            allowed_projects=(self.project,), _authorized_documents=self)
+                            allowed_projects=(self.project,), _authorized_documents=self,
+                            _authorized_schedule=_schedule)
+        if type(lease) is DocumentClaimBlock:
+            return dict(admission=admission, execution=lease.execution)
         if lease is None:
             return dict(admission=admission, execution={"status":
                 "STOP" if store.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]
@@ -430,7 +645,7 @@ class AuthorizedDocuments:
                         and row["owner"] == lease["owner"] and row["lease_until"] <= time.time()):
                     return dict(admission=admission, execution=store._quarantine_authorized_document(row))
                 if (row["status"] != "BLOCK" or row["generation"] != lease["generation"] + 1
-                        or row["reason"] not in {"STOP_EFFECT_OUTCOME_UNKNOWN", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY"}):
+                        or row["reason"] not in _AMBIGUOUS_BLOCKS):
                     raise
                 execution = {"status": "BLOCK", "task_id": lease["id"], "reason": row["reason"]}
         return dict(admission=admission, execution=execution)
@@ -499,10 +714,12 @@ class AuthorizedDocuments:
                 raise Refusal("DOCUMENT_RESULT_NOT_AVAILABLE")
             origin = store.provenance(self.task_id)
             req = validate_row(row, origin)
-            _approval_wire(canonical(origin["envelope"]).encode("utf-8"), "admit", self._owner_verify,
-                           int(time.time()), historical=True)
-            if canonical(req) != self._request_wire:
-                raise Refusal("DOCUMENT_APPROVAL_SCOPE_MISMATCH")
+            original = _approval_wire(canonical(origin["envelope"]).encode("utf-8"), "admit",
+                                      self._owner_verify, int(time.time()), historical=True)
+            # Ignore elapsed production authority, not its signed scope. A
+            # service restart may change configuration without changing the
+            # workload id, DB inode, recipient key or the recorded result.
+            self._check_claim_scope(original["claims"], "admit")
             receipt = store.db.execute("SELECT evidence FROM receipts WHERE task_id=?", (self.task_id,)).fetchone()
             rec = json.loads(receipt["evidence"])
             validate_receipt(rec, row, req)
@@ -514,3 +731,86 @@ class AuthorizedDocuments:
         except BaseException:
             store.db.execute("ROLLBACK")
             raise
+
+
+class _DocumentScheduleChanged(Refusal):
+    """The selected request changed before a writer could claim or refuse it."""
+
+
+class AuthorizedDocumentSchedule:
+    """One wake through a bounded set of configured, individually signed requests.
+
+    This is trusted DEV worker configuration, never a request from a client.
+    It has no admission/recipient API and doesn't supply a grant. Selection and
+    expiry use the same Store; native claim still checks the exact controller.
+    """
+    def __init__(self, controllers):
+        if (type(controllers) is not tuple or not 1 <= len(controllers) <= 10
+                or any(type(ctrl) is not AuthorizedDocuments for ctrl in controllers)
+                or len({ctrl.task_id for ctrl in controllers}) != len(controllers)):
+            raise Refusal("DOCUMENT_SCHEDULE_CONFIG_INVALID")
+        self._controllers = {ctrl.task_id: ctrl for ctrl in controllers}
+
+    def _lane(self):
+        ids = tuple(self._controllers)
+        return ("t.op=? AND t.capability='local' AND t.id IN ("+",".join("?" for _ in ids)+")",
+                (OP, *ids))
+
+    def _bound_runtime(self, store, row):
+        ctrl = self._controllers[row["id"]]
+        origin = store.provenance(row["id"])
+        validate_row(row, origin)
+        if (row["project"] == ctrl.project and row["source_sha"] == ctrl.request_sha256
+                and ctrl._is_original_audience(origin)):
+            return ctrl
+        return None
+
+    def _head_locked(self, store):
+        if not store.db.in_transaction or not store._scope_tx_active:
+            raise Refusal("DOCUMENT_SCHEDULE_REQUIRES_WRITER")
+        where, args = self._lane()
+        for row in store._fair_pending(where, args):
+            ctrl = self._bound_runtime(store, row)
+            if ctrl is not None:
+                return ctrl
+        return None
+
+    def _assert_selected_locked(self, store, runtime):
+        if self._head_locked(store) is not runtime:
+            raise _DocumentScheduleChanged("DOCUMENT_SCHEDULE_SELECTION_CHANGED")
+
+    def _reap_locked(self, store):
+        if not store.db.in_transaction or not store._scope_tx_active:
+            raise Refusal("DOCUMENT_SCHEDULE_REQUIRES_WRITER")
+        where, args = self._lane()
+        expired = store.db.execute("SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id "
+            "WHERE t.status='LEASED' AND p.stopped=0 AND t.lease_until<=? AND "+where,
+            (time.time(), *args)).fetchall()
+        for row in expired:
+            ctrl = self._bound_runtime(store, row)
+            if ctrl is not None:
+                ctrl.assert_store(store)
+                store._quarantine_authorized_document(row)
+
+    def cycle(self, store):
+        admission = {"status": "NO_NEW_REQUEST"}
+        # Reject foreign DB configurations before any maintenance/claim,
+        # including a foreign controller that wouldn't win this wake.
+        for ctrl in self._controllers.values():
+            ctrl.assert_store(store)
+        # Another process may commit during the selected request's metadata
+        # preflight. Compare under the claim transaction and bound retries.
+        for _ in range(max(2, len(self._controllers))):
+            with store.tx():
+                if store.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+                    return dict(admission=admission, execution={"status":"STOP"})
+                self._reap_locked(store)
+                selected = self._head_locked(store)
+            if selected is None:
+                return dict(admission=admission, execution={"status":"IDLE_NO_ADMISSIBLE_WORK"})
+            try:
+                return selected.cycle(store, _schedule=self)
+            except _DocumentScheduleChanged:
+                continue
+        return dict(admission=admission, execution={"status":"IDLE_NO_ADMISSIBLE_WORK",
+                                                     "reason":"DOCUMENT_SCHEDULE_CONTENDED"})

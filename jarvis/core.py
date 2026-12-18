@@ -131,6 +131,7 @@ class Store:
         self._scope_closed = False
         self._scope_invalid = False
         self._scope_tx_active = False
+        self._scope_tx_cookie = None
         self.db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         try:
@@ -218,6 +219,8 @@ class Store:
         with self._scope_gate:
             self.db.execute("BEGIN IMMEDIATE")
             self._scope_tx_active = True
+            # A local publication/citation scope must end with this exact transaction.
+            self._scope_tx_cookie = object()
             try:
                 yield
                 self.db.execute("COMMIT")
@@ -225,6 +228,7 @@ class Store:
                 self.db.execute("ROLLBACK")
                 raise
             finally:
+                self._scope_tx_cookie = None
                 self._scope_tx_active = False
 
     def event(self, kind, task_id=None, **detail):
@@ -433,9 +437,23 @@ class Store:
         return self._terminal({"id": row["id"], "generation": row["generation"]+1},
                               "BLOCK", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY")
 
+    def _fair_pending(self, where, args, *, first_only=False):
+        # Shared selector; caller supplies only its trusted in-process lane.
+        # The project's service turn is updated only by the committed claim.
+        return self.db.execute("""
+                SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
+                WHERE t.status='PENDING' AND p.stopped=0
+                  AND COALESCE(t.reason,'') != 'STOP_REVOKED' AND """+where+"""
+                ORDER BY p.last_served ASC,t.priority DESC,t.id ASC"""
+                + (" LIMIT 1" if first_only else ""), args)
+
     def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None,
               _required_task_id=None, _fixture_attempt=None, _fixture_queue_sha256=None, _require_queued=False,
-              _authorized_documents=None):
+              _authorized_documents=None, _authorized_schedule=None):
+        if _authorized_schedule is not None:
+            from .authorized_documents import AuthorizedDocumentSchedule
+            if type(_authorized_schedule) is not AuthorizedDocumentSchedule or _authorized_documents is None:
+                raise Refusal("DOCUMENT_ROUTE_CONFLICT")
         if _authorized_documents is not None:
             from .authorized_documents import AuthorizedDocuments, LEASE_OWNER
             if (type(_authorized_documents) is not AuthorizedDocuments or owner != LEASE_OWNER
@@ -477,6 +495,8 @@ class Store:
             now = time.time() if now is None else now
             if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
                 return None
+            if _authorized_schedule is not None:
+                _authorized_schedule._assert_selected_locked(self, _authorized_documents)
             held = self._fixture_catalog()
             local_exclusion = " AND project NOT IN (" + ",".join("?" for _ in held) + ")" if held else ""
             # Generic polling cannot reap or repurpose controlled work.
@@ -497,9 +517,13 @@ class Store:
                 (now,)+selection_args+generic_scope+expiry_args).fetchall()
             for row in expired:
                 if row["op"] == _AUTH_DOC_OP:
-                    # Even a read could have completed before the receipt.
-                    # Never silently give this authorized request another lease.
-                    self._quarantine_authorized_document(row)
+                    from .authorized_documents import validate_row
+                    origin = self.provenance(row["id"])
+                    validate_row(row, origin)
+                    if _authorized_documents._is_original_audience(origin):
+                        # Even a read may have completed before the receipt.
+                        # The admitting audience quarantines; no one retries.
+                        self._quarantine_authorized_document(row)
                     continue
                 if self._d04_fixture_bound(row):
                     self._quarantine_d04_fixture(row)
@@ -535,12 +559,8 @@ class Store:
             if _authorized_documents is not None:
                 queue_where = "(t.op=? AND t.id=? AND t.source_sha=?)"
                 queue_args = (_AUTH_DOC_OP, _authorized_documents.task_id, _authorized_documents.request_sha256)
-            row = self.db.execute("""
-                SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
-WHERE t.status='PENDING' AND p.stopped=0
-                  AND COALESCE(t.reason,'') != 'STOP_REVOKED'
-            """+selection_where+" AND "+queue_where+" ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1",
-                                  selection_args+queue_args).fetchone()
+            row = self._fair_pending(queue_where + selection_where,
+                                     queue_args + selection_args, first_only=True).fetchone()
             # This is compare-and-claim, not an override of the fair selector.
             # Refusal rolls back any expiry/park work from this attempt.
             if _required_task_id is not None and (row is None or row["id"] != _required_task_id):
@@ -552,10 +572,21 @@ WHERE t.status='PENDING' AND p.stopped=0
                     _require_queued and reservation is None):
                 raise Refusal("D04_QUEUE_ORDER_MISMATCH")
             if _authorized_documents is not None:
-                from .authorized_documents import validate_row
-                validate_row(row, self.provenance(row["id"]))
+                from .authorized_documents import DocumentClaimBlock, validate_row
+                origin = self.provenance(row["id"])
+                validate_row(row, origin)
+                if not _authorized_documents._is_original_audience(origin):
+                    # Another worker configuration is not a rejection of the
+                    # owner's approval. Leave it queued and permit ordinary work.
+                    return None
                 if row["attempts"] or row["generation"] or row["reason"] is not None or reservation is not None:
                     raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+                reason = _authorized_documents._before_claim_refusal(origin)
+                now = time.time()  # native lease begins after approval verification
+                if reason is None and not _authorized_documents._owner_grant_is_current(origin, now):
+                    reason = "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM"
+                if reason is not None:
+                    return DocumentClaimBlock(self._terminal(row, "BLOCK", reason))
             self.db.execute("UPDATE control SET seq=seq+1 WHERE id=1")
             seq = self.db.execute("SELECT seq FROM control WHERE id=1").fetchone()[0]
             self.db.execute("UPDATE projects SET last_served=? WHERE id=?", (seq, row["project"]))

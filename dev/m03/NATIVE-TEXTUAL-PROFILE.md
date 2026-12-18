@@ -1,0 +1,17 @@
+# M03 DEV : le profil documentaire M04 traverse la vraie file et le plugin
+
+**Mandat** : priorité M03 du commit `eec852a9579c343bd26b391ebfaa1d9864e9fd73`. Le pilote M04 `08717c5` a prouvé l’interprétation du profil de texte sans marqueurs de structure inventés dans le document. Mais son banc interposait une fonction de test pour choisir ce profil. Le wake natif ne pouvait pas le sélectionner de façon explicite.
+
+**Raccord :** la configuration de confiance de `AdviceWake` peut maintenant attacher **uniquement ce profil DEV** à l’empreinte exacte d’une demande signée fictive. Le choix n’existe pas dans la demande ou le modèle. Valeur absente : comportement inchangé et, pour ces mêmes documents, seuls les compteurs signés sont consultables. Empreinte d’une autre demande ou dépôt hors du périmètre fictif : refus avant tout bail ; la demande reste en file, inchangée. Les trois sources du profil M04 sont reprises à leurs blobs exacts, sans changement sémantique du parseur. L’installation 0.0.5 par défaut n’active pas ce profil.
+
+**Preuve M03/M04 :** avec le vrai wake séparé et cette seule sélection, une lecture et sa vérification donnent un reçu natif et la vraie contradiction : un PASS consigné et un FAIL distinct pour `git.source`. Sans sélection, les cinq compteurs sont identiques et aucun avis n’apparaît. Une autre demande fictive, pourtant épinglée à sa propre empreinte, ne peut pas activer ce profil. Aucun droit/effect supplémentaire, aucun nouveau bail, aucune nouvelle lecture après retrait des sources. [Reçu du contrôleur](evidence/native-textual-profile.synthetic.json).
+
+**Preuve M05 :** le vrai plugin Hermes de test consomme le reçu du processus séparé, déjà arrêté et copie Git retirée. Le plugin n’est pas chargé sans consentement du profil de test. L’anonyme est refusé ; après admission locale simulée et login natif, le bon destinataire voit les deux constats du même reçu. Le retrait du consentement après préparation donne le cadre neutre, historique SQLite inchangé. Les octets de la réponse sont ceux obtenus par relecture signée directe de cette même demande, pas ceux de l’ancien pilote. [Reçu plugin](evidence/native-textual-profile-plugin.synthetic.json).
+
+## Reproduction (DEV non actif)
+
+- Épingler M03 à `7663408aa4e011efa1aab95f09d136c6304c309c` pour le code d’exécution et utiliser [le fichier de tests](../../tests/test_m03_authorized_textual_profile.py) pour les deux cas structurants.
+- Pour la composition plugin, ajouter seulement les sources et tests M05 du commit `b1272694264c8e0446faff55df63386561e310a9` aux blobs épinglés dans le [pilote commun](native_textual_profile_to_plugin.py). Exécuter avec Hermes propre `750c82d8c6ea29fe0d431cd71d4baef86692eb64`, son environnement déjà disponible : `venv-hermes/bin/python -IB dev/m03/native_textual_profile_to_plugin.py /checkout/hermes-exact`.
+- 70 tests de file, vérification, reprise et preuve + 7 signatures au candidat M03. Le pilote plugin passe avec exit 0 et ne modifie ni son routeur test exact ni le moteur natif. Seul l’objet de test consommé remplace le résultat nominal du banc M05.
+
+**Limite :** aucune présomption que les sept pièces réelles suivent ces formats. Aucun test de dispositif, accès réel, Oracle, Qwen, endpoint live, proposition brute de modèle, durée de bail, schéma, changement de stratégie par défaut ou nouveau déploiement. Le sujet iPhone du propriétaire reste celui déjà convenu ; ce témoin textuel est un second scénario DEV seulement.

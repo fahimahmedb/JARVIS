@@ -1,0 +1,48 @@
+{
+  "attempts": 1,
+  "frame": {
+    "body_bytes": 2253,
+    "frame_sha256": "d2ed7ad3117ab3c75cdde6134fef4b8344fc306f9ebebc95286a26c7ec57f2c8"
+  },
+  "lease_count": 1,
+  "m03": "7663408aa4e011efa1aab95f09d136c6304c309c",
+  "m04": "08717c5e5558ee6e04aaedb6feb5332166ecd867",
+  "m05": "b1272694264c8e0446faff55df63386561e310a9",
+  "official_device_test_subject_changed": false,
+  "plugin": {
+    "consent_withdrawn_after_prepare_returns_neutral": true,
+    "deployed": false,
+    "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+    "hosted_plugin_mode_tested": false,
+    "ingress_is_separate_and_mocked": true,
+    "iphone": false,
+    "native_hot_mount_after_consent": true,
+    "native_server_listening": false,
+    "neutral_without_ingress": true,
+    "plugin_not_imported_without_profile_consent": true,
+    "real_private_ingress": false,
+    "refuses_anonymous": true,
+    "refuses_when_disabled": true,
+    "sqlite_unchanged": true
+  },
+  "real_native_wake": {
+    "companion": [
+      "PRIVATE_COMPANION_CHECKPOINTED"
+    ],
+    "last_result": "DONE_VERIFIED",
+    "phase": "EXITED",
+    "read_wire_absent": true,
+    "verified": 1,
+    "verified_source_reads": 7,
+    "wakes": 1
+  },
+  "receipt_sha256": "96c509ec645b0b1ab5811fa78738bade998f781c132437afa8ef1ed6da316197",
+  "same_authenticated_frame_as_direct_signed_readback": true,
+  "scope": "DEV_SYNTHETIC_L06_TEXTUAL_PROFILE_TO_NATIVE_HERMES_PLUGIN",
+  "source_profile": {
+    "marker_free": true,
+    "selected_from_trusted_config": true
+  },
+  "source_removed_before_sending": true,
+  "synthetic_decision_contains_both_textual_test_results": true
+}

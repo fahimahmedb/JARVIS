@@ -1,0 +1,40 @@
+{
+  "active_stop_refuses": true,
+  "additional_execution": false,
+  "attempts": 1,
+  "authority_revocation_refuses": true,
+  "calculation_under_db_fence": false,
+  "clock_offset_seconds": 35,
+  "current_basis": "BOUND_M04_ADVICE",
+  "different_authority": "COUNT_ONLY",
+  "foreign_companion": "COUNT_ONLY",
+  "leases": 1,
+  "model_calls": 0,
+  "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+  "same_fence_cannot_release": true,
+  "scope": "DEV_SYNTHETIC_POST_CALCULATION_FRESH_RELEASE_FENCE",
+  "stop_resume": "COUNT_ONLY",
+  "implementation": "7921b332742a0af1e3ac77a793742fbb1abe7a5a",
+  "mandate": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "m02_prior_closed_advice": "369a18316ec1eea7b6897d70bc4342e8f7651740",
+  "blobs": {
+    "jarvis/authorized_advice_readback.py": "82935a7e976c09d300c9a540a0346f79e4f2bdd2",
+    "tests/test_m03_authorized_advice_readback.py": "b7e8f80db33f7f7480e732bdeff0c653afb22a2c"
+  },
+  "commands": [
+    {
+      "cmd": "python3 -B -m unittest -q tests.test_m03_authorized_advice_readback tests.test_m03_authorized_textual_profile tests.test_m03_authorized_documents tests.test_m03_authorized_advice_wake tests.test_core tests.test_daemon",
+      "passed": 71,
+      "exit": 0
+    },
+    {
+      "cmd": "python3 -B -m unittest discover -q -s dev/m01 -p 'test_document_ed25519.py'",
+      "passed": 7,
+      "exit": 0
+    }
+  ],
+  "model_long_workflow_tested": false,
+  "production_browser_route_changed": false,
+  "systemd_or_oracle": false,
+  "receipt_or_schema_changed": false
+}

@@ -240,14 +240,20 @@ class Supervisor:
         route. The default CLI/scheduler still only admits legacy work.
         """
         if authorized_documents is not None:
-            from .authorized_documents import AuthorizedDocuments
-            if (type(authorized_documents) is not AuthorizedDocuments or document_observer is not None
-                    or fixture_mission is not None):
+            from .authorized_documents import AuthorizedDocumentSchedule, AuthorizedDocuments
+            if (document_observer is not None or fixture_mission is not None
+                    or type(authorized_documents) not in (AuthorizedDocuments, AuthorizedDocumentSchedule)):
                 raise Refusal("DOCUMENT_ROUTE_CONFLICT")
-            authorized = authorized_documents.cycle(self.store, owner_approval)
-            if authorized["execution"]["status"] == "IDLE_NO_ADMISSIBLE_WORK":
-                # Same scheduler can continue ordinary queued work without
-                # staging new fixtures through the legacy catalog.
+            if type(authorized_documents) is AuthorizedDocumentSchedule:
+                if owner_approval is not None:
+                    raise Refusal("DOCUMENT_ROUTE_CONFLICT")
+                authorized = authorized_documents.cycle(self.store)
+            else:
+                authorized = authorized_documents.cycle(self.store, owner_approval)
+            if (authorized["execution"]["status"] == "IDLE_NO_ADMISSIBLE_WORK"
+                    and "reason" not in authorized["execution"]):
+                # Empty, not contended, document lane. Continue ordinary
+                # queued work without staging a new legacy catalog fixture.
                 authorized["execution"] = self.store.run_once(owner="supervisor-worker")
             return authorized
         if owner_approval is not None:

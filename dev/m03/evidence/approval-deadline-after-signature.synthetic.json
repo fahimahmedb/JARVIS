@@ -1,0 +1,55 @@
+{
+  "scope": "M03_SYNTHETIC_L06_PRODUCER_AND_RECIPIENT_DEADLINE_AFTER_REAL_CRYPTOGRAPHIC_CHECK",
+  "mandate": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "implementation": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090",
+  "baseline": "a04794f49702581de1100b0ce83376ba9870d47d",
+  "blobs": {
+    "jarvis/authorized_documents.py": "bb0c6790e9edad415f6439193249377a843ec62b",
+    "tests/test_m03_authorized_documents.py": "fb36dcaf4a74e4f8a013c17a647ae2efaa4ee2c7"
+  },
+  "observed_before": [
+    "Producer deadline at the final authentic signature verification did not prevent recording an admission.",
+    "Recipient deadline at the final authentic verification did not prevent signed native readback."
+  ],
+  "observed_after": [
+    {
+      "case": "producer deadline at initial verification",
+      "metadata_checks": 0,
+      "new_admissions": 0,
+      "new_leases": 0
+    },
+    {
+      "case": "producer deadline at final locked verification",
+      "metadata_checks": 7,
+      "after_verified_admission": false,
+      "new_admissions": 0,
+      "new_leases": 0
+    },
+    {
+      "case": "recipient deadline during final signature",
+      "frame_from_expired_read": false,
+      "sqlite_bytes_unchanged": true,
+      "subsequent_current_recipient_read_matches": true
+    }
+  ],
+  "commands": [
+    {
+      "cmd": "python3 -B -m unittest -q tests.test_m03_authorized_documents tests.test_m03_authorized_advice_wake tests.test_m03_authorized_advice_readback tests.test_core tests.test_daemon",
+      "passed": 68,
+      "exit": 0
+    },
+    {
+      "cmd": "python3 -B -m unittest discover -q -s dev/m01 -p 'test_document_ed25519.py'",
+      "passed": 7,
+      "exit": 0
+    }
+  ],
+  "notes": {
+    "controlled_clock": true,
+    "real_fixture_signatures": true,
+    "authorization_scope_changed": false,
+    "receipt_semantics_changed": false,
+    "deployed": false,
+    "oracle": false
+  }
+}

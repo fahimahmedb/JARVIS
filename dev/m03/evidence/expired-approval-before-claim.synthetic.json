@@ -1,0 +1,55 @@
+{
+  "implementation": "e811fa9adce6c703f538b42a30f4c64c143b1c99",
+  "previous_common_chain": "c324f8c7ea67a1de9f4aa7dae22f0d5a93276f0a",
+  "mandate": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "blobs": {
+    "jarvis/core.py": "7f5aa278268eb3a60720dbdedd2e8add80f33d27",
+    "jarvis/authorized_documents.py": "31ab465075fd588cd70eb3a849f726b766220fd0",
+    "tests/test_m03_authorized_documents.py": "d085a1c57a8017105b89a02bcfade4c3b0bebe62"
+  },
+  "observed_before": "Expired before worker startup reported a finalization refusal and acquired a lease despite doing no content lookup.",
+  "observed_after": {
+    "clock": "at signed producer expiry",
+    "document_attempts": 0,
+    "document_generation": 0,
+    "document_leases": 0,
+    "document_reason": "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM",
+    "document_receipts": 0,
+    "document_status": "BLOCK",
+    "model": false,
+    "one_daemon_wake": 1,
+    "one_existing_store": true,
+    "oracle": false,
+    "producer_exited_before_worker": true,
+    "producer_keys_removed": true,
+    "scope": "DEV_SYNTHETIC_SEPARATE_ADMISSION_AND_DAEMON",
+    "service_installed": false,
+    "source_removed_before_wake": true,
+    "unrelated_receipt_sha256": "a70f29e4f4ea61cd7905d4b684ed7fcc0809fe8f43622b8e9d8e0520b3236901",
+    "unrelated_receipts": 1,
+    "unrelated_task_attempts": 1,
+    "unrelated_task_status": "DONE_VERIFIED",
+    "worker_exit": 0
+  },
+  "isolated_clock_checks": [
+    "expiry before metadata",
+    "expiry during metadata",
+    "expiry at the end of real signature verification",
+    "expiry at the actual lease-start timestamp",
+    "same request already terminal even under a renewed signature"
+  ],
+  "commands": [
+    {
+      "cmd": "python3 -B -m unittest -q tests.test_m03_authorized_documents tests.test_m03_authorized_advice_wake tests.test_m03_authorized_advice_readback tests.test_core tests.test_daemon",
+      "passed": 65,
+      "exit": 0
+    },
+    {
+      "cmd": "python3 -B -m unittest discover -q -s dev/m01 -p 'test_document_ed25519.py'",
+      "passed": 7,
+      "exit": 0
+    }
+  ],
+  "queue_or_wire_format_changed": false,
+  "lease_seconds_changed": false
+}

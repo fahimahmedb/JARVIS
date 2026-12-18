@@ -1,0 +1,28 @@
+{
+  "attempts": 1,
+  "base": "9dc8d08944a906439d57ea61a9d8f42ddd449508",
+  "changed_question_reused": false,
+  "changed_revision_reused": false,
+  "different_question_allowed_under_own_signature": true,
+  "generation": 1,
+  "independent_writer_available": true,
+  "iphone": false,
+  "leases": 1,
+  "mandate": "9f200a97bd3ec0813edf5fa119296fa4509384fb",
+  "model": false,
+  "oracle": false,
+  "original_question_facts": [
+    "FAIL",
+    "PASS"
+  ],
+  "project": "JARVIS",
+  "receipt_sha256": "96c509ec645b0b1ab5811fa78738bade998f781c132437afa8ef1ed6da316197",
+  "route": false,
+  "same_fence_reuse": false,
+  "same_tool_renewed_question_reused": false,
+  "schema": "JARVIS-M03-SAME-SIGNED-QUESTION-AFTER-CALCULATION-DEV/1",
+  "scope": "SYNTHETIC_ONLY",
+  "seconds_outside_transaction": 35,
+  "sqlite_unchanged": true,
+  "task_id": "9b6a464964a08afea6f383da7edf98b1822485c217b823345c4b9eda0eb54ad8"
+}

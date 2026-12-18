@@ -1,0 +1,15 @@
+# M03 DEV · décider sans consommer la réserve de vérification
+
+Mandat S05/T6, distinct du D04 conditionnel M02 `6da4081bc1a259ec8a94203f971d43895c0b25db`. Le pilote signé contenait déjà un engagement durable de l'offre, mais aucune enveloppe logique dans cet engagement. Le travail de cette expérience vient **après** la clôture du dossier : pas d'inférence dans le bail documentaire, pas d'augmentation de ce bail.
+
+Banc fermé et opt-in. Une enveloppe de trois unités réserve une unité à la vérification ; l'option hypothétique parallèle demanderait quatre unités, l'option directe en réserve deux. Le contrôleur ne fabrique pas de payload si l'option ne rentre pas dans l'enveloppe, si l'enveloppe est mal formée ou si le mode n'est pas qualifié. Aucun sous-agent parallèle n'est lancé. L'option directe utilise l'unique proposition inerte déjà exercée par le banc, toujours soumise au contrôle de la question et des faits.
+
+L'engagement des deux unités est inscrit dans **le même événement natif** que la réservation de l'offre, dans le Store existant. Un rollback ne consomme rien. Le cadre sort seulement après commit et concordance exacte de la réserve avec l'événement ; cette réservation n'est ni une mesure physique, ni un budget supplémentaire, ni la preuve que le travail a démarré. La vérification ne peut pas faire de la réserve un deuxième droit d'exécuter. Le chemin historique sans cette option n'est pas déclaré soumis à ce budget ; aucun quota global n'est changé.
+
+| Exécution locale, même archétype de reçu mais admissions distinctes | Résultat |
+|---|---|
+| [Choix direct](evidence/logical-allowance-direct.synthetic.json) | Un seul enfant de fixture, proposition contrôlée ; deuxième offre impossible. Le nouveau processus retrouve engagement 2, réserve 1 et même reçu. |
+| [Mort après engagement, avant tout envoi](evidence/logical-allowance-without-dispatch.synthetic.json) | SIGKILL réel ; aucun enfant. Le nouveau processus voit les mêmes deux unités engagées : il n'interprète pas « aucune confirmation » comme « budget disponible », ni une enveloppe plus grande comme un droit de rejouer. |
+| [STOP puis RESUME avant envoi](evidence/logical-allowance-after-stop.synthetic.json) | Aucun enfant, même reçu relu. Deux unités restent engagées après réouverture ; reprendre le projet ne réouvre ni cette proposition ni cette réserve. |
+
+Recette : `python3 -B dev/m03/common_proposal_allowance_fixture.py [--direct|--no-dispatch|--stop-before-offer] <assemblage-exact>`, avec le [harnais du paquet déjà épinglé](https://github.com/fahimahmedb/JARVIS/blob/9ce13e3599b50f5449516ec87dafbe4426d9b8a6/dev/m03/packaged_trial_readback.py). Le paquet fictif d'origine ne mesure pas ce budget : le contrôle logique tourne dans un processus DEV séparé. Le témoin historique de reprise avec checkpoint a été réexécuté sans demander l'option, sans régression. Aucun compute réel, réseau, modèle, frais, Oracle, M05 ou droit modifié. Pas de conclusion sur coût total de mission, comparaison D/F/A, ni T6 qualifié en production.

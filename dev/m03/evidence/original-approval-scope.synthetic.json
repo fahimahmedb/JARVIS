@@ -1,0 +1,22 @@
+{
+  "attempt_count": 1,
+  "base": "bb3f2600e96a3c559c7529cd4c91c6c143e64de9",
+  "generation": 1,
+  "iphone_scope_changed": false,
+  "lease_count": 1,
+  "mandate": "9f200a97bd3ec0813edf5fa119296fa4509384fb",
+  "oracle": false,
+  "original_audience_after_owner_expiry": "SAME_VERIFIED_RECEIPT",
+  "other_audience_existing_task": "SCOPE_REFUSED",
+  "other_audience_receipt": "SCOPE_REFUSED",
+  "policy": "authorized-7-literal-files-v1",
+  "project": "JARVIS",
+  "receipt_sha256": "a6c132277026aa3c63e7d89c4c1238d7f5c74cf72ae594514bb61cada03b3fc1",
+  "route_opened": false,
+  "same_audience_duplicate": "NO_CHANGE_REQUIRED",
+  "schema": "JARVIS-M03-ORIGINAL-APPROVAL-SCOPE-DEV/1",
+  "scope": "SYNTHETIC_HISTORICAL_RECEIPT_ONLY",
+  "source_removed_before_readback": true,
+  "sqlite_unchanged": true,
+  "task_id": "5e290ca797826b20f75fd1c0ff72805b84a1ded10fab4303204ca5e4477d96a3"
+}
