@@ -1,0 +1,64 @@
+{
+  "scope": "DEV_SYNTHETIC_L06_ONLY",
+  "source_base": "8090572a9d7f7f0e52e3ca686df2f7e46fd30499",
+  "author_regressions": {
+    "direct_wake_tests": 10,
+    "status": "PASS",
+    "exit": 0
+  },
+  "fixture_cases": {
+    "both_admitted": {
+      "alpha_justifications": [
+        "FAIL",
+        "PASS"
+      ],
+      "beta_justifications": [
+        "PASS"
+      ],
+      "crossed_companions_return_counts_only": true,
+      "crossed_recipient_reads_refused": true,
+      "delivery": false,
+      "model": false,
+      "native_receipts": 2,
+      "oracle": false,
+      "peer_advice_survives_other_project_stop": true,
+      "per_subject_attempts": [
+        1,
+        1
+      ],
+      "refused_crossed_reader": true,
+      "refused_shared_directory_before_claim": true,
+      "same_literal_counts": true,
+      "scope": "TWO_SYNTHETIC_L06_SUBJECTS_SAME_DEV_STORE",
+      "separate_receipts": true,
+      "sources_removed_before_advice_readback": true,
+      "stale_reference_refused": true
+    },
+    "stop_after_preparation": {
+      "candidate_prepared_before_stop": true,
+      "delivery": false,
+      "model": false,
+      "one_lease_per_subject": true,
+      "oracle": false,
+      "peer_own_advice_read_back": true,
+      "prepared_slot_cleared": true,
+      "replay": false,
+      "scope": "TWO_SYNTHETIC_L06_SUBJECTS_SAME_DEV_STORE",
+      "source_reopened": false,
+      "stopped_advice_or_receipt_present": false
+    }
+  },
+  "source_git_blobs": {
+    "jarvis/authorized_advice_wake.py": "dca6907e75d44fb6187552510922e047c520ae0e",
+    "jarvis/authorized_documents.py": "af2cb1c4c285cd7ffd3d5659173fecc6153264cb",
+    "jarvis/authorized_advice_readback.py": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+    "jarvis/core.py": "b61ec5e8df9a3189d8d0209a041268cc4aa8511e",
+    "jarvis/supervisor.py": "d7e3db73c760844b0507a94a6c3f17f9e8f3b6ed",
+    "dev/m04/two_project_advice_schedule_fixture.py": "9b59c7e12d3f94f20d36ebaa4c40e6419ffe853d",
+    "dev/m04/bound_tool_advice_fixture.py": "575aa8107650532cc14f9034e666da11a51bfc5d",
+    "dev/m04/bound_tool_advice.py": "1b545de16901b32c5cdf0b48dc924f34706b2a89",
+    "dev/m04/git_document_fixture.py": "58ad1792aeaa8ad4ee4e6cf48fe416d250857e3c",
+    "tests/test_m03_authorized_advice_wake.py": "0b3b9f7c27321c61862962db7ea5ce1b8a74d7cd",
+    "tests/test_m03_authorized_documents.py": "535249382ab614edf4b49a1552da1b0fc52a3e79"
+  }
+}
