@@ -137,14 +137,16 @@ class BeforeApply(WirePeerObservation):
             elif any(x["NodeID"] == self.phone_id and x.get("Key") not in (None, self.phone[1]) for x in patches):
                 self.identity_conflicts += 1
 
-    def read_private_pipe(self, fd):
+    def read_private_pipe(self, fd, *, timeout_s=10):
         """Anonymous FIFO only. No raw output or exception; bounded time and memory."""
         try:
             if (not stat.S_ISFIFO(os.fstat(fd).st_mode)
                     or not re.fullmatch(r"pipe:\[\d+\]", os.readlink(f"/proc/self/fd/{fd}"))):
                 raise ValueError("not a private pipe")
             line, overlong, total = bytearray(), False, 0
-            deadline = time.monotonic() + 10  # Offline fixture only, not a live wait policy.
+            if type(timeout_s) not in (int, float) or not 0 < timeout_s <= 10:
+                raise ValueError("unsupported fixture capture window")
+            deadline = time.monotonic() + timeout_s  # Fixture only, not a live wait policy.
             while total < MAX_STREAM:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0 or not select.select([fd], [], [], remaining)[0]:
@@ -186,7 +188,7 @@ def close_witness():
 
 
 def compare_dry(fd, *, original, original_prefs, candidate, candidate_prefs, netmap, serve,
-                funnel, lock_view, captured_utc, classify_identity):
+                funnel, lock_view, captured_utc, classify_identity, timeout_s=10):
     """Fixture supplies EOF, two local views and the independent pinned M01 classifier."""
     out = close_witness()
     if (obj(original_prefs).get("ShieldsUp") is not True
@@ -199,7 +201,7 @@ def compare_dry(fd, *, original, original_prefs, candidate, candidate_prefs, net
         return out
     try:
         wire = BeforeApply(ref)
-        wire.read_private_pipe(fd)
+        wire.read_private_pipe(fd, timeout_s=timeout_s)
         local = summary(original, original_prefs, candidate, candidate_prefs, netmap, serve, funnel)
         authority = classify_identity(original, candidate, netmap, lock_view, captured_utc)
         cand_self, net_self = obj(candidate.get("Self")), obj(netmap.get("SelfNode"))
