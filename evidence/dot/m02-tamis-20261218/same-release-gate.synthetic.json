@@ -1,0 +1,32 @@
+{
+  "schema": "JARVIS-M02-TAMIS-SAME-GATE/1",
+  "scope": "shape-only, no native call or expected answer opening",
+  "pair_terminal": "66723fa7fac229bcbc32ce17277268d60df2f997",
+  "gate_code": "f14f05c30d2f70c36c19e24286c3005acf787bda",
+  "arms": {
+    "grouped_baseline": {
+      "gate_status": "OPEN_PLAN_BLOCKED",
+      "errors": [
+        "BRANCH_DOES_NOT_CITE_ITS_OWN_CONDITION"
+      ],
+      "plan_formally_admitted": false,
+      "delivery": false,
+      "quality_scored": false,
+      "authority_granted": false
+    },
+    "branch_anchor_candidate": {
+      "gate_status": "OPEN_PLAN_BLOCKED",
+      "errors": [
+        "RECOMMENDATIONS_NOT_DISTINCT_ADMITTED_ADVICE"
+      ],
+      "plan_formally_admitted": false,
+      "delivery": false,
+      "quality_scored": false,
+      "authority_granted": false
+    }
+  },
+  "native_model_calls": 0,
+  "expected_opened": false,
+  "authority_granted": false,
+  "score": null
+}
