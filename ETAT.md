@@ -3,6 +3,13 @@
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
 
+### M02 — compatibilité conseil/preuve et remise du 18 décembre (branche DEV M02)
+
+- [ORBE indépendant](https://github.com/fahimahmedb/JARVIS/blob/8ab256054858e05f3cabddcae15b6306375cd940/dev/m06/holdout/ORBE-INDEPENDENT-RESULT.md) : à propositions et citations immuables, 7 compatibles conservées et 7 non étayées masquées. Ne qualifie que le contrôle sur constats typés ; ni jugement Qwen, ni provenance inhérente, ni remise.
+- [Consommation du même reçu signé DEV](https://github.com/fahimahmedb/JARVIS/blob/5420ad159eb6922e14be946ce7758d63509c5445/evidence/dot/m02-orbe-20261218/pin-backed-signed-handoff.synthetic.json) : deux tests archivés pinés de sens opposé de l’unique question → aucun avis ; SHA source manquant → aucun fait M02 malgré les renvois publics. Un seul bail par fixture, aucun relancement de lecture, ni déploiement. L’activation native prime sur les pins éventuellement égaux entre admissions ; cet adaptateur reste dans le verrou de la question.
+- [Prochain discriminant préparé](https://github.com/fahimahmedb/JARVIS/blob/03b50fd307d8442954558221ebb17d37491bac11/dev/m02/evidence_flip_protocol.py) : deux instantanés fictifs qui ne diffèrent que par une preuve ; tester si le premier brut change le conseil pour la bonne branche. Préparation et comparateur seulement, aucun appel Oracle induit, aucun rejeu TAMIS.
+
+
 ### M02 — point du 18 décembre 2026 après TAMIS et QUARTZ (branche DEV M02)
 
 - **Hermes–Qwen ARM :** [TAMIS exécuté](https://github.com/fahimahmedb/JARVIS/blob/476d41f316047bfe980f638a1b3b0bdc1c737a51/dev/m02/BRANCH-EVIDENCE-CHOICE.md) sous autorisation dédiée ; deux bras séquentiels, 234 s puis 236 s, deux POST réussis et un outil mémoire par bras, premier brut archivé et clôture vérifiée pour chacun. [M06](https://github.com/fahimahmedb/JARVIS/blob/dbc815127102da0304957f4f168761f3ecf950ef/dev/m06/holdout/TAMIS-INDEPENDENT-RESULT.md) : le candidat reconnaît le bon contrôle et les deux bons renvois, mais répète un conseil contredit par l’une de ses preuves. Deux avis refusés, aucun raccord du brut ni déploiement. C2 reste NON_EXECUTED/STOP. Aucune action Owner restante pour ce lot.
