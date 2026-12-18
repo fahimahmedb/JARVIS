@@ -6,7 +6,7 @@ Après reprise, même reçu documentaire `7290a188…` relu octet pour octet apr
 
 | Lieu de la coupure | Point de reprise | Reçu documentaire | Avis |
 | --- | --- | --- | --- |
-| Réservation commité, aucun calcul expédié (M06) | 0 | Même reçu relu | Aucun, pas de rejeu |
+| Réservation commitée, aucun calcul expédié (M06) | 0 | Même reçu relu | Aucun, pas de rejeu |
 | Réponse vérifiée mais résultat non commité ([M03](https://github.com/fahimahmedb/JARVIS/blob/52a091f5bddb10ffca47ab22374a8bb431135e2f/dev/m03/evidence/proposal-controller-restart.synthetic.json)) | 0 | Même empreinte, autre admission | Aucun, pas de rejeu |
 | Résultat vérifié et commité, avant remise ([M03](https://github.com/fahimahmedb/JARVIS/blob/52a091f5bddb10ffca47ab22374a8bb431135e2f/dev/m03/evidence/proposal-checkpoint-restart.synthetic.json)) | 1 | Même empreinte, autre admission | Relecture sous droit courant ; STOP→RESUME ne l'autorise pas de nouveau |
 
