@@ -1,0 +1,37 @@
+{
+  "delivery_changed": false,
+  "different_signed_admissions": true,
+  "first": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": true,
+    "one_document_attempt": true,
+    "private_test_source_pins": 2,
+    "public_archival_refs": 2,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "identical_private_source_records": true,
+  "model_used": false,
+  "prior_signed_question_refused": true,
+  "scope": "SYNTHETIC_L06_TEXTUAL_DEV_ONLY",
+  "second": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": true,
+    "one_document_attempt": true,
+    "private_test_source_pins": 2,
+    "public_archival_refs": 2,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "service_used": false,
+  "source_execution_inferred": false,
+  "source_record_not_an_activation_or_grant": true,
+  "test_exit_code": 0,
+  "test_blob": "c11df89c79987898a3194b0eeeb77a0dc40cae7b",
+  "native_assembly_commit": "453fdbc1b98caa1ebf153a67b7f0eef4632dda23",
+  "unchanged_candidate_blob": "f72a50b21d378f9d1700b2ded5fe427b313dd362"
+}
