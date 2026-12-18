@@ -1,0 +1,1 @@
+{"scope": "POST_REVEAL_STATIC_COUNTER_ATTRIBUTION", "static_paths_match": 8, "root_test": "a1", "child_for_0": "a2", "child_for_1": "a3", "leaf_labels": {"0": "L", "1": "R"}, "units_per_path": 4, "reads_per_path": 2, "selectors_executed": 0, "model_calls": 0, "benchmark": false}
