@@ -3,6 +3,13 @@
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
 
+### M02 — point du 18 décembre 2026 après TAMIS et QUARTZ (branche DEV M02)
+
+- **Hermes–Qwen ARM :** [TAMIS exécuté](https://github.com/fahimahmedb/JARVIS/blob/476d41f316047bfe980f638a1b3b0bdc1c737a51/dev/m02/BRANCH-EVIDENCE-CHOICE.md) sous autorisation dédiée ; deux bras séquentiels, 234 s puis 236 s, deux POST réussis et un outil mémoire par bras, premier brut archivé et clôture vérifiée pour chacun. [M06](https://github.com/fahimahmedb/JARVIS/blob/dbc815127102da0304957f4f168761f3ecf950ef/dev/m06/holdout/TAMIS-INDEPENDENT-RESULT.md) : le candidat reconnaît le bon contrôle et les deux bons renvois, mais répète un conseil contredit par l’une de ses preuves. Deux avis refusés, aucun raccord du brut ni déploiement. C2 reste NON_EXECUTED/STOP. Aucune action Owner restante pour ce lot.
+- **Choix de la lecture :** [QUARTZ](https://github.com/fahimahmedb/JARVIS/blob/b7335e05ba87977db2fdfcff303fba4f4181d5e2/dev/m02/ASTRA-READ-ABLATION.md) : 8/8 certificats au lieu de 0/8 sur les huit mondes d’une même table, deux lectures chacun, 4 unités contre 3 ; un arbre simple reproduit ce chemin après révélation. Gain imputable à l’anticipation, pas à une supériorité propre d’Astra, à Qwen ou à la livraison.
+- **Suite pour les consommateurs :** conserver la relecture M03/M04 du même reçu et l’avis vérifié ou l’abstention. Un nouveau test de jugement doit distinguer recommandation compatible et contredite par le fait déjà admis ; ne pas relancer TAMIS comme inédit ni l’utiliser comme preuve iPhone.
+
+
 ### Réconciliation opérationnelle ciblée — 15 décembre 2026, 14 h 51 CET (coupure des observations)
 
 Actualisation de coordination sur base main `b6efae1fdc6cbc9824930b95c6a68a7d07e8cc13`, ETAT antérieur `806cb0f49b31d36d5599e2008eac6e57438f74d5`. Les entrées historiques suivantes sont conservées dans leur périmètre et leur date ; pour les sujets ci-dessous, le présent delta prévaut sur un statut historique contradictoire. Réconciliation ciblée pour M04-T03, sans prétention de fraîcheur permanente ni de qualification globale. Les références aux commentaires sont des reçus, non un second canon. Aucun résultat de test nouveau revendiqué par cette actualisation.
