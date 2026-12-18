@@ -418,7 +418,7 @@ class AuthorizedDocuments:
             return "DOCUMENT_APPROVAL_REFUSED_BEFORE_CLAIM"
         return None  # check_wire also rechecks time after signature verification
 
-    def _pending_size_check(self, store):
+    def _pending_size_check(self, store, schedule=None):
         # Account for a changed limit/cache after admission/reopen. An
         # expired or untrusted persisted grant doesn't even enter the size
         # inspector. Store.claim repeats current authority under its lock.
@@ -449,6 +449,8 @@ class AuthorizedDocuments:
             if (current is None or store.provenance(self.task_id) != origin
                     or not self._is_original_audience(origin)):
                 return None
+            if schedule is not None:
+                schedule._assert_selected_locked(store, self)
             if current["generation"] != 0 or current["attempts"] != 0:
                 raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
             # Authority has priority over configuration errors before a lease.
@@ -456,14 +458,17 @@ class AuthorizedDocuments:
                 reason = "DOCUMENT_APPROVAL_EXPIRED_BEFORE_CLAIM"
             return store._terminal(current, "BLOCK", reason)
 
-    def cycle(self, store, approval=None):
+    def cycle(self, store, approval=None, *, _schedule=None):
+        if _schedule is not None and (type(_schedule) is not AuthorizedDocumentSchedule or approval is not None):
+            raise Refusal("DOCUMENT_ROUTE_CONFLICT")
         self.assert_store(store)
         admission = ({"status": "NO_NEW_REQUEST"} if approval is None else self.admit(store, approval))
-        size_block = (None if admission["status"] == "PENDING" else self._pending_size_check(store))
+        size_block = (None if admission["status"] == "PENDING" else self._pending_size_check(store, _schedule))
         if size_block is not None:
             return dict(admission=admission, execution=size_block)
         lease = store.claim(LEASE_OWNER, available=("local",),
-                            allowed_projects=(self.project,), _authorized_documents=self)
+                            allowed_projects=(self.project,), _authorized_documents=self,
+                            _authorized_schedule=_schedule)
         if type(lease) is DocumentClaimBlock:
             return dict(admission=admission, execution=lease.execution)
         if lease is None:
@@ -567,3 +572,86 @@ class AuthorizedDocuments:
         except BaseException:
             store.db.execute("ROLLBACK")
             raise
+
+
+class _DocumentScheduleChanged(Refusal):
+    """The selected request changed before a writer could claim or refuse it."""
+
+
+class AuthorizedDocumentSchedule:
+    """One wake through a bounded set of configured, individually signed requests.
+
+    This is trusted DEV worker configuration, never a request from a client.
+    It has no admission/recipient API and doesn't supply a grant. Selection and
+    expiry use the same Store; native claim still checks the exact controller.
+    """
+    def __init__(self, controllers):
+        if (type(controllers) is not tuple or not 1 <= len(controllers) <= 10
+                or any(type(ctrl) is not AuthorizedDocuments for ctrl in controllers)
+                or len({ctrl.task_id for ctrl in controllers}) != len(controllers)):
+            raise Refusal("DOCUMENT_SCHEDULE_CONFIG_INVALID")
+        self._controllers = {ctrl.task_id: ctrl for ctrl in controllers}
+
+    def _lane(self):
+        ids = tuple(self._controllers)
+        return ("t.op=? AND t.capability='local' AND t.id IN ("+",".join("?" for _ in ids)+")",
+                (OP, *ids))
+
+    def _bound_runtime(self, store, row):
+        ctrl = self._controllers[row["id"]]
+        origin = store.provenance(row["id"])
+        validate_row(row, origin)
+        if (row["project"] == ctrl.project and row["source_sha"] == ctrl.request_sha256
+                and ctrl._is_original_audience(origin)):
+            return ctrl
+        return None
+
+    def _head_locked(self, store):
+        if not store.db.in_transaction or not store._scope_tx_active:
+            raise Refusal("DOCUMENT_SCHEDULE_REQUIRES_WRITER")
+        where, args = self._lane()
+        for row in store._fair_pending(where, args):
+            ctrl = self._bound_runtime(store, row)
+            if ctrl is not None:
+                return ctrl
+        return None
+
+    def _assert_selected_locked(self, store, runtime):
+        if self._head_locked(store) is not runtime:
+            raise _DocumentScheduleChanged("DOCUMENT_SCHEDULE_SELECTION_CHANGED")
+
+    def _reap_locked(self, store):
+        if not store.db.in_transaction or not store._scope_tx_active:
+            raise Refusal("DOCUMENT_SCHEDULE_REQUIRES_WRITER")
+        where, args = self._lane()
+        expired = store.db.execute("SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id "
+            "WHERE t.status='LEASED' AND p.stopped=0 AND t.lease_until<=? AND "+where,
+            (time.time(), *args)).fetchall()
+        for row in expired:
+            ctrl = self._bound_runtime(store, row)
+            if ctrl is not None:
+                ctrl.assert_store(store)
+                store._quarantine_authorized_document(row)
+
+    def cycle(self, store):
+        admission = {"status": "NO_NEW_REQUEST"}
+        # Reject foreign DB configurations before any maintenance/claim,
+        # including a foreign controller that wouldn't win this wake.
+        for ctrl in self._controllers.values():
+            ctrl.assert_store(store)
+        # Another process may commit during the selected request's metadata
+        # preflight. Compare under the claim transaction and bound retries.
+        for _ in range(max(2, len(self._controllers))):
+            with store.tx():
+                if store.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
+                    return dict(admission=admission, execution={"status":"STOP"})
+                self._reap_locked(store)
+                selected = self._head_locked(store)
+            if selected is None:
+                return dict(admission=admission, execution={"status":"IDLE_NO_ADMISSIBLE_WORK"})
+            try:
+                return selected.cycle(store, _schedule=self)
+            except _DocumentScheduleChanged:
+                continue
+        return dict(admission=admission, execution={"status":"IDLE_NO_ADMISSIBLE_WORK",
+                                                     "reason":"DOCUMENT_SCHEDULE_CONTENDED"})

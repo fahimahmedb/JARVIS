@@ -437,9 +437,23 @@ class Store:
         return self._terminal({"id": row["id"], "generation": row["generation"]+1},
                               "BLOCK", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY")
 
+    def _fair_pending(self, where, args, *, first_only=False):
+        # Shared selector; caller supplies only its trusted in-process lane.
+        # The project's service turn is updated only by the committed claim.
+        return self.db.execute("""
+                SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
+                WHERE t.status='PENDING' AND p.stopped=0
+                  AND COALESCE(t.reason,'') != 'STOP_REVOKED' AND """+where+"""
+                ORDER BY p.last_served ASC,t.priority DESC,t.id ASC"""
+                + (" LIMIT 1" if first_only else ""), args)
+
     def claim(self, owner, seconds=30.0, available=("local",), *, now=None, allowed_projects=None,
               _required_task_id=None, _fixture_attempt=None, _fixture_queue_sha256=None, _require_queued=False,
-              _authorized_documents=None):
+              _authorized_documents=None, _authorized_schedule=None):
+        if _authorized_schedule is not None:
+            from .authorized_documents import AuthorizedDocumentSchedule
+            if type(_authorized_schedule) is not AuthorizedDocumentSchedule or _authorized_documents is None:
+                raise Refusal("DOCUMENT_ROUTE_CONFLICT")
         if _authorized_documents is not None:
             from .authorized_documents import AuthorizedDocuments, LEASE_OWNER
             if (type(_authorized_documents) is not AuthorizedDocuments or owner != LEASE_OWNER
@@ -481,6 +495,8 @@ class Store:
             now = time.time() if now is None else now
             if self.db.execute("SELECT stopped FROM control WHERE id=1").fetchone()[0]:
                 return None
+            if _authorized_schedule is not None:
+                _authorized_schedule._assert_selected_locked(self, _authorized_documents)
             held = self._fixture_catalog()
             local_exclusion = " AND project NOT IN (" + ",".join("?" for _ in held) + ")" if held else ""
             # Generic polling cannot reap or repurpose controlled work.
@@ -543,12 +559,8 @@ class Store:
             if _authorized_documents is not None:
                 queue_where = "(t.op=? AND t.id=? AND t.source_sha=?)"
                 queue_args = (_AUTH_DOC_OP, _authorized_documents.task_id, _authorized_documents.request_sha256)
-            row = self.db.execute("""
-                SELECT t.* FROM tasks t JOIN projects p ON t.project=p.id
-WHERE t.status='PENDING' AND p.stopped=0
-                  AND COALESCE(t.reason,'') != 'STOP_REVOKED'
-            """+selection_where+" AND "+queue_where+" ORDER BY p.last_served ASC,t.priority DESC,t.id ASC LIMIT 1",
-                                  selection_args+queue_args).fetchone()
+            row = self._fair_pending(queue_where + selection_where,
+                                     queue_args + selection_args, first_only=True).fetchone()
             # This is compare-and-claim, not an override of the fair selector.
             # Refusal rolls back any expiry/park work from this attempt.
             if _required_task_id is not None and (row is None or row["id"] != _required_task_id):
