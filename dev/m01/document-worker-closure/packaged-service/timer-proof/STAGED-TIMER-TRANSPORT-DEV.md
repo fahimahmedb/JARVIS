@@ -1,0 +1,7 @@
+# M01 · éviter le faux départ au transfert de la capsule
+
+Lors du [pilote du 18 décembre](CORRECTED-ORACLE-TIMER-20261218.md), la première préparation du transfert a échoué avant tout lanceur : le décodeur base64 a reçu plusieurs fichiers séparés au lieu d’un flux. La commande a été corrigée et **un seul** minuteur a ensuite démarré. Le reçu réel reste inchangé.
+
+L’[assembleur DEV](verify_staged_timer_transport.py) prend les cinq fragments nommés du dossier privé, refuse les liens et octets inattendus, assemble en mémoire, vérifie la représentation canonique et exige exactement **116 818 octets** et le SHA-256 de la capsule historique correspondante. Un fichier n’est créé qu’après toutes les vérifications, par création exclusive ; une sortie ancienne n’est jamais écrasée. Il ne consulte pas l’archive, ne la décompresse pas, n’ouvre pas la file et ne lance pas d’unité. Le lanceur et les autres épingles du paquet restent à vérifier séparément suivant le scénario admis.
+
+Le [test](test_verify_staged_timer_transport.py) prend en argument une copie locale de la capsule synthétique exacte déjà assemblée à partir des sources épinglées ; cette capsule n’est pas republiée. **11 assertions**, dont ordre changé, caractères invalides, fragment court, dossier trop ouvert, liens et destination existante. Le mode de la fixture négative est fixé explicitement pour que le umask ne neutralise pas le test. Aucune connexion Oracle, sélection de créneau, décompression ou exécution d’unité dans ce lot. [Reçu du test](staged-timer-transport-dev-receipt.json).
