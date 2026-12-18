@@ -1,0 +1,17 @@
+{
+  "delivery": false,
+  "model": false,
+  "native_receipts": 2,
+  "old_optional_artifact_unchanged": true,
+  "one_lease_per_subject": true,
+  "oracle": false,
+  "peer_keeps_own_advice": true,
+  "replay": false,
+  "same_native_receipt_available_without_advice": true,
+  "scope": "TWO_SYNTHETIC_L06_SUBJECTS_SAME_DEV_STORE",
+  "source_reopened": false,
+  "fixture_exit_code": 0,
+  "fixture_git_blob": "eb6b87e9177b46c5a94153b9543d34e4850bec3d",
+  "unchanged_advice_wake_git_blob": "dca6907e75d44fb6187552510922e047c520ae0e",
+  "m03_native_alternative_base": "8090572a9d7f7f0e52e3ca686df2f7e46fd30499"
+}
