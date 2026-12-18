@@ -28,12 +28,23 @@ def need(condition):
 
 
 def for_decision(admitted, native_recheck, *, requested_tools, may_release):
-    """Run inside the current native readback fence; never use JSON from the browser.
+    """Run inside the current native readback fence; never use JSON from the browser."""
+    return _project(admitted,native_recheck,requested_tools=requested_tools,may_release=may_release,
+                    tests_only=False)
 
-    The receiving server supplies the exact readback and authorized tool slice.
-    Local references leave no Git, lease, receipt, execution or line-content
-    identity. The optional packet is not a UI format or a grant to run anything.
+
+def archived_tests_for_tool(admitted, native_recheck, *, tool, may_release):
+    """An archive-only private consumer requests just the test facts.
+
+    Do not use this as a full documentary view. Omitted plan/delivery
+    references aren't resolved or represented as evidence by this result.
     """
+    packet=_project(admitted,native_recheck,requested_tools=(tool,),may_release=may_release,
+                    tests_only=True)
+    return None if packet is None else packet["tools"][0]["archived_tests"]
+
+
+def _project(admitted, native_recheck, *, requested_tools, may_release, tests_only):
     need(type(admitted) is AdviceReadback and type(native_recheck) is dict and native_recheck.keys()==NATIVE_KEYS
          and native_recheck.get("status")=="VERIFIED_DOCUMENT_RESULT_AVAILABLE"
          and canonical(admitted.readback)==canonical(native_recheck) and active(may_release))
@@ -57,18 +68,24 @@ def for_decision(admitted, native_recheck, *, requested_tools, may_release):
         table[row["outil"]]=row
     used=set()
 
-    def claim(tool,stage,points_to,expected):
+    def reserve(points_to):
         need(type(points_to) is dict and points_to.keys()=={"source","ligne"}
              and type(points_to["source"]) is str and re.fullmatch(r"E0[1-4]",points_to["source"])
              and type(points_to["ligne"]) is int and 1<=points_to["ligne"]<=99999)
         coord=(points_to["source"],points_to["ligne"])
         need(coord not in used and len(used)<MAX_REFS)
         used.add(coord)
+        return coord
+
+    def lookup(tool,stage,points_to,coord,expected):
         found=admitted.resolve(*coord)
         need(type(found) is dict and found.keys()=={"perimetre","repere","outil","etape","constat"}
              and found["perimetre"]==SCOPE and found["repere"]==points_to and found["outil"]==tool
              and found["etape"]==stage and type(found["constat"]) is str and found["constat"] in expected)
         return dict(ref=dict(points_to),stage=stage,constat=found["constat"])
+
+    def claim(tool,stage,points_to,expected):
+        return lookup(tool,stage,points_to,reserve(points_to),expected)
 
     facts=[]
     for tool in requested_tools:
@@ -81,15 +98,24 @@ def for_decision(admitted, native_recheck, *, requested_tools, may_release):
              and delivery.keys()=={"etat","source"} and type(test) is dict
              and test.keys()=={"etat","sources","preuves_distinctes"} and type(test["etat"]) is str
              and type(test["sources"]) is list)
-        proof=claim(tool,"PLAN",requirement["source"],{"SPECIFIE"})
+        plan_coord=reserve(requirement["source"])
+        proof=None
+        if not tests_only:
+            proof=lookup(tool,"PLAN",requirement["source"],plan_coord,{"SPECIFIE"})
+        shipment=None
         if delivery["etat"]=="DECLAREE":
-            shipment=claim(tool,"DELIVERY",delivery["source"],{"DECLARATION_DU_LOT"})
+            delivery_coord=reserve(delivery["source"])
+            if not tests_only:
+                shipment=lookup(tool,"DELIVERY",delivery["source"],delivery_coord,{"DECLARATION_DU_LOT"})
         else:
             need(delivery["etat"]=="NON_ETABLIE" and delivery["source"] is None)
-            shipment=None
         status,n,refs=(test[k] for k in ("etat","preuves_distinctes","sources"))
         if status==MISSING:
             need(type(n) is int and n==0 and not refs)
+            if tests_only:
+                # With no TEST anchor, still exercise the live resolver
+                # once rather than deriving freshness from a saved packet.
+                lookup(tool,"PLAN",requirement["source"],plan_coord,{"SPECIFIE"})
             checked=[]
         elif status==IDENTITY:
             need(n is None and 2<=len(refs)<=MAX_REFS)
