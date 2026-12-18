@@ -1,7 +1,10 @@
 """Existing signed Store and an unrelated signed continuation. No model or notice."""
 import dataclasses
 import json
+import os
+from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -11,9 +14,39 @@ from unittest.mock import patch
 from jarvis.authorized_documents import (
     LEASE_OWNER, _ALTERNATIVE_EVENT, admit_document_alternative, capture_document_alternative_basis,
 )
-from jarvis.core import Store, Refusal, canonical
+from jarvis.core import Store, Refusal, canonical, digest
 from tests import test_m03_authorized_schedule as fixture
 from tests.test_m03_authorized_schedule import A, B, controller, lease_ids, row
+
+
+def _crash_alternative_admission(root, where):
+    fixture_wire=root/"fresh-alternative-test-input.json"
+    values=json.loads(fixture_wire.read_bytes())
+    # Only a one-use signed envelope, no private signer is copied to this child.
+    first=controller(root,A,values["blocked"])
+    second=controller(root,B,values["independent"])
+    wire=bytes.fromhex(values["wire"])
+    with Store(root/"native.db",root/"fixtures") as store:
+        basis=capture_document_alternative_basis(store,first)
+        if where=="before-commit":
+            event=store.event
+            def kill_before_commit(kind,*args,**kwargs):
+                effect=event(kind,*args,**kwargs)
+                if kind==_ALTERNATIVE_EVENT:
+                    assert store.db.in_transaction
+                    assert row(store,second.task_id)["status"]=="PENDING"
+                    print("LINK_INSERTED_NOT_COMMITTED",flush=True)
+                    os.kill(os.getpid(),signal.SIGKILL)
+                return effect
+            store.event=kill_before_commit
+            admit_document_alternative(store,second,wire,basis)
+            raise AssertionError("child did not reach transaction boundary")
+        if where=="after-commit":
+            admitted=admit_document_alternative(store,second,wire,basis)
+            assert admitted["status"]=="PENDING" and not store.db.in_transaction
+            print("LINK_AND_ADMISSION_COMMITTED_NO_ACK",flush=True)
+            os.kill(os.getpid(),signal.SIGKILL)
+        raise AssertionError(where)
 
 
 class AlternativeTest(unittest.TestCase):
@@ -163,6 +196,58 @@ class AlternativeTest(unittest.TestCase):
             self.assert_no_alternative(store,second)
             self.assertEqual(lease_ids(store),[first.task_id])
 
+    def _after_admission_sigkill(self, where):
+        s=self.case
+        with Store(s.path,s.fixtures) as store:
+            first,second,wire,req=self.setup_alternative(store)
+            first_state=row(store,first.task_id)
+            self.assert_no_alternative(store,second)
+            after=s.wire("read",B,req)
+        packed=s.root/"fresh-alternative-test-input.json"
+        packed.write_text(canonical(dict(blocked=s.request(A,"request-a"),independent=req,wire=wire.hex())))
+        packed.chmod(0o600)
+        shutil.rmtree(s.private)
+        proc=subprocess.run([sys.executable,"-B","-m","tests.test_m03_document_alternative",
+                             "--crash-admission",str(s.root),where],cwd=fixture.HERE,start_new_session=True,
+                            stdin=subprocess.DEVNULL,capture_output=True,timeout=25,text=True)
+        self.assertEqual(proc.returncode,-signal.SIGKILL,proc.stderr)
+        packed.unlink()
+        stage=("LINK_INSERTED_NOT_COMMITTED" if where=="before-commit"
+               else "LINK_AND_ADMISSION_COMMITTED_NO_ACK")
+        self.assertEqual(proc.stdout.strip(),stage)
+        with Store(s.path,s.fixtures) as reopened:
+            self.assertEqual(row(reopened,first.task_id),first_state)
+            self.assertEqual(lease_ids(reopened),[first.task_id])
+            basis=capture_document_alternative_basis(reopened,first)
+            if where=="before-commit":
+                self.assert_no_alternative(reopened,second)
+                self.assertEqual(s.walk(reopened,first,second)["status"],"IDLE_NO_ADMISSIBLE_WORK")
+                expected="PENDING"
+            else:
+                self.assertEqual(row(reopened,second.task_id)["status"],"PENDING")
+                expected="NO_CHANGE_REQUIRED"
+            # An independently submitted, still-valid owner wire, never an
+            # automatic retry from the previous effect or from the worker.
+            self.assertEqual(admit_document_alternative(reopened,second,wire,basis)["status"],expected)
+            self.assertEqual(s.walk(reopened,first,second)["task_id"],second.task_id)
+            self.assertEqual(s.walk(reopened,first,second)["status"],"IDLE_NO_ADMISSIBLE_WORK")
+            self.assertEqual(row(reopened,first.task_id),first_state)
+            self.assertEqual(lease_ids(reopened),[first.task_id,second.task_id])
+            self.assertEqual(reopened.db.execute("SELECT COUNT(*) FROM events WHERE kind=?",
+                                                 (_ALTERNATIVE_EVENT,)).fetchone()[0],1)
+            rec=second.read_result(reopened,after)
+            origin_sha=digest(canonical(reopened.provenance(second.task_id)).encode())
+            return dict(boundary=stage,sigkill=True,continued_with_owner_wire=expected,
+                        blocked_attempts=1,alternative_attempts=1,context_links=1,
+                        alternative_origin_sha256=origin_sha,
+                        alternative_receipt_sha256=rec["receipt_sha256"],live_service=False)
+
+    def test_real_admission_writer_crash_before_commit_leaves_no_task_or_link(self):
+        self._after_admission_sigkill("before-commit")
+
+    def test_real_admission_writer_crash_after_commit_lost_ack_leaves_one_task_and_link(self):
+        self._after_admission_sigkill("after-commit")
+
     def test_only_ambiguous_block_is_a_basis(self):
         s=self.case
         with Store(s.path,s.fixtures) as store:
@@ -186,11 +271,18 @@ class AlternativeTest(unittest.TestCase):
 
 
 if __name__=="__main__":
-    if sys.argv[1:]==["--receipt"]:
+    if len(sys.argv)==4 and sys.argv[1]=="--crash-admission":
+        _crash_alternative_admission(Path(sys.argv[2]),sys.argv[3])
+    elif sys.argv[1:] in (["--receipt"],["--crash-receipt-before"],["--crash-receipt-after"]):
         case=AlternativeTest()
         try:
             case.setUp()
-            print(canonical(case.detached_alternative_proof()))
+            if sys.argv[1]=="--receipt":
+                proof=case.detached_alternative_proof()
+            else:
+                boundary="before-commit" if sys.argv[1]=="--crash-receipt-before" else "after-commit"
+                proof=case._after_admission_sigkill(boundary)
+            print(canonical(proof))
         finally:
             case.doCleanups()
     else:

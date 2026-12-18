@@ -13,3 +13,12 @@ La PR #99 est encore un brouillon sur un autre flux : son transport GPT-OSS et s
 Tests ciblés : `python3 -B -m unittest -q tests.test_m03_document_alternative tests.test_m03_authorized_schedule`. Reçu reproductible : `python3 -B -m tests.test_m03_document_alternative --receipt`. Bloc partagé testé aussi avec la suite d'admission et de reprise. Prochain consommateur : revue indépendante M06 du lien entre le contexte ambigu et la nouvelle tâche, pas une notification utilisateur ni un canal de livraison.
 
 Ni Oracle, ni M05/iPhone, ni permission, ni travaux réels, ni modèle, ni dépense. Aucune mise en service ou action propriétaire.
+
+## Perte réelle du processus d'admission
+
+Deux exécutions locales séparées tuent réellement le producteur au même bord atomique. A reste inconnue, une tentative, sans rejeu dans les deux cas.
+
+- [Avant COMMIT](evidence/document-alternative-crash-before.synthetic.json) : le processus a inséré tâche et lien dans sa transaction, puis reçoit SIGKILL. Après réouverture, ni tâche B ni lien, et une veille sans nouvelle demande ne fait rien. Une nouvelle soumission explicite du wire propriétaire encore valide est nécessaire ; elle crée alors exactement une tâche.
+- [Après COMMIT, avant réponse d'admission](evidence/document-alternative-crash-after.synthetic.json) : même SIGKILL mais B et le lien survivent. Présenter de nouveau le wire explicitement renvoie `NO_CHANGE_REQUIRED`, sans deuxième admission. Un seul bail B et un seul reçu relu. Deux admissions distinctes ont la même empreinte du résultat documentaire déterministe ; leurs empreintes d'origine diffèrent.
+
+Ces cas ne répètent pas la mort du lecteur ou celle du contrôleur de proposition : c'est l'auteur de l'admission qui disparaît et aucune remise n'est commencée. Reçus : remplacer `--receipt` par `--crash-receipt-before` ou `--crash-receipt-after`. Aucun droit ou automatisme de réémission ajouté.
