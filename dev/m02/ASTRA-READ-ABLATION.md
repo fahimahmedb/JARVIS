@@ -14,3 +14,13 @@ M02, reprise du comité du 18 décembre. [Mandat](https://github.com/fahimahmedb
 **Faisabilité auteur, non indépendante.** Dix contrôles (dont mauvais pin, STOP tardif, réserve, valeur inexacte/inconnue, zéro lecture si déjà tranché). Sur mon exemple fabriqué pour vérifier l'interface, le bras local dépense ses deux unités sur un indice qui laisse deux hypothèses métier. Astra lit deux indices, au même coût, et décide correctement pour ce scénario. Un autre résultat du premier indice l'arrête à une seule unité. Cela prouve que les deux bras peuvent réellement différer, pas que le gain se reproduit. Aucun accès hôte, nouveau modèle, modification C2, Quant, iPhone ou service. À ne pas assembler dans une voie réelle avant une preuve consommateur propre.
 
 **Séparation native.** TAMIS est le lot expressément autorisé à part pour deux bras non-admin sur Oracle ARM. Connecteur ordinaire actuellement à rétablir avec M01 ; uniquement des octets localement dérivés à ce stade. Ne pas passer par un autre droit, réutiliser un résultat VITRAIL, ni mélanger le futur verdict TAMIS et le gain propre d’Astra.
+
+## Verdict indépendant QUARTZ
+
+[Premières 30 trajectoires](https://github.com/fahimahmedb/JARVIS/blob/aca75daeb7997765c3d022a67812b3d8ff72d36b/evidence/dot/m02-quartz-20261218/first-paired-trajectories.synthetic.json) figées avant [ouverture et notation indépendantes](https://github.com/fahimahmedb/JARVIS/blob/c092751002e1731cfb1e3a5d727ea2ef36028106/dev/m06/holdout/QUARTZ-INDEPENDENT-RESULT.md). Les 15 épisodes appartiennent à quatre tables, pas à quinze missions indépendantes.
+
+- Table adaptative (huit mondes) : le regard à deux coups choisit la première lecture qui détermine laquelle fera foi en second. 8/8 certificats exacts contre 0/8, mêmes deux lectures par épisode et **4 unités contre 3**. La règle fixe s’abstient après deux indices insuffisants ; aucun faux succès.
+- Lecture directe et STOP : mêmes résultats ; aucune remise du résultat sous STOP. La réserve n’est pas dépensée.
+- Ambiguïté robuste avec chemin favorable : le sélecteur prudent s’abstient sans lire alors que la règle locale peut conclure à juste titre dans un cas favorable. Aucune supériorité uniforme.
+
+**Décision DEV :** conserver la profondeur conditionnelle quand le premier indice doit choisir le second et que l’enjeu justifie son coût. Ne pas promouvoir le moteur ni le conseil du modèle à partir de cette étude. Un arbre conditionnel simple pourrait produire le même gain ; le comparer, si retenu, sur d’autres tables et à portes/théorie du coût identiques. Ce lot n’apporte aucune preuve Qwen, F29, R09 ou de niveau ; il ne valide aucun document ni service.
