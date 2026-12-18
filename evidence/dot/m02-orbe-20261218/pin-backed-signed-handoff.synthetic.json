@@ -1,0 +1,76 @@
+{
+  "schema": "JARVIS-M02-PIN-BACKED-SIGNED-HANDOFF/1",
+  "scope": "fictitious DEV only, coordinator retains stop, authorization and release",
+  "model_calls": 0,
+  "oracle_calls": 0,
+  "new_service_routes": 0,
+  "product_release": false,
+  "m02_semantic_consumer": "17bd8426f0fc6114a2c3e84657c4ebdc29893219",
+  "m02_archive_adapter": "27d97352bd5a3499c16ddbf791702a551890e66f",
+  "upstream_verified_source_pins": "284daf8c74ad61fdf9d0b392f25bef0a03e358ba",
+  "native_signed_readback": "453fdbc1b98caa1ebf153a67b7f0eef4632dda23",
+  "source_git_blobs": {
+    "private_test_source_pins": "f72a50b21d378f9d1700b2ded5fe427b313dd362",
+    "private_test_source_pins_fixture": "36a0301a6a58eb64ff2d20e879e0a1ceae52920e",
+    "authorized_advice_readback": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+    "scoped_signed_question": "81db9eb1882a856adfa788f661a2c9829bcabe8d",
+    "test_m03_scoped_signed_question": "7ed8c68851602f23de116458aab9d23793c48082"
+  },
+  "execution": "DEV isolated synthetic temporary state: instrument the first existing private-pin return under the native fence, then consume once; no replacement reader and no second source read",
+  "exit_code": 0,
+  "result": {
+    "model_calls": 0,
+    "oracle_calls": 0,
+    "pin_missing": {
+      "handoff": {
+        "code": "CITATION_NOT_IN_CURRENT_RECEIPT_SCOPE",
+        "did_not_infer_sibling_fact": true,
+        "product_delivery": false,
+        "public_pin_values_disclosed": false,
+        "same_condition_only": true,
+        "typed_archival_count": 0
+      },
+      "upstream_existing_fixture": {
+        "changed_manifest_refused": true,
+        "explicit_source_pin_present": false,
+        "one_document_attempt": true,
+        "private_test_source_pins": 0,
+        "public_archival_refs": 2,
+        "revoked_or_closed_fence_refused": true,
+        "same_signed_readback": true,
+        "sqlite_unchanged": true,
+        "zero_source_reopen": true
+      }
+    },
+    "pinned": {
+      "handoff": {
+        "code": "CURRENT_EVIDENCE_CONFLICTS_ON_BRANCH_PROPERTY",
+        "did_not_infer_sibling_fact": true,
+        "product_delivery": false,
+        "public_pin_values_disclosed": false,
+        "same_condition_only": true,
+        "typed_archival_count": 2
+      },
+      "upstream_existing_fixture": {
+        "changed_manifest_refused": true,
+        "explicit_source_pin_present": true,
+        "one_document_attempt": true,
+        "private_test_source_pins": 2,
+        "public_archival_refs": 2,
+        "revoked_or_closed_fence_refused": true,
+        "same_signed_readback": true,
+        "sqlite_unchanged": true,
+        "zero_source_reopen": true
+      }
+    },
+    "release": false,
+    "scope": "ONE_SIGNED_QUESTION_SYNTHETIC_DEV_ONLY"
+  },
+  "not_proven": [
+    "open output on Oracle",
+    "live use from archived tests",
+    "binding of open branches to an authorized real task",
+    "release after authority has changed",
+    "iPhone delivery"
+  ]
+}
