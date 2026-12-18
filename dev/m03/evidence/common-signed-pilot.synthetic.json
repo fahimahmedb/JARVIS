@@ -1,0 +1,49 @@
+{
+  "archive_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+  "m01_packaging": "f80cf9d55a4edbbbf113a339ff0dbb241540e8ba",
+  "m05_frame_component": "1b097cbb7c378f7c87e6fd2fdc1132bae0b2771c",
+  "no_model_no_route_no_iphone_no_oracle": true,
+  "old_runner_git_blob": "75342e1849f0b83e1c2c772ffe9975ebf099e3e4",
+  "packaged_worker": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090",
+  "private_scratch_removed": true,
+  "producer_worker_recipient_distinct": true,
+  "result": {
+    "attempts": 1,
+    "decision": {
+      "action": "RECONCILE_SOURCE_TEST",
+      "evidence": [
+        {
+          "ligne": 1,
+          "source": "E04"
+        },
+        {
+          "ligne": 2,
+          "source": "E03"
+        }
+      ],
+      "tool": "git.source",
+      "usage": "NON_ETABLI"
+    },
+    "fixture_commit": "58410c055e0432d40f6f85b081948800067c124e",
+    "generation": 1,
+    "independent_bad_recipient_refused": true,
+    "leases": 1,
+    "local_m05_frame_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "matched_companion_sha256": "08e4f2bfd856f553f629e6090896808aae75ccfa57b1b0b22532a2bf61810ccb",
+    "project": "JARVIS",
+    "question_sha256": "3670c04e8e7754c2ee4862485003566bb65d69a194d161a290fcf1a1ae2a7c5f",
+    "questioned_advice_withheld_on_final_recheck": true,
+    "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "request_sha256": "0bef575ae466fdf46ebde0a6ac77ccdfa14d59e9dfc8bd769fd18aa0ad2d39fd",
+    "same_recipient": true,
+    "scope_disabled_without_opt_in": true,
+    "signed_question_explicit": true,
+    "source_removed_before_read": true,
+    "sqlite_unchanged": true,
+    "task_id": "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7",
+    "wall_ms": 1235.036
+  },
+  "schema": "JARVIS-M03-COMMON-SIGNED-PILOT-DEV/1",
+  "scope": "SYNTHETIC_ONLY",
+  "wake_verified": 1
+}

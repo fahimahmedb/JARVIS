@@ -24,6 +24,12 @@ QUESTION_DOMAIN = b"jarvis-m03-fixture-scoped-question/v1\n"
 QUESTION_ACTION = "focus_documentary_advice"
 QUESTION_TTL = 120
 QUESTION_MAX = 2048
+# The already qualified synthetic stock of M01 0.0.5. This is not a
+# fallback for an unversioned textual companion or a server-wide enablement.
+PILOT_REQUEST = "0bef575ae466fdf46ebde0a6ac77ccdfa14d59e9dfc8bd769fd18aa0ad2d39fd"
+PILOT_TASK = "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7"
+PILOT_RECEIPT = "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a"
+PILOT_COMPANION = "08e4f2bfd856f553f629e6090896808aae75ccfa57b1b0b22532a2bf61810ccb"
 
 
 def _current(claims):
@@ -62,13 +68,14 @@ class SignedQuestionBasis:
     _native: AdviceBasis
     _question_sha256: str
     _tool: str
+    _common_marker_pilot: bool
 
 
 def _prepare(controller,view,fence,*,signed_read,current_readback,signed_question,may_release,
-             textual_evidence_request_sha256):
+             textual_evidence_request_sha256,common_marker_pilot):
     if (signed_question is None or type(controller) is not AuthorizedDocuments
             or type(view) is not Store or type(fence) is not Store or view.db is fence.db
-            or not callable(may_release) or textual_evidence_request_sha256 is None
+            or not callable(may_release) or type(common_marker_pilot) is not bool
             or type(signed_read) is not bytes or type(current_readback) is not dict
             or not _hex(current_readback.get("receipt_sha256"),64)):
         raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
@@ -78,9 +85,20 @@ def _prepare(controller,view,fence,*,signed_read,current_readback,signed_questio
                 and fence._scope_tx_cookie is cookie and fence.db.in_transaction and may_release() is True)
     if not alive():
         raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
-    check_textual_advice_scope(controller,textual_evidence_request_sha256)
+    if common_marker_pilot:
+        if (textual_evidence_request_sha256 is not None
+                or controller.project != "JARVIS" or controller.audience != "jarvis-document-dev:worker-1"
+                or controller.task_id != PILOT_TASK or controller.request_sha256 != PILOT_REQUEST
+                or current_readback["receipt_sha256"] != PILOT_RECEIPT):
+            raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
+    else:
+        if textual_evidence_request_sha256 is None:
+            raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
+        check_textual_advice_scope(controller,textual_evidence_request_sha256)
     state = strict_json(controller._request_wire)
     claims = _authorized_question(controller,state,signed_question,signed_read,current_readback)
+    if common_marker_pilot and claims["tool"] != "git.source":
+        raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
     def current():
         return alive() and _current(claims)
     return state, claims, current
@@ -103,7 +121,7 @@ def _project(admitted,claims,current):
 
 
 def view_for_signed_question(controller, view, fence, *, signed_read, current_readback, signed_question,
-                             checkpoint_dir, may_release, textual_evidence_request_sha256):
+                             checkpoint_dir, may_release, textual_evidence_request_sha256,common_marker_pilot=False):
     """Return at most an expurgated view for one explicitly signed question.
 
     All arguments originate at the trusted fixture server, not the browser.
@@ -113,10 +131,12 @@ def view_for_signed_question(controller, view, fence, *, signed_read, current_re
     try:
         state, claims, current = _prepare(controller,view,fence,signed_read=signed_read,
             current_readback=current_readback,signed_question=signed_question,may_release=may_release,
-            textual_evidence_request_sha256=textual_evidence_request_sha256)
+            textual_evidence_request_sha256=textual_evidence_request_sha256,common_marker_pilot=common_marker_pilot)
         admitted = advice_for_current(controller,view,fence,signed_read=signed_read,
             current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
             textual_evidence_request_sha256=textual_evidence_request_sha256)
+        if common_marker_pilot and admitted.version != PILOT_COMPANION:
+            return None
         packet = _project(admitted,claims,current)
         if packet is not None and _finish(controller,view,fence,state=state,claims=claims,current=current,
                 signed_question=signed_question,signed_read=signed_read,verified=admitted.readback):
@@ -127,50 +147,55 @@ def view_for_signed_question(controller, view, fence, *, signed_read, current_re
 
 
 def capture_signed_question_basis(controller,view,fence,*,signed_read,current_readback,signed_question,
-        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision,common_marker_pilot=False):
     """Capture only identity before analysis outside the original transaction."""
     try:
         state, claims, current = _prepare(controller,view,fence,signed_read=signed_read,
             current_readback=current_readback,signed_question=signed_question,may_release=may_release,
-            textual_evidence_request_sha256=textual_evidence_request_sha256)
+            textual_evidence_request_sha256=textual_evidence_request_sha256,common_marker_pilot=common_marker_pilot)
         native = capture_advice_basis(controller,view,fence,signed_read=signed_read,
             current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
             textual_evidence_request_sha256=textual_evidence_request_sha256,
             authority_revision=authority_revision)
+        if native is not None and common_marker_pilot and native._companion != PILOT_COMPANION:
+            return None
         if native is not None and _finish(controller,view,fence,state=state,claims=claims,current=current,
                 signed_question=signed_question,signed_read=signed_read,verified=current_readback):
-            return SignedQuestionBasis(native,digest(signed_question),claims["tool"])
+            return SignedQuestionBasis(native,digest(signed_question),claims["tool"],common_marker_pilot)
         return None
     except (Refusal,ValueError,RuntimeError,TypeError,OSError):
         return None
 
 
 def _resume(basis,controller,view,fence,*,signed_read,current_readback,signed_question,
-        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision,common_marker_pilot):
     if (type(basis) is not SignedQuestionBasis or type(signed_question) is not bytes
             or not 1 <= len(signed_question) <= QUESTION_MAX
-            or digest(signed_question) != basis._question_sha256):
+            or digest(signed_question) != basis._question_sha256
+            or common_marker_pilot is not basis._common_marker_pilot):
         raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
     state, claims, current = _prepare(controller,view,fence,signed_read=signed_read,
         current_readback=current_readback,signed_question=signed_question,may_release=may_release,
-        textual_evidence_request_sha256=textual_evidence_request_sha256)
+        textual_evidence_request_sha256=textual_evidence_request_sha256,common_marker_pilot=common_marker_pilot)
     if claims["tool"] != basis._tool:
         raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
     admitted = revalidate_advice_basis(basis._native,controller,view,fence,signed_read=signed_read,
         current_readback=current_readback,checkpoint_dir=checkpoint_dir,may_release=current,
         textual_evidence_request_sha256=textual_evidence_request_sha256,
         authority_revision=authority_revision)
+    if common_marker_pilot and admitted.version != PILOT_COMPANION:
+        raise Refusal("DOCUMENT_QUESTION_UNAVAILABLE")
     return state, claims, current, admitted
 
 
 def revalidate_signed_question_basis(basis,controller,view,fence,*,signed_read,current_readback,signed_question,
-        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision):
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision,common_marker_pilot=False):
     """Reopen the same question's evidence under a fresh read transaction."""
     try:
         state, claims, current, admitted = _resume(basis,controller,view,fence,signed_read=signed_read,
             current_readback=current_readback,signed_question=signed_question,checkpoint_dir=checkpoint_dir,
             may_release=may_release,textual_evidence_request_sha256=textual_evidence_request_sha256,
-            authority_revision=authority_revision)
+            authority_revision=authority_revision,common_marker_pilot=common_marker_pilot)
         packet = _project(admitted,claims,current)
         if packet is not None and _finish(controller,view,fence,state=state,claims=claims,current=current,
                 signed_question=signed_question,signed_read=signed_read,verified=admitted.readback):
@@ -181,7 +206,7 @@ def revalidate_signed_question_basis(basis,controller,view,fence,*,signed_read,c
 
 
 def check_deferred_scoped_proposal(basis,controller,view,fence,*,signed_read,current_readback,signed_question,
-        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision,proposal):
+        checkpoint_dir,may_release,textual_evidence_request_sha256,authority_revision,proposal,common_marker_pilot=False):
     """Use the existing M02 verifier, never its no-proposal fallback.
 
     Target and citations are governed by the refreshed signed question, not
@@ -196,7 +221,7 @@ def check_deferred_scoped_proposal(basis,controller,view,fence,*,signed_read,cur
         state, claims, current, admitted = _resume(basis,controller,view,fence,signed_read=signed_read,
             current_readback=current_readback,signed_question=signed_question,checkpoint_dir=checkpoint_dir,
             may_release=may_release,textual_evidence_request_sha256=textual_evidence_request_sha256,
-            authority_revision=authority_revision)
+            authority_revision=authority_revision,common_marker_pilot=common_marker_pilot)
         checked = after_authorized_readback(admitted,admitted.readback,tool=claims["tool"],
                                              may_release=current,proposal=proposal)
         if (checked.get("status") != "NON_AUTHORIZING_ADVICE"
