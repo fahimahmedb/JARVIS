@@ -11,6 +11,7 @@ import (
  "os"
  "path/filepath"
  "strings"
+ "syscall"
  "time"
 
  "tailscale.com/feature/buildfeatures"
@@ -68,9 +69,14 @@ func run() result {
      !strings.HasPrefix(os.Args[1],"/tmp/") || !strings.Contains(filepath.Base(os.Args[1]),"m05-"){
    r.Failure="DEV_SCRATCH_REQUIRED";return r
  }
- cfg,err:=os.Stat(os.Args[1])
+ cfg,err:=os.Lstat(os.Args[1])
  if err!=nil||!cfg.IsDir()||cfg.Mode().Perm()!=0700 {
    r.Failure="PRIVATE_SCRATCH_NOT_ESTABLISHED";return r
+ }
+ sys,ok:=cfg.Sys().(*syscall.Stat_t)
+ listing,err:=os.ReadDir(os.Args[1])
+ if !ok||int(sys.Uid)!=os.Geteuid()||err!=nil||len(listing)!=0 {
+   r.Failure="PRIVATE_SCRATCH_NOT_FRESH_OR_OWNED";return r
  }
  // No token inherited from a harness/operator shell. The probe never requests login.
  os.Unsetenv("TS_AUTHKEY")
@@ -97,10 +103,14 @@ func run() result {
  st,err:=c.Status(ctx)
  if err==nil && st!=nil {
    r.Closed=(st.BackendState=="NeedsLogin" || st.BackendState=="Stopped" || st.BackendState=="NoState")
-   r.Closed=r.Closed && len(st.TailscaleIPs)==0&&st.CurrentTailnet==nil&&len(st.Peer)==0
+   r.Closed=r.Closed && len(st.TailscaleIPs)==0&&st.CurrentTailnet==nil&&len(st.Peer)==0&&st.AuthURL==""
  }
- good,err:=noInetListeners()
- r.NoInetListeners=err==nil&&good
+ r.NoInetListeners=true
+ for i:=0;i<4;i++ {
+   good,err:=noInetListeners()
+   if err!=nil||!good {r.NoInetListeners=false;break}
+   time.Sleep(80*time.Millisecond)
+ }
  if !r.NoInetListeners || !r.Closed {r.Failure="NO_LISTEN_OR_NO_ENROLLMENT_NOT_ESTABLISHED"}
  r.Cleaned=s.Close()==nil
  return r
