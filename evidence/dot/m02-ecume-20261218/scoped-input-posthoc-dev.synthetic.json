@@ -1,0 +1,25 @@
+{
+  "scope": "post-hoc behavioral regression of projection only",
+  "code": "1df7e143364db2d8b139a8828eb6091cb7958925",
+  "known_subject": "bf72eacb7bd3f4531542e239f5536be27c9ecc58",
+  "score_not_patched": true,
+  "exit_code": 0,
+  "result": {
+    "known_fixture_controls": [
+      {
+        "four_scoped_candidates_retained": true,
+        "one_foreign_revision_excluded": true,
+        "irrelevant_id_still_rejected": true
+      },
+      {
+        "four_scoped_candidates_retained": true,
+        "one_foreign_revision_excluded": true,
+        "irrelevant_id_still_rejected": true
+      }
+    ],
+    "zero_scope_short_circuit": true,
+    "model_calls": 0,
+    "quality_scored": false,
+    "delivery": false
+  }
+}
