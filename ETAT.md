@@ -3,6 +3,13 @@
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
 
+### M02 — PAROI en cible et épreuve de sélection en préparation (18 décembre, branche DEV)
+
+- **PAROI réel ARM :** [preuve d’exécution et décision](https://github.com/fahimahmedb/JARVIS/blob/bfc2b237f3870e3f8cc230ff8508d70e34db425a/dev/m02/BRANCH-SEMANTIC-COMPATIBILITY.md), deux instantanés fictifs à un seul fait changé, 244 s chacun, deux POST et un outil mémoire par bras, bruts figés et arrêts vérifiés. [Score scellé indépendant](https://github.com/fahimahmedb/JARVIS/blob/07027c1b4aad159a2eecd83a6346be42a9f33b77/dev/m06/holdout/PAROI-INDEPENDENT-RESULT.md) : 0/2, conseil inchangé malgré la preuve et contrôle erroné, au-delà du format. Aucun avis remis, aucun rejeu, pas de pilote iPhone ni de livraison de Qwen.
+- **Rôle plus étroit à éprouver :** [profil natif préparé DEV](https://github.com/fahimahmedb/JARVIS/blob/ccf7a8a938f43f66e324382877d1898341646b6a/dev/m02/reference_choice_native.py), prévol zéro requête. Choisir seulement la référence défendable malgré égalité de métadonnées, ou s’abstenir ; pas de décision. En attente de corpus indépendant, aucun autre modèle lancé. L’autorisation Owner est permanente dans la frontière d’essais M02 fictifs déjà accordée ; aucun nouveau droit, service, C2, projet réel ou déploiement.
+- **Astra séparé :** [arbre de référence](https://github.com/fahimahmedb/JARVIS/blob/b1acd00ff0abcb7c0d8bc0bf33cd8a389dd066bf/dev/m02/ASTRA-READ-ABLATION.md) et Astra ont les mêmes premiers choix optimaux et coûts garantis sur 49 748 tableaux numériques nouveaux auteur dans la famille bornée. Aucun modèle, aucun crédit de mission ou de temps réel ; l’anticipation à deux lectures importe, pas la marque du sélecteur pour ce seul certificat.
+
+
 ### M02 — compatibilité conseil/preuve et remise du 18 décembre (branche DEV M02)
 
 - [ORBE indépendant](https://github.com/fahimahmedb/JARVIS/blob/8ab256054858e05f3cabddcae15b6306375cd940/dev/m06/holdout/ORBE-INDEPENDENT-RESULT.md) : à propositions et citations immuables, 7 compatibles conservées et 7 non étayées masquées. Ne qualifie que le contrôle sur constats typés ; ni jugement Qwen, ni provenance inhérente, ni remise.
