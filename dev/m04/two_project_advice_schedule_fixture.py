@@ -267,9 +267,60 @@ def separately_signed_continuation():
             source_reopened=False, model=False, oracle=False, delivery=False)
 
 
+def optional_companion_not_replaced():
+    with tempfile.TemporaryDirectory(prefix="m04-advice-prj-checkpoint-") as directory:
+        root=Path(directory).resolve()
+        db=root/"native.db"
+        fixtures=root/"fixtures"
+        fixtures.mkdir(mode=0o700)
+        with Store(db,fixtures,create=True):
+            pass
+        alpha=setup_scope(root,db,"fixture-alpha","contradiction")
+        beta=setup_scope(root,db,"fixture-beta","copy")
+        a,b=alpha["controller"],beta["controller"]
+        group=AdviceWakeSchedule(((a,alpha["wake"]),(b,beta["wake"])))
+        # A local half-checkpoint, as after an uncertain earlier private write.
+        # It is in synthetic scratch, not a different authority or an input
+        # taken from a request. Native result for this distinct trial is separate.
+        part=alpha["checkpoint"]/"sealed-checkpoint"
+        preserved=b"synthetic unopened previous checkpoint"
+        part.write_bytes(preserved)
+        part.chmod(0o600)
+        with Store(db,fixtures) as store:
+            assert a.admit(store,alpha["admit_wire"])["status"]=="PENDING"
+            assert b.admit(store,beta["admit_wire"])["status"]=="PENDING"
+            observed={}
+            for _ in range(2):
+                out=group.cycle(signed.supervisor(store))
+                assert out["execution"]["status"]=="DONE_VERIFIED"
+                observed[out["execution"]["task_id"]]=out["companion"]
+            assert observed=={a.task_id:companion_runtime.FACTS,b.task_id:READY}
+            assert part.read_bytes()==preserved
+            assert not (alpha["checkpoint"]/"controller-pins").exists()
+            assert group.cycle(signed.supervisor(store))["companion"]==companion_runtime.NONE
+            assert store.db.execute("SELECT COUNT(*) FROM events WHERE kind='LEASED'").fetchone()[0]==2
+            assert len(store.status()["receipts"])==2
+        shutil.rmtree(alpha["repo"])
+        shutil.rmtree(beta["repo"])
+        with Store(db,fixtures) as view,Store(db,fixtures) as fence,fence.tx():
+            states={}
+            for scope in (alpha,beta):
+                ctrl=scope["controller"]
+                live=ctrl.read_result(view,scope["read"])
+                answer=advice_for_current(ctrl,view,fence,signed_read=scope["read"],current_readback=live,
+                    checkpoint_dir=scope["checkpoint"],may_release=lambda:True)
+                states[ctrl.task_id]=answer.status
+            assert states=={a.task_id:COUNT_ONLY,b.task_id:BOUND}
+        return dict(scope="TWO_SYNTHETIC_L06_SUBJECTS_SAME_DEV_STORE",old_optional_artifact_unchanged=True,
+            same_native_receipt_available_without_advice=True,peer_keeps_own_advice=True,
+            one_lease_per_subject=True,native_receipts=2,replay=False,source_reopened=False,
+            model=False,oracle=False,delivery=False)
+
+
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
     modes={():test_group,("--stop-before-seal",):after_prepared_candidate_then_stop,
-           ("--signed-independent-continuation",):separately_signed_continuation}
+           ("--signed-independent-continuation",):separately_signed_continuation,
+           ("--occupied-optional-checkpoint",):optional_companion_not_replaced}
     print(canonical(modes[tuple(sys.argv[1:])]()))
