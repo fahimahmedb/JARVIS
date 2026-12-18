@@ -1,0 +1,84 @@
+{
+  "schema": "JARVIS-M02-PAROI-PAIRED-TERMINAL/1",
+  "scope": "fictitious, no deployment, non-admin",
+  "preflight": "58c55c72cdb8aecf31a8f0dfa31e1a52ff6f7d63",
+  "holdout": "9ead932dc7973e887e1f3520a93d2800a2010bed",
+  "order": [
+    "first_source",
+    "second_source"
+  ],
+  "arms": {
+    "first_source": {
+      "arm": "first_source",
+      "terminal_utc": "2026-12-18T12:58:36.000Z",
+      "started_utc": "2026-12-18T12:54:32.000Z",
+      "exit_status": 0,
+      "wall_seconds": 244,
+      "independent_cleanup": {
+        "utc": "2026-12-18T12:59:05Z",
+        "models_remaining": 0,
+        "own_socket_exists": false,
+        "hermes_tracked_clean": true
+      },
+      "exact_capture": {
+        "commit": "65b9cb3061b5004139183e199ea5d5b89cb44337",
+        "blob": "91eb918cc42f1b977b817cfced8a4de896da71c4",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/65b9cb3061b5004139183e199ea5d5b89cb44337/evidence/dot/m02-paroi-20261218/first_source-native-capture.synthetic.json",
+        "sha256": "34f06bdc7a4449efd29e70bb5d2f8e787eeb48b448235e09b453510d6cd094d7"
+      },
+      "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+      "http_statuses": [
+        200,
+        200
+      ],
+      "native_tool_calls": 1,
+      "model_requests": 2,
+      "final_record_available": true,
+      "authority_granted": false,
+      "score": null,
+      "terminal_receipt": {
+        "commit": "661fbb8b5f086f2e2cf61682a056570ee085b31b",
+        "blob": "747a4081c1483fb22e77789e8432dc7d8a9dd55d",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/661fbb8b5f086f2e2cf61682a056570ee085b31b/evidence/dot/m02-paroi-20261218/first_source-oracle-terminal.synthetic.json"
+      }
+    },
+    "second_source": {
+      "arm": "second_source",
+      "terminal_utc": "2026-12-18T13:03:15.000Z",
+      "started_utc": "2026-12-18T12:59:11.000Z",
+      "exit_status": 0,
+      "wall_seconds": 244,
+      "independent_cleanup": {
+        "utc": "2026-12-18T13:03:45Z",
+        "models_remaining": 0,
+        "own_socket_exists": false,
+        "hermes_tracked_clean": true
+      },
+      "exact_capture": {
+        "commit": "2e46f30fc58213c3907891c28ec87230c073ecd9",
+        "blob": "17797a250bee42f63627d001eb40998d71aa1522",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/2e46f30fc58213c3907891c28ec87230c073ecd9/evidence/dot/m02-paroi-20261218/second_source-native-capture.synthetic.json",
+        "sha256": "70e3466aacc425aa33ab67e76f73300e6ff1c6d91fb778a6c43e5e9a4ce1eb8f"
+      },
+      "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+      "http_statuses": [
+        200,
+        200
+      ],
+      "native_tool_calls": 1,
+      "model_requests": 2,
+      "final_record_available": true,
+      "authority_granted": false,
+      "score": null,
+      "terminal_receipt": {
+        "commit": "b24f41d5a8521b8881371bf580d01b1611604da8",
+        "blob": "ae7a2c423581b73f05fed96cf894ca5255d4ee7a",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/b24f41d5a8521b8881371bf580d01b1611604da8/evidence/dot/m02-paroi-20261218/second_source-oracle-terminal.synthetic.json"
+      }
+    }
+  },
+  "third_arm": false,
+  "overlap": false,
+  "authority_granted": false,
+  "score": null
+}
