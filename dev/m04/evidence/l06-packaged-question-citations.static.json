@@ -1,0 +1,47 @@
+{
+  "full_byte_count": 696062,
+  "git_source": {
+    "archived_state": "RESULTATS_CONTRADICTOIRES",
+    "cites_in_existing_projection_order": [
+      {
+        "outcome": "FAIL",
+        "ref": {
+          "ligne": 1,
+          "source": "E04"
+        },
+        "stage": "TEST",
+        "tool": "git.source"
+      },
+      {
+        "outcome": "PASS",
+        "ref": {
+          "ligne": 2,
+          "source": "E03"
+        },
+        "stage": "TEST",
+        "tool": "git.source"
+      }
+    ],
+    "current_usage": "NON_ETABLI",
+    "separate_declared_synthetic_observation_identities": true
+  },
+  "git_written": false,
+  "iphone_or_oracle_replayed": false,
+  "matched_documents": 7,
+  "matched_source_hashes_git_and_sha256": true,
+  "new_queue_or_worker": false,
+  "new_signed_result": false,
+  "package_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+  "prior_frame_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+  "prior_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+  "queries": 19,
+  "real_execution_or_document": false,
+  "reference_already_resolved_in_prior_packaged_run": "E04:1 TEST/FAIL",
+  "scope": "EXISTING_MARKER_STOCK_DEV_ONLY",
+  "mandate_blob": "c8e797b91226ddbe0eb9c897eef21377a2640f34",
+  "committee": "0876454b170715bf992496b28455788100240758",
+  "m01_package_commit": "f80cf9d55a4edbbbf113a339ff0dbb241540e8ba",
+  "m03_packaged_readback": "9ce13e3599b50f5449516ec87dafbe4426d9b8a6",
+  "m06_packaged_loopback": "fadd707238bf269a12eecafb22dc9d4299fa57a1",
+  "worker_source_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090"
+}
