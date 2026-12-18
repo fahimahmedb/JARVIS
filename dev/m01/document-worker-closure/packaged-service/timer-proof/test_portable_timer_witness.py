@@ -63,6 +63,9 @@ def resign(copy):
     return copy
 
 okay()
+assert check()["expected_scope_checked"] is True
+assert check(expected_scope=None)["expected_scope_checked"] is False
+count+=1
 no("CAUSAL_INVOCATION_MISMATCH",lambda:make(e=dict(entry,invocation_sha256="b"*64)))
 no("CAUSAL_INVOCATION_MISMATCH",lambda:make(t=dict(terminal,invocation_sha256="a"*64)))
 no("CAUSAL_TRIGGER_MISMATCH",lambda:make(e=dict(entry,timer_trigger_us=entry["timer_trigger_us"]+1)))

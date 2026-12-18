@@ -81,7 +81,8 @@ def check(witness, *, expected_receipt, expected_worker, expected_capsule, expec
     need(ready == 0 < armed < closed < due <= at <= enter <= terminal <= readback <= 120_000_000,
          "CAUSAL_EVENT_ORDER_NOT_PROVEN")
     need(reported == at, "CAUSAL_TRIGGER_MISMATCH")
-    return {"same_invocation_fields": True, "arm_to_hangup_us": closed - armed,
+    return {"same_invocation_fields": True, "expected_scope_checked": expected_scope is not None,
+            "arm_to_hangup_us": closed - armed,
             "hangup_to_trigger_us": at - closed, "due_to_trigger_us": at - due,
             "trigger_to_worker_us": enter - at, "terminal_to_readback_us": readback - terminal,
             "authenticates_origin": False, "cold_boundary_proven": False}

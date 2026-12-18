@@ -1,0 +1,17 @@
+{
+  "role": "M01",
+  "work": "logind managed-session coverage in typed in-memory projection",
+  "assertions": 11,
+  "gi_variant_runtime": true,
+  "real_broker_fixture_attempt": "BLOCKED_BEFORE_SERVICE: socket operation not permitted",
+  "system_bus_accessed": false,
+  "oracle_contacted": false,
+  "managed_native_signals_live_observed": false,
+  "proves_pam_absence": false,
+  "proves_manager_inactivity": false,
+  "proves_cold_boundary": false,
+  "sha256": {
+    "cold-resume/logind_signal_witness.py": "fc0a7f0b154e53538cd0ddf5b0f9f7a0bfcc8fc7d1a3e4bb73c41368056e2d3e",
+    "cold-resume/test_logind_signal_projection.py": "85d8c5b58caecd6b625a004f9acc7002bc5d67e14616aa9a0221897458724e0a"
+  }
+}
