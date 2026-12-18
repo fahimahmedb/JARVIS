@@ -1,0 +1,50 @@
+{
+  "schema": "JARVIS-M02-FINITE-TREE-REFERENCE-DEV/1",
+  "scope": "developer exhaustive small-grid and deterministic larger synthetic tables only",
+  "reference_code": "adb0c6a78eb9cb27f2a0534653a35bf27f57c55d",
+  "astra_pinned_blob": "1427f314f6e9a252d89c5e34ab61c243d893ce49",
+  "astra_sha256": "ae172620163a03c34a8b0e979a9b34300d387cff8d3da4668c4f57ebd0e9cc31",
+  "exhaustive_grid": {
+    "sizes": [
+      2,
+      3
+    ],
+    "signal_values": [
+      0,
+      1,
+      "?"
+    ],
+    "observation_cost_choices": [
+      1,
+      2
+    ],
+    "decision_labels": [
+      "L",
+      "R"
+    ],
+    "reserve": 1,
+    "budgets": [
+      3,
+      4
+    ],
+    "depth": 2
+  },
+  "native_requests": 0,
+  "independent_corpus_score": false,
+  "performance_or_adoption": false,
+  "code_exit": 0,
+  "results": {
+    "authority_granted": false,
+    "bad_input_rejected": 3,
+    "certified_by_reads": 6275,
+    "direct_consensus": 12965,
+    "exact_cost_and_first_choices_equal": 49748,
+    "exhaustive_small_tables": 49248,
+    "native_requests": 0,
+    "park_no_universal_certificate": 30508,
+    "quality_generalized": false,
+    "same_holdout_replayed": false,
+    "seeded_larger_tables": 500,
+    "subject_seed": 60147
+  }
+}
