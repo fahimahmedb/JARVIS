@@ -1,0 +1,113 @@
+// M05 isolated DEV probe only: fixed inert control endpoint; no Listen call,
+// no device authority, no Funnel, no SSH proxy, no real registration mode.
+package main
+
+import (
+ "context"
+ "encoding/json"
+ "errors"
+ "fmt"
+ "net"
+ "os"
+ "path/filepath"
+ "strings"
+ "time"
+
+ "tailscale.com/feature/buildfeatures"
+ "tailscale.com/ipn/store/mem"
+ "tailscale.com/tsnet"
+)
+
+type result struct {
+ Scope string `json:"scope"`
+ BuildGuards bool `json:"build_guards_verified"`
+ Started bool `json:"embedded_stack_started"`
+ Closed bool `json:"closed_no_enrollment_seen"`
+ NoInetListeners bool `json:"no_process_owned_inet_listener_seen"`
+ Cleaned bool `json:"closed_after_probe"`
+ Failure string `json:"failure_class,omitempty"`
+}
+
+func ownedSockets() (map[string]bool,error) {
+ ent,err:=os.ReadDir("/proc/self/fd")
+ if err!=nil{return nil,err}
+ f:=map[string]bool{}
+ for _,d:=range ent {
+   v,err:=os.Readlink("/proc/self/fd/"+d.Name())
+   if err!=nil { if os.IsNotExist(err){continue};return nil,err }
+   if strings.HasPrefix(v,"socket:[") && strings.HasSuffix(v,"]") { f[strings.TrimSuffix(strings.TrimPrefix(v,"socket:["),"]")]=true }
+ }
+ return f,nil
+}
+
+func noInetListeners() (bool,error) {
+ fd,err:=ownedSockets()
+ if err!=nil{return false,err}
+ for _,proto:=range []string{"tcp","tcp6","udp","udp6"} {
+   p,err:=os.ReadFile("/proc/net/"+proto)
+   if err!=nil{return false,err}
+   lines:=strings.Split(string(p),"\n")
+   for _,line:=range lines[1:] {
+     f:=strings.Fields(line)
+     if len(f)==0 {continue}
+     if len(f)<10 {return false,errors.New("unrecognized socket table")}
+     if fd[f[9]] && (f[3]=="0A" || strings.HasPrefix(proto,"udp")) {return false,nil}
+   }
+ }
+ return true,nil
+}
+
+func run() result {
+ r:=result{Scope:"EXACT_TSNET_CLOSED_INERT_CONTROL_DEV"}
+ if buildfeatures.HasUDPTransport||buildfeatures.HasSSH||buildfeatures.HasLogTail||
+    buildfeatures.HasPortMapper||buildfeatures.HasRelayServer {
+   r.Failure="RECOGNIZED_BUILD_TAGS_REQUIRED";return r
+ }
+ r.BuildGuards=true
+ if len(os.Args)!=2 || filepath.Clean(os.Args[1])!=os.Args[1] ||
+     !strings.HasPrefix(os.Args[1],"/tmp/") || !strings.Contains(filepath.Base(os.Args[1]),"m05-"){
+   r.Failure="DEV_SCRATCH_REQUIRED";return r
+ }
+ cfg,err:=os.Stat(os.Args[1])
+ if err!=nil||!cfg.IsDir()||cfg.Mode().Perm()!=0700 {
+   r.Failure="PRIVATE_SCRATCH_NOT_ESTABLISHED";return r
+ }
+ // No token inherited from a harness/operator shell. The probe never requests login.
+ os.Unsetenv("TS_AUTHKEY")
+ os.Unsetenv("TS_AUTH_KEY")
+ s:=&tsnet.Server{Dir:os.Args[1],Hostname:"m05-inert-fixture",Ephemeral:true,Store:new(mem.Store),
+                   ControlURL:"http://127.0.0.1:9",RunWebClient:false,
+                   SystemDial:func(_ context.Context,_,_ string)(net.Conn,error){
+                     return nil,errors.New("all host dial attempts forbidden in the DEV probe")
+                   }}
+ if err:=s.Start();err!=nil{
+   r.Failure="EMBEDDED_STACK_START_REFUSED"
+   r.Cleaned=s.Close()==nil
+   return r
+ }
+ r.Started=true
+ c,err:=s.LocalClient()
+ if err!=nil {
+   r.Failure="LOCAL_CLIENT_UNAVAILABLE"
+   r.Cleaned=s.Close()==nil
+   return r
+ }
+ ctx,stop:=context.WithTimeout(context.Background(),3*time.Second)
+ defer stop()
+ st,err:=c.Status(ctx)
+ if err==nil && st!=nil {
+   r.Closed=(st.BackendState=="NeedsLogin" || st.BackendState=="Stopped" || st.BackendState=="NoState")
+   r.Closed=r.Closed && len(st.TailscaleIPs)==0&&st.CurrentTailnet==nil&&len(st.Peer)==0
+ }
+ good,err:=noInetListeners()
+ r.NoInetListeners=err==nil&&good
+ if !r.NoInetListeners || !r.Closed {r.Failure="NO_LISTEN_OR_NO_ENROLLMENT_NOT_ESTABLISHED"}
+ r.Cleaned=s.Close()==nil
+ return r
+}
+
+func main(){
+ r:=run()
+ b,_:=json.Marshal(r);fmt.Println(string(b))
+ if !(r.BuildGuards&&r.Started&&r.Closed&&r.NoInetListeners&&r.Cleaned) {os.Exit(1)}
+}

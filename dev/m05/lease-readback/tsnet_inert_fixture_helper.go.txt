@@ -1,0 +1,15 @@
+//go:build m05fixture
+
+package ipnlocal
+
+import (
+    "context"
+    "tailscale.com/tsd"
+    "tailscale.com/types/logger"
+)
+
+// M05FixtureInertBackend is test-only. It does not initialize an engine,
+// control client, dialer, log transport, or sockets.
+func M05FixtureInertBackend(ctx context.Context) *LocalBackend {
+    return &LocalBackend{sys:tsd.NewSystem(),ctx:ctx,logf:logger.Discard}
+}
