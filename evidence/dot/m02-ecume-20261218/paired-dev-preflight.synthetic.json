@@ -1,0 +1,97 @@
+{
+  "schema": "JARVIS-M02-ECUME-PAIRED-DEV-PREFLIGHT/1",
+  "scope": "fictitious narrow selection, pre-inference only",
+  "code": "ccf7a8a938f43f66e324382877d1898341646b6a",
+  "metadata_profile": "3e2c52e3c4d5329f57900c324c6546973082a9d8",
+  "lexical_reference": "feba5b91f9121c85c212d40017c3f823a5667acb",
+  "holdout": "bf72eacb7bd3f4531542e239f5536be27c9ecc58",
+  "source_sha256": [
+    "2a6315b73d62b99d888dddc6cb80332a088deb74c583cebfeb14933f73f20a5b",
+    "fcb84c248145dc296910ba090fd4e2bf09cbabcb8cc756bb0e926cc35211f30e"
+  ],
+  "order": [
+    "first_source",
+    "second_source"
+  ],
+  "preflights": [
+    {
+      "arm": "first_source",
+      "input_pins": {
+        "input_sha256": "2a6315b73d62b99d888dddc6cb80332a088deb74c583cebfeb14933f73f20a5b",
+        "prompt_sha256": "72ff345ccd40bf40bc38cae443f0bfb9082aedf432db901c2ac6016b73138f36",
+        "packet_sha256": "513a75f74933ee9a9f44437062be2851f5f5db560e107abe6e2a1c5bef45a726",
+        "packet_chars": 1559,
+        "packet_bytes": 1628
+      },
+      "native_preflight_exercised_in_DEV": {
+        "composed_prompt_sha256": "72ff345ccd40bf40bc38cae443f0bfb9082aedf432db901c2ac6016b73138f36",
+        "episode_seconds": 660,
+        "input_sha256": "2a6315b73d62b99d888dddc6cb80332a088deb74c583cebfeb14933f73f20a5b",
+        "max_output_tokens": 192,
+        "model_requests_in_preflight": 0,
+        "packet_chars": 1559,
+        "packet_sha256": "513a75f74933ee9a9f44437062be2851f5f5db560e107abe6e2a1c5bef45a726",
+        "preflight_confers_no_admission": true,
+        "supervisor_seconds": 760,
+        "watchdog_seconds": 295,
+        "wire_socket_seconds": 195
+      },
+      "metadata_baseline": "UNKNOWN",
+      "lexical_baseline": {
+        "reference": "UNKNOWN",
+        "eligible_scores": {
+          "Q63": 6,
+          "K17": 4,
+          "M42": 6,
+          "S25": 1
+        },
+        "requires_unique_overlap_of_at_least": 2,
+        "metadata_reference": "UNKNOWN",
+        "no_model": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    },
+    {
+      "arm": "second_source",
+      "input_pins": {
+        "input_sha256": "fcb84c248145dc296910ba090fd4e2bf09cbabcb8cc756bb0e926cc35211f30e",
+        "prompt_sha256": "72ff345ccd40bf40bc38cae443f0bfb9082aedf432db901c2ac6016b73138f36",
+        "packet_sha256": "0346e06ea40a7dcaa22068f922db933e225bad1f4fb54e2c04f7c54e95d75cb4",
+        "packet_chars": 1560,
+        "packet_bytes": 1625
+      },
+      "native_preflight_exercised_in_DEV": {
+        "composed_prompt_sha256": "72ff345ccd40bf40bc38cae443f0bfb9082aedf432db901c2ac6016b73138f36",
+        "episode_seconds": 660,
+        "input_sha256": "fcb84c248145dc296910ba090fd4e2bf09cbabcb8cc756bb0e926cc35211f30e",
+        "max_output_tokens": 192,
+        "model_requests_in_preflight": 0,
+        "packet_chars": 1560,
+        "packet_sha256": "0346e06ea40a7dcaa22068f922db933e225bad1f4fb54e2c04f7c54e95d75cb4",
+        "preflight_confers_no_admission": true,
+        "supervisor_seconds": 760,
+        "watchdog_seconds": 295,
+        "wire_socket_seconds": 195
+      },
+      "metadata_baseline": "UNKNOWN",
+      "lexical_baseline": {
+        "reference": "M42",
+        "eligible_scores": {
+          "Q63": 5,
+          "K17": 4,
+          "M42": 6,
+          "S25": 1
+        },
+        "requires_unique_overlap_of_at_least": 2,
+        "metadata_reference": "UNKNOWN",
+        "no_model": true,
+        "quality_scored": false,
+        "authority_granted": false
+      }
+    }
+  ],
+  "model_calls": 0,
+  "expected_opened": false,
+  "oracle_touched_in_dev_preflight": false
+}
