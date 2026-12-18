@@ -273,6 +273,7 @@ def run(capsule):
     need(os.uname().machine=="aarch64" and os.geteuid()==1001 and Path.home()==Path("/home/ubuntu"),
          "REQUIRES_EXISTING_ORDINARY_ARM_TARGET")
     os.umask(0o077)
+    portable=module(HERE/"portable_timer_witness.py","timer_portable_causal_witness")
     x=module(HERE/"transient_fixture_capsule.py","timer_capsule")
     root=Path(tempfile.mkdtemp(prefix="jarvis-m01-transient.",dir=Path.home())).resolve()
     safe_remove=True
@@ -292,6 +293,8 @@ def run(capsule):
         need(all(props(u,n,env,"LoadState")["LoadState"]=="not-found" for n in (TIMER,u.UNIT)),
              "FIXTURE_UNIT_NAME_ALREADY_USED")
         with (d["app"]/"timer_unit_entry.py").open("xb") as f:f.write((HERE/"timer_unit_entry.py").read_bytes())
+        print(json.dumps(portable.intent(nonce,worker_pin=pins["worker_pin"],capsule_sha=CAPSULE_SHA,
+                                        receipt_sha=RECEIPT_SHA),sort_keys=True),flush=True)
         proc=subprocess.Popen([sys.executable,"-IBS",str(Path(__file__).resolve()),"observer",str(root),nonce],
              start_new_session=True,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
              cwd=root,env={"HOME":str(root),"PATH":"/usr/bin:/bin","LC_ALL":"C.UTF-8"})
@@ -337,7 +340,10 @@ def run(capsule):
              and result["decisive_ref"]=="E04:1 TEST/FAIL" and result["source_available"] is False
              and result["readback_wrote_store"] is False
              and result["verified_same_native_receipt_sha256"]==RECEIPT_SHA,"EXACT_RECEIPT_NOT_READ_BACK")
-        return {"schema":"JARVIS-M01-NATIVE-ONE-SHOT-TIMER-PROOF/1","worker_pin":pins["worker_pin"],
+        causal=portable.collect(arming,seen,e,closed,t_us(),nonce=nonce,worker_pin=pins["worker_pin"],
+                                capsule_sha=CAPSULE_SHA,receipt_sha=result["verified_same_native_receipt_sha256"])
+        return {"schema":"JARVIS-M01-NATIVE-ONE-SHOT-TIMER-PROOF/2","worker_pin":pins["worker_pin"],
+                "portable_causal_witness":causal,
                 "capsule_sha256":CAPSULE_SHA,"timer_armed_before_synthetic_sighup":True,
                 "native_manager_trigger_cross_checked":True,"separate_observer_read_only":True,
                 "actual_systemd_exit":0,"receipt_sha256":RECEIPT_SHA,"fixture_results":result["fixture_results"],
