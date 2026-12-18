@@ -1,0 +1,53 @@
+{
+  "both_pins": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": true,
+    "measured": {
+      "reference_resolutions": 4,
+      "revoked_before_return_withheld_all": true,
+      "same_private_pins_and_archive_claims": true,
+      "tests_only_resolutions": 2
+    },
+    "one_document_attempt": true,
+    "private_test_source_pins": 2,
+    "public_archival_refs": 2,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "latency_and_model_cost_not_measured": true,
+  "missing_pin": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": false,
+    "measured": {
+      "reference_resolutions": 4,
+      "revoked_before_return_withheld_all": true,
+      "same_private_pins_and_archive_claims": true,
+      "tests_only_resolutions": 2
+    },
+    "one_document_attempt": true,
+    "private_test_source_pins": 0,
+    "public_archival_refs": 2,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "no_promotion_or_delivery": true,
+  "same_public_view": true,
+  "scope": "SYNTHETIC_L06_TEXTUAL_DEV_ONLY",
+  "zero_additional_source_bodies": true,
+  "source_git_blobs": {
+    "dev/m04/authorized_decision_facts.py": "995477cf958ca6e345aaf7bbbf2ee7ee761b43cd",
+    "dev/m04/private_test_source_pins.py": "e364fadeb6826b21305dd7363cc4da6240a3ad23",
+    "dev/m04/private_test_source_pins_fixture.py": "b45f9adb37272ac1cc866cebc03af81c397c3538"
+  },
+  "m04_product_base": "2635cd37a1107e721941a6f447f4ce80150ecb55",
+  "m03_native_test_base": "453fdbc1b98caa1ebf153a67b7f0eef4632dda23",
+  "native_readback_regressions": {
+    "count": 3,
+    "pass": true
+  },
+  "exit_code": 0
+}
