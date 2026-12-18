@@ -1,0 +1,59 @@
+{
+  "schema": "JARVIS-M02-PAROI-TARGET-PREFLIGHT/1",
+  "scope": "fictitious non-admin Oracle ARM; no production, C2 or files for tool",
+  "source_sha256": [
+    "a52a1c6952a807f0cd32749914faf0f9852a0d551a36e615a838a39e5effa2e2",
+    "90fcc0642cecf128f27aff5f4e4e2b949fa66dc863a82b02272e9c951e864847"
+  ],
+  "policy_sha256": "8cbab4c96022a8c1814b9676d2354130dce5febaad9976ecd3cdcca5fefa4662",
+  "holdout": "9ead932dc7973e887e1f3520a93d2800a2010bed",
+  "expectation_seal": "dd88ef7b2ece87f459546e21259a496e62e592d87d906053a4b775947c66ad90",
+  "code": "03b50fd307d8442954558221ebb17d37491bac11",
+  "single_value_delta": true,
+  "order": [
+    "first_source",
+    "second_source"
+  ],
+  "staged_preflights": {
+    "first_source": {
+      "composed_prompt_sha256": "a8efd7e37f2a3f070c73933662d97acb84f7fca7edfe71d576fe0b62168d3662",
+      "episode_seconds": 660,
+      "input_sha256": "5b1a3e79ad5445e68cfccc81ce9a45f005b19d7e0b15abc95bafcf8527bc8189",
+      "max_output_tokens": 192,
+      "model_requests_in_preflight": 0,
+      "packet_chars": 1535,
+      "packet_sha256": "b6094acdb5f71b79796ca708a768680abb0c423f2ca311d5057fed14453ae11f",
+      "preflight_confers_no_admission": true,
+      "supervisor_seconds": 760,
+      "watchdog_seconds": 295,
+      "wire_socket_seconds": 195
+    },
+    "second_source": {
+      "composed_prompt_sha256": "a8efd7e37f2a3f070c73933662d97acb84f7fca7edfe71d576fe0b62168d3662",
+      "episode_seconds": 660,
+      "input_sha256": "50c8dae6aaca83c978dbec56c99ef8f43fd698869c3c68673be187659b411389",
+      "max_output_tokens": 192,
+      "model_requests_in_preflight": 0,
+      "packet_chars": 1535,
+      "packet_sha256": "a1209b3aa22ade3e36b9c4267ccda4ec2f97f7904f2b6490ddf16ca115578c40",
+      "preflight_confers_no_admission": true,
+      "supervisor_seconds": 760,
+      "watchdog_seconds": 295,
+      "wire_socket_seconds": 195
+    }
+  },
+  "passed_module_git_blobs": {
+    "run_open_retest_oracle.py": "9d1447780c93d00a6a1094db98aec5cc71eb2aa7",
+    "open_retest_decision.py": "16852f910bfc6c88fd91d16aa3c7749920da706f",
+    "sable_decision.py": "d43090eb2477826d97b43ae07f318e7c0169c1da",
+    "client_witness.py": "445c35f3d1aae5b5751059fcdfe3c0813ac5ed02",
+    "tool_witness.py": "2568bf1b323cc52ef942e1c0e3a7ca39d2e7e1bd",
+    "hermes_tool_turn.py": "89baac206bab01bd7ad3834a26ba88aae8c23c5a",
+    "native_tool_evidence.py": "fa9167966cfecd6d949d2602806ace5864c0af8b",
+    "verified_unix_transport.py": "d498122e98e459dbe5ee15c1cbe6bb51b1c0b924",
+    "server_identity.py": "8760c85814d100de6fb0041aa320c4eac5ba5108",
+    "server_generation_witness.py": "2194e78327344ce43f7bb95f9692801743eaa3c5"
+  },
+  "model_requests_in_preflights": 0,
+  "authority_granted": false
+}
