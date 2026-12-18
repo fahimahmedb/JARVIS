@@ -24,6 +24,10 @@ RECEIPT = "JARVIS-M03-AUTHORIZED-DOCUMENT-RECEIPT/1"
 INPUT_NAME = "authorized-seven-files"
 POLICY = "authorized-7-literal-files-v1"
 DOMAIN = b"jarvis-m03-authorized-documents/v1\n"
+WITHDRAW_DOMAIN = b"jarvis-m03-authorized-document-withdrawal/v1\n"
+_WITHDRAW_EVENT = "M03_AUTHORIZED_DOCUMENT_WITHDRAWN"
+_WITHDRAW_PENDING = "DOCUMENT_OWNER_WITHDRAWN_BEFORE_CLAIM"
+_WITHDRAW_UNCERTAIN = "DOCUMENT_OWNER_WITHDRAWN_EFFECT_UNKNOWN"
 M04_SUMMARY = "JARVIS-M04-LEASE-DOCUMENT-CHECK/1"
 L06_PLAN_SHA256 = "81b6542546b6537788abda0eed4bea2649184db25ea0e5428b5a41814cb413b5"
 HEX = {n: re.compile(r"[0-9a-f]{%d}\Z" % n) for n in (40, 64, 128)}
@@ -161,6 +165,29 @@ def _approval_wire(raw, action, verify, now, *, historical=False):
     return envelope
 
 
+def _withdraw_wire(raw, verify, now):
+    envelope = _parse(raw)
+    if set(envelope) != {"claims", "signature"} or not _hex(envelope["signature"],128):
+        raise Refusal("DOCUMENT_WITHDRAWAL_REQUIRED")
+    claims=envelope["claims"]
+    if (type(claims) is not dict or set(claims) != {
+            "action","audience","principal","project","issued_at","expires_at","task_id","origin_sha256"}
+            or claims["action"] != "withdraw" or not _match(claims["project"],PROJECT)
+            or not _match(claims["principal"],PRINCIPAL) or not _match(claims["audience"],PRINCIPAL)
+            or not _hex(claims["task_id"],64) or not _hex(claims["origin_sha256"],64)):
+        raise Refusal("DOCUMENT_WITHDRAWAL_REQUIRED")
+    if not _check_times(claims,now):
+        raise Refusal("DOCUMENT_WITHDRAWAL_EXPIRED")
+    try:
+        trusted=verify(WITHDRAW_DOMAIN + canonical(claims).encode("utf-8"),
+                       bytes.fromhex(envelope["signature"]))
+    except (OSError, RuntimeError, TypeError, ValueError) as exc:
+        raise Refusal("DOCUMENT_WITHDRAWAL_REQUIRED") from exc
+    if trusted is not True:
+        raise Refusal("DOCUMENT_WITHDRAWAL_REQUIRED")
+    return envelope
+
+
 def _expected(stored_sha):
     return {"policy": POLICY, "request_sha256": stored_sha}
 
@@ -273,7 +300,8 @@ class DocumentSizePolicy:
 
 
 _ALTERNATIVE_EVENT = "M03_DOCUMENT_ALTERNATIVE_RECORDED"
-_AMBIGUOUS_BLOCKS = {"STOP_EFFECT_OUTCOME_UNKNOWN", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY"}
+_AMBIGUOUS_BLOCKS = {"STOP_EFFECT_OUTCOME_UNKNOWN", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY",
+                     _WITHDRAW_UNCERTAIN}
 
 
 @dataclass(frozen=True)
@@ -464,6 +492,70 @@ class AuthorizedDocuments:
     def admit(self, store, raw):
         return record_admission(store, self, raw)
 
+    def _checked_withdrawal(self, raw):
+        env=_withdraw_wire(raw,self._owner_verify,time.time())
+        c=env["claims"]
+        request=json.loads(self._request_wire)
+        if (c["principal"] != request["owner"] or c["project"] != self.project
+                or c["audience"] != self.audience or c["task_id"] != self.task_id):
+            raise Refusal("DOCUMENT_WITHDRAWAL_SCOPE_MISMATCH")
+        if not _check_times(c,time.time()):
+            raise Refusal("DOCUMENT_WITHDRAWAL_EXPIRED")
+        return env
+
+    def withdraw(self, store, raw):
+        """Close the exact old admission, never reauthorize time, read, or replay."""
+        self.assert_store(store)
+        env=self._checked_withdrawal(raw)
+        c=env["claims"]
+        with store.tx():
+            self.assert_store(store)
+            row=store.db.execute("SELECT * FROM tasks WHERE id=?", (self.task_id,)).fetchone()
+            if row is None:
+                raise Refusal("DOCUMENT_WITHDRAWAL_TARGET_NOT_ADMITTED")
+            origin=store.provenance(self.task_id)
+            req=validate_row(row,origin)
+            if (row["project"] != self.project or row["source_sha"] != self.request_sha256
+                    or c["origin_sha256"] != _digest(origin) or not self._is_original_audience(origin)):
+                raise Refusal("DOCUMENT_WITHDRAWAL_SCOPE_MISMATCH")
+            historical=_approval_wire(canonical(origin["envelope"]).encode("utf-8"),"admit",
+                                      self._owner_verify,time.time(),historical=True)
+            self._check_claim_scope(historical["claims"],"admit")
+            if req["task_id"] != self.task_id:
+                raise Refusal("DOCUMENT_WITHDRAWAL_SCOPE_MISMATCH")
+            # Verify the live owner wire again at the actual serialization
+            # point. Nothing is renewed if the withdrawal itself expired.
+            if self._checked_withdrawal(raw) != env:
+                raise Refusal("DOCUMENT_WITHDRAWAL_SCOPE_MISMATCH")
+            if row["status"] == "BLOCK":
+                return dict(status="NO_CHANGE_REQUIRED",task_id=self.task_id,reason=row["reason"])
+            if row["status"] == "DONE_VERIFIED":
+                # Preserve the exact past evidence. This owner change
+                # withdraws only current advice, not the historical facts.
+                if store.db.execute("SELECT 1 FROM events WHERE task_id=? AND kind=? LIMIT 1",
+                                    (self.task_id,_WITHDRAW_EVENT)).fetchone():
+                    return dict(status="NO_CHANGE_REQUIRED",task_id=self.task_id,
+                                reason="DOCUMENT_ADVICE_RETIRED")
+                store.event(_WITHDRAW_EVENT,self.task_id,original_origin_sha256=c["origin_sha256"],
+                            withdrawal_sha256=_digest(env),generation=row["generation"],
+                            attempts=row["attempts"],effect="HISTORY_PRESERVED_ADVICE_RETIRED")
+                return dict(status="RETIRED_HISTORY_PRESERVED",task_id=self.task_id,
+                            reason="DOCUMENT_ADVICE_RETIRED")
+            if row["status"] == "PENDING" and row["generation"] == row["attempts"] == 0:
+                reason, result = _WITHDRAW_PENDING, "WITHDRAWN_BEFORE_CLAIM"
+                terminal=row
+            elif row["status"] == "LEASED" and row["generation"] == row["attempts"] == 1:
+                reason, result = _WITHDRAW_UNCERTAIN, "WITHDRAWN_EFFECT_UNKNOWN"
+                terminal={"id":self.task_id,"generation":row["generation"]+1}
+                store.db.execute("UPDATE tasks SET generation=generation+1 WHERE id=?", (self.task_id,))
+            else:
+                raise Refusal("DOCUMENT_ATTEMPT_IDENTITY_MISMATCH")
+            store._terminal(terminal,"BLOCK",reason)
+            store.event(_WITHDRAW_EVENT,self.task_id,original_origin_sha256=c["origin_sha256"],
+                        withdrawal_sha256=_digest(env),generation=terminal["generation"],
+                        attempts=row["attempts"],effect="NOT_STARTED" if reason==_WITHDRAW_PENDING else "UNKNOWN")
+            return dict(status=result,task_id=self.task_id,reason=reason)
+
     def _is_original_audience(self, origin):
         # A caller validates the stored row against this origin first.
         # Service configuration can drift on reopen without changing task ID.
@@ -553,7 +645,7 @@ class AuthorizedDocuments:
                         and row["owner"] == lease["owner"] and row["lease_until"] <= time.time()):
                     return dict(admission=admission, execution=store._quarantine_authorized_document(row))
                 if (row["status"] != "BLOCK" or row["generation"] != lease["generation"] + 1
-                        or row["reason"] not in {"STOP_EFFECT_OUTCOME_UNKNOWN", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY"}):
+                        or row["reason"] not in _AMBIGUOUS_BLOCKS):
                     raise
                 execution = {"status": "BLOCK", "task_id": lease["id"], "reason": row["reason"]}
         return dict(admission=admission, execution=execution)

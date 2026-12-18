@@ -17,7 +17,7 @@ from typing import Callable
 
 from dev.m04.bound_advice_checkpoint import MAX_CHECKPOINT_BYTES, recover_session
 from dev.m04.bound_tool_advice import hex64
-from .authorized_documents import AuthorizedDocuments, validate_receipt, validate_row
+from .authorized_documents import AuthorizedDocuments, _WITHDRAW_EVENT, validate_receipt, validate_row
 from .core import Refusal, Store, canonical, digest
 from .model import strict_json
 
@@ -110,9 +110,12 @@ def _advice_epoch_is_current(fence_store, task_id, generation, project):
         ) AS done, (
            SELECT COALESCE(max(seq),0) FROM events WHERE kind IN ('STOP','RESUME')
              AND (json_type(detail,'$.project')='null' OR json_extract(detail,'$.project')=?)
-        ) AS stopped_after
-        """, (task_id,generation,project)).fetchone()
-    return epoch["done"] is not None and epoch["stopped_after"] <= epoch["done"]
+        ) AS stopped_after, EXISTS(
+            SELECT 1 FROM events WHERE kind=? AND task_id=?
+        ) AS retired
+        """, (task_id,generation,project,_WITHDRAW_EVENT,task_id)).fetchone()
+    return (epoch["done"] is not None and epoch["stopped_after"] <= epoch["done"]
+            and not epoch["retired"])
 
 
 def advice_for_current(controller, view_store, fence_store, *, signed_read, current_readback,
@@ -180,7 +183,7 @@ def advice_for_current(controller, view_store, fence_store, *, signed_read, curr
     if (verified["task_id"] != task_id or verified["receipt_sha256"] != receipt["receipt_sha256"]
             or canonical(verified["result"]) != canonical(receipt["result"])):
         raise Refusal(_NO_RESULT)
-    # Facts can survive STOP/RESUME, the previous advice epoch cannot.
+    # Facts can survive STOP/RESUME or retirement, old advice cannot.
     if not _advice_epoch_is_current(fence_store,task_id,row["generation"],controller.project):
         finish_check()
         return AdviceReadback(verified,None,COUNT_ONLY,None,None)
