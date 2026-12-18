@@ -272,7 +272,61 @@ class DocumentSizePolicy:
                 raise Refusal("DOCUMENT_TOTAL_SIZE_EXCEEDS_POLICY_BEFORE_CLAIM")
 
 
-def record_admission(store, runtime, raw):
+_ALTERNATIVE_EVENT = "M03_DOCUMENT_ALTERNATIVE_RECORDED"
+_AMBIGUOUS_BLOCKS = {"STOP_EFFECT_OUTCOME_UNKNOWN", "DOCUMENT_LEASE_EXPIRED_NO_REPLAY"}
+
+
+@dataclass(frozen=True)
+class DocumentAlternativeBasis:
+    """Proof of an ambiguous blocked task, not authorization to touch it."""
+    runtime: AuthorizedDocuments
+    origin_sha256: str
+    generation: int
+    attempts: int
+    reason: str
+
+
+def _blocked_document_basis(store, runtime):
+    runtime.assert_store(store)
+    row = store.db.execute("SELECT * FROM tasks WHERE id=?", (runtime.task_id,)).fetchone()
+    if (row is None or row["project"] != runtime.project or row["source_sha"] != runtime.request_sha256
+            or row["status"] != "BLOCK" or row["attempts"] != 1
+            or row["generation"] != 2 or row["reason"] not in _AMBIGUOUS_BLOCKS
+            or store.db.execute("SELECT 1 FROM receipts WHERE task_id=?", (runtime.task_id,)).fetchone()):
+        raise Refusal("DOCUMENT_ALTERNATIVE_BASIS_NOT_AMBIGUOUS")
+    origin = store.provenance(runtime.task_id)
+    validate_row(row, origin)
+    # Authenticating the past scope does NOT renew the expired/stopped
+    # authority to work on that source. This path never opens its repository.
+    original = _approval_wire(canonical(origin["envelope"]).encode("utf-8"), "admit",
+                              runtime._owner_verify, int(time.time()), historical=True)
+    runtime._check_claim_scope(original["claims"], "admit")
+    return DocumentAlternativeBasis(runtime, _digest(origin), row["generation"],
+                                    row["attempts"], row["reason"])
+
+
+def capture_document_alternative_basis(store, blocked):
+    """Snapshot an already known blocked scope through its trusted controller."""
+    if type(blocked) is not AuthorizedDocuments:
+        raise Refusal("DOCUMENT_ALTERNATIVE_BASIS_REQUIRED")
+    with store.tx():
+        return _blocked_document_basis(store, blocked)
+
+
+def admit_document_alternative(store, approved, owner_wire, basis):
+    """Record the blocked-context link while admitting independent signed work.
+
+    No model, source reader, notification, or authority for the blocked task.
+    A valid B approval is required even if A is authentically uncertain.
+    """
+    if (type(approved) is not AuthorizedDocuments or type(basis) is not DocumentAlternativeBasis
+            or type(basis.runtime) is not AuthorizedDocuments
+            or approved.project == basis.runtime.project):
+        raise Refusal("DOCUMENT_ALTERNATIVE_MUST_BE_INDEPENDENT")
+    return record_admission(store, approved, owner_wire, _alternative=basis)
+
+
+def record_admission(store, runtime, raw, *, _alternative=None):
     runtime.assert_store(store)
     env = runtime.check_wire(raw, "admit")
     req = env["claims"]["request"]
@@ -317,6 +371,14 @@ def record_admission(store, runtime, raw):
             return {"status": "NO_CHANGE_REQUIRED", "task_id": req["task_id"]}
         if preflight_refusal is not None:
             raise preflight_refusal
+        if _alternative is not None:
+            if (type(_alternative) is not DocumentAlternativeBasis
+                    or type(_alternative.runtime) is not AuthorizedDocuments
+                    or runtime.project == _alternative.runtime.project
+                    or _blocked_document_basis(store, _alternative.runtime) != _alternative):
+                raise Refusal("DOCUMENT_ALTERNATIVE_BASIS_CHANGED")
+            if not _check_times(env["claims"],time.time()):
+                raise Refusal("DOCUMENT_APPROVAL_EXPIRED_OR_INVALID")
         store.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (project,))
         store.db.execute(
             "INSERT INTO tasks(id,project,op,input,source_sha,expected,label,priority,capability,status) "
@@ -324,6 +386,11 @@ def record_admission(store, runtime, raw):
             (req["task_id"], project, OP, INPUT_NAME, sha, canonical(_expected(sha)),
              POLICY, 0, "local", "PENDING"))
         store.event("SUBMITTED", req["task_id"], origin=origin, origin_sha256=_digest(origin))
+        if _alternative is not None:
+            store.event(_ALTERNATIVE_EVENT, req["task_id"], blocked_task_id=_alternative.runtime.task_id,
+                        blocked_origin_sha256=_alternative.origin_sha256, blocked_reason=_alternative.reason,
+                        blocked_generation=_alternative.generation, blocked_attempts=_alternative.attempts,
+                        approved_origin_sha256=_digest(origin), blocked_effect="UNKNOWN_NOT_REPLAYED")
         return {"status": "PENDING", "task_id": req["task_id"]}
 
 
