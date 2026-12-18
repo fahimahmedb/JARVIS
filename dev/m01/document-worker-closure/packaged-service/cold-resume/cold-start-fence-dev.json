@@ -1,0 +1,15 @@
+{
+  "role": "M01",
+  "work": "pre-open fence for last logout same-boot fixture; not installed",
+  "assertions": 18,
+  "real_ed25519": true,
+  "existing_verifier_git_blob": "14b59390cbb9337436b46db5562d6b6deb974505",
+  "fixture_keys_removed": true,
+  "oracle_contacted": false,
+  "startup_performed": false,
+  "documents_opened": false,
+  "sha256": {
+    "cold_start_fence.py": "745ad30e257f58da30501f7e82040aec01a5b102443a48f6f887f53c127a221f",
+    "test_cold_start_fence.py": "700e92b9435d7d35a783dfe7f2996f231f45909c9dbb0508dc2f923441569b18"
+  }
+}
