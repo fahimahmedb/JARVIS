@@ -1,5 +1,6 @@
 """Run the private source-pin check after a real synthetic signed readback."""
 from copy import deepcopy
+from dataclasses import replace
 import sys
 from unittest.mock import patch
 
@@ -14,7 +15,7 @@ from jarvis.model import strict_json
 from tests import test_m03_scoped_signed_question as signed
 
 
-def trial(*, omit_sha256, advance_revision=False, prior_question=None):
+def trial(*, omit_sha256, advance_revision=False, prior_question=None, measure=False):
     test = signed.SignedQuestionTest()
     test.setUp()
     stock = signed.textual.marker_free
@@ -69,6 +70,30 @@ def trial(*, omit_sha256, advance_revision=False, prior_question=None):
                 args = dict(question=question,verified_request=req,native_receipt=rec,
                             may_release=lambda:True)
                 attached = archive_pins_for_admitted_question(admitted,live,**args)
+                measurements = None
+                if measure:
+                    def collect(*, minimal, revoke_after_two=False):
+                        refs=[]
+                        active=[True]
+                        def resolve(source,line):
+                            value=admitted.resolve(source,line)
+                            refs.append((source,line))
+                            if revoke_after_two and len(refs)==2:
+                                active[0]=False
+                            return value
+                        result=archive_pins_for_admitted_question(replace(admitted,resolve=resolve),live,**{
+                            **args,"tests_only":minimal,"may_release":lambda:active[0]})
+                        return result,refs
+                    reference,whole=collect(minimal=False)
+                    candidate,limited=collect(minimal=True)
+                    assert candidate==reference==attached and len(whole)==4 and len(limited)==2
+                    assert whole[-2:]==limited and {alias for alias,_ in limited}=={"E03","E04"}
+                    refused, seen=collect(minimal=True,revoke_after_two=True)
+                    assert refused is None and len(seen)==2
+                    measurements=dict(reference_resolutions=len(whole),tests_only_resolutions=len(limited),
+                                      same_private_pins_and_archive_claims=True,
+                                      revoked_before_return_withheld_all=True)
+
                 files = {r["path"]:r for r in req["files"]}
                 if omit_sha256:
                     assert attached==() and "sha256" not in files[CHALLENGE]
@@ -96,11 +121,12 @@ def trial(*, omit_sha256, advance_revision=False, prior_question=None):
                 assert fence.db.execute("SELECT COUNT(*) FROM events WHERE kind='LEASED'").fetchone()[0]==1
                 assert fence.db.execute("SELECT attempts FROM tasks").fetchone()[0]==1
             assert archive_pins_for_admitted_question(admitted,live,**args) is None
+            assert archive_pins_for_admitted_question(admitted,live,**args,tests_only=True) is None
         assert db.read_bytes()==before
         return dict(explicit_source_pin_present=not omit_sha256, private_test_source_pins=len(attached),
                     public_archival_refs=len(public["justifications"]), changed_manifest_refused=True,
                     revoked_or_closed_fence_refused=True, same_signed_readback=True, zero_source_reopen=True,
-                    one_document_attempt=True, sqlite_unchanged=True), attached, admission, question_wire
+                    one_document_attempt=True, sqlite_unchanged=True, measured=measurements), attached, admission, question_wire
     finally:
         test.doCleanups()
 
@@ -121,6 +147,12 @@ if __name__=="__main__":
         print(canonical(dict(scope="SYNTHETIC_L06_TEXTUAL_DEV_ONLY", first=first,second=second,
              same_public_archived_facts_and_source_bytes=True,different_commit_request_and_receipt=True,
              model_used=False, service_used=False, source_execution_inferred=False, delivery_changed=False)))
+    elif sys.argv[1:] == ["--resolution-cost"]:
+        first=trial(omit_sha256=False,measure=True)[0]
+        second=trial(omit_sha256=True,measure=True)[0]
+        print(canonical(dict(scope="SYNTHETIC_L06_TEXTUAL_DEV_ONLY",both_pins=first,
+             missing_pin=second,zero_additional_source_bodies=True,latency_and_model_cost_not_measured=True,
+             same_public_view=True,no_promotion_or_delivery=True)))
     elif sys.argv[1:] == ["--different-admissions"]:
         first, a, first_admission, previous = trial(omit_sha256=False)
         second, b, second_admission, current = trial(omit_sha256=False, prior_question=previous)
