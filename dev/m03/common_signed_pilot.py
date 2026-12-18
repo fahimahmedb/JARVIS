@@ -78,7 +78,7 @@ def produce(stage,app,data,reader):
     assert not (data/"signed-question").exists()
 
 
-def consume(stage,root,reader,config_pin):
+def consume(stage,root,reader,config_pin,*,explicit_view=False):
     pack=old(stage)
     browser=stage/"browser-source"
     pack.pinned(browser,pack.BROWSER)
@@ -126,7 +126,13 @@ def consume(stage,root,reader,config_pin):
             yield grant
         checked=[]
         release_allowed=[True]
+        bridge=None
+        if explicit_view:
+            from dev.m03.pilot_m05_projection import CheckedPilotDisplay
+            bridge=CheckedPilotDisplay(fence)
         def admit_for_view(c,v,f,*,signed_read,current_readback,may_release):
+            if bridge is not None:
+                bridge.reset()
             args={**context,"signed_read":signed_read,"current_readback":current_readback,
                   "may_release":lambda:release_allowed[0] and may_release()}
             decision=q.check_deferred_scoped_proposal(basis,c,v,f,**args,proposal=proposal,
@@ -139,17 +145,46 @@ def consume(stage,root,reader,config_pin):
             for ref,wanted in zip(EXPECTED["evidence"],("FAIL","PASS"),strict=True):
                 item=admitted.resolve(ref["source"],ref["ligne"])
                 assert (item["outil"],item["etape"],item["constat"])==(TOOL,"TEST",wanted)
+            if bridge is not None and not bridge.bind(decision,admitted):
+                return AdviceReadback(current_readback,None,COUNT_ONLY,None,None)
             checked.append(admitted.version)
             return admitted
         renderer=m05.NativeRelease(ctrl,view,fence,locked_authority=authority,
-                  advice_for_current=admit_for_view,max_receipt_age=110,max_prepared_age=4)
-        def local_frame(prepared,who):
+                  advice_for_current=admit_for_view,max_receipt_age=110,max_prepared_age=4,
+                  decision_rule=None if bridge is None else bridge.decide)
+        def local_frame(prepared,who,change=None):
             frames=[]
-            renderer.handoff(who,prepared,lambda status,headers,body:frames.append((status,headers,body)))
+            def emit(status,headers,body):
+                if change is not None:
+                    body=change(body)
+                if (bridge is not None and (bridge.confirmed or b"#avis-justification-" in body
+                                             or change is not None) and not bridge.verify_frame(body)):
+                    body=m05.UNAVAILABLE
+                frames.append((status,headers,body))
+            renderer.handoff(who,prepared,emit)
             assert len(frames)==1 and frames[0][:2]==(200,m05.HEADERS)
             return frames[0][2]
         shown=local_frame(renderer.prepare(recipient),recipient)
-        assert hashlib.sha256(shown).hexdigest()==pack.FRAME
+        frame_sha=hashlib.sha256(shown).hexdigest()
+        explicit_proof={}
+        if bridge is None:
+            assert frame_sha==pack.FRAME
+        else:
+            from dev.m03.pilot_m05_projection import DISPLAY_ACTION,LABEL,OUTCOMES
+            assert frame_sha!=pack.FRAME and LABEL.encode() in shown
+            assert DISPLAY_ACTION.encode() in shown and all(v.encode() in shown for v in OUTCOMES.values())
+            def changed_action(body):
+                return body.replace(DISPLAY_ACTION.encode(),b"Verifier l usage effectif de git.source.",1)
+            def changed_reference(body):
+                return body.replace(OUTCOMES["FAIL"].encode(),OUTCOMES["PASS"].encode(),1)
+            assert local_frame(renderer.prepare(recipient),recipient,changed_action)==m05.UNAVAILABLE
+            def absent_anchors(body):
+                return body.replace(b"#avis-justification-",b"#unrelated-")
+            assert local_frame(renderer.prepare(recipient),recipient,changed_reference)==m05.UNAVAILABLE
+            assert local_frame(renderer.prepare(recipient),recipient,absent_anchors)==m05.UNAVAILABLE
+            explicit_proof=dict(displayed_verified_action=DISPLAY_ACTION,displayed_m02_layer=LABEL,
+                displayed_verified_citations=list(OUTCOMES.values()),incompatible_action_or_citation_withheld=True,
+                missing_visible_anchors_withheld=True,prior_iphone_frame_unchanged_and_not_used=pack.FRAME)
         assert b"#avis-justification-1" in shown and b"#avis-justification-2" in shown
         assert all(x.encode() not in shown for x in (ctrl.task_id,PILOT_COMMIT,recipient,live["receipt_sha256"]))
         assert local_frame(renderer.prepare("different-fixture-recipient"),"different-fixture-recipient")==m05.UNAVAILABLE
@@ -169,10 +204,10 @@ def consume(stage,root,reader,config_pin):
         matched_companion_sha256=checked[0],same_recipient=True,generation=1,attempts=1,leases=1,
         signed_question_explicit=True,scope_disabled_without_opt_in=True,independent_bad_recipient_refused=True,
         questioned_advice_withheld_on_final_recheck=True,sqlite_unchanged=True,source_removed_before_read=True,
-        decision=EXPECTED,local_m05_frame_sha256=pack.FRAME)))
+        decision=EXPECTED,local_m05_frame_sha256=frame_sha,**explicit_proof)))
 
 
-def prove(stage):
+def prove(stage,*,explicit_view=False):
     pack=old(stage)
     package_source=stage/"package-source"
     hdir=stage/"harness"
@@ -202,7 +237,8 @@ def prove(stage):
         assert wake["verified"]==1 and wake["companions"]==["PRIVATE_COMPANION_CHECKPOINTED"]
         assert not wake["recipient_authority_present"]
         shutil.rmtree(data/"mirror.git")
-        result=h.separate([PATH,"--consume",stage,data,reader,pin],SOURCE,used)
+        mode="--explicit-consume" if explicit_view else "--consume"
+        result=h.separate([PATH,mode,stage,data,reader,pin],SOURCE,used)
         assert len(used)==3
     assert not root.exists()
     return dict(schema="JARVIS-M03-COMMON-SIGNED-PILOT-DEV/1",scope="SYNTHETIC_ONLY",
@@ -217,8 +253,11 @@ if __name__=="__main__":
     assert sys.flags.optimize==0 and os.geteuid()>0
     if sys.argv[1:2]==["--produce"]:
         produce(*(Path(p).resolve(strict=True) for p in sys.argv[2:]))
-    elif sys.argv[1:2]==["--consume"]:
-        consume(*(Path(p).resolve(strict=True) for p in sys.argv[2:-1]),sys.argv[-1])
+    elif sys.argv[1:2] in (["--consume"],["--explicit-consume"]):
+        consume(*(Path(p).resolve(strict=True) for p in sys.argv[2:-1]),sys.argv[-1],
+                 explicit_view=sys.argv[1]=="--explicit-consume")
     else:
-        assert len(sys.argv)==2
-        print(json.dumps(prove(Path(sys.argv[1]).resolve(strict=True)),sort_keys=True,indent=2))
+        explicit=sys.argv[1:2]==["--explicit-projection"]
+        assert len(sys.argv)==(3 if explicit else 2)
+        print(json.dumps(prove(Path(sys.argv[-1]).resolve(strict=True),explicit_view=explicit),
+                         sort_keys=True,indent=2))
