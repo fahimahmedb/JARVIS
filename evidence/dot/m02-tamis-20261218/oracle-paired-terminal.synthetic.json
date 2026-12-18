@@ -1,0 +1,84 @@
+{
+  "schema": "JARVIS-M02-TAMIS-PAIRED-TERMINAL/1",
+  "scope": "fictitious, no deployment, non-admin",
+  "preflight": "63e730c69b4b0eebc8ab4322ab90d3f6ec95a804",
+  "holdout": "f14e46964965a025aef01cd96a0ad1e24a2af754",
+  "order": [
+    "grouped_baseline",
+    "branch_anchor_candidate"
+  ],
+  "arms": {
+    "grouped_baseline": {
+      "arm": "grouped_baseline",
+      "terminal_utc": "2026-12-18T12:21:56.000Z",
+      "started_utc": "2026-12-18T12:18:02.000Z",
+      "exit_status": 0,
+      "wall_seconds": 234,
+      "independent_cleanup": {
+        "utc": "2026-12-18T12:22:18Z",
+        "models_remaining": 0,
+        "own_socket_exists": false,
+        "hermes_tracked_clean": true
+      },
+      "exact_capture": {
+        "commit": "8e2ccadf62cfb6a7db4af3958bfdd193e3861314",
+        "blob": "ef0f0b566aeee78b747e39e31bb4cab50752a53c",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/8e2ccadf62cfb6a7db4af3958bfdd193e3861314/evidence/dot/m02-tamis-20261218/grouped_baseline-native-capture.synthetic.json",
+        "sha256": "c06c6d418e721d9d2e7f07f10cfaf3f5d6ac9831148fdf4ecc80f91094966053"
+      },
+      "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+      "http_statuses": [
+        200,
+        200
+      ],
+      "native_tool_calls": 1,
+      "model_requests": 2,
+      "final_record_available": true,
+      "authority_granted": false,
+      "score": null,
+      "terminal_receipt": {
+        "commit": "1ee78597cbf558cfb5c9ec271e65994e0af180f2",
+        "blob": "6fc0ccb391da9e168ddb0ca5cf1fdfa21e21a571",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/1ee78597cbf558cfb5c9ec271e65994e0af180f2/evidence/dot/m02-tamis-20261218/grouped_baseline-oracle-terminal.synthetic.json"
+      }
+    },
+    "branch_anchor_candidate": {
+      "arm": "branch_anchor_candidate",
+      "terminal_utc": "2026-12-18T12:26:20.000Z",
+      "started_utc": "2026-12-18T12:22:24.000Z",
+      "exit_status": 0,
+      "wall_seconds": 236,
+      "independent_cleanup": {
+        "utc": "2026-12-18T12:26:59Z",
+        "models_remaining": 0,
+        "own_socket_exists": false,
+        "hermes_tracked_clean": true
+      },
+      "exact_capture": {
+        "commit": "5d2dd704596a98797d95bc652ad2cc3ec7cdeb72",
+        "blob": "d386d1c71b724828fce895365b7a9b4566aa1dbb",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/5d2dd704596a98797d95bc652ad2cc3ec7cdeb72/evidence/dot/m02-tamis-20261218/branch_anchor_candidate-native-capture.synthetic.json",
+        "sha256": "747f41570d917b723e20742cf93daeb176e47b6f4a36b60e51246ff430a0998e"
+      },
+      "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+      "http_statuses": [
+        200,
+        200
+      ],
+      "native_tool_calls": 1,
+      "model_requests": 2,
+      "final_record_available": true,
+      "authority_granted": false,
+      "score": null,
+      "terminal_receipt": {
+        "commit": "760308ff59e71150609dbab32ad44ddbd9f5ca1c",
+        "blob": "c0234ed73306cada2cfacef95a79e8373a79c646",
+        "url": "https://github.com/fahimahmedb/JARVIS/blob/760308ff59e71150609dbab32ad44ddbd9f5ca1c/evidence/dot/m02-tamis-20261218/branch_anchor_candidate-oracle-terminal.synthetic.json"
+      }
+    }
+  },
+  "third_arm": false,
+  "overlap": false,
+  "authority_granted": false,
+  "score": null
+}
