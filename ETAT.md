@@ -3,6 +3,13 @@
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
 
+### M02 — ECUME exécuté et fermé, portée stricte en DEV (18 décembre)
+
+- [Exécution, preuve et décision M02](https://github.com/fahimahmedb/JARVIS/blob/917c77fcd05cf42b6bd13f559271a83160148529/dev/m02/BRANCH-SEMANTIC-COMPATIBILITY.md) : deux essais fictifs non-admin séquentiels, 200 s et 201 s, deux POST et un outil mémoire par bras, bruts et terminaux figés, aucun modèle/socket restant. [Score scellé indépendant](https://github.com/fahimahmedb/JARVIS/blob/2f49f0d096a7107a8434b8770df373af7b42337c/dev/m06/holdout/ECUME-INDEPENDENT-RESULT.md) : format 2/2 mais justesse 1/2 comme chacune des références sans modèle. Qwen trouve le bon extrait dans un cas et choisit la mauvaise révision quand il doit s’abstenir dans l'autre. Aucun avis, voie iPhone, déploiement, effet C2 ni enjeu propriétaire restant.
+- [Projection DEV sans modèle](https://github.com/fahimahmedb/JARVIS/blob/1df7e143364db2d8b139a8828eb6091cb7958925/dev/m02/scoped_evidence_choice.py) : supprimer les candidats hors périmètre avant présentation, conserver l'incertitude sur le sens des références restantes. Régression structurale après révélation uniquement. Ne pas rejouer ce sujet comme aveugle ; ne pas adopter de sélection non vérifiée. Le rôle possible de Qwen reste un appui borné à comparer sur une famille inédite ; le conseil fermé M03/M04 et l'abstention restent la voie vérifiée.
+- Même un identifiant seul exige ~176 s d'encodage d'entrée Qwen dans les essais exacts ; ne pas mettre l’inférence dans le bail documentaire de 30 s. Aucun gain R09, changement d’hôte ou d’autorité.
+
+
 ### M02 — PAROI en cible et épreuve de sélection en préparation (18 décembre, branche DEV)
 
 - **PAROI réel ARM :** [preuve d’exécution et décision](https://github.com/fahimahmedb/JARVIS/blob/bfc2b237f3870e3f8cc230ff8508d70e34db425a/dev/m02/BRANCH-SEMANTIC-COMPATIBILITY.md), deux instantanés fictifs à un seul fait changé, 244 s chacun, deux POST et un outil mémoire par bras, bruts figés et arrêts vérifiés. [Score scellé indépendant](https://github.com/fahimahmedb/JARVIS/blob/07027c1b4aad159a2eecd83a6346be42a9f33b77/dev/m06/holdout/PAROI-INDEPENDENT-RESULT.md) : 0/2, conseil inchangé malgré la preuve et contrôle erroné, au-delà du format. Aucun avis remis, aucun rejeu, pas de pilote iPhone ni de livraison de Qwen.
