@@ -1,0 +1,30 @@
+{
+  "schema": "JARVIS-M02-ECUME-ARM-TERMINAL/1",
+  "arm": "first_source",
+  "terminal_utc": "2026-12-18T13:15:44.000Z",
+  "started_utc": "2026-12-18T13:12:24.000Z",
+  "exit_status": 0,
+  "wall_seconds": 200,
+  "independent_cleanup": {
+    "utc": "2026-12-18T13:16:05Z",
+    "models_remaining": 0,
+    "own_socket_exists": false,
+    "hermes_tracked_clean": true
+  },
+  "exact_capture": {
+    "commit": "12170b38e42ac486876e3aa80d3e5839bef273c9",
+    "blob": "e066eaee03e100f98a582f6d31588abc15d0ad68",
+    "url": "https://github.com/fahimahmedb/JARVIS/blob/12170b38e42ac486876e3aa80d3e5839bef273c9/evidence/dot/m02-ecume-20261218/first_source-native-capture.synthetic.json",
+    "sha256": "fc9629fc44caf8ab0f3592981c5600cfb24a42db839bb23e8ea2fc5b56c98fe9"
+  },
+  "native_outcome": "ATTESTED_OUTPUT_NOT_SCORED",
+  "http_statuses": [
+    200,
+    200
+  ],
+  "native_tool_calls": 1,
+  "model_requests": 2,
+  "final_record_available": true,
+  "authority_granted": false,
+  "score": null
+}
