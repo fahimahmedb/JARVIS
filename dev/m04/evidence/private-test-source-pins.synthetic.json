@@ -1,0 +1,48 @@
+{
+  "both_pins": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": true,
+    "one_document_attempt": true,
+    "private_test_source_pins": 2,
+    "public_archival_refs": 2,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "delivery_changed": false,
+  "missing_optional_pin": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": false,
+    "one_document_attempt": true,
+    "private_test_source_pins": 0,
+    "public_archival_refs": 2,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "model_used": false,
+  "scope": "SYNTHETIC_L06_TEXTUAL_DEV_ONLY",
+  "service_used": false,
+  "source_execution_inferred": false,
+  "test_exit_code": 0,
+  "runtime": "CPython 3.12.16; DEV offline",
+  "native_assembly_commit": "453fdbc1b98caa1ebf153a67b7f0eef4632dda23",
+  "source_blobs": {
+    "dev/m04/private_test_source_pins.py": "f72a50b21d378f9d1700b2ded5fe427b313dd362",
+    "dev/m04/private_test_source_pins_fixture.py": "36a0301a6a58eb64ff2d20e879e0a1ceae52920e",
+    "dev/m04/bound_tool_advice.py": "1b545de16901b32c5cdf0b48dc924f34706b2a89",
+    "dev/m04/bound_advice_checkpoint.py": "571339f13e7507cb276be9a53478caa85bc276d8",
+    "dev/m04/authorized_decision_facts.py": "22b6b21e393553aa2654086d5ab18ec29e543f97",
+    "dev/m04/scoped_documentary_advice.py": "2378b4b78bf0257fd79142e250e30245d2f04c9f",
+    "dev/m04/textual_evidence_cards.py": "1c78275065f4c2009bd48509c8cd63cb945482e7",
+    "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+    "jarvis/authorized_documents.py": "c12e29d619c239959f2ade733850aeebfa712008",
+    "jarvis/authorized_advice_readback.py": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+    "dev/m03/scoped_signed_question.py": "81db9eb1882a856adfa788f661a2c9829bcabe8d",
+    "tests/test_m03_scoped_signed_question.py": "7ed8c68851602f23de116458aab9d23793c48082",
+    "tests/test_m03_authorized_textual_profile.py": "7172c64284dad280bc384fda523b25f57861b98b",
+    "tests/test_m03_authorized_documents.py": "535249382ab614edf4b49a1552da1b0fc52a3e79"
+  }
+}
