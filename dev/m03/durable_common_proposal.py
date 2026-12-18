@@ -20,10 +20,65 @@ SCHEMA = "JARVIS-M03-POSSIBLE-PROPOSAL-OFFER-DEV/1"
 
 
 @dataclass(frozen=True, repr=False)
+class FixtureWorkAllowance:
+    """Logical fixture units, never an inferencing/host entitlement."""
+    total: int
+    verification_reserve: int
+    mode: str
+
+
+_ESTIMATES = {"DIRECT_FIXTURE":2, "PARALLEL_HYPOTHETICAL":4}
+
+
+def assessed_fixture_allowance(allowance):
+    """Fixed estimates for this closed fixture; no resource access."""
+    if (type(allowance) is not FixtureWorkAllowance
+            or type(allowance.total) is not int or type(allowance.verification_reserve) is not int
+            or not 1<=allowance.verification_reserve<=allowance.total<=16
+            or type(allowance.mode) is not str or allowance.mode not in _ESTIMATES):
+        raise Refusal("M03_FIXTURE_ALLOWANCE_INVALID")
+    estimate=_ESTIMATES[allowance.mode]
+    if estimate>allowance.total-allowance.verification_reserve:
+        return "PARK_RESERVE_PROTECTED",estimate
+    if allowance.mode!="DIRECT_FIXTURE":
+        return "PARK_MODE_NOT_QUALIFIED",estimate
+    return "DIRECT_ADMISSIBLE",estimate
+
+
+def _planned_terms(allowance):
+    if allowance is None:
+        return None
+    status,estimate=assessed_fixture_allowance(allowance)
+    return ((allowance.total,allowance.verification_reserve,allowance.mode,estimate)
+            if status=="DIRECT_ADMISSIBLE" else False)
+
+
+def _budget_record(terms):
+    if terms is None:
+        return None
+    total,reserve,mode,estimate=terms
+    return dict(total=total,verification_reserve=reserve,mode=mode,reserved_work=estimate)
+
+
+def _budget_terms(raw):
+    keys={"total","verification_reserve","mode","reserved_work"}
+    if type(raw) is not dict or set(raw)!=keys:
+        raise Refusal("M03_AMBIGUOUS_DURABLE_OFFER")
+    try:
+        terms=_planned_terms(FixtureWorkAllowance(raw["total"],raw["verification_reserve"],raw["mode"]))
+    except Refusal as exc:
+        raise Refusal("M03_AMBIGUOUS_DURABLE_OFFER") from exc
+    if terms is False or type(raw["reserved_work"]) is not int or raw["reserved_work"]!=terms[-1]:
+        raise Refusal("M03_AMBIGUOUS_DURABLE_OFFER")
+    return terms
+
+
+@dataclass(frozen=True, repr=False)
 class DurableOffer:
     _ticket: ipc.ProposalTicket
     _purpose: str
     _exchange: str
+    _work_terms: tuple | None = None
 
 
 def _purpose(controller,fence,readback):
@@ -35,7 +90,7 @@ def _purpose(controller,fence,readback):
                     q._admission_identity(controller,fence),q.PILOT_RECEIPT,"git.source"]).encode())
 
 
-def _event(fence,controller,purpose):
+def _event_entry(fence,controller,purpose):
     rows=fence.db.execute("SELECT detail FROM events WHERE task_id=? AND kind=?",
                           (controller.task_id,EVENT)).fetchall()
     if not rows:
@@ -44,19 +99,46 @@ def _event(fence,controller,purpose):
         raise Refusal("M03_AMBIGUOUS_DURABLE_OFFER")
     raw=rows[0][0]
     detail=strict_json(raw)
-    if (type(detail) is not dict or set(detail)!={"schema","purpose_sha256","exchange_sha256"}
+    keys={"schema","purpose_sha256","exchange_sha256"}
+    if (type(detail) is not dict or set(detail) not in (keys,keys|{"logical_allowance"})
             or detail["schema"]!=SCHEMA or detail["purpose_sha256"]!=purpose
             or not q._hex(detail["exchange_sha256"],64) or canonical(detail)!=raw):
         raise Refusal("M03_AMBIGUOUS_DURABLE_OFFER")
-    return detail["exchange_sha256"]
+    if "logical_allowance" in detail:
+        _budget_terms(detail["logical_allowance"])
+    return detail
 
 
-def prepare(controller,view,fence,**context):
+def _event(fence,controller,purpose):
+    entry=_event_entry(fence,controller,purpose)
+    return None if entry is None else entry["exchange_sha256"]
+
+
+def _same_reservation(fence,controller,purpose,offer):
+    entry=_event_entry(fence,controller,purpose)
+    return (entry is not None and entry["exchange_sha256"]==offer._exchange
+            and entry.get("logical_allowance")==_budget_record(offer._work_terms))
+
+
+def committed_fixture_allowance(controller,fence,readback):
+    """The committed engagement survives process exit; it is not measured cost."""
+    entry=_event_entry(fence,controller,_purpose(controller,fence,readback))
+    if entry is None or "logical_allowance" not in entry:
+        return None
+    budget=entry["logical_allowance"]
+    return dict(**budget,remaining_unreserved=budget["total"]-budget["reserved_work"]-budget["verification_reserve"],
+                possible_offer_only=True,actual_runtime_cost_measured=False)
+
+
+def prepare(controller,view,fence,*,fixture_allowance=None,**context):
+    terms=_planned_terms(fixture_allowance)
+    if terms is False:
+        return None  # no proposal payload or access to the advice path
     purpose=_purpose(controller,fence,context["current_readback"])
     if _event(fence,controller,purpose) is not None:
         return None
     ticket=ipc.prepare_worker_proposal(controller,view,fence,**context,common_marker_pilot=True)
-    return None if ticket is None else DurableOffer(ticket,purpose,ticket._digest)
+    return None if ticket is None else DurableOffer(ticket,purpose,ticket._digest,terms)
 
 
 def reserve(offer,controller,view,fence,**context):
@@ -70,7 +152,13 @@ def reserve(offer,controller,view,fence,**context):
         return False
     # Recording before any byte is issued also covers power loss between
     # COMMIT and output: the next controller must not assume no effect.
-    fence.event(EVENT,controller.task_id,schema=SCHEMA,purpose_sha256=purpose,exchange_sha256=offer._exchange)
+    fields=dict(schema=SCHEMA,purpose_sha256=purpose,exchange_sha256=offer._exchange)
+    if offer._work_terms is not None:
+        allowance=_budget_record(offer._work_terms)
+        if _budget_terms(allowance)!=offer._work_terms:
+            raise Refusal("M03_FIXTURE_ALLOWANCE_INVALID")
+        fields["logical_allowance"]=allowance
+    fence.event(EVENT,controller.task_id,**fields)
     return True
 
 
@@ -80,7 +168,7 @@ def take_after_commit(offer,controller,view,fence,**context):
         return None
     with fence.tx():
         purpose=_purpose(controller,fence,context["current_readback"])
-        if (purpose!=offer._purpose or _event(fence,controller,purpose)!=offer._exchange
+        if (purpose!=offer._purpose or not _same_reservation(fence,controller,purpose,offer)
                 or q.revalidate_signed_question_basis(offer._ticket._basis,controller,view,fence,
                        **context,common_marker_pilot=True) is None):
             return None
@@ -92,7 +180,7 @@ def finish(offer,controller,view,fence,*,worker_reply,checkpoint=False,**context
     if type(offer) is not DurableOffer:
         return None
     purpose=_purpose(controller,fence,context["current_readback"])
-    if purpose!=offer._purpose or _event(fence,controller,purpose)!=offer._exchange:
+    if purpose!=offer._purpose or not _same_reservation(fence,controller,purpose,offer):
         return None
     checked=ipc.finish_worker_proposal(offer._ticket,controller,view,fence,worker_reply=worker_reply,
                                        **context,common_marker_pilot=True)
