@@ -1,0 +1,44 @@
+{
+  "same_package": true,
+  "same_existing_receipt": true,
+  "same_expected_frame": true,
+  "claim": "RECONCILE_SOURCE_TEST",
+  "tool": "git.source",
+  "citation_mapping": [
+    {
+      "outcome": "FAIL",
+      "ref": {
+        "ligne": 1,
+        "source": "E04"
+      },
+      "stage": "TEST",
+      "tool": "git.source"
+    },
+    {
+      "outcome": "PASS",
+      "ref": {
+        "ligne": 2,
+        "source": "E03"
+      },
+      "stage": "TEST",
+      "tool": "git.source"
+    }
+  ],
+  "use": "NON_ETABLI",
+  "mode": "read_only_comparison_of_published_DEV_artifacts",
+  "current_signed_question_reported": true,
+  "one_attempt_one_lease": true,
+  "wrong_recipient_refused": true,
+  "revocation_withholds_advice": true,
+  "live_model_or_private_iphone_claimed": false,
+  "m04_prior_identity": {
+    "commit": "940527cb3e5744dbf8c6ccd4620ac5093e336ae3",
+    "artifact_blob": "b9166e0c65a1175e1e50dc81e3c71128b18e5268"
+  },
+  "m03_consumed_terminal": {
+    "commit": "de52d3f92a3ebe7fa7a7eacb7e9de042eb9b5491",
+    "receipt_blob": "0a964ba89805bac552c4152d0b42d5f6d9b987a1",
+    "executable_blob": "f7d742ded4013c90eee97e585af3a0f2b6263c63"
+  },
+  "test_replayed_by_m04": false
+}
