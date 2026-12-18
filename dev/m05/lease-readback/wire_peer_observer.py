@@ -25,6 +25,15 @@ def host_pair(values):
     return frozenset(n.network_address for n in nets)
 
 
+def _object(pairs):
+    out={}
+    for name,value in pairs:
+        if name in out:
+            raise ValueError("duplicate JSON field")
+        out[name]=value
+    return out
+
+
 class WirePeerObservation:
     def __init__(self, *, stable_id, node_id, addresses):
         if not isinstance(stable_id,str) or not stable_id or type(node_id) is not int or node_id<=0:
@@ -126,7 +135,7 @@ class WirePeerObservation:
         end=(match and s.rstrip().endswith("}")) or (not match and s=="}")
         if end:
             try:
-                self._receive_frame(json.loads("\n".join(self._buffer)))
+                self._receive_frame(json.loads("\n".join(self._buffer),object_pairs_hook=_object))
             except (ValueError,TypeError,RecursionError):
                 self.damaged+=1
             finally:
