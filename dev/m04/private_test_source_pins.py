@@ -6,8 +6,9 @@ never infers an execution identity, and issues no execution or release right.
 """
 from dataclasses import dataclass, field
 
-from dev.m04.bound_tool_advice import ROLES, active, hex64
-from dev.m04.scoped_documentary_advice import for_admitted_tool
+from dev.m04.authorized_decision_facts import archived_tests_for_tool
+from dev.m04.bound_tool_advice import ROLES, TOOLS, active, hex64
+from dev.m04.scoped_documentary_advice import AdmittedToolQuestion, for_admitted_tool
 from jarvis.authorized_document_reader import bind
 from jarvis.authorized_documents import RECEIPT
 from jarvis.core import Refusal, canonical, digest
@@ -30,16 +31,18 @@ class ArchiveTestSource:
 
 
 def archive_pins_for_admitted_question(admitted, native_recheck, *, question,
-                                        verified_request, native_receipt, may_release):
+                                        verified_request, native_receipt, may_release,
+                                        tests_only=False):
     """Reuse the current authenticated citation; retain private pins for server review.
 
     The caller obtains verified_request/native_receipt from the sealed Store row,
     not model text, client inputs, counters, an alias, or an external digest.
     question is from the trusted signed-question controller and is not an
     admission to read bodies. A missing SHA-256 suppresses the pin-backed set
-    without altering the ordinary public archive view.
+    without altering the ordinary public archive view. The optional
+    tests_only mode omits non-TEST references for this private purpose.
     """
-    if not active(may_release):
+    if type(tests_only) is not bool or not active(may_release):
         return None
     try:
         if (type(native_receipt) is not dict or set(native_receipt) != _RECEIPT_FIELDS
@@ -54,14 +57,27 @@ def archive_pins_for_admitted_question(admitted, native_recheck, *, question,
                 or lease["task_id"] != native_recheck.get("task_id")
                 or canonical(native_receipt["result"]) != canonical(native_recheck.get("result"))):
             return None
-        advice = for_admitted_tool(admitted, native_recheck, question=question, may_release=may_release)
-        if advice is None:
-            return None
-        if advice["etat_du_test"] in ("NON_ETABLI", "IDENTITE_CONTRADICTOIRE"):
+        if tests_only:
+            # Same trusted question, same current readback; this branch
+            # never exports a PLAN or DELIVERY fact or authorizes execution.
+            if (type(question) is not AdmittedToolQuestion or question.tool not in TOOLS
+                    or question.task_id != native_recheck["task_id"]
+                    or question.receipt_sha256 != rec_sha):
+                return None
+            archived=archived_tests_for_tool(admitted,native_recheck,tool=question.tool,may_release=may_release)
+            if archived is None:
+                return None
+            state,refs=archived["state"],archived["references"]
+        else:
+            advice=for_admitted_tool(admitted,native_recheck,question=question,may_release=may_release)
+            if advice is None:
+                return None
+            state,refs=advice["etat_du_test"],advice["justifications"]
+        if state in ("NON_ETABLI", "IDENTITE_CONTRADICTOIRE"):
             return () if active(may_release) else None
         files = {f["path"]: f for f in rq["files"]}
         pins = []
-        for fact in advice["justifications"]:
+        for fact in refs:
             ref = fact["ref"]
             if fact["stage"] != "TEST" or fact["constat"] not in ("PASS", "FAIL"):
                 return None
