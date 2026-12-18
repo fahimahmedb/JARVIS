@@ -1,0 +1,56 @@
+{
+  "schema": "JARVIS-M02-TAMIS-TARGET-PREFLIGHT/1",
+  "scope": "fictitious non-admin Oracle ARM; no production, C2 or files for tool",
+  "source_sha256": "cf5f3468daee0024b0e209a29feec53402cf5bd718205c46aba7572aff75deee",
+  "policy_sha256": "a6a9b555635d15d2b6ec7be29a784737e15912d6902d3a9ce905698a7b7f3822",
+  "holdout": "f14e46964965a025aef01cd96a0ad1e24a2af754",
+  "expectation_seal": "7adc1e9f00199a42bc46fd271e506cced4d3e532862986d70632c3cf309dfa98",
+  "code": "f14f05c30d2f70c36c19e24286c3005acf787bda",
+  "same_fact_bytes": true,
+  "order": [
+    "grouped_baseline",
+    "branch_anchor_candidate"
+  ],
+  "staged_preflights": {
+    "grouped_baseline": {
+      "composed_prompt_sha256": "59bd4827730fec88cf83ae06c623e484b479463c7da9459c4d300fb25fba1989",
+      "episode_seconds": 660,
+      "input_sha256": "6683eaebca06d83d650f22c04bcde54e10e3435a7d8edd30541b265098e197ae",
+      "max_output_tokens": 192,
+      "model_requests_in_preflight": 0,
+      "packet_chars": 1565,
+      "packet_sha256": "ff74e2fffc86b8c7e1f79150300a45189c1dd576a57ba20b81bdedd56e519b94",
+      "preflight_confers_no_admission": true,
+      "supervisor_seconds": 760,
+      "watchdog_seconds": 295,
+      "wire_socket_seconds": 195
+    },
+    "branch_anchor_candidate": {
+      "composed_prompt_sha256": "d848f18917cca121b380e3bf52b65a490b581be8ae2996289a6b3185b2e51458",
+      "episode_seconds": 660,
+      "input_sha256": "428d7c24ddcb30b420dd7d92b9e43b927c9dd6043a0d2939990f9a02106365ef",
+      "max_output_tokens": 192,
+      "model_requests_in_preflight": 0,
+      "packet_chars": 1565,
+      "packet_sha256": "ff74e2fffc86b8c7e1f79150300a45189c1dd576a57ba20b81bdedd56e519b94",
+      "preflight_confers_no_admission": true,
+      "supervisor_seconds": 760,
+      "watchdog_seconds": 295,
+      "wire_socket_seconds": 195
+    }
+  },
+  "passed_module_git_blobs": {
+    "run_open_retest_oracle.py": "9d1447780c93d00a6a1094db98aec5cc71eb2aa7",
+    "open_retest_decision.py": "16852f910bfc6c88fd91d16aa3c7749920da706f",
+    "sable_decision.py": "d43090eb2477826d97b43ae07f318e7c0169c1da",
+    "client_witness.py": "445c35f3d1aae5b5751059fcdfe3c0813ac5ed02",
+    "tool_witness.py": "2568bf1b323cc52ef942e1c0e3a7ca39d2e7e1bd",
+    "hermes_tool_turn.py": "89baac206bab01bd7ad3834a26ba88aae8c23c5a",
+    "native_tool_evidence.py": "fa9167966cfecd6d949d2602806ace5864c0af8b",
+    "verified_unix_transport.py": "d498122e98e459dbe5ee15c1cbe6bb51b1c0b924",
+    "server_identity.py": "8760c85814d100de6fb0041aa320c4eac5ba5108",
+    "server_generation_witness.py": "2194e78327344ce43f7bb95f9692801743eaa3c5"
+  },
+  "model_requests_in_preflights": 0,
+  "authority_granted": false
+}
