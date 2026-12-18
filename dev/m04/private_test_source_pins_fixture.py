@@ -1,5 +1,6 @@
 """Run the private source-pin check after a real synthetic signed readback."""
 from copy import deepcopy
+import sys
 from unittest.mock import patch
 
 from dev.m03 import scoped_signed_question as q
@@ -13,19 +14,26 @@ from jarvis.model import strict_json
 from tests import test_m03_scoped_signed_question as signed
 
 
-def trial(*, omit_sha256):
+def trial(*, omit_sha256, advance_revision=False):
     test = signed.SignedQuestionTest()
     test.setUp()
     stock = signed.textual.marker_free
 
-    def without_optional_pin(root, *, mode):
+    def exact_stock(root, *, mode):
         repo, request, sizes = stock(root, mode=mode)
         row = next(item for item in request["files"] if item["path"] == CHALLENGE)
-        row.pop("sha256")
+        if omit_sha256:
+            row.pop("sha256")
+        if advance_revision:
+            base = request["commit"]
+            signed.signed._command(["git","-c","user.name=M04 Fixture","-c","user.email=fixture@local.invalid",
+                                    "commit","--allow-empty","-qm","same content, new revision"], cwd=repo)
+            request["commit"] = signed.signed._command(["git","rev-parse","HEAD"], cwd=repo).decode().strip()
+            assert request["commit"] != base
         return repo, request, sizes
 
     try:
-        with patch.object(signed.textual, "marker_free", without_optional_pin if omit_sha256 else stock):
+        with patch.object(signed.textual, "marker_free", exact_stock):
             root, state, wire, pin, signers, db, before, controller, start = test.prepare_signed_question_fixture()
         with Store(db, root/"fixtures") as view, Store(db, root/"fixtures") as fence:
             with fence.tx():
@@ -86,7 +94,7 @@ def trial(*, omit_sha256):
         return dict(explicit_source_pin_present=not omit_sha256, private_test_source_pins=len(attached),
                     public_archival_refs=len(public["justifications"]), changed_manifest_refused=True,
                     revoked_or_closed_fence_refused=True, same_signed_readback=True, zero_source_reopen=True,
-                    one_document_attempt=True, sqlite_unchanged=True)
+                    one_document_attempt=True, sqlite_unchanged=True), attached
     finally:
         test.doCleanups()
 
@@ -94,6 +102,20 @@ def trial(*, omit_sha256):
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
-    print(canonical(dict(scope="SYNTHETIC_L06_TEXTUAL_DEV_ONLY",
-         both_pins=trial(omit_sha256=False), missing_optional_pin=trial(omit_sha256=True),
-         model_used=False, service_used=False, source_execution_inferred=False, delivery_changed=False)))
+    if sys.argv[1:] == ["--cross-revision"]:
+        first, a = trial(omit_sha256=False)
+        second, b = trial(omit_sha256=False, advance_revision=True)
+        assert len(a)==len(b)==2
+        for old,new in zip(a,b,strict=True):
+            assert (old.ref,old.outcome,old.source_blob_oid,old.source_sha256)==(
+                new.ref,new.outcome,new.source_blob_oid,new.source_sha256)
+            assert all(x != y for x,y in ((old.commit,new.commit),
+                (old.request_sha256,new.request_sha256),(old.receipt_sha256,new.receipt_sha256)))
+        print(canonical(dict(scope="SYNTHETIC_L06_TEXTUAL_DEV_ONLY", first=first,second=second,
+             same_public_archived_facts_and_source_bytes=True,different_commit_request_and_receipt=True,
+             model_used=False, service_used=False, source_execution_inferred=False, delivery_changed=False)))
+    else:
+        assert not sys.argv[1:]
+        print(canonical(dict(scope="SYNTHETIC_L06_TEXTUAL_DEV_ONLY",
+             both_pins=trial(omit_sha256=False)[0], missing_optional_pin=trial(omit_sha256=True)[0],
+             model_used=False, service_used=False, source_execution_inferred=False, delivery_changed=False)))
