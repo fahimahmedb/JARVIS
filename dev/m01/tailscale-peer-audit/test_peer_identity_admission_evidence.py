@@ -14,7 +14,7 @@ candidate=dict(BackendState="Running",Self=dict(ID="trial",PublicKey="fiction-tr
                CurrentTailnet=dict(StableID="sample-same",MagicDNSSuffix="ignored.invalid"),Peer=None)
 mapped=dict(SelfNode=dict(StableID="trial",Key="fiction-trial-key",MachineAuthorized=True),
             Peers=[],TKAEnabled=False,PacketFilter=[{"opaque":"fixture"}],PacketFilterRules=[{"opaque":"fixture"}])
-local=dict(Enabled=False)
+local=dict(Enabled=False,NodeKey="fiction-trial-key")
 t="2026-12-17T19:30:00Z"
 count=0
 
@@ -77,4 +77,13 @@ check("PHONE_ABSENT_FROM_CLIENT_MAP_ORIGIN_UNPROVEN",n=mapped,l=l,
       extra=dict(candidate_lock_observation="LOCK_STATE_CONFLICT_ACROSS_SNAPSHOTS"))
 y=deepcopy(mapped);y["Peers"]=[dict(NodeID=15)]
 check("NO_CAUSE_ESTABLISHED",n=y,extra=dict(netmap_phone="UNRECOGNIZED"))
+# A partial match never positively credits local Tailnet Lock.
+y=deepcopy(x);del y["SelfNode"]["Key"]
+check("NETMAP_NOT_BOUND_TO_CANDIDATE",n=y,l=l,extra=dict(candidate_lock_observation="LOCK_SCOPE_NOT_ATTESTED"))
+y=deepcopy(x);del y["TKAEnabled"]
+check("PHONE_ABSENT_FROM_CLIENT_MAP_ORIGIN_UNPROVEN",n=y,l=l,extra=dict(candidate_lock_observation="LOCK_CONTROL_STATE_NOT_ATTESTED"))
+y=deepcopy(candidate);y["CurrentTailnet"]["StableID"]="other-realm"
+check("WRONG_TAILNET_FOR_THE_OBSERVED_PAIR",n=x,l=l,c=y,extra=dict(candidate_lock_observation="LOCK_SCOPE_NOT_ATTESTED"))
+y=deepcopy(local);del y["NodeKey"]
+check("PHONE_ABSENT_FROM_CLIENT_MAP_ORIGIN_UNPROVEN",l=y,extra=dict(candidate_lock_observation="LOCK_VIEW_NOT_BOUND_TO_CANDIDATE"))
 print(json.dumps(dict(assertions=count,oracle_or_tailnet=False,real_registration=False,real_acl_mutation=False),sort_keys=True))

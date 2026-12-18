@@ -91,16 +91,19 @@ def lock_marker(view,active_phone,candidate_self,control_lock):
     if "SchemaVersion" in view and view["SchemaVersion"]!="1":
         return "LOCK_VIEW_SCHEMA_UNKNOWN"
     id_field="ID" if view.get("SchemaVersion")=="1" else "StableID"
-    if view.get("Enabled") is False and control_lock is False:
-        return "DISABLED_IN_CANDIDATE_VIEWS"
     if ((view.get("Enabled") is True and control_lock is False) or
         (view.get("Enabled") is False and control_lock is True)):
         return "LOCK_STATE_CONFLICT_ACROSS_SNAPSHOTS"
-    if view.get("Enabled") is not True:
+    enabled=view.get("Enabled")
+    if type(enabled) is not bool:
         return "UNKNOWN"
+    if type(control_lock) is not bool:
+        return "LOCK_CONTROL_STATE_NOT_ATTESTED" if enabled else "UNKNOWN"
     scope=compare_ids(text_id(view.get("NodeKey")),text_id(candidate_self.get("PublicKey")))
     if scope!="MATCH":
         return "LOCK_VIEW_NOT_BOUND_TO_CANDIDATE"
+    if not enabled:
+        return "DISABLED_IN_CANDIDATE_VIEWS"
     filtered=view.get("FilteredPeers")
     if type(filtered) is not list or not active_phone:
         # A nil list is never promoted into evidence of the other cause.
@@ -118,10 +121,10 @@ def classify(original,candidate,mapped,lock_view,captured_utc):
     old_net=obj(original.get("CurrentTailnet")); new_net=obj(candidate.get("CurrentTailnet"))
     comparison=compare_ids(text_id(old_net.get("StableID")),text_id(new_net.get("StableID")))
     local=obj(candidate.get("Self")); self_node=obj(mapped.get("SelfNode"))
-    same_node=compare_ids(text_id(local.get("ID")),text_id(self_node.get("StableID")))
+    self_id=compare_ids(text_id(local.get("ID")),text_id(self_node.get("StableID")))
     current_key=compare_ids(text_id(local.get("PublicKey")),text_id(self_node.get("Key")))
-    if current_key=="MISMATCH":
-        same_node="MISMATCH"
+    same_node=("MISMATCH" if "MISMATCH" in (self_id,current_key) else
+               "MATCH" if (self_id,current_key)==("MATCH","MATCH") else "UNKNOWN")
     phone=phone_from(original)
     peers=mapped.get("Peers")
     phone_map="UNKNOWN"
@@ -132,7 +135,8 @@ def classify(original,candidate,mapped,lock_view,captured_utc):
             phone_map="PRESENT" if any(p.get("StableID")==phone["ID"] for p in peers) else "ABSENT"
     # This JSON value is the control plane's desired lock state, not itself
     # a proof that this client's lock authority processed the peer.
-    lock_view_status=lock_marker(lock_view,phone,local,mapped.get("TKAEnabled"))
+    lock_view_status=(lock_marker(lock_view,phone,local,mapped.get("TKAEnabled"))
+                      if same_node=="MATCH" and comparison=="MATCH" else "LOCK_SCOPE_NOT_ATTESTED")
     approval=machine(candidate,self_node) if same_node=="MATCH" else "UNKNOWN"
     if comparison=="MISMATCH":
         why="WRONG_TAILNET_FOR_THE_OBSERVED_PAIR"
