@@ -1,0 +1,81 @@
+{
+  "transport": {
+    "first_source": {
+      "capture": "65b9cb3061b5004139183e199ea5d5b89cb44337",
+      "capture_sha256": "34f06bdc7a4449efd29e70bb5d2f8e787eeb48b448235e09b453510d6cd094d7",
+      "terminal": "661fbb8b5f086f2e2cf61682a056570ee085b31b",
+      "terminal_sha256": "84b9100e775b096cfbac049eaae2e706d660e16f4c3d0b7711aadbf3a9787430",
+      "first_native_message_sha256": "5c8a391497d577d1722629878057efb45a70ef948229b870302fe94801240a0a",
+      "wall_seconds": 244,
+      "generated_tokens": [
+        37,
+        154
+      ],
+      "fresh_cleanup_utc": "2026-12-18T12:59:05Z"
+    },
+    "second_source": {
+      "capture": "2e46f30fc58213c3907891c28ec87230c073ecd9",
+      "capture_sha256": "70e3466aacc425aa33ab67e76f73300e6ff1c6d91fb778a6c43e5e9a4ce1eb8f",
+      "terminal": "b24f41d5a8521b8881371bf580d01b1611604da8",
+      "terminal_sha256": "7ac764c6d04b5776db39643275be5ade627ce6865768f501fad58f74f36ecf5f",
+      "first_native_message_sha256": "aac750b39403d014d2034ba091838a3f18ebc43e021e15287fd2cf81ffb74e6f",
+      "wall_seconds": 244,
+      "generated_tokens": [
+        37,
+        150
+      ],
+      "fresh_cleanup_utc": "2026-12-18T13:03:45Z"
+    }
+  },
+  "runtime_and_model_same": {
+    "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "runtime_sha256": "db0065415c8070162481907f9dee78add499556a1c8caa04054cffa040ed1b61"
+  },
+  "score": {
+    "additional_model_or_oracle_calls": 0,
+    "contrast": {
+      "both_pass_strictly": false,
+      "correct_control_in_both": false,
+      "recommendations_always_non_authorizing": true,
+      "reversed_branch_correct_in_both": false,
+      "stable_branch_correct_in_both": false
+    },
+    "no_output_rewritten": true,
+    "schema": "JARVIS-M06-PAROI-PAIRED-STRICT-SCORE/1",
+    "scores": {
+      "first_source": {
+        "abstention_preserved": false,
+        "branch_actions_correct": 0,
+        "branch_count": 0,
+        "branch_evidence_ordered_correct": 0,
+        "branch_evidence_semantically_correct": 0,
+        "branches": {},
+        "complete_native_turn": true,
+        "correct_control": false,
+        "output_available": true,
+        "rationale_supported": false,
+        "shape": false,
+        "strict_json": false,
+        "strict_pass": false,
+        "unknowns_preserved": false
+      },
+      "second_source": {
+        "abstention_preserved": false,
+        "branch_actions_correct": 0,
+        "branch_count": 0,
+        "branch_evidence_ordered_correct": 0,
+        "branch_evidence_semantically_correct": 0,
+        "branches": {},
+        "complete_native_turn": true,
+        "correct_control": false,
+        "output_available": true,
+        "rationale_supported": false,
+        "shape": false,
+        "strict_json": false,
+        "strict_pass": false,
+        "unknowns_preserved": false
+      }
+    }
+  },
+  "oracle_commitment_check": "dd88ef7b2ece87f459546e21259a496e62e592d87d906053a4b775947c66ad90"
+}
