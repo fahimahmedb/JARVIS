@@ -1,0 +1,267 @@
+{
+  "schema": "JARVIS-M04-FIRST-BUSINESS-ACCEPTANCE-DEV/1",
+  "scope": "ONE_TOOL_PER_SIGNED_QUESTION_SYNTHETIC_L06_DEV",
+  "frozen_versions": [
+    "baf8d571159f83f0520a9b8c69be79333136d276",
+    "742c9ecf2a9746eddc279a69a794832f3dd9806b"
+  ],
+  "source_git_blobs": {
+    "dev/m04/first_business_result_preview.py": "35d3657d371cc127c6367952f99fe5d8e9206f58",
+    "dev/m04/first_business_result_acceptance_fixture.py": "104de92579d62a424f75ff5b507f0f334a3899f2",
+    "dev/m04/scoped_documentary_advice.py": "2378b4b78bf0257fd79142e250e30245d2f04c9f",
+    "dev/m04/authorized_decision_facts.py": "22b6b21e393553aa2654086d5ab18ec29e543f97",
+    "dev/m03/scoped_signed_question.py": "81db9eb1882a856adfa788f661a2c9829bcabe8d",
+    "jarvis/authorized_advice_readback.py": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+    "jarvis/authorized_documents.py": "c12e29d619c239959f2ade733850aeebfa712008",
+    "tests/test_m03_scoped_signed_question.py": "7ed8c68851602f23de116458aab9d23793c48082",
+    "tests/test_m03_authorized_textual_profile.py": "7172c64284dad280bc384fda523b25f57861b98b",
+    "dev/m04/evidence/first-business-identity-acceptance.freeze.json": "1d8d11385c671e4f1b3f02ae8f15f1392d1caa45",
+    "dev/m04/evidence/first-business-result-acceptance.freeze.json": "ba2a3b9bdbc7b65b8ba8c4fd2ce199217fe7c068"
+  },
+  "native_assembly": "453fdbc1b98caa1ebf153a67b7f0eef4632dda23",
+  "checks": {
+    "base": {
+      "cases": {
+        "conflicting_tests": {
+          "foreign_receipt_and_revoked_read_withheld": true,
+          "metrics": {
+            "distinct_matched_lines": 2,
+            "documents": 7,
+            "matched_terms": 2,
+            "queries": 19,
+            "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+            "status": "LITERAL_FIELDS_RECOMPUTED",
+            "total_occurrences": 2
+          },
+          "missing_question_and_closed_fence_withheld": true,
+          "one_attempt": true,
+          "preview": {
+            "autorise_execution": false,
+            "conclusion": "Les résultats archivés sur git.source se contredisent : un test positif et un négatif.",
+            "etat": "RESULTATS_CONTRADICTOIRES",
+            "limite": "Ce dossier est fictif. Il n’établit ni l’usage réel de git.source, ni sa disponibilité actuelle.",
+            "preuves": [
+              {
+                "constat": "FAIL",
+                "nature": "TEST",
+                "renvoi": "J1"
+              },
+              {
+                "constat": "PASS",
+                "nature": "TEST",
+                "renvoi": "J2"
+              }
+            ],
+            "prochaine_action": {
+              "code": "RECONCILIER_LES_RESULTATS_CONSIGNES",
+              "texte": "Vérifier si les deux résultats concernent la même version et les mêmes conditions. Si cela reste inconnu, ne pas conclure."
+            },
+            "tool": "git.source"
+          },
+          "same_verified_receipt": true,
+          "source_reopened": false,
+          "sqlite_unchanged": true
+        },
+        "copied_pass": {
+          "foreign_receipt_and_revoked_read_withheld": true,
+          "metrics": {
+            "distinct_matched_lines": 2,
+            "documents": 7,
+            "matched_terms": 2,
+            "queries": 19,
+            "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+            "status": "LITERAL_FIELDS_RECOMPUTED",
+            "total_occurrences": 2
+          },
+          "missing_question_and_closed_fence_withheld": true,
+          "one_attempt": true,
+          "preview": {
+            "autorise_execution": false,
+            "conclusion": "Le dossier contient un résultat positif archivé pour git.source.",
+            "etat": "POSITIF_CONSIGNE",
+            "limite": "Ce dossier est fictif. Il n’établit ni l’usage réel de git.source, ni sa disponibilité actuelle.",
+            "preuves": [
+              {
+                "constat": "PASS",
+                "nature": "TEST",
+                "renvoi": "J1"
+              }
+            ],
+            "prochaine_action": {
+              "code": "VERIFIER_USAGE_SUR_UNE_DEMANDE_ADMISE",
+              "texte": "Pour établir l’usage, faire autoriser une demande distincte et vérifier un appel et son retour sur la même tentative."
+            },
+            "tool": "git.source"
+          },
+          "same_verified_receipt": true,
+          "source_reopened": false,
+          "sqlite_unchanged": true
+        },
+        "one_fail": {
+          "foreign_receipt_and_revoked_read_withheld": true,
+          "metrics": {
+            "distinct_matched_lines": 2,
+            "documents": 7,
+            "matched_terms": 2,
+            "queries": 19,
+            "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+            "status": "LITERAL_FIELDS_RECOMPUTED",
+            "total_occurrences": 2
+          },
+          "missing_question_and_closed_fence_withheld": true,
+          "one_attempt": true,
+          "preview": {
+            "autorise_execution": false,
+            "conclusion": "Le dossier contient un échec archivé pour git.source, pas la preuve d’une panne actuelle.",
+            "etat": "ECHEC_CONSIGNE",
+            "limite": "Ce dossier est fictif. Il n’établit ni l’usage réel de git.source, ni sa disponibilité actuelle.",
+            "preuves": [
+              {
+                "constat": "FAIL",
+                "nature": "TEST",
+                "renvoi": "J1"
+              }
+            ],
+            "prochaine_action": {
+              "code": "EXPLIQUER_ECHEC_CONSIGNE",
+              "texte": "Vérifier quelle version et quelles conditions du test sont documentées, puis chercher la cause de l’échec."
+            },
+            "tool": "git.source"
+          },
+          "same_verified_receipt": true,
+          "source_reopened": false,
+          "sqlite_unchanged": true
+        },
+        "one_pass": {
+          "foreign_receipt_and_revoked_read_withheld": true,
+          "metrics": {
+            "distinct_matched_lines": 2,
+            "documents": 7,
+            "matched_terms": 2,
+            "queries": 19,
+            "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+            "status": "LITERAL_FIELDS_RECOMPUTED",
+            "total_occurrences": 2
+          },
+          "missing_question_and_closed_fence_withheld": true,
+          "one_attempt": true,
+          "preview": {
+            "autorise_execution": false,
+            "conclusion": "Le dossier contient un résultat positif archivé pour git.source.",
+            "etat": "POSITIF_CONSIGNE",
+            "limite": "Ce dossier est fictif. Il n’établit ni l’usage réel de git.source, ni sa disponibilité actuelle.",
+            "preuves": [
+              {
+                "constat": "PASS",
+                "nature": "TEST",
+                "renvoi": "J1"
+              }
+            ],
+            "prochaine_action": {
+              "code": "VERIFIER_USAGE_SUR_UNE_DEMANDE_ADMISE",
+              "texte": "Pour établir l’usage, faire autoriser une demande distincte et vérifier un appel et son retour sur la même tentative."
+            },
+            "tool": "git.source"
+          },
+          "same_verified_receipt": true,
+          "source_reopened": false,
+          "sqlite_unchanged": true
+        },
+        "only_plan": {
+          "foreign_receipt_and_revoked_read_withheld": true,
+          "metrics": {
+            "distinct_matched_lines": 2,
+            "documents": 7,
+            "matched_terms": 2,
+            "queries": 19,
+            "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+            "status": "LITERAL_FIELDS_RECOMPUTED",
+            "total_occurrences": 2
+          },
+          "missing_question_and_closed_fence_withheld": true,
+          "one_attempt": true,
+          "preview": {
+            "autorise_execution": false,
+            "conclusion": "Le dossier mentionne une exigence, mais ne montre aucun résultat de test pour git.source.",
+            "etat": "NON_ETABLI",
+            "limite": "Ce dossier est fictif. Il n’établit ni l’usage réel de git.source, ni sa disponibilité actuelle.",
+            "preuves": [
+              {
+                "constat": "SPECIFIE",
+                "nature": "PLAN",
+                "renvoi": "J1"
+              }
+            ],
+            "prochaine_action": {
+              "code": "RETROUVER_PREUVE_DE_TEST",
+              "texte": "Chercher le reçu d’un test de git.source avant de conclure."
+            },
+            "tool": "git.source"
+          },
+          "same_verified_receipt": true,
+          "source_reopened": false,
+          "sqlite_unchanged": true
+        }
+      },
+      "copied_log_no_extra_credit": true,
+      "delivery": false,
+      "distinct_business_recommendations": 4,
+      "identical_literal_counts": true,
+      "independent_review": false,
+      "model": false,
+      "oracle": false,
+      "real_acceptance": false
+    },
+    "identity": {
+      "delivery": false,
+      "distinct_runs_not_claimed": true,
+      "identity": {
+        "foreign_receipt_and_revoked_read_withheld": true,
+        "metrics": {
+          "distinct_matched_lines": 2,
+          "documents": 7,
+          "matched_terms": 2,
+          "queries": 19,
+          "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+          "status": "LITERAL_FIELDS_RECOMPUTED",
+          "total_occurrences": 2
+        },
+        "missing_question_and_closed_fence_withheld": true,
+        "one_attempt": true,
+        "preview": {
+          "autorise_execution": false,
+          "conclusion": "Deux mentions s’opposent sur git.source, mais elles ne prouvent pas deux exécutions distinctes.",
+          "etat": "IDENTITE_CONTRADICTOIRE",
+          "limite": "Ce dossier est fictif. Il n’établit ni l’usage réel de git.source, ni sa disponibilité actuelle.",
+          "preuves": [
+            {
+              "constat": "FAIL",
+              "nature": "TEST",
+              "renvoi": "J1"
+            },
+            {
+              "constat": "PASS",
+              "nature": "TEST",
+              "renvoi": "J2"
+            }
+          ],
+          "prochaine_action": {
+            "code": "VERIFIER_IDENTITE_DU_JOURNAL",
+            "texte": "Vérifier à quelle exécution appartient chaque mention avant de comparer des résultats ou d’annoncer un état."
+          },
+          "tool": "git.source"
+        },
+        "same_verified_receipt": true,
+        "source_reopened": false,
+        "sqlite_unchanged": true
+      },
+      "independent_review": false,
+      "model": false,
+      "oracle": false,
+      "real_acceptance": false,
+      "scope": "SYNTHETIC_L06_DEV"
+    }
+  },
+  "execute_exit_code": 0,
+  "owner_acceptance": "NON_DEMANDEE_DEV"
+}
