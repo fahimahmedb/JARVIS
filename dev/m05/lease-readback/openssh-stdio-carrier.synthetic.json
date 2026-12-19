@@ -1,0 +1,62 @@
+{
+  "allowed_anonymous_unix_pair_for_ssh_privsep": true,
+  "blocked_ip_and_named_unix_socket_creation": true,
+  "cases": {
+    "correct": {
+      "authentication_refused": false,
+      "classified_errors": [],
+      "command_observed": true,
+      "exit": 0,
+      "host_refused": false,
+      "socket_policy_refusal_reported": false,
+      "sshd_stdin_stdout_were_anonymous_pipes": true,
+      "stdio_closed_early": false,
+      "untrusted_command_not_run": true
+    },
+    "no_ip_identity_to_claim": {
+      "authentication_refused": true,
+      "classified_errors": [],
+      "command_observed": false,
+      "exit": 255,
+      "host_refused": false,
+      "socket_policy_refusal_reported": false,
+      "sshd_stdin_stdout_were_anonymous_pipes": true,
+      "stdio_closed_early": false,
+      "untrusted_command_not_run": true
+    },
+    "wrong_client": {
+      "authentication_refused": true,
+      "classified_errors": [],
+      "command_observed": false,
+      "exit": 255,
+      "host_refused": false,
+      "socket_policy_refusal_reported": false,
+      "sshd_stdin_stdout_were_anonymous_pipes": true,
+      "stdio_closed_early": false,
+      "untrusted_command_not_run": true
+    },
+    "wrong_host": {
+      "authentication_refused": false,
+      "classified_errors": [],
+      "command_observed": false,
+      "exit": 255,
+      "host_refused": true,
+      "socket_policy_refusal_reported": false,
+      "sshd_stdin_stdout_were_anonymous_pipes": true,
+      "stdio_closed_early": false,
+      "untrusted_command_not_run": true
+    }
+  },
+  "opened_route": false,
+  "passed": true,
+  "real_iphone_exercised": false,
+  "run_on_oracle": false,
+  "scope": "DEV_OPENSSH_STDIO_CARRIER",
+  "socket_block_inherited_by_exec": true,
+  "used_real_keys": false,
+  "exercised_utc_date": "2026-12-18",
+  "host_class": "CLOUD_DEV_LINUX_AMD64",
+  "openssh": "10.0p2 Debian-7+deb13u4",
+  "python": "3.13.5",
+  "process_exit": 0
+}
