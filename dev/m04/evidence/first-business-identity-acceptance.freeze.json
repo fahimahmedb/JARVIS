@@ -1,0 +1,31 @@
+{
+  "schema": "JARVIS-M04-FIRST-BUSINESS-IDENTITY-ACCEPTANCE-FREEZE/1",
+  "scope": "SYNTHETIC_L06_DEV",
+  "base_acceptance": "baf8d571159f83f0520a9b8c69be79333136d276",
+  "question": {
+    "tool": "git.source"
+  },
+  "case": {
+    "expected_state": "IDENTITE_CONTRADICTOIRE",
+    "same_subject_evidence": [
+      [
+        "TEST",
+        "FAIL"
+      ],
+      [
+        "TEST",
+        "PASS"
+      ]
+    ],
+    "action": "VERIFIER_IDENTITE_DU_JOURNAL",
+    "archive_identities_may_be_same": true,
+    "do_not_count_as_two_runs": true,
+    "not_the_same_recommendation_as_distinct_declared_test_ids": true
+  },
+  "controls": {
+    "same_literal_counters": true,
+    "no_effect_no_invocation": true,
+    "wrong_question_and_revoked_read_withhold_entire_result": true,
+    "owner_acceptance": "NON_DEMANDEE_DEV"
+  }
+}
