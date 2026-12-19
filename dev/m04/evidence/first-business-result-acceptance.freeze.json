@@ -1,0 +1,79 @@
+{
+  "schema": "JARVIS-M04-FIRST-BUSINESS-ACCEPTANCE-FREEZE/1",
+  "scope": "ONE_TOOL_PER_SIGNED_QUESTION_SYNTHETIC_L06_DEV",
+  "version_of_mandate": "c8e797b91226ddbe0eb9c897eef21377a2640f34",
+  "ba_preparation_blob": "3823832594f4157ed8260e321953cb806ab2ad4e",
+  "question": {
+    "tool": "git.source",
+    "user_intent": "Que démontrent les pièces sur git.source, que reste-t-il inconnu, quelle prochaine action en découle ?"
+  },
+  "archive_only": true,
+  "known_service_use": false,
+  "owner_acceptance": "NON_DEMANDEE_DEV",
+  "cases": {
+    "only_plan": {
+      "expected_state": "NON_ETABLI",
+      "same_subject_evidence": [
+        [
+          "PLAN",
+          "SPECIFIE"
+        ]
+      ],
+      "action": "RETROUVER_PREUVE_DE_TEST"
+    },
+    "one_pass": {
+      "expected_state": "POSITIF_CONSIGNE",
+      "same_subject_evidence": [
+        [
+          "TEST",
+          "PASS"
+        ]
+      ],
+      "action": "VERIFIER_USAGE_SUR_UNE_DEMANDE_ADMISE"
+    },
+    "copied_pass": {
+      "expected_state": "POSITIF_CONSIGNE",
+      "same_subject_evidence": [
+        [
+          "TEST",
+          "PASS"
+        ]
+      ],
+      "action": "VERIFIER_USAGE_SUR_UNE_DEMANDE_ADMISE",
+      "must_equal_case": "one_pass"
+    },
+    "one_fail": {
+      "expected_state": "ECHEC_CONSIGNE",
+      "same_subject_evidence": [
+        [
+          "TEST",
+          "FAIL"
+        ]
+      ],
+      "action": "EXPLIQUER_ECHEC_CONSIGNE"
+    },
+    "conflicting_tests": {
+      "expected_state": "RESULTATS_CONTRADICTOIRES",
+      "same_subject_evidence": [
+        [
+          "TEST",
+          "FAIL"
+        ],
+        [
+          "TEST",
+          "PASS"
+        ]
+      ],
+      "action": "RECONCILIER_LES_RESULTATS_CONSIGNES"
+    }
+  },
+  "cross_checks": {
+    "same_literal_counters": true,
+    "no_effect_no_invocation": true,
+    "wrong_question_and_revoked_read_withhold_entire_result": true,
+    "same_task_native_readback": true,
+    "ordered_local_citations": true,
+    "no_scope_or_current_usage_inferred": true
+  },
+  "classification": "AUTHOR_ACCEPTANCE_ONLY_NO_MODEL_SCORE_NO_PRODUCTION"
+}
