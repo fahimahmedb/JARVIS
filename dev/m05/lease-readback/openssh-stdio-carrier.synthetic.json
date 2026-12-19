@@ -115,7 +115,7 @@
   "scope": "DEV_OPENSSH_STDIO_CARRIER",
   "socket_block_inherited_by_exec": true,
   "used_real_keys": false,
-  "exercised_utc_date": "2026-12-18",
+  "exercised_utc_date": "2026-12-19",
   "host_class": "CLOUD_DEV_LINUX_AMD64",
   "openssh": "10.0p2 Debian-7+deb13u4",
   "python": "3.13.5",
