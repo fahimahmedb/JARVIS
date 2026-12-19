@@ -8,10 +8,14 @@
       "command_observed": true,
       "exit": 0,
       "host_refused": false,
+      "pty_refused": false,
       "socket_policy_refusal_reported": false,
       "sshd_stdin_stdout_were_anonymous_pipes": true,
       "stdio_closed_early": false,
-      "untrusted_command_not_run": true
+      "tcp_forward_administratively_refused": false,
+      "unix_forward_policy_refused": false,
+      "untrusted_command_not_run": true,
+      "valid_key_authenticated": true
     },
     "no_ip_identity_to_claim": {
       "authentication_refused": true,
@@ -19,10 +23,59 @@
       "command_observed": false,
       "exit": 255,
       "host_refused": false,
+      "pty_refused": false,
       "socket_policy_refusal_reported": false,
       "sshd_stdin_stdout_were_anonymous_pipes": true,
       "stdio_closed_early": false,
-      "untrusted_command_not_run": true
+      "tcp_forward_administratively_refused": false,
+      "unix_forward_policy_refused": false,
+      "untrusted_command_not_run": true,
+      "valid_key_authenticated": false
+    },
+    "pty": {
+      "authentication_refused": false,
+      "classified_errors": [],
+      "command_observed": false,
+      "exit": 255,
+      "host_refused": false,
+      "pty_refused": true,
+      "socket_policy_refusal_reported": false,
+      "sshd_stdin_stdout_were_anonymous_pipes": true,
+      "stdio_closed_early": false,
+      "tcp_forward_administratively_refused": false,
+      "unix_forward_policy_refused": false,
+      "untrusted_command_not_run": true,
+      "valid_key_authenticated": true
+    },
+    "remote_streamlocal": {
+      "authentication_refused": false,
+      "classified_errors": [],
+      "command_observed": false,
+      "exit": 255,
+      "host_refused": false,
+      "pty_refused": false,
+      "socket_policy_refusal_reported": false,
+      "sshd_stdin_stdout_were_anonymous_pipes": true,
+      "stdio_closed_early": false,
+      "tcp_forward_administratively_refused": false,
+      "unix_forward_policy_refused": true,
+      "untrusted_command_not_run": true,
+      "valid_key_authenticated": true
+    },
+    "tcp_forward": {
+      "authentication_refused": false,
+      "classified_errors": [],
+      "command_observed": false,
+      "exit": 255,
+      "host_refused": false,
+      "pty_refused": false,
+      "socket_policy_refusal_reported": false,
+      "sshd_stdin_stdout_were_anonymous_pipes": true,
+      "stdio_closed_early": false,
+      "tcp_forward_administratively_refused": true,
+      "unix_forward_policy_refused": false,
+      "untrusted_command_not_run": true,
+      "valid_key_authenticated": true
     },
     "wrong_client": {
       "authentication_refused": true,
@@ -30,10 +83,14 @@
       "command_observed": false,
       "exit": 255,
       "host_refused": false,
+      "pty_refused": false,
       "socket_policy_refusal_reported": false,
       "sshd_stdin_stdout_were_anonymous_pipes": true,
       "stdio_closed_early": false,
-      "untrusted_command_not_run": true
+      "tcp_forward_administratively_refused": false,
+      "unix_forward_policy_refused": false,
+      "untrusted_command_not_run": true,
+      "valid_key_authenticated": false
     },
     "wrong_host": {
       "authentication_refused": false,
@@ -41,10 +98,14 @@
       "command_observed": false,
       "exit": 255,
       "host_refused": true,
+      "pty_refused": false,
       "socket_policy_refusal_reported": false,
       "sshd_stdin_stdout_were_anonymous_pipes": true,
       "stdio_closed_early": false,
-      "untrusted_command_not_run": true
+      "tcp_forward_administratively_refused": false,
+      "unix_forward_policy_refused": false,
+      "untrusted_command_not_run": true,
+      "valid_key_authenticated": false
     }
   },
   "opened_route": false,

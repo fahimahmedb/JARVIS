@@ -121,7 +121,7 @@ PIPE_PROXY = (
 )
 
 
-def one(account, *, wrong_client=False, wrong_host=False, pretend_ip_origin=False):
+def one(account, *, wrong_client=False, wrong_host=False, pretend_ip_origin=False, request="command"):
     key, host, other = (Ed25519PrivateKey.generate() for _ in range(3))
     with contextlib.ExitStack() as stack:
         key_path=sealed(secret(other if wrong_client else key), "m05-client-fixture", stack)
@@ -141,7 +141,9 @@ PubkeyAuthentication yes
 AuthenticationMethods publickey
 AllowUsers {account}
 PermitRootLogin no
+DisableForwarding yes
 AllowTcpForwarding no
+AllowStreamLocalForwarding no
 AllowAgentForwarding no
 PermitTunnel no
 X11Forwarding no
@@ -153,13 +155,20 @@ LogLevel ERROR
 ForceCommand /usr/bin/id -un
 """.encode(), "m05-sshd-config-fixture", stack)
         proxy = shlex.join((sys.executable, "-IB", "-c", PIPE_PROXY, config))
-        p = subprocess.run(["/usr/bin/ssh", "-F", "/dev/null", "-T",
+        cli, command = {
+           "command": (["-v","-T","-o","ClearAllForwardings=yes"],["/usr/bin/printf UNEXPECTED"]),
+           "tcp_forward": (["-v","-T","-W","127.0.0.1:9"],[]),
+           "remote_streamlocal": (["-v","-T","-N","-o","ExitOnForwardFailure=yes",
+             "-R","/tmp/m05-stdio-no-listener.invalid:/tmp/m05-stdio-no-target.invalid"],[]),
+           "pty": (["-v","-tt","-o","ClearAllForwardings=yes"],["/usr/bin/printf UNEXPECTED"]),
+        }[request]
+        p = subprocess.run(["/usr/bin/ssh", "-F", "/dev/null", *cli,
             "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "GlobalKnownHostsFile=/dev/null",
             "-o", "UserKnownHostsFile="+known, "-o", "HostKeyAlias=m05-pipe-fixture",
             "-o", "HostKeyAlgorithms=ssh-ed25519", "-o", "IdentitiesOnly=yes", "-o", "IdentityAgent=none",
-            "-o", "ForwardAgent=no", "-o", "ClearAllForwardings=yes", "-o", "ConnectTimeout=3",
+            "-o", "ForwardAgent=no", "-o", "ConnectTimeout=3",
             "-o", "ProxyCommand="+proxy, "-i", key_path, "-l", account,
-            "fixture.invalid", "/usr/bin/printf UNEXPECTED"],
+            "fixture.invalid", *command],
             stdin=subprocess.DEVNULL, capture_output=True, timeout=7, env=EMPTY_ENV)
     e=p.stderr.lower()
     return {
@@ -172,6 +181,10 @@ ForceCommand /usr/bin/id -un
         "classified_errors":[label for term,label in ((b"socketpair","PAIR_CREATION"),(b"getpeername","PEER_ADDRESS"),(b"socket:","SOCKET_CREATION"),(b"privsep","PRIVILEGE_SEPARATION"),(b"monitor","MONITOR"),(b"could not","RESOURCE"),(b"fatal","FATAL")) if term in e],
         "stdio_closed_early":b"connection closed" in e or b"connection reset" in e,
         "exit":p.returncode,
+        "valid_key_authenticated":b"authenticated to " in e,
+        "tcp_forward_administratively_refused":b"administratively prohibited" in e,
+        "unix_forward_policy_refused":b"server has disabled streamlocal forwarding" in e,
+        "pty_refused":b"pty allocation request failed" in e,
     }
 
 
@@ -184,7 +197,8 @@ def main():
         raise SystemExit("REFUSED_EXISTING_SYSTEM_SSH_RC")
     deny_addressable_sockets()
     choices=(("correct",{}),("wrong_client",{"wrong_client":True}),("wrong_host",{"wrong_host":True}),
-             ("no_ip_identity_to_claim",{"pretend_ip_origin":True}))
+             ("no_ip_identity_to_claim",{"pretend_ip_origin":True}),("tcp_forward",{"request":"tcp_forward"}),
+             ("remote_streamlocal",{"request":"remote_streamlocal"}),("pty",{"request":"pty"}))
     cases={name:one(account,**flags) for name,flags in choices}
     receipt={
         "scope":"DEV_OPENSSH_STDIO_CARRIER",
@@ -198,9 +212,15 @@ def main():
         "cases":cases,
     }
     receipt["passed"]=(cases["correct"]["exit"]==0 and cases["correct"]["command_observed"]
+                        and cases["correct"]["valid_key_authenticated"]
                         and cases["wrong_client"]["authentication_refused"]
                         and cases["wrong_host"]["host_refused"]
                         and cases["no_ip_identity_to_claim"]["authentication_refused"]
+                        and all(cases[k]["valid_key_authenticated"] and cases[k][x] and cases[k]["exit"]!=0
+                                and not cases[k]["socket_policy_refusal_reported"]
+                                for k,x in (("tcp_forward","tcp_forward_administratively_refused"),
+                                            ("remote_streamlocal","unix_forward_policy_refused"),
+                                            ("pty","pty_refused")))
                         and all(x["untrusted_command_not_run"] and x["sshd_stdin_stdout_were_anonymous_pipes"]
                                 for x in cases.values()))
     print(json.dumps(receipt,sort_keys=True))
