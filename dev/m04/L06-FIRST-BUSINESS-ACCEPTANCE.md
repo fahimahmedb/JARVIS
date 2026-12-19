@@ -25,6 +25,9 @@ GIT_CONFIG_NOSYSTEM=1 python3 -BS -m dev.m04.first_business_result_acceptance_fi
 GIT_CONFIG_NOSYSTEM=1 python3 -BS -m dev.m04.first_business_result_acceptance_fixture --identity
 ```
 
+
+**Renvois vérifiables en DEV :** la [recette du reviewer](https://github.com/fahimahmedb/JARVIS/blob/43e746148ca2905277458dd6a1ee25af02001fce/dev/m04/evidence/first-business-review-refs.synthetic.json) résout séparément J1 (FAIL) et J2 (PASS) après une nouvelle vérification de la même question signée. Une seconde admission produit la même carte et le même reçu déterministe ; elle n'accepte pas la base privée de la première. Pas de résolution hors transaction, après retrait du droit ou sans question. Commande `GIT_CONFIG_NOSYSTEM=1 python3 -BS -m dev.m04.first_business_review_refs_fixture`, sortie 0. Ce n'est pas une preuve de clic sur iPhone, ni l'acceptation d'un résultat réel.
+
 ## Ce qui fera foi pour la première recette réelle, pas encore demandée
 
 1. **Avant l'exécution :** le contrôleur vérifie une admission séparée sur le dépôt JARVIS, un commit, les pièces strictement nécessaires, l'identité réellement limitée à la lecture et le bon destinataire. Une preuve historique ou le stock fictif `7290…` ne confère pas cette admission.
