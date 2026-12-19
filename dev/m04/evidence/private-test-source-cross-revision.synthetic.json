@@ -1,0 +1,36 @@
+{
+  "delivery_changed": false,
+  "different_commit_request_and_receipt": true,
+  "first": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": true,
+    "one_document_attempt": true,
+    "private_test_source_pins": 2,
+    "public_archival_refs": 2,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "model_used": false,
+  "same_public_archived_facts_and_source_bytes": true,
+  "scope": "SYNTHETIC_L06_TEXTUAL_DEV_ONLY",
+  "second": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": true,
+    "one_document_attempt": true,
+    "private_test_source_pins": 2,
+    "public_archival_refs": 2,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "service_used": false,
+  "source_execution_inferred": false,
+  "test_exit_code": 0,
+  "previous_explicit_missing_pin_test": "284daf8c74ad61fdf9d0b392f25bef0a03e358ba",
+  "native_assembly_commit": "453fdbc1b98caa1ebf153a67b7f0eef4632dda23",
+  "test_blob": "b57ea3fe4826eeb2cb65f8b5b456590d33eeeec0",
+  "unchanged_candidate_blob": "f72a50b21d378f9d1700b2ded5fe427b313dd362"
+}

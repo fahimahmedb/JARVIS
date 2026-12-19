@@ -1,0 +1,112 @@
+{
+  "external_transport": false,
+  "iPhone": false,
+  "real_corpus": false,
+  "real_model": false,
+  "scenarios": [
+    {
+      "authorized": [
+        {
+          "constat": "SPECIFIE",
+          "etape": "PLAN",
+          "outil": "python.syntax",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 3,
+            "source": "E01"
+          }
+        }
+      ],
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "html_sha256": "b072fdc06106358f23fe143375ed0fa5fea8ac915bb280424d4eb8edbe54bd5c",
+      "name": "syntax_missing",
+      "neighboring_test_not_borrowed": true,
+      "rendered": [
+        "Le plan spécifie python.syntax. Aucun test de cet outil n’est établi dans la preuve consultée."
+      ]
+    },
+    {
+      "authorized": [
+        {
+          "constat": "FAIL",
+          "etape": "TEST",
+          "outil": "project.status",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 1,
+            "source": "E04"
+          }
+        },
+        {
+          "constat": "PASS",
+          "etape": "TEST",
+          "outil": "project.status",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 5,
+            "source": "E03"
+          }
+        }
+      ],
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "html_sha256": "872258573d00c77a4682edc2f3f31b96411e5e2c1c2fd5ddb502394f05abd5ff",
+      "name": "project_conflict_with_secondary_failure",
+      "rendered": [
+        "Un résultat négatif est consigné pour project.status.",
+        "Un résultat positif est consigné pour project.status."
+      ],
+      "secondary_failure_not_cited": true
+    },
+    {
+      "authorized": [
+        {
+          "constat": "FAIL",
+          "etape": "TEST",
+          "outil": "git.manifest",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 1,
+            "source": "E04"
+          }
+        },
+        {
+          "constat": "PASS",
+          "etape": "TEST",
+          "outil": "git.manifest",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 1,
+            "source": "E03"
+          }
+        }
+      ],
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "facts_only": true,
+      "html_sha256": "9091f593fb2cd1b6bf404ccbb2ee895cd8b31cc3ed2a83633d60ceea73c1ddb3",
+      "name": "same_manifest_execution_disagrees",
+      "rendered": [],
+      "same_execution_distinct_count": null
+    }
+  ],
+  "schema": "JARVIS-M04-ACCEPT-CORRECTED-CROSS-TOOL-CITATIONS-DEV/1",
+  "signed_native_wake": true,
+  "unchanged_store_on_reception": true
+}

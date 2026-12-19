@@ -1,0 +1,31 @@
+{
+  "file_open_cost_not_measured": true,
+  "named_fact_exactly_unchanged": true,
+  "no_model_call": true,
+  "one_signed_receipt": true,
+  "query_scope_chosen_by_test_server": true,
+  "schema": "JARVIS-M04-FACT-SLICE-DEV/1",
+  "scope_examples": {
+    "all": {
+      "reference_resolutions": 15,
+      "tools": [
+        "git.manifest",
+        "git.source",
+        "python.syntax",
+        "task.verify",
+        "project.status"
+      ],
+      "unique": 15
+    },
+    "named": {
+      "reference_resolutions": 3,
+      "tools": [
+        "git.source"
+      ],
+      "unique": 3
+    }
+  },
+  "source_reopened": false,
+  "proof_source_blob": "d8d51dfe3f0c25735ea90e1f397297b5ae4f104e",
+  "dependency_manifest": "authorized-decision-facts-pins.json"
+}

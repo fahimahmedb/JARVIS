@@ -1,0 +1,20 @@
+{
+  "reposource": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "blobs_reevalues": {
+    "jarvis/tools.py": "a70f72172a78d96e9d5f4e64d5d3599b2d87f2f7",
+    "jarvis/pilot.py": "9f36c0d420620c9ff4ff3a883047d98063b44ff0",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "tests/test_tools.py": "19917dd12a95fe97aa03826eef3004d979f0d784",
+    "jarvis/__main__.py": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b",
+    "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+    "jarvis/core.py": "c5c97ad8b188e0f4f1a0fd88078d7aa537e2d601",
+    "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+    "jarvis/supervisor.py": "d707cdbcd34015486c00fbc61d5ea7aa6c70e1ea",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4"
+  },
+  "runtime": "Python 3.12.16",
+  "commandes": [
+    "GIT_CONFIG_NOSYSTEM=1 python3 -BS -m dev.m04.observed_tool_use_fixture",
+    "GIT_CONFIG_NOSYSTEM=1 python3 -BS -m unittest -q tests.test_tools"
+  ]
+}

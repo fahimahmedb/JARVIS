@@ -1,0 +1,32 @@
+{
+  "arm-worker.json": {
+    "commit": "387430e2bdd4e9110a7eada287655006e31fb25f",
+    "path": "dev/m01/document-worker-closure/packaged-service/host-readiness/transient-trial-corrected-20261217.json",
+    "git_blob": "d4cfbf460f5f2cc132d8519004d20c157675e2d9"
+  },
+  "arm-loopback.json": {
+    "commit": "895c40af7aa5973e41636dbf3157cea639cb5fcd",
+    "path": "dev/m05/lease-readback/oracle-arm-single-result-loopback-receipt.json",
+    "git_blob": "260b200f9b733d5e651d20e9fab382d311543a03"
+  },
+  "reviewed-loopback.json": {
+    "commit": "fadd707238bf269a12eecafb22dc9d4299fa57a1",
+    "path": "dev/m06/packaged-loopback-identity.synthetic.json",
+    "git_blob": "d4de85cb9e47be7a8ff7c7f65e3482725d20294c"
+  },
+  "model-canary.json": {
+    "commit": "8495eae80996b624a28a9386e29cec31253849ab",
+    "path": "evidence/dot/m02-oracle-replay-20261217/arm-pure-tool-replay.json",
+    "git_blob": "3ccde676bb143caddcdec5f1adceea69570534b0"
+  },
+  "archived-advice.json": {
+    "commit": "d934407d03d6df1640635e4e7597f438e0b7c588",
+    "path": "dev/m04/evidence/l06-tool-advice.json",
+    "git_blob": "0b6dbd5ba546bfaea8ccdf868310992c52de8fdb"
+  },
+  "tool-catalog.py": {
+    "commit": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+    "path": "jarvis/tools.py",
+    "git_blob": "a70f72172a78d96e9d5f4e64d5d3599b2d87f2f7"
+  }
+}

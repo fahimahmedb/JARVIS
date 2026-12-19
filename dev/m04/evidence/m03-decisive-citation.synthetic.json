@@ -1,0 +1,97 @@
+{
+  "artificial_git_only": true,
+  "corpus_reopened": false,
+  "iphone_used": false,
+  "model_used": false,
+  "oracle_used": false,
+  "process_recovered": true,
+  "scenarios": {
+    "contradiction": {
+      "action": "RECONCILE_SOURCE_TEST",
+      "claimed_test_facts": [
+        {
+          "constat": "PASS",
+          "etape": "TEST",
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 2,
+            "source": "E03"
+          }
+        },
+        {
+          "constat": "FAIL",
+          "etape": "TEST",
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 1,
+            "source": "E04"
+          }
+        }
+      ],
+      "counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "non_applicable_fact_hidden": false,
+      "revoked_and_expired_fence_hide_citation": true,
+      "same_lease_and_receipt_no_new_effect": true
+    },
+    "copy": {
+      "action": "VERIFY_REAL_PILOT_USE",
+      "claimed_test_facts": [
+        {
+          "constat": "PASS",
+          "etape": "TEST",
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 2,
+            "source": "E03"
+          }
+        }
+      ],
+      "counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "non_applicable_fact_hidden": true,
+      "revoked_and_expired_fence_hide_citation": true,
+      "same_lease_and_receipt_no_new_effect": true
+    },
+    "nominal": {
+      "action": "VERIFY_REAL_PILOT_USE",
+      "claimed_test_facts": [
+        {
+          "constat": "PASS",
+          "etape": "TEST",
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "repere": {
+            "ligne": 2,
+            "source": "E03"
+          }
+        }
+      ],
+      "counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "non_applicable_fact_hidden": true,
+      "revoked_and_expired_fence_hide_citation": true,
+      "same_lease_and_receipt_no_new_effect": true
+    }
+  },
+  "schema": "JARVIS-M04-M03-DECISIVE-CITATION-DEV/1",
+  "signed_m03": true
+}

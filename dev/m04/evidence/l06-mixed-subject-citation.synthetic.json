@@ -1,0 +1,154 @@
+{
+  "baseline": {
+    "counts": [
+      7,
+      19,
+      3,
+      3,
+      3
+    ],
+    "m05_display_claims": [
+      "Un résultat négatif est consigné pour git.source.",
+      "Un résultat positif est consigné pour git.source."
+    ],
+    "m05_only_counts": false,
+    "other_tool_advice_status": "NON_AUTHORIZING_ADVICE",
+    "other_tool_test": "POSITIF_CONSIGNE",
+    "scoped_decision": {
+      "action": "RECONCILE_SOURCE_TEST",
+      "evidence": [
+        {
+          "ligne": 3,
+          "source": "E04"
+        },
+        {
+          "ligne": 4,
+          "source": "E03"
+        }
+      ],
+      "tool": "git.source",
+      "usage": "NON_ETABLI"
+    },
+    "tool_fact": {
+      "archived_tests": {
+        "references": [
+          {
+            "constat": "FAIL",
+            "ref": {
+              "ligne": 3,
+              "source": "E04"
+            },
+            "stage": "TEST"
+          },
+          {
+            "constat": "PASS",
+            "ref": {
+              "ligne": 4,
+              "source": "E03"
+            },
+            "stage": "TEST"
+          }
+        ],
+        "state": "RESULTATS_CONTRADICTOIRES"
+      },
+      "current_service": "NON_VERIFIE",
+      "delivery_statement": {
+        "constat": "DECLARATION_DU_LOT",
+        "ref": {
+          "ligne": 3,
+          "source": "E02"
+        },
+        "stage": "DELIVERY"
+      },
+      "observed_use": "NON_ETABLI",
+      "requirement": {
+        "constat": "SPECIFIE",
+        "ref": {
+          "ligne": 5,
+          "source": "E01"
+        },
+        "stage": "PLAN"
+      },
+      "tool": "git.source"
+    }
+  },
+  "decision_M02_verified_separately": true,
+  "iphone_candidate_changed": false,
+  "mixed": {
+    "counts": [
+      7,
+      19,
+      3,
+      3,
+      3
+    ],
+    "m05_display_claims": [],
+    "m05_only_counts": true,
+    "other_tool_advice_status": "ABSTAIN_VERIFY_OBSERVATION_IDENTITY",
+    "other_tool_test": "IDENTITE_CONTRADICTOIRE",
+    "scoped_decision": {
+      "action": "RECONCILE_SOURCE_TEST",
+      "evidence": [
+        {
+          "ligne": 3,
+          "source": "E04"
+        },
+        {
+          "ligne": 5,
+          "source": "E03"
+        }
+      ],
+      "tool": "git.source",
+      "usage": "NON_ETABLI"
+    },
+    "tool_fact": {
+      "archived_tests": {
+        "references": [
+          {
+            "constat": "FAIL",
+            "ref": {
+              "ligne": 3,
+              "source": "E04"
+            },
+            "stage": "TEST"
+          },
+          {
+            "constat": "PASS",
+            "ref": {
+              "ligne": 5,
+              "source": "E03"
+            },
+            "stage": "TEST"
+          }
+        ],
+        "state": "RESULTATS_CONTRADICTOIRES"
+      },
+      "current_service": "NON_VERIFIE",
+      "delivery_statement": {
+        "constat": "DECLARATION_DU_LOT",
+        "ref": {
+          "ligne": 3,
+          "source": "E02"
+        },
+        "stage": "DELIVERY"
+      },
+      "observed_use": "NON_ETABLI",
+      "requirement": {
+        "constat": "SPECIFIE",
+        "ref": {
+          "ligne": 5,
+          "source": "E01"
+        },
+        "stage": "PLAN"
+      },
+      "tool": "git.source"
+    }
+  },
+  "model": false,
+  "native_one_lease_per_case": true,
+  "observation": "The exact M05 view hides a supported answer to the named question when another tool's identity is uncertain.",
+  "owner_corpus": false,
+  "scope": "DEV_SYNTHETIQUE_SEULEMENT",
+  "signed_receipts_distinct": true,
+  "target": "git.source"
+}

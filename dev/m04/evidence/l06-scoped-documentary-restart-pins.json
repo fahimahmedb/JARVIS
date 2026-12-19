@@ -1,0 +1,21 @@
+{
+  "m04_implementation_and_fixtures": "1634e44348b183af04daea425e4c68ed81059177",
+  "m03_controller": "c716ec12069924eedb0c90ed13ea1154d691d6c4",
+  "m05_test_wrapper": "b1272694264c8e0446faff55df63386561e310a9",
+  "m04_other_dependencies": "textual-archive-identity-pins.json",
+  "m03_exact_blobs": {
+    "jarvis/authorized_advice_readback.py": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+    "jarvis/authorized_advice_wake.py": "26bcaea353af3bf5ab3b16e13daa348c86f7495c",
+    "jarvis/authorized_documents.py": "c12e29d619c239959f2ade733850aeebfa712008",
+    "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+    "jarvis/core.py": "ec895071ccf0accc97dbad4aaf90a96f4baef173",
+    "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+    "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "tests/test_m03_authorized_textual_profile.py": "7172c64284dad280bc384fda523b25f57861b98b",
+    "tests/test_m03_authorized_advice_wake.py": "0b3b9f7c27321c61862962db7ea5ce1b8a74d7cd",
+    "tests/test_m03_authorized_documents.py": "535249382ab614edf4b49a1552da1b0fc52a3e79"
+  },
+  "runtime": "Python 3.14.9; fixture Ed25519; controlled clock",
+  "command": "python3 -B -m dev.m04.scoped_documentary_restart"
+}

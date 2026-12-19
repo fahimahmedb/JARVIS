@@ -1,0 +1,33 @@
+{
+  "correct_proposal_is_checked": true,
+  "counters": [
+    7,
+    19,
+    3,
+    3,
+    3
+  ],
+  "duplicate_alone_refused": true,
+  "iphone": false,
+  "model": false,
+  "newly_executed_task": false,
+  "no_substitution": true,
+  "obsolete_full_proposal_refused": true,
+  "oracle": false,
+  "permitted_reference": {
+    "ligne": 4,
+    "source": "E03"
+  },
+  "schema": "JARVIS-M04-ARCHIVE-REFERENCE-CONSUMER-DEV/1",
+  "source_reopened": false,
+  "sqlite_unchanged": true,
+  "withdrawn_duplicate_reference": {
+    "ligne": 6,
+    "source": "E04"
+  },
+  "proof_source_blob": "493d8e276169c9aced86bc6b7e0d1bd32ea36093",
+  "m02": "369a18316ec1eea7b6897d70bc4342e8f7651740",
+  "m02_blob": "c532844aafb22740f3f050eb3592e61c9fe3077c",
+  "m04_archive_fix": "ad446375f3be52e7cd0c94e1799bcc3f653b43fa",
+  "assembly_manifest": "textual-archive-identity-pins.json"
+}

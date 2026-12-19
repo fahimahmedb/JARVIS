@@ -1,0 +1,21 @@
+{
+  "delivery": false,
+  "equal_preview_and_native_receipt_between_separate_admissions": true,
+  "model": false,
+  "older_basis_refused": true,
+  "one_attempt_each": true,
+  "oracle": false,
+  "private_reviewed_refs": {
+    "J1": "ARCHIVED_FAIL",
+    "J2": "ARCHIVED_PASS"
+  },
+  "revoked_or_unsigned_refused": true,
+  "same_or_closed_fence_refused": true,
+  "scope": "SYNTHETIC_L06_FIRST_BUSINESS_PREVIEW_DEV",
+  "source_reopened": false,
+  "sqlite_changed": false,
+  "test_blob": "4d9910bb36aee69e8f4c09a1a1e7b6b0ec10e2ab",
+  "fixture_exit_code": 0,
+  "native_base": "453fdbc1b98caa1ebf153a67b7f0eef4632dda23",
+  "acceptance_base": "1fdfe083cc74d07dec71c956a60b9591a4868d59"
+}

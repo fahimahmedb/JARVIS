@@ -1,0 +1,62 @@
+{
+  "schema": "JARVIS-M04-PACKAGED-PROJECTION-CROSS-CHECK/1",
+  "scope": "READ_ONLY_COMPARISON_OF_TWO_PUBLISHED_SYNTHETIC_TERMINALS",
+  "expected_m04": {
+    "commit": "940527cb3e5744dbf8c6ccd4620ac5093e336ae3",
+    "blob": "b9166e0c65a1175e1e50dc81e3c71128b18e5268"
+  },
+  "original_guard": {
+    "commit": "de52d3f92a3ebe7fa7a7eacb7e9de042eb9b5491",
+    "blob": "0a964ba89805bac552c4152d0b42d5f6d9b987a1",
+    "signed_question_wire_sha256": "3670c04e8e7754c2ee4862485003566bb65d69a194d161a290fcf1a1ae2a7c5f",
+    "frame_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "checked_before_render_without_attested_text_binding": true
+  },
+  "explicit_projection": {
+    "commit": "3825b980edc807a24e40513e581e863eeddafd70",
+    "receipt_blob": "2ca0b0a4227fc6a85d5d2f814c5eeb2d93bf791e",
+    "verifier_blob": "31289435244d27a059b6c3f4c7fef8aaeae631d7",
+    "signed_question_wire_sha256": "7f4995148dfc529d6be9dd33c6bb4cc4c486a6c745b81f7f05a8c992a7365fc5",
+    "frame_sha256": "f22f3057667c228ca59f839acdf2ef72f821401c4e32a6638ca5c18192c5f7f1",
+    "verified_action": "Ne pas conclure sur git.source : réconcilier d’abord les deux résultats contradictoires.",
+    "verified_citations": [
+      "Un résultat négatif est consigné pour git.source.",
+      "Un résultat positif est consigné pour git.source."
+    ],
+    "usage": "NON_ETABLI"
+  },
+  "same_deterministic_receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+  "matching_fact_mapping": [
+    {
+      "outcome": "FAIL",
+      "ref": {
+        "ligne": 1,
+        "source": "E04"
+      },
+      "stage": "TEST",
+      "tool": "git.source"
+    },
+    {
+      "outcome": "PASS",
+      "ref": {
+        "ligne": 2,
+        "source": "E03"
+      },
+      "stage": "TEST",
+      "tool": "git.source"
+    }
+  ],
+  "checks": {
+    "source_and_receipt_match": true,
+    "distinct_signed_question_artifacts": true,
+    "existing_frame_not_reused_by_new_display": true,
+    "bounded_business_answer": true,
+    "exact_render_text_and_label": true,
+    "negatives_and_current_recipient_reported": true,
+    "one_attempt_per_separate_DEV_proof": true
+  },
+  "device_release_unchanged": true,
+  "common_cross_run_activation_established": false,
+  "model_or_current_use_established": false,
+  "replayed_by_m04": false
+}

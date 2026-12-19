@@ -1,0 +1,220 @@
+{
+  "cases": {
+    "nominal": {
+      "action": "VERIFIER_USAGE_SUR_UNE_DEMANDE_ADMISE",
+      "concise_claims": [
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "original_archive_mentions": [
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "state": "POSITIF_CONSIGNE",
+      "usage": "NON_ETABLI"
+    },
+    "retitled_excerpt": {
+      "action": "VERIFIER_USAGE_SUR_UNE_DEMANDE_ADMISE",
+      "concise_claims": [
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "original_archive_mentions": [
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 3,
+            "source": "E04"
+          },
+          "stage": "TEST"
+        },
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "state": "POSITIF_CONSIGNE",
+      "usage": "NON_ETABLI"
+    },
+    "retitled_excerpt_with_new_scope": {
+      "action": "VERIFIER_USAGE_SUR_UNE_DEMANDE_ADMISE",
+      "concise_claims": [
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "original_archive_mentions": [
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 3,
+            "source": "E04"
+          },
+          "stage": "TEST"
+        },
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "state": "POSITIF_CONSIGNE",
+      "usage": "NON_ETABLI"
+    },
+    "same_archive_disagrees": {
+      "action": "VERIFIER_IDENTITE_DU_JOURNAL",
+      "concise_claims": [
+        {
+          "constat": "FAIL",
+          "ref": {
+            "ligne": 3,
+            "source": "E04"
+          },
+          "stage": "TEST"
+        },
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "original_archive_mentions": [
+        {
+          "constat": "FAIL",
+          "ref": {
+            "ligne": 3,
+            "source": "E04"
+          },
+          "stage": "TEST"
+        },
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "state": "IDENTITE_CONTRADICTOIRE",
+      "usage": "NON_ETABLI"
+    },
+    "separate_failure": {
+      "action": "RECONCILIER_LES_RESULTATS_CONSIGNES",
+      "concise_claims": [
+        {
+          "constat": "FAIL",
+          "ref": {
+            "ligne": 3,
+            "source": "E04"
+          },
+          "stage": "TEST"
+        },
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "counts": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "original_archive_mentions": [
+        {
+          "constat": "FAIL",
+          "ref": {
+            "ligne": 3,
+            "source": "E04"
+          },
+          "stage": "TEST"
+        },
+        {
+          "constat": "PASS",
+          "ref": {
+            "ligne": 4,
+            "source": "E03"
+          },
+          "stage": "TEST"
+        }
+      ],
+      "state": "RESULTATS_CONTRADICTOIRES",
+      "usage": "NON_ETABLI"
+    }
+  },
+  "current_right_rechecked": true,
+  "journal_kept_unchanged": true,
+  "model": false,
+  "no_independence_inferred": true,
+  "real_documents": false,
+  "scope": "FIXTURE_SYNTHETIQUE_DEV",
+  "scope_siblings_never_rendered": true,
+  "signed_questions_or_iphone_changed": false
+}

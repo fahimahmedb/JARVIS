@@ -1,0 +1,60 @@
+{
+  "child_process_per_read": true,
+  "iphone_trial_unchanged": true,
+  "new_recipient_proof_required": true,
+  "no_model_or_route": true,
+  "no_second_lease": true,
+  "old_worker_already_exited": true,
+  "outcomes": {
+    "no_admitted_question": {
+      "native_readback": "SAME_VERIFIED_RECEIPT",
+      "view": null
+    },
+    "original_audience": {
+      "native_readback": "SAME_VERIFIED_RECEIPT",
+      "view": {
+        "action": "RECONCILIER_LES_RESULTATS_CONSIGNES",
+        "avis": "Suspendre la conclusion : les résultats de test consignés ne concordent pas.",
+        "disponibilite_actuelle": "NON_VERIFIEE",
+        "etat_du_test": "RESULTATS_CONTRADICTOIRES",
+        "justifications": [
+          {
+            "constat": "FAIL",
+            "ref": {
+              "ligne": 3,
+              "source": "E04"
+            },
+            "stage": "TEST"
+          },
+          {
+            "constat": "PASS",
+            "ref": {
+              "ligne": 5,
+              "source": "E03"
+            },
+            "stage": "TEST"
+          }
+        ],
+        "outil": "git.source",
+        "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+        "schema": "JARVIS-M04-SCOPED-DOCUMENTARY-ADVICE/1",
+        "usage_observe": "NON_ETABLI"
+      }
+    },
+    "other_audience": {
+      "native_readback": "REFUSED",
+      "reason": "DOCUMENT_APPROVAL_SCOPE_MISMATCH",
+      "view": null
+    },
+    "recipient_expired": {
+      "native_readback": "REFUSED",
+      "reason": "DOCUMENT_APPROVAL_EXPIRED_OR_INVALID",
+      "view": null
+    }
+  },
+  "producer_right_expired": true,
+  "real_documents": false,
+  "receipt_unchanged": true,
+  "scope": "FIXTURE_SYNTHETIQUE_DEV",
+  "source_removed_before_read": true
+}

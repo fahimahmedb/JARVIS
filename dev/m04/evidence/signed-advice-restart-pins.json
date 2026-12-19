@@ -1,0 +1,46 @@
+{
+  "assembly": "M04 fixture restart with native signed M03 code",
+  "source_refs": {
+    "m03": "f05650fceb5bf92142e70a553216ba315360894a",
+    "m04": "4e4b51dde30beda6ef0e291f6a7630090202c233"
+  },
+  "m03_paths": [
+    "jarvis/core.py",
+    "jarvis/supervisor.py",
+    "jarvis/authorized_documents.py",
+    "jarvis/daemon.py",
+    "dev/m01/document_ed25519.py",
+    "tests/test_m03_authorized_documents.py",
+    "jarvis/__main__.py"
+  ],
+  "exact_local_blobs": {
+    "jarvis/core.py": "f0ed09a72ada240066775b0f1b1dd20837953537",
+    "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f",
+    "jarvis/authorized_documents.py": "692bf6349edf881a49b707cf86013a3e4df3c210",
+    "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+    "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+    "tests/test_m03_authorized_documents.py": "5ac857a2ccbcfbf02366c78d25df7bf3ee3970ad",
+    "jarvis/__main__.py": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b",
+    "dev/m04/bound_advice_checkpoint.py": "6b16a1fe99c83da58b272e78497cdb1cae4a2c98",
+    "dev/m04/bound_tool_advice.py": "a4170870723ecc612e8148b326b57d184e024fcd",
+    "dev/m04/bound_tool_advice_fixture.py": "575aa8107650532cc14f9034e666da11a51bfc5d",
+    "dev/m04/git_document_fixture.py": "58ad1792aeaa8ad4ee4e6cf48fe416d250857e3c",
+    "dev/m04/l06_representative_fixture.py": "75b1fecb1e20b46b85bfaf222d54205dd1b0e4bd",
+    "dev/m04/run_dossier.py": "08d4d144413b67f1d6eec91aaa34a758a3ae9b41",
+    "dev/m04/owner_scenario.py": "e3b357eef8d361cc05aeb782828be13de5767cc0",
+    "dev/m04/evidence_synthesis.py": "357d561b4af8f83bb5b2428ee3e0325253aa70d8",
+    "dev/m04/l06_review_answer.py": "4318d6834e5945aafb67d46bac3a0766d53a2f29",
+    "dev/m04/document_brief.py": "8dcb91cd53f21e0b0ddf656c65f93682599dcd3b",
+    "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+    "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "jarvis/m04_dossier.py": "a9ec8c499b5da315d880fef7a7c00c02fe7ee56f",
+    "jarvis/m04_plan.py": "f87397112ca196ded8356145635ee6e9591568f5",
+    "jarvis/m04_comparison.py": "49de29ad026db4f00f0a484b0c2009f678c51cd1",
+    "jarvis/m04_findings.py": "bbd4c454c793e120cd938c5b8af3df951063513f",
+    "jarvis/owner_document.py": "4aa638fcee6a1de7a0f057d35772daafabb3d665",
+    "jarvis/github_document.py": "13b895e77c469aac565068a063cf4ee0d8c9cd27"
+  },
+  "verified": 27
+}

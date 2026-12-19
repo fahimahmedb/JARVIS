@@ -56,7 +56,8 @@ def make_local_git_size_inspector(repo_path, declared_repository, commit, *, bar
     return _local_source(repo_path,commit,bare)[1]
 
 
-def make_local_git_adapter(repo_path, declared_repository, commit, is_running, *, bare=False, max_file_bytes=MAX_FILE):
+def make_local_git_exact_loader(repo_path, commit, *, bare=False, max_file_bytes=MAX_FILE):
+    """DEV only: immutable commit/path loader; does not decide admission."""
     max_file_bytes=check_file_limit(max_file_bytes)
     get,size_exact=_local_source(repo_path,commit,bare)
 
@@ -67,5 +68,10 @@ def make_local_git_adapter(repo_path, declared_repository, commit, is_running, *
         need(len(raw)==size)
         return raw
 
+    return load_exact
+
+
+def make_local_git_adapter(repo_path, declared_repository, commit, is_running, *, bare=False, max_file_bytes=MAX_FILE):
+    load_exact=make_local_git_exact_loader(repo_path,commit,bare=bare,max_file_bytes=max_file_bytes)
     return BoundedDocumentAdapter(load_exact,is_running,repo_scope=(declared_repository,commit),
                                   max_file_bytes=max_file_bytes)

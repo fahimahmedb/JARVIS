@@ -1,0 +1,422 @@
+{
+  "schema": "JARVIS-M04-TEXT-ARCHIVE-IDENTITY-DEV/1",
+  "scope": "fictitious Git/native signed M03 only",
+  "before": {
+    "full_archive_relabelled": {
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "decision": "USAGE_REEL_NON_ETABLI",
+      "rows": {
+        "git.manifest": {
+          "distinct_documentary_records": 2,
+          "refs": [
+            {
+              "ligne": 7,
+              "source": "E04"
+            },
+            {
+              "ligne": 3,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "git.source": {
+          "distinct_documentary_records": 2,
+          "refs": [
+            {
+              "ligne": 6,
+              "source": "E04"
+            },
+            {
+              "ligne": 4,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "project.status": {
+          "distinct_documentary_records": 2,
+          "refs": [
+            {
+              "ligne": 3,
+              "source": "E04"
+            },
+            {
+              "ligne": 7,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "python.syntax": {
+          "distinct_documentary_records": 2,
+          "refs": [
+            {
+              "ligne": 5,
+              "source": "E04"
+            },
+            {
+              "ligne": 5,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "task.verify": {
+          "distinct_documentary_records": 2,
+          "refs": [
+            {
+              "ligne": 4,
+              "source": "E04"
+            },
+            {
+              "ligne": 6,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        }
+      },
+      "archived_reference_count": 10
+    },
+    "nominal": {
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "decision": "USAGE_REEL_NON_ETABLI",
+      "rows": {
+        "git.manifest": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 3,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "git.source": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 4,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "project.status": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 7,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "python.syntax": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 5,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "task.verify": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 6,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        }
+      },
+      "archived_reference_count": 5
+    }
+  },
+  "after": {
+    "full_archive_relabelled": {
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "decision": "USAGE_REEL_NON_ETABLI",
+      "rows": {
+        "git.manifest": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 3,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "git.source": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 4,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "project.status": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 7,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "python.syntax": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 5,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "task.verify": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 6,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        }
+      },
+      "archived_reference_count": 5
+    },
+    "nominal": {
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "decision": "USAGE_REEL_NON_ETABLI",
+      "rows": {
+        "git.manifest": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 3,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "git.source": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 4,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "project.status": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 7,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "python.syntax": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 5,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "task.verify": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 6,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        }
+      },
+      "archived_reference_count": 5
+    },
+    "same_archive_disagrees": {
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+      "rows": {
+        "git.manifest": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 3,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "git.source": {
+          "distinct_documentary_records": null,
+          "refs": [
+            {
+              "ligne": 3,
+              "source": "E04"
+            },
+            {
+              "ligne": 4,
+              "source": "E03"
+            }
+          ],
+          "state": "IDENTITE_CONTRADICTOIRE"
+        },
+        "project.status": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 7,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "python.syntax": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 5,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "task.verify": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 6,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        }
+      },
+      "archived_reference_count": 6
+    },
+    "separate_failure": {
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+      "rows": {
+        "git.manifest": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 3,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "git.source": {
+          "distinct_documentary_records": 2,
+          "refs": [
+            {
+              "ligne": 3,
+              "source": "E04"
+            },
+            {
+              "ligne": 4,
+              "source": "E03"
+            }
+          ],
+          "state": "RESULTATS_CONTRADICTOIRES"
+        },
+        "project.status": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 7,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "python.syntax": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 5,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        },
+        "task.verify": {
+          "distinct_documentary_records": 1,
+          "refs": [
+            {
+              "ligne": 6,
+              "source": "E03"
+            }
+          ],
+          "state": "POSITIF_CONSIGNE"
+        }
+      },
+      "archived_reference_count": 6
+    }
+  },
+  "nominal_and_relabelled_keep_same_facts_packet": true,
+  "derived_only_within_same_authorized_receipt": true,
+  "no_real_execution_identity_inferred": true,
+  "same_counts": true,
+  "ordinary_receipt_iphone_fixture_unchanged": true,
+  "original_sources_read": false,
+  "actual_model": false,
+  "oracle": false
+}

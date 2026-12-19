@@ -1,0 +1,226 @@
+{
+  "tested_scope": "Aucun accès réel, dossier fictif exclusivement",
+  "executions": [
+    {
+      "m03_version": "7663408aa4e011efa1aab95f09d136c6304c309c",
+      "versioned_textual_evidence": false,
+      "exit": 0,
+      "tests": 6
+    },
+    {
+      "m03_version": "bb3f2600e96a3c559c7529cd4c91c6c143e64de9",
+      "versioned_textual_evidence": true,
+      "exit": 0,
+      "tests": 6
+    }
+  ],
+  "m03_lineage_overlay_pins": {
+    "jarvis/authorized_advice_readback.py": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+    "jarvis/authorized_advice_wake.py": "26bcaea353af3bf5ab3b16e13daa348c86f7495c",
+    "tests/test_m03_authorized_textual_profile.py": "7172c64284dad280bc384fda523b25f57861b98b"
+  },
+  "same_scenarios_exactly": true,
+  "verified": {
+    "browser_dict_is_not_a_question": true,
+    "iphone_fixture_changed": false,
+    "model": false,
+    "native_wakes_per_case": 1,
+    "no_cross_receipt_or_citation_reuse": true,
+    "production_wired": false,
+    "real_documents": false,
+    "refusal_on_revocation_and_expired_readback_fence": true,
+    "scenarios": {
+      "conflict_alone": {
+        "old_global_frame_unchanged": true,
+        "selected_reference_checks": 4,
+        "view": {
+          "action": "RECONCILIER_LES_RESULTATS_CONSIGNES",
+          "avis": "Suspendre la conclusion : les résultats de test consignés ne concordent pas.",
+          "disponibilite_actuelle": "NON_VERIFIEE",
+          "etat_du_test": "RESULTATS_CONTRADICTOIRES",
+          "justifications": [
+            {
+              "constat": "FAIL",
+              "ref": {
+                "ligne": 3,
+                "source": "E04"
+              },
+              "stage": "TEST"
+            },
+            {
+              "constat": "PASS",
+              "ref": {
+                "ligne": 4,
+                "source": "E03"
+              },
+              "stage": "TEST"
+            }
+          ],
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "schema": "JARVIS-M04-SCOPED-DOCUMENTARY-ADVICE/1",
+          "usage_observe": "NON_ETABLI"
+        }
+      },
+      "legacy_no_profile": {
+        "old_global_frame_unchanged": true,
+        "selected_reference_checks": null,
+        "view": null
+      },
+      "mixed": {
+        "global_counts_only": true,
+        "manifest": {
+          "action": "VERIFIER_IDENTITE_DU_JOURNAL",
+          "avis": "Vérifier l’identité des mentions archivées. Ne pas les compter comme des essais distincts.",
+          "disponibilite_actuelle": "NON_VERIFIEE",
+          "etat_du_test": "IDENTITE_CONTRADICTOIRE",
+          "justifications": [
+            {
+              "constat": "PASS",
+              "ref": {
+                "ligne": 3,
+                "source": "E03"
+              },
+              "stage": "TEST"
+            },
+            {
+              "constat": "FAIL",
+              "ref": {
+                "ligne": 4,
+                "source": "E03"
+              },
+              "stage": "TEST"
+            }
+          ],
+          "outil": "git.manifest",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "schema": "JARVIS-M04-SCOPED-DOCUMENTARY-ADVICE/1",
+          "usage_observe": "NON_ETABLI"
+        },
+        "manifest_reference_checks": 4,
+        "old_global_frame_unchanged": true,
+        "other_named_tools": {
+          "project.status": {
+            "etat": "POSITIF_CONSIGNE",
+            "selected_reference_checks": 3,
+            "usage": "NON_ETABLI"
+          },
+          "python.syntax": {
+            "etat": "POSITIF_CONSIGNE",
+            "selected_reference_checks": 3,
+            "usage": "NON_ETABLI"
+          },
+          "task.verify": {
+            "etat": "POSITIF_CONSIGNE",
+            "selected_reference_checks": 3,
+            "usage": "NON_ETABLI"
+          }
+        },
+        "selected_reference_checks": 4,
+        "view": {
+          "action": "RECONCILIER_LES_RESULTATS_CONSIGNES",
+          "avis": "Suspendre la conclusion : les résultats de test consignés ne concordent pas.",
+          "disponibilite_actuelle": "NON_VERIFIEE",
+          "etat_du_test": "RESULTATS_CONTRADICTOIRES",
+          "justifications": [
+            {
+              "constat": "FAIL",
+              "ref": {
+                "ligne": 3,
+                "source": "E04"
+              },
+              "stage": "TEST"
+            },
+            {
+              "constat": "PASS",
+              "ref": {
+                "ligne": 5,
+                "source": "E03"
+              },
+              "stage": "TEST"
+            }
+          ],
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "schema": "JARVIS-M04-SCOPED-DOCUMENTARY-ADVICE/1",
+          "usage_observe": "NON_ETABLI"
+        }
+      },
+      "nominal": {
+        "old_global_frame_unchanged": true,
+        "selected_reference_checks": 3,
+        "view": {
+          "action": "VERIFIER_USAGE_SUR_UNE_DEMANDE_ADMISE",
+          "avis": "Vérifier l’usage sur une demande admise : le résultat positif archivé ne le prouve pas.",
+          "disponibilite_actuelle": "NON_VERIFIEE",
+          "etat_du_test": "POSITIF_CONSIGNE",
+          "justifications": [
+            {
+              "constat": "PASS",
+              "ref": {
+                "ligne": 4,
+                "source": "E03"
+              },
+              "stage": "TEST"
+            }
+          ],
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "schema": "JARVIS-M04-SCOPED-DOCUMENTARY-ADVICE/1",
+          "usage_observe": "NON_ETABLI"
+        }
+      },
+      "quoted_not_tested": {
+        "old_global_frame_unchanged": true,
+        "selected_reference_checks": 2,
+        "view": {
+          "action": "RETROUVER_PREUVE_DE_TEST",
+          "avis": "Retrouver une preuve de test ; le plan ne montre pas que l’outil a été testé.",
+          "disponibilite_actuelle": "NON_VERIFIEE",
+          "etat_du_test": "NON_ETABLI",
+          "justifications": [
+            {
+              "constat": "SPECIFIE",
+              "ref": {
+                "ligne": 5,
+                "source": "E01"
+              },
+              "stage": "PLAN"
+            }
+          ],
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "schema": "JARVIS-M04-SCOPED-DOCUMENTARY-ADVICE/1",
+          "usage_observe": "NON_ETABLI"
+        }
+      },
+      "source_archive_failure": {
+        "old_global_frame_unchanged": true,
+        "selected_reference_checks": 3,
+        "view": {
+          "action": "EXPLIQUER_ECHEC_CONSIGNE",
+          "avis": "Identifier la cause de l’échec consigné avant de vérifier l’usage.",
+          "disponibilite_actuelle": "NON_VERIFIEE",
+          "etat_du_test": "ECHEC_CONSIGNE",
+          "justifications": [
+            {
+              "constat": "FAIL",
+              "ref": {
+                "ligne": 4,
+                "source": "E03"
+              },
+              "stage": "TEST"
+            }
+          ],
+          "outil": "git.source",
+          "perimetre": "FIXTURE_SYNTHETIQUE_DEV",
+          "schema": "JARVIS-M04-SCOPED-DOCUMENTARY-ADVICE/1",
+          "usage_observe": "NON_ETABLI"
+        }
+      }
+    },
+    "scope": "DEV_SYNTHETIQUE_SEULEMENT",
+    "source_removed_before_readback": true,
+    "stop_resume_no_former_advice": true
+  }
+}
