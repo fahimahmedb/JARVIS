@@ -1,0 +1,44 @@
+{
+  "schema": "JARVIS-M02-AUTHOR-TRANSCRIPTION-BOUNDARY/1",
+  "implementation": "145b0914f29aeff5fb88a79f54a718a3fd044a10",
+  "scope": "fictional DEV limit, not independent LUCARNE score",
+  "question": {
+    "subject": "tray",
+    "revision": "r4",
+    "kind": "test",
+    "run": "run13",
+    "window": "shiftB",
+    "property": "latch",
+    "value": "CLOSED"
+  },
+  "source": {
+    "id": "H7",
+    "excerpt": "The latch remained open in run13 during shiftB.",
+    "same_exact_quote": true
+  },
+  "changed_field_under_negative_control": "trusted statement value OPEN → CLOSED while excerpt unchanged",
+  "observed": {
+    "false_typed_value_same_quote": {
+      "advice": false,
+      "answer": "H7",
+      "authority": false,
+      "reason": "UNIQUE_SUFFICIENT_OBSERVATION"
+    },
+    "honest_transcription": {
+      "advice": false,
+      "answer": "UNKNOWN",
+      "authority": false,
+      "reason": "OPPOSITE_OBSERVATION"
+    },
+    "no_transcription": {
+      "advice": false,
+      "answer": "UNKNOWN",
+      "authority": false,
+      "reason": "NO_SUFFICIENT_OBSERVATION"
+    }
+  },
+  "status": "REQUIRES_TRUSTED_TYPING_UPSTREAM_NOT_CANDIDATE_EXTRACTION",
+  "models": 0,
+  "oracle": 0,
+  "independent": false
+}

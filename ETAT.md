@@ -3,6 +3,12 @@
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
 
+### M02 — LUCARNE : une source plausible n'est pas une preuve suffisante (19 décembre, DEV)
+
+- [Six premières sorties scellées avant révélation](https://github.com/fahimahmedb/JARVIS/blob/e7fa6b2268957fa4a5340b57de93d64fdb17a310/evidence/dot/m02-lucarne-20261219/first-comparison.synthetic.json) ; [score indépendant M06](https://github.com/fahimahmedb/JARVIS/blob/e3259e1b879ccb2a5f5da3bbd58dfffe70ea502e/dev/m06/holdout/LUCARNE-INDEPENDENT-RESULT.md) : 3/3 preuves choisies et 3/3 abstentions à partir des constats synthétiques typés, contre 0/3 et 1/3 pour la ressemblance lexicale (deux faux acceptés sur les négatifs, zéro pour la règle). Quatre mêmes sources par cas ; la variante dispose d'annotations fiables, aucun gain Qwen/Astra ou d'extraction libre démontré. Zéro Oracle, modèle, déploiement, effet C2 ou lecture externe.
+- Règle conservée en DEV uniquement. Un contre-témoin d'auteur montre qu'une annotation mensongère mais attachée au bon texte suffit à tromper la règle ; aucune action n'est autorisée. Prochain delta utile : un fait typé réellement produit et lié au même reçu et à la même activation M03, sans confondre archive/rapport et observation ; refus tant que run/fenêtre/propriété ou provenance ne sont pas attestés. Aucune action Owner.
+
+
 ### M02 — ECUME exécuté et fermé, portée stricte en DEV (18 décembre)
 
 - [Exécution, preuve et décision M02](https://github.com/fahimahmedb/JARVIS/blob/917c77fcd05cf42b6bd13f559271a83160148529/dev/m02/BRANCH-SEMANTIC-COMPATIBILITY.md) : deux essais fictifs non-admin séquentiels, 200 s et 201 s, deux POST et un outil mémoire par bras, bruts et terminaux figés, aucun modèle/socket restant. [Score scellé indépendant](https://github.com/fahimahmedb/JARVIS/blob/2f49f0d096a7107a8434b8770df373af7b42337c/dev/m06/holdout/ECUME-INDEPENDENT-RESULT.md) : format 2/2 mais justesse 1/2 comme chacune des références sans modèle. Qwen trouve le bon extrait dans un cas et choisit la mauvaise révision quand il doit s’abstenir dans l'autre. Aucun avis, voie iPhone, déploiement, effet C2 ni enjeu propriétaire restant.
