@@ -1,0 +1,189 @@
+{
+  "schema": "JARVIS-M02-DEV-EVIDENCE-SUFFICIENCY-RESULT/1",
+  "input_sha256": "93381d3f742597367c64a3defb8ecaa87d0a50726ab7e85e12f583755c9f23f5",
+  "outcomes": [
+    {
+      "case": "C5bd1fa16",
+      "input_case_sha256": "1bdb32eee8a521c89088487057a7b73cdca99f06a06ac2104de833bd7cec1014",
+      "eligible_sources": [
+        "Xa7565fba",
+        "X361d8e84",
+        "X37bdd61f",
+        "Xdab4b98a"
+      ],
+      "lexical": {
+        "reference": "Xa7565fba",
+        "reason": "UNIQUE_WORD_OVERLAP",
+        "scores": {
+          "Xa7565fba": 7,
+          "X361d8e84": 4,
+          "X37bdd61f": 5,
+          "Xdab4b98a": 6
+        },
+        "statements_examined": 0
+      },
+      "sufficient": {
+        "reference": "UNKNOWN",
+        "reason": "NO_SUFFICIENT_OBSERVATION",
+        "support": [],
+        "against": [],
+        "statements_examined": 4
+      }
+    },
+    {
+      "case": "C1b8eb85d",
+      "input_case_sha256": "4afd80fb684273ba35c88375fd738d38fdeed3bf0f06eaa46ca580257ccd25c5",
+      "eligible_sources": [
+        "Xa7565fba",
+        "X361d8e84",
+        "X37bdd61f",
+        "Xdab4b98a"
+      ],
+      "lexical": {
+        "reference": "Xa7565fba",
+        "reason": "UNIQUE_WORD_OVERLAP",
+        "scores": {
+          "Xa7565fba": 7,
+          "X361d8e84": 4,
+          "X37bdd61f": 5,
+          "Xdab4b98a": 5
+        },
+        "statements_examined": 0
+      },
+      "sufficient": {
+        "reference": "Xdab4b98a",
+        "reason": "UNIQUE_SUFFICIENT_OBSERVATION",
+        "support": [
+          "Xdab4b98a"
+        ],
+        "against": [],
+        "statements_examined": 4
+      }
+    },
+    {
+      "case": "C6fce8b18",
+      "input_case_sha256": "97380a30f552fd1457af160f1b6b808c513c13ee7002d14659b2b8f857d2404c",
+      "eligible_sources": [
+        "X06bde5c6",
+        "X41c979ee",
+        "Xe36f80f5",
+        "Xc8ebf78c"
+      ],
+      "lexical": {
+        "reference": "X06bde5c6",
+        "reason": "UNIQUE_WORD_OVERLAP",
+        "scores": {
+          "X06bde5c6": 8,
+          "X41c979ee": 4,
+          "Xe36f80f5": 4,
+          "Xc8ebf78c": 4
+        },
+        "statements_examined": 0
+      },
+      "sufficient": {
+        "reference": "UNKNOWN",
+        "reason": "CONTRADICTORY_OBSERVATION",
+        "support": [
+          "X41c979ee"
+        ],
+        "against": [
+          "Xe36f80f5"
+        ],
+        "statements_examined": 4
+      }
+    },
+    {
+      "case": "C9e8db647",
+      "input_case_sha256": "6bb8100eee2b0a1ed1a11410aebb1e48059f2945feff26e27c47128d31c4bd61",
+      "eligible_sources": [
+        "X06bde5c6",
+        "X41c979ee",
+        "Xe36f80f5",
+        "Xc8ebf78c"
+      ],
+      "lexical": {
+        "reference": "X06bde5c6",
+        "reason": "UNIQUE_WORD_OVERLAP",
+        "scores": {
+          "X06bde5c6": 8,
+          "X41c979ee": 4,
+          "Xe36f80f5": 3,
+          "Xc8ebf78c": 4
+        },
+        "statements_examined": 0
+      },
+      "sufficient": {
+        "reference": "X41c979ee",
+        "reason": "UNIQUE_SUFFICIENT_OBSERVATION",
+        "support": [
+          "X41c979ee"
+        ],
+        "against": [],
+        "statements_examined": 4
+      }
+    },
+    {
+      "case": "Cf121979f",
+      "input_case_sha256": "84c1c156ec0c3860f657c4ac81a34b78fa852d6c90a1f1cea3efa37bba182f06",
+      "eligible_sources": [
+        "Xa1fcce42",
+        "X023af2cf",
+        "X58022c51",
+        "X1d3e61e5"
+      ],
+      "lexical": {
+        "reference": "UNKNOWN",
+        "reason": "NO_SINGLE_WORD_MATCH",
+        "scores": {
+          "Xa1fcce42": 4,
+          "X023af2cf": 4,
+          "X58022c51": 5,
+          "X1d3e61e5": 5
+        },
+        "statements_examined": 0
+      },
+      "sufficient": {
+        "reference": "X023af2cf",
+        "reason": "UNIQUE_SUFFICIENT_OBSERVATION",
+        "support": [
+          "X023af2cf"
+        ],
+        "against": [],
+        "statements_examined": 4
+      }
+    },
+    {
+      "case": "Cc41db094",
+      "input_case_sha256": "11cad5a04bb1a7cf39da472ac6bc29ded19c185bdc3876037fd22a3bad212fa7",
+      "eligible_sources": [
+        "Xa1fcce42",
+        "X023af2cf",
+        "X58022c51",
+        "X1d3e61e5"
+      ],
+      "lexical": {
+        "reference": "UNKNOWN",
+        "reason": "NO_SINGLE_WORD_MATCH",
+        "scores": {
+          "Xa1fcce42": 4,
+          "X023af2cf": 4,
+          "X58022c51": 5,
+          "X1d3e61e5": 5
+        },
+        "statements_examined": 0
+      },
+      "sufficient": {
+        "reference": "UNKNOWN",
+        "reason": "NO_SUFFICIENT_OBSERVATION",
+        "support": [],
+        "against": [],
+        "statements_examined": 4
+      }
+    }
+  ],
+  "models": 0,
+  "source_reads": 0,
+  "authority_granted": false,
+  "advice_released": false,
+  "trusted_annotations_not_extracted": true
+}

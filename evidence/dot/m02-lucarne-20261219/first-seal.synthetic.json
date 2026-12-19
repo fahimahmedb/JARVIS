@@ -1,0 +1,36 @@
+{
+  "schema": "JARVIS-M02-FIRST-PASS-DEV-SEAL/1",
+  "scope": "FICTIONAL_DEV_ONLY",
+  "case_count": 6,
+  "input": {
+    "commit": "4a20111f2d3c4ae9a3eb533b9fadca15f6d747a7",
+    "path": "dev/m06/holdout/lucarne-sufficiency.synthetic.json",
+    "blob": "294bc4803d72a7c7f5eb6b1ef527f460c2312df4",
+    "sha256": "93381d3f742597367c64a3defb8ecaa87d0a50726ab7e85e12f583755c9f23f5"
+  },
+  "implementations": {
+    "commit": "145b0914f29aeff5fb88a79f54a718a3fd044a10",
+    "source_blobs": {
+      "closed_evidence_gate": "1bead9c55b439abcbf91af20567088af626c6920",
+      "open_decision_gate": "651be5a971f9decba2236f045957654e565d84dc",
+      "branch_bound_open": "fcdbfc22c934b7f3463d0b7e25567de58887ad99",
+      "open_branch_comparison": "52e949335a903ac4eefeffecef834aa1ba0fdf48",
+      "native_pair_input": "a606b6a02d50aeb2f3914aad601e4736fc756a3e",
+      "evidence_choice_profile": "81370170237186a25912cab589d5f47bcd537d76",
+      "lexical_evidence_reference": "d6bf99390536df3b73fd1ecd9e86488d6832fd31",
+      "evidence_sufficiency": "309682f378d12142a112a5c4444e7e42052fab87",
+      "test_evidence_sufficiency": "da10da882f7292d908f66629685ffc371e010832"
+    }
+  },
+  "first_pass": {
+    "path": "evidence/dot/m02-lucarne-20261219/first-comparison.synthetic.json",
+    "sha256": "6ceeacb5a6aab5ac3532d196b5e702717105d4ed09e6da9461cc517d4418586c",
+    "exit_code": 0,
+    "model_calls": 0,
+    "source_reads": 0,
+    "authority_granted": false,
+    "advice_released": false,
+    "independent_expectation_opened": false
+  },
+  "statements": "trusted synthetic transcription, not automatically extracted or proof of authenticity"
+}
