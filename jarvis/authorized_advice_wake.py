@@ -7,6 +7,7 @@ lease, source read after commit, new queue, permission, or release path.
 """
 from __future__ import annotations
 
+from contextlib import ExitStack, contextmanager
 import os
 from pathlib import Path
 import stat
@@ -132,32 +133,40 @@ class AdviceWake:
             return result
         return SimpleNamespace(read=reader.read,verify=verify)
 
-    def cycle(self, supervisor, controller):
-        if (self._active or type(supervisor) is not Supervisor
-                or type(controller) is not AuthorizedDocuments):
+    @contextmanager
+    def _capture(self, controller):
+        if self._active or type(controller) is not AuthorizedDocuments:
             raise Refusal("INVALID_DOCUMENT_COMPANION_RUNTIME")
         check_textual_advice_scope(controller,self._textual_request_sha256)
         self._active = True
         self._prepared = None
         try:
-            cycle = supervisor.cycle(authorized_documents=controller)
-            e = cycle["execution"]
-            slot = self._prepared
-            if (e["status"] != "DONE_VERIFIED" or e.get("task_id") != controller.task_id
-                    or slot is None):
-                return {**cycle,"companion":NONE}
-            if slot[0] is None:
-                return {**cycle,"companion":FACTS}
-            try:
-                self._seal(supervisor.store,controller,slot)
-            except (Refusal,OSError,ValueError,TypeError):
-                # The native receipt is already committed and must never be
-                # rolled back, re-admitted, or replaced by a failed companion.
-                return {**cycle,"companion":FACTS}
-            return {**cycle,"companion":READY}
+            yield
         finally:
             self._prepared = None
             self._active = False
+
+    def _finish_cycle(self, supervisor, controller, cycle):
+        e = cycle["execution"]
+        slot = self._prepared
+        if e["status"] != "DONE_VERIFIED" or e.get("task_id") != controller.task_id or slot is None:
+            return {**cycle,"companion":NONE}
+        if slot[0] is None:
+            return {**cycle,"companion":FACTS}
+        try:
+            self._seal(supervisor.store,controller,slot)
+        except (Refusal,OSError,ValueError,TypeError):
+            # A committed native receipt is never rolled back, re-admitted,
+            # or replaced by an optional companion.
+            return {**cycle,"companion":FACTS}
+        return {**cycle,"companion":READY}
+
+    def cycle(self, supervisor, controller):
+        if type(supervisor) is not Supervisor:
+            raise Refusal("INVALID_DOCUMENT_COMPANION_RUNTIME")
+        with self._capture(controller):
+            return self._finish_cycle(supervisor,controller,
+                supervisor.cycle(authorized_documents=controller))
 
     def _seal(self, store, controller, slot):
         candidate, lease, observed = slot
@@ -198,3 +207,66 @@ class AdviceWake:
             if self._textual_request_sha256 is not None:
                 pins["trusted_textual_policy"] = TEXTUAL_ADVICE_POLICY
             _commit_private_pair(store,self._directory,body,pins,permitted)
+
+class AdviceWakeSchedule:
+    """Trusted DEV composition only: one optional M04 slot per exact native controller.
+
+    Selection, STOP and native lease/receipt remain wholly in the existing
+    AuthorizedDocumentSchedule. This wrapper cannot admit, grant, or deliver.
+    The controller and private directory are server configuration, not input
+    from a request, a model, a rendering, or an earlier receipt.
+    """
+
+    def __init__(self, bindings):
+        from .authorized_documents import AuthorizedDocumentSchedule
+
+        if (type(bindings) is not tuple or not 1<=len(bindings)<=10
+                or any(type(pair) is not tuple or len(pair)!=2
+                       or type(pair[0]) is not AuthorizedDocuments or type(pair[1]) is not AdviceWake
+                       for pair in bindings)):
+            raise Refusal("INVALID_DOCUMENT_COMPANION_SCHEDULE")
+        if (len({id(wake) for _,wake in bindings})!=len(bindings)
+                or any(getattr(ctrl._reader_factory,"__self__",None) is not wake
+                       or getattr(ctrl._reader_factory,"__func__",None) is not AdviceWake.reader_factory
+                       for ctrl,wake in bindings)):
+            raise Refusal("INVALID_DOCUMENT_COMPANION_SCHEDULE")
+        self._native=AuthorizedDocumentSchedule(tuple(ctrl for ctrl,_ in bindings))
+        self._bindings={ctrl.task_id:(ctrl,wake) for ctrl,wake in bindings}
+
+    def _validate_directories(self, supervisor):
+        base=supervisor.store.path.resolve(strict=True).parent
+        seen=set()
+        try:
+            for _,wake in self._bindings.values():
+                p=Path(wake._directory)
+                if not p.is_absolute() or p.resolve(strict=True)!=p or not p.is_relative_to(base):
+                    raise Refusal("INVALID_DOCUMENT_COMPANION_SCHEDULE")
+                st=p.lstat()
+                identity=(st.st_dev,st.st_ino)
+                if (not stat.S_ISDIR(st.st_mode) or st.st_uid!=os.geteuid()
+                        or st.st_mode & 0o077 or identity in seen):
+                    raise Refusal("INVALID_DOCUMENT_COMPANION_SCHEDULE")
+                seen.add(identity)
+        except (OSError,ValueError,TypeError) as exc:
+            raise Refusal("INVALID_DOCUMENT_COMPANION_SCHEDULE") from exc
+
+    def cycle(self, supervisor):
+        if type(supervisor) is not Supervisor:
+            raise Refusal("INVALID_DOCUMENT_COMPANION_SCHEDULE")
+        self._validate_directories(supervisor)
+        with ExitStack() as captures:
+            for ctrl,wake in self._bindings.values():
+                captures.enter_context(wake._capture(ctrl))
+            cycle=supervisor.cycle(authorized_documents=self._native)
+            execution=cycle["execution"]
+            task=execution.get("task_id")
+            selected=self._bindings.get(task)
+            if selected is None or execution["status"]!="DONE_VERIFIED":
+                return {**cycle,"companion":NONE}
+            # A companion prepared by anything other than the unique
+            # winning task can never be offered or sealed as its result.
+            if any(other!=task and wake._prepared is not None
+                   for other,(_,wake) in self._bindings.items()):
+                return {**cycle,"companion":FACTS}
+            ctrl,wake=selected
+            return wake._finish_cycle(supervisor,ctrl,cycle)

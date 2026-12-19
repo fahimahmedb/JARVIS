@@ -1,0 +1,56 @@
+{
+  "delivery": false,
+  "model": false,
+  "one_attempt_each": true,
+  "oracle": false,
+  "per_subject": [
+    {
+      "archive_outcomes": [
+        "FAIL",
+        "PASS"
+      ],
+      "live_reference_resolutions": [
+        4,
+        2
+      ],
+      "other_signed_question_refused": true,
+      "same_pins": true
+    },
+    {
+      "archive_outcomes": [
+        "PASS"
+      ],
+      "live_reference_resolutions": [
+        3,
+        1
+      ],
+      "other_signed_question_refused": true,
+      "same_pins": true
+    }
+  ],
+  "same_counts": true,
+  "scope": "TWO_SIGNED_TEXTUAL_QUESTIONS_SYNTHETIC_DEV",
+  "separate_receipts": true,
+  "source_reopened": false,
+  "sqlite_unchanged": true,
+  "fixture_exit_code": 0,
+  "native_base": "8090572a9d7f7f0e52e3ca686df2f7e46fd30499",
+  "advice_schedule_base": "1b52a509747f8c896801c72878b0331218174346",
+  "additional_source_base": "d34e6c5160cf6b5a2a22242d716c5c050f248308",
+  "additional_source_files": [
+    "dev/m04/authorized_decision_facts.py",
+    "dev/m04/private_test_source_pins.py"
+  ],
+  "source_git_blobs": {
+    "jarvis/authorized_advice_wake.py": "dca6907e75d44fb6187552510922e047c520ae0e",
+    "jarvis/authorized_documents.py": "af2cb1c4c285cd7ffd3d5659173fecc6153264cb",
+    "jarvis/authorized_advice_readback.py": "75e6f0f9e0bb5b9aa3ba2a2a9d4965a4ab84f737",
+    "dev/m03/scoped_signed_question.py": "f7fcdd6f973a505d98b7a007b348f64019d7b75a",
+    "dev/m04/authorized_decision_facts.py": "995477cf958ca6e345aaf7bbbf2ee7ee761b43cd",
+    "dev/m04/private_test_source_pins.py": "e364fadeb6826b21305dd7363cc4da6240a3ad23",
+    "dev/m04/two_signed_archival_questions_fixture.py": "e6c67c169e03d4968075ebb119bd56be81285f23",
+    "tests/test_m03_authorized_textual_profile.py": "7172c64284dad280bc384fda523b25f57861b98b",
+    "tests/test_m03_scoped_signed_question.py": "7ed8c68851602f23de116458aab9d23793c48082"
+  },
+  "whole_pipeline_cost_not_measured": true
+}
