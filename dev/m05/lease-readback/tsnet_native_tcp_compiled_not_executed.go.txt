@@ -1,0 +1,109 @@
+package tsnet
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"net"
+	"net/netip"
+	"strconv"
+	"testing"
+	"time"
+)
+
+func TestM05EmbeddedListenerDoesNotFallBackToHost(t *testing.T) {
+	ctx, cancel := context.WithTimeout(t.Context(), 45*time.Second)
+	defer cancel()
+	controlURL, _ := startControl(t) // upstream local fake control/DERP/STUN
+	server, serverIP, _ := startServer(t, ctx, controlURL, "m05receiver")
+	phone, phoneIP, phoneKey := startServer(t, ctx, controlURL, "m05source")
+
+	// Local synthetic canary is listening on the same numeric port *all*
+	// the time. Reaching it via tsnet before/after would show host fallback.
+	host, err := net.ListenTCP("tcp4", &net.TCPAddr{IP: net.IPv4(127,0,0,1)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer host.Close()
+	hostPort := strconv.Itoa(host.Addr().(*net.TCPAddr).Port)
+	dst := net.JoinHostPort(serverIP.String(), hostPort)
+	probeClosed := func() error {
+		ctxDial, stop := context.WithTimeout(ctx, 3*time.Second)
+		defer stop()
+		c, err := phone.Dial(ctxDial, "tcp", dst)
+		if err == nil {
+			c.Close()
+			return fmt.Errorf("unbound tailnet port accepted a connection")
+		}
+		return nil
+	}
+	if err := probeClosed(); err != nil {
+		t.Fatal(err)
+	}
+
+	inside, err := server.Listen("tcp", ":"+hostPort)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer inside.Close()
+	got := make(chan error, 1)
+	go func() {
+		conn, err := inside.Accept()
+		if err != nil {
+			got <- err
+			return
+		}
+		defer conn.Close()
+		addr, err := netip.ParseAddrPort(conn.RemoteAddr().String())
+		if err != nil || addr.Addr() != phoneIP {
+			got <- fmt.Errorf("unexpected virtual socket peer address")
+			return
+		}
+		lc, err := server.LocalClient()
+		if err != nil {
+			got <- err
+			return
+		}
+		who, err := lc.WhoIs(ctx, conn.RemoteAddr().String())
+		if err != nil || who == nil || who.Node == nil || who.Node.Key != phoneKey {
+			got <- fmt.Errorf("LocalAPI identity not bound to accepted socket")
+			return
+		}
+		conn.SetDeadline(time.Now().Add(2 * time.Second))
+		_, err = conn.Write([]byte("ONLY_EMBEDDED_LISTENER"))
+		got <- err
+	}()
+	c, err := phone.Dial(ctx, "tcp", dst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.SetDeadline(time.Now().Add(3 * time.Second))
+	data, err := io.ReadAll(io.LimitReader(c, 64))
+	c.Close()
+	if err != nil || string(data) != "ONLY_EMBEDDED_LISTENER" {
+		t.Fatalf("wrong endpoint response: %q, err=%v",data,err)
+	}
+	if err := <-got; err != nil {
+		t.Fatal(err)
+	}
+	if err := inside.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := probeClosed(); err != nil {
+		t.Fatal(err)
+	}
+
+	// Positive control: the underlying host listener survived all three cases.
+	host.SetDeadline(time.Now().Add(2*time.Second))
+	hostConn, err := net.DialTimeout("tcp", host.Addr().String(),time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hostConn.Close()
+	accepted, err := host.Accept()
+	if err != nil {
+		t.Fatal(err)
+	}
+	accepted.Close()
+	t.Log("closed -> one virtual listener with exact peer identity -> closed; host loopback remained reachable only directly")
+}

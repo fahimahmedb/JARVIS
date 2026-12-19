@@ -1,0 +1,20 @@
+{
+  "boot_change_rejected": true,
+  "earlier_authority_bound_rejected": true,
+  "exact_body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+  "expired_after_prepare": true,
+  "expired_immediately_before_local_acceptance": true,
+  "iphone": false,
+  "neutral_from_seconds": 900,
+  "no_reopened_window_on_clock_regression": true,
+  "other_verified_result_for_same_recipient_rejected": true,
+  "private_transport_opened": false,
+  "requested_seconds": 900,
+  "restart_keeps_original_expiry": true,
+  "scope": "DEV_CLOUD_SIMULATED_CLOCK_ACTUAL_SIGNED_FIXTURE",
+  "sqlite_unchanged": true,
+  "valid_at_seconds": [
+    0,
+    899
+  ]
+}

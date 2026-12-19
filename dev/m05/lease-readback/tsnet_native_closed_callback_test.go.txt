@@ -1,0 +1,53 @@
+package tsnet
+
+import (
+    "net"
+    "net/netip"
+    "testing"
+    "time"
+    "tailscale.com/ipn/ipnlocal"
+)
+
+// This test calls the real tsnet callback and listener. The helper supplies
+// inert backend state; it never starts tsnet, a control plane or a network.
+func TestM05NativeClosedCallbackOnlySelectedListener(t *testing.T) {
+    candidate := netip.MustParseAddr("100.64.0.3")
+    phone := netip.MustParseAddrPort("100.64.0.2:34211")
+    dst := netip.AddrPortFrom(candidate,22)
+    s := &Server{lb: ipnlocal.M05FixtureInertBackend(t.Context()),
+        shutdownCtx:t.Context(),listeners:make(map[listenKey]*listener)}
+    verifyClosed := func(target netip.AddrPort) {
+        t.Helper()
+        handler, intercept := s.getTCPHandlerForFlow(phone,target)
+        if handler != nil || !intercept {
+            t.Fatal("unbound transfer must be intercepted and rejected, not forwarded")
+        }
+    }
+    verifyClosed(dst)
+    k := listenKey{"tcp",candidate,22,false}
+    ln := &listener{s:s,keys:[]listenKey{k},addr:dst.String(),conn:make(chan net.Conn),closedc:make(chan struct{})}
+    s.listeners[k]=ln
+    defer ln.Close()
+    verifyClosed(netip.AddrPortFrom(candidate,443))
+    verifyClosed(netip.MustParseAddrPort("100.64.0.99:22"))
+    handler, intercept:=s.getTCPHandlerForFlow(phone,dst)
+    if handler == nil || !intercept {
+        t.Fatal("exact configured listener was not selected")
+    }
+
+    a,b:=net.Pipe()
+    defer a.Close()
+    defer b.Close()
+    go handler(a)
+    ready:=make(chan net.Conn,1)
+    go func() { c,e:=ln.Accept(); if e==nil { ready<-c } else { ready<-nil } }()
+    select {
+    case c:= <-ready:
+        if c!=a {t.Fatal("different connection selected")}
+    case <-time.After(time.Second):
+        t.Fatal("native dispatcher did not deliver exact synthetic flow")
+    }
+    if err:=ln.Close(); err!=nil {t.Fatal(err)}
+    verifyClosed(dst)
+    t.Log("same native callback: reject by default, select one listener, reject again on closure; in-memory flow only")
+}

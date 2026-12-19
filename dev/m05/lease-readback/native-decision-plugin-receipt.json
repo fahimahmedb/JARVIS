@@ -1,0 +1,17 @@
+{
+  "consent_withdrawn_after_prepare_returns_neutral": true,
+  "deployed": false,
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "hosted_plugin_mode_tested": false,
+  "ingress_is_separate_and_mocked": true,
+  "iphone": false,
+  "native_hot_mount_after_consent": true,
+  "native_server_listening": false,
+  "neutral_without_ingress": true,
+  "plugin_not_imported_without_profile_consent": true,
+  "real_private_ingress": false,
+  "refuses_anonymous": true,
+  "refuses_when_disabled": true,
+  "same_verified_nominal_bytes": true,
+  "sqlite_unchanged": true
+}

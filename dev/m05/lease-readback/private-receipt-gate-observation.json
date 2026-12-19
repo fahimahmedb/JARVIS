@@ -1,0 +1,15 @@
+{
+  "scope": "M05 PRIVATE RECEIPT GATE READ ONLY",
+  "checked_at": "2026-12-17T17:57:30Z",
+  "private_serve": "empty",
+  "public_funnel": "empty",
+  "listener_443": "absent",
+  "jarvis_system_service_active": "absent",
+  "jarvis_connected_user_service_active": "absent",
+  "active_specific_admission_confirmed": false,
+  "current_private_result_verified": false,
+  "private_url_publishable": false,
+  "prior_access_witness_reused": true,
+  "action_run": "status checks only",
+  "activation_performed": false
+}

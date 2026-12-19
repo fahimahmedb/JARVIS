@@ -1,0 +1,17 @@
+{
+  "schema": "JARVIS-M05-TSNET-CLOSED-INGRESS-DEV/1",
+  "go_toolchain_sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+  "upstream_peeled_source_sha": "9427c4b5d01e9f0374794cfa58dd3afd987f617a",
+  "network_harness_compiled": true,
+  "network_harness_executed": false,
+  "why": "PRIVATE_NAMESPACE_LOOPBACK_NETLINK_REFUSED",
+  "actual_native_callback_in_fresh_networkless_namespace": "PASS_REJECT_SELECT_PIPE_REJECT",
+  "opened_port": false,
+  "ssh22_grant_fixture_passed": 8,
+  "authenticated_tree_cutoff_oracle": "COLLECTOR_INCOMPLETE_NO_PASS",
+  "next_profile_closed_probe_prepared": true,
+  "arm_profile_run": false,
+  "new_node_enrolled": false,
+  "oracle_protections_changed": false,
+  "owner_action_requested": false
+}

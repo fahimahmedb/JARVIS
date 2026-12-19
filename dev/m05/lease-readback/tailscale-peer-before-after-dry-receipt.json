@@ -1,0 +1,29 @@
+{
+  "schema": "JARVIS-M05-BEFORE-AFTER-PEER-DRY-RECEIPT/1",
+  "scope": "OFFLINE_FICTIONAL_CONTROL_MESSAGES_AND_POST_APPLY_VIEWS",
+  "mandate_bilan": "c5e483ef255e4c63627e005e9902149849ba158f",
+  "m01_identity_source": "608e5627d77794a02499c77f99d120dd363417a9",
+  "upstream_source": "tailscale/tailscale v1.106.5; 9427c4b5d01e9f0374794cfa58dd3afd987f617a",
+  "before_after_cases_passed": 19,
+  "prior_wire_framing_cases_passed": 12,
+  "prior_observation_cases_passed": 10,
+  "private_anonymous_pipe_tested": true,
+  "expiry_and_identity_bound_for_classification": true,
+  "ab_cases": {
+    "A": "CONTROL_DID_NOT_DELIVER_PHONE_DURING_OBSERVED_WINDOW",
+    "B": "DELTA_OR_MAP_DELIVERED_AND_APPLIED",
+    "B_missing_after": "DELIVERED_BY_CONTROL_BUT_MISSING_AFTER_CLIENT",
+    "B_exact_active_lock": "EXACT_LOCAL_TAILNET_LOCK_FILTER_SUPPORTED",
+    "B_removed": "CONTROL_REMOVAL_EXPLAINS_FINAL_ABSENCE"
+  },
+  "no_route_gate_change": true,
+  "owner_action_requested": false,
+  "real_tailscaled_executed": false,
+  "real_iphone_used": false,
+  "opened_route": false,
+  "enrollment_performed": false,
+  "separate_process_cases_passed": 4,
+  "process_exit_nonzero_and_timeout_do_not_supply_a_cause": true,
+  "fixture_process_reaped_and_private_pipes_closed": true,
+  "launcher_can_run_tailscaled": false
+}

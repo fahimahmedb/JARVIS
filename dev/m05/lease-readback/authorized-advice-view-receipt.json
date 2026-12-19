@@ -1,0 +1,169 @@
+{
+  "scope": "M05_R07_VERIFIED_M04_ADVICE_TO_LOCAL_FRAME_DEV",
+  "mission_guidance": {
+    "commit": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+    "blob": "8892008c24d335f1de054f56235dbee350e92921"
+  },
+  "m03_api": "f5f1f7c2122d5f564f838785f766c9154e055307",
+  "m03_receipt": "8028a31490ed2c04cf0e4622705d499be2f904fe",
+  "m04_producer": "0e976bdc2f500710ff7e299ac2d656acb5b62c27",
+  "m02_independent_same_shape_judgment": "f657d36a9c42d739331357e562a88b0fae5f0425",
+  "m02_judgment_recovered_current_epoch": false,
+  "binding": "native signed M03 read, process-separated M04 V2 checkpoint, private epoch and pin rechecked",
+  "exact_engine_blobs": {
+    "jarvis/core.py": "93ce9301261317927ae2f0798c360364833ef037",
+    "jarvis/supervisor.py": "62ed5b7bf05927feedf5d79ec00eaa3c5466670f",
+    "jarvis/authorized_documents.py": "692bf6349edf881a49b707cf86013a3e4df3c210",
+    "jarvis/daemon.py": "e96c5e6f9fbbaab1dc9305a830b77d3122fa0169",
+    "dev/m01/document_ed25519.py": "14b59390cbb9337436b46db5562d6b6deb974505",
+    "tests/test_m03_authorized_documents.py": "5ac857a2ccbcfbf02366c78d25df7bf3ee3970ad",
+    "jarvis/__main__.py": "2e24af83ac209bdfbdd5d7f806b087bcc80f272b",
+    "dev/m04/bound_advice_checkpoint.py": "6598c2958e615484c8178f6d4d4cbc91ff602375",
+    "dev/m04/bound_tool_advice.py": "8f027a73ee82e6bfe48f8395666fb2f3528bdfce",
+    "dev/m04/bound_tool_advice_fixture.py": "575aa8107650532cc14f9034e666da11a51bfc5d",
+    "dev/m04/git_document_fixture.py": "58ad1792aeaa8ad4ee4e6cf48fe416d250857e3c",
+    "dev/m04/l06_representative_fixture.py": "75b1fecb1e20b46b85bfaf222d54205dd1b0e4bd",
+    "dev/m04/run_dossier.py": "08d4d144413b67f1d6eec91aaa34a758a3ae9b41",
+    "dev/m04/owner_scenario.py": "e3b357eef8d361cc05aeb782828be13de5767cc0",
+    "dev/m04/evidence_synthesis.py": "357d561b4af8f83bb5b2428ee3e0325253aa70d8",
+    "dev/m04/l06_review_answer.py": "4318d6834e5945aafb67d46bac3a0766d53a2f29",
+    "dev/m04/document_brief.py": "8dcb91cd53f21e0b0ddf656c65f93682599dcd3b",
+    "jarvis/__init__.py": "0b54c7c21bbc4b4e3d0f979a4aa6a9142ce2be51",
+    "jarvis/authorized_document_reader.py": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+    "jarvis/memory.py": "74fe8113f3512d58450d3342d33ed8cdaebd8d56",
+    "jarvis/model.py": "7bb5dae15b35432b3efdf552f57cdeb5cb0722b4",
+    "jarvis/m04_dossier.py": "a9ec8c499b5da315d880fef7a7c00c02fe7ee56f",
+    "jarvis/m04_plan.py": "f87397112ca196ded8356145635ee6e9591568f5",
+    "jarvis/m04_comparison.py": "49de29ad026db4f00f0a484b0c2009f678c51cd1",
+    "jarvis/m04_findings.py": "bbd4c454c793e120cd938c5b8af3df951063513f",
+    "jarvis/owner_document.py": "d799b845013d5b5e3c98d4a777f6da9523e5ee24",
+    "jarvis/github_document.py": "13b895e77c469aac565068a063cf4ee0d8c9cd27",
+    "dev/m04/signed_advice_restart_fixture.py": "c9ece567c42e111d83103321119c250b6e5bd29a",
+    "jarvis/hermes_document.py": "0fb21b03a364f84774ef4c25f3697fefb11547b9",
+    "jarvis/authorized_advice_readback.py": "ee26be1d7f93cbba490c455ae52d13b316e92a7a"
+  },
+  "native": {
+    "pass": 8,
+    "fail": 0,
+    "skip": 0,
+    "time_seconds": 5.082,
+    "nominal": "7/19/3/3/3, verify actual use, one PASS citation",
+    "contradiction": "7/19/3/3/3, abstain and reconcile, PASS and FAIL citations",
+    "other_cases": [
+      "counter_only_before_companion",
+      "wrong_checkpoint_after_preparation",
+      "revocation_masks_all",
+      "STOP_RESUME_old_advice_neutral_then_facts_only",
+      "uncertain_ack_no_replay",
+      "signed_zero_no_advice",
+      "exact_E03:2_PASS_and_E04:1_FAIL_only_conflict_and_no_selector_after_fence"
+    ]
+  },
+  "regression": {
+    "pass": 11,
+    "fail": 0,
+    "time_seconds": 2.833
+  },
+  "webkit": {
+    "scope": "M05 new justified advice in macOS WebKit only",
+    "shots": [
+      {
+        "width": 320,
+        "zoom": 1,
+        "links_nominal": 1,
+        "links_conflict": 2,
+        "neutral_has_counts": false
+      },
+      {
+        "width": 393,
+        "zoom": 1,
+        "links_nominal": 1,
+        "links_conflict": 2,
+        "neutral_has_counts": false
+      },
+      {
+        "width": 430,
+        "zoom": 1,
+        "links_nominal": 1,
+        "links_conflict": 2,
+        "neutral_has_counts": false
+      },
+      {
+        "width": 320,
+        "zoom": 2,
+        "links_nominal": 1,
+        "links_conflict": 2,
+        "neutral_has_counts": false
+      },
+      {
+        "width": 393,
+        "zoom": 2,
+        "links_nominal": 1,
+        "links_conflict": 2,
+        "neutral_has_counts": false
+      },
+      {
+        "width": 430,
+        "zoom": 2,
+        "links_nominal": 1,
+        "links_conflict": 2,
+        "neutral_has_counts": false
+      }
+    ],
+    "safari_ios": false,
+    "live_route": false,
+    "html_git_blobs": {
+      "facts": "4392b7926c650baabbe848d04aea027f81f98c0b",
+      "nominal": "6708132d0ad5f230a86b9932d282ce0a8bc023a3",
+      "conflict": "0e31ddba0b10e752c1bf7e9b50bfe6987cf2c110",
+      "neutral": "99364eaab1f460c7898490e6ec0b9e143a09fef6"
+    },
+    "final_api_reproduced_same_body_bytes": true,
+    "host_no_install_or_account": true
+  },
+  "boundaries": {
+    "new_processes_synthetic_local": true,
+    "original_source_files_used": false,
+    "private_route": false,
+    "iphone_real": false,
+    "web_server_live": false,
+    "model_run": false,
+    "production": false,
+    "real_stop_changed": false
+  },
+  "next": "Feed this exact scoped frame to admitted private gateway and verify actual iPhone only after authorized. M02 advice durable epoch/receipt is distinct.",
+  "os_local_handoff": {
+    "M01": "7622726dd4aa34a5d7251046cb5c95171d433a28",
+    "cases": {
+      "ADVICE": {
+        "bytes_completely_parsed": true,
+        "confirmation": "LOCAL_CHILD_ONLY",
+        "exact_body": true,
+        "private_fields": false,
+        "records_attempted": 1
+      },
+      "LOST": {
+        "confirmation": "UNKNOWN",
+        "records_attempted": 1,
+        "resent": false
+      },
+      "REVOKED": {
+        "bytes_completely_parsed": true,
+        "confirmation": "LOCAL_CHILD_ONLY",
+        "exact_body": true,
+        "private_fields": false,
+        "records_attempted": 1
+      }
+    },
+    "freshly_opened_iPhone_route": false,
+    "no_listener": true,
+    "queue_unchanged": true,
+    "scope": "DEV actual anonymous AF_UNIX to separate receiver, not current private/iPhone route",
+    "tests": 3,
+    "m01_exact_blobs": {
+      "dev/m01/document-worker-closure/unix-handoff/single_send.py": "3a2cc1a9ee010184de186a50a2a65caf1dcb9cda",
+      "dev/m01/document-worker-closure/unix-handoff/test_handoff.py": "19693e9e2f665aff537fc284e8571efea5fd8780"
+    },
+    "m04_independent_three_scenarios": "b3dd5ec57198aab6f0d15e2c54fa57d00ab89797"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "auth_marker_seen": true,
+  "authenticated_shell_and_child_seen": true,
+  "client_finished_at_deadline": true,
+  "client_outside_unit": true,
+  "descendant_marker_seen": true,
+  "descendants_gone": true,
+  "execution_seconds": 6.2,
+  "initial_ssh_data_received": true,
+  "old_sshd_config_changed": false,
+  "opened_route": false,
+  "passed": true,
+  "private_tailnet_opened": false,
+  "process_exit": 0,
+  "real_credentials_used": false,
+  "real_iphone_exercised": false,
+  "route_refused_after_close": true,
+  "scope": "ORACLE_ARM_OPENSSH_LOOPBACK_AUTHENTICATED_TREE",
+  "source_blob": "cc01f8f5bce66388758282a279c46af777b0a493",
+  "timed_out_as_expected": true,
+  "unit_control_group_applied": true,
+  "unit_gone": true
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "JARVIS-M05-HISTORIC-REUSE-ISOLATED-PREFLIGHT/1",
+  "historic_owner_ssh_for_start": true,
+  "historic_ios_https_safari_observed": true,
+  "historic_ios_ssh_observed": false,
+  "same_owner_candidate_test_cases_passed": 12,
+  "existing_tagged_launcher_unchanged": true,
+  "protected_exact_peer_nonexact_filter_reported_runs": 2,
+  "policy_revisions_correlated": false,
+  "exact_package": "tailscale_1.106.5_amd64.tgz",
+  "archive_size": 41784025,
+  "archive_sha256": "260dac5f494b7cac5f15afcf52231295e225d7d4200d3cee5af8ba53bc6ccf60",
+  "official_binary_version_in_networkless_namespace": true,
+  "version_command_exit": 0,
+  "annotated_release_tag_build_reported": "051131ddb8d04fc5d29b248c27f5705ca55266d7",
+  "upstream_peeled_source_commit": "9427c4b5d01e9f0374794cfa58dd3afd987f617a",
+  "isolated_network_no_route": true,
+  "isolated_ready_local_backend": false,
+  "daemon_exit": 1,
+  "daemon_terminal_classification": [
+    "PRIVILEGE_OR_SANDBOX_REFUSAL",
+    "EXPECTED_PATH_ABSENT"
+  ],
+  "process_cleanup_observed": true,
+  "abstract_socket_closed_verified": true,
+  "raw_logs_persisted": false,
+  "enrollment_performed": false,
+  "opened_https": false,
+  "iphone_used": false,
+  "owner_action_requested": false,
+  "oracle_changed": false,
+  "software_installed": false
+}

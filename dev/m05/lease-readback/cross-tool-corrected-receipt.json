@@ -1,0 +1,103 @@
+{
+  "asgi": false,
+  "deployed": false,
+  "incorrect_recommendation": 0,
+  "irrelevant_advice": 0,
+  "m03_commit": "fcc27e2da1073692b567982b29303c3ba6414759",
+  "m04_commit": "61f38eb375f06f7122d837a9043ad5d833f31103",
+  "model": false,
+  "scenarios": {
+    "manifest_failed": {
+      "actual_html_summary": "Identifier la cause de l\u2019\u00e9chec archiv\u00e9 de git.manifest, puis refaire le test avant tout pilote.",
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "evidence_state": "ECHEC_CONSIGNE",
+      "html_sha256": "846be444a0297b56021740670605a0ea35f0165f4307aae99aa501419f8cfe77",
+      "marks_current_use": false,
+      "source_removed_before_read": true,
+      "tool": "git.manifest"
+    },
+    "nominal": {
+      "actual_html_summary": "V\u00e9rifier l\u2019usage de git.source sur une demande autoris\u00e9e avant de le d\u00e9clarer op\u00e9rationnel.",
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "evidence_state": "POSITIF_CONSIGNE",
+      "html_sha256": "9f86a303dd80821a0dbf23264abf00259b012b87e8a8af1bb19e81f9d064bd1a",
+      "marks_current_use": false,
+      "source_removed_before_read": true,
+      "tool": "git.source"
+    },
+    "project_conflict": {
+      "actual_html_summary": "Ne pas conclure sur project.status : r\u00e9concilier d\u2019abord les deux r\u00e9sultats contradictoires.",
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "evidence_state": "RESULTATS_CONTRADICTOIRES",
+      "html_sha256": "872258573d00c77a4682edc2f3f31b96411e5e2c1c2fd5ddb502394f05abd5ff",
+      "marks_current_use": false,
+      "source_removed_before_read": true,
+      "tool": "project.status"
+    },
+    "project_conflict_and_verify_failed": {
+      "actual_html_summary": "Ne pas conclure sur project.status : r\u00e9concilier d\u2019abord les deux r\u00e9sultats contradictoires.",
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "evidence_state": "RESULTATS_CONTRADICTOIRES",
+      "html_sha256": "872258573d00c77a4682edc2f3f31b96411e5e2c1c2fd5ddb502394f05abd5ff",
+      "marks_current_use": false,
+      "source_removed_before_read": true,
+      "tool": "project.status"
+    },
+    "syntax_missing": {
+      "actual_html_summary": "Retrouver une preuve de test de python.syntax, ou faire un test si aucune preuve n\u2019est disponible.",
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "evidence_state": "NON_ETABLI",
+      "html_sha256": "b072fdc06106358f23fe143375ed0fa5fea8ac915bb280424d4eb8edbe54bd5c",
+      "marks_current_use": false,
+      "source_removed_before_read": true,
+      "tool": "python.syntax"
+    },
+    "verify_failed": {
+      "actual_html_summary": "Identifier la cause de l\u2019\u00e9chec archiv\u00e9 de task.verify, puis refaire le test avant tout pilote.",
+      "counters": [
+        7,
+        19,
+        3,
+        3,
+        3
+      ],
+      "evidence_state": "ECHEC_CONSIGNE",
+      "html_sha256": "45aad2ebaadac79224e308d4175b8d5e45bf0e6f94c39a3b38725c84ff6cb408",
+      "marks_current_use": false,
+      "source_removed_before_read": true,
+      "tool": "task.verify"
+    }
+  },
+  "six_cases_passed": true,
+  "sqlite_unchanged": true
+}

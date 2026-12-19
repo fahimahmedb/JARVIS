@@ -1,0 +1,21 @@
+# M05/R07 — SSH : terminal source, tailnet et contrôle du bon iPhone
+
+## Cas différents
+
+1. **Mac → Oracle** : l’adresse/règle du Mac et sa clé s’appliquent à l’ouverture. OpenSSH client vérifié sur le Mac ; les chemins standard, le PATH et la configuration VPN indiquée par macOS n’y montrent pas de Tailscale actif. Ne pas déduire d’un ancien SSH Mac que l’adresse utilisée était Tailscale ou que le trajet iPhone est admis. Aucun fichier SSH du Mac n’a été lu.
+2. **iPhone → Oracle** : un iPhone connecté à Tailscale peut utiliser une **adresse privée Tailscale** avec un client SSH ; une adresse IP publique ne teste pas ce trajet. Il faut une permission effective TCP 22 de l’iPhone au nouveau point privé et un service qui accepte les entrées. L’OpenSSH classique ne nécessite pas d’activer la fonctionnalité Tailscale SSH. L’ancienne permission Safari TCP 443 n’est pas une preuve de droit TCP 22.
+3. **Commande dans une session déjà ouverte sur Oracle** : le shell, les fichiers et les exécutables sont ceux d’Oracle, quel que soit l’écran qui a établi la session. Coller la commande dans un terminal Mac ou une application iPhone **avant** connexion l’exécute localement, pas sur Oracle.
+
+Le [VPN de l’iPhone](https://tailscale.com/docs/how-to/connect-to-devices) n’atteste ni permission ni service. Le [MagicDNS](https://tailscale.com/docs/features/magicdns) ne change pas la politique ; le premier test doit utiliser l’adresse Tailscale explicite de la nouvelle borne, pas un ancien nom ni une IP publique. L’[interdiction d’entrée Shields Up](https://tailscale.com/docs/features/client/manage-preferences#allow-incoming-connections) demeure sur Oracle historique. [SSH standard et Tailscale SSH](https://tailscale.com/docs/reference/ssh-over-tailscale) restent distincts. Aucune activation Tailscale SSH.
+
+## Nouveau contrôle en lecture seule
+
+Le nœud Oracle d’origine voit un iPhone iOS unique, en ligne sous le même propriétaire, avec ses deux adresses privées et la même clé publique entre statut et [LocalAPI `WhoIs`](https://github.com/tailscale/tailscale/blob/v1.106.5/ipn/localapi/localapi.go). **Pour chacune des deux adresses**, l’ID stable, la clé publique, les deux adresses, le propriétaire et l’OS coïncident ; l’ID numérique exact est lisible en `whois` même quand la carte brute est refusée. Aucune valeur d’identification dans [le reçu](private-iphone-ssh-preconditions.json). C’est toujours la carte de **l’ancien Oracle**, pas un trajet entrant ou la carte de la borne future. DNS de tailnet activé, profil DNS iPhone non observé ; le téléphone n’est pas la panne constatée.
+
+Les [7 cas SSH OpenSSH sur Oracle](PRIVATE-IPHONE-SSH-ORACLE-PROBE.md) et le contrôle de la clé hôte d’origine restent acquis, sans les répéter. La clé de la **future** entrée doit être vérifiée pour cet endpoint exact. La clé privée client est générée et conservée sur l’iPhone ; sa seule clé publique suffit pour le test, pas une clé du Mac. Aucun profil de l’application SSH de l’iPhone ni clé client effective attestés.
+
+## Consommation DEV et tout dernier test
+
+`ssh_pair_flow_gate.py` a passé **10 tests à blanc**. Après identification du endpoint et du port, vérifie le pair par son adresse de flux **et** sa clé/ID iPhone dans le LocalAPI de cette même borne, jamais d’après un header. Un Mac du même compte, une IP publique, un alias d’adresse, un autre ID avec les mêmes IP, une mauvaise clé, un ancien nœud, un autre tailnet et un délai expiré ne passent pas. Capture non suivie et changement d’identité au dernier moment sont refusés. Les sources authentiques de la borne doivent encore être raccordées ; rien dans ce module n’ouvre un port.
+
+Le plus petit **nouveau** essai une fois la borne isolée validée : connexion SSH depuis l’application iPhone, VPN connecté, à la seule IPv4 Tailscale de **cette borne**, en vérifiant l’empreinte hôte, puis vérifier que la seule commande de recette renvoie `ubuntu`. Le DNS est ainsi hors du chemin. Timeout avant l’empreinte = trajet/port à isoler, sans conclure lequel ; empreinte discordante = arrêt ; empreinte correcte puis refus de clé = SSH joignable, authentification client à corriger. Aucune ouverture avant confinement, grant TCP22 exact et vérification de l’identité iPhone de cette borne. Rien à ressaisir concernant Safari/HTTPS.

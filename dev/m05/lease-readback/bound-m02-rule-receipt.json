@@ -1,0 +1,32 @@
+{
+  "deployed": false,
+  "detached_companions": true,
+  "iphone": false,
+  "m02_blob": "ed197865ef7ffc14ecb312b7c3519f662ab90cf4",
+  "m02_commit": "a117d225dc83be01f8982c6a80d63bca101ec580",
+  "m02_unsupported_category_not_called": true,
+  "models_called": 0,
+  "results": {
+    "contradiction": {
+      "body_sha256": "f22f3057667c228ca59f839acdf2ef72f821401c4e32a6638ca5c18192c5f7f1",
+      "decision": "RECONCILE_SOURCE_TEST",
+      "native_rule_only": true,
+      "revocation_after_prepare_neutral": true,
+      "tool_calls": 0,
+      "trusted_recheck_calls": 2,
+      "wire_calls": 0,
+      "wrong_scope_m04_only": true
+    },
+    "nominal": {
+      "body_sha256": "fdd30c8a57a6ca1490a3138dec9bf746a48b11e21c266bc97c7ca4801a038711",
+      "decision": "VERIFY_REAL_PILOT_USE",
+      "native_rule_only": true,
+      "revocation_after_prepare_neutral": true,
+      "tool_calls": 0,
+      "trusted_recheck_calls": 2,
+      "wire_calls": 0,
+      "wrong_scope_m04_only": true
+    }
+  },
+  "signed_current_m03_readback": true
+}
