@@ -60,7 +60,7 @@ Sur un autre cas, la version initiale ignore un test contradictoire et conserve 
 
 ## Continuité du mandat : règle convenue entre M01 et M06
 
-Les six titulaires ont chacun confirmé une discussion directe avec les cinq autres : **15 échanges bilatéraux**, et non six revues indépendantes. La règle commune et le geste spécifique à chaque rôle figurent dans les prompts ci-dessous. Le critère n’est pas une durée annoncée : c’est la poursuite effective du premier travail utile et autorisé après un résultat intermédiaire. Les échanges futurs entre rôles portent sur les dépendances qui changent une décision ; ils ne constituent pas une nouvelle approbation préalable à chaque lot.
+Les six titulaires ont chacun confirmé une discussion directe avec les cinq autres : **15 échanges bilatéraux**, et non six revues indépendantes. La règle commune et le geste spécifique à chaque rôle figurent dans les prompts ci-dessous. Le critère n’est pas une durée annoncée : c’est la poursuite effective du premier travail utile et autorisé après un résultat intermédiaire. Les échanges futurs entre rôles portent sur les dépendances qui changent une décision ; ils ne constituent pas une nouvelle approbation préalable à chaque lot. Lors d’un arbitrage à six demandé par le propriétaire, chacun échange directement une proposition ou une objection avec ses cinq pairs et recueille leur réponse. La synthèse commune note ce que chaque paire a changé ou convenu ; un envoi sans réponse ne suffit pas. Ce tour complet ne devient pas un prérequis aux travaux ordinaires.
 
 ## Six prompts prêts à transmettre
 
