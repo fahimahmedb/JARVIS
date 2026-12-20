@@ -1,0 +1,11 @@
+PASS valid B-only + durable escalation
+PASS A/out-of-catalog alternative refused
+PASS bounded exact schema + normalized uniqueness
+PASS unknown proposal fields refused
+PASS PARK/SELECT unchanged
+PASS STOP/CAS prevents B
+PASS event-write failure rolls back B + submit
+SUMMARY 7/7 PASS
+EXIT=0
+GIT_BLOB_SHA=ea1df05a974b6083f52c0dd4a01e5a7d7e671f2d
+SHA256=53aea03a98b3919fcdfa13bcf9e24ebd44f081638d43aa76a07642ed97c68426
