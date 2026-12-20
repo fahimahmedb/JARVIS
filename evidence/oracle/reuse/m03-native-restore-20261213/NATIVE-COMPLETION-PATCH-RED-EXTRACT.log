@@ -1,0 +1,16 @@
+FULL_SOURCE_REHASHED_IN_CONNECTOR a2d337774b868f194f93f445f844ecc9c4b8d814 3da95d714ed5fd1323acb2fb54e711127f7722b5 bbc56b6725c20c2f97bb88d3a879715b23d6572e
+Process started with PID 28429 (shell: /bin/zsh)
+Initial output:
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "native_completion_fence_patch_dev.py", line 103, in run
+  File "native_completion_fence_patch_dev.py", line 55, in patch_complete
+  File "native_completion_fence_patch_dev.py", line 49, in once
+  File "native_completion_fence_patch_dev.py", line 46, in require
+RuntimeError: PATCH_ANCHOR:    now = int(time.time())
+    # Cheap pre-check
+TEST_EXIT 1
+
+✅ Process 28429 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]

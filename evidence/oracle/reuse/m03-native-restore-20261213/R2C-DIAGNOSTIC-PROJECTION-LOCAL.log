@@ -1,0 +1,13 @@
+PASS known frames and reasons only
+PASS symlink refused
+PASS fifo refused without waiting
+PASS hardlink refused
+PASS absent log
+PASS tail bounded
+PASS max 16 frames
+PASS no substring false positive
+PASS fixed HTTP route labels
+PASS 9/9 diagnostic projection synthetic only 3.13.5 pid 530
+DIAG_SHA256 64055ae17db69ce033d4745a13591b04bc59b89d09d15a8d2fbf61b38a1a7604
+1419a26b00ac658a3116497f2f24dfafc2382a83
+c6e62e29eea2921592cbbe4c500e8a09c0bab4f6
