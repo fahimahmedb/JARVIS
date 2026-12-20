@@ -1,25 +1,20 @@
-# Organisation JARVIS — un rôle = un chat = un jalon
-Décision OWNER du 13 décembre 2026. Organisation active : OWNER → six responsables autonomes, sans hiérarchie intermédiaire. Extension OWNER du 14 décembre : trois renforts expérimentaux de production, sans nouveau jalon. Aucun poste de coordinateur, assistant, BA, architecte, builder, QA, researcher ou reviewer n'est attribué à un chat. Ce sont au besoin des méthodes de travail, pas des rôles organisationnels.
+# JARVIS — six rôles permanents de développement
 
-| Chat / rôle unique | Responsabilité intégrale |
-|---|---|
-| M01 | Infrastructure Oracle et transport |
-| M02 | Runtime, modèle, intelligence et fonctionnement réel Hermes–Qwen ; [responsabilité de livraison du cerveau](../docs/oracle/m02/01_CADRAGE.md) |
-| M03 | Autonomie sans chat, ressources dédiées |
-| M04 | Premier projet utile |
-| M05 | Pilotage iPhone |
-| M06 | Multi-projets, expertise, progression |
+**Décision OWNER du 17 décembre 2026 : six rôles permanents et six sous-agents internes du Dot travaillant en parallèle sur GitHub, correspondance 1:1.** Chaque sous-agent est responsable de son mandat et réalise directement les gestes GitHub qu'il est autorisé à faire. La permanence concerne les mandats versionnés et leur reprise, pas l'identité d'un processus ni sa durée. Les rôles du produit JARVIS restent distincts.
 
-Chaque responsable construit, teste, corrige, livre et actualise directement son périmètre dans ETAT.md. Aucun relais, attribution ou validation de routine requis. Dépendances matérielles seulement ; poursuivre ce qui peut avancer. Voir [ROADMAP.md](../ROADMAP.md), [MANDAT.md](../MANDAT.md) et [AGENTS.md](../AGENTS.md).
-
-Les anciens fichiers de rôles sont des références historiques retirées de l'organisation active ; ne pas les charger comme instructions de mission. Leur historique Git reste intact. Cette décision porte sur le développement de JARVIS, pas sur la capacité du produit à organiser des tâches. Une preuve indépendante reste indépendante : ne pas inventer une validation. Son absence n'interdit pas le développement réversible. Les droits techniques, limites de coût et protection de Quant-Trade restent applicables.
-
-## Renforts de production — décision OWNER 14 décembre
-
-| Identité exacte | Périmètre exclusif | Mandat |
+| Poste | Responsable du mandat | Héritage intégré |
 |---|---|---|
-| R07 — Intégrateur fonctionnel | Composition de parcours entre modules existants | [Rôle, compétences et risques](r07-integration-fonctionnelle.md) |
-| R08 — Expérimentateur intellectuel | Recherche appliquée et préconstruction intellectuelle Astra, expériences comparatives M02–M06 | [Rôle, compétences et risques](r08-experimentation-intellectuelle.md) |
-| R09 — Ingénieur performance système | Performance de missions complètes à qualité préservée | [Rôle, compétences et risques](r09-performance-systeme.md) |
+| M01 | [Plateforme, fiabilité et incidents](m01-plateforme-fiabilite.md) | M01 + Ingénieur transverse |
+| M02 | [Cerveau opérationnel](m02-cerveau-operationnel.md) | M02 seul |
+| M03 | [Autonomie et direction](m03-autonomie-direction.md) | M03 seul |
+| M04 | [Missions utiles et recherche appliquée](m04-missions-recherche.md) | M04 + R08 |
+| M05 | [Intégration et pilotage iPhone](m05-integration-iphone.md) | M05 + R07 |
+| M06 | [Expertise, restauration et performance](m06-expertise-restauration-performance.md) | M06 + R09 |
 
-L'[Ingénieur transverse](ingenieur-transverse.md) conserve les raccords/correctifs ciblés et prend également en charge la maintenance, la fiabilité et la résolution opérationnelle des incidents (extension OWNER du 16 décembre) ; R07 assemble des parcours complets, R08 poursuit la recherche appliquée et la préconstruction Astra et mesure l'effet intellectuel, R09 mesure le coût complet. Chaque titulaire demeure propriétaire de son code et de ses critères. Les renforts ne valident pas leur propre intégration et ne prennent pas les lots actifs. Skills existants réutilisés ; aucun nouveau registre. Rotation exacte : M01, M02, M03, M04, M05, M06, Ingénieur transverse, Intégrateur fonctionnel (R07), Expérimentateur intellectuel (R08), Ingénieur performance système (R09). Les anciens profils historiques ne sont pas réactivés. Voir [AGENTS.md](../AGENTS.md).
+Séparer producteurs et preuves d'adoption : D/R08 construit les mécanismes expérimentaux, B/M02 ou leur consommateur décide ; F/R09 mesure les candidats de C/M03 mais ne se qualifie pas ; E/R07 ne certifie pas son propre raccord mobile. M01 fournit les mesures physiques, M06 vérifie la progression et le coût complet. Un seul écrivain par lot, branches et effets disjoints ; la consolidation reste à un seul sous-agent lorsqu'elle est demandée. Voir [AGENTS](../AGENTS.md), [MANDAT](../MANDAT.md), [ROADMAP](../ROADMAP.md) et [ETAT](../ETAT.md).
+
+### Réconciliation et bascule
+
+Les anciens fichiers [Ingénieur transverse](ingenieur-transverse.md), [R07](r07-integration-fonctionnelle.md), [R08](r08-experimentation-intellectuelle.md), [R09](r09-performance-systeme.md) sont des références historiques, sans cible de relance ni droit distinct. Conserver les branches et résultats antérieurs, reprendre seulement leurs effets ou lots ouverts après vérification ; ne pas recréer les anciens fils, ne pas casser les identifiants de recette homonymes. OWNER fixe les limites ; Dott et Accélérateur conservent leurs mandats de pilotage déjà autorisés, pas de poste de production supplémentaire. Astra, Work et Codex ne font pas partie des six titulaires. Les anciens profils génériques ne sont pas à charger comme mission.
+
+La publication rend la proposition lisible ; elle ne constitue ni une fusion sur main, ni un changement du routage Dott, ni un lancement six agents/Oracle. La bascule doit être vérifiée séparément selon [AGENTS](../AGENTS.md#dott-et-accélérateur--documentation-de-bascule-pas-activation). Aucune durée, permanence du service, autorité technique ou qualification n'est créée par ces fiches.

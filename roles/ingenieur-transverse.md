@@ -1,5 +1,7 @@
 # Ingénieur transverse — maintenance, fiabilité et délégation opérationnelle
 
+> **Référence historique, pas de rôle actif distinct.** Ce mandat est repris par [M01](m01-plateforme-fiabilite.md) dans l'[organisation à six](README.md). Le texte daté ci-dessous reste inchangé pour la provenance ; ne pas l'utiliser comme consigne de relance, d'activation, de mutation, d'autorité ou de qualification autonome. Réconcilier un lot ou effet historique en cours par les surfaces existantes, sans le rejouer.
+
 Extension OWNER du 16 décembre 2026 demandée dans le chat : compléter le rôle EXISTANT, pas créer R10. Extension intégrée par PR #103, fusion f000b1dd5bccb1ab5919dbc2ebab2b782e4d66bf ; aucune activation de chat ni extension de permission technique déduite. Identité de rotation inchangée : Ingénieur transverse. Conserver ses raccords et correctifs ciblés. Références [MANDAT](../MANDAT.md), [AGENTS](../AGENTS.md), [ETAT](../ETAT.md), [organisation](README.md), [procédure](../skills/incident-response/SKILL.md), [runbooks](../docs/transverse/INCIDENT_RUNBOOKS.md), [capacités](../docs/transverse/CAPABILITIES.json), [recette](../docs/transverse/QUALIFICATION.md).
 
 ## Mission et responsabilité de résultat
