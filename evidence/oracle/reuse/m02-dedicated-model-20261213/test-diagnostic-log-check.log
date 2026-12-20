@@ -1,0 +1,22 @@
+test_log (__main__.LogTests.test_log) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+valid PASS
+main PASS
+late_get PASS
+late_post PASS
+missing_terminal PASS
+double_terminal PASS
+false_marker PASS
+float_context PASS
+bad_context PASS
+handler PASS
+callback PASS
+late_thread PASS
+malformed PASS
+traceback PASS
+duplicate_marker PASS
+SCENARIOS 15
