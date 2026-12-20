@@ -222,7 +222,7 @@ with Store(Path(sys.argv[1]), Path(sys.argv[2])) as s:
                          [a1["task_id"], b1["task_id"], a2["task_id"]])
         self.assertEqual(len(self.store.status()["receipts"]), 3)
 
-    def test_T10_global_stop_durable_revokes_fence(self):
+    def test_T10_global_stop_quarantines_ambiguous_lease(self):
         self.submit()
         previous = self.store.claim("same-worker")
         proposal = observe(self.fixtures, previous["op"], previous["input"])
@@ -233,13 +233,16 @@ with Store(Path(sys.argv[1]), Path(sys.argv[2])) as s:
         with self.assertRaisesRegex(Refusal, "STALE"):
             self.store.finish(previous, proposal)
         self.store.stop(value=False)
-        new = self.store.claim("same-worker")
-        self.assertGreater(new["generation"], previous["generation"])
+        self.assertIsNone(self.store.claim("same-worker"))
+        quarantined = self.task(previous["id"])
+        self.assertEqual(quarantined["status"], "BLOCK")
+        self.assertEqual(quarantined["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
+        self.assertGreater(quarantined["generation"], previous["generation"])
         with self.assertRaisesRegex(Refusal, "STALE"):
             self.store.finish(previous, proposal)
-        self.assertEqual(self.store.finish(new, proposal)["status"], "DONE_VERIFIED")
+        self.assertEqual(self.store.status()["receipts"], [])
 
-    def test_T10_project_stop_does_not_stop_others(self):
+    def test_T10_project_stop_quarantines_ambiguous_lease_without_stopping_others(self):
         a = self.submit("p", priority=10)
         b = self.submit("q", name="b.txt", sha=self.b, expected=1)
         previous = self.store.claim("w")
@@ -249,8 +252,13 @@ with Store(Path(sys.argv[1]), Path(sys.argv[2])) as s:
         self.assertEqual(self.store.run_once()["task_id"], b["task_id"])
         self.assertEqual(self.store.run_once()["status"], "IDLE_NO_ADMISSIBLE_WORK")
         self.store.stop("p", value=False)
-        self.assertEqual(self.store.run_once()["task_id"], a["task_id"])
-        self.assertEqual(len(self.store.status()["receipts"]), 2)
+        self.assertEqual(self.store.run_once()["status"], "IDLE_NO_ADMISSIBLE_WORK")
+        quarantined = self.task(a["task_id"])
+        self.assertEqual(quarantined["status"], "BLOCK")
+        self.assertEqual(quarantined["reason"], "STOP_EFFECT_OUTCOME_UNKNOWN")
+        self.assertGreater(quarantined["generation"], previous["generation"])
+        self.assertEqual(self.task(b["task_id"])["status"], "DONE_VERIFIED")
+        self.assertEqual(len(self.store.status()["receipts"]), 1)
 
     def test_T11_bad_database_rejected(self):
         damaged = self.base / "damaged.sqlite"

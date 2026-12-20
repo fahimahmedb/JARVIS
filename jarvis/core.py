@@ -228,8 +228,9 @@ class Store:
                 self.db.execute("UPDATE projects SET stopped=? WHERE id=?", (int(value), project))
                 where, args = " AND project=?", (project,)
             if value:
-                # A stale worker cannot finalize after STOP, even after resume.
-                self.db.execute("UPDATE tasks SET status='PENDING', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_REVOKED' WHERE status='LEASED'" + where, args)
+                # A lease may already have produced an external effect without a durable receipt.
+                # Quarantine it; RESUME must not automatically retry an ambiguous effect.
+                self.db.execute("UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, generation=generation+1, reason='STOP_EFFECT_OUTCOME_UNKNOWN' WHERE status='LEASED'" + where, args)
             self.event("STOP" if value else "RESUME", project=project)
 
     def unpark(self, capability):
