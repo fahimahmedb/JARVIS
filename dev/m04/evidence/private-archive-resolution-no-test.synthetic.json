@@ -1,0 +1,28 @@
+{
+  "no_promotion_or_delivery": true,
+  "no_test": {
+    "changed_manifest_refused": true,
+    "explicit_source_pin_present": true,
+    "measured": {
+      "reference_resolutions": 2,
+      "revoked_before_return_withheld_all": true,
+      "same_private_pins_and_archive_claims": true,
+      "tests_only_resolutions": 1
+    },
+    "one_document_attempt": true,
+    "private_test_source_pins": 0,
+    "public_archival_refs": 0,
+    "public_citation_count": 1,
+    "revoked_or_closed_fence_refused": true,
+    "same_signed_readback": true,
+    "sqlite_unchanged": true,
+    "zero_source_reopen": true
+  },
+  "plan_not_claimed_as_test": true,
+  "same_public_view": true,
+  "scope": "SYNTHETIC_L06_TEXTUAL_DEV_ONLY",
+  "exit": 0,
+  "test_blob": "b60ed551d4694ed542410b3391b1d604c4df4713",
+  "unchanged_projection_blob": "995477cf958ca6e345aaf7bf2ee7ee761b43cd",
+  "unchanged_private_helper_blob": "e364fadeb6826b21305dd7363cc4da6240a3ad23"
+}
