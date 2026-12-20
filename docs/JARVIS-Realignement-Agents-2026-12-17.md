@@ -84,6 +84,8 @@ Repars de ton essai isolé 69c563b24d2f38fb39428df4cdb7d8fe842b4a8f et du scéna
 Livre un avant/après exploitable par M03 ou M05. Distingue copie DEV, exécution ARM, maintien du service et intervention réellement évitée.
 
 Sur ta branche, un seul auteur par changement. Respecte les droits, STOP, C2 à l’arrêt, Quant-Trade et le budget de 0 € supplémentaire. Ne publie aucun secret. Sans autorisation applicable, aucun déploiement ni effet partagé. Ne rejoue aucun effet incertain. Si une action est bloquée, poursuis ce qui reste faisable. Dans le prochain lot utile sur GitHub, indique rôle, version de consigne consultée, SHA testé, test exécuté, résultat, limite et consommation observée ou attendue. Réutilise la PR pertinente ou ouvre une PR ciblée, sans fusion automatique. Aucun accusé de lecture isolé. Poursuis tant qu’une action admise change le résultat.
+
+Un lot terminé donne un point d’étape : engager le premier écart utile et autorisé. Si une dépendance bloque, prendre un axe indépendant qui change une preuve ou un verdict; ni délai artificiel ni répétition pour la cadence. Fin seulement mandat rempli, arrêt demandé ou blocage véritable sans axe; noter critère, preuve/version/limite, puis action engagée OU prérequis/événement vérifiable/responsable. Ne pas relancer tant que ce fait n’a pas changé; aucun droit implicite.
 ```
 
 ### M02
@@ -104,6 +106,8 @@ La V1 astra de 6f685cfcb1082bc101e6134d10510cc4b849e2bc a levé à tort une rés
 Livre observation → choix → résultat, avec gain ou absence de gain propre, puis décision de maintien, rejet ou poursuite en DEV. Aucun crédit N4/N5, apprentissage ou gain Qwen sans mesure correspondante.
 
 Sur ta branche, un seul auteur par changement. Respecte les droits, STOP, C2 à l’arrêt, Quant-Trade et le budget de 0 € supplémentaire. Ne publie aucun secret. Sans autorisation applicable, aucun déploiement ni effet partagé. Ne rejoue aucun effet incertain. Si une action est bloquée, poursuis ce qui reste faisable. Dans le prochain lot utile sur GitHub, indique rôle, version de consigne consultée, SHA testé, test exécuté, résultat, limite et consommation observée ou attendue. Réutilise la PR pertinente ou ouvre une PR ciblée, sans fusion automatique. Aucun accusé de lecture isolé. Poursuis tant qu’une action admise change le résultat.
+
+Un lot terminé donne un point d’étape : engager le premier écart utile et autorisé. Si une dépendance bloque, prendre un axe indépendant qui change une preuve ou un verdict; ni délai artificiel ni répétition pour la cadence. Fin seulement mandat rempli, arrêt demandé ou blocage véritable sans axe; noter critère, preuve/version/limite, puis action engagée OU prérequis/événement vérifiable/responsable. Ne pas relancer tant que ce fait n’a pas changé; aucun droit implicite.
 ```
 
 ### M03
@@ -124,6 +128,8 @@ Le scénario de référence est le code f05650fceb5bf92142e70a553216ba315360894a
 Livre à M05 et M06 une exécution reproductible, ses versions et ses références internes expurgées. Distingue traitement local et service autonome sur l’hôte.
 
 Sur ta branche, un seul auteur par changement. Respecte les droits, STOP, C2 à l’arrêt, Quant-Trade et le budget de 0 € supplémentaire. Ne publie aucun secret. Sans autorisation applicable, aucun déploiement ni effet partagé. Ne rejoue aucun effet incertain. Si une action est bloquée, poursuis ce qui reste faisable. Dans le prochain lot utile sur GitHub, indique rôle, version de consigne consultée, SHA testé, test exécuté, résultat, limite et consommation observée ou attendue. Réutilise la PR pertinente ou ouvre une PR ciblée, sans fusion automatique. Aucun accusé de lecture isolé. Poursuis tant qu’une action admise change le résultat.
+
+Un lot terminé donne un point d’étape : engager le premier écart utile et autorisé. Si une dépendance bloque, prendre un axe indépendant qui change une preuve ou un verdict; ni délai artificiel ni répétition pour la cadence. Fin seulement mandat rempli, arrêt demandé ou blocage véritable sans axe; noter critère, preuve/version/limite, puis action engagée OU prérequis/événement vérifiable/responsable. Ne pas relancer tant que ce fait n’a pas changé; aucun droit implicite.
 ```
 
 ### M04
@@ -144,6 +150,8 @@ Ton lecteur est repris par M03 dans dd6fbc170e564190e78615f680379a0e7e8ad3f0. To
 Livre un avis court, sa limite, sa justification accessible sous droit et la prochaine action. Si la liaison manque, livre une abstention explicite et le champ précis à raccorder. Aucune réouverture de pièces réelles sur la seule base du plan historique.
 
 Sur ta branche, un seul auteur par changement. Respecte les droits, STOP, C2 à l’arrêt, Quant-Trade et le budget de 0 € supplémentaire. Ne publie aucun secret. Sans autorisation applicable, aucun déploiement ni effet partagé. Ne rejoue aucun effet incertain. Si une action est bloquée, poursuis ce qui reste faisable. Dans le prochain lot utile sur GitHub, indique rôle, version de consigne consultée, SHA testé, test exécuté, résultat, limite et consommation observée ou attendue. Réutilise la PR pertinente ou ouvre une PR ciblée, sans fusion automatique. Aucun accusé de lecture isolé. Poursuis tant qu’une action admise change le résultat.
+
+Un lot terminé donne un point d’étape : engager le premier écart utile et autorisé. Si une dépendance bloque, prendre un axe indépendant qui change une preuve ou un verdict; ni délai artificiel ni répétition pour la cadence. Fin seulement mandat rempli, arrêt demandé ou blocage véritable sans axe; noter critère, preuve/version/limite, puis action engagée OU prérequis/événement vérifiable/responsable. Ne pas relancer tant que ce fait n’a pas changé; aucun droit implicite.
 ```
 
 ### M05
@@ -164,6 +172,8 @@ Reprends 0b41f41ca79d740bf32ba8cd4c7739b84816dafa et le scénario M03 dd6fbc170e
 Livre recommandation, limite, décision attendue et accès à la justification, sans identifiant interne, clé ou texte privé superflu. Donne à M06 le moyen de vérifier le lien de bout en bout.
 
 Sur ta branche, un seul auteur par changement. Respecte les droits, STOP, C2 à l’arrêt, Quant-Trade et le budget de 0 € supplémentaire. Ne publie aucun secret. Sans autorisation applicable, aucun déploiement ni effet partagé. Ne rejoue aucun effet incertain. Si une action est bloquée, poursuis ce qui reste faisable. Dans le prochain lot utile sur GitHub, indique rôle, version de consigne consultée, SHA testé, test exécuté, résultat, limite et consommation observée ou attendue. Réutilise la PR pertinente ou ouvre une PR ciblée, sans fusion automatique. Aucun accusé de lecture isolé. Poursuis tant qu’une action admise change le résultat.
+
+Un lot terminé donne un point d’étape : engager le premier écart utile et autorisé. Si une dépendance bloque, prendre un axe indépendant qui change une preuve ou un verdict; ni délai artificiel ni répétition pour la cadence. Fin seulement mandat rempli, arrêt demandé ou blocage véritable sans axe; noter critère, preuve/version/limite, puis action engagée OU prérequis/événement vérifiable/responsable. Ne pas relancer tant que ce fait n’a pas changé; aucun droit implicite.
 ```
 
 ### M06
@@ -184,6 +194,8 @@ Reprends ta revue bef5f4cf0c5150de59c4584b35776b25b8df7d77, les avis M04 67a67dd
 Livre un verdict par capacité avec la preuve décisive, la limite et le rôle qui peut la lever. Aucune restauration réelle, promotion F29 ou qualification R8/N4/N5 déduite d’un exercice local.
 
 Sur ta branche, un seul auteur par changement. Respecte les droits, STOP, C2 à l’arrêt, Quant-Trade et le budget de 0 € supplémentaire. Ne publie aucun secret. Sans autorisation applicable, aucun déploiement ni effet partagé. Ne rejoue aucun effet incertain. Si une action est bloquée, poursuis ce qui reste faisable. Dans le prochain lot utile sur GitHub, indique rôle, version de consigne consultée, SHA testé, test exécuté, résultat, limite et consommation observée ou attendue. Réutilise la PR pertinente ou ouvre une PR ciblée, sans fusion automatique. Aucun accusé de lecture isolé. Poursuis tant qu’une action admise change le résultat.
+
+Un lot terminé donne un point d’étape : engager le premier écart utile et autorisé. Si une dépendance bloque, prendre un axe indépendant qui change une preuve ou un verdict; ni délai artificiel ni répétition pour la cadence. Fin seulement mandat rempli, arrêt demandé ou blocage véritable sans axe; noter critère, preuve/version/limite, puis action engagée OU prérequis/événement vérifiable/responsable. Ne pas relancer tant que ce fait n’a pas changé; aucun droit implicite.
 ```
 
 ## Décision de fin de cycle
