@@ -1,0 +1,19 @@
+OUTER_PID 735 PYTHON 3.13.5 UID 0
+ARCHIVE_SHA256 35c3edbe4672aa24f83d7f22af38f78cd6b26948167d5d6e9c6e48bd01593a1c
+BANK_PID 745
+NATIVE_INPUT_PINS=12/12
+Traceback (most recent call last):
+  File "/tmp/m06-f24-ZTqHiv/native_delta.py", line 127, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/tmp/m06-f24-ZTqHiv/native_delta.py", line 92, in main
+    a, _ = run_case([candidate, "create", "--output-parent", str(parent), "--key-stdin"], key, env, 0,
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    ["PRODUCER", "ARCHIVE_FSYNC", cleanup, ack])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/m06-f24-ZTqHiv/native_delta.py", line 65, in run_case
+    assert p.returncode == code, (p.returncode, code, out)
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: (1, 0, 'OWN_GPG_AGENT_CLEANUP_EXIT 0\nPILOT_BLOCK: Refused\n')
+BANK_EXIT 1 WALL_SECONDS 2.044
+PRIVATE_TMP_EMPTY True PRIVATE_HOME_EMPTY True
