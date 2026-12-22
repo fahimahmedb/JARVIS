@@ -152,7 +152,8 @@ def direct_judgment(view, current, *, intent):
                 "tool_calls":0, "new_execution_authority":False}
     check(current(), "L06_DIRECT_SCOPE_STOPPED")
     facts=project(view)
-    allowed={"POSITIF_CONSIGNE","RESULTATS_CONTRADICTOIRES","IDENTITE_CONTRADICTOIRE"}
+    # A conflict within one observation identity is not two conflicting tests.
+    allowed={"POSITIF_CONSIGNE","RESULTATS_CONTRADICTOIRES"}
     if not all(r["test_state"] in allowed and r["use_state"]=="NON_ETABLI" and r["test_refs"]
                for r in facts):
         return {"decision_route":"RULE_NOT_DETERMINATE", "public_action":None, "wire_calls":0,
