@@ -38,6 +38,64 @@ def _repo_valid(repo):
 def _sha(value):
     return isinstance(value,str) and HEX40.fullmatch(value) is not None
 
+
+def _trusted_executable(exe):
+    """Resolve and pin an executable only through root/current-UID path components."""
+    try:
+        if not exe.is_absolute():
+            return None
+        trusted_uids = {0, os.getuid()}
+        resolved = Path("/")
+        root_stat = resolved.stat()
+        if (not stat.S_ISDIR(root_stat.st_mode) or root_stat.st_uid not in trusted_uids
+                or root_stat.st_mode & (stat.S_IWGRP | stat.S_IWOTH)):
+            return None
+        pending = list(exe.parts[1:])
+        symlink_count = 0
+        while pending:
+            part = pending.pop(0)
+            if part in {"", "."}:
+                continue
+            if part == "..":
+                resolved = resolved.parent
+                continue
+            candidate = resolved / part
+            s = candidate.lstat()
+            if stat.S_ISLNK(s.st_mode):
+                if s.st_uid not in trusted_uids:
+                    return None
+                symlink_count += 1
+                if symlink_count > 40:
+                    return None
+                target = Path(os.readlink(candidate))
+                if target.is_absolute():
+                    resolved = Path("/")
+                    pending = list(target.parts[1:]) + pending
+                else:
+                    pending = list(target.parts) + pending
+                continue
+            if pending:
+                if (not stat.S_ISDIR(s.st_mode) or s.st_uid not in trusted_uids
+                        or ((s.st_mode & (stat.S_IWGRP | stat.S_IWOTH))
+                            and not (s.st_mode & stat.S_ISVTX))):
+                    return None
+                resolved = candidate
+                continue
+            if (not stat.S_ISREG(s.st_mode) or not os.access(candidate, os.X_OK)
+                    or s.st_uid not in trusted_uids
+                    or s.st_mode & (stat.S_IWGRP | stat.S_IWOTH | stat.S_ISUID | stat.S_ISGID)):
+                return None
+            # This transport hands GH_TOKEN to the executable. Accept only a native
+            # executable here; a script can redirect execution to an untrusted shebang
+            # interpreter that would receive the same credential environment.
+            with candidate.open("rb") as stream:
+                if stream.read(2) == b"#!":
+                    return None
+            return candidate
+        return None
+    except (OSError, RuntimeError):
+        return None
+
 class GitHubDocumentReader:
     """Controller-injected GET transport; scope is fixed to one repository and main."""
     def __init__(self,repo,project,get_json,*,cache_verified_trees=False):
@@ -190,9 +248,10 @@ class GitHubDocumentReader:
 class GhReadOnlyGet:
     """Explicit controller-side gh api adapter. No inherited auth or URL input.
 
-    Requires a private scratch HOME and config directory already created by owner,
-    an explicit token whose read-only scope is verified OUTSIDE this code, and
-    an admitted network path. Does not expose a credential to tool arguments.
+    Requires a private scratch HOME/config, a trusted executable path (root/current
+    UID owned, not group/world writable; sticky directories are allowed), an explicit
+    token whose read-only scope is verified OUTSIDE this code, and an admitted network
+    path. Does not expose a credential to tool arguments.
     """
     def __init__(self,repo,gh,home,token,*,max_calls,wall_seconds,timeout=12.0,is_running=None):
         if (not _repo_valid(repo) or not isinstance(token,str) or not token
@@ -207,6 +266,9 @@ class GhReadOnlyGet:
         cfg=root/"gh"
         if not exe.is_absolute() or not exe.is_file() or not os.access(exe,os.X_OK):
             raise Refusal("GH_EXECUTABLE_UNAVAILABLE")
+        trusted_exe = _trusted_executable(exe)
+        if trusted_exe is None:
+            raise Refusal("GH_EXECUTABLE_UNTRUSTED")
         for p in (root,cfg):
             if (not p.is_absolute() or p.is_symlink() or not p.is_dir()
                     or p.resolve()!=p):
@@ -216,7 +278,8 @@ class GhReadOnlyGet:
                 raise Refusal("GH_PRIVATE_HOME_REQUIRED")
         if any(cfg.iterdir()):
             raise Refusal("GH_CONFIG_NOT_EMPTY")
-        self._repo,self._gh,self._timeout=repo,str(exe),timeout
+        # Execute the exact canonical path that passed the checks above.
+        self._repo,self._gh,self._timeout=repo,str(trusted_exe),timeout
         # Optional only for the historical manual pilot. An admitted controller
         # must supply its real authority/STOP guard, not a model-provided flag.
         self._is_running=is_running
