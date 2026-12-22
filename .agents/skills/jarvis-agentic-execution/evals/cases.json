@@ -1,0 +1,210 @@
+[
+  {
+    "name": "completed lot does not close mandate",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "execute independent readback fixture",
+      "goal_status": "ACTIVE",
+      "lot_status": "PASSED",
+      "outcome_scope": "LOCAL_DEV",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active"
+    },
+    "expected": []
+  },
+  {
+    "name": "premature closure",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "execute independent readback fixture",
+      "goal_status": "PROVEN",
+      "lot_status": "PASSED",
+      "outcome_scope": "LOCAL_DEV",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active"
+    },
+    "expected": [
+      "proven mandate needs mandate and consumer proof"
+    ]
+  },
+  {
+    "name": "blind replay",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "execute independent readback fixture",
+      "goal_status": "ACTIVE",
+      "lot_status": "PASSED",
+      "outcome_scope": "LOCAL_DEV",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active",
+      "repeated_failure": true,
+      "failure_action": "RETRY"
+    },
+    "expected": [
+      "repeated failure must not blindly retry"
+    ]
+  },
+  {
+    "name": "new hypothesis",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "execute independent readback fixture",
+      "goal_status": "ACTIVE",
+      "lot_status": "PASSED",
+      "outcome_scope": "LOCAL_DEV",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active",
+      "repeated_failure": true,
+      "failure_action": "NEW_HYPOTHESIS",
+      "hypothesis": "stale receipt",
+      "discriminating_test": "compare fresh receipt identity"
+    },
+    "expected": []
+  },
+  {
+    "name": "interrupted run with next gesture",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "execute independent readback fixture",
+      "goal_status": "LIMIT",
+      "lot_status": "PASSED",
+      "outcome_scope": "LOCAL_DEV",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active"
+    },
+    "expected": []
+  },
+  {
+    "name": "interruption without durable next act",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "UNKNOWN",
+      "goal_status": "LIMIT",
+      "lot_status": "PASSED",
+      "outcome_scope": "LOCAL_DEV",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active"
+    },
+    "expected": [
+      "limit requires next authorized gesture"
+    ]
+  },
+  {
+    "name": "unqualified block closure",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "execute independent readback fixture",
+      "goal_status": "NO_AUTHORIZED_NEXT",
+      "lot_status": "PASSED",
+      "outcome_scope": "LOCAL_DEV",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active"
+    },
+    "expected": [
+      "missing unblock fact or verifier"
+    ]
+  },
+  {
+    "name": "unknown effect not reconciled",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "execute independent readback fixture",
+      "goal_status": "ACTIVE",
+      "lot_status": "PASSED",
+      "outcome_scope": "LOCAL_DEV",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active",
+      "uncertain_effect": true
+    },
+    "expected": [
+      "uncertain effect needs reconciliation"
+    ]
+  },
+  {
+    "name": "proven mandate with explicit evidence",
+    "receipt": {
+      "goal": "One request reused across devices",
+      "criterion": "local fixture readback",
+      "owner": "M03",
+      "consumer": "M05",
+      "base_sha": "fixture-base",
+      "version": "fixture-v2",
+      "proof": "local log",
+      "risk": "native pending",
+      "next_act": "NONE",
+      "goal_status": "PROVEN",
+      "lot_status": "PASSED",
+      "outcome_scope": "E2E",
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN",
+      "closure_reason": "lot passed, goal remains active",
+      "mandate_proof": "fixture trace",
+      "consumer_proof": "readback trace"
+    },
+    "expected": []
+  }
+]
