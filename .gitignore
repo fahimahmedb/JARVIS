@@ -1,3 +1,18 @@
 __pycache__/
 *.pyc
 var/
+
+# Local environment and credential material; .env.example is safe to commit.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+id_ed25519_sk
+id_ecdsa_sk
