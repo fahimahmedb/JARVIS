@@ -1,0 +1,50 @@
+=== BASE_59367f6c ITER 1 ===
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_transport_boundaries.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... STOP_CHILD_REAPED False 0.10288
+STOP_CHILD_REAPED True 0.040212
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.147s
+
+OK
+RC=0
+=== BASE_59367f6c ITER 2 ===
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_transport_boundaries.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... STOP_CHILD_REAPED False 0.104921
+STOP_CHILD_REAPED True 0.041773
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.151s
+
+OK
+RC=0
+=== BASE_59367f6c ITER 3 ===
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_transport_boundaries.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... STOP_CHILD_REAPED False 0.103072
+STOP_CHILD_REAPED True 0.040943
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.148s
+
+OK
+RC=0
+=== BASE_59367f6c ITER 4 ===
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_transport_boundaries.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... STOP_CHILD_REAPED False 0.102884
+STOP_CHILD_REAPED True 0.041424
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.148s
+
+OK
+RC=0
+=== BASE_59367f6c ITER 5 ===
+test_kills_child_on_observed_stop_with_and_without_stdout_eof (test_m04_transport_boundaries.GuardTests.test_kills_child_on_observed_stop_with_and_without_stdout_eof) ... STOP_CHILD_REAPED False 0.103198
+STOP_CHILD_REAPED True 0.041841
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.149s
+
+OK
+RC=0

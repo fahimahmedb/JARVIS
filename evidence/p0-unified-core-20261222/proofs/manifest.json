@@ -1,0 +1,740 @@
+[
+  {
+    "path": "jarvis/authorized_advice_readback.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "f95bea5edc7ade85bb3c559712a95e62374f1d83",
+    "mode": "100644",
+    "size": 14890,
+    "sha256": "deabfcf3f68bfb98244fc8708250c27a3b140ae46030f75e8a19fb801055833d"
+  },
+  {
+    "path": "jarvis/authorized_document_reader.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "36eb90d12151d2447b323b2a96fc8b3ae5a0f67d",
+    "mode": "100644",
+    "size": 7457,
+    "sha256": "3fe2dc67cab7344413118f502ee4c0be695e05e6b053dda64274b94302a41c09"
+  },
+  {
+    "path": "jarvis/authorized_documents.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "7fd8c767984d8dfdd38916ef3cd46e203c80ebce",
+    "mode": "100644",
+    "size": 42618,
+    "sha256": "3dd73efa553d68ac8283588ddd37ed4b9d75a3b332a255c8dc7cf9622f75c56a"
+  },
+  {
+    "path": "jarvis/core.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "b61ec5e8df9a3189d8d0209a041268cc4aa8511e",
+    "mode": "100644",
+    "size": 48611,
+    "sha256": "92d7e4ecc8b5eefc36ff0b0f8abab7630cf98d25cc8df7ab7bd2f329ed536c46"
+  },
+  {
+    "path": "jarvis/dashboard.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "2276d25f294c5bbd294b9927b8c5ca99bb4926a2",
+    "mode": "100644",
+    "size": 19927,
+    "sha256": "3a6e16f4ea165734d2026b0c26d0435569d49ad84aab5172d84f27c36c80de3a"
+  },
+  {
+    "path": "jarvis/document_batch_fixture.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "32914250793bb9a6ba631fd8678d2e097a0c5750",
+    "mode": "100644",
+    "size": 24475,
+    "sha256": "59db539fae0be4d4fe10d557f491a4243a79c35b06c51fcd2a45ebfc038c56c5"
+  },
+  {
+    "path": "jarvis/document_bundle_fixture.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "7e62702c9c95bc690cc8131dc18228e491acff8c",
+    "mode": "100644",
+    "size": 17363,
+    "sha256": "558c62c4058b6c20e79f15cae1df48fa0f3ce06d36a46aae05359c28868136b7"
+  },
+  {
+    "path": "jarvis/document_findings_policy.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "3cdfba115923a915964e613bca5fe04c5adb551b",
+    "mode": "100644",
+    "size": 4571,
+    "sha256": "23ab30d6d074d9fe3be50d8dc4c09e5ad2e38b3e06b1fd90f9ca3426d803ba11"
+  },
+  {
+    "path": "jarvis/document_observation_budget.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "9ecba1decf7c1f2ae5348f13ddddacc07bf3ab19",
+    "mode": "100644",
+    "size": 2537,
+    "sha256": "d2cbfbb80cdfecc32a77c28b10166e7aa22bb9ebf09707f19667a49f24a92804"
+  },
+  {
+    "path": "jarvis/document_service.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "1a974b9c65303cacc5f415bbbfc355e95e710719",
+    "mode": "100644",
+    "size": 34596,
+    "sha256": "25c4caf12436bb1743f7f7ac4607b898bf94997ae2c54b41f8757b3390b730e9"
+  },
+  {
+    "path": "jarvis/hermes_document.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "0fb21b03a364f84774ef4c25f3697fefb11547b9",
+    "mode": "100644",
+    "size": 22187,
+    "sha256": "fbcd1a58d1916394f49d180586ae449daed71d65a611ed46d7eb3f0387f02f22"
+  },
+  {
+    "path": "jarvis/m03_advisory_preclaim.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "3a684ad47bcca71cdababe6a4de9c57eaf4c3643",
+    "mode": "100644",
+    "size": 8667,
+    "sha256": "ccda247eab7faaa30fc5b7304ff6b5df2a0a8c6c8d340526235a6f761cec3ba5"
+  },
+  {
+    "path": "jarvis/m04_comparison.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "49de29ad026db4f00f0a484b0c2009f678c51cd1",
+    "mode": "100644",
+    "size": 4357,
+    "sha256": "d4a19aa8e9d054788634d9af0f47a18cb8a0b0eb078be69835b4170269b7a5e2"
+  },
+  {
+    "path": "jarvis/m04_dossier.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "a9ec8c499b5da315d880fef7a7c00c02fe7ee56f",
+    "mode": "100644",
+    "size": 10842,
+    "sha256": "7201532f5713903d542e04cd62f422a3b53cb2d6a2e3e780b5559434e3b055f6"
+  },
+  {
+    "path": "jarvis/m04_findings.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "bbd4c454c793e120cd938c5b8af3df951063513f",
+    "mode": "100644",
+    "size": 7447,
+    "sha256": "8db5fdcf150cc0ee9d86d58a2dd3f2f8b955165e5f0cfa730dff186ff115166a"
+  },
+  {
+    "path": "jarvis/m04_mission.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "f9d38ab796ef86615db8819935361319b8e41949",
+    "mode": "100644",
+    "size": 15802,
+    "sha256": "cfe1fac3e03419d05f31699e1bc05808a3490fbec87b4bce116d456bdd560311"
+  },
+  {
+    "path": "jarvis/m04_plan.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "f87397112ca196ded8356145635ee6e9591568f5",
+    "mode": "100644",
+    "size": 6666,
+    "sha256": "acc2aad3b0487787eeddd17a5b5ccc1bf7d568c8e2a86a89a9f3ca8122ed110e"
+  },
+  {
+    "path": "jarvis/m06_archive.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "a599eca74326088705c2e25a1519b79654e74b45",
+    "mode": "100644",
+    "size": 12549,
+    "sha256": "6a12c3249144b0675d61f1d6f72268a51f323ad02cc0286353d4c75d32cada3b"
+  },
+  {
+    "path": "jarvis/m06_review.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "e1a06120cdcbbcd84120bfcbbcaa447b84f7c8e3",
+    "mode": "100644",
+    "size": 14143,
+    "sha256": "0a3eee2876e5072e85e932564e5c24a74e5b7cf2628916d39d82531adf24a44a"
+  },
+  {
+    "path": "jarvis/supervisor.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "d7e3db73c760844b0507a94a6c3f17f9e8f3b6ed",
+    "mode": "100644",
+    "size": 16501,
+    "sha256": "c7fcf56cb07f2fba25450332a18e1d6634fac67c61c42ddac21c2ac554e88bf0"
+  },
+  {
+    "path": "tests/test_core.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "57cc43a41a8cb89f79dcac57ae86bfb9c5503cbe",
+    "mode": "100644",
+    "size": 16450,
+    "sha256": "b72f4a2a81ddb7626300329e74e0c47e5cbacd4342d815e611e693883a5cb5f1"
+  },
+  {
+    "path": "tests/test_document_batch_adaptive.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "9ce56acd6c9f9ffe3810c073e59a7fb94796e559",
+    "mode": "100644",
+    "size": 7976,
+    "sha256": "afdeb1fde88130810f7140df869da14ee5ba65bb0be37a20cad49683c7dfb2eb"
+  },
+  {
+    "path": "tests/test_document_batch_anchor.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "43bbfb9cbac8abb32a511ebe519adace605facef",
+    "mode": "100644",
+    "size": 5506,
+    "sha256": "5d398233e3a0747af6b7ade1680bee393eb22afb63c75fd89b3555ad561a534f"
+  },
+  {
+    "path": "tests/test_document_batch_budget.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "f2348d9ceb02bd880cf006635d85933a118e8a2f",
+    "mode": "100644",
+    "size": 7822,
+    "sha256": "5e067c0d7439d8674f1cc9ec2c57ad4d2df6737999a82d9be76c30f46e8501e0"
+  },
+  {
+    "path": "tests/test_document_batch_dependency.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "574e77ae7755452b37bb22d13eaf85cd7a98fbb1",
+    "mode": "100644",
+    "size": 11900,
+    "sha256": "00c116e2909c03bb58608cf4613ef7beb0a495002163c6a500e8e0370010b277"
+  },
+  {
+    "path": "tests/test_document_batch_fixture.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "1b4418a97dcd0d90acb8264225e4f3a1895313ac",
+    "mode": "100644",
+    "size": 13892,
+    "sha256": "443ddb205aa2a440dfbb6b431c8585fa09b0edb8afb245457dcba38d5e436fce"
+  },
+  {
+    "path": "tests/test_document_batch_preclaim.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "26fdc352ec2cec35bd8b8be800095fc68a6869d8",
+    "mode": "100644",
+    "size": 8925,
+    "sha256": "5f38bd019ab2901e3a6f516b4b048cf1610aa6fd25b3edeadf4d489b9683adb3"
+  },
+  {
+    "path": "tests/test_document_service.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "0e7735935984a5d7d31e6d63dcd77daacd0d9993",
+    "mode": "100644",
+    "size": 27357,
+    "sha256": "63772ef657efc6351d73427fa18d0be1452ab123f79ab623307b529b599e89aa"
+  },
+  {
+    "path": "tests/test_legacy_stop_upgrade.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "80c15b4db84863c835918e48dfcc54f808c455c0",
+    "mode": "100644",
+    "size": 8365,
+    "sha256": "21125e1a668f1a2d9b6d28702d8526aadd07a0b362db7c679097c46e85540843"
+  },
+  {
+    "path": "tests/test_m03_advisory_preclaim.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "1282fc5702a84f37c1d11032ae386e54ca813512",
+    "mode": "100644",
+    "size": 8489,
+    "sha256": "832f86108bd5ad3eda9e8b038fe23de8f8500e934ccec960b7e35a494fd8fb19"
+  },
+  {
+    "path": "tests/test_m03_authorized_advice_readback.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "cdc3d5e2f62b81edb885526a4dd3a7cf9baa22de",
+    "mode": "100644",
+    "size": 16785,
+    "sha256": "d52a9094211f7f602507e562478ac5639414d04ef1783a63893ea8aca4274e70"
+  },
+  {
+    "path": "tests/test_m03_authorized_advice_wake.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "0b3b9f7c27321c61862962db7ea5ce1b8a74d7cd",
+    "mode": "100644",
+    "size": 19743,
+    "sha256": "2a66d5b0dc6788bdb99ef30ae4acc428b6a9bb26a89d1ad8207dd794b6d5f6f6"
+  },
+  {
+    "path": "tests/test_m03_authorized_documents.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "535249382ab614edf4b49a1552da1b0fc52a3e79",
+    "mode": "100644",
+    "size": 52379,
+    "sha256": "370ddbcc0106d3c517737acdf6ed5466f41de046365f8be477cbf18ba62c9e6e"
+  },
+  {
+    "path": "tests/test_m03_authorized_schedule.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "fb3b10102e7d040e00905f8492ae5744825d9a84",
+    "mode": "100644",
+    "size": 22356,
+    "sha256": "e7934924278bce5e7a863c71ca692379ab5d23d196fa316d7c4770227d19aa20"
+  },
+  {
+    "path": "tests/test_m03_authorized_textual_profile.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "7172c64284dad280bc384fda523b25f57861b98b",
+    "mode": "100644",
+    "size": 9196,
+    "sha256": "10c9eb0984aec8f2b803c1f13f0c2735e381059c60e720fc1014638ec8448741"
+  },
+  {
+    "path": "tests/test_m03_authorized_worker_process_exit.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "c5ef017942b87b2cb88329dcf0bc6a33ac61be82",
+    "mode": "100644",
+    "size": 12712,
+    "sha256": "b2a7c32cef4576ff6d7c50ea99309ab58dba0feb6580eeaa0b329a967b24904d"
+  },
+  {
+    "path": "tests/test_m03_controlled_delivery_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "1cd74a0b1213c010ff1e13664a139aabbbd36a18",
+    "mode": "100644",
+    "size": 1978,
+    "sha256": "3f069e8ce2deb17df1d57c6ab464c511ef48c0ea439ef9eca0aa01d10a4782cd"
+  },
+  {
+    "path": "tests/test_m03_controlled_negative_crash.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "dbb3a0b27a440096d5e51f0cf768c26880df4863",
+    "mode": "100644",
+    "size": 5886,
+    "sha256": "a7ba27ac7e01ebb5de72e98d94e6568d59d710141c67897b68566d1d72195031"
+  },
+  {
+    "path": "tests/test_m03_covered_absence.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "a3ebe2b5e2ab3018c65e43e2e1ee3f3b6e24370b",
+    "mode": "100644",
+    "size": 6749,
+    "sha256": "fb0984a3cad83fb93a980252c664e083667230ad7f63407bcae4ee7c26c1989e"
+  },
+  {
+    "path": "tests/test_m03_document_alternative.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "01e5e62aa2a738d1fdc6904467481ba1a13fc896",
+    "mode": "100644",
+    "size": 16075,
+    "sha256": "3c944b515ece2776dda74ff09388da22281606caae3135540625b4b8848d5dcf"
+  },
+  {
+    "path": "tests/test_m03_document_withdrawal.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "3014ca4ebbba750e9ab40d63c99d10ce884ccc51",
+    "mode": "100644",
+    "size": 15736,
+    "sha256": "a64ae06c55e774e3c4cde669b7efaec2ab9b8208b5a14a3b2f0875bdd4369dea"
+  },
+  {
+    "path": "tests/test_m03_legacy_stop_audit.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "249a6aa8e7f20777732ef1676a4f59d093fe6f87",
+    "mode": "100644",
+    "size": 5492,
+    "sha256": "3a68be9f9045d747f33be50f9b71d6d692425962ebd83ca966747d5503e4f4ac"
+  },
+  {
+    "path": "tests/test_m03_scoped_proposal_ipc.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "1838d3d6a8f5dcfe1ee8981b3626cdc0b65a2a77",
+    "mode": "100644",
+    "size": 7459,
+    "sha256": "48e4f995c1d21edd10ea1d2f38a66a060a49ea8efcca3b9b330f54b698d62389"
+  },
+  {
+    "path": "tests/test_m03_scoped_signed_question.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "7ed8c68851602f23de116458aab9d23793c48082",
+    "mode": "100644",
+    "size": 16233,
+    "sha256": "fed438b2b2fd8399149c84b9aa1325f3d040a0cedb0882f51f45cd4748d8f345"
+  },
+  {
+    "path": "tests/test_m04_projection_controller.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "2d80d860959d7b30113b7a54cbfd0bf507c500c6",
+    "mode": "100644",
+    "size": 11032,
+    "sha256": "1a61a7283a4ba46e04c963e2581cdb8a4f5dd335b4960fd97100a9932f0ad992"
+  },
+  {
+    "path": "tests/test_supervisor.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "5113c36aaec67afd23169413f7a253ce60b92566",
+    "mode": "100644",
+    "size": 22637,
+    "sha256": "73552a98776352c933e2b303ba778d3a195d7ea5b9670f4c13c4619986b4c57e"
+  },
+  {
+    "path": "tools/m03_adaptive_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "6fc4e24f02af98360894b7d5865470baead5a6ed",
+    "mode": "100644",
+    "size": 2860,
+    "sha256": "6ab7e0fa47f1d21d2fbf1f34a581ec77f5fcdc6344c7d59a81cfa3802a31c216"
+  },
+  {
+    "path": "tools/m03_archive_roundtrip_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "0ab81e3917587917066875b40d165eb7422d4f15",
+    "mode": "100644",
+    "size": 5757,
+    "sha256": "d53156ca7c47e79374ac28b4e11f4dd4ba2f185cd507dd61e18a57b133b1e4b3"
+  },
+  {
+    "path": "tools/m03_autonomy_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "f10536b07083e173e4f57d705e8fc8acc70673ab",
+    "mode": "100644",
+    "size": 6632,
+    "sha256": "0d96b8706be91e0d86963848cff3a7d9ce67370663c3f00f0b323ebc05e72656"
+  },
+  {
+    "path": "tools/m03_budget_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "dc7a1bf1fbf0851b68ddee915e20457015e038d8",
+    "mode": "100644",
+    "size": 1884,
+    "sha256": "1d79014e9c789922f110484967c8df480ff85845f2e5e4bf2edc5d7aa60bd69f"
+  },
+  {
+    "path": "tools/m03_controlled_delivery_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "f26d81b94487abe9f4dd664ed736b30f3465d5bd",
+    "mode": "100644",
+    "size": 8715,
+    "sha256": "5bbf3e71102fb355fee839417c9ada04c488104d29d73994d09c907d9919fa62"
+  },
+  {
+    "path": "tools/m03_dependency_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "21484d19cb1ab44eacffb76b4a24416ca924ed06",
+    "mode": "100644",
+    "size": 1891,
+    "sha256": "1b41abac13834690ee0c85e837306c12752972a98444e18f82bdcdbf7c8c75e8"
+  },
+  {
+    "path": "tools/m03_document_cycle_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "3f0a4f49e0b2bad81e23db338ed7f1e3cdda668d",
+    "mode": "100644",
+    "size": 6741,
+    "sha256": "4472b9fa54da592c86f9a285718a30b0589cc537ced6b47660dda07fb405ef01"
+  },
+  {
+    "path": "tools/m03_legacy_stop_audit.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "8ee4c7119eddfa043fc9551d80cc2d2bf6a65a1b",
+    "mode": "100644",
+    "size": 7126,
+    "sha256": "a410ca6a5ccb83da52fb008fb4f6da004c0670889fb9ec7b8631b02f2079ef3b"
+  },
+  {
+    "path": "tools/m03_preclaim_dev.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "3ab9588ce0d4330a5d3c06f723f904cca4b66a18",
+    "mode": "100644",
+    "size": 4304,
+    "sha256": "ab721723518c412ee6aa370f37344549b737ba636ab27cb207831b5ea476e4e5"
+  },
+  {
+    "path": "dev/m01/document_ed25519.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "14b59390cbb9337436b46db5562d6b6deb974505",
+    "mode": "100644",
+    "size": 3394,
+    "sha256": "53f1a73cf65c2d32627cfa66a382ef321bba660a2fab91728f85f6911a2dd8d6"
+  },
+  {
+    "path": "dev/m02/authorized_closed_advice.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "4f5d18922114879c5fac4cc1e05819047c3ff5e9",
+    "mode": "100644",
+    "size": 4517,
+    "sha256": "2c0764d9d5a485684ac3a6d8aafd0e4004d91e555db6b371b6bd912a4677f847"
+  },
+  {
+    "path": "dev/m02/l06_tool_judgment.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "ed197865ef7ffc14ecb312b7c3519f662ab90cf4",
+    "mode": "100644",
+    "size": 9661,
+    "sha256": "b07f111d3e9164c3b166c3b94759de1c51fa55a7ea26481c98228879e404e014"
+  },
+  {
+    "path": "dev/m03/scoped_proposal_ipc.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "b4e94de9098b8d681e87524d037deb2da44b0335",
+    "mode": "100644",
+    "size": 4475,
+    "sha256": "46baf6e62c865eee497c580ec0af097a1c85b25eb7342ccffc4527d314cae688"
+  },
+  {
+    "path": "dev/m03/scoped_signed_question.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "f7fcdd6f973a505d98b7a007b348f64019d7b75a",
+    "mode": "100644",
+    "size": 14170,
+    "sha256": "dc982cb886b7be3f2c9b544e23f475c42be251d7b8b30bb28e418eda238bb74c"
+  },
+  {
+    "path": "dev/m04/authorized_decision_facts.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "22b6b21e393553aa2654086d5ab18ec29e543f97",
+    "mode": "100644",
+    "size": 5514,
+    "sha256": "d75b6e6e36239e1d3329b11de58e38d7b1ef549a7ae4d65052ef6b510904626a"
+  },
+  {
+    "path": "dev/m04/bound_advice_checkpoint.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "571339f13e7507cb276be9a53478caa85bc276d8",
+    "mode": "100644",
+    "size": 3799,
+    "sha256": "3c27aa4769c4e36e902faf7ea8bf57f426021f1fe159ee379fef0adc959cb7fb"
+  },
+  {
+    "path": "dev/m04/bound_tool_advice.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "1b545de16901b32c5cdf0b48dc924f34706b2a89",
+    "mode": "100644",
+    "size": 13460,
+    "sha256": "626710689babbf331fda4871ed562583fd923a9de84bdfca5307cdb1588ea758"
+  },
+  {
+    "path": "dev/m04/bound_tool_advice_fixture.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "575aa8107650532cc14f9034e666da11a51bfc5d",
+    "mode": "100644",
+    "size": 2049,
+    "sha256": "d6af69a2383049b2dd377df7a1f10d8e29a070669c8146852e06c673f17c330c"
+  },
+  {
+    "path": "dev/m04/document_brief.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "8dcb91cd53f21e0b0ddf656c65f93682599dcd3b",
+    "mode": "100644",
+    "size": 7353,
+    "sha256": "935685ed909da1a82c5438822848079a800deb0afb0c45c23a54d156e0e7fad4"
+  },
+  {
+    "path": "dev/m04/evidence_synthesis.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "357d561b4af8f83bb5b2428ee3e0325253aa70d8",
+    "mode": "100644",
+    "size": 8706,
+    "sha256": "82816dd8b017f3f119fbf4212d97c7acded9751d2df4068feb78978f81bff641"
+  },
+  {
+    "path": "dev/m04/git_document_fixture.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "58ad1792aeaa8ad4ee4e6cf48fe416d250857e3c",
+    "mode": "100644",
+    "size": 3507,
+    "sha256": "a7f0c888b9205e7deb96f34d8782f2d6ef628e48ac174290656cf9d008507833"
+  },
+  {
+    "path": "dev/m04/l06_representative_fixture.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "75b1fecb1e20b46b85bfaf222d54205dd1b0e4bd",
+    "mode": "100644",
+    "size": 2223,
+    "sha256": "8343501d1f6da0554c2485f4fc888482e3ae3803f197649f3608efbb01552af7"
+  },
+  {
+    "path": "dev/m04/l06_review_answer.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "4318d6834e5945aafb67d46bac3a0766d53a2f29",
+    "mode": "100644",
+    "size": 3934,
+    "sha256": "80fb3e9934915230c785a48bc66223fcdaae04429349155619622f3a7b1f0982"
+  },
+  {
+    "path": "dev/m04/l06_tool_advice.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "fbbf895f0e6c4ac0717c21c1e24110232dbe5b81",
+    "mode": "100644",
+    "size": 4120,
+    "sha256": "e742b95bb94c7ad4ada2129d0019e3c5bc6d09fea897ac1bd44dfde97ed76cd2"
+  },
+  {
+    "path": "dev/m04/owner_scenario.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "e3b357eef8d361cc05aeb782828be13de5767cc0",
+    "mode": "100644",
+    "size": 12053,
+    "sha256": "ca40b5740864bb6996a42478c0d4976f7c9374acab6993038c0244a7e1fb3416"
+  },
+  {
+    "path": "dev/m04/run_dossier.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "08d4d144413b67f1d6eec91aaa34a758a3ae9b41",
+    "mode": "100644",
+    "size": 16283,
+    "sha256": "4e1371efb9723b45ee7a2764c5a6f8e63fe4594245e6c053f304c43ef0295745"
+  },
+  {
+    "path": "dev/m04/scoped_documentary_advice.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "2378b4b78bf0257fd79142e250e30245d2f04c9f",
+    "mode": "100644",
+    "size": 3302,
+    "sha256": "38f3bc35e13d670bfe8c529473834a8a3df19bd43ee163586d9bfcd687b3ab12"
+  },
+  {
+    "path": "dev/m04/signed_advice_restart_fixture.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "c9ece567c42e111d83103321119c250b6e5bd29a",
+    "mode": "100644",
+    "size": 10581,
+    "sha256": "e8a47deba73697a860094da2bfbdffda1b9e72f0b99e81adeac0ec0009e8866b"
+  },
+  {
+    "path": "dev/m04/textual_evidence_cards.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "1c78275065f4c2009bd48509c8cd63cb945482e7",
+    "mode": "100644",
+    "size": 3551,
+    "sha256": "991ac51866aa69d195608d84000043de8ba6d539e510fe108cc1226bc1939bd3"
+  },
+  {
+    "path": "dev/m05/render_brief.py",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "2812bb6143ff55e98d010a3103dddf90d4af2619",
+    "mode": "100644",
+    "size": 6914,
+    "sha256": "22ea179984db395f7d58efae2f15c1e7f7ff4bea910052846877d90534ba4396"
+  },
+  {
+    "path": "dev/m04/plans/L06-capture-f4c015a.json",
+    "source_pr": "#140",
+    "source_commit": "08f6084c76c850e5b5ac51eb7944b4ba33822401",
+    "git_blob_sha": "d9194ac54acbbd79fc3f05c677aade4ddc81b0e5",
+    "mode": "100644",
+    "size": 2513,
+    "sha256": "81b6542546b6537788abda0eed4bea2649184db25ea0e5428b5a41814cb413b5"
+  },
+  {
+    "path": "jarvis/authorized_advice_wake.py",
+    "source_pr": "#144",
+    "source_commit": "e766966ca12333346d853585741f1c267c17659b",
+    "git_blob_sha": "dca6907e75d44fb6187552510922e047c520ae0e",
+    "mode": "100644",
+    "size": 13929,
+    "sha256": "66793770f5aa0c9a9bb000b351a8996b0e623b31c6d38537addd9ba01a05ab15"
+  },
+  {
+    "path": "dev/m04/two_project_advice_schedule_fixture.py",
+    "source_pr": "#144",
+    "source_commit": "e766966ca12333346d853585741f1c267c17659b",
+    "git_blob_sha": "eb6b87e9177b46c5a94153b9543d34e4850bec3d",
+    "mode": "100644",
+    "size": 19234,
+    "sha256": "6529477673a9e297f0209c1f4532b8fdcfe63bbdd4a6100081171bb6c4528474"
+  },
+  {
+    "path": "jarvis/memory.py",
+    "source_pr": "#143",
+    "source_commit": "21271964c766a040b64952b0cc80b383a0c21dcf",
+    "git_blob_sha": "c4bb2798191bc3086782a1ad2d61f7ef3c0dba1c",
+    "mode": "100644",
+    "size": 15272,
+    "sha256": "a54362131cad8edcfef2e40f3035f16103f6fe4b57697152339d9c56561d6bc2"
+  },
+  {
+    "path": "jarvis/tools.py",
+    "source_pr": "#143",
+    "source_commit": "21271964c766a040b64952b0cc80b383a0c21dcf",
+    "git_blob_sha": "df04757143ef2495dd77b4d068cde96eeba5c126",
+    "mode": "100644",
+    "size": 7093,
+    "sha256": "bdf6e1c47872ee3d25ebe5d2612353d1ea5f423b6f3a71d8e55aa239f738d62f"
+  },
+  {
+    "path": "tests/test_m04_exact_tool_revision.py",
+    "source_pr": "#143",
+    "source_commit": "21271964c766a040b64952b0cc80b383a0c21dcf",
+    "git_blob_sha": "8cbee42edc19a485c446da4c383017bdfc3b056b",
+    "mode": "100644",
+    "size": 3227,
+    "sha256": "6e127302f9894befee1e3eb3f7f70709137d033056cf43669dec006a69e67123"
+  }
+]

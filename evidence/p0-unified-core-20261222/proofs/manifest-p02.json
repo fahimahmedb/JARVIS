@@ -1,0 +1,62 @@
+[
+  {
+    "path": "deploy/oracle_stage.sh",
+    "source_pr": "#116",
+    "source_branch": "m01/oracle-stage-no-quant-reactivation-20261216",
+    "source_commit": "dde5a516e4c880ddae68fec956998a06b04602cc",
+    "git_blob_sha": "fbcb63445f8167806409d407e107c1891eff878e",
+    "mode": "100644",
+    "size": 4230,
+    "sha256": "4fae96fef85adaebc17028409618612efbf8d2c2ef03cbd2e5e758c5fab6e64c"
+  },
+  {
+    "path": "deploy/oracle_m01_repair.sh",
+    "source_pr": "#119",
+    "source_branch": "m01/oracle-repair-no-quant-reactivation-20261216",
+    "source_commit": "f4c36be91406a981f939616db12f42ad36a97f1a",
+    "git_blob_sha": "65f17d19403439826d592f718d1c622aad336bb7",
+    "mode": "100644",
+    "size": 9093,
+    "sha256": "cf7ce4e07b36d4809adcae2c22f153715dad5092696a55a94e1aacd70194b401"
+  },
+  {
+    "path": "deploy/hermes/oracle_qwen_gate.sh",
+    "source_pr": "#96",
+    "source_branch": "m02/retire-quant-coupled-qwen-runner-20261215",
+    "source_commit": "56ce8c28ee1e0bcf328ce6b5ad80d4cdbc806db6",
+    "git_blob_sha": "aa0d3ed92eddb382e207dfdbb9fd0b1762998efd",
+    "mode": "100644",
+    "size": 420,
+    "sha256": "d1eb5fd6047b61db037e65310b09a200ac077722c727205d751dbca0ad237e49"
+  },
+  {
+    "path": "deploy/hermes/oracle_qwen_repair.sh",
+    "source_pr": "#96",
+    "source_branch": "m02/retire-quant-coupled-qwen-runner-20261215",
+    "source_commit": "56ce8c28ee1e0bcf328ce6b5ad80d4cdbc806db6",
+    "git_blob_sha": "94f0b365d943e0c782adaec5a98c69d27ba98d90",
+    "mode": "100644",
+    "size": 420,
+    "sha256": "daacbb07a6e836cee1d27bb32dcd8da5c17b9dfc5d965b75b2b6ebe3282b7d02"
+  },
+  {
+    "path": "deploy/hermes/README.md",
+    "source_pr": "#96",
+    "source_branch": "m02/retire-quant-coupled-qwen-runner-20261215",
+    "source_commit": "56ce8c28ee1e0bcf328ce6b5ad80d4cdbc806db6",
+    "git_blob_sha": "ebb2c4ffe6abbdbeb8cb263952639087b9cf0ede",
+    "mode": "100644",
+    "size": 2253,
+    "sha256": "ffca2794d7b2e255f520f1af15d3b81aa710deede57404abc57e72e577a9e56a"
+  },
+  {
+    "path": "tests/test_legacy_m02_quant_runners.py",
+    "source_pr": "#96",
+    "source_branch": "m02/retire-quant-coupled-qwen-runner-20261215",
+    "source_commit": "56ce8c28ee1e0bcf328ce6b5ad80d4cdbc806db6",
+    "git_blob_sha": "2a2147fe06a892e433886136437df7eb31ec2d47",
+    "mode": "100644",
+    "size": 2157,
+    "sha256": "0186a13479fd6cc380fb6a8ccc76ab5debc363093aed20792daf8f4d94fc2118"
+  }
+]

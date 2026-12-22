@@ -1,0 +1,27 @@
+{
+  "bad_origins": {},
+  "copy_root": "/home/antigravity/jarvis-p01-basecopy",
+  "discovered_files_count": 62,
+  "disk_test_files_count": 62,
+  "dont_write_bytecode": true,
+  "error_ids": [],
+  "errors": 0,
+  "exit_code": 0,
+  "expected_failures": 0,
+  "failed_ids": [],
+  "failures": 0,
+  "isolated_flag": true,
+  "jarvis_core_file": "/home/antigravity/jarvis-p01-basecopy/jarvis/core.py",
+  "jarvis_file": "/home/antigravity/jarvis-p01-basecopy/jarvis/__init__.py",
+  "legacy_core_env": "/home/antigravity/jarvis-p01-basecopy/jarvis/core.py",
+  "passed": 440,
+  "python_version": "3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]",
+  "skip_reasons": {
+    "explicit pinned Hermes registry component test": 9,
+    "explicit pinned Hermes worker component test": 3
+  },
+  "skipped": 12,
+  "tests_run": 452,
+  "undiscovered_files": [],
+  "unexpected_successes": 0
+}

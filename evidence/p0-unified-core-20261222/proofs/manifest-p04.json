@@ -1,0 +1,13 @@
+{
+  "base_p03_head": "23529b69144667688f476a631cb977527bd29966",
+  "files": [
+    {
+      "git_blob_sha": "4581b716cb328de4853e9114eea5d41e5fde75f6",
+      "path": ".gitignore",
+      "prev_git_blob_sha": "cd9422524dec32404545dd822deb7e9ed8ea749c",
+      "sha256": "11b5038add31f7bc9de61a996a8ab32c8b5079e710ce09e02bf809a1166ea46b",
+      "size_bytes": 212,
+      "source_ref": "0f979e9d46c29e77a7cb4f785fe04c5378ad986c"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "bad_origins": {},
+  "copy_root": "/home/antigravity/jarvis-p01-workcopy",
+  "discovered_files_count": 87,
+  "disk_test_files_count": 87,
+  "dont_write_bytecode": true,
+  "error_ids": [],
+  "errors": 0,
+  "exit_code": 1,
+  "expected_failures": 0,
+  "failed_ids": [
+    "test_m01_hermes_topology.HermesTopologyTests.test_cli_false_phase_refused",
+    "test_m01_mission_topology.MissionTopologyTests.test_cli_misattribution_is_blocked",
+    "test_m03_authorized_advice_readback.AuthorizedAdviceReadbackTest.test_absent_truncated_untrusted_checkpoint_leaves_unchanged_counter",
+    "test_m03_authorized_advice_readback.AuthorizedAdviceReadbackTest.test_delayed_calculation_retains_no_fence_and_old_basis_cannot_survive_stop",
+    "test_m03_authorized_advice_readback.AuthorizedAdviceReadbackTest.test_detached_native_releases_two_distinct_advisories_and_refuses_substitution",
+    "test_m03_authorized_advice_readback.AuthorizedAdviceReadbackTest.test_identity_current_authority_and_reference_callback_do_not_outlive_fence",
+    "test_m03_authorized_advice_readback.AuthorizedAdviceReadbackTest.test_resolver_is_thread_local_but_basis_can_be_revalidated_in_another_thread",
+    "test_m03_controlled_negative_crash.ControlledNegativeCrash.test_exit_after_negative_commit_gives_no_audience_output_and_one_historical_proof",
+    "test_m03_controlled_negative_crash.ControlledNegativeCrash.test_exit_inside_negative_transaction_rolls_back_observation"
+  ],
+  "failures": 9,
+  "isolated_flag": true,
+  "jarvis_core_file": "/home/antigravity/jarvis-p01-workcopy/jarvis/core.py",
+  "jarvis_file": "/home/antigravity/jarvis-p01-workcopy/jarvis/__init__.py",
+  "legacy_core_env": "/home/antigravity/jarvis-p01-basecopy/jarvis/core.py",
+  "passed": 672,
+  "python_version": "3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]",
+  "skip_reasons": {
+    "explicit pinned Hermes registry component test": 9,
+    "explicit pinned Hermes worker component test": 3
+  },
+  "skipped": 12,
+  "tests_run": 693,
+  "undiscovered_files": [],
+  "unexpected_successes": 0
+}
