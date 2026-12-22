@@ -235,6 +235,78 @@ class P04GovernanceTests(unittest.TestCase):
         ):
             self.assertIn(marker, tail, f"missing marker in ETAT.md tail: {marker}")
 
+    def test_p04r_adversarial_review_bypasses_rejected(self):
+        # I3: AST retired model bypasses (env default, add_argument, concat, f-string)
+        for snippet in (
+            '\n_x = os.environ.get("JARVIS_MODEL", "gpt-oss-10.2b-q4-k-m")\n',
+            '\ndef _f(p):\n    p.add_argument("--model", default="gpt-oss-10.2b-q4-k-m")\n',
+            '\nDEFAULT = "gpt-" + "oss-10.2b-q4-k-m"\n',
+            '\nDEFAULT_F = f"gpt-{\'oss\'}-10.2b-q4-k-m"\n',
+        ):
+            with self.subTest(ast_snippet=snippet.strip()):
+                with tempfile.TemporaryDirectory(prefix="p04r-ast-") as tmp:
+                    root = Path(tmp)
+                    _copy_governance_tree(root)
+                    wake = root / "jarvis" / "oracle_wake.py"
+                    wake.write_text(wake.read_text(encoding="utf-8") + snippet, encoding="utf-8")
+                    errs, _ = check_governance(root)
+                    self.assertTrue(any("retired model reference" in e for e in errs), errs)
+
+        # I4: systemd directives, quant-* units, mid-continuation comment, drop-in .conf
+        for label, extra in (
+            ("also", "Also=quant-local-model.service\n"),
+            ("partof", "PartOf=quant-local-model.service\n"),
+            ("execstart", "ExecStart=/usr/bin/systemctl start quant-local-model.service\n"),
+            ("worker-timer", "Requires=quant-research-worker-v2.timer\n"),
+            ("comment-cont", "Requires=foo.service \\\n# comment\n  quant-local-model.service\n"),
+        ):
+            with self.subTest(systemd_case=label):
+                with tempfile.TemporaryDirectory(prefix="p04r-sd-") as tmp:
+                    root = Path(tmp)
+                    _copy_governance_tree(root)
+                    unit = root / "deploy" / "systemd" / "jarvis-oracle.service"
+                    unit.write_text(
+                        unit.read_text(encoding="utf-8").replace("[Service]", extra + "\n[Service]"),
+                        encoding="utf-8",
+                    )
+                    errs, _ = check_governance(root)
+                    self.assertTrue(any("systemd Quant dependency forbidden" in e for e in errs), errs)
+
+        with tempfile.TemporaryDirectory(prefix="p04r-dropin-") as tmp:
+            root = Path(tmp)
+            _copy_governance_tree(root)
+            dropin = root / "deploy" / "systemd" / "jarvis-oracle.service.d" / "override.conf"
+            dropin.parent.mkdir(parents=True, exist_ok=True)
+            dropin.write_text("[Unit]\nWants=quant-local-model.service\n", encoding="utf-8")
+            errs, _ = check_governance(root)
+            self.assertTrue(any("override.conf" in e and "systemd Quant dependency forbidden" in e for e in errs), errs)
+
+        # M1: case-insensitive secrets, .envrc, backup copies, broken symlink
+        for bad_name in (".ENV", "ID_RSA", ".envrc", "id_rsa.bak", "server.pem.bak"):
+            with self.subTest(secret=bad_name):
+                with tempfile.TemporaryDirectory(prefix="p04r-sec-") as tmp:
+                    root = Path(tmp)
+                    _copy_governance_tree(root)
+                    (root / bad_name).write_text("dummy\n", encoding="utf-8")
+                    errs, _ = check_governance(root)
+                    self.assertTrue(any(f"forbidden secret filename in tree: {bad_name}" in e for e in errs), errs)
+
+        with tempfile.TemporaryDirectory(prefix="p04r-sym-") as tmp:
+            root = Path(tmp)
+            _copy_governance_tree(root)
+            (root / ".env").symlink_to("/nonexistent-p04r-target")
+            errs, _ = check_governance(root)
+            self.assertTrue(any("forbidden secret filename in tree: .env" in e for e in errs), errs)
+
+        # M6: preamble before SKILL.md frontmatter must fail
+        with tempfile.TemporaryDirectory(prefix="p04r-fm-") as tmp:
+            root = Path(tmp)
+            _copy_governance_tree(root)
+            sk = root / "skills" / "incident-response" / "SKILL.md"
+            sk.write_text("preamble\n" + sk.read_text(encoding="utf-8"), encoding="utf-8")
+            errs, _ = check_governance(root)
+            self.assertTrue(any("invalid skill metadata: incident-response" in e for e in errs), errs)
+
 
 if __name__ == "__main__":
     unittest.main()

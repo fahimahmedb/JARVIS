@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # OWNER-run staging gate. No install, no persistent service changes, no secrets.
 set -Eeuo pipefail
+echo "BLOCK_LEGACY_QUANT_GPTOSS_STAGE_RUNNER: retired Quant/gpt-oss staging script; do not execute." >&2
+exit 2
 umask 077
 cd "$(dirname "$0")/.."
 mkdir -p var

@@ -416,6 +416,28 @@ def advice_reader(c, view, fence, *, signed_read, current_readback, may_release)
     )
 
 with Store(db, fixtures) as view, Store(db, fixtures) as fence:
+    # Server-side verification of original task identity, receipt, and exact citations (I5)
+    with fence.tx():
+        native_live = ctrl.read_result(view, read_wire)
+        assert native_live["task_id"] == ctrl.task_id
+        assert native_live["receipt_sha256"] == expected_receipt
+        adv_live = advice_for_current(
+            ctrl, view, fence,
+            signed_read=read_wire,
+            current_readback=native_live,
+            checkpoint_dir=home / "private-companion",
+            may_release=lambda: True,
+        )
+        assert adv_live.status == "BOUND_M04_ADVICE"
+        git_row = next(r for r in adv_live.advice["outils"] if r["outil"] == "git.source")
+        citations = [adv_live.resolve(s["source"], s["ligne"]) for s in git_row["test"]["sources"]]
+        assert citations and all(
+            c["repere"]["source"] in {"E01", "E02", "E03", "E04"}
+            and c["repere"]["ligne"] >= 1
+            and c["constat"] == "PASS"
+            for c in citations
+        ), citations
+
     release = nr["NativeRelease"](
         ctrl, view, fence,
         locked_authority=locked_authority,
@@ -441,6 +463,7 @@ assert counts == [7, 19, 3, 3, 3], counts
 assert "Avis documentaire M04, confirmé par la règle M02 sans modèle" in text
 assert "Vérifier l’usage de git.source" in text
 assert "Justification autorisée de l’avis" in text
+# PR #131 intentionally omits internal task/receipt/line coordinates from consumer HTML.
 assert ctrl.task_id not in text
 assert expected_receipt not in text
 print(json.dumps({
@@ -449,6 +472,7 @@ print(json.dumps({
     "counts": counts,
     "rule_checks": len(seen_rule),
     "m02_confirmed": True,
+    "server_citations_verified": len(citations),
     "task_id": ctrl.task_id,
     "receipt_sha256": expected_receipt,
     "headers": dict(out["headers"]),
@@ -520,6 +544,7 @@ class P03LocalAToBJourneyTest(unittest.TestCase):
             self.assertEqual(out_b["counts"], [7, 19, 3, 3, 3])
             self.assertEqual(out_b["rule_checks"], 2)
             self.assertTrue(out_b["m02_confirmed"])
+            self.assertGreaterEqual(out_b["server_citations_verified"], 1)
             self.assertEqual(out_b["headers"]["Cache-Control"], "private, no-store, max-age=0")
             self.assertEqual(out_b["headers"]["Referrer-Policy"], "no-referrer")
             self.assertEqual(out_b["headers"]["X-Content-Type-Options"], "nosniff")

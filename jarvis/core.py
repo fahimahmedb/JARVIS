@@ -834,7 +834,7 @@ class Store:
                 WHERE t.id=? AND c.id=1
             """, (lease["id"],)).fetchone()
             if (row is None or row["status"] != "BLOCK"
-                    or row["reason"] not in {"STOP_EFFECT_OUTCOME_UNKNOWN", _D04_AMBIGUOUS}
+                    or row["reason"] not in {"STOP_EFFECT_OUTCOME_UNKNOWN", _D04_AMBIGUOUS, "EXPIRED_EFFECT_OUTCOME_UNKNOWN"}
                     or row["generation"] != lease["generation"] + 1
                     or row["owner"] is not None or row["lease_until"] is not None):
                 raise

@@ -18,7 +18,13 @@ ROOT=Path(__file__).resolve().parents[1]
 STATE=Path("/var/lib/jarvis")
 WORKSPACE="synthetic-oracle-canary"
 RETIRED_MODELS=frozenset({"gpt-oss-10.2b-q4-k-m"})
+RETIRED_MODEL_FAMILIES=frozenset({"gpt-oss"})
 DEFAULT_MODEL_PORT=8080
+
+def is_retired_model(model: str) -> bool:
+    """Return True for any retired historical model ID or family variant."""
+    lowered = model.strip().lower()
+    return lowered in RETIRED_MODELS or any(family in lowered for family in RETIRED_MODEL_FAMILIES)
 
 def resolve_model_config(model: str | None = None, port: int | str | None = None) -> tuple[str, int]:
     """Require an explicit non-retired model and validated loopback port."""
@@ -26,7 +32,7 @@ def resolve_model_config(model: str | None = None, port: int | str | None = None
     if not isinstance(chosen, str) or not chosen.strip():
         raise Refusal("EXPLICIT_MODEL_REQUIRED")
     chosen = chosen.strip()
-    if chosen in RETIRED_MODELS:
+    if is_retired_model(chosen):
         raise Refusal("HISTORICAL_MODEL_RETIRED")
     raw_port = os.environ.get("JARVIS_MODEL_PORT") if port is None else port
     if raw_port is None or (isinstance(raw_port, str) and not raw_port.strip()):

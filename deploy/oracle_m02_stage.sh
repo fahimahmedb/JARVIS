@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Continue only from the actual M01 receipt. No new installation.
 set -Eeuo pipefail
+echo "BLOCK_LEGACY_QUANT_GPTOSS_STAGE_RUNNER: retired Quant/gpt-oss staging script; do not execute." >&2
+exit 2
 umask 077
 cd "$(dirname "$0")/.."
 STAGE="$1"

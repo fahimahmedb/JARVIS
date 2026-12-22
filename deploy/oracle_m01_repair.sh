@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # OWNER: resume after the observed M01 refusal. Never redo the unchanged original gate.
 set -Eeuo pipefail
+echo "BLOCK_LEGACY_QUANT_GPTOSS_STAGE_RUNNER: retired Quant/gpt-oss staging script; do not execute." >&2
+exit 2
 umask 077
 cd "$(dirname "$0")/.."
 STAGE="$1"

@@ -298,15 +298,40 @@ class P02LocalSecurityTests(unittest.TestCase):
                     self.assertEqual(err.returncode, 2)
                     self.assertIn("BLOCK_QUANT_UNIT_STATE_UNKNOWN", err.stderr)
 
+                # Direct invocation must immediately fail closed before touching systemctl/sudo.
+                direct = subprocess.run(
+                    [bash, str(script)],
+                    env={"PATH": "/usr/bin:/bin"},
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(direct.returncode, 2, direct.stdout + direct.stderr)
+                self.assertIn("BLOCK_LEGACY_QUANT_GPTOSS_STAGE_RUNNER", direct.stderr)
+
     def test_p02_oracle_wake_refuses_default_and_retired_gptoss_model(self):
         self.assertFalse(hasattr(oracle_wake, "MODEL"))
+        retired_variants = (
+            "gpt-oss-10.2b-q4-k-m",
+            "GPT-OSS-10.2b-q4-k-m",
+            "GPT-OSS-10.2B-Q4-K-M",
+            "models/gpt-oss-10.2b-q4-k-m",
+            "local:gpt-oss-10.2b-q4-k-m",
+            "gpt-oss-10b-q4_k_m.gguf",
+            "gpt-oss-10.2b-q4-k-m-v2",
+            "gpt-oss-20b",
+        )
         with patch.dict(os.environ, {}, clear=True):
             with self.assertRaisesRegex(Refusal, "^EXPLICIT_MODEL_REQUIRED$"):
                 oracle_wake.resolve_model_config()
             with self.assertRaisesRegex(Refusal, "^EXPLICIT_MODEL_REQUIRED$"):
                 oracle_wake.resolve_model_config("   ", 8080)
-            with self.assertRaisesRegex(Refusal, "^HISTORICAL_MODEL_RETIRED$"):
-                oracle_wake.resolve_model_config("gpt-oss-10.2b-q4-k-m", 8080)
+            for bad_model in retired_variants:
+                with self.subTest(bad_model=bad_model):
+                    with self.assertRaisesRegex(Refusal, "^HISTORICAL_MODEL_RETIRED$"):
+                        oracle_wake.resolve_model_config(bad_model, 8080)
+            with patch.dict(os.environ, {"JARVIS_MODEL": "GPT-OSS-10.2b-q4-k-m"}, clear=True):
+                with self.assertRaisesRegex(Refusal, "^HISTORICAL_MODEL_RETIRED$"):
+                    oracle_wake.resolve_model_config()
             for bad_port in (0, 70000, -1, "abc", True, "65536"):
                 with self.subTest(bad_port=bad_port):
                     with self.assertRaisesRegex(Refusal, "^INVALID_MODEL_PORT$"):

@@ -43,26 +43,33 @@ REQUIRED_GITIGNORE_LINES = (
     "id_ed25519_sk",
     "id_ecdsa_sk",
 )
-FORBIDDEN_SECRET_FILENAMES = frozenset({
-    ".env", "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa", "id_ed25519_sk", "id_ecdsa_sk",
+SSH_KEY_BASENAMES = frozenset({
+    "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa", "id_ed25519_sk", "id_ecdsa_sk",
 })
+FORBIDDEN_SECRET_FILENAMES = frozenset({".env", ".envrc", *SSH_KEY_BASENAMES})
 FORBIDDEN_SECRET_SUFFIXES = frozenset({".key", ".pem", ".p12", ".pfx"})
+SYSTEMD_SUFFIXES = frozenset({".service", ".timer", ".socket", ".target", ".conf"})
 QUANT_FORBIDDEN_DIRECTIVES = frozenset({
-    "Requires", "Wants", "BindsTo", "Upholds", "After", "Requisite", "OnFailure", "OnSuccess",
+    "Requires", "Wants", "BindsTo", "Upholds", "After", "Requisite",
+    "OnFailure", "OnSuccess", "Also", "PartOf", "JoinsNamespaceOf",
+    "ConsistsOf", "PropagatesReloadTo", "ReloadPropagatedFrom",
+    "ExecStart", "ExecStartPre", "ExecStartPost",
+    "ExecStop", "ExecStopPost", "ExecReload",
 })
-QUANT_TARGET_UNIT = "quant-local-model.service"
-MODEL_REFUSAL_CONSTANTS = frozenset({"RETIRED_MODELS", "FORBIDDEN_MODELS"})
+MODEL_REFUSAL_CONSTANTS = frozenset({
+    "RETIRED_MODELS", "RETIRED_MODEL_FAMILIES", "FORBIDDEN_MODELS",
+})
 LINK_RE = re.compile(r"\]\(([^)]+)\)")
 ADR_RE = re.compile(r"^ADR-(\d{4})\.md$")
 
 
 def _unfold_systemd_lines(text: str) -> list[str]:
-    """Join backslash-continued systemd lines while ignoring comment lines."""
+    """Join backslash-continued systemd lines while ignoring comment lines even mid-continuation."""
     logical: list[str] = []
     buf = ""
     for raw in text.splitlines():
         stripped = raw.lstrip()
-        if not buf and (not stripped or stripped.startswith(("#", ";"))):
+        if not stripped or stripped.startswith(("#", ";")):
             continue
         if raw.endswith("\\") and not raw.endswith("\\\\"):
             buf += raw[:-1] + " "
@@ -75,11 +82,51 @@ def _unfold_systemd_lines(text: str) -> list[str]:
     return logical
 
 
-def _contains_retired_model(node: ast.AST) -> bool:
-    for child in ast.walk(node):
-        if isinstance(child, ast.Constant) and isinstance(child.value, str):
-            if "gpt-oss" in child.value.lower():
-                return True
+def _eval_const_str(node: ast.AST) -> str | None:
+    """Reconstruct static string literals across +, f-strings, and constants."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        left = _eval_const_str(node.left)
+        right = _eval_const_str(node.right)
+        if left is not None and right is not None:
+            return left + right
+        return None
+    if isinstance(node, ast.JoinedStr):
+        parts: list[str] = []
+        for value in node.values:
+            if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                parts.append(value.value)
+            elif isinstance(value, ast.FormattedValue):
+                inner = _eval_const_str(value.value)
+                parts.append(inner if inner is not None else "")
+        return "".join(parts)
+    return None
+
+
+def _is_refusal_assign(node: ast.AST) -> bool:
+    if isinstance(node, ast.Assign):
+        targets = [t.id for t in node.targets if isinstance(t, ast.Name)]
+        return bool(targets) and all(name in MODEL_REFUSAL_CONSTANTS for name in targets)
+    if isinstance(node, ast.AnnAssign):
+        return isinstance(node.target, ast.Name) and node.target.id in MODEL_REFUSAL_CONSTANTS
+    return False
+
+
+def _is_forbidden_secret_filename(name: str) -> bool:
+    """Return True for forbidden secret filenames, backup copies, and key extensions (case-insensitive)."""
+    lower = name.lower()
+    if lower in FORBIDDEN_SECRET_FILENAMES:
+        return True
+    if lower.startswith(".env.") and lower != ".env.example":
+        return True
+    if any(lower.endswith(ext) for ext in FORBIDDEN_SECRET_SUFFIXES):
+        return True
+    if lower.endswith((".pem.bak", ".key.bak")):
+        return True
+    for base in SSH_KEY_BASENAMES:
+        if (lower.startswith(base + ".") or lower.startswith(base + "_")) and not lower.endswith(".pub"):
+            return True
     return False
 
 
@@ -91,23 +138,44 @@ def _check_oracle_wake_model_guard(oracle_wake_path: Path) -> list[str]:
     except SyntaxError as exc:
         return [f"syntax error in jarvis/oracle_wake.py: {exc}"]
     errs: list[str] = []
+    allowed_ids: set[int] = set()
+    refusal_defined: set[str] = set()
+
+    # Only top-level assignments to MODEL_REFUSAL_CONSTANTS may contain "gpt-oss".
+    for stmt in tree.body:
+        if _is_refusal_assign(stmt):
+            for child in ast.walk(stmt):
+                allowed_ids.add(id(child))
+            if isinstance(stmt, ast.Assign):
+                refusal_defined.update(t.id for t in stmt.targets if isinstance(t, ast.Name))
+            elif isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name):
+                refusal_defined.add(stmt.target.id)
+
     for node in ast.walk(tree):
-        if isinstance(node, ast.Assign):
-            targets = [t.id for t in node.targets if isinstance(t, ast.Name)]
-            if targets and all(name in MODEL_REFUSAL_CONSTANTS for name in targets):
-                continue
-            if _contains_retired_model(node.value):
-                errs.append(f"retired model reference in assignment: {targets or '<expr>'}")
-        elif isinstance(node, ast.AnnAssign):
-            if isinstance(node.target, ast.Name) and node.target.id in MODEL_REFUSAL_CONSTANTS:
-                continue
-            if node.value is not None and _contains_retired_model(node.value):
-                errs.append(f"retired model reference in annotated assignment: {ast.unparse(node.target)}")
-        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            defaults = list(node.args.defaults) + [d for d in node.args.kw_defaults if d is not None]
-            for default in defaults:
-                if _contains_retired_model(default):
-                    errs.append(f"retired model default in function: {node.name}")
+        if id(node) in allowed_ids:
+            continue
+        if isinstance(node, (ast.Constant, ast.BinOp, ast.JoinedStr)):
+            text = _eval_const_str(node)
+            if text is not None and "gpt-oss" in text.lower():
+                line = getattr(node, "lineno", "?")
+                errs.append(f"retired model reference in assignment/expression at line {line}: {text!r}")
+
+    # Verify at least one refusal constant is actually referenced inside a function body.
+    used_in_fn = False
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            for child in ast.walk(node):
+                if (
+                    isinstance(child, ast.Name)
+                    and isinstance(child.ctx, ast.Load)
+                    and child.id in refusal_defined
+                ):
+                    used_in_fn = True
+                    break
+        if used_in_fn:
+            break
+    if refusal_defined and not used_in_fn:
+        errs.append("retired model refusal constants are defined but never used in any function")
     return errs
 
 
@@ -120,11 +188,15 @@ def check_governance(root: Path = ROOT) -> tuple[list[str], dict[str, int]]:
         if not target.is_file() or not target.stat().st_size:
             errors.append(f"missing: {p}")
 
-    # Validate canonical skill metadata and bijection with skills/README.md
+    # Validate canonical skill metadata (frontmatter MUST start at byte 0) and bijection with skills/README.md
     for s in SKILLS:
         p = root / "skills" / s / "SKILL.md"
         if p.is_file():
-            front = p.read_text(encoding="utf-8").split("---", 2)
+            raw_text = p.read_text(encoding="utf-8")
+            if not raw_text.startswith("---\n"):
+                errors.append(f"invalid skill metadata: {s}")
+                continue
+            front = raw_text.split("---", 2)
             if (
                 len(front) != 3
                 or f"\nname: {s}\n" not in front[1]
@@ -215,33 +287,38 @@ def check_governance(root: Path = ROOT) -> tuple[list[str], dict[str, int]]:
         if missing_rules:
             errors.append(f"missing .gitignore secret rules: {', '.join(missing_rules)}")
 
-    # Secret filename scan (excluding .git, __pycache__, var)
+    # Secret filename scan (case-insensitive, includes symlinks/broken symlinks and backup copies)
     for p in root.rglob("*"):
         if any(part in {".git", "__pycache__", "var"} for part in p.parts):
             continue
-        if p.is_file():
-            name = p.name
-            if (
-                name in FORBIDDEN_SECRET_FILENAMES
-                or (name.startswith(".env.") and name != ".env.example")
-                or p.suffix.lower() in FORBIDDEN_SECRET_SUFFIXES
-            ):
+        if p.is_file() or p.is_symlink():
+            if _is_forbidden_secret_filename(p.name):
                 errors.append(f"forbidden secret filename in tree: {p.relative_to(root)}")
 
-    # Systemd anti-Quant dependency guard (handles continuations, multi-value lists, OnFailure/OnSuccess)
-    unit = root / "deploy" / "systemd" / "jarvis-oracle.service"
-    if not unit.is_file():
+    # Systemd anti-Quant dependency guard across all units and drop-ins under deploy/systemd/
+    systemd_dir = root / "deploy" / "systemd"
+    service_main = systemd_dir / "jarvis-oracle.service"
+    if not service_main.is_file():
         errors.append("missing: deploy/systemd/jarvis-oracle.service")
-    else:
-        for line in _unfold_systemd_lines(unit.read_text(encoding="utf-8")):
-            if "=" not in line:
+    if systemd_dir.is_dir():
+        for unit in sorted(systemd_dir.rglob("*")):
+            if not unit.is_file() or unit.suffix.lower() not in SYSTEMD_SUFFIXES:
                 continue
-            key, value = line.split("=", 1)
-            key = key.strip()
-            if key in QUANT_FORBIDDEN_DIRECTIVES:
-                tokens = value.split()
-                if any(tok == QUANT_TARGET_UNIT or tok.endswith("/" + QUANT_TARGET_UNIT) for tok in tokens):
-                    errors.append(f"systemd Quant dependency forbidden: {key}={value.strip()}")
+            for line in _unfold_systemd_lines(unit.read_text(encoding="utf-8")):
+                if "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                if key in QUANT_FORBIDDEN_DIRECTIVES:
+                    tokens = value.split()
+                    if any(
+                        tok.lower().startswith("quant-") or "/quant-" in tok.lower()
+                        for tok in tokens
+                    ):
+                        errors.append(
+                            f"systemd Quant dependency forbidden: "
+                            f"{key}={value.strip()} ({unit.relative_to(root)})"
+                        )
 
     # Retired model default guard in jarvis/oracle_wake.py
     errors.extend(_check_oracle_wake_model_guard(root / "jarvis" / "oracle_wake.py"))
