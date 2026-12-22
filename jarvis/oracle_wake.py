@@ -17,7 +17,31 @@ from .pilot import Workspace,AuditedLocalBackend
 ROOT=Path(__file__).resolve().parents[1]
 STATE=Path("/var/lib/jarvis")
 WORKSPACE="synthetic-oracle-canary"
-MODEL="gpt-oss-10.2b-q4-k-m"
+RETIRED_MODELS=frozenset({"gpt-oss-10.2b-q4-k-m"})
+DEFAULT_MODEL_PORT=8080
+
+def resolve_model_config(model: str | None = None, port: int | str | None = None) -> tuple[str, int]:
+    """Require an explicit non-retired model and validated loopback port."""
+    chosen = os.environ.get("JARVIS_MODEL") if model is None else model
+    if not isinstance(chosen, str) or not chosen.strip():
+        raise Refusal("EXPLICIT_MODEL_REQUIRED")
+    chosen = chosen.strip()
+    if chosen in RETIRED_MODELS:
+        raise Refusal("HISTORICAL_MODEL_RETIRED")
+    raw_port = os.environ.get("JARVIS_MODEL_PORT") if port is None else port
+    if raw_port is None or (isinstance(raw_port, str) and not raw_port.strip()):
+        resolved_port = DEFAULT_MODEL_PORT
+    elif type(raw_port) is int:
+        resolved_port = raw_port
+    elif isinstance(raw_port, str) and re.fullmatch(r"[0-9]+", raw_port.strip()):
+        resolved_port = int(raw_port.strip())
+    else:
+        raise Refusal("INVALID_MODEL_PORT")
+    if not 1 <= resolved_port <= 65535:
+        raise Refusal("INVALID_MODEL_PORT")
+    # Reuse LocalBackend validation (MODEL regex, bounds) without making a network call.
+    LocalBackend(chosen, resolved_port, timeout=120, max_tokens=512, wall_timeout=180)
+    return chosen, resolved_port
 
 def require_target(release):
     if socket.gethostname()!="quant-p0-targer" or platform.machine()!="aarch64":
@@ -47,6 +71,8 @@ def wake(workspace,backend):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release",required=True)
+    parser.add_argument("--model")
+    parser.add_argument("--model-port")
     parser.add_argument("command",choices=("init","wake","status","stop","resume"))
     args=parser.parse_args()
     require_target(args.release)
@@ -59,7 +85,8 @@ def main():
     else:
         workspace=Workspace(WORKSPACE,base=STATE)
         if args.command=="wake":
-            result=wake(workspace,AuditedLocalBackend(LocalBackend(MODEL,8080,timeout=120,max_tokens=512,wall_timeout=180)))
+            model,port=resolve_model_config(args.model,args.model_port)
+            result=wake(workspace,AuditedLocalBackend(LocalBackend(model,port,timeout=120,max_tokens=512,wall_timeout=180)))
         else:
             with Store(workspace.db,workspace.cache) as store:
                 if args.command=="status":

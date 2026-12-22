@@ -29,7 +29,10 @@ CREATE TABLE quota(name TEXT PRIMARY KEY, remaining INTEGER NOT NULL CHECK(remai
 INSERT INTO quota VALUES('synthetic',2);
 PRAGMA user_version=1;
 """
-OPS = {"sha256", "line_count"}
+# Proven local read-only operations with zero external side effects.
+# Only these may be retried automatically after LEASE_EXPIRED (up to MAX_ATTEMPTS).
+LOCAL_READONLY_IDEMPOTENT_OPS = frozenset({"sha256", "line_count"})
+OPS = set(LOCAL_READONLY_IDEMPOTENT_OPS)
 # Separate from OPS: the legacy/general submit endpoint cannot mint this type.
 _AUTH_DOC_OP = "authorized_document_read"
 CAPS = {"local", "mac"}
@@ -528,9 +531,18 @@ class Store:
                 if self._d04_fixture_bound(row):
                     self._quarantine_d04_fixture(row)
                     continue
-                status = "BLOCK" if row["attempts"] >= MAX_ATTEMPTS else "PENDING"
-                self.db.execute("UPDATE tasks SET status=?, owner=NULL, lease_until=NULL, reason='LEASE_EXPIRED' WHERE id=?", (status, row["id"]))
-                self.event("LEASE_EXPIRED", row["id"], next=status)
+                if row["op"] in LOCAL_READONLY_IDEMPOTENT_OPS:
+                    status = "BLOCK" if row["attempts"] >= MAX_ATTEMPTS else "PENDING"
+                    self.db.execute("UPDATE tasks SET status=?, owner=NULL, lease_until=NULL, reason='LEASE_EXPIRED' WHERE id=?", (status, row["id"]))
+                    self.event("LEASE_EXPIRED", row["id"], next=status)
+                else:
+                    # Non-idempotent or unknown ops may have produced an external effect
+                    # before persisting a receipt: quarantine permanently without retry.
+                    self.db.execute(
+                        "UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, generation=generation+1, reason='EXPIRED_EFFECT_OUTCOME_UNKNOWN' WHERE id=?",
+                        (row["id"],),
+                    )
+                    self.event("LEASE_EXPIRED", row["id"], next="BLOCK", reason="EXPIRED_EFFECT_OUTCOME_UNKNOWN")
             # An interrupted or older candidate may have already reaped a bound
             # row back to PENDING. Quarantine it before it can be selected again.
             pending_bound = self.db.execute(
