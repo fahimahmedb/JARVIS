@@ -60,6 +60,18 @@ class NativeDouble:
     def deregister(self, name, scope=None):
         del self.entries[(scope or self.scope, name)]
 
+    def restore_registration(self, name, *, current, previous, scope=None):
+        # Single-threaded fixture only: model the scoped identity-CAS contract.
+        # This is not a native registry, lock, or admission.
+        key = (scope or self.scope, name)
+        if self.entries.get(key) is not current:
+            return False
+        if previous is None:
+            self.entries.pop(key, None)
+        else:
+            self.entries[key] = previous
+        return True
+
 
 class ProjectionTests(unittest.TestCase):
     def setUp(self):
@@ -79,6 +91,24 @@ class ProjectionTests(unittest.TestCase):
 
     def entry(self):
         return self.native.snapshot_registration(TOOL_NAME, scope=self.scope)
+
+    def test_missing_cas_refuses_before_registration(self):
+        self.native.restore_registration = None
+        with self.assertRaisesRegex(Refusal, "^NATIVE_DOCUMENT_CAS_UNAVAILABLE$"):
+            with self.bind(reader=self.memory.read_document):
+                self.fail("unexpected registration")
+        self.assertEqual(self.native.entries, {})
+
+    def test_double_cas_requires_exact_entry_identity(self):
+        self.native.register(name="fixture", scope=self.scope, toolset="fixture")
+        entry = self.native.snapshot_registration("fixture", scope=self.scope)
+        other = SimpleNamespace(**vars(entry))
+        self.assertFalse(self.native.restore_registration(
+            "fixture", current=other, previous=None, scope=self.scope))
+        self.assertIs(self.native.snapshot_registration("fixture", scope=self.scope), entry)
+        self.assertTrue(self.native.restore_registration(
+            "fixture", current=entry, previous=None, scope=self.scope))
+        self.assertIsNone(self.native.snapshot_registration("fixture", scope=self.scope))
 
     def test_legacy_reader_pages_find_and_find_many(self):
         with self.bind(reader=self.memory.read_document):

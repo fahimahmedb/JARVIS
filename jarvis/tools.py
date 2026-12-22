@@ -69,14 +69,17 @@ class ToolBroker:
         if tool==DOCUMENT_TOOL:
             result=self._document_page(project,catalog[project],args)
         elif tool.startswith("git.") or tool=="python.syntax":
-            snap=GitMemory(self.workspace.repos,catalog[project],project).snapshot()
+            name,commit=None,None
+            if tool!="git.manifest":
+                name,commit=args["name"],args["commit"]
+                if not isinstance(name,str) or not SAFE_NAME.fullmatch(name) or not isinstance(commit,str) or not HEX40.fullmatch(commit):
+                    raise Refusal("SOURCE_SCOPE_OR_HEAD_MISMATCH")
+            memory=GitMemory(self.workspace.repos,catalog[project],project)
+            snap=memory.snapshot() if commit is None else memory.snapshot(expected_commit=commit)
             base={"commit":snap.commit,"manifest_blob":snap.manifest_blob}
             if tool=="git.manifest":
                 result={**base,"tasks":[{"contract":s.spec,"source_blob":s.blob} for s in snap.tasks]}
             else:
-                name,commit=args["name"],args["commit"]
-                if not isinstance(name,str) or not SAFE_NAME.fullmatch(name) or not isinstance(commit,str) or not HEX40.fullmatch(commit) or commit!=snap.commit:
-                    raise Refusal("SOURCE_SCOPE_OR_HEAD_MISMATCH")
                 source=next((s for s in snap.tasks if s.spec["name"]==name),None)
                 if source is None or len(source.data)>16384:
                     raise Refusal("SOURCE_NOT_DECLARED_OR_TOO_LARGE")
