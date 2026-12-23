@@ -92,6 +92,21 @@ class DecisionEvidenceTests(unittest.TestCase):
         self.assertNotIn('Aller de l’avant',reply)
         self.assertEqual(e['recommendation_status'],'WITHHELD')
 
+    def test_unknowns_describe_the_case_without_project_wide_absence(self):
+        nofacts = {'observed_facts':[], 'recommendation':'', 'unknowns':['Cette preuve est absente du dépôt.'], 'risks':[]}
+        v = pm.verify_synthesis(nofacts, [], '')
+        e = pm._decision_evidence(nofacts, v, [], 'Quel feu vert [99] ?')
+        self.assertIn('Quel feu vert [99] ?', ' '.join(e['unknowns']))
+        answer = pm._render_answer('formation',self.reader.commit,nofacts,v,[],e)
+        self.assertNotIn('[99]',answer)
+        self.assertNotIn('Cette preuve est absente du dépôt.',answer)
+        matched = dict(nofacts,observed_facts=[{'claim':'Non admis : orange.','citations':[1]}],
+                       unknowns=['Cette preuve est absente du dépôt.', 'Quel accord reste à obtenir ?'])
+        v = pm.verify_synthesis(matched, [self.src], '')
+        e = pm._decision_evidence(matched,v,[],'')
+        self.assertIn('Quel accord reste à obtenir ?', ' '.join(e['unknowns']))
+        self.assertNotIn('Cette preuve est absente du dépôt.', ' '.join(e['unknowns']))
+
     def test_opposed_exact_statements_are_only_attributions_and_abstention_is_possible(self):
         a,b = ({**self.src,'text':'Choix A.'},{**self.src,'text':'Refus du choix A.'})
         v,e,reply = self.verify([{'claim':a['text'],'citations':[1]},{'claim':b['text'],'citations':[2]}],

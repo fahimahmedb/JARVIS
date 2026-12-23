@@ -249,6 +249,7 @@ class ReadOnlyGitProject:
     def _git(self, *args: str, timeout: int = 8) -> bytes:
         cmd = [
             "/usr/bin/git",
+            "--no-replace-objects",
             "-c",
             "protocol.allow=never",
             "-c",
@@ -1091,7 +1092,7 @@ def verify_synthesis(synthesis: dict, sources: list[dict], question: str) -> dic
     }
 
 
-def _decision_evidence(synthesis, verification, tool_trace):
+def _decision_evidence(synthesis, verification, tool_trace, question=""):
     verdict = verification["verdict"]
     searches = [s["coverage"] for s in tool_trace if s.get("action") == "search" and s.get("coverage")]
     claims = verification.get("claims", [])
@@ -1102,6 +1103,14 @@ def _decision_evidence(synthesis, verification, tool_trace):
     unknowns = ["La véracité des pièces, l'état en service et la pertinence métier ne sont pas établis par la concordance textuelle."]
     if not searches or any(s["partial"] for s in searches):
         unknowns.append("L'absence d'une information dans le dépôt entier n'est pas établie.")
+    if verdict != MATCHED and question:
+        unknowns.append("Réponse non établie à la question posée : « " + question + " »")
+    # Only open questions are relayed as case-specific unknowns. Do not copy model
+    # assertions of whole-project absence into the response or evidence contract.
+    if verdict == MATCHED:
+        for item in synthesis["unknowns"]:
+            if item.strip().endswith("?"):
+                unknowns.append("Question ouverte proposée par le modèle : " + item)
     return {"version":1, "scope":EVIDENCE_SCOPE, "claims":claims, "unknowns":unknowns,
             "recommendation_status": "MODEL_INFERENCE_NOT_VERIFIED" if show else "WITHHELD",
             "recommendation_sources":deps if show else [], "searches": searches}
@@ -1131,9 +1140,8 @@ def _render_answer(project, commit, synthesis, verification, sources, evidence):
             lines.append("Recommandation proposée par le modèle, non vérifiée : " + synthesis["recommendation"])
         else:
             lines.append("Recommandation non émise : aucun lien explicite avec les faits cités.")
-        lines += ["Question restant ouverte selon le modèle : " + _plain(x) for x in synthesis["unknowns"] if isinstance(x,str)]
         lines += ["Risque à examiner selon le modèle : " + _plain(x) for x in synthesis["risks"] if isinstance(x,str)]
-    lines += ["Limite : " + x for x in evidence["unknowns"]]
+    lines += ["Limite : " + _plain(x) for x in evidence["unknowns"]]
     return "\n".join(lines)
 
 
@@ -1447,6 +1455,7 @@ def execute_turn(
                 "Numérote les références dans recommendation ([1], etc.) en reliant ton conseil aux lignes citées. "
                 "Si elles se contredisent, signale le désaccord et abstiens-toi (observed_facts vide). "
                 "Une source peut se tromper ; une recherche littérale même complète ne prouve pas une absence sémantique. "
+                "Formule unknowns comme des questions sans réponse, pas des affirmations. "
                 "Distingue contenu des pièces, unknowns (UNKNOWN), "
                 "risks et recommendation (sans jamais violer 0 EUR, STOP ni la non-réactivation Quant)."
             )
@@ -1480,7 +1489,7 @@ def execute_turn(
 
         assert_live()
         docs_records = [_source_doc_record(pid, s) for s in sources]
-        evidence = _decision_evidence(synthesis, verification, tool_trace)
+        evidence = _decision_evidence(synthesis, verification, tool_trace, question)
         answer = _render_answer(pid, reader.commit, synthesis, verification, sources, evidence)
 
         # Phase 3: Commit P0 Store terminal state.
