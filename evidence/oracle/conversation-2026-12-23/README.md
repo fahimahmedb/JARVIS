@@ -1,0 +1,24 @@
+# JARVIS en service sur Oracle ARM · 23 décembre 2026
+
+Le premier chat JARVIS reliant Oracle, Mac et iPhone fonctionne avec Qwen 3.5 4B et le stockage natif d’Hermes. Le service tourne indépendamment de ChatGPT et de Dott. Le Mac accède au chat par tunnel SSH local et l’iPhone par HTTPS privé sur Tailscale.
+
+Un client a soumis une question portant sur une note jointe, puis fermé la connexion. Qwen a répondu « Le carnet est turquoise [1]. » en 14,174 s. Un second client a retrouvé la réponse, la citation et le reçu complet. Le même identifiant de demande a été soumis à nouveau et le compteur est resté à une inférence. Le Mac a relu une réponse identique avant et après le redémarrage du service. Fahim a confirmé la lecture de la réponse et du reçu sur Safari iPhone. La demande de recette a été créée par le test HTTP sur Oracle.
+
+[Reçu de l’inférence](receipt.json)
+
+Les deux unités systemd utilisateur sont actives. Huit contrôles de régression sont passés sur ARM, dont la révocation, la déduplication, la reprise après interruption et le refus d’un mauvais domaine. Les protections J1 restent applicables.
+
+Archive de livraison conservée dans le workspace, sur le Mac et sur Oracle. SHA-256 `865d27cadecadd7e8daf20b6bb7b395c4a8239819ba2bc38ce26a4359ec9f351`. Le profil initial a une fenêtre de sept jours, renouvelable. Les preuves ci-dessus portent sur le chat reconstruit. Les outils de projet et la qualification de l’agent Hermes complet restent ouverts.
+
+## Qualification par jalon
+
+| Jalon | Preuve acquise | Critère encore ouvert |
+|---|---|---|
+| M01 | Modèle et moteur vérifiés, inférence réelle, service ARM persistant | Frontière utile qualité–ressources, restauration et endurance |
+| M02 | Qwen est consommé par le chat avec pièces et références | Corpus BA indépendant, comparaison et choix justifié du runtime |
+| M03 | Conversation persistante, relecture après redémarrage, zéro renvoi pour le même identifiant | Ordonnanceur autonome de projets, baux et délégation en conditions réelles |
+| M04 | Question sur une pièce jointe avec référence liée à la révision | Mission réelle JARVIS en lecture seule sur SHA exact et référence indépendante |
+| M05 | Accès authentifié privé, relecture Mac et Safari iPhone, reçu complet | Mission de pilotage sur iPhone, STOP et reprise qualifiés en recette OWNER |
+| M06 | Reçu primaire et tests de non-régression | Recette multi-projets, restauration, endurance 24 h, 7 j et 30 j, compétence sur tâches inédites |
+
+Critères de sortie canoniques dans [ROADMAP.md](../../../ROADMAP.md). Préserver le budget de 0 EUR additionnel, la confidentialité et les limites d’autorité.

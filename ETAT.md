@@ -1,4 +1,8 @@
 # Etat canonique JARVIS
+
+## Jalon réel du 23 décembre 2026 — chat JARVIS sur Oracle et lecture Mac–iPhone
+
+**Service de recette actif.** Qwen 3.5 4B a produit une réponse citée en 14,174 s. Le reçu a été relu sur Mac après redémarrage et sur Safari iPhone, avec une seule inférence. [Preuve primaire et critères restants M01–M06](evidence/oracle/conversation-2026-12-23/README.md).
 **Organisation active — décision OWNER 13 décembre 2026 :** un rôle = un chat = un jalon M01–M06. Aucun coordinateur, assistant ou autre poste intermédiaire de développement. Chaque responsable actualise son périmètre directement et poursuit le DEV fonctionnel sans validation de routine. Les mentions anciennes de rôles, réceptions et blocages purement organisationnels ci-dessous sont historiques et supersédées ; les blocages matériels, protections et preuves de qualification restent distincts. Voir MANDAT.md, AGENTS.md et roles/README.md.
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
