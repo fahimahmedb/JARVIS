@@ -223,13 +223,13 @@ class P0MissionsTests(unittest.TestCase):
             synth = {
                 "observed_facts": [
                     {
-                        "claim": "M05 dispose déjà d'une preuve Safari iPhone, tandis que M06 reste ouvert (endurance 24 h, 7 j et 30 j à observer).",
+                        "claim": "| M05 | Accès authentifié privé, relecture Mac et Safari iPhone, reçu complet | STOP et reprise sur iPhone |",
                         "citations": [1],
                     }
                 ],
                 "unknowns": ["État systemd live d'Oracle non présent dans ce dépôt Git."],
                 "risks": ["Clôturer M06 avant la recette OWNER serait contraire au canon."],
-                "recommendation": "Maintenir M06 ouvert et exécuter la qualification ARM.",
+                "recommendation": "Prévoir la qualification ARM avant toute extension [1].",
             }
             return json.dumps(synth), {"prompt_tokens": 40, "completion_tokens": 25, "total_tokens": 65}, self._model_identity()
 
@@ -283,7 +283,7 @@ class P0MissionsTests(unittest.TestCase):
             self.assertEqual(len(data["turns"]), 1)
             turn = data["turns"][0]
             self.assertEqual(turn["status"], "done")
-            self.assertEqual(turn["mission"]["verdict"], "VERIFIED")
+            self.assertEqual(turn["mission"]["verdict"], "SOURCE_EXCERPTS_MATCHED")
             self.assertEqual(turn["mission"]["p0_status"], "DONE_VERIFIED")
             self.assertEqual(turn["mission"]["commit"], self.commit_a)
             self.assertEqual(turn["mission"]["tool_steps"], 4)
@@ -291,6 +291,11 @@ class P0MissionsTests(unittest.TestCase):
             self.assertEqual(turn["receipt"]["model_calls"], 5)
             self.assertEqual(turn["receipt"]["usage"]["total_tokens"], 132)
             self.assertEqual(len(turn["receipt"]["citations"]), 1)
+            ev = turn["receipt"]["decision_evidence"]
+            self.assertEqual(ev["recommendation_status"], "MODEL_INFERENCE_NOT_VERIFIED")
+            self.assertEqual(ev["claims"][0]["witnesses"][0]["line"], 2)
+            self.assertEqual(ev["searches"][0]["commit"], self.commit_a)
+            self.assertTrue(ev["searches"][0]["partial"])
             self.assertEqual(turn["receipt"]["verified_sources"][0]["start_line"], 1)
             self.assertEqual(turn["receipt"]["verified_sources"][0]["end_line"], 3)
             self.assertGreaterEqual(calls[-1][1], 700)
@@ -308,6 +313,46 @@ class P0MissionsTests(unittest.TestCase):
             self.assertEqual(len(calls), 5)
         finally:
             self._stop_server(srv2, th2)
+
+    def test_original_git_line_persisted_in_existing_chat_with_no_inference_on_read(self):
+        # Same chat/worker/Hermes/P0 path as the HTTP adapter, without network.
+        import unittest.mock
+        src = pm.ReadOnlyGitProject(self.repo_a, "jarvis", self.commit_a).read("MANDAT.md", 2, 1)
+        answers = iter([_step_json("read", path="MANDAT.md", start_line=2, max_lines=1),
+                        _step_json("finalize"),
+                        json.dumps({"observed_facts":[{"claim":src["text"],"citations":[1]}],
+                                    "recommendation":"Conserver cette borne [1].","unknowns":[],"risks":[]})])
+        calls = unittest.mock.Mock(side_effect=lambda *a, **k: (next(answers), {}, self._model_identity()))
+        chat.generate = calls
+        tokens = []
+        for _ in range(2):
+            pair = io.StringIO()
+            with contextlib.redirect_stdout(pair):
+                chat.admin("pair")
+            with chat.tx() as db:
+                tokens.append(chat.login(db, pair.getvalue().strip()))
+        cid, tid = secrets.token_hex(16), secrets.token_hex(16)
+        with chat.tx() as db:
+            chat.submit(db, chat.authorize(db, tokens[0]), {"cid":cid, "tid":tid,
+                        "question":f"/mission jarvis@{self.commit_a} Quel budget ?", "docs":[]})
+        self.assertTrue(chat.process())
+        before = calls.call_count
+        with chat.tx() as db:
+            a = chat.display(db,chat.authorize(db,tokens[0]),cid)
+            b = chat.display(db,chat.authorize(db,tokens[1]),cid)
+        self.assertEqual(calls.call_count,before)
+        self.assertEqual(before,3)
+        self.assertEqual(a,b)
+        turn, = b["turns"]
+        r = turn["receipt"]
+        self.assertEqual(r["mission_commit"], self.commit_a)
+        self.assertEqual(r["verified_sources"][0]["slice_sha256"],src["slice_sha256"])
+        w = r["decision_evidence"]["claims"][0]["witnesses"][0]
+        self.assertEqual((w["line"],w["start_byte"],w["end_byte"]), (2,src["start_byte"],src["end_byte"]))
+        self.assertEqual(turn["mission"]["verdict"],"SOURCE_EXCERPTS_MATCHED")
+        self.assertEqual(r["decision_evidence"]["recommendation_status"], "MODEL_INFERENCE_NOT_VERIFIED")
+        self.assertIn("non vérifiée",turn["answer"])
+        self.assertEqual(r["citations"][0]["sha256"],src["slice_sha256"])
 
     def test_cp1_verifier_blocks_hallucinations_and_contradictions(self):
         cases = [
@@ -535,7 +580,7 @@ class P0MissionsTests(unittest.TestCase):
                 if len(calls) == 2:
                     return _step_json("finalize", reason="ok"), {}, self._model_identity()
                 return json.dumps({
-                    "observed_facts": [{"claim": "Budget additionnel 0 EUR.", "citations": [1]}],
+                    "observed_facts": [{"claim": "Budget additionnel : 0 EUR.", "citations": [1]}],
                     "unknowns": [],
                     "risks": [],
                     "recommendation": "Conserver 0 EUR.",

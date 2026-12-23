@@ -19,6 +19,16 @@ MAX_TOOL_CALLS = 6
 MAX_BLOBS = 6
 MAX_CONTEXT_BYTES = 18000
 MAX_BLOB_BYTES = 262144
+# Larger *named* canonical record only; no widening of ordinary project files.
+MAX_STATE_BYTES = 2 * 1024 * 1024
+MATCHED = "SOURCE_EXCERPTS_MATCHED"
+EVIDENCE_SCOPE = "Présence textuelle dans les extraits cités, pas vérité du projet."
+MAX_FACT_BYTES = 2400
+
+
+def _blob_limit(path: str) -> int:
+    return MAX_STATE_BYTES if path == "ETAT.md" else MAX_BLOB_BYTES
+
 MAX_TREE_ENTRIES = 120
 MAX_READ_LINES = 80
 MAX_SEARCH_HITS = 20
@@ -313,7 +323,7 @@ class ReadOnlyGitProject:
                 or mode not in ("100644", "100755")
                 or not is_safe_git_path(path)
                 or size is None
-                or size > MAX_BLOB_BYTES
+                or size > _blob_limit(path)
             ):
                 excluded += 1
                 continue
@@ -348,10 +358,10 @@ class ReadOnlyGitProject:
         if not HEX40_RE.fullmatch(oid):
             raise MissionRefusal("Identifiant de blob invalide.")
         size_raw = self._git("cat-file", "-s", oid).decode("ascii").strip()
-        if not size_raw.isdigit() or int(size_raw) > MAX_BLOB_BYTES:
+        if not size_raw.isdigit() or int(size_raw) > _blob_limit(path):
             raise MissionRefusal("Blob trop volumineux.")
         data = self._git("cat-file", "blob", oid)
-        if len(data) > MAX_BLOB_BYTES or b"\x00" in data:
+        if len(data) != int(size_raw) or b"\x00" in data:
             raise MissionRefusal("Blob binaire ou hors limite refusé.")
         try:
             text = data.decode("utf-8", errors="strict")
@@ -378,6 +388,19 @@ class ReadOnlyGitProject:
         end_idx = min(total_lines, start_idx + max_lines)
         start_byte = sum(len(part) + 1 for part in raw_lines[:start_idx])
         selected = raw_lines[start_idx:end_idx]
+        # Only complete LF lines; byte offsets and quoted text always agree.
+        budget = MAX_CONTEXT_BYTES
+        keep = 0
+        for line in selected:
+            cost = len(line) + int(keep != 0)
+            if cost > budget:
+                break
+            keep += 1
+            budget -= cost
+        if not keep:
+            raise MissionRefusal("Première ligne au-delà du budget de lecture UTF-8.")
+        selected = selected[:keep]
+        end_idx = start_idx + keep
         slice_bytes = b"\n".join(selected)
         end_byte = start_byte + len(slice_bytes)
         slice_text = slice_bytes.decode("utf-8", errors="strict")
@@ -405,7 +428,7 @@ class ReadOnlyGitProject:
         listing = self.tree(prefix)
         query_folded = query.lower()
         hits = []
-        scanned = 0
+        scanned = completed = unreadable = 0
         for entry in listing["entries"][:MAX_SEARCH_FILES]:
             if len(hits) >= MAX_SEARCH_HITS:
                 break
@@ -413,6 +436,7 @@ class ReadOnlyGitProject:
             try:
                 oid, raw_bytes, _ = self._read_verified_blob(path)
             except MissionRefusal:
+                unreadable += 1
                 continue
             scanned += 1
             blob_sha256 = digest(raw_bytes)
@@ -428,7 +452,8 @@ class ReadOnlyGitProject:
                 pos = line_text.lower().find(query_folded)
                 if pos == -1:
                     continue
-                excerpt = line_text[:280]
+                # Center snippet on the match; offsets still describe the full LF line.
+                excerpt = line_text[max(0, pos - 80):pos + 200]
                 hits.append(
                     {
                         "path": path,
@@ -443,6 +468,29 @@ class ReadOnlyGitProject:
                 )
                 if len(hits) >= MAX_SEARCH_HITS:
                     break
+            else:
+                completed += 1
+        reasons = []
+        if listing["truncated"]:
+            reasons.append("TREE_LIMIT")
+        if len(listing["entries"]) > MAX_SEARCH_FILES:
+            reasons.append("FILE_LIMIT")
+        if listing["excluded"]:
+            reasons.append("PATH_TYPE_OR_SIZE_EXCLUDED")
+        if unreadable:
+            reasons.append("UNREADABLE_OR_NON_TEXT")
+        if len(hits) > 10:
+            reasons.append("MODEL_RESULT_LIMIT")
+        if len(hits) >= MAX_SEARCH_HITS:
+            reasons.append("HIT_LIMIT")
+        coverage = {
+            "scope": "literal_line_search_at_commit", "commit": self.commit, "prefix": prefix,
+            "query": query, "total_admissible": listing["total_admissible"],
+            "excluded_entries": listing["excluded"], "scanned_files": scanned,
+            "fully_scanned_files": completed, "unreadable_entries": unreadable,
+            "hits_returned": len(hits), "hits_shown_to_model": min(len(hits), 10),
+            "partial": bool(reasons), "limits": reasons,
+        }
         return {
             "tool": "search",
             "commit": self.commit,
@@ -450,7 +498,8 @@ class ReadOnlyGitProject:
             "prefix": prefix,
             "scanned_files": scanned,
             "hits": hits,
-            "truncated": len(hits) >= MAX_SEARCH_HITS,
+            "truncated": bool(reasons),
+            "coverage": coverage,
         }
 
 
@@ -691,12 +740,32 @@ def _source_table_rows(sources: list[dict]) -> list[tuple[str, str, str]]:
     return rows
 
 
+def _plain(text):
+    # Only application-generated [n] markers bind a source in chat.process().
+    return CITE_RE.sub(lambda m: "〔" + m.group(1) + "〕", text)
+
+
+def _line_witness(source, number, claim):
+    """Match a whole LF-delimited line, never a substring stripped of its negation."""
+    if not claim.strip() or len(claim.encode("utf-8")) > MAX_FACT_BYTES or "\n" in claim:
+        return None
+    cursor = source["start_byte"]
+    for offset, line in enumerate(source["text"].split("\n")):
+        size = len(line.encode("utf-8"))
+        if line == claim:
+            return {"source_number": number, "line": source["start_line"] + offset,
+                    "start_byte": cursor, "end_byte": cursor + size}
+        cursor += size + 1
+    return None
+
+
 def verify_synthesis(synthesis: dict, sources: list[dict], question: str) -> dict:
     issues: list[dict] = []
     checked_rules = [
         "schema",
         "citations",
         "identifiers",
+        "exact_whole_line_per_citation",
         "quant_guard",
         "zero_cost_guard",
         "endurance_guard",
@@ -709,6 +778,7 @@ def verify_synthesis(synthesis: dict, sources: list[dict], question: str) -> dic
         or type(synthesis["observed_facts"]) is not list
         or type(synthesis["unknowns"]) is not list
         or type(synthesis["risks"]) is not list
+        or not all(isinstance(item, str) for item in synthesis["unknowns"] + synthesis["risks"])
         or type(synthesis["recommendation"]) is not str
     ):
         return {
@@ -727,17 +797,10 @@ def verify_synthesis(synthesis: dict, sources: list[dict], question: str) -> dic
 
     all_source_text = "\n".join(s["text"] for s in sources)
     all_source_folded = _fold(all_source_text)
-    known_hashes = [
-        s[key].lower()
-        for s in sources
-        for key in ("commit", "blob_oid", "blob_sha256", "slice_sha256")
-        if s.get(key)
-    ]
-
     # 1. Check inline [n] citations across all fields.
     def check_inline_cites(text: str, field_name: str) -> None:
         for num_str in CITE_RE.findall(text):
-            num = int(num_str)
+            num = int(num_str) if len(num_str) < 6 else k + 1
             if not 1 <= num <= k:
                 issues.append(
                     {
@@ -748,6 +811,7 @@ def verify_synthesis(synthesis: dict, sources: list[dict], question: str) -> dic
                 )
 
     table_rows = _source_table_rows(sources)
+    established = []
 
     for idx, fact in enumerate(synthesis["observed_facts"]):
         if (
@@ -776,11 +840,20 @@ def verify_synthesis(synthesis: dict, sources: list[dict], question: str) -> dic
                 }
             )
             continue
-        check_inline_cites(claim, f"observed_facts[{idx}]")
+        # In a verbatim quotation [n] is document data, not a chat citation.
+        witnesses = [_line_witness(sources[c - 1], c, claim) for c in sorted(set(cites))]
+        if any(w is None for w in witnesses):
+            check_inline_cites(claim, f"observed_facts[{idx}]")
+            issues.append({"code": "CLAIM_NOT_IN_CITED_EXCERPT", "field": f"observed_facts[{idx}]",
+                           "detail": "La présence d'une citation ne suffit pas : la ligne complète n'est pas présente dans chacun des extraits indiqués."})
+        else:
+            established.append({"text": claim, "witnesses": witnesses})
 
         cited_text = "\n".join(sources[c - 1]["text"] for c in cites)
-        grounding_corpus = question + "\n" + cited_text
-        grounding_folded = _fold(grounding_corpus)
+        grounding_corpus = cited_text
+        known_hashes = [sources[c-1][key].lower() for c in cites
+                        for key in ("commit", "blob_oid", "blob_sha256", "slice_sha256")
+                        if sources[c-1].get(key)]
         claim_folded = _fold(claim)
 
         # 2. Check technical identifiers (SHAs and M/L/F/INT tokens).
@@ -916,70 +989,56 @@ def verify_synthesis(synthesis: dict, sources: list[dict], question: str) -> dic
             "checked_rules": checked_rules,
         }
     return {
-        "verdict": "VERIFIED",
+        "verdict": MATCHED,
+        "claims": established,
         "issues": [],
         "checked_rules": checked_rules,
     }
 
 
-def _render_answer(
-    project: str,
-    commit: str,
-    synthesis: dict,
-    verification: dict,
-    sources: list[dict],
-) -> str:
+def _decision_evidence(synthesis, verification, tool_trace):
     verdict = verification["verdict"]
-    lines = [f"Mission Git lecture seule · {project}@{commit[:12]} · Vérification : {verdict}"]
+    searches = [s["coverage"] for s in tool_trace if s.get("action") == "search" and s.get("coverage")]
+    claims = verification.get("claims", [])
+    used = {w["source_number"] for c in claims for w in c["witnesses"]}
+    rec = synthesis.get("recommendation", "") if isinstance(synthesis, dict) else ""
+    deps = sorted({int(x) for x in CITE_RE.findall(rec) if len(x) < 6}) if isinstance(rec,str) else []
+    show = bool(verdict == MATCHED and deps and set(deps) <= used)
+    unknowns = ["La véracité des pièces, l'état en service et la pertinence métier ne sont pas établis par la concordance textuelle."]
+    if not searches or any(s["partial"] for s in searches):
+        unknowns.append("L'absence d'une information dans le dépôt entier n'est pas établie.")
+    return {"version":1, "scope":EVIDENCE_SCOPE, "claims":claims, "unknowns":unknowns,
+            "recommendation_status": "MODEL_INFERENCE_NOT_VERIFIED" if show else "WITHHELD",
+            "recommendation_sources":deps if show else [], "searches": searches}
+
+
+def _render_answer(project, commit, synthesis, verification, sources, evidence):
+    verdict = verification["verdict"]
+    lines = [f"Mission Git en lecture seule · {project}@{commit}", EVIDENCE_SCOPE]
+    for s in evidence["searches"]:
+        status = "partielle" if s["partial"] else "complète pour cette recherche littérale dans ce périmètre"
+        lines.append(f"Recherche « {_plain(s['query'])} » ({_plain(s['prefix']) or '/'}), {status} : "
+                     f"{s['fully_scanned_files']}/{s['total_admissible']} fichiers admissibles entièrement parcourus ; "
+                     f"{s['excluded_entries']} entrées exclues, {s['hits_shown_to_model']}/{s['hits_returned']} résultats montrés au modèle.")
+    if not evidence["searches"]:
+        lines.append("Aucune recherche achevée ; seuls les extraits explicitement lus sont pris en compte.")
     if verdict == "REJECTED_BY_VERIFIER":
-        lines.append("")
-        lines.append("Le vérificateur indépendant a bloqué cette synthèse :")
-        for issue in verification["issues"]:
-            field_lbl = CITE_RE.sub(r"#\1", str(issue.get("field", "global")))
-            detail_txt = CITE_RE.sub(r"réf. \1", str(issue["detail"]))
-            lines.append(f"- {issue['code']} ({field_lbl}) : {detail_txt}")
-        lines.append("")
-        lines.append("Aucune affirmation contredite n’est présentée comme vérifiée.")
-        if sources:
-            lines.append("Sources authentifiées consultées :")
-            for i, s in enumerate(sources, 1):
-                lines.append(
-                    f"- [{i}] {s['path']}@{s['commit'][:12]}#L{s['start_line']}-L{s['end_line']}"
-                )
-        return "\n".join(lines)
-
-    if verdict == "ABSTAIN_INSUFFICIENT_EVIDENCE":
-        lines.append("")
-        lines.append(
-            "ABSTAIN_INSUFFICIENT_EVIDENCE : preuves insuffisantes dans le dépôt au commit épinglé "
-            "pour établir des faits vérifiés."
-        )
-        if synthesis.get("unknowns"):
-            lines.append("Inconnues :")
-            for item in synthesis["unknowns"]:
-                lines.append(f"- {item}")
-        if synthesis.get("recommendation"):
-            lines.append(f"Recommandation : {synthesis['recommendation']}")
-        return "\n".join(lines)
-
-    lines.append("")
-    lines.append("Faits observés (sourcés) :")
-    for fact in synthesis["observed_facts"]:
-        cites = " ".join(f"[{c}]" for c in sorted(set(fact["citations"])))
-        lines.append(f"- {fact['claim']} {cites}")
-    if synthesis["unknowns"]:
-        lines.append("")
-        lines.append("Inconnues (UNKNOWN) :")
-        for item in synthesis["unknowns"]:
-            lines.append(f"- {item}")
-    if synthesis["risks"]:
-        lines.append("")
-        lines.append("Risques et arbitrages :")
-        for item in synthesis["risks"]:
-            lines.append(f"- {item}")
-    if synthesis["recommendation"]:
-        lines.append("")
-        lines.append(f"Recommandation : {synthesis['recommendation']}")
+        lines.append("Synthèse écartée. Aucune recommandation émise.")
+        lines.extend(f"- {i['code']} : {_plain(i['detail'])}" for i in verification["issues"])
+    elif verdict == "ABSTAIN_INSUFFICIENT_EVIDENCE":
+        lines.append("Abstention : les extraits consultés ne suffisent pas pour répondre.")
+    else:
+        lines.append("Ce que les pièces indiquent, mot pour mot :")
+        for claim in evidence["claims"]:
+            refs = " ".join(f"[{w['source_number']}] L{w['line']}" for w in claim["witnesses"])
+            lines.append(f"- « {_plain(claim['text'])} » {refs}")
+        if evidence["recommendation_status"] == "MODEL_INFERENCE_NOT_VERIFIED":
+            lines.append("Recommandation proposée par le modèle, non vérifiée : " + synthesis["recommendation"])
+        else:
+            lines.append("Recommandation non émise : aucun lien explicite avec les faits cités.")
+        lines += ["Question restant ouverte selon le modèle : " + _plain(x) for x in synthesis["unknowns"] if isinstance(x,str)]
+        lines += ["Risque à examiner selon le modèle : " + _plain(x) for x in synthesis["risks"] if isinstance(x,str)]
+    lines += ["Limite : " + x for x in evidence["unknowns"]]
     return "\n".join(lines)
 
 
@@ -1133,6 +1192,7 @@ def execute_turn(
             "Tu es JARVIS en investigation Git STRICTEMENT LECTURE SEULE sur le commit "
             f"{reader.commit} du projet {pid}. Choisis exactement une action JSON par étape : "
             "tree, search, read, finalize ou abstain. Budget limité. "
+            "ETAT.md est lisible par tranches. search est littérale et sa couverture peut être partielle. "
             "N'invente aucun contenu : utilise read pour authentifier les extraits avant finalize."
         )
         observations_summary: list[dict] = []
@@ -1220,6 +1280,7 @@ def execute_turn(
                             "action": "search",
                             "query": res["query"],
                             "hits": res["hits"][:10],
+                            "coverage": res["coverage"],
                         }
                     )
                     tool_trace.append(
@@ -1229,6 +1290,7 @@ def execute_turn(
                             "query": res["query"],
                             "prefix": res["prefix"],
                             "hit_count": len(res["hits"]),
+                            "coverage": res["coverage"],
                             "scanned_files": res["scanned_files"],
                             "status": "ok",
                         }
@@ -1307,7 +1369,11 @@ def execute_turn(
             synth_system = (
                 "Tu es JARVIS, directeur technique senior. Synthétise uniquement à partir "
                 "des sources authentifiées [1]..[N] ci-dessous. Chaque fait de observed_facts "
-                "doit citer les indices entiers exacts. Distingue faits prouvés, unknowns (UNKNOWN), "
+                "doit recopier une ligne ENTIÈRE exacte (pas de paraphrase), présente dans chacun des extraits cités. "
+                "Numérote les références dans recommendation ([1], etc.) en reliant ton conseil aux lignes citées. "
+                "Si elles se contredisent, signale le désaccord et abstiens-toi (observed_facts vide). "
+                "Une source peut se tromper ; une recherche littérale même complète ne prouve pas une absence sémantique. "
+                "Distingue contenu des pièces, unknowns (UNKNOWN), "
                 "risks et recommendation (sans jamais violer 0 EUR, STOP ni la non-réactivation Quant)."
             )
             sources_payload = {
@@ -1323,7 +1389,7 @@ def execute_turn(
                 {"role": "system", "content": synth_system},
                 {
                     "role": "user",
-                    "content": canonical({"question": question, "sources": sources_payload}),
+                    "content": canonical({"question": question, "sources": sources_payload, "searches": [x["coverage"] for x in tool_trace if "coverage" in x]}),
                 },
             ]
             messages_log.extend(synth_messages)
@@ -1340,12 +1406,13 @@ def execute_turn(
 
         assert_live()
         docs_records = [_source_doc_record(pid, s) for s in sources]
-        answer = _render_answer(pid, reader.commit, synthesis, verification, sources)
+        evidence = _decision_evidence(synthesis, verification, tool_trace)
+        answer = _render_answer(pid, reader.commit, synthesis, verification, sources, evidence)
 
         # Phase 3: Commit P0 Store terminal state.
         p0_status = "BLOCK"
         p0_receipt_sha256: str | None = None
-        if verification["verdict"] in ("VERIFIED", "ABSTAIN_INSUFFICIENT_EVIDENCE"):
+        if verification["verdict"] in (MATCHED, "ABSTAIN_INSUFFICIENT_EVIDENCE"):
             actual = observe(fixtures, "sha256", fixture_name)
             term = store.finish(lease, actual)
             p0_status = term["status"]
@@ -1370,6 +1437,7 @@ def execute_turn(
         "mission_project": pid,
         "mission_commit": reader.commit,
         "verifier_verdict": verification["verdict"],
+        "decision_evidence": evidence,
         "verifier_issues": verification["issues"],
         "verifier_rules": verification["checked_rules"],
         "tool_trace": tool_trace,
