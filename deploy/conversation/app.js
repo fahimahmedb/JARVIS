@@ -1,10 +1,22 @@
 'use strict';
 const $=id=>document.getElementById(id);
-let cid='',after='',version='',seq=0,busy=false,pending=false;
+let cid='',after='',version='',seq=0,busy=false,pending=false,unconfirmed=null;
 const uuid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+// Recovery pointer only: never store text, project, response, cookie, or an instruction to send.
+const ackKey='jarvis:pending-ack:v1';
+function loadAck(){
+ try{
+  const x=JSON.parse(window.localStorage.getItem(ackKey));
+  return x&&/^[a-f0-9]{32}$/.test(x.cid)&&/^[a-f0-9]{32}$/.test(x.tid)?{cid:x.cid,tid:x.tid}:null;
+ }catch{return null}
+}
+function saveAck(x){try{window.localStorage.setItem(ackKey,JSON.stringify({cid:x.cid,tid:x.tid}));return true}catch{return false}}
+function clearAck(x){try{if(x&&loadAck()?.tid===x.tid)window.localStorage.removeItem(ackKey)}catch{}}
+unconfirmed=loadAck();
+if(unconfirmed)cid=unconfirmed.cid;
 function wipe(){
  closeWorkshop();
- seq++; cid=after=version=''; pending=false;
+ clearAck(unconfirmed);seq++; cid=after=version=''; pending=false;unconfirmed=null;
  $('feed').replaceChildren(); $('threads').replaceChildren(); $('send').reset();
  $('authUntil').textContent=$('files').textContent=$('status').textContent=$('error').textContent='';
  $('gate').hidden=false; $('app').hidden=true;
@@ -12,7 +24,7 @@ function wipe(){
 async function api(url,data){
  const r=await fetch(url,{headers:{'X-Jarvis':'1','Content-Type':'application/json'},cache:'no-store',...(data?{method:'POST',body:JSON.stringify(data)}:{})});
  if(r.status===403) wipe();
- const v=await r.json(); if(!r.ok)throw Object.assign(Error(v.error),{code:v.code});return v;
+ const v=await r.json(); if(!r.ok)throw Object.assign(Error(v.error),{code:v.code,http:r.status});return v;
 }
 function item(tag,text,parent=$('feed'),cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e;
@@ -22,11 +34,12 @@ function draw(v){
  if(snap===version)return;
  const bottom=f.scrollHeight-f.scrollTop-f.clientHeight<100||!version;
  version=snap; $('authUntil').textContent='Autorisation du profil jusqu’au '+new Date(v.expires*1000).toLocaleString('fr-FR')+'. Ouvrir le chat ne la prolonge pas.'; $('threads').replaceChildren(new Option('Nouvelle conversation',''));
- for(const t of v.threads)$('threads').add(new Option(t.title,t.cid));
+ for(const t of v.threads)$('threads').add(new Option(t.title+' · '+t.cid.slice(0,8),t.cid));
  $('threads').value=cid; f.replaceChildren();
  if(!v.turns.length){item('h1','Bonjour, Fahim');item('p','Pose une question ou joins un texte. Tu pourras retrouver la réponse sur ton autre appareil.')}
  for(const t of v.turns){
   item('p',t.question,f,'user');
+  item('small','Demande '+t.tid.slice(0,8)+' · Conversation '+cid.slice(0,8),f);
   if(t.docs.length)item('small',t.docs.map(d=>d.name).join(' · '));
   if (t.review && !t.receipt?.skill) {
     item('strong', 'État Git · ' + t.review.revision.slice(0, 7));
@@ -69,15 +82,28 @@ function draw(v){
   }
  }
  const last=v.turns.at(-1);after=last?.tid||'';pending=!!last&&last.status!=='done';
- $('submit').disabled=busy||pending; if(bottom)f.scrollTop=f.scrollHeight;
+ $('submit').disabled=busy||pending||!!unconfirmed; if(bottom)f.scrollTop=f.scrollHeight;
 }
 async function read(first=false){
  const n=++seq;
  try{
   let v=await api('/chat?cid='+cid);if(n!==seq)return;
   if(first&&!cid&&v.threads.length){cid=v.threads[0].cid;return read()}
+  if(unconfirmed && v.turns.some(t=>t.tid===unconfirmed.tid)){
+   $('status').textContent='Admission retrouvée pour la demande '+unconfirmed.tid.slice(0,8)+'. Aucun renvoi.';
+   clearAck(unconfirmed);unconfirmed=null;
+  }
   $('gate').hidden=true;$('app').hidden=false;draw(v);
- }catch(e){if(n===seq&&e.code==='THREAD_UNAVAILABLE'&&cid){cid=after=version='';pending=false;$('feed').replaceChildren();$('threads').replaceChildren();$('status').textContent='Cette conversation n’est plus disponible.';return read()}
+ }catch(e){if(n===seq&&e.code==='THREAD_UNAVAILABLE'&&cid&&unconfirmed?.cid===cid){
+   $('feed').replaceChildren();$('threads').replaceChildren(new Option('Nouvelle conversation',''));
+   $('gate').hidden=true;$('app').hidden=false;
+   $('status').textContent='Admission non confirmée pour '+unconfirmed.tid.slice(0,8)+'. Relecture seule, aucun renvoi. Nouveau est réservé à une demande indépendante.';
+   $('submit').disabled=true;return;
+  }
+  if(n===seq&&e.code==='THREAD_UNAVAILABLE'&&cid){cid=after=version='';pending=false;$('feed').replaceChildren();$('threads').replaceChildren();$('status').textContent='Cette conversation n’est plus disponible.';return read()}
+  if(n===seq&&unconfirmed&&!e.http){
+   $('feed').replaceChildren();$('threads').replaceChildren(new Option('Nouvelle conversation',''));version='';$('submit').disabled=true;return;
+  }
   if(n===seq){wipe();$('error').textContent='Connexion interrompue. Actualise pour retrouver le fil.'}}
 }
 $('pair').onsubmit=async e=>{
@@ -88,21 +114,34 @@ $('tsLogin').onclick=async()=>{
  $('error').textContent='';
  try{await api('/pair',{tailscale:true});await read(true)}catch{$('error').textContent='Connexion automatique Tailscale indisponible ou accès suspendu.'}
 };
-$('threads').onchange=()=>{cid=$('threads').value;version=after='';$('feed').replaceChildren();$('send').reset();$('files').textContent=$('status').textContent='';$('submit').disabled=true;read()};
+$('threads').onchange=()=>{clearAck(unconfirmed);unconfirmed=null;cid=$('threads').value;version=after='';$('feed').replaceChildren();$('send').reset();$('files').textContent=$('status').textContent='';$('submit').disabled=true;read()};
 $('new').onclick=()=>{$('threads').value='';$('threads').onchange()};
 $('docs').onchange=()=>{$('files').textContent=Array.from($('docs').files,x=>x.name).join(', ')};
 $('send').onsubmit=async e=>{
- e.preventDefault();if(busy||pending)return;
+ e.preventDefault();if(busy||pending||unconfirmed)return;
+ const existing=loadAck();if(existing){unconfirmed=existing;cid=existing.cid;await read();return;}
  busy=true;seq++;$('submit').disabled=$('threads').disabled=$('new').disabled=true;
- const id=cid||uuid(),question=$('question').value,files=Array.from($('docs').files);
+ let attempted=false;
+ const id=cid||uuid(),tid=uuid(),question=$('question').value,files=Array.from($('docs').files);
  $('status').textContent='';
  try{
   if(files.length>5||files.reduce((s,f)=>s+f.size,0)>12000)throw Error('Maximum 5 pièces et 12 Ko au total.');
   const docs=await Promise.all(files.map(async f=>({name:f.name,text:await f.text()})));
-  await api('/send',{cid:id,tid:uuid(),question,docs,after});
+  if(!saveAck({cid:id,tid})){
+   throw Error('Impossible de conserver le repère de reprise sur cet appareil. Rien n’a été envoyé.');
+  }
+  attempted=true;
+  await api('/send',{cid:id,tid,question,docs,after});
+  clearAck({cid:id,tid});
+  $('status').textContent='Demande '+tid.slice(0,8)+' enregistrée · conversation '+id.slice(0,8)+'. Tu peux fermer cet écran.';
   cid=id;$('send').reset();$('files').textContent='';version='';
- }catch(err){$('status').textContent=err.message+' Vérifie le fil avant tout nouvel envoi.'}
- finally{busy=false;$('threads').disabled=$('new').disabled=false;if(!$('app').hidden)await read();$('submit').disabled=pending}
+ }catch(err){
+  if(attempted && !err.http && !$('app').hidden){
+   cid=id;unconfirmed={cid:id,tid};version='';
+   $('status').textContent='Réception non confirmée pour '+tid.slice(0,8)+'. Relecture seule, aucun renvoi. Utilise Nouveau uniquement pour une autre demande.';
+  }else{if(attempted)clearAck({cid:id,tid});if(!$('app').hidden)$('status').textContent=err.message+' Vérifie le fil avant tout nouvel envoi.'}
+ }
+ finally{busy=false;$('threads').disabled=$('new').disabled=false;if(!$('app').hidden)await read();$('submit').disabled=pending||!!unconfirmed}
 };
 for(const name of ['stop','leave'])$(name).onclick=async()=>{
  if(name==='stop'&&!confirm('Révoquer les deux appareils et bloquer toutes les réponses en cours ? La réactivation nécessitera le terminal.'))return;
