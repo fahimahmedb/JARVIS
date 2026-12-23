@@ -1,0 +1,9 @@
+# Exercice de reprise sur Oracle
+
+Le 23 décembre 2026 à 12 h 50 UTC, le [contrôle](../../../deploy/conversation/learning_probe.py) a réussi en 4,045 s sur ARM. Un premier processus a appris trois fonctions sur des cas synthétiques de surface, stock et charge. Le second a retrouvé les programmes et leurs reçus, calculé neuf résultats réservés, retiré les fonctions puis vérifié les refus. Les six contrôles négatifs comprennent trois exemples incohérents et trois usages après retrait. Le compteur du profil réel est resté à 21 tours terminés et un résultat incertain antérieur, avant et après l’exercice.
+
+La minuterie existante contrôle toutes les quinze minutes si un exercice est admissible. Au plus un essai par tranche de six heures UTC. Le service vérifie STOP, la validité du profil, la file, l’espace libre et la version. Un changement d’autorisation entre les deux processus empêche la suite. Aucun appel Qwen, aucun nouveau service réseau. Les bases temporaires sont supprimées à la sortie normale. Les reçus locaux agrégés sont dans `probe-runs/<tranche>.json`. Un essai interrompu ou incomplet reste enregistré sans relance dans la même tranche. Les tests simulent explicitement une expiration du délai et STOP. Les deux tests ont réussi sur ARM, en complément des 28 tests applicatifs.
+
+La commande périodique est rattachée à `jarvis-qualification-sample.service` via `zz-learning.conf` et lancée à priorité réduite. La première exécution a été manuelle. L’invocation suivante de la minuterie déclenchée pour le contrôle a conservé l’unique reçu de la tranche 83242. Le passage spontané à la tranche suivante reste à constater.
+
+Ce contrôle mesure une capacité sur données synthétiques. Il ne valide ni le transfert général, ni une campagne de production, ni l’autonomie de modification du code. Pour les résultats fonctionnels réels, voir le [pilote du correctif](code-pilot.md).
