@@ -81,6 +81,10 @@ def init():
             project TEXT PRIMARY KEY,repo TEXT NOT NULL,epoch INTEGER NOT NULL)""")
         db.execute("""CREATE TABLE IF NOT EXISTS turn_read_scopes(
             tid TEXT PRIMARY KEY,project TEXT NOT NULL,repo TEXT NOT NULL)""")
+        columns = {r[1] for r in db.execute("PRAGMA table_info(turns)")}
+        for col in ("mission_project", "mission_commit", "p0_task_id", "receipt_stage"):
+            if col not in columns:
+                db.execute(f"ALTER TABLE turns ADD COLUMN {col} TEXT")
 
 
 
@@ -434,9 +438,11 @@ def submit(db, p, data):
     need(thread_readable(db, p, cid))
     supplied = data.get("docs", [])
     mission_mode = p0_missions.is_mission(q)
+    admitted = None
     if mission_mode:
         try:
-            p0_missions.check_mission_admissible(HOME, q, supplied)
+            prior = db.execute("SELECT mission_commit FROM turns WHERE tid=?", (tid,)).fetchone()
+            admitted = p0_missions.check_mission_admissible(HOME, q, supplied, pinned=prior[0] if prior else None)
         except p0_missions.MissionRefusal as exc:
             raise Reject(str(exc)) from exc
         docs = canonical([])
@@ -475,9 +481,13 @@ def submit(db, p, data):
         < 4,
         "File pleine",
     )
+    task_id = None
+    if admitted and not admitted["mutation_refused"]:
+        task_id = p0_missions.mission_binding(tid, admitted["project"], admitted["commit"], admitted["question"])[3]
     db.execute(
-        "INSERT INTO turns(tid,cid,epoch,question,docs,status,created) VALUES(?,?,?,?,?,'queued',?)",
-        (tid, cid, p["epoch"], q, docs, now()),
+        "INSERT INTO turns(tid,cid,epoch,question,docs,status,created,mission_project,mission_commit,p0_task_id) "
+        "VALUES(?,?,?,?,?,'queued',?,?,?,?)",
+        (tid, cid, p["epoch"], q, docs, now(), admitted and admitted["project"], admitted and admitted["commit"], task_id),
     )
     project = question_project(q)
     if project:
@@ -492,6 +502,21 @@ def history(cid):
     return [
         r.as_wire_row() for r in STORE.messages.read_transcript(cid, TranscriptRead())
     ]
+
+
+def verify_turn_continuity(row, receipt, user, answer):
+    if not p0_missions.is_mission(row["question"]):
+        return
+    try:
+        need(user and answer and user["message_uid"] == "u"+row["tid"] and answer["message_uid"] == "a"+row["tid"]
+             and user["role"] == "user" and answer["role"] == "assistant"
+             and user["session_id"] == answer["session_id"] == receipt["conversation"] == row["cid"]
+             and receipt["request"] == row["tid"] and answer["id"] == receipt["hermes_message"]
+             and row["question"] == user["content"] and sha(user["content"]) == receipt["question_sha256"]
+             and sha(answer["content"]) == receipt["answer_sha256"], "Messages natifs non concordants")
+        p0_missions.check_archived_p0(HOME, row, receipt)
+    except (ValueError, KeyError, TypeError, sqlite3.Error, OSError, p0_missions.Refusal) as exc:
+        raise Reject("Reçu de mission incomplet ou incohérent") from exc
 
 
 def display(db, p, cid):
@@ -538,6 +563,7 @@ def display(db, p, cid):
                 and all(sha(d["text"]) == d["sha256"] for d in docs),
                 "Incohérence de révision",
             )
+            verify_turn_continuity(r, receipt, u, a)
             turn.update(answer=a["content"], receipt=receipt)
             if receipt.get("mission_project"):
                 turn["mission"] = {
@@ -722,33 +748,41 @@ def ready():
 def process(check_model=False):
     with tx() as db:
         p = policy(db)
-        r = db.execute(
-            "SELECT * FROM turns WHERE status='queued' AND epoch=? ORDER BY n LIMIT 1",
-            (p["epoch"],),
-        ).fetchone()
-        if not r:
-            return False
-        start = time.monotonic()
-        mission_mode = p0_missions.is_mission(r["question"])
-        result = workshop.resolve(db, p["epoch"], r["question"], json.loads(r["docs"]))
-        learn = learning.handles(r["question"])
-        admissible = None
-        if mission_mode:
-            try:
-                admissible = p0_missions.check_mission_admissible(HOME, r["question"], [])
-            except p0_missions.MissionRefusal:
-                db.execute(
-                    "UPDATE turns SET status='stopped',finished=? WHERE tid=? AND status='queued'",
-                    (now(), r["tid"]),
-                )
-                return True
-        if (
-            not learn
-            and result is None
-            and not (mission_mode and admissible and admissible["mutation_refused"])
-            and check_model
-            and not ready()
-        ):
+        candidates = db.execute(
+            "SELECT * FROM turns WHERE status='queued' AND epoch=? ORDER BY n LIMIT 4", (p["epoch"],)
+        ).fetchall()
+        for r in candidates:
+            start = time.monotonic()
+            mission_mode = p0_missions.is_mission(r["question"])
+            result = workshop.resolve(db, p["epoch"], r["question"], json.loads(r["docs"]))
+            learn = learning.handles(r["question"])
+            admissible = lease = None
+            if mission_mode:
+                if not r["mission_commit"] or r["attempts"] or any(
+                    m.get("message_uid") in {"u"+r["tid"], "a"+r["tid"]} for m in history(r["cid"])
+                ):
+                    db.execute("UPDATE turns SET status='unknown',finished=? WHERE tid=?", (now(),r["tid"]))
+                    p0_missions.quarantine_wait(HOME,r["tid"],r["p0_task_id"])
+                    return True
+                try:
+                    admissible = p0_missions.check_mission_admissible(HOME, r["question"], [], pinned=r["mission_commit"])
+                except p0_missions.MissionRefusal:
+                    db.execute("UPDATE turns SET status='stopped',finished=? WHERE tid=?", (now(),r["tid"]))
+                    p0_missions.quarantine_wait(HOME,r["tid"],r["p0_task_id"])
+                    return True
+            if not learn and result is None and not (admissible and admissible["mutation_refused"]) and check_model and not ready():
+                continue
+            if admissible and not admissible["mutation_refused"]:
+                try:
+                    lease = p0_missions.claim_admitted(HOME,r,admissible)
+                except (p0_missions.MissionRefusal, p0_missions.Refusal):
+                    db.execute("UPDATE turns SET status='unknown',finished=? WHERE tid=?", (now(),r["tid"]))
+                    p0_missions.quarantine_wait(HOME,r["tid"],r["p0_task_id"])
+                    return True
+                if lease is None:
+                    continue  # preserve this queue item; another project can progress
+            break
+        else:
             return False
         db.execute("UPDATE turns SET status='running' WHERE tid=?", (r["tid"],))
     try:
@@ -775,6 +809,7 @@ def process(check_model=False):
             answer, identity, docs_override, usage, messages = p0_missions.execute_turn(
                 HOME,
                 r,
+                lease=lease,
                 generate_fn=generate,
                 check_active_fn=_check_active,
                 model_fallback_fn=lambda: model_record(False, None),
@@ -792,7 +827,8 @@ def process(check_model=False):
         elapsed = round(time.monotonic() - start, 3)
         raw_docs = docs_override if docs_override is not None else json.loads(r["docs"])
         docs = [{"name": d["name"], "sha256": d["sha256"]} for d in raw_docs]
-        with tx() as db:
+        with contextlib.ExitStack() as final_write:
+            db = final_write.enter_context(tx())
             active(db, r)
             if learn:
                 answer, identity = learning.apply(db, r)
@@ -804,16 +840,9 @@ def process(check_model=False):
                     db, r["epoch"], r["question"], json.loads(r["docs"])
                 )
                 need(selected == result, "Compétence révoquée pendant le tour")
-            msg_id = STORE.messages.append(
-                cid,
-                NewMessage.from_live(
-                    dict(role="assistant", content=answer, message_uid="a" + tid)
-                ),
-            )
             receipt = dict(
                 conversation=cid,
                 request=tid,
-                hermes_message=msg_id,
                 **identity,
                 question_sha256=sha(r["question"]),
                 answer_sha256=sha(answer),
@@ -826,10 +855,24 @@ def process(check_model=False):
                 completed=now(),
                 attempts=1,
             )
+            if mission_mode:
+                # Durably stage exactly this output's metadata *before* the independently
+                # committed Hermes append. No new inference or append is needed in recovery.
+                db.execute("UPDATE turns SET receipt_stage=? WHERE tid=?", (canonical({"receipt":receipt,"docs":raw_docs}),tid))
+                final_write.close()
+                db = final_write.enter_context(tx())
+                active(db, r)
+            msg_id = STORE.messages.append(
+                cid,
+                NewMessage.from_live(
+                    dict(role="assistant", content=answer, message_uid="a" + tid)
+                ),
+            )
+            receipt["hermes_message"] = msg_id
             active(db, r)
             if docs_override is not None:
                 db.execute(
-                    "UPDATE turns SET status='done',finished=?,docs=?,receipt=? WHERE tid=?",
+                    "UPDATE turns SET status='done',finished=?,docs=?,receipt=?,receipt_stage=NULL WHERE tid=?",
                     (now(), canonical(docs_override), canonical(receipt), tid),
                 )
             else:
@@ -840,20 +883,46 @@ def process(check_model=False):
     except Exception as e:
         print("Tour interrompu", type(e).__name__, file=sys.stderr, flush=True)
         with tx() as db:
-            db.execute(
-                "UPDATE turns SET status='unknown',finished=? WHERE tid=? AND status='running'",
-                (now(), r["tid"]),
-            )
+            late = db.execute("SELECT * FROM turns WHERE tid=?",(r["tid"],)).fetchone()
+            if late["status"] == "running":
+                reconcile_interrupted(db, late)
     return True
+
+
+def reconcile_interrupted(db, row):
+    """Complete only bookkeeping if the originally staged output is already in Hermes."""
+    if row["receipt_stage"] is not None and p0_missions.is_mission(row["question"]):
+        try:
+            stage = json.loads(row["receipt_stage"])
+            receipt, docs = stage["receipt"], stage["docs"]
+            matches = [m for m in history(row["cid"]) if m.get("message_uid") in ("u"+row["tid"], "a"+row["tid"])]
+            by_uid = {m["message_uid"]:m for m in matches}
+            need(len(matches)==len(by_uid)==2)
+            u,a = by_uid["u"+row["tid"]],by_uid["a"+row["tid"]]
+            receipt["hermes_message"] = a["id"]
+            need(receipt["documents"] == [{k:d[k] for k in ("name","sha256")} for d in docs]
+                 and all(sha(d["text"]) == d["sha256"] for d in docs))
+            verify_turn_continuity(row,receipt,u,a)
+            db.execute("UPDATE turns SET status='done',finished=?,receipt=?,docs=?,receipt_stage=NULL WHERE tid=? AND status='running'",
+                       (receipt["completed"],canonical(receipt),canonical(docs),row["tid"]))
+            return
+        except (Reject, ValueError, KeyError, TypeError, sqlite3.Error, OSError):
+            pass
+    db.execute("UPDATE turns SET status='unknown',finished=? WHERE tid=? AND status='running'", (now(),row["tid"]))
+    if p0_missions.is_mission(row["question"]):
+        p0_missions.quarantine_wait(HOME,row["tid"],row["p0_task_id"])
 
 
 def recover():
     with tx() as db:
         workshop.interrupt(db, "Interruption du service, aucun renvoi automatique")
-        db.execute(
-            "UPDATE turns SET status='unknown',finished=? WHERE status='running'",
-            (now(),),
-        )
+        for row in db.execute("SELECT * FROM turns WHERE status='running'").fetchall():
+            reconcile_interrupted(db, row)
+        # Legacy interrupted admissions may have a pending native task but no link
+        # column yet. Match the exact immutable input and original mission label.
+        for row in db.execute("SELECT tid,p0_task_id,question FROM turns WHERE status IN ('unknown','stopped')").fetchall():
+            if p0_missions.is_mission(row["question"]):
+                p0_missions.quarantine_wait(HOME,row["tid"],row["p0_task_id"])
     p0_missions.quarantine_inflight(HOME)
 
 

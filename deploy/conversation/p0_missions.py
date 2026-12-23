@@ -666,7 +666,7 @@ def quarantine_inflight(home: Path) -> int:
     with open_store(home) as store:
         with store.tx():
             rows = store.db.execute(
-                "SELECT id, generation FROM tasks WHERE status='LEASED' ORDER BY project, id"
+                "SELECT id, generation FROM tasks WHERE status='LEASED' AND owner='jarvis-chat' ORDER BY project, id"
             ).fetchall()
             for row in rows:
                 next_gen = row["generation"] + 1
@@ -684,7 +684,7 @@ def quarantine_inflight(home: Path) -> int:
             return len(rows)
 
 
-def check_mission_admissible(home: Path, question: str, supplied_docs: list) -> dict | None:
+def check_mission_admissible(home: Path, question: str, supplied_docs: list, *, pinned=None) -> dict | None:
     if not is_mission(question):
         return None
     if supplied_docs:
@@ -705,7 +705,9 @@ def check_mission_admissible(home: Path, question: str, supplied_docs: list) -> 
             proj = next((p for p in snap["projects"] if p["id"] == pid), None)
             if proj and proj["stopped"]:
                 raise MissionRefusal(f"Projet {pid} arrêté (project-stop actif).")
-    reader = ReadOnlyGitProject(mapping[pid], pid, parsed["commit_ref"])
+    if pinned is not None and (not HEX40_RE.fullmatch(pinned) or parsed["commit_ref"] not in (None, pinned)):
+        raise MissionRefusal("Révision d’admission incohérente.")
+    reader = ReadOnlyGitProject(mapping[pid], pid, pinned or parsed["commit_ref"])
     return {
         "project": pid,
         "repo": str(reader.repo),
@@ -713,6 +715,99 @@ def check_mission_admissible(home: Path, question: str, supplied_docs: list) -> 
         "question": parsed["question"],
         "mutation_refused": is_mutation_request(parsed["question"]),
     }
+
+
+def mission_binding(tid, project, commit, question):
+    """Use exactly Store.submit's native identity; this does not enqueue a task."""
+    manifest = canonical(dict(kind="readonly_git_mission", tid=tid, project=project,
+                              commit=commit, question_sha256=_sha_text(question))).encode()
+    name = f"m-{tid}.json"
+    sha = digest(manifest)
+    return name, manifest, sha, _sha_text(canonical([project, "sha256", name, sha]))
+
+
+def claim_admitted(home, row, admitted):
+    """None means wait without claiming someone else's task or calling a model."""
+    pid = admitted["project"]
+    name, raw, sha, task_id = mission_binding(row["tid"], pid, admitted["commit"], admitted["question"])
+    if row["mission_project"] != pid or row["p0_task_id"] != task_id:
+        raise MissionRefusal("Identité de tâche incohérente.")
+    _, fixtures = store_paths(home)
+    _write_fixture_immutable(fixtures, name, raw)
+    with open_store(home) as store:
+        # Only enqueue if absent, never resubmit to reconcile an existing task.
+        previous = store.db.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
+        if previous is None:
+            if store.submit(pid, "sha256", name, sha, sha, label=f"mission:{row['tid'][:12]}")["task_id"] != task_id:
+                raise MissionRefusal("Identité de tâche non confirmée.")
+        elif (previous["status"], previous["attempts"], previous["generation"], previous["reason"],
+              previous["input"], previous["project"], previous["source_sha"], previous["expected"]) != (
+                "PENDING", 0, 0, None, name, pid, sha, canonical(sha)):
+            raise MissionRefusal("Issue P0 antérieure : aucun renvoi.")
+        try:
+            return store.claim(owner="jarvis-chat", seconds=300.0, available=("local",),
+                               allowed_projects=(pid,), _required_task_id=task_id)
+        except Refusal as exc:
+            if str(exc) != "DOCUMENT_PLAN_NOT_NEXT":
+                raise
+            return None  # native fairness is authoritative; scan other eligible work
+
+
+def quarantine_wait(home, tid, task_id):
+    """Close only this request's abandoned native admission, never an unrelated one."""
+    path, _ = store_paths(home)
+    if not path.is_file():
+        return
+    with open_store(home) as store, store.tx():
+        row = store.db.execute("SELECT * FROM tasks WHERE input=? AND op='sha256'", (f"m-{tid}.json",)).fetchall()
+        if len(row) != 1 or (task_id is not None and row[0]["id"] != task_id):
+            return
+        r = row[0]
+        if r["label"] != f"mission:{tid[:12]}" or r["status"] not in ("PENDING", "LEASED"):
+            return
+        if r["status"] == "LEASED" and r["owner"] != "jarvis-chat":
+            return
+        generation = r["generation"] + 1
+        store.db.execute("UPDATE tasks SET generation=? WHERE id=?", (generation, r["id"]))
+        store._terminal({"id":r["id"], "generation":generation}, "BLOCK", "EXPIRED_EFFECT_OUTCOME_UNKNOWN")
+
+
+def check_archived_p0(home, row, receipt):
+    """Read only, without creating any store, claim, receipt or filesystem entry."""
+    project, commit, tid = receipt.get("mission_project"), receipt.get("mission_commit"), row["tid"]
+    parsed = parse_mission(row["question"])
+    if not commit or not HEX40_RE.fullmatch(commit) or project != parsed["project"] or parsed["commit_ref"] not in (None, commit):
+        raise MissionRefusal("Révision archivée incohérente.")
+    if row["mission_commit"] is not None and (row["mission_commit"], row["mission_project"]) != (commit, project):
+        raise MissionRefusal("Révision différente de l'admission.")
+    if is_mutation_request(parsed["question"]) and receipt.get("verifier_verdict") == "REFUSED_MUTATION_REQUEST":
+        if receipt.get("model_calls") == 0 and not row["p0_task_id"] and not receipt.get("p0_task_id"):
+            return
+        raise MissionRefusal("Refus déterministe incohérent.")
+    name, raw, sha, task_id = mission_binding(tid, project, commit, parsed["question"])
+    if task_id != receipt.get("p0_task_id") or row["p0_task_id"] not in (None, task_id):
+        raise MissionRefusal("Identité P0 non concordante.")
+    path, fixtures = store_paths(home)
+    if not path.is_file() or path.is_symlink() or fixtures.is_symlink() or not (fixtures/name).is_file() or (fixtures/name).is_symlink():
+        raise MissionRefusal("Données P0 absentes.")
+    actual = observe(fixtures, "sha256", name)
+    if actual["source_sha256"] != sha:
+        raise MissionRefusal("Manifeste archivé incohérent.")
+    with contextlib.closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        db.execute("BEGIN")
+        p = db.execute("SELECT t.*,r.evidence,r.generation receipt_gen FROM tasks t LEFT JOIN receipts r ON r.task_id=t.id WHERE t.id=?", (task_id,)).fetchone()
+        if p is None or (p["project"],p["op"],p["input"],p["source_sha"],p["expected"],p["attempts"]) != (project,"sha256",name,sha,canonical(sha),1):
+            raise MissionRefusal("Admission P0 non concordante.")
+        state = receipt.get("p0_status")
+        if state != p["status"] or state not in ("DONE_VERIFIED", "BLOCK"):
+            raise MissionRefusal("État terminal P0 non concordant.")
+        if state == "DONE_VERIFIED":
+            evidence = canonical({"op":"sha256","input":name,"expected":sha,**actual})
+            if p["evidence"] != evidence or p["generation"] != p["receipt_gen"] or _sha_text(evidence) != receipt.get("p0_receipt_sha256"):
+                raise MissionRefusal("Reçu P0 non concordant.")
+        elif p["evidence"] is not None or receipt.get("p0_receipt_sha256") is not None:
+            raise MissionRefusal("Reçu P0 inattendu.")
 
 
 def backup_store(home: Path, destination: Path) -> bool:
@@ -1065,6 +1160,7 @@ def execute_turn(
     generate_fn,
     check_active_fn,
     model_fallback_fn,
+    lease,
 ) -> tuple[str, dict, list[dict], dict, list[dict]]:
     """Run a bounded read-only Git mission under a P0 Store lease.
 
@@ -1079,6 +1175,9 @@ def execute_turn(
     mapping = load_projects_map(home)
     if pid not in mapping:
         raise MissionRefusal(f"Projet non enregistré : {pid}")
+
+    if row["mission_project"] != pid or not row["mission_commit"] or parsed["commit_ref"] not in (None, row["mission_commit"]):
+        raise MissionRefusal("Révision d’admission manquante ou incohérente.")
 
     # Hard mutation refusal before opening a model call.
     if is_mutation_request(question):
@@ -1095,7 +1194,7 @@ def execute_turn(
             "p0_task_id": None,
             "p0_receipt_sha256": None,
             "mission_project": pid,
-            "mission_commit": None,
+            "mission_commit": row["mission_commit"],
             "verifier_verdict": "REFUSED_MUTATION_REQUEST",
             "verifier_issues": [{"code": "MUTATION_OR_FORBIDDEN_ACTION", "detail": "Requête d'écriture ou d'action refusée."}],
             "tool_trace": [],
@@ -1103,18 +1202,11 @@ def execute_turn(
         }
         return answer, identity, [], {}, []
 
-    reader = ReadOnlyGitProject(mapping[pid], pid, parsed["commit_ref"])
-    manifest = {
-        "kind": "readonly_git_mission",
-        "tid": tid,
-        "project": pid,
-        "commit": reader.commit,
-        "question_sha256": _sha_text(question),
-    }
-    manifest_bytes = canonical(manifest).encode("utf-8")
-    fixture_name = f"m-{tid}.json"
+    reader = ReadOnlyGitProject(mapping[pid], pid, row["mission_commit"])
+    fixture_name, _, manifest_sha, task_id = mission_binding(tid, pid, reader.commit, question)
     _, fixtures = store_paths(home)
-    manifest_sha = _write_fixture_immutable(fixtures, fixture_name, manifest_bytes)
+    if task_id != row["p0_task_id"] or lease is None or lease["id"] != task_id:
+        raise MissionRefusal("Bail étranger à la demande admise.")
 
     usage_totals: dict[str, int] = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
     messages_log: list[dict] = []
@@ -1161,24 +1253,6 @@ def execute_turn(
             raise
 
     with open_store(home) as store, contextlib.ExitStack() as _lease_stack:
-        sub = store.submit(
-            pid,
-            "sha256",
-            fixture_name,
-            manifest_sha,
-            manifest_sha,
-            label=f"mission:{tid[:12]}",
-        )
-        task_id = sub["task_id"]
-        lease = store.claim(
-            owner="jarvis-chat",
-            seconds=300.0,
-            available=("local",),
-            allowed_projects=(pid,),
-            _required_task_id=task_id,
-        )
-        if lease is None:
-            raise MissionRefusal("Mission refusée : STOP ou file P0 indisponible.")
         _lease_stack.enter_context(_lease_quarantine_guard(store, task_id))
         scope = store.scope_for_lease(lease, pid)
 
