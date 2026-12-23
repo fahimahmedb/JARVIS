@@ -41,3 +41,11 @@ La prochaine recette métier porte sur JARVIS en lecture seule à un SHA exact. 
 - M06 s’appuie sur la [matrice de recette T01–T16 et F24](../../../docs/oracle/m06/RECETTE.md), puis les jalons d’endurance.
 
 Premier essai en lecture seule sur le projet JARVIS, à partir de deux extraits gelés de la roadmap et de l’état publié au commit `2cafe9f`. Qwen identifie correctement la recette OWNER et les trois échéances d’endurance encore ouvertes, avec les deux références, en 29,306 s. La formulation « non-respect des délais » est imprécise. Les échéances sont en cours d’observation. Ce premier essai utilise des extraits fournis au chat. La sélection autonome des sources et la revue indépendante restent à qualifier. [Reçu du cas](roadmap-case.json)
+
+## Revue des jalons depuis le chat · 23 décembre
+
+Le sélecteur M01 à M06 ajoute la commande `/jalon M05` ou son équivalent au texte de la demande. Le service charge les lignes correspondantes de ROADMAP.md et du présent bilan à la révision Git `0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7`. Cette vue hors ligne est figée. Pour l’actualiser, revoir la révision dans deploy/conversation/freeze_roadmap.py, régénérer les deux fichiers, tester et déployer l’ensemble.
+
+Sur Oracle, le [cas M05](m05-review.json) a consommé les deux extraits en 53,866 secondes. Le modèle a identifié le besoin de recette STOP et reprise. Son affirmation sur l’absence de preuve iPhone contredit le constat de Fahim. La décision de clôture reste ouverte. Le chat présente maintenant les acquis et critères ouverts directement depuis les extraits vérifiés, au-dessus de l’avis du modèle. Après redémarrage, la relecture authentifiée du même tour a retrouvé la réponse d’origine et la référence exacte avec une seule tentative.
+
+Onze tests sur ARM ont réussi. Deux clients Chromium, dont un de 390 pixels, ont vérifié le sélecteur, la réponse, le reçu et la révocation avec un modèle contrôlé. La nouvelle commande reste à qualifier en usage physique sur Safari. Le test du prompt révisé sur une nouvelle mission et l’évaluation indépendante restent ouverts.

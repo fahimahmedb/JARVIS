@@ -1,0 +1,62 @@
+{
+  "M01": [
+    {
+      "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M01 | Infrastructure et transport Oracle (L03/L12) | compatibilité ARM, identité modèle et transport ; résultat GPT-OSS = canari uniquement |\n| M01 | Calcul utile et contexte | M01-CU01–07/T-CU01–09 ; frontière mesurée qualité/ressources, stabilité hôte et restauration sur ARM dédié, mission entière. |"
+    },
+    {
+      "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M01 | Modèle et moteur vérifiés, inférence réelle, service ARM persistant | Frontière utile qualité–ressources, restauration et endurance |"
+    }
+  ],
+  "M02": [
+    {
+      "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M02 | Sélection runtime + modèle (L03/L05/L07/L10) | Hermes candidat principal, NanoBot challenger ; capacité réelle, contexte, coût, corpus BA avec outils et témoin, verdict sur couple |\n| M02 | Raisonnement et jugement | M02-INT01–08/TI01–08 ; référentiel commun, A–F, cas ouverts, correction externe, référence crédible et coût humain total. |"
+    },
+    {
+      "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M02 | Qwen est consommé par le chat avec pièces et références | Corpus BA indépendant, comparaison et choix justifié du runtime |"
+    }
+  ],
+  "M03": [
+    {
+      "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M03 | Autonomie sans chat, ressources dédiées (L01/L02/L11/L12) | orchestrateur natif retenu, file unique, code/état séparés, droits, reprise, STOP et bascule réversible |\n| M03 | Direction stratégique | S01–S10/T1–T11 ; arbitrages, risques, trajectoires, comparaison directe/fixe/adaptative. |"
+    },
+    {
+      "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M03 | Conversation persistante, relecture après redémarrage, zéro renvoi pour le même identifiant | Ordonnanceur autonome de projets, baux et délégation en conditions réelles |"
+    }
+  ],
+  "M04": [
+    {
+      "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M04 | Premier vrai projet utile (L04/L05/L06/L07/L08/L11) | JARVIS lecture seule, SHA exact, mission réelle et preuve indépendante, aucune mutation non autorisée |\n| M04 | Intelligence appliquée | IA01–07 et trajectoires inédites, référence humaine, aveugle, valeur réelle et charge humaine. |"
+    },
+    {
+      "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M04 | Question sur une pièce jointe avec référence liée à la révision | Mission réelle JARVIS en lecture seule sur SHA exact et référence indépendante |"
+    }
+  ],
+  "M05": [
+    {
+      "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M05 | Pilotage depuis iPhone (L09/L11/L12) | réutiliser Webapp native si qualifiée, tunnel privé/auth, suivi et STOP/reprise, test iPhone |\n| M05 | Pilotage et synthèse | R13–R20/C14–C23 ; compréhension, confiance, proactivité utile et preuve iPhone réel. |"
+    },
+    {
+      "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M05 | Accès authentifié privé, relecture Mac et Safari iPhone, reçu complet | Mission de pilotage sur iPhone, STOP et reprise qualifiés en recette OWNER |"
+    }
+  ],
+  "M06": [
+    {
+      "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M06 | Extension multi-projets et recette (L06–L12) | intégrations au cas par cas, amélioration utile, restauration/endurance et recette OWNER |\n| M06 | Expertise et transfert | I7.a–h/R8 ; gain sur familles nouvelles, non-régression, restauration, compétence par domaine. |\n| L12 | Déploiement Oracle et recette | lots requis, inventaire Oracle, L11 | preuve déploiement exact, tests T01–T16 complets, endurance 24h/7j/30j, mobile, reprise, recette OWNER | F24,F25,F30 : déploiement, reprise et endurance |"
+    },
+    {
+      "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "text": "| M06 | Reçu primaire et tests de non-régression | Recette multi-projets, restauration, endurance 24 h, 7 j et 30 j, compétence sur tâches inédites |\n- Restauration isolée sur l’instance ARM. Les deux bases SQLite sont passées à `integrity_check`. La copie a restitué trois tours terminés avec leurs reçus et est bloquée par STOP. Les sessions de la copie ont été supprimées. Les bases de l’instance active restent en service. Ce test ne couvre pas encore une perte d’hôte.\n- Mesure d’endurance toutes les quinze minutes via un timer systemd utilisateur. Le premier relevé, à 00 h 26 UTC, confirme les deux unités actives et les deux sondes HTTP au vert, avec zéro redémarrage enregistré. Environ 7,54 Go pour Qwen et 44 Mo pour le chat à cet instant. La mesure ne lance aucune inférence et ne lit aucune conversation. Les échéances 24 h, 7 j et 30 j restent à observer."
+    }
+  ]
+}
