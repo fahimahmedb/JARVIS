@@ -504,7 +504,7 @@ def history(cid):
     ]
 
 
-def verify_turn_continuity(row, receipt, user, answer):
+def verify_turn_continuity(row, receipt, user, answer, *, staged_docs=None):
     if not p0_missions.is_mission(row["question"]):
         return
     try:
@@ -514,6 +514,20 @@ def verify_turn_continuity(row, receipt, user, answer):
              and receipt["request"] == row["tid"] and answer["id"] == receipt["hermes_message"]
              and row["question"] == user["content"] and sha(user["content"]) == receipt["question_sha256"]
              and sha(answer["content"]) == receipt["answer_sha256"], "Messages natifs non concordants")
+        docs = json.loads(row["docs"]) if staged_docs is None else staged_docs
+        names = [{"name":d["name"], "sha256":d["sha256"]} for d in docs]
+        numbers = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer["content"])})
+        sources = receipt["verified_sources"]
+        need(type(sources) is list and len(sources) == len(docs) and names == receipt["documents"]
+             and all(1 <= n <= len(docs) for n in numbers)
+             and receipt["citations"] == [{"number":n, **names[n-1]} for n in numbers],
+             "Citations archivées non concordantes")
+        for number, (src, doc) in enumerate(zip(sources, docs), 1):
+            need(src["number"] == number and src["commit"] == receipt["mission_commit"]
+                 and src["slice_sha256"] == doc["sha256"] == sha(doc["text"])
+                 and src["end_byte"]-src["start_byte"] == len(doc["text"].encode())
+                 and p0_missions._source_doc_record(receipt["mission_project"],{**src,"text":doc["text"]}) == doc,
+                 "Extrait archivé non concordant")
         p0_missions.check_archived_p0(HOME, row, receipt)
     except (ValueError, KeyError, TypeError, sqlite3.Error, OSError, p0_missions.Refusal) as exc:
         raise Reject("Reçu de mission incomplet ou incohérent") from exc
@@ -902,7 +916,7 @@ def reconcile_interrupted(db, row):
             receipt["hermes_message"] = a["id"]
             need(receipt["documents"] == [{k:d[k] for k in ("name","sha256")} for d in docs]
                  and all(sha(d["text"]) == d["sha256"] for d in docs))
-            verify_turn_continuity(row,receipt,u,a)
+            verify_turn_continuity(row,receipt,u,a, staged_docs=docs)
             db.execute("UPDATE turns SET status='done',finished=?,receipt=?,docs=?,receipt_stage=NULL WHERE tid=? AND status='running'",
                        (receipt["completed"],canonical(receipt),canonical(docs),row["tid"]))
             return

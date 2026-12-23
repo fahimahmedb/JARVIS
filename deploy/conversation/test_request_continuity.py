@@ -137,7 +137,31 @@ class ContinuityTests(unittest.TestCase):
     def test_completed_view_detects_missing_p0_evidence_without_writing_any_receipt(self):
         calls=self.model();r=self.send();chat.process();self.assertEqual(self.read(r)['status'],'done')
         path,_=pm.store_paths(self.home)
-        with sqlite3.connect(path) as db: db.execute('DELETE FROM receipts')
+        with contextlib.closing(sqlite3.connect(path)) as db:
+            db.execute('DELETE FROM receipts'); db.commit()
         with self.assertRaises(chat.Reject):self.read(r)
         self.assertFalse(chat.process());self.assertEqual(len(calls),1)
-        with sqlite3.connect(path) as db:self.assertEqual(db.execute('SELECT count(*) FROM receipts').fetchone()[0],0)
+        with contextlib.closing(sqlite3.connect(path)) as db:self.assertEqual(db.execute('SELECT count(*) FROM receipts').fetchone()[0],0)
+
+    def test_completed_view_refuses_incomplete_citation_ledger(self):
+        calls=self.model();r=self.send();chat.process();self.assertEqual(self.read(r)['status'],'done')
+        with chat.tx() as db:
+            record=json.loads(db.execute('SELECT receipt FROM turns WHERE tid=?',(r['tid'],)).fetchone()[0])
+            record.pop('citations');db.execute('UPDATE turns SET receipt=? WHERE tid=?',(pm.canonical(record),r['tid']))
+        with self.assertRaises(chat.Reject):self.read(r)
+        self.assertFalse(chat.process());self.assertEqual(len(calls),1)
+
+    def test_archived_evidence_from_git_is_read_without_reopening_project(self):
+        calls=[]
+        def answer(messages,**kwargs):
+            calls.append(1)
+            if len(calls)==1:
+                value=fixtures._step_json('read',path='MANDAT.md',start_line=1,max_lines=1)
+            else:
+                value=fixtures._step_json('abstain',reason='Source insuffisante')
+            return value,{},fixtures.P0MissionsTests._model_identity(self)
+        chat.generate=answer;r=self.send();self.assertTrue(chat.process());record=self.read(r)
+        self.assertEqual(len(record['receipt']['verified_sources']),1)
+        with patch.object(pm.ReadOnlyGitProject,'__init__',side_effect=AssertionError('no live Git to read archive')):
+            self.assertEqual(self.read(r),record)
+        self.assertFalse(chat.process());self.assertEqual(len(calls),2)
