@@ -22,3 +22,11 @@ Archive de livraison conservée dans le workspace, sur le Mac et sur Oracle. SHA
 | M06 | Reçu primaire et tests de non-régression | Recette multi-projets, restauration, endurance 24 h, 7 j et 30 j, compétence sur tâches inédites |
 
 Critères de sortie canoniques dans [ROADMAP.md](../../../ROADMAP.md). Préserver le budget de 0 EUR additionnel, la confidentialité et les limites d’autorité.
+
+## Contrôles d’exploitation lancés le 23 décembre
+
+- Restauration isolée sur l’instance ARM. Les deux bases SQLite sont passées à `integrity_check`. La copie a restitué trois tours terminés avec leurs reçus et est bloquée par STOP. Les sessions de la copie ont été supprimées. Les bases de l’instance active restent en service. Ce test ne couvre pas encore une perte d’hôte.
+- Mesure d’endurance toutes les quinze minutes via un timer systemd utilisateur. Le premier relevé, à 00 h 26 UTC, confirme les deux unités actives et les deux sondes HTTP au vert, avec zéro redémarrage enregistré. Environ 7,54 Go pour Qwen et 44 Mo pour le chat à cet instant. La mesure ne lance aucune inférence et ne lit aucune conversation. Les échéances 24 h, 7 j et 30 j restent à observer.
+- Scripts des deux contrôles dans [ops](ops). Arrêt du relevé avec `systemctl --user disable --now jarvis-qualification-sample.timer`.
+
+La prochaine recette métier porte sur JARVIS en lecture seule à un SHA exact. Elle doit produire une décision vérifiable à partir de la roadmap, de l’état et de la preuve primaire, puis être comparée à une référence indépendante. Le passage au multi-projets et à l’écriture opérationnelle suit les critères de la roadmap.
