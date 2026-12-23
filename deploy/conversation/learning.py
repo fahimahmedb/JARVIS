@@ -125,6 +125,8 @@ def apply(db, row):
             s = old["source"]
             if digest(s, old["examples"]) != old["digest"]:
                 raise ValueError
+            if cmd == "/calcul":
+                args = args if len(args) != 1 or cmd != '/calcul' else str(args[0]).split(',')
             if cmd == "/calcul" and len(args) == 2:
                 x, y = map(number, args)
                 return response(

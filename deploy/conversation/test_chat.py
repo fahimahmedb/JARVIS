@@ -195,6 +195,17 @@ class Tests(unittest.TestCase):
         self.a, self.b = self.client(), self.client()
         self.assertIn("absente", self.learned("/calcul aire 9 8"))
 
+    def test_operator_patch(self):
+        import evolve_calculation
+
+        with self.assertRaises(ValueError):
+            evolve_calculation.candidate("print(args)")
+        self.learned("/apprendre aire 0,0,0 1,0,0 0,1,0 1,1,1 | 3,4,12 2,3,6")
+        self.assertIn("= 72", self.learned("/calcul aire 9 8"))
+        for bad in ("9,8,7", "9,,8", "9,8 7", "9,", "3.5,2"):
+            self.assertNotIn("= ", self.learned("/calcul aire " + bad))
+        self.assertIn("= -72", self.learned("/calcul aire -9,8"))
+
 
 if __name__ == "__main__":
     unittest.main()
