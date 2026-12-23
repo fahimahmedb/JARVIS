@@ -1,5 +1,17 @@
 # Etat canonique JARVIS
 
+## 23 décembre 2026 · Surveillance de l’apprentissage et de la reprise
+
+[Exercice Oracle](evidence/oracle/conversation-2026-12-23/probe.md) installé sur la minuterie existante. Premier essai réussi, trois fonctions et neuf calculs après reprise. Vérifier la prochaine tranche UTC, les journaux et les critères de recette avant toute promotion.
+
+## 23 décembre 2026 · Correctif de calcul proposé par Qwen et intégré sur Oracle
+
+La notation avec virgule a réussi sur le Mac. La revue de la proposition et la bascule ont nécessité une intervention. Le suivi des fenêtres continues est actif. [Preuves et limites](evidence/oracle/conversation-2026-12-23/code-pilot.md). Prochains critères ouverts, évolution de code sans intervention sur un domaine prédéfini, transfert entre familles et campagne de recette M06.
+
+## 23 décembre 2026 · Apprentissages numériques en recette Oracle
+
+Deux sessions Mac ont enseigné, utilisé puis retiré une fonction de calcul. Résultat inédit vérifié sur ARM, 110. Le bilan M05 est requalifié sur cette version. [Preuves, utilisation et limites](evidence/oracle/conversation-2026-12-23/learning.md). Restent ouverts le transfert général, la modification du code applicatif, Safari et la qualification M06.
+
 ## 23 décembre 2026 · Première amélioration proposée par Qwen et activée dans le chat Oracle
 
 **L’Atelier V1 est en service sur la recette privée.** Le bilan M05 restitue les deux champs Git attendus en 34 ms de traitement serveur, sans nouvelle inférence. Même réponse en préproduction et à la relecture sur Mac. Le retrait et STOP ont été éprouvés sur des copies isolées. [Rapport, règle, mesures et procédure de retrait](evidence/oracle/conversation-2026-12-23/workshop.md).

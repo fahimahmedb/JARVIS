@@ -17,11 +17,11 @@ def check(ok):
 
 
 def verify(proof):
-    plan = proof["plan"]
-    sample, stage = workshop.preview(plan)
-    answer = hashlib.sha256(sample.encode()).hexdigest()
     for env in ["preproduction", "service"]:
         record = proof[env]
+        plan = record["plan"]
+        sample, stage = workshop.preview(plan)
+        answer = hashlib.sha256(sample.encode()).hexdigest()
         trial = record["trial"]
         report = trial["report"]
         check(
@@ -56,9 +56,9 @@ def verify(proof):
 
 
 if __name__ == "__main__":
-    proof = json.loads((evidence / "workshop.json").read_text())
+    proof = json.loads((evidence / "code-pilot.json").read_text())
     print("Bilan M05 reproduit", verify(proof))
-    proof["plan"]["blocks"].reverse()
+    proof["service"]["plan"]["blocks"].reverse()
     try:
         verify(proof)
     except ValueError:

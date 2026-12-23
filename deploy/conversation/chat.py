@@ -2,6 +2,7 @@
 
 import struct
 import workshop
+import learning
 import contextlib, fcntl, http.client, http.cookies, http.server, json, os, re, secrets
 import socket, socketserver, sqlite3, sys, threading, time, urllib.parse
 from pathlib import Path
@@ -55,7 +56,7 @@ def tx():
 def init():
     HOME.mkdir(mode=0o700, exist_ok=True)
     with tx() as db:
-        db.executescript(workshop.SCHEMA)
+        db.executescript(workshop.SCHEMA + learning.SCHEMA)
         db.executescript("""
         CREATE TABLE IF NOT EXISTS policy(id INTEGER PRIMARY KEY,epoch INTEGER,enabled INTEGER,until INTEGER);
         CREATE TABLE IF NOT EXISTS tickets(hash TEXT PRIMARY KEY,expiry INTEGER,epoch INTEGER);
@@ -74,6 +75,7 @@ def policy(db):
 
 def disable(db):
     workshop.revoke(db)
+    db.execute("UPDATE lessons SET active=0")
     db.execute("UPDATE policy SET epoch=epoch+1,enabled=0")
     db.execute("DELETE FROM clients")
     db.execute("DELETE FROM tickets")
@@ -95,6 +97,7 @@ def admin(cmd):
             need(p and p["enabled"] and not (HOME / "STOP").exists())
             if now() >= p["until"]:
                 workshop.revoke(db)
+                db.execute("UPDATE lessons SET active=0")
                 db.execute("DELETE FROM clients")
                 db.execute("DELETE FROM tickets")
                 db.execute(
@@ -476,7 +479,8 @@ def process(check_model=False):
             return False
         start = time.monotonic()
         result = workshop.resolve(db, p["epoch"], r["question"], json.loads(r["docs"]))
-        if result is None and check_model and not ready():
+        learn = learning.handles(r["question"])
+        if not learn and result is None and check_model and not ready():
             return False
         db.execute("UPDATE turns SET status='running' WHERE tid=?", (r["tid"],))
     try:
@@ -493,7 +497,9 @@ def process(check_model=False):
             )
             messages = build(r)
             db.execute("UPDATE turns SET attempts=1 WHERE tid=?", (tid,))
-        if result is None:
+        if learn:
+            usage = {}
+        elif result is None:
             start = time.monotonic()
             answer, usage, *observations = generate(messages)
             identity = observations[0] if observations else model_record(False, None)
@@ -505,10 +511,13 @@ def process(check_model=False):
         docs = [
             {"name": d["name"], "sha256": d["sha256"]} for d in json.loads(r["docs"])
         ]
-        refs = sorted(set(int(n) for n in re.findall(r"\[(\d+)\]", answer)))
-        need(all(1 <= n <= len(docs) for n in refs))
         with tx() as db:
             active(db, r)
+            if learn:
+                answer, identity = learning.apply(db, r)
+                elapsed = round(time.monotonic() - start, 3)
+            refs = sorted(set(int(n) for n in re.findall(r"\[(\d+)\]", answer)))
+            need(all(1 <= n <= len(docs) for n in refs))
             if result is not None:
                 selected = workshop.resolve(
                     db, r["epoch"], r["question"], json.loads(r["docs"])
