@@ -30,3 +30,12 @@ Critères de sortie canoniques dans [ROADMAP.md](../../../ROADMAP.md). Préserve
 - Scripts des deux contrôles dans [ops](ops). Arrêt du relevé avec `systemctl --user disable --now jarvis-qualification-sample.timer`.
 
 La prochaine recette métier porte sur JARVIS en lecture seule à un SHA exact. Elle doit produire une décision vérifiable à partir de la roadmap, de l’état et de la preuve primaire, puis être comparée à une référence indépendante. Le passage au multi-projets et à l’écriture opérationnelle suit les critères de la roadmap.
+
+## Plans existants à reprendre
+
+- M01 reprend les mesures d’infrastructure du [pilote Oracle](../../../docs/oracle/M01_PILOTE.md) sur le service conversationnel déployé.
+- M02 applique la [stratégie de qualification du raisonnement](../../../docs/oracle/m02/04_STRATEGIE_TESTS.md) au runtime et au modèle réels.
+- M03 poursuit les [tests du superviseur](../../../docs/oracle/m03/04_STRATEGIE_TESTS.md) jusqu’au pilotage autonome d’un projet.
+- M04 utilise le [pilote documentaire OWNER](../../../docs/oracle/m04/PILOTE_OWNER.md) et ses sources autorisées.
+- M05 rapproche le chat déployé du [contrat de pilotage sur iPhone](../../../docs/lot-09/05_M05_IPHONE_CONTRAT.md).
+- M06 s’appuie sur la [matrice de recette T01–T16 et F24](../../../docs/oracle/m06/RECETTE.md), puis les jalons d’endurance.
