@@ -39,3 +39,5 @@ La prochaine recette métier porte sur JARVIS en lecture seule à un SHA exact. 
 - M04 utilise le [pilote documentaire OWNER](../../../docs/oracle/m04/PILOTE_OWNER.md) et ses sources autorisées.
 - M05 rapproche le chat déployé du [contrat de pilotage sur iPhone](../../../docs/lot-09/05_M05_IPHONE_CONTRAT.md).
 - M06 s’appuie sur la [matrice de recette T01–T16 et F24](../../../docs/oracle/m06/RECETTE.md), puis les jalons d’endurance.
+
+Premier essai en lecture seule sur le projet JARVIS, à partir de deux extraits gelés de la roadmap et de l’état publié au commit `2cafe9f`. Qwen identifie correctement la recette OWNER et les trois échéances d’endurance encore ouvertes, avec les deux références, en 29,306 s. La formulation « non-respect des délais » est imprécise. Les échéances sont en cours d’observation. Ce premier essai utilise des extraits fournis au chat. La sélection autonome des sources et la revue indépendante restent à qualifier. [Reçu du cas](roadmap-case.json)

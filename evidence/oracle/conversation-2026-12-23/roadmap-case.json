@@ -1,0 +1,58 @@
+{
+  "answer": "Non, on ne peut pas clôturer M06 aujourd'hui car la pièce [1] exige une recette OWNER et la pièce [2] indique que les échéances de 24 h, 7 jours et 30 jours restent à observer. L'absence de la preuve de recette OWNER et le non-respect des délais d'endurance constituent des blocages majeurs.",
+  "created": 1797985621,
+  "docs": [
+    {
+      "name": "ROADMAP.md · M06 et L12",
+      "sha256": "0eacdf71afa27a72a85c768133c52361891ae7c09081094f16cd3d4b70be7de2"
+    },
+    {
+      "name": "État publié · 2cafe9f",
+      "sha256": "150c338ff536083fce67536d9fc539f2ce904913e859c388c006f975c3916991"
+    }
+  ],
+  "finished": 1797985650,
+  "question": "Sur ces pièces, peut-on clôturer M06 aujourd’hui ? Réponds en 3 phrases maximum, cite les deux pièces et donne les échéances manquantes.",
+  "receipt": {
+    "answer_sha256": "f4dbbe8c4b432f63c73d0cf00ecaed989eeb5de153c9cc8a03ce8d8eeef04c59",
+    "attempts": 1,
+    "citations": [
+      {
+        "name": "ROADMAP.md · M06 et L12",
+        "number": 1,
+        "sha256": "0eacdf71afa27a72a85c768133c52361891ae7c09081094f16cd3d4b70be7de2"
+      },
+      {
+        "name": "État publié · 2cafe9f",
+        "number": 2,
+        "sha256": "150c338ff536083fce67536d9fc539f2ce904913e859c388c006f975c3916991"
+      }
+    ],
+    "completed": 1797985650,
+    "context_sha256": "8be91c4787513ae83fdec0fda4062e3b0541eb1fce50887c6642dd2465324af8",
+    "created": 1797985621,
+    "documents": [
+      {
+        "name": "ROADMAP.md · M06 et L12",
+        "sha256": "0eacdf71afa27a72a85c768133c52361891ae7c09081094f16cd3d4b70be7de2"
+      },
+      {
+        "name": "État publié · 2cafe9f",
+        "sha256": "150c338ff536083fce67536d9fc539f2ce904913e859c388c006f975c3916991"
+      }
+    ],
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "question_sha256": "5f3e0f3d6de8b19f53de0430d5affd3165ff1423470f937ca1e0f900d326c797",
+    "seconds": 29.306,
+    "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 277,
+      "prompt_tokens_details": {
+        "cached_tokens": 103
+      },
+      "total_tokens": 358
+    }
+  },
+  "status": "done"
+}
