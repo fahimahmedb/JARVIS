@@ -16,6 +16,7 @@ VERBS = ("Vérifier", "Documenter", "Établir la preuve de")
 BASE = Path(__file__).resolve().parent
 VERSIONED = (
     "chat.py",
+    "learning.py",
     "skills_runtime.py",
     "evaluate_skill.py",
     "workshop.py",

@@ -154,6 +154,47 @@ class Tests(unittest.TestCase):
         c.process()
         self.assertEqual(self.read(self.a)[0]["status"], "unknown")
 
+    def learned(self, q):
+        self.data.update(
+            cid=secrets.token_hex(16), tid=secrets.token_hex(16), question=q, docs=[]
+        )
+        self.send()
+        self.send()
+        self.assertTrue(c.process())
+        self.assertFalse(c.process())
+        turn = self.read(self.b)[0]
+        self.assertEqual(turn["receipt"]["model_calls"], 0)
+        self.assertEqual(self.calls, [])
+        return turn["answer"]
+
+    def test_learn(self):
+        q = "/apprendre cout 0,0,5 1,0,7 0,1,8 1,1,10 | 3,2,17 4,1,16"
+        self.assertIn("activée", self.learned(q))
+        c.recover()
+        self.assertIn("= 23", self.learned("/calcul cout 6 2"))
+        self.assertIn("déjà actif", self.learned(q))
+        self.assertIn("retirée", self.learned("/retirer cout"))
+        self.assertIn("absente", self.learned("/calcul cout 6 2"))
+
+    def test_heldout(self):
+        for examples in [
+            "0,0,0 1,0,0 0,1,0 1,1,1 | 3,4,12 2,3,7",
+            "1,0,1 2,0,2 3,0,3 4,0,4 | 5,0,5 6,0,6",
+            "0,0,0 1,0,0 0,1,0 1,1,1 | 1,1,1 2,3,6",
+        ]:
+            self.assertIn(
+                "Aucun changement", self.learned("/apprendre aire " + examples)
+            )
+        self.assertIn(
+            "activée",
+            self.learned("/apprendre aire 0,0,0 1,0,0 0,1,0 1,1,1 | 3,4,12 2,3,6"),
+        )
+        self.assertIn("= 72", self.learned("/calcul aire 9 8"))
+        c.admin("revoke")
+        c.admin("resume")
+        self.a, self.b = self.client(), self.client()
+        self.assertIn("absente", self.learned("/calcul aire 9 8"))
+
 
 if __name__ == "__main__":
     unittest.main()
