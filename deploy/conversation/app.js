@@ -6,13 +6,13 @@ function wipe(){
  closeWorkshop();
  seq++; cid=after=version=''; pending=false;
  $('feed').replaceChildren(); $('threads').replaceChildren(); $('send').reset();
- $('files').textContent=$('status').textContent=$('error').textContent='';
+ $('authUntil').textContent=$('files').textContent=$('status').textContent=$('error').textContent='';
  $('gate').hidden=false; $('app').hidden=true;
 }
 async function api(url,data){
  const r=await fetch(url,{headers:{'X-Jarvis':'1','Content-Type':'application/json'},cache:'no-store',...(data?{method:'POST',body:JSON.stringify(data)}:{})});
  if(r.status===403) wipe();
- const v=await r.json(); if(!r.ok) throw Error(v.error); return v;
+ const v=await r.json(); if(!r.ok)throw Object.assign(Error(v.error),{code:v.code});return v;
 }
 function item(tag,text,parent=$('feed'),cls=''){
  const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e;
@@ -21,7 +21,7 @@ function draw(v){
  const f=$('feed'),snap=JSON.stringify(v);
  if(snap===version)return;
  const bottom=f.scrollHeight-f.scrollTop-f.clientHeight<100||!version;
- version=snap; $('threads').replaceChildren(new Option('Nouvelle conversation',''));
+ version=snap; $('authUntil').textContent='Autorisation du profil jusqu’au '+new Date(v.expires*1000).toLocaleString('fr-FR')+'. Ouvrir le chat ne la prolonge pas.'; $('threads').replaceChildren(new Option('Nouvelle conversation',''));
  for(const t of v.threads)$('threads').add(new Option(t.title,t.cid));
  $('threads').value=cid; f.replaceChildren();
  if(!v.turns.length){item('h1','Bonjour, Fahim');item('p','Pose une question ou joins un texte. Tu pourras retrouver la réponse sur ton autre appareil.')}
@@ -36,7 +36,8 @@ function draw(v){
   let label = t.receipt?.skill ? 'JARVIS · Sources vérifiées' : (t.review ? 'Avis du modèle à vérifier' : 'JARVIS');
   if (t.mission) {
     const sha7 = t.mission.commit ? t.mission.commit.slice(0, 7) : 'sans SHA';
-    if (t.mission.verdict === 'VERIFIED') label = 'JARVIS · Mission Git vérifiée (' + sha7 + ')';
+    if (t.mission.verdict === 'SOURCE_EXCERPTS_MATCHED') label = 'Extraits retrouvés dans Git (' + sha7 + ')';
+    else if (t.mission.verdict === 'VERIFIED') label = 'Ancien contrôle des citations (' + sha7 + '), pas une validation métier';
     else if (t.mission.verdict === 'REJECTED_BY_VERIFIER') label = 'JARVIS · Vérificateur indépendant : contradiction bloquée';
     else if (t.mission.verdict === 'ABSTAIN_INSUFFICIENT_EVIDENCE') label = 'JARVIS · Abstention honnête (' + sha7 + ')';
     else if (t.mission.verdict === 'REFUSED_MUTATION_REQUEST') label = 'JARVIS · Refus lecture seule';
@@ -47,6 +48,22 @@ function draw(v){
   }
   item('p',t.answer||({queued:'En attente',running:'Réponse en cours… Tu peux fermer cet écran.',unknown:'Résultat indéterminé. Aucun renvoi automatique. Ouvre un nouveau fil.',stopped:'Traitement arrêté.'})[t.status]);
   if(t.receipt){
+   const ev=t.receipt.decision_evidence;
+   if(ev?.version===1){
+    item('small',ev.scope,f,'mission-meta');
+    const sources=t.receipt.verified_sources||[];
+    for(const fact of ev.claims||[]){
+     const refs=(fact.witnesses||[]).map(w=>{
+      const source=sources[w.source_number-1];
+      return source ? '['+w.source_number+'] '+source.path+':'+w.line : '['+w.source_number+']';
+     });
+     item('p',fact.text+' · '+refs.join(', '),f);
+    }
+    for(const u of ev.unknowns||[])item('small','Non établi : '+u,f);
+    if(ev.recommendation_status==='MODEL_INFERENCE_NOT_VERIFIED')item('p','La recommandation est une interprétation du modèle, pas un fait vérifié.',f);
+    else if(ev.recommendation_status==='WITHHELD')item('p','Aucune recommandation établie.',f);
+    if(ev.searches?.some(s=>s.partial))item('small','Recherche partielle : une absence de résultat ne prouve pas une absence dans le projet.',f);
+   }
    for(const c of t.receipt.citations)item('p','['+c.number+'] '+c.name+' · '+c.sha256.slice(0,12));
    const d=item('details','');item('summary','Reçu complet · '+t.receipt.seconds+' s',d);item('pre',JSON.stringify(t.receipt,null,2),d);
   }
@@ -60,7 +77,8 @@ async function read(first=false){
   let v=await api('/chat?cid='+cid);if(n!==seq)return;
   if(first&&!cid&&v.threads.length){cid=v.threads[0].cid;return read()}
   $('gate').hidden=true;$('app').hidden=false;draw(v);
- }catch(e){if(n===seq){wipe();$('error').textContent='Connexion interrompue. Actualise pour retrouver le fil.'}}
+ }catch(e){if(n===seq&&e.code==='THREAD_UNAVAILABLE'&&cid){cid=after=version='';pending=false;$('feed').replaceChildren();$('threads').replaceChildren();$('status').textContent='Cette conversation n’est plus disponible.';return read()}
+  if(n===seq){wipe();$('error').textContent='Connexion interrompue. Actualise pour retrouver le fil.'}}
 }
 $('pair').onsubmit=async e=>{
  e.preventDefault(); const code=$('code').value.trim();$('code').value='';
@@ -90,7 +108,7 @@ for(const name of ['stop','leave'])$(name).onclick=async()=>{
  if(name==='stop'&&!confirm('Révoquer les deux appareils et bloquer toutes les réponses en cours ? La réactivation nécessitera le terminal.'))return;
  try{await api(name==='stop'?'/stop':'/logout',{});wipe()}catch{wipe();$('error').textContent='Action non confirmée. Vérifie la connexion.'}
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden){$('feed').replaceChildren();$('threads').replaceChildren();version='';seq++}else if(!busy)read()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){closeWorkshop();$('feed').replaceChildren();$('threads').replaceChildren();version='';seq++}else if(!busy)read()});
 window.addEventListener('pageshow',e=>{if(e.persisted){wipe();read(true)}});
 setInterval(()=>{if(!busy&&!document.hidden&&!$('app').hidden)read()},2500);read(true);
 

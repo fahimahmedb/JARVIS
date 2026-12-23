@@ -163,6 +163,8 @@ class P0MissionsTests(unittest.TestCase):
         chat.admin("init")
         chat.admin("register-project", "jarvis", str(self.repo_a))
         chat.admin("register-project", "pilot-b", str(self.repo_b))
+        for pid in ("jarvis", "pilot-b"):
+            chat.admin("allow-project-read", pid)
 
         self.store_cm = chat.open_persistence(
             chat.profile_scope(home=self.home / "hermes"), eager=True
@@ -730,8 +732,8 @@ class P0MissionsTests(unittest.TestCase):
             chat.authorize(db, tok)
             row2 = db.execute("SELECT expiry FROM clients WHERE hash=?", (chat.sha(tok),)).fetchone()
             pol2 = db.execute("SELECT until FROM policy WHERE id=1").fetchone()
-            self.assertGreaterEqual(row2["expiry"] - t_now, chat.EXPIRES - 5)
-            self.assertGreaterEqual(pol2["until"] - t_now, chat.POLICY_WINDOW - 5)
+            self.assertEqual(row2["expiry"], t_now + 120)
+            self.assertEqual(pol2["until"], t_now + 120)
 
         # 2. Configure trusted Tailscale login.
         chat.admin("trust-tailscale", "Owner@Example.com")
@@ -751,8 +753,8 @@ class P0MissionsTests(unittest.TestCase):
                 st_pair_spoof, _, _ = req_multi(sock, "POST", "/pair", ts_headers, {"tailscale": True})
                 self.assertEqual(st_pair_spoof, 403)
 
-            # 4. With verified root tailscaled peer (peer_uid == 0):
-            with patch.object(chat, "peer_uid", return_value=0):
+            # 4. Simulated trusted proxy; not proof of actual Tailscale transport.
+            with patch.object(chat, "trusted_tailscale_peer", return_value=True):
                 # Wrong login -> 403.
                 bad_hdrs = {**ts_headers, "Tailscale-User-Login": "other@example.com"}
                 st_bad, _, _ = req_multi(sock, "GET", "/chat", bad_hdrs)

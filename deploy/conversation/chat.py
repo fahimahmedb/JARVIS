@@ -30,6 +30,10 @@ class Reject(Exception):
     pass
 
 
+class ThreadUnavailable(Reject):
+    pass
+
+
 def need(test, reason="Accès refusé"):
     if not test:
         raise Reject(reason)
@@ -67,6 +71,17 @@ def init():
            question TEXT,docs TEXT,status TEXT,created INTEGER,finished INTEGER,receipt TEXT,attempts INTEGER DEFAULT 0);
         CREATE UNIQUE INDEX IF NOT EXISTS one_pending ON turns(cid) WHERE status IN ('queued','running');
         """)
+        # Pre-provenance cookies cannot be safely classified; re-pair once after migration.
+        cols = {r[1] for r in db.execute("PRAGMA table_info(clients)")}
+        if "source" not in cols:
+            db.execute("DELETE FROM clients")
+            db.execute("ALTER TABLE clients ADD COLUMN source TEXT NOT NULL DEFAULT 'legacy'")
+            db.execute("ALTER TABLE clients ADD COLUMN principal TEXT NOT NULL DEFAULT ''")
+        db.execute("""CREATE TABLE IF NOT EXISTS project_reads(
+            project TEXT PRIMARY KEY,repo TEXT NOT NULL,epoch INTEGER NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS turn_read_scopes(
+            tid TEXT PRIMARY KEY,project TEXT NOT NULL,repo TEXT NOT NULL)""")
+
 
 
 def policy(db):
@@ -128,20 +143,91 @@ def write_tailscale_owner(login_email):
     return value
 
 
-def peer_uid(sock):
+def trusted_tailscale_peer(sock):
+    # UID alone does not establish proxy identity. Inaccessible /proc => use pairing.
     try:
         fmt = "3i"
-        creds = sock.getsockopt(
-            socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize(fmt)
-        )
-        _, uid, _ = struct.unpack(fmt, creds)
-        return uid
+        pid, uid, _ = struct.unpack(fmt, sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize(fmt)))
+        if uid != 0 or pid <= 0:
+            return False
+        peer = os.stat(f"/proc/{pid}/exe")
+        for path in ("/usr/sbin/tailscaled", "/usr/bin/tailscaled"):
+            try:
+                trusted = os.stat(path)
+            except FileNotFoundError:
+                continue
+            if (trusted.st_uid == 0 and not trusted.st_mode & 0o022
+                    and os.path.samestat(peer, trusted)):
+                return True
     except (OSError, AttributeError, struct.error):
-        return None
+        pass
+    return False
+
+
+def project_readable(db, p, project, expected_repo=None):
+    row = db.execute("SELECT repo FROM project_reads WHERE project=? AND epoch=?",
+                     (project, p["epoch"])).fetchone()
+    if not row or (expected_repo is not None and row["repo"] != expected_repo):
+        return False
+    # A missing explicit registry must not fall through to a development checkout.
+    registry = p0_missions.projects_file(HOME)
+    if not registry.is_file() or registry.is_symlink():
+        return False
+    try:
+        mapping = json.loads(registry.read_text(encoding="utf-8"))
+        return type(mapping) is dict and mapping.get(project) == row["repo"]
+    except (OSError, ValueError):
+        return False
+
+
+def question_project(question):
+    if p0_missions.is_mission(question):
+        try:
+            return p0_missions.parse_mission(question)["project"]
+        except p0_missions.MissionRefusal as exc:
+            raise Reject() from exc
+    return "jarvis" if question.startswith("/jalon ") else None
+
+
+def require_question_read(db, p, question):
+    project = question_project(question)
+    need(not project or project_readable(db, p, project))
+
+
+def thread_readable(db, p, cid):
+    # Hide the entire thread: later ordinary messages may quote earlier project turns.
+    for row in db.execute("""SELECT t.question, s.project, s.repo FROM turns t
+            LEFT JOIN turn_read_scopes s ON s.tid=t.tid WHERE t.epoch=? AND t.cid=?""",
+                          (p["epoch"], cid)):
+        try:
+            project = question_project(row["question"])
+            if project and (row["project"] != project or not row["repo"]
+                            or not project_readable(db, p, project, row["repo"])):
+                return False
+            if row["project"] and row["project"] != project:
+                return False
+        except Reject:
+            return False
+    return True
 
 
 def admin(cmd, *args):
     init()
+    if cmd in ("allow-project-read", "withdraw-project-read"):
+        need(len(args) == 1 and p0_missions.SAFE_NAME.fullmatch(args[0]))
+        project = args[0]
+        with tx() as db:
+            if cmd == "withdraw-project-read":
+                db.execute("DELETE FROM project_reads WHERE project=?", (project,))
+            else:
+                p = policy(db)
+                registry = p0_missions.projects_file(HOME)
+                need(registry.is_file() and not registry.is_symlink())
+                mapping = json.loads(registry.read_text(encoding="utf-8"))
+                need(type(mapping) is dict and isinstance(mapping.get(project), str) and mapping[project])
+                db.execute("INSERT OR REPLACE INTO project_reads VALUES(?,?,?)",
+                           (project, mapping[project], p["epoch"]))
+        return
     if cmd == "register-project":
         need(len(args) == 2, "Usage : register-project <id> <chemin_git>")
         try:
@@ -169,11 +255,16 @@ def admin(cmd, *args):
         return
     if cmd == "trust-tailscale":
         need(len(args) == 1, "Usage : trust-tailscale <login_email>")
-        print(canonical({"tailscale_owner": write_tailscale_owner(args[0])}))
+        with tx() as db:
+            owner = write_tailscale_owner(args[0])
+            db.execute("DELETE FROM clients WHERE source='tailscale'")
+        print(canonical({"tailscale_owner": owner}))
         return
     if cmd == "untrust-tailscale":
         need(not args, "Usage : untrust-tailscale")
-        tailscale_owner_file().unlink(missing_ok=True)
+        with tx() as db:
+            tailscale_owner_file().unlink(missing_ok=True)
+            db.execute("DELETE FROM clients WHERE source='tailscale'")
         print(canonical({"tailscale_owner": None}))
         return
     need(not args, "Arguments inattendus")
@@ -232,11 +323,11 @@ def admin(cmd, *args):
             raise Reject("Commande inconnue")
 
 
-def _mint_session(db, p):
+def _mint_session(db, p, source="pair", principal=""):
     token = secrets.token_urlsafe(32)
     db.execute(
-        "INSERT INTO clients VALUES(?,?,?)",
-        (sha(token), min(now() + EXPIRES, p["until"]), p["epoch"]),
+        "INSERT INTO clients(hash,expiry,epoch,source,principal) VALUES(?,?,?,?,?)",
+        (sha(token), min(now() + EXPIRES, p["until"]), p["epoch"], source, principal),
     )
     return token
 
@@ -254,40 +345,40 @@ def login(db, code):
     return _mint_session(db, p)
 
 
-def tailscale_auto_login(db, sock, host, headers, logged_out):
-    if logged_out or host != DOMAIN:
-        return None
-    owner = read_tailscale_owner()
-    if not owner:
-        return None
+def tailscale_subject(sock, host, headers):
+    if host != DOMAIN:
+        return ""
     reported = headers.get_all("Tailscale-User-Login", [])
-    if len(reported) != 1 or reported[0].strip().lower() != owner:
-        return None
-    if peer_uid(sock) != 0:
+    owner = read_tailscale_owner()
+    if (owner and len(reported) == 1 and reported[0].strip().lower() == owner
+            and trusted_tailscale_peer(sock)):
+        return sha(owner)
+    return ""
+
+
+def tailscale_auto_login(db, sock, host, headers, logged_out):
+    principal = "" if logged_out else tailscale_subject(sock, host, headers)
+    if not principal:
         return None
     p = policy(db)
-    return _mint_session(db, p), p
+    return _mint_session(db, p, "tailscale", principal), p
 
 
-def authorize(db, token):
+def authorize(db, token, ts_principal=""):
     p = policy(db)
     t_now = now()
     t_hash = sha(token)
     row = db.execute(
-        "SELECT expiry FROM clients WHERE hash=? AND epoch=? AND expiry>?",
+        "SELECT expiry,source,principal FROM clients WHERE hash=? AND epoch=? AND expiry>?",
         (t_hash, p["epoch"], t_now),
     ).fetchone()
-    need(row)
+    need(row and (row["source"] == "pair" or
+                  (row["source"] == "tailscale" and ts_principal and row["principal"] == ts_principal)))
     if row["expiry"] - t_now < max(1, EXPIRES // 2):
-        new_until = max(p["until"], t_now + POLICY_WINDOW)
-        if new_until > p["until"]:
-            db.execute("UPDATE policy SET until=? WHERE id=1", (new_until,))
-        new_expiry = min(t_now + EXPIRES, new_until)
-        db.execute(
-            "UPDATE clients SET expiry=? WHERE hash=? AND epoch=?",
-            (new_expiry, t_hash, p["epoch"]),
-        )
-        p = db.execute("SELECT * FROM policy WHERE id=1").fetchone()
+        new_expiry = min(t_now + EXPIRES, p["until"])
+        if new_expiry > row["expiry"]:
+            db.execute("UPDATE clients SET expiry=? WHERE hash=? AND epoch=?",
+                       (new_expiry, t_hash, p["epoch"]))
     return p
 
 
@@ -339,6 +430,8 @@ def submit(db, p, data):
         and len(q.encode()) <= 6000,
         "Demande incorrecte ou trop longue",
     )
+    require_question_read(db, p, q)
+    need(thread_readable(db, p, cid))
     supplied = data.get("docs", [])
     mission_mode = p0_missions.is_mission(q)
     if mission_mode:
@@ -386,6 +479,12 @@ def submit(db, p, data):
         "INSERT INTO turns(tid,cid,epoch,question,docs,status,created) VALUES(?,?,?,?,?,'queued',?)",
         (tid, cid, p["epoch"], q, docs, now()),
     )
+    project = question_project(q)
+    if project:
+        # Keep archive provenance separate from the current, independently revocable grant.
+        db.execute("""INSERT INTO turn_read_scopes(tid,project,repo)
+                   SELECT ?,project,repo FROM project_reads WHERE project=? AND epoch=?""",
+                   (tid, project, p["epoch"]))
     EVENT.set()
 
 
@@ -402,15 +501,14 @@ def display(db, p, cid):
             """SELECT cid,substr(question,1,56) title FROM turns WHERE n IN
         (SELECT min(n) FROM turns WHERE epoch=? GROUP BY cid) ORDER BY n DESC""",
             (p["epoch"],),
-        )
+        ) if thread_readable(db, p, r["cid"])
     ]
     result = {"threads": threads, "turns": [], "expires": p["until"]}
     if not cid:
         return result
-    need(
-        valid_id(cid) and any(t["cid"] == cid for t in threads),
-        "Conversation indisponible",
-    )
+    if not valid_id(cid) or not any(t["cid"] == cid for t in threads):
+        # Same response whether missing or no longer permitted; the session remains valid.
+        raise ThreadUnavailable("Conversation indisponible")
     rows = db.execute(
         "SELECT * FROM turns WHERE cid=? AND epoch=? ORDER BY n", (cid, p["epoch"])
     ).fetchall()
@@ -885,8 +983,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     out_cookie = ""
                 else:
                     try:
-                        p = authorize(db, token)
+                        p = authorize(db, token, tailscale_subject(self.connection, host, self.headers))
                     except Reject:
+                        # Presenting an invalidated cookie is not a request for a new grant.
+                        need(not token and not post)
                         ts = tailscale_auto_login(
                             db, self.connection, host, self.headers, logged_out
                         )
@@ -898,6 +998,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                             db, p, urllib.parse.parse_qs(path.query).get("cid", [""])[0]
                         )
                     elif path.path == "/workshop":
+                        need(project_readable(db, p, "jarvis"))
                         if post:
                             if data.get("action") == "start":
                                 workshop.request(db, p["epoch"], data)
@@ -917,6 +1018,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     else:
                         raise Reject()
             self.reply(200, result, cookie=cookie, out_cookie=out_cookie)
+        except ThreadUnavailable:
+            self.reply(404, {"error":"Conversation indisponible","code":"THREAD_UNAVAILABLE"})
         except (Reject, workshop.Blocked) as e:
             self.reply(403 if str(e) == "Accès refusé" else 409, {"error": str(e)})
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
