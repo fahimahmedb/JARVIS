@@ -56,7 +56,7 @@ def verify(proof):
 
 
 if __name__ == "__main__":
-    proof = json.loads((evidence / "learning.json").read_text())
+    proof = json.loads((evidence / "code-pilot.json").read_text())
     print("Bilan M05 reproduit", verify(proof))
     proof["service"]["plan"]["blocks"].reverse()
     try:
