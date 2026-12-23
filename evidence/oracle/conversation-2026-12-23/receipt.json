@@ -1,0 +1,49 @@
+{
+  "answer": "Le carnet est turquoise [1].",
+  "created": 1797984975,
+  "docs": [
+    {
+      "name": "Note de recette.txt",
+      "sha256": "7a2a7c596974ecfe482117863b9617137c7b8c6f4bca5804b9bbb64a85a34985"
+    }
+  ],
+  "finished": 1797984989,
+  "question": "Test de mise en service. D’après la note jointe, quelle est la couleur du carnet ? Réponds en une phrase et cite [1].",
+  "receipt": {
+    "answer_sha256": "fe0afe648059e80f6c2f0cf052c5523d9b6263d3c6ab42c0ee879ffd1b0a2133",
+    "attempts": 1,
+    "citations": [
+      {
+        "name": "Note de recette.txt",
+        "number": 1,
+        "sha256": "7a2a7c596974ecfe482117863b9617137c7b8c6f4bca5804b9bbb64a85a34985"
+      }
+    ],
+    "completed": 1797984989,
+    "context_sha256": "b8f6ec70edee408d33b4b32d1b45dded39552244b4eb0b9a1cbd57528706b648",
+    "conversation": "a7c5f28be0ac3e78bfaf0fd2d8475cc6",
+    "created": 1797984975,
+    "documents": [
+      {
+        "name": "Note de recette.txt",
+        "sha256": "7a2a7c596974ecfe482117863b9617137c7b8c6f4bca5804b9bbb64a85a34985"
+      }
+    ],
+    "hermes_message": 2,
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "question_sha256": "7b3af180009de56a37a59fc735fe718e7fce065e5698bd7cdd27290194bf7766",
+    "request": "ee7a1152bf00b0ffece751e2e198a607",
+    "seconds": 14.174,
+    "usage": {
+      "completion_tokens": 8,
+      "prompt_tokens": 167,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 175
+    }
+  },
+  "status": "done",
+  "tid": "ee7a1152bf00b0ffece751e2e198a607"
+}

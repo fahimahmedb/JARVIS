@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+test "$(uname -m)" = aarch64
+for path in runtime.tgz hermes.tgz qwen.gguf deps hermes llama-b11742; do test ! -e "$path"; done
+curl -fsSL --retry 2 -o runtime.tgz https://github.com/ggml-org/llama.cpp/releases/download/b11742/llama-b11742-bin-ubuntu-arm64.tar.gz
+echo "263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e  runtime.tgz" | sha256sum -c -
+curl -fsSL --retry 2 -o qwen.gguf.part https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
+echo "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14  qwen.gguf.part" | sha256sum -c -
+mv qwen.gguf.part qwen.gguf
+tar xzf runtime.tgz
+curl -fsSL --retry 2 -o hermes.tgz https://codeload.github.com/NousResearch/hermes-agent/tar.gz/750c82d8c6ea29fe0d431cd71d4baef86692eb64
+echo "c971defd8955161b63197c7b24b775c63b339630572416ea4ebb5baa46737803  hermes.tgz" | sha256sum -c -; mkdir -p hermes; tar xzf hermes.tgz --strip-components=1 -C hermes; curl -fsSL -o yaml.whl https://files.pythonhosted.org/packages/0f/73/bb1bc2529f852e7bf64a2dec885e89ff9f5cc7bbf6c9340eed30ff2c69c5/ruamel.yaml-0.18.16-py3-none-any.whl; echo "048f26d64245bae57a4f9ef6feb5b552a386830ef7a826f235ffb804c59efbba  yaml.whl" | sha256sum -c -; python3 -m zipfile -e yaml.whl deps
+cd app
+PYTHONPATH=../hermes:../deps python3 -BS -m unittest test_chat test_mission test_identity test_workshop
+exec ./install

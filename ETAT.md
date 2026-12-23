@@ -1,4 +1,31 @@
 # Etat canonique JARVIS
+
+## 23 décembre 2026 · Surveillance de l’apprentissage et de la reprise
+
+[Exercice Oracle](evidence/oracle/conversation-2026-12-23/probe.md) installé sur la minuterie existante. Premier essai réussi, trois fonctions et neuf calculs après reprise. Vérifier la prochaine tranche UTC, les journaux et les critères de recette avant toute promotion.
+
+## 23 décembre 2026 · Correctif de calcul proposé par Qwen et intégré sur Oracle
+
+La notation avec virgule a réussi sur le Mac. La revue de la proposition et la bascule ont nécessité une intervention. Le suivi des fenêtres continues est actif. [Preuves et limites](evidence/oracle/conversation-2026-12-23/code-pilot.md). Prochains critères ouverts, évolution de code sans intervention sur un domaine prédéfini, transfert entre familles et campagne de recette M06.
+
+## 23 décembre 2026 · Apprentissages numériques en recette Oracle
+
+Deux sessions Mac ont enseigné, utilisé puis retiré une fonction de calcul. Résultat inédit vérifié sur ARM, 110. Le bilan M05 est requalifié sur cette version. [Preuves, utilisation et limites](evidence/oracle/conversation-2026-12-23/learning.md). Restent ouverts le transfert général, la modification du code applicatif, Safari et la qualification M06.
+
+## 23 décembre 2026 · Première amélioration proposée par Qwen et activée dans le chat Oracle
+
+**L’Atelier V1 est en service sur la recette privée.** Le bilan M05 restitue les deux champs Git attendus en 34 ms de traitement serveur, sans nouvelle inférence. Même réponse en préproduction et à la relecture sur Mac. Le retrait et STOP ont été éprouvés sur des copies isolées. [Rapport, règle, mesures et procédure de retrait](evidence/oracle/conversation-2026-12-23/workshop.md).
+
+La règle couvre les bilans M01 à M06 à la révision `0ce20a7`. Restent ouverts le pilotage physique de l’Atelier depuis Safari, l’évaluation métier indépendante F29 et l’endurance sur cette version. Une demande historique au résultat indéterminé reste sans réémission.
+
+**23 décembre 2026 · Identification du moteur en recette Oracle.** Le chat vérifie le processus local relié à la socket et le fichier de poids chargé. Les nouveaux reçus distinguent le moteur observé du cas indéterminé. [Résultat et limites](evidence/oracle/conversation-2026-12-23/identity.md). Prochaine étape F29, évaluer une correction sur des cas tenus à part, avec validation indépendante de la version et des preuves.
+
+## Jalon réel du 23 décembre 2026 — chat JARVIS sur Oracle et lecture Mac–iPhone
+
+**Service de recette actif.** Qwen 3.5 4B a produit une réponse citée en 14,174 s. Le reçu a été relu sur Mac après redémarrage et sur Safari iPhone, avec une seule inférence. [Preuve primaire et critères restants M01–M06](evidence/oracle/conversation-2026-12-23/README.md).
+
+**Reprise du 23 décembre — revue M01–M06 disponible dans le chat.** La révision consultée est 0ce20a7. Le modèle a contesté à tort une preuve iPhone sur M05. Les faits issus du dépôt apparaissent désormais au-dessus de son avis. [Essai, limite et suite de qualification](evidence/oracle/conversation-2026-12-23/README.md#revue-des-jalons-depuis-le-chat--23-décembre). Le timer de mesure reste actif sur Oracle. Prochain contrôle sur la recette STOP et reprise depuis Safari et les échantillons d’endurance.
+
 **Organisation active — décision OWNER 13 décembre 2026 :** un rôle = un chat = un jalon M01–M06. Aucun coordinateur, assistant ou autre poste intermédiaire de développement. Chaque responsable actualise son périmètre directement et poursuit le DEV fonctionnel sans validation de routine. Les mentions anciennes de rôles, réceptions et blocages purement organisationnels ci-dessous sont historiques et supersédées ; les blocages matériels, protections et preuves de qualification restent distincts. Voir MANDAT.md, AGENTS.md et roles/README.md.
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation

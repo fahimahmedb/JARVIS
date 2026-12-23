@@ -1,0 +1,58 @@
+{
+  "answer": "La clôture du pilotage sur iPhone est conditionnelle à la validation en recette OWNER des scénarios STOP et reprise, comme stipulé dans [2]. Les critères de compréhension et de confiance sont partiellement satisfaits par la relecture Mac et Safari, mais la preuve d'un usage réel sur iPhone manque encore [1][2]. Il reste à obtenir le reçu complet de la recette OWNER pour valider la réutilisation de la Webapp native et fermer la mission [2]. La prochaine action consiste à soumettre le test iPhone qualifié en recette OWNER pour obtenir la validation finale [1][2].",
+  "created": 1797985865,
+  "docs": [
+    {
+      "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "sha256": "985dc71b353e1e47c10e982664ff833f9214a39dd171b95a80ece817795db250"
+    },
+    {
+      "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+      "sha256": "30a84dccf7843fcd2e2a4dc5a8c7f24470210068a56b6c045dab8d5d28c6714f"
+    }
+  ],
+  "finished": 1797985919,
+  "question": "/jalon M05 Peut-on clôturer le pilotage sur iPhone ?",
+  "receipt": {
+    "answer_sha256": "b7a8cab7d83d3aafa2dc98f51b1a4fefbf9e18d5e32cf906dd34e478dc6e0bbd",
+    "attempts": 1,
+    "citations": [
+      {
+        "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+        "number": 1,
+        "sha256": "985dc71b353e1e47c10e982664ff833f9214a39dd171b95a80ece817795db250"
+      },
+      {
+        "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+        "number": 2,
+        "sha256": "30a84dccf7843fcd2e2a4dc5a8c7f24470210068a56b6c045dab8d5d28c6714f"
+      }
+    ],
+    "completed": 1797985919,
+    "context_sha256": "612d7deb763296dbd473ea44f007887c2430ae05ea9907cfef510a6e1ece099a",
+    "created": 1797985865,
+    "documents": [
+      {
+        "name": "ROADMAP.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+        "sha256": "985dc71b353e1e47c10e982664ff833f9214a39dd171b95a80ece817795db250"
+      },
+      {
+        "name": "evidence/oracle/conversation-2026-12-23/README.md@0ce20a7d6bd8dbca76aa5f990f3fb2441409b0e7",
+        "sha256": "30a84dccf7843fcd2e2a4dc5a8c7f24470210068a56b6c045dab8d5d28c6714f"
+      }
+    ],
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "model_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "question_sha256": "e3794402605da8fc2714abc9ff5353a5ceb230f5d3a964200a68267ef409ff06",
+    "seconds": 53.866,
+    "usage": {
+      "completion_tokens": 122,
+      "prompt_tokens": 347,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 469
+    }
+  },
+  "status": "done"
+}
