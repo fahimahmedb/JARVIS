@@ -1,5 +1,8 @@
 # Convergence technique P0 ↔ Oracle ARM (`dev/p1-oracle-p0-convergence-20261223`)
 
+> **Mise à jour candidat post-#153 :** les instructions de bascule dans la note ci-dessous sont historiques et ne s’appliquent pas au candidat. Une suite unitaire verte ne vaut pas qualification ARM ni autorisation de bascule. [Remise et procédure privée actuelles](../../../docs/oracle/QUALIFICATION_CONVERSATION_PRIVEE.md).
+
+
 ## Périmètre et niveaux de maturité réels
 
 | Capacité | Niveau démontré | Preuve / limite |

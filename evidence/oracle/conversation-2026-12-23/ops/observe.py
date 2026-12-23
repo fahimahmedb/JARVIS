@@ -1,14 +1,14 @@
 """Read-only sample. Counters, identity and timing only. Runs from the Oracle install root."""
 
 from pathlib import Path
-import datetime, json, shutil, sqlite3, subprocess, time, sys
+import argparse, datetime, json, shutil, sqlite3, subprocess, time, sys
 
 root = Path(__file__).resolve().parent
 sys.path.insert(0, str(root / "app"))
 import skills_runtime
 
 
-def collect():
+def collect(commit=None, manifest_sha256=None):
     home = root / "conversation"
     sample = dict(
         utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -17,6 +17,12 @@ def collect():
         version=skills_runtime.release_id(),
         disk_free=shutil.disk_usage(root).free,
     )
+    if commit or manifest_sha256:
+        from release_checks import verify_app
+        verify_app(root,manifest_sha256,commit)
+        sample.update(candidate_commit=commit,manifest_sha256=manifest_sha256,observation='FILES_VERIFIED_NOT_SERVICE_ATTESTATION')
+    else:
+        sample['observation']='HISTORICAL_ATELIER_ONLY'
     with sqlite3.connect(
         (home / "control.db").as_uri() + "?mode=ro", uri=True, timeout=4
     ) as db:
@@ -47,7 +53,7 @@ def collect():
                 "show",
                 unit,
                 "-p",
-                "MainPID,InvocationID,ActiveState,NRestarts,MemoryCurrent,MemoryMax,CPUUsageNSec,TasksCurrent",
+                "MainPID,InvocationID,ActiveState,NRestarts,MemoryCurrent,MemoryPeak,MemoryMax,CPUUsageNSec,IOReadBytes,IOWriteBytes,TasksCurrent,WorkingDirectory",
             ],
             text=True,
             timeout=5,
@@ -59,4 +65,6 @@ def collect():
 
 
 if __name__ == "__main__":
-    print(json.dumps(collect(), sort_keys=True))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--commit');p.add_argument('--manifest-sha256')
+    args=p.parse_args()
+    print(json.dumps(collect(args.commit,args.manifest_sha256), sort_keys=True))

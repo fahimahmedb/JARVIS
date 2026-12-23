@@ -73,19 +73,44 @@ class P1OracleConvergenceTests(unittest.TestCase):
             doc = reader.read("ROADMAP.md", start_line=1, max_lines=35)
             self.assertIn("M05", doc["text"])
             self.assertIn("M06", doc["text"])
-            v_ok = pm.verify_synthesis(
-                {
-                    "observed_facts": [
-                        {"claim": "M06 exige une recette multi-projets et une endurance.", "citations": [1]}
-                    ],
-                    "unknowns": ["État live d'Oracle non présent dans Git."],
-                    "risks": [],
-                    "recommendation": "Conserver le budget 0 EUR.",
-                },
-                [doc],
-                "Quel est le statut de M06 ?",
+            # Inspect the pinned blob independently: the verifier attests the
+            # exact line and byte range, not the truth of a paraphrased claim.
+            import subprocess
+            raw = subprocess.check_output(
+                ["git", "--no-replace-objects", "-C", str(REPO_ROOT), "show",
+                 reader.commit + ":ROADMAP.md"]
             )
-            self.assertEqual(v_ok["verdict"], "VERIFIED", v_ok)
+            expected_line = ("| M06 | Extension multi-projets et recette (L06–L12) | "
+                             "intégrations au cas par cas, amélioration utile, restauration/endurance et recette OWNER |")
+            line_bytes = expected_line.encode("utf-8")
+            lines = raw.split(b"\n")
+            positions = [i for i, line in enumerate(lines) if line == line_bytes]
+            self.assertEqual(len(positions), 1)
+            i = positions[0]
+            start = sum(len(part) + 1 for part in lines[:i])
+            synthesis = {
+                "observed_facts": [{"claim": expected_line, "citations": [1]}],
+                "unknowns": ["La recette a-t-elle eu lieu en service ?"],
+                "risks": [],
+                "recommendation": "",
+            }
+            question = "Quel est le statut de M06 ?"
+            v_ok = pm.verify_synthesis(synthesis, [doc], question)
+            self.assertEqual(v_ok["verdict"], "SOURCE_EXCERPTS_MATCHED", v_ok)
+            self.assertEqual(v_ok["claims"], [{
+                "text": expected_line,
+                "witnesses": [{"source_number": 1, "line": i + 1, "start_byte": start,
+                               "end_byte": start + len(line_bytes)}],
+            }])
+            v_paraphrase = pm.verify_synthesis(
+                {**synthesis, "observed_facts": [{
+                    "claim": "M06 exige une recette multi-projets et une endurance.",
+                    "citations": [1],
+                }]},
+                [doc], question,
+            )
+            self.assertEqual(v_paraphrase["verdict"], "REJECTED_BY_VERIFIER", v_paraphrase)
+            self.assertIn("CLAIM_NOT_IN_CITED_EXCERPT", {x["code"] for x in v_paraphrase["issues"]})
             v_bad = pm.verify_synthesis(
                 {
                     "observed_facts": [

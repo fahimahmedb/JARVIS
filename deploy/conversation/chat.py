@@ -30,6 +30,10 @@ class Reject(Exception):
     pass
 
 
+class ThreadUnavailable(Reject):
+    pass
+
+
 def need(test, reason="Accès refusé"):
     if not test:
         raise Reject(reason)
@@ -67,6 +71,21 @@ def init():
            question TEXT,docs TEXT,status TEXT,created INTEGER,finished INTEGER,receipt TEXT,attempts INTEGER DEFAULT 0);
         CREATE UNIQUE INDEX IF NOT EXISTS one_pending ON turns(cid) WHERE status IN ('queued','running');
         """)
+        # Pre-provenance cookies cannot be safely classified; re-pair once after migration.
+        cols = {r[1] for r in db.execute("PRAGMA table_info(clients)")}
+        if "source" not in cols:
+            db.execute("DELETE FROM clients")
+            db.execute("ALTER TABLE clients ADD COLUMN source TEXT NOT NULL DEFAULT 'legacy'")
+            db.execute("ALTER TABLE clients ADD COLUMN principal TEXT NOT NULL DEFAULT ''")
+        db.execute("""CREATE TABLE IF NOT EXISTS project_reads(
+            project TEXT PRIMARY KEY,repo TEXT NOT NULL,epoch INTEGER NOT NULL)""")
+        db.execute("""CREATE TABLE IF NOT EXISTS turn_read_scopes(
+            tid TEXT PRIMARY KEY,project TEXT NOT NULL,repo TEXT NOT NULL)""")
+        columns = {r[1] for r in db.execute("PRAGMA table_info(turns)")}
+        for col in ("mission_project", "mission_commit", "p0_task_id", "receipt_stage"):
+            if col not in columns:
+                db.execute(f"ALTER TABLE turns ADD COLUMN {col} TEXT")
+
 
 
 def policy(db):
@@ -128,20 +147,91 @@ def write_tailscale_owner(login_email):
     return value
 
 
-def peer_uid(sock):
+def trusted_tailscale_peer(sock):
+    # UID alone does not establish proxy identity. Inaccessible /proc => use pairing.
     try:
         fmt = "3i"
-        creds = sock.getsockopt(
-            socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize(fmt)
-        )
-        _, uid, _ = struct.unpack(fmt, creds)
-        return uid
+        pid, uid, _ = struct.unpack(fmt, sock.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize(fmt)))
+        if uid != 0 or pid <= 0:
+            return False
+        peer = os.stat(f"/proc/{pid}/exe")
+        for path in ("/usr/sbin/tailscaled", "/usr/bin/tailscaled"):
+            try:
+                trusted = os.stat(path)
+            except FileNotFoundError:
+                continue
+            if (trusted.st_uid == 0 and not trusted.st_mode & 0o022
+                    and os.path.samestat(peer, trusted)):
+                return True
     except (OSError, AttributeError, struct.error):
-        return None
+        pass
+    return False
+
+
+def project_readable(db, p, project, expected_repo=None):
+    row = db.execute("SELECT repo FROM project_reads WHERE project=? AND epoch=?",
+                     (project, p["epoch"])).fetchone()
+    if not row or (expected_repo is not None and row["repo"] != expected_repo):
+        return False
+    # A missing explicit registry must not fall through to a development checkout.
+    registry = p0_missions.projects_file(HOME)
+    if not registry.is_file() or registry.is_symlink():
+        return False
+    try:
+        mapping = json.loads(registry.read_text(encoding="utf-8"))
+        return type(mapping) is dict and mapping.get(project) == row["repo"]
+    except (OSError, ValueError):
+        return False
+
+
+def question_project(question):
+    if p0_missions.is_mission(question):
+        try:
+            return p0_missions.parse_mission(question)["project"]
+        except p0_missions.MissionRefusal as exc:
+            raise Reject() from exc
+    return "jarvis" if question.startswith("/jalon ") else None
+
+
+def require_question_read(db, p, question):
+    project = question_project(question)
+    need(not project or project_readable(db, p, project))
+
+
+def thread_readable(db, p, cid):
+    # Hide the entire thread: later ordinary messages may quote earlier project turns.
+    for row in db.execute("""SELECT t.question, s.project, s.repo FROM turns t
+            LEFT JOIN turn_read_scopes s ON s.tid=t.tid WHERE t.epoch=? AND t.cid=?""",
+                          (p["epoch"], cid)):
+        try:
+            project = question_project(row["question"])
+            if project and (row["project"] != project or not row["repo"]
+                            or not project_readable(db, p, project, row["repo"])):
+                return False
+            if row["project"] and row["project"] != project:
+                return False
+        except Reject:
+            return False
+    return True
 
 
 def admin(cmd, *args):
     init()
+    if cmd in ("allow-project-read", "withdraw-project-read"):
+        need(len(args) == 1 and p0_missions.SAFE_NAME.fullmatch(args[0]))
+        project = args[0]
+        with tx() as db:
+            if cmd == "withdraw-project-read":
+                db.execute("DELETE FROM project_reads WHERE project=?", (project,))
+            else:
+                p = policy(db)
+                registry = p0_missions.projects_file(HOME)
+                need(registry.is_file() and not registry.is_symlink())
+                mapping = json.loads(registry.read_text(encoding="utf-8"))
+                need(type(mapping) is dict and isinstance(mapping.get(project), str) and mapping[project])
+                db.execute("INSERT OR REPLACE INTO project_reads VALUES(?,?,?)",
+                           (project, mapping[project], p["epoch"]))
+        return
     if cmd == "register-project":
         need(len(args) == 2, "Usage : register-project <id> <chemin_git>")
         try:
@@ -169,11 +259,16 @@ def admin(cmd, *args):
         return
     if cmd == "trust-tailscale":
         need(len(args) == 1, "Usage : trust-tailscale <login_email>")
-        print(canonical({"tailscale_owner": write_tailscale_owner(args[0])}))
+        with tx() as db:
+            owner = write_tailscale_owner(args[0])
+            db.execute("DELETE FROM clients WHERE source='tailscale'")
+        print(canonical({"tailscale_owner": owner}))
         return
     if cmd == "untrust-tailscale":
         need(not args, "Usage : untrust-tailscale")
-        tailscale_owner_file().unlink(missing_ok=True)
+        with tx() as db:
+            tailscale_owner_file().unlink(missing_ok=True)
+            db.execute("DELETE FROM clients WHERE source='tailscale'")
         print(canonical({"tailscale_owner": None}))
         return
     need(not args, "Arguments inattendus")
@@ -232,11 +327,11 @@ def admin(cmd, *args):
             raise Reject("Commande inconnue")
 
 
-def _mint_session(db, p):
+def _mint_session(db, p, source="pair", principal=""):
     token = secrets.token_urlsafe(32)
     db.execute(
-        "INSERT INTO clients VALUES(?,?,?)",
-        (sha(token), min(now() + EXPIRES, p["until"]), p["epoch"]),
+        "INSERT INTO clients(hash,expiry,epoch,source,principal) VALUES(?,?,?,?,?)",
+        (sha(token), min(now() + EXPIRES, p["until"]), p["epoch"], source, principal),
     )
     return token
 
@@ -254,40 +349,40 @@ def login(db, code):
     return _mint_session(db, p)
 
 
-def tailscale_auto_login(db, sock, host, headers, logged_out):
-    if logged_out or host != DOMAIN:
-        return None
-    owner = read_tailscale_owner()
-    if not owner:
-        return None
+def tailscale_subject(sock, host, headers):
+    if host != DOMAIN:
+        return ""
     reported = headers.get_all("Tailscale-User-Login", [])
-    if len(reported) != 1 or reported[0].strip().lower() != owner:
-        return None
-    if peer_uid(sock) != 0:
+    owner = read_tailscale_owner()
+    if (owner and len(reported) == 1 and reported[0].strip().lower() == owner
+            and trusted_tailscale_peer(sock)):
+        return sha(owner)
+    return ""
+
+
+def tailscale_auto_login(db, sock, host, headers, logged_out):
+    principal = "" if logged_out else tailscale_subject(sock, host, headers)
+    if not principal:
         return None
     p = policy(db)
-    return _mint_session(db, p), p
+    return _mint_session(db, p, "tailscale", principal), p
 
 
-def authorize(db, token):
+def authorize(db, token, ts_principal=""):
     p = policy(db)
     t_now = now()
     t_hash = sha(token)
     row = db.execute(
-        "SELECT expiry FROM clients WHERE hash=? AND epoch=? AND expiry>?",
+        "SELECT expiry,source,principal FROM clients WHERE hash=? AND epoch=? AND expiry>?",
         (t_hash, p["epoch"], t_now),
     ).fetchone()
-    need(row)
+    need(row and (row["source"] == "pair" or
+                  (row["source"] == "tailscale" and ts_principal and row["principal"] == ts_principal)))
     if row["expiry"] - t_now < max(1, EXPIRES // 2):
-        new_until = max(p["until"], t_now + POLICY_WINDOW)
-        if new_until > p["until"]:
-            db.execute("UPDATE policy SET until=? WHERE id=1", (new_until,))
-        new_expiry = min(t_now + EXPIRES, new_until)
-        db.execute(
-            "UPDATE clients SET expiry=? WHERE hash=? AND epoch=?",
-            (new_expiry, t_hash, p["epoch"]),
-        )
-        p = db.execute("SELECT * FROM policy WHERE id=1").fetchone()
+        new_expiry = min(t_now + EXPIRES, p["until"])
+        if new_expiry > row["expiry"]:
+            db.execute("UPDATE clients SET expiry=? WHERE hash=? AND epoch=?",
+                       (new_expiry, t_hash, p["epoch"]))
     return p
 
 
@@ -339,11 +434,15 @@ def submit(db, p, data):
         and len(q.encode()) <= 6000,
         "Demande incorrecte ou trop longue",
     )
+    require_question_read(db, p, q)
+    need(thread_readable(db, p, cid))
     supplied = data.get("docs", [])
     mission_mode = p0_missions.is_mission(q)
+    admitted = None
     if mission_mode:
         try:
-            p0_missions.check_mission_admissible(HOME, q, supplied)
+            prior = db.execute("SELECT mission_commit FROM turns WHERE tid=?", (tid,)).fetchone()
+            admitted = p0_missions.check_mission_admissible(HOME, q, supplied, pinned=prior[0] if prior else None)
         except p0_missions.MissionRefusal as exc:
             raise Reject(str(exc)) from exc
         docs = canonical([])
@@ -382,10 +481,20 @@ def submit(db, p, data):
         < 4,
         "File pleine",
     )
+    task_id = None
+    if admitted and not admitted["mutation_refused"]:
+        task_id = p0_missions.mission_binding(tid, admitted["project"], admitted["commit"], admitted["question"])[3]
     db.execute(
-        "INSERT INTO turns(tid,cid,epoch,question,docs,status,created) VALUES(?,?,?,?,?,'queued',?)",
-        (tid, cid, p["epoch"], q, docs, now()),
+        "INSERT INTO turns(tid,cid,epoch,question,docs,status,created,mission_project,mission_commit,p0_task_id) "
+        "VALUES(?,?,?,?,?,'queued',?,?,?,?)",
+        (tid, cid, p["epoch"], q, docs, now(), admitted and admitted["project"], admitted and admitted["commit"], task_id),
     )
+    project = question_project(q)
+    if project:
+        # Keep archive provenance separate from the current, independently revocable grant.
+        db.execute("""INSERT INTO turn_read_scopes(tid,project,repo)
+                   SELECT ?,project,repo FROM project_reads WHERE project=? AND epoch=?""",
+                   (tid, project, p["epoch"]))
     EVENT.set()
 
 
@@ -395,6 +504,35 @@ def history(cid):
     ]
 
 
+def verify_turn_continuity(row, receipt, user, answer, *, staged_docs=None):
+    if not p0_missions.is_mission(row["question"]):
+        return
+    try:
+        need(user and answer and user["message_uid"] == "u"+row["tid"] and answer["message_uid"] == "a"+row["tid"]
+             and user["role"] == "user" and answer["role"] == "assistant"
+             and user["session_id"] == answer["session_id"] == receipt["conversation"] == row["cid"]
+             and receipt["request"] == row["tid"] and answer["id"] == receipt["hermes_message"]
+             and row["question"] == user["content"] and sha(user["content"]) == receipt["question_sha256"]
+             and sha(answer["content"]) == receipt["answer_sha256"], "Messages natifs non concordants")
+        docs = json.loads(row["docs"]) if staged_docs is None else staged_docs
+        names = [{"name":d["name"], "sha256":d["sha256"]} for d in docs]
+        numbers = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer["content"])})
+        sources = receipt["verified_sources"]
+        need(type(sources) is list and len(sources) == len(docs) and names == receipt["documents"]
+             and all(1 <= n <= len(docs) for n in numbers)
+             and receipt["citations"] == [{"number":n, **names[n-1]} for n in numbers],
+             "Citations archivées non concordantes")
+        for number, (src, doc) in enumerate(zip(sources, docs), 1):
+            need(src["number"] == number and src["commit"] == receipt["mission_commit"]
+                 and src["slice_sha256"] == doc["sha256"] == sha(doc["text"])
+                 and src["end_byte"]-src["start_byte"] == len(doc["text"].encode())
+                 and p0_missions._source_doc_record(receipt["mission_project"],{**src,"text":doc["text"]}) == doc,
+                 "Extrait archivé non concordant")
+        p0_missions.check_archived_p0(HOME, row, receipt)
+    except (ValueError, KeyError, TypeError, sqlite3.Error, OSError, p0_missions.Refusal) as exc:
+        raise Reject("Reçu de mission incomplet ou incohérent") from exc
+
+
 def display(db, p, cid):
     threads = [
         dict(r)
@@ -402,15 +540,14 @@ def display(db, p, cid):
             """SELECT cid,substr(question,1,56) title FROM turns WHERE n IN
         (SELECT min(n) FROM turns WHERE epoch=? GROUP BY cid) ORDER BY n DESC""",
             (p["epoch"],),
-        )
+        ) if thread_readable(db, p, r["cid"])
     ]
     result = {"threads": threads, "turns": [], "expires": p["until"]}
     if not cid:
         return result
-    need(
-        valid_id(cid) and any(t["cid"] == cid for t in threads),
-        "Conversation indisponible",
-    )
+    if not valid_id(cid) or not any(t["cid"] == cid for t in threads):
+        # Same response whether missing or no longer permitted; the session remains valid.
+        raise ThreadUnavailable("Conversation indisponible")
     rows = db.execute(
         "SELECT * FROM turns WHERE cid=? AND epoch=? ORDER BY n", (cid, p["epoch"])
     ).fetchall()
@@ -440,6 +577,7 @@ def display(db, p, cid):
                 and all(sha(d["text"]) == d["sha256"] for d in docs),
                 "Incohérence de révision",
             )
+            verify_turn_continuity(r, receipt, u, a)
             turn.update(answer=a["content"], receipt=receipt)
             if receipt.get("mission_project"):
                 turn["mission"] = {
@@ -624,33 +762,41 @@ def ready():
 def process(check_model=False):
     with tx() as db:
         p = policy(db)
-        r = db.execute(
-            "SELECT * FROM turns WHERE status='queued' AND epoch=? ORDER BY n LIMIT 1",
-            (p["epoch"],),
-        ).fetchone()
-        if not r:
-            return False
-        start = time.monotonic()
-        mission_mode = p0_missions.is_mission(r["question"])
-        result = workshop.resolve(db, p["epoch"], r["question"], json.loads(r["docs"]))
-        learn = learning.handles(r["question"])
-        admissible = None
-        if mission_mode:
-            try:
-                admissible = p0_missions.check_mission_admissible(HOME, r["question"], [])
-            except p0_missions.MissionRefusal:
-                db.execute(
-                    "UPDATE turns SET status='stopped',finished=? WHERE tid=? AND status='queued'",
-                    (now(), r["tid"]),
-                )
-                return True
-        if (
-            not learn
-            and result is None
-            and not (mission_mode and admissible and admissible["mutation_refused"])
-            and check_model
-            and not ready()
-        ):
+        candidates = db.execute(
+            "SELECT * FROM turns WHERE status='queued' AND epoch=? ORDER BY n LIMIT 4", (p["epoch"],)
+        ).fetchall()
+        for r in candidates:
+            start = time.monotonic()
+            mission_mode = p0_missions.is_mission(r["question"])
+            result = workshop.resolve(db, p["epoch"], r["question"], json.loads(r["docs"]))
+            learn = learning.handles(r["question"])
+            admissible = lease = None
+            if mission_mode:
+                if not r["mission_commit"] or r["attempts"] or any(
+                    m.get("message_uid") in {"u"+r["tid"], "a"+r["tid"]} for m in history(r["cid"])
+                ):
+                    db.execute("UPDATE turns SET status='unknown',finished=? WHERE tid=?", (now(),r["tid"]))
+                    p0_missions.quarantine_wait(HOME,r["tid"],r["p0_task_id"])
+                    return True
+                try:
+                    admissible = p0_missions.check_mission_admissible(HOME, r["question"], [], pinned=r["mission_commit"])
+                except p0_missions.MissionRefusal:
+                    db.execute("UPDATE turns SET status='stopped',finished=? WHERE tid=?", (now(),r["tid"]))
+                    p0_missions.quarantine_wait(HOME,r["tid"],r["p0_task_id"])
+                    return True
+            if not learn and result is None and not (admissible and admissible["mutation_refused"]) and check_model and not ready():
+                continue
+            if admissible and not admissible["mutation_refused"]:
+                try:
+                    lease = p0_missions.claim_admitted(HOME,r,admissible)
+                except (p0_missions.MissionRefusal, p0_missions.Refusal):
+                    db.execute("UPDATE turns SET status='unknown',finished=? WHERE tid=?", (now(),r["tid"]))
+                    p0_missions.quarantine_wait(HOME,r["tid"],r["p0_task_id"])
+                    return True
+                if lease is None:
+                    continue  # preserve this queue item; another project can progress
+            break
+        else:
             return False
         db.execute("UPDATE turns SET status='running' WHERE tid=?", (r["tid"],))
     try:
@@ -677,6 +823,7 @@ def process(check_model=False):
             answer, identity, docs_override, usage, messages = p0_missions.execute_turn(
                 HOME,
                 r,
+                lease=lease,
                 generate_fn=generate,
                 check_active_fn=_check_active,
                 model_fallback_fn=lambda: model_record(False, None),
@@ -694,7 +841,8 @@ def process(check_model=False):
         elapsed = round(time.monotonic() - start, 3)
         raw_docs = docs_override if docs_override is not None else json.loads(r["docs"])
         docs = [{"name": d["name"], "sha256": d["sha256"]} for d in raw_docs]
-        with tx() as db:
+        with contextlib.ExitStack() as final_write:
+            db = final_write.enter_context(tx())
             active(db, r)
             if learn:
                 answer, identity = learning.apply(db, r)
@@ -706,16 +854,9 @@ def process(check_model=False):
                     db, r["epoch"], r["question"], json.loads(r["docs"])
                 )
                 need(selected == result, "Compétence révoquée pendant le tour")
-            msg_id = STORE.messages.append(
-                cid,
-                NewMessage.from_live(
-                    dict(role="assistant", content=answer, message_uid="a" + tid)
-                ),
-            )
             receipt = dict(
                 conversation=cid,
                 request=tid,
-                hermes_message=msg_id,
                 **identity,
                 question_sha256=sha(r["question"]),
                 answer_sha256=sha(answer),
@@ -728,10 +869,24 @@ def process(check_model=False):
                 completed=now(),
                 attempts=1,
             )
+            if mission_mode:
+                # Durably stage exactly this output's metadata *before* the independently
+                # committed Hermes append. No new inference or append is needed in recovery.
+                db.execute("UPDATE turns SET receipt_stage=? WHERE tid=?", (canonical({"receipt":receipt,"docs":raw_docs}),tid))
+                final_write.close()
+                db = final_write.enter_context(tx())
+                active(db, r)
+            msg_id = STORE.messages.append(
+                cid,
+                NewMessage.from_live(
+                    dict(role="assistant", content=answer, message_uid="a" + tid)
+                ),
+            )
+            receipt["hermes_message"] = msg_id
             active(db, r)
             if docs_override is not None:
                 db.execute(
-                    "UPDATE turns SET status='done',finished=?,docs=?,receipt=? WHERE tid=?",
+                    "UPDATE turns SET status='done',finished=?,docs=?,receipt=?,receipt_stage=NULL WHERE tid=?",
                     (now(), canonical(docs_override), canonical(receipt), tid),
                 )
             else:
@@ -742,20 +897,46 @@ def process(check_model=False):
     except Exception as e:
         print("Tour interrompu", type(e).__name__, file=sys.stderr, flush=True)
         with tx() as db:
-            db.execute(
-                "UPDATE turns SET status='unknown',finished=? WHERE tid=? AND status='running'",
-                (now(), r["tid"]),
-            )
+            late = db.execute("SELECT * FROM turns WHERE tid=?",(r["tid"],)).fetchone()
+            if late["status"] == "running":
+                reconcile_interrupted(db, late)
     return True
+
+
+def reconcile_interrupted(db, row):
+    """Complete only bookkeeping if the originally staged output is already in Hermes."""
+    if row["receipt_stage"] is not None and p0_missions.is_mission(row["question"]):
+        try:
+            stage = json.loads(row["receipt_stage"])
+            receipt, docs = stage["receipt"], stage["docs"]
+            matches = [m for m in history(row["cid"]) if m.get("message_uid") in ("u"+row["tid"], "a"+row["tid"])]
+            by_uid = {m["message_uid"]:m for m in matches}
+            need(len(matches)==len(by_uid)==2)
+            u,a = by_uid["u"+row["tid"]],by_uid["a"+row["tid"]]
+            receipt["hermes_message"] = a["id"]
+            need(receipt["documents"] == [{k:d[k] for k in ("name","sha256")} for d in docs]
+                 and all(sha(d["text"]) == d["sha256"] for d in docs))
+            verify_turn_continuity(row,receipt,u,a, staged_docs=docs)
+            db.execute("UPDATE turns SET status='done',finished=?,receipt=?,docs=?,receipt_stage=NULL WHERE tid=? AND status='running'",
+                       (receipt["completed"],canonical(receipt),canonical(docs),row["tid"]))
+            return
+        except (Reject, ValueError, KeyError, TypeError, sqlite3.Error, OSError):
+            pass
+    db.execute("UPDATE turns SET status='unknown',finished=? WHERE tid=? AND status='running'", (now(),row["tid"]))
+    if p0_missions.is_mission(row["question"]):
+        p0_missions.quarantine_wait(HOME,row["tid"],row["p0_task_id"])
 
 
 def recover():
     with tx() as db:
         workshop.interrupt(db, "Interruption du service, aucun renvoi automatique")
-        db.execute(
-            "UPDATE turns SET status='unknown',finished=? WHERE status='running'",
-            (now(),),
-        )
+        for row in db.execute("SELECT * FROM turns WHERE status='running'").fetchall():
+            reconcile_interrupted(db, row)
+        # Legacy interrupted admissions may have a pending native task but no link
+        # column yet. Match the exact immutable input and original mission label.
+        for row in db.execute("SELECT tid,p0_task_id,question FROM turns WHERE status IN ('unknown','stopped')").fetchall():
+            if p0_missions.is_mission(row["question"]):
+                p0_missions.quarantine_wait(HOME,row["tid"],row["p0_task_id"])
     p0_missions.quarantine_inflight(HOME)
 
 
@@ -885,8 +1066,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     out_cookie = ""
                 else:
                     try:
-                        p = authorize(db, token)
+                        p = authorize(db, token, tailscale_subject(self.connection, host, self.headers))
                     except Reject:
+                        # Presenting an invalidated cookie is not a request for a new grant.
+                        need(not token and not post)
                         ts = tailscale_auto_login(
                             db, self.connection, host, self.headers, logged_out
                         )
@@ -898,6 +1081,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                             db, p, urllib.parse.parse_qs(path.query).get("cid", [""])[0]
                         )
                     elif path.path == "/workshop":
+                        need(project_readable(db, p, "jarvis"))
                         if post:
                             if data.get("action") == "start":
                                 workshop.request(db, p["epoch"], data)
@@ -917,6 +1101,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     else:
                         raise Reject()
             self.reply(200, result, cookie=cookie, out_cookie=out_cookie)
+        except ThreadUnavailable:
+            self.reply(404, {"error":"Conversation indisponible","code":"THREAD_UNAVAILABLE"})
         except (Reject, workshop.Blocked) as e:
             self.reply(403 if str(e) == "Accès refusé" else 409, {"error": str(e)})
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
