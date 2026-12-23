@@ -1,5 +1,11 @@
 # Etat canonique JARVIS
 
+## 23 décembre 2026 · Première amélioration proposée par Qwen et activée dans le chat Oracle
+
+**L’Atelier V1 est en service sur la recette privée.** Le bilan M05 restitue les deux champs Git attendus en 34 ms de traitement serveur, sans nouvelle inférence. Même réponse en préproduction et à la relecture sur Mac. Le retrait et STOP ont été éprouvés sur des copies isolées. [Rapport, règle, mesures et procédure de retrait](evidence/oracle/conversation-2026-12-23/workshop.md).
+
+La règle couvre les bilans M01 à M06 à la révision `0ce20a7`. Restent ouverts le pilotage physique de l’Atelier depuis Safari, l’évaluation métier indépendante F29 et l’endurance sur cette version. Une demande historique au résultat indéterminé reste sans réémission.
+
 **23 décembre 2026 · Identification du moteur en recette Oracle.** Le chat vérifie le processus local relié à la socket et le fichier de poids chargé. Les nouveaux reçus distinguent le moteur observé du cas indéterminé. [Résultat et limites](evidence/oracle/conversation-2026-12-23/identity.md). Prochaine étape F29, évaluer une correction sur des cas tenus à part, avec validation indépendante de la version et des preuves.
 
 ## Jalon réel du 23 décembre 2026 — chat JARVIS sur Oracle et lecture Mac–iPhone
