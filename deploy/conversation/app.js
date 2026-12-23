@@ -16,7 +16,7 @@ unconfirmed=loadAck();
 if(unconfirmed)cid=unconfirmed.cid;
 function wipe(){
  closeWorkshop();
- clearAck(unconfirmed);seq++; cid=after=version=''; pending=false;unconfirmed=null;
+ seq++; cid=after=version=''; pending=false;unconfirmed=null;
  $('feed').replaceChildren(); $('threads').replaceChildren(); $('send').reset();
  $('authUntil').textContent=$('files').textContent=$('status').textContent=$('error').textContent='';
  $('gate').hidden=false; $('app').hidden=true;
@@ -85,6 +85,7 @@ function draw(v){
  $('submit').disabled=busy||pending||!!unconfirmed; if(bottom)f.scrollTop=f.scrollHeight;
 }
 async function read(first=false){
+ if(!unconfirmed){const x=loadAck();if(x){unconfirmed=x;cid=x.cid}}
  const n=++seq;
  try{
   let v=await api('/chat?cid='+cid);if(n!==seq)return;
@@ -101,7 +102,7 @@ async function read(first=false){
    $('submit').disabled=true;return;
   }
   if(n===seq&&e.code==='THREAD_UNAVAILABLE'&&cid){cid=after=version='';pending=false;$('feed').replaceChildren();$('threads').replaceChildren();$('status').textContent='Cette conversation n’est plus disponible.';return read()}
-  if(n===seq&&unconfirmed&&!e.http){
+  if(n===seq&&unconfirmed&&e.http!==403){
    $('feed').replaceChildren();$('threads').replaceChildren(new Option('Nouvelle conversation',''));version='';$('submit').disabled=true;return;
   }
   if(n===seq){wipe();$('error').textContent='Connexion interrompue. Actualise pour retrouver le fil.'}}
@@ -136,7 +137,7 @@ $('send').onsubmit=async e=>{
   $('status').textContent='Demande '+tid.slice(0,8)+' enregistrée · conversation '+id.slice(0,8)+'. Tu peux fermer cet écran.';
   cid=id;$('send').reset();$('files').textContent='';version='';
  }catch(err){
-  if(attempted && !err.http && !$('app').hidden){
+  if(attempted && ![403,409].includes(err.http)){
    cid=id;unconfirmed={cid:id,tid};version='';
    $('status').textContent='Réception non confirmée pour '+tid.slice(0,8)+'. Relecture seule, aucun renvoi. Utilise Nouveau uniquement pour une autre demande.';
   }else{if(attempted)clearAck({cid:id,tid});if(!$('app').hidden)$('status').textContent=err.message+' Vérifie le fil avant tout nouvel envoi.'}

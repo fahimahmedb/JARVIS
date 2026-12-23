@@ -85,3 +85,14 @@ test('unavailable recovery storage does not submit',async()=>{
  assert.equal(env.calls.filter(([u])=>u==='/send').length,0);
  assert.match(env.get('status').textContent,/Rien n’a été envoyé/);
 });
+
+test('server-side error is not proof of no effect; keep checkpoint during failed reads',async()=>{
+ const storage=memoryStorage();let seen=false;
+ const bad=()=>({ok:false,status:500,async json(){return {error:'Erreur serveur'}}});
+ const a=runtime((u)=>{if(u==='/send'){seen=true;return bad()}return seen?bad():ok(empty)},storage);
+ await idle();await a.get('send').onsubmit({preventDefault(){}});
+ assert.equal(storage.contents.size,1);assert.equal(a.get('submit').disabled,true);
+ const b=runtime(()=>bad(),storage);await idle();assert.equal(storage.contents.size,1);
+ await b.get('send').onsubmit({preventDefault(){}});
+ assert.equal(b.calls.filter(([u])=>u==='/send').length,0);
+});
