@@ -1,0 +1,2 @@
+COMPARAISON_OK base=693 candidat=703 réussis=691 ignorés=12 ajoutés=10 disparus=0 nouveaux_ignorés=0
+Portée limitée aux journaux. Vérifier séparément sources, assertions, identité et effets.

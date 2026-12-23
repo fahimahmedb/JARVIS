@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Continue only from the actual M01 receipt. No new installation.
 set -Eeuo pipefail
+echo "BLOCK_LEGACY_QUANT_GPTOSS_STAGE_RUNNER: retired Quant/gpt-oss staging script; do not execute." >&2
+exit 2
 umask 077
 cd "$(dirname "$0")/.."
 STAGE="$1"
@@ -20,32 +22,30 @@ MODEL_PID="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["model_p
 test "$MODEL_PID" = "$(systemctl show quant-local-model.service -p MainPID --value)"
 systemctl is-active --quiet quant-local-model.service
 python3 -m tools.oracle_decision_benchmark --check-corpus
-TIMER=quant-research-worker-v2.timer
-WAS_ACTIVE=0
-restore_timer() {
-    rc=$?
-    trap - EXIT
-    if [[ "$WAS_ACTIVE" = 1 ]]; then
-        if sudo -n systemctl start "$TIMER" && systemctl is-active --quiet "$TIMER"; then
-            echo "QUANT_TIMER_RESTORED"
-        else
-            echo "BLOCK_QUANT_TIMER_RESTORE"
-            rc=1
+# M02_QUANT_NO_REACTIVATION_BEGIN
+# OWNER forbids Quant reactivation without a new decision. Never stop or restore it here.
+assert_quant_units_inactive() {
+    local unit state
+    for unit in \
+        quant-research-worker-v2.timer \
+        quant-research-worker.timer \
+        quant-research-worker.service \
+        quant-research-worker-v2.service
+    do
+        if ! state="$(systemctl show "$unit" -p ActiveState --value)"; then
+            printf 'BLOCK_QUANT_UNIT_STATE_UNKNOWN:%s\n' "$unit" >&2
+            return 2
         fi
-    fi
-    echo "M02_EXIT=$rc"
-    exit "$rc"
+        if [[ "$state" != "inactive" ]]; then
+            printf 'BLOCK_QUANT_UNIT_NOT_INACTIVE:%s:%s\n' "$unit" "$state" >&2
+            return 2
+        fi
+    done
 }
-trap restore_timer EXIT
+# M02_QUANT_NO_REACTIVATION_END
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-if systemctl is-active --quiet "$TIMER"; then
-    WAS_ACTIVE=1
-    sudo -n systemctl stop "$TIMER"
-fi
-for unit in "$TIMER" quant-research-worker.timer quant-research-worker.service quant-research-worker-v2.service; do
-    test "$(systemctl show "$unit" -p ActiveState --value)" = inactive
-done
+assert_quant_units_inactive
 # One claim for this corpus, attached to the original M01 stage; no double benchmark.
 CLAIM="$STAGE/var/m02-decision-v1.claim"
 mkdir "$CLAIM" || { echo "BLOCK_M02_ALREADY_CLAIMED"; exit 2; }

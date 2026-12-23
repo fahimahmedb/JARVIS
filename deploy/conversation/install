@@ -1,0 +1,73 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+APP=$PWD
+ROOT=$(dirname "$APP")
+cd "$ROOT"
+test -f qwen.gguf
+test -d hermes/persistence
+test -d deps/ruamel
+test -x llama-b11742/llama-server
+echo '217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14  qwen.gguf
+263700393b5a0f3547ca313ef6040c25482b569dc6aa387bf5a8ecb9949b159e  runtime.tgz
+c971defd8955161b63197c7b24b775c63b339630572416ea4ebb5baa46737803  hermes.tgz
+048f26d64245bae57a4f9ef6feb5b552a386830ef7a826f235ffb804c59efbba  yaml.whl' | sha256sum -c -
+if systemctl list-units --type=service --state=running --no-legend 'quant*.service' | grep -q .; then exit 2; fi
+unit=$HOME/.config/systemd/user
+mkdir -p "$unit"
+for name in jarvis-chat jarvis-qwen; do
+ if test -e "$unit/$name.service"; then
+   grep -Fxq "WorkingDirectory=$ROOT" "$unit/$name.service" || exit 3
+ fi
+done
+"$APP/ctl" init
+common(){
+cat <<EOF
+[Service]
+WorkingDirectory=$ROOT
+UMask=0077
+NoNewPrivileges=yes
+LimitCORE=0
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=15
+EOF
+}
+{
+echo '[Unit]'
+echo 'Description=JARVIS Qwen private inference'
+common
+cat <<EOF
+Environment=LD_LIBRARY_PATH=$ROOT/llama-b11742
+ExecStart=$ROOT/llama-b11742/llama-server --model $ROOT/qwen.gguf --alias Qwen3.5-4B-Q4_K_M --host $ROOT/qwen.sock --offline --no-webui --no-slots --ctx-size 32768 --parallel 1 --threads 2 --threads-batch 2 --jinja --reasoning off --no-warmup --log-disable
+MemoryMax=7500M
+CPUQuota=185%
+[Install]
+WantedBy=default.target
+EOF
+} >"$unit/jarvis-qwen.service"
+{
+echo '[Unit]'
+echo 'Description=JARVIS private conversation'
+echo 'After=jarvis-qwen.service'
+echo 'Wants=jarvis-qwen.service'
+common
+cat <<EOF
+ExecStart=$APP/ctl serve
+MemoryMax=768M
+[Install]
+WantedBy=default.target
+EOF
+} >"$unit/jarvis-chat.service"
+systemctl --user daemon-reload
+systemctl --user enable --now jarvis-qwen.service
+for step in {1..120}; do
+ if curl -sf --unix-socket "$ROOT/qwen.sock" http://localhost/health; then
+    systemctl --user enable jarvis-chat.service
+    systemctl --user restart jarvis-chat.service
+    exit 0
+ fi
+ sleep 1
+done
+exit 4

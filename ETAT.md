@@ -1,4 +1,31 @@
 # Etat canonique JARVIS
+
+## 23 décembre 2026 · Surveillance de l’apprentissage et de la reprise
+
+[Exercice Oracle](evidence/oracle/conversation-2026-12-23/probe.md) installé sur la minuterie existante. Premier essai réussi, trois fonctions et neuf calculs après reprise. Vérifier la prochaine tranche UTC, les journaux et les critères de recette avant toute promotion.
+
+## 23 décembre 2026 · Correctif de calcul proposé par Qwen et intégré sur Oracle
+
+La notation avec virgule a réussi sur le Mac. La revue de la proposition et la bascule ont nécessité une intervention. Le suivi des fenêtres continues est actif. [Preuves et limites](evidence/oracle/conversation-2026-12-23/code-pilot.md). Prochains critères ouverts, évolution de code sans intervention sur un domaine prédéfini, transfert entre familles et campagne de recette M06.
+
+## 23 décembre 2026 · Apprentissages numériques en recette Oracle
+
+Deux sessions Mac ont enseigné, utilisé puis retiré une fonction de calcul. Résultat inédit vérifié sur ARM, 110. Le bilan M05 est requalifié sur cette version. [Preuves, utilisation et limites](evidence/oracle/conversation-2026-12-23/learning.md). Restent ouverts le transfert général, la modification du code applicatif, Safari et la qualification M06.
+
+## 23 décembre 2026 · Première amélioration proposée par Qwen et activée dans le chat Oracle
+
+**L’Atelier V1 est en service sur la recette privée.** Le bilan M05 restitue les deux champs Git attendus en 34 ms de traitement serveur, sans nouvelle inférence. Même réponse en préproduction et à la relecture sur Mac. Le retrait et STOP ont été éprouvés sur des copies isolées. [Rapport, règle, mesures et procédure de retrait](evidence/oracle/conversation-2026-12-23/workshop.md).
+
+La règle couvre les bilans M01 à M06 à la révision `0ce20a7`. Restent ouverts le pilotage physique de l’Atelier depuis Safari, l’évaluation métier indépendante F29 et l’endurance sur cette version. Une demande historique au résultat indéterminé reste sans réémission.
+
+**23 décembre 2026 · Identification du moteur en recette Oracle.** Le chat vérifie le processus local relié à la socket et le fichier de poids chargé. Les nouveaux reçus distinguent le moteur observé du cas indéterminé. [Résultat et limites](evidence/oracle/conversation-2026-12-23/identity.md). Prochaine étape F29, évaluer une correction sur des cas tenus à part, avec validation indépendante de la version et des preuves.
+
+## Jalon réel du 23 décembre 2026 — chat JARVIS sur Oracle et lecture Mac–iPhone
+
+**Service de recette actif.** Qwen 3.5 4B a produit une réponse citée en 14,174 s. Le reçu a été relu sur Mac après redémarrage et sur Safari iPhone, avec une seule inférence. [Preuve primaire et critères restants M01–M06](evidence/oracle/conversation-2026-12-23/README.md).
+
+**Reprise du 23 décembre — revue M01–M06 disponible dans le chat.** La révision consultée est 0ce20a7. Le modèle a contesté à tort une preuve iPhone sur M05. Les faits issus du dépôt apparaissent désormais au-dessus de son avis. [Essai, limite et suite de qualification](evidence/oracle/conversation-2026-12-23/README.md#revue-des-jalons-depuis-le-chat--23-décembre). Le timer de mesure reste actif sur Oracle. Prochain contrôle sur la recette STOP et reprise depuis Safari et les échantillons d’endurance.
+
 **Organisation active — décision OWNER 13 décembre 2026 :** un rôle = un chat = un jalon M01–M06. Aucun coordinateur, assistant ou autre poste intermédiaire de développement. Chaque responsable actualise son périmètre directement et poursuit le DEV fonctionnel sans validation de routine. Les mentions anciennes de rôles, réceptions et blocages purement organisationnels ci-dessous sont historiques et supersédées ; les blocages matériels, protections et preuves de qualification restent distincts. Voir MANDAT.md, AGENTS.md et roles/README.md.
 Date : 2026-12-12. Coordinateur : rôle attribué pour la session. Aucun service JARVIS H24 confirmé. Oracle cible unique.
 ## Situation
@@ -1164,3 +1191,14 @@ Contradiction primaire, changement de code/contrat, incident ou nouvelle recherc
 - **Décision :** `PASS_SCOPE_M04_SINGLE_CLAIM_CONSUMER_CONTRACT_4_OF_4` / `BLOCK_M03_SUPERVISOR_CYCLE_CALLSITE_NOT_PRESENT` / `PARK_M03_CYCLE_INTEGRATION_PENDING_EXACT_CHECKOUT_AND_PACKAGE`. T4 reste PARK/UNKNOWN ; T5 et T7 restent séparés/PARK ; T11 reste PARK. C2 `STOP/NON_EXECUTED`, T03 `NON_EXECUTED`, T04 `BLOCK_REAL_M04_ADMISSION`, N4/N5 `BLOCK` inchangés.
 
 - **Prochaine action admissible :** sur checkout exact de main dans un DEV synthétique admis, réconcilier d'abord les trois chemins en chevauchement avec PR99 ; câbler ensuite le bail déjà détenu (un seul claim, même owner/generation jusqu'au finish) ; lier séparément l'origine/version du grant et vérifier l'affinité thread ; exécuter les tests maintenus et obtenir une revue réellement distincte. Aucun runtime, Oracle, Quant, projet réel, credential, service, dépense, installation, déploiement, activation ou levée de STOP.
+
+### Delta intégration locale P0.1–P0.4 — socle unifié DEV (22 décembre 2026)
+
+- **Base et branche locale (non publiée)** : base `main` `59367f6c6a3cadddf992d74905106cf8aca771a3`, branche locale `integration/p0-unified-core` (zéro push, zéro modification des dépôts `JARVIS`/`JARVIS-recette`, zéro action Oracle/Quant/J1/Mac, budget additionnel 0 EUR).
+- **P0.1 (`0239995c`)** : intégration locale réconciliée de PR `#140` (retrait signé, `LeaseScope`, quarantaine STOP, CAS `hermes_document.py`, fermeture `dev/` et `tools/m03_*.py`) + PR `#144` (multi-projets `AdviceWakeSchedule`) + PR `#143` (refus révision exacte avant lecture) ; `693` tests (`681` OK, `0` échec, `12` SKIPPED Hermès natifs).
+- **P0.2 (`1f229abd`)** : sécurité locale anti-Quant (`#116`, `#119`, `#96`, découplage `deploy/systemd/jarvis-oracle.service`), refus explicite du modèle retiré `gpt-oss` dans `jarvis/oracle_wake.py`, quarantaine fail-closed des opérations non idempotentes expirées dans `jarvis/core.py` ; `703` tests (`691` OK, `0` échec, `12` SKIPPED).
+- **P0.3 (`23529b69`)** : parcours local **A → worker autonome unique (`attempts=1`) → B** sur une seule base SQLite (`#131` restitution `NativeRelease`/`documentary_advice_view`/`PrivateTrialWindow`/`SingleResultSurface` + `#138` `closed_evidence_gate` et correctif `IDENTITE_CONTRADICTOIRE` dans `dev/m02/l06_tool_judgment.py`), rejet substitution à compteurs égaux, fait périmé `CALQUE`, retrait, expiration, `STOP/RESUME` et révocation avec reçus historiques intacts ; `708` tests (`696` OK, `0` échec, `12` SKIPPED).
+- **P0.4 (présent lot)** : gouvernance locale durcie — `.gitignore` anti-secrets M01 (`0f979e9d`, blob `4581b716cb328de4853e9114eea5d41e5fde75f6`), `tools/check_governance.py` étendu aux `11` skills canoniques (bijection `skills/*/SKILL.md` ↔ `skills/README.md`), `ADR` monotones (`ADR-0001..ADR-0005`), liens relatifs top-level, règles `.gitignore`/noms secrets, garde systemd anti-Quant (continuations `\`, listes multi-valeurs, `OnFailure`/`OnSuccess`), garde AST modèle retiré dans `jarvis/oracle_wake.py`, et contre-épreuves `tests/test_p04_governance.py`.
+- **Portée et limites** : `VERT DEV` local isolé uniquement ; ne vaut ni qualification native Hermès–Qwen (`12` tests natifs toujours ignorés), ni qualification M02/INT01–INT07, ni recette Oracle/iPhone, ni activation, ni publication. Quant reste non réactivé, `OUTCOME_UNKNOWN_NO_RESUBMIT` reste maintenu sur J1 (`JARVIS-recette` jobs `157208670063` / `157224220916`), et **revue indépendante absente** (même fil).
+- **Prochaine action** : revue indépendante et/ou feu vert OWNER pour la suite (P1 qualification native/mémoire/mobile ou publication maîtrisée).
+- **Revue adversariale & correctif P0.4r (22 décembre 2026)** : P0.4 initial (`784b46d3`, `713` tests, `701` OK, `12` SKIPPED) revu en lecture seule par un sous-agent frais isolé (`REVIEW-ADVERSARIAL-P01-P04.md`, non équivalent à une revue humaine/externe ; verdict `CORRECTIONS_REQUISES`, `0` bloquant, `5` importants `I1–I5`, `6` mineurs). Le lot **P0.4r** referme `I1` (refus `gpt-oss` insensible casse/préfixe/variante dans `jarvis/oracle_wake.py`), `I2` (garde `exit 2` fail-closed dans `deploy/oracle_{stage,m01_repair,m02_stage}.sh`), `I3` (garde AST `gpt-oss` sur tout le fichier + concat/f-string + usage effectif), `I4` (garde systemd `*.service`/`*.timer`/`*.conf`/drop-ins, `Also`/`PartOf`/`ExecStart*`, `quant-*`, commentaires en continuation `\`), `I5` (vérification explicite serveur de `task_id`/`receipt_sha256`/citations côté B + précision documentaire dans `RECEIPT-P0.4R.md`), `M1` (scan secrets insensible casse, symlinks, `.envrc`, copies `.bak`), `M4` (`EXPIRED_EFFECT_OUTCOME_UNKNOWN` dans `core.py:run_once`) et `M6` (frontmatter `SKILL.md` en début de fichier).

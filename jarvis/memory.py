@@ -274,8 +274,11 @@ class GitMemory:
             raise Refusal("CANONICAL_HEAD_DRIFT")
         return doc
 
-    def snapshot(self):
+    def snapshot(self, *, expected_commit: str | None = None):
         head=self.head()
+        # Never inspect content from a revision the caller did not request.
+        if expected_commit is not None and head!=expected_commit:
+            raise Refusal("SOURCE_SCOPE_OR_HEAD_MISMATCH")
         manifest,raw=self._blob(head,"jarvis.json",65536)
         value=strict_json(raw)
         if not isinstance(value,dict) or set(value)!={"project","tasks"} or value["project"]!=self.project or not isinstance(value["tasks"],list) or len(value["tasks"])>20:

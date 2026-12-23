@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # OWNER: resume after the observed M01 refusal. Never redo the unchanged original gate.
 set -Eeuo pipefail
+echo "BLOCK_LEGACY_QUANT_GPTOSS_STAGE_RUNNER: retired Quant/gpt-oss staging script; do not execute." >&2
+exit 2
 umask 077
 cd "$(dirname "$0")/.."
 STAGE="$1"
@@ -11,9 +13,74 @@ test "$(uname -m)" = aarch64
 [[ "$STAGE" =~ ^/home/ubuntu/jarvis-stage\.[A-Za-z0-9]+$ ]]
 test ! -L "$STAGE"
 test ! -L "$STAGE/var"
-mkdir -p var
-exec > >(tee var/oracle-m01r-stage.log) 2>&1
+test -d "$STAGE/var"
+
+prepare_run_dir() {
+    local base=$1 parent_owner parent_mode parent_bits base_owner base_mode base_bits
+
+    # This helper is intentionally limited to the single child directory used by this script.
+    if [[ "$base" != "var" ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_BASE_NAME\n' >&2
+        return 2
+    fi
+
+    # The current working directory is the parent of var. A writable parent is
+    # acceptable only when sticky-bit ownership prevents foreign UID renames.
+    if [[ ! -d . || -L . ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_PARENT_TYPE\n' >&2
+        return 2
+    fi
+    if ! read -r parent_owner parent_mode < <(stat -c '%u %a' -- .); then
+        printf 'BLOCK_M01R_RUN_DIR_PARENT_STAT\n' >&2
+        return 2
+    fi
+    if [[ "$parent_owner" != 0 && "$parent_owner" != "$EUID" ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_PARENT_OWNER\n' >&2
+        return 2
+    fi
+    parent_bits=$((8#$parent_mode))
+    if (( (parent_bits & 0022) != 0 && (parent_bits & 01000) == 0 )); then
+        printf 'BLOCK_M01R_RUN_DIR_PARENT_UNTRUSTED\n' >&2
+        return 2
+    fi
+
+    if [[ -L "$base" || ( -e "$base" && ! -d "$base" ) ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_BASE_UNSAFE\n' >&2
+        return 2
+    fi
+    if [[ ! -e "$base" ]]; then
+        mkdir -m 700 -- "$base" || {
+            printf 'BLOCK_M01R_RUN_DIR_BASE_CREATE\n' >&2
+            return 2
+        }
+    fi
+    if [[ -L "$base" || ! -d "$base" ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_BASE_CHANGED\n' >&2
+        return 2
+    fi
+    if ! read -r base_owner base_mode < <(stat -c '%u %a' -- "$base"); then
+        printf 'BLOCK_M01R_RUN_DIR_BASE_STAT\n' >&2
+        return 2
+    fi
+    if [[ "$base_owner" != "$EUID" ]]; then
+        printf 'BLOCK_M01R_RUN_DIR_BASE_OWNER\n' >&2
+        return 2
+    fi
+    # The group mode bits include the POSIX access-ACL mask. A mode-0700
+    # mkdir/mktemp also masks inherited default-ACL permissions.
+    base_bits=$((8#$base_mode))
+    if (( (base_bits & 0022) != 0 )); then
+        printf 'BLOCK_M01R_RUN_DIR_BASE_WRITABLE\n' >&2
+        return 2
+    fi
+
+    mktemp -d "$base/oracle-m01r.XXXXXXXX"
+}
+
+RUN_DIR="$(prepare_run_dir var)" || exit 2
+exec > >(tee "$RUN_DIR/oracle-m01r-stage.log") 2>&1
 echo "M01R_STAGE=$PWD RELEASE=$RELEASE"
+echo "M01R_RUN_DIR=$RUN_DIR"
 python3 - "$STAGE" <<'PY'
 import json,re,sys
 from pathlib import Path
@@ -65,38 +132,29 @@ finally:c.close()
 print("PASS_CURRENT_MODEL_ALIAS")
 PY
 # Changes affect core transport/scheduler; requalify the new release once, before model calls.
-python3 -m unittest discover -s tests -v > var/m01r-arm-tests.log 2>&1 || { tail -60 var/m01r-arm-tests.log; exit 1; }
-tail -5 var/m01r-arm-tests.log
-grep -Eq '^Ran 87 tests\b' var/m01r-arm-tests.log
+python3 -m unittest discover -s tests -v > "$RUN_DIR/m01r-arm-tests.log" 2>&1 || { tail -60 "$RUN_DIR/m01r-arm-tests.log"; exit 1; }
+tail -5 "$RUN_DIR/m01r-arm-tests.log"
+grep -Eq '^Ran 87 tests\b' "$RUN_DIR/m01r-arm-tests.log"
 python3 tools/check_governance.py
 TIMER=quant-research-worker-v2.timer
-WAS_ACTIVE=0
-restore_timer() {
-    rc=$?
-    trap - EXIT
-    if [[ "$WAS_ACTIVE" = 1 ]]; then
-        if sudo -n systemctl start "$TIMER" && systemctl is-active --quiet "$TIMER"; then
-            echo "QUANT_TIMER_RESTORED"
-        else
-            echo "BLOCK_QUANT_TIMER_RESTORE"
-            rc=1
+# M01R_QUANT_NO_REACTIVATION_BEGIN
+assert_quant_units_inactive() {
+    local unit state
+    for unit in "$TIMER" quant-research-worker.timer quant-research-worker.service quant-research-worker-v2.service; do
+        if ! state="$(systemctl show "$unit" -p ActiveState --value)"; then
+            printf 'BLOCK_QUANT_UNIT_STATE_UNKNOWN:%s\n' "$unit" >&2
+            return 2
         fi
-    fi
-    echo "M01R_M02_EXIT=$rc"
-    exit "$rc"
+        if [[ "$state" != "inactive" ]]; then
+            printf 'BLOCK_QUANT_UNIT_NOT_INACTIVE:%s:%s\n' "$unit" "$state" >&2
+            return 2
+        fi
+    done
 }
-trap restore_timer EXIT
+# M01R_QUANT_NO_REACTIVATION_END
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
-if systemctl is-active --quiet "$TIMER"; then
-    WAS_ACTIVE=1
-    sudo -n systemctl stop "$TIMER"
-else
-    echo "BLOCK_QUANT_TIMER_NOT_ACTIVE_BEFORE_REPAIR"; exit 2
-fi
-for unit in "$TIMER" quant-research-worker.timer quant-research-worker.service quant-research-worker-v2.service; do
-    test "$(systemctl show "$unit" -p ActiveState --value)" = inactive
-done
+assert_quant_units_inactive
 CLAIM="$STAGE/var/m01r-gptoss-choice.claim"
 mkdir "$CLAIM" || { echo "BLOCK_M01R_ALREADY_CLAIMED"; exit 2; }
 printf '%s\n' "$RELEASE" "$PWD" > "$CLAIM/identity"
@@ -104,15 +162,16 @@ DEMO="$(python3 tools/create_demo_workspace.py)"
 echo "WORKSPACE=$DEMO"
 python3 -m jarvis.pilot --workspace "$DEMO" init
 echo "M01R_REAL_MODEL_START"
-python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 4 --interval 0.1 --local-model gpt-oss-10.2b-q4-k-m --model-port 8080 > var/m01r-model-run.json 2> var/m01r-model-traces.log || { cat var/m01r-model-traces.log var/m01r-model-run.json; exit 2; }
-cat var/m01r-model-traces.log var/m01r-model-run.json
-python3 -m jarvis.pilot --workspace "$DEMO" status > var/m01r-model-status.json
-python3 - <<'PY'
-import json
+python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 4 --interval 0.1 --local-model gpt-oss-10.2b-q4-k-m --model-port 8080 > "$RUN_DIR/m01r-model-run.json" 2> "$RUN_DIR/m01r-model-traces.log" || { cat "$RUN_DIR/m01r-model-traces.log" "$RUN_DIR/m01r-model-run.json"; exit 2; }
+cat "$RUN_DIR/m01r-model-traces.log" "$RUN_DIR/m01r-model-run.json"
+python3 -m jarvis.pilot --workspace "$DEMO" status > "$RUN_DIR/m01r-model-status.json"
+python3 - "$RUN_DIR" <<'PY'
+import json,sys
 from pathlib import Path
-r=json.loads(Path("var/m01r-model-run.json").read_text())
-s=json.loads(Path("var/m01r-model-status.json").read_text())
-traces=[json.loads(x.removeprefix("REAL_MODEL_TRACE ")) for x in Path("var/m01r-model-traces.log").read_text().splitlines() if x.startswith("REAL_MODEL_TRACE ")]
+run_dir=Path(sys.argv[1])
+r=json.loads((run_dir/"m01r-model-run.json").read_text())
+s=json.loads((run_dir/"m01r-model-status.json").read_text())
+traces=[json.loads(x.removeprefix("REAL_MODEL_TRACE ")) for x in (run_dir/"m01r-model-traces.log").read_text().splitlines() if x.startswith("REAL_MODEL_TRACE ")]
 ids={t["id"] for t in s["tasks"]}
 assert r["verified"]==4 and len(ids)==len(s["tasks"])==len(s["receipts"])==len(s["origins"])==4, (r,len(s["receipts"]))
 assert all(t["status"]=="DONE_VERIFIED" for t in s["tasks"])
@@ -121,16 +180,17 @@ assert len(traces)==4 and all(t["model"]=="gpt-oss-10.2b-q4-k-m" and t["status"]
 assert {t["proposal"]["task_id"] for t in traces}==ids
 print("PASS_M01R_REAL_MODEL_SYNTHETIC_PIPELINE",len(ids))
 PY
-python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 1 --interval 0.1 --local-model gpt-oss-10.2b-q4-k-m --model-port 8080 > var/m01r-repeat.json 2> var/m01r-repeat-traces.log
-python3 - <<'PY'
-import json
+python3 -m jarvis.pilot --workspace "$DEMO" run --max-wakes 1 --interval 0.1 --local-model gpt-oss-10.2b-q4-k-m --model-port 8080 > "$RUN_DIR/m01r-repeat.json" 2> "$RUN_DIR/m01r-repeat-traces.log"
+python3 - "$RUN_DIR" <<'PY'
+import json,sys
 from pathlib import Path
-r=json.loads(Path("var/m01r-repeat.json").read_text())
+run_dir=Path(sys.argv[1])
+r=json.loads((run_dir/"m01r-repeat.json").read_text())
 assert r["verified"]==0 and r["last_result"]=="IDLE_NO_ADMISSIBLE_WORK",r
-assert not any(x.startswith("REAL_MODEL_TRACE ") for x in Path("var/m01r-repeat-traces.log").read_text().splitlines())
+assert not any(x.startswith("REAL_MODEL_TRACE ") for x in (run_dir/"m01r-repeat-traces.log").read_text().splitlines())
 print("PASS_M01R_NO_DUPLICATE_OR_INFERENCE")
 PY
-sha256sum var/m01r-arm-tests.log var/m01r-model-run.json var/m01r-model-traces.log var/m01r-model-status.json var/m01r-repeat.json
+sha256sum "$RUN_DIR/m01r-arm-tests.log" "$RUN_DIR/m01r-model-run.json" "$RUN_DIR/m01r-model-traces.log" "$RUN_DIR/m01r-model-status.json" "$RUN_DIR/m01r-repeat.json"
 echo "M01R_PASS_NO_ACTIVATION"
 # The corpus and thresholds have not changed. Continue once, only on the repaired gate.
 M02_CLAIM="$STAGE/var/m02-decision-v1.claim"

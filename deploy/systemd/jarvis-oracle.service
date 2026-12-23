@@ -1,7 +1,6 @@
 [Unit]
 Description=JARVIS Oracle bounded synthetic wake
-After=quant-local-model.service
-Requires=quant-local-model.service
+# Dedicated ARM instance: no implicit or explicit dependency on Quant units.
 
 [Service]
 Type=oneshot
@@ -10,7 +9,7 @@ Group=jarvis
 WorkingDirectory=/opt/jarvis/current
 EnvironmentFile=/etc/jarvis/oracle.env
 Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/usr/bin/python3 -B -m jarvis.oracle_wake --release ${JARVIS_RELEASE} wake
+ExecStart=/usr/bin/python3 -B -m jarvis.oracle_wake --release ${JARVIS_RELEASE} --model ${JARVIS_MODEL} --model-port ${JARVIS_MODEL_PORT} wake
 StateDirectory=jarvis
 StateDirectoryMode=0700
 UMask=0077

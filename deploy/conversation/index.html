@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#102929"><title>JARVIS · Conversations</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main id="gate">
+<div class="mark">J</div><small>JARVIS &nbsp; / &nbsp; ESPACE PRIVÉ</small>
+<h1>Bienvenue, Fahim</h1><p>Utilise un code à usage unique pour associer cet appareil.</p>
+<form id="pair"><input id="code" placeholder="Code à 16 caractères" autocapitalize="off" autocomplete="one-time-code" spellcheck="false" required maxlength="20"><button>Se connecter</button></form>
+<button type="button" id="tsLogin">Connexion Tailscale</button>
+<p id="error" role="alert"></p></main>
+<section id="app" hidden>
+<header><div class="mark">J</div><strong>JARVIS</strong><span>Qwen 3.5 · 4B</span><button id="openLab">Atelier</button><button id="leave">Déconnexion</button></header>
+<nav><select id="threads" aria-label="Conversations"></select><button id="new">＋ Nouveau</button></nav>
+<article id="feed" aria-live="polite"></article>
+<footer><p id="status" role="status"></p><form id="send">
+<div class="quickbar"><select aria-label="Examiner un jalon de la roadmap" id="mission">
+<option value="">Examiner un jalon · 0ce20a7</option>
+<option value="M01">M01 · Infrastructure</option>
+<option value="M02">M02 · Raisonnement</option>
+<option value="M03">M03 · Autonomie</option>
+<option value="M04">M04 · Projet réel</option>
+<option value="M05">M05 · iPhone</option>
+<option value="M06">M06 · Recette</option>
+</select><button type="button" id="missionPrefill">/mission jarvis</button></div>
+<textarea id="question" placeholder="Que souhaites-tu faire ?" aria-label="Ta demande" rows="3" required maxlength="6000"></textarea>
+<div><label for="docs">＋ Textes</label><input hidden type="file" id="docs" multiple accept=".txt,.md,.csv,.json"><span id="files"></span><button id="submit">Envoyer ↑</button></div></form>
+<div class="fine"><span>Hermes · Conversation privée</span><button id="stop">STOP global</button></div></footer>
+</section>
+<dialog id="lab" aria-labelledby="labTitle">
+  <div class="labTitle"><h2 id="labTitle">Atelier JARVIS</h2><button id="closeLab" aria-label="Fermer">×</button></div>
+  <p>Qwen propose une règle pour les six jalons. Les tests vérifient les sources et les refus avant chaque activation.</p>
+  <label for="target">Compétence à améliorer</label>
+  <select id="target">
+    <option value="bilan">Bilan de jalon</option>
+    <option value="suite">Prochaine action</option>
+    <option value="preuves">Critères et preuves</option>
+  </select>
+  <label class="auto"><input type="checkbox" id="automatic"> Activer cette règle après validation des tests</label>
+  <button id="startLab">Proposer et tester</button>
+  <p id="labError" role="alert"></p>
+  <details><summary>Apprendre une formule</summary><pre>Dans le chat, envoie /formules pour les exemples.
+Chaque triplet indique x,y,résultat.
+/apprendre cout 0,0,5 1,0,7 0,1,8 1,1,10 | 3,2,17 4,1,16
+/calcul cout 6 2
+/retirer cout</pre></details><h3>Versions et résultats</h3>
+  <div id="trials"></div>
+</dialog>
+</body></html>
