@@ -113,10 +113,10 @@ def check_policy(home):
         require(row and row[0]==1 and row[1]>time.time(),'owner window closed')
         require(not db.execute("SELECT 1 FROM turns WHERE status IN ('queued','running') LIMIT 1").fetchone(),'owner work in progress')
 
-def run_live_qwen(repo,commit,home_policy):
+def run_live_qwen(repo,commit,home_policy,results):
     import chat
     import p0_missions as pm
-    refs=references(repo,commit);results=[]
+    refs=references(repo,commit)
     with tempfile.TemporaryDirectory(prefix='jarvis-qual-live-') as tmp:
         home=Path(tmp)/'conversation'
         with patch.object(chat,'HOME',home):
@@ -161,7 +161,7 @@ def main():
     parser.add_argument('--operator-home',type=Path,help='existing operator-selected conversation profile, read only')
     parser.add_argument('--out',type=Path,help='new private receipt; refuses overwrite');args=parser.parse_args()
     receipt={'utc':int(time.time()),'python':sys.version.split()[0],'platform':platform.machine(),'mode':'ARM_LIVE' if args.live_qwen else 'OFFLINE',
-             'commit':args.commit,'manifest_sha256':args.manifest_sha256,'verdict':'NOT_QUALIFIED','live_qwen':[],'unit_suite':None,
+             'kernel':platform.release(),'sqlite':sqlite3.sqlite_version,'commit':args.commit,'manifest_sha256':args.manifest_sha256,'verdict':'NOT_QUALIFIED','live_qwen':[],'unit_suite':None,
              'scope':'technical probes only; no mobile, business, rollout, cost or endurance claim'}
     out=None;rc=1
     try:
@@ -175,7 +175,7 @@ def main():
             verify_externals(ROOT,m)
         receipt['unit_suite']=run_unit_suite();require(receipt['unit_suite']['rc']==0 and receipt['unit_suite']['tests']>0 and receipt['unit_suite']['skips']==0,'offline suite failed, empty or incomplete')
         if args.live_qwen:
-            receipt['live_qwen']=run_live_qwen(args.repo,args.commit,args.operator_home)
+            run_live_qwen(args.repo,args.commit,args.operator_home,receipt['live_qwen'])
             require(live_verdict(receipt['live_qwen']),'one or more mandatory cases failed or missing')
             check_policy(args.operator_home);verify_app(ROOT,args.manifest_sha256,args.commit)
             receipt['verdict']='PASS_ARM_TECHNICAL_CASES_ONLY'
