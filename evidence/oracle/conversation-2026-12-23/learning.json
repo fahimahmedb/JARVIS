@@ -1,0 +1,114 @@
+{
+  "preproduction": {
+    "trial": {
+      "auto": 1,
+      "created": 1798029642,
+      "events": [
+        "queued",
+        "building",
+        "testing",
+        "staging",
+        "ready",
+        "live"
+      ],
+      "id": "dbb5791b509f33214446d6bf36b6e845",
+      "reason": null,
+      "report": {
+        "candidate": "cd9c02fca4dbd60a4c7b92d53f29e1fa3c279deea363316f1d0ced9cb25b616b",
+        "commit": "d32edcd3a86824019ce67c2ce280b3f6774edcfc",
+        "comparison": {
+          "candidate_calls": 0,
+          "candidate_digest": "349f5dc14bd10062535d37a13c31eab6e413e40d508d9df0e4667c48697265a9",
+          "candidate_fields": 2,
+          "expected_fields": 2,
+          "reference_calls": 1,
+          "reference_digest": "8a72ee6977851fdf18a0148d99bf6df4d111323f9641adc4e6e5287913fac151",
+          "reference_fields": 0
+        },
+        "evidence": "local_peer_and_mapped_file",
+        "example": "M05 · Révision 0ce20a7 · Roadmap [1] et bilan [2]\n\nProchaine action — Vérifier le STOP et la reprise depuis Safari sur un profil de recette isolé [2]\n\nÀ établir — Mission de pilotage sur iPhone, STOP et reprise qualifiés en recette OWNER [2]\n\nAcquis — Accès authentifié privé, relecture Mac et Safari iPhone, reçu complet [2]",
+        "judge": "a6691ca19ff36e4c816c302378166373f9e0e5a4bfc440a758e9482e37007e66",
+        "reference_evidence": "local_peer_and_mapped_file",
+        "reference_seconds": 35.453,
+        "reference_tokens": 520,
+        "refused": 24,
+        "seconds": 43.662,
+        "stage_hash": "16822a6d3072b211abffc29df1627773a599c50818cec294395290058c49cd26",
+        "tokens": 180,
+        "valid": 6,
+        "version": "e3f985e849fd585c54910e0b0c57006b63889e7e8b1812ef7c0e73f240a02196"
+      },
+      "status": "live",
+      "target": "bilan"
+    },
+    "plan": {
+      "blocks": [
+        "source",
+        "action",
+        "reste",
+        "acquis"
+      ],
+      "target": "bilan",
+      "verb": "Vérifier"
+    },
+    "readback_sha256": "349f5dc14bd10062535d37a13c31eab6e413e40d508d9df0e4667c48697265a9",
+    "server_seconds": 0.022,
+    "undo_stop": true
+  },
+  "service": {
+    "trial": {
+      "auto": 1,
+      "created": 1798029697,
+      "events": [
+        "queued",
+        "building",
+        "testing",
+        "staging",
+        "ready",
+        "live"
+      ],
+      "id": "808384d130d225541263e703d3de1d03",
+      "reason": null,
+      "report": {
+        "candidate": "3d4c0edb353d7f89e3289add4c7c6cb4b8f1d2fa6e77cb1a949b6f36ab6a3c53",
+        "commit": "aad3b4e39c33fd68d2806ba59b21a93ef6627abc",
+        "comparison": {
+          "candidate_calls": 0,
+          "candidate_digest": "444ce0a1cd27f2a88ee5c0dd7528e2f3fb4ee1e562178bc20b94c3438bab3941",
+          "candidate_fields": 2,
+          "expected_fields": 2,
+          "reference_calls": 1,
+          "reference_digest": "73f09d66ec5d9d485f2e095708fe6b6c68944ee33ee290ff4ec17fee787f9b1b",
+          "reference_fields": 0
+        },
+        "evidence": "local_peer_and_mapped_file",
+        "example": "Prochaine action — Vérifier le STOP et la reprise depuis Safari sur un profil de recette isolé [2]\n\nM05 · Révision 0ce20a7 · Roadmap [1] et bilan [2]\n\nÀ établir — Mission de pilotage sur iPhone, STOP et reprise qualifiés en recette OWNER [2]\n\nAcquis — Accès authentifié privé, relecture Mac et Safari iPhone, reçu complet [2]",
+        "judge": "a6691ca19ff36e4c816c302378166373f9e0e5a4bfc440a758e9482e37007e66",
+        "reference_evidence": "local_peer_and_mapped_file",
+        "reference_seconds": 24.832,
+        "reference_tokens": 480,
+        "refused": 24,
+        "seconds": 33.113,
+        "stage_hash": "cfe2ea6d9224bae2644ce736c5152309c58038b70f98cff3bb17a7b95c40697e",
+        "tokens": 180,
+        "valid": 6,
+        "version": "e3f985e849fd585c54910e0b0c57006b63889e7e8b1812ef7c0e73f240a02196"
+      },
+      "status": "live",
+      "target": "bilan"
+    },
+    "plan": {
+      "blocks": [
+        "action",
+        "source",
+        "reste",
+        "acquis"
+      ],
+      "target": "bilan",
+      "verb": "Vérifier"
+    },
+    "readback_sha256": "444ce0a1cd27f2a88ee5c0dd7528e2f3fb4ee1e562178bc20b94c3438bab3941",
+    "server_seconds": 0.022,
+    "mac_readback_sha256": "444ce0a1cd27f2a88ee5c0dd7528e2f3fb4ee1e562178bc20b94c3438bab3941"
+  }
+}

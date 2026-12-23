@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 let cid='',after='',version='',seq=0,busy=false,pending=false;
 const uuid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
 function wipe(){
+ closeWorkshop();
  seq++; cid=after=version=''; pending=false;
  $('feed').replaceChildren(); $('threads').replaceChildren(); $('send').reset();
  $('files').textContent=$('status').textContent=$('error').textContent='';
@@ -27,12 +28,12 @@ function draw(v){
  for(const t of v.turns){
   item('p',t.question,f,'user');
   if(t.docs.length)item('small',t.docs.map(d=>d.name).join(' · '));
-  if (t.review) {
+  if (t.review && !t.receipt?.skill) {
     item('strong', 'État Git · ' + t.review.revision.slice(0, 7));
     item('p', 'Acquis — ' + t.review.observed);
     item('p', 'À vérifier — ' + t.review.open);
   }
-  item('div', t.review ? 'Avis du modèle à vérifier' : 'JARVIS');
+  item('div', t.receipt?.skill ? 'JARVIS · Sources vérifiées' : (t.review ? 'Avis du modèle à vérifier' : 'JARVIS'));
   item('p',t.answer||({queued:'En attente',running:'Réponse en cours… Tu peux fermer cet écran.',unknown:'Résultat indéterminé. Aucun renvoi automatique. Ouvre un nouveau fil.',stopped:'Traitement arrêté.'})[t.status]);
   if(t.receipt){
    for(const c of t.receipt.citations)item('p','['+c.number+'] '+c.name+' · '+c.sha256.slice(0,12));
@@ -87,3 +88,96 @@ $('mission').onchange = () => {
   $('mission').value = '';
   question.focus();
 };
+
+const targets = {bilan:'Bilan', suite:'Prochaine action', preuves:'Critères et preuves'};
+const labels = {
+  queued:'En attente', building:'Proposition de Qwen', testing:'Évaluation',
+  staging:'Préproduction', ready:'Prête à activer', live:'En service',
+  revoked:'Révoquée', rolled_back:'Version précédente restaurée',
+  interrupted:'Interrompue', cancelled:'Annulée', rejected:'Refusée'
+};
+let refreshLab, labGeneration = 0, lastDisplay = '', changing = false;
+function closeWorkshop() {
+  clearInterval(refreshLab);
+  labGeneration++;
+  $('lab').close();
+  $('trials').replaceChildren();
+  $('labError').textContent = '';
+  $('automatic').checked = false;
+  lastDisplay = '';
+}
+function makeButton(parent, title, action) {
+  const button = item('button', title, parent);
+  button.onclick = action;
+}
+function renderTrials(trials) {
+  const signature = JSON.stringify(trials);
+  if (signature === lastDisplay) return;
+  lastDisplay = signature;
+  const list = $('trials');
+  list.replaceChildren();
+  if (!trials.length) item('p', 'Aucun essai lancé pour le moment.', list);
+  for (const trial of trials) {
+    const row = item('section','',list,'trial');
+    item('strong',targets[trial.target],row);
+    item('span',labels[trial.status],row,'phase ' + trial.status);
+    item('div',new Date(trial.created*1000).toLocaleString('fr-FR') + ' · ' + trial.id.slice(0,8),row,'stamp');
+    if (trial.reason) item('p',trial.reason,row);
+    const r = trial.report;
+    if (r) {
+      item('p',r.valid+' cas conformes · '+r.refused+' refus attendus · '+r.seconds+' s',row);
+      if (r.comparison) {
+        const c = r.comparison;
+        item('p','M05 · Champs recopiés à l’identique : '+c.reference_fields+' → '+c.candidate_fields+' sur '+c.expected_fields+'. Appels par bilan : '+c.reference_calls+' → '+c.candidate_calls+'.',row);
+      }
+      const details = item('details','',row);
+      item('summary','Aperçu M05 et preuve de version',details);
+      item('pre',r.example,details);
+      item('p','Version Git locale '+r.commit+' · Évaluateur '+r.judge.slice(0,12),details);
+    }
+    const act = action => () => updateWorkshop({action,id:trial.id});
+    if (trial.status==='ready') makeButton(row,'Activer',act('publish'));
+    if (trial.status==='live') {
+      makeButton(row,'Essayer sur M05',()=>{
+        closeWorkshop();
+        $('new').click();
+        $('question').value='/jalon M05'+(trial.target==='bilan'?'':' '+trial.target);
+        $('question').focus();
+      });
+      makeButton(row,'Retour arrière',act('undo'));
+    }
+    if (['queued','building','testing','staging','ready'].includes(trial.status))
+      makeButton(row,'Annuler',act('cancel'));
+  }
+}
+async function updateWorkshop(change) {
+  if (!$('lab').open || changing) return;
+  const serial = ++labGeneration;
+  if (change) {
+    changing=true;
+    $('startLab').disabled=true;
+    $('labError').textContent='';
+  }
+  try {
+    const data=await api('/workshop',change);
+    if (serial===labGeneration) renderTrials(data.trials);
+  } catch(e) {
+    if (serial===labGeneration) $('labError').textContent=e.message;
+  } finally {
+    if (change) {
+      changing=false;
+      $('startLab').disabled=false;
+    }
+  }
+}
+$('startLab').onclick=()=>{
+  updateWorkshop({action:'start',target:$('target').value,id:uuid(),auto:$('automatic').checked});
+  $('automatic').checked=false;
+};
+$('openLab').onclick=()=>{
+  $('lab').showModal();
+  updateWorkshop();
+  refreshLab=setInterval(()=>{if(!document.hidden) updateWorkshop()},3000);
+};
+$('closeLab').onclick=closeWorkshop;
+$('lab').oncancel=closeWorkshop;

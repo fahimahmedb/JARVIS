@@ -1,6 +1,8 @@
 """Private, single-owner Hermes conversation service. No shell, tools or network egress."""
 
 import struct
+import workshop
+import learning
 import contextlib, fcntl, http.client, http.cookies, http.server, json, os, re, secrets
 import socket, socketserver, sqlite3, sys, threading, time, urllib.parse
 from pathlib import Path
@@ -54,6 +56,7 @@ def tx():
 def init():
     HOME.mkdir(mode=0o700, exist_ok=True)
     with tx() as db:
+        db.executescript(workshop.SCHEMA + learning.SCHEMA)
         db.executescript("""
         CREATE TABLE IF NOT EXISTS policy(id INTEGER PRIMARY KEY,epoch INTEGER,enabled INTEGER,until INTEGER);
         CREATE TABLE IF NOT EXISTS tickets(hash TEXT PRIMARY KEY,expiry INTEGER,epoch INTEGER);
@@ -71,6 +74,8 @@ def policy(db):
 
 
 def disable(db):
+    workshop.revoke(db)
+    db.execute("UPDATE lessons SET active=0")
     db.execute("UPDATE policy SET epoch=epoch+1,enabled=0")
     db.execute("DELETE FROM clients")
     db.execute("DELETE FROM tickets")
@@ -91,6 +96,8 @@ def admin(cmd):
             p = db.execute("SELECT * FROM policy WHERE id=1").fetchone()
             need(p and p["enabled"] and not (HOME / "STOP").exists())
             if now() >= p["until"]:
+                workshop.revoke(db)
+                db.execute("UPDATE lessons SET active=0")
                 db.execute("DELETE FROM clients")
                 db.execute("DELETE FROM tickets")
                 db.execute(
@@ -351,7 +358,7 @@ def model_record(peer_seen, reported):
     return dict(model=None, model_evidence="unverified")
 
 
-def generate(messages):
+def generate(messages, *, response_schema=None):
     c = Local("localhost", timeout=420)
     try:
         body = canonical(
@@ -359,7 +366,17 @@ def generate(messages):
                 model=MODEL,
                 messages=messages,
                 temperature=0.2,
-                max_tokens=900,
+                max_tokens=160 if response_schema else 900,
+                **(
+                    {
+                        "response_format": {
+                            "type": "json_object",
+                            "schema": response_schema,
+                        }
+                    }
+                    if response_schema
+                    else {}
+                ),
                 stream=False,
                 chat_template_kwargs={"enable_thinking": False},
             )
@@ -396,7 +413,7 @@ def build(r):
     )
     context = []
     budget = 4900
-    for m in reversed(history(r["cid"])):
+    for m in reversed([] if r["question"].startswith("/jalon ") else history(r["cid"])):
         if m["message_uid"] == "u" + r["tid"]:
             continue
         budget -= len(m["content"].encode())
@@ -458,7 +475,12 @@ def process(check_model=False):
             "SELECT * FROM turns WHERE status='queued' AND epoch=? ORDER BY n LIMIT 1",
             (p["epoch"],),
         ).fetchone()
-        if not r or (check_model and not ready()):
+        if not r:
+            return False
+        start = time.monotonic()
+        result = workshop.resolve(db, p["epoch"], r["question"], json.loads(r["docs"]))
+        learn = learning.handles(r["question"])
+        if not learn and result is None and check_model and not ready():
             return False
         db.execute("UPDATE turns SET status='running' WHERE tid=?", (r["tid"],))
     try:
@@ -475,17 +497,32 @@ def process(check_model=False):
             )
             messages = build(r)
             db.execute("UPDATE turns SET attempts=1 WHERE tid=?", (tid,))
-        start = time.monotonic()
-        answer, usage, *observations = generate(messages)
-        identity = observations[0] if observations else model_record(False, None)
+        if learn:
+            usage = {}
+        elif result is None:
+            start = time.monotonic()
+            answer, usage, *observations = generate(messages)
+            identity = observations[0] if observations else model_record(False, None)
+            identity["model_calls"] = 1
+        else:
+            answer, identity = result
+            usage = {}
         elapsed = round(time.monotonic() - start, 3)
         docs = [
             {"name": d["name"], "sha256": d["sha256"]} for d in json.loads(r["docs"])
         ]
-        refs = sorted(set(int(n) for n in re.findall(r"\[(\d+)\]", answer)))
-        need(all(1 <= n <= len(docs) for n in refs))
         with tx() as db:
             active(db, r)
+            if learn:
+                answer, identity = learning.apply(db, r)
+                elapsed = round(time.monotonic() - start, 3)
+            refs = sorted(set(int(n) for n in re.findall(r"\[(\d+)\]", answer)))
+            need(all(1 <= n <= len(docs) for n in refs))
+            if result is not None:
+                selected = workshop.resolve(
+                    db, r["epoch"], r["question"], json.loads(r["docs"])
+                )
+                need(selected == result, "Compétence révoquée pendant le tour")
             msg_id = STORE.messages.append(
                 cid,
                 NewMessage.from_live(
@@ -525,6 +562,7 @@ def process(check_model=False):
 
 def recover():
     with tx() as db:
+        workshop.interrupt(db, "Interruption du service, aucun renvoi automatique")
         db.execute(
             "UPDATE turns SET status='unknown',finished=? WHERE status='running'",
             (now(),),
@@ -534,7 +572,7 @@ def recover():
 def worker():
     while True:
         try:
-            if process(check_model=True):
+            if process(check_model=True) or workshop.step(sys.modules[__name__]):
                 continue
         except Reject:
             pass
@@ -641,6 +679,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         result = display(
                             db, p, urllib.parse.parse_qs(path.query).get("cid", [""])[0]
                         )
+                    elif path.path == "/workshop":
+                        if post:
+                            if data.get("action") == "start":
+                                workshop.request(db, p["epoch"], data)
+                                EVENT.set()
+                            else:
+                                workshop.decide(db, p["epoch"], data)
+                        result = {"trials": workshop.state(db, p["epoch"])}
                     elif post and path.path == "/send":
                         submit(db, p, data)
                     elif post and path.path == "/logout":
@@ -652,7 +698,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     else:
                         raise Reject()
             self.reply(200, result, cookie=cookie)
-        except Reject as e:
+        except (Reject, workshop.Blocked) as e:
             self.reply(403 if str(e) == "Accès refusé" else 409, {"error": str(e)})
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
             pass

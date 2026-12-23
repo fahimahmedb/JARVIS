@@ -13,5 +13,5 @@ tar xzf runtime.tgz
 curl -fsSL --retry 2 -o hermes.tgz https://codeload.github.com/NousResearch/hermes-agent/tar.gz/750c82d8c6ea29fe0d431cd71d4baef86692eb64
 echo "c971defd8955161b63197c7b24b775c63b339630572416ea4ebb5baa46737803  hermes.tgz" | sha256sum -c -; mkdir -p hermes; tar xzf hermes.tgz --strip-components=1 -C hermes; curl -fsSL -o yaml.whl https://files.pythonhosted.org/packages/0f/73/bb1bc2529f852e7bf64a2dec885e89ff9f5cc7bbf6c9340eed30ff2c69c5/ruamel.yaml-0.18.16-py3-none-any.whl; echo "048f26d64245bae57a4f9ef6feb5b552a386830ef7a826f235ffb804c59efbba  yaml.whl" | sha256sum -c -; python3 -m zipfile -e yaml.whl deps
 cd app
-PYTHONPATH=../hermes:../deps python3 -BS -m unittest test_chat test_mission test_identity
+PYTHONPATH=../hermes:../deps python3 -BS -m unittest test_chat test_mission test_identity test_workshop
 exec ./install
