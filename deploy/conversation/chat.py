@@ -1,5 +1,6 @@
 """Private, single-owner Hermes conversation service. No shell, tools or network egress."""
 
+import struct
 import contextlib, fcntl, http.client, http.cookies, http.server, json, os, re, secrets
 import socket, socketserver, sqlite3, sys, threading, time, urllib.parse
 from pathlib import Path
@@ -295,7 +296,9 @@ def display(db, p, cid):
             turn.update(answer=a["content"], receipt=receipt)
             if r["question"].startswith("/jalon ") and len(docs) == 2:
                 evidence = docs[1]["text"].splitlines()[0].split("|")
-                if len(evidence) == 5 and docs[1]["name"].startswith("evidence/oracle/"):
+                if len(evidence) == 5 and docs[1]["name"].startswith(
+                    "evidence/oracle/"
+                ):
                     turn["review"] = {
                         "observed": evidence[2].strip(),
                         "open": evidence[3].strip(),
@@ -310,6 +313,42 @@ class Local(http.client.HTTPConnection):
         self.sock = socket.socket(socket.AF_UNIX)
         self.sock.settimeout(self.timeout)
         self.sock.connect(str(ROOT / "qwen.sock"))
+
+
+def observe_peer(sock):
+    """Check the connected Linux process and the mapped weights, without trusting a model alias."""
+    try:
+        fmt = "3i"
+        credentials = sock.getsockopt(
+            socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize(fmt)
+        )
+        pid, uid, _ = struct.unpack(fmt, credentials)
+        proc = Path("/proc") / str(pid)
+        if uid != os.getuid() or not (proc / "exe").samefile(
+            ROOT / "llama-b11742/llama-server"
+        ):
+            return False
+        weights = (ROOT / "qwen.gguf").stat()
+        with (proc / "maps").open() as maps:
+            for line in maps:
+                fields = line.split(maxsplit=5)
+                if int(fields[4]) == weights.st_ino:
+                    major, minor = (int(value, 16) for value in fields[3].split(":"))
+                    if os.makedev(major, minor) == weights.st_dev:
+                        return True
+    except (OSError, ValueError, IndexError, AttributeError, struct.error):
+        return False
+    return False
+
+
+def model_record(peer_seen, reported):
+    if peer_seen and reported == MODEL:
+        return dict(
+            model=MODEL,
+            model_evidence="local_peer_and_mapped_file",
+            expected_model_sha256=MODEL_SHA,
+        )
+    return dict(model=None, model_evidence="unverified")
 
 
 def generate(messages):
@@ -328,6 +367,7 @@ def generate(messages):
         c.request(
             "POST", "/v1/chat/completions", body, {"Content-Type": "application/json"}
         )
+        peer_seen = observe_peer(c.sock)
         res = c.getresponse()
         need(res.status == 200)
         result = json.loads(res.read(262144))
@@ -336,7 +376,11 @@ def generate(messages):
         need(
             type(answer) == str and answer.strip() and choice["finish_reason"] == "stop"
         )
-        return answer, result.get("usage", {})
+        return (
+            answer,
+            result.get("usage", {}),
+            model_record(peer_seen, result.get("model")),
+        )
     finally:
         c.close()
 
@@ -432,7 +476,8 @@ def process(check_model=False):
             messages = build(r)
             db.execute("UPDATE turns SET attempts=1 WHERE tid=?", (tid,))
         start = time.monotonic()
-        answer, usage = generate(messages)
+        answer, usage, *observations = generate(messages)
+        identity = observations[0] if observations else model_record(False, None)
         elapsed = round(time.monotonic() - start, 3)
         docs = [
             {"name": d["name"], "sha256": d["sha256"]} for d in json.loads(r["docs"])
@@ -451,8 +496,7 @@ def process(check_model=False):
                 conversation=cid,
                 request=tid,
                 hermes_message=msg_id,
-                model=MODEL,
-                model_sha256=MODEL_SHA,
+                **identity,
                 question_sha256=sha(r["question"]),
                 answer_sha256=sha(answer),
                 context_sha256=sha(canonical(messages)),

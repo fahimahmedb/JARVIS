@@ -1,5 +1,7 @@
 # Etat canonique JARVIS
 
+**23 décembre 2026 · Identification du moteur en recette Oracle.** Le chat vérifie le processus local relié à la socket et le fichier de poids chargé. Les nouveaux reçus distinguent le moteur observé du cas indéterminé. [Résultat et limites](evidence/oracle/conversation-2026-12-23/identity.md). Prochaine étape F29, évaluer une correction sur des cas tenus à part, avec validation indépendante de la version et des preuves.
+
 ## Jalon réel du 23 décembre 2026 — chat JARVIS sur Oracle et lecture Mac–iPhone
 
 **Service de recette actif.** Qwen 3.5 4B a produit une réponse citée en 14,174 s. Le reçu a été relu sur Mac après redémarrage et sur Safari iPhone, avec une seule inférence. [Preuve primaire et critères restants M01–M06](evidence/oracle/conversation-2026-12-23/README.md).
