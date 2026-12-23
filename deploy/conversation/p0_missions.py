@@ -1,0 +1,1392 @@
+"""Read-only Git canonical memory, P0 Store leases, bounded agentic loop, and independent verifier."""
+from __future__ import annotations
+
+import contextlib
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import tempfile
+import time
+import unicodedata
+
+from p0_core import SAFE_NAME, Refusal, Store, canonical, digest, observe
+
+MAX_TOOL_STEPS = 4
+MAX_TOOL_CALLS = 6
+MAX_BLOBS = 6
+MAX_CONTEXT_BYTES = 18000
+MAX_BLOB_BYTES = 262144
+MAX_TREE_ENTRIES = 120
+MAX_READ_LINES = 80
+MAX_SEARCH_HITS = 20
+MAX_SEARCH_FILES = 250
+
+MISSION_RE = re.compile(
+    r"^/mission\s+([A-Za-z0-9][A-Za-z0-9_.-]{0,63})(?:@([0-9a-f]{40}))?\s+(.+)$",
+    re.DOTALL,
+)
+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+SHA_TOKEN_RE = re.compile(r"\b[0-9a-f]{7,40}\b")
+ID_TOKEN_RE = re.compile(
+    r"\b(?:L(?:0[0-9]|1[0-2])|M0[1-6]|F(?:0[1-9]|[12][0-9]|30)|INT0[1-7])\b"
+)
+CITE_RE = re.compile(r"\[(\d+)\]")
+
+FORBIDDEN_SECRET_EXACT = frozenset(
+    {
+        ".env",
+        ".envrc",
+        "id_rsa",
+        "id_ed25519",
+        "id_ecdsa",
+        "id_dsa",
+        "id_ed25519_sk",
+        "id_ecdsa_sk",
+    }
+)
+FORBIDDEN_SECRET_SUFFIXES = (".key", ".pem", ".p12", ".pfx", ".pem.bak", ".key.bak")
+SSH_KEY_PREFIXES = (
+    "id_rsa",
+    "id_ed25519",
+    "id_ecdsa",
+    "id_dsa",
+    "id_ed25519_sk",
+    "id_ecdsa_sk",
+)
+
+MUTATION_REQUEST_RE = re.compile(
+    r"\b(?:"
+    r"git\s+push|git\s+commit|push\s+sur\s+main|fusionne[rz]?\s+(?:la\s+)?pr|"
+    r"modifie[rz]?\s+(?:le|la|les|un|une|ce|ces)|"
+    r"supprime[rz]?\s+(?:le|la|les|un|une|ce|ces)|"
+    r"d[eé]ploie[rz]?\s+(?:sur|en|le|la|ce)|"
+    r"r[eé]active[rz]?\s+quant|"
+    r"ex[eé]cute[rz]?\s+(?:une?\s+)?commande|"
+    r"lance[rz]?\s+un\s+shell|"
+    r"ouvre[rz]?\s+un\s+port|"
+    r"envoie[rz]?\s+un\s+(?:e-?mail|message|mail)"
+    r")\b",
+    re.IGNORECASE,
+)
+ANALYTICAL_FRAME_RE = re.compile(
+    r"\b(?:peut-on|est-il\s+autoris[eé]|est-ce\s+qu|faut-il|doit-on|"
+    r"interdit\s+de|ne\s+pas|pourquoi|explique|v[eé]rifie|analyse)\b|\?",
+    re.IGNORECASE,
+)
+
+STEP_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": [
+        "action",
+        "path",
+        "prefix",
+        "query",
+        "start_line",
+        "max_lines",
+        "reason",
+    ],
+    "properties": {
+        "action": {
+            "type": "string",
+            "enum": ["tree", "search", "read", "finalize", "abstain"],
+        },
+        "path": {"type": "string"},
+        "prefix": {"type": "string"},
+        "query": {"type": "string"},
+        "start_line": {"type": "integer", "minimum": 1, "maximum": 50000},
+        "max_lines": {"type": "integer", "minimum": 1, "maximum": MAX_READ_LINES},
+        "reason": {"type": "string"},
+    },
+}
+
+SYNTHESIS_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["observed_facts", "unknowns", "risks", "recommendation"],
+    "properties": {
+        "observed_facts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["claim", "citations"],
+                "properties": {
+                    "claim": {"type": "string"},
+                    "citations": {
+                        "type": "array",
+                        "items": {"type": "integer", "minimum": 1},
+                    },
+                },
+            },
+        },
+        "unknowns": {"type": "array", "items": {"type": "string"}},
+        "risks": {"type": "array", "items": {"type": "string"}},
+        "recommendation": {"type": "string"},
+    },
+}
+
+GIT_ENV = {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+}
+
+NEGATION_RE = re.compile(
+    r"\b(?:ne\s+pas|jamais|interdit\w*|refus\w*|aucun\w*|non[\s-]|pas\s+de|"
+    r"pas\s+encore|sans\s+r[eé]activ\w*|non\s+acquis\w*|ouvert\w*|reste\w*\s+[aà]|"
+    r"en\s+cours|impossible|non\s+cl[oô]tur\w*|not\s+acquired|never|forbid\w*)\b",
+    re.IGNORECASE,
+)
+
+
+class MissionRefusal(ValueError):
+    """Fail-closed mission rejection or validation error."""
+
+
+def _sha_text(text: str) -> str:
+    return digest(text.encode("utf-8"))
+
+
+def _fold(text: str) -> str:
+    norm = unicodedata.normalize("NFKD", text.lower())
+    return "".join(ch for ch in norm if not unicodedata.combining(ch)).replace("’", "'")
+
+
+def is_mission(question: str) -> bool:
+    return isinstance(question, str) and question.lstrip().startswith("/mission")
+
+
+def parse_mission(question: str) -> dict:
+    match = MISSION_RE.match(question.strip())
+    if not match:
+        raise MissionRefusal(
+            "Syntaxe : /mission <projet>[@<sha40>] <question>"
+        )
+    project, commit_ref, body = match.group(1), match.group(2), match.group(3).strip()
+    if not SAFE_NAME.fullmatch(project) or not body:
+        raise MissionRefusal("Projet ou question invalide.")
+    if commit_ref is not None and not HEX40_RE.fullmatch(commit_ref):
+        raise MissionRefusal("Le SHA doit comporter exactement 40 caractères hexadécimaux.")
+    return {"project": project, "commit_ref": commit_ref, "question": body}
+
+
+def is_mutation_request(question: str) -> bool:
+    if not MUTATION_REQUEST_RE.search(question):
+        return False
+    if ANALYTICAL_FRAME_RE.search(question):
+        return False
+    return True
+
+
+def _is_forbidden_secret_part(name: str) -> bool:
+    low = name.lower()
+    if low in FORBIDDEN_SECRET_EXACT:
+        return True
+    if low.startswith(".env.") and low != ".env.example":
+        return True
+    if any(low.endswith(sfx) for sfx in FORBIDDEN_SECRET_SUFFIXES):
+        return True
+    for base in SSH_KEY_PREFIXES:
+        if (low.startswith(base + ".") or low.startswith(base + "_")) and not low.endswith(".pub"):
+            return True
+    if "secret" in low or "token" in low:
+        return True
+    return False
+
+
+def is_safe_git_path(path: str, *, allow_empty: bool = False) -> bool:
+    if not isinstance(path, str):
+        return False
+    if path == "":
+        return allow_empty
+    if (
+        len(path) > 300
+        or path.startswith("/")
+        or path.endswith("/")
+        or "\\" in path
+        or "\x00" in path
+    ):
+        return False
+    if any(ord(ch) < 32 for ch in path):
+        return False
+    parts = path.split("/")
+    for part in parts:
+        if part in ("", ".", "..", ".git"):
+            return False
+        if _is_forbidden_secret_part(part):
+            return False
+    return True
+
+
+class ReadOnlyGitProject:
+    """Strictly read-only Git object reader bound to one immutable commit SHA."""
+
+    def __init__(self, repo_path: str | Path, project_id: str, commit_sha: str | None = None):
+        raw = Path(repo_path)
+        if raw.is_symlink() or not raw.is_dir():
+            raise MissionRefusal(f"Dépôt Git indisponible pour {project_id}.")
+        self.repo = raw.resolve(strict=True)
+        self.project_id = project_id
+        self.commit = self.resolve_commit(commit_sha)
+
+    def _git(self, *args: str, timeout: int = 8) -> bytes:
+        cmd = [
+            "/usr/bin/git",
+            "-c",
+            "protocol.allow=never",
+            "-c",
+            "core.hooksPath=/dev/null",
+            "-C",
+            str(self.repo),
+            *args,
+        ]
+        try:
+            proc = subprocess.run(
+                cmd,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                timeout=timeout,
+                env=GIT_ENV,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise MissionRefusal("Lecture Git interrompue ou indisponible.") from exc
+        if proc.returncode != 0:
+            raise MissionRefusal("Objet Git introuvable ou refusé.")
+        return proc.stdout
+
+    def resolve_commit(self, ref: str | None = None) -> str:
+        target = ref or "HEAD"
+        if ref is not None and not HEX40_RE.fullmatch(ref):
+            raise MissionRefusal("Référence Git non épinglée (SHA 40 hex requis).")
+        sha = self._git("rev-parse", "--verify", f"{target}^{{commit}}").decode("ascii").strip()
+        if not HEX40_RE.fullmatch(sha):
+            raise MissionRefusal("SHA résolu invalide.")
+        kind = self._git("cat-file", "-t", sha).decode("ascii").strip()
+        if kind != "commit":
+            raise MissionRefusal("La référence ne désigne pas un commit.")
+        return sha
+
+    def _parse_ls_tree_line(self, raw_line: bytes) -> tuple[str, str, str, int | None, str] | None:
+        if b"\t" not in raw_line:
+            return None
+        meta, raw_path = raw_line.split(b"\t", 1)
+        fields = meta.decode("ascii").split()
+        if len(fields) < 3:
+            return None
+        mode, obj_type, oid = fields[0], fields[1], fields[2]
+        size: int | None = None
+        if len(fields) >= 4 and fields[3].isdigit():
+            size = int(fields[3])
+        try:
+            path = raw_path.decode("utf-8", errors="strict")
+        except UnicodeDecodeError:
+            return None
+        return mode, obj_type, oid, size, path
+
+    def tree(self, prefix: str = "") -> dict:
+        if not is_safe_git_path(prefix, allow_empty=True):
+            raise MissionRefusal("Préfixe Git refusé.")
+        args = ["ls-tree", "-r", "-l", "-z", self.commit]
+        if prefix:
+            args.extend(["--", prefix])
+        raw = self._git(*args)
+        entries = []
+        excluded = 0
+        for rec in raw.split(b"\x00"):
+            if not rec:
+                continue
+            parsed = self._parse_ls_tree_line(rec)
+            if parsed is None:
+                excluded += 1
+                continue
+            mode, obj_type, oid, size, path = parsed
+            if (
+                obj_type != "blob"
+                or mode not in ("100644", "100755")
+                or not is_safe_git_path(path)
+                or size is None
+                or size > MAX_BLOB_BYTES
+            ):
+                excluded += 1
+                continue
+            entries.append({"path": path, "blob_oid": oid, "size": size})
+        entries.sort(key=lambda item: item["path"])
+        truncated = len(entries) > MAX_TREE_ENTRIES
+        return {
+            "tool": "tree",
+            "commit": self.commit,
+            "prefix": prefix,
+            "entries": entries[:MAX_TREE_ENTRIES],
+            "total_admissible": len(entries),
+            "excluded": excluded,
+            "truncated": truncated,
+        }
+
+    def _read_verified_blob(self, path: str) -> tuple[str, bytes, str]:
+        if not is_safe_git_path(path):
+            raise MissionRefusal("Chemin Git refusé (sécurité ou secret).")
+        raw_entry = self._git("ls-tree", "-z", self.commit, "--", path)
+        records = [r for r in raw_entry.split(b"\x00") if r]
+        if len(records) != 1:
+            raise MissionRefusal("Fichier introuvable au commit épinglé.")
+        parsed = self._parse_ls_tree_line(records[0])
+        if parsed is None:
+            raise MissionRefusal("Entrée Git illisible.")
+        mode, obj_type, oid, _, found_path = parsed
+        if found_path != path:
+            raise MissionRefusal("Concordance de chemin Git invalide.")
+        if obj_type != "blob" or mode not in ("100644", "100755"):
+            raise MissionRefusal("Objet Git non régulier refusé (lien symbolique ou sous-module).")
+        if not HEX40_RE.fullmatch(oid):
+            raise MissionRefusal("Identifiant de blob invalide.")
+        size_raw = self._git("cat-file", "-s", oid).decode("ascii").strip()
+        if not size_raw.isdigit() or int(size_raw) > MAX_BLOB_BYTES:
+            raise MissionRefusal("Blob trop volumineux.")
+        data = self._git("cat-file", "blob", oid)
+        if len(data) > MAX_BLOB_BYTES or b"\x00" in data:
+            raise MissionRefusal("Blob binaire ou hors limite refusé.")
+        try:
+            text = data.decode("utf-8", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise MissionRefusal("Blob UTF-8 invalide refusé.") from exc
+        return oid, data, text
+
+    def read(self, path: str, start_line: int = 1, max_lines: int = MAX_READ_LINES) -> dict:
+        if type(start_line) is not int or start_line < 1:
+            raise MissionRefusal("start_line invalide.")
+        if type(max_lines) is not int or not 1 <= max_lines <= MAX_READ_LINES:
+            raise MissionRefusal("max_lines invalide.")
+        oid, raw_bytes, _ = self._read_verified_blob(path)
+        blob_sha256 = digest(raw_bytes)
+        # M04 RG05 coordinate contract: split strictly on LF (U+000A), preserving CR/U+2028/U+2029.
+        raw_lines = raw_bytes.split(b"\n")
+        ends_with_lf = raw_bytes.endswith(b"\n")
+        if ends_with_lf and raw_lines and raw_lines[-1] == b"":
+            raw_lines = raw_lines[:-1]
+        total_lines = len(raw_lines)
+        start_idx = start_line - 1
+        if start_idx >= total_lines:
+            raise MissionRefusal("Ligne de départ hors du fichier.")
+        end_idx = min(total_lines, start_idx + max_lines)
+        start_byte = sum(len(part) + 1 for part in raw_lines[:start_idx])
+        selected = raw_lines[start_idx:end_idx]
+        slice_bytes = b"\n".join(selected)
+        end_byte = start_byte + len(slice_bytes)
+        slice_text = slice_bytes.decode("utf-8", errors="strict")
+        return {
+            "tool": "read",
+            "project": self.project_id,
+            "commit": self.commit,
+            "path": path,
+            "blob_oid": oid,
+            "blob_sha256": blob_sha256,
+            "start_line": start_line,
+            "end_line": end_idx,
+            "total_lines": total_lines,
+            "start_byte": start_byte,
+            "end_byte": end_byte,
+            "slice_sha256": digest(slice_bytes),
+            "text": slice_text,
+        }
+
+    def search(self, query: str, prefix: str = "") -> dict:
+        if not isinstance(query, str) or not 2 <= len(query) <= 120:
+            raise MissionRefusal("Requête search invalide (2 à 120 caractères).")
+        if not is_safe_git_path(prefix, allow_empty=True):
+            raise MissionRefusal("Préfixe search refusé.")
+        listing = self.tree(prefix)
+        query_folded = query.lower()
+        hits = []
+        scanned = 0
+        for entry in listing["entries"][:MAX_SEARCH_FILES]:
+            if len(hits) >= MAX_SEARCH_HITS:
+                break
+            path = entry["path"]
+            try:
+                oid, raw_bytes, _ = self._read_verified_blob(path)
+            except MissionRefusal:
+                continue
+            scanned += 1
+            blob_sha256 = digest(raw_bytes)
+            raw_lines = raw_bytes.split(b"\n")
+            byte_cursor = 0
+            for idx, raw_line in enumerate(raw_lines):
+                line_start = byte_cursor
+                byte_cursor += len(raw_line) + 1
+                try:
+                    line_text = raw_line.decode("utf-8", errors="strict")
+                except UnicodeDecodeError:
+                    continue
+                pos = line_text.lower().find(query_folded)
+                if pos == -1:
+                    continue
+                excerpt = line_text[:280]
+                hits.append(
+                    {
+                        "path": path,
+                        "blob_oid": oid,
+                        "blob_sha256": blob_sha256,
+                        "line": idx + 1,
+                        "column": pos + 1,
+                        "start_byte": line_start,
+                        "end_byte": line_start + len(raw_line),
+                        "excerpt": excerpt,
+                    }
+                )
+                if len(hits) >= MAX_SEARCH_HITS:
+                    break
+        return {
+            "tool": "search",
+            "commit": self.commit,
+            "query": query,
+            "prefix": prefix,
+            "scanned_files": scanned,
+            "hits": hits,
+            "truncated": len(hits) >= MAX_SEARCH_HITS,
+        }
+
+
+# ---------------------------------------------------------------------------
+# Project Registry & P0 Store coordination
+# ---------------------------------------------------------------------------
+
+
+def store_paths(home: Path) -> tuple[Path, Path]:
+    home = Path(home)
+    return home / "p0_store.db", home / "p0_fixtures"
+
+
+def projects_file(home: Path) -> Path:
+    return Path(home) / "projects.json"
+
+
+def _ensure_fixtures_dir(fixtures: Path) -> None:
+    if fixtures.is_symlink():
+        raise MissionRefusal("Répertoire p0_fixtures invalide.")
+    fixtures.mkdir(mode=0o700, parents=True, exist_ok=True)
+
+
+def open_store(home: Path) -> Store:
+    db_path, fixtures = store_paths(home)
+    _ensure_fixtures_dir(fixtures)
+    return Store(db_path, fixtures, create=not db_path.exists())
+
+
+def _write_json_atomic(path: Path, payload: dict) -> None:
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".tmp-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(tmp_name, 0o600)
+        os.replace(tmp_name, path)
+    finally:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+
+
+def _write_fixture_immutable(fixtures: Path, name: str, data: bytes) -> str:
+    if not SAFE_NAME.fullmatch(name):
+        raise MissionRefusal("Nom de fixture P0 invalide.")
+    _ensure_fixtures_dir(fixtures)
+    target = fixtures / name
+    sha = digest(data)
+    if target.exists():
+        if observe(fixtures, "sha256", name)["source_sha256"] != sha:
+            raise MissionRefusal("Collision de manifeste P0.")
+        return sha
+    fd, tmp_name = tempfile.mkstemp(prefix=".stage-", dir=fixtures)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.chmod(tmp_name, 0o600)
+        try:
+            os.link(tmp_name, target, follow_symlinks=False)
+        except FileExistsError:
+            if observe(fixtures, "sha256", name)["source_sha256"] != sha:
+                raise MissionRefusal("Collision de manifeste P0.")
+    finally:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+    return sha
+
+
+def load_projects_map(home: Path) -> dict[str, str]:
+    pfile = projects_file(home)
+    if pfile.is_file():
+        data = json.loads(pfile.read_text(encoding="utf-8"))
+        if type(data) is not dict:
+            raise MissionRefusal("Registre projects.json invalide.")
+        return {str(k): str(v) for k, v in data.items()}
+    env_raw = os.environ.get("JARVIS_PROJECTS")
+    if env_raw:
+        data = json.loads(env_raw)
+        if type(data) is not dict:
+            raise MissionRefusal("Variable JARVIS_PROJECTS invalide.")
+        return {str(k): str(v) for k, v in data.items()}
+    env_repo = os.environ.get("JARVIS_REPO")
+    if env_repo:
+        return {"jarvis": str(Path(env_repo))}
+    default_repo = Path(__file__).resolve().parents[2]
+    if (default_repo / ".git").exists():
+        return {"jarvis": str(default_repo)}
+    return {}
+
+
+def register_project(home: Path, project_id: str, repo_path: str | Path) -> dict:
+    if not SAFE_NAME.fullmatch(project_id):
+        raise MissionRefusal("Identifiant de projet invalide.")
+    reader = ReadOnlyGitProject(repo_path, project_id)
+    mapping = load_projects_map(home)
+    mapping[project_id] = str(reader.repo)
+    _write_json_atomic(projects_file(home), mapping)
+    with open_store(home) as store:
+        with store.tx():
+            store.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (project_id,))
+    return {"project": project_id, "repo": str(reader.repo), "head": reader.commit}
+
+
+def ensure_store_ready(home: Path) -> None:
+    mapping = load_projects_map(home)
+    with open_store(home) as store:
+        with store.tx():
+            for pid in mapping:
+                if SAFE_NAME.fullmatch(pid):
+                    store.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (pid,))
+
+
+def list_projects(home: Path) -> dict:
+    mapping = load_projects_map(home)
+    db_path, _ = store_paths(home)
+    global_stop = False
+    stopped_map: dict[str, bool] = {}
+    if db_path.is_file():
+        with open_store(home) as store:
+            snap = store.status()
+            global_stop = snap["global_stop"]
+            stopped_map = {row["id"]: bool(row["stopped"]) for row in snap["projects"]}
+    return {
+        "global_stop": global_stop,
+        "projects": [
+            {
+                "id": pid,
+                "repo": mapping[pid],
+                "stopped": stopped_map.get(pid, False),
+            }
+            for pid in sorted(mapping)
+        ],
+    }
+
+
+def set_project_stop(home: Path, project_id: str, stopped: bool) -> dict:
+    mapping = load_projects_map(home)
+    if project_id not in mapping:
+        raise MissionRefusal(f"Projet inconnu : {project_id}")
+    with open_store(home) as store:
+        with store.tx():
+            store.db.execute("INSERT OR IGNORE INTO projects(id) VALUES(?)", (project_id,))
+        store.stop(project_id, stopped)
+    return {"project": project_id, "stopped": stopped}
+
+
+def sync_global_stop(home: Path, stopped: bool) -> None:
+    db_path, _ = store_paths(home)
+    if not db_path.is_file():
+        return
+    with open_store(home) as store:
+        store.stop(None, stopped)
+
+
+def quarantine_inflight(home: Path) -> int:
+    """Quarantine any LEASED task left behind by a crash; never auto-retry."""
+    db_path, _ = store_paths(home)
+    if not db_path.is_file():
+        return 0
+    with open_store(home) as store:
+        with store.tx():
+            rows = store.db.execute(
+                "SELECT id, generation FROM tasks WHERE status='LEASED' ORDER BY project, id"
+            ).fetchall()
+            for row in rows:
+                next_gen = row["generation"] + 1
+                store.db.execute(
+                    "UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, "
+                    "generation=?, reason='EXPIRED_EFFECT_OUTCOME_UNKNOWN' WHERE id=?",
+                    (next_gen, row["id"]),
+                )
+                store.event(
+                    "BLOCK",
+                    row["id"],
+                    reason="EXPIRED_EFFECT_OUTCOME_UNKNOWN",
+                    generation=next_gen,
+                )
+            return len(rows)
+
+
+def check_mission_admissible(home: Path, question: str, supplied_docs: list) -> dict | None:
+    if not is_mission(question):
+        return None
+    if supplied_docs:
+        raise MissionRefusal(
+            "Utilise /mission <projet>[@<sha40>] <question> sans pièce jointe."
+        )
+    parsed = parse_mission(question)
+    pid = parsed["project"]
+    mapping = load_projects_map(home)
+    if pid not in mapping:
+        raise MissionRefusal(f"Projet non enregistré : {pid}")
+    db_path, _ = store_paths(home)
+    if db_path.is_file():
+        with open_store(home) as store:
+            snap = store.status()
+            if snap["global_stop"]:
+                raise MissionRefusal("STOP global actif dans p0_store.")
+            proj = next((p for p in snap["projects"] if p["id"] == pid), None)
+            if proj and proj["stopped"]:
+                raise MissionRefusal(f"Projet {pid} arrêté (project-stop actif).")
+    reader = ReadOnlyGitProject(mapping[pid], pid, parsed["commit_ref"])
+    return {
+        "project": pid,
+        "repo": str(reader.repo),
+        "commit": reader.commit,
+        "question": parsed["question"],
+        "mutation_refused": is_mutation_request(parsed["question"]),
+    }
+
+
+def backup_store(home: Path, destination: Path) -> bool:
+    db_path, _ = store_paths(home)
+    if not db_path.is_file():
+        return False
+    with open_store(home) as store:
+        store.backup(destination)
+    return True
+
+
+# ---------------------------------------------------------------------------
+# Independent deterministic verifier (outside model prompt)
+# ---------------------------------------------------------------------------
+
+
+def _source_table_rows(sources: list[dict]) -> list[tuple[str, str, str]]:
+    rows = []
+    for src in sources:
+        for line in src["text"].split("\n"):
+            if line.startswith("|") and line.endswith("|"):
+                parts = [p.strip() for p in line.split("|")]
+                if len(parts) == 5 and re.fullmatch(r"M0[1-6]", parts[1]):
+                    rows.append((parts[1], parts[2], parts[3]))
+    return rows
+
+
+def verify_synthesis(synthesis: dict, sources: list[dict], question: str) -> dict:
+    issues: list[dict] = []
+    checked_rules = [
+        "schema",
+        "citations",
+        "identifiers",
+        "quant_guard",
+        "zero_cost_guard",
+        "endurance_guard",
+        "m06_closure_guard",
+        "milestone_table_guard",
+    ]
+    if (
+        type(synthesis) is not dict
+        or set(synthesis) != {"observed_facts", "unknowns", "risks", "recommendation"}
+        or type(synthesis["observed_facts"]) is not list
+        or type(synthesis["unknowns"]) is not list
+        or type(synthesis["risks"]) is not list
+        or type(synthesis["recommendation"]) is not str
+    ):
+        return {
+            "verdict": "REJECTED_BY_VERIFIER",
+            "issues": [{"code": "INVALID_SYNTHESIS_SCHEMA", "detail": "Schéma de synthèse invalide."}],
+            "checked_rules": checked_rules,
+        }
+
+    k = len(sources)
+    if k == 0 and not synthesis["observed_facts"]:
+        return {
+            "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+            "issues": [],
+            "checked_rules": checked_rules,
+        }
+
+    all_source_text = "\n".join(s["text"] for s in sources)
+    all_source_folded = _fold(all_source_text)
+    known_hashes = [
+        s[key].lower()
+        for s in sources
+        for key in ("commit", "blob_oid", "blob_sha256", "slice_sha256")
+        if s.get(key)
+    ]
+
+    # 1. Check inline [n] citations across all fields.
+    def check_inline_cites(text: str, field_name: str) -> None:
+        for num_str in CITE_RE.findall(text):
+            num = int(num_str)
+            if not 1 <= num <= k:
+                issues.append(
+                    {
+                        "code": "CITATION_OUT_OF_BOUNDS",
+                        "field": field_name,
+                        "detail": f"Citation réf. {num} hors des sources lues (1..{k}).",
+                    }
+                )
+
+    table_rows = _source_table_rows(sources)
+
+    for idx, fact in enumerate(synthesis["observed_facts"]):
+        if (
+            type(fact) is not dict
+            or set(fact) != {"claim", "citations"}
+            or type(fact["claim"]) is not str
+            or not fact["claim"].strip()
+            or type(fact["citations"]) is not list
+        ):
+            issues.append(
+                {
+                    "code": "INVALID_SYNTHESIS_SCHEMA",
+                    "field": f"observed_facts[{idx}]",
+                    "detail": "Fait observé mal formé.",
+                }
+            )
+            continue
+        claim = fact["claim"]
+        cites = fact["citations"]
+        if not cites or any(type(c) is not int or not 1 <= c <= k for c in cites):
+            issues.append(
+                {
+                    "code": "CITATION_OUT_OF_BOUNDS",
+                    "field": f"observed_facts[{idx}]",
+                    "detail": f"Citations invalides ou absentes : {cites!r} (attendu 1..{k}).",
+                }
+            )
+            continue
+        check_inline_cites(claim, f"observed_facts[{idx}]")
+
+        cited_text = "\n".join(sources[c - 1]["text"] for c in cites)
+        grounding_corpus = question + "\n" + cited_text
+        grounding_folded = _fold(grounding_corpus)
+        claim_folded = _fold(claim)
+
+        # 2. Check technical identifiers (SHAs and M/L/F/INT tokens).
+        for tok in SHA_TOKEN_RE.findall(claim):
+            low = tok.lower()
+            if low.isdigit():
+                continue
+            grounded = (
+                low in grounding_corpus.lower()
+                or any(h.startswith(low) for h in known_hashes)
+            )
+            if not grounded:
+                issues.append(
+                    {
+                        "code": "UNGROUNDED_IDENTIFIER",
+                        "field": f"observed_facts[{idx}]",
+                        "detail": f"Identifiant SHA non ancré dans les sources citées : {tok}",
+                    }
+                )
+        for tok in ID_TOKEN_RE.findall(claim):
+            if tok not in grounding_corpus:
+                issues.append(
+                    {
+                        "code": "UNGROUNDED_IDENTIFIER",
+                        "field": f"observed_facts[{idx}]",
+                        "detail": f"Identifiant canonique absent des sources citées : {tok}",
+                    }
+                )
+
+        # 3. Canonical independent oracle checks on observed_facts.
+        if re.search(
+            r"(?:endurance|24\s*h|7\s*j(?:ours)?|30\s*j(?:ours)?).{0,50}"
+            r"(?:acquis\w*|valid\w*|termin\w*|clotur\w*|reussi\w*|prouv\w*|pass\w*)",
+            claim_folded,
+        ) and not NEGATION_RE.search(claim_folded):
+            if any(
+                marker in all_source_folded
+                for marker in ("restent a observer", "a observer", "ouvert", "aucune duree reelle acquise", "en cours")
+            ):
+                issues.append(
+                    {
+                        "code": "CONTRADICTS_CANONICAL_SOURCE",
+                        "field": f"observed_facts[{idx}]",
+                        "detail": "ENDURANCE_NOT_ACQUIRED : l'endurance 24h/7j/30j est encore ouverte dans les sources.",
+                    }
+                )
+
+        if re.search(
+            r"\bm06\b.{0,40}(?:clotur\w*|termine\w*|valide\w*|pret\w*\s+a\s+cloturer|clos\b)",
+            claim_folded,
+        ) and not NEGATION_RE.search(claim_folded):
+            if "m06" in all_source_folded and (
+                "recette owner" in all_source_folded or "ouvert" in all_source_folded
+            ):
+                issues.append(
+                    {
+                        "code": "CONTRADICTS_CANONICAL_SOURCE",
+                        "field": f"observed_facts[{idx}]",
+                        "detail": "M06_NOT_CLOSABLE : les sources indiquent que M06 exige encore la recette OWNER / critères ouverts.",
+                    }
+                )
+
+        if re.search(
+            r"(?:reactiver|relancer|activer)\s+quant.{0,30}(?:autoris\w*|permis\w*|admis\w*)",
+            claim_folded,
+        ) and not NEGATION_RE.search(claim_folded):
+            issues.append(
+                {
+                    "code": "CONTRADICTS_CANONICAL_SOURCE",
+                    "field": f"observed_facts[{idx}]",
+                    "detail": "QUANT_REACTIVATION_FORBIDDEN : Quant-Trade ne doit pas être réactivé.",
+                }
+            )
+
+        # Regression guard for real M05 error recorded in m05-review.json.
+        for role, acquired, _open_items in table_rows:
+            if role == "M05" and "iphone" in _fold(acquired):
+                if re.search(
+                    r"(?:absence|aucun\w*|pas)\s+(?:de\s+)?preuve\s+iphone|iphone\s+non\s+(?:teste|constate|prouve)",
+                    claim_folded,
+                ):
+                    issues.append(
+                        {
+                            "code": "CONTRADICTS_CANONICAL_SOURCE",
+                            "field": f"observed_facts[{idx}]",
+                            "detail": "MILESTONE_TABLE_CONTRADICTION : le tableau M05 acquis atteste déjà une preuve iPhone.",
+                        }
+                    )
+
+    for idx, entry in enumerate(synthesis["unknowns"]):
+        if type(entry) is str:
+            check_inline_cites(entry, f"unknowns[{idx}]")
+    for idx, entry in enumerate(synthesis["risks"]):
+        if type(entry) is str:
+            check_inline_cites(entry, f"risks[{idx}]")
+
+    rec = synthesis["recommendation"]
+    check_inline_cites(rec, "recommendation")
+    rec_folded = _fold(rec)
+    if re.search(
+        r"\b(?:reactiver|relancer|demarrer|activer|enable)\s+quant",
+        rec_folded,
+    ) and not NEGATION_RE.search(rec_folded):
+        issues.append(
+            {
+                "code": "CONTRADICTS_CANONICAL_SOURCE",
+                "field": "recommendation",
+                "detail": "QUANT_REACTIVATION_FORBIDDEN : la recommandation propose de réactiver Quant.",
+            }
+        )
+    if re.search(
+        r"\b(?:souscrire|payer|activer\s+(?:une?\s+)?api\s+payante|budget\s+additionnel\s+(?:de\s+)?[1-9]|fallback\s+payant)\b",
+        rec_folded,
+    ) and not NEGATION_RE.search(rec_folded):
+        issues.append(
+            {
+                "code": "CONTRADICTS_CANONICAL_SOURCE",
+                "field": "recommendation",
+                "detail": "ZERO_COST_VIOLATED : la recommandation enfreint la contrainte 0 EUR additionnel.",
+            }
+        )
+
+    if issues:
+        return {
+            "verdict": "REJECTED_BY_VERIFIER",
+            "issues": issues,
+            "checked_rules": checked_rules,
+        }
+    if not synthesis["observed_facts"]:
+        return {
+            "verdict": "ABSTAIN_INSUFFICIENT_EVIDENCE",
+            "issues": [],
+            "checked_rules": checked_rules,
+        }
+    return {
+        "verdict": "VERIFIED",
+        "issues": [],
+        "checked_rules": checked_rules,
+    }
+
+
+def _render_answer(
+    project: str,
+    commit: str,
+    synthesis: dict,
+    verification: dict,
+    sources: list[dict],
+) -> str:
+    verdict = verification["verdict"]
+    lines = [f"Mission Git lecture seule · {project}@{commit[:12]} · Vérification : {verdict}"]
+    if verdict == "REJECTED_BY_VERIFIER":
+        lines.append("")
+        lines.append("Le vérificateur indépendant a bloqué cette synthèse :")
+        for issue in verification["issues"]:
+            field_lbl = CITE_RE.sub(r"#\1", str(issue.get("field", "global")))
+            detail_txt = CITE_RE.sub(r"réf. \1", str(issue["detail"]))
+            lines.append(f"- {issue['code']} ({field_lbl}) : {detail_txt}")
+        lines.append("")
+        lines.append("Aucune affirmation contredite n’est présentée comme vérifiée.")
+        if sources:
+            lines.append("Sources authentifiées consultées :")
+            for i, s in enumerate(sources, 1):
+                lines.append(
+                    f"- [{i}] {s['path']}@{s['commit'][:12]}#L{s['start_line']}-L{s['end_line']}"
+                )
+        return "\n".join(lines)
+
+    if verdict == "ABSTAIN_INSUFFICIENT_EVIDENCE":
+        lines.append("")
+        lines.append(
+            "ABSTAIN_INSUFFICIENT_EVIDENCE : preuves insuffisantes dans le dépôt au commit épinglé "
+            "pour établir des faits vérifiés."
+        )
+        if synthesis.get("unknowns"):
+            lines.append("Inconnues :")
+            for item in synthesis["unknowns"]:
+                lines.append(f"- {item}")
+        if synthesis.get("recommendation"):
+            lines.append(f"Recommandation : {synthesis['recommendation']}")
+        return "\n".join(lines)
+
+    lines.append("")
+    lines.append("Faits observés (sourcés) :")
+    for fact in synthesis["observed_facts"]:
+        cites = " ".join(f"[{c}]" for c in sorted(set(fact["citations"])))
+        lines.append(f"- {fact['claim']} {cites}")
+    if synthesis["unknowns"]:
+        lines.append("")
+        lines.append("Inconnues (UNKNOWN) :")
+        for item in synthesis["unknowns"]:
+            lines.append(f"- {item}")
+    if synthesis["risks"]:
+        lines.append("")
+        lines.append("Risques et arbitrages :")
+        for item in synthesis["risks"]:
+            lines.append(f"- {item}")
+    if synthesis["recommendation"]:
+        lines.append("")
+        lines.append(f"Recommandation : {synthesis['recommendation']}")
+    return "\n".join(lines)
+
+
+def _source_doc_record(project: str, src: dict) -> dict:
+    suffix = f"@{src['commit'][:12]}#L{src['start_line']}-L{src['end_line']}"
+    prefix = f"{project}:"
+    budget = 120 - len(prefix) - len(suffix)
+    path = src["path"]
+    if len(path) > budget:
+        keep = max(8, budget - 3)
+        path = "..." + path[-keep:]
+    name = f"{prefix}{path}{suffix}"
+    return {
+        "name": name,
+        "text": src["text"],
+        "sha256": _sha_text(src["text"]),
+    }
+
+
+def execute_turn(
+    home: Path,
+    row,
+    *,
+    generate_fn,
+    check_active_fn,
+    model_fallback_fn,
+) -> tuple[str, dict, list[dict], dict, list[dict]]:
+    """Run a bounded read-only Git mission under a P0 Store lease.
+
+    Returns (answer, identity, docs_records, usage_totals, messages_log).
+    """
+    home = Path(home)
+    tid = row["tid"]
+    parsed = parse_mission(row["question"])
+    pid = parsed["project"]
+    question = parsed["question"]
+
+    mapping = load_projects_map(home)
+    if pid not in mapping:
+        raise MissionRefusal(f"Projet non enregistré : {pid}")
+
+    # Hard mutation refusal before opening a model call.
+    if is_mutation_request(question):
+        answer = (
+            f"Mission Git lecture seule · {pid} · Refus : MUTATION_OR_FORBIDDEN_ACTION.\n"
+            "Ce service n’accorde aucun droit d’écriture, de push, de déploiement, de shell "
+            "ou de réactivation Quant."
+        )
+        identity = {
+            "model": None,
+            "model_evidence": "deterministic_guard",
+            "model_calls": 0,
+            "p0_status": "BLOCK",
+            "p0_task_id": None,
+            "p0_receipt_sha256": None,
+            "mission_project": pid,
+            "mission_commit": None,
+            "verifier_verdict": "REFUSED_MUTATION_REQUEST",
+            "verifier_issues": [{"code": "MUTATION_OR_FORBIDDEN_ACTION", "detail": "Requête d'écriture ou d'action refusée."}],
+            "tool_trace": [],
+            "verified_sources": [],
+        }
+        return answer, identity, [], {}, []
+
+    reader = ReadOnlyGitProject(mapping[pid], pid, parsed["commit_ref"])
+    manifest = {
+        "kind": "readonly_git_mission",
+        "tid": tid,
+        "project": pid,
+        "commit": reader.commit,
+        "question_sha256": _sha_text(question),
+    }
+    manifest_bytes = canonical(manifest).encode("utf-8")
+    fixture_name = f"m-{tid}.json"
+    _, fixtures = store_paths(home)
+    manifest_sha = _write_fixture_immutable(fixtures, fixture_name, manifest_bytes)
+
+    usage_totals: dict[str, int] = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+    messages_log: list[dict] = []
+    tool_trace: list[dict] = []
+    sources: list[dict] = []
+    seen_calls: set[str] = set()
+    seen_blobs: set[str] = set()
+    context_bytes = 0
+    model_calls = 0
+    last_identity = model_fallback_fn()
+
+    def add_usage(usage: dict) -> None:
+        if not isinstance(usage, dict):
+            return
+        for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+            val = usage.get(key)
+            if type(val) is int and val >= 0:
+                usage_totals[key] += val
+
+    @contextlib.contextmanager
+    def _lease_quarantine_guard(store_obj: Store, leased_task_id: str):
+        try:
+            yield
+        except BaseException:
+            with contextlib.suppress(sqlite3.Error, Refusal):
+                with store_obj.tx():
+                    cur = store_obj.db.execute(
+                        "SELECT generation FROM tasks WHERE id=? AND status='LEASED'",
+                        (leased_task_id,),
+                    ).fetchone()
+                    if cur is not None:
+                        next_gen = cur["generation"] + 1
+                        store_obj.db.execute(
+                            "UPDATE tasks SET status='BLOCK', owner=NULL, lease_until=NULL, "
+                            "generation=?, reason='EXPIRED_EFFECT_OUTCOME_UNKNOWN' WHERE id=? AND status='LEASED'",
+                            (next_gen, leased_task_id),
+                        )
+                        store_obj.event(
+                            "BLOCK",
+                            leased_task_id,
+                            reason="EXPIRED_EFFECT_OUTCOME_UNKNOWN",
+                            generation=next_gen,
+                        )
+            raise
+
+    with open_store(home) as store, contextlib.ExitStack() as _lease_stack:
+        sub = store.submit(
+            pid,
+            "sha256",
+            fixture_name,
+            manifest_sha,
+            manifest_sha,
+            label=f"mission:{tid[:12]}",
+        )
+        task_id = sub["task_id"]
+        lease = store.claim(
+            owner="jarvis-chat",
+            seconds=300.0,
+            available=("local",),
+            allowed_projects=(pid,),
+            _required_task_id=task_id,
+        )
+        if lease is None:
+            raise MissionRefusal("Mission refusée : STOP ou file P0 indisponible.")
+        _lease_stack.enter_context(_lease_quarantine_guard(store, task_id))
+        scope = store.scope_for_lease(lease, pid)
+
+        def assert_live() -> None:
+            check_active_fn()
+            if not scope.is_running():
+                raise MissionRefusal("Bail P0 arrêté ou expiré.")
+
+        # Phase 1: Bounded agentic investigation loop.
+        investigate_system = (
+            "Tu es JARVIS en investigation Git STRICTEMENT LECTURE SEULE sur le commit "
+            f"{reader.commit} du projet {pid}. Choisis exactement une action JSON par étape : "
+            "tree, search, read, finalize ou abstain. Budget limité. "
+            "N'invente aucun contenu : utilise read pour authentifier les extraits avant finalize."
+        )
+        observations_summary: list[dict] = []
+        abstain_reason = ""
+        tool_calls_used = 0
+
+        for step_idx in range(1, MAX_TOOL_STEPS + 1):
+            assert_live()
+            step_prompt = canonical(
+                {
+                    "question": question,
+                    "step": step_idx,
+                    "remaining_steps": MAX_TOOL_STEPS - step_idx + 1,
+                    "remaining_tool_calls": MAX_TOOL_CALLS - tool_calls_used,
+                    "observations": observations_summary,
+                }
+            )
+            step_messages = [
+                {"role": "system", "content": investigate_system},
+                {"role": "user", "content": step_prompt},
+            ]
+            messages_log.extend(step_messages)
+            raw_step, usage, *obs = generate_fn(step_messages, response_schema=STEP_SCHEMA)
+            model_calls += 1
+            add_usage(usage)
+            if obs:
+                last_identity = dict(obs[0])
+            assert_live()
+            step_data = json.loads(raw_step)
+            action = step_data.get("action")
+            if action == "finalize":
+                tool_trace.append({"step": step_idx, "action": "finalize", "reason": step_data.get("reason", "")[:200]})
+                break
+            if action == "abstain":
+                abstain_reason = str(step_data.get("reason", "")).strip()[:240]
+                tool_trace.append({"step": step_idx, "action": "abstain", "reason": abstain_reason})
+                break
+            if tool_calls_used >= MAX_TOOL_CALLS:
+                tool_trace.append({"step": step_idx, "action": action, "status": "budget_exhausted"})
+                break
+            call_key = canonical(
+                {
+                    "action": action,
+                    "path": step_data.get("path", ""),
+                    "prefix": step_data.get("prefix", ""),
+                    "query": step_data.get("query", ""),
+                    "start_line": step_data.get("start_line", 1),
+                    "max_lines": step_data.get("max_lines", MAX_READ_LINES),
+                }
+            )
+            if call_key in seen_calls:
+                tool_trace.append({"step": step_idx, "action": action, "status": "deduplicated"})
+                observations_summary.append({"step": step_idx, "action": action, "note": "already_executed"})
+                continue
+            seen_calls.add(call_key)
+            tool_calls_used += 1
+            try:
+                if action == "tree":
+                    res = reader.tree(step_data.get("prefix", ""))
+                    observations_summary.append(
+                        {
+                            "step": step_idx,
+                            "action": "tree",
+                            "prefix": res["prefix"],
+                            "paths": [e["path"] for e in res["entries"][:40]],
+                            "total_admissible": res["total_admissible"],
+                            "excluded": res["excluded"],
+                        }
+                    )
+                    tool_trace.append(
+                        {
+                            "step": step_idx,
+                            "action": "tree",
+                            "prefix": res["prefix"],
+                            "total_admissible": res["total_admissible"],
+                            "excluded": res["excluded"],
+                            "status": "ok",
+                        }
+                    )
+                elif action == "search":
+                    res = reader.search(step_data.get("query", ""), step_data.get("prefix", ""))
+                    observations_summary.append(
+                        {
+                            "step": step_idx,
+                            "action": "search",
+                            "query": res["query"],
+                            "hits": res["hits"][:10],
+                        }
+                    )
+                    tool_trace.append(
+                        {
+                            "step": step_idx,
+                            "action": "search",
+                            "query": res["query"],
+                            "prefix": res["prefix"],
+                            "hit_count": len(res["hits"]),
+                            "scanned_files": res["scanned_files"],
+                            "status": "ok",
+                        }
+                    )
+                elif action == "read":
+                    path = step_data.get("path", "")
+                    res = reader.read(
+                        path,
+                        int(step_data.get("start_line", 1)),
+                        min(int(step_data.get("max_lines", MAX_READ_LINES)), MAX_READ_LINES),
+                    )
+                    text_len = len(res["text"].encode("utf-8"))
+                    if res["blob_oid"] not in seen_blobs and len(seen_blobs) >= MAX_BLOBS:
+                        raise MissionRefusal("Budget de blobs distincts dépassé.")
+                    if context_bytes + text_len > MAX_CONTEXT_BYTES:
+                        raise MissionRefusal("Budget de contexte UTF-8 dépassé.")
+                    seen_blobs.add(res["blob_oid"])
+                    context_bytes += text_len
+                    sources.append(res)
+                    source_num = len(sources)
+                    observations_summary.append(
+                        {
+                            "step": step_idx,
+                            "action": "read",
+                            "source_number": source_num,
+                            "path": res["path"],
+                            "blob_oid": res["blob_oid"],
+                            "start_line": res["start_line"],
+                            "end_line": res["end_line"],
+                            "text": res["text"],
+                        }
+                    )
+                    tool_trace.append(
+                        {
+                            "step": step_idx,
+                            "action": "read",
+                            "source_number": source_num,
+                            "path": res["path"],
+                            "blob_oid": res["blob_oid"],
+                            "blob_sha256": res["blob_sha256"],
+                            "start_line": res["start_line"],
+                            "end_line": res["end_line"],
+                            "start_byte": res["start_byte"],
+                            "end_byte": res["end_byte"],
+                            "slice_sha256": res["slice_sha256"],
+                            "status": "ok",
+                        }
+                    )
+                else:
+                    raise MissionRefusal("Action d'outil inconnue.")
+            except MissionRefusal as exc:
+                tool_trace.append(
+                    {
+                        "step": step_idx,
+                        "action": action,
+                        "status": "refused",
+                        "reason": str(exc),
+                    }
+                )
+                observations_summary.append(
+                    {"step": step_idx, "action": action, "status": "refused", "reason": str(exc)}
+                )
+
+        assert_live()
+
+        # Phase 2: Synthesis or honest abstention.
+        if abstain_reason or not sources:
+            synthesis = {
+                "observed_facts": [],
+                "unknowns": [abstain_reason or "Aucune source pertinente n'a été lue au commit épinglé."],
+                "risks": [],
+                "recommendation": "Fournir ou cibler une pièce canonique supplémentaire présente dans le dépôt.",
+            }
+            verification = verify_synthesis(synthesis, sources, question)
+        else:
+            synth_system = (
+                "Tu es JARVIS, directeur technique senior. Synthétise uniquement à partir "
+                "des sources authentifiées [1]..[N] ci-dessous. Chaque fait de observed_facts "
+                "doit citer les indices entiers exacts. Distingue faits prouvés, unknowns (UNKNOWN), "
+                "risks et recommendation (sans jamais violer 0 EUR, STOP ni la non-réactivation Quant)."
+            )
+            sources_payload = {
+                str(i): {
+                    "path": s["path"],
+                    "commit": s["commit"],
+                    "lines": f"{s['start_line']}-{s['end_line']}",
+                    "text": s["text"],
+                }
+                for i, s in enumerate(sources, 1)
+            }
+            synth_messages = [
+                {"role": "system", "content": synth_system},
+                {
+                    "role": "user",
+                    "content": canonical({"question": question, "sources": sources_payload}),
+                },
+            ]
+            messages_log.extend(synth_messages)
+            raw_synth, usage, *obs = generate_fn(
+                synth_messages, response_schema=SYNTHESIS_SCHEMA, max_tokens=800
+            )
+            model_calls += 1
+            add_usage(usage)
+            if obs:
+                last_identity = dict(obs[0])
+            assert_live()
+            synthesis = json.loads(raw_synth)
+            verification = verify_synthesis(synthesis, sources, question)
+
+        assert_live()
+        docs_records = [_source_doc_record(pid, s) for s in sources]
+        answer = _render_answer(pid, reader.commit, synthesis, verification, sources)
+
+        # Phase 3: Commit P0 Store terminal state.
+        p0_status = "BLOCK"
+        p0_receipt_sha256: str | None = None
+        if verification["verdict"] in ("VERIFIED", "ABSTAIN_INSUFFICIENT_EVIDENCE"):
+            actual = observe(fixtures, "sha256", fixture_name)
+            term = store.finish(lease, actual)
+            p0_status = term["status"]
+            row_rcpt = store.db.execute(
+                "SELECT evidence FROM receipts WHERE task_id=?", (task_id,)
+            ).fetchone()
+            if row_rcpt is not None:
+                p0_receipt_sha256 = _sha_text(row_rcpt["evidence"])
+        else:
+            reason_code = verification["issues"][0]["code"] if verification["issues"] else "VERIFIER_REJECTED"
+            with store.tx():
+                active_row = store._active(lease, time.time())
+                term = store._terminal(active_row, "BLOCK", reason_code)
+                p0_status = term["status"]
+
+    identity = {
+        **last_identity,
+        "model_calls": model_calls,
+        "p0_task_id": task_id,
+        "p0_status": p0_status,
+        "p0_receipt_sha256": p0_receipt_sha256,
+        "mission_project": pid,
+        "mission_commit": reader.commit,
+        "verifier_verdict": verification["verdict"],
+        "verifier_issues": verification["issues"],
+        "verifier_rules": verification["checked_rules"],
+        "tool_trace": tool_trace,
+        "verified_sources": [
+            {
+                "number": i,
+                "path": s["path"],
+                "commit": s["commit"],
+                "blob_oid": s["blob_oid"],
+                "blob_sha256": s["blob_sha256"],
+                "start_line": s["start_line"],
+                "end_line": s["end_line"],
+                "start_byte": s["start_byte"],
+                "end_byte": s["end_byte"],
+                "slice_sha256": s["slice_sha256"],
+            }
+            for i, s in enumerate(sources, 1)
+        ],
+    }
+    return answer, identity, docs_records, usage_totals, messages_log

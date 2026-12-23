@@ -3,6 +3,7 @@
 import struct
 import workshop
 import learning
+import p0_missions
 import contextlib, fcntl, http.client, http.cookies, http.server, json, os, re, secrets
 import socket, socketserver, sqlite3, sys, threading, time, urllib.parse
 from pathlib import Path
@@ -20,7 +21,8 @@ DOMAIN = os.environ.get("JARVIS_HOST", "jarvis-oracle.tail6b22a2.ts.net")
 HOSTS = {"127.0.0.1:18765", "localhost:18765", DOMAIN}
 LOCK = threading.RLock()
 EVENT = threading.Event()
-EXPIRES = 12 * 3600
+POLICY_WINDOW = 30 * 86400
+EXPIRES = int(os.environ.get("JARVIS_SESSION_SECONDS", POLICY_WINDOW))
 os.umask(0o077)
 
 
@@ -83,15 +85,105 @@ def disable(db):
         "UPDATE turns SET status='stopped',finished=? WHERE status IN ('queued','running')",
         (now(),),
     )
+    p0_missions.sync_global_stop(HOME, True)
 
 
-def admin(cmd):
+def tailscale_owner_file():
+    return HOME / "tailscale_owner"
+
+
+def read_tailscale_owner():
+    path = tailscale_owner_file()
+    if path.is_symlink() or not path.is_file():
+        return ""
+    value = path.read_text(encoding="utf-8").strip().lower()
+    if (
+        not value
+        or len(value) > 120
+        or "@" not in value
+        or any(ch.isspace() or ord(ch) < 32 for ch in value)
+    ):
+        return ""
+    return value
+
+
+def write_tailscale_owner(login_email):
+    need(
+        isinstance(login_email, str)
+        and 1 <= len(login_email.strip()) <= 120
+        and "@" in login_email.strip()
+        and not any(ch.isspace() or ord(ch) < 32 for ch in login_email.strip()),
+        "Login Tailscale invalide",
+    )
+    value = login_email.strip().lower()
+    target = tailscale_owner_file()
+    tmp = target.with_name(".tailscale_owner.tmp")
+    HOME.mkdir(mode=0o700, exist_ok=True)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write(value + "\n")
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, target)
+    return value
+
+
+def peer_uid(sock):
+    try:
+        fmt = "3i"
+        creds = sock.getsockopt(
+            socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize(fmt)
+        )
+        _, uid, _ = struct.unpack(fmt, creds)
+        return uid
+    except (OSError, AttributeError, struct.error):
+        return None
+
+
+def admin(cmd, *args):
     init()
+    if cmd == "register-project":
+        need(len(args) == 2, "Usage : register-project <id> <chemin_git>")
+        try:
+            print(canonical(p0_missions.register_project(HOME, args[0], args[1])))
+        except p0_missions.MissionRefusal as exc:
+            raise Reject(str(exc)) from exc
+        return
+    if cmd == "project-stop":
+        need(len(args) == 1, "Usage : project-stop <id>")
+        try:
+            print(canonical(p0_missions.set_project_stop(HOME, args[0], True)))
+        except p0_missions.MissionRefusal as exc:
+            raise Reject(str(exc)) from exc
+        return
+    if cmd == "project-resume":
+        need(len(args) == 1, "Usage : project-resume <id>")
+        try:
+            print(canonical(p0_missions.set_project_stop(HOME, args[0], False)))
+        except p0_missions.MissionRefusal as exc:
+            raise Reject(str(exc)) from exc
+        return
+    if cmd == "projects":
+        need(not args, "Usage : projects")
+        print(canonical(p0_missions.list_projects(HOME)))
+        return
+    if cmd == "trust-tailscale":
+        need(len(args) == 1, "Usage : trust-tailscale <login_email>")
+        print(canonical({"tailscale_owner": write_tailscale_owner(args[0])}))
+        return
+    if cmd == "untrust-tailscale":
+        need(not args, "Usage : untrust-tailscale")
+        tailscale_owner_file().unlink(missing_ok=True)
+        print(canonical({"tailscale_owner": None}))
+        return
+    need(not args, "Arguments inattendus")
     with tx() as db:
         if cmd == "init":
             db.execute(
-                "INSERT OR IGNORE INTO policy VALUES(1,1,1,?)", (now() + 7 * 86400,)
+                "INSERT OR IGNORE INTO policy VALUES(1,1,1,?)",
+                (now() + POLICY_WINDOW,),
             )
+            p0_missions.ensure_store_ready(HOME)
         elif cmd == "renew":
             p = db.execute("SELECT * FROM policy WHERE id=1").fetchone()
             need(p and p["enabled"] and not (HOME / "STOP").exists())
@@ -105,14 +197,17 @@ def admin(cmd):
                     (now(),),
                 )
             db.execute(
-                "UPDATE policy SET until=?", (max(p["until"], now() + 7 * 86400),)
+                "UPDATE policy SET until=?", (max(p["until"], now() + POLICY_WINDOW),)
             )
         elif cmd == "revoke":
             disable(db)
         elif cmd == "resume":
             need(not (HOME / "STOP").exists())
             disable(db)
-            db.execute("UPDATE policy SET enabled=1,until=?", (now() + 7 * 86400,))
+            db.execute(
+                "UPDATE policy SET enabled=1,until=?", (now() + POLICY_WINDOW,)
+            )
+            p0_missions.sync_global_stop(HOME, False)
         elif cmd == "pair":
             p = policy(db)
             code = secrets.token_hex(8)
@@ -137,6 +232,15 @@ def admin(cmd):
             raise Reject("Commande inconnue")
 
 
+def _mint_session(db, p):
+    token = secrets.token_urlsafe(32)
+    db.execute(
+        "INSERT INTO clients VALUES(?,?,?)",
+        (sha(token), min(now() + EXPIRES, p["until"]), p["epoch"]),
+    )
+    return token
+
+
 def login(db, code):
     p = policy(db)
     need(isinstance(code, str) and len(code) <= 32)
@@ -147,22 +251,43 @@ def login(db, code):
         ).rowcount
         == 1
     )
-    token = secrets.token_urlsafe(32)
-    db.execute(
-        "INSERT INTO clients VALUES(?,?,?)",
-        (sha(token), min(now() + EXPIRES, p["until"]), p["epoch"]),
-    )
-    return token
+    return _mint_session(db, p)
+
+
+def tailscale_auto_login(db, sock, host, headers, logged_out):
+    if logged_out or host != DOMAIN:
+        return None
+    owner = read_tailscale_owner()
+    if not owner:
+        return None
+    reported = headers.get_all("Tailscale-User-Login", [])
+    if len(reported) != 1 or reported[0].strip().lower() != owner:
+        return None
+    if peer_uid(sock) != 0:
+        return None
+    p = policy(db)
+    return _mint_session(db, p), p
 
 
 def authorize(db, token):
     p = policy(db)
-    need(
+    t_now = now()
+    t_hash = sha(token)
+    row = db.execute(
+        "SELECT expiry FROM clients WHERE hash=? AND epoch=? AND expiry>?",
+        (t_hash, p["epoch"], t_now),
+    ).fetchone()
+    need(row)
+    if row["expiry"] - t_now < max(1, EXPIRES // 2):
+        new_until = max(p["until"], t_now + POLICY_WINDOW)
+        if new_until > p["until"]:
+            db.execute("UPDATE policy SET until=? WHERE id=1", (new_until,))
+        new_expiry = min(t_now + EXPIRES, new_until)
         db.execute(
-            "SELECT 1 FROM clients WHERE hash=? AND epoch=? AND expiry>?",
-            (sha(token), p["epoch"], now()),
-        ).fetchone()
-    )
+            "UPDATE clients SET expiry=? WHERE hash=? AND epoch=?",
+            (new_expiry, t_hash, p["epoch"]),
+        )
+        p = db.execute("SELECT * FROM policy WHERE id=1").fetchone()
     return p
 
 
@@ -214,14 +339,29 @@ def submit(db, p, data):
         and len(q.encode()) <= 6000,
         "Demande incorrecte ou trop longue",
     )
-    docs = canonical(docs_for(mission_documents(q, data.get("docs", []))))
+    supplied = data.get("docs", [])
+    mission_mode = p0_missions.is_mission(q)
+    if mission_mode:
+        try:
+            p0_missions.check_mission_admissible(HOME, q, supplied)
+        except p0_missions.MissionRefusal as exc:
+            raise Reject(str(exc)) from exc
+        docs = canonical([])
+    else:
+        docs = canonical(docs_for(mission_documents(q, supplied)))
     old = db.execute("SELECT * FROM turns WHERE tid=?", (tid,)).fetchone()
     if old:
-        need(
-            (old["cid"], old["question"], old["docs"], old["epoch"])
-            == (cid, q, docs, p["epoch"]),
-            "Identifiant déjà utilisé",
-        )
+        if mission_mode:
+            need(
+                (old["cid"], old["question"], old["epoch"]) == (cid, q, p["epoch"]),
+                "Identifiant déjà utilisé",
+            )
+        else:
+            need(
+                (old["cid"], old["question"], old["docs"], old["epoch"])
+                == (cid, q, docs, p["epoch"]),
+                "Identifiant déjà utilisé",
+            )
         return
     last = db.execute(
         "SELECT * FROM turns WHERE cid=? ORDER BY n DESC LIMIT 1", (cid,)
@@ -301,6 +441,16 @@ def display(db, p, cid):
                 "Incohérence de révision",
             )
             turn.update(answer=a["content"], receipt=receipt)
+            if receipt.get("mission_project"):
+                turn["mission"] = {
+                    "project": receipt.get("mission_project"),
+                    "commit": receipt.get("mission_commit"),
+                    "verdict": receipt.get("verifier_verdict"),
+                    "p0_status": receipt.get("p0_status"),
+                    "p0_task_id": receipt.get("p0_task_id"),
+                    "p0_receipt_sha256": receipt.get("p0_receipt_sha256"),
+                    "tool_steps": len(receipt.get("tool_trace", [])),
+                }
             if r["question"].startswith("/jalon ") and len(docs) == 2:
                 evidence = docs[1]["text"].splitlines()[0].split("|")
                 if len(evidence) == 5 and docs[1]["name"].startswith(
@@ -358,15 +508,18 @@ def model_record(peer_seen, reported):
     return dict(model=None, model_evidence="unverified")
 
 
-def generate(messages, *, response_schema=None):
+def generate(messages, *, response_schema=None, max_tokens=None):
     c = Local("localhost", timeout=420)
     try:
+        budget_tokens = (
+            max_tokens if max_tokens is not None else (160 if response_schema else 900)
+        )
         body = canonical(
             dict(
                 model=MODEL,
                 messages=messages,
                 temperature=0.2,
-                max_tokens=160 if response_schema else 900,
+                max_tokens=budget_tokens,
                 **(
                     {
                         "response_format": {
@@ -478,9 +631,26 @@ def process(check_model=False):
         if not r:
             return False
         start = time.monotonic()
+        mission_mode = p0_missions.is_mission(r["question"])
         result = workshop.resolve(db, p["epoch"], r["question"], json.loads(r["docs"]))
         learn = learning.handles(r["question"])
-        if not learn and result is None and check_model and not ready():
+        admissible = None
+        if mission_mode:
+            try:
+                admissible = p0_missions.check_mission_admissible(HOME, r["question"], [])
+            except p0_missions.MissionRefusal:
+                db.execute(
+                    "UPDATE turns SET status='stopped',finished=? WHERE tid=? AND status='queued'",
+                    (now(), r["tid"]),
+                )
+                return True
+        if (
+            not learn
+            and result is None
+            and not (mission_mode and admissible and admissible["mutation_refused"])
+            and check_model
+            and not ready()
+        ):
             return False
         db.execute("UPDATE turns SET status='running' WHERE tid=?", (r["tid"],))
     try:
@@ -495,9 +665,23 @@ def process(check_model=False):
                     dict(role="user", content=r["question"], message_uid="u" + tid)
                 ),
             )
-            messages = build(r)
+            messages = [] if mission_mode else build(r)
             db.execute("UPDATE turns SET attempts=1 WHERE tid=?", (tid,))
-        if learn:
+        docs_override = None
+        if mission_mode:
+            def _check_active():
+                with tx() as guard_db:
+                    active(guard_db, r)
+
+            start = time.monotonic()
+            answer, identity, docs_override, usage, messages = p0_missions.execute_turn(
+                HOME,
+                r,
+                generate_fn=generate,
+                check_active_fn=_check_active,
+                model_fallback_fn=lambda: model_record(False, None),
+            )
+        elif learn:
             usage = {}
         elif result is None:
             start = time.monotonic()
@@ -508,9 +692,8 @@ def process(check_model=False):
             answer, identity = result
             usage = {}
         elapsed = round(time.monotonic() - start, 3)
-        docs = [
-            {"name": d["name"], "sha256": d["sha256"]} for d in json.loads(r["docs"])
-        ]
+        raw_docs = docs_override if docs_override is not None else json.loads(r["docs"])
+        docs = [{"name": d["name"], "sha256": d["sha256"]} for d in raw_docs]
         with tx() as db:
             active(db, r)
             if learn:
@@ -546,10 +729,16 @@ def process(check_model=False):
                 attempts=1,
             )
             active(db, r)
-            db.execute(
-                "UPDATE turns SET status='done',finished=?,receipt=? WHERE tid=?",
-                (now(), canonical(receipt), tid),
-            )
+            if docs_override is not None:
+                db.execute(
+                    "UPDATE turns SET status='done',finished=?,docs=?,receipt=? WHERE tid=?",
+                    (now(), canonical(docs_override), canonical(receipt), tid),
+                )
+            else:
+                db.execute(
+                    "UPDATE turns SET status='done',finished=?,receipt=? WHERE tid=?",
+                    (now(), canonical(receipt), tid),
+                )
     except Exception as e:
         print("Tour interrompu", type(e).__name__, file=sys.stderr, flush=True)
         with tx() as db:
@@ -567,6 +756,7 @@ def recover():
             "UPDATE turns SET status='unknown',finished=? WHERE status='running'",
             (now(),),
         )
+    p0_missions.quarantine_inflight(HOME)
 
 
 def worker():
@@ -601,7 +791,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.request.settimeout(12)
         super().setup()
 
-    def reply(self, status, data, mime="application/json", cookie=None):
+    def reply(self, status, data, mime="application/json", cookie=None, out_cookie=None):
         body = data if isinstance(data, bytes) else canonical(data).encode()
         self.send_response(status)
         self.send_header("Content-Type", mime + "; charset=utf-8")
@@ -612,6 +802,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             "Content-Security-Policy",
             "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
         )
+        secure = "; Secure" if self.effective_host == DOMAIN else ""
         if cookie is not None:
             self.send_header(
                 "Set-Cookie",
@@ -619,7 +810,16 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 + cookie
                 + "; HttpOnly; SameSite=Strict; Path=/; Max-Age="
                 + (str(EXPIRES) if cookie else "0")
-                + ("; Secure" if self.effective_host == DOMAIN else ""),
+                + secure,
+            )
+        if out_cookie is not None:
+            self.send_header(
+                "Set-Cookie",
+                "jarvis_out="
+                + out_cookie
+                + "; HttpOnly; SameSite=Strict; Path=/; Max-Age="
+                + ("86400" if out_cookie else "0")
+                + secure,
             )
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -668,13 +868,31 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 need(type(data) == dict)
             jar = http.cookies.SimpleCookie(self.headers.get("Cookie", ""))
             token = jar["jarvis"].value if "jarvis" in jar else ""
+            logged_out = "jarvis_out" in jar and jar["jarvis_out"].value == "1"
             cookie = None
+            out_cookie = None
             result = {"ok": True}
             with tx() as db:
                 if post and path.path == "/pair":
-                    cookie = login(db, data.get("code"))
+                    if data.get("tailscale") is True:
+                        ts = tailscale_auto_login(
+                            db, self.connection, host, self.headers, False
+                        )
+                        need(ts)
+                        cookie = ts[0]
+                    else:
+                        cookie = login(db, data.get("code"))
+                    out_cookie = ""
                 else:
-                    p = authorize(db, token)
+                    try:
+                        p = authorize(db, token)
+                    except Reject:
+                        ts = tailscale_auto_login(
+                            db, self.connection, host, self.headers, logged_out
+                        )
+                        need(ts)
+                        cookie, p = ts
+                        out_cookie = ""
                     if not post and path.path == "/chat":
                         result = display(
                             db, p, urllib.parse.parse_qs(path.query).get("cid", [""])[0]
@@ -692,12 +910,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     elif post and path.path == "/logout":
                         db.execute("DELETE FROM clients WHERE hash=?", (sha(token),))
                         cookie = ""
+                        out_cookie = "1"
                     elif post and path.path == "/stop":
                         disable(db)
                         cookie = ""
                     else:
                         raise Reject()
-            self.reply(200, result, cookie=cookie)
+            self.reply(200, result, cookie=cookie, out_cookie=out_cookie)
         except (Reject, workshop.Blocked) as e:
             self.reply(403 if str(e) == "Accès refusé" else 409, {"error": str(e)})
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
@@ -737,4 +956,4 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["serve"]:
         serve()
     else:
-        admin(sys.argv[1])
+        admin(*sys.argv[1:])

@@ -33,7 +33,18 @@ function draw(v){
     item('p', 'Acquis — ' + t.review.observed);
     item('p', 'À vérifier — ' + t.review.open);
   }
-  item('div', t.receipt?.skill ? 'JARVIS · Sources vérifiées' : (t.review ? 'Avis du modèle à vérifier' : 'JARVIS'));
+  let label = t.receipt?.skill ? 'JARVIS · Sources vérifiées' : (t.review ? 'Avis du modèle à vérifier' : 'JARVIS');
+  if (t.mission) {
+    const sha7 = t.mission.commit ? t.mission.commit.slice(0, 7) : 'sans SHA';
+    if (t.mission.verdict === 'VERIFIED') label = 'JARVIS · Mission Git vérifiée (' + sha7 + ')';
+    else if (t.mission.verdict === 'REJECTED_BY_VERIFIER') label = 'JARVIS · Vérificateur indépendant : contradiction bloquée';
+    else if (t.mission.verdict === 'ABSTAIN_INSUFFICIENT_EVIDENCE') label = 'JARVIS · Abstention honnête (' + sha7 + ')';
+    else if (t.mission.verdict === 'REFUSED_MUTATION_REQUEST') label = 'JARVIS · Refus lecture seule';
+  }
+  item('div', label, f, t.mission?.verdict === 'REJECTED_BY_VERIFIER' ? 'badge blocked' : 'badge');
+  if (t.mission) {
+    item('small', 'P0: ' + (t.mission.p0_status || '—') + ' · Étapes outils: ' + t.mission.tool_steps + (t.mission.p0_receipt_sha256 ? ' · Reçu P0: ' + t.mission.p0_receipt_sha256.slice(0, 12) : ''), f, 'mission-meta');
+  }
   item('p',t.answer||({queued:'En attente',running:'Réponse en cours… Tu peux fermer cet écran.',unknown:'Résultat indéterminé. Aucun renvoi automatique. Ouvre un nouveau fil.',stopped:'Traitement arrêté.'})[t.status]);
   if(t.receipt){
    for(const c of t.receipt.citations)item('p','['+c.number+'] '+c.name+' · '+c.sha256.slice(0,12));
@@ -54,6 +65,10 @@ async function read(first=false){
 $('pair').onsubmit=async e=>{
  e.preventDefault(); const code=$('code').value.trim();$('code').value='';
  try{await api('/pair',{code});await read(true)}catch{$('error').textContent='Code invalide, expiré ou accès suspendu.'}
+};
+$('tsLogin').onclick=async()=>{
+ $('error').textContent='';
+ try{await api('/pair',{tailscale:true});await read(true)}catch{$('error').textContent='Connexion automatique Tailscale indisponible ou accès suspendu.'}
 };
 $('threads').onchange=()=>{cid=$('threads').value;version=after='';$('feed').replaceChildren();$('send').reset();$('files').textContent=$('status').textContent='';$('submit').disabled=true;read()};
 $('new').onclick=()=>{$('threads').value='';$('threads').onchange()};
@@ -86,6 +101,13 @@ $('mission').onchange = () => {
   const prompt = question.value.replace(/^\/jalon M0[1-6]\s*/, '');
   question.value = ['/jalon', role, prompt].filter(Boolean).join(' ');
   $('mission').value = '';
+  question.focus();
+};
+$('missionPrefill').onclick = () => {
+  const question = $('question');
+  if (!question.value.trim().startsWith('/mission ')) {
+    question.value = '/mission jarvis ' + question.value.replace(/^\/jalon M0[1-6]\s*/, '');
+  }
   question.focus();
 };
 

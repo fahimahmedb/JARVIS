@@ -323,6 +323,56 @@ def check_governance(root: Path = ROOT) -> tuple[list[str], dict[str, int]]:
     # Retired model default guard in jarvis/oracle_wake.py
     errors.extend(_check_oracle_wake_model_guard(root / "jarvis" / "oracle_wake.py"))
 
+    # Convergence guards for deploy/conversation/ (when present)
+    conv_dir = root / "deploy" / "conversation"
+    if conv_dir.is_dir():
+        core_src = root / "jarvis" / "core.py"
+        core_dst = conv_dir / "p0_core.py"
+        if core_src.is_file() and core_dst.is_file():
+            if core_src.read_bytes() != core_dst.read_bytes():
+                errors.append("p0_core drift: deploy/conversation/p0_core.py != jarvis/core.py")
+
+        for py_file in sorted(conv_dir.glob("*.py")):
+            try:
+                tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file))
+            except SyntaxError as exc:
+                errors.append(f"syntax error in {py_file.relative_to(root)}: {exc}")
+                continue
+            allowed_ids: set[int] = set()
+            for stmt in tree.body:
+                if _is_refusal_assign(stmt):
+                    for child in ast.walk(stmt):
+                        allowed_ids.add(id(child))
+            for node in ast.walk(tree):
+                if id(node) in allowed_ids:
+                    continue
+                if isinstance(node, (ast.Constant, ast.BinOp, ast.JoinedStr)):
+                    text = _eval_const_str(node)
+                    if text is not None and "gpt-oss" in text.lower():
+                        line = getattr(node, "lineno", "?")
+                        errors.append(
+                            f"retired model reference in assignment/expression at line {line}: "
+                            f"{text!r} ({py_file.relative_to(root)})"
+                        )
+
+        install_script = conv_dir / "install"
+        if install_script.is_file():
+            for line in _unfold_systemd_lines(install_script.read_text(encoding="utf-8")):
+                if "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                if key in QUANT_FORBIDDEN_DIRECTIVES:
+                    tokens = value.split()
+                    if any(
+                        tok.lower().startswith("quant-") or "/quant-" in tok.lower()
+                        for tok in tokens
+                    ):
+                        errors.append(
+                            f"systemd Quant dependency forbidden: "
+                            f"{key}={value.strip()} (deploy/conversation/install)"
+                        )
+
     counts = {
         "roles": len(ROLES),
         "skills": len(SKILLS),

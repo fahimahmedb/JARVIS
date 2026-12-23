@@ -40,6 +40,14 @@ with chat.tx() as guard, contextlib.ExitStack() as stack:
         dst = stack.enter_context(contextlib.closing(sqlite3.connect(stage / relative)))
         src.backup(dst)
         assert dst.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+    if (chat.HOME / "p0_fixtures").is_dir():
+        shutil.copytree(chat.HOME / "p0_fixtures", stage / "p0_fixtures", symlinks=False)
+    p0_backed_up = False
+    if (chat.HOME / "p0_store.db").is_file():
+        import p0_missions
+        p0_backed_up = p0_missions.backup_store(chat.HOME, stage / "p0_store.db")
+        with contextlib.closing(sqlite3.connect(stage / "p0_store.db")) as p0_dst:
+            assert p0_dst.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
 
 chat.HOME = stage
 chat.recover()
@@ -91,6 +99,7 @@ print(
             sqlite_integrity="ok",
             verified_turn_receipts=done,
             withdrawal_rehearsed=len(check["versions"]),
+            p0_store_backup=p0_backed_up,
             backup=stage.name,
             stop_flag=True,
         )
