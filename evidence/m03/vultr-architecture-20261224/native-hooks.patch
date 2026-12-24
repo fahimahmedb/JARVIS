@@ -1,0 +1,288 @@
+--- a/deploy/conversation/chat.py
++++ b/deploy/conversation/chat.py
+@@ -3,2 +3,6 @@
+ import struct
++import engine_boundary as engines
++
++# Candidate remains disabled on ordinary startup; no env/HTTP auto-enable.
++ENGINE_RUNTIME = None
+ import workshop
+@@ -6,2 +10,3 @@
+ import portfolio_advice
++import project_governance
+ import p0_missions
+@@ -88,2 +93,6 @@
+                 db.execute(f"ALTER TABLE turns ADD COLUMN {col} TEXT")
++        engines.init(db)
++        if "engine_mode" not in {r[1] for r in db.execute("PRAGMA table_info(turns)")}:
++            db.execute("ALTER TABLE turns ADD COLUMN engine_mode TEXT NOT NULL DEFAULT 'light'")
++            db.execute("UPDATE turns SET engine_mode='strong' WHERE tid IN (SELECT tid FROM engine_turns)")
+ 
+@@ -452,2 +461,6 @@
+ def submit(db, p, data):
++    try:
++        engine = engines.selected(data)
++    except engines.EngineRefusal as exc:
++        raise Reject(str(exc)) from exc
+     cid, tid, q = [data.get(k) for k in ("cid", "tid", "question")]
+@@ -479,2 +492,3 @@
+     if old:
++        need(engines.mode(db, tid) == engine, "Route d'origine non modifiable")
+         if mission_mode:
+@@ -514,6 +528,18 @@
+     db.execute(
+-        "INSERT INTO turns(tid,cid,epoch,question,docs,status,created,mission_project,mission_commit,p0_task_id) "
+-        "VALUES(?,?,?,?,?,'queued',?,?,?,?)",
+-        (tid, cid, p["epoch"], q, docs, now(), admitted and admitted["project"], admitted and admitted["commit"], task_id),
++        "INSERT INTO turns(tid,cid,epoch,question,docs,status,created,mission_project,mission_commit,p0_task_id,engine_mode) "
++        "VALUES(?,?,?,?,?,'queued',?,?,?,?,?)",
++        (tid, cid, p["epoch"], q, docs, now(), admitted and admitted["project"], admitted and admitted["commit"], task_id, engine),
+     )
++    if engine == "strong":
++        # Explicit candidate selection is not itself authority. Grant is local,
++        # exact synthetic input manifest, scoped to native epoch/tid/commit.
++        need(ENGINE_RUNTIME is not None, "Moteur fort candidat non activé")
++        need(not learning.handles(q) and not portfolio_advice.handles(q)
++             and not (admitted and (admitted.get("deterministic_governance") or admitted.get("deterministic_syntax")))
++             and workshop.resolve(db, p["epoch"], q, json.loads(docs)) is None,
++             "Parcours déterministe: conserver le moteur local")
++        try:
++            engines.bind(db, tid)
++        except engines.EngineRefusal as exc:
++            raise Reject(str(exc)) from exc
+     project = question_project(q)
+@@ -576,2 +602,20 @@
+         p0_missions.check_archived_p0(HOME, row, receipt)
++        governed=receipt.get("project_governance")
++        if governed and governed["status"]!="UNAVAILABLE":
++            mode=governed["mode"]
++            base=None
++            if mode=="PLAN":
++                need(governed["data"]["declared_input_sha256"]==sha("/plan "+docs[0]["text"]),"Plan et source archivée non concordants")
++                delta=governed["data"].get("graph_delta");base=delta["basis"] if delta else None
++            elif mode=="ROLES":need(governed["data"]["input_sha256"]==sha(docs[0]["text"]),"Rôles et source archivée non concordants")
++            else:base=governed["data"].get("basis")
++            if base is not None:
++                # Bind to the actual preceding completed native archive in the very
++                # same thread (no recompute or recursive replay of a watch chain).
++                with contextlib.closing(sqlite3.connect((HOME/"control.db").resolve().as_uri()+"?mode=ro",uri=True)) as prior_db:
++                    prior_db.row_factory=sqlite3.Row
++                    prior=prior_db.execute("SELECT * FROM turns WHERE epoch=? AND cid=? AND n<? ORDER BY n DESC LIMIT 1",(row["epoch"],row["cid"],row["n"])).fetchone()
++                need(prior and prior["status"]=="done" and prior["tid"]==base["tid"] and prior["mission_project"]==row["mission_project"],"Reçu de base absent ou étranger")
++                previous=json.loads(prior["receipt"])
++                need(base==project_governance.basis_for(previous,prior["cid"],prior["tid"],prior["mission_project"],prior["mission_commit"],sha(canonical(previous))),"Reçu de base non concordant")
+     except (ValueError, KeyError, TypeError, sqlite3.Error, OSError, p0_missions.Refusal) as exc:
+@@ -607,2 +651,10 @@
+         turn["docs"] = [{k: d[k] for k in ("name", "sha256")} for d in docs]
++        try:
++            requested=engines.mode(db,r["tid"])
++        except engines.EngineRefusal as exc:
++            raise Reject("Route du tour non concordante") from exc
++        if requested == "strong":
++            b = engines.route(db, r["tid"])
++            turn["engine"] = {"requested": "strong", "route": b["route"],
++                              "state": b["state"], "reason": b["reason"], "fallback": False}
+         if r["status"] == "done":
+@@ -625,2 +677,6 @@
+             verify_turn_continuity(r, receipt, u, a)
++            try:
++                engines.verify(db, r["tid"], receipt)
++            except engines.EngineRefusal as exc:
++                raise Reject("Reçu moteur non concordant") from exc
+             turn.update(answer=a["content"], receipt=receipt)
+@@ -839,2 +895,20 @@
+ 
++def governance_watch_basis(db,row):
++    # The existing completed turn in this exact conversation is the baseline.
++    # No extra registry or cross-thread search, and no authority copied from it.
++    if not p0_missions.is_mission(row["question"]):return None
++    mode=p0_missions._explicit_governance(p0_missions.parse_mission(row["question"])["question"])
++    if not mode or mode[0] not in ("PLAN","WATCH","FEED"):return None
++    prior=db.execute("SELECT * FROM turns WHERE epoch=? AND cid=? AND n<? ORDER BY n DESC LIMIT 1",(row["epoch"],row["cid"],row["n"])).fetchone()
++    if prior is None or prior["status"]!="done" or prior["mission_project"]!=row["mission_project"] or not p0_missions.is_mission(prior["question"]):return None
++    previous_mode=p0_missions._explicit_governance(p0_missions.parse_mission(prior["question"])["question"])
++    if previous_mode!=mode:return None
++    receipt=json.loads(prior["receipt"])
++    if receipt.get("verifier_verdict")!="VERSIONED_GOVERNANCE_OBSERVED":return None
++    if mode[0]=="PLAN" and receipt.get("project_governance",{}).get("data",{}).get("objective_graph") is None:return None
++    msgs={m["message_uid"]:m for m in history(row["cid"])}
++    verify_turn_continuity(prior,receipt,msgs.get("u"+prior["tid"]),msgs.get("a"+prior["tid"]))
++    return project_governance.basis_for(receipt,prior["cid"],prior["tid"],prior["mission_project"],prior["mission_commit"],sha(canonical(receipt)))
++
++
+ def process(check_model=False):
+@@ -849,2 +923,9 @@
+         for r in candidates:
++            try:
++                engines.mode(db,r["tid"])
++            except engines.EngineRefusal:
++                db.execute("UPDATE turns SET status='unknown',finished=? WHERE tid=?",(now(),r["tid"]))
++                if p0_missions.is_mission(r["question"]):
++                    p0_missions.quarantine_wait(HOME,r["tid"],r["p0_task_id"])
++                return True
+             mission_mode = p0_missions.is_mission(r["question"])
+@@ -867,7 +948,13 @@
+                     return True
+-            if not learn and not plan and result is None and not (admissible and (admissible["mutation_refused"] or admissible.get("deterministic_syntax") is True)) and check_model:
+-                if health is None:
+-                    health = ready()
+-                if not health:
++            if not learn and not plan and result is None and not (admissible and (admissible["mutation_refused"] or admissible.get("deterministic_syntax") or admissible.get("deterministic_governance") is True)) and check_model:
++                if engines.mode(db, r["tid"]) != "strong":
++                    if health is None:
++                        health = ready()
++                    if not health:
++                        continue
++            if engines.mode(db, r["tid"]) == "strong":
++                if not engines.available(db, r, ENGINE_RUNTIME):
++                    db.execute("UPDATE engine_turns SET reason='WAIT_CANDIDATE_OR_GRANT' WHERE tid=?",(r["tid"],))
+                     continue
++                db.execute("UPDATE engine_turns SET reason=NULL WHERE tid=?",(r["tid"],))
+             if admissible and not admissible["mutation_refused"]:
+@@ -900,2 +987,3 @@
+             active(db, r)
++            watch_basis=governance_watch_basis(db,r)
+             if not STORE.sessions.get(cid):
+@@ -911,2 +999,9 @@
+         docs_override = None
++        with tx() as route_db:
++            strong = engines.mode(route_db, tid) == "strong"
++        if strong:
++            need(ENGINE_RUNTIME is not None, "Moteur fort indisponible")
++            native_generate = ENGINE_RUNTIME.generator(sys.modules[__name__], r, lease)
++        else:
++            native_generate = generate
+         if mission_mode:
+@@ -921,5 +1016,6 @@
+                 lease=lease,
+-                generate_fn=generate,
++                generate_fn=native_generate,
+                 check_active_fn=_check_active,
+                 model_fallback_fn=lambda: model_record(False, None),
++                watch_basis=watch_basis,
+             )
+@@ -934,3 +1030,3 @@
+             start = time.monotonic()
+-            answer, usage, *observations = generate(messages)
++            answer, usage, *observations = native_generate(messages)
+             identity = observations[0] if observations else model_record(False, None)
+@@ -971,2 +1067,8 @@
+             )
++            if strong:
++                p=policy(db)
++                require_question_read(db,p,r["question"])
++                need(thread_readable(db,p,cid),"Droits révoqués avant archivage")
++                engines.grant(db,r)
++                receipt["engine"] = engines.complete(db, tid, identity, usage)
+             if mission_mode:
+@@ -1020,2 +1122,3 @@
+                 reconcile_interrupted(db, late)
++            engines.recover(db)
+     return True
+@@ -1037,2 +1140,3 @@
+             verify_turn_continuity(row,receipt,u,a, staged_docs=docs)
++            engines.verify(db, row["tid"], receipt)
+             db.execute("UPDATE turns SET status='done',finished=?,receipt=?,docs=?,receipt_stage=NULL WHERE tid=? AND status='running'",
+@@ -1052,2 +1156,3 @@
+             reconcile_interrupted(db, row)
++        engines.recover(db)
+         # Legacy interrupted admissions may have a pending native task but no link
+--- a/deploy/conversation/p0_missions.py
++++ b/deploy/conversation/p0_missions.py
+@@ -20,2 +20,3 @@
+ from p0_core import SAFE_NAME, Refusal, Store, canonical, digest, observe
++import project_governance
+ 
+@@ -299,2 +300,12 @@
+     return path
++
++
++def _explicit_governance(question):
++    try:
++        mode=project_governance.parse(question)
++        if mode and not is_safe_git_path(mode[1]):
++            raise ValueError("unsafe source")
++        return mode
++    except (ValueError,TypeError) as exc:
++        raise MissionRefusal("Observation versionnée : chemin Git unique et admis requis.") from exc
+ 
+@@ -991,2 +1002,3 @@
+     syntax_path = _explicit_syntax_path(parsed["question"])
++    governance = _explicit_governance(parsed["question"])
+     mapping = load_projects_map(home)
+@@ -1013,2 +1025,3 @@
+         "deterministic_syntax": syntax_path is not None,
++        "deterministic_governance": governance is not None,
+     }
+@@ -1237,2 +1250,15 @@
+ 
++def _check_governance_receipt(question,project,commit,receipt):
++    verdict=receipt.get("verifier_verdict")
++    if "project_governance" not in receipt and "project_governance_sha256" not in receipt and verdict not in (
++        "VERSIONED_GOVERNANCE_OBSERVED","VERSIONED_GOVERNANCE_UNAVAILABLE"):
++        return  # Do not reinterpret older normal missions with similar words.
++    parsed=_explicit_governance(question);view=receipt.get("project_governance")
++    if (parsed is None or receipt.get("model") is not None or type(receipt.get("model_calls")) is not int or receipt["model_calls"]!=0
++            or receipt.get("project_governance_sha256")!=_sha_text(canonical(view))
++            or not project_governance.valid_archive(view,*parsed,project,commit,receipt.get("verified_sources"))
++            or (verdict,receipt.get("p0_status"))!=(("VERSIONED_GOVERNANCE_UNAVAILABLE","BLOCK") if view["status"]=="UNAVAILABLE" else ("VERSIONED_GOVERNANCE_OBSERVED","DONE_VERIFIED"))):
++        raise MissionRefusal("Observation versionnée archivée non concordante.")
++
++
+ def check_archived_p0(home, row, receipt):
+@@ -1250,2 +1276,3 @@
+     _check_syntax_receipt(parsed["question"],project,commit,receipt)
++    _check_governance_receipt(parsed["question"],project,commit,receipt)
+     name, raw, sha, task_id = mission_binding(tid, project, commit, parsed["question"])
+@@ -1886,2 +1913,41 @@
+ 
++def _run_project_governance(reader,mode,watch_basis,store,lease,fixture_name,fixtures,task_id,assert_live,budget):
++    kind,path=mode; pid=reader.project_id
++    assert_live()
++    source=None;view=None
++    try:
++        source=reader.read(path,1,MAX_READ_LINES)
++        assert_live()
++        answer,view=project_governance.observe(kind,path,source,watch_basis)
++    except (MissionRefusal,ValueError,TypeError,KeyError,AttributeError,RecursionError,OverflowError,SyntaxError) as exc:
++        assert_live()  # Never convert a stopped/expired scope into a result.
++        source=None
++        view=dict(schema=project_governance.ABI,mode=kind,path=path,scope="VERSIONED_GIT_OBSERVATION_NOT_EXECUTION_AUTHORITY",execution_authorized=False,model_calls=0,status="UNAVAILABLE",source=None,data={})
++        answer="Source ou structure versionnée indisponible dans les limites admises. Aucun plan, aucune veille ou délégation autorisée."
++    assert_live()
++    rcpt=None
++    if source is None:
++        with store.tx():
++            current=store._active(lease,time.time());term=store._terminal(current,"BLOCK","VERSIONED_GOVERNANCE_UNAVAILABLE")
++        verdict="VERSIONED_GOVERNANCE_UNAVAILABLE"
++    else:
++        actual=observe(fixtures,"sha256",fixture_name);assert_live();term=store.finish(lease,actual)
++        entry=store.db.execute("SELECT evidence FROM receipts WHERE task_id=?",(task_id,)).fetchone()
++        if entry is None:raise MissionRefusal("Reçu P0 de l'observation versionnée absent.")
++        rcpt=_sha_text(entry["evidence"]);verdict="VERSIONED_GOVERNANCE_OBSERVED"
++    docs=[] if source is None else [_source_doc_record(pid,source)]
++    srcs=[] if source is None else [dict(number=1,**{k:source[k] for k in ("path","commit","blob_oid","blob_sha256","start_line","end_line","start_byte","end_byte","slice_sha256")})]
++    identity={"model":None,"model_evidence":"deterministic_versioned_governance","model_calls":0,
++              "p0_task_id":task_id,"p0_status":term["status"],"p0_receipt_sha256":rcpt,
++              "mission_project":pid,"mission_commit":reader.commit,"verifier_verdict":verdict,
++              "decision_evidence":{"version":1,"scope":"Projection conditionnelle de données versionnées, aucun droit d'action ni résultat de mission métier établi.","claims":[],"unknowns":["Etat, capacités, délais, indépendance et autorité réellement disponibles ne sont pas déduits."],"recommendation_status":"WITHHELD","recommendation_sources":[],"searches":[]},
++              "verifier_issues":[] if source is not None else [{"code":verdict,"detail":"Source ou structure non admissible."}],
++              "verified_sources":srcs,"project_governance":view,"project_governance_sha256":_sha_text(canonical(view)),
++              "verifier_rules":["exact_git_source","observation_only","no_authority","no_provider"],
++              "tool_trace":[{"step":0,"action":"project.governance","origin":"explicit_user_request","path":path,"status":verdict}],
++              "execution_budget":{"version":1,"hard_seconds":MISSION_WALL_S,"renewals":budget.renewals,"completed_steps":budget.completed},
++              "investigation_strategy":{"version":"M02-ASTRA-BOUND-1","decisions":[]},"technical_feedback":None}
++    return answer,identity,docs,{},[]
++
++
+ def execute_turn(
+@@ -1894,2 +1960,3 @@
+     lease,
++    watch_basis=None,
+ ) -> tuple[str, dict, list[dict], dict, list[dict]]:
+@@ -1998,2 +2065,5 @@
+         budget = _TurnBudget(lease, store, assert_live, lambda: bool(sources))
++        governance=_explicit_governance(question)
++        if governance is not None:
++            return _run_project_governance(reader,governance,watch_basis,store,lease,fixture_name,fixtures,task_id,assert_live,budget)
+         syntax_path=_explicit_syntax_path(question)
