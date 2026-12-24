@@ -1,0 +1,183 @@
+{
+  "status": "DESIGN_ONLY_CANDIDATE_COMPOSITION_NO_APP_BUILD_NO_PROD",
+  "baseline": {
+    "sfd": 44,
+    "views": 184,
+    "transitions": 769,
+    "requirements": 628
+  },
+  "contract_count": 25,
+  "interface_count": 13,
+  "interface_ids": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12",
+    "I13"
+  ],
+  "contracts": {
+    "SESSION": {
+      "pm_objects": "MobileReadModel,Request",
+      "native_interface_ids": "I01",
+      "concrete_projection": "/pair, /chat, /logout, policy/authorize, epoch; actual route remains native-compatible only after phone test",
+      "open_gap": "SESSION id/token never read by client logs. Fresh right_revision/epoch and expiration. No separate auth store. Native private transport and device/restore proof still required."
+    },
+    "SCOPE": {
+      "pm_objects": "Request,SourceRef,MobileReadModel,ToolEffect",
+      "native_interface_ids": "I01,I04,I03",
+      "concrete_projection": "project_readable/thread_readable, project_reads, lease; `owner_scope_revision` and `right_revision` not inferred from title or client epoch",
+      "open_gap": "Explicit permission to transmit each source/data class to provider is separate and **not exposed** in current frontend; strong grant synthetic-only. Reject unknown scope."
+    },
+    "CAP": {
+      "pm_objects": "ModelRoute,ToolEffect,MobileReadModel,Qualification",
+      "native_interface_ids": "I01,I04,I05,I07,I12",
+      "concrete_projection": "Authority and grants server-side; code inventory and candidate engine state are not complete capability registry",
+      "open_gap": "Future minimal projection only; model status CANDIDATE/FUTURE if no actual route. No admin/config endpoint from 13 interfaces."
+    },
+    "VIEW": {
+      "pm_objects": "MobileReadModel,Receipt",
+      "native_interface_ids": "I01,I03,I10",
+      "concrete_projection": "display reads authorized thread, `engine` projection per strong turn with requested/route/state/reason, receipt when done. Queue observation is operator-only separated snapshots",
+      "open_gap": "Project/receipt consistency + `view_revision`, freshness & release_commit from actual producer; no raw admin queue dict; UNKNOWN if contended/stale."
+    },
+    "TURN": {
+      "pm_objects": "Request,Execution,Receipt,MobileReadModel",
+      "native_interface_ids": "I01,I02,I03",
+      "concrete_projection": "Existing `/send` params cid,tid,after,question,docs; `engine` explicit for target scratch. GET `/chat` preserves identities/receipt",
+      "open_gap": "conversation_id=cid, request_id=tid observed; no fake idempotency key if backend absent. Unknown never re-sent; no separate mobile session ledger."
+    },
+    "ADMISSION": {
+      "pm_objects": "Request,Execution,Budget,ModelRoute,ToolEffect",
+      "native_interface_ids": "I01,I02,I03,I04,I05",
+      "concrete_projection": "submit and native lease + engine_boundary.grant/manifest/Authority. `engine` currently defaults light if absent. Strong approval exact preloaded synthetic grant only; no public grant HTTP",
+      "open_gap": "Client must specify intended `engine` and not silently default on senior task. UI browse/selection cannot create grants, pass model key, alter budget or authorize provider."
+    },
+    "JOB": {
+      "pm_objects": "Execution,MobileReadModel,Receipt",
+      "native_interface_ids": "I02,I03,I10",
+      "concrete_projection": "turns.status + queue_observation; candidate engine_state and reason only if admitted/identified. Queue observer not liveness, two stores separate",
+      "open_gap": "Do not expose global counts outside scope; RUNNING_OBSERVED_NOT_LIVENESS -> traitement observé (pas vivant garanti); CONTENDED_RECHECK/RECONCILE_OBSERVED -> inconnu/relire; no synthetic phase %."
+    },
+    "RECEIPT": {
+      "pm_objects": "Receipt,Execution,ModelRoute,Budget,Qualification",
+      "native_interface_ids": "I01,I02,I03,I04,I05",
+      "concrete_projection": "GET `/chat` done uses original Hermes archives + `engines.verify`; candidate receipt.engine exact effects, ABI, manifest_sha and evidence; fixture_only identity in mock",
+      "open_gap": "Unknown/truncated/formal refusal may have RECEIVED provider usage but no final receipt; never display saved response or total cost 0. Authorized partial observation with separate proof if exposed, otherwise unknown. No reconstructed receipt."
+    },
+    "CITATION": {
+      "pm_objects": "SourceRef,Receipt,MobileReadModel",
+      "native_interface_ids": "I04,I05,I01",
+      "concrete_projection": "ReadOnlyGitProject, bounded read/search, immutable source/commit, verification; some local parser/keyword evidence not entailment",
+      "open_gap": "No hidden quote truncation/negation, if true match but not support -> weak/unknown; scope checked on click/copy. Do not equate reported provider model with source."
+    },
+    "MODEL": {
+      "pm_objects": "ModelRoute,Request,Execution,Qualification",
+      "native_interface_ids": "I01,I02,I05,I11",
+      "concrete_projection": "engine_boundary ABI jarvis.native.engine.v1; canonical DS1214:free vs `vultr/claude-code/...:free` alias on /v1/messages, fixture_only mock. Local Qwen identity historic",
+      "open_gap": "Candidate strong grant exact per tid/cid/epoch + payload SHA: ≤6 calls, output max900/call, ≤64 messages/64k bytes; these constraints override advertised 1M context for candidate UI. No automatic route change; no daily throughput claim."
+    },
+    "USAGE": {
+      "pm_objects": "Budget,Execution,Receipt,ModelRoute",
+      "native_interface_ids": "I02,I05,I11",
+      "concrete_projection": "engine_effects reserved/sent/received/unknown, model usage and authority CAP120000; provider protocol cache fresh/read/creation and output. price/usage evidence from exact route; charge attestation owner 0$ separate",
+      "open_gap": "Budget envelope scope, reserved/settled/charged and prepaid balance distinct. Missing usage null; unknown or pending reconciliation stops new effect. Quota provider quota must be separately observed; local constraints may be stricter. Actual paid cap provider not proved."
+    },
+    "DECISION": {
+      "pm_objects": "Decision,Qualification,SourceRef,Receipt",
+      "native_interface_ids": "I04,I05,I06,I07,I12",
+      "concrete_projection": "p0_missions.verify_synthesis, portfolio_advice, Astra and role/advisory observation; M02 quality_contracts fixture validation, no generic senior",
+      "open_gap": "Show declared/observed distinction, semantic judgement independent; same-weight critique != independent. No automatic execution from recommendation."
+    },
+    "PROJECT": {
+      "pm_objects": "Request,Decision,MobileReadModel,SourceRef",
+      "native_interface_ids": "I03,I04,I06,I07,I10",
+      "concrete_projection": "existing source registry + project_governance.py PLAN/ROLES, exact Git observation. graph_delta marks declared_done_recheck and execution_authorized=False",
+      "open_gap": "Declared milestone done != evidence. No % until criteria/source denominator exact, not heartbeat/status count. No create project UI endpoint yet."
+    },
+    "DRAFT": {
+      "pm_objects": "Request,Decision,SourceRef,MobileReadModel",
+      "native_interface_ids": "I01,I04,I06,I07",
+      "concrete_projection": "P0 source-bound BA and declared plan only; no native create/approve/start project public route",
+      "open_gap": "Dossier version/source_refs, pending clarifications. Confirm SFD and start separate future admission; P06 response is explicit submit, no implicit generation on navigation."
+    },
+    "PLAN": {
+      "pm_objects": "Decision,SourceRef,Receipt",
+      "native_interface_ids": "I04,I06,I07",
+      "concrete_projection": "project_governance.py `plan versionné`, `rôles versionnés`; portfolio_advice declared estimates; source-bound reports no worker/delegation",
+      "open_gap": "Expose `execution_authorized=False`, model_calls=0 if reported, declared durations/roles not actual slots/agents. No execution/new scheduler."
+    },
+    "DOC": {
+      "pm_objects": "SourceRef,ToolEffect,Request,Receipt",
+      "native_interface_ids": "I04,I05,I01",
+      "concrete_projection": "Existing bounded Git reader, docs_for, scope, source SHA; formats advanced M04 futures",
+      "open_gap": "Indicate parser limit, unknown not zero. Actual payload strong grant synthetic exact; no private docs sent by choice of mode. Attach preview separate from submission."
+    },
+    "WORKSHOP": {
+      "pm_objects": "Decision,ToolEffect,Receipt,Qualification",
+      "native_interface_ids": "I12,I07,I05",
+      "concrete_projection": "/workshop original request/verify/prepaid balancete/rollback, local case and rules only; project_governance/Astra new advisory not activation",
+      "open_gap": "Only state from real workshop & permission. Fixture evidence cannot be shown as activated; do not apply changes from R28 or UI view. Independent qualification retained."
+    },
+    "MEMORY": {
+      "pm_objects": "SourceRef,Receipt,MobileReadModel,ToolEffect",
+      "native_interface_ids": "I03,I04,I08,I09",
+      "concrete_projection": "Hermes stored original sessions, Git canonical; restoration and migration code. No approved auto-memory/personal delete API from interface list",
+      "open_gap": "Logical scoped memory projection future; old archive/read access not generalized. Erasure and correction require independent contracts, no provider storage."
+    },
+    "PROFILE": {
+      "pm_objects": "MobileReadModel,ToolEffect,Request",
+      "native_interface_ids": "I01",
+      "concrete_projection": "Pair/logout session exists; profile preferences, save and scope settings not implemented per 13 interface list",
+      "open_gap": "No permission change from preference editor; local visual choices only once the owner chooses. Server mutations disabled unless capability exposes grants."
+    },
+    "EVENT": {
+      "pm_objects": "MobileReadModel,Receipt,ToolEffect",
+      "native_interface_ids": "I10,I11,I13,I04",
+      "concrete_projection": "project_governance WATCH/FEED verifies exact local Git input and prior receipt, entry hashes; no network or new scheduler; lower-bound orphan queue observation",
+      "open_gap": "Local feed observation not push, alerts not proved. Event revision+scope dedup only if exposed; no background audio/messaging. Changes declared/pinned, not external live."
+    },
+    "SYSTEM": {
+      "pm_objects": "MobileReadModel,Qualification,ModelRoute,Budget",
+      "native_interface_ids": "I10,I11,I13",
+      "concrete_projection": "ops_snapshot/queue_observation/m06_window operator records, release identity; provider route mock baseline",
+      "open_gap": "Do not poll model or reveal operator raw aggregates/files. Fresh sanitized projection only when actual rights; downtime/availability not claimed from quiet queue. Endurance separates candidate identity and historical samples."
+    },
+    "BACKUP": {
+      "pm_objects": "Receipt,Qualification,MobileReadModel,ToolEffect",
+      "native_interface_ids": "I08,I09,I13",
+      "concrete_projection": "qualification_restore.rehearse + legacy_upgrade; cold exact snapshot, prior code only; no `/restore` public API",
+      "open_gap": "Display proof and limits, restore request only after independent operator approval. Old session never reactivated; no restore from iPhone."
+    },
+    "STOP": {
+      "pm_objects": "Execution,ToolEffect,Receipt,MobileReadModel",
+      "native_interface_ids": "I01,I02,I03,I10",
+      "concrete_projection": "global `/stop`, durable native STOP; P0 project stop methods code but no separate public route. observer stop flag not verified quiescence. recover refuses unknown effects",
+      "open_gap": "G02 requested; G03 barrier proof separate quiescence. G04/G06 project and resume disabled until authority route and tests. Offline cannot guarantee STOP, do not enqueue implicit STOP."
+    },
+    "ERROR": {
+      "pm_objects": "Execution,ToolEffect,Receipt,MobileReadModel",
+      "native_interface_ids": "I01,I02,I03,I10",
+      "concrete_projection": "HTTP 403/404/409 and exact provider internal refusal codes; projection turn.engine state/reason if exists; no raw credentials/errors",
+      "open_gap": "Map allowlisted reasons to UI. Unknown, truncation, formal refusal distinct; 429/5xx never auto substitute/replay. Hide private model/provider internal request metadata except safe receipt under scope."
+    },
+    "LIST": {
+      "pm_objects": "MobileReadModel,SourceRef",
+      "native_interface_ids": "I01,I03,I04",
+      "concrete_projection": "GET /chat threads cid/title; list_projects functions source not public scope-rich route; native query can be filtered server-side",
+      "open_gap": "List only actually authorized records. Counts/title/index/cache not inference of other scope. Search local only while granted and fresh; project list richer future."
+    }
+  },
+  "historical_review": {
+    "mentions_preserved": 259,
+    "prepaid balancetion_to_qualified": 0,
+    "status": "historical_only_source_records_omitted"
+  }
+}
