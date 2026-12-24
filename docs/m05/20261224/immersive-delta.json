@@ -1,0 +1,853 @@
+{
+  "status": "PROPOSED_DESIGN_UNAPPROVED_NO_AUDIO_NO_POST_NO_BUILD",
+  "baseline_unchanged": {
+    "sfd": 44,
+    "views": 184,
+    "transitions": 769,
+    "requirements": 628
+  },
+  "delta_counts": {
+    "sfd": 8,
+    "views": 16,
+    "transitions": 66,
+    "requirements": 10,
+    "reused_existing_states": 13,
+    "voice_logical_contracts": 4
+  },
+  "owner_requirements": [
+    {
+      "id": "OWNER:IMMERSIVE:01",
+      "requirement": "Mode JARVIS immersif plein écran distinct et volontaire; quatre espaces historiques restent intacts.",
+      "sfd": "S44"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:02",
+      "requirement": "Interaction vocale bidirectionnelle naturelle; état écoute/transcription/traitement/parole réellement observable.",
+      "sfd": "S45,S46,S47,S48"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:03",
+      "requirement": "Interrompre la parole sans annuler une mission; STOP mission distinct et explicite.",
+      "sfd": "S48,S49"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:04",
+      "requirement": "Choisir le contexte et conserver même conversation/projet et preuve native lors de l’entrée/sortie.",
+      "sfd": "S44,S46,S49"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:05",
+      "requirement": "Permission micro au geste, confidentialité, capture non persistante, pas d’écoute de fond.",
+      "sfd": "S45,S50"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:06",
+      "requirement": "Animation sobre et vivante, sans faux progrès, accessible et utilisable sans son.",
+      "sfd": "S47,S51"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:07",
+      "requirement": "Erreur/hors ligne/moteur non admis, ACK perdu, retour app : pas de rejeu ni substitution silencieuse.",
+      "sfd": "S46,S47,S49,S50"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:08",
+      "requirement": "Vraie conversation vocale avec confirmation volontaire et possibilité d’interruption; option duplex mains libres ultérieure à autoriser distinctement.",
+      "sfd": "S45,S46,S48"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:09",
+      "requirement": "Budget 0 actuel, données et moteur sous mêmes droits; voix/ASR/TTS ne supposent aucun service payant ou permission supplémentaire.",
+      "sfd": "S50"
+    },
+    {
+      "id": "OWNER:IMMERSIVE:10",
+      "requirement": "Validation maquettes, puis recette réelle iOS native, performance et accessibilité ; aucune qualification sur maquette.",
+      "sfd": "S51"
+    }
+  ],
+  "sfd_delta": [
+    {
+      "id": "S44",
+      "function": "Entrer / quitter le mode immersif",
+      "status": "PROPOSITION_FUTURE",
+      "rule": "Home conserve 4 opportunités. Proposition visuelle : bouton central distinct « JARVIS » sous les 4 tuiles, même raccourci dans menu contextuel. Pas de cinquième tuile de projet. Le mode full-screen est une façon d’interagir avec le JARVIS existant, non une nouvelle mémoire. Sélection explicite : conversation courante ou contexte autorisé, nouveau brouillon sans admission; quitter revient à la route précédente revalidée, cold launch Home.",
+      "contracts": "SESSION,SCOPE,VIEW,TURN,VOICE_SESSION",
+      "acceptance": "Home quatre entrées préservées, accès spontané et retour sous droit; ouverture n’active ni mic ni modèle, 0 POST et aucun nouveau fil fantôme."
+    },
+    {
+      "id": "S45",
+      "function": "Capture micro volontaire et transcription",
+      "status": "PROPOSITION_FUTURE",
+      "rule": "Mode prêt micro OFF, indicateur système et libellé. Tap/maintien selon préférence à valider; permission iOS au geste, capture visible tant que active. Détection fin phrase locale seulement si affichée/consentie. Pas d’écoute arrière-plan/écran verrouillé, arrêt capture au retrait, appel téléphonique, interruption OS ou sortie, buffer mémoire éphémère. Adapter ASR local si capacité observée; si remote nécessaire, demander autorisation distincte données, coût et destination; sinon mode texte.",
+      "contracts": "VOICE_CAPABILITY,VOICE_SESSION,VOICE_DRAFT,CAP,SCOPE",
+      "acceptance": "Refus mic, autorisation/révocation, audio interrompu, background, bruit, absence ASR locale; 0 envoi et aucun fichier PCM durable par défaut."
+    },
+    {
+      "id": "S46",
+      "function": "Tour vocal, transcription et admission unique",
+      "status": "PROPOSITION_FUTURE",
+      "rule": "Après capture afficher transcription éditable et rôle/scope/moteur. Bouton Envoyer/confirmation volontaire en modalité accessible; en mode immersif initial pas auto-submit de transcription. Option future confirmation orale ou dialogue mains libres uniquement si explicitement admise dans une session bornée, jamais effet métier sensible par mot-clé. La confirmation matérialise même cid/tid/after/epoch et serveur vérifie engine/route/scope/usage. Pas de deuxième queue ni de création de projet.",
+      "contracts": "VOICE_DRAFT,ADMISSION,TURN,MODEL,USAGE",
+      "acceptance": "Transcription incorrecte/annulation, double confirmation, ACK perdu, route forte non admise, permission révoquée; zéro double; même identifiant et source au retour."
+    },
+    {
+      "id": "S47",
+      "function": "Animation et feedback réels de session",
+      "status": "PROPOSITION_FUTURE",
+      "rule": "Plein écran sobre, anneau/formes neutres autour d’un élément central. Libellé de phase permanent : prêt, écoute active, transcription locale, brouillon, en file, traitement observé, réponse prête, parle, interrompu, hors ligne, non confirmé. Animation écoute liée capture réelle; parole liée lecture réelle; traitement lié état native et timestamp (pas pseudo-chaîne de pensée, pas % ni ETA inventés, pas onde microphone si coupé). Si données périmées, label inconnu. Commandes accessibles visibles même sous animation réduite.",
+      "contracts": "VOICE_SESSION,JOB,VIEW,TURN,RECEIPT",
+      "acceptance": "Simuler état serveur et événement audio : animé seulement si état réel, no fake liveness; STOP/inconnu immédiats, VoiceOver décrit état sans couleur seule."
+    },
+    {
+      "id": "S48",
+      "function": "Réponse vocale et interruption",
+      "status": "PROPOSITION_FUTURE",
+      "rule": "Une réponse vérifiée dans l’archive native peut être lue localement après option vocale volontaire. TTS/lecture audio locale préférée si disponible et admise; pas de service distant implicite; son éphémère, texte original accessible. Si la parole est interrompue (bouton arrêt de lecture, ou barge-in futur explicitement consenti), seul playback s’arrête; proposition, reçu et mission restent. Reprendre lecture du même original à la position si connue, sans nouvel appel. Si le propriétaire veut arrêter mission, action STOP distincte avec confirmation et portée explicite. Le STOP global actuel ne doit jamais être libellé STOP mission; STOP ciblé indisponible sans contrat dédié. Duplex/barges actifs seulement au premier plan, permission visible, jamais écoute continue en fond.",
+      "contracts": "VOICE_PLAYBACK,VOICE_SESSION,RECEIPT,STOP,CAP",
+      "acceptance": "Pendant TTS appuyer Arrêter la parole (mission inchangée), taper nouvelle question (nouvelle intention distincte), lecture reprise même hash; barge-in futur pas autorisé sans preuve; 0 synthèse ou API à la simple relecture si non admise."
+    },
+    {
+      "id": "S49",
+      "function": "Interruption, retour, hors ligne et STOP",
+      "status": "PROPOSITION_FUTURE",
+      "rule": "Si changement app, verrouillage, appel entrant ou audio route interrompue : arrêter micro/lecture, montrer pause; préserver seulement identité neutre et archive déjà admise. À retour revalidation epoch/scope. Hors ligne, aucune promesse de STOP délivré; pas queue locale automatique, pas capture en fond; C19/C21 issue inconnue reste lecture seule. Supprimer buffer audio/non soumis au changement de droits; choix utilisateur de recommencer un brouillon distinct.",
+      "contracts": "SESSION,SCOPE,VOICE_SESSION,TURN,JOB,STOP,ERROR",
+      "acceptance": "Arrêt sûr OS/foreground relu sans POST, réseau perdu avant/après ACK, app tuée, retrait, STOP global/projet et quiescence séparés; STOP ciblé indisponible sans route éprouvée; aucun rejeu, aucun accès cache."
+    },
+    {
+      "id": "S50",
+      "function": "Confidentialité, rétention, capacité et coûts",
+      "status": "PROPOSITION_FUTURE",
+      "rule": "Audio et transcript avant validation éphémères locaux par défaut, pas d’enregistrement de voix personnalisé, aucune clé API dans appareil; seule demande texte effectivement admise rejoint l’archive. Données de conversation et audio non envoyées à un fournisseur sans droit concret et capacité autorisée. Préflight ASR/TTS réel, prix/usage/route distinct du modèle texte: le gratuit moteur texte n’autorise pas audio. Aucune dépense autorisée par défaut; aucune recharge/abonnement/fallback; modèle local léger pas substitution silencieuse à moteur fort. Capture et playback peuvent rester disponibles si serveur hors ligne seulement si local, mais aucune inférence externe ni contenu privé affiché avant révalidation. Les diagnostics ne contiennent ni voix, transcription privée ni secrets.",
+      "contracts": "VOICE_CAPABILITY,MODEL,USAGE,CAP,SCOPE,DOC,ERROR",
+      "acceptance": "Prix audio inconnu, ASR réseau non admis, données privées, budget limite, modèle fort absent : pas d’appel. Test absence fichiers audio, capture stoppée et purge mémoire, preuve distincte ASR/TTS et consommation."
+    },
+    {
+      "id": "S51",
+      "function": "Accessibilité, validation et recette physique immersive",
+      "status": "PROPOSITION_FUTURE",
+      "rule": "Wireframes neutres non choix palette et animations accessibles. Écran plein, retour visible, Dynamic Type/VoiceOver, Réduire les animations, contraste, bouton micro et arrêt 44×44pt+, lecture texte/trancription, mode texte, silencieux haut-parleur/écouteurs accessibles. Corpus vocal FR et bruit, interruption, latences capture→transcript→admission→premier son→fin, erreurs WER et corrections; seuils audio à geler après étude et avant observation, pas de promesse de temps. Reprendre S38 tactile/60Hz/cold écran sûr. Aucun build ni test vrai avant validation du propriétaire et autorisation.",
+      "contracts": "VOICE_SESSION,VOICE_PLAYBACK,VOICE_CAPABILITY,QUALIFICATION,VIEW,RECEIPT",
+      "acceptance": "iPhone physique version exacte, mic/refus/bruit, casque/Bluetooth/interruption, deux tours conversationnels et reprise Mac/iPhone même reçu, pas capture fond ni dépense. Mesurer p50/p95 latence par phase, WER/correction, 0 fail critique. Aucune supériorité proclamée avant résultat."
+    }
+  ],
+  "screens_delta": [
+    {
+      "id": "V00",
+      "name": "Entrée immersive",
+      "sfd": "S44,S50,S51",
+      "entry": "Home raccourci volontaire / menu / C16 candidat.",
+      "wireframe_labels": "JARVIS · Mode immersif. Choisir le contexte. Écoute désactivée. Quitter.",
+      "guard": "Plein écran sûr, aucun micro/POST. Afficher indisponible si route/capabilité absente."
+    },
+    {
+      "id": "V01",
+      "name": "Contexte et portée",
+      "sfd": "S44,S46,S50",
+      "entry": "V00 choix, ou contexte à revoir.",
+      "wireframe_labels": "Conversation en cours / autre fil autorisé / nouveau brouillon. Modèle et destination si connus.",
+      "guard": "Scope serveur, pas identité dérivée du titre. Nouveau brouillon ne crée pas une admission."
+    },
+    {
+      "id": "V02",
+      "name": "Prêt",
+      "sfd": "S44,S45,S47,S51",
+      "entry": "Contexte révalidé.",
+      "wireframe_labels": "JARVIS · Prêt. Anneau fixe discret. Micro à la demande. Écrire. Menu quitter.",
+      "guard": "Micro OFF. Aucun appel de maintien. État de disponibilité seulement observé."
+    },
+    {
+      "id": "V03",
+      "name": "Permission micro",
+      "sfd": "S45,S50,S51",
+      "entry": "Geste micro alors permission indéterminée.",
+      "wireframe_labels": "Autoriser l’accès au microphone / Continuer sans voix.",
+      "guard": "OS permission à la demande; refus sans pénalité. Aucun stockage."
+    },
+    {
+      "id": "V04",
+      "name": "Écoute active",
+      "sfd": "S45,S47,S50",
+      "entry": "Permission + capture réelle commencée.",
+      "wireframe_labels": "Je vous écoute · indicateur mic réel / Terminer / Annuler.",
+      "guard": "Animation réactive au signal local, capture exclusivement premier plan; aucun envoi avant confirmation."
+    },
+    {
+      "id": "V05",
+      "name": "Transcription",
+      "sfd": "S45,S46,S47",
+      "entry": "Capture terminée; ASR réellement lancé sous droit.",
+      "wireframe_labels": "Transcription en cours / Annuler.",
+      "guard": "Aucune onde mic active si mic éteint. ASR non admissible = V13, rien en réseau hors droit."
+    },
+    {
+      "id": "V06",
+      "name": "Transcription à valider",
+      "sfd": "S46,S50,S51",
+      "entry": "ASR local terminé ou texte manuel.",
+      "wireframe_labels": "Votre demande (éditable), contexte et mode moteur; Envoyer / Corriger / Annuler.",
+      "guard": "Brouillon éphémère; geste volontaire de confirmer même /send. Sensible nécessite admission spécifique."
+    },
+    {
+      "id": "V07",
+      "name": "Attente et traitement observés",
+      "sfd": "S46,S47,S49",
+      "entry": "Geste « Envoyer » puis état serveur attesté.",
+      "wireframe_labels": "En file / En traitement / Lecture de l’état non confirmée. Quitter. STOP global (séparé, scope explicite); STOP mission désactivé sans contrat dédié.",
+      "guard": "Ne pas simuler ACK ni génération; UNKNOWN → C19/C21 ; pas %/ETA artificiels."
+    },
+    {
+      "id": "V08",
+      "name": "Réponse prête",
+      "sfd": "S47,S48,S51",
+      "entry": "Réponse originale et reçu vérifiés.",
+      "wireframe_labels": "Réponse disponible; Lire / Voir le texte / Sources/reçu / Nouveau tour.",
+      "guard": "Identité/receipt exacts; jamais lire brouillon ou réponse UNKNOWN."
+    },
+    {
+      "id": "V09",
+      "name": "JARVIS parle",
+      "sfd": "S48,S47,S50",
+      "entry": "Playback réellement local et admis commencé.",
+      "wireframe_labels": "JARVIS parle · Arrêter la parole / Nouveau tour / Texte.",
+      "guard": "Animation audio réelle; TTS rend original, pas réécriture/génération. Mic OFF initial par défaut."
+    },
+    {
+      "id": "V10",
+      "name": "Parole interrompue",
+      "sfd": "S48,S49",
+      "entry": "Arrêt playback ou interruption système attestée.",
+      "wireframe_labels": "Lecture interrompue. Reprendre lecture du même résultat / Nouveau tour / Quitter.",
+      "guard": "Pas STOP mission; même reçu et texte préservés; position seulement si réellement connue."
+    },
+    {
+      "id": "V11",
+      "name": "Session suspendue",
+      "sfd": "S49,S50",
+      "entry": "Application passe au second plan / interruption OS / verrouillage.",
+      "wireframe_labels": "Session suspendue · Révalidation requise.",
+      "guard": "Capture et lecture arrêtées; buffer non soumis purgé au retrait. Revalidation avant toute donnée."
+    },
+    {
+      "id": "V12",
+      "name": "Mode texte sans voix",
+      "sfd": "S45,S46,S51",
+      "entry": "Refus micro/ASR/TTS, choix écrit.",
+      "wireframe_labels": "Écrire dans le même contexte; mic indisponible / Retour.",
+      "guard": "Texte → V06 et admission commune. Ni fallback moteur ni nouveau fil sans intention."
+    },
+    {
+      "id": "V13",
+      "name": "Indisponibilité / hors ligne",
+      "sfd": "S47,S49,S50",
+      "entry": "Événement offline / route, capacité ou budget indisponibles.",
+      "wireframe_labels": "Connexion indisponible / Capacité vocale indisponible / Moteur fort non admis (selon preuve). Revalider / Texte / Quitter.",
+      "guard": "Ne pas déduire raison privée; aucun replay, pas fallback payant; no offline STOP guarantee. Sous-états G11/G12/A05/A06 réutilisés."
+    },
+    {
+      "id": "V14",
+      "name": "Quitter immersion",
+      "sfd": "S44,S49",
+      "entry": "Geste sortie explicite.",
+      "wireframe_labels": "Quitter mode? Arrêter la voix. Le travail déjà admis peut continuer.",
+      "guard": "Arrêter capture/lecture; distingue STOP mission. Retour route antérieure ou Home sûre révalidée."
+    },
+    {
+      "id": "V15",
+      "name": "Options de session vocale",
+      "sfd": "S44,S48,S50,S51",
+      "entry": "Geste option visible en session.",
+      "wireframe_labels": "Texte / voix, volume/mouvement, écoute volontaire, option mains-libres (future inactive).",
+      "guard": "Réglages de présentation seuls; pas permission/achat. Micro/TTS dépendent capability; aucune préférence globale imposée."
+    }
+  ],
+  "transitions_delta": [
+    {
+      "id": "IMT001",
+      "source": "H01",
+      "gesture_or_event": "Raccourci central JARVIS proposé",
+      "target": "V00",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT002",
+      "source": "H02",
+      "gesture_or_event": "Mode immersif à la demande",
+      "target": "V00",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT003",
+      "source": "C16",
+      "gesture_or_event": "Ouvrir mode immersif si admis",
+      "target": "V00",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT004",
+      "source": "V00",
+      "gesture_or_event": "Choisir contexte",
+      "target": "V01",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT005",
+      "source": "V00",
+      "gesture_or_event": "Quitter",
+      "target": "H01",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT006",
+      "source": "V01",
+      "gesture_or_event": "Confirmer contexte autorisé",
+      "target": "V02",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT007",
+      "source": "V01",
+      "gesture_or_event": "Annuler",
+      "target": "V00",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT008",
+      "source": "V02",
+      "gesture_or_event": "Micro permission inconnue",
+      "target": "V03",
+      "class": "LOCAL",
+      "guard": "Demande permission OS au geste explicite, pas de capture préalable."
+    },
+    {
+      "id": "IMT009",
+      "source": "V03",
+      "gesture_or_event": "Permission accordée + démarrer explicitement",
+      "target": "V04",
+      "class": "LOCAL",
+      "guard": "Capture visible et premier plan, droit audio admis."
+    },
+    {
+      "id": "IMT010",
+      "source": "V03",
+      "gesture_or_event": "Permission refusée / annuler",
+      "target": "V12",
+      "class": "EVENT",
+      "guard": "Aucun microphone, aucun POST."
+    },
+    {
+      "id": "IMT011",
+      "source": "V02",
+      "gesture_or_event": "Démarrer écoute si permission",
+      "target": "V04",
+      "class": "LOCAL",
+      "guard": "Capture explicite, capacité ASR locale admise ou route séparée autorisée."
+    },
+    {
+      "id": "IMT012",
+      "source": "V02",
+      "gesture_or_event": "Écrire",
+      "target": "V12",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT013",
+      "source": "V02",
+      "gesture_or_event": "Options",
+      "target": "V15",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT014",
+      "source": "V02",
+      "gesture_or_event": "Quitter",
+      "target": "V14",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT015",
+      "source": "V04",
+      "gesture_or_event": "Terminer écoute",
+      "target": "V05",
+      "class": "LOCAL",
+      "guard": "Stop capture, ASR seulement capability admissible; buffer éphémère."
+    },
+    {
+      "id": "IMT016",
+      "source": "V04",
+      "gesture_or_event": "Annuler capture",
+      "target": "V02",
+      "class": "LOCAL",
+      "guard": "Arrêt mic et purge buffer non soumis."
+    },
+    {
+      "id": "IMT017",
+      "source": "V04",
+      "gesture_or_event": "Interruption OS/app arrière-plan",
+      "target": "V11",
+      "class": "EVENT",
+      "guard": "Arrêt capture, purge audio, préserver identifiant neutre."
+    },
+    {
+      "id": "IMT018",
+      "source": "V05",
+      "gesture_or_event": "Transcription disponible",
+      "target": "V06",
+      "class": "EVENT",
+      "guard": "Transcription exacte locale affichée et éditable, aucun envoi."
+    },
+    {
+      "id": "IMT019",
+      "source": "V05",
+      "gesture_or_event": "Annuler",
+      "target": "V02",
+      "class": "LOCAL",
+      "guard": "Arrêt ASR si possible et purge audio/brouillon; aucune admission."
+    },
+    {
+      "id": "IMT020",
+      "source": "V05",
+      "gesture_or_event": "ASR indisponible",
+      "target": "V13",
+      "class": "EVENT",
+      "guard": "Aucun service de secours automatiquement."
+    },
+    {
+      "id": "IMT021",
+      "source": "V06",
+      "gesture_or_event": "Corriger texte",
+      "target": "V06",
+      "class": "LOCAL",
+      "guard": "Brouillon non canonique, aucun appel."
+    },
+    {
+      "id": "IMT022",
+      "source": "V06",
+      "gesture_or_event": "Confirmer Envoyer",
+      "target": "V07",
+      "class": "ADMISSION",
+      "guard": "Même /send cid/tid/after + engine explicite et scope, 1 POST autorisé seulement; refus/ACK perdu garde UNKNOWN."
+    },
+    {
+      "id": "IMT023",
+      "source": "V06",
+      "gesture_or_event": "Annuler",
+      "target": "V02",
+      "class": "LOCAL",
+      "guard": "Purge brouillon non soumis; conserver identités neutres."
+    },
+    {
+      "id": "IMT024",
+      "source": "V12",
+      "gesture_or_event": "Texte prêt",
+      "target": "V06",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT025",
+      "source": "V12",
+      "gesture_or_event": "Retour",
+      "target": "V02",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT026",
+      "source": "V07",
+      "gesture_or_event": "ACK absent",
+      "target": "C19",
+      "class": "EVENT",
+      "guard": "Lecture même tid, pas de nouvelle admission."
+    },
+    {
+      "id": "IMT027",
+      "source": "V07",
+      "gesture_or_event": "Effet inconnu",
+      "target": "C21",
+      "class": "EVENT",
+      "guard": "Conserver identité, pas replay/reroute."
+    },
+    {
+      "id": "IMT028",
+      "source": "V07",
+      "gesture_or_event": "Résultat refusé certain",
+      "target": "C20",
+      "class": "EVENT",
+      "guard": "Refus uniquement preuve absence effet/admission, sinon UNKNOWN."
+    },
+    {
+      "id": "IMT029",
+      "source": "V07",
+      "gesture_or_event": "Route indisponible",
+      "target": "V13",
+      "class": "EVENT",
+      "guard": "Refus nonce/moteur/quota réel ; ne jamais changer moteur."
+    },
+    {
+      "id": "IMT030",
+      "source": "V07",
+      "gesture_or_event": "Résultat original vérifié",
+      "target": "V08",
+      "class": "EVENT",
+      "guard": "Même reçu et réponse intègre, droits actuels; pas réponse reconstituée."
+    },
+    {
+      "id": "IMT031",
+      "source": "V07",
+      "gesture_or_event": "Demander STOP global",
+      "target": "G01",
+      "class": "NAV",
+      "guard": "Confirmation et barrière séparées; pas STOP sur simple ouverture."
+    },
+    {
+      "id": "IMT032",
+      "source": "V07",
+      "gesture_or_event": "Quitter sans arrêter mission",
+      "target": "V14",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT033",
+      "source": "V07",
+      "gesture_or_event": "Second plan",
+      "target": "V11",
+      "class": "EVENT",
+      "guard": "Travail admis peut continuer; aucune capture ni lecture audio."
+    },
+    {
+      "id": "IMT034",
+      "source": "V08",
+      "gesture_or_event": "Lire la réponse si voix admise",
+      "target": "V09",
+      "class": "LOCAL",
+      "guard": "Lecture texte original, TTS local admis; remote nécessite droit distinct."
+    },
+    {
+      "id": "IMT035",
+      "source": "V08",
+      "gesture_or_event": "Voir texte/source/reçu",
+      "target": "C27",
+      "class": "LOOKUP",
+      "guard": "Lecture originale scope, zéro inférence."
+    },
+    {
+      "id": "IMT036",
+      "source": "V08",
+      "gesture_or_event": "Nouveau tour",
+      "target": "V02",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT037",
+      "source": "V08",
+      "gesture_or_event": "Quitter",
+      "target": "V14",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT038",
+      "source": "V09",
+      "gesture_or_event": "Arrêter la parole",
+      "target": "V10",
+      "class": "LOCAL",
+      "guard": "Interrompt playback SEUL, aucune modification mission/STOP."
+    },
+    {
+      "id": "IMT039",
+      "source": "V09",
+      "gesture_or_event": "Lecture terminée",
+      "target": "V08",
+      "class": "EVENT",
+      "guard": "État OS audio réel, aucune admission."
+    },
+    {
+      "id": "IMT040",
+      "source": "V09",
+      "gesture_or_event": "Nouveau tour volontaire",
+      "target": "V04",
+      "class": "LOCAL",
+      "guard": "Interrompre playback PUIS démarrer capture explicite autorisée, nouvelle intention seulement après confirmation."
+    },
+    {
+      "id": "IMT041",
+      "source": "V09",
+      "gesture_or_event": "Voir texte",
+      "target": "V08",
+      "class": "LOCAL",
+      "guard": "Stop playback puis texte original."
+    },
+    {
+      "id": "IMT042",
+      "source": "V09",
+      "gesture_or_event": "Second plan / interruption OS",
+      "target": "V11",
+      "class": "EVENT",
+      "guard": "Arrêt playback et mic; revalidation avant lecture."
+    },
+    {
+      "id": "IMT043",
+      "source": "V10",
+      "gesture_or_event": "Reprendre même lecture",
+      "target": "V09",
+      "class": "LOCAL",
+      "guard": "Même reçu, position réellement connue ou début; aucune inférence."
+    },
+    {
+      "id": "IMT044",
+      "source": "V10",
+      "gesture_or_event": "Nouveau tour",
+      "target": "V02",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT045",
+      "source": "V10",
+      "gesture_or_event": "Quitter",
+      "target": "V14",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT046",
+      "source": "V11",
+      "gesture_or_event": "Retour premier plan",
+      "target": "A08",
+      "class": "EVENT",
+      "guard": "A08 revalidation avant contenu; aucun micro automatique."
+    },
+    {
+      "id": "IMT047",
+      "source": "A08",
+      "gesture_or_event": "Route immersive précédente revalidée (événement)",
+      "target": "V02",
+      "class": "EVENT",
+      "guard": "Seule une route neutre antérieure peut être restaurée; vérifier droits."
+    },
+    {
+      "id": "IMT048",
+      "source": "V13",
+      "gesture_or_event": "Vérifier connexion ou politique",
+      "target": "V02",
+      "class": "LOOKUP",
+      "guard": "GET staleness/rights seulement; pas réémission."
+    },
+    {
+      "id": "IMT049",
+      "source": "V13",
+      "gesture_or_event": "Voir limite coût",
+      "target": "G12",
+      "class": "LOOKUP",
+      "guard": "Source du tarif et budget; pas de recharge."
+    },
+    {
+      "id": "IMT050",
+      "source": "V13",
+      "gesture_or_event": "Voir capacité",
+      "target": "G11",
+      "class": "LOOKUP",
+      "guard": "Indisponibilité connue ou UNKNOWN."
+    },
+    {
+      "id": "IMT051",
+      "source": "V13",
+      "gesture_or_event": "Continuer texte local en brouillon",
+      "target": "V12",
+      "class": "LOCAL",
+      "guard": "Si aucun droit actuel, brouillon neutre non lié, aucun contenu projet, aucun envoi; lier seulement après revalidation."
+    },
+    {
+      "id": "IMT052",
+      "source": "V13",
+      "gesture_or_event": "Quitter",
+      "target": "V14",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT053",
+      "source": "V14",
+      "gesture_or_event": "Confirmer quitter mode",
+      "target": "H01",
+      "class": "LOCAL",
+      "guard": "Arrêter capture/playback, retour route précédente autorisée si existante; aucun STOP mission implicite."
+    },
+    {
+      "id": "IMT054",
+      "source": "V14",
+      "gesture_or_event": "Annuler sortie",
+      "target": "V02",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT055",
+      "source": "V15",
+      "gesture_or_event": "Retour",
+      "target": "V02",
+      "class": "NAV",
+      "guard": "Droits révalidés ; navigation/lecture sans admission."
+    },
+    {
+      "id": "IMT056",
+      "source": "V15",
+      "gesture_or_event": "Choisir sans voix",
+      "target": "V12",
+      "class": "LOCAL",
+      "guard": "Modification locale consentie; pas de permission supplémentaire."
+    },
+    {
+      "id": "IMT057",
+      "source": "V15",
+      "gesture_or_event": "Capacité mains-libres future",
+      "target": "G11",
+      "class": "LOOKUP",
+      "guard": "Non disponible tant que non admise, pas d’écoute silencieuse."
+    },
+    {
+      "id": "IMT058",
+      "source": "V04",
+      "gesture_or_event": "Droit retiré",
+      "target": "A06",
+      "class": "EVENT",
+      "guard": "Stop capture, purge, aucun envoi."
+    },
+    {
+      "id": "IMT059",
+      "source": "V06",
+      "gesture_or_event": "Droit retiré",
+      "target": "A06",
+      "class": "EVENT",
+      "guard": "Purge brouillon et aperçu, aucun effet."
+    },
+    {
+      "id": "IMT060",
+      "source": "V07",
+      "gesture_or_event": "Droit retiré",
+      "target": "A06",
+      "class": "EVENT",
+      "guard": "Masquer et interdire nouvelle soumission; état serveur et effet distincts."
+    },
+    {
+      "id": "IMT061",
+      "source": "V09",
+      "gesture_or_event": "Droit retiré",
+      "target": "A06",
+      "class": "EVENT",
+      "guard": "Interrompre playback immédiatement, purger projection."
+    },
+    {
+      "id": "IMT062",
+      "source": "A08",
+      "gesture_or_event": "Tour antérieur en file ou traitement réellement observé",
+      "target": "V07",
+      "class": "LOOKUP",
+      "guard": "Même cid/tid; observation sous droit, jamais replay ou nouvelle admission."
+    },
+    {
+      "id": "IMT063",
+      "source": "A08",
+      "gesture_or_event": "Réponse originale antérieure vérifiée",
+      "target": "V08",
+      "class": "LOOKUP",
+      "guard": "Même reçu et hash sous droit; ne reprendre ni micro ni parole automatiquement."
+    },
+    {
+      "id": "IMT064",
+      "source": "A08",
+      "gesture_or_event": "ACK du tour antérieur inconnu",
+      "target": "C19",
+      "class": "LOOKUP",
+      "guard": "Réconcilier même tid en lecture, ne pas renvoyer."
+    },
+    {
+      "id": "IMT065",
+      "source": "A08",
+      "gesture_or_event": "Effet du tour antérieur inconnu",
+      "target": "C21",
+      "class": "LOOKUP",
+      "guard": "Lire preuve d’effet; pas de replay."
+    },
+    {
+      "id": "IMT066",
+      "source": "V07",
+      "gesture_or_event": "Arrêt déclaré du tour confirmé",
+      "target": "C22",
+      "class": "EVENT",
+      "guard": "État STOPPED attesté; quiescence et barrière distinctes."
+    }
+  ],
+  "universal_precedence": [
+    {
+      "priority": 1,
+      "event": "right_revoked_or_scope_invalid",
+      "from": "ALL_V_STATES",
+      "target": "A06",
+      "effects": "Stop mic/playback, cancel local ASR, purge local buffers and stale private projection. No send, no replay."
+    },
+    {
+      "priority": 2,
+      "event": "background_or_audio_interruption",
+      "from": "ALL_V_STATES",
+      "target": "V11",
+      "effects": "Stop mic/playback, purge non-submitted audio and draft as required. Retain neutral navigation and existing admission identity only; return via A08 readback."
+    },
+    {
+      "priority": 3,
+      "event": "offline_or_unconfirmed_capacity",
+      "from": "ALL_V_STATES",
+      "target": "V13",
+      "effects": "No new admission/automatic replay; hide unauthorised content. Preserve identity of submitted turn and read-only reconciliation. Local neutral draft only if rights not revalidated."
+    }
+  ],
+  "voice_contracts": [
+    {
+      "id": "VOICE_CAPABILITY",
+      "pm_objects": "MobileReadModel,ModelRoute,Budget,Qualification",
+      "fields": "asr_available,tts_available,mic_permission,local_only,retention_policy,data_classes_allowed,authorization,observed_at,limits",
+      "invariant": "Do not treat text candidat texte gratuit as ASR/TTS price/permission. No provider keys. Unsupported = no voice or explicit approved alternative."
+    },
+    {
+      "id": "VOICE_SESSION",
+      "pm_objects": "MobileReadModel,Request,Execution",
+      "fields": "ephemeral_session_id,conversation_id,project_id,right_revision,active_tid,capture_state,playback_state,ui_state,foreground,consent_mode,return_route_id",
+      "invariant": "Local ephemeral projection only; not a new conversation store, scheduler or entitlement. No recording in background."
+    },
+    {
+      "id": "VOICE_DRAFT",
+      "pm_objects": "Request,SourceRef,MobileReadModel",
+      "fields": "local_draft_id,cid,transcript,draft_state,asr_provenance,expires?,scope,explicit_submit",
+      "invariant": "Ephemeral buffer/transcript until user confirms. After confirmation use same request envelope and native original archive, no transcript auto-submission."
+    },
+    {
+      "id": "VOICE_PLAYBACK",
+      "pm_objects": "Receipt,MobileReadModel,ToolEffect",
+      "fields": "receipt_ref,answer_digest,playback_state,position?,tts_provenance,device_audio_route,interrupted,observed_at",
+      "invariant": "Playback from verified original only; pause/resume audio not mission STOP. TTS local if admitted, remote separate cap/destination; no new inference on replay."
+    }
+  ],
+  "checks": {
+    "all_new_states_reachable": true,
+    "unknown_targets": 0,
+    "duplicate_transitions": 0,
+    "no_network": true,
+    "no_audio_generated": true,
+    "no_build": true,
+    "no_qualification_claim": true
+  }
+}
