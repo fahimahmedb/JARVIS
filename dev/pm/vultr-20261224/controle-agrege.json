@@ -19,10 +19,14 @@
   "ui_transitions": 769,
   "ui_projection_contracts": 25,
   "ui_external_event_specs": 4,
-  "expert_domain_rows_exact_joined": 364,
+  "expert_domain_rows_exact_joined": 406,
   "expert_UI_rows_exact_joined": 628,
   "source_mentions_with_expert_disposition_not_closure": 576,
-  "owner_immersive_new_proposal_rows": 8,
+  "owner_immersive_proposed_requirements": 10,
+  "owner_immersive_PM_impacts_not_requirement_count": 8,
+  "immersive_proposed_total_SFD": 52,
+  "immersive_proposed_total_views": 200,
+  "immersive_proposed_total_transitions": 835,
   "owner_immersive_new_object_proposals": 3,
   "note": "Private origins, evidence and full requirement text are not published. Index uses proposed links, not aliases or new canonical rank. Neither design coverage nor branch count is qualification."
 }
