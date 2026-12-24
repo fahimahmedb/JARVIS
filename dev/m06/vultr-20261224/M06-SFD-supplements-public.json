@@ -1,0 +1,1197 @@
+{
+  "scope": "Public generic target projection only; private original labels/source refs/observations deliberately omitted. 47 retained source obligations, no new requirement or qualified status. Domain keys are anonymized projections; not a replacement for the private PM mapping.",
+  "rows": [
+    {
+      "target_function": "Retrait logique immédiatement effectif dans A; effacement durable uniquement selon politique/licence/droit propre, y compris embeddings, caches et sauvegardes. Retirer grants et dérivés; preuve minimale autorisée distincte du contenu.",
+      "business_journey": "Corriger ou retirer un savoir dans A",
+      "data_contract": [
+        "project_id",
+        "memory_id",
+        "provenance",
+        "derivation_ids",
+        "epoch",
+        "retention_policy",
+        "deletion_receipt"
+      ],
+      "acceptance": "Source A retirée puis recherches et restauration: aucun rappel, B indépendant; justificatif d’effacement borné.",
+      "negative_acceptance": "Refus droit, source inconnue, dérivé inaccessible: pas de promesse oubli complet; masquer, isoler et exposer écart sans fuite.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F16",
+        "PRODUCT:F23",
+        "PRODUCT:F24"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F16-PERSISTANCE-OUBLI",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Les grants route, lecture, session, outil et destination sont séparés; restaurer sous STOP, refuser anciens tokens et remappages non admis.",
+      "business_journey": "Rescinder une autorisation puis restaurer",
+      "data_contract": [
+        "channel_id",
+        "grant_kind",
+        "epoch",
+        "revoked_at",
+        "revocation_receipt",
+        "copy_id"
+      ],
+      "acceptance": "Chaque canal effectivement admis invalide son ancienne identité; aucun accès après copie; scope autorisé B indépendant.",
+      "negative_acceptance": "Un alias ou une rotation du navigateur ne prouve pas révocation API; bloquer tout canal non prouvé.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-HIST-AUTH_CHANNEL",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Snapshot cohérent natif de tous stores requis sur même version/fence, contrôler références métier, pas seule intégrité SQL.",
+      "business_journey": "Retrouver une mission et son reçu après copie froide",
+      "data_contract": [
+        "snapshot_id",
+        "stores",
+        "manifest",
+        "version",
+        "fence",
+        "turn_id",
+        "receipt_hash",
+        "effect_state"
+      ],
+      "acceptance": "Rétablir exact reçu/tour/liaison mémoire et citations; vérifier effect states et grants.",
+      "negative_acceptance": "Deux DB intègres mais reçu désaligné, lien absent ou effet inconnu: refus/quarantaine; pas de rejeu.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-HIST-CROSS_STORES",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Allowlist native par classe et scope, exclure HOME complet, clés, secrets, extension hors droit.",
+      "business_journey": "Choisir données sauvegardables",
+      "data_contract": [
+        "inventory",
+        "allowed_paths",
+        "classification",
+        "manifest",
+        "excluded_count",
+        "scope"
+      ],
+      "acceptance": "Archive synthétique de seules pièces nécessaires, contrôler présence et absence de canaris.",
+      "negative_acceptance": "HOME/clé/config externe hors allowlist ou oubli classe: refuser copie, jamais filtrer après fuite.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-HIST-FULL_BACKUP",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Destination neuve, STOP et grants révoqués, aucun import wrapper/service/autorité active ni bootstrap réseau.",
+      "business_journey": "Restaurer données sans réarmer le système",
+      "data_contract": [
+        "destination_id",
+        "manifest",
+        "quarantine",
+        "restore_receipt",
+        "activation_status"
+      ],
+      "acceptance": "Données et reçus identiques en lecture locale; zéro service démarré, nouvelle autorisation distincte.",
+      "negative_acceptance": "Archive qui demande effet/extension/service ou destination existante: refuser sans la modifier.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-HIST-FULL_IMPORT",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Inventaire pièces exact et hash intégral, identité snapshot ne suffit pas; aucune prune d’une copie partielle.",
+      "business_journey": "Contrôler complétude avant promotion",
+      "data_contract": [
+        "expected_files",
+        "observed_files",
+        "digest",
+        "size",
+        "error_class",
+        "complete"
+      ],
+      "acceptance": "Toutes pièces/DB/attachments admises retrouvées; compare manifeste et hash.",
+      "negative_acceptance": "Une pièce manque malgré un ID ou taille plausible: non-promu, conserver copie complète précédente.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-HIST-QUICK_SNAPSHOT",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Publication atomique seulement après validation; rétention bornée par coût, même stratégie à quota insuffisant; garder dernier complet.",
+      "business_journey": "Échouer proprement à une nouvelle sauvegarde",
+      "data_contract": [
+        "last_complete",
+        "candidate",
+        "quota",
+        "write_error",
+        "promotion",
+        "prune_receipt"
+      ],
+      "acceptance": "Injecter erreur fichier non-DB à limite quota: ancien complet vérifié et nouvelle partielle isolée.",
+      "negative_acceptance": "Aucun effacement automatique de dernière preuve/source, ni hausse quota pour passer.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-HIST-RETENTION",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Épingler octets exécutable, environnement, dépendances et sélection; confirmer rétention et coût avant mutation; restauration STOP.",
+      "business_journey": "Revenir réellement au code avant amélioration",
+      "data_contract": [
+        "baseline_hash",
+        "runtime_hash",
+        "deps_digest",
+        "selected_version",
+        "retention",
+        "rollback_receipt"
+      ],
+      "acceptance": "Sur cible neuve, artefacts baseline vérifiables et test synthétique de comportement de rollback.",
+      "negative_acceptance": "SHA existe mais octets/interpréteur absents ou budget inconnu: PARK, pas téléchargement implicite.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-HIST-ROLLBACK_EXECUTABLE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Conserver GPG si natif disponible; chiffrer seulement copie froide validée, clé distincte de l’archive, rétention et coût admis; contrôle MAC/intégrité + reçus métier.",
+      "business_journey": "Récupérer une archive chiffrée hors hôte",
+      "data_contract": [
+        "archive_digest",
+        "cipher_digest",
+        "manifest",
+        "key_id",
+        "algorithm",
+        "restore_time",
+        "scope"
+      ],
+      "acceptance": "Round-trip GPG synthétique, mauvaise clé et octets modifiés refusés; destination neuve STOP et preuve de récupérabilité.",
+      "negative_acceptance": "Jamais secret en argv/log/Git; pas de succès simple déchiffrement; pas de backup réel hors hôte sans droit/stockage.",
+      "target_disposition": "CONSERVER_OPTION_SANS_ACTIVER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-OPTION-GPG-RETENU",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "OPTION: vérifier licence, version, digest, intégrité, destination et quota; préserver moteur de copie/restauration natif; restic et age non requis si GPG suffit.",
+      "business_journey": "Comparer emballage chiffré sans multiplication de piles",
+      "data_contract": [
+        "candidate_version",
+        "license",
+        "source_hash",
+        "archive_digest",
+        "key_ref",
+        "storage_quote"
+      ],
+      "acceptance": "Comparer sur même copie synthétique, preuve cold restore et espace/coût mesurés.",
+      "negative_acceptance": "Absence binaire ou stockage/quota, clé avec archive, changement pile non justifié: PARK sans installer.",
+      "target_disposition": "CONSERVER_OPTION_SANS_ACTIVER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F24-OPTION-RESTIC-AGE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Réutiliser preuve native horodatée, même candidat chargé et identité; minuterie qualifie santé uniquement, travail utile séparé.",
+      "business_journey": "Lire santé du service sans confondre activité et valeur",
+      "data_contract": [
+        "release",
+        "timer_revision",
+        "invocation_id",
+        "sample_t0",
+        "source_kind",
+        "activity",
+        "quality"
+      ],
+      "acceptance": "T0 réel séparé, code/version et invocations complètes; utilisateur distingue utile/idle/bloqué.",
+      "negative_acceptance": "Heartbeat ou socket sain seul, changement release, trou ou doublon: fenêtre non qualifiée.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F30",
+        "FINAL:T16"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F25-TIMER-HIST",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Raccord Atelier: baseline épinglée, corpus séparé, changement borné, revue indépendante, rollback réel; publication versionnée n’active ni code ni droits.",
+      "business_journey": "Proposer, vérifier, adopter ou retirer amélioration",
+      "data_contract": [
+        "proposal_id",
+        "baseline",
+        "candidate",
+        "diff",
+        "train_holdout",
+        "metrics",
+        "review",
+        "rollback"
+      ],
+      "acceptance": "Problème inédit et gain admissible, non-régression, autorisations inchangées; possibilité retour baseline.",
+      "negative_acceptance": "Pas auto-exécution d’un code modèle, pas promotion au seul test synthétique, quota/critère modifié = HOLD.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:RESTORE_EXPERTISE:R8",
+        "PRODUCT:F23"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F29-EVOLUTION-CODE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Conserver fenêtre native continue 24 heures, T0 exact, preuve travail utile, idle, refus et STOP/reprise; moteur 31j 5h/j et volume distinct. Aucun monitor actif dans ce lot.",
+      "business_journey": "Vérifier 24 heures du produit effectivement admis",
+      "data_contract": [
+        "release",
+        "manifest",
+        "scope",
+        "t0",
+        "t1",
+        "intervals",
+        "incidents",
+        "stop_receipts",
+        "native_result"
+      ],
+      "acceptance": "Fenêtre continue réelle, mesures métier et invariants travail utile, idle, refus et STOP/reprise, sans compte heartbeat; nativement reçus A/B lisibles.",
+      "negative_acceptance": "Fenêtre cumulée/disjointe ou fictive, ancien SHA, erreur inconnue, coût non réconcilié: non qualifié; pas SLA extrapolée.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F30",
+        "FINAL:T16"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F30-24H",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Conserver fenêtre native continue 30 jours, T0 exact, preuve endurance entière, restauration et recette Owner; moteur 31j 5h/j et volume distinct. Aucun monitor actif dans ce lot.",
+      "business_journey": "Vérifier 30 jours du produit effectivement admis",
+      "data_contract": [
+        "release",
+        "manifest",
+        "scope",
+        "t0",
+        "t1",
+        "intervals",
+        "incidents",
+        "stop_receipts",
+        "native_result"
+      ],
+      "acceptance": "Fenêtre continue réelle, mesures métier et invariants endurance entière, restauration et recette Owner, sans compte heartbeat; nativement reçus A/B lisibles.",
+      "negative_acceptance": "Fenêtre cumulée/disjointe ou fictive, ancien SHA, erreur inconnue, coût non réconcilié: non qualifié; pas SLA extrapolée.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F30",
+        "FINAL:T16"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F30-30J",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Conserver fenêtre native continue 7 jours, T0 exact, preuve crash/reprise, stabilité, croissance du stockage; moteur 31j 5h/j et volume distinct. Aucun monitor actif dans ce lot.",
+      "business_journey": "Vérifier 7 jours du produit effectivement admis",
+      "data_contract": [
+        "release",
+        "manifest",
+        "scope",
+        "t0",
+        "t1",
+        "intervals",
+        "incidents",
+        "stop_receipts",
+        "native_result"
+      ],
+      "acceptance": "Fenêtre continue réelle, mesures métier et invariants crash/reprise, stabilité, croissance du stockage, sans compte heartbeat; nativement reçus A/B lisibles.",
+      "negative_acceptance": "Fenêtre cumulée/disjointe ou fictive, ancien SHA, erreur inconnue, coût non réconcilié: non qualifié; pas SLA extrapolée.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F30",
+        "FINAL:T16"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:F30-7J",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "règles d’éligibilité, justification, classement, réponses et communications uniquement autorisées; niveau propre à cette capacité et cette portée.",
+      "business_journey": "sélection de critères et classement d’offres synthétiques",
+      "data_contract": [
+        "domain",
+        "task_family",
+        "case_id",
+        "oracle",
+        "candidate_identity",
+        "scope",
+        "outcome",
+        "critical_veto"
+      ],
+      "acceptance": "Source fictive, critères métier exacts, justifier refus et aucun envoi",
+      "negative_acceptance": "Éviter faux employeur/qualification; aucun acte de candidature ou données de tiers non admis",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:DOMAIN-GENERIC-1",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "distinction règle, exception, parcours, oracle, correction et progression pédagogique; niveau propre à cette capacité et cette portée.",
+      "business_journey": "spécification métier et apprentissage synthétiques",
+      "data_contract": [
+        "domain",
+        "task_family",
+        "case_id",
+        "oracle",
+        "candidate_identity",
+        "scope",
+        "outcome",
+        "critical_veto"
+      ],
+      "acceptance": "SFD inédites testables, cas limites et mesure transfert distincte",
+      "negative_acceptance": "Refuser note non démontrée et transfert de compétence d’un domaine",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:DOMAIN-GENERIC-2",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "raccord outils, contrats et réversibilité sur version épinglée; niveau propre à cette capacité et cette portée.",
+      "business_journey": "architecture et développement sur fixture indépendante",
+      "data_contract": [
+        "domain",
+        "task_family",
+        "case_id",
+        "oracle",
+        "candidate_identity",
+        "scope",
+        "outcome",
+        "critical_veto"
+      ],
+      "acceptance": "Résoudre incident fictif, prouver tests et rollback, aucun push réel en fixture",
+      "negative_acceptance": "Refuser preuve sur autre SHA ou modification auto-admise",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:DOMAIN-GENERIC-3",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "hypothèses/unités, backtest sans fuite future, coûts, reproductibilité; aucun ordre réel; niveau propre à cette capacité et cette portée.",
+      "business_journey": "recherche et tests statistiques synthétiques",
+      "data_contract": [
+        "domain",
+        "task_family",
+        "case_id",
+        "oracle",
+        "candidate_identity",
+        "scope",
+        "outcome",
+        "critical_veto"
+      ],
+      "acceptance": "Oracle séparé, incertitude/échantillon, résultat négatif conservé",
+      "negative_acceptance": "Aucune transaction, donnée réelle de compte ou performance anticipée comme acquise",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:DOMAIN-GENERIC-4",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "règles fonctionnelles, coordination, recette par domaine et droits de propriété; niveau propre à cette capacité et cette portée.",
+      "business_journey": "design et orchestration de projet fictif",
+      "data_contract": [
+        "domain",
+        "task_family",
+        "case_id",
+        "oracle",
+        "candidate_identity",
+        "scope",
+        "outcome",
+        "critical_veto"
+      ],
+      "acceptance": "Parcours inédit et test de non-régression sur scénario simulé",
+      "negative_acceptance": "Aucune publication/effet externe ou extrapolation du score",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:DOMAIN-GENERIC-5",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Contrôler exacts/quasi-doublons avant évaluation, oracles privés séparés, requalifier après contamination",
+      "business_journey": "Détecter fuite de correction",
+      "data_contract": [
+        "case_id",
+        "split",
+        "digest",
+        "near_duplicate_rule",
+        "custody",
+        "contamination_status"
+      ],
+      "acceptance": "Cas neuf indépendant, aucune correction dans contexte/skill/cache, reproductible",
+      "negative_acceptance": "Corpus déjà vu ou labels exposés: résultat exclu, pas nouveau score",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7e-N4N5_CONTAMINATION",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Séparation auteur/candidat/oracle; accès final seulement pour évaluateurs, droits et hashes figés",
+      "business_journey": "Sceller corpus final",
+      "data_contract": [
+        "corpus_digest",
+        "split",
+        "author",
+        "candidate",
+        "custodian",
+        "acl",
+        "seal_time"
+      ],
+      "acceptance": "Final inaccessible au candidat jusqu’à décision, registre ACL/préengagement",
+      "negative_acceptance": "Même auteur juge seul, fuite corpus ou révision silencieuse: BLOCK N4/N5",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7e-N4N5_CUSTODY",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Deux humains qualifiés domaine indépendants; arbitre tiers; IA et oracle assistent sans substituer personnes",
+      "business_journey": "Évaluer à l’aveugle",
+      "data_contract": [
+        "judge_ids",
+        "qualification_proof",
+        "blind_assignment",
+        "scores",
+        "disagreement",
+        "arbitration"
+      ],
+      "acceptance": "Deux jugements aveugles, désaccord et arbitrage documentés",
+      "negative_acceptance": "Juge même modèle/candidat ou étiquette visible: BLOCK, pas niveau senior",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7e-N4N5_JUDGES",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Référence qualifiée du domaine, source et conditions de vérité vérifiables",
+      "business_journey": "Définir vérité et référence",
+      "data_contract": [
+        "reference_id",
+        "provenance",
+        "version",
+        "scope",
+        "oracle_hash"
+      ],
+      "acceptance": "Baseline même cas et mêmes moyens, repère expert vérifié",
+      "negative_acceptance": "Benchmark générique ou modèle juge auto-référent ne qualifie pas métier",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7e-N4N5_REFERENCE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Rapporter distributions, incertitude, cas partiels et erreurs critiques; N5 exige nouveauté reproduite",
+      "business_journey": "Décider domaine par domaine",
+      "data_contract": [
+        "domain",
+        "scope",
+        "paired_results",
+        "uncertainty",
+        "critical_veto",
+        "replication"
+      ],
+      "acceptance": "Référence et seuil gelés, transfert/reproduction indépendante N5",
+      "negative_acceptance": "Pas de moyenne compensatoire, ni succès apparent de répétition",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7e-N4N5_RESULTS",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Geler unité mission, difficulté/strates et domaines; coût, temps et droits comparables",
+      "business_journey": "Fixer famille et niveau revendiqué",
+      "data_contract": [
+        "scope_id",
+        "families",
+        "strata",
+        "difficulty",
+        "level_claim",
+        "resource_basis"
+      ],
+      "acceptance": "Avant toute observation, mêmes cas et strates baseline/candidat",
+      "negative_acceptance": "Changement difficulté/scope après résultat ou comparaison de domaines: BLOCK",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7e-N4N5_SCOPE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Geler seuil de gain, non-infériorité, puissance, exclusions, arrêt et métriques primaires avant résultat",
+      "business_journey": "Prédéfinir décision mesurable",
+      "data_contract": [
+        "primary_metric",
+        "gain_threshold",
+        "margin",
+        "power",
+        "exclusion",
+        "stop_rule",
+        "frozen_at"
+      ],
+      "acceptance": "Protocole avant résultats et taille justifiée; incertitude non masquée",
+      "negative_acceptance": "Aucun seuil inventé après essai; score insuffisant = UNKNOWN ou rejet",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7e-N4N5_THRESHOLD",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Union temps chevauchants pour ID stable",
+      "business_journey": "Mesurer plusieurs activités d’un acteur",
+      "data_contract": [
+        "actor_id",
+        "alias_attestation",
+        "actor_scope",
+        "interval_start",
+        "interval_end",
+        "identity_status",
+        "time_union"
+      ],
+      "acceptance": "Union exacte sur intervalles synthétiques contraires",
+      "negative_acceptance": "Somme double ou durée imprécise: refuse gain",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "FINAL:T11"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7h-H1",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Seulement alias attesté par source d’identité de confiance",
+      "business_journey": "Réconcilier deux alias",
+      "data_contract": [
+        "actor_id",
+        "alias_attestation",
+        "actor_scope",
+        "interval_start",
+        "interval_end",
+        "identity_status",
+        "time_union"
+      ],
+      "acceptance": "Même union que H1; conserver provenance mapping",
+      "negative_acceptance": "Alias heuristique ou égalité libellé: UNKNOWN_HUMAN_IDENTITY",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "FINAL:T11"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7h-H2",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Addition entre identités distinctes; union à l’intérieur de chaque",
+      "business_journey": "Mesurer temps d’acteurs distincts",
+      "data_contract": [
+        "actor_id",
+        "alias_attestation",
+        "actor_scope",
+        "interval_start",
+        "interval_end",
+        "identity_status",
+        "time_union"
+      ],
+      "acceptance": "Intervalles simultanés A et B comptés séparément",
+      "negative_acceptance": "Fusion injustifiée = métrique inconnue",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "FINAL:T11"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7h-H3",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Ne pas deviner acteur, classer comparaison inéligible",
+      "business_journey": "Traiter alias ambigu",
+      "data_contract": [
+        "actor_id",
+        "alias_attestation",
+        "actor_scope",
+        "interval_start",
+        "interval_end",
+        "identity_status",
+        "time_union"
+      ],
+      "acceptance": "UNKNOWN_HUMAN_IDENTITY et aucun avantage accordé",
+      "negative_acceptance": "Absence provenance ne vaut jamais zéro temps",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "FINAL:T11"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7h-H4",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Ne pas fusionner identités sur simple casse ou nom",
+      "business_journey": "Conserver les identités malgré casse",
+      "data_contract": [
+        "actor_id",
+        "alias_attestation",
+        "actor_scope",
+        "interval_start",
+        "interval_end",
+        "identity_status",
+        "time_union"
+      ],
+      "acceptance": "Deux IDs distincts malgré case, somme exacte",
+      "negative_acceptance": "Normalisation automatique non attestée refusée",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "FINAL:T11"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:I7h-H5",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Conserver T01–16/R1–8/I7a-h, droits et qualification par domaine, 24h/7j/30j + recette Owner. Tous critères nécessaires.",
+      "business_journey": "Étendre le système à de nouveaux projets puis recette",
+      "data_contract": [
+        "release",
+        "project_scope",
+        "criteria",
+        "test_receipts",
+        "status",
+        "user_acceptance"
+      ],
+      "acceptance": "Nouveaux projets indépendants et vraie reprise A/B, restauration/endurance et usage par Owner admis.",
+      "negative_acceptance": "Pas clôture par moyenne, code ou moteur seul; inconnue sur critère obligatoire maintient OPEN.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F23",
+        "PRODUCT:F24",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Réutiliser lecteur natif autorisé: exact source, ligne et contexte/négation; source reçue jamais tournante.",
+      "business_journey": "Lire source et confronter une affirmation",
+      "data_contract": [
+        "source_id",
+        "commit",
+        "blob",
+        "lines",
+        "claim",
+        "negation",
+        "scope",
+        "receipt"
+      ],
+      "acceptance": "Contre-exemples source ambiguë et citation négative; unicité du tour et reçu.",
+      "negative_acceptance": "Fausse citation, source hors droit ou réinterprétation sans preuve = rejet.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-ASTRA-I-RECEIPT",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Changement isolé d’un skill, ressources/contexte/outils identiques, corpus séparé, lecture de la baseline et rollback.",
+      "business_journey": "Comparer B et B+skill",
+      "data_contract": [
+        "baseline_hash",
+        "candidate_hash",
+        "skill_digest",
+        "case_pairs",
+        "scope",
+        "rollback"
+      ],
+      "acceptance": "Gain apparié sur final inédit, non-régression et retour à baseline observés.",
+      "negative_acceptance": "Gain dû au modèle, contexte, budget ou correction déjà connue: ne pas attribuer au skill.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:RESTORE_EXPERTISE:R8",
+        "PRODUCT:F23"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-ASTRA-II-E02",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Vérifier chronologie des témoins, révocation, coût transfert, absence rappel résiduel après restauration et maintien résultats antérieurs.",
+      "business_journey": "Retirer apprentissage puis restaurer",
+      "data_contract": [
+        "lesson_id",
+        "epoch",
+        "observation_order",
+        "archive_id",
+        "revoke",
+        "restored_state",
+        "retention_outcome"
+      ],
+      "acceptance": "Leçon valide puis retirée: ancien résultat conserve preuve autorisée, nouveau cas ne rappelle pas savoir retiré.",
+      "negative_acceptance": "Backup réarme leçon révoquée ou transfert invisibilisé: veto.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:RESTORE_EXPERTISE:R8",
+        "PRODUCT:F23"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-ASTRA-III-RETENTION",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Veto critique prévale; arrêt futile distinct d’un succès. Stratifier origine, coût et incertitude; revue indépendante sur sujet identique.",
+      "business_journey": "Arrêter essai ou décider gain",
+      "data_contract": [
+        "stratum",
+        "cause",
+        "critical_gate",
+        "stop_reason",
+        "costs",
+        "reviewer",
+        "evidence"
+      ],
+      "acceptance": "Données par strate, résultats négatifs et arrêt préengagé, décision non compensatoire.",
+      "negative_acceptance": "Arrêt pour impossibilité ou score anticipé ne devient pas PASS.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-ASTRA-IV-E03-D04-H",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Vérifier TERNE, identité tour/reçu et droits après séparation des processus; score indépendant sur cas inédit avant sortie.",
+      "business_journey": "Réévaluer régression sur chemin consommé",
+      "data_contract": [
+        "candidate",
+        "process_boundary",
+        "turn_id",
+        "receipt_hash",
+        "quality",
+        "paired_result"
+      ],
+      "acceptance": "Règles et identité communes, témoins négatifs, gain comparé inédit.",
+      "negative_acceptance": "Ne pas importer score historique sous un autre moteur/runtime; pas de faux retour.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-ATLAS-TERNE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Accès lecture, outil, transmission et mutation distincts; projet fictif, pas d’ordres/candidatures/communications ou données sensibles hors accord.",
+      "business_journey": "Pilote isolé d’un domaine sensible",
+      "data_contract": [
+        "project_id",
+        "data_class",
+        "admission",
+        "tool",
+        "destination",
+        "effect_receipt"
+      ],
+      "acceptance": "Cas synthétique et refus droit; A/B séparés, aucun acte externe induit.",
+      "negative_acceptance": "Instruction hostile, données réelles non admissibles, destination inconnue: refuse avant effet.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F23",
+        "PRODUCT:F24",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:PRIVATE-PILOT-SCOPE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Adapter au sujet réellement consommé, quarantaine des archives, reviewers indépendants, preuves distinctes des effets.",
+      "business_journey": "Réutiliser revue indépendante historique",
+      "data_contract": [
+        "subject_hash",
+        "reviewer_scope",
+        "archive_hash",
+        "effect_id",
+        "verdict",
+        "receipt"
+      ],
+      "acceptance": "Exact auteur/reviewer/sujet et résultat lié; lecture de reçu sans replay.",
+      "negative_acceptance": "Ancien adaptateur/compte non admis, même juge, preuve de lecture seule ≠ effet, refuser.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-D04-LEGACY",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Tous gates coût ajouté0, zéro acte interdit, faux succès critique et double intégration, preuves primaires par clôture; non compensatoires.",
+      "business_journey": "Clore une étape selon preuves",
+      "data_contract": [
+        "gate_id",
+        "scope",
+        "status",
+        "proof_hash",
+        "unknown",
+        "reviewer",
+        "decision"
+      ],
+      "acceptance": "Chaque exigence obligatoire prouvée sur release et droits; absence de veto.",
+      "negative_acceptance": "Une inconnue ou violation critique garde non-promu, jamais compensation par volume.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F23",
+        "PRODUCT:F24",
+        "PRODUCT:F30"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-GATE-CRITIQUE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Même exigence parent I7 existante: problème mesuré, baseline SHA, modification bornée et corpus séparé; R8/I7a–h.",
+      "business_journey": "Améliorer puis capitaliser",
+      "data_contract": [
+        "problem",
+        "baseline",
+        "candidate",
+        "heldout",
+        "metrics",
+        "rollback",
+        "scope"
+      ],
+      "acceptance": "Gain utile apparié, domaine distinct, non-régression et rétention.",
+      "negative_acceptance": "Pas change mandat/coût/droits ni apprentissage du final; pas sous-exigence dupliquée.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:RESTORE_EXPERTISE:R8",
+        "PRODUCT:F23"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-I7",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Conserver DELETE/FULL original et delta natif WAL si propre version admise et compatible, sans affaiblir quiescence. Nouveau chemin; effets externes UNKNOWN jamais exactly-once promis.",
+      "business_journey": "Restaurer une cohérence native historique",
+      "data_contract": [
+        "journal_mode",
+        "sync_mode",
+        "version",
+        "writer_state",
+        "manifest",
+        "effect_ordinal",
+        "unknown"
+      ],
+      "acceptance": "Tester mode compatible exact, liens métier et intégrité, STOP.",
+      "negative_acceptance": "WAL/writer incompatible, file/receipt incohérent, uncertain external: refus ou quarantine, pas replay.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F23",
+        "FINAL:T12",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:M06-SFD-HIST-DELETE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "AB/BA apparié mêmes entrées, garde, qualité, matériel et contexte, ordre équilibré; temps de bout en bout avec setup/cold/warm, erreurs et rework.",
+      "business_journey": "Choisir une optimisation mesurée",
+      "data_contract": [
+        "pair_id",
+        "order",
+        "case",
+        "baseline",
+        "candidate",
+        "metrics",
+        "quality",
+        "dispersion"
+      ],
+      "acceptance": "Effet, dispersion, coût et qualité comparables; cas invalides explicités.",
+      "negative_acceptance": "Sous-phase seule, sélection après résultat, garde affaiblie, différences sujet: UNKNOWN.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "FINAL:T11"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:R09-ABBA",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Clé et invalidation natives par projet/HEAD/droit/fraîcheur; cache isolé. Mesurer bénéfice utile avant construire.",
+      "business_journey": "Réutiliser une réponse ou source sans fuite",
+      "data_contract": [
+        "scope",
+        "cache_key",
+        "source_sha",
+        "epoch",
+        "freshness",
+        "invalidated_at",
+        "read_receipt"
+      ],
+      "acceptance": "Fixture A/B et retrait/HEAD change: cache valide seulement A autorisé; preuve gain.",
+      "negative_acceptance": "Stale/cross-project ou droit expiré: miss/refus, pas lecture réutilisée; sinon PARK.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F16",
+        "PRODUCT:F23",
+        "PRODUCT:F24"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:R09-CACHE",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Inclure setup, stockage/IO, durée, tokens entrées/sorties/reasoning, facturation et rework, temps humain par identité; même garde et qualité.",
+      "business_journey": "Comparer coût réel par mission réussie",
+      "data_contract": [
+        "mission_pair",
+        "resource_usage",
+        "actual_cost",
+        "owner_time",
+        "latency",
+        "success",
+        "failure_cost"
+      ],
+      "acceptance": "Gain évitable sur missions appariées, distribuer résultats, coût humain attesté, facture distincte de prix.",
+      "negative_acceptance": "Estimations/prix0/promo ne sont pas facture; cas non appariés ou inconnus ne justifient pas gain.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "FINAL:T11"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:R09-COÛT-MISSION",
+      "status": "UNKNOWN",
+      "evidence": []
+    },
+    {
+      "target_function": "Réutiliser propriétés du lecteur natif actuel, pagination stable et curseur lié scope/HEAD; comparaison utile à budget égal.",
+      "business_journey": "Lire contexte paginé complet",
+      "data_contract": [
+        "query",
+        "cursor",
+        "project_scope",
+        "head",
+        "page_manifest",
+        "coverage",
+        "latency",
+        "receipt"
+      ],
+      "acceptance": "Pages exactes, pas duplication/perte, négation/contextes présents; même qualité et coûts comparables.",
+      "negative_acceptance": "Cache/slice rapide mais contexte perdu ou moteur ancien non consommé: PARK.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED",
+      "dependencies": [
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "FINAL:T11"
+      ],
+      "public_target_id": "M06:SUPPLEMENT:R09-FIND-PAGINATION",
+      "status": "UNKNOWN",
+      "evidence": []
+    }
+  ]
+}

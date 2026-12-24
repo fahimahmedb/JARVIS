@@ -1,0 +1,19 @@
+# Recette indépendante — mode immersif JARVIS
+Statut : conception et oracle synthétique, hors application. La conception iOS et son implémentation restent au titulaire M05; M03 demeure l'autorité native d'admission/lecture. Aucun microphone, média, transcription, TTS, réseau ou modèle réel sollicité.
+
+| Besoin | Parcours et garde | Condition de recette future |
+|---|---|---|
+| Accès vocal spontané, animé et visible | Depuis Conversation, entrer en mode immersif; aucune capture automatique. Action volontaire, permission OS autorisée, droit courant, foreground et signal de capture visible. | Refus OS ou retour app: pas de capture ni message, état honnête; permission réaccordée ne relance rien. |
+| Capture et texte | Capture volontaire; traitement local seulement dans l'oracle, transcription modifiable et validation d'envoi distincte. Sans droit externe, pas de transmission audio, ASR/TTS tiers, rétention ou copie. | Observer véritable début/fin capture, suppression du draft lors de retrait, zéro octet audio exporté non admis. |
+| Une seule mission entre texte/vocal | Vérifier projet/epoch, classification, destination, route et plafond free-only; utiliser le même tour natif, identifiant stable et reçu. La voix ne donne aucun droit d'outil. | Un tour et une tentative uniques; ACK perdu = UNKNOWN puis GET/relecture autorisée, pas nouveau POST. Résultat identique appareil A/B. |
+| Réponse vocale et animation | Pas de texte/média annoncé comme résultat avant le reçu natif vérifié. Animation dérivée uniquement de phase observée; local TTS sur contenu vérifié et admis. | Absence de reçu, hors réseau, état UNKNOWN, refus et attente visibles; pas de faux pourcentage ni transcription inventée. |
+| Interruption/STOP | Arrêter effectivement la lecture est distinct d'un STOP projet avec reçu; protection et droits du travail natif indépendants de TTS. | Couper la lecture immédiatement selon mesure physique future, conserver la mission et son reçu; STOP explicitement autorisé stoppe les nouvelles admissions. |
+| Reprise et retrait | Masquer contenu, couper capture/lecture et éliminer draft au background, révocation ou perte réseau. Revalider scope puis **relire reçu frais** avant réaffichage/lecture; pas de rejeu. | Même tour après reconnexion et aucun double effet; ancien epoch ou projet incompatible = refus; projet B indépendant. |
+| Confidentialité/coût | Pas d'egress média implicite, journaux minimisés, pas de copie des données privées dans Git ni contexte distant; aucun achat/fallback payant automatique. | Vérifier droits iOS, OS/egress, classifications, coûts et cadence; autorisation distincte pour tout fournisseur externe. |
+
+Rattachement fonctionnel à F20/F21/F22/F23/F25/F30, INT07, T01/T04/T10/T13/T14/T15/T16 et contrats de Conversation, Admission, Reçu, Droits, Budget, Reprise, App. Nouvelles exigences OWNER du mode immersif ne remplacent pas critères d'origine. Ne pas traiter une simulation de geste comme preuve physique iPhone.
+
+## Oracle de recette
+`voice_recette_oracle.py` est une spécification exécutable de transitions, pas un composant d'enregistrement. Ses fixtures contiennent seulement des identifiants fictifs et des digests de texte fictif. Le test `python -B test_voice_recette_oracle.py` valide 15 cas, dont 4 800 transitions pseudo-aléatoires déterministes et 7 états mutés invalides. Transitions acceptées/refusées testent le modèle d'état, pas une capacité réelle d'iOS. Pour la future recette, injecter **observations réelles et reçus** aux frontières M05/M03, relever permissions iOS, latences touch et audio, condition de réseau et événement de garde, sans réinterpréter un témoin synthétique comme intégration.
+
+Niveau actuel: TESTED_ISOLATED (oracle seulement); APP_INTEGRATED, PHYSICAL_AND_PRIVACY, ENGINE_LIVE restent UNKNOWN. Aucune fonction ASR/TTS réelle installée; technologie locale et capacité sur appareil doivent être qualifiées séparément.

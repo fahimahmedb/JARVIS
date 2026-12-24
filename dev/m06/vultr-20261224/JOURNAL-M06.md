@@ -30,3 +30,15 @@ Contre-épreuve reproduite sur clone du raccord natif : la restauration froide d
 - Reste F24 : chiffrement, sauvegarde hors hôte réelle, restauration sur cible froide et reprise conforme aux droits après activation distincte. Aucun effet de production.
 
 Skills du lot : agentique@3, catalogue 225 complet, refs development/testing/evidence-validation/security/delivery; capacités C01/C04/C05/C07.
+
+## Lot 3 — compléments SFD, mode vocal, réemploi des preuves
+
+47 compléments M06 adaptés sur clés originales, parent I7 rattaché à sa ligne existante. 78 références primaires, 77 plages validées et une plage historique hors borne conservée comme écart; aucun fait source ni critère d'origine écrasé. Le reçu privé conserve l'intégralité exacte, la projection publique retire références/observations privées et anonymise clés de domaines; elle n'est pas la matrice PM ni une qualification. Cible UNKNOWN. 
+
+Recette indépendante du mode immersif : voir VOICE-RECETTE-M06.md, oracle/test stdlib 15/15, 4 800 transitions déterministes et 7 mutations invalides. Aucun audio, microphone, interface physique ou modèle réellement appelé. Voix/texte restent sur même admission/reçu natifs, TTS local distinct du STOP, revalidation et relecture fraîches après reprise. 
+
+Étude des options OSS : OSS-M06-OPTIONS.md. Préférer enveloppe existante; le raccord GPG de la copie froide a rencontré rc2 gpg-agent, aucun résultat chiffré acquis et aucune installation. Conserver cette contre-épreuve. 
+
+Raccord commun v3 consommateur: manifeste épinglé, 92/92 octets/modes, 39/39 pins auteurs, zéro entrée supplémentaire ou lien. Le patch F24 et les cinq contre-exemples natifs réparés repassent 5/5 chacun sur copie isolée exacte. L'ancien témoin volontairement conçu pour reproduire le faux succès F24 échoue désormais au refus prévu. Cela prouve consommation en DEV isolé seulement; ne pas en déduire déploiement, recette réelle iOS, preuve hors hôte, endurance, qualification finale ou disponibilité contractuelle. 
+
+Skills : agentique@3, catalogue complet 225, business-analysis/testing/development/evidence-validation/security/deep-research/delivery/zero-cost; C01/C02/C04/C05/C07. Aucun effet réel.
