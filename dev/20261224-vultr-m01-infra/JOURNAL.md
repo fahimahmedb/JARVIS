@@ -19,3 +19,15 @@ Un seul consommateur natif détenu par son auteur. Qualification de l'interface 
 - SFD publique prospective P01–P08/V01–V10; documents historiques privés inchangés. Aucun audio, STT/TTS ni service activé.
 - Reproduction : `python3 -B test_platform_package.py` et `python3 -B test_voice_infra_contract.py`. Un build public s'effectue dans un nouveau fichier choisi; la vérification requiert des pins obtenus indépendamment et ne permet pas l'activation.
 - Le code de transport reste le lot1; aucune nouvelle dépendance. Le paquet n'est pas un déploiement ni une preuve ARM. Le stockage de sauvegarde, la reprise, l'autorité native et la disponibilité restent à qualifier. Aucun appel fournisseur.
+
+## Rectification voix issue de la revue consommateur
+- Un changement d'écran, une fermeture, une révocation ou une interruption locale arrête audio/lecture uniquement et détache le tour sans envoyer de STOP natif. L'effet admis peut continuer.
+- Un STOP ciblé est une action séparée, explicite, seulement si la route possède une qualification effective. Aucune présomption de terminaison distante.
+- Reçu vérifié : lecture prête uniquement, geste ou préférence explicite de session avant demande TTS, état SPEAKING réservé au véritable événement de lecture.
+- 20 tests voix hors ligne désormais, remplace le verdict 18 précédents; pas de runtime vocal.
+
+## Lot 3 — staging pin-based et réutilisation ciblée
+- `release_stage.py` vérifie les pins source fournis par auteurs, refuse inventaire non épinglé, supporte chemins imbriqués; lecture de l'archive UNE fois, vérifie les mêmes octets que ceux matérialisés. Nouveau répertoire privé, aucun écrasement, marqueur NOT_ACTIVATED final. Limite: OS propriétaire et absence d'adversaire même UID restent prérequis, pas d'activation, aucun service.
+- 16 tests isolés, dont pin altéré, path conflict, lien, duplicate, destination existante, archive lue une fois. Le répertoire partagé est refusé.
+- `OSS-SCREENING.md`: priorité aux composants natifs et existants, 4 projets libres avec versions et commit/licences observés, risques de sécurité et licence, recette proposée; aucune dépendance/import tiers ajouté. La restauration reste propriété du même consommateur natif et de son auteur historique, pas de second mécanisme concurrent.
+- La correction voix porte les tests du composant à 20, bilan M01 direct 36+14+20+16=86 hors ligne, pas de double comptage avec tests consommateurs.

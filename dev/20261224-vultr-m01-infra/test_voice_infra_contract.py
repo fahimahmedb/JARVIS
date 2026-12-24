@@ -37,22 +37,25 @@ class Tests(unittest.TestCase):
         with self.assertRaises(Refuse):s.native_receipt(turn_id="other",receipt_sha256=R,terminal="VERIFIED",rights_current=True)
     def test_tts_and_animation(self):
         s=VoiceSession(policy());turn(s);s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H)
-        self.assertEqual(s.native_receipt(turn_id="t1",receipt_sha256=R,terminal="VERIFIED",rights_current=True)["status"],"REQUEST_LOCAL_TTS")
+        self.assertEqual(s.native_receipt(turn_id="t1",receipt_sha256=R,terminal="VERIFIED",rights_current=True)["status"],"PLAYBACK_READY_ONLY")
         self.assertEqual(s.view()["animation_state"],"PLAYBACK_READY")
+        with self.assertRaises(Refuse):s.playback_started(receipt_sha256=R)
+        with self.assertRaises(Refuse):s.request_playback(receipt_sha256=R,user_gesture=False)
+        self.assertEqual(s.request_playback(receipt_sha256=R,user_gesture=True)["status"],"REQUEST_LOCAL_TTS")
         self.assertEqual(s.playback_started(receipt_sha256=R)["state"],"SPEAKING");self.assertEqual(s.playback_ended()["state"],"VOICE_READY")
     def test_tts_text_fallback(self):
         s=VoiceSession(policy(local_tts_qualified=False));turn(s);s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H)
         self.assertEqual(s.native_receipt(turn_id="t1",receipt_sha256=R,terminal="VERIFIED",rights_current=True)["status"],"READBACK_TEXT_ONLY")
     def test_interrupt_unknown(self):
         s=VoiceSession(policy());turn(s);s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H);a=s.interrupt()
-        self.assertEqual(a["native_cancel_request"],"t1");self.assertIsNone(a["remote_effect_cancelled"]);self.assertFalse(a["new_native_call"])
+        self.assertIsNone(a["native_cancel_request"]);self.assertEqual(s.state,"WAITING_NATIVE");self.assertIsNone(a["remote_effect_cancelled"]);self.assertFalse(a["new_native_call"])
         with self.assertRaises(Refuse):s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H)
         self.assertEqual(s.native_receipt(turn_id="t1",receipt_sha256=R,terminal="UNKNOWN",rights_current=True)["status"],"UNKNOWN")
     def test_close_cleans(self):
         s=VoiceSession(policy());s.open();s.start_capture(user_gesture=True);s.capture_metadata(bytes_count=128,millis=100);r=s.close()
         self.assertTrue(r["erase_volatile_buffer"]);self.assertTrue(r["stop_capture"]);self.assertEqual(s.view()["buffer_bytes"],0);self.assertEqual(s.state,"CLOSED")
     def test_revocation(self):
-        s=VoiceSession(policy());turn(s);s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H);r=s.policy_revoked();self.assertTrue(r["global_policy_revoked"]);self.assertEqual(r["native_cancel_request"],"t1")
+        s=VoiceSession(policy());turn(s);s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H);r=s.policy_revoked();self.assertTrue(r["global_policy_revoked"]);self.assertIsNone(r["native_cancel_request"]);self.assertEqual(s.state,"DETACHED")
     def test_confirm_exact_edited_draft(self):
         s=VoiceSession(policy());turn(s)
         s.review_transcript(transcript_sha256=R,classification="PRIVATE")
@@ -67,9 +70,23 @@ class Tests(unittest.TestCase):
         s.interrupt();self.assertEqual(s.state,"STOPPED")
     def test_close_revoke_no_stale_open(self):
         s=VoiceSession(policy());turn(s);s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H)
-        s.close();r=s.native_receipt(turn_id="t1",receipt_sha256=R,terminal="VERIFIED",rights_current=True)
+        c=s.close();self.assertIsNone(c["native_cancel_request"]);self.assertTrue(c["mission_continues_if_admitted"]);r=s.native_receipt(turn_id="t1",receipt_sha256=R,terminal="VERIFIED",rights_current=True)
         self.assertEqual(s.state,"CLOSED");self.assertNotIn("receipt_sha256",r)
         with self.assertRaises(Refuse):s.open()
+    def test_targeted_stop_only_explicit_and_qualified(self):
+        for qual in (False,True):
+            s=VoiceSession(policy(native_targeted_stop_qualified=qual));turn(s);s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H)
+            with self.assertRaises(Refuse):s.request_native_cancel(turn_id="t1",user_gesture=False)
+            if not qual:
+                with self.assertRaises(Refuse):s.request_native_cancel(turn_id="t1",user_gesture=True)
+            else:
+                x=s.request_native_cancel(turn_id="t1",user_gesture=True);self.assertEqual(x["native_cancel_request"],"t1");self.assertIsNone(x["remote_effect_cancelled"])
+                self.assertEqual(s.state,"WAITING_CANCEL")
+                with self.assertRaises(Refuse):s.request_native_cancel(turn_id="t1",user_gesture=True)
+    def test_session_authorized_autoplay(self):
+        s=VoiceSession(policy(auto_play_authorized=True));turn(s);s.handoff_turn(turn_id="t1",route="LOCAL",user_confirmed=True,approved_transcript_sha256=H)
+        self.assertEqual(s.native_receipt(turn_id="t1",receipt_sha256=R,terminal="VERIFIED",rights_current=True)["status"],"PLAYBACK_READY_ONLY")
+        self.assertEqual(s.request_playback(receipt_sha256=R,user_gesture=False)["status"],"REQUEST_LOCAL_TTS")
     def test_no_cost_or_resource_no_mic(self):
         self.assertEqual(VoiceSession(policy(zero_cost_verified=False)).open()["mode"],"TEXT");self.assertEqual(VoiceSession(policy(resources_available=False)).open()["mode"],"TEXT")
     def test_reduced_motion(self):

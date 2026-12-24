@@ -21,9 +21,9 @@ Le produit garde une entrée texte. Les interfaces locales audio font l'objet d'
 - V03 : STT/TTS locaux à qualifier selon matériel/langue; pas de fournisseur implicite, d'activation payante ou d'audio synthétisé par le prototype.
 - V04 : brouillon transcrit éditable; consentement explicite au digest exact avant handoff; classification publique/synthétique seule possible pour une voie extérieure admise séparément.
 - V05 : une proposition de tour au registre natif; la reconnaissance vocale n'est ni autorité ni validation de l'effet externe.
-- V06 : résultat vérifié lié au tour et droits actuels; playback local si qualifié, sinon texte.
-- V07 : interruption locale, demande d'annulation distincte; UNKNOWN n'est pas succès ni autorisation de rejouer.
-- V08 : capture/lecture arrêtée à révocation ou fermeture; reçu tardif ne réactive pas la session. Nouvelle session = nouvelle preuve politique.
+- V06 : résultat vérifié lié au tour et droits actuels; playback prêt seulement si qualifié, puis geste ou préférence de session explicite, sinon texte.
+- V07 : interruption locale, ne jamais annuler par fermeture/révocation; demande de STOP ciblé distincte et qualifiée, avec geste; UNKNOWN n'est pas succès ni autorisation de rejouer.
+- V08 : capture/lecture arrêtée à révocation ou fermeture; tour natif admis détaché continue, reçu tardif ne réactive pas la session. Nouvelle session = nouvelle preuve politique.
 - V09 : animation dérivée de l'état réel; réduction du mouvement statique.
 - V10 : pas d'écoute de fond ni activation automatique, mémoire durable conservée par le registre natif, hors audio.
 

@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 ROOT=Path(__file__).resolve().parent
 LIMIT=64*1024*1024
 MAIN_COMMIT="f133dc777404acd6ca827fddc4e7d1a28b7bf9ef"
-SOURCES=("vultr_transport.py","vultr_protocol.py","bounded_worker.py","vultr_wire_worker.py","test_vultr_transport.py","platform_package.py","test_platform_package.py","voice_infra_contract.py","test_voice_infra_contract.py","SFD-PLATEFORME-PUBLIQUE.md","JOURNAL.md","TESTS.txt")
+SOURCES=("vultr_transport.py","vultr_protocol.py","bounded_worker.py","vultr_wire_worker.py","test_vultr_transport.py","platform_package.py","test_platform_package.py","voice_infra_contract.py","test_voice_infra_contract.py","SFD-PLATEFORME-PUBLIQUE.md","OSS-SCREENING.md","release_stage.py","test_release_stage.py","JOURNAL.md","TESTS.txt")
 class Block(RuntimeError):pass
 def need(ok,why):
     if not ok:raise Block(why)
