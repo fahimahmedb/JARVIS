@@ -1,0 +1,164 @@
+{
+  "schemas": {
+    "ADVICE_SCHEMA": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "maximum": 4,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "line_ids": {
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 144,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "basis_ids": {
+                "items": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "maxItems": 24,
+                "type": "array"
+              },
+              "next_check": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "tradeoff": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "tradeoff",
+              "basis_ids",
+              "next_check"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "type": "array"
+        },
+        "recommendation": {
+          "type": "string"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "line_ids",
+        "unknowns",
+        "risks",
+        "recommendation",
+        "options",
+        "choice"
+      ],
+      "type": "object"
+    },
+    "MAX_READ_LINES": 80,
+    "MAX_TOOL_CALLS": 6,
+    "STEP_SCHEMA": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "tree",
+            "search",
+            "read",
+            "finalize",
+            "abstain"
+          ],
+          "type": "string"
+        },
+        "max_lines": {
+          "maximum": 80,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "type": "string"
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "start_line": {
+          "maximum": 50000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "path",
+        "prefix",
+        "query",
+        "start_line",
+        "max_lines",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "SYNTHESIS_SCHEMA": {
+      "additionalProperties": false,
+      "properties": {
+        "line_ids": {
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 144,
+          "type": "array"
+        },
+        "recommendation": {
+          "type": "string"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "line_ids",
+        "unknowns",
+        "risks",
+        "recommendation"
+      ],
+      "type": "object"
+    }
+  },
+  "source_sha256": "86f248c7d81db862457f8d3ed99b5a11c5339aac376d775bda29dd2548c2fc6e"
+}
