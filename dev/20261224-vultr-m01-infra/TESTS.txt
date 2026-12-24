@@ -1,0 +1,41 @@
+test_bool_index_strict (__main__.Tests.test_bool_index_strict) ... ok
+test_cache_bool (__main__.Tests.test_cache_bool) ... ok
+test_cache_null_strict (__main__.Tests.test_cache_null_strict) ... ok
+test_cancel_before (__main__.Tests.test_cancel_before) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_duplicate_json (__main__.Tests.test_duplicate_json) ... ok
+test_effort_unqualified (__main__.Tests.test_effort_unqualified) ... ok
+test_egress_denied (__main__.Tests.test_egress_denied) ... ok
+test_eof (__main__.Tests.test_eof) ... ok
+test_external_activity_before (__main__.Tests.test_external_activity_before) ... ok
+test_forbidden_tool (__main__.Tests.test_forbidden_tool) ... ok
+test_history_forged (__main__.Tests.test_history_forged) ... ok
+test_input_bound (__main__.Tests.test_input_bound) ... ok
+test_key_fd (__main__.Tests.test_key_fd) ... ok
+test_lease (__main__.Tests.test_lease) ... ok
+test_live_disabled (__main__.Tests.test_live_disabled) ... ok
+test_mark_error_unknown (__main__.Tests.test_mark_error_unknown) ... ok
+test_missing_cache (__main__.Tests.test_missing_cache) ... ok
+test_native_concurrency (__main__.Tests.test_native_concurrency) ... ok
+test_nominal (__main__.Tests.test_nominal) ... ok
+test_normalize_synthetic_canonical (__main__.Tests.test_normalize_synthetic_canonical) ... ok
+test_output_over (__main__.Tests.test_output_over) ... ok
+test_paid_option_denied (__main__.Tests.test_paid_option_denied) ... ok
+test_price (__main__.Tests.test_price) ... ok
+test_quota (__main__.Tests.test_quota) ... ok
+test_second_new_attempt_baseline (__main__.Tests.test_second_new_attempt_baseline) ... ok
+test_settle_error_unknown (__main__.Tests.test_settle_error_unknown) ... ok
+test_stop (__main__.Tests.test_stop) ... ok
+test_stream_after_finish (__main__.Tests.test_stream_after_finish) ... ok
+test_timeout_unknown (__main__.Tests.test_timeout_unknown) ... ok
+test_tool_history (__main__.Tests.test_tool_history) ... ok
+test_truncate_known (__main__.Tests.test_truncate_known) ... ok
+test_usage_drift (__main__.Tests.test_usage_drift) ... ok
+test_usage_missing_aux_strict (__main__.Tests.test_usage_missing_aux_strict) ... ok
+test_worker_deadline_and_nominal (__main__.Tests.test_worker_deadline_and_nominal) ... ok
+test_wrong_model (__main__.Tests.test_wrong_model) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.279s
+
+OK
