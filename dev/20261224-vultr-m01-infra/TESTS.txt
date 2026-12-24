@@ -36,6 +36,48 @@ test_worker_deadline_and_nominal (__main__.Tests.test_worker_deadline_and_nomina
 test_wrong_model (__main__.Tests.test_wrong_model) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 0.279s
+Ran 36 tests in 0.254s
+
+OK
+test_archive_tamper (__main__.Tests.test_archive_tamper) ... ok
+test_bad_root_mode (__main__.Tests.test_bad_root_mode) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_independent_pins (__main__.Tests.test_independent_pins) ... ok
+test_manifest_tamper (__main__.Tests.test_manifest_tamper) ... ok
+test_plan_block (__main__.Tests.test_plan_block) ... ok
+test_plan_ready_stage_not_active (__main__.Tests.test_plan_ready_stage_not_active) ... ok
+test_private_stage (__main__.Tests.test_private_stage) ... ok
+test_repeatable (__main__.Tests.test_repeatable) ... ok
+test_stage_outside (__main__.Tests.test_stage_outside) ... ok
+test_status (__main__.Tests.test_status) ... ok
+test_symlink (__main__.Tests.test_symlink) ... ok
+test_traversal (__main__.Tests.test_traversal) ... ok
+test_unmanifested (__main__.Tests.test_unmanifested) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.014s
+
+OK
+test_buffer_bound (__main__.Tests.test_buffer_bound) ... ok
+test_close_cleans (__main__.Tests.test_close_cleans) ... ok
+test_close_revoke_no_stale_open (__main__.Tests.test_close_revoke_no_stale_open) ... ok
+test_confirm_exact_edited_draft (__main__.Tests.test_confirm_exact_edited_draft) ... ok
+test_denied_mic_text (__main__.Tests.test_denied_mic_text) ... ok
+test_external_not_admitted (__main__.Tests.test_external_not_admitted) ... ok
+test_foreground_and_gesture (__main__.Tests.test_foreground_and_gesture) ... ok
+test_interrupt_unknown (__main__.Tests.test_interrupt_unknown) ... ok
+test_native_one (__main__.Tests.test_native_one) ... ok
+test_no_cost_or_resource_no_mic (__main__.Tests.test_no_cost_or_resource_no_mic) ... ok
+test_no_external_private (__main__.Tests.test_no_external_private) ... ok
+test_raw_not_ingested (__main__.Tests.test_raw_not_ingested) ... ok
+test_reduced_motion (__main__.Tests.test_reduced_motion) ... ok
+test_revocation (__main__.Tests.test_revocation) ... ok
+test_revoke_late_receipt_never_reopens (__main__.Tests.test_revoke_late_receipt_never_reopens) ... ok
+test_tts_and_animation (__main__.Tests.test_tts_and_animation) ... ok
+test_tts_text_fallback (__main__.Tests.test_tts_text_fallback) ... ok
+test_unknown_egress_denied (__main__.Tests.test_unknown_egress_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.001s
 
 OK

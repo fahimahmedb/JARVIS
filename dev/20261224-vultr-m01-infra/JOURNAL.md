@@ -12,3 +12,10 @@ Branch: dev/20261224-vultr-m01-infra ; base main f133dc777404acd6ca827fddc4e7d1a
 
 ## Prochain raccord
 Un seul consommateur natif détenu par son auteur. Qualification de l'interface et recette réelle exigent preuves/autorisation propres. Le paquet plateforme et SFD public expurgé suivront sur cette branche. Les preuves historiques privées restent conservées séparément.
+
+## Lot 2 — staging et contrat vocal (isolé)
+- Plateforme: paquet déterministe, deux pins indépendants, limité en taille et à des membres ordinaires, plan de ressources, status séparé de l'activation, staging neuf et privé; 14 tests hors ligne.
+- Voix: contrat metadata seulement, entrée volontaire visible, buffer borné, classification avant handoff, approbation explicite du brouillon édité par digest, local-first, lecture textuelle dégradée, annulation locale vs effet distant UNKNOWN, fermeture/révocation et mouvement réduit; 18 tests hors ligne.
+- SFD publique prospective P01–P08/V01–V10; documents historiques privés inchangés. Aucun audio, STT/TTS ni service activé.
+- Reproduction : `python3 -B test_platform_package.py` et `python3 -B test_voice_infra_contract.py`. Un build public s'effectue dans un nouveau fichier choisi; la vérification requiert des pins obtenus indépendamment et ne permet pas l'activation.
+- Le code de transport reste le lot1; aucune nouvelle dépendance. Le paquet n'est pas un déploiement ni une preuve ARM. Le stockage de sauvegarde, la reprise, l'autorité native et la disponibilité restent à qualifier. Aucun appel fournisseur.
