@@ -5,3 +5,5 @@
 3. Développement isolé: schémas stricts, outils/citations bornés, compaction sans perte et métriques, oracles finance/BA exacts; enveloppes futures à comparer et qualification indépendante préservée.
 4. Recette DEV: 38 tests (27 composants + 11 extension), 12 cas fictifs préflight uniquement, un contrôle déterministe 180 lignes, vérification statique des schémas P0. Ni réseau, ni compte, ni appel modèle, ni modification du service livré.
 5. Le travail de preuve d'usage réel, l'activation d'un fournisseur, la qualification d'endurance et l'intégration/déploiement sont hors de ce commit. Les données/fixtures sont synthétiques; les éléments privés n'ont pas été publiés.
+
+6. Complément de conception mode vocal: VOC01–10, contrats M02/M04↔M03/M05, projection UI et garde brouillon/confirmation/interruption sans nouvelle autorité, 10 tests DEV, cumul 48. Aucune capture, synthèse vocale, inférence ou activation fournisseur. La recette voice iPhone demeure distincte.
