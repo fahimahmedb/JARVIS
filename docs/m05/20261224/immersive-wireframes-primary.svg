@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1255" viewBox="0 0 1440 1255">
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="45" y="46" font-family="Arial" font-size="28" fill="#222">JARVIS iOS · filaire neutre · mode immersif proposé</text>
+<text x="45" y="80" font-family="Arial" font-size="17" fill="#444">Données fictives, aucune palette ni design validés. Animation décrite par les états, pas jouée.</text>
+<rect x="42" y="120" width="304" height="498" rx="28" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="64" y="155" font-family="Arial" font-size="15" fill="#222">9:41</text>
+<text x="64" y="188" font-family="Arial" font-size="20" fill="#111">Accueil</text>
+<rect x="59" y="225" width="125" height="76" rx="13" fill="#eee" stroke="#aaa"/>
+<text x="121.5" y="268" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Conversations</text>
+<rect x="197" y="225" width="125" height="76" rx="13" fill="#eee" stroke="#aaa"/>
+<text x="259.5" y="268" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Projets</text>
+<rect x="59" y="317" width="125" height="76" rx="13" fill="#eee" stroke="#aaa"/>
+<text x="121.5" y="360" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Atelier</text>
+<rect x="197" y="317" width="125" height="76" rx="13" fill="#eee" stroke="#aaa"/>
+<text x="259.5" y="360" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Profil</text>
+<rect x="66" y="430" width="256" height="55" rx="28" fill="#ddd" stroke="#777"/>
+<text x="194.0" y="463" text-anchor="middle" font-family="Arial" font-size="16" fill="#222">JARVIS · immersion</text>
+<line x1="148" y1="598" x2="240" y2="598" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="392" y="120" width="304" height="498" rx="28" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="414" y="155" font-family="Arial" font-size="15" fill="#222">9:41</text>
+<text x="414" y="188" font-family="Arial" font-size="20" fill="#111">V02 · Prêt</text>
+<circle cx="544.0" cy="322" r="80" fill="#f1f1f1" stroke="#999" stroke-width="2"/>
+<circle cx="544.0" cy="322" r="56" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="0,8"/>
+<text x="544.0" y="327" text-anchor="middle" font-family="Arial" font-size="17" fill="#222">JARVIS</text>
+<text x="544.0" y="440" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">Micro désactivé</text>
+<rect x="418" y="472" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="544.0" y="496" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Parler</text>
+<rect x="418" y="515" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="544.0" y="539" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Écrire</text>
+<rect x="418" y="558" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="544.0" y="582" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Quitter</text>
+<line x1="498" y1="598" x2="590" y2="598" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="742" y="120" width="304" height="498" rx="28" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="764" y="155" font-family="Arial" font-size="15" fill="#222">9:41</text>
+<text x="764" y="188" font-family="Arial" font-size="20" fill="#111">V04 · Écoute</text>
+<circle cx="894.0" cy="322" r="80" fill="#f1f1f1" stroke="#999" stroke-width="2"/>
+<circle cx="894.0" cy="322" r="56" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="18,8"/>
+<text x="894.0" y="327" text-anchor="middle" font-family="Arial" font-size="17" fill="#222">JARVIS</text>
+<text x="894.0" y="440" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">Micro actif, premier plan</text>
+<rect x="768" y="472" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="894.0" y="496" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Terminer</text>
+<rect x="768" y="515" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="894.0" y="539" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Annuler</text>
+<line x1="848" y1="598" x2="940" y2="598" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="1092" y="120" width="304" height="498" rx="28" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="1114" y="155" font-family="Arial" font-size="15" fill="#222">9:41</text>
+<text x="1114" y="188" font-family="Arial" font-size="20" fill="#111">V06 · Brouillon</text>
+<circle cx="1244.0" cy="322" r="80" fill="#f1f1f1" stroke="#999" stroke-width="2"/>
+<circle cx="1244.0" cy="322" r="56" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="0,8"/>
+<text x="1244.0" y="327" text-anchor="middle" font-family="Arial" font-size="17" fill="#222">JARVIS</text>
+<text x="1244.0" y="440" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">Transcription à relire</text>
+<rect x="1118" y="472" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="1244.0" y="496" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Corriger</text>
+<rect x="1118" y="515" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="1244.0" y="539" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Envoyer</text>
+<line x1="1198" y1="598" x2="1290" y2="598" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="42" y="670" width="304" height="498" rx="28" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="64" y="705" font-family="Arial" font-size="15" fill="#222">9:41</text>
+<text x="64" y="738" font-family="Arial" font-size="20" fill="#111">V07 · Traitement</text>
+<circle cx="194.0" cy="872" r="80" fill="#f1f1f1" stroke="#999" stroke-width="2"/>
+<circle cx="194.0" cy="872" r="56" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="0,8"/>
+<text x="194.0" y="877" text-anchor="middle" font-family="Arial" font-size="17" fill="#222">JARVIS</text>
+<text x="194.0" y="990" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">État serveur observé</text>
+<rect x="68" y="1022" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="194.0" y="1046" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Quitter</text>
+<rect x="68" y="1065" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="194.0" y="1089" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">STOP global…</text>
+<line x1="148" y1="1148" x2="240" y2="1148" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="392" y="670" width="304" height="498" rx="28" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="414" y="705" font-family="Arial" font-size="15" fill="#222">9:41</text>
+<text x="414" y="738" font-family="Arial" font-size="20" fill="#111">V09 · Parle</text>
+<circle cx="544.0" cy="872" r="80" fill="#f1f1f1" stroke="#999" stroke-width="2"/>
+<circle cx="544.0" cy="872" r="56" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="18,8"/>
+<text x="544.0" y="877" text-anchor="middle" font-family="Arial" font-size="17" fill="#222">JARVIS</text>
+<text x="544.0" y="990" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">Lecture du résultat original</text>
+<rect x="418" y="1022" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="544.0" y="1046" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Arrêter la parole</text>
+<rect x="418" y="1065" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="544.0" y="1089" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Texte</text>
+<line x1="498" y1="1148" x2="590" y2="1148" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="742" y="670" width="304" height="498" rx="28" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="764" y="705" font-family="Arial" font-size="15" fill="#222">9:41</text>
+<text x="764" y="738" font-family="Arial" font-size="20" fill="#111">V10 · Interrompu</text>
+<circle cx="894.0" cy="872" r="80" fill="#f1f1f1" stroke="#999" stroke-width="2"/>
+<circle cx="894.0" cy="872" r="56" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="0,8"/>
+<text x="894.0" y="877" text-anchor="middle" font-family="Arial" font-size="17" fill="#222">JARVIS</text>
+<text x="894.0" y="990" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">Lecture seule interrompue</text>
+<rect x="768" y="1022" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="894.0" y="1046" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Reprendre</text>
+<rect x="768" y="1065" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="894.0" y="1089" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Nouveau tour</text>
+<line x1="848" y1="1148" x2="940" y2="1148" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="1092" y="670" width="304" height="498" rx="28" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="1114" y="705" font-family="Arial" font-size="15" fill="#222">9:41</text>
+<text x="1114" y="738" font-family="Arial" font-size="20" fill="#111">V13 · Hors ligne</text>
+<circle cx="1244.0" cy="872" r="80" fill="#f1f1f1" stroke="#999" stroke-width="2"/>
+<circle cx="1244.0" cy="872" r="56" fill="none" stroke="#444" stroke-width="3" stroke-dasharray="0,8"/>
+<text x="1244.0" y="877" text-anchor="middle" font-family="Arial" font-size="17" fill="#222">JARVIS</text>
+<text x="1244.0" y="990" text-anchor="middle" font-family="Arial" font-size="14" fill="#333">Aucun nouvel envoi</text>
+<rect x="1118" y="1022" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="1244.0" y="1046" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Vérifier</text>
+<rect x="1118" y="1065" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="1244.0" y="1089" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Écrire</text>
+<rect x="1118" y="1108" width="252" height="38" rx="17" fill="#eee" stroke="#bbb"/>
+<text x="1244.0" y="1132" text-anchor="middle" font-family="Arial" font-size="14" fill="#222">Quitter</text>
+<line x1="1198" y1="1148" x2="1290" y2="1148" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+</svg>
