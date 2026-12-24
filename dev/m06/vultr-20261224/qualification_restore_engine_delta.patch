@@ -1,0 +1,71 @@
+--- a/deploy/conversation/qualification_restore.py
++++ b/deploy/conversation/qualification_restore.py
+@@ -189,6 +189,40 @@
+             "revoked_lessons":sum(bool(r["active"]) for r in lessons.values()),
+             "revoked_trials":sum(r["status"] in ("live","ready") for r in trials.values())}
+ 
++def revoke_remote_engine_authority(db):
++    """Preserve evidence, never resurrect provider grants/account admission.
++    Called only on a fresh stopped cold-copy destination, never active source.
++    Legacy profiles without any engine schema remain supported.
++    """
++    expected={"engine_grants","engine_turns","engine_accounts","engine_effects"}
++    tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
++    columns={r[1] for r in db.execute("PRAGMA table_info(turns)")}
++    present=expected & tables
++    if not present and "engine_mode" not in columns:
++        return {"archived_engine_effects":0,"unknown_engine_effects":0,"revoked_engine_grants":0,"quarantined_engine_accounts":0}
++    require(present==expected and "engine_mode" in columns,"incomplete remote engine schema")
++    import engine_boundary as engines
++    # Every native turn retains its immutable engine selection; missing bindings
++    # cannot be treated as local fallback after a restore.
++    for row in db.execute("SELECT tid,status FROM turns"):
++        try:engines.mode(db,row["tid"])
++        except engines.EngineRefusal as exc:raise ValueError("archived engine route mismatch") from None
++    require(not db.execute("SELECT 1 FROM engine_turns e LEFT JOIN turns t ON t.tid=e.tid WHERE t.tid IS NULL LIMIT 1").fetchone(),"orphan engine turn")
++    require(not db.execute("SELECT 1 FROM engine_effects e LEFT JOIN engine_turns t ON t.tid=e.tid LEFT JOIN engine_accounts a ON a.scope=e.account_scope WHERE t.tid IS NULL OR a.scope IS NULL LIMIT 1").fetchone(),"orphan engine effect")
++    require(not db.execute("SELECT 1 FROM engine_effects WHERE state NOT IN ('ABORTED','RECEIVED','UNKNOWN') LIMIT 1").fetchone(),"unresolved active engine effect; preserve original profile")
++    # UNKNOWN evidence is retained (no retry), account always quarantined until
++    # fresh independently authorized reconciliation. Do not rewrite receipts.
++    n=db.execute("SELECT count(*) FROM engine_effects").fetchone()[0]
++    u=db.execute("SELECT count(*) FROM engine_effects WHERE state='UNKNOWN'").fetchone()[0]
++    g=db.execute("SELECT count(*) FROM engine_grants WHERE revoked=0").fetchone()[0]
++    a=db.execute("SELECT count(*) FROM engine_accounts").fetchone()[0]
++    db.execute("UPDATE engine_grants SET revoked=1")
++    db.execute("UPDATE engine_accounts SET quarantined=1")
++    require(not db.execute("SELECT 1 FROM engine_grants WHERE revoked<>1 OR revoked IS NULL LIMIT 1").fetchone(),"active engine grant retained")
++    require(not db.execute("SELECT 1 FROM engine_accounts WHERE quarantined<>1 OR quarantined IS NULL LIMIT 1").fetchone(),"provider account admission retained")
++    return {"archived_engine_effects":n,"unknown_engine_effects":u,"revoked_engine_grants":g,"quarantined_engine_accounts":a}
++
++
+ def rehearse(source_home, output_home):
+     import chat, workshop, skill_ops
+     src=Path(source_home).resolve(strict=True); out=Path(output_home).absolute()
+@@ -258,6 +292,7 @@
+             with contextlib.closing(sqlite3.connect(stage/'control.db')) as d:
+                 d.row_factory=sqlite3.Row;d.execute('PRAGMA secure_delete=ON')
+                 experience=verify_experience_snapshot(d,stage)
++                remote_engine=revoke_remote_engine_authority(d)
+                 for table in ('clients','tickets','project_reads'):d.execute('DELETE FROM '+table)
+                 # Native revocation retires both live and ready trials and appends the existing change event.
+                 workshop.revoke(d)
+@@ -280,6 +315,10 @@
+                                 and receipt['citations']==[dict(number=n,**names[n-1]) for n in numbers],
+                                 'archived document/citation mismatch')
+                         chat.verify_turn_continuity(row,receipt,u,a)
++                        if 'engine_mode' in row.keys():
++                            import engine_boundary as engines
++                            try:engines.verify(d,row['tid'],receipt)
++                            except engines.EngineRefusal as exc:raise ValueError('archived engine receipt mismatch') from None
+                 for table in ('clients','tickets','project_reads','releases'):
+                     require(not d.execute('SELECT 1 FROM '+table+' LIMIT 1').fetchone(),'authority remained in copy')
+                 require(not d.execute('SELECT 1 FROM lessons WHERE active=1 LIMIT 1').fetchone(),'active lesson retained')
+@@ -288,7 +327,7 @@
+             with contextlib.closing(sqlite3.connect(stage/'p0_store.db')) as d:
+                 d.execute('UPDATE control SET stopped=1');d.commit()
+             require(not out.exists(),'output appeared during copy');stage.rename(out)
+-            return {'state':'COLD_COPY_VERIFIED_NOT_ACTIVATED','archived_turns':len(rows),'projects':len(projects),'stores':3,'restored_grants':0,'stop':True,'seconds':round(time.monotonic()-t,3),**experience}
++            return {'state':'COLD_COPY_VERIFIED_NOT_ACTIVATED','archived_turns':len(rows),'projects':len(projects),'stores':3,'restored_grants':0,'stop':True,'seconds':round(time.monotonic()-t,3),**experience,**remote_engine}
+     finally:os.umask(oldmask)
+ if __name__=='__main__':
+     p=argparse.ArgumentParser(description=__doc__);p.add_argument('source_home',type=Path);p.add_argument('new_output_home',type=Path);a=p.parse_args()
