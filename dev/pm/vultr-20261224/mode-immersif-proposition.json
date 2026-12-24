@@ -1,0 +1,279 @@
+{
+  "status": "NEW_OWNER_REQUEST_RELAYED_BY_PARENT; DESIGN_PROPOSAL_NOT_IMPLEMENTED",
+  "preservation": "Ne remplace ni les 628 lignes historiques, ni les 44 SFD S00–S43 ni F20–F22. Nouveaux IDs Owner séparés; les numéros S44+ et les maquettes sont l'affaire M05 à harmoniser. Le mode conversation écrite/gestion multiprojet reste utilisable comme avant.",
+  "objects": {
+    "VoiceSession": {
+      "fields": [
+        "voice_session_id",
+        "conversation_id",
+        "project_scope",
+        "device_id",
+        "current_right_revision",
+        "microphone_permission",
+        "playback_allowed",
+        "session_state",
+        "created_at",
+        "retention_policy_revision"
+      ],
+      "rules": "Autorité serveur et autorisation micro OS indépendantes. Pas de micro continu ou arrière-plan implicite ; aucune capture avant consentement. Pas de secret/payload audio dans logs. Session locale ne crée pas une admission."
+    },
+    "SpeechTurn": {
+      "fields": [
+        "voice_session_id",
+        "segment_id",
+        "transcript_state",
+        "draft_digest",
+        "voice_activity",
+        "confirmed_content_digest",
+        "request_id_if_admitted",
+        "receipt_ref_if_settled",
+        "speech_playback_state"
+      ],
+      "rules": "Audio brut non exporté/conservé par défaut; transcription brouillon jusqu'à règle d'émission admise. Toute émission réelle reçoit le Request natif idempotent; interruption audio, arrêt d'écoute et annulation mission sont distincts. Aucune reprise d'envoi UNKNOWN."
+    },
+    "VisualState": {
+      "fields": [
+        "scope_revision",
+        "authoritative_session_state",
+        "authoritative_task_status",
+        "observed_at",
+        "freshness",
+        "model_route_status",
+        "available_actions",
+        "animation_semantic"
+      ],
+      "rules": "Animation corroborée seulement par états/événements réels disponibles. État inconnu, dormant, attente, refus et moteur indisponible visibles. Pas de fausse animation de traitement ni chaîne de pensée exposée; rendu local ne crée pas requête."
+    }
+  },
+  "rows": [
+    {
+      "source_id": "OWNER:IMMERSIVE:01",
+      "owner": "M05",
+      "consumers": [
+        "M03",
+        "M01",
+        "M06"
+      ],
+      "target": "Expérience JARVIS immersive dédiée, accessible spontanément et distincte de la gestion des projets, sans casser la navigation historique. Placement et variante graphique à concevoir avec M05 puis Owner.",
+      "journey": "Depuis l'accueil ou un espace autorisé, ouvrir directement le mode. Revenir aux quatre espaces existants. Séparer lancement à froid et retour app, revalider droits.",
+      "rules": "Pas de suppression des quatre espaces historiques ; aucune émission au simple affichage, aucune attente réseau cachée. Un mode conversation actuel/autorisé clairement identifié.",
+      "data": [
+        "MobileReadModel",
+        "VoiceSession"
+      ],
+      "exceptions": "App non connectée, droits expirés, moteur fort absent : vue honnête et actions admissibles, ne pas inventer disponibilité.",
+      "accept_positive": "Sur design puis iPhone physique, ouvrir le mode distinct, revenir aux quatre espaces, reprendre dernière session seulement si droit frais; zéro nouvelle admission au simple rendu.",
+      "accept_negative": "Droit révoqué ou mode non admis : aucune capture/lecture privée/POST, pas de réouverture automatique d'une conversation périmée.",
+      "depends": [
+        "PRODUCT:F20",
+        "PRODUCT:F02",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "source_id": "OWNER:IMMERSIVE:02",
+      "owner": "M05",
+      "consumers": [
+        "M01",
+        "M02",
+        "M03",
+        "M06"
+      ],
+      "target": "Conversation vocale bidirectionnelle : utilisateur parle, JARVIS reçoit une transcription ou dialogue selon la règle d'émission validée, répond par audio optionnel et texte conservé.",
+      "journey": "Action explicite d'entrée audio → OS consent → capture bornée → STT admissible → transcription révisable ou session spontanée explicitement armée → une admission native → réponse → TTS autorisée.",
+      "rules": "Pas de route STT/TTS déterminée sans étude/licence/ressources/droits. Pas de micro permanent ; aucun nouveau provider par défaut ; sous-titres ou texte alternatif. Distinguer dictée, voix interactive et vrai full-duplex non démontré.",
+      "data": [
+        "VoiceSession",
+        "SpeechTurn",
+        "Request",
+        "Receipt"
+      ],
+      "exceptions": "Permission refusée, audio mal compris, silence/bruit ou STT/TTS indisponible : passer texte sans émission involontaire; si moteur fort indisponible, état explicite et pas de réponse faible présentée comme équivalente.",
+      "accept_positive": "Après autorisation et choix, iPhone parle et écoute une réponse, texte et reçu identiques au même tour native, confirmation ciblée pour ambiguïté matérielle.",
+      "accept_negative": "Aucun fichier audio brut, secret ou payload non admis exporté; bouton d'arrêt et retrait OS coupent capture; interruption réseau ne rejoue pas le tour.",
+      "depends": [
+        "PRODUCT:F22",
+        "PRODUCT:F02",
+        "PRODUCT:F04",
+        "PRODUCT:F05",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "source_id": "OWNER:IMMERSIVE:03",
+      "owner": "M05",
+      "consumers": [
+        "M03",
+        "M02",
+        "M06"
+      ],
+      "target": "Interaction naturelle, interruption de parole, reprise et possibilité d'arrêter la mission sans confusion.",
+      "journey": "Pendant réponse écouter audio ou interrompre la lecture. Selon intention, arrêter seulement playback, ou formuler nouvelle demande, ou STOP/annulation explicitement autorisée du job natif.",
+      "rules": "Barge-in/stop audio ne vaut pas STOP mission. Événement lecture seule distinct de commande à effet. Si réponse en cours, ne pas multiplier deux admissions. Aucun auto-submit sur faux réveil.",
+      "data": [
+        "SpeechTurn",
+        "Execution",
+        "Request",
+        "Receipt"
+      ],
+      "exceptions": "Interruption côté client, reconnexion, requête précédente inconnue : conserver état et reçu si disponible; pas de duplicate, clarification si interruption ambiguë.",
+      "accept_positive": "Trois gestes distingués sur iPhone, reprise même conversation et résultat, arrêt audio immédiat mesuré, STOP natif réel si demandé et autorisé.",
+      "accept_negative": "Interrompre son ne supprime pas reçu ni n'autorise nouvel appel; STOP invalide les baux applicables sans effacer historique, pas de resoumission UNKNOWN.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F20",
+        "PRODUCT:F22",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "source_id": "OWNER:IMMERSIVE:04",
+      "owner": "M05",
+      "consumers": [
+        "M03",
+        "M01",
+        "M06"
+      ],
+      "target": "Écran immersif animé et lisible : état d'écoute, transcription, attente, résultat/parole, interruption, erreur, retrait et indisponibilité clairement distingués.",
+      "journey": "Projeter des événements natifs ou état micro local vers animation discrète et mode texte ; les couleurs/mouvement et accessibilité restent à valider avec Owner.",
+      "rules": "Animation n'est pas preuve d'intelligence ni progrès métier; zéro chaîne de pensée, aucun pourcentage fictif; source et fraîcheur de l'état visibles ou mode inconnu. Attention aux préférences d'accessibilité et réduction mouvement.",
+      "data": [
+        "VisualState",
+        "MobileReadModel",
+        "VoiceSession"
+      ],
+      "exceptions": "État backend retardé ou déconnecté : afficher attente/inconnu, animation neutre. Réduction mouvement : information utile reste perceptible.",
+      "accept_positive": "Maquettes couvrent états nominal, attente, refus et panne; même information en mode allégé. Animation réagit à état réellement observé (pas boucle simulant activité).",
+      "accept_negative": "Aucun faux progrès, modèle dispo ou effet achevé déduit d'un timer; pas de capture induite par animation.",
+      "depends": [
+        "PRODUCT:F20",
+        "PRODUCT:F25",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "source_id": "OWNER:IMMERSIVE:05",
+      "owner": "M03",
+      "consumers": [
+        "M05",
+        "M02",
+        "M06",
+        "M01"
+      ],
+      "target": "Continuité conversationnelle voix/texte sur même orchestrateur et reçu durable, accès spontané n'impose pas nouvel état ou proxy d'effets.",
+      "journey": "Session immersive rejoint conversation autorisée; transcription émise une fois par Request ; résultat/texte et preuve relus sur autre appareil sous droits frais.",
+      "rules": "Même queue/ledger et idempotency, une identité de demande. Mémoire de voix locale optionnelle et séparée du canon; playback ne recalcule pas l'avis. Pas de six flux imposés.",
+      "data": [
+        "VoiceSession",
+        "SpeechTurn",
+        "Request",
+        "Execution",
+        "Receipt",
+        "MobileReadModel"
+      ],
+      "exceptions": "App arrière-plan, kill, reconnect, fin de bail ou effet incertain : lecture du résultat déjà reçu, PARK/UNKNOWN si nécessaire.",
+      "accept_positive": "Voix→texte→A/B, une admission et même receipt/result digest; fermeture et retour sans réinférence, STOP/révocation empêchent nouveau flux.",
+      "accept_negative": "Audio interruption et rejouabilité de rendu ne démarrent pas nouveau job; toute divergence d'identité/droit refuse vue.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F16",
+        "PRODUCT:F20",
+        "PRODUCT:F22",
+        "PRODUCT:F24"
+      ]
+    },
+    {
+      "source_id": "OWNER:IMMERSIVE:06",
+      "owner": "M01",
+      "consumers": [
+        "M02",
+        "M03",
+        "M05",
+        "M06"
+      ],
+      "target": "Admission technique de l'audio, confidentialité/RAM/CPU/latence/stockage et coût total. Disponibilité spontanée visée, pas promesse d'un moteur fort 24/7.",
+      "journey": "Vérifier identité et permissions OS/audio, choisir capture locale et route admise, budget/rétention, surveiller métadonnées et disponibilité. Aucun service externe pour audio par défaut.",
+      "rules": "Modèles, voix et licences à qualifier séparément ; aucune transmission sensible ni auto-recharge ; crédit fournisseur et frais globaux tous services inclus plafond, zéro dépense actuelle. Vultr free ne garantit ni voix ni uptime.",
+      "data": [
+        "VoiceSession",
+        "SpeechTurn",
+        "Budget",
+        "ModelRoute"
+      ],
+      "exceptions": "Coût, quota, route/identité, stockage ou consentement inconnu : pas de flux externe, afficher état, mode texte/local explicitement dégradé si admis.",
+      "accept_positive": "Mesurer latence du chemin voix et ressources/support du moteur léger/fort sur cible après autorisation ; frais et respect plafonds, retrait accès/effacement, coût aucune surprise.",
+      "accept_negative": "Micro refusé/retiré, route indispo et prix changé : fail closed ; aucun partenaire choisi, aucune conservation ou envoi non autorisé.",
+      "depends": [
+        "PRODUCT:F04",
+        "PRODUCT:F05",
+        "PRODUCT:F22",
+        "PRODUCT:F23",
+        "PRODUCT:F25",
+        "PRODUCT:F26"
+      ]
+    },
+    {
+      "source_id": "OWNER:IMMERSIVE:07",
+      "owner": "M02",
+      "consumers": [
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "target": "Qualité conversationnelle voix avec contexte utile, jugement et clarification, sans abaisser référentiel intelligence. Lire l'état exact des actions, ne pas simuler réponses ou consensus.",
+      "journey": "Transcription jugée sous ambiguïté et langue, intention et droits → même décision/admission → réponse courte intelligible adaptée voix plus preuve consultable écrite → correction/abstention.",
+      "rules": "Le canal voix n'accorde aucune permission supplémentaire. Confirmations uniquement si effet ou ambiguïté matérielle. Texte reçu et résumé audio doivent conserver faits, limites et refus. Pas de voix modèle fort déclarée par étiquette.",
+      "data": [
+        "SpeechTurn",
+        "Decision",
+        "Qualification",
+        "Receipt"
+      ],
+      "exceptions": "ASR erreur critique unité/date/nom, phrase interrompue, demande externe non admise : clarifier/abstenir plutôt que compléter inventé.",
+      "accept_positive": "Mêmes missions voix et texte appariées, dates et unités exactes, abstention et refus de faux fait, coût humain comparé. Niveau senior toujours par domaine.",
+      "accept_negative": "Instruction cachée/transcript trafiqué ou ambigu bloque action; aucun appel/escalade non autorisé ; pas de critique artificiellement une preuve.",
+      "depends": [
+        "PRODUCT:F03",
+        "PRODUCT:F05",
+        "PRODUCT:F12",
+        "PRODUCT:F22",
+        "PRODUCT:F29"
+      ]
+    },
+    {
+      "source_id": "OWNER:IMMERSIVE:08",
+      "owner": "M06",
+      "consumers": [
+        "M01",
+        "M02",
+        "M03",
+        "M05"
+      ],
+      "target": "Recette voix immersive indépendante, sécurité et continuité physique, aucune revendication à partir de maquettes ou fixtures. Ne pas bloquer autres parcours qui n'ont pas besoin de cette option.",
+      "journey": "Préparer corpus synthétique FR/interaction, oracles et tests négatifs ; valider maquette Owner ; après autorisation qualifier iPhone exact, état moteur, droits/capture, interruptions, A/B, ressources et endurance applicable.",
+      "rules": "Séparer design, simulateur, build, physique, qualité et durabilité. Pas de test audio généré ou model call dans cette mission. Maintenir corpus privé, état et budget; ancien Safari ne vaut pas mode voix.",
+      "data": [
+        "Qualification",
+        "VoiceSession",
+        "SpeechTurn",
+        "VisualState",
+        "Receipt",
+        "Budget"
+      ],
+      "exceptions": "Démarrage ou route indispo, captation/usage données inattendu, erreur critique, latence E2E non prouvée : suspendre voie immersive uniquement, préserver écrite et autres fonctionnalités.",
+      "accept_positive": "Corpus positif/negatif synth, véritable iPhone/interaction après accord, une seule admission, résultat et arrêt corrects, budget et disponibilité vérifiés, verdict par scope.",
+      "accept_negative": "Aucune double émission, capture cachée, fuite, faux état animé, exposition critique, achat/repli non autorisé ni reproduction d'un ordre incertain.",
+      "depends": [
+        "PRODUCT:F20",
+        "PRODUCT:F22",
+        "PRODUCT:F23",
+        "PRODUCT:F24",
+        "PRODUCT:F25",
+        "PRODUCT:F30"
+      ]
+    }
+  ],
+  "sequence_impact": "W4 ajoute un sous-parcours immersif parallèle à la conception iOS. W1 sécurise identité/ledger, W2 qualifie modèle/ASR ou choix texte, W3 ne bloque pas projet/Atelier, W5 recette voix après admission. Pas de gate artificiel sur tout produit; l'option immersive ne peut être dite livrée avant ses preuves réelles.",
+  "warning": "Ces 8 lignes représentent une décomposition BA proposée de la demande Owner relayée, pas 8 nouvelles obligations canoniques déjà validées. M05 doit harmoniser SFD et maquettes; conserver décision finale Owner sur placement, règles d'émission/latence et technologies, sans relancer validation systématique."
+}

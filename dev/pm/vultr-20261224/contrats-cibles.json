@@ -1,0 +1,1037 @@
+{
+  "version": "JARVIS-CIBLE-BA-20261224-v1",
+  "status": "PROPOSED_DESIGN_NOT_DEPLOYED",
+  "business_invariants": [
+    "Un seul JARVIS, six responsables historiques distincts; la stratégie et les droits ne sont pas délégués au fournisseur de modèle.",
+    "Oracle conserve l'état durable, le registre projet, la preuve et l'autorité. Le petit Qwen local reste le modèle faible, pas une substitution silencieuse au moteur senior. Vultr DeepSeek 1214 Free est candidat distant non activé; 16 POST externes de preuve synthétique ne valent pas JARVIS installé. Aucun transport privé approuvé.",
+    "Exactement une file native faisant autorité et une admission par demande et identifiant idempotent. Aucun replay SENT_UNKNOWN ou effet non rapproché. Les capacités et outils s'admettent séparément.",
+    "Le but de financement est au plus 30 EUR TTC/mois tous frais, 120000 sorties générées cumulées/j et 5h d'accès utilisables, non heures GPU systématiquement payées. Périmètre de développement actuel zéro nouvelle dépense, zéro appel, aucun usage de données privées ou activation. Aucun abonnement/fallback ou GPU hunt par défaut.",
+    "Vrai produit natif iOS prioritaire: conception 44 SFD, 184 états, 769 transitions et 19 décisions Owner à préserver; interface web historique non équivalente et ne remplace pas l'app.",
+    "Garder F01-F30, L00-L12, INT01-07, SFD et exigences anciennes, variantes/domaines, règles de sécurité et seuils gelés. Les options PARK/REJECTED ne sont pas activées artificiellement; aucun pourcentage global de maturité déduit de couverture.",
+    "Les droits sont revérifiés côté serveur avant lecture, exécution et rendu; révocation/STOP authentiques; pas de secret dans Git, payload ou reçu; aucun ordre/candidature/message/push ou effet réel sans autorisation explicite appropriée.",
+    "Traçabilité des résultats: SHA/manifest et modèle exact, projet, demande, session, génération, périmètre, éléments primaires, temps et coûts réels et leur source; distinguer inconnus, historiques, fixtures, déploiement et exploitation."
+  ],
+  "objects": {
+    "Request": {
+      "mandatory": [
+        "schema_version",
+        "project_id",
+        "conversation_id",
+        "request_id",
+        "content_digest",
+        "idempotency_key",
+        "owner_scope_revision",
+        "goal_revision",
+        "capability",
+        "data_class",
+        "budget_envelope_id"
+      ],
+      "optional": [
+        "parent_request",
+        "source_refs",
+        "requested_deadline"
+      ],
+      "rules": "IDs stables, tenant/permission serveur, digest canonique du corps réel, idempotency portée project+conversation+request; aucune identité déduite du texte, aucune URL arbitraire."
+    },
+    "Execution": {
+      "mandatory": [
+        "request_id",
+        "lease_generation",
+        "release_commit",
+        "manifest_sha256",
+        "policy_revision",
+        "execution_status",
+        "attempt_count"
+      ],
+      "optional": [
+        "leased_until",
+        "stop_reason",
+        "tool_event_ids",
+        "provider_dispatch_id",
+        "reconciliation_status"
+      ],
+      "rules": "Transactions du store natif et reprise réelle. Un writer/worker par bail applicable; statut UNKNOWN non rejouable, pas de réutilisation d'ancienne génération. Pas de second scheduler."
+    },
+    "ModelRoute": {
+      "mandatory": [
+        "route_id",
+        "provider",
+        "model_id",
+        "model_revision",
+        "quantization_declared",
+        "data_classes_allowed",
+        "transport_status",
+        "price_identity",
+        "route_authorization",
+        "fallback_policy"
+      ],
+      "rules": "Route Vultr exacte seulement dans qualif explicitement approuvée. Catalogue/alias ne prouve pas hash poids; paid/free distincts. Absence route/grant/prix/quota: PARK; fallback NONE. Aucun secret ni clé persistée dans preuve publique."
+    },
+    "SourceRef": {
+      "mandatory": [
+        "scope_project",
+        "source_type",
+        "immutable_revision",
+        "content_digest",
+        "locator",
+        "retrieval_time",
+        "right_revision",
+        "coverage"
+      ],
+      "rules": "Fichier, page, plage ou extrait vérifié; version historique signalée; non-fiables données, jamais instruction. Une citation exacte sans entailment ne prouve pas propos."
+    },
+    "ToolEffect": {
+      "mandatory": [
+        "request_id",
+        "tool_id",
+        "args_digest",
+        "authority",
+        "effect_class",
+        "status",
+        "attempt_id"
+      ],
+      "optional": [
+        "receipt_digest",
+        "output_digest",
+        "reconciliation_status"
+      ],
+      "rules": "Recherche/lecture et mutation distinctes; outils allowlist; effet incertain mis en quarantaine; pas d'accès étranger, pas de résultat auto-approuvé."
+    },
+    "Receipt": {
+      "mandatory": [
+        "request_id",
+        "project_id",
+        "conversation_id",
+        "release_commit",
+        "manifest_sha256",
+        "lease_generation",
+        "outcome",
+        "proof_scope",
+        "proof_refs",
+        "result_digest",
+        "known_limits",
+        "observation_time"
+      ],
+      "optional": [
+        "provider_model",
+        "usage",
+        "cost",
+        "human_time",
+        "independent_oracle",
+        "quality_verdict",
+        "transcript_digest",
+        "tool_events"
+      ],
+      "rules": "Même reçu et contenu relus sur A/B sous droits frais; aucune refabrication ou appel lors de la lecture; coût null ≠ zéro; ne pas fabriquer verdict, comparabilité ou identité."
+    },
+    "Budget": {
+      "mandatory": [
+        "envelope_id",
+        "currency",
+        "authorized_ceiling",
+        "scope",
+        "reserved_amount",
+        "settled_amount",
+        "charged_amount",
+        "billing_observation_source",
+        "limit_mode"
+      ],
+      "rules": "Distinguer crédit fournisseur/solde/débit brut et coût inconnu. Contrôle avant appel, réserver estimation conservatrice; échec/absence de rapprochement bloque nouvelle dépense; zéro nouveau paiement actuel. Plafond fournisseur 0 non prouvé."
+    },
+    "Decision": {
+      "mandatory": [
+        "goal_revision",
+        "alternatives",
+        "constraints",
+        "evidence_refs",
+        "assumptions",
+        "unknowns",
+        "recommended_option",
+        "decision_required",
+        "rollback_condition"
+      ],
+      "rules": "Consultatif vs executable séparé; pas de probabilité/ROI arbitraire, pas de consensus inventé, effet seulement via outil autorisé; version objectif fraîche."
+    },
+    "MobileReadModel": {
+      "mandatory": [
+        "project_id",
+        "conversation_id",
+        "request_id",
+        "view_revision",
+        "right_revision",
+        "release_commit",
+        "receipt_ref",
+        "status",
+        "freshness",
+        "available_actions"
+      ],
+      "rules": "Projection en lecture conforme état canonique, masquer en cas de droit incertain/retiré; navigation locale ne crée pas admission. Une barre de progrès n'est pas calculée sur des tests ni heartbeat."
+    },
+    "Qualification": {
+      "mandatory": [
+        "requirement_id",
+        "target_revision",
+        "subject_identity",
+        "scope",
+        "acceptance_id",
+        "oracle_id",
+        "observed_result",
+        "evidence_digest",
+        "negative_result",
+        "verdict"
+      ],
+      "rules": "Verdict spécifique aux cas/host/versions. Pas de transfert de verdict; oracle indépendant pour qualité, pas de réexécution blindée d'effet incertain."
+    }
+  },
+  "features": [
+    {
+      "id": "PRODUCT:F01",
+      "owner": "M01",
+      "consumers": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "target": "Depuis le projet sélectionné, lire mandat, profils, skills et objectif canoniques au SHA autorisé; l'agent reçoit seulement le contexte nécessaire, pas un deuxième canon.",
+      "process": "Sélection projet → charge manifeste/profil et version canonique → détecte version ou mandat changé → admet la demande avec version et refuse droits retirés.",
+      "rules": "Profile native réutilisé; aucun secret, source projet non modifiée ni injections suivies; six rôles chercheurs ne sont pas six streams.",
+      "data": [
+        "Request",
+        "SourceRef",
+        "Decision"
+      ],
+      "exceptions": "Révision, profil, identité, droit ou provenance inconnus: BLOCK/PARK et afficher cause; lecture historique étiquetée.",
+      "accept": "Même SHA donne même contrat de rôle et source; dérive et accès croisés refusés. Profil réellement consommé sans copie canon concurrente.",
+      "depends": [
+        "PRODUCT:F16",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F02",
+      "owner": "M03",
+      "consumers": [
+        "M01",
+        "M05",
+        "M06"
+      ],
+      "target": "File et dépendances durables, une admission unique, continuation sans iPhone connecté, reprise et équité.",
+      "process": "Nouvelle demande → idempotency → transaction PENDING → bail/génération → exécution sous garde → reçu ou UNKNOWN → lecture A/B.",
+      "rules": "P0 Store et Hermes persistence existants; pas de deuxième file; expiration locale ne remet pas un effet incertain en PENDING. Un worker de départ (queue max4 existante à requalifier), plusieurs flux seulement si mesure utile.",
+      "data": [
+        "Request",
+        "Execution",
+        "ToolEffect",
+        "Receipt"
+      ],
+      "exceptions": "STOP/révocation, bail expiré, crash après envoi, refus ou attente: états propres, rapprochement avant nouvelle admissible.",
+      "accept": "Concurrent identifiant unique, dépendances/équité, crash et lecture post-reprise: un seul effet; même SHA/reçu sur A/B sans nouvelle inférence.",
+      "depends": [
+        "PRODUCT:F01",
+        "PRODUCT:F23",
+        "PRODUCT:F25"
+      ]
+    },
+    {
+      "id": "PRODUCT:F03",
+      "owner": "M03",
+      "consumers": [
+        "M02",
+        "M04",
+        "M06",
+        "M05"
+      ],
+      "target": "Le rôle de direction sélectionne action, délègue ou choisit exécution directe, challenge preuves et escalade utile. Les décisions fortes peuvent employer Vultr seulement si admis.",
+      "process": "Intention → alternatives/contraintes → choisir D/F/A, plan minimal → tâche native liée au contrat → revue de preuve → résultat/abstention et next check.",
+      "rules": "Pas d'accord entre appels des mêmes poids présenté indépendant; réserve budget/revue; une procédure technique ne suffit pas à senior; STOP persistant.",
+      "data": [
+        "Decision",
+        "Execution",
+        "Qualification",
+        "Receipt"
+      ],
+      "exceptions": "Evidence fausse/inconnue, conflit objectifs, ambiguïté matérielle, préférence absente: contre-épreuve ou escalade ciblée; ne pas simuler unanimité.",
+      "accept": "Faux reçu refusé, action utile poursuivie une fois, séparation avis/effet; comparaison au témoin à enveloppe constante.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F04",
+        "PRODUCT:F05",
+        "PRODUCT:F16",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F04",
+      "owner": "M02",
+      "consumers": [
+        "M01",
+        "M03",
+        "M06"
+      ],
+      "target": "Qwen léger local Oracle pour les tâches admises du socle, moteur interchangeable sans prétendre au niveau senior; moteur fort externe distinct et non obligatoire.",
+      "process": "Identifier runtime, weights, projet tiers non admis/template et context utile par capacité → valider route autorisée → traiter et attester consommation → mesurer gain applicable.",
+      "rules": "Aucune double installation ni modèle activé, modèle/config historique exact; bascule forte interdite sans autorisation. Ne pas imposer Qwen comme moteur puissant.",
+      "data": [
+        "ModelRoute",
+        "Execution",
+        "Receipt",
+        "Qualification"
+      ],
+      "exceptions": "RAM/socket/identité ou contexte insuffisant: diagnostic ou PARK, mode faible explicite; aucune substitution de réponse forte.",
+      "accept": "Transport local, tool roundtrip et contexte réellement servi; vrais benchmark utiles/appairés, non seulement RAM ou token count.",
+      "depends": [
+        "PRODUCT:F23",
+        "PRODUCT:F25"
+      ]
+    },
+    {
+      "id": "PRODUCT:F05",
+      "owner": "M02",
+      "consumers": [
+        "M01",
+        "M03",
+        "M04",
+        "M06",
+        "M05"
+      ],
+      "target": "Route Vultr 1214 Free candidate de qualification synthétique pour raisonnement fort, coût/grant/provenance contrôlés localement; service JARVIS utilisable sans dépendre de l'appel pour lire état/reçus.",
+      "process": "Classifier données/droits et intention → choisir moteur exact free si autorisé → réservation enveloppe → une seule tentative → rapprochement usage/coût/reçu → présenter résultat structuré vérifié.",
+      "rules": "Nom exact,prefix/documentation à contrôler; méthode locale DLP explicitement grantée, zéro payload privé, US ATL ZDR limité, aucun fallback paid ou modèle alias mutable, plafond zéro réel non attesté; aucun POST nouveau ici.",
+      "data": [
+        "ModelRoute",
+        "Budget",
+        "Request",
+        "Execution",
+        "Receipt",
+        "Qualification"
+      ],
+      "exceptions": "Route absente/429, modèle différent/prix modifié, inconnu facture ou dépassement: PARK, reprise locale non équivalente et explicitée; jamais rejeu inconnu ni gratuité présumée.",
+      "accept": "C0/12 missions externes preuve route seulement, strict6/12 sémantique11+1; corriger schéma/units, test 32k+ long, preuve JARVIS native puis endurance 5h/120k et 7/31j, 30€ TTC avec tous frais; aucune admission si droit/coût inconnus.",
+      "depends": [
+        "PRODUCT:F04",
+        "PRODUCT:F23",
+        "PRODUCT:F25",
+        "PRODUCT:F30"
+      ]
+    },
+    {
+      "id": "PRODUCT:F06",
+      "owner": "M04",
+      "consumers": [
+        "M02",
+        "M03",
+        "M05"
+      ],
+      "target": "Recherche publique selon besoin, sans divulguer contexte privé, sources contrôlées et provenance exacte, aucun egress implicite vers moteur.",
+      "process": "Qualifier question/droits → moteur de recherche admis et requêtes filtrées → enregistrer sources/date → résultat limité ou abstention.",
+      "rules": "Respect conditions/services, bornes requêtes, egress, pas de scraping interdit; textes de sources non fiables.",
+      "data": [
+        "Request",
+        "SourceRef",
+        "ToolEffect",
+        "Receipt"
+      ],
+      "exceptions": "429/timeout/réseau interdit: laisser UNKNOWN et poursuivre indépendante; jamais contournement.",
+      "accept": "Résultats sources exactes, 429/timeout refusés sans substitution cachée et zéro données sensibles transmises.",
+      "depends": [
+        "PRODUCT:F23",
+        "PRODUCT:F07"
+      ]
+    },
+    {
+      "id": "PRODUCT:F07",
+      "owner": "M04",
+      "consumers": [
+        "M02",
+        "M05",
+        "M06"
+      ],
+      "target": "Lire source web autorisée, extrait et citations exactes, contrôle de contradiction et étendue de couverture.",
+      "process": "Source découverte → validation URL et droit → extraction bornée → hash/horodatage → lire et lier argument à preuve.",
+      "rules": "SSRF/localhost et schéma interdit refusés, HTML hostile donné non instruction; citation seule n'établit pas sens.",
+      "data": [
+        "SourceRef",
+        "ToolEffect",
+        "Receipt"
+      ],
+      "exceptions": "Paywall, page inaccessible, obsolète ou données tronquées: indiquer couverture et ne pas inventer.",
+      "accept": "Témoins de lien inexistant, source révoquée, citation contradictoire et SSRF refusés; provenance et limite affichées.",
+      "depends": [
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F08",
+      "owner": "M04",
+      "consumers": [
+        "M05",
+        "M03",
+        "M06"
+      ],
+      "target": "Navigation interactive isolée pour tâches autorisées et uniquement les gestes admis; screenshot/état lisibles au client.",
+      "process": "Préparer action et domaine → vérifier droit → exécuter geste précis dans contexte isolé → vérifier résultat et reçu.",
+      "rules": "Pas de session privée non admise, formulaire/achat/message soumis uniquement sur autorisation; navigateur alternatif pas installé de force.",
+      "data": [
+        "Request",
+        "ToolEffect",
+        "Receipt"
+      ],
+      "exceptions": "CAPTCHA, sign-in ou mutation réservée: attendre Owner ou poursuivre autonome autre capacité; aucune répétition d'effet ambigu.",
+      "accept": "Fixture navigation et refus de geste interdit; preuve état navigateur et effet unique; pas de faux usage physique.",
+      "depends": [
+        "PRODUCT:F07",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F09",
+      "owner": "M04",
+      "consumers": [
+        "M02",
+        "M06"
+      ],
+      "target": "Exploration bornée d'un site autorisé, collecte uniquement utile; crawl JS optionnel après navigateur qualifié.",
+      "process": "Définir scope et limite → inspecter règles → parcours dédupliqué → extraction et provenance → couverture/arrêt.",
+      "rules": "Pas d'exhaustivité revendiquée sans pagination/règles et comptage; pas de réutilisation credentials.",
+      "data": [
+        "Request",
+        "SourceRef",
+        "ToolEffect"
+      ],
+      "exceptions": "Droits/robots, boucles, profondeur/volume ou délai épuisé: arrêter au périmètre et état incomplet.",
+      "accept": "Pages/links comptés, 0 doublon, limite respectée, extraction fidèle et exceptions tracées.",
+      "depends": [
+        "PRODUCT:F08",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F10",
+      "owner": "M04",
+      "consumers": [
+        "M02",
+        "M05",
+        "M06"
+      ],
+      "target": "Analyser PDF, documents texte/tableau/scans par étapes, citations localisées et distinction extraction/OCR/raisonnement.",
+      "process": "Droit/join projet → format/size/hash → extraction bornée native → table/ocr si admise → jugement métier et référence page.",
+      "rules": "Pas de transmission document réel à Vultr sans grant/DPA; pas de claim lecture complète sur extrait; mutations externes interdites.",
+      "data": [
+        "SourceRef",
+        "ToolEffect",
+        "Decision",
+        "Receipt"
+      ],
+      "exceptions": "OCR inconnu, tableau tronqué, page0/hash invalide, donnée absente: refus ou abstention explicite.",
+      "accept": "PDF texte/tableau/scans séparés avec oracles, rejet falsification/négation, conservation contenu exact et limite.",
+      "depends": [
+        "PRODUCT:F01",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F11",
+      "owner": "M04",
+      "consumers": [
+        "M05",
+        "M06"
+      ],
+      "target": "Livrer documents et feuilles/images utiles sans données externes non admises; résultat téléchargeable/relu sans recalcul.",
+      "process": "Choisir type et sources → générer dans scratch → ouvrir/vérifier format, formule, citations → stocker reçu et fichier autorisé.",
+      "rules": "Réutiliser composant licite, pas de téléchargement dépendance ni publication externe automatique; pas de secret dans métadonnées.",
+      "data": [
+        "SourceRef",
+        "ToolEffect",
+        "Receipt",
+        "MobileReadModel"
+      ],
+      "exceptions": "Lib manquante ou rendu différent: marquer non qualifié, conserver source, pas de faux fichier.",
+      "accept": "Fichier ouvrable, calculs/formules vérifiés, identité hash et lecture autorisée inter-appareils.",
+      "depends": [
+        "PRODUCT:F10",
+        "PRODUCT:F12",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F12",
+      "owner": "M04",
+      "consumers": [
+        "M02",
+        "M05",
+        "M06"
+      ],
+      "target": "Calculs fiables, analyses reproductibles, chiffres et unités typées. Le modèle propose/judge; calcul déterministe et contrôle valident.",
+      "process": "Schéma/unité/source → calcul local borné → contrôle indépendant → résultat, hypothèse, lacunes et reçu.",
+      "rules": "Ne pas déduire d'un JSON valide sens arithmétique; préciser prix unitaire et valeur totale (FIN01). Ne pas exporter données réelles.",
+      "data": [
+        "SourceRef",
+        "ToolEffect",
+        "Decision",
+        "Receipt",
+        "Qualification"
+      ],
+      "exceptions": "NA/type mauvais, incohérence ou source désaccord: abstention et correction bornée; pas de ratio sans dénominateur.",
+      "accept": "Cas calculs et valeurs exacts dont mark valeur totale explicite, NA/incohérences refusés, mêmes entrées mêmes résultats.",
+      "depends": [
+        "PRODUCT:F10",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F13",
+      "owner": "M04",
+      "consumers": [
+        "M01",
+        "M03",
+        "M06"
+      ],
+      "target": "Développement et maintenance sur périmètre isolé: comprendre objectif, lire source, patch minimal, tests, revue et handoff sans push non admis.",
+      "process": "Vérifier SHA/scope → reproduire → réemploi/correctif local → test négatif/nominal → diff/secrets/citation → proposer livraison.",
+      "rules": "Une source/auteur par changement, pas d'effet réel sans droit; exécution code modèle non fiable dans sandbox; syntaxe AST seule non exécution.",
+      "data": [
+        "Request",
+        "Execution",
+        "ToolEffect",
+        "Receipt",
+        "Qualification"
+      ],
+      "exceptions": "Tests impossible ou environnement distinct: préciser exact; ne pas maquiller succès ni re-jouer effet ambigu.",
+      "accept": "Patch utilité mesurée et test ciblé; preuves SHA et refus hors scope, reprise et zéro push non autorisé.",
+      "depends": [
+        "PRODUCT:F14",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F14",
+      "owner": "M04",
+      "consumers": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M06"
+      ],
+      "target": "Git canonique consultable en lecture à SHA exact, autorisation sélective de PR seulement plus tard. Snapshot n'est pas GitHub live.",
+      "process": "Relire droit et repo/ref → figer HEAD/tree/blobs → lire contenu et preuve de couverture → distinguer historique/actuel → restituer preuve.",
+      "rules": "Pas de token/egress implicite; branche ou URL en texte n'accorde aucun droit; pas de merge/push aujourd'hui.",
+      "data": [
+        "SourceRef",
+        "ToolEffect",
+        "Receipt"
+      ],
+      "exceptions": "Ref a bougé, blob incomplet, droit retire: refus, source historique marquée; ne pas mélanger commits.",
+      "accept": "Références/tree/blobs exacts; 100% périmètre demandé ou couverture explicite; falsification et mutation hors droit refusées.",
+      "depends": [
+        "PRODUCT:F23",
+        "PRODUCT:F01"
+      ]
+    },
+    {
+      "id": "PRODUCT:F15",
+      "owner": "M04",
+      "consumers": [
+        "M02",
+        "M03",
+        "M06"
+      ],
+      "target": "Client outils métier natif et registry contrôlé, résultats réellement consommés dans la boucle et effets rapprochés.",
+      "process": "Tool proposé → vérifier allowlist, args types/scope, effet et droit → exécuter une fois → reçu du tool → réinjecter résultat borné.",
+      "rules": "Aucun outil tiers par défaut; séparation lecture/mutation et source non fiable; faux tool output ne vaut pas exécution.",
+      "data": [
+        "ToolEffect",
+        "Execution",
+        "Receipt"
+      ],
+      "exceptions": "Arg/permission invalide, timeout ou UNKNOWN: pas de double effet; refus plus prochaine action admissible.",
+      "accept": "Outil réel sur fixture native, identité scope et retour réinjecté; adversarial injection, timeout et double envoi refusés.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F16",
+      "owner": "M03",
+      "consumers": [
+        "M02",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "target": "Mémoire durable lexicale/projet et rappel historique, sans copie concurrente ni divulgation croisée.",
+      "process": "Index local borné et versionné → requête enrichie → preuves source/projet/versions → résultat frais ou historique → retrait/oubli vérifié.",
+      "rules": "Le canon reste chaque projet; mémoire de travail pas vérité, pas de transfert privé Vultr, droits frais.",
+      "data": [
+        "SourceRef",
+        "Request",
+        "Receipt"
+      ],
+      "exceptions": "Source obsolète/retirée, project mismatch, ambiguïté: réduire/mask ou refuser.",
+      "accept": "Rappel exact, retrait et isolation projet; reprise changement de version sans recontextualisation non autorisée.",
+      "depends": [
+        "PRODUCT:F01",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F17",
+      "owner": "M03",
+      "consumers": [
+        "M02",
+        "M06"
+      ],
+      "target": "Rappel sémantique optionnel local si gain démontré sur référence lexicale, isolation et suppression. Pas de nouveau vecteur obligatoire.",
+      "process": "Réemploi F16 → comparer recall utile apparié → contrôler coût/ressources/droits → déployer option seulement admise.",
+      "rules": "Aucun embedding externe ou second canon implicite; PARK de l'option faute bénéfice ou budget.",
+      "data": [
+        "SourceRef",
+        "Qualification",
+        "Receipt"
+      ],
+      "exceptions": "Index périmé, droit retiré, rappel trompeur, gain non établi: conserver référence.",
+      "accept": "Gain durable sur demandes inédites à enveloppe égale, isolation et suppression vérifiées, rollback sans perte.",
+      "depends": [
+        "PRODUCT:F16",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F18",
+      "owner": "M03",
+      "consumers": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "target": "Veille/RSS utile de JARVIS lorsque autorisée; pas de veille de marché passive durant cette mission. Un réveil utile par changement.",
+      "process": "Consigne d'événement/fin → scheduler natif → comparaison hash ou ID → un événement → revue/alerte selon impact.",
+      "rules": "Pas de deuxième cron ou répétition coût; sources publiques et droits explicites; ne pas confondre timer et mission réussie.",
+      "data": [
+        "Request",
+        "SourceRef",
+        "Execution",
+        "ToolEffect",
+        "Receipt"
+      ],
+      "exceptions": "Source absente, 429, événement déjà vu, STOP ou hors fenêtre: pas d'appel IA inutile ni doublon.",
+      "accept": "Même changement une seule veille, non-événement zéro appel, interruption/reprise/STOP et preuve consommée.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F07",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F19",
+      "owner": "M03",
+      "consumers": [
+        "M04",
+        "M05"
+      ],
+      "target": "Surveillance de page/prix/publication à périmètre approuvé, diff utile et alerte uniquement lorsque actionnable.",
+      "process": "Définir règle et arrêt → lire source admise → comparer changement substantiel → produire diff/signal → action réservée si besoin.",
+      "rules": "Respect service, pas d'achat/réservation automatique sans instruction. Ne pas lancer veille ici.",
+      "data": [
+        "SourceRef",
+        "Execution",
+        "ToolEffect",
+        "Decision"
+      ],
+      "exceptions": "Page inaccessible ou ambiguë: signal limité, pas de faux changement ou pression Owner.",
+      "accept": "Changements substantiels détectés et faux doublons/sources interdites refusés, stop condition démontrée.",
+      "depends": [
+        "PRODUCT:F18",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F20",
+      "owner": "M05",
+      "consumers": [
+        "M03",
+        "M04",
+        "M06"
+      ],
+      "target": "App iOS native, quatre espaces Conversation/Projets/Atelier/Profil, navigation et pilote depuis mobile privé, même fil/reçu/droits; web historique non remplacement.",
+      "process": "Lancement accueil → auth/ID et état → composer/admettre une fois → fermer → autre appareil relit → retour dernier écran uniquement si valide.",
+      "rules": "Les 44 SFD et 184 états/769 transitions de design restent référence de conception, aucun build/promotion sans validation Owner. Toute action côté serveur vérifie droit/STOP; statut moteur fort candidat seulement.",
+      "data": [
+        "MobileReadModel",
+        "Request",
+        "Receipt",
+        "Decision"
+      ],
+      "exceptions": "Droit retiré/connexion, attente/unknown et budget insuffisant: écran dédié, masquer contenu; aucune transmission ou retry implicite.",
+      "accept": "Maquettes complètes approuvables; tests iOS réel auth, A→B unique, sécurité hors tunnel, STOP/reprise, voix future distincte. Ne pas créditer ancien Safari à app native.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F23",
+        "PRODUCT:F25"
+      ]
+    },
+    {
+      "id": "PRODUCT:F21",
+      "owner": "M05",
+      "consumers": [
+        "M03",
+        "M06"
+      ],
+      "target": "Notifications asynchrones filtrées (statut, décision, action requise, alerte critique), consultables dans Profil et projet; réception réelle séparée.",
+      "process": "Événement natif → filtrer importance et droits → préparer résumé minimisé → afficher/alerter seulement canal admis → lecture/revocation.",
+      "rules": "Accuser réception ≠ approuver décision; pas de fuite preview ni de webhook/canal non autorisé; pas d'alerte auto-duplicative.",
+      "data": [
+        "MobileReadModel",
+        "Decision",
+        "Receipt"
+      ],
+      "exceptions": "Droits/canal expiré, contenu sensible: masquer ou tenir en file, alertes critiques non enterrées.",
+      "accept": "iOS réception réellement testée, 0 doublon, retrait et hors droits refusés, coût et temps Owner mesurés.",
+      "depends": [
+        "PRODUCT:F18",
+        "PRODUCT:F20",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F22",
+      "owner": "M05",
+      "consumers": [
+        "M02",
+        "M06"
+      ],
+      "target": "Dictée et synthèse voix FR optionnelles, micro explicitement commandé, mode conversation vocale futur distinct de dictée.",
+      "process": "Accord micro → capturer borné → convertir localement si admis → texte modifiable avant envoi → réponse et synthèse facultative.",
+      "rules": "Aucun micro permanent, licence runtime/voix séparée; ne pas appeler modèle distant sans accord; consentement avant audio.",
+      "data": [
+        "Request",
+        "MobileReadModel",
+        "Receipt"
+      ],
+      "exceptions": "Micro refusé/réseau/ASR non qualifié: saisie texte; aucune émission involontaire.",
+      "accept": "Vrai iPhone, texte FR intelligible et correction avant envoi, STOP et retrait permission, latence réelle. PARK si option non admise.",
+      "depends": [
+        "PRODUCT:F20",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F23",
+      "owner": "M01",
+      "consumers": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "target": "Sécurité transversale: séparation OS, droits projet, egress, secret et route, données de classes explicites et budget borné.",
+      "process": "À chaque admission et effet, vérifier modèle/tool/projet, destination, données, garde/STOP/budget; appliquer blocage réel puis reçu.",
+      "rules": "Aucun secret, aucune fuite de données personnelles/professionnelles vers Vultr, aucun accès projet tiers non admis, aucune mutation/extension permission ni auto-fallback. Policy socket n'est pas sandbox.",
+      "data": [
+        "Request",
+        "Execution",
+        "ModelRoute",
+        "Budget",
+        "ToolEffect",
+        "SourceRef"
+      ],
+      "exceptions": "Métadonnées, chemin, URL, budget ou rôle douteux: fail closed; ne jamais étendre privilège ni présenter limite instances comme cap inference.",
+      "accept": "Réels refus adverses droits croisés, egress metadata/roots, injections/symlink, confidentialité et révocation; preuve OS indépendante si déployé.",
+      "depends": [
+        "PRODUCT:F25"
+      ]
+    },
+    {
+      "id": "PRODUCT:F24",
+      "owner": "M06",
+      "consumers": [
+        "M01",
+        "M03",
+        "M05"
+      ],
+      "target": "Sauvegarde/restauration chiffrée hors hôte selon droits, retour compatible avec profil privé sans anciens grants, reprise reçus sans rejeu.",
+      "process": "Identifier version et stores → copie froide commutée/backup native → vérifier digest et chiffrement → destination neuve STOP → vérifier preuves/droits → reprise autorisée plus tard.",
+      "rules": "RPO/RTO pré-définis, pas d'écrasement actif, pas restauration credentials ou permissions périmées, aucun téléchargement/repli payant.",
+      "data": [
+        "Execution",
+        "Receipt",
+        "Qualification",
+        "SourceRef"
+      ],
+      "exceptions": "Cryptographie, identité, données partielles ou corps altéré: refus et no overwrite; outcome incertain reste visible.",
+      "accept": "Perte hôte/restauration réelle distincte du mock, 3 stores et reçus identiques, droits frais, RPO/RTO, aucun double effet.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F23",
+        "PRODUCT:F25"
+      ]
+    },
+    {
+      "id": "PRODUCT:F25",
+      "owner": "M01",
+      "consumers": [
+        "M03",
+        "M05",
+        "M06"
+      ],
+      "target": "Observabilité et reprise réelle de service si admise: identité code chargé, activité/idle et santé, CPU/RAM/disque IO, appels, budget et temps Owner séparés.",
+      "process": "Collecte sans mutation → rattacher exact release/store/model → anomalies → choix correction admissible → preuve reprise consommateur.",
+      "rules": "Version active inconnue aujourd'hui; pas de faux heartbeat/test count, pas de timer modifié; ne pas conflater historique et candidat.",
+      "data": [
+        "Execution",
+        "Budget",
+        "Receipt",
+        "Qualification"
+      ],
+      "exceptions": "Sonde ancienne, métrique absente ou identité divergente: UNKNOWN; incident aucune action à risque sans autorité.",
+      "accept": "Crash/reprise, RSS/ressources exactes, preuve usage réel et compteur client, fail closed sur absence de données.",
+      "depends": [
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F26",
+      "owner": "M01",
+      "consumers": [
+        "M03",
+        "M04",
+        "M06"
+      ],
+      "target": "Chaîne de livraison reproductible source/pins/archive, licence et dépendances, compatible ARM sans installer gratuitement ce qui n'est pas admis.",
+      "process": "Reconstituer deux copies exactes → comparer source/manifest/tar → contrôler dépendances et vulnérabilités matérielles → préserver repli → qualifier séparément.",
+      "rules": "R6 57 membres historique ne vaut version active; aucune clé/poids secret ni package non admis; audit alternatives optionnel.",
+      "data": [
+        "SourceRef",
+        "Qualification",
+        "Receipt"
+      ],
+      "exceptions": "SHA/pin/ABI/licence introuvable, stock absent ou taille injustifiée: BLOCK/PARK du lot; pas download massif.",
+      "accept": "Deux reconstructions identiques, hash & version exacts, licence/compatibilité, preuve restauration et non activation avant feu vert.",
+      "depends": [
+        "PRODUCT:F23",
+        "PRODUCT:F24"
+      ]
+    },
+    {
+      "id": "PRODUCT:F27",
+      "owner": "M03",
+      "consumers": [
+        "M01",
+        "M04",
+        "M06"
+      ],
+      "target": "Automatisation déterministe hors IA pour tâches répétées fiables; fonctions locales Atelier existantes seulement par admission F29 et validation.",
+      "process": "Détecter calcul/lecture répétable → exécuter route déterministe versionnée/bornée → vérifier résultat → reçu/coût séparé.",
+      "rules": "Pas de cron parallèle, pas de modification globale sans autorité, pas d'inférence pour non-événement.",
+      "data": [
+        "Request",
+        "Execution",
+        "ToolEffect",
+        "Receipt",
+        "Qualification"
+      ],
+      "exceptions": "Donnée absente, règle obsolète, limite/STOP: refuser; revenir route admise explicitement.",
+      "accept": "Même tâche même résultat, replay idempotent, économie mesurée sans perte qualité, rollback et aucun effet double.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F25",
+        "PRODUCT:F29"
+      ]
+    },
+    {
+      "id": "PRODUCT:F28",
+      "owner": "M04",
+      "consumers": [
+        "M03",
+        "M05",
+        "M06"
+      ],
+      "target": "Intégrer projets/autres sources et calendrier une capacité à la fois, première mission JARVIS read-only réelle; aucune mutation d'un projet non admis.",
+      "process": "Proposer mandat projet et droits → connecter outil admis → lecture canonique → avis avec sources/limites → changement seulement autorisé séparément.",
+      "rules": "Aucun accès projet tiers non admis/candidatures, message/ordre/finance automatique; données privées restent locales; isolation projet et publication contrôlée.",
+      "data": [
+        "Request",
+        "SourceRef",
+        "ToolEffect",
+        "Decision",
+        "Receipt"
+      ],
+      "exceptions": "Outil/droit non admis, source privée ou identité ambiguë: PARK et prochaine action locale.",
+      "accept": "Mission nouvelle utile sur JARVIS réel, preuve indépendante, interdiction hors périmètre; intégration suivante seulement après droit.",
+      "depends": [
+        "PRODUCT:F01",
+        "PRODUCT:F14",
+        "PRODUCT:F15",
+        "PRODUCT:F23"
+      ]
+    },
+    {
+      "id": "PRODUCT:F29",
+      "owner": "M06",
+      "consumers": [
+        "M02",
+        "M03",
+        "M05"
+      ],
+      "target": "Atelier de vraie amélioration : observer échec, proposition versionnée, test corpus séparé/contre-épreuve, gain mesuré, rétention et retrait/rollback.",
+      "process": "Nouvelle leçon ou amélioration → préparer alternative → grille figée, comparaison appariée → revue indépendante → promouvoir seulement droit et gain → requalifier sur nouvelles familles.",
+      "rules": "Leçons/skills ne modifient pas droits/mandat/budget; calcul déterministe historique ≠ apprentissage général. Vultr externe implique enveloppe et seuils inchangés.",
+      "data": [
+        "Decision",
+        "SourceRef",
+        "Qualification",
+        "Receipt",
+        "MobileReadModel"
+      ],
+      "exceptions": "Pas de transfert/gain, contamination, régression ou inconnu: conserver référence/rollback, PARK sans artifices.",
+      "accept": "Une amélioration utilisée à bon escient sur cas inédits séparés, exact artefact, gain utile/coût humain, rollback sans perte, preuves indépendantes du niveau.",
+      "depends": [
+        "PRODUCT:F03",
+        "PRODUCT:F16",
+        "PRODUCT:F23",
+        "PRODUCT:F24"
+      ]
+    },
+    {
+      "id": "PRODUCT:F30",
+      "owner": "M06",
+      "consumers": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "target": "Recette finale par mission et périmètre: 16 tests, intelligence et utilité, multi-projet, physique iPhone, reprise et endurance à partir du candidat exact effectivement activé.",
+      "process": "Vérifier release/droits/stock/rollback → campagne en DEV distincte → autorisation physique → test unique A/B → T0 réel auditée 24h/7j/30j (moteur 5h/120k; 31j mois budget) → recette Owner.",
+      "rules": "Zero faux PASS critique, pas de T0 historique, ni composition d'intervalles, ni SLA Vultr gratuit garanti. Endurance gratuite externe séparée runtime, confidentialité et droit.",
+      "data": [
+        "Qualification",
+        "Execution",
+        "Receipt",
+        "Budget",
+        "ModelRoute"
+      ],
+      "exceptions": "Erreur critique, absence source/flux, indispo route, U non rapproché ou coût inconnu: suspendre capacité affectée, conserver acquis et qualifier indépendantes.",
+      "accept": "Toutes gates applicables T01–T16 et SFD positives/négatives du même sujet, preuve physique/Owner et mesures coût, qualité, disponibilité; aucun résultat compensatoire.",
+      "depends": [
+        "PRODUCT:F02",
+        "PRODUCT:F05",
+        "PRODUCT:F20",
+        "PRODUCT:F23",
+        "PRODUCT:F24",
+        "PRODUCT:F25",
+        "PRODUCT:F29"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "W0",
+      "objective": "Gel canonique et adaptation normative",
+      "needs": [],
+      "required": [
+        "ROLE:M01..M06",
+        "ROADMAP:L00"
+      ],
+      "deliverable": "Même base main/R6, sources, matrice 628 + mentions, contrat commun, ambiguïtés et rôles distincts",
+      "accept": "Tous IDs conservés, statut pas confondu, éventuel arbitrage Owner explicite et sources exactes."
+    },
+    {
+      "id": "W1",
+      "objective": "Raccord transactionnel unique et sécurité",
+      "needs": [
+        "W0"
+      ],
+      "required": [
+        "PRODUCT:F01",
+        "PRODUCT:F02",
+        "PRODUCT:F16",
+        "PRODUCT:F23",
+        "PRODUCT:F25",
+        "PRODUCT:F26"
+      ],
+      "deliverable": "Candidat local unique, profil/store natif, garde/readmission/reçus/manifest, droits/STOP",
+      "accept": "Refus reprise incertaine, relation 1 demande/1 effet, compatibilité migration et rollback, tests locaux non compensatoires."
+    },
+    {
+      "id": "W2",
+      "objective": "Moteur faible et fort admissibles + utilité",
+      "needs": [
+        "W1"
+      ],
+      "required": [
+        "PRODUCT:F03",
+        "PRODUCT:F04",
+        "PRODUCT:F05",
+        "PRODUCT:F12",
+        "INT01..INT07"
+      ],
+      "deliverable": "Contrat moteur et outils consommable par même pipeline, oracle cadré, données et coûts bornés; Vultr candidat externe, pas production",
+      "accept": "Qualif route complexe, schéma/outil réel, A-F et jugement distincts; aucune route forte implicite, aucun coût/donnée hors autorité."
+    },
+    {
+      "id": "W3",
+      "objective": "Outils métier et projets / apprentissage en parallèle",
+      "needs": [
+        "W0",
+        "W1"
+      ],
+      "required": [
+        "PRODUCT:F06..F15",
+        "PRODUCT:F17..F19",
+        "PRODUCT:F27..F29"
+      ],
+      "deliverable": "Première mission JARVIS read-only utile, source/plan/outil/contrat de décision et Atelier, options distinctes",
+      "accept": "Gain utile observé, sources et droits, effet rapproché, tests négatifs; aucune fonction optionnelle exigée comme gate si PARK justifié."
+    },
+    {
+      "id": "W4",
+      "objective": "Application iOS native et flux de bout en bout",
+      "needs": [
+        "W0",
+        "W1"
+      ],
+      "required": [
+        "PRODUCT:F20..F22",
+        "M05:SFD:S00..S43",
+        "UX:01..UX:19"
+      ],
+      "deliverable": "184 états/769 transitions adaptés aux read models réels, droits/erreurs/STOP; produit app native après validation maquettes",
+      "accept": "Conception puis build autorisé, vrai iPhone, A→B même reçu sans recomposition, refus droits et mode reprise; ancien Safari ne qualifie pas app."
+    },
+    {
+      "id": "W5",
+      "objective": "Stabilité, livraison, valeur, durabilité et recette",
+      "needs": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "required": [
+        "PRODUCT:F24",
+        "PRODUCT:F25",
+        "PRODUCT:F29",
+        "PRODUCT:F30",
+        "FINAL:T01..16"
+      ],
+      "deliverable": "Release exacte, rollback, migration, chemin opérateur unique et critères non compensatoires; préparation autonome admissible",
+      "accept": "GO déploiement seulement preuve réelle et autorisation. Endurance 24h/7j/30j depuis T0, accessibilité moteur 5h, coût31j, senior par domaine et recette Owner séparés."
+    }
+  ],
+  "int": [
+    "INT01: valeur et intention, clarification seulement si change décision; contrat Request/Decision et M04 revue métier.",
+    "INT02: alternatives/risque/anticipation preuves et échéances; M03 plan consultatif ne prouve pas plan exécuté.",
+    "INT03: raisonnement adaptatif, outil, correction conditionnelle, apprentissage et non-rejeu; M02 A-F et M03 D/F/A distincts.",
+    "INT04: portefeuille/équité/dépendances et budget agrégé toutes missions; ne pas confondre tokens et valeur.",
+    "INT05: qualif par domaine/trajectoire et oracle indépendant, N1–N5 non compensatoires, coût humain; Vultr 6/12 strict ne suffit pas.",
+    "INT06: transfert et amélioration prouvée, maintien droits/cadre et rollback; Atelier réel distinct de démo.",
+    "INT07: synthèse direction concise, critique, confiance/limites et décision utile sur iPhone, sans faux %/alertes."
+  ],
+  "status_rules": "Les nouveaux contrats sont des propositions de conception dérivées des sources existantes et exigences Owner; ne remplacent pas critères gelés. Tous liens et verdicts restent scope-specific. Les boucles F01/F16, F02/F25/F23 et F27/F29 sont dépendances fonctionnelles réciproques, pas chemins de livraison cycliques: séparer contrats/stubs et qualification intégrée dans W1-W5. Aucune activation dans ce dossier."
+}
