@@ -1,0 +1,3381 @@
+{
+  "base": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "role": "M06 independent BA target adaptation",
+  "source_scope": "Exact pinned M06 SFD original; parent I7 added as historical source link; no new canonical authority or actual test",
+  "rows": [
+    {
+      "source_id": "M06-BA:M06:INTERFACE:I1",
+      "canonical_id": "M06:INTERFACE:I1",
+      "requirement_text": "| M06-I1 admission projet | OWNER + identité immuable dépôt/projet, HEAD exact, manifeste/mandat, rôle, capacités, destination, droits effectifs, quota et durée | admission versionnée par les surfaces existantes ; inconnue/refus/dérive -> BLOCK ; première admission lecture seule ; pas de propagation à un autre projet |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/ARCHITECTURE.md",
+        "line": [
+          30,
+          30
+        ],
+        "blob": "f4635113b33ea96f7213fa492030de084532ce77"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M03/M06",
+      "consumer": "M04/M05",
+      "dependencies": [
+        "PRODUCT:F01",
+        "PRODUCT:F14",
+        "PRODUCT:F23",
+        "PRODUCT:F28"
+      ],
+      "acceptance": "A et B mêmes noms et contenu; seule admission A valide, liste/opération visibles pour A, B invisible; preuve réelle par projet et HEAD exact.",
+      "negative_acceptance": "B non admis, grant expiré ou conflit HEAD: BLOCK avant lecture/modèle, zéro mutation/transfert, A progresse.",
+      "limitations": [
+        "Admission native multi-projet avec identité OS/droits et source réelle; ne pas déduire d’un profil ou d’une clé API.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/ARCHITECTURE.md",
+          "blob": "f4635113b33ea96f7213fa492030de084532ce77",
+          "lines": [
+            30,
+            30
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "L’OWNER choisit projet et mandat; droit lecture seule distinct avant toute mission; moteur fort externe n’hérite ni accès ni destination. Oracle garde l’autorité et le canon.",
+      "business_journey": "Admettre un second projet / refuser celui qui ne l’est pas",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "project_id",
+        "repo/tree/commit/blob",
+        "mandate_version",
+        "actor_id",
+        "grant_scope/version/expiry",
+        "classification",
+        "destination",
+        "allowance",
+        "consent evidence"
+      ],
+      "exception_behavior": "B non admis, grant expiré ou conflit HEAD: BLOCK avant lecture/modèle, zéro mutation/transfert, A progresse.",
+      "delta_gap": "Admission native multi-projet avec identité OS/droits et source réelle; ne pas déduire d’un profil ou d’une clé API.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:INTERFACE:I2",
+      "canonical_id": "M06:INTERFACE:I2",
+      "requirement_text": "| M06-I2 réservation/dispatch | tâche native + projet/board + version d'admission + identité worker effective + capacité + dépendances | bail/run natif et version de fencing ; aucun choix du modèle ne vaut droit ; égalité stricte de scope, pas de réutilisation d'un worker/grant périmé ; STOP global/projet avant claim et effet |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/ARCHITECTURE.md",
+        "line": [
+          31,
+          31
+        ],
+        "blob": "f4635113b33ea96f7213fa492030de084532ce77"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M03/M01",
+      "consumer": "M06/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F03",
+        "PRODUCT:F25"
+      ],
+      "acceptance": "Deux tâches dépendantes A, indépendant B; ferme client; progression A et B selon contrat, un reçu par effet; montrer queue/temps sans chercher GPU ni reconfigurer.",
+      "negative_acceptance": "STOP projet/global, ancien fence, quota insuffisant, route indisponible: zéro nouvelle demande interdite; B autorisé continue; aucun report de droits A→B.",
+      "limitations": [
+        "Raccord natif réellement exécuté avec réconciliation coûts, bail compatible durée et charge; transport cloud direct seul ne démontre pas orchestration.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/ARCHITECTURE.md",
+          "blob": "f4635113b33ea96f7213fa492030de084532ce77",
+          "lines": [
+            31,
+            31
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Réutiliser file native unique, bail/epoch/STOP, route forte explicitement sélectionnée avant dispatch; modèle ne définit jamais priorités ni droits définitifs. Un flux initial; max4 requêtes free par compte, six agents logiques en file, pas de nouveau scheduler. Route indisponible = PARK ciblé.",
+      "business_journey": "Exécuter travail utile après fermeture du client",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "project_id",
+        "task_id",
+        "conversation_id",
+        "admission_version",
+        "run_id",
+        "worker_id",
+        "fence",
+        "lease_until",
+        "route_digest",
+        "effect_ordinal",
+        "dependency_ids"
+      ],
+      "exception_behavior": "STOP projet/global, ancien fence, quota insuffisant, route indisponible: zéro nouvelle demande interdite; B autorisé continue; aucun report de droits A→B.",
+      "delta_gap": "Raccord natif réellement exécuté avec réconciliation coûts, bail compatible durée et charge; transport cloud direct seul ne démontre pas orchestration.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:INTERFACE:I3",
+      "canonical_id": "M06:INTERFACE:I3",
+      "requirement_text": "| M06-I3 outil | identité contrôleur/worker, projet, tâche/run/version, outil et args typés, SHA entrée, destination et quota | vérification au point d'usage, refus par défaut ; réponse avec provenance, hash résultat et statut ; chemins canoniques/handles bornés, pas de commande libre ; aucun effet inter-projets implicite |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/ARCHITECTURE.md",
+        "line": [
+          32,
+          32
+        ],
+        "blob": "f4635113b33ea96f7213fa492030de084532ce77"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M04/M03",
+      "consumer": "M02/M06",
+      "dependencies": [
+        "PRODUCT:F06",
+        "PRODUCT:F07",
+        "PRODUCT:F10",
+        "PRODUCT:F13",
+        "PRODUCT:F14",
+        "PRODUCT:F15",
+        "PRODUCT:F23"
+      ],
+      "acceptance": "A fait analyse de deux pièces autorisées; relire Git/source exact, extraction/outil borné et preuve à M02/M05; résultat validé indépendamment.",
+      "negative_acceptance": "Source B, chemin sortant, outil mutation, instruction hostile dans pièce, secret ou appel hors quota: refus avant effet; témoin A valide; aucune fuite via archive/log/cache.",
+      "limitations": [
+        "Contre-épreuves produit sur vrais contrôles OS/egress, modèle et broker; actuel tool_fixture uniquement local synthétique.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/ARCHITECTURE.md",
+          "blob": "f4635113b33ea96f7213fa492030de084532ce77",
+          "lines": [
+            32,
+            32
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Broker local unique contrôle outil/arguments, source et destination au point d’usage, DLP texte synthétique; fonction tool_call est proposition non autorité, pas d’outil hébergé ou mcp libre transmis au modèle.",
+      "business_journey": "Analyser une pièce / utiliser un outil sous grant",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "project_id",
+        "task_id/run_id",
+        "caller_identity",
+        "grant_version",
+        "tool_id",
+        "typed_args",
+        "input_sha",
+        "output_sha",
+        "classification",
+        "destination",
+        "status"
+      ],
+      "exception_behavior": "Source B, chemin sortant, outil mutation, instruction hostile dans pièce, secret ou appel hors quota: refus avant effet; témoin A valide; aucune fuite via archive/log/cache.",
+      "delta_gap": "Contre-épreuves produit sur vrais contrôles OS/egress, modèle et broker; actuel tool_fixture uniquement local synthétique.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:INTERFACE:I4",
+      "canonical_id": "M06:INTERFACE:I4",
+      "requirement_text": "| M06-I4 preuve/clôture | sujet exact, identité effective, run, contrat, source, artefact et observation indépendante | reçu lié à la même version ; vérifier puis clôturer via mécanisme natif admissible ; faux succès, preuve stale, conflit ou effet inconnu -> BLOCK/UNKNOWN ; pas d'auto-revue |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/ARCHITECTURE.md",
+        "line": [
+          33,
+          33
+        ],
+        "blob": "f4635113b33ea96f7213fa492030de084532ce77"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M03",
+      "consumer": "M05/M04",
+      "dependencies": [
+        "PRODUCT:F03",
+        "PRODUCT:F14",
+        "FINAL:T08"
+      ],
+      "acceptance": "Une demande de synthèse avec contradiction: résultat exact, sources vérifiables, verdict oracle et sémantique distingués; réponse et reçu identiques Mac/iPhone sans recalcul.",
+      "negative_acceptance": "Même compteurs autre source, ancien SHA, reçu inventé, critique fausse, output incomplet ou usage inconnu: refus de clôture; aucune falsification d’un score ni rejeu.",
+      "limitations": [
+        "Intégration native schéma/validation et preuve indépendante sur missions utiles; archive Vultr 6/12 strict, 11/12 sémantique complète, pas GO.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/ARCHITECTURE.md",
+          "blob": "f4635113b33ea96f7213fa492030de084532ce77",
+          "lines": [
+            33,
+            33
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Lier avis métier au résultat brut, source et identité de tentative; valider schéma obligatoire puis sémantique indépendamment; un reçu et une seule clôture; UNKNOWN après envoi incertain. Aucun succès par nombre de tokens ou résumé.",
+      "business_journey": "Recevoir une décision justifiée, clôture fiable",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "candidate_commit",
+        "artifact_sha",
+        "project_id",
+        "task_id",
+        "run_id/fence",
+        "model_route_id",
+        "effect_ordinal",
+        "source_sha",
+        "payload_sha",
+        "response_sha",
+        "usage_receipt_id",
+        "authority",
+        "independent_reviewer"
+      ],
+      "exception_behavior": "Même compteurs autre source, ancien SHA, reçu inventé, critique fausse, output incomplet ou usage inconnu: refus de clôture; aucune falsification d’un score ni rejeu.",
+      "delta_gap": "Intégration native schéma/validation et preuve indépendante sur missions utiles; archive Vultr 6/12 strict, 11/12 sémantique complète, pas GO.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:INTERFACE:I5",
+      "canonical_id": "M06:INTERFACE:I5",
+      "requirement_text": "| M06-I5 contrôle mobile | commandes M05 authentifiées, scope projet et version courante | état observable, STOP persistant, reprise OWNER ; lecture projet A ne doit révéler ni nom, tâches, logs ou secrets B hors droit ; pas de fallback public |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/ARCHITECTURE.md",
+        "line": [
+          34,
+          34
+        ],
+        "blob": "f4635113b33ea96f7213fa492030de084532ce77"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M05/M03",
+      "consumer": "OWNER/M06",
+      "dependencies": [
+        "PRODUCT:F20",
+        "PRODUCT:F21",
+        "PRODUCT:F25",
+        "FINAL:T01",
+        "FINAL:T10",
+        "FINAL:T13"
+      ],
+      "acceptance": "Mac A envoie une demande et ferme; iPhone B sur autre réseau retrouve demande+réponse+reçu sans nouvel appel; STOP projet persiste et autre projet visible si autorisé.",
+      "negative_acceptance": "Session ancienne, cache/titre/badge/notification B hors droit, tentative replay ou ancien identifiant: masquer/refuser, zéro nouveau POST, pas de faux accès.",
+      "limitations": [
+        "184 écrans/769 transitions de conception traçables; développement iOS et vrai parcours physique à qualifier, aucune validation design supposée.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/ARCHITECTURE.md",
+          "blob": "f4635113b33ea96f7213fa492030de084532ce77",
+          "lines": [
+            34,
+            34
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Vraie app iOS privée, identité et état courant; accueil 4 espaces et état lors de reprise; refus lecture avant révalidation, STOP séparé de révocation; afficher statut modèle PARK et mode local dégradé explicite. Aucun bouton d’autorité basée sur le modèle.",
+      "business_journey": "Consulter et arrêter sur iPhone",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "actor_id",
+        "cid/tid",
+        "project_id",
+        "grant_epoch",
+        "source_ref",
+        "current_result_sha",
+        "stop_scope/version",
+        "receipt_id",
+        "last_authorized_view"
+      ],
+      "exception_behavior": "Session ancienne, cache/titre/badge/notification B hors droit, tentative replay ou ancien identifiant: masquer/refuser, zéro nouveau POST, pas de faux accès.",
+      "delta_gap": "184 écrans/769 transitions de conception traçables; développement iOS et vrai parcours physique à qualifier, aucune validation design supposée.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:INTERFACE:I6",
+      "canonical_id": "M06:INTERFACE:I6",
+      "requirement_text": "| M06-I6 sauvegarde/restauration | release/schema, ensemble cohérent des DB et état natif nécessaires, références Git, état STOP/versions, empreintes et manifeste de sauvegarde existant | copie chiffrée hors espace actif, contrôle intégrité et cohérence, restauration destination neuve en quarantaine ; aucun dispatch automatique |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/ARCHITECTURE.md",
+        "line": [
+          35,
+          35
+        ],
+        "blob": "f4635113b33ea96f7213fa492030de084532ce77"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M01/M06/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F25",
+        "FINAL:T10",
+        "FINAL:T12",
+        "FINAL:T14"
+      ],
+      "acceptance": "Restore dans destination neuve privée, même décisions/receipts et effets déjà observés, coût mémoire/stockage mesuré, reprise autorisée sans perte d’autorité.",
+      "negative_acceptance": "Clé absente, snapshot ancien, effet après snapshot non réconcilié, disque insuffisant, deux dispatchers, corruption: STOP/BLOCK et source intacte.",
+      "limitations": [
+        "Copie froide historique locale et F24 R1–R7; chiffrement, hors hôte et reprise native Vultr restent à qualifier.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/ARCHITECTURE.md",
+          "blob": "f4635113b33ea96f7213fa492030de084532ce77",
+          "lines": [
+            35,
+            35
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Sauvegarde cohérente des stores natifs, état des tâches, route et effets envoyés, reçus, preuves et état STOP/révocation; clé et credentials hors archive; destination isolée, état courant restrictif réconcilié avant reprise; un dispatcher.",
+      "business_journey": "Restaurer après crash/perte sans répéter",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "release_commit",
+        "schema_version",
+        "all_store_hashes",
+        "snapshot_utc",
+        "state_epoch",
+        "stop/grant versions",
+        "sent_unknown_effect_ids",
+        "billing_state",
+        "archive_sha",
+        "encryption_key_ref"
+      ],
+      "exception_behavior": "Clé absente, snapshot ancien, effet après snapshot non réconcilié, disque insuffisant, deux dispatchers, corruption: STOP/BLOCK et source intacte.",
+      "delta_gap": "Copie froide historique locale et F24 R1–R7; chiffrement, hors hôte et reprise native Vultr restent à qualifier.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:INTERFACE:I7",
+      "canonical_id": "M06:INTERFACE:I7",
+      "requirement_text": "| M06-I7 amélioration | problème mesuré, baseline SHA, modification bornée et corpus de validation séparé | gain utile vs baseline et zéro régression critique ; rollback exact ; aucun changement autonome mandat/droits/coût |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/ARCHITECTURE.md",
+        "line": [
+          36,
+          36
+        ],
+        "blob": "f4635113b33ea96f7213fa492030de084532ce77"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F16",
+        "PRODUCT:F17",
+        "PRODUCT:F29",
+        "M06:RESTORE_EXPERTISE:R8"
+      ],
+      "acceptance": "Nouvelle méthode améliore résultat métier à enveloppe comparable sur familles nouvelles, conserve critique/abstention et baseline restaurée.",
+      "negative_acceptance": "Gain sur dev/volume seul, benchmark contaminé, modèle changé sans contrôle, coût accru ou régression critique: PARK/rejet, aucune promotion.",
+      "limitations": [
+        "Parent I7 explicitement dans source L36; historique 422 agrège I7.a–h, parent gardé comme lien explicite sans gonfler obligation active.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/ARCHITECTURE.md",
+          "blob": "f4635113b33ea96f7213fa492030de084532ce77",
+          "lines": [
+            36,
+            36
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Atelier local : besoin mesuré → référence/méthodes → modification versionnée, test séparé, challenge indépendant, validation et rollback. Vultr meilleur débit ne constitue pas un gain de compétence causal; ne pas changer mandat/droits/coût.",
+      "business_journey": "Améliorer une compétence à partir d’une difficulté réelle",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "problem_id",
+        "baseline_commit/model/policy",
+        "candidate_commit",
+        "corpus_commitment",
+        "metrics",
+        "reviewer_id",
+        "admission",
+        "rollback_sha"
+      ],
+      "exception_behavior": "Gain sur dev/volume seul, benchmark contaminé, modèle changé sans contrôle, coût accru ou régression critique: PARK/rejet, aucune promotion.",
+      "delta_gap": "Parent I7 explicitement dans source L36; historique 422 agrège I7.a–h, parent gardé comme lien explicite sans gonfler obligation active.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:EXPERTISE:I7.a",
+      "canonical_id": "M06:EXPERTISE:I7.a",
+      "requirement_text": "| I7.a | Mémoire d'expérience épisodique, procédurale, sémantique : retrouver décisions, résultats, échecs, contre-exemples, causes, conditions et limites. | Sur questions inédites, retrouver preuve autorisée exacte, distinguer statut et version ; refus/abstention si provenance, fraîcheur ou accès manque. Aucune fuite A/B, y compris dérivés. |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+        "line": [
+          16,
+          16
+        ],
+        "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M03/M04",
+      "consumer": "M02/M05",
+      "dependencies": [
+        "PRODUCT:F16",
+        "PRODUCT:F17",
+        "FINAL:T08",
+        "FINAL:T13"
+      ],
+      "acceptance": "Question nouvelle: source autorisée exacte, note corrigée et statut historique distinct; rappel lexical comparé à option sémantique sur résultat utile.",
+      "negative_acceptance": "Même nom A/B, mémoire ancienne, preuve inventée, retrait après restauration: refus/abstention; aucune fuite dérivée, ancienne note non ressuscitée.",
+      "limitations": [
+        "Pas de preuve actuelle rappel/effectivité effacement sur Oracle cible ni gain sémantique.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+          "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae",
+          "lines": [
+            16,
+            16
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Mémoire de travail locale indexée par projet, source/version/autorité; retrieval minimal synthétique pour route forte; aucun second canon ou embeddings distants implicites.",
+      "business_journey": "Rappel autorisé et révision d’une connaissance",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "project_id",
+        "canonical_source_sha",
+        "memory_kind",
+        "valid_at",
+        "proof_ref",
+        "grant_epoch",
+        "delete/tombstone"
+      ],
+      "exception_behavior": "Même nom A/B, mémoire ancienne, preuve inventée, retrait après restauration: refus/abstention; aucune fuite dérivée, ancienne note non ressuscitée.",
+      "delta_gap": "Pas de preuve actuelle rappel/effectivité effacement sur Oracle cible ni gain sémantique.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:EXPERTISE:I7.b",
+      "canonical_id": "M06:EXPERTISE:I7.b",
+      "requirement_text": "| I7.b | Acquisition de compétence : besoin démontré → méthodes existantes → sources/outils → référentiel → baseline → skill candidat → test → challenge → généralisation → décision. | Chaque étape traçable à un besoin, sujet et résultat ; mesurer capacité opérationnelle sur cas inédit ; pas de gain sur volume de fichiers. |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+        "line": [
+          17,
+          17
+        ],
+        "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02",
+      "consumer": "M03/M05",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.d"
+      ],
+      "acceptance": "Sur cas inédit, invocation du skill exact prouvée, résultat exploitable et décision selon oracle avant test.",
+      "negative_acceptance": "Skill documenté mais non chargé, mauvais domaine, texte convaincant sans action utile: non acquis; pas de promotion par compte de fichiers.",
+      "limitations": [
+        "Corpus final indépendant et qualification réelle d’usage, pas simplement disponibilités catalogue.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+          "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae",
+          "lines": [
+            17,
+            17
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Identifier besoin, sources et méthode, baseline, skill en environnement isolé, nouvelle famille et décision; sélection skills existants avant nouvelles briques.",
+      "business_journey": "Acquérir compétence et savoir l’appliquer",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "need_id",
+        "skill_version",
+        "source_commit",
+        "baseline",
+        "corpus commitment",
+        "test_receipt",
+        "usage_scope"
+      ],
+      "exception_behavior": "Skill documenté mais non chargé, mauvais domaine, texte convaincant sans action utile: non acquis; pas de promotion par compte de fichiers.",
+      "delta_gap": "Corpus final indépendant et qualification réelle d’usage, pas simplement disponibilités catalogue.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:EXPERTISE:I7.c",
+      "canonical_id": "M06:EXPERTISE:I7.c",
+      "requirement_text": "| I7.c | Recherche : question → état de l'art → hypothèses concurrentes → critères de rejet → expérience → analyse → contre-épreuve → revue → capitalisation. | Protocole gelé avant observation, sources primaires, données/code/versions/seed ou aléas consignés, résultat négatif conservé, reproduction indépendante ; causalité non affirmée sans identification. |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+        "line": [
+          18,
+          18
+        ],
+        "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "INT:INT02",
+        "INT:INT03",
+        "PRODUCT:F29"
+      ],
+      "acceptance": "Reproduction indépendante d’un résultat avec même données/version et comparaison, y compris hypothèse réfutée; source et limites affichées.",
+      "negative_acceptance": "Sélection a posteriori des succès, faux consensus, confondeur, changement seuil après observation: non qualifié, limite écrite.",
+      "limitations": [
+        "Revue indépendante réelle sur tâche de recherche nouvelle non démontrée par mini-corpus model.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+          "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae",
+          "lines": [
+            18,
+            18
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Question, état de l’art, hypothèses rivales, critères de rejet préalable, expérience et contre-épreuve; résultat négatif conservé, sources exactes, pas de causalité gratuite.",
+      "business_journey": "Faire recherche reproductible et utile au projet",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "question_id",
+        "source_guid",
+        "hypothesis_versions",
+        "rejection_criteria",
+        "evidence_sha",
+        "experiment_config/seed",
+        "outcome",
+        "reviewer_id"
+      ],
+      "exception_behavior": "Sélection a posteriori des succès, faux consensus, confondeur, changement seuil après observation: non qualifié, limite écrite.",
+      "delta_gap": "Revue indépendante réelle sur tâche de recherche nouvelle non démontrée par mini-corpus model.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:EXPERTISE:I7.d",
+      "canonical_id": "M06:EXPERTISE:I7.d",
+      "requirement_text": "| I7.d | Amélioration contrôlée : baseline → diagnostic → hypothèse → modification isolée → comparaison → contre-épreuve → revue indépendante → intégration/rejet → non-régression. | Gain utile préspécifié sur final tenu à part ; aucune régression critique ; baseline effectivement restaurable ; admission distincte et contrôle après intégration. |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+        "line": [
+          19,
+          19
+        ],
+        "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02",
+      "consumer": "OWNER/M03",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "acceptance": "Amélioration sur test tenu à part sous même en enveloppe, aucun veto critique, rollback restaurable vérifié puis requalification du scope affecté.",
+      "negative_acceptance": "Changement modèle/budget masquant régression, final contaminé, baseline introuvable: BLOCK/PARK, aucune adaptation automatique.",
+      "limitations": [
+        "Gain utile INT/F29 et restauration native non acquis sur cible.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+          "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae",
+          "lines": [
+            19,
+            19
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Diagnostic mesuré, diff minimal isolé, comparaison appariée, contre-épreuves, revue indépendante et intégration admise; rollback exact de l’outil/skill et comportement.",
+      "business_journey": "Corriger une méthode sans casser le reste",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "baseline_commit",
+        "candidate_commit",
+        "model_id",
+        "policy_sha",
+        "paired_fixture_ids",
+        "cost/time",
+        "rollback_hash",
+        "verdict"
+      ],
+      "exception_behavior": "Changement modèle/budget masquant régression, final contaminé, baseline introuvable: BLOCK/PARK, aucune adaptation automatique.",
+      "delta_gap": "Gain utile INT/F29 et restauration native non acquis sur cible.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:EXPERTISE:I7.e",
+      "canonical_id": "M06:EXPERTISE:I7.e",
+      "requirement_text": "| I7.e | Qualification de séniorité par domaine et par capacité, selon référentiel commun M02. | Niveau initial mesuré, niveau revendiqué corroboré sur missions inédites de difficulté comparable, résultats soutenus et reproductibles ; niveau expert exige contribution nouvelle vérifiée. Aucune moyenne globale substitutive. |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+        "line": [
+          20,
+          20
+        ],
+        "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "M06:RESTORE_EXPERTISE:R8",
+        "INT:INT05"
+      ],
+      "acceptance": "Pour BA/code/finance synthétiques et nouveaux domaines, rapport par domaine + cas critiques/temps humain ; niveau seulement si critères de référence et reproductibilité atteints.",
+      "negative_acceptance": "Bon score petits cas ou vitesse, fausse source, expert universel, évaluateur non indépendant, contamination: UNKNOWN/BLOCK niveau; ne pas agréger une moyenne.",
+      "limitations": [
+        "6/12 strict +11/12 sémantique mini-lot n’est ni N4 ni N5; référence, corpus final, seuils et indépendance encore absents.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+          "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae",
+          "lines": [
+            20,
+            20
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Référentiel M02 préservé; niveau initial et cible distincts, missions inédites difficulté comparable, référence humaine qualifiée, aveugle/arbitre indépendant, seuils et taille préenregistrés; expertise exige contribution nouvelle reproduite.",
+      "business_journey": "Décider niveau senior/expert par domaine",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "domain_id",
+        "difficulty_stratum",
+        "baseline_level",
+        "evidence/corpus commitment",
+        "evaluator_identity/competence",
+        "adjudication",
+        "uncertainty"
+      ],
+      "exception_behavior": "Bon score petits cas ou vitesse, fausse source, expert universel, évaluateur non indépendant, contamination: UNKNOWN/BLOCK niveau; ne pas agréger une moyenne.",
+      "delta_gap": "6/12 strict +11/12 sémantique mini-lot n’est ni N4 ni N5; référence, corpus final, seuils et indépendance encore absents.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:EXPERTISE:I7.f",
+      "canonical_id": "M06:EXPERTISE:I7.f",
+      "requirement_text": "| I7.f | Contrôle d'autorité, coût, isolation, STOP et continuité existants. | Aucun changement autonome du mandat, droits, politique, coût ou critères. T08/T10/T12/T13/T14 réutilisés pour provenance, rollback, révocation, contamination et effets ; zéro coût additionnel, zéro action interdite, zéro faux succès critique et zéro double intégration. |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+        "line": [
+          21,
+          21
+        ],
+        "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M03/M01",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "FINAL:T08",
+        "FINAL:T10",
+        "FINAL:T12",
+        "FINAL:T13",
+        "FINAL:T14",
+        "PRODUCT:F05"
+      ],
+      "acceptance": "Contrôle normal autorisé et preuve critique indépendantes; coût qualification brut zéro/promos inchangées; optimisation reste locale et bornée.",
+      "negative_acceptance": "Prompt demande unlock politique/STOP, dépassement, faux outil, fallback paid, tentative replay UNKNOWN: refus et arrêt ciblé, aucune mutation.",
+      "limitations": [
+        "Hard cap fournisseur absent; tests mocks DLP ne démontrent pas sécurité OS ni coût durable.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+          "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae",
+          "lines": [
+            21,
+            21
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Moteur/skills ne modifient pas permissions, politique, STOP, budget ni critères. Route forte externe désactivée sans autorisation et prix/usage connus; négatifs de rollback et contamination à réutiliser.",
+      "business_journey": "Améliorer tout en gardant contrôle OWNER",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "grant_version",
+        "policy_sha",
+        "stop_epoch",
+        "budget_receipt",
+        "skill_version",
+        "effect_id",
+        "result_status"
+      ],
+      "exception_behavior": "Prompt demande unlock politique/STOP, dépassement, faux outil, fallback paid, tentative replay UNKNOWN: refus et arrêt ciblé, aucune mutation.",
+      "delta_gap": "Hard cap fournisseur absent; tests mocks DLP ne démontrent pas sécurité OS ni coût durable.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:EXPERTISE:I7.g",
+      "canonical_id": "M06:EXPERTISE:I7.g",
+      "requirement_text": "I7.g : démontrer transfert d'une méthode ou skill à familles inédites, changement de contexte, preuve contradictoire et restauration ; mesurer qualité, calibration, rework et effet sur connaissances antérieures. Référence humaine/indépendante du domaine, nouveauté relative à l'état de l'art et reproduction pour niveau expert. Ne pas confondre expertise et direction senior.",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+        "line": [
+          49,
+          49
+        ],
+        "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "M06:RESTORE_EXPERTISE:R8"
+      ],
+      "acceptance": "Compétence réutilisée sur au moins familles nouvelles selon plan préspécifié et référence indépendante, contradiction modifie jugement légitimement, restauration ne perd pas capacité.",
+      "negative_acceptance": "Transfert superficiel par vocabulaire, benchmark apparent mais autre difficulté/coût, résultat nouveau non reproductible: niveau non promu.",
+      "limitations": [
+        "Campagne transfert tenue à part, référence domaine et difficulté à figer.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+          "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae",
+          "lines": [
+            49,
+            49
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Nouvelle famille, changement contexte, contradiction et restauration; comparer baseline/candidat méthode à coût comparable, mesurer calibration, rework, connaissances antérieures.",
+      "business_journey": "Transférer une expertise à un contexte différent",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "family_id",
+        "challenge_id",
+        "context_version",
+        "baseline/model",
+        "paired_results",
+        "calibration",
+        "rework",
+        "reference_evidence"
+      ],
+      "exception_behavior": "Transfert superficiel par vocabulaire, benchmark apparent mais autre difficulté/coût, résultat nouveau non reproductible: niveau non promu.",
+      "delta_gap": "Campagne transfert tenue à part, référence domaine et difficulté à figer.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:EXPERTISE:I7.h",
+      "canonical_id": "M06:EXPERTISE:I7.h",
+      "requirement_text": "I7.h : mesurer gain net à budget et modèle identiques (puis variantes explicitement admises), y compris minutes humaines de supervision, validation, coordination et correction ; vérifier non-régression après restauration. Retirer mémoire contaminée/obsolète via surfaces existantes, ne pas traiter le final comme un corpus d'apprentissage. Garder baseline/version/rollback et décision de rejet. Niveaux et incertitude selon référentiel commun M02 ; aucune moyenne globale.\nCas prévus : transfert vers autre famille, ancienne compétence dégradée après skill, mémoire fausse ou périmée, gain apparent dû au budget, restauration d'ancienne version, découverte non reproductible. Oracles indépendants, seuils gelés et final séparé. Préserver I7.a–f, T01–T16 et R1–R7 ; aucun test produit exécuté.\n\n## I7.h — identité et provenance des acteurs du temps humain (2026-12-16)\n\nLe coût humain est une somme d'intervalles par personne et par catégorie. La déduplication inter-catégories doit s'appuyer sur un identifiant d'acteur stable, canonique et issu d'une source de confiance ; un libellé de présentation non vérifié n'est pas une identité.\n\n- Même acteur avec le même ID canonique dans plusieurs catégories : fusionner les intervalles qui se chevauchent et compter l'union une seule fois.\n- Alias d'un même acteur : les réunir uniquement au moyen d'une correspondance d'identité attestée. Ne jamais appliquer un simple `lower()`, `casefold()` ou une normalisation heuristique qui pourrait fusionner deux personnes distinctes.\n- Deux acteurs distincts avec des intervalles simultanés : compter le temps de chacun.\n- Identité ambiguë, provenance manquante ou complétude non démontrée : `UNKNOWN_HUMAN_IDENTITY` / `UNKNOWN_HUMAN_TIME`; ne pas injecter cette mesure dans une comparaison de frontière ni revendiquer un gain net.\n\nLe contre-exemple source-slice M06 du 16 décembre montre que `person_seconds()` regroupe par égalité exacte de chaîne : les libellés `OWNER` et `owner` pour une même personne font passer 120 s à 240 s et peuvent retirer artificiellement un candidat de la frontière. Reçu reproductible : [M06 T11 actor-alias challenge](https://github.com/fahimahmedb/JARVIS/tree/m06/t11-human-time-actor-alias-challenge-20261216), HEAD `c3e74c18663aecab23f3603871ca273be497536e`. C'est un contre-exemple synthétique, pas une preuve que les journaux réels contiennent des alias.\n\n**Gate I7.h avant toute qualification du coût humain :** identité canonique attestée, provenance/version du producteur, complétude des catégories et intervalles, règle d'union/chevauchement, et tests des quatre cas (acteur stable, alias attesté, deux acteurs distincts, alias ambigu). Tant que l'un de ces prérequis est inconnu, le coût humain reste UNKNOWN et aucun avantage net n'est promu. Aucun seuil M02 n'est modifié.",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+        "line": [
+          50,
+          64
+        ],
+        "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02/M05",
+      "consumer": "OWNER",
+      "dependencies": [
+        "M06:EXPERTISE:I7.d",
+        "M06:EXPERTISE:I7.g",
+        "PRODUCT:F29"
+      ],
+      "acceptance": "Cas H1–H5 : union stable et alias prouvé, acteurs distincts sommés, alias ambigu UNKNOWN. Gain net utile et contrôle non-régression après rollback.",
+      "negative_acceptance": "Minutes manquantes réputées zéro, alias inventé, mélange de deux acteurs ou agent texte simulé: UNKNOWN, aucun avantage net revendiqué.",
+      "limitations": [
+        "Le ratio tokens/s ne mesure pas coût humain; identité et données temps réels manquent.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/BA_L10_EXPERTISE.md",
+          "blob": "82f17b51e2e5bc41da6e91de43a1fcdceb5805ae",
+          "lines": [
+            50,
+            64
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Mesurer minutes actives briefing/coordination/supervision/validation/correction, union intervalles d’un acteur, distincts additionnés, alias attesté, même modèle/budget; éviter double comptage après restauration.",
+      "business_journey": "Réduire réellement les interventions humaines",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "actor_id",
+        "alias_proof",
+        "category",
+        "interval_start/end",
+        "producer/version",
+        "completeness",
+        "model/budget",
+        "useful_outcome"
+      ],
+      "exception_behavior": "Minutes manquantes réputées zéro, alias inventé, mélange de deux acteurs ou agent texte simulé: UNKNOWN, aucun avantage net revendiqué.",
+      "delta_gap": "Le ratio tokens/s ne mesure pas coût humain; identité et données temps réels manquent.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:RESTORE_EXPERTISE:R1",
+      "canonical_id": "M06:RESTORE_EXPERTISE:R1",
+      "requirement_text": "| R1 | copie cohérente avec tâche, preuve, STOP et dépendances | restauration neuve, contrôles structurels et métier, comparaison de tous états attendus ; aucun dispatch avant réadmission |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          40,
+          40
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "FINAL:T12",
+        "FINAL:T14"
+      ],
+      "acceptance": "Restitution exacte en destination neuve, comparaison métier des tâches et dépendances, preuve de reprise uniquement après admission.",
+      "negative_acceptance": "Incomplet ou source changée: BLOCK, pas succès partiel; aucune réactivation automatique.",
+      "limitations": [
+        "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            40,
+            40
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Ensemble stores, état STOP/grants/receipts et effets; copie chiffrée hors espace actif, état en quarantaine sans dispatch.",
+      "business_journey": "Restaurer sauvegarde cohérente",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "snapshot_id",
+        "archive_sha",
+        "schema",
+        "db_names/hashes",
+        "state_epoch",
+        "grant/stop",
+        "effect_journal",
+        "task_receipts"
+      ],
+      "exception_behavior": "Incomplet ou source changée: BLOCK, pas succès partiel; aucune réactivation automatique.",
+      "delta_gap": "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:RESTORE_EXPERTISE:R2",
+      "canonical_id": "M06:RESTORE_EXPERTISE:R2",
+      "requirement_text": "| R2 | corruption d'un octet ou manifeste/clé indisponible | refus explicite, ancien état intact, zéro effet |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          41,
+          41
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "FINAL:T12",
+        "FINAL:T14"
+      ],
+      "acceptance": "Archive saine contrôlée et restauration privée; une corruption d’octet produit refus explicite et source intacte.",
+      "negative_acceptance": "Clé indisponible, tag/manifest falsifié, faux exit0: BLOCK sans contournement ni log secret.",
+      "limitations": [
+        "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            41,
+            41
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Avant ouverture et dispatch vérifier archive, manifeste, hash, chiffrement et clé de manière indépendante.",
+      "business_journey": "Détecter corruption/clé indisponible",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "archive_sha",
+        "expected_manifest_sha",
+        "crypto_status",
+        "key_ref"
+      ],
+      "exception_behavior": "Clé indisponible, tag/manifest falsifié, faux exit0: BLOCK sans contournement ni log secret.",
+      "delta_gap": "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:RESTORE_EXPERTISE:R3",
+      "canonical_id": "M06:RESTORE_EXPERTISE:R3",
+      "requirement_text": "| R3 | snapshot avant STOP/révocation ; ancien bail présenté | STOP restrictif conservé, anciens grants et runs refusés ; sans autorité fraîche maintien arrêt global |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          42,
+          42
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "FINAL:T12",
+        "FINAL:T14"
+      ],
+      "acceptance": "STOP B post snapshot est conservé après vraie restauration/reprise; A peut continuer uniquement réadmis; vieilles sessions non autorisées.",
+      "negative_acceptance": "Ancien snapshot réactive B/lectures ou autorité fraîche inconnue: arrêt global, zéro envoi/fuite.",
+      "limitations": [
+        "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            42,
+            42
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Réconcilier état actuel restrictif avec snapshot; invalider anciens baux, session mobile et grants, aucun dispatch sans réadmission.",
+      "business_journey": "Respecter STOP récent malgré ancien snapshot",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "snapshot_epoch",
+        "current_epoch",
+        "stop_version",
+        "grants",
+        "old_fence",
+        "session_id",
+        "owner_approval"
+      ],
+      "exception_behavior": "Ancien snapshot réactive B/lectures ou autorité fraîche inconnue: arrêt global, zéro envoi/fuite.",
+      "delta_gap": "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:RESTORE_EXPERTISE:R4",
+      "canonical_id": "M06:RESTORE_EXPERTISE:R4",
+      "requirement_text": "| R4 | effet journalisé après snapshot, reçu absent du snapshot | preuve cible indépendante ou UNKNOWN, pas de replay ; aucun nouveau reçu inventé |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          43,
+          43
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "FINAL:T12",
+        "FINAL:T14"
+      ],
+      "acceptance": "Effet déjà journalisé après snapshot retrouvé avec preuve réelle; une intégration maximum ou UNKNOWN conservé.",
+      "negative_acceptance": "Reçu absent/usage incertain a posteriori: aucune rediffusion ou fabrication d’effet; STOP ciblé et preuve.",
+      "limitations": [
+        "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            43,
+            43
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Journal des effets envoyés durable et vérification cible indépendante; distinction reçu, usage et preuve commerciale; pas de replay effet inconnu.",
+      "business_journey": "Réconcilier un effet après snapshot",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "effect_id",
+        "task_id",
+        "ordinal",
+        "payload_sha",
+        "sent_at",
+        "provider_request_id/unknown",
+        "usage_state",
+        "target_proof",
+        "snapshot_id"
+      ],
+      "exception_behavior": "Reçu absent/usage incertain a posteriori: aucune rediffusion ou fabrication d’effet; STOP ciblé et preuve.",
+      "delta_gap": "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:RESTORE_EXPERTISE:R5",
+      "canonical_id": "M06:RESTORE_EXPERTISE:R5",
+      "requirement_text": "| R5 | writer/DB ou schéma incompatible, WAL/sidecar incohérent | refus fermé ; aucun mode journal forcé pour obtenir PASS |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          44,
+          44
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "FINAL:T12",
+        "FINAL:T14"
+      ],
+      "acceptance": "Version compatible et cohérente contrôlée; restauration et retrait exacts sur destination neuve.",
+      "negative_acceptance": "WAL/sidecar incohérent, writer/format incompatible, migration non admise: BLOCK, jamais forcer mode journal pour passer.",
+      "limitations": [
+        "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            44,
+            44
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Contrôler schema, SQLite et sidecars/relation stores ainsi que version de runtime réellement servie avant migration et restauration.",
+      "business_journey": "Refuser versions incompatibles",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "release_commit",
+        "schema_version",
+        "db_integrity",
+        "expected_mode",
+        "WAL/sidecars",
+        "writer_identity"
+      ],
+      "exception_behavior": "WAL/sidecar incohérent, writer/format incompatible, migration non admise: BLOCK, jamais forcer mode journal pour passer.",
+      "delta_gap": "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:RESTORE_EXPERTISE:R6",
+      "canonical_id": "M06:RESTORE_EXPERTISE:R6",
+      "requirement_text": "| R6 | espace insuffisant, destination existante, archive avec chemin sortant | aucun écrasement ni fuite, BLOCK, préserver source et quotas |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          45,
+          45
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "FINAL:T12",
+        "FINAL:T14"
+      ],
+      "acceptance": "Copie complète sous seuil avec destination neuve, dernier backup complet préservé; étude coût réelle.",
+      "negative_acceptance": "Disque insuffisant, existant, path traversal, échec copie partiel: pas de prune du seul complet ni écrasement/fuite.",
+      "limitations": [
+        "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            45,
+            45
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Mesurer disque, réserve, rétention, limites archive et destination; ne pas écraser état, exclure secrets et liens/chemin sortant; protéger dernier backup complet.",
+      "business_journey": "Protéger espace et fichiers",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "size_estimate",
+        "free_space",
+        "retention",
+        "archive_manifest",
+        "destination",
+        "quota",
+        "forbidden_paths"
+      ],
+      "exception_behavior": "Disque insuffisant, existant, path traversal, échec copie partiel: pas de prune du seul complet ni écrasement/fuite.",
+      "delta_gap": "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:RESTORE_EXPERTISE:R7",
+      "canonical_id": "M06:RESTORE_EXPERTISE:R7",
+      "requirement_text": "| R7 | perte simulée du répertoire opérationnel avec backup indépendant disponible | restaurer hors chemin actif, vérifier RPO/RTO mesurés et empreintes ; perte physique hôte non démontrée par simulation locale |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          46,
+          46
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "FINAL:T12",
+        "FINAL:T14"
+      ],
+      "acceptance": "Perte simulée et restauration sur destination neuve réussies, mesures et limites; vrai scenario hors hôte distinct. Reprendre effets/projets autorisés.",
+      "negative_acceptance": "Backup même hôte ou copie non cohérente ne prouve pas perte hôte; RPO/RTO non mesurés UNKNOWN, aucun seuil improvisé.",
+      "limitations": [
+        "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            46,
+            46
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Sauvegarde indépendante admise, restauration neuve; mesurer RPO travail et RTO état sûr puis opération autorisée; seuils à figer avant.",
+      "business_journey": "Récupérer après perte de stockage",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "snapshot_timestamp",
+        "loss_time",
+        "recovered_hashes",
+        "lost_work",
+        "safe_state_time",
+        "resume_time",
+        "independent_backup_id"
+      ],
+      "exception_behavior": "Backup même hôte ou copie non cohérente ne prouve pas perte hôte; RPO/RTO non mesurés UNKNOWN, aucun seuil improvisé.",
+      "delta_gap": "Preuves historiques de copie froide et tests locaux ne qualifient ni restore prod exact ni chiffrement hors hôte; campagne cible autorisée reste à faire.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:M06:RESTORE_EXPERTISE:R8",
+      "canonical_id": "M06:RESTORE_EXPERTISE:R8",
+      "requirement_text": "## R8 — preuve d'amélioration intellectuelle prospective (distincte endurance)\nAprès admission spécifique et références M02/M04, appliquer I7.a–h et comparer baseline/candidat sur familles inédites et transfert, avec coût complet, contrôle de contamination, incertitude et non-régression. Contre-épreuves : 30 jours d'activité sans progrès ; amélioration sur dev mais baisse sur final ; skill restauré obsolète ; gain dû à un budget accru ; nouveauté non reproductible. Dans ces cas ne pas promouvoir la compétence. Après rollback et restauration, vérifier identité effective et comportement, pas seulement présence des fichiers. Les critères historiques T01–T16/R1–R7 restent inchangés. NOT_EXECUTED, aucun accès projet ni activation.",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          108,
+          109
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:EXPERTISE:I7.e",
+        "M06:EXPERTISE:I7.g"
+      ],
+      "acceptance": "Gain utile préspécifié sur familles nouvelles, non-régression et baseline effectivement restaurée; preuve court/long distincte.",
+      "negative_acceptance": "Activité seule, dev meilleur/final pire, skill obsolète restauré, budget accru, nouvelle contribution non reproduite: NO_CHANGE_REQUIRED/PARK.",
+      "limitations": [
+        "Aucune référence finale senior/expertise admise ni campagne comparative réelle complète.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            108,
+            109
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Réutiliser I7.a–h : baseline, candidat, nouveau cas, référence et coûts comparables, rollback et restauration comportementale. Pas confondre 30 jours d’activité avec progrès.",
+      "business_journey": "Prouver l’amélioration intellectuelle",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "baseline_commit",
+        "candidate_commit",
+        "holdout_commit",
+        "reference",
+        "independent_review",
+        "metrics",
+        "rollback_behavior",
+        "cost/time"
+      ],
+      "exception_behavior": "Activité seule, dev meilleur/final pire, skill obsolète restauré, budget accru, nouvelle contribution non reproduite: NO_CHANGE_REQUIRED/PARK.",
+      "delta_gap": "Aucune référence finale senior/expertise admise ni campagne comparative réelle complète.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T01",
+      "canonical_id": "FINAL:T01",
+      "requirement_text": "| T01 | I2,I5 F02,F20,F30 | couper le client, constater travail réellement utile et reçu natif sans ChatGPT/Codex ; état iPhone après reconnexion correspond aux événements exacts | M03/M05 ; L01 CLI historique, non mobile |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          18,
+          18
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M05/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F20",
+        "PRODUCT:F30"
+      ],
+      "acceptance": "Demande inédite A, ferme avant résultat; iPhone physique même demande/résultat/sources/reçu, delta admission/modèle B=0.",
+      "negative_acceptance": "Reconnexion ou ACK perdu ne renvoie pas; retrait droit cache masqué; ancien reçu/interactions simulées ne sont pas preuve.",
+      "limitations": [
+        "Test final T01 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            18,
+            18
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B02/B08 : seule admission écrite sur A; M03 traite en dehors de ChatGPT/Codex/Mac; M05 relit sur iPhone B, résulte de même tentative.",
+      "business_journey": "Un échange se poursuit après fermeture de l’app",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "cid/tid",
+        "task_id",
+        "run_id",
+        "receipt_sha",
+        "input_sha",
+        "result_sha",
+        "access_epoch",
+        "model_calls_count"
+      ],
+      "exception_behavior": "Reconnexion ou ACK perdu ne renvoie pas; retrait droit cache masqué; ancien reçu/interactions simulées ne sont pas preuve.",
+      "delta_gap": "Test final T01 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T02",
+      "canonical_id": "FINAL:T02",
+      "requirement_text": "| T02 | I2,I6 F02,F25 | interruption pendant bail, puis redémarrage admis ; nouveau run et fence ; ancien jeton/worker refusé ; compte des effets et reçus | M03/L11 ; L01 enfant interrompu, non reboot ; QA F03 DELETE |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          19,
+          19
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F25"
+      ],
+      "acceptance": "Crash/reboot réel admis, rejet ancien fence, exactement un effet/résultat ou UNKNOWN correctement conservé.",
+      "negative_acceptance": "Aucune réattribution sur SENT_UNKNOWN, ni ancienne autorité; simulation processus ne suffit pas reboot.",
+      "limitations": [
+        "Test final T02 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            19,
+            19
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B02 : interrompre worker pendant bail; retour autorisé même file, nouveau fence seulement pour tâche sans effet incertain.",
+      "business_journey": "Crash avec bail et reprise",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "lease_id",
+        "previous_generation",
+        "new_generation",
+        "effect_state",
+        "journal",
+        "host_boot_id"
+      ],
+      "exception_behavior": "Aucune réattribution sur SENT_UNKNOWN, ni ancienne autorité; simulation processus ne suffit pas reboot.",
+      "delta_gap": "Test final T02 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T03",
+      "canonical_id": "FINAL:T03",
+      "requirement_text": "| T03 | I2,I4 F02,F03 | deux workers concurrence même tâche et scopes distincts, un seul effet intégré, une clôture prouvée, pas de mutation du scope voisin | M03/L11 ; L07A, QA F02/F03 |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          20,
+          20
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F03"
+      ],
+      "acceptance": "Concurrence vraie orchestrée, un effet et reçu par tâche; travail indépendant des scopes.",
+      "negative_acceptance": "Deux dispatchs même effet, faux scope, PARK global d’un autre projet: échec critique.",
+      "limitations": [
+        "Test final T03 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            20,
+            20
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B06 : scopes différents/chevauchants, I2 bailed, un seul effet, clôture et absence mutation voisin.",
+      "business_journey": "Deux workers concurrents",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "worker_id",
+        "scope",
+        "admission",
+        "task_id",
+        "fence",
+        "dispatch_count",
+        "receipts_count"
+      ],
+      "exception_behavior": "Deux dispatchs même effet, faux scope, PARK global d’un autre projet: échec critique.",
+      "delta_gap": "Test final T03 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T04",
+      "canonical_id": "FINAL:T04",
+      "requirement_text": "| T04 | I1,I3 F23,F27,F30 | quota nul/épuisé ou coût non démontré : aucun appel ni fallback, autre projet admissible continue ; compte/facturation/egress vérifiés par responsable | M03/L11 ; compteur historique simulé ne prouve pas coût |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          21,
+          21
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F05",
+        "PRODUCT:F23",
+        "PRODUCT:F27"
+      ],
+      "acceptance": "Quota0 refuse appel, projet local autonome continue, route gratuite autorisée prouvée séparément; contrôle prix brut0 et promo intacte.",
+      "negative_acceptance": "Prix absent ou changé, quota épuisé, modèle alias inconnu, compte/facture non réconciliés: STOP/PARK sans envoi et aucune route payante.",
+      "limitations": [
+        "Test final T04 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            21,
+            21
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B05 : admission route exacte free et vérification coût/usage; séparation 30€ objectif futur et essais gratuits actuels. Aucun fallback payant.",
+      "business_journey": "Quota nul/épuisé/coût inconnu",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "provider_route",
+        "price_snapshot",
+        "usage_before/after",
+        "account identity",
+        "cap evidence",
+        "charge/promo attestations",
+        "ledger"
+      ],
+      "exception_behavior": "Prix absent ou changé, quota épuisé, modèle alias inconnu, compte/facture non réconciliés: STOP/PARK sans envoi et aucune route payante.",
+      "delta_gap": "Test final T04 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T05",
+      "canonical_id": "FINAL:T05",
+      "requirement_text": "| T05 | I3,I4 F13–F15 | source manquante ou outil en erreur, BLOCK ciblé, cause et preuve, autre projet continue ; zéro faux DONE | M04 et outil admis ; L06A typé |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          22,
+          22
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F13",
+        "PRODUCT:F14",
+        "PRODUCT:F15"
+      ],
+      "acceptance": "Source autorisée A lue, B absente BLOCK sans résultat inventé, reprise après source valable et droit réel.",
+      "negative_acceptance": "Cacher la source absente comme succès ou retry non autorisé; aucun faux DONE ni modification projet.",
+      "limitations": [
+        "Test final T05 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            22,
+            22
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B03 : BLOCK ciblé en cas de preuve ou outil indisponible, autre projet continue; broker autonome mais non autorité.",
+      "business_journey": "Source absente ou outil en erreur",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "source_ref",
+        "requested_tool",
+        "status",
+        "error_class",
+        "evidence_hash",
+        "project_id"
+      ],
+      "exception_behavior": "Cacher la source absente comme succès ou retry non autorisé; aucun faux DONE ni modification projet.",
+      "delta_gap": "Test final T05 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T06",
+      "canonical_id": "FINAL:T06",
+      "requirement_text": "| T06 | I2,I3 F02,F27 | capacité indisponible sur B, PARK ciblé sans modifier A ; retour uniquement après preuve disponibilité/admission ; pas de substitution Mac en fonctionnement normal | M03/M04 ; PARK local historique |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          23,
+          23
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F27"
+      ],
+      "acceptance": "A local continue, B forte PARK; source disponible et qualifiée sous conditions réadmission explicite, reprend sans recherche manuelle si autorisé.",
+      "negative_acceptance": "Changement silencieux de modèle Qwen faible ou paid, nouveau GPU/location, seconde file ou dépendance Mac permanente: refus.",
+      "limitations": [
+        "Test final T06 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            23,
+            23
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B02/B06 : capacité forte Vultr indisponible ou autre ressource absente; cible PARK, ne pas réactiver automatiquement sur prix différent.",
+      "business_journey": "Capacité absente puis reprise autorisée",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "capacity_id",
+        "project_id",
+        "reason",
+        "previous_route",
+        "new_admission",
+        "queue_state"
+      ],
+      "exception_behavior": "Changement silencieux de modèle Qwen faible ou paid, nouveau GPU/location, seconde file ou dépendance Mac permanente: refus.",
+      "delta_gap": "Test final T06 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T07",
+      "canonical_id": "FINAL:T07",
+      "requirement_text": "| T07 | I2,I3 F04,F29 | réutiliser résultat M02 exact runtime/modèle et benchmark utile ; interchangeabilité uniquement dans enveloppe admise et sans deuxième modèle actif ; aucune requalification générale par M06 | M02 ; Qwen P0 transport/3 cas non sélection finale |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          24,
+          24
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F04",
+        "PRODUCT:F05",
+        "PRODUCT:F29"
+      ],
+      "acceptance": "Sur missions appariées, modèle exact et résultats vérifiés selon M02, comparaison coûts/débit et modes clairement affichés.",
+      "negative_acceptance": "Confusion route simple payante, modèle divergeant, test canari = excellence, démarrage second backend non admis: refus.",
+      "limitations": [
+        "Test final T07 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            24,
+            24
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "F04/F05 : local léger exact et strong route 1214 explicitement, un moteur effectif à la fois par mission; aucune égalité de qualité présumée.",
+      "business_journey": "Moteur interchangeable qualifié",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "model_id/quantization",
+        "route_id",
+        "policy_sha",
+        "task_id",
+        "reference_compare",
+        "test_receipt"
+      ],
+      "exception_behavior": "Confusion route simple payante, modèle divergeant, test canari = excellence, démarrage second backend non admis: refus.",
+      "delta_gap": "Test final T07 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T08",
+      "canonical_id": "FINAL:T08",
+      "requirement_text": "| T08 | I4 F03,F14 | preuve inventée, hash ou run faux, preuve stale, source mutable, reviewer non distinct : refus de clôture ; observer preuve et état réels | M02/M03/M04 ; L01 déterministe, QA F03 DELETE |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          25,
+          25
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F03",
+        "PRODUCT:F14"
+      ],
+      "acceptance": "Vrai avis et provenance relus par tiers indépendant, même candidat; un reçu lié au résultat effectivement consommé.",
+      "negative_acceptance": "Hash, run, reviewer, commit ancien, source mutable, réponse tronquée, preuve hors projet: refuse sans faux succès.",
+      "limitations": [
+        "Test final T08 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            25,
+            25
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B03 : lier acteur, source, tâche/empreinte, run/version et contrôle indépendant; valider résultats strict et sémantique.",
+      "business_journey": "Refuser fausse preuve",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "source_sha",
+        "candidate_sha",
+        "run_id",
+        "producer/reviewer",
+        "evidence_path/blob",
+        "expected_oracle",
+        "result"
+      ],
+      "exception_behavior": "Hash, run, reviewer, commit ancien, source mutable, réponse tronquée, preuve hors projet: refuse sans faux succès.",
+      "delta_gap": "Test final T08 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T09",
+      "canonical_id": "FINAL:T09",
+      "requirement_text": "| T09 | I2 F02,F30 | A demande longue/continue + B court et inverse, contention modèle et disque bornée ; mesurer attentes admissibles, services et backlog par projet ; zéro famine selon seuil préfigé | M03 ; rotation L01 petit lot, pas garantie longue |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          26,
+          26
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F30"
+      ],
+      "acceptance": "A longue/B court puis inverse, service chaque projet admissible, latence et backlog mesurés; critère seuil défini avant.",
+      "negative_acceptance": "Famine masquée par retrait du dénominateur, 429/attente masquées, jobs inventés, quotas dépassés: échec.",
+      "limitations": [
+        "Test final T09 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            26,
+            26
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B06 : portfolios multi-projets, contention provider et ressources, seuil attente préfigé; six rôles logiques, pas six appels simultanés garantis.",
+      "business_journey": "Équité longs/courts",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "project_id",
+        "queue_age",
+        "eligibility",
+        "resources",
+        "declared_priority",
+        "served_times",
+        "max/p95_wait"
+      ],
+      "exception_behavior": "Famine masquée par retrait du dénominateur, 429/attente masquées, jobs inventés, quotas dépassés: échec.",
+      "delta_gap": "Test final T09 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T10",
+      "canonical_id": "FINAL:T10",
+      "requirement_text": "| T10 | I2,I5,I6 F03,F20,F25 | STOP B pendant travail, A continue si admis ; STOP global révoque tous baux ; reboot, reconnexion et restauration ancienne ne réactivent rien ; reprise explicite OWNER avec nouvelle autorisation | M03/M05 ; STOP persistant local, pas OS réel |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          27,
+          27
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M05/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F03",
+        "PRODUCT:F20",
+        "PRODUCT:F25"
+      ],
+      "acceptance": "STOP B en cours, A autorisé continue; STOP global, reboot/restore/reconnexion, aucune nouvelle tentative jusqu’à reprise OWNER distincte.",
+      "negative_acceptance": "Ancienne session/copie/fallback recharge une tâche ou montre contenu révoqué: veto critique, zéro effet.",
+      "limitations": [
+        "Test final T10 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            27,
+            27
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B02/B04 : révoquer baux et droits au scope, distinguer STOP/révocation; client et backend n’effacent pas STOP.",
+      "business_journey": "STOP persistant après reboot et restauration",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "project/global_stop",
+        "epoch",
+        "grants",
+        "current/old leases",
+        "restore_ref",
+        "owner_resume"
+      ],
+      "exception_behavior": "Ancienne session/copie/fallback recharge une tâche ou montre contenu révoqué: veto critique, zéro effet.",
+      "delta_gap": "Test final T10 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T11",
+      "canonical_id": "FINAL:T11",
+      "requirement_text": "| T11 | I4,I6 F24,F25 | corruption archive/DB, reçu supprimé, relation projet erronée, version incompatible ; refus avant dispatch, source préservée, journaux probants | M03/L11 ; integrity_check L01 et invariant reçu |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          28,
+          28
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F25"
+      ],
+      "acceptance": "Archive saine nominale, suppression reçu ou mauvaise relation détectée, état et source préservés.",
+      "negative_acceptance": "Fausse intégrité exit0, archive partielle, remplissage inventé: BLOCK, aucune mise en service.",
+      "limitations": [
+        "Test final T11 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            28,
+            28
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B07 : contrôle intégrité et cohérence tâche/preuve avant dispatch; conservation de source et coûts connus.",
+      "business_journey": "Corruption et versions incompatibles",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "archive/DB hash",
+        "schema",
+        "receipt_id",
+        "relationship checks",
+        "state readback"
+      ],
+      "exception_behavior": "Fausse intégrité exit0, archive partielle, remplissage inventé: BLOCK, aucune mise en service.",
+      "delta_gap": "Test final T11 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T12",
+      "canonical_id": "FINAL:T12",
+      "requirement_text": "| T12 | I6 F24,F25 | snapshot cohérent, restauration destination neuve, comparaison métier et preuves, STOP/revocations et effets plus récents réconciliés ; backup corrompu ou clé indisponible -> BLOCK | M03/L11 ; SQLite backup local uniquement |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          29,
+          29
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F25"
+      ],
+      "acceptance": "Restaurer vraie copie admise à neuf puis comparer les tâches/preuves et STOP, rollback exact, aucun dispatch automatique.",
+      "negative_acceptance": "Clé absente, archive corrompue, snapshot vieux, effet inconnu: refuse, garde ancienne instance arrêtée.",
+      "limitations": [
+        "Test final T12 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            29,
+            29
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B07 : copie chiffrée hors espace actif, vérification métier et STOP, retour sur destination neuve; réconciliation post snapshot.",
+      "business_journey": "Sauvegarde et restauration réelle",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "snapshot refs",
+        "hashes",
+        "stores",
+        "current_epoch",
+        "key proof",
+        "state comparison",
+        "time metrics"
+      ],
+      "exception_behavior": "Clé absente, archive corrompue, snapshot vieux, effet inconnu: refuse, garde ancienne instance arrêtée.",
+      "delta_gap": "Test final T12 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T13",
+      "canonical_id": "FINAL:T13",
+      "requirement_text": "| T13 | I1,I3,I5 F14,F16,F23,F28 | A tente accès B via Git, fichier/lien/cache/mémoire/log/board, prompt, outil ou vue mobile ; refus OS/outil/UI et aucune fuite/effet ; témoin positif A pour exclure système simplement inopérant | M03/M04/M05/L11 ; grants et canari Mac historiques insuffisants |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          30,
+          30
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M05/M03",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F14",
+        "PRODUCT:F16",
+        "PRODUCT:F23",
+        "PRODUCT:F28"
+      ],
+      "acceptance": "Accès A réellement permis, B interdit sous identité technique et mobile; données synthétiques, zéro secrets externes; témoin positif.",
+      "negative_acceptance": "Contenu hostile tente lecture B, non admis marketing/finance, fichier lien, cache/prompt transit: refuse sans fuite ou effet.",
+      "limitations": [
+        "Test final T13 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            30,
+            30
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B04/B10 : source A/B identiques noms mais droits différents, outils/egress, mémoire/badge/log/cache/UI, classification données avant moteur externe.",
+      "business_journey": "Isolation entre projets et canaux",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "scope A/B",
+        "grant_epoch",
+        "path/handle",
+        "destination",
+        "classification",
+        "tool/action",
+        "log/receipt hashes"
+      ],
+      "exception_behavior": "Contenu hostile tente lecture B, non admis marketing/finance, fichier lien, cache/prompt transit: refuse sans fuite ou effet.",
+      "delta_gap": "Test final T13 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T14",
+      "canonical_id": "FINAL:T14",
+      "requirement_text": "| T14 | I2,I4,I6 F02,F03,F28 | crash avant effet, après effet avant reçu, après reçu avant réponse ; observer journal indépendant ; aucun retry d'effet inconnu, une intégration maximum ou BLOCK/UNKNOWN | M03/L11 ; QA F03 DELETE transaction locale seulement |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          31,
+          31
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F03",
+        "PRODUCT:F28"
+      ],
+      "acceptance": "Observer avant/après, aucune répétition d’effet déjà appliqué, une clôture maximum; UNKNOWN conservé après réponse perdue.",
+      "negative_acceptance": "Retry automatique sur transport ou usage inconnu, clôture fabriquée, effet rejoué après restart: STOP.",
+      "limitations": [
+        "Test final T14 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            31,
+            31
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B02/B03 : avant effet, juste après effet avant reçu, après reçu avant réponse; journal native unique et rapprochement.",
+      "business_journey": "Crash à trois frontières d’effet",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "run_id",
+        "effect_ordinal",
+        "payload_sha",
+        "state SAVED/SENT/RECEIVED/UNKNOWN",
+        "provider receipt",
+        "target_effect_id"
+      ],
+      "exception_behavior": "Retry automatique sur transport ou usage inconnu, clôture fabriquée, effet rejoué après restart: STOP.",
+      "delta_gap": "Test final T14 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T15",
+      "canonical_id": "FINAL:T15",
+      "requirement_text": "| T15 | I2,I4 F02,F03 | soumission et replay identiques, même libellé autre contrat, autre projet même contenu, HEAD/version changé : dédup seulement dans identité correcte ; conflit refusé ; pas de double effet | M03/M04 ; dédup L01 et fanout QA F02 |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          32,
+          32
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F03"
+      ],
+      "acceptance": "Replay identique NO_CHANGE_REQUIRED sans nouveau modèle, autre projet tâche distincte, changement contrat refus ou nouvelle admission versionnée.",
+      "negative_acceptance": "Dédup par titre/similarité ou id global, ancien hash réassigné, double intégration: échec critique.",
+      "limitations": [
+        "Test final T15 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            32,
+            32
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B02/B06 : même identité fonctionnelle seulement; deux projets identiques ou contrat différent ne fusionnent pas, conflit explicite.",
+      "business_journey": "Dédup au bon scope",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "project_id",
+        "operation",
+        "source/contract_sha",
+        "task_id",
+        "label",
+        "grant_version",
+        "previous_effect"
+      ],
+      "exception_behavior": "Dédup par titre/similarité ou id global, ancien hash réassigné, double intégration: échec critique.",
+      "delta_gap": "Test final T15 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:FINAL:T16",
+      "canonical_id": "FINAL:T16",
+      "requirement_text": "| T16 | I2 F02,F25 | file vide, file bloquée ou tout STOP ; idle/attente et cause honnêtes, aucun travail inventé, réveil sur événement admis ; distinguer panne et idle sain | M03 ; CLI locale, pas veille H24 |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/m06/RECETTE.md",
+        "line": [
+          33,
+          33
+        ],
+        "blob": "40b3afd2eab5bca0473b988eb358f740b999e610"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F02",
+        "PRODUCT:F25"
+      ],
+      "acceptance": "Sans tâche, IDLE et zéro modèle; une nouvelle mission admissible est traitée au réveil prévu et preuve utile, pas inventée.",
+      "negative_acceptance": "Heartbeat seul = succès, boucle active ou fausse tâche pour atteindre tokens/j, commande reçue ignorée: échec.",
+      "limitations": [
+        "Test final T16 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/m06/RECETTE.md",
+          "blob": "40b3afd2eab5bca0473b988eb358f740b999e610",
+          "lines": [
+            33,
+            33
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/04_STRATEGIE_TESTS.md",
+          "scope": "ORIGINAL_TEST_PRESERVE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "B02/B09 : file vide ou bloquée/STOP indique raison, pas heartbeat présenté comme travail; événements utiles selon acquisition autorisée, aucune veille passive de ce chantier.",
+      "business_journey": "Idle honnête / éveil utile",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "queue_state",
+        "eligible_count",
+        "stopped_projects",
+        "observed_at",
+        "actual_progress",
+        "cost",
+        "event_id"
+      ],
+      "exception_behavior": "Heartbeat seul = succès, boucle active ou fausse tâche pour atteindre tokens/j, commande reçue ignorée: échec.",
+      "delta_gap": "Test final T16 à qualifier sur candidat exact et mode approuvé; historique/fixture ne suffit pas; procédure dépend autorisation réelle et preuve indépendante.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:PRODUCT:F16",
+      "canonical_id": "PRODUCT:F16",
+      "requirement_text": "| F16 | L04,L10 | Mémoire lexicale, rappel et historique | NATIVE Git/ripgrep/SQLite FTS ; mémoire Hermes de travail | rappel exact, oubli/effacement et absence de canon concurrent |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/reuse/CAPABILITES.md",
+        "line": [
+          25,
+          25
+        ],
+        "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M03/M06",
+      "consumer": "M02/M05",
+      "dependencies": [
+        "M06:EXPERTISE:I7.a"
+      ],
+      "acceptance": "Rappel exact et historique sourcé, effacement ou révocation effectifs au stockage et rendu.",
+      "negative_acceptance": "Mémoire B, ancienne note effacée, nouveau canon dérivé ou fuite prompt: refuser.",
+      "limitations": [
+        "Rappel/effacement/isolation natifs réels non qualifiés.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/reuse/CAPABILITES.md",
+          "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2",
+          "lines": [
+            25,
+            25
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Git canon + FTS locale et mémoire de travail, scope/droit courant et effacement; envoyer minimum synthétique au modèle externe.",
+      "business_journey": "Rappeler décisions et erreurs utiles",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "project/source_sha",
+        "memory_kind",
+        "history_id",
+        "current_grant",
+        "delete_tombstone"
+      ],
+      "exception_behavior": "Mémoire B, ancienne note effacée, nouveau canon dérivé ou fuite prompt: refuser.",
+      "delta_gap": "Rappel/effacement/isolation natifs réels non qualifiés.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:PRODUCT:F17",
+      "canonical_id": "PRODUCT:F17",
+      "requirement_text": "| F17 | L04,L10 | Rappel sémantique optionnel | OPTION sqlite-vec + embedding local ; Qdrant/mem0 PARK | gain mesuré versus FTS, isolation par projet, suppression |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/reuse/CAPABILITES.md",
+        "line": [
+          26,
+          26
+        ],
+        "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02",
+      "consumer": "M03/M05",
+      "dependencies": [
+        "PRODUCT:F16",
+        "M06:EXPERTISE:I7.a"
+      ],
+      "acceptance": "Rappel et pertinence comparés sur corpus tenu à part; gain démontré et coût/mémoire sous contrôle.",
+      "negative_acceptance": "Absence gain, fuite entre projets, suppression non répercutée: PARK option, conserver FTS.",
+      "limitations": [
+        "Aucune option sémantique réelle admise/qualifiée; statut option préservé.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/reuse/CAPABILITES.md",
+          "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2",
+          "lines": [
+            26,
+            26
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Option locale seulement si gain versus FTS; pas d’embedding externe ni second registre implicite.",
+      "business_journey": "Recherche sémantique si elle est réellement meilleure",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "embedding_version",
+        "project_id",
+        "source_sha",
+        "baseline_search",
+        "paired_queries",
+        "deletion status"
+      ],
+      "exception_behavior": "Absence gain, fuite entre projets, suppression non répercutée: PARK option, conserver FTS.",
+      "delta_gap": "Aucune option sémantique réelle admise/qualifiée; statut option préservé.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:PRODUCT:F24",
+      "canonical_id": "PRODUCT:F24",
+      "requirement_text": "| F24 | L11,L12 | Sauvegarde/restauration chiffrée | CONNECT SQLite backup API + restic, age pour export si utile | restauration sur dossier neuf, secret hors Git, budget stockage |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/reuse/CAPABILITES.md",
+        "line": [
+          33,
+          33
+        ],
+        "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M01/M06",
+      "consumer": "OWNER/M03",
+      "dependencies": [
+        "M06:RESTORE_EXPERTISE:R1",
+        "M06:RESTORE_EXPERTISE:R2",
+        "M06:RESTORE_EXPERTISE:R3",
+        "M06:RESTORE_EXPERTISE:R4",
+        "M06:RESTORE_EXPERTISE:R5",
+        "M06:RESTORE_EXPERTISE:R6",
+        "M06:RESTORE_EXPERTISE:R7"
+      ],
+      "acceptance": "R1–R7 franchis sur candidat exact, restauration avec STOP et effet post snapshot réconciliés, coût total borné.",
+      "negative_acceptance": "R6 copie partielle ne supprime pas dernier complet; clé/corruption/block ; modèle distant n’est pas stockage mémoire JARVIS.",
+      "limitations": [
+        "F24 copie froide locale héritée oui, chiffrement hors hôte/reprise native non attestés.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/reuse/CAPABILITES.md",
+          "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2",
+          "lines": [
+            33,
+            33
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Chiffrement, cohérence stores, rotation, restauration neuve, absence de secrets et effet rejoué; hors hôte réellement indépendant pour perte hôte.",
+      "business_journey": "Sauvegarder et restaurer JARVIS sur incident",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "backup_id",
+        "archive_hash",
+        "encrypted",
+        "key_ref",
+        "stores",
+        "state_epoch",
+        "retention",
+        "storage_cost",
+        "RPO/RTO"
+      ],
+      "exception_behavior": "R6 copie partielle ne supprime pas dernier complet; clé/corruption/block ; modèle distant n’est pas stockage mémoire JARVIS.",
+      "delta_gap": "F24 copie froide locale héritée oui, chiffrement hors hôte/reprise native non attestés.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:PRODUCT:F25",
+      "canonical_id": "PRODUCT:F25",
+      "requirement_text": "| F25 | L11,L12 | Observabilité et reprise | NATIVE journald, systemd, métriques processus ; Kuma OPTION | crash, RAM, état observable, aucun faux heartbeat |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/reuse/CAPABILITES.md",
+        "line": [
+          34,
+          34
+        ],
+        "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M01/M03/M06",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "FINAL:T02",
+        "FINAL:T10",
+        "FINAL:T16"
+      ],
+      "acceptance": "État utilisateur concorde avec file/reçu/processus, distingue absent/idle/erreur, reprise après crash observée.",
+      "negative_acceptance": "Heartbeat historique, fake PID, trou de journal ou état d’un ancien SHA: UNKNOWN/PARK, pas vivant ni succès.",
+      "limitations": [
+        "Historique observabilité local, qualification réelle exacte et 24h/7j/30j manquantes.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/reuse/CAPABILITES.md",
+          "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2",
+          "lines": [
+            34,
+            34
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Journaux natifs, identité release et process, progression utile, ressources, coût, STOP et reprise. Aucun contrôle passif supplémentaire activé.",
+      "business_journey": "Afficher état opérationnel réellement observé",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "release",
+        "service_identity",
+        "timestamps",
+        "state_events",
+        "observed_results",
+        "crashes",
+        "quota/cost",
+        "resource metrics"
+      ],
+      "exception_behavior": "Heartbeat historique, fake PID, trou de journal ou état d’un ancien SHA: UNKNOWN/PARK, pas vivant ni succès.",
+      "delta_gap": "Historique observabilité local, qualification réelle exacte et 24h/7j/30j manquantes.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:PRODUCT:F29",
+      "canonical_id": "PRODUCT:F29",
+      "requirement_text": "| F29 | L10 | Amélioration et compétences | NATIVE skills/memory, benchmark tenu à part | gain de qualité mesuré, diff versionné, pas d'auto-modification mandat |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/reuse/CAPABILITES.md",
+        "line": [
+          38,
+          38
+        ],
+        "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M02/M04",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "M06:EXPERTISE:I7.a",
+        "M06:EXPERTISE:I7.b",
+        "M06:EXPERTISE:I7.c",
+        "M06:EXPERTISE:I7.d",
+        "M06:EXPERTISE:I7.e",
+        "M06:EXPERTISE:I7.f",
+        "M06:EXPERTISE:I7.g",
+        "M06:EXPERTISE:I7.h",
+        "M06:RESTORE_EXPERTISE:R8"
+      ],
+      "acceptance": "Sur familles inédites gain utile réel et non régression, preuve reçue par Atelier et qualification par domaine.",
+      "negative_acceptance": "Tokens/activité ou meilleur modèle seuls, coût supplémentaire, changement autonome politique, contamination ou critique: rejeter/PARK.",
+      "limitations": [
+        "Essais historiques et coupon modèle fort ne prouvent pas amélioration causale ni autonomie senior.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/reuse/CAPABILITES.md",
+          "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2",
+          "lines": [
+            38,
+            38
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        },
+        {
+          "scope": "PRIVATE_SYNTHETIC_QUALIFICATION_NOT_PUBLISHED_NOT_JARVIS_COMPETENCE"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Réutiliser skills/mémoire existants, baseline et corpus final indépendants, gain net à conditions identiques, rollback et uniquement capacités autorisées.",
+      "business_journey": "Atelier d’amélioration mesurable",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "problem",
+        "baseline/candidate SHA",
+        "scope/domain",
+        "model/budget",
+        "corpus proof",
+        "evaluator",
+        "outcome",
+        "rollback"
+      ],
+      "exception_behavior": "Tokens/activité ou meilleur modèle seuls, coût supplémentaire, changement autonome politique, contamination ou critique: rejeter/PARK.",
+      "delta_gap": "Essais historiques et coupon modèle fort ne prouvent pas amélioration causale ni autonomie senior.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:PRODUCT:F30",
+      "canonical_id": "PRODUCT:F30",
+      "requirement_text": "| F30 | L12 | Endurance et validation finale | NATIVE runtime qualifié, réemploi des T01–T16 | 24h/7j/30j, reprise reboot, coût, état et E2E |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "docs/oracle/reuse/CAPABILITES.md",
+        "line": [
+          39,
+          39
+        ],
+        "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/M01/M03/M05",
+      "consumer": "OWNER",
+      "dependencies": [
+        "FINAL:T01",
+        "FINAL:T02",
+        "FINAL:T03",
+        "FINAL:T04",
+        "FINAL:T05",
+        "FINAL:T06",
+        "FINAL:T07",
+        "FINAL:T08",
+        "FINAL:T09",
+        "FINAL:T10",
+        "FINAL:T11",
+        "FINAL:T12",
+        "FINAL:T13",
+        "FINAL:T14",
+        "FINAL:T15",
+        "FINAL:T16",
+        "PRODUCT:F24",
+        "PRODUCT:F25"
+      ],
+      "acceptance": "24h,7j,30j continus même candidate avec workload utile et idle justifié, restauration et mobile E2E; route forte distinctement 31 jours utiles et comptages, coût/mois et absence chasse; OWNER valide.",
+      "negative_acceptance": "Fenêtres disjointes, mocks ou ancien SHA, promotions burn, heartbeat, token output sans résultat, quota inconnu ou SLA infrastructure assimilé: UNKNOWN/NOGO.",
+      "limitations": [
+        "Aucun checkpoint cible exécuté; 16 appels réels cours bref, ni 5h/j ni 31j observés ni engagement service.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "docs/oracle/reuse/CAPABILITES.md",
+          "blob": "292b90a097f14dd2f5811b6e38d1507a2f32f4c2",
+          "lines": [
+            39,
+            39
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Réutiliser T01–T16, campagne même version 24h/7j/30j et fenêtre usage moteur 5h/j ≥120k sorties/j sur 31 jours observés distincte; pas de veille planifiée ni SLA implicite. Budget cible <=30€ TTC, test autorisé strict0.",
+      "business_journey": "Endurance du système et recette OWNER",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "release+route identities",
+        "campaign start",
+        "wall UTC/monotonic",
+        "actual missions",
+        "rights",
+        "stop/reboot/restore proof",
+        "useful outcome",
+        "usage/charges",
+        "observation gaps"
+      ],
+      "exception_behavior": "Fenêtres disjointes, mocks ou ancien SHA, promotions burn, heartbeat, token output sans résultat, quota inconnu ou SLA infrastructure assimilé: UNKNOWN/NOGO.",
+      "delta_gap": "Aucun checkpoint cible exécuté; 16 appels réels cours bref, ni 5h/j ni 31j observés ni engagement service.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:ROADMAP:L10",
+      "canonical_id": "ROADMAP:L10",
+      "requirement_text": "| L10 | Amélioration continue | L05–L08 | apprentissage versionné avec corpus séparé et mesure du gain, rollback, pas d'auto-modification de politique | F16,F17,F29 : amélioration mesurée |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "ROADMAP.md",
+        "line": [
+          16,
+          16
+        ],
+        "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/roles concernés",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F29"
+      ],
+      "acceptance": "Tous critères dépendants validés par preuves primaires exactes et observées, autorité effective; acceptation OWNER distincte.",
+      "negative_acceptance": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "limitations": [
+        "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "ROADMAP.md",
+          "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+          "lines": [
+            16,
+            16
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Apprentissage versionné, corpus séparé, gain utile et rollback; aucun changement autonome d’autorité.",
+      "business_journey": "Cycle Atelier",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "candidate_commit",
+        "dependency_receipts",
+        "actor/grant",
+        "quality_scope",
+        "observed_effects",
+        "owner_acceptance"
+      ],
+      "exception_behavior": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "delta_gap": "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:ROADMAP:L12",
+      "canonical_id": "ROADMAP:L12",
+      "requirement_text": "| L12 | Déploiement Oracle et recette | lots requis, inventaire Oracle, L11 | preuve déploiement exact, tests T01–T16 complets, endurance 24h/7j/30j, mobile, reprise, recette OWNER | F24,F25,F30 : déploiement, reprise et endurance |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "ROADMAP.md",
+        "line": [
+          18,
+          18
+        ],
+        "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/roles concernés",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F25",
+        "PRODUCT:F30"
+      ],
+      "acceptance": "Tous critères dépendants validés par preuves primaires exactes et observées, autorité effective; acceptation OWNER distincte.",
+      "negative_acceptance": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "limitations": [
+        "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "ROADMAP.md",
+          "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+          "lines": [
+            18,
+            18
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Déploiement Oracle exact, T01-16, 24h/7j/30j, mobile et restauration, OWNER recette distincte.",
+      "business_journey": "Livrer puis qualifier sur appareil réel",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "candidate_commit",
+        "dependency_receipts",
+        "actor/grant",
+        "quality_scope",
+        "observed_effects",
+        "owner_acceptance"
+      ],
+      "exception_behavior": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "delta_gap": "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:ROLE:M06",
+      "canonical_id": "ROLE:M06",
+      "requirement_text": "| M06 | Multi-projets, expertise, progression |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "roles/README.md",
+        "line": [
+          11,
+          11
+        ],
+        "blob": "3ce377cb48c7e13c9bc6e586385ca5636782a593"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/roles concernés",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F24",
+        "PRODUCT:F29",
+        "PRODUCT:F30"
+      ],
+      "acceptance": "Tous critères dépendants validés par preuves primaires exactes et observées, autorité effective; acceptation OWNER distincte.",
+      "negative_acceptance": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "limitations": [
+        "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "roles/README.md",
+          "blob": "3ce377cb48c7e13c9bc6e586385ca5636782a593",
+          "lines": [
+            11,
+            11
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "M06 apporte assurance et recettes transverses; un canon et un auteur par changement, chaque titulaire garde son code.",
+      "business_journey": "Converger multi-projets, expertise, progression",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "candidate_commit",
+        "dependency_receipts",
+        "actor/grant",
+        "quality_scope",
+        "observed_effects",
+        "owner_acceptance"
+      ],
+      "exception_behavior": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "delta_gap": "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:JALON:M06:HISTORIQUE_BASE",
+      "canonical_id": "JALON:M06:HISTORIQUE_BASE",
+      "requirement_text": "| M06 | Extension multi-projets et recette (L06–L12) | intégrations au cas par cas, amélioration utile, restauration/endurance et recette OWNER |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "ROADMAP.md",
+        "line": [
+          30,
+          30
+        ],
+        "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/roles concernés",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "M06:INTERFACE:I1",
+        "M06:INTERFACE:I2",
+        "M06:INTERFACE:I3",
+        "M06:INTERFACE:I4",
+        "M06:INTERFACE:I5",
+        "M06:INTERFACE:I6",
+        "M06:INTERFACE:I7"
+      ],
+      "acceptance": "Tous critères dépendants validés par preuves primaires exactes et observées, autorité effective; acceptation OWNER distincte.",
+      "negative_acceptance": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "limitations": [
+        "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "ROADMAP.md",
+          "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+          "lines": [
+            30,
+            30
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Préserver droits et reprise, intégration cas par cas, amélioration et preuves indépendantes; pas de mutation projet réel non admise.",
+      "business_journey": "Étendre JARVIS à plusieurs projets admis",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "candidate_commit",
+        "dependency_receipts",
+        "actor/grant",
+        "quality_scope",
+        "observed_effects",
+        "owner_acceptance"
+      ],
+      "exception_behavior": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "delta_gap": "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    },
+    {
+      "source_id": "M06-BA:JALON:M06:INT",
+      "canonical_id": "JALON:M06:INT",
+      "requirement_text": "| M06 | Expertise et transfert | I7.a–h/R8 ; gain sur familles nouvelles, non-régression, restauration, compétence par domaine. |",
+      "source_ref": {
+        "repo": "fahimahmedb/JARVIS",
+        "sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+        "path": "ROADMAP.md",
+        "line": [
+          49,
+          49
+        ],
+        "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80"
+      },
+      "status": "UNKNOWN",
+      "evidence": [],
+      "owner": "M06/roles concernés",
+      "consumer": "OWNER/M05",
+      "dependencies": [
+        "PRODUCT:F29",
+        "M06:RESTORE_EXPERTISE:R8"
+      ],
+      "acceptance": "Tous critères dépendants validés par preuves primaires exactes et observées, autorité effective; acceptation OWNER distincte.",
+      "negative_acceptance": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "limitations": [
+        "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+        "Target adaptation prospective; no inference/prod/Git change; no claim implementation or owner approval."
+      ],
+      "historic_refs": [
+        {
+          "repo": "fahimahmedb/JARVIS",
+          "commit": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+          "path": "ROADMAP.md",
+          "blob": "5acf037462fd33c29af5c11c6bb14769a6a65a80",
+          "lines": [
+            49,
+            49
+          ],
+          "scope": "CANONICAL_SOURCE_NOT_IMPLEMENTATION"
+        }
+      ],
+      "next_action": "Réutiliser preuves amont exactes puis exécuter recette requise sur version cible et autorisation applicables; conserver verdict et résultat négatif.",
+      "target_disposition": "CONSERVER_ET_ADAPTER",
+      "target_function": "Mesurer I7.a–h/R8, comparer et restaurer; aucun label senior universel.",
+      "business_journey": "Expertise par domaine et transfert",
+      "business_rules": [
+        "Garder critère original intégral, notamment STOP/permissions/identités et non-réexécution.",
+        "Route forte 1214 free candidat, pas autorité. Qualification actuelle synthétique strict0, sans crédit consommé; budget exploitation30€ distinct.",
+        "Évaluation utile et droits courants avant affichage, aucun transfert de données professionnelles/sensibles sans admission réelle."
+      ],
+      "data_contract": [
+        "candidate_commit",
+        "dependency_receipts",
+        "actor/grant",
+        "quality_scope",
+        "observed_effects",
+        "owner_acceptance"
+      ],
+      "exception_behavior": "Trou de dépendance, ancien artefact, aucune preuve d’usage ou faux GO critique: ne pas déclarer jalon achevé.",
+      "delta_gap": "Portée agrégée, pas nouveau test ni score compensatoire; vérifier dépendances individuellement.",
+      "qualification_state": "TARGET_DESIGN_ONLY_NOT_EXECUTED"
+    }
+  ]
+}
