@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1660" viewBox="0 0 1140 1660">
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="35" y="46" font-family="Arial" font-size="26" fill="#222">JARVIS · immersion, états complémentaires</text>
+<text x="35" y="76" font-family="Arial" font-size="16" fill="#555">Proposition statique neutre, aucun comportement ni choix de palette qualifié</text>
+<rect x="35" y="115" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="55" y="150" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="57" y="185" font-family="Arial" font-size="20" fill="#222">V00 · Entrée</text>
+<rect x="59" y="227" width="272" height="95" rx="14" fill="#f3f3f3" stroke="#888"/>
+<text x="195.0" y="273" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Choix volontaire</text>
+<text x="195.0" y="366" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Choisir un contexte</text>
+<rect x="59" y="406" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="195.0" y="434" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Choisir</text>
+<rect x="59" y="460" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="195.0" y="488" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Quitter</text>
+<line x1="140" y1="563" x2="250" y2="563" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="405" y="115" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="425" y="150" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="427" y="185" font-family="Arial" font-size="20" fill="#222">V01 · Portée</text>
+<rect x="429" y="227" width="272" height="95" rx="14" fill="#f3f3f3" stroke="#888"/>
+<text x="565.0" y="273" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Aucune admission</text>
+<text x="565.0" y="366" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Conversation autorisée</text>
+<rect x="429" y="406" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="565.0" y="434" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Confirmer contexte</text>
+<rect x="429" y="460" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="565.0" y="488" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Annuler</text>
+<line x1="510" y1="563" x2="620" y2="563" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="775" y="115" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="795" y="150" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="797" y="185" font-family="Arial" font-size="20" fill="#222">V03 · Permission</text>
+<rect x="799" y="227" width="272" height="95" rx="14" fill="#f3f3f3" stroke="#888"/>
+<text x="935.0" y="273" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Autorisation système</text>
+<text x="935.0" y="366" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Permission micro au geste</text>
+<rect x="799" y="406" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="935.0" y="434" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Autoriser</text>
+<rect x="799" y="460" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="935.0" y="488" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Sans voix</text>
+<line x1="880" y1="563" x2="990" y2="563" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="35" y="625" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="55" y="660" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="57" y="695" font-family="Arial" font-size="20" fill="#222">V05 · Transcription</text>
+<circle cx="195.0" cy="786" r="50" fill="#f3f3f3" stroke="#888"/>
+<circle cx="195.0" cy="786" r="32" fill="#fff" stroke="#555"/>
+<text x="195.0" y="876" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Traitement local</text>
+<rect x="59" y="916" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="195.0" y="944" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Annuler</text>
+<line x1="140" y1="1073" x2="250" y2="1073" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="405" y="625" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="425" y="660" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="427" y="695" font-family="Arial" font-size="20" fill="#222">V08 · Réponse prête</text>
+<circle cx="565.0" cy="786" r="50" fill="#f3f3f3" stroke="#888"/>
+<circle cx="565.0" cy="786" r="32" fill="#fff" stroke="#555"/>
+<text x="565.0" y="876" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Reçu original vérifié</text>
+<rect x="429" y="916" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="565.0" y="944" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Lire</text>
+<rect x="429" y="970" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="565.0" y="998" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Texte et sources</text>
+<line x1="510" y1="1073" x2="620" y2="1073" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="775" y="625" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="795" y="660" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="797" y="695" font-family="Arial" font-size="20" fill="#222">V11 · Suspendu</text>
+<circle cx="935.0" cy="786" r="50" fill="#f3f3f3" stroke="#888"/>
+<circle cx="935.0" cy="786" r="32" fill="#fff" stroke="#555"/>
+<text x="935.0" y="876" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Micro et lecture arrêtés</text>
+<rect x="799" y="916" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="935.0" y="944" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Revalider au retour</text>
+<line x1="880" y1="1073" x2="990" y2="1073" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="35" y="1135" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="55" y="1170" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="57" y="1205" font-family="Arial" font-size="20" fill="#222">V12 · Texte</text>
+<rect x="59" y="1247" width="272" height="95" rx="14" fill="#f3f3f3" stroke="#888"/>
+<text x="195.0" y="1293" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Votre demande</text>
+<text x="195.0" y="1386" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Brouillon neutre</text>
+<rect x="59" y="1426" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="195.0" y="1454" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Écrire</text>
+<rect x="59" y="1480" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="195.0" y="1508" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Retour</text>
+<line x1="140" y1="1583" x2="250" y2="1583" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="405" y="1135" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="425" y="1170" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="427" y="1205" font-family="Arial" font-size="20" fill="#222">V14 · Quitter</text>
+<circle cx="565.0" cy="1296" r="50" fill="#f3f3f3" stroke="#888"/>
+<circle cx="565.0" cy="1296" r="32" fill="#fff" stroke="#555"/>
+<text x="565.0" y="1386" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Mission admise inchangée</text>
+<rect x="429" y="1426" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="565.0" y="1454" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Quitter immersion</text>
+<rect x="429" y="1480" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="565.0" y="1508" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Annuler</text>
+<line x1="510" y1="1583" x2="620" y2="1583" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+<rect x="775" y="1135" width="320" height="468" rx="27" fill="white" stroke="#555" stroke-width="2"/>
+<text x="795" y="1170" font-family="Arial" font-size="14" fill="#222">JARVIS</text>
+<text x="797" y="1205" font-family="Arial" font-size="20" fill="#222">V15 · Options</text>
+<rect x="799" y="1247" width="272" height="95" rx="14" fill="#f3f3f3" stroke="#888"/>
+<text x="935.0" y="1293" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Pas de micro automatique</text>
+<text x="935.0" y="1386" text-anchor="middle" font-family="Arial" font-size="15" fill="#333">Préférences session</text>
+<rect x="799" y="1426" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="935.0" y="1454" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Texte / voix</text>
+<rect x="799" y="1480" width="272" height="46" rx="17" fill="#eee" stroke="#aaa"/>
+<text x="935.0" y="1508" text-anchor="middle" font-family="Arial" font-size="15" fill="#222">Réduire mouvement</text>
+<line x1="880" y1="1583" x2="990" y2="1583" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+</svg>
