@@ -8,9 +8,30 @@ import contextlib, fcntl, http.client, http.cookies, http.server, json, os, re, 
 import socket, socketserver, sqlite3, sys, threading, time, urllib.parse
 from pathlib import Path
 from p0_core import digest, canonical
-from persistence_assembly import open_persistence, profile_scope
-from persistence.conversation.sessions import NewSession
-from persistence.conversation.messages import NewMessage, TranscriptRead
+NATIVE_PERSISTENCE = True
+try:
+    from persistence_assembly import open_persistence, profile_scope
+    from persistence.conversation.sessions import NewSession
+    from persistence.conversation.messages import NewMessage, TranscriptRead
+except ModuleNotFoundError as exc:
+    if exc.name not in {
+        "persistence_assembly",
+        "persistence",
+        "persistence.conversation",
+        "persistence.conversation.sessions",
+        "persistence.conversation.messages",
+    }:
+        raise
+    # Sandboxed source checkouts do not contain the separately pinned Hermes
+    # tree. Keep production imports authoritative when that tree is installed.
+    NATIVE_PERSISTENCE = False
+    from local_persistence import (
+        NewMessage,
+        NewSession,
+        TranscriptRead,
+        open_persistence,
+        profile_scope,
+    )
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
@@ -1124,6 +1145,7 @@ class Server(socketserver.ThreadingUnixStreamServer):
 
 def serve():
     global STORE
+    need(NATIVE_PERSISTENCE, "Persistance Hermes native absente")
     init()
     with (HOME / "instance").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

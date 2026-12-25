@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 
+import learning
 import skills_runtime as runtime
 
 SCHEMA = """
@@ -24,6 +25,9 @@ CREATE TABLE IF NOT EXISTS releases (
 );
 CREATE TABLE IF NOT EXISTS changes (
     n INTEGER PRIMARY KEY, trial TEXT, event TEXT, stamp INTEGER
+);
+CREATE TABLE IF NOT EXISTS trial_learning (
+    trial TEXT PRIMARY KEY, source_turn TEXT NOT NULL
 );
 """
 WORKING = ("queued", "building", "testing", "staging")
@@ -81,20 +85,35 @@ def get(db, epoch, key):
     return row
 
 
+def learning_source(db, trial):
+    row = db.execute(
+        "SELECT source_turn FROM trial_learning WHERE trial=?", (trial,)
+    ).fetchone()
+    return row[0] if row else None
+
+
 def request(db, epoch, data):
     key, target, auto = data.get("id"), data.get("target"), data.get("auto")
+    source_turn = data.get("learn_from")
     require(
         type(key) is str
         and re.fullmatch("[a-f0-9]{32}", key)
         and type(target) is str
         and target in runtime.TARGETS
-        and type(auto) is bool,
+        and type(auto) is bool
+        and (
+            source_turn is None
+            or type(source_turn) is str
+            and re.fullmatch("[a-f0-9]{32}", source_turn)
+        ),
         "Demande invalide",
     )
     old = db.execute("SELECT * FROM trials WHERE id=?", (key,)).fetchone()
     if old:
+        linked = learning_source(db, key)
         require(
-            (old["epoch"], old["target"], old["auto"]) == (epoch, target, int(auto)),
+            (old["epoch"], old["target"], old["auto"]) == (epoch, target, int(auto))
+            and linked == source_turn,
             "Identifiant déjà attribué",
         )
         return
@@ -124,6 +143,11 @@ def request(db, epoch, data):
         (key, epoch, target, auto, "", runtime.release_id(), "queued", stamp()),
     )
     change(db, key, "queued")
+    if source_turn is not None:
+        db.execute(
+            "INSERT INTO trial_learning(trial,source_turn) VALUES(?,?)",
+            (key, source_turn),
+        )
 
 
 def state(db, epoch):
@@ -281,7 +305,7 @@ def improved(report):
     )
 
 
-def verify(row):
+def verify(row, db=None):
     require(row["build"] == runtime.release_id(), "La version du service a changé")
     plan = json.loads(row["plan"])
     report = json.loads(row["report"])
@@ -296,6 +320,25 @@ def verify(row):
         and improved(report),
         "Résultat non conforme",
     )
+    if db is None:
+        # A learned packet is never self-attesting: its source turn and native
+        # P0 archive are indispensable to every promotion or consumption.
+        require("learning" not in report, "Preuve d'apprentissage absente")
+    else:
+        source_turn = learning_source(db, row["id"])
+        require(
+            (source_turn is None) == ("learning" not in report),
+            "Lien d'apprentissage incohérent",
+        )
+        if source_turn is not None:
+            try:
+                actual = learning.verified_packet(db, row["epoch"], source_turn)
+            except learning.Unknown as exc:
+                raise Blocked("Résultat d'apprentissage non vérifié") from exc
+            require(
+                runtime.encode(report["learning"]) == runtime.encode(actual),
+                "Apprentissage ou citation modifié",
+            )
     return plan, report
 
 
@@ -314,7 +357,7 @@ def promote(db, row):
         and current(db, row["epoch"], row["target"]) == row["base"],
         "Version de départ obsolète",
     )
-    plan, report = verify(row)
+    plan, report = verify(row, db)
     require(stamp() - row["created"] < 86400, "Évaluation expirée")
     require(report["stage_hash"] == preview(plan)[1], "Préproduction modifiée")
     db.execute(
@@ -324,7 +367,7 @@ def promote(db, row):
     # Read the selected version back from the active registry before committing.
     try:
         selected = get(db, row["epoch"], current(db, row["epoch"], row["target"]))
-        actual, _ = verify(selected)
+        actual, _ = verify(selected, db)
         require(
             preview(actual)[1] == report["stage_hash"],
             "Échec du contrôle après activation",
@@ -366,7 +409,7 @@ def resolve(db, epoch, question, docs):
     row = get(db, epoch, key)
     try:
         require(row["status"] == "live", "Version inactive")
-        plan, report = verify(row)
+        plan, report = verify(row, db)
         text = runtime.run(plan, role, docs)
         return text, {
             "skill": key,
@@ -462,6 +505,13 @@ def step(api):
         )
         with api.tx() as db:
             guard(db, "staging")
+            source_turn = learning_source(db, key)
+            if source_turn is not None:
+                # Only exact P0-verified claims enter the report. The model's
+                # reference prose and recommendation never become learned facts.
+                report["learning"] = learning.verified_packet(
+                    db, row["epoch"], source_turn
+                )
             db.execute(
                 "UPDATE trials SET report=? WHERE id=?", (runtime.encode(report), key)
             )
@@ -471,6 +521,9 @@ def step(api):
     except Exception as exc:
         with api.tx() as db:
             if get(db, row["epoch"], key)["status"] in WORKING:
+                if isinstance(exc, learning.Unknown):
+                    change(db, key, "unknown", str(exc))
+                    return True
                 reason = (
                     str(exc)
                     if isinstance(exc, (Blocked, runtime.Invalid))
