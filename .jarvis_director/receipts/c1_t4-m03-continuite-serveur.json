@@ -36,7 +36,7 @@
       "--check"
     ]
   ],
-  "verify_proof_sha": "6b24268eea5f9fd9",
+  "verify_proof_sha": "1d92b8ee0fb13657",
   "maturity": "Raccordé",
   "target_functions": [
     "F02",
@@ -57,21 +57,24 @@
   ],
   "recette": {
     "verdict": "QUALIFIED",
-    "wiring_done": true,
+    "wiring_done": "La chaîne submit → control.db → process/recover → NativeStore SQLite state.db est correctement raccordée : les renvois identiques retrouvent le tour durable sans nouvelle admission, la reprise avant premier effet est bornée, et les messages natifs sont uniques et relus dans leur ordre persistant. Les blobs livrés correspondent exactement au patch. Réexécution indépendante sur copie isolée : 11/11 tests chat, 23/23 continuité, 1/1 restauration à froid et 5/5 tests Node, auxquels s'ajoutent 9/9 tests P0 et 1/1 restauration des citations, tous au code retour 0.",
     "anomalies_fixed": [
-      "Renvoi après accusé de réception perdu rendu idempotent avant toute réévaluation des droits ou de l’admission, sans second tour ni seconde mission.",
-      "Reprise après crash avant le premier effet limitée aux tours non terminaux réellement reprenables ; les effets incertains demeurent UNKNOWN et les reçus déjà archivés sont réconciliés sans nouvelle inférence.",
-      "Soumissions, traitements et ajouts concurrents ou rejoués liés à une identité unique, sans double appel modèle ni double message.",
-      "Verrou NativeStore désormais conservé pendant toute la transaction d’écriture, de BEGIN IMMEDIATE à COMMIT ou ROLLBACK.",
-      "Lecture paginée des transcripts corrigée avec ORDER BY id avant LIMIT.",
-      "Chaînes commençant par le préfixe réservé \\x00json: correctement échappées puis restaurées comme chaînes, sans décodage structuré forcé."
+      "Le renvoi après accusé perdu ne réévalue plus les droits ou l'admission et ne crée ni second tour, ni seconde mission, ni second appel au modèle.",
+      "Un tour non mission interrompu avant toute tentative est réadmis une fois ; les missions ou effets déjà éventuellement engagés restent UNKNOWN/quarantainés sans rejeu.",
+      "Les ajouts SQLite concurrents ou rejoués sont liés à un seul message par verrou maintenu durant toute la transaction et par contrainte d'unicité.",
+      "La pagination des transcriptions applique ORDER BY id avant LIMIT.",
+      "Les chaînes commençant par le préfixe JSON réservé sont échappées puis restituées comme chaînes, sans décodage structuré forgé.",
+      "Les tests existants sont conservés sans assertion affaiblie ; les nouvelles concurrences et frontières de crash sont couvertes."
     ],
-    "anomalies_remaining": [],
-    "summary": "Raccordement et correctifs validés dans le périmètre demandé. Les anciens tests de continuité sont conservés sans affaiblissement et complétés par des tests discriminants de concurrence, reprise et persistance. Les preuves attendues passent — 11 + 23 + 1 tests Python et 5 tests Node — ainsi que les suites ciblées de non-régression P0, droits mobiles, workshop, identité, qualification et restauration de citations. Le VERIFY_PROOF.txt racine est tronqué pour test_request_continuity, mais la preuve détaillée d’evaluated_source est complète et les commandes ont été réexécutées avec succès. Verdict limité à ce lot sur fixtures privées : il ne constitue pas une qualification Oracle, Safari ou M03 globale."
+    "anomalies_remaining": [
+      "Le bloc test_request_continuity.py du VERIFY_PROOF.txt externe est incomplet : il indique rc=0 mais omet les noms et le bilan Ran 23/OK. La preuve intégrée complète et surtout la réexécution indépendante 23/23 lèvent cette incertitude sans corriger le fichier externe.",
+      "La qualification est limitée au périmètre DEV avec SQLite réel, profils temporaires et fournisseur simulé ; elle ne constitue pas une qualification Oracle/Qwen, une endurance ou une activation en production."
+    ],
+    "summary": "Lot qualifié dans son périmètre DEV, sans régression, affaiblissement de tests, anomalie fonctionnelle résiduelle ou double traitement démontré."
   },
   "qualification_tier": "PAID_PRO",
   "rounds": 5,
-  "spend_usd": 3.773092,
+  "spend_usd": 4.694222,
   "cycle": 1,
-  "published_at": "2026-12-25T15:25:25.137861+00:00"
+  "published_at": "2026-12-25T15:42:33.999212+00:00"
 }
