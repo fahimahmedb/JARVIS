@@ -1,0 +1,18 @@
+{
+  "id": "t140088394071974-m04-roadmap-198f3ade0c6d",
+  "role": "M04",
+  "title": "AUTO-PRODUCT-F08-aba99ddca9ae",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "543ccecfbfb17a02",
+  "maturity": "Construit",
+  "target_functions": [
+    "F08"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 118,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "118:JARVIS:t140088394071974-m04-roadmap-198f3ade0c6d"
+}\n

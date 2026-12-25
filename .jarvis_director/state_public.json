@@ -1,9 +1,23 @@
 {
   "run_id": "jarvis_20261225_130536",
   "qualification_tier": "PAID_PRO",
-  "cycle": 1,
-  "effective_spent_usd": 65.599431,
-  "functions_maturity": {},
-  "qualified_count": 1,
-  "distance_to_supra_objective": "Le socle P0, la WebApp et les harnais de continuité existent, mais ce cycle ne possède encore aucune preuve exécutée. Les six lots doivent transformer les candidats en finitions raccordées ; Safari iPhone réel, Firefox natif F24 et l'autonomie Oracle de bout en bout resteront non qualifiés tant que leurs preuves dédiées ne sont pas exécutées."
+  "cycle": 118,
+  "effective_spent_usd": 161.47126,
+  "functions_maturity": {
+    "F03": "Construit",
+    "F10": "Raccordé",
+    "F16": "Construit",
+    "F17": "Construit",
+    "F29": "Construit",
+    "F15": "Construit",
+    "F25": "Construit",
+    "F26": "Construit",
+    "F30": "Construit",
+    "F05": "Construit",
+    "F04": "Construit",
+    "F23": "Construit"
+  },
+  "qualified_count": 7,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "distance_to_supra_objective": "M02 61ce3728c3 et M03 527c1885ed sont qualifiés séparément mais pas encore intégrés. Ce cycle récupère les finitions M05 et les candidats M04/M01/M06, puis exige leurs preuves ciblées. La qualification inter-modules, Safari/iPhone réel, Firefox F24 natif et le smoke Oracle/Qwen restent à démontrer."
 }
