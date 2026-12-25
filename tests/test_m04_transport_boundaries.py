@@ -208,9 +208,15 @@ class GuardTests(unittest.TestCase):
         for close_stdout in (False,True):
             with self.subTest(eof=close_stdout):
                 self.marker.unlink(missing_ok=True)
+                # Publish the marker atomically so the guard never observes an
+                # empty file between creation and write, which would kill the
+                # child before its pid is readable by the assertion below.
                 body=("import os,pathlib,time\n"
                       + ("os.close(1)\n" if close_stdout else "")
-                      + "pathlib.Path("+repr(str(self.marker))+").write_text(str(os.getpid()))\n"
+                      + "p=pathlib.Path("+repr(str(self.marker))+")\n"
+                      + "tmp=p.with_suffix('.tmp')\n"
+                      + "tmp.write_text(str(os.getpid()))\n"
+                      + "tmp.replace(p)\n"
                       + "time.sleep(10)\n")
                 # The marker is written only after the actual child starts. It is
                 # a synthetic signal, not the native authority used in production.

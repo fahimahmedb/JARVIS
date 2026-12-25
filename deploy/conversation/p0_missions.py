@@ -254,6 +254,8 @@ class ReadOnlyGitProject:
             "protocol.allow=never",
             "-c",
             "core.hooksPath=/dev/null",
+            "-c",
+            f"safe.directory={self.repo}",
             "-C",
             str(self.repo),
             *args,

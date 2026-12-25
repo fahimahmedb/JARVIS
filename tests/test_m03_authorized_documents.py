@@ -80,6 +80,7 @@ def setup_key(private_dir, public_path, name):
     _command([SSL, "genpkey", "-algorithm", "Ed25519", "-out", str(key)])
     key.chmod(0o600)
     _command([SSL, "pkey", "-in", str(key), "-pubout", "-out", str(public_path)])
+    public_path.chmod(0o644)
     return key
 
 

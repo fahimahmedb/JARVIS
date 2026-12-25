@@ -220,11 +220,18 @@ class GitMemory:
             raise Refusal("EXTERNAL_OBJECT_STORE_REFUSED")
         self.gitdir=gitdir.resolve()
         self.project=expected_project
+        # Immutable object-database reads are content-addressed and may be reused
+        # within this reader's lifetime; mutable refs are never cached.
+        self._objects={}
         # The repository is a local synthetic fixture, not arbitrary untrusted .git config.
         raw=(self.gitdir/"config").read_text(errors="replace").lower()
         if "partialclone" in raw or "promisor" in raw or "[include" in raw:
             raise Refusal("EXTERNAL_GIT_CONFIG_REFUSED")
     def _git(self,*args,limit=MAX_BYTES+4096):
+        cacheable=args and args[0] in {"ls-tree","cat-file"}
+        key=(args,limit)
+        if cacheable and key in self._objects:
+            return self._objects[key]
         env={"PATH":os.defpath,"LANG":"C","LC_ALL":"C","GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_NO_REPLACE_OBJECTS":"1","GIT_TERMINAL_PROMPT":"0","GIT_NO_LAZY_FETCH":"1"}
         try:
             p=subprocess.run(["git","--no-replace-objects","-c","protocol.allow=never","-c","core.hooksPath=/dev/null","--git-dir="+str(self.gitdir),*args],capture_output=True,env=env,timeout=5,check=True)
@@ -232,8 +239,20 @@ class GitMemory:
             raise Refusal("GIT_READ_FAILED") from exc
         if len(p.stdout)>limit:
             raise Refusal("GIT_OUTPUT_LIMIT")
+        if cacheable and len(self._objects)<4096:
+            self._objects[key]=p.stdout
         return p.stdout
     def head(self):
+        ref=self.gitdir/"refs"/"heads"/"main"
+        try:
+            if not ref.is_symlink() and ref.is_file():
+                raw=ref.read_bytes()
+                if len(raw)==41 and raw.endswith(b"\n"):
+                    candidate=raw[:-1].decode("ascii")
+                    if HEX40.fullmatch(candidate):
+                        return candidate
+        except (OSError,UnicodeError):
+            pass
         sha=self._git("rev-parse","--verify","refs/heads/main^{commit}",limit=100).decode().strip()
         if not HEX40.fullmatch(sha):
             raise Refusal("GIT_SHA1_REQUIRED")

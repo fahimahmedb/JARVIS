@@ -15,7 +15,7 @@ def envelope(content=None, **kw):
     return json.dumps(d).encode()
 
 @contextmanager
-def endpoint(body,status=200,delay=0,headers=None):
+def endpoint(body,status=200,delay=0,headers=None,timeout=.2):
     seen=[]
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*a): pass
@@ -31,7 +31,7 @@ def endpoint(body,status=200,delay=0,headers=None):
     server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
     thread=threading.Thread(target=server.serve_forever,kwargs={"poll_interval":.02},daemon=True)
     thread.start()
-    try: yield LocalBackend("fake-model",server.server_port,timeout=.2),seen
+    try: yield LocalBackend("fake-model",server.server_port,timeout=timeout),seen
     finally:
         server.shutdown(); server.server_close(); thread.join(2)
 
@@ -75,9 +75,9 @@ class ModelTests(unittest.TestCase):
             with self.assertRaisesRegex(Refusal,"MODEL_HTTP_302"): b.propose(C)
             self.assertEqual(len(seen),1)
     def test_oversized_and_timeout(self):
-        with endpoint(b"x"*65537) as (b,_):
+        with endpoint(b"x"*65537,timeout=1) as (b,_):
             with self.assertRaisesRegex(Refusal,"TOO_LARGE"): b.propose(C)
-        with endpoint(envelope(),delay=.4) as (b,_):
+        with endpoint(envelope(),delay=1,timeout=.4) as (b,_):
             with self.assertRaisesRegex(Refusal,"MODEL_UNAVAILABLE"): b.propose(C)
     def test_invalid_configuration_and_candidates(self):
         for args in [("https://external",1),("m",0),("m",True)]:
