@@ -1,0 +1,77 @@
+{
+  "id": "t4-m03-continuite-serveur",
+  "accepted": true,
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "role": "M03",
+  "title": "Fiabiliser chat et continuité sans double traitement",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_steps": [
+    [
+      "python3",
+      "deploy/conversation/test_chat.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "python3",
+      "deploy/conversation/test_request_continuity.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "python3",
+      "deploy/conversation/test_cold_restore_continuity.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "node",
+      "--test",
+      "tests/mobile_readback_ui.cjs"
+    ],
+    [
+      "git",
+      "diff",
+      "--check"
+    ]
+  ],
+  "verify_proof_sha": "6b24268eea5f9fd9",
+  "maturity": "Raccordé",
+  "target_functions": [
+    "F02",
+    "F25"
+  ],
+  "changed_files": [
+    "deploy/conversation/chat.py",
+    "deploy/conversation/test_request_continuity.py"
+  ],
+  "untracked_files": [
+    "VERIFY_PROOF.txt",
+    "deploy/conversation/persistence/__init__.py",
+    "deploy/conversation/persistence/conversation/__init__.py",
+    "deploy/conversation/persistence/conversation/messages.py",
+    "deploy/conversation/persistence/conversation/sessions.py",
+    "deploy/conversation/persistence/conversation/store.py",
+    "deploy/conversation/persistence_assembly.py"
+  ],
+  "recette": {
+    "verdict": "QUALIFIED",
+    "wiring_done": true,
+    "anomalies_fixed": [
+      "Renvoi après accusé de réception perdu rendu idempotent avant toute réévaluation des droits ou de l’admission, sans second tour ni seconde mission.",
+      "Reprise après crash avant le premier effet limitée aux tours non terminaux réellement reprenables ; les effets incertains demeurent UNKNOWN et les reçus déjà archivés sont réconciliés sans nouvelle inférence.",
+      "Soumissions, traitements et ajouts concurrents ou rejoués liés à une identité unique, sans double appel modèle ni double message.",
+      "Verrou NativeStore désormais conservé pendant toute la transaction d’écriture, de BEGIN IMMEDIATE à COMMIT ou ROLLBACK.",
+      "Lecture paginée des transcripts corrigée avec ORDER BY id avant LIMIT.",
+      "Chaînes commençant par le préfixe réservé \\x00json: correctement échappées puis restaurées comme chaînes, sans décodage structuré forcé."
+    ],
+    "anomalies_remaining": [],
+    "summary": "Raccordement et correctifs validés dans le périmètre demandé. Les anciens tests de continuité sont conservés sans affaiblissement et complétés par des tests discriminants de concurrence, reprise et persistance. Les preuves attendues passent — 11 + 23 + 1 tests Python et 5 tests Node — ainsi que les suites ciblées de non-régression P0, droits mobiles, workshop, identité, qualification et restauration de citations. Le VERIFY_PROOF.txt racine est tronqué pour test_request_continuity, mais la preuve détaillée d’evaluated_source est complète et les commandes ont été réexécutées avec succès. Verdict limité à ce lot sur fixtures privées : il ne constitue pas une qualification Oracle, Safari ou M03 globale."
+  },
+  "qualification_tier": "PAID_PRO",
+  "rounds": 5,
+  "spend_usd": 3.773092,
+  "cycle": 1,
+  "published_at": "2026-12-25T15:25:25.137861+00:00"
+}
