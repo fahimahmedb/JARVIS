@@ -1,0 +1,20 @@
+{
+  "id": "t174267018555078-m01-ba-8064e407a9b0",
+  "role": "M01",
+  "title": "AUTO-PRODUCT-F23-8f73b84c99a6",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "8507c48563b07b09",
+  "maturity": "Construit",
+  "target_functions": [
+    "F23",
+    "F24",
+    "F26"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 118,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "118:JARVIS:t174267018555078-m01-ba-8064e407a9b0"
+}\n
