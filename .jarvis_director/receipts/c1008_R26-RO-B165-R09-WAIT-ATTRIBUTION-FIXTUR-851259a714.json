@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-B165-R09-WAIT-ATTRIBUTION-FIXTUR-851259a714",
+  "role": "R09",
+  "title": "[RECOVERY_RECIPE_ONLY] B165-R09-WAIT-ATTRIBUTION-FIXTURE",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "79acd6cb8f44b738",
+  "maturity": "Construit",
+  "target_functions": [
+    "F15",
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B165-R09-WAIT-ATTRIBUTION-FIXTUR-851259a714"
+}
