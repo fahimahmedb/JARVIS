@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-26T02:00:24.848192+00:00",
+  "timestamp_utc": "2026-12-26T02:05:26.619566+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 3 days, 14 hours, 46 minutes",
+  "uptime": "up 9 weeks, 3 days, 14 hours, 51 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9630748,
+    "MemAvailable": 9668892,
     "SwapTotal": 0,
     "SwapFree": 0
   },
@@ -329,15 +329,15 @@
     "jarvis-cap200-20261225T195528Z-256285-code",
     "jarvis-cap240-backup-20261226T001230Z-703694"
   ],
-  "state_public_path": "/home/jarvis-owner/jarvis-prod/runs/jarvis_20261225_130536/qualified_243cde669b92d4dddcda/.jarvis_director/state_public.json",
+  "state_public_path": "/home/jarvis-owner/.local/share/jarvis-audit-export/repo/runs/jarvis_20261225_130536/wt_recette/.jarvis_director/state_public.json",
   "state_public": {
     "run_id": "jarvis_20261225_130536",
     "qualification_tier": "PAID_PRO",
-    "cycle": 118,
-    "effective_spent_usd": 162.844811,
+    "cycle": 268,
+    "effective_spent_usd": 172.201711,
     "functions_maturity": {
       "F03": "Construit",
-      "F10": "Raccordé",
+      "F10": "Construit",
       "F16": "Construit",
       "F17": "Construit",
       "F29": "Construit",
@@ -349,9 +349,10 @@
       "F04": "Construit",
       "F23": "Construit",
       "F08": "Construit",
-      "F24": "Construit"
+      "F24": "Construit",
+      "F12": "Construit"
     },
-    "qualified_count": 9,
+    "qualified_count": 12,
     "qualification_scope": "ISOLATED_CANDIDATE",
     "distance_to_supra_objective": "M02 61ce3728c3 et M03 527c1885ed sont qualifiés séparément mais pas encore intégrés. Ce cycle récupère les finitions M05 et les candidats M04/M01/M06, puis exige leurs preuves ciblées. La qualification inter-modules, Safari/iPhone réel, Firefox F24 natif et le smoke Oracle/Qwen restent à démontrer."
   }
