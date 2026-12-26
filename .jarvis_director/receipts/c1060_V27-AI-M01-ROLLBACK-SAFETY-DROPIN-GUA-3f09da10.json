@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-ROLLBACK-SAFETY-DROPIN-GUA-3f09da10",
+  "role": "M01",
+  "title": "[V27] Adversarial rollback safety and restart recovery for systemd drop-in guard",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "2dace799455283f9",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 2,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M01-ROLLBACK-SAFETY-DROPIN-GUA-3f09da10"
+}
