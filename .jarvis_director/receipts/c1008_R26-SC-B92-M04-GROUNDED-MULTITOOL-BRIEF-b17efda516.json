@@ -1,0 +1,23 @@
+{
+  "id": "R26-SC-B92-M04-GROUNDED-MULTITOOL-BRIEF-b17efda516",
+  "role": "M04",
+  "title": "[RECOVERY_SCOPE_REPAIR] Combine supplied authorized mission evidence objects into one useful project brief: distinct sources with receipt SHA, citation per claim, partial coverage and question/action proposal; no model generation or extra tool calls",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "e54dbdd8c90e9635",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F15"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-SC-B92-M04-GROUNDED-MULTITOOL-BRIEF-b17efda516"
+}
