@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M01-CRASH-SAFE-ROLLBACK-RECOVE-f4248e2b",
+  "role": "M01",
+  "title": "[V27] Crash-safe release rollback and restart recovery ledger",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "d5d579fb612dac80",
+  "maturity": "Construit",
+  "target_functions": [
+    "F09",
+    "F10",
+    "F11"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M01-CRASH-SAFE-ROLLBACK-RECOVE-f4248e2b"
+}
