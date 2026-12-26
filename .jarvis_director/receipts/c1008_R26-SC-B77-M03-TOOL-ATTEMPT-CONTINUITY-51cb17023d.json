@@ -1,0 +1,21 @@
+{
+  "id": "R26-SC-B77-M03-TOOL-ATTEMPT-CONTINUITY-51cb17023d",
+  "role": "M03",
+  "title": "[RECOVERY_SCOPE_REPAIR] Pure product tool-attempt transition validator: authoritative job receipt, immutable mission/attempt IDs, proposed/local processing/terminal/unknown/withdrawn, readback; reject resending unknown and mismatched terminal or stale scope",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "0174ecaa728cb8b2",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F15",
+    "F16",
+    "F23"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-SC-B77-M03-TOOL-ATTEMPT-CONTINUITY-51cb17023d"
+}
