@@ -1,0 +1,19 @@
+{
+  "id": "R26-RO-B233-R09-USER-INTERVENTION-EVIDE-59359a44df",
+  "role": "R09",
+  "title": "[RECOVERY_RECIPE_ONLY] B233-R09-USER-INTERVENTION-EVIDENCE",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "304b8bf8e4aa978e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B233-R09-USER-INTERVENTION-EVIDE-59359a44df"
+}
