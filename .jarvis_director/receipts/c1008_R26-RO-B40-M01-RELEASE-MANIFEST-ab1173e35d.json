@@ -1,0 +1,19 @@
+{
+  "id": "R26-RO-B40-M01-RELEASE-MANIFEST-ab1173e35d",
+  "role": "M01",
+  "title": "[RECOVERY_RECIPE_ONLY] F26 candidate inventory builder for portable DEV artifacts, deterministic source + hash + version",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "99bfae417094d63a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F26"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B40-M01-RELEASE-MANIFEST-ab1173e35d"
+}
