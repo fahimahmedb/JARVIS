@@ -1,0 +1,19 @@
+{
+  "id": "R26-RO-B226-R09-PROJECT-FORECAST-CALIBR-1c67ac4ecd",
+  "role": "R09",
+  "title": "[RECOVERY_RECIPE_ONLY] B226-R09-PROJECT-FORECAST-CALIBRATION",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "d53f29459415d33b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B226-R09-PROJECT-FORECAST-CALIBR-1c67ac4ecd"
+}
