@@ -1,0 +1,23 @@
+{
+  "id": "V27-AI-R08-R08-ROLLBACK-SAFETY-AUDIT-dbabee31",
+  "role": "R08",
+  "title": "[V27] Rollback safety and audit integrity for uncovered functions",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "171ff506ed2d518b4d1f017c06cc30f172e57def",
+  "verify_proof_sha": "845cc8fa68a7042f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1056,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1056:JARVIS:V27-AI-R08-R08-ROLLBACK-SAFETY-AUDIT-dbabee31"
+}
