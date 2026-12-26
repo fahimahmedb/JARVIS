@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-B44-M04-TABULAR-PROJECTION-cc0786bb7d",
+  "role": "M04",
+  "title": "[RECOVERY_RECIPE_ONLY] deterministic CSV document evidence projection with row/cell locators",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "c409567cf32493d1",
+  "maturity": "Construit",
+  "target_functions": [
+    "F10",
+    "F12",
+    "F15"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B44-M04-TABULAR-PROJECTION-cc0786bb7d"
+}
