@@ -1,0 +1,21 @@
+{
+  "id": "R26-SC-B84-M03-PROJECT-WORK-READINESS-bc453c3173",
+  "role": "M03",
+  "title": "[RECOVERY_SCOPE_REPAIR] From supplied product task graph report independent actionable/blocked work, dependencies, rights, STOP, unresolved prior effects and preference",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "5457e418afe27873",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03",
+    "F25",
+    "F28"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-SC-B84-M03-PROJECT-WORK-READINESS-bc453c3173"
+}
