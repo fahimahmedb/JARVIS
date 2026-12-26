@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-B47-M05-ACCESSIBILITY-PROJECTION-8e18400f9c",
+  "role": "M05",
+  "title": "[RECOVERY_RECIPE_ONLY] native UI accessible presentation contract for Conversation/Projects/Atelier/Profile and immersive status",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "fa8a2c21b66f3290",
+  "maturity": "Construit",
+  "target_functions": [
+    "F20",
+    "F21",
+    "F22"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B47-M05-ACCESSIBILITY-PROJECTION-8e18400f9c"
+}
