@@ -1,0 +1,21 @@
+{
+  "id": "R26-RO-B122-M03-EXPLICIT-SUPERSESSION-R-af216754eb",
+  "role": "M03",
+  "title": "[RECOVERY_RECIPE_ONLY] B122-M03-EXPLICIT-SUPERSESSION-READMODEL",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "108b94e790d31840",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03",
+    "F16",
+    "F23"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B122-M03-EXPLICIT-SUPERSESSION-R-af216754eb"
+}
