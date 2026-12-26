@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M02-IDEMPOTENT-SCHEMA-REPLAY-G-56f66edc",
+  "role": "M02",
+  "title": "[V27] Idempotent schema replay guard for argument lineage and abstention",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9187b4693b97c2dd921e7cfee92d95c3524cc757",
+  "verify_proof_sha": "82d4e955d9e00a99",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F09",
+    "F14"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M02-IDEMPOTENT-SCHEMA-REPLAY-G-56f66edc"
+}
