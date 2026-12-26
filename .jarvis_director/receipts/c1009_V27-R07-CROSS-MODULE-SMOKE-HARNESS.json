@@ -1,0 +1,20 @@
+{
+  "id": "V27-R07-CROSS-MODULE-SMOKE-HARNESS",
+  "role": "R07",
+  "title": "[V27] Harnais smoke pur Python de compatibilite inter-modules M01-M04",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "efc02b0593c887dd",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1009:JARVIS:V27-R07-CROSS-MODULE-SMOKE-HARNESS"
+}
