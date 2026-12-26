@@ -1,0 +1,21 @@
+{
+  "id": "R26-SC-B68-M04-ASSET-ENVELOPE-1504acb023",
+  "role": "M04",
+  "title": "[RECOVERY_SCOPE_REPAIR] B68-M04-ASSET-ENVELOPE",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "48606cfd430a2d87",
+  "maturity": "Construit",
+  "target_functions": [
+    "F10",
+    "F11",
+    "F15",
+    "F23"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-SC-B68-M04-ASSET-ENVELOPE-1504acb023"
+}
