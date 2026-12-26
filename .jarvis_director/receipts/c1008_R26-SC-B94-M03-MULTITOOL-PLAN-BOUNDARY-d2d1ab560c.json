@@ -1,0 +1,21 @@
+{
+  "id": "R26-SC-B94-M03-MULTITOOL-PLAN-BOUNDARY-d2d1ab560c",
+  "role": "M03",
+  "title": "[RECOVERY_SCOPE_REPAIR] Validate a product tool plan supplied as typed dependency DAG under current scope/permission, exact terminal evidence and STOP, output ready proposed steps or UNKNOWN/blocked references",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "0b76b8babd00b4a7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F15",
+    "F23",
+    "F25"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-SC-B94-M03-MULTITOOL-PLAN-BOUNDARY-d2d1ab560c"
+}
