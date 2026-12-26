@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-26T20:41:27.133907+00:00",
+  "timestamp_utc": "2026-12-26T20:47:27.082861+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 9 hours, 27 minutes",
+  "uptime": "up 9 weeks, 4 days, 9 hours, 33 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 8135420,
+    "MemAvailable": 7737684,
     "SwapTotal": 0,
     "SwapFree": 0
   },
@@ -29,13 +29,25 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-8270fb546656.service",
+      "unit": "jarvis-relay-8cc883201d5a.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
       "unit": "jarvis-relay-a68f35cdd388.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-bdbc4e930296.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-c42cdec095b6.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -71,13 +83,25 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-8270fb546656.service",
+      "unit": "jarvis-sbx-8cc883201d5a.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
       "unit": "jarvis-sbx-a68f35cdd388.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-bdbc4e930296.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-c42cdec095b6.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
