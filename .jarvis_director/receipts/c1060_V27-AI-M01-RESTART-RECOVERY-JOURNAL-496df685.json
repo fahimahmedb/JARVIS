@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-RESTART-RECOVERY-JOURNAL-496df685",
+  "role": "M01",
+  "title": "[V27] Restart recovery journal and idempotent resume",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "890b0f0e3f8ebf3c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M01-RESTART-RECOVERY-JOURNAL-496df685"
+}
