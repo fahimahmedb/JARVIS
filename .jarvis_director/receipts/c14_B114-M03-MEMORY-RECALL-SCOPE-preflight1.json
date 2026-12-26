@@ -1,0 +1,21 @@
+{
+  "id": "B114-M03-MEMORY-RECALL-SCOPE-preflight1",
+  "role": "M03",
+  "title": "B114-M03-MEMORY-RECALL-SCOPE",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "937e19b8a7117213",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F16",
+    "F17",
+    "F23"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 14,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "14:JARVIS:B114-M03-MEMORY-RECALL-SCOPE-preflight1"
+}\n

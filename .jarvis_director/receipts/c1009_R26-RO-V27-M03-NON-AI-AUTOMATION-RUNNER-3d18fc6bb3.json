@@ -1,0 +1,18 @@
+{
+  "id": "R26-RO-V27-M03-NON-AI-AUTOMATION-RUNNER-3d18fc6bb3",
+  "role": "M03",
+  "title": "[RECOVERY_RECIPE_ONLY] [V27] Executeur automatisation hors IA idempotent avec preuve d economie F27",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "91f38bc3078235a7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F27"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1009:JARVIS:R26-RO-V27-M03-NON-AI-AUTOMATION-RUNNER-3d18fc6bb3"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "R26-RO-V27-M02-SKILL-EVOLUTION-ROLLBACK-53d810bf29",
+  "role": "M02",
+  "title": "[RECOVERY_RECIPE_ONLY] [V27] Evolution de skill versionnee avec gain tenu a part et rollback deterministe F29",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "efa0742a9cd526f7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F29"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1009:JARVIS:R26-RO-V27-M02-SKILL-EVOLUTION-ROLLBACK-53d810bf29"
+}

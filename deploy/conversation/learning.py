@@ -5,7 +5,11 @@ from fractions import Fraction
 import hashlib
 import json
 import operator
+from pathlib import Path
 import re
+
+import p0_missions
+from p0_core import canonical, digest as sha256
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS lessons(
  epoch INTEGER, name TEXT, tid TEXT UNIQUE, source TEXT, examples TEXT, digest TEXT,
@@ -78,6 +82,226 @@ def parse(tokens):
 
 def digest(source, examples):
     return hashlib.sha256((source + "\n" + examples).encode()).hexdigest()
+
+
+class Unknown(ValueError):
+    """A mission result cannot be promoted as learned, sourced text."""
+
+
+def _plain(text):
+    # Match the renderer: brackets quoted from a document are data, not citations.
+    return p0_missions.CITE_RE.sub(lambda m: "〔" + m.group(1) + "〕", text)
+
+
+def _database_home(db):
+    rows = db.execute("PRAGMA database_list").fetchall()
+    main = [r for r in rows if r[1] == "main"]
+    if len(main) != 1 or not main[0][2]:
+        raise Unknown("UNKNOWN_CONVERSATION_HOME")
+    return Path(main[0][2]).resolve(strict=True).parent
+
+
+def _archived_claims(evidence):
+    if (
+        type(evidence) is not dict
+        or evidence.get("version") != 1
+        or evidence.get("scope") != p0_missions.EVIDENCE_SCOPE
+        or type(evidence.get("claims")) is not list
+        or not evidence["claims"]
+    ):
+        raise Unknown("UNKNOWN_MISSING_VERIFIED_FACTS")
+    if len(evidence["claims"]) != 1:
+        # Do not silently reconcile competing claims into a promoted lesson.
+        # Further facts can be learned separately after their own verification.
+        raise Unknown("UNKNOWN_COMPOSITE_OR_CONTRADICTORY_RESULT")
+    archived = []
+    observed = []
+    for claim in evidence["claims"]:
+        if (
+            type(claim) is not dict
+            or set(claim) != {"text", "witnesses"}
+            or type(claim["text"]) is not str
+            or type(claim["witnesses"]) is not list
+            or not claim["witnesses"]
+        ):
+            raise Unknown("UNKNOWN_MALFORMED_VERIFIED_FACT")
+        citations = []
+        for witness in claim["witnesses"]:
+            if (
+                type(witness) is not dict
+                or set(witness) != {"source_number", "line", "start_byte", "end_byte"}
+                or type(witness["source_number"]) is not int
+            ):
+                raise Unknown("UNKNOWN_MALFORMED_CITATION")
+            citations.append(witness["source_number"])
+        if citations != sorted(set(citations)):
+            raise Unknown("UNKNOWN_AMBIGUOUS_CITATION")
+        observed.append({"claim": claim["text"], "citations": citations})
+        archived.append(claim)
+    return archived, observed
+
+
+def verified_packet(db, epoch, source_tid):
+    """Recompute the learnable part of one archived P0 result, never its advice.
+
+    The native answer, its citations and the P0 receipt are checked before the
+    independent verifier sees the exact claims. Only quoted source lines and
+    their coordinates cross the corpus boundary; model reasoning does not.
+    """
+    try:
+        if type(epoch) is not int or not re.fullmatch(r"[a-f0-9]{32}", source_tid or ""):
+            raise Unknown("UNKNOWN_LEARNING_REQUEST")
+        row = db.execute(
+            "SELECT * FROM turns WHERE tid=? AND epoch=? AND status='done'",
+            (source_tid, epoch),
+        ).fetchone()
+        if row is None or not p0_missions.is_mission(row["question"]):
+            raise Unknown("UNKNOWN_VERIFIED_RESULT")
+        receipt = json.loads(row["receipt"])
+        docs = json.loads(row["docs"])
+        # Native chat writes canonical JSON. Refuse ambiguous duplicate-key or
+        # reformatted records instead of silently normalising a restored row.
+        if canonical(receipt) != row["receipt"] or canonical(docs) != row["docs"]:
+            raise Unknown("UNKNOWN_NONCANONICAL_ARCHIVE")
+
+        # Import lazily: chat imports this module for arithmetic learning.
+        import chat
+
+        if Path(chat.HOME).resolve(strict=True) != _database_home(db):
+            raise Unknown("UNKNOWN_RESTORED_IDENTITY")
+        selected_messages = [
+            m
+            for m in chat.history(row["cid"])
+            if m.get("message_uid") in {"u" + row["tid"], "a" + row["tid"]}
+        ]
+        messages = {m.get("message_uid"): m for m in selected_messages}
+        if len(selected_messages) != 2 or set(messages) != {
+            "u" + row["tid"],
+            "a" + row["tid"],
+        }:
+            raise Unknown("UNKNOWN_NATIVE_MESSAGES")
+        answer = messages["a" + row["tid"]]
+        chat.verify_turn_continuity(
+            row, receipt, messages["u" + row["tid"]], answer
+        )
+
+        parsed = p0_missions.parse_mission(row["question"])
+        if (
+            receipt.get("verifier_verdict") != p0_missions.MATCHED
+            or receipt.get("verifier_issues") != []
+            or receipt.get("p0_status") != "DONE_VERIFIED"
+            or not re.fullmatch(r"[a-f0-9]{64}", receipt.get("p0_receipt_sha256") or "")
+            or receipt.get("mission_project") != parsed["project"]
+            or receipt.get("mission_commit") != row["mission_commit"]
+            or parsed["commit_ref"] not in (None, row["mission_commit"])
+            or receipt.get("model") != chat.MODEL
+            or receipt.get("model_evidence") != "local_peer_and_mapped_file"
+            or receipt.get("expected_model_sha256") != chat.MODEL_SHA
+            or type(receipt.get("model_calls")) is not int
+            or receipt["model_calls"] < 1
+        ):
+            raise Unknown("UNKNOWN_UNVERIFIED_MISSION_RESULT")
+        if (
+            type(docs) is not list
+            or type(receipt.get("verified_sources")) is not list
+            or len(docs) != len(receipt["verified_sources"])
+            or type(receipt.get("citations")) is not list
+        ):
+            raise Unknown("UNKNOWN_SOURCE_LEDGER")
+
+        sources = []
+        citations = {}
+        for number, (doc, source) in enumerate(
+            zip(docs, receipt["verified_sources"]), 1
+        ):
+            if (
+                type(doc) is not dict
+                or set(doc) != {"name", "text", "sha256"}
+                or type(source) is not dict
+                or source.get("number") != number
+                or source.get("commit") != row["mission_commit"]
+                or source.get("slice_sha256") != doc["sha256"]
+                or sha256(doc["text"].encode()) != doc["sha256"]
+                or source.get("end_byte") - source.get("start_byte")
+                != len(doc["text"].encode())
+            ):
+                raise Unknown("UNKNOWN_ALTERED_SOURCE")
+            sources.append({**source, "text": doc["text"]})
+            citations[number] = {"number": number, "name": doc["name"], "sha256": doc["sha256"]}
+        if any(
+            type(c) is not dict or c.get("number") not in citations or c != citations[c.get("number")]
+            for c in receipt["citations"]
+        ):
+            raise Unknown("UNKNOWN_ALTERED_CITATION")
+
+        archived, observed = _archived_claims(receipt.get("decision_evidence"))
+        synthesis = {
+            "observed_facts": observed,
+            "unknowns": [],
+            "risks": [],
+            "recommendation": "",
+        }
+        verification = p0_missions.verify_synthesis(
+            synthesis, sources, parsed["question"]
+        )
+        if (
+            verification.get("verdict") != p0_missions.MATCHED
+            or verification.get("issues") != []
+            or canonical(verification.get("claims")) != canonical(archived)
+        ):
+            raise Unknown("UNKNOWN_FACT_OR_CITATION_MISMATCH")
+
+        used = set()
+        rendered = set(answer["content"].splitlines())
+        learned = []
+        for claim in archived:
+            refs = " ".join(
+                f"[{w['source_number']}] L{w['line']}" for w in claim["witnesses"]
+            )
+            if f"- « {_plain(claim['text'])} » {refs}" not in rendered:
+                raise Unknown("UNKNOWN_FACT_NOT_IN_NATIVE_ANSWER")
+            witnesses = []
+            for witness in claim["witnesses"]:
+                number = witness["source_number"]
+                source = sources[number - 1]
+                if number not in citations:
+                    raise Unknown("UNKNOWN_CITATION_OUT_OF_BOUNDS")
+                used.add(number)
+                witnesses.append(
+                    {
+                        **witness,
+                        "path": source["path"],
+                        "commit": source["commit"],
+                        "blob_oid": source["blob_oid"],
+                        "blob_sha256": source["blob_sha256"],
+                        "slice_sha256": source["slice_sha256"],
+                        "source_start_line": source["start_line"],
+                        "source_end_line": source["end_line"],
+                        "source_start_byte": source["start_byte"],
+                        "source_end_byte": source["end_byte"],
+                    }
+                )
+            learned.append({"text": claim["text"], "witnesses": witnesses})
+        return {
+            "source_turn": row["tid"],
+            "source_receipt_sha256": sha256(row["receipt"].encode()),
+            "answer_sha256": receipt["answer_sha256"],
+            "mission_project": receipt["mission_project"],
+            "mission_commit": receipt["mission_commit"],
+            "p0_receipt_sha256": receipt["p0_receipt_sha256"],
+            "verdict": p0_missions.MATCHED,
+            "scope": p0_missions.EVIDENCE_SCOPE,
+            "project_truth": "UNKNOWN",
+            "claims": learned,
+            "citations": [citations[n] for n in sorted(used)],
+        }
+    except Unknown:
+        raise
+    except Exception as exc:
+        # Native continuity and P0 use distinct exception types. This public
+        # boundary deliberately converts every ordinary validation failure to
+        # UNKNOWN; interrupts and other BaseExceptions still propagate.
+        raise Unknown("UNKNOWN_ALTERED_OR_INCOMPLETE_RESULT") from exc
 
 
 def handles(q):

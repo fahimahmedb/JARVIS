@@ -1,0 +1,189 @@
+VERIFY_PROOF.txt — continuite serveur M03 (tour 4, c1_t4) — recette independante
+Genere le 2026-12-25T14:48:02+0000 par re-execution reelle des commandes de verification attendues.
+HEAD depot: f133dc777404acd6ca827fddc4e7d1a28b7bf9ef
+Etat Git non commite au moment de la preuve:
+M deploy/conversation/chat.py
+ M deploy/conversation/test_request_continuity.py
+?? deploy/conversation/persistence/
+?? deploy/conversation/persistence_assembly.py
+Diff:
+deploy/conversation/chat.py                    |  60 ++--
+ deploy/conversation/test_request_continuity.py | 385 ++++++++++++++++++++++++-
+ 2 files changed, 421 insertions(+), 24 deletions(-)
+
+Sorties integrales, non editees (sortie standard et erreur separement concatenees),
+une par commande, avec code retour. Le bilan Ran/OK de chaque fichier de tests
+figure en fin de chaque bloc.
+
+=== Bilans Ran/OK ===
+  python3 deploy/conversation/test_chat.py :: Ran 11 tests in 3.054s
+  python3 deploy/conversation/test_chat.py :: OK
+  python3 deploy/conversation/test_request_continuity.py :: Ran 23 tests in 10.561s
+  python3 deploy/conversation/test_request_continuity.py :: OK
+  python3 deploy/conversation/test_cold_restore_continuity.py :: Ran 1 test in 0.549s
+  python3 deploy/conversation/test_cold_restore_continuity.py :: OK
+  node --test :: ℹ pass 5
+  node --test :: ℹ fail 0
+
+=== Discrimination des nouveaux tests de frontiere ===
+Copie scratch de deploy/conversation avec exactement les trois defauts signales
+retablis (_Write sans verrou pendant la transaction, LIMIT avant ORDER BY,
+chaine au prefixe reserve \x00json: rangee brute). Chaque nouveau test doit y
+echouer; sur l'arborescence livree ci-dessous, les memes tests passent.
+$ python3 test_request_continuity.py PersistenceBoundaryTests.test_concurrent_identical_append_binds_one_message   [rc=1] (copie scratch, 3 defauts retablis)
+  Ran 1 test in 0.345s | FAILED (failures=1)
+$ python3 test_request_continuity.py PersistenceBoundaryTests.test_transcript_read_with_limit_keeps_native_order   [rc=1] (copie scratch, 3 defauts retablis)
+  Ran 1 test in 0.437s | FAILED (errors=1)
+$ python3 test_request_continuity.py PersistenceBoundaryTests.test_reserved_prefix_string_content_stays_a_string   [rc=1] (copie scratch, 3 defauts retablis)
+  Ran 1 test in 0.441s | FAILED (failures=1)
+
+=== Executions completes ===
+
+======================================================================
+
+$ python3 deploy/conversation/test_chat.py -v --failfast   [rc=0]
+
+test_continuity (__main__.Tests.test_continuity) ... ok
+test_grants (__main__.Tests.test_grants) ... ok
+test_heldout (__main__.Tests.test_heldout) ... ok
+test_interrupt (__main__.Tests.test_interrupt) ... ok
+test_learn (__main__.Tests.test_learn) ... ok
+test_no_invented_reference (__main__.Tests.test_no_invented_reference) ... Tour interrompu Reject
+ok
+test_operator_patch (__main__.Tests.test_operator_patch) ... ok
+test_renew (__main__.Tests.test_renew) ... ok
+test_stop (__main__.Tests.test_stop) ... Tour interrompu Reject
+ok
+test_tailscale (__main__.Tests.test_tailscale) ... ok
+test_unavailable_model_keeps_request_queued (__main__.Tests.test_unavailable_model_keeps_request_queued) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.054s
+
+OK
+
+
+======================================================================
+
+$ python3 deploy/conversation/test_request_continuity.py -v --failfast   [rc=0]
+
+{"head":"6f8603d3ad9ad054ed66be935542b05e47b53656","project":"jarvis","repo":"/tmp/jarvis-p1-mission-u0e8xb7g/repo_jarvis"}
+{"head":"fad5f2cc435db26bd513cbbb87c92ff4360f52ee","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-u0e8xb7g/repo_pilot_b"}
+{"head":"6f8603d3ad9ad054ed66be935542b05e47b53656","project":"jarvis","repo":"/tmp/jarvis-p1-mission-8rgcbo3s/repo_jarvis"}
+{"head":"fad5f2cc435db26bd513cbbb87c92ff4360f52ee","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-8rgcbo3s/repo_pilot_b"}
+{"head":"6d43fbfd5e038d156ffbd9e7eed2dafdf85f8e37","project":"jarvis","repo":"/tmp/jarvis-p1-mission-t1egpugn/repo_jarvis"}
+{"head":"f340fa1855bd58bab6139eaef3002c3cffa9e5e2","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-t1egpugn/repo_pilot_b"}
+{"head":"6d43fbfd5e038d156ffbd9e7eed2dafdf85f8e37","project":"jarvis","repo":"/tmp/jarvis-p1-mission-kko5a8bl/repo_jarvis"}
+{"head":"f340fa1855bd58bab6139eaef3002c3cffa9e5e2","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-kko5a8bl/repo_pilot_b"}
+{"head":"32bc95ac0bee2dc3abf5ca3df92a7667c64430d2","project":"jarvis","repo":"/tmp/jarvis-p1-mission-3cktvvcs/repo_jarvis"}
+{"head":"6d087c79e3cc0c94d9f168ab322009328108295b","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-3cktvvcs/repo_pilot_b"}
+{"head":"32bc95ac0bee2dc3abf5ca3df92a7667c64430d2","project":"jarvis","repo":"/tmp/jarvis-p1-mission-zysxjdxs/repo_jarvis"}
+{"head":"6d087c79e3cc0c94d9f168ab322009328108295b","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-zysxjdxs/repo_pilot_b"}
+{"project":"jarvis","stopped":true}
+{"head":"32bc95ac0bee2dc3abf5ca3df92a7667c64430d2","project":"jarvis","repo":"/tmp/jarvis-p1-mission-icvg4jw9/repo_jarvis"}
+{"head":"6d087c79e3cc0c94d9f168ab322009328108295b","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-icvg4jw9/repo_pilot_b"}
+{"head":"f8150edc2f3e29d1a98b4e296c3288c4705916e1","project":"jarvis","repo":"/tmp/jarvis-p1-mission-ni555ey3/repo_jarvis"}
+{"head":"fa12b5f13aff37bdc52cd74ef33e25b7bb41b75c","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-ni555ey3/repo_pilot_b"}
+{"head":"f8150edc2f3e29d1a98b4e296c3288c4705916e1","project":"jarvis","repo":"/tmp/jarvis-p1-mission-ysqf3t8n/repo_jarvis"}
+{"head":"fa12b5f13aff37bdc52cd74ef33e25b7bb41b75c","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-ysqf3t8n/repo_pilot_b"}
+{"head":"0ff176ce647e4ab854a57ba7f60ff5ca45bbd49a","project":"jarvis","repo":"/tmp/jarvis-p1-mission-tp_nt1vy/repo_jarvis"}
+{"head":"d2400c7e363bd940829fd94a8f617023fda947ee","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-tp_nt1vy/repo_pilot_b"}
+{"head":"0ff176ce647e4ab854a57ba7f60ff5ca45bbd49a","project":"jarvis","repo":"/tmp/jarvis-p1-mission-rf6wad9w/repo_jarvis"}
+{"head":"d2400c7e363bd940829fd94a8f617023fda947ee","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-rf6wad9w/repo_pilot_b"}
+{"head":"0ff176ce647e4ab854a57ba7f60ff5ca45bbd49a","project":"jarvis","repo":"/tmp/jarvis-p1-mission-emdvatrj/repo_jarvis"}
+{"head":"d2400c7e363bd940829fd94a8f617023fda947ee","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-emdvatrj/repo_pilot_b"}
+{"head":"c88392361604f3061e9a4dfca3820609a18aa640","project":"jarvis","repo":"/tmp/jarvis-p1-mission-tniynbz2/repo_jarvis"}
+{"head":"ebc93ea16159e3096b0dd60c2e5ad476e023af12","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-tniynbz2/repo_pilot_b"}
+{"head":"c88392361604f3061e9a4dfca3820609a18aa640","project":"jarvis","repo":"/tmp/jarvis-p1-mission-a912p58z/repo_jarvis"}
+{"head":"9890c64eb618edc788cbed34e9bb1e2e9e27a889","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-a912p58z/repo_pilot_b"}
+{"head":"9deea598ff32c81e1cd249c099ad284745bb85be","project":"jarvis","repo":"/tmp/jarvis-p1-mission-bknscl0d/repo_jarvis"}
+{"head":"9890c64eb618edc788cbed34e9bb1e2e9e27a889","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-bknscl0d/repo_pilot_b"}
+{"head":"9deea598ff32c81e1cd249c099ad284745bb85be","project":"jarvis","repo":"/tmp/jarvis-p1-mission-xvooqnzn/repo_jarvis"}
+{"head":"9890c64eb618edc788cbed34e9bb1e2e9e27a889","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-xvooqnzn/repo_pilot_b"}
+{"head":"df4be7e849df3b95c735aa2b4b6939c230af60c1","project":"jarvis","repo":"/tmp/jarvis-p1-mission-jds2khpa/repo_jarvis"}
+{"head":"5ba8ccb8d7075fd1d5a656f52a90bfc5e3bf4654","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-jds2khpa/repo_pilot_b"}
+{"head":"df4be7e849df3b95c735aa2b4b6939c230af60c1","project":"jarvis","repo":"/tmp/jarvis-p1-mission-1ck850l_/repo_jarvis"}
+{"head":"5ba8ccb8d7075fd1d5a656f52a90bfc5e3bf4654","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-1ck850l_/repo_pilot_b"}
+{"head":"7a364f365c2cf6324f1c9232b47ebbaacce5ec2f","project":"jarvis","repo":"/tmp/jarvis-p1-mission-y1vezmp6/repo_jarvis"}
+{"head":"f06943436cd46ea1f69a2d3a32a8be78c1f645e6","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-y1vezmp6/repo_pilot_b"}
+{"head":"7a364f365c2cf6324f1c9232b47ebbaacce5ec2f","project":"jarvis","repo":"/tmp/jarvis-p1-mission-t7n33oab/repo_jarvis"}
+{"head":"f06943436cd46ea1f69a2d3a32a8be78c1f645e6","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-t7n33oab/repo_pilot_b"}
+{"head":"e7530b573e56c617779895e0780931aa3d3093cd","project":"jarvis","repo":"/tmp/jarvis-p1-mission-ygk0bkgk/repo_jarvis"}
+{"head":"f9c4dee80c7bad9c759022552ad2f6d740814adf","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-ygk0bkgk/repo_pilot_b"}
+{"head":"d309d8c55c09a6ab30e76a1e977c7b3edf1e8310","project":"jarvis","repo":"/tmp/jarvis-p1-mission-jm1qe6j4/repo_jarvis"}
+{"head":"0b136f10c0ca9af0ace8a273c9dbf81430271ca8","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-jm1qe6j4/repo_pilot_b"}
+{"head":"d309d8c55c09a6ab30e76a1e977c7b3edf1e8310","project":"jarvis","repo":"/tmp/jarvis-p1-mission-maj0hn_l/repo_jarvis"}
+{"head":"0b136f10c0ca9af0ace8a273c9dbf81430271ca8","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-maj0hn_l/repo_pilot_b"}
+test_concurrent_process_duplicates_bound_to_one_run (__main__.BoundaryTests.test_concurrent_process_duplicates_bound_to_one_run) ... ok
+test_concurrent_recover_never_duplicates_completion (__main__.BoundaryTests.test_concurrent_recover_never_duplicates_completion) ... Tour interrompu Reject
+ok
+test_concurrent_submit_duplicates_bound_to_one_turn (__main__.BoundaryTests.test_concurrent_submit_duplicates_bound_to_one_turn) ... ok
+test_crash_before_first_effect_resumes_non_terminal_turn_once (__main__.BoundaryTests.test_crash_before_first_effect_resumes_non_terminal_turn_once) ... ok
+test_interrupted_mission_admission_is_unknown_and_never_reissued (__main__.BoundaryTests.test_interrupted_mission_admission_is_unknown_and_never_reissued) ... ok
+test_lost_ack_resend_after_admission_change_is_still_idempotent (__main__.BoundaryTests.test_lost_ack_resend_after_admission_change_is_still_idempotent) ... ok
+test_lost_ack_resend_after_read_grant_withdrawal_is_still_idempotent (__main__.BoundaryTests.test_lost_ack_resend_after_read_grant_withdrawal_is_still_idempotent) ... ok
+test_lost_ack_resend_during_processing_stays_single_effect (__main__.BoundaryTests.test_lost_ack_resend_during_processing_stays_single_effect) ... ok
+test_lost_server_side_ack_resend_same_cid_tid_never_duplicates (__main__.BoundaryTests.test_lost_server_side_ack_resend_same_cid_tid_never_duplicates) ... ok
+test_replayed_native_append_is_bound_to_one_message (__main__.BoundaryTests.test_replayed_native_append_is_bound_to_one_message) ... ok
+test_archived_evidence_from_git_is_read_without_reopening_project (__main__.ContinuityTests.test_archived_evidence_from_git_is_read_without_reopening_project) ... ok
+test_archived_native_answer_repairs_control_without_provider_or_append (__main__.ContinuityTests.test_archived_native_answer_repairs_control_without_provider_or_append) ... ok
+test_completed_view_detects_missing_p0_evidence_without_writing_any_receipt (__main__.ContinuityTests.test_completed_view_detects_missing_p0_evidence_without_writing_any_receipt) ... ok
+test_completed_view_refuses_incomplete_citation_ledger (__main__.ContinuityTests.test_completed_view_refuses_incomplete_citation_ledger) ... ok
+test_crash_after_terminal_p0_before_staging_preserves_unknown_and_next_turn (__main__.ContinuityTests.test_crash_after_terminal_p0_before_staging_preserves_unknown_and_next_turn) ... ok
+test_fair_pending_wait_does_not_consume_or_freeze_independent_work (__main__.ContinuityTests.test_fair_pending_wait_does_not_consume_or_freeze_independent_work) ... ok
+test_restart_after_claim_before_control_commit_never_reissues (__main__.ContinuityTests.test_restart_after_claim_before_control_commit_never_reissues) ... ok
+test_restart_after_native_submit_before_claim_resumes_same_unstarted_task (__main__.ContinuityTests.test_restart_after_native_submit_before_claim_resumes_same_unstarted_task) ... ok
+test_revision_and_original_three_store_receipt_survive_head_movement (__main__.ContinuityTests.test_revision_and_original_three_store_receipt_survive_head_movement) ... ok
+test_staged_metadata_without_native_answer_remains_unknown (__main__.ContinuityTests.test_staged_metadata_without_native_answer_remains_unknown) ... ok
+test_concurrent_identical_append_binds_one_message (__main__.PersistenceBoundaryTests.test_concurrent_identical_append_binds_one_message) ... ok
+test_reserved_prefix_string_content_stays_a_string (__main__.PersistenceBoundaryTests.test_reserved_prefix_string_content_stays_a_string) ... ok
+test_transcript_read_with_limit_keeps_native_order (__main__.PersistenceBoundaryTests.test_transcript_read_with_limit_keeps_native_order) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 10.561s
+
+OK
+
+
+======================================================================
+
+$ python3 deploy/conversation/test_cold_restore_continuity.py -v --failfast   [rc=0]
+
+{"head":"d501dd367a0f250b33fbd5a8b16c54bca21496de","project":"jarvis","repo":"/tmp/jarvis-p1-mission-hspghrg5/repo_jarvis"}
+{"head":"9624ae871e84bffc3c2eaa0bca9285eff8285329","project":"pilot-b","repo":"/tmp/jarvis-p1-mission-hspghrg5/repo_pilot_b"}
+HERMES_COLD_TOP=[('state.db', False)]
+HERMES_COLD_CACHE=[]
+{"model_calls_after_restore": 2, "model_calls_before_restore": 2, "outcome": "same stored receipts and native messages", "restored_grants": 0, "sample": "2 independent project turns"}
+test_quiescent_rehearsal_preserves_original_receipts_and_no_project_rights (__main__.RestoredContinuity.test_quiescent_rehearsal_preserves_original_receipts_and_no_project_rights) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.549s
+
+OK
+
+
+======================================================================
+
+$ node --test tests/mobile_readback_ui.cjs   [rc=0]
+
+✔ Open and read only; distinguish excerpts, inference, and receipt (34.221767ms)
+✔ lost send acknowledgement: GET only until the original request is found (5.55658ms)
+✔ closing the Mac after POST: restore correlation only, then GET; no replay (6.788545ms)
+✔ unavailable recovery storage does not submit (4.839178ms)
+✔ server-side error is not proof of no effect; keep checkpoint during failed reads (2.946211ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.06519
+
+
+======================================================================
+
+$ git diff --check   [rc=0]
+
+
+

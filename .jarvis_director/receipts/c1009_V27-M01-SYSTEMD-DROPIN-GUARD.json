@@ -1,0 +1,19 @@
+{
+  "id": "V27-M01-SYSTEMD-DROPIN-GUARD",
+  "role": "M01",
+  "title": "[V27] Analyseur systemd unit/drop-in/Also/OnFailure bloquant tout pull-in Quant",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "6e7ec0038fd614d8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F23",
+    "F25"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1009:JARVIS:V27-M01-SYSTEMD-DROPIN-GUARD"
+}

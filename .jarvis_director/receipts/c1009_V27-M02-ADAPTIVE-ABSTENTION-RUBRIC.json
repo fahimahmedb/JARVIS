@@ -1,0 +1,18 @@
+{
+  "id": "V27-M02-ADAPTIVE-ABSTENTION-RUBRIC",
+  "role": "M02",
+  "title": "[V27] Rubrique d abstention selective et calibration d incertitude M02-INT01-08",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "3c147bfe16a3b64d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1009:JARVIS:V27-M02-ADAPTIVE-ABSTENTION-RUBRIC"
+}

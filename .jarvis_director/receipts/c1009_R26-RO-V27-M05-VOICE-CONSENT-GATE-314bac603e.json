@@ -1,0 +1,18 @@
+{
+  "id": "R26-RO-V27-M05-VOICE-CONSENT-GATE-314bac603e",
+  "role": "M05",
+  "title": "[RECOVERY_RECIPE_ONLY] [V27] Garde consentement dictee/TTS FR push-to-talk et licences separees F22",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "136461be191e5549",
+  "maturity": "Construit",
+  "target_functions": [
+    "F22"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1009:JARVIS:R26-RO-V27-M05-VOICE-CONSENT-GATE-314bac603e"
+}

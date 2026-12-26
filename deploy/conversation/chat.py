@@ -434,34 +434,41 @@ def submit(db, p, data):
         and len(q.encode()) <= 6000,
         "Demande incorrecte ou trop longue",
     )
-    require_question_read(db, p, q)
-    need(thread_readable(db, p, cid))
     supplied = data.get("docs", [])
     mission_mode = p0_missions.is_mission(q)
-    admitted = None
     if mission_mode:
-        try:
-            prior = db.execute("SELECT mission_commit FROM turns WHERE tid=?", (tid,)).fetchone()
-            admitted = p0_missions.check_mission_admissible(HOME, q, supplied, pinned=prior[0] if prior else None)
-        except p0_missions.MissionRefusal as exc:
-            raise Reject(str(exc)) from exc
+        need(
+            supplied == [],
+            "Utilise /mission <projet>[@<sha40>] <question> sans pièce jointe.",
+        )
         docs = canonical([])
     else:
         docs = canonical(docs_for(mission_documents(q, supplied)))
     old = db.execute("SELECT * FROM turns WHERE tid=?", (tid,)).fetchone()
     if old:
-        if mission_mode:
-            need(
-                (old["cid"], old["question"], old["epoch"]) == (cid, q, p["epoch"]),
-                "Identifiant déjà utilisé",
-            )
-        else:
-            need(
-                (old["cid"], old["question"], old["docs"], old["epoch"])
-                == (cid, q, docs, p["epoch"]),
-                "Identifiant déjà utilisé",
-            )
+        # Lost-ack resend: the identical request is already durably admitted, so
+        # it is acknowledged as-is. Admission is not re-evaluated here (it may
+        # have changed since) and nothing new is queued. A completed mission's
+        # stored docs are its archived sources, so only the immutable identity is
+        # compared there.
+        need(
+            (
+                (old["cid"], old["question"], old["epoch"]) == (cid, q, p["epoch"])
+                if mission_mode
+                else (old["cid"], old["question"], old["docs"], old["epoch"])
+                == (cid, q, docs, p["epoch"])
+            ),
+            "Identifiant déjà utilisé",
+        )
         return
+    require_question_read(db, p, q)
+    need(thread_readable(db, p, cid))
+    admitted = None
+    if mission_mode:
+        try:
+            admitted = p0_missions.check_mission_admissible(HOME, q, supplied)
+        except p0_missions.MissionRefusal as exc:
+            raise Reject(str(exc)) from exc
     last = db.execute(
         "SELECT * FROM turns WHERE cid=? ORDER BY n DESC LIMIT 1", (cid,)
     ).fetchone()
@@ -903,7 +910,7 @@ def process(check_model=False):
     return True
 
 
-def reconcile_interrupted(db, row):
+def reconcile_interrupted(db, row, *, resume=False):
     """Complete only bookkeeping if the originally staged output is already in Hermes."""
     if row["receipt_stage"] is not None and p0_missions.is_mission(row["question"]):
         try:
@@ -922,6 +929,17 @@ def reconcile_interrupted(db, row):
             return
         except (Reject, ValueError, KeyError, TypeError, sqlite3.Error, OSError):
             pass
+    elif (
+        resume
+        and row["receipt_stage"] is None
+        and not row["attempts"]
+        and not p0_missions.is_mission(row["question"])
+    ):
+        # Restart boundary: 'running' with nothing staged and nothing attempted.
+        # The model is only reached after attempts commits, so no effect exists
+        # and this non-terminal state is resumed explicitly, exactly once.
+        db.execute("UPDATE turns SET status='queued',finished=NULL WHERE tid=? AND status='running'", (row["tid"],))
+        return
     db.execute("UPDATE turns SET status='unknown',finished=? WHERE tid=? AND status='running'", (now(),row["tid"]))
     if p0_missions.is_mission(row["question"]):
         p0_missions.quarantine_wait(HOME,row["tid"],row["p0_task_id"])
@@ -931,7 +949,7 @@ def recover():
     with tx() as db:
         workshop.interrupt(db, "Interruption du service, aucun renvoi automatique")
         for row in db.execute("SELECT * FROM turns WHERE status='running'").fetchall():
-            reconcile_interrupted(db, row)
+            reconcile_interrupted(db, row, resume=True)
         # Legacy interrupted admissions may have a pending native task but no link
         # column yet. Match the exact immutable input and original mission label.
         for row in db.execute("SELECT tid,p0_task_id,question FROM turns WHERE status IN ('unknown','stopped')").fetchall():
