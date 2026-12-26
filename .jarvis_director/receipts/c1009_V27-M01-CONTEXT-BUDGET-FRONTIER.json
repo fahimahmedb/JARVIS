@@ -1,0 +1,20 @@
+{
+  "id": "V27-M01-CONTEXT-BUDGET-FRONTIER",
+  "role": "M01",
+  "title": "[V27] Evaluateur frontiere contexte/RAM/latence M01-CU01-07 sur traces synthetiques",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "6beb2c3a1bfb267f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F05",
+    "F25"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1009:JARVIS:V27-M01-CONTEXT-BUDGET-FRONTIER"
+}
