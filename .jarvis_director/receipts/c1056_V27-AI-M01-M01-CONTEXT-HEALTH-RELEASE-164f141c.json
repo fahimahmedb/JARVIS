@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-M01-CONTEXT-HEALTH-RELEASE-164f141c",
+  "role": "M01",
+  "title": "[V27] Compose context budget, host health, dropin guard and release inventory",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "171ff506ed2d518b4d1f017c06cc30f172e57def",
+  "verify_proof_sha": "d3adabc0a0a8a5a6",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1056,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1056:JARVIS:V27-AI-M01-M01-CONTEXT-HEALTH-RELEASE-164f141c"
+}
