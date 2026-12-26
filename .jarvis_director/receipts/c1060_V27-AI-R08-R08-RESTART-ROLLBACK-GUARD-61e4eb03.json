@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-R08-R08-RESTART-ROLLBACK-GUARD-61e4eb03",
+  "role": "R08",
+  "title": "[V27] Restart recovery and rollback safety for systemd drop-in guard",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "ee50636a4401714a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F07"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 2,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-R08-R08-RESTART-ROLLBACK-GUARD-61e4eb03"
+}
