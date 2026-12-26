@@ -1,17 +1,23 @@
 {
-  "timestamp_utc": "2026-12-26T20:14:47.063744+00:00",
+  "timestamp_utc": "2026-12-26T20:19:54.379955+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 9 hours, 0 minutes",
+  "uptime": "up 9 weeks, 4 days, 9 hours, 5 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 7079236,
+    "MemAvailable": 6290744,
     "SwapTotal": 0,
     "SwapFree": 0
   },
-  "disk_root": "/dev/sda1        96G   52G   45G  54% /",
+  "disk_root": "/dev/sda1        96G   52G   44G  55% /",
   "systemd_units": [
     {
       "unit": "jarvis-director.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-068dede2e1c5.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -23,25 +29,13 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-41a39ec3474e.service",
+      "unit": "jarvis-relay-4dfd0959f48c.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
       "unit": "jarvis-relay-551c75e7aa3e.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-5e29700fe938.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-628cb8836490.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -54,6 +48,12 @@
     },
     {
       "unit": "jarvis-relay-8270fb546656.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-8913850dda12.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -77,6 +77,12 @@
       "sub": "failed"
     },
     {
+      "unit": "jarvis-relay-e05321263b7c.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "●",
       "load": "jarvis-relay-e57b61233298.service",
       "active": "loaded",
@@ -89,31 +95,31 @@
       "sub": "failed"
     },
     {
+      "unit": "jarvis-relay-f25f4f2de896.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-068dede2e1c5.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "●",
       "load": "jarvis-sbx-19aab06f378a.service",
       "active": "loaded",
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-41a39ec3474e.service",
+      "unit": "jarvis-sbx-4dfd0959f48c.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
       "unit": "jarvis-sbx-551c75e7aa3e.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-5e29700fe938.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-628cb8836490.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -126,6 +132,12 @@
     },
     {
       "unit": "jarvis-sbx-8270fb546656.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-8913850dda12.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -149,6 +161,12 @@
       "sub": "failed"
     },
     {
+      "unit": "jarvis-sbx-e05321263b7c.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "●",
       "load": "jarvis-sbx-e57b61233298.service",
       "active": "loaded",
@@ -159,6 +177,12 @@
       "load": "jarvis-sbx-e5811ea1f172.service",
       "active": "loaded",
       "sub": "failed"
+    },
+    {
+      "unit": "jarvis-sbx-f25f4f2de896.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
     },
     {
       "unit": "jarvis-vultr-watchdog.service",
