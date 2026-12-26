@@ -1,0 +1,20 @@
+{
+  "id": "V28-W1-R09-COST-QUALITY",
+  "role": "R09",
+  "title": "[V27] [W1] R09: cost per qualified mission calc",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "127728f6efa631d7d2988340688de92f6722bc10",
+  "verify_proof_sha": "846b680214375f0e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F25",
+    "F29"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1063,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1063:JARVIS:V28-W1-R09-COST-QUALITY"
+}
