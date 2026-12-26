@@ -1,0 +1,23 @@
+{
+  "id": "V27-AI-M02-SCHEMA-BOUNDARY-REJECTION-8f15c668",
+  "role": "M02",
+  "title": "[V27] Schema boundary rejection matrix for adversarial intent and freshness inputs",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "4064151da4cadfb8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M02-SCHEMA-BOUNDARY-REJECTION-8f15c668"
+}
