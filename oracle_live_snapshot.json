@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-26T14:05:26.717206+00:00",
+  "timestamp_utc": "2026-12-26T14:11:26.650577+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 2 hours, 51 minutes",
+  "uptime": "up 9 weeks, 4 days, 2 hours, 57 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 5764396,
+    "MemAvailable": 6610616,
     "SwapTotal": 0,
     "SwapFree": 0
   },
@@ -17,25 +17,19 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-1963fc07d07e.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "●",
       "load": "jarvis-relay-19aab06f378a.service",
       "active": "loaded",
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-3a5f23a78d02.service",
+      "unit": "jarvis-relay-29af19da9af8.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-40b895e184b3.service",
+      "unit": "jarvis-relay-3a5f23a78d02.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -47,13 +41,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-488ba7ae8e54.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-4bfd365a37fc.service",
+      "unit": "jarvis-relay-6c34c1d7a7b0.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -71,25 +59,13 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-adffd329e31f.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-b2e62d40f131.service",
+      "unit": "jarvis-relay-befbd7b4d30e.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
       "unit": "jarvis-relay-c0f815f47b31.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-c5ab9b501add.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -113,7 +89,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-1963fc07d07e.service",
+      "unit": "jarvis-relay-eda1f0bc1ac7.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -125,13 +101,13 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-3a5f23a78d02.service",
+      "unit": "jarvis-sbx-29af19da9af8.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-40b895e184b3.service",
+      "unit": "jarvis-sbx-3a5f23a78d02.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -143,13 +119,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-488ba7ae8e54.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-4bfd365a37fc.service",
+      "unit": "jarvis-sbx-6c34c1d7a7b0.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -167,25 +137,13 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-adffd329e31f.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-b2e62d40f131.service",
+      "unit": "jarvis-sbx-befbd7b4d30e.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
       "unit": "jarvis-sbx-c0f815f47b31.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-c5ab9b501add.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -204,6 +162,12 @@
     },
     {
       "unit": "jarvis-sbx-e28a3550ef3a.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-eda1f0bc1ac7.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
