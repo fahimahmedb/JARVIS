@@ -1,14 +1,14 @@
 {
-  "timestamp_utc": "2026-12-26T02:38:08.117378+00:00",
+  "timestamp_utc": "2026-12-26T02:40:00.850780+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 3 days, 15 hours, 24 minutes",
+  "uptime": "up 9 weeks, 3 days, 15 hours, 25 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9697380,
+    "MemAvailable": 9453928,
     "SwapTotal": 0,
     "SwapFree": 0
   },
-  "disk_root": "/dev/sda1        50G   34G   16G  69% /",
+  "disk_root": "/dev/sda1        50G   35G   16G  70% /",
   "systemd_units": [
     {
       "unit": "jarvis-director.service",
@@ -17,10 +17,22 @@
       "sub": "running"
     },
     {
+      "unit": "jarvis-relay-a879818b95cd.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-a879818b95cd.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "jarvis-vultr-watchdog.service",
       "load": "loaded",
-      "active": "inactive",
-      "sub": "dead"
+      "active": "activating",
+      "sub": "start"
     },
     {
       "unit": "systemd-tmpfiles-clean.service",
