@@ -1,0 +1,23 @@
+{
+  "id": "R26-RO-B146-M03-PROACTIVE-DUE-WINDOW-87b96dab27",
+  "role": "M03",
+  "title": "[RECOVERY_RECIPE_ONLY] B146-M03-PROACTIVE-DUE-WINDOW",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "7616d06e3411d842",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F16",
+    "F18",
+    "F19",
+    "F23",
+    "F27"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B146-M03-PROACTIVE-DUE-WINDOW-87b96dab27"
+}
