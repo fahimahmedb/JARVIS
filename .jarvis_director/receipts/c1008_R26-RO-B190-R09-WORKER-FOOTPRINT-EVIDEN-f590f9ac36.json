@@ -1,0 +1,19 @@
+{
+  "id": "R26-RO-B190-R09-WORKER-FOOTPRINT-EVIDEN-f590f9ac36",
+  "role": "R09",
+  "title": "[RECOVERY_RECIPE_ONLY] B190-R09-WORKER-FOOTPRINT-EVIDENCE",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "1aeaa8204681dff4",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B190-R09-WORKER-FOOTPRINT-EVIDEN-f590f9ac36"
+}
