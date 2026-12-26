@@ -1,0 +1,21 @@
+{
+  "id": "R26-RO-B80-M05-CAPABILITY-CONSENT-READM-c968f33b63",
+  "role": "M05",
+  "title": "[RECOVERY_RECIPE_ONLY] UI-independent capability consent read model: authorized read vs proposed effect, device scope, expiry, reason, model/tool consent, microphone off unless verified",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "9a13c5fef8f403aa",
+  "maturity": "Construit",
+  "target_functions": [
+    "F20",
+    "F21",
+    "F23",
+    "F15"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B80-M05-CAPABILITY-CONSENT-READM-c968f33b63"
+}
