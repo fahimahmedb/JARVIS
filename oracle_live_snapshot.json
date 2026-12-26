@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-26T08:05:26.622124+00:00",
+  "timestamp_utc": "2026-12-26T08:11:26.620013+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 3 days, 20 hours, 51 minutes",
+  "uptime": "up 9 weeks, 3 days, 20 hours, 57 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 7714736,
+    "MemAvailable": 8383568,
     "SwapTotal": 0,
     "SwapFree": 0
   },
@@ -23,31 +23,13 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-22235b0f5ea5.service",
+      "unit": "jarvis-relay-392335dd8ec0.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-54dc3008886c.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-70d9a870c059.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-7b27137a15f0.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-add187219f07.service",
+      "unit": "jarvis-relay-cea63c627865.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -65,31 +47,13 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-22235b0f5ea5.service",
+      "unit": "jarvis-sbx-392335dd8ec0.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-54dc3008886c.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-70d9a870c059.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-7b27137a15f0.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-add187219f07.service",
+      "unit": "jarvis-sbx-cea63c627865.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
