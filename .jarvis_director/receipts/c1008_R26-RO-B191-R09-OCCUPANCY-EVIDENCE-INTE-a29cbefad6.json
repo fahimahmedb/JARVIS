@@ -1,0 +1,19 @@
+{
+  "id": "R26-RO-B191-R09-OCCUPANCY-EVIDENCE-INTE-a29cbefad6",
+  "role": "R09",
+  "title": "[RECOVERY_RECIPE_ONLY] B191-R09-OCCUPANCY-EVIDENCE-INTERVALS",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "999173c70e187337",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 3,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B191-R09-OCCUPANCY-EVIDENCE-INTE-a29cbefad6"
+}
