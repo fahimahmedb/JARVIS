@@ -1,0 +1,382 @@
+{
+  "timestamp_utc": "2026-12-26T01:48:20.099871+00:00",
+  "hostname": "quant-p0-targer",
+  "uptime": "up 9 weeks, 3 days, 14 hours, 34 minutes",
+  "mem_kib": {
+    "MemTotal": 12211460,
+    "MemAvailable": 9183180,
+    "SwapTotal": 0,
+    "SwapFree": 0
+  },
+  "disk_root": "/dev/sda1        50G   35G   16G  70% /",
+  "systemd_units": [
+    {
+      "unit": "jarvis-director.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-01096b5e1407.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-0151a891fe12.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-02d8effab5e9.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-03878311c916.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-15ff44d25e66.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-205b9f6e3061.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "jarvis-relay-288a1a0447e6.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-341d98ba97d8.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-3c3b75c2aaaa.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-3cbedb577f0c.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-524a8eb79acd.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-55667209641a.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-578842195a8a.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-5e09e546c15d.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-6053fab758df.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-6378ec1afdbc.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-6aa2bdaa3b02.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-6c4e3dcca519.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-6ecab3a29d49.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-7032863e7c42.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-74e4382cdc9f.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-7e53be63ea3d.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-7e9c2c2c6b3e.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-7fb4b075abd7.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-8e85030b4650.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-8fafa7ad1a9a.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-917077d7cc6b.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-9ba5c17cf76c.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-a52f4d990bf3.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-b0630a80fe08.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-b09653f94e1f.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-b3ffd14cdc5c.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-bf9b4e7be61e.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-c3d603573f8e.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-c56c24b52a53.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-c622a26a1aba.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-cd4ac7f68a69.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-cf236f75669e.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-cf8cc3fb1d47.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-dfb9676d794d.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-e15018b26ce7.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "jarvis-relay-e1ca2ff980ef.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-e6b30ed52bc9.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-e977e2c66c2a.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-e9de83d97b00.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-f05fc99fa72a.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-f87c0095fac2.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-f884779e36ab.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "●",
+      "load": "jarvis-relay-fb746cff15a9.service",
+      "active": "loaded",
+      "sub": "failed"
+    },
+    {
+      "unit": "jarvis-sbx-288a1a0447e6.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-e1ca2ff980ef.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-vultr-watchdog.service",
+      "load": "loaded",
+      "active": "inactive",
+      "sub": "dead"
+    },
+    {
+      "unit": "systemd-tmpfiles-clean.service",
+      "load": "loaded",
+      "active": "inactive",
+      "sub": "dead"
+    },
+    {
+      "unit": "systemd-tmpfiles-setup.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "exited"
+    },
+    {
+      "unit": "user-runtime-dir@1002.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "exited"
+    }
+  ],
+  "cap_backups": [
+    "jarvis-cap170-20261225T162332Z-3965015",
+    "jarvis-cap200-20261225T195528Z-256285-cap",
+    "jarvis-cap200-20261225T195528Z-256285-code",
+    "jarvis-cap240-backup-20261226T001230Z-703694"
+  ],
+  "state_public_path": "/home/jarvis-owner/jarvis-prod/runs/jarvis_20261225_130536/qualified_243cde669b92d4dddcda/.jarvis_director/state_public.json",
+  "state_public": {
+    "run_id": "jarvis_20261225_130536",
+    "qualification_tier": "PAID_PRO",
+    "cycle": 118,
+    "effective_spent_usd": 162.844811,
+    "functions_maturity": {
+      "F03": "Construit",
+      "F10": "Raccordé",
+      "F16": "Construit",
+      "F17": "Construit",
+      "F29": "Construit",
+      "F15": "Construit",
+      "F25": "Construit",
+      "F26": "Construit",
+      "F30": "Construit",
+      "F05": "Construit",
+      "F04": "Construit",
+      "F23": "Construit",
+      "F08": "Construit",
+      "F24": "Construit"
+    },
+    "qualified_count": 9,
+    "qualification_scope": "ISOLATED_CANDIDATE",
+    "distance_to_supra_objective": "M02 61ce3728c3 et M03 527c1885ed sont qualifiés séparément mais pas encore intégrés. Ce cycle récupère les finitions M05 et les candidats M04/M01/M06, puis exige leurs preuves ciblées. La qualification inter-modules, Safari/iPhone réel, Firefox F24 natif et le smoke Oracle/Qwen restent à démontrer."
+  }
+}
