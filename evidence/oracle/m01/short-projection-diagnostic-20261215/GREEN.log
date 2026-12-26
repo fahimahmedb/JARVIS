@@ -1,0 +1,12 @@
+test_cli_separation_and_strict_json (test_m01_short_projection.ShortProjection.test_cli_separation_and_strict_json) ... ok
+test_invalid_or_divergent_counters (test_m01_short_projection.ShortProjection.test_invalid_or_divergent_counters) ... ok
+test_nominal_and_cached (test_m01_short_projection.ShortProjection.test_nominal_and_cached) ... ok
+test_nonstop_and_long_context_not_qualified (test_m01_short_projection.ShortProjection.test_nonstop_and_long_context_not_qualified) ... ok
+test_output_budget (test_m01_short_projection.ShortProjection.test_output_budget) ... ok
+test_projection_metadata (test_m01_short_projection.ShortProjection.test_projection_metadata) ... ok
+test_short_mismatch_hidden_by_legacy_threshold (test_m01_short_projection.ShortProjection.test_short_mismatch_hidden_by_legacy_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.876s
+
+OK
