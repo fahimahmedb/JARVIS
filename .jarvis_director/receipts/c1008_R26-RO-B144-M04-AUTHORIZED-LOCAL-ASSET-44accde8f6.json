@@ -1,0 +1,23 @@
+{
+  "id": "R26-RO-B144-M04-AUTHORIZED-LOCAL-ASSET-44accde8f6",
+  "role": "M04",
+  "title": "[RECOVERY_RECIPE_ONLY] B144-M04-AUTHORIZED-LOCAL-ASSET-INVENTORY",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "929918f1f1edc78f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F10",
+    "F11",
+    "F15",
+    "F23",
+    "F28"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B144-M04-AUTHORIZED-LOCAL-ASSET-44accde8f6"
+}
