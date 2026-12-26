@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-PARAPHRASE-SCOPE-TRANSFER-993cef93",
+  "role": "M02",
+  "title": "[V27] Deep paraphrase and negation-scope transfer benchmark",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "127728f6efa631d7d2988340688de92f6722bc10",
+  "verify_proof_sha": "fc86ea2a66cabdd7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M02-PARAPHRASE-SCOPE-TRANSFER-993cef93"
+}
