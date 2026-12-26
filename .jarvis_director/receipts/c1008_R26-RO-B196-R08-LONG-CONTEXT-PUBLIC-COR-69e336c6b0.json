@@ -1,0 +1,21 @@
+{
+  "id": "R26-RO-B196-R08-LONG-CONTEXT-PUBLIC-COR-69e336c6b0",
+  "role": "R08",
+  "title": "[RECOVERY_RECIPE_ONLY] B196-R08-LONG-CONTEXT-PUBLIC-CORPUS",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "ea99d0939e117f37",
+  "maturity": "Construit",
+  "target_functions": [
+    "F12",
+    "F16",
+    "F29",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B196-R08-LONG-CONTEXT-PUBLIC-COR-69e336c6b0"
+}
