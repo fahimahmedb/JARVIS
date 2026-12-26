@@ -1,14 +1,14 @@
 {
-  "timestamp_utc": "2026-12-26T22:15:33.093259+00:00",
+  "timestamp_utc": "2026-12-26T22:20:36.955332+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 11 hours, 1 minute",
+  "uptime": "up 9 weeks, 4 days, 11 hours, 6 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 4032428,
+    "MemAvailable": 4093192,
     "SwapTotal": 0,
     "SwapFree": 0
   },
-  "disk_root": "/dev/sda1        96G   56G   41G  59% /",
+  "disk_root": "/dev/sda1        96G   56G   40G  59% /",
   "systemd_units": [
     {
       "unit": "jarvis-director.service",
