@@ -17,6 +17,10 @@ python3 -I -B m06_f24_retained_pilot.py create --output-parent "$HOME/jarvis-pil
 
 Saisir au terminal une phrase secrète aléatoire forte, 32 à 256 octets, conservée dans un emplacement distinct (p. ex. gestionnaire de mots de passe existant). La saisie n’est pas affichée. Ne jamais transmettre cette phrase au chat, dans Git, dans une commande, ni dans le dossier de l’archive. Ce pilote ne crée pas de clé durable pour vous. La création retourne `ARCHIVE_DIRECTORY`, `RECEIPT_SHA256` et `ARCHIVE_SHA256`. Le dossier `jarvis-f24-pilot-…` contient uniquement `backup.gpg` et `receipt.json`, mode 0600, dossier 0700. Conserver l’empreinte `RECEIPT_SHA256` indépendamment de l’archive. Ne pas recalculer une empreinte depuis un reçu suspect pour le faire accepter.
 
+### Si la création est interrompue
+
+La présence d'un dossier, même avec deux fichiers, ou d'une ligne `ARCHIVE_DIRECTORY` seule ne confirme pas la création. Exiger la sortie complète avec `PILOT_CREATED_SYNTHETIC_ONLY`, un code de sortie 0 et la conservation indépendante de `RECEIPT_SHA256` avant de considérer cette archive comme un nouveau point de récupération confirmé. En cas d'interruption ou de sortie incomplète, conserver le dernier point déjà confirmé ; ne pas écraser, supprimer automatiquement ni faire accepter le dossier non confirmé en recalculant l'empreinte depuis son propre reçu. Une nouvelle démonstration synthétique peut être lancée dans un dossier distinct si elle est utile. Ce comportement ne garantit pas la durabilité après une panne physique de l'hôte.
+
 ## 2. Vérifier la récupération ultérieure
 
 Dans un nouveau terminal, remplacer les deux valeurs d’exemple par les valeurs de création :

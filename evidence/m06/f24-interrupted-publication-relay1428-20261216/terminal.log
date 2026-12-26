@@ -1,0 +1,7 @@
+PIN=0294dc4210aefe2e68ab22080bae84903feabc9d PYTHON=3.13.5
+PASS first-file: exit=-9 stdout_lines=0 files=1 structural=REFUSED_INCOMPLETE prior=UNCHANGED
+PASS second-file: exit=-9 stdout_lines=0 files=2 structural=MATCH_INDEPENDENT_FIXTURE_DIGEST prior=UNCHANGED
+PASS parent-fsync: exit=-9 stdout_lines=0 files=2 structural=MATCH_INDEPENDENT_FIXTURE_DIGEST prior=UNCHANGED
+PASS first-stdout: exit=-9 stdout_lines=1 files=2 structural=MATCH_INDEPENDENT_FIXTURE_DIGEST prior=UNCHANGED
+PASS nominal: exit=0 stdout_lines=4 files=2 structural=MATCH_INDEPENDENT_FIXTURE_DIGEST prior=UNCHANGED
+PASS_SCOPE=5/5 SYNTHETIC_PUBLICATION_INTERRUPTION; SCRATCH_CLEANUP=5/5
