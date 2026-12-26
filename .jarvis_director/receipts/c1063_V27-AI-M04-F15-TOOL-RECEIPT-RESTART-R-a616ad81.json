@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M04-F15-TOOL-RECEIPT-RESTART-R-a616ad81",
+  "role": "M04",
+  "title": "[V27] F15 tool receipt restart recovery and idempotent effect reconciliation",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "13a1e9220e378a8603512f3467d020c48969b8b0",
+  "verify_proof_sha": "33ca182a7d40daf4",
+  "maturity": "Construit",
+  "target_functions": [
+    "F15"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1063,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1063:JARVIS:V27-AI-M04-F15-TOOL-RECEIPT-RESTART-R-a616ad81"
+}
