@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M05-M05-SYNTHESIS-JUDGMENT-BUD-d89347e5",
+  "role": "M05",
+  "title": "[V27] Integrate executive synthesis view with judgment gate and context budget frontier",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "e4a5398af267191f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F09",
+    "F10"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M05-M05-SYNTHESIS-JUDGMENT-BUD-d89347e5"
+}
