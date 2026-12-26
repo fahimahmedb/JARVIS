@@ -1,14 +1,14 @@
 {
-  "timestamp_utc": "2026-12-26T04:41:26.708606+00:00",
+  "timestamp_utc": "2026-12-26T04:47:26.627228+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 3 days, 17 hours, 27 minutes",
+  "uptime": "up 9 weeks, 3 days, 17 hours, 33 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 7591844,
+    "MemAvailable": 7488444,
     "SwapTotal": 0,
     "SwapFree": 0
   },
-  "disk_root": "/dev/sda1        50G   36G   14G  72% /",
+  "disk_root": "/dev/sda1        50G   36G   14G  73% /",
   "systemd_units": [
     {
       "unit": "jarvis-director.service",
@@ -35,13 +35,13 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-6a0b3f198f95.service",
+      "unit": "jarvis-relay-2808213a25c8.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-94f3cb30deb3.service",
+      "unit": "jarvis-relay-9c662f0acaf0.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -53,7 +53,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-ab7620c418f2.service",
+      "unit": "jarvis-relay-af97c2ce728a.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -77,13 +77,13 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-6a0b3f198f95.service",
+      "unit": "jarvis-sbx-2808213a25c8.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-94f3cb30deb3.service",
+      "unit": "jarvis-sbx-9c662f0acaf0.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -95,7 +95,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-ab7620c418f2.service",
+      "unit": "jarvis-sbx-af97c2ce728a.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
