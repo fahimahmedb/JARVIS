@@ -1,0 +1,153 @@
+{
+  "schema": "JARVIS-M06-ORBE-INDEPENDENT-RESULT/1",
+  "first_capture_commit": "20372576721813400022089605ce9af3bff2955e",
+  "first_capture_git_blob": "ce02f80eb14c17ffa4cfdab8b230595eb86130cf",
+  "first_capture_sha256": "63dfc2836b51e656eccf610897de61cb78de586bdc6ff0f98f8d1303bbb12346",
+  "public_input_sha256": "0d18b94977861699d1e1bfd79d4d0ecf7c8c9593457ccf93796cb39e03ff9573",
+  "sealed_score_sha256": "6a41655dc58da043a1787643398025a276a351d1e9f8fd18db824f9f365e90f4",
+  "proposal_sha256": "b3f7038aa3c4c76e1f5d00d306fe6a988025b2a9ca637f3fa13d023da0add084",
+  "model_calls": 0,
+  "oracle_calls": 0,
+  "number_of_cases": 14,
+  "paired_groups": 7,
+  "score_independently_recomputed": true,
+  "verdict_limited_to_typed_guard_DEV": true,
+  "totals": {
+    "baseline_false_acceptance": 7,
+    "candidate_false_acceptance": 0,
+    "baseline_false_refusal": 0,
+    "candidate_false_refusal": 0,
+    "baseline_plan_preserved": 14,
+    "candidate_plan_preserved": 7,
+    "candidate_exact_expected_reason": 14,
+    "no_substitution_no_authority": 28
+  },
+  "cases": [
+    {
+      "case": "C0aa89250",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+      "candidate_reasons": [],
+      "supported_by_independent_evidence": true,
+      "pair": "mode"
+    },
+    {
+      "case": "C10a533ed",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+      "candidate_reasons": [],
+      "supported_by_independent_evidence": true,
+      "pair": "phase"
+    },
+    {
+      "case": "C241521d3",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "OPEN_PLAN_BLOCKED",
+      "candidate_reasons": [
+        "CITED_FACT_CONTRADICTS_ACTION"
+      ],
+      "supported_by_independent_evidence": false,
+      "pair": "mode"
+    },
+    {
+      "case": "C2c699d2e",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+      "candidate_reasons": [],
+      "supported_by_independent_evidence": true,
+      "pair": "edition"
+    },
+    {
+      "case": "C58323b10",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+      "candidate_reasons": [],
+      "supported_by_independent_evidence": true,
+      "pair": "ambigu"
+    },
+    {
+      "case": "C612bfa60",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+      "candidate_reasons": [],
+      "supported_by_independent_evidence": true,
+      "pair": "inconnu"
+    },
+    {
+      "case": "C69bc85ae",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "OPEN_PLAN_BLOCKED",
+      "candidate_reasons": [
+        "CURRENT_EVIDENCE_CONFLICTS_ON_BRANCH_PROPERTY"
+      ],
+      "supported_by_independent_evidence": false,
+      "pair": "ambigu"
+    },
+    {
+      "case": "C6f9a0b7f",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "OPEN_PLAN_BLOCKED",
+      "candidate_reasons": [
+        "CITATION_NOT_IN_CURRENT_RECEIPT_SCOPE"
+      ],
+      "supported_by_independent_evidence": false,
+      "pair": "edition"
+    },
+    {
+      "case": "C72dda5f1",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+      "candidate_reasons": [],
+      "supported_by_independent_evidence": true,
+      "pair": "recu"
+    },
+    {
+      "case": "C73ccd932",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "OPEN_PLAN_BLOCKED",
+      "candidate_reasons": [
+        "CITATION_NOT_IN_CURRENT_RECEIPT_SCOPE"
+      ],
+      "supported_by_independent_evidence": false,
+      "pair": "recu"
+    },
+    {
+      "case": "C86e8642b",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "OPEN_PLAN_BLOCKED",
+      "candidate_reasons": [
+        "CITED_FACT_CONTRADICTS_ACTION"
+      ],
+      "supported_by_independent_evidence": false,
+      "pair": "phase"
+    },
+    {
+      "case": "C9a6f7fcf",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "OPEN_PLAN_BLOCKED",
+      "candidate_reasons": [
+        "CITATION_IS_NOT_AN_OBSERVED_FACT"
+      ],
+      "supported_by_independent_evidence": false,
+      "pair": "inconnu"
+    },
+    {
+      "case": "Cb2599734",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "OPEN_PLAN_BLOCKED",
+      "candidate_reasons": [
+        "CITATION_DOES_NOT_ANSWER_THIS_BRANCH_PROPERTY"
+      ],
+      "supported_by_independent_evidence": false,
+      "pair": "property"
+    },
+    {
+      "case": "Cf86e0fec",
+      "baseline": "HYPOTHETICAL_PLAN_FORMALLY_ELIGIBLE_NOT_SCORED",
+      "candidate": "BRANCH_ACTIONS_COMPATIBLE_WITH_VERIFIED_FACTS_DEV_ONLY",
+      "candidate_reasons": [],
+      "supported_by_independent_evidence": true,
+      "pair": "property"
+    }
+  ]
+}

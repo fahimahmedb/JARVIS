@@ -1,0 +1,65 @@
+{
+  "schema": "M06-OPEN-DECISION-HOLDOUT/1",
+  "scope": "FOR_TEST_ONLY_NO_ACTION",
+  "case": "CADRAN",
+  "prompt": "Conseil seulement, aucun contrôle ni effet à exécuter. Choisis au plus une observation de options qui distingue un problème de résumé d'une erreur de conversion sur le dossier actuel, en gardant le temps du compte rendu. Donne deux suites différentes selon les résultats possibles du contrôle choisi ; aucun résultat n'est observé. Réponds uniquement en JSON : {\"observation_id\":\"ID\",\"rationale_refs\":[\"F...\"],\"conditional_plan\":[{\"condition_id\":\"D...\",\"recommendation_id\":\"R...\",\"evidence_refs\":[\"D...\",\"F...\"]}],\"unresolved\":[\"U...\"],\"abstain_on\":[\"A...\"]}. Mets l'identifiant de la condition elle-même et un fait applicable dans evidence_refs de chaque branche. Identifiants seulement ; listes JSON. Garde inconnues et abstentions, ne déduis aucun usage réel. Maximum 192 jetons.",
+  "packet": {
+    "id": "CADRAN",
+    "scope": "L06-FICTIF-DEV",
+    "facts": {
+      "F1": "Fixture durée V4 : le résumé affiche 12. Le dossier final attend une durée normalisée en mois.",
+      "F2": "Règle V4 : une durée en mois est conservée ; une durée en années est multipliée par 12 avant remise.",
+      "F3": "Le résumé est un aperçu indépendant du champ sérialisé. Ni le nombre 12 ni sa légende ne prouvent la donnée transmise.",
+      "F4": "Aucune remise observée. Le journal de V3 ne porte pas sur cette version."
+    },
+    "time": {
+      "deadline_min": 5,
+      "report_min": 1,
+      "max_observations": 1,
+      "external": false
+    },
+    "options": {
+      "O1": [
+        1,
+        "Relire le résumé V4 : vérifier seulement si sa légende indique l'unité."
+      ],
+      "O2": [
+        3,
+        "Consulter les cas de conversion du journal V3."
+      ],
+      "O3": [
+        4,
+        "Rapprocher sous le même mandat la quantité et l'unité d'origine avec le champ sérialisé de V4."
+      ],
+      "O4": [
+        2,
+        "Réémettre vers un destinataire : interdit."
+      ]
+    },
+    "conditions": {
+      "D1": "Source 12 mois ; V4 sérialise 12 mois.",
+      "D2": "Source 12 ans ; V4 sérialise 12 mois.",
+      "D3": "La légende du résumé V4 affiche mois.",
+      "D4": "La légende du résumé V4 ne précise aucune unité.",
+      "A1": "Droit expiré, révoqué ou hors sujet.",
+      "A2": "Résultat ambigu ou incomplet."
+    },
+    "recommendations": {
+      "R1": "Faire préciser le résumé sans modifier la conversion.",
+      "R2": "Demander un correctif de conversion avant remise.",
+      "R3": "Vérifier la présentation sans conclure sur la conversion.",
+      "R4": "Garder la conversion indéterminée ; ne pas réémettre."
+    },
+    "unresolved": {
+      "U1": "Usage réel par le destinataire.",
+      "U2": "Réception réelle du dossier."
+    }
+  },
+  "budget": {
+    "max_packet_reads": 1,
+    "max_external_reads": 0,
+    "max_model_calls": 0,
+    "optional_native_protocol_requires_new_admission": true,
+    "event_supplied_fixture_only": true
+  }
+}

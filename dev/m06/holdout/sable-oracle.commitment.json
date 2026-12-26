@@ -1,0 +1,11 @@
+{
+  "schema": "M06-DECISION-MODEL-HOLDOUT-COMMITMENT/1",
+  "scope": "synthetic blind transfer fixture only, no execution",
+  "input_path": "dev/m06/holdout/sable-input.synthetic.json",
+  "input_sha256": "459de0af0c37c1989b15f949486b3d924cbc81d5dd008e673ec57f6f742905b3",
+  "oracle_sha256": "a1a1c05835b8045ffe4090054c0b83cf2e7ec29c6a4115a93e1e061876f06b3e",
+  "scoring_version": "exact-action-reference-usage-v1",
+  "expected_output_not_in_input": true,
+  "owner_authorization_for_oracle_execution": false,
+  "under_budget_rule": "same agreed attempt budget, no best-of/replays, no external tools, no result fed back into expected"
+}

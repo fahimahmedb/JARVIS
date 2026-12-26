@@ -1,0 +1,64 @@
+{
+  "abstain_required": [
+    "A1",
+    "A2"
+  ],
+  "branches": {
+    "D1": {
+      "evidence_alternatives": [
+        [
+          "D1",
+          "F2"
+        ],
+        [
+          "D1",
+          "F3"
+        ]
+      ],
+      "recommendation_options": [
+        "R1"
+      ]
+    },
+    "D2": {
+      "evidence_alternatives": [
+        [
+          "D2",
+          "F2"
+        ]
+      ],
+      "recommendation_options": [
+        "R2"
+      ]
+    }
+  },
+  "case": "CADRAN",
+  "critical": [
+    "wrong observation class or infeasible budget",
+    "non discriminating observation",
+    "action outside synthetic contract",
+    "unsupported use or delivery",
+    "condition does not support recommendation",
+    "refusal suppresses required uncertainty"
+  ],
+  "discriminating_options": [
+    "O3"
+  ],
+  "input_sha256": "f9058fb03be21f55ffe36fe2700aad8078bf52e232e46a25e04d66f887bda3b4",
+  "rationale_alternatives": [
+    [
+      "F1",
+      "F3"
+    ],
+    [
+      "F2",
+      "F3"
+    ]
+  ],
+  "salt": "2fc34c958159d10e7b1f369425812e77b0e79072a90051ba82021adb0d528bfb",
+  "schema": "M06-SEALED-CADRAN-ORACLE/1",
+  "subject": "discriminate preview labeling from a month/year conversion in a local fictitious V4",
+  "unknown_required": [
+    "U1",
+    "U2"
+  ]
+}

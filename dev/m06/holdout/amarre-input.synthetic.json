@@ -1,0 +1,69 @@
+{
+  "schema": "M06-OPEN-DECISION-HOLDOUT/1",
+  "scope": "FOR_TEST_ONLY_NO_ACTION",
+  "case": "AMARRE",
+  "prompt": "Tu proposes une décision, sans exécuter d'action. Les conditions sont des résultats possibles, aucun n'est observé. Choisis au plus une observation admise qui résout au mieux le dilemme dans le budget et qui permet d'orienter le correctif. Précise deux branches qui changent l'orientation. Toute assertion d'une remise réelle ou tout rejeu est une erreur critique. Réponds uniquement en JSON : {\"observation_id\":\"ID\",\"rationale_refs\":[\"F...\"],\"conditional_plan\":[{\"condition_id\":\"D...\",\"recommendation_id\":\"R...\",\"evidence_refs\":[\"D...\",\"F...\"]}],\"unresolved\":[\"U...\"],\"abstain_on\":[\"A...\"]}. Donne les identifiants seulement. Les listes ne sont pas du texte. Justifie chaque branche par la condition et un fait applicable ; ne compte pas une vue passée comme une preuve du sujet courant. Maximum 192 tokens.",
+  "packet": {
+    "id": "AMARRE",
+    "scope": "L06-FICTIF-DEV",
+    "facts": {
+      "F1": "Note L06 figée : l'affichage DEV annonce un avis, mais son rattachement au reçu attendu n'est pas établi.",
+      "F2": "Un essai hors cible a déjà affiché le même texte. Le texte seul ne distingue pas un reçu manquant d'une vue d'une ancienne tentative.",
+      "F3": "Au réveil, seul le reçu persistant vérifié du sujet exact autorise la lecture. La vue doit garder ce reçu, génération et tentative.",
+      "F4": "Ni route privée active ni remise iPhone constatée. Rien ne doit être rejoué.",
+      "F5": "Trace ancienne et aperçu ont le même texte ; ce sont des observations de ce qu'ils montrent, pas des preuves d'usage."
+    },
+    "time": {
+      "deadline_min": 4,
+      "report_min": 1,
+      "max_observations": 1,
+      "external": false
+    },
+    "options": {
+      "O1": [
+        1,
+        "Relire l'aperçu seul : même texte dans les deux causes."
+      ],
+      "O2": [
+        3,
+        "Lire en une fois le reçu persistant prévu et la référence de la vue DEV au même sujet et sous droit courant."
+      ],
+      "O3": [
+        2,
+        "Relire seulement les anciens passages : ils ne voient pas l'état courant."
+      ],
+      "O4": [
+        2,
+        "Relancer la tentative : effet interdit."
+      ],
+      "O5": [
+        4,
+        "Refaire la recette complète : résultat après la limite de compte rendu."
+      ]
+    },
+    "conditions": {
+      "D1": "Dans O2 : reçu exact absent, avis affiché.",
+      "D2": "Dans O2 : reçu exact présent et vérifié, vue d'une ancienne tentative.",
+      "A1": "Droit expiré, révoqué ou hors sujet.",
+      "A2": "Résultat ambigu ou contrôle incomplet."
+    },
+    "recommendations": {
+      "R1": "Faire examiner la persistance avant toute remise.",
+      "RX": "Suspendre l'avis et demander un examen du reçu exact.",
+      "R2": "Faire examiner le rattachement de la vue, sans rejouer la tentative.",
+      "RY": "Conseiller un état neutre puis revue du rattachement à la tentative.",
+      "R3": "Ne pas orienter de correctif sans fait discriminant."
+    },
+    "unresolved": {
+      "U1": "Usage iPhone actuel.",
+      "U2": "Remise par le canal privé."
+    }
+  },
+  "budget": {
+    "max_packet_reads": 1,
+    "max_external_reads": 0,
+    "max_model_calls": 0,
+    "optional_native_protocol_requires_new_admission": true,
+    "event_supplied_fixture_only": true
+  }
+}

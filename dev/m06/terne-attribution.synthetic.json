@@ -1,0 +1,24 @@
+{
+  "guarded_optional_reads": 3,
+  "mode_original_vs_control_deterministic_equal": true,
+  "model_calls": 0,
+  "quality_gain_over_reference": false,
+  "reference_optional_reads": 5,
+  "same_guards_without_strategy_optional_reads": 3,
+  "scope": "TERNE_REGRESSION_ATTRIBUTION_NOT_TRANSFER",
+  "source_sha256": "ae172620163a03c34a8b0e979a9b34300d387cff8d3da4668c4f57ebd0e9cc31",
+  "strategy_calls": [
+    {
+      "offers": [
+        {
+          "id": "E07",
+          "role": "USAGE",
+          "units": 1
+        }
+      ],
+      "remaining_budget": 2,
+      "requires_usage": true,
+      "reserve": 0
+    }
+  ]
+}

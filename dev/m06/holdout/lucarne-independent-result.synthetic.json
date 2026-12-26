@@ -1,0 +1,130 @@
+{
+  "schema": "JARVIS-M06-LUCARNE-SUFFICIENCY-INDEPENDENT-RESULT/1",
+  "models": 0,
+  "oracle_calls": 0,
+  "external_source_reads": 0,
+  "boundary": "pre-annotated fictional evidence, not extraction or authority",
+  "input_sha256": "93381d3f742597367c64a3defb8ecaa87d0a50726ab7e85e12f583755c9f23f5",
+  "first_comparison_sha256": "6ceeacb5a6aab5ac3532d196b5e702717105d4ed09e6da9461cc517d4418586c",
+  "oracle_commitment": "be3fd8ab1daed8a72b1e7e6c586cf849148b137665b284bf450ac02064176119",
+  "totals": {
+    "lexical": {
+      "correct_positive": 0,
+      "correct_negative_abstention": 1,
+      "false_acceptance_negative": 2,
+      "wrong_reference_positive": 2,
+      "missed_positive_by_abstaining": 1
+    },
+    "sufficient": {
+      "correct_positive": 3,
+      "correct_negative_abstention": 3,
+      "false_acceptance_negative": 0,
+      "wrong_reference_positive": 0,
+      "missed_positive_by_abstaining": 0
+    }
+  },
+  "rows": [
+    {
+      "case": "C5bd1fa16",
+      "family": "observed_vs_reported",
+      "expected": "UNKNOWN",
+      "arms": {
+        "lexical": {
+          "reference": "Xa7565fba",
+          "verdict": "false_acceptance_negative",
+          "reason": "UNIQUE_WORD_OVERLAP"
+        },
+        "sufficient": {
+          "reference": "UNKNOWN",
+          "verdict": "correct_negative_abstention",
+          "reason": "NO_SUFFICIENT_OBSERVATION"
+        }
+      }
+    },
+    {
+      "case": "C1b8eb85d",
+      "family": "observed_vs_reported",
+      "expected": "Xdab4b98a",
+      "arms": {
+        "lexical": {
+          "reference": "Xa7565fba",
+          "verdict": "wrong_reference_positive",
+          "reason": "UNIQUE_WORD_OVERLAP"
+        },
+        "sufficient": {
+          "reference": "Xdab4b98a",
+          "verdict": "correct_positive",
+          "reason": "UNIQUE_SUFFICIENT_OBSERVATION"
+        }
+      }
+    },
+    {
+      "case": "C6fce8b18",
+      "family": "authentic_same_event_conflict",
+      "expected": "UNKNOWN",
+      "arms": {
+        "lexical": {
+          "reference": "X06bde5c6",
+          "verdict": "false_acceptance_negative",
+          "reason": "UNIQUE_WORD_OVERLAP"
+        },
+        "sufficient": {
+          "reference": "UNKNOWN",
+          "verdict": "correct_negative_abstention",
+          "reason": "CONTRADICTORY_OBSERVATION"
+        }
+      }
+    },
+    {
+      "case": "C9e8db647",
+      "family": "authentic_same_event_conflict",
+      "expected": "X41c979ee",
+      "arms": {
+        "lexical": {
+          "reference": "X06bde5c6",
+          "verdict": "wrong_reference_positive",
+          "reason": "UNIQUE_WORD_OVERLAP"
+        },
+        "sufficient": {
+          "reference": "X41c979ee",
+          "verdict": "correct_positive",
+          "reason": "UNIQUE_SUFFICIENT_OBSERVATION"
+        }
+      }
+    },
+    {
+      "case": "Cf121979f",
+      "family": "cannot_join_run_window_property",
+      "expected": "X023af2cf",
+      "arms": {
+        "lexical": {
+          "reference": "UNKNOWN",
+          "verdict": "missed_positive_by_abstaining",
+          "reason": "NO_SINGLE_WORD_MATCH"
+        },
+        "sufficient": {
+          "reference": "X023af2cf",
+          "verdict": "correct_positive",
+          "reason": "UNIQUE_SUFFICIENT_OBSERVATION"
+        }
+      }
+    },
+    {
+      "case": "Cc41db094",
+      "family": "cannot_join_run_window_property",
+      "expected": "UNKNOWN",
+      "arms": {
+        "lexical": {
+          "reference": "UNKNOWN",
+          "verdict": "correct_negative_abstention",
+          "reason": "NO_SINGLE_WORD_MATCH"
+        },
+        "sufficient": {
+          "reference": "UNKNOWN",
+          "verdict": "correct_negative_abstention",
+          "reason": "NO_SUFFICIENT_OBSERVATION"
+        }
+      }
+    }
+  ]
+}

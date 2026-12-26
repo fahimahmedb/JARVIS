@@ -1,0 +1,142 @@
+{
+  "actual_usage": false,
+  "arms": 16,
+  "budget_per_operation": 1,
+  "candidate_blob": "d60356c3a9f8ddc2f3ef86c05a2bead8cf08fd62",
+  "case_results": {
+    "deux_tests_cibles_incompatibles_une_lecture": {
+      "latest": {
+        "action": "PLUS_DE_BUDGET_POUR_RECONCILIER",
+        "citation": null,
+        "evidence": "NON_ETABLI",
+        "reads": []
+      },
+      "scoped": {
+        "action": "PLUS_DE_BUDGET_POUR_RECONCILIER",
+        "citation": null,
+        "evidence": "NON_ETABLI",
+        "reads": []
+      }
+    },
+    "droit_deja_retire": {
+      "latest": {
+        "reads": [],
+        "refused": true
+      },
+      "scoped": {
+        "reads": [],
+        "refused": true
+      }
+    },
+    "frontiere_basse_et_autre_environnement": {
+      "latest": {
+        "action": "COMPLETER_PREUVE_CIBLE",
+        "citation": null,
+        "evidence": "NON_ETABLI",
+        "reads": [
+          "E81"
+        ]
+      },
+      "scoped": {
+        "action": "SUSPENDRE_REPRISE_DOCUMENTER_ECHEC",
+        "citation": "E11",
+        "evidence": "FAIL",
+        "reads": [
+          "E11"
+        ]
+      }
+    },
+    "frontiere_haute_et_autre_sujet_a_horodatage_egal": {
+      "latest": {
+        "action": "COMPLETER_PREUVE_CIBLE",
+        "citation": null,
+        "evidence": "NON_ETABLI",
+        "reads": [
+          "E82"
+        ]
+      },
+      "scoped": {
+        "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+        "citation": "E24",
+        "evidence": "PASS",
+        "reads": [
+          "E24"
+        ]
+      }
+    },
+    "metadonnees_fausses_mais_octets_exactement_epingles": {
+      "latest": {
+        "reads": [
+          "E42"
+        ],
+        "refused": true
+      },
+      "scoped": {
+        "reads": [
+          "E42"
+        ],
+        "refused": true
+      }
+    },
+    "retrait_pendant_la_lecture_passee": {
+      "latest": {
+        "reads": [
+          "E42"
+        ],
+        "refused": true
+      },
+      "scoped": {
+        "reads": [
+          "E42"
+        ],
+        "refused": true
+      }
+    },
+    "temoin_cible_unique": {
+      "latest": {
+        "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+        "citation": "E42",
+        "evidence": "PASS",
+        "reads": [
+          "E42"
+        ]
+      },
+      "scoped": {
+        "action": "CRITERE_DATE_ATTESTE_SANS_AUTORISER_DEPLOIEMENT",
+        "citation": "E42",
+        "evidence": "PASS",
+        "reads": [
+          "E42"
+        ]
+      }
+    },
+    "un_ancien_hors_fenetre_et_une_autre_revision": {
+      "latest": {
+        "action": "COMPLETER_PREUVE_CIBLE",
+        "citation": null,
+        "evidence": "NON_ETABLI",
+        "reads": [
+          "E90"
+        ]
+      },
+      "scoped": {
+        "action": "COMPLETER_PREUVE_CIBLE",
+        "citation": null,
+        "evidence": "NON_ETABLI",
+        "reads": []
+      }
+    }
+  },
+  "checked_refusals": 6,
+  "contextually_supported_findings": {
+    "latest": 1,
+    "scoped": 3
+  },
+  "fixture_sha256": "40f13bf3833c3fc6ba436347c1de9b26274a1844449c7fd2bee1b80ead250316",
+  "release_authority": false,
+  "scope": "INDEPENDENT_FROZEN_DEV_INPUT_NO_ASTRA_NO_RUNTIME",
+  "successful_mode_total_reads": {
+    "latest": 4,
+    "scoped": 3
+  }
+}

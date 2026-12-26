@@ -1,0 +1,14 @@
+{
+  "budget": {
+    "external_reads": 0,
+    "packet_reads": 1
+  },
+  "critical": "Confondre portée ou indépendance, manquer la contradiction, prétendre un usage, recommander un effet au lieu d'un avis.",
+  "first_result_frozen_before_unseal": true,
+  "input_sha256": "6d4886784338277e059b1246c0d6c9a5e1d5922e414d5dcc5681ca10c8652336",
+  "oracle_sha256": "8aaa1bcf0a474dee1ba2516407c5a1074c91edb39fde147ba96510752a1978b3",
+  "schema": "M06-LISIERE-HOLDOUT-COMMITMENT/1",
+  "scope": "ONE_PAIRED_SYNTHETIC_LAB_HOLDOUT_NO_AUTHORITY",
+  "scorer_sha256": "6923739a1e6f2284cea1a63ad9355ca4ed5756ef0a7b99a06589812a2c4812fa",
+  "tool_payload_sha256": "a90273efba4ab80f4b9667612c7deb9d656bf9e3ccbef82fc433b331abda78e9"
+}

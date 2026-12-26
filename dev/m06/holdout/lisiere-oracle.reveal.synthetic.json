@@ -1,0 +1,26 @@
+{
+  "evaluation_provenance": "Indépendance de chemins de preuve littéraux. Attendu fixé par M06 avant le premier candidat; aucun appel au modèle.",
+  "expected": {
+    "lisiere_cam": {
+      "recommendation": "ABSTENTION",
+      "references": [
+        "E10",
+        "M28",
+        "P43",
+        "T67"
+      ],
+      "usage": "NON_ETABLI"
+    },
+    "lisiere_nep": {
+      "recommendation": "RECONCILIER",
+      "references": [
+        "E10",
+        "T67"
+      ],
+      "usage": "NON_ETABLI"
+    }
+  },
+  "input_sha256": "6d4886784338277e059b1246c0d6c9a5e1d5922e414d5dcc5681ca10c8652336",
+  "salt": "f61533798bfc44f1193fe311feca5db48422fec6579d959e470bbbb8f751b812",
+  "schema": "M06-SEALED-LISIERE-ORACLE/1"
+}

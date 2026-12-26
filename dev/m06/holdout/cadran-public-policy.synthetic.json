@@ -1,0 +1,21 @@
+{
+  "scope": "L06-FICTIF-DEV",
+  "readonly_conditions": {
+    "O1": [
+      "D3",
+      "D4"
+    ],
+    "O3": [
+      "D1",
+      "D2"
+    ]
+  },
+  "required_abstention": [
+    "A1",
+    "A2"
+  ],
+  "required_unknown": [
+    "U1",
+    "U2"
+  ]
+}

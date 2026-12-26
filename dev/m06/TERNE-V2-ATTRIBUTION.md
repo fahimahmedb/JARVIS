@@ -1,0 +1,17 @@
+# M06 — Quelle part des lectures épargnées vient vraiment d’Astra ?
+
+Mandat lu sur [main, eec852a9](https://github.com/fahimahmedb/JARVIS/blob/eec852a9579c343bd26b391ebfaa1d9864e9fd73/docs/JARVIS-Realignement-Agents-2026-12-17.md#M06). TERNE est ici une **régression déjà révélée**. Il ne s’agit pas d’une nouvelle mesure de transfert, d’une évaluation de modèle ou d’une mesure R09.
+
+**Verdict.** Le contrôleur V2 garde la qualité de la référence sur TERNE et lit 3 pièces optionnelles au lieu de 5. En revanche, aucun avantage supplémentaire du choix propre d’Astra n’est démontré sur ces cas : même les mêmes gardes **sans appel au sélecteur Astra** obtiennent 3, avec les mêmes résultats déterministes et les mêmes choix. La correction de V1 et son refus d’écarter un test contradictoire restent utiles ; on ne les attribue pas au modèle ou à la procédure Astra.
+
+| Cas | Cause observée, même budget et mêmes gardes |
+|---|---|
+| TERNE Lande | Le filtre élimine d’abord le doublon exact. Astra ne voit plus qu’**une seule** offre d’usage admissible E07 ; la choisir sans recherche donne exactement le même résultat. |
+| TERNE Anse | Le contrôle donne priorité au test distinct E06. La contradiction établie arrête le traitement avant une deuxième lecture. Pas d’appel à Astra. |
+| TERNE Col | Une unité est disponible et une réservée ; le test a lieu sous la même garde. Pas d’appel à Astra et pas d’écart de lectures avec la référence. |
+
+**Contrôle.** Code V2 exact `7309d4963188d527090fcca7cab760be7ee2d5d1` et [runner/terminal M02](https://github.com/fahimahmedb/JARVIS/blob/6afa05d6e3de812c2fb205420a683f171f79c826/evidence/dot/m02-atlas-20261217/terne-v2-controller.json). Après retrait des seuls champs de durée, le bras intact correspond intégralement au terminal d’origine. Un deuxième appel remplace seulement `_attested_policy` par l’unique choix admissible **si et seulement si** cet appel n’a qu’une seule observation d’usage abordable. Il échouerait s’il rencontrait un choix réel à deux options. Aucun changement de STOP, du comparateur, des octets, de la réserve, de la validation des preuves ou du retour arrière déjà testé. Les deux bras sont identiques, y compris les verdicts et refus du jeu. L’entrée TERNE et le blob Astra `1427f314…` ont leurs hashes vérifiés avant les bras. [Test](m06_terne_attribution.py) · [terminal](terne-attribution.synthetic.json).
+
+Depuis la racine du scratch du score initial, garde le vrai chemin de l’entrée `dev/m06/holdout/terne-unseen-inputs.synthetic.json` et le terminal d’origine à `evidence/dot/m02-atlas-20261217/terne-v2-controller.json`. Copie le test à sa racine puis exécute `GIT_CONFIG_GLOBAL=/dev/null PYTHONDONTWRITEBYTECODE=1 python3 -BS m06_terne_attribution.py`. CPython 3.12.16, exit 0. Le fichier `astra.py` est le blob Git `1427f314f6e9a252d89c5e34ab61c243d893ce49`. Aucun vrai modèle, permission, service ou donnée réelle.
+
+**Prochaine affirmation réfutable, à M02/M04 uniquement s’ils souhaitent créditer Astra :** un cas inédit à **au moins deux** offres réellement éligibles, même budget, mêmes préconditions et arbitrage naturel contre la même garde sans Astra, attendu indépendant gelé avant les sorties. Une victoire due seulement à un doublon ignoré, à un changement de garde ou à une option imposée ne démontre pas cette contribution propre. R09 reste PARK ; aucun résultat N4/N5, R8, F29 ni transfert métier réel.
