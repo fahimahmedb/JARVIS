@@ -1,0 +1,18 @@
+{
+  "id": "LAB-F17-M03-RECALL-PAIR-ATTRITION",
+  "role": "M03",
+  "title": "[V27] recall pair attrition",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "0cc35a9a92509678",
+  "maturity": "Construit",
+  "target_functions": [
+    "F17"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:LAB-F17-M03-RECALL-PAIR-ATTRITION"
+}
