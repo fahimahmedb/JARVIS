@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-R08-R08-SCHEMA-BOUNDARY-REPLAY-9dbd17f7",
+  "role": "R08",
+  "title": "[V27] Schema boundary and idempotent replay checks for structured intent",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "5f2ef225551cbff0",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F11"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 3,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-R08-R08-SCHEMA-BOUNDARY-REPLAY-9dbd17f7"
+}
