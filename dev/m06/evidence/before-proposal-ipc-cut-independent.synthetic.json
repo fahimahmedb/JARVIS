@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+  "m01_packaging": "f80cf9d55a4edbbbf113a339ff0dbb241540e8ba",
+  "m05_frame_component": "1b097cbb7c378f7c87e6fd2fdc1132bae0b2771c",
+  "no_model_no_route_no_iphone_no_oracle": true,
+  "old_runner_git_blob": "75342e1849f0b83e1c2c772ffe9975ebf099e3e4",
+  "packaged_worker": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090",
+  "private_scratch_removed": true,
+  "producer_worker_recipient_distinct": true,
+  "result": {
+    "actual_cut_verified": "SIGKILL_AFTER_RESERVATION_COMMIT_BEFORE_IPC",
+    "admission_sha256": "a23e58c2212a33d60383f1e79f05e819c67cc2376d55ab882cbe53b990f6a4c8",
+    "checkpoint_recovered_without_recalc": false,
+    "committed_checkpoints": 0,
+    "distinct_connection_saw_committed_reservation_before_cut": true,
+    "documentary_attempts": 1,
+    "documentary_leases": 1,
+    "independent_task_done": true,
+    "m05_release": false,
+    "no_m05_no_device_no_model_no_route": true,
+    "original_process_sent_any_proposal_bytes": false,
+    "original_receipt_bytes_unchanged": true,
+    "phase": "RESERVATION_COMMITTED_BEFORE_FIRST_PROPOSAL_BYTE",
+    "possible_offer_markers": 1,
+    "proposal_replayed": false,
+    "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "task_id": "960f40e390de9a1b31c453d9e5b1252ff5095ef054612607f1258150ccfe7ba7"
+  },
+  "schema": "JARVIS-M06-BEFORE-PROPOSAL-IPC-CUT-DEV/1",
+  "scope": "SYNTHETIC_ONLY",
+  "wake_verified": 1
+}

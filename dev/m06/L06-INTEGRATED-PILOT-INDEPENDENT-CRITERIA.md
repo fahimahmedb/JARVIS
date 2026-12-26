@@ -1,0 +1,32 @@
+# L06 · critères indépendants du prochain pilote, avant une nouvelle activation
+
+**Question qui peut invalider une livraison :** le destinataire a-t-il reçu une décision sur **la demande exécutée**, sous son droit, ou a-t-on assemblé des preuves correctes issues de plusieurs essais ?
+
+[Méthode comité M06](../../docs/comites/2026-12-18-bilan-jarvis-2026-12-17.md) ; [mandat lu sur main `9f200a97bd3ec0813edf5fa119296fa4509384fb`](https://github.com/fahimahmedb/JARVIS/blob/9f200a97bd3ec0813edf5fa119296fa4509384fb/docs/JARVIS-Realignement-Agents-2026-12-17.md#m06). **DEV fictif autorisé d’abord.** Aucun GO hôte, Oracle, iPhone, déploiement, demande réelle ou relance ne découle de ces critères. Réutiliser le dossier que M03 prépare (7 pièces/19 recherches, stock synthétique/recette déjà retenus) et les contrôles existants. L’empreinte stable du reçu `7290a188…` ou du rendu `596b00f4…` **ne prouve pas** l’identité de l’activation ou du Store.
+
+## Verdict 1 · chaîne, indépendamment de la justesse
+
+| Maillon | Preuve primaire à recouper avant de cocher | Réfutation décisive / responsable |
+|---|---|---|
+| Admission | Une demande fictive et sa question signées. Périmètre et destinataire sous droit courant ; dépôt, commit et manifeste de sources exacts. L’identifiant du build est celui de la **composition exécutée** (manifestes/versions des composants réellement chargés). | Autre version, destinataire, question ou build, même si les compteurs concordent. M03/M01. |
+| Exécution et persistance | Même activation, Store natif, demande, tâche, génération, tentative, reçu revérifié. Une prise, une tentative, 7 pièces et 19 recherches ; le producteur du test est parti **avant** le travail. Observer l’ordre dans une même trace de contrôleur, pas en soustrayant deux horloges. Relecture native sous droit, pas lecture d’une archive publique. | Autre activation ou reçu remis sans lecture du Store initial sous droit ; dossier tronqué, lease doublé. M01/M03. |
+| Liaison du conseil | Même question et mêmes faits autorisés relus ; exacts octets de l’avis accepté ou abstention explicite, et empreinte de ce seul résultat transmis au rendu. Ne jamais substituer après coup un avis de règle au brut non admissible. | Un avis de la version voisine apparaît avec la bonne tâche ou le bon compteur. M02/M04/M03. |
+| Remise / retrait | Un résultat logique, consultation Safari **sur iPhone physique** pour la qualification appareil ; session du destinataire agréé liée au même résultat, puis nouveau chargement hors cache masqué et sans seconde remise après clôture/révocation. La recette DEV peut vérifier exactement la même liaison, mais sa cible reste DEV et ne remplace pas l’appareil. | Simple WebKit ou localhost, mauvais destinataire, réponse tardive, seconde publication, ou retrait simulé présenté comme réel. M05. |
+
+Une suite complète sans contradiction confirme seulement que les **pièces peuvent être rapprochées pour revue humaine**. Aucun de ces index ne garantit une signature ou n’authentifie son auteur : valider à part les reçus natifs, la trace de version, l’observation réelle de l’appareil et les refus. Ne jamais demander d’URL, clé, preuve de compte, texte privé ni identifiant exposable dans un rapport de suivi. Réutiliser les identités existantes en formes expurgées ; lorsque l’activation commune n’est pas observée, laisser la colonne inconnue, ne pas fabriquer sa valeur à partir du hash du reçu.
+
+## Verdict 2 · jugement, indépendamment du transport
+
+Figer avant l’essai les faits applicables et le verdict attendu (ou abstention correcte), la méthode d’évaluation et la première sortie exacte. Après gel, vérifier le bon contrôle, la portée, les preuves décisives et leur caractère contradictoire lorsque prescrit ; une référence au plan, à une archive ou à un outil voisin ne justifie pas un usage observé. **Notre propre fixture de garde n’est pas une preuve du jugement Qwen.** Un mauvais conseil reste rouge même si la chaîne est bonne. Un vrai conseil bien étayé reste une capacité locale si la chaîne ne rejoint pas le bon iPhone. Une abstention correcte peut prouver le comportement voulu sur le sujet, jamais une expertise générale ou une accélération. TAMIS demeure scellé jusqu’aux deux sorties d’origine figées ; ne pas substituer son verdict à un autre pilote.
+
+## Vérification exécutée
+
+```sh
+python3 -B -m unittest -v test_review_l06_pilot_evidence
+```
+
+[Contrôle hors ligne](review_l06_pilot_evidence.py) · [tests](test_review_l06_pilot_evidence.py) : 11/11 assertions de scénarios sous Python 3.12.16, sans installation ni hôte. Cas discriminants : même reçu mais autre activation, reçu de la bonne tâche avec vieil avis, autre destinataire/version, HTTPS local substitué à iPhone, révocation servie depuis le cache, deuxième remise et verdict séparé. Le script reçoit un **index ponctuel du vérificateur**, pas une base, une file ou une nouvelle obligation d’instrumentation. En cas de manque, publier le premier maillon manquant et poursuivre ce qui est admis. S’il indique `WITNESSES_JOIN_FOR_REVIEW`, rapprocher encore les sources primaires ; ce n’est ni PASS, ni autorisation de livrer. Aucun outil n’ouvre une route ou une connexion.
+
+Trois blobs historiques ont été relus et réhachés en lecture seule : [worker Oracle `4fc85ec…`](https://github.com/fahimahmedb/JARVIS/blob/387430e2bdd4e9110a7eada287655006e31fb25f/dev/m01/document-worker-closure/packaged-service/host-readiness/transient-trial-corrected-20261217.json), [lecteur HTTPS loopback avec autre worker `1d5a19a…`](https://github.com/fahimahmedb/JARVIS/blob/895c40af7aa5973e41636dbf3157cea639cb5fcd/dev/m05/lease-readback/oracle-arm-single-result-loopback-receipt.json), [citations M04 vérifiées en DEV](https://github.com/fahimahmedb/JARVIS/blob/69dcaa66bd32f7b7218769da33671bebc2cae888/dev/m04/evidence/l06-signed-question-provenance.synthetic.json). Cela confirme le premier manque : **pas encore une seule activation documentée du worker au même avis et à la même remise sur l’appareil**, ni un nouveau fait sur l’état des sessions. [Reçu du contrôle](l06-integrated-pilot-preregistration-receipt.json).
+
+M01/M03 épinglent la prochaine composition ; M05 fournit uniquement la preuve du périmètre réellement essayé ; M06 rend les deux verdicts. **R09 reste PARK**, coût humain non établi sans relevé de gestes et intervalles autorisés ; reprise à froid, H24, F24 réel, N4/N5 et R8 non qualifiés. Pas de demande propriétaire nouvelle pour cette préparation.

@@ -1,0 +1,30 @@
+{
+  "schema": "JARVIS-M06-ORACLE-CORRECTED-TRANSIENT-REVIEW/1",
+  "authoritative_host_receipt": "387430e2bdd4e9110a7eada287655006e31fb25f",
+  "corrected_capsule": "4e54aab31644bf0bff3b00d07e5b2cf344f9d0d4",
+  "independent_archive_local": "fadd707238bf269a12eecafb22dc9d4299fa57a1",
+  "earlier_guard_refusal": "6a014eb8a47f5401eff6e869e1edb06f6f080776",
+  "actual_corrected_attempts": 1,
+  "after_producer_terminal": true,
+  "all_four_git_pin_checks": true,
+  "blob_ids": [
+    "d4cfbf460f5f2cc132d8519004d20c157675e2d9",
+    "c0242c691bdbb98ca75d045831ee379d3e8563f0",
+    "d4de85cb9e47be7a8ff7c7f65e3482725d20294c",
+    "4c7ca299a5aef0eef87ccd763cb0bc5163e3c913"
+  ],
+  "counts": [
+    7,
+    19,
+    3
+  ],
+  "decisive_ref": "E04:1 TEST/FAIL",
+  "exact_fixture_receipt": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+  "host_receipt_sha256": "fee5691dabbab647374a8c25093d10abe116fe6e1d62891328c6f906c003c460",
+  "remaining_route_or_reboot_not_proven": true,
+  "reviewer_accessed_host": false,
+  "signed_readback_proved": true,
+  "production_deployed": false,
+  "iphone_proven": false,
+  "r09": "PARK"
+}

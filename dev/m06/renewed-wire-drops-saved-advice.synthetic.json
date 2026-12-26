@@ -1,0 +1,29 @@
+{
+  "m02_commit": "d01593436a84322f471f34f0d4c75ef1ae6143f1",
+  "m02_blob": "4f5d18922114879c5fac4cc1e05819047c3ff5e9",
+  "m03_commit": "7921b332742a0af1e3ac77a793742fbb1abe7a5a",
+  "m04_commit": "7027d406a230f1ab164e322d3c3084a519d665ef",
+  "command_exit": 0,
+  "current_counts": [
+    7,
+    19,
+    3,
+    3,
+    3
+  ],
+  "immutable_html_and_store": true,
+  "later_wire_current_and_valid": true,
+  "no_live_transport": true,
+  "no_model_invoked": true,
+  "no_new_advice": true,
+  "no_oracle": true,
+  "one_existing_lease_and_attempt": true,
+  "original_proposal_status": "NON_AUTHORIZING_ADVICE",
+  "proposal_sha256": "599c0f8aa96c418085ba125f6e85cea8bd097c936f7a14ae5d633bfb50ff08dc",
+  "proposed_action_was_calculated_outside_fence": true,
+  "rotated_proposal_status": "COUNTS_ONLY",
+  "same_server_revision": true,
+  "same_subject_and_same_owner_receipt": true,
+  "scope": "DEV_SYNTHETIC_REAL_SIGNED_KEEP_COUNTS_ON_WIRE_ROTATION",
+  "validated_two_real_fixture_wires": true
+}

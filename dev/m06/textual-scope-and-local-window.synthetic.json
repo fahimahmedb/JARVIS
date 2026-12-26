@@ -1,0 +1,41 @@
+{
+  "schema": "JARVIS-M06-L06-TEXTUAL-SCOPE-AND-LOCAL-WINDOW/1",
+  "mandate_main": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "scope": "DEV_ISOLATED_INDEPENDENT_NARROW_REPLAYS",
+  "m03_textual_subject": {
+    "source_commit": "7663408aa4e011efa1aab95f09d136c6304c309c",
+    "author_receipt": "13d7edc29f76b972ac9328e808517b7706149d01",
+    "verified_sources": 35,
+    "test": "tests.test_m03_authorized_textual_profile.NativeTextualSelectionTest.test_exact_digest_cannot_enable_this_profile_on_another_repository",
+    "exit": 0,
+    "no_attempt_lease_receipt_or_advice": true
+  },
+  "m05_window": {
+    "source_commit": "b1272694264c8e0446faff55df63386561e310a9",
+    "verified_m05_sources": 8,
+    "exit": 0,
+    "matches_exact_author_receipt": true,
+    "observed": {
+      "earlier_authority_bound_rejected": true,
+      "exact_body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+      "expired_after_prepare": true,
+      "expired_immediately_before_local_acceptance": true,
+      "iphone": false,
+      "neutral_from_seconds": 900,
+      "no_reopened_window_on_clock_regression": true,
+      "private_transport_opened": false,
+      "requested_seconds": 900,
+      "scope": "DEV_CLOUD_SIMULATED_CLOCK_ACTUAL_SIGNED_FIXTURE",
+      "sqlite_unchanged": true,
+      "valid_at_seconds": [
+        0,
+        899
+      ]
+    }
+  },
+  "m01_host_secondary_source": "ae8a4d65eeedb04d0a167d1b52740e0fc90da7c2",
+  "host_called_by_m06": false,
+  "private_route_proven": false,
+  "iphone_tested": false,
+  "production": false
+}

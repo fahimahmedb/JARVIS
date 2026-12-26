@@ -1,0 +1,24 @@
+{
+  "author_receipt": "bb3f2600e96a3c559c7529cd4c91c6c143e64de9",
+  "new_reader": "5d9e488abc6bcad193f057bb5337b3e6ed19db41",
+  "previous_worker": "7663408aa4e011efa1aab95f09d136c6304c309c",
+  "exit": 0,
+  "attempts": 1,
+  "counts": [
+    7,
+    19,
+    2,
+    2,
+    2
+  ],
+  "leases": 1,
+  "native_receipt": "570a25f6863c6fa143a24233de3461229ba2f7467a64c5136eea5b870f511069",
+  "new_worker_wake_invoked": false,
+  "old_worker_checkpoint_created": true,
+  "oracle": false,
+  "pins_verified": 10,
+  "reader_status": "COUNT_ONLY",
+  "removed_source": true,
+  "scope": "DEV_SYNTHETIC_OLD_POLICY_READBACK_ONLY",
+  "unchanged_store_and_companion": true
+}

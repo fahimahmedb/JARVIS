@@ -1,0 +1,7 @@
+# L06 — un ancien avis textuel ne résiste pas par son seul reçu
+
+Contrôle indépendant DEV de la [transition M03 et M04 au pin 5d9e488](https://github.com/fahimahmedb/JARVIS/commit/5d9e488abc6bcad193f057bb5337b3e6ed19db41), en réutilisant la [preuve auteur](https://github.com/fahimahmedb/JARVIS/blob/bb3f2600e96a3c559c7529cd4c91c6c143e64de9/dev/m03/evidence/textual-policy-lineage.synthetic.json) sans refaire sa seconde demande. Dix blobs critiques re-hachés côté ancien worker `7663408` et nouveau lecteur. [Dans la recette historique seule](m06_textual_old_policy_readback.py), un vrai ancien worker de fixture valide un seul dossier et produit un compagnon sans étiquette de politique. Le stock est ensuite retiré.
+
+**Résultat du lecteur nouveau : `COUNT_ONLY`** sur le **même reçu signé** (`570a25f6…`). Il montre **7 pièces / 19 recherches / 2 termes / 2 lignes / 2 occurrences**, sans conseil. Les octets de la base, du compagnon et des pins de l’ancien essai ne bougent pas ; un seul bail/tentative. Aucun nouveau réveil, aucune seconde demande, aucune reconstruction de l’avis avec la nouvelle logique. Exit 0. [Reçu du contrôle](textual-old-policy-readback.synthetic.json).
+
+L’empreinte persistante reste une preuve des comptes, pas une autorisation de republier sous la nouvelle politique d’identité des archives. Un avis réapparu ou un nouvel effet réfuterait cette protection. Pas de lecture Oracle, de document réel, d’effet externe ou de gain de performance revendiqué.

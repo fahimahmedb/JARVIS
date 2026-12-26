@@ -1,0 +1,43 @@
+{
+  "archive_shas_and_subject_bound_before_http": true,
+  "deployed": false,
+  "hermes_commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "listener_closed_at_simulated_deadline": true,
+  "loopback_real_socket": true,
+  "matching_citation": "E04:1 TEST/FAIL",
+  "native_login_returned_to_same_link": true,
+  "no_oracle_no_iphone": true,
+  "only_localhost_used": true,
+  "only_scoped_result_and_login_routes": true,
+  "private_route_opened": false,
+  "real_private_ingress_or_device_proven": false,
+  "restricted_other_routes_after_login": true,
+  "result_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+  "separate_producer_worker_reader": true,
+  "service_manager_used": false,
+  "sqlite_unchanged": true,
+  "tls_test_CA_verified": true,
+  "verified_wake_receipt": {
+    "archive_sha256": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+    "attempts": 1,
+    "leases": 1,
+    "read_wire_recipient_memory_only_after_setup": true,
+    "receipt_count": 1,
+    "source_removed_before_read": true,
+    "verified_signed_exact_receipt": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "wake": {
+      "blocked": 0,
+      "companions": [
+        "PRIVATE_COMPANION_CHECKPOINTED"
+      ],
+      "is_non_admin": true,
+      "last_result": "DONE_VERIFIED",
+      "phase": "EXITED",
+      "reason": "WAKE_LIMIT",
+      "recipient_authority_present": false,
+      "verified": 1,
+      "wake": 1,
+      "wall_ms": 252.296
+    }
+  }
+}

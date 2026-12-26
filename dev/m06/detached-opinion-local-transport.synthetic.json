@@ -1,0 +1,48 @@
+{
+  "producer_delta_replay": {
+    "M01": "7622726dd4aa34a5d7251046cb5c95171d433a28",
+    "cases": {
+      "ADVICE": {
+        "bytes_completely_parsed": true,
+        "confirmation": "LOCAL_CHILD_ONLY",
+        "exact_body": true,
+        "private_fields": false,
+        "records_attempted": 1
+      },
+      "LOST": {
+        "confirmation": "UNKNOWN",
+        "records_attempted": 1,
+        "resent": false
+      },
+      "REVOKED": {
+        "bytes_completely_parsed": true,
+        "confirmation": "LOCAL_CHILD_ONLY",
+        "exact_body": true,
+        "private_fields": false,
+        "records_attempted": 1
+      }
+    },
+    "freshly_opened_iPhone_route": false,
+    "no_listener": true,
+    "queue_unchanged": true,
+    "scope": "DEV actual anonymous AF_UNIX to separate receiver, not current private/iPhone route"
+  },
+  "independent_counterexample": {
+    "actual_eagain": true,
+    "advised_body_sha256": "596b00f43661d3cb219686e202c66e2130b68de6d256112d7a48bb5883423685",
+    "after_buffer_drained_attempt_refused_before_sink": true,
+    "device_proof": false,
+    "independent_receiver": {
+      "application_frames": 0,
+      "clean_eof": true,
+      "filler_records": 43
+    },
+    "kernel_send_attempts": 1,
+    "listener_or_real_gateway": false,
+    "model_or_oracle": false,
+    "queue_writer_available_again": true,
+    "same_native_queue": true,
+    "scope": "ISOLATED_DEV_ADVISED_FRAME_LOCAL_BACKPRESSURE_ONLY",
+    "valid_advice_before_send": true
+  }
+}

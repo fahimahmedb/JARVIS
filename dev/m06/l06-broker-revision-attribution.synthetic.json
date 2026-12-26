@@ -1,0 +1,20 @@
+{
+  "exact_own_only": true,
+  "exact_pins": 11,
+  "fixture_store_unchanged": true,
+  "no_network": true,
+  "production_usage": false,
+  "python": "3.13.5",
+  "same_git_blob": true,
+  "separate_revisions": true,
+  "true_calls": 2,
+  "usage_in_exact_and_cross_cases": [
+    "EXECUTION_OBSERVEE",
+    "NON_ETABLI",
+    "EXECUTION_OBSERVEE",
+    "NON_ETABLI"
+  ],
+  "source": "07c8d6b2a2c2a947f14eac0a241db97b1b2a1e64",
+  "broker_revision": "eec852a9579c343bd26b391ebfaa1d9864e9fd73",
+  "scope": "M06_INTERNAL_SYNTHETIC_GIT_BROKER_ONLY"
+}

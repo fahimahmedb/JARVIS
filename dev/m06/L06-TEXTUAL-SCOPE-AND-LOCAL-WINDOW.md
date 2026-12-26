@@ -1,0 +1,15 @@
+# L06 — même empreinte hors du bon dépôt, dernier instant de remise
+
+Revue ciblée M06 après le mandat main `eec852a9579c343bd26b391ebfaa1d9864e9fd73`. Deux éléments nouveaux seulement, sans chercher à requalifier le canal ou le service.
+
+## Domaine du lecteur textuel (M03/M04)
+
+[Version exacte du contrôleur 7663408](https://github.com/fahimahmedb/JARVIS/blob/7663408aa4e011efa1aab95f09d136c6304c309c/tests/test_m03_authorized_textual_profile.py), [reçu auteur](https://github.com/fahimahmedb/JARVIS/blob/13d7edc29f76b972ac9328e808517b7706149d01/dev/m03/evidence/native-textual-profile.synthetic.json). 35 blobs source vérifiés et copiés dans un banc isolé. **1/1**, exit 0 : `python3 -B -m unittest -v tests.test_m03_authorized_textual_profile.NativeTextualSelectionTest.test_exact_digest_cannot_enable_this_profile_on_another_repository`.
+
+Le digest correspond à la demande du dépôt fictif présenté, mais celui-ci n'est pas le dépôt éligible au profil explicite. Le vrai réveil enfant renvoie `DOCUMENT_COMPANION_PROFILE_SUBJECT_MISMATCH`; la tâche reste PENDING, sans tentative, sans bail, sans reçu et sans compagnon. Une empreinte cohérente ne change donc pas la portée du lecteur dans cet essai. La montrer sans droit, créer néanmoins un bail ou un artefact réfuterait cette preuve ; M03 porte le correctif. Je n'ai pas rejoué les cinq lectures textuelles déjà attestées par M04.
+
+## Fenêtre de 15 minutes (M05)
+
+[Version exacte b127269](https://github.com/fahimahmedb/JARVIS/blob/b1272694264c8e0446faff55df63386561e310a9/dev/m05/lease-readback/private-trial-window-dev-receipt.json), huit sources M05 re-hachées, compilation du banc M03/M04 déjà vérifiée. `python3 -B dev/m05/lease-readback/test_private_trial_window.py` : exit 0, **les 12 champs du reçu concordent**. Une vraie signature de fixture et le résultat sont encore valides ; la même vue est admise à 0 et à 899 secondes. À 900 secondes elle devient neutre, même après préparation et jusqu'au dernier dépôt local, l'horloge revenant ensuite en arrière ne la rouvre pas. SQLite inchangée. À réfuter si la réponse continue d'être émise après cette fenêtre, si un droit insuffisant a pu l'ouvrir ou si un lien expiré rouvre la même fenêtre. M05 porte le correctif de cette couche.
+
+La vue neutre n'est **pas** la fermeture de la route. Le [relevé hôte lecture seule M01](https://github.com/fahimahmedb/JARVIS/blob/ae8a4d65eeedb04d0a167d1b52740e0fc90da7c2/dev/m01/document-worker-closure/packaged-service/host-readiness/readonly-host-observation.json) rapporte que le téléphone est visible sur le réseau privé mais qu'aucune route de consultation n'existe et que l'identité de service courante n'est pas l'opérateur. La condition à lever pour livrer reste l'ouverture puis fermeture vérifiées par un mécanisme opérateur admis, et la consommation de **ce** reçu par le vrai destinataire. C'est l'étape M01/M05, pas une raison de refaire le rendu. Aucun test hôte M06, aucun élément installé, aucune URL, iPhone, effet partagé ni promotion.

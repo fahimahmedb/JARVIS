@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "contradiction": {
+      "positive": {
+        "decision": "ABSTENTION_SUR_PREUVES_CONTRADICTOIRES",
+        "visible": true
+      },
+      "refusals": {
+        "other_opinion_and_other_sidecar": {
+          "decision": null,
+          "visible": false
+        },
+        "other_opinion_same_counts": {
+          "decision": null,
+          "visible": false
+        }
+      }
+    },
+    "copy": {
+      "positive": {
+        "decision": "USAGE_REEL_NON_ETABLI",
+        "visible": true
+      },
+      "refusals": {
+        "other_opinion_and_other_sidecar": {
+          "decision": null,
+          "visible": false
+        },
+        "other_opinion_same_counts": {
+          "decision": null,
+          "visible": false
+        }
+      }
+    }
+  },
+  "equal_literal_fields": {
+    "distinct_matched_lines": 3,
+    "documents": 7,
+    "matched_terms": 3,
+    "queries": 19,
+    "schema": "JARVIS-M04-LEASE-DOCUMENT-CHECK/1",
+    "status": "LITERAL_FIELDS_RECOMPUTED",
+    "total_occurrences": 3
+  },
+  "leases_per_store": 1,
+  "model_calls": 0,
+  "receipts_per_store": 1,
+  "scope": "ISOLATED_DEV_AUTHENTICATED_READBACK_TO_COMPANION",
+  "second_effect": false,
+  "source_removed_for_both": true,
+  "transport_exercised": false
+}

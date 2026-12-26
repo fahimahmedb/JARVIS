@@ -1,0 +1,11 @@
+{
+  "fixtures": 11,
+  "same_run_claim": "NOT_DEMONSTRATED",
+  "historical_native_worker_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090",
+  "historical_loopback_worker_pin": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+  "iphone_claim": "NOT_EXERCISED_IN_PRIMARY_RECEIPT",
+  "m04_provenance": "DEV_NO_MODEL_OR_ROUTE",
+  "m06_physical_effects": 0,
+  "r09": "PARK",
+  "python": "3.12.16"
+}

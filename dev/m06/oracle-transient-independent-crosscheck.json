@@ -1,0 +1,48 @@
+{
+  "schema": "JARVIS-M06-ORACLE-TRANSIENT-CROSSCHECK/1",
+  "host_m01_pin": "6a014eb8a47f5401eff6e869e1edb06f6f080776",
+  "host_m05_pin": "895c40af7aa5973e41636dbf3157cea639cb5fcd",
+  "dev_m06_pin": "fadd707238bf269a12eecafb22dc9d4299fa57a1",
+  "m01_receipt_integrity": {
+    "immutable_receipt_bytes": 1792,
+    "blob": "4c7ca299a5aef0eef87ccd763cb0bc5163e3c913",
+    "sha256": "f01e47f941ba2fb043d489645948d4aea309f522cf3f199c9600222fe2748564",
+    "checked_capability": "446a14f0fdf90681aabbff1f4f9534bd938a80a9",
+    "worker_verified": false,
+    "guard": "IP_SOCKET_RESTRICTION_UNKNOWN",
+    "cleanup_reconciled": true,
+    "source_reported_host_trial": true
+  },
+  "m05_comparison": {
+    "oracle_m05_blob": "260b200f9b733d5e651d20e9fab382d311543a03",
+    "m06_blob": "d4de85cb9e47be7a8ff7c7f65e3482725d20294c",
+    "matching_fields": [
+      "hermes_commit",
+      "listener_closed_at_simulated_deadline",
+      "loopback_real_socket",
+      "native_login_returned_to_same_link",
+      "only_localhost_used",
+      "only_scoped_result_and_login_routes",
+      "private_route_opened",
+      "restricted_other_routes_after_login",
+      "result_sha256",
+      "sqlite_unchanged",
+      "tls_test_CA_verified",
+      "deployed"
+    ],
+    "distinct_assembly": {
+      "m05_oracle_wake": "1d5a19acfa530162ad04e29efa6b6d20b7ace788",
+      "m05_oracle_archive_source": "c552ec8d01f1499534dd77f6578bc0e2f289a24d9c4ca04432286d0ca65a6f8d",
+      "m06_dev_package": "5302e16a98af4c602210f062c629aee4ada72f1dade83cf9e1e2fca8bc88a3e9",
+      "m06_dev_signed_receipt": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a"
+    },
+    "oracle_operator": false,
+    "oracle_iphone": false
+  },
+  "systemd_source": "https://github.com/systemd/systemd/blob/v255/src/shared/seccomp-util.c#L1545-L1594",
+  "no_m06_host_access": true,
+  "errno_observed": false,
+  "live_documentary_work_proved": false,
+  "live_private_device_proved": false,
+  "r09": "PARK"
+}

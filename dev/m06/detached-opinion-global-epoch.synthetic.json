@@ -1,0 +1,10 @@
+{
+  "scope": "DEV_GLOBAL_EPOCH_NATIVE_SIGNED_READBACK",
+  "before": "BOUND_M04_ADVICE",
+  "during": "REFUSED",
+  "after": "COUNT_ONLY",
+  "same_receipts": true,
+  "attempt_count": 1,
+  "second_effect": false,
+  "real_restore_or_gateway": false
+}

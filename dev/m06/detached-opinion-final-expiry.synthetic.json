@@ -1,0 +1,15 @@
+{
+  "before_prepared_body_advice": true,
+  "controlled_time_advance": true,
+  "disclosed_advice_or_counts": false,
+  "emitted_frames": 1,
+  "genuine_admission_and_readback": true,
+  "last_verified_citation_precedes_expiry": true,
+  "model_or_oracle": false,
+  "neutral": true,
+  "neutral_sha256": "8adc6c98897851c409838e93d898e7829f398638374c0aa552d48bb1ed33e904",
+  "real_route_or_device": false,
+  "scope": "SYNTHETIC_LATE_CRYPTOGRAPHIC_READ_EXPIRY_AFTER_LAST_CITATION",
+  "second_handoff": false,
+  "unchanged_sqlite": true
+}

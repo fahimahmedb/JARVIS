@@ -1,0 +1,30 @@
+{
+  "before": {
+    "explicit_correct_pins_accepted": 2,
+    "explicit_crossed_pins_refused": 2,
+    "native_timer_started": false,
+    "no_clock_origin_or_cold_claim": true,
+    "output_without_pin_identical_to_output_with_pin": true,
+    "pins": {
+      "one_shot_timer_trial.py": "e31a50dec3086585281243eb69209c5ede67dc40",
+      "portable-timer-witness-dev.json": "104ecc5ec53edef4f2efd67cf2e5460fb44295aa",
+      "portable_timer_witness.py": "e9f54dcf639cdd5c2410dcbf567a8e05cfc3d483",
+      "timer_unit_entry.py": "04a497c98232221ff92d71315e3adb0a8007c24c"
+    },
+    "same_offsets_but_distinct_activations": true
+  },
+  "after": {
+    "explicit_correct_pins_accepted": 2,
+    "explicit_crossed_pins_refused": 2,
+    "explicit_expected_scope_marker_matches_checked_state_both_activations": true,
+    "native_timer_started": false,
+    "no_clock_origin_or_cold_claim": true,
+    "pins": {
+      "one_shot_timer_trial.py": "e31a50dec3086585281243eb69209c5ede67dc40",
+      "portable-timer-witness-dev.json": "5b502d038ae88fdee6f4e4f69e51b0eaee2309f8",
+      "portable_timer_witness.py": "2e11b9fbd7d994dc1ed7bd26396b2ffbf06428f2",
+      "timer_unit_entry.py": "04a497c98232221ff92d71315e3adb0a8007c24c"
+    },
+    "same_offsets_but_distinct_activations": true
+  }
+}
