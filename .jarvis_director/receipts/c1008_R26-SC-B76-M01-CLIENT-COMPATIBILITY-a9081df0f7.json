@@ -1,0 +1,21 @@
+{
+  "id": "R26-SC-B76-M01-CLIENT-COMPATIBILITY-a9081df0f7",
+  "role": "M01",
+  "title": "[RECOVERY_SCOPE_REPAIR] Build client-release compatibility contract from provided version/receipt refs: supported schema range, capability revision and explicit read-only downgrade; incompatible, pending or unknown refuses; no install",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "9ac0bc4fb394485e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F26",
+    "F20",
+    "F21"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-SC-B76-M01-CLIENT-COMPATIBILITY-a9081df0f7"
+}
