@@ -1,0 +1,19 @@
+{
+  "id": "R26-RO-B163-R09-DEV-OUTCOME-EFFICIENCY-ac0ad9122c",
+  "role": "R09",
+  "title": "[RECOVERY_RECIPE_ONLY] B163-R09-DEV-OUTCOME-EFFICIENCY-REVIEW",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "b12589022f3afe1f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B163-R09-DEV-OUTCOME-EFFICIENCY-ac0ad9122c"
+}
