@@ -1,0 +1,21 @@
+{
+  "id": "R26-RO-B86-R08-FEEDBACK-OUTCOME-TRANSFE-8475e2ff16",
+  "role": "R08",
+  "title": "[RECOVERY_RECIPE_ONLY] Generic user correction classification and transfer-evidence proposal: source correction, error category and evaluation objective, provenance, scope, revision and real evidence UNKNOWN",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "c66aa9d7d3c0bac7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F16",
+    "F29",
+    "F30"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B86-R08-FEEDBACK-OUTCOME-TRANSFE-8475e2ff16"
+}
