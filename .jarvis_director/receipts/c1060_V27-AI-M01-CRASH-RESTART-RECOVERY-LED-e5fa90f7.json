@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M01-CRASH-RESTART-RECOVERY-LED-e5fa90f7",
+  "role": "M01",
+  "title": "[V27] Crash-restart recovery ledger for release inventory and health telemetry",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "fcb28af6c07f4731",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M01-CRASH-RESTART-RECOVERY-LED-e5fa90f7"
+}
