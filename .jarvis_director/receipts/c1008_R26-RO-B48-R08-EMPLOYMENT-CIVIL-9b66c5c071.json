@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-B48-R08-EMPLOYMENT-CIVIL-9b66c5c071",
+  "role": "R08",
+  "title": "[RECOVERY_RECIPE_ONLY] new synthetic civil project journey: job-search planning / document draft without external communication",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "ff0ba753c32188e3",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F12",
+    "F28"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B48-R08-EMPLOYMENT-CIVIL-9b66c5c071"
+}
