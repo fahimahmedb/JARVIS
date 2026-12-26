@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-t85918682789646-m03-ba-da6ddae8b-7289c5e3e8",
+  "role": "M03",
+  "title": "[RECOVERY_RECIPE_ONLY] AUTO-PRODUCT-F18-57795198cc7f",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "06e9ea610f8defaf",
+  "maturity": "Construit",
+  "target_functions": [
+    "F18",
+    "F19",
+    "F20"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-t85918682789646-m03-ba-da6ddae8b-7289c5e3e8"
+}
