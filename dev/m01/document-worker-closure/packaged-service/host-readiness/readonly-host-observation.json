@@ -1,0 +1,30 @@
+{
+  "schema": "JARVIS-M01-M05-ORACLE-PRIVATE-GATE-OBSERVATION/1",
+  "scope": "explicitly admitted readiness read only for single synthetic result",
+  "observation": {
+    "controller_candidates": [
+      "cpu",
+      "memory",
+      "pids"
+    ],
+    "existing_user_manager_reachable": true,
+    "https_web_handlers_present": false,
+    "ios_peer_seen": true,
+    "listener_443_appears": false,
+    "ordinary_uid": true,
+    "public_funnel_present": false,
+    "serve_status_readable": true,
+    "system_or_route_modified": false,
+    "tailnet_node_online": true,
+    "tailscale_backend_state": "Running",
+    "tailscale_operator_matches_current": false,
+    "tailscale_shields_up": true,
+    "user_linger": "no",
+    "user_service_delegate": "yes",
+    "utc": "2026-12-17T18:00:19+00:00"
+  },
+  "gateway_route_live": false,
+  "listener_or_unit_started": false,
+  "new_link_verified": false,
+  "previous_02_reused": false
+}

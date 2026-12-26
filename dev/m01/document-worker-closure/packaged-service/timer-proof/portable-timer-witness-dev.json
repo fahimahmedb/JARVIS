@@ -1,0 +1,18 @@
+{
+  "role": "M01",
+  "work": "relative causal receipt for warm native timer; v2 DEV only",
+  "portable_assertions": 22,
+  "prior_launcher_regressions": 29,
+  "actual_systemd_syntax_verify_exit": 0,
+  "oracle_contacted": false,
+  "real_timers_started": 0,
+  "cold_boundary_proven": false,
+  "native_oracle_historical_runner": "00c13c5ca38c1e0026b2f0f576e0cde5c06327b3",
+  "native_oracle_historical_receipt": "0cb21d5c2f52aa12925ed511b1e7a41588a3e2e8",
+  "sha256": {
+    "portable_timer_witness.py": "aac976d7f3e83bfa5ecf82061d6ef13ccfd73ec94fba989cc498832e85e91315",
+    "test_portable_timer_witness.py": "dc0f613f466df37e6b7649b15a3e582a8ac2d7f6aabd6007e38e29e366809575",
+    "one_shot_timer_trial.py": "f4c36ae107e9dc4a72430613c79f86343512cd644ae94527821f88c6997b105c"
+  },
+  "explicit_expected_scope_checked": true
+}

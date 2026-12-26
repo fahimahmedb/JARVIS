@@ -1,0 +1,12 @@
+# M01 / M05 · franchissement local du transport, sans ouverture
+
+Consigne M01 : [main eec852a](https://github.com/fahimahmedb/JARVIS/blob/eec852a9579c343bd26b391ebfaa1d9864e9fd73/docs/JARVIS-Realignement-Agents-2026-12-17.md#m01), blob `8892008c24d335f1de054f56235dbee350e92921`. Reprise du [cadre en mémoire M03/M05](https://github.com/fahimahmedb/JARVIS/blob/e237e9fa5b68bd3231017c3a3342a04dd52efa9c/dev/m03/evidence/m01-cli-m05-readback.synthetic.json), sans réécrire leurs composants, l’autorisation ou la vue. M05 a confirmé son pin et n’a pas doublé ce banc.
+
+**Avant** : le cadre n’avait pas traversé de descripteur noyau. **Après** : la même fixture L06 (7/19/14, sujet fixe M01) délivre le même corps M05 (même SHA-256), du worker exact au destinataire Ed25519 par une paire AF_UNIX/SOCK_SEQPACKET anonyme dans des groupes de processus distincts. Le récepteur valide statut, taille, no-store et EOF; une seule trame. Aucun listener ni accès TCP. Un unique envoi non bloquant de 16 KiB au plus, sans boucle d’envoi. Garde M05 exacte et Store intact, 1 tentative.
+
+- Révocation après préparation et avant dépôt : même corps neutre que dans le témoin M05; un paquet, aucune donnée de l’ancien droit.
+- Tampon saturé réellement par le noyau : EAGAIN après 43 paquets non métier, zéro paquet de résultat. Pas de second envoi; réservation SQLite libérée et reprise possible d’un nouveau writer. La mesure inclut la garde M05 et l’examen signé.
+- Récepteur quittant après lecture avant acquittement : arrivée `UNKNOWN`, une tentative d’envoi, réemploi de la préparation refusé. Ne jamais présenter le succès noyau comme une remise à l’utilisateur.
+- Groupes terminés et scratch retiré. Aucun geste du propriétaire observé ou crédité comme économisé.
+
+[Reçu](transport-receipt.json) produit par `python3 -IBS test_handoff.py <sources M03> <clôture M01> <surcouche M05>`, avec blobs exacts contrôlés par le harnais. Autorité de session externe synthétique sous mutex; signature et relecture M03 réellement exécutées. Le noyau garantit le transport local par possession du descripteur, pas une authentification réseau ni une révocation rétroactive après envoi. Ce lot ne transporte pas l’avis M02 attaché à sa justification, en travail séparé chez M03/M05. Ni modèle, ni Oracle, ni systemd, ni Safari/iPhone, ni gateway privé réel sollicités. Pour la suite : conserver le même reçu et l’autorité révocable sur une route admise, sans attendre la confirmation réseau dans la garde ni renvoyer en cas d’incertitude.

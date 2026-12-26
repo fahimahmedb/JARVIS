@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-18",
+  "observed_utc_around": "12:29",
+  "role": "M01",
+  "host_scope": "Oracle ARM, existing ordinary UID 1001, no model or external listener",
+  "published_mandate": "9f200a97bd3ec0813edf5fa119296fa4509384fb",
+  "runner_source": "00c13c5ca38c1e0026b2f0f576e0cde5c06327b3",
+  "launcher_sha256": "b609acf4abb8161127c27c2fc6bcfb0d47c527aa1be5621f74e42aca51ad2369",
+  "entry_sha256": "8da07f24d8c2e75ea9a7ae1aad0b7d214931a92a241b7bfb82af2be659714cd4",
+  "transport_preflight_error": {
+    "failure": "BASE64_EXTRA_OPERAND",
+    "effective_timer_started": false,
+    "correction": "concat five exact text chunks into decoder stdin and check file size+four pinned hashes before invoking fixture"
+  },
+  "effective_timer_invocations": 1,
+  "launch_pid": 901418,
+  "outer_exit": 0,
+  "outer_runtime_seconds": 12.82,
+  "verified_native_receipt": {
+    "actual_systemd_exit": 0,
+    "capsule_sha256": "fc2bfff3d9a20bbb66ffa32d17075ae28c9ba6d518ab97a04e2d734ddfc3fd64",
+    "decisive_ref": "E04:1 TEST/FAIL",
+    "fixture_results": [
+      7,
+      19,
+      3
+    ],
+    "ip_socket_creation_blocked": true,
+    "kernel_limits": {
+      "cpu_max_period": 100000,
+      "cpu_max_quota": 25000,
+      "memory_max_bytes": 134217728,
+      "pids_max": 8
+    },
+    "last_logout_or_reboot": false,
+    "native_manager_trigger_cross_checked": true,
+    "persistent_setup_or_route": false,
+    "private_scratch_removed": true,
+    "receipt_sha256": "7290a1884c556882865cbb1d5c8a4eacffe425066d3fa6ce31b1be5282beb58a",
+    "schema": "JARVIS-M01-NATIVE-ONE-SHOT-TIMER-PROOF/1",
+    "separate_observer_read_only": true,
+    "timer_and_unit_absent": true,
+    "timer_armed_before_synthetic_sighup": true,
+    "worker_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090"
+  },
+  "independent_final_postcheck": {
+    "separate_postcheck": true,
+    "timer_absent": true,
+    "transport_stage_removed": true,
+    "trial_dirs": 0,
+    "unit_absent": true,
+    "pid": 901707
+  },
+  "owner_interventions_during_this_trial": 0,
+  "scope_omissions": [
+    "last logout",
+    "host reboot",
+    "permanent deployment",
+    "actual model",
+    "real dossier",
+    "iPhone delivery"
+  ]
+}

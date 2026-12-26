@@ -1,0 +1,51 @@
+{
+  "schema": "JARVIS-M01-ORDINARY-ORACLE-TRIAL-SANITIZED/1",
+  "date": "2026-12-17",
+  "original_capability_sha": "446a14f0fdf90681aabbff1f4f9534bd938a80a9",
+  "target": "existing non-admin Oracle ARM",
+  "model_socket_or_public_route_requested": false,
+  "actual_transient_fixture_unit_starts": 1,
+  "host_preflight": {
+    "architecture": "aarch64",
+    "mgr_version": "255.4-1ubuntu8.18",
+    "available_controllers": [
+      "cpu",
+      "memory",
+      "pids"
+    ],
+    "ordinary_uid": true,
+    "unit_absent": true,
+    "model_processes_observed": 0
+  },
+  "outcome": {
+    "capsule_sha256": "8e5a36cedadbba4852e725dcabce49b0d6eabbf092d80c2d8a11fd0f7bdce19d",
+    "controller_armed_before_admission": true,
+    "dispatched_after_producer_exited": true,
+    "guard_reason": "IP_SOCKET_RESTRICTION_UNKNOWN",
+    "linger": "no",
+    "manual_worker_command_after_producer_exit": false,
+    "pre_worker_no_effect_confirmed": true,
+    "private_trial_scratch_removed": true,
+    "producer_exit": "SIGHUP",
+    "schema": "JARVIS-M01-USER-MANAGER-FIXTURE/1",
+    "sqlite_bytes_unchanged": true,
+    "startup_details": {},
+    "status": "BLOCK_BEFORE_OPENING_QUEUE",
+    "system_install_or_route": false,
+    "systemd_run_code": 1,
+    "unit_collected": true,
+    "worker_artifact_absent": true,
+    "worker_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090"
+  },
+  "postcheck": {
+    "unit_not_found": true,
+    "trial_scratch_count": 0,
+    "transfer_scratch_removed": true,
+    "attempt_markers_seen": 1
+  },
+  "documentary_result_receipt_created": false,
+  "replayed": false,
+  "raw_errno_observed": false,
+  "diagnostic_hypothesis": "systemd v255 may return EAFNOSUPPORT for disallowed socket families; exact host errno not recorded",
+  "changed_permissions_network_stop_or_quant": false
+}

@@ -1,0 +1,23 @@
+{
+  "bytes": 116546,
+  "capsule_sha256": "8e5a36cedadbba4852e725dcabce49b0d6eabbf092d80c2d8a11fd0f7bdce19d",
+  "contract_assertions": 23,
+  "correct_restore": {
+    "bundle_verified": true,
+    "file_counts": {
+      "runtime": 31,
+      "support": 6
+    },
+    "queued_or_started": false,
+    "worker_pin": "4fc85ec6bdaa56ccd9e6b9eabc1775c88bdc7090"
+  },
+  "dupe_builds_identical": true,
+  "mismatched_digest_refused_without_writes": true,
+  "model_or_oracle": false,
+  "raw_manager_consulted": false,
+  "route_created": false,
+  "scratch_removed": true,
+  "sealed_bundle_sha256": "c7cbfbc4005a9a1461bba580cff05af4c791d1549251700cfceb35379f898775",
+  "started_unit": false,
+  "transient_controller_executed": false
+}

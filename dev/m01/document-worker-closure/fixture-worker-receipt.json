@@ -1,0 +1,42 @@
+{
+  "candidate": "7354bf88426ca349b01f10253039593ff5230131",
+  "device": "isolated DEV",
+  "oracle": false,
+  "private_scratch_removed": true,
+  "scenarios": {
+    "execute": {
+      "exit": 0,
+      "receipt_sha256": "09451597599fac2332256b06459e896965ec1faf895f7746cdb27da06de7dd7b",
+      "refusals": {
+        "bad-pin": "CONFIG_PIN_MISMATCH",
+        "non-fixture-repo": "SYNTHETIC_REQUEST_REQUIRED",
+        "stale-db-anchor": "DATABASE_PIN_MISMATCH",
+        "wrong-bytes-same-label": "SYNTHETIC_DOCUMENT_SET_REQUIRED",
+        "wrong-recipient-key": "TRUST_KEY_PIN_MISMATCH"
+      },
+      "scheduler": {
+        "blocked": 0,
+        "last_result": "DONE_VERIFIED",
+        "phase": "EXITED",
+        "reason": "WAKE_LIMIT",
+        "verified": 1,
+        "wake": 1
+      }
+    },
+    "stop": {
+      "exit": 0,
+      "receipt_sha256": null,
+      "refusals": {},
+      "scheduler": {
+        "blocked": 0,
+        "last_result": "STOP",
+        "phase": "EXITED",
+        "reason": "GLOBAL_STOP",
+        "verified": 0,
+        "wake": 1
+      }
+    }
+  },
+  "systemd": false,
+  "worker_sha256": "75916a96c75f7b7d33be5c1126728932433663fd3fae19ee59e9befcbcc71b76"
+}

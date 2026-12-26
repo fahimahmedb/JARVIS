@@ -1,0 +1,14 @@
+{
+  "role": "M01",
+  "work": "read-only proposed same-boot system-manager attribution, DEV only",
+  "assertions": 14,
+  "real_glib_variants": true,
+  "system_bus_accessed": false,
+  "oracle_contacted": false,
+  "cold_resume_run": false,
+  "privileged_action": false,
+  "sha256": {
+    "system_manager_attribution.py": "336ca649cac96f28dd1e9dbe8d0f0545f621749fe91321033cd904615e5d874c",
+    "test_system_manager_attribution.py": "89bfc0f42e2d0e35a5ccdb22974d4d075fc24ed2830908f0b372d68e2b1bdba2"
+  }
+}

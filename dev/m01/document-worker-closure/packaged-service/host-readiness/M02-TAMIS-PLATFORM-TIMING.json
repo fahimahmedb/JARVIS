@@ -1,0 +1,38 @@
+{
+  "role": "M01",
+  "sources": {
+    "repository": "fahimahmedb/JARVIS",
+    "commit": "760308ff59e71150609dbab32ad44ddbd9f5ca1c",
+    "path": "evidence/dot/m02-tamis-20261218/"
+  },
+  "arm": [
+    {
+      "arm": "grouped_baseline",
+      "wall_seconds": 234,
+      "first_context_seconds": 153.97051000000002,
+      "first_input_tokens": 2156,
+      "total_context_seconds": 190.11941000000002,
+      "total_generation_seconds": 26.14431,
+      "unattributed_remainder_seconds": 17.736279999999983,
+      "context_share_percent": 81.24761111111113,
+      "model_requests": 2,
+      "post_model_count": 0
+    },
+    {
+      "arm": "branch_anchor_candidate",
+      "wall_seconds": 236,
+      "first_context_seconds": 158.15864000000002,
+      "first_input_tokens": 2227,
+      "total_context_seconds": 194.4379,
+      "total_generation_seconds": 25.286369999999998,
+      "unattributed_remainder_seconds": 16.27572999999999,
+      "context_share_percent": 82.3889406779661,
+      "model_requests": 2,
+      "post_model_count": 0
+    }
+  ],
+  "oracle_contacted": false,
+  "replayed_inference": false,
+  "performance_claim": "physical timings on two historical runs only",
+  "owner_gesture": false
+}

@@ -1,0 +1,58 @@
+{
+  "clock": "wall milliseconds, cloud x86",
+  "distinct_clean_process_groups": 5,
+  "inner_receipt_authority": "native Ed25519 and same Store verified",
+  "listener_or_tcp": false,
+  "one_native_attempt": true,
+  "oracle_or_model": false,
+  "outer_session_authority": "synthetic server grant with a mutex",
+  "pinned_sources": {
+    "M01": "69c563b24d2f38fb39428df4cdb7d8fe842b4a8f",
+    "M03": "7354bf88426ca349b01f10253039593ff5230131",
+    "M05": "6260ed49d8c45142cf24afdc35cd5a9580bc3287"
+  },
+  "private_scratch_removed": true,
+  "real_gateway_or_device": false,
+  "receipt_sha256": "53f8eb1f9db67fa287ec671387a83448528db7c9811dda85f7cb8385db320aa3",
+  "recipients": {
+    "ack_lost": {
+      "ack": "UNKNOWN",
+      "attempts": 1,
+      "handoff_ms": 51.003,
+      "receiver_reaped": true
+    },
+    "backpressure": {
+      "attempts": 1,
+      "authorized_result_packets": 0,
+      "eagain": true,
+      "handoff_ms": 26.002,
+      "queued_fixture_fillers": 43,
+      "writer_again_available": true
+    },
+    "nominal": {
+      "attempts": 1,
+      "body_sha256": "5e108d91ba18a19f623041b66d5358e387af48e1744dec78204af1e72cce4d75",
+      "clean_eof": true,
+      "complete_records": 1,
+      "frame_sha256": "7876d03308d1a4fe0d02ff7539f1d49f1714b407770924c339666cc8bca50328",
+      "handoff_ms": 25.871,
+      "preserved_recipient_view": true,
+      "receiver_reaped": true,
+      "source_redacted": false
+    },
+    "revoked_after_prepare": {
+      "attempts": 1,
+      "body_sha256": "8adc6c98897851c409838e93d898e7829f398638374c0aa552d48bb1ed33e904",
+      "clean_eof": true,
+      "complete_records": 1,
+      "frame_sha256": "3f5b7a50009b4f90123358af2da3ba3c0c367fee925252a037d586136c6b5fad",
+      "handoff_ms": 0.163,
+      "preserved_recipient_view": false,
+      "receiver_reaped": true,
+      "source_redacted": true
+    }
+  },
+  "schema": "JARVIS-M01-UNNAMED-UNIX-DELIVERY-DEV/1",
+  "scope": "synthetic fixed L06 only",
+  "wire": "AF_UNIX/SOCK_SEQPACKET inherited fd"
+}

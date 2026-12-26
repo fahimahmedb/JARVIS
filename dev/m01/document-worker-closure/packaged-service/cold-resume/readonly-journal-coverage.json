@@ -1,0 +1,20 @@
+{
+  "schema": "JARVIS-M01-COLD-RESUME-ORACLE-JOURNAL-READINESS/1",
+  "date": "2026-12-17",
+  "scope": "two boot descriptors and bounded records only for the existing ordinary account and its manager",
+  "observed": {
+    "complete_session_coverage_proven": false,
+    "limit_boot_descriptors": 2,
+    "prior_boot_metadata_visible": true,
+    "read_only": true,
+    "selected_session_entries_status": 0,
+    "selected_session_starts": 6,
+    "selected_session_stops": 6,
+    "session_entries_have_boot_and_monotonic": true,
+    "unit_entries_boot_and_monotonic_present": true,
+    "unit_entries_visible": true
+  },
+  "oracle_restart_or_logout_tested": false,
+  "automated_start_proven": false,
+  "published_raw_boot_or_session_ids": false
+}

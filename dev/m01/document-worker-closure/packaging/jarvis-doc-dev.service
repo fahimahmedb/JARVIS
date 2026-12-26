@@ -1,0 +1,35 @@
+[Unit]
+Description=JARVIS documentary worker synthetic rehearsal (example only)
+After=local-fs.target
+ConditionPathExists=/etc/jarvis-doc-dev/worker.env
+
+[Service]
+Type=oneshot
+User=jarvis-doc-dev
+Group=jarvis-doc-dev
+StateDirectory=jarvis-doc-dev
+StateDirectoryMode=0700
+UMask=0077
+EnvironmentFile=/etc/jarvis-doc-dev/worker.env
+ExecStart=/usr/bin/python3 -IBS /usr/lib/jarvis-doc-dev/fixture_worker.py wake --dev-state /var/lib/jarvis-doc-dev --configuration-sha256 ${JARVIS_DOC_DEV_CONFIGURATION_SHA256}
+Restart=no
+TimeoutStartSec=20s
+TimeoutStopSec=5s
+KillMode=control-group
+TasksMax=8
+MemoryMax=128M
+CPUQuota=25%
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+StandardOutput=journal
+StandardError=journal

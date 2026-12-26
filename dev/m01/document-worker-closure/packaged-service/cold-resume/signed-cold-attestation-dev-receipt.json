@@ -1,0 +1,18 @@
+{
+  "role": "M01",
+  "work": "record linkage and chronology in synthetic Ed25519 witnesses",
+  "signed_fixture_assertions": 18,
+  "unchanged_structural_assertions_replayed": 30,
+  "reference_verifier": {
+    "git_commit": "d9d57a2b7a1a86dd0b8b6b1ede50b096cd18331e",
+    "git_blob": "14b59390cbb9337436b46db5562d6b6deb974505",
+    "path": "dev/m01/document_ed25519.py",
+    "openssl": "3.5.10"
+  },
+  "module_sha256": "1f7b4a0a023752c902225ed6992b59cc4f162bb7c693e56d33a4e07f700dd7a2",
+  "test_sha256": "d06fdc7429fdfbd3458c6794e2eb4336d605c3dd9e5988fdeb3af0e4774cbb46",
+  "temporary_fixture_keys_removed": true,
+  "native_observer_verified": false,
+  "oracle_contacted": false,
+  "last_logout_or_reboot": false
+}

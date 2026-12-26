@@ -1,0 +1,14 @@
+{
+  "role": "M01",
+  "work": "offline deterministic reconstruction of the already sealed synthetic capsule",
+  "assertions": 11,
+  "known_capsule_sha256": "fc2bfff3d9a20bbb66ffa32d17075ae28c9ba6d518ab97a04e2d734ddfc3fd64",
+  "decoded_bytes": 116818,
+  "archive_extracted": false,
+  "oracle_contacted": false,
+  "unit_started": false,
+  "sha256": {
+    "verify_staged_timer_transport.py": "40144ba959eb255b163019f13f1ac1eac3925415eb3c19c548510dd46f8e0248",
+    "test_verify_staged_timer_transport.py": "37f7c3e91b53c00a0265ac3c7b555d7612c156b87341f589b47f8c6f250d2126"
+  }
+}

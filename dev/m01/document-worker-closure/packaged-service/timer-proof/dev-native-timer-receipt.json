@@ -1,0 +1,1 @@
+{"actual_systemd_syntax_verify_exit": 0, "assertions": 29, "case": "temporary native one-shot; no cold claim", "oracle_contacted": false, "real_timers_started": 0}

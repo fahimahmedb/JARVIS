@@ -1,0 +1,10 @@
+[Unit]
+Description=JARVIS synthetic user wake cadence (inert example)
+
+[Timer]
+OnStartupSec=10s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+Unit=jarvis-advice-user-fixture.service
+
+# Do not link or enable on a real host without an admitted fixture trial.
