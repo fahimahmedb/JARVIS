@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M03-M03-EVALUATION-BASELINE-RE-bd8d3a69",
+  "role": "M03",
+  "title": "[V27] Evaluation baseline regression gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "b0ba60c9bd4a0c8d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M03-M03-EVALUATION-BASELINE-RE-bd8d3a69"
+}
