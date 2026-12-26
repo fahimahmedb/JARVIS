@@ -1,0 +1,22 @@
+{
+  "id": "R26-RO-B120-M04-EVIDENCE-GAP-HANDOFF-7cf97bfecd",
+  "role": "M04",
+  "title": "[RECOVERY_RECIPE_ONLY] B120-M04-EVIDENCE-GAP-HANDOFF",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "9f41485aab7615e2",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F07",
+    "F10",
+    "F15",
+    "F23"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B120-M04-EVIDENCE-GAP-HANDOFF-7cf97bfecd"
+}
