@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-R08-ADVERSARIAL-IDEMPOTENCY-HO-89943025",
+  "role": "R08",
+  "title": "[V27] Adversarial failure handling and idempotency for host health telemetry",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "7c7e89b4b111b4d9",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F08"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-R08-ADVERSARIAL-IDEMPOTENCY-HO-89943025"
+}
