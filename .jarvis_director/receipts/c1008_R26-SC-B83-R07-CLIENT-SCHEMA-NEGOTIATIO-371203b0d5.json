@@ -1,0 +1,21 @@
+{
+  "id": "R26-SC-B83-R07-CLIENT-SCHEMA-NEGOTIATIO-371203b0d5",
+  "role": "R07",
+  "title": "[RECOVERY_SCOPE_REPAIR] New adapter for common entrypoint schema version negotiation: read-only projection of capability/release refs, incompatible version refuses no fallback",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "ac19dfe1481876bc",
+  "maturity": "Construit",
+  "target_functions": [
+    "F20",
+    "F21",
+    "F25",
+    "F26"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-SC-B83-R07-CLIENT-SCHEMA-NEGOTIATIO-371203b0d5"
+}
