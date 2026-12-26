@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-CALIBRATION-RELIABILITY-BA-83fea9a1",
+  "role": "M02",
+  "title": "[V27] Calibration reliability baseline with abstention thresholds",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "ed82985bd8080a2a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M02-CALIBRATION-RELIABILITY-BA-83fea9a1"
+}
