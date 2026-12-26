@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-B46-M05-PROJECT-PROGRESS-d1053d3bb7",
+  "role": "M05",
+  "title": "[RECOVERY_RECIPE_ONLY] project progress view model from authoritative receipts, no fake percentages",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "841dda1159f0168d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F20",
+    "F21",
+    "F30"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B46-M05-PROJECT-PROGRESS-d1053d3bb7"
+}
