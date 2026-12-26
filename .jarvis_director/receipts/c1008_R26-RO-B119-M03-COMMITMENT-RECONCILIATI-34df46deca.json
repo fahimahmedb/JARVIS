@@ -1,0 +1,22 @@
+{
+  "id": "R26-RO-B119-M03-COMMITMENT-RECONCILIATI-34df46deca",
+  "role": "M03",
+  "title": "[RECOVERY_RECIPE_ONLY] B119-M03-COMMITMENT-RECONCILIATION",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "c80eb25bb10677ec",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03",
+    "F16",
+    "F18",
+    "F23"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B119-M03-COMMITMENT-RECONCILIATI-34df46deca"
+}
