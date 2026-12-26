@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-26T04:35:26.683457+00:00",
+  "timestamp_utc": "2026-12-26T04:41:26.708606+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 3 days, 17 hours, 21 minutes",
+  "uptime": "up 9 weeks, 3 days, 17 hours, 27 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 7994516,
+    "MemAvailable": 7591844,
     "SwapTotal": 0,
     "SwapFree": 0
   },
@@ -29,19 +29,31 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-405265fd43fe.service",
+      "unit": "jarvis-relay-270ff1fd0334.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-49444a900cc5.service",
+      "unit": "jarvis-relay-6a0b3f198f95.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-9d6b3e8b9f7a.service",
+      "unit": "jarvis-relay-94f3cb30deb3.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-a2a38f2d306e.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-ab7620c418f2.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -59,19 +71,31 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-405265fd43fe.service",
+      "unit": "jarvis-sbx-270ff1fd0334.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-49444a900cc5.service",
+      "unit": "jarvis-sbx-6a0b3f198f95.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-9d6b3e8b9f7a.service",
+      "unit": "jarvis-sbx-94f3cb30deb3.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-a2a38f2d306e.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-ab7620c418f2.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
