@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-R08-TRANSFER-GAP-TRACEABILITY-732a42e0",
+  "role": "R08",
+  "title": "[V27] Transfer-gap traceability matrix for evaluation and acceptance evidence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "a94a13a2ccc72452",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-R08-TRANSFER-GAP-TRACEABILITY-732a42e0"
+}
