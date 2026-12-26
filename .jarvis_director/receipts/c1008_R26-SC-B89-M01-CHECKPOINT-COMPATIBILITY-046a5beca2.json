@@ -1,0 +1,21 @@
+{
+  "id": "R26-SC-B89-M01-CHECKPOINT-COMPATIBILITY-046a5beca2",
+  "role": "M01",
+  "title": "[RECOVERY_SCOPE_REPAIR] Checkpoint reader compatibility from supplied manifest only: exact schema version/snapshot identity, known read-only compatibility, unknown/incomplete receipt",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "f854344e2b90b951",
+  "maturity": "Construit",
+  "target_functions": [
+    "F16",
+    "F25",
+    "F26",
+    "F27"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-SC-B89-M01-CHECKPOINT-COMPATIBILITY-046a5beca2"
+}
