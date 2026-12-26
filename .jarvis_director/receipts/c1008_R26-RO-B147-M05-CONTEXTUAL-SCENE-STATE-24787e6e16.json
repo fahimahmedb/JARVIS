@@ -1,0 +1,21 @@
+{
+  "id": "R26-RO-B147-M05-CONTEXTUAL-SCENE-STATE-24787e6e16",
+  "role": "M05",
+  "title": "[RECOVERY_RECIPE_ONLY] B147-M05-CONTEXTUAL-SCENE-STATE",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "d3c49a2501f7191b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F20",
+    "F21",
+    "F22",
+    "F23"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1008,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1008:JARVIS:R26-RO-B147-M05-CONTEXTUAL-SCENE-STATE-24787e6e16"
+}
