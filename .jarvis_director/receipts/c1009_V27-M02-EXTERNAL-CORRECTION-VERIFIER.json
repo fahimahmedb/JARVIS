@@ -1,0 +1,18 @@
+{
+  "id": "V27-M02-EXTERNAL-CORRECTION-VERIFIER",
+  "role": "M02",
+  "title": "[V27] Verificateur independant alignement affirmation-citation et anti auto-validation",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "dea838037d9f6c7e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1009:JARVIS:V27-M02-EXTERNAL-CORRECTION-VERIFIER"
+}
