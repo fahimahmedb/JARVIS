@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-M03-WORKSHOP-GENERATION",
+  "role": "M03",
+  "title": "OWNER-M03-WORKSHOP-GENERATION",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "8900130105063244",
+  "maturity": "Construit",
+  "target_functions": [
+    "F27",
+    "F20"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-M03-WORKSHOP-GENERATION"
+}
