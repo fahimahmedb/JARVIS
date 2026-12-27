@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M03-M01-M03-CONTEXT-BUDGE-8b8d4bd81d",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M01 context budget frontier forces M03 conversation abstention",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "26663cd9efbd64fb438eb38aa54865d12dbe802b",
+  "verify_proof_sha": "210b2a7557612d65",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M03-M01-M03-CONTEXT-BUDGE-8b8d4bd81d"
+}
