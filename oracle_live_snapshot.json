@@ -1,14 +1,14 @@
 {
-  "timestamp_utc": "2026-12-27T17:39:48.135225+00:00",
+  "timestamp_utc": "2026-12-27T17:45:25.792136+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 5 days, 6 hours, 25 minutes",
+  "uptime": "up 9 weeks, 5 days, 6 hours, 31 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 6129464,
+    "MemAvailable": 5835084,
     "SwapTotal": 4194300,
-    "SwapFree": 3948676
+    "SwapFree": 3919168
   },
-  "disk_root": "/dev/sda1        96G   84G   12G  88% /",
+  "disk_root": "/dev/sda1        96G   85G   12G  89% /",
   "systemd_units": [
     {
       "unit": "jarvis-director.service",
@@ -35,7 +35,13 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-3a64114dcc8e.service",
+      "unit": "jarvis-relay-284683024db8.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-300dcb5ece35.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -53,25 +59,25 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-725ca20b7044.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-relay-7383aac248ec.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-ae358c537e8c.service",
+      "unit": "jarvis-relay-a18ebd480084.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-b8eb3735e88c.service",
+      "unit": "jarvis-relay-a899ecebf117.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-ae358c537e8c.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -95,13 +101,13 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-e2041c1716b4.service",
+      "unit": "jarvis-relay-eccb86d7d79b.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-e4445c15b73a.service",
+      "unit": "jarvis-relay-fcc2ef2c9f86.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -119,7 +125,13 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-3a64114dcc8e.service",
+      "unit": "jarvis-sbx-284683024db8.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-300dcb5ece35.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -137,25 +149,25 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-725ca20b7044.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-sbx-7383aac248ec.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-ae358c537e8c.service",
+      "unit": "jarvis-sbx-a18ebd480084.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-b8eb3735e88c.service",
+      "unit": "jarvis-sbx-a899ecebf117.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-ae358c537e8c.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -179,13 +191,13 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-e2041c1716b4.service",
+      "unit": "jarvis-sbx-eccb86d7d79b.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-e4445c15b73a.service",
+      "unit": "jarvis-sbx-fcc2ef2c9f86.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -210,12 +222,6 @@
     },
     {
       "unit": "user-runtime-dir@1002.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "exited"
-    },
-    {
-      "unit": "user-runtime-dir@988.service",
       "load": "loaded",
       "active": "active",
       "sub": "exited"
