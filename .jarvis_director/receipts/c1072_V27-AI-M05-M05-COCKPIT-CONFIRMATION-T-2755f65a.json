@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M05-M05-COCKPIT-CONFIRMATION-T-2755f65a",
+  "role": "M05",
+  "title": "[V27] Cockpit confirmation turn binding gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "69729a823e3c497f65243c73ad1b12326fe8f2e1",
+  "verify_proof_sha": "06fe6853f1226379",
+  "maturity": "Construit",
+  "target_functions": [
+    "F06"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M05-M05-COCKPIT-CONFIRMATION-T-2755f65a"
+}
