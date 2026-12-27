@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M05-M04-M05-PROVENANCE-FINISH-c12de08d",
+  "role": "M05",
+  "title": "[V27] Bind M04 provenance digest into M05 finish proof via chat.py caller",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9bb5061f6139eb288ee5fd8375721b2bc0889e76",
+  "verify_proof_sha": "615298e0ba2cd4aa",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F05"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M05-M04-M05-PROVENANCE-FINISH-c12de08d"
+}
