@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-S-6367f72407",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M03-M04 scoped tool scope narrowing replay gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f402cfe3dc03e44310e3da518425b8435ca59781",
+  "verify_proof_sha": "e2c27c6772a22936",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1074,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1074:JARVIS:R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-S-6367f72407"
+}
