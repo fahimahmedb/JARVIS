@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-R26-CR-V27-AI-M04-M04-SCOPED-TOO-6eab7273bc",
+  "role": "M04",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] [V27] Scoped tool argument schema boundary quarantine journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "91fc6581b4dbfa426074072b74e5a78ce92688a8",
+  "verify_proof_sha": "088d4250a415f8bd",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1074,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1074:JARVIS:R26-CR-R26-CR-V27-AI-M04-M04-SCOPED-TOO-6eab7273bc"
+}
