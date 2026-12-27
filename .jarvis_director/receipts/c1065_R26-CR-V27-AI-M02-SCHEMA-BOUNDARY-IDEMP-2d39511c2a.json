@@ -1,0 +1,20 @@
+{
+  "id": "R26-CR-V27-AI-M02-SCHEMA-BOUNDARY-IDEMP-2d39511c2a",
+  "role": "M02",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Schema boundary checks and idempotent replay for structured intent",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "5390874bdbe2356c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:R26-CR-V27-AI-M02-SCHEMA-BOUNDARY-IDEMP-2d39511c2a"
+}
