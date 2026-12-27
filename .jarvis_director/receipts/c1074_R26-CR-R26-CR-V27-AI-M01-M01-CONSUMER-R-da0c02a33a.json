@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-R26-CR-V27-AI-M01-M01-CONSUMER-R-da0c02a33a",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] [V27] M01 consumer rollback checksum quarantine with retained evidence and restart recovery",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "81e56cb4a0d6ee7350c29c3320f70d988b6b9229",
+  "verify_proof_sha": "0982bb887c35c639",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1074,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1074:JARVIS:R26-CR-R26-CR-V27-AI-M01-M01-CONSUMER-R-da0c02a33a"
+}
