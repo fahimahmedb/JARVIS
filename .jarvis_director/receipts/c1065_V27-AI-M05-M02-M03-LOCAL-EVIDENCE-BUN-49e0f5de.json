@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M05-M02-M03-LOCAL-EVIDENCE-BUN-49e0f5de",
+  "role": "M05",
+  "title": "[V27] Local evidence bundle for M02 and M03 cross-module qualification gaps",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a7f0ef57991287d1eb7f72f77a96d69b1e35c283",
+  "verify_proof_sha": "5936a516a90328ff",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M05-M02-M03-LOCAL-EVIDENCE-BUN-49e0f5de"
+}
