@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-27T06:11:46.903452+00:00",
+  "timestamp_utc": "2026-12-27T06:17:26.756416+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 18 hours, 57 minutes",
+  "uptime": "up 9 weeks, 4 days, 19 hours, 3 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 6658436,
+    "MemAvailable": 7044696,
     "SwapTotal": 0,
     "SwapFree": 0
   },
@@ -23,13 +23,13 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-1b41a7243dd3.service",
+      "unit": "jarvis-relay-478149adf8c3.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-478149adf8c3.service",
+      "unit": "jarvis-relay-529f93f2e420.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -41,25 +41,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-90b5e2e61494.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-f7f56fe594a7.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-sbx-0dfff59237f0.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-1b41a7243dd3.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -71,19 +53,13 @@
       "sub": "running"
     },
     {
+      "unit": "jarvis-sbx-529f93f2e420.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "jarvis-sbx-88a712730192.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-90b5e2e61494.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-f7f56fe594a7.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
