@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-M01-RELEASE-HEALTH-BUDGET-36991f69",
+  "role": "M01",
+  "title": "[V27] Integrate M01 release readiness with context budget and host health telemetry",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "dbb76035c71d2d85",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-M01-RELEASE-HEALTH-BUDGET-36991f69"
+}
