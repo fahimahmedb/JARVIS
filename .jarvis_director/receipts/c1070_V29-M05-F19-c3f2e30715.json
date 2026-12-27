@@ -1,0 +1,18 @@
+{
+  "id": "V29-M05-F19-c3f2e30715",
+  "role": "M05",
+  "title": "[V27] User sees only verified claims and an explicit unknown when evidence disappears",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "b8a285cffa4dd0d5f7cf29c40dc4d47297d7b09c",
+  "verify_proof_sha": "0ac20eb638c73666",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1070,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1070:JARVIS:V29-M05-F19-c3f2e30715"
+}
