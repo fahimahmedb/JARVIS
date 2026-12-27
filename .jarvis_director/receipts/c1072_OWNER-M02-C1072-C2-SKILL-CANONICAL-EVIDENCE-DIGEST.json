@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-M02-C1072-C2-SKILL-CANONICAL-EVIDENCE-DIGEST",
+  "role": "M02",
+  "title": "Empreinte de compétence : canonicalisation JSON typée et stable",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "aa2134c3f87d7c45f04b4a3d6e84ffb1bacc2db3",
+  "verify_proof_sha": "671f467ceb2b6f3e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F29",
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-M02-C1072-C2-SKILL-CANONICAL-EVIDENCE-DIGEST"
+}
