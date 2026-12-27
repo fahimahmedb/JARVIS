@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-PARTIAL-TOOL-FAILURE-A-a7c9e18b",
+  "role": "M03",
+  "title": "[V27] Conversation partial tool failure abstention with idempotent replay and cockpit quarantine",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9500b9f33377f70e0faac951e78057fdba3bc712",
+  "verify_proof_sha": "ed96991ce1baeef9",
+  "maturity": "Construit",
+  "target_functions": [
+    "F15",
+    "F16"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M03-M03-PARTIAL-TOOL-FAILURE-A-a7c9e18b"
+}
