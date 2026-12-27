@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-27T10:43:17.510211+00:00",
+  "timestamp_utc": "2026-12-27T10:48:27.053834+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 23 hours, 29 minutes",
+  "uptime": "up 9 weeks, 4 days, 23 hours, 34 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 5823560,
+    "MemAvailable": 7025468,
     "SwapTotal": 0,
     "SwapFree": 0
   },
@@ -17,31 +17,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-26c6a5f7f3c9.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-a4f54d66b48f.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-relay-ff318cf8d211.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-26c6a5f7f3c9.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-a4f54d66b48f.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -49,8 +25,8 @@
     {
       "unit": "jarvis-sbx-ff318cf8d211.service",
       "load": "loaded",
-      "active": "active",
-      "sub": "running"
+      "active": "deactivating",
+      "sub": "stop-sigterm"
     },
     {
       "unit": "jarvis-vultr-watchdog.service",
