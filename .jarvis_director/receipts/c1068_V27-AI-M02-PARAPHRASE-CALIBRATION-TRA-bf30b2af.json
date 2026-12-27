@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-PARAPHRASE-CALIBRATION-TRA-bf30b2af",
+  "role": "M02",
+  "title": "[V27] M02 paraphrase-transfer calibration baseline with abstention boundary",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "96293ced5c41d4cc",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1068,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1068:JARVIS:V27-AI-M02-PARAPHRASE-CALIBRATION-TRA-bf30b2af"
+}
