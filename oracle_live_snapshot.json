@@ -1,14 +1,14 @@
 {
-  "timestamp_utc": "2026-12-27T06:34:26.775947+00:00",
+  "timestamp_utc": "2026-12-27T06:39:46.891810+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 19 hours, 20 minutes",
+  "uptime": "up 9 weeks, 4 days, 19 hours, 25 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 7118244,
+    "MemAvailable": 6612348,
     "SwapTotal": 0,
     "SwapFree": 0
   },
-  "disk_root": "/dev/sda1        96G   62G   35G  64% /",
+  "disk_root": "/dev/sda1        96G   62G   35G  65% /",
   "systemd_units": [
     {
       "unit": "jarvis-director.service",
@@ -17,7 +17,19 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-443ebfeb6a96.service",
+      "unit": "jarvis-relay-51e10a82d544.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-6128b83787a3.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-847ed997b45e.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -29,7 +41,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-b42380d6bf8d.service",
+      "unit": "jarvis-relay-d64d6783ec92.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -41,7 +53,19 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-443ebfeb6a96.service",
+      "unit": "jarvis-sbx-51e10a82d544.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-6128b83787a3.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-847ed997b45e.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -53,7 +77,7 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-b42380d6bf8d.service",
+      "unit": "jarvis-sbx-d64d6783ec92.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
