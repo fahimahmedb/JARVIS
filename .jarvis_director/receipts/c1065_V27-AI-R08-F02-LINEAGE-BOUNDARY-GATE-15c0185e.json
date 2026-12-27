@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-R08-F02-LINEAGE-BOUNDARY-GATE-15c0185e",
+  "role": "R08",
+  "title": "[V27] F02 adversarial boundary checks for argument lineage",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a24cbda99e6630961c92be3c2c9d99b15deb01c3",
+  "verify_proof_sha": "24e9a3d1057f7ff5",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-R08-F02-LINEAGE-BOUNDARY-GATE-15c0185e"
+}
