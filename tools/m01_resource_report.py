@@ -46,7 +46,7 @@ def events(value):
     return tuple(parsed[k] for k in EVENT_KEYS)
 
 
-def metrics(values):
+def metrics(values, *, include_write=False):
     """Optional raw counters. Missing data remains unknown, never zero."""
     out = {}
     current, limit = values.get('memory.swap.current'), values.get('memory.swap.max')
@@ -76,8 +76,11 @@ def metrics(values):
     if raw is not None:
         if not isinstance(raw, str):
             raise ValueError('invalid io.stat text')
-        devices, seen = {}, set()
-        complete = True
+        fields = {'read_bytes': 'rbytes'}
+        if include_write:
+            fields['write_bytes'] = 'wbytes'
+        devices = {field: {} for field in fields}
+        seen = set()
         for line in raw.splitlines():
             dev, *parts = line.split()
             if not re.fullmatch(r'\d+:\d+', dev) or dev in seen:
@@ -89,15 +92,14 @@ def metrics(values):
                 if key in counters:
                     raise ValueError('duplicate io.stat counter')
                 counters[key] = integer(value)
-            if 'rbytes' in counters:
-                devices[dev] = counters['rbytes']
-            else:
-                complete = False
-        # Keep observed counters for continuity checks even if the total is unknown.
-        out['read_bytes_known_by_device'] = devices
-        # A partial device set must not masquerade as total read bytes.
-        if complete:
-            out['read_bytes_by_device'] = devices
+            for field, counter in fields.items():
+                if counter in counters:
+                    devices[field][dev] = counters[counter]
+        # Check continuity independently per counter, even if a total is unknown.
+        for field, observed in devices.items():
+            out[field + '_known_by_device'] = observed
+            if observed.keys() == seen:
+                out[field + '_by_device'] = observed
     for name in ('cpu', 'io', 'memory'):
         raw = values.get(name + '.pressure')
         if raw is None:
@@ -114,7 +116,7 @@ def metrics(values):
     return out
 
 
-def interval(start, end, *, read_contiguous=True):
+def interval(start, end, *, read_contiguous=True, write_contiguous=None):
     """Deltas between observations of one invocation, not whole-run totals."""
     t0, a = start
     t1, b = end
@@ -132,22 +134,26 @@ def interval(start, end, *, read_contiguous=True):
     # Adjacent observations must not hide a known decrease just because
     # another device is incomplete. Across a known gap, identity continuity
     # is not established by matching endpoint device numbers alone.
-    if read_contiguous:
-        known_a = a.get('read_bytes_known_by_device', {})
-        known_b = b.get('read_bytes_known_by_device', {})
-        if any(known_b[k] < known_a[k] for k in known_a.keys() & known_b.keys()):
-            raise ValueError('decreasing device read counter')
-    x, y = a.get('read_bytes_by_device'), b.get('read_bytes_by_device')
-    if not read_contiguous or not x or not y or x.keys() != y.keys():
-        d['read_bytes'] = None
-    else:
-        if any(y[k] < x[k] for k in x):
-            raise ValueError('decreasing device read counter')
-        d['read_bytes'] = sum(y[k] - x[k] for k in x)
+    for field, contiguous in (('read_bytes', read_contiguous), ('write_bytes', write_contiguous)):
+        if contiguous is None:
+            continue
+        error = 'decreasing device ' + field.removesuffix('_bytes') + ' counter'
+        if contiguous:
+            known_a = a.get(field + '_known_by_device', {})
+            known_b = b.get(field + '_known_by_device', {})
+            if any(known_b[k] < known_a[k] for k in known_a.keys() & known_b.keys()):
+                raise ValueError(error)
+        x, y = a.get(field + '_by_device'), b.get(field + '_by_device')
+        if not contiguous or not x or not y or x.keys() != y.keys():
+            d[field] = None
+        else:
+            if any(y[k] < x[k] for k in x):
+                raise ValueError(error)
+            d[field] = sum(y[k] - x[k] for k in x)
     return d
 
 
-def normalize(row):
+def normalize(row, *, include_write=False):
     unit = row['unit']
     if not isinstance(unit, str) or not re.fullmatch(r'jarvis-m02-model-[A-Za-z0-9_-]+\.service', unit):
         raise ValueError('foreign or invalid unit')
@@ -169,7 +175,7 @@ def normalize(row):
     # memory.max may be exceeded temporarily; preserve the adverse observation.
     if not cap or peak < current:
         raise ValueError('inconsistent finite memory counters')
-    return (unit, invocation), (integer(device), integer(inode)), integer(mono), peak, cap, events(values['memory.events']), metrics(values)
+    return (unit, invocation), (integer(device), integer(inode)), integer(mono), peak, cap, events(values['memory.events']), metrics(values, include_write=include_write)
 
 
 def collect_cumulative(known, counters):
@@ -195,14 +201,14 @@ def collect_swap(summary, counters):
             summary['limits_observed'].append(limit)
 
 
-def summarize(raw):
+def summarize(raw, *, include_write=False):
     if not isinstance(raw, bytes) or len(raw) > MAX_BYTES:
         raise ValueError('archive exceeds bounded input')
     groups = {}
     for number, line in enumerate(raw.decode('utf-8').splitlines(), 1):
         try:
             row = json.loads(line, object_pairs_hook=unique_pairs)
-            key, identity, mono, peak, cap, ev, counters = normalize(row)
+            key, identity, mono, peak, cap, ev, counters = normalize(row, include_write=include_write)
             old = groups.get(key)
             if old:
                 if (old['identity'] != identity or old['memory_max_bytes'] != cap
@@ -211,13 +217,19 @@ def summarize(raw):
                     raise ValueError('identity, limit or counter discontinuity')
                 point = (mono, counters)
                 previous = old['observed_interval']
-                old['latest_interval'] = interval(old['_last'], point)
+                old['latest_interval'] = interval(old['_last'], point,
+                                                  write_contiguous=True if include_write else None)
                 # A known gap or device change cannot disappear when the
                 # endpoint device set happens to match again.
                 read_contiguous = (old['latest_interval']['read_bytes'] is not None
                                    and (previous is None or previous['read_bytes'] is not None))
+                write_contiguous = None
+                if include_write:
+                    write_contiguous = (old['latest_interval']['write_bytes'] is not None
+                                        and (previous is None or previous['write_bytes'] is not None))
                 old['observed_interval'] = interval(old['_first'], point,
-                                                    read_contiguous=read_contiguous)
+                                                    read_contiguous=read_contiguous,
+                                                    write_contiguous=write_contiguous)
                 collect_cumulative(old['_known_cumulative'], counters)
                 collect_swap(old['swap_observations'], counters)
                 old.update(last_monotonic_ns=mono, observed_peak_bytes=peak,
@@ -252,7 +264,7 @@ def summarize(raw):
             'runs': list(groups.values())}
 
 
-def markdown(report):
+def markdown(report, *, include_write=False):
     lines = ['# M01 — Diagnostic mémoire (pilote en lecture seule)', '',
              'Observations archivées, pas un état temps réel ni une qualification de coexistence.', '',
              '| Unité | InvocationID | Échantillons | Pic observé (Mio) | Plafond (Mio) | Marge (Mio) | max / oom / oom_kill | Diagnostic |',
@@ -278,15 +290,21 @@ def markdown(report):
               '', '## Activité mesurée entre premier et dernier relevés', '',
               '| Unité | InvocationID | Fenêtre (s) | CPU-s | Throttling (s agrégées) | Lecture disque (Mio) | Refaults fichier | PSI I/O full (s) |',
               '|---|---|---:|---:|---:|---:|---:|---:|']
+    if include_write:
+        lines[-2] = lines[-2].replace('Lecture disque (Mio) |', 'Lecture disque (Mio) | Écriture disque (Mio) |')
+        lines[-1] += '---:|'
     def fmt(x, scale=1):
         return 'UNKNOWN' if x is None else f'{x/scale:.3f}'
     for row in report['runs']:
         d = row['observed_interval'] or {}
-        lines.append('| {} | {} | {} | {} | {} | {} | {} | {} |'.format(
-            row['unit'], row['invocation_id'], fmt(d.get('elapsed_ns'), 1e9), fmt(d.get('usage_usec'), 1e6),
-            fmt(d.get('throttled_usec'), 1e6), fmt(d.get('read_bytes'), 2**20),
-            d.get('workingset_refault_file') if d.get('workingset_refault_file') is not None else 'UNKNOWN',
-            fmt(d.get('io_full_usec'), 1e6)))
+        cells = [row['unit'], row['invocation_id'], fmt(d.get('elapsed_ns'), 1e9),
+                 fmt(d.get('usage_usec'), 1e6), fmt(d.get('throttled_usec'), 1e6),
+                 fmt(d.get('read_bytes'), 2**20)]
+        if include_write:
+            cells.append(fmt(d.get('write_bytes'), 2**20))
+        cells += [d.get('workingset_refault_file') if d.get('workingset_refault_file') is not None else 'UNKNOWN',
+                  fmt(d.get('io_full_usec'), 1e6)]
+        lines.append('| ' + ' | '.join(map(str, cells)) + ' |')
     lines += ['', 'Fenêtres partielles : le throttling agrégé ne constitue pas un temps mural perdu. '
               'Une lecture nulle dans une fenêtre ne prouve pas une absence de contention globale. '
               'Les compteurs de tokens natifs et les phases sont nécessaires pour attribuer la latence.',
@@ -300,14 +318,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--json', action='store_true')
+    parser.add_argument('--include-write', action='store_true',
+                        help='include independently observed cgroup write-byte deltas')
     args = parser.parse_args()
     try:
         with args.archive.open('rb') as handle:
-            report = summarize(handle.read(MAX_BYTES+1))
+            report = summarize(handle.read(MAX_BYTES+1), include_write=args.include_write)
     except (OSError, ValueError) as exc:
         print('BLOCK_ARCHIVE: ' + str(exc), file=sys.stderr)
         return 2
-    print(json.dumps(report, sort_keys=True) if args.json else markdown(report))
+    print(json.dumps(report, sort_keys=True) if args.json else markdown(report, include_write=args.include_write))
     return 0
 
 
