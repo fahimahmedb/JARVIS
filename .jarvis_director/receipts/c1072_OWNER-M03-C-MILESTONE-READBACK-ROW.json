@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-M03-C-MILESTONE-READBACK-ROW",
+  "role": "M03",
+  "title": "OWNER-M03-C-MILESTONE-READBACK-ROW",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "f60b0c00e94bacaf",
+  "maturity": "Construit",
+  "target_functions": [
+    "F20",
+    "F16"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-M03-C-MILESTONE-READBACK-ROW"
+}
