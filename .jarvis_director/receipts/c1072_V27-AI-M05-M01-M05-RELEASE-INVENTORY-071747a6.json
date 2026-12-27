@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M05-M01-M05-RELEASE-INVENTORY-071747a6",
+  "role": "M05",
+  "title": "[V27] M01 release inventory to M05 cockpit readiness gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f86ec3e04587dffe78a0f3fa514a966c2246f84a",
+  "verify_proof_sha": "f62890a265f7f999",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F05"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M05-M01-M05-RELEASE-INVENTORY-071747a6"
+}
