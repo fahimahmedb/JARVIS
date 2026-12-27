@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-ABSTENTION-CORRECTION-1fe986ee",
+  "role": "M02",
+  "title": "[V27] Integrate adaptive abstention rubric with correction verifier and judgment gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "db4d297444709fa51757c10ee74b2d59957344b2",
+  "verify_proof_sha": "68ee89bf1299a815",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-M02-ABSTENTION-CORRECTION-1fe986ee"
+}
