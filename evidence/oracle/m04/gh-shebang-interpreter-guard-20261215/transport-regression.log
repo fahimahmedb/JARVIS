@@ -1,0 +1,18 @@
+M04 PR93 — shebang guard full GET-path fragment regression
+Environment: Python 3.13.5; Linux scratch container; UID=0; local only; no network.
+Exact pins:
+  jarvis/github_document.py blob d264b858568b4c0dbaf33493d14448618c43ab6b
+  tests/test_m04_executable_integrity.py blob 7ff2570c07cb5ba64891ffac9360be40d9b47f8d
+Harness: exact current _trusted_executable, GhReadOnlyGet constructor, _check_running and __call__ fragments; Refusal/strict_json/repo-validation stubs; Popen patched for the normal GET-path test.
+
+Executed:
+  test_foreign_shebang_interpreter_refused_before_spawn ... ok
+  test_full_get_path_uses_pinned_native_path_and_synthetic_env ... ok
+  test_native_executable_accepted ... ok
+  test_native_symlink_canonicalized ... ok
+  test_nested_foreign_symlink_still_refused ... ok
+  Ran 5 tests in 0.010s
+  OK
+
+The full GET-path case verified the Popen argv begins with the pinned canonical native executable and the only GH_TOKEN value is SYNTHETIC-ONLY-M04. Popen was a stub returning {}: no GH CLI execution, network or GitHub request.
+Scope remains fragment-level. Full checkout, full maintained test file, real binary provenance, effective token scope, independent review, T03 and T04 are not qualified.
