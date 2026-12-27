@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-R09-R09-AUTHORIZATION-FREE-ONL-e24a9abf",
+  "role": "R09",
+  "title": "[V27] Enforce authorization free-only model and tier conformance in dossier verification",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "58c913fd3202fba9187f3d0bd74521bf469a8917",
+  "verify_proof_sha": "36bfbc7e3a33fb2c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F15"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-R09-R09-AUTHORIZATION-FREE-ONL-e24a9abf"
+}
