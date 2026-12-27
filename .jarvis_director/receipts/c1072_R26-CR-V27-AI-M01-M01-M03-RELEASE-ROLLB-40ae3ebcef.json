@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M01-M01-M03-RELEASE-ROLLB-40ae3ebcef",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M01 release caller gates M03 rollback receipt replay on fresh context",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "aa2134c3f87d7c45f04b4a3d6e84ffb1bacc2db3",
+  "verify_proof_sha": "6e710c4807617042",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M01-M01-M03-RELEASE-ROLLB-40ae3ebcef"
+}
