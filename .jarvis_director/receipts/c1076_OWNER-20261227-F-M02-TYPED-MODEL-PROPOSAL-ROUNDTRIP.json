@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-F-M02-TYPED-MODEL-PROPOSAL-ROUNDTRIP",
+  "role": "M02",
+  "title": "Contrat de sérialisation des choix sélectionnés par le moteur",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "133d98e6594bfd62a981ecc5b4ada0ee45fe7fc6",
+  "verify_proof_sha": "a3c14abdb375b6fa",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-F-M02-TYPED-MODEL-PROPOSAL-ROUNDTRIP"
+}
