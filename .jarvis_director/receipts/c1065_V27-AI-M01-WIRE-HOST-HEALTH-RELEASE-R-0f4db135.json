@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-WIRE-HOST-HEALTH-RELEASE-R-0f4db135",
+  "role": "M01",
+  "title": "[V27] Wire host health telemetry into release readiness and systemd guard",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "527acf6262726463641c7149b698bf893e519408",
+  "verify_proof_sha": "6eecc15e7bde8eb8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-WIRE-HOST-HEALTH-RELEASE-R-0f4db135"
+}
