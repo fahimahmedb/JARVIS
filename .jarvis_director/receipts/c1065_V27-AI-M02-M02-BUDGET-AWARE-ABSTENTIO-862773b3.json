@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-BUDGET-AWARE-ABSTENTIO-862773b3",
+  "role": "M02",
+  "title": "[V27] Integrate M02 abstention and correction with M01 budget frontier",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "4317bd2de2469440a3c9d10fbaa8832161b59c98",
+  "verify_proof_sha": "a5958814ad60b6fd",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-M02-BUDGET-AWARE-ABSTENTIO-862773b3"
+}
