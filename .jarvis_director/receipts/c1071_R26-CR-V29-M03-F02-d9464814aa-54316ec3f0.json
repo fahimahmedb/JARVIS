@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V29-M03-F02-d9464814aa-54316ec3f0",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] User intent through local automation, reject malformed or duplicate orders",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "bf1500e8f3c65182",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1071,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1071:JARVIS:R26-CR-V29-M03-F02-d9464814aa-54316ec3f0"
+}
