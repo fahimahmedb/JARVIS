@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M02-M02-PROVENANCE-HANDOF-414f0c2dcb",
+  "role": "M02",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M02 provenance handoff negative replay and schema boundary",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a43db267e438244ad743dbf8456efa444a4028b6",
+  "verify_proof_sha": "d20b71d4dae6fba8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M02-M02-PROVENANCE-HANDOF-414f0c2dcb"
+}
