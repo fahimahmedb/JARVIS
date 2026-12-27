@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-GROUNDED-PROVENANCE-CA-95533e7c",
+  "role": "M02",
+  "title": "[V27] Calibrate M02 grounded provenance on a real chat journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "934c55686f25a963",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1068,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1068:JARVIS:V27-AI-M02-M02-GROUNDED-PROVENANCE-CA-95533e7c"
+}
