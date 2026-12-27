@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-COMPOSE-JUDGMENT-GATE-ABST-0224933b",
+  "role": "M02",
+  "title": "[V27] Compose judgment gate with adaptive abstention and external correction verifier",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9187b4693b97c2dd921e7cfee92d95c3524cc757",
+  "verify_proof_sha": "a9d929dffc23b58a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-COMPOSE-JUDGMENT-GATE-ABST-0224933b"
+}
