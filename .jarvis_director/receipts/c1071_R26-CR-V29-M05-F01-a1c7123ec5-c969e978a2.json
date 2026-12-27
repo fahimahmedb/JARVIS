@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V29-M05-F01-a1c7123ec5-c969e978a2",
+  "role": "M05",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Release-readiness in the final evidence pack, never promote failed checks",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "3b6d95502de30377",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1071,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1071:JARVIS:R26-CR-V29-M05-F01-a1c7123ec5-c969e978a2"
+}
