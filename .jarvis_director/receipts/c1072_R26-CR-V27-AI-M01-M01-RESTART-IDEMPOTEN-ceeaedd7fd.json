@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M01-M01-RESTART-IDEMPOTEN-ceeaedd7fd",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Restart-safe idempotent release reconciliation with schema boundary gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "c621779ae2d5f4a2254bb8020945f933988ce291",
+  "verify_proof_sha": "353ae41086cb7b3a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M01-M01-RESTART-IDEMPOTEN-ceeaedd7fd"
+}
