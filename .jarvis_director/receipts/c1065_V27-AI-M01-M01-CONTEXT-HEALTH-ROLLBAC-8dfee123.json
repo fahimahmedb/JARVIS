@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-M01-CONTEXT-HEALTH-ROLLBAC-8dfee123",
+  "role": "M01",
+  "title": "[V27] Integrate context budget, host health, and rollback guard into release readiness gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "db4d297444709fa51757c10ee74b2d59957344b2",
+  "verify_proof_sha": "0bd5032d75342d35",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-M01-CONTEXT-HEALTH-ROLLBAC-8dfee123"
+}
