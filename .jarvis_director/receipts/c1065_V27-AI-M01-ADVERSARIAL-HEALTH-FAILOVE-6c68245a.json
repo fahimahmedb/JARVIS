@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-ADVERSARIAL-HEALTH-FAILOVE-6c68245a",
+  "role": "M01",
+  "title": "[V27] Adversarial health telemetry failover and bounded recovery",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "db4d297444709fa51757c10ee74b2d59957344b2",
+  "verify_proof_sha": "c59cb43b0e3515e5",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-ADVERSARIAL-HEALTH-FAILOVE-6c68245a"
+}
