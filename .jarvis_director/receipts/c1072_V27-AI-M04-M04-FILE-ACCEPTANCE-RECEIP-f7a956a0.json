@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M04-M04-FILE-ACCEPTANCE-RECEIP-f7a956a0",
+  "role": "M04",
+  "title": "[V27] M04 file acceptance receipt replay gate with stale revision abstention",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70af95c90335afa7f03ec0bb98b6d20163e06e5e",
+  "verify_proof_sha": "d95cb008848f91e7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F07"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M04-M04-FILE-ACCEPTANCE-RECEIP-f7a956a0"
+}
