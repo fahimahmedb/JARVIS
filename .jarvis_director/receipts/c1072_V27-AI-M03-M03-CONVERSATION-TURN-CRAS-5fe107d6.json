@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M03-M03-CONVERSATION-TURN-CRAS-5fe107d6",
+  "role": "M03",
+  "title": "[V27] Conversation turn crash-safe idempotent replay and rollback boundary",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9001d4dfb82cf8ceb7a2540040f585321833dcef",
+  "verify_proof_sha": "0c032e00d7d36785",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M03-M03-CONVERSATION-TURN-CRAS-5fe107d6"
+}
