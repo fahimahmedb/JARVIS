@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-M01-RELEASE-READINESS-GATE-1c12a60e",
+  "role": "M01",
+  "title": "[V27] Integrate M01 readiness gate with M02 judgment gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "4317bd2de2469440a3c9d10fbaa8832161b59c98",
+  "verify_proof_sha": "e3970b5458635da2",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-M01-RELEASE-READINESS-GATE-1c12a60e"
+}
