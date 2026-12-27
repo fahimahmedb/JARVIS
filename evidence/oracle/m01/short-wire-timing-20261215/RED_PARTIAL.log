@@ -1,0 +1,34 @@
+PID 406 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+test_elapsed_bounded_by_hermes_not_just_model_child (test_m01_short_wire_timing.ShortWireTimingTests.test_elapsed_bounded_by_hermes_not_just_model_child) ... ok
+test_legacy_and_no_wire_unchanged (test_m01_short_wire_timing.ShortWireTimingTests.test_legacy_and_no_wire_unchanged) ... ok
+test_malformed_or_conflicting_markers_refused (test_m01_short_wire_timing.ShortWireTimingTests.test_malformed_or_conflicting_markers_refused) ... ok
+test_partial_legacy_wire_keeps_parent_bound (test_m01_short_wire_timing.ShortWireTimingTests.test_partial_legacy_wire_keeps_parent_bound) ... ok
+test_partial_parent_abort_keeps_aggregate_unknown (test_m01_short_wire_timing.ShortWireTimingTests.test_partial_parent_abort_keeps_aggregate_unknown) ... ok
+test_partial_short_wire_bounded_by_observed_hermes_window (test_m01_short_wire_timing.ShortWireTimingTests.test_partial_short_wire_bounded_by_observed_hermes_window) ... 
+  test_partial_short_wire_bounded_by_observed_hermes_window (test_m01_short_wire_timing.ShortWireTimingTests.test_partial_short_wire_bounded_by_observed_hermes_window) (duration='1.003') ... FAIL
+  test_partial_short_wire_bounded_by_observed_hermes_window (test_m01_short_wire_timing.ShortWireTimingTests.test_partial_short_wire_bounded_by_observed_hermes_window) (duration='2.5') ... FAIL
+test_short_wall_observed_native_durations_unknown (test_m01_short_wire_timing.ShortWireTimingTests.test_short_wall_observed_native_durations_unknown) ... ok
+test_short_wire_outside_hermes_refused (test_m01_short_wire_timing.ShortWireTimingTests.test_short_wire_outside_hermes_refused) ... ok
+
+======================================================================
+FAIL: test_partial_short_wire_bounded_by_observed_hermes_window (test_m01_short_wire_timing.ShortWireTimingTests.test_partial_short_wire_bounded_by_observed_hermes_window) (duration='1.003')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-m01-pr83-iin6Eh/tests/test_m01_short_wire_timing.py", line 94, in test_partial_short_wire_bounded_by_observed_hermes_window
+    with self.subTest(duration=duration), self.assertRaisesRegex(ValueError, 'HTTP time exceeds observed Hermes window'):
+                                          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_partial_short_wire_bounded_by_observed_hermes_window (test_m01_short_wire_timing.ShortWireTimingTests.test_partial_short_wire_bounded_by_observed_hermes_window) (duration='2.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/jarvis-m01-pr83-iin6Eh/tests/test_m01_short_wire_timing.py", line 94, in test_partial_short_wire_bounded_by_observed_hermes_window
+    with self.subTest(duration=duration), self.assertRaisesRegex(ValueError, 'HTTP time exceeds observed Hermes window'):
+                                          ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+FAILED (failures=2)

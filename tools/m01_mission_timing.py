@@ -11,6 +11,7 @@ from pathlib import Path
 MAX_BYTES = 2 * 1024**2
 PHASE = re.compile(r'M02_PHASE ([a-z_]+) (START|END|FAIL) wall_ns (\d+) monotonic_ns (\d+)')
 WIRE = re.compile(r'DEV_WIRE_RESPONSE (\d+) (\d{3}) ([0-9.]+) (.+)')
+SHORT_WIRE = re.compile(r'NO_TOOL_WIRE_RESPONSE (\d{3}) ([0-9.]+) usage (.+)')
 UNIT = re.compile(r'Running as unit: (jarvis-m02-[A-Za-z0-9_-]+\.service)(?:; invocation ID: ([0-9a-f]{32}))?')
 ROOT = ('preflight', 'copy_inputs', 'prepare_envelope', 'transient_execution', 'cleanup')
 
@@ -71,6 +72,7 @@ def summarize(raw, expected_blob=None, *, allow_partial_failed=False):
     incomplete = []
     unit, invocation, exit_code, previous = None, None, None, None
     cleanup_marker = False
+    short_wire = False
     try:
         for line in raw.decode('utf-8').splitlines():
             if line.startswith('M02_PHASE '):
@@ -111,7 +113,20 @@ def summarize(raw, expected_blob=None, *, allow_partial_failed=False):
                 need(m is not None and unit is None and stack and stack[-1][0]=='transient_execution',
                      'invalid unit identity')
                 unit, invocation = m.groups()
+            elif line == 'NO_TOOL_WIRE_RESPONSE' or line.startswith('NO_TOOL_WIRE_RESPONSE '):
+                m = SHORT_WIRE.fullmatch(line)
+                need(m is not None and [n for n, _ in stack] == ['transient_execution', 'model_child', 'hermes_dev'],
+                     'short wire outside Hermes phase or malformed')
+                need(not requests, 'duplicate or mixed short wire')
+                status, wall, payload = m.groups()
+                need(status == '200', 'invalid short wire status')
+                # Usage is not a timing observation; keep native durations unknown.
+                json.loads(payload, object_pairs_hook=pairs, parse_constant=lambda _: number(float('nan')))
+                requests.append(dict(index=1, http_status=200, wall_s=number(float(wall)),
+                                     native=None, wire_kind='short_canary'))
+                short_wire = True
             elif line.startswith('DEV_WIRE_RESPONSE '):
+                need(not short_wire, 'duplicate or mixed short wire')
                 m = WIRE.fullmatch(line)
                 need(m is not None and any(n=='model_child' for n,_ in stack), 'wire outside model phase')
                 item = response(m)
@@ -141,9 +156,15 @@ def summarize(raw, expected_blob=None, *, allow_partial_failed=False):
         need(gaps >= -1e-9, 'overlapping root phases')
         http = sum(r['wall_s'] for r in requests) if requests else None
         if http is not None:
-            bound = 'transient_execution' if incomplete else 'model_child'
-            need(bound in phases and http<=phases[bound]['duration_s']+0.002,
-                 'HTTP time exceeds observed parent phase' if incomplete else 'HTTP time exceeds model child')
+            if incomplete and short_wire:
+                # Upper bound only: the missing Hermes terminal remains UNKNOWN.
+                window = (phases['transient_execution']['end_ns']-phases['hermes_dev']['start_ns'])/1e9
+                need(http<=window+0.002, 'HTTP time exceeds observed Hermes window')
+            else:
+                bound = 'transient_execution' if incomplete else ('hermes_dev' if short_wire else 'model_child')
+                need(bound in phases and http<=phases[bound]['duration_s']+0.002,
+                     'HTTP time exceeds observed parent phase' if incomplete else
+                     'HTTP time exceeds Hermes phase' if short_wire else 'HTTP time exceeds model child')
         native = None
         if requests and not incomplete and all(r['native'] is not None and r['http_status']==200 for r in requests):
             native = {k:sum(r['native'][k] for r in requests) for k in requests[0]['native']}
