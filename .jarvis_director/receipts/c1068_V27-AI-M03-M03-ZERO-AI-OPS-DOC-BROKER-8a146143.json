@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-ZERO-AI-OPS-DOC-BROKER-8a146143",
+  "role": "M03",
+  "title": "[V27] Integrate M03 zero-AI ops and doc pipeline with tool broker and cost guard",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "7795d1860c49891dd2a535ae019daff7c5106087",
+  "verify_proof_sha": "5d054d1ad27530ba",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1068,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1068:JARVIS:V27-AI-M03-M03-ZERO-AI-OPS-DOC-BROKER-8a146143"
+}
