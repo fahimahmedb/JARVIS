@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M02-ADVERSARIAL-SCHEMA-BOUNDAR-0b0f5c3c",
+  "role": "M02",
+  "title": "[V27] Adversarial schema boundary checks for intent and freshness inputs",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "13a1e9220e378a8603512f3467d020c48969b8b0",
+  "verify_proof_sha": "97db636499a6c42a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-ADVERSARIAL-SCHEMA-BOUNDAR-0b0f5c3c"
+}
