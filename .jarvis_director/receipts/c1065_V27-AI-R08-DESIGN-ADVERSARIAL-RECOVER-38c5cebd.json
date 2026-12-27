@@ -1,0 +1,21 @@
+{
+  "id": "V27-AI-R08-DESIGN-ADVERSARIAL-RECOVER-38c5cebd",
+  "role": "R08",
+  "title": "[V27] Design adversarial recovery and rollback safety matrix for uncovered functions",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "45338be7adad2b3a58b7e2d973ed17b4f89ca8ea",
+  "verify_proof_sha": "dc93f35244cdcc4b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F08",
+    "F09",
+    "F10"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-R08-DESIGN-ADVERSARIAL-RECOVER-38c5cebd"
+}
