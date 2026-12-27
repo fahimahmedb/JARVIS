@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M04-M02-M04-GROUNDING-PROVENAN-43b5ee3e",
+  "role": "M04",
+  "title": "[V27] Bind M02 grounding provenance into M04 file acceptance receipts",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "c7e51e3d09c0f099",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-M04-M02-M04-GROUNDING-PROVENAN-43b5ee3e"
+}
