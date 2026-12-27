@@ -1,0 +1,8 @@
+M01 GGUF required-metadata-type guard — GREEN
+Environment: Python 3.13.5; in-memory isolated unittest runner.
+Candidate source Git blob: 8db9b2bc8caec50b134bd8c103072124d67049da.
+Candidate test Git blob: 088083c56fe65863150cfc848682804e59eea28d.
+GREEN suite on exact candidate source and test blobs: 6 methods, 0 failures, 0 errors, 0.003 s.
+The three malformed required-type fixtures are now refused. Existing nominal behavior remains: exact metadata bytes preserved, tensor count set to zero, and stream position stops at the metadata header before the tensor descriptor/data sentinel.
+Syntax compilation succeeded as part of loading the exact candidate source. No native tokenizer execution, model load, inference, Oracle host, Quant service, network or filesystem mutation was used.
+Scope remains local parser integrity only; qualified=false and no inference qualification is claimed.

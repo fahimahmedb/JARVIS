@@ -1,0 +1,8 @@
+M01 GGUF required-metadata-type guard — RED
+Environment: Python 3.13.5; in-memory isolated unittest runner.
+Baseline source: tools/m01_gguf_vocab_metadata.py, Git blob 836942112f54a7a1f3d7e3eab69504ffea4fc32d (verified against remote).
+Baseline tests: tests/test_m01_gguf_vocab_metadata.py, Git blob e24e534acdad9a7eaaaa5a72739edc818175ac58 (verified against remote); candidate test blob 088083c56fe65863150cfc848682804e59eea28d adds one targeted method.
+Counterexamples: general.architecture encoded as UINT32; tokenizer.ggml.model encoded as UINT32; tokenizer.ggml.tokens encoded as ARRAY[UINT32].
+Observed baseline behavior: all three malformed required-type fixtures were accepted and a derived artifact was returned with qualified=false.
+RED suite on exact baseline source and candidate test blob: 6 methods, 3 failures, 0 errors. The five existing methods passed; the three subtests in the new method failed because ValueError was not raised.
+No model file, tensor descriptor, native tokenizer, inference, Oracle host, Quant service, network or filesystem mutation was used.
