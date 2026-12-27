@@ -68,6 +68,7 @@ def final(body,expected):
     require(isinstance(m.get("content"),str) and m["content"].strip()==expected,"FINAL_CONTENT")
 def check_slots(slots):
     require(isinstance(slots,list) and len(slots)==1,"SLOT_COUNT")
+    require(isinstance(slots[0],dict),"SLOT_ENTRY")
     n=slots[0].get("n_ctx")
     require(type(n) is int and n>=64000,"CONTEXT_TOO_SMALL")
     return n
@@ -103,6 +104,8 @@ def run(output):
             f.write(line+"\n");f.flush();os.fsync(f.fileno());print(line,flush=True)
         try:
             models,_=request("/v1/models")
+            require(isinstance(models,dict) and isinstance(models.get("data"),list)
+                    and all(isinstance(item,dict) for item in models["data"]),"MODEL_LIST_SHAPE")
             require(MODEL in [x.get("id") for x in models["data"]],"MODEL_ALIAS")
             slots,_=request("/slots")
             n=check_slots(slots)
