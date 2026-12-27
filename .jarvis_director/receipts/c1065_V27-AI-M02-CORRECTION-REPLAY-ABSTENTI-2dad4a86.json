@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-CORRECTION-REPLAY-ABSTENTI-2dad4a86",
+  "role": "M02",
+  "title": "[V27] Idempotent correction replay with abstention and judgment gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a24cbda99e6630961c92be3c2c9d99b15deb01c3",
+  "verify_proof_sha": "a5404ff476b8d1b4",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-CORRECTION-REPLAY-ABSTENTI-2dad4a86"
+}
