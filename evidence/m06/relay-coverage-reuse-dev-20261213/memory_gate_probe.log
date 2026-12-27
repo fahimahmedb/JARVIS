@@ -1,0 +1,7 @@
+python=3.13.5 pid=596 excerpt_blob=f3784a4d76d1e51f0afdd0f4e8d6f130db9819fc bytes=1030
+missing: result=None calls=[] PASS_OBSERVATION
+broken: result=None calls=[] PASS_OBSERVATION
+allow: result=None calls=['evaluate'] PASS_OBSERVATION
+deny: result='{"success": false, "error": "fixture decision"}' calls=['evaluate'] PASS_OBSERVATION
+stage: result='{"success": true, "staged": true, "pending_id": "fixture", "message": "fixture decision"}' calls=['evaluate', 'stage'] PASS_OBSERVATION
+PASS_SCOPE_F16_GATE_EXCERPT_5_OF_5; no native store writes; no runtime admission

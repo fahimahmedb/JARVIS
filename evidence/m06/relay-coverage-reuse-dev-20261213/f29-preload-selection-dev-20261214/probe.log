@@ -1,0 +1,12 @@
+pid=648 python=3.13.5 pins=2/2
+baseline: blocks=0 reads=0 rendered_bytes=0 candidate_bytes=0 loaded=0 missing=0
+single: blocks=1 reads=1 rendered_bytes=2232 candidate_bytes=2023 loaded=1 missing=0
+repeat_identifier: blocks=1 reads=1 rendered_bytes=2232 candidate_bytes=2023 loaded=1 missing=0
+trim_identifier: blocks=1 reads=1 rendered_bytes=2232 candidate_bytes=2023 loaded=1 missing=0
+alias_collision_conditional: blocks=2 reads=2 rendered_bytes=4466 candidate_bytes=4046 loaded=2 missing=0
+one_exact_identifier_reuse: blocks=1 reads=1 rendered_bytes=2232 candidate_bytes=2023 loaded=1 missing=0
+excluded_preloaded_canonical: blocks=0 reads=2 rendered_bytes=0 candidate_bytes=0 loaded=2 missing=0
+operator_disabled: blocks=0 reads=2 rendered_bytes=0 candidate_bytes=0 loaded=0 missing=2
+missing: blocks=0 reads=1 rendered_bytes=0 candidate_bytes=0 loaded=0 missing=1
+skills_off: blocks=0 reads=0 rendered_bytes=0 candidate_bytes=0 loaded=0 missing=2
+PASS_SCOPE_M06_F29_NATIVE_PRELOAD_BLOCK_SELECTION_DEV_ONLY=10/10; conditional alias witness; no real resolver, renderer, telemetry, runtime or model; forbidden_attempts=0
