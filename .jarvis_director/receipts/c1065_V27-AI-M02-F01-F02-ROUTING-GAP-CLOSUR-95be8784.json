@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-F01-F02-ROUTING-GAP-CLOSUR-95be8784",
+  "role": "M02",
+  "title": "[V27] Close F01/F02 conversation routing gaps with deterministic fallback",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "03fda6db1ba54527",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-F01-F02-ROUTING-GAP-CLOSUR-95be8784"
+}
