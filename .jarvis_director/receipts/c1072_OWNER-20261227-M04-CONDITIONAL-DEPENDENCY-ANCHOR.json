@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-M04-CONDITIONAL-DEPENDENCY-ANCHOR",
+  "role": "M04",
+  "title": "Bind conditional document prerequisites to exact independently reviewed finding anchors",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "58c913fd3202fba9187f3d0bd74521bf469a8917",
+  "verify_proof_sha": "8c295eb300d39967",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F10",
+    "F16"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-20261227-M04-CONDITIONAL-DEPENDENCY-ANCHOR"
+}
