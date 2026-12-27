@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-INTEGRATE-M02-M03-CONTRACT-9f99ada7",
+  "role": "M02",
+  "title": "[V27] Integrate qualified M02 and M03 contracts with cross-module acceptance",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "4242c3d3b31ec165",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1068,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1068:JARVIS:V27-AI-M02-INTEGRATE-M02-M03-CONTRACT-9f99ada7"
+}
