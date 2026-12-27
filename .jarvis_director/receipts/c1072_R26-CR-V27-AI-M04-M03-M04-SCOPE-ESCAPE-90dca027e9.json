@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M04-M03-M04-SCOPE-ESCAPE-90dca027e9",
+  "role": "M04",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M03->M04 scoped tool scope escape denial continuity",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a43db267e438244ad743dbf8456efa444a4028b6",
+  "verify_proof_sha": "75dcc5bd71be3eb1",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M04-M03-M04-SCOPE-ESCAPE-90dca027e9"
+}
