@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-R08-R08-VERIFICATION-ROLE-REPO-77f3ee1a",
+  "role": "R08",
+  "title": "[V27] R08 verification gate: enforce role-repo coupling and covered-slug rejection",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "7b358c0a24b38ef8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-R08-R08-VERIFICATION-ROLE-REPO-77f3ee1a"
+}
