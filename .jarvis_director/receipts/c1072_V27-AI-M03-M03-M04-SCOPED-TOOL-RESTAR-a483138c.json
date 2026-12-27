@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M03-M03-M04-SCOPED-TOOL-RESTAR-a483138c",
+  "role": "M03",
+  "title": "[V27] M03->M04 chat.py scoped tool restart, rollback, and schema-boundary gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "8a341233b51d7a104229148455bda8c6586c689e",
+  "verify_proof_sha": "3f1ce1997cfa0e3b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M03-M03-M04-SCOPED-TOOL-RESTAR-a483138c"
+}
