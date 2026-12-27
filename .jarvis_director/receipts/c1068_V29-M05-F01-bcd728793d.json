@@ -1,0 +1,18 @@
+{
+  "id": "V29-M05-F01-bcd728793d",
+  "role": "M05",
+  "title": "[V27] Release-readiness in the final evidence pack, never promote failed checks",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "e5e7bd101e8fba64",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1068,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1068:JARVIS:V29-M05-F01-bcd728793d"
+}
