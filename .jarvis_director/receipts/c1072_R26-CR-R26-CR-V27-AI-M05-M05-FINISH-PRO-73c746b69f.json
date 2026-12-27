@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-R26-CR-V27-AI-M05-M05-FINISH-PRO-73c746b69f",
+  "role": "M05",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] [V27] M05 finish with targeted proof and regression check",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "55380dfa74541721",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-R26-CR-V27-AI-M05-M05-FINISH-PRO-73c746b69f"
+}
