@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M03-M03-CONVERSATION-DUPLICATE-ba52fbde",
+  "role": "M03",
+  "title": "[V27] Conversation duplicate-turn restart reconcile and schema boundary",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a43db267e438244ad743dbf8456efa444a4028b6",
+  "verify_proof_sha": "cec3ecf71deebeac",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M03-M03-CONVERSATION-DUPLICATE-ba52fbde"
+}
