@@ -1,0 +1,29 @@
+FULL_SOURCE_REHASHED_IN_CONNECTOR a2d337774b868f194f93f445f844ecc9c4b8d814
+Process started with PID 28304 (shell: /bin/zsh)
+Initial output:
+SOURCE_BLOB a2d337774b868f194f93f445f844ecc9c4b8d814
+SCHEMA_SHA256 bd48a127dd97f26e6c04950a1771750f2b1b170535333e6dcc94c7b95df08c15
+NATIVE_RUN_CAS_SHA256 89f44d1ee4aad1cc0f879dc608bce3bf41b32737e339885e22cb2065458bb059
+PYTHON 3.13.7 SQLITE 3.50.4
+CASE valid native 1 candidate 1
+CASE task_expired native 1 candidate 0
+CASE run_expired native 1 candidate 0
+CASE task_null_lease native 1 candidate 0
+CASE wrong_claim native 1 candidate 0
+CASE divergent_run_claim native 1 candidate 0
+CASE foreign_run native 1 candidate 0
+CASE run_ended native 1 candidate 0
+CASE run_not_running native 1 candidate 0
+CASE task_blocked_stale_pointer native 1 candidate 0
+CASE task_reclaimed native 0 candidate 0
+CASE lease_boundary native 1 candidate 1
+PASS_REVOKE_BEFORE_WRITE
+PASS_DUPLICATE_NO_SECOND_UPDATE
+PASS_SQLITE_INTEGRITY
+PASS_SCRATCH_CLEANUP
+PASS_SCOPE_M03_NATIVE_COMPLETION_CAS_SQL_COMPONENT_ONLY 14/14
+TEST_EXIT 0
+
+✅ Process 28304 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]

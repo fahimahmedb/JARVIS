@@ -1,0 +1,35 @@
+[Reading last 30 lines (total: 30 lines)]
+
+PASS_IMMEDIATE_R2C_PREFLIGHT_NONATOMIC DISK=22221037568 MEM_KIB=11364236
+M03_ADMISSION_UNIT jarvis-m03-admission-ar7zf2lp.service
+M03_ADMISSION_EXIT 1 SECONDS 51.337
+DIAG Running as unit: jarvis-m03-admission-ar7zf2lp.service
+DIAG PASS_PINS_ISOLATION_HELPER_REUSE
+DIAG PASS_NATIVE_UNAUTHENTICATED_WS_REFUSED
+DIAG M03_DIAG_BOARD {"children": [[841117, 1]], "http": 0, "kinds": ["claimed", "spawned", "owner_admitted", "worker_lost"], "peer_failed": true, "rejected_http": 13, "run": ["running", 841117], "task": ["running", 841117]}
+DIAG M03_DIAG_PROJECTION_MANAGED {"available": true, "frames": [["managed_worker.py", 582], ["managed_worker.py", 540]], "reasons": []}
+DIAG M03_DIAG_PROJECTION_OWNER {"available": true, "frames": [["session_managed_worker.py", 655], ["session_managed_worker.py", 732], ["session_worker_reservation.py", 76], ["session_worker_reservation.py", 32]], "reasons": ["invalid_worker_frame"]}
+DIAG M03_DIAG_HTTP_ROUTES {"GET:/api/tags": 1, "GET:/models": 1, "GET:/v1/models": 4, "GET:other": 4, "POST:/api/show": 3}
+DIAG Traceback (most recent call last):
+DIAG   File "/fixture/probe.py", line 261, in <module>
+DIAG     if __name__=="__main__":main()
+DIAG                             ~~~~^^
+DIAG   File "/fixture/probe.py", line 179, in main
+DIAG     raise RuntimeError("NATIVE_ADMISSION_MARKERS_OR_LIVE_SUBMITTER_MISSING")
+DIAG RuntimeError: NATIVE_ADMISSION_MARKERS_OR_LIVE_SUBMITTER_MISSING
+DIAG Finished with result: exit-code
+DIAG Main processes terminated with: code=exited/status=1
+DIAG Service runtime: 50.575s
+DIAG CPU time consumed: 25.111s
+DIAG Memory peak: 2.9M
+DIAG Memory swap peak: 0B
+DIAG IP traffic received: 30.6K
+DIAG IP traffic sent: 30.6K
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+PASS_OWN_TRANSIENT_CLEANUP
+M03_R2C_WRAPPER_EXIT 1
+✅ Process completed with exit code 1 (runtime: 51.46s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

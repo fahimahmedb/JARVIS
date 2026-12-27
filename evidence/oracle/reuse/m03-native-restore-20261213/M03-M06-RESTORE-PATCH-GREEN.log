@@ -1,0 +1,53 @@
+Process started with PID 30017 (shell: /bin/zsh)
+Initial output:
+PASS_ARCHIVE_PIN 3052
+PASS_ALL_SOURCE_AND_MEMBER_PINS 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)] 3.50.4
+patching file restore_preflight.py
+ 
+PASS_EXACT_M06_CANDIDATE_PIN 50af94689f5675b272ec9956b3685afa8dc482a2
+CANONICAL_TEST_TMPDIR True
+M06_CANDIDATE_TEST 0 PINS {"native_excerpt.py": "bd2556cfa42ddfe6f66011438f5d6a49beb146ed", "restore_preflight_candidate.py": "50af94689f5675b272ec9956b3685afa8dc482a2"}
+PYTHON 3.13.7 SQLITE 3.50.4
+CONTROL_CLEAN {"issues": [], "reconcile_task_ids": [], "resume_authorized": false, "runs": 0, "tasks": 1, "verdict": "CLEAR_COMPARISON_ONLY"}
+CONTROL_STALE_CLAIM_BLOCK
+CANDIDATE_BLOCK_UNSCRUBBED_FIELD session_id {"issues": ["TARGET_LOCAL_STATE:new:session_id"], "reconcile_task_ids": [], "resume_authorized": false, "runs": 0, "tasks": 1, "verdict": "BLOCK"}
+CANDIDATE_BLOCK_UNSCRUBBED_FIELD project_id {"issues": ["TARGET_LOCAL_STATE:new:project_id"], "reconcile_task_ids": [], "resume_authorized": false, "runs": 0, "tasks": 1, "verdict": "BLOCK"}
+CANDIDATE_BLOCK_UNSCRUBBED_FIELD last_heartbeat_at {"issues": ["TARGET_LOCAL_STATE:new:last_heartbeat_at"], "reconcile_task_ids": [], "resume_authorized": false, "runs": 0, "tasks": 1, "verdict": "BLOCK"}
+CANDIDATE_BLOCK_UNSCRUBBED_FIELD consecutive_failures {"issues": ["TARGET_LOCAL_STATE:new:consecutive_failures"], "reconcile_task_ids": [], "resume_authorized": false, "runs": 0, "tasks": 1, "verdict": "BLOCK"}
+CANDIDATE_BLOCK_UNSCRUBBED_FIELD last_failure_error {"issues": ["TARGET_LOCAL_STATE:new:last_failure_error"], "reconcile_task_ids": [], "resume_authorized": false, "runs": 0, "tasks": 1, "verdict": "BLOCK"}
+NATIVE_SCRUB_REMOVED_5_OF_5_INJECTED_FIELDS
+M06_M03_CANDIDATE_TARGETED_REFUSALS=5/5
+RESUME_AUTHORIZED_FALSE_ALL_COMPARISONS; SOURCE_UNCHANGED
+OWN_FIXTURE_CLEANUP_TRUE
+ 
+HISTORICAL_SUITE_ON_PATCHED_SOURCE 0  test_attachment_path_outside_root_refused (test_restore_preflight.RestoreTests.test_attachment_path_outside_root_refused) ... ok
+test_attachment_roots_required (test_restore_preflight.RestoreTests.test_attachment_roots_required) ... ok
+test_attachment_symlink_refused (test_restore_preflight.RestoreTests.test_attachment_symlink_refused) ... ok
+test_cli_exit_codes_and_no_resume (test_restore_preflight.RestoreTests.test_cli_exit_codes_and_no_resume) ... ok
+test_completion_contract_and_budget_cannot_silently_change (test_restore_preflight.RestoreTests.test_completion_contract_and_budget_cannot_silently_change) ... ok
+test_completion_event_history_cannot_disappear (test_restore_preflight.RestoreTests.test_completion_event_history_cannot_disappear) ... ok
+test_missing_receipt_dependency_attachment_or_run (test_restore_preflight.RestoreTests.test_missing_receipt_dependency_attachment_or_run) ... ok
+test_native_failure_counter_reset_requires_reconciliation (test_restore_preflight.RestoreTests.test_native_failure_counter_reset_requires_reconciliation) ... ok
+test_prior_failed_effect_not_automatically_replayed (test_restore_preflight.RestoreTests.test_prior_failed_effect_not_automatically_replayed) ... ok
+test_reject_stale_claim_and_notification (test_restore_preflight.RestoreTests.test_reject_stale_claim_and_notification) ... ok
+test_running_becomes_ready_but_blocked_for_reconciliation (test_restore_preflight.RestoreTests.test_running_becomes_ready_but_blocked_for_reconciliation) ... ok
+test_same_missing_and_corrupt_file_fail_closed (test_restore_preflight.RestoreTests.test_same_missing_and_corrupt_file_fail_closed) ... ok
+test_same_size_attachment_change_detected (test_restore_preflight.RestoreTests.test_same_size_attachment_change_detected) ... ok
+test_scheduled_dir_and_review_dir (test_restore_preflight.RestoreTests.test_scheduled_dir_and_review_dir) ... ok
+test_source_ready_with_stale_claim_but_no_run (test_restore_preflight.RestoreTests.test_source_ready_with_stale_claim_but_no_run) ... ok
+test_stale_worktree_path_cannot_survive_import (test_restore_preflight.RestoreTests.test_stale_worktree_path_cannot_survive_import) ... ok
+test_wal_snapshot_clean_and_read_only (test_restore_preflight.RestoreTests.test_wal_snapshot_clean_and_read_only) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.478s
+
+OK
+
+PATCHED_SOURCE_B64 [source recorded as exact git blob]
+TARGETED_TEST_B64 [source recorded as exact git blob]
+PASS_OWN_TEMP_CLEANUP True
+PASS_SCOPE_M03_M06_RESTORE_COMPARISON_DELTA_ONLY
+
+✅ Process 30017 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]

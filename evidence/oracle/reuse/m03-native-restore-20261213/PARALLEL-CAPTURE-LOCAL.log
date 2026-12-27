@@ -1,0 +1,19 @@
+test_actual_overlap_no_partial_result (__main__.Tests.test_actual_overlap_no_partial_result) ... ok
+test_duplicate_target_refused (__main__.Tests.test_duplicate_target_refused) ... ok
+test_exact_limit_and_eof (__main__.Tests.test_exact_limit_and_eof) ... ok
+test_exit_without_valid_report (__main__.Tests.test_exit_without_valid_report) ... ok
+test_local_deadline (__main__.Tests.test_local_deadline) ... ok
+test_one_failure_does_not_retry_other (__main__.Tests.test_one_failure_does_not_retry_other) ... ok
+test_stderr_overflow (__main__.Tests.test_stderr_overflow) ... ok
+test_stdout_overflow (__main__.Tests.test_stdout_overflow) ... ok
+test_two_full_pipes (__main__.Tests.test_two_full_pipes) ... ok
+test_utf8_failure (__main__.Tests.test_utf8_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 10.562s
+
+OK
+SIMULATED_WAIT serial wall_s=3.008145 child_cpu_s=3.253715
+SIMULATED_WAIT parallel wall_s=1.957329 child_cpu_s=3.716773
+PASS_SCOPE_M03_LOCAL_PARALLEL_CAPTURE_DEV_ONLY
+TEST_EXIT 0

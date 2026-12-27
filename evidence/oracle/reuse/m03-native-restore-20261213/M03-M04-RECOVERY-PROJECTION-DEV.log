@@ -1,0 +1,15 @@
+PASS_INPUT_PINS 4
+PASS_M04_NOMINAL_PINNED_PROJECTION 18723 bytes 2 segments
+PASS_NO_PROJECTION revoked_before_read reader_calls 0
+PASS_NO_PROJECTION divergent_run_claim reader_calls 0
+PASS_NO_PROJECTION M06_R4_ARCHIVED_BLOCK reader_calls 0
+PASS_NO_PROJECTION CLEAR_IS_NOT_ADMISSION reader_calls 0
+PASS_NO_PROJECTION owner_receipt_unknown reader_calls 0
+PASS_NO_PROJECTION STOP_unknown reader_calls 0
+PASS_NO_PROJECTION revoked_during_read reader_calls 1
+PASS_NO_PROJECTION STOP_during_read reader_calls 1
+PASS_NO_PROJECTION expired_between_find_many reader_calls 1
+PASS_DB_UNCHANGED_ON_NOMINAL_READ
+PASS_NO_PROJECTION worker_exit_before_read reader_calls 0
+PASS_SCOPE_M03_M04_M06_READ_GUARD_PROJECTION_DEV_FIXTURE_ONLY
+TEST_EXIT 0

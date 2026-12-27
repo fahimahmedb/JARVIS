@@ -1,0 +1,17 @@
+Process started with PID 839354 (shell: /bin/bash)
+Initial output:
+PASS_IMMEDIATE_CONCURRENCY_PREFLIGHT_NONATOMIC
+PASS_SOURCE_IDENTITY_AND_EXISTING_TRUST_METADATA
+PASS_PINNED_PARALLEL_CANDIDATE {'restricted_parallel_dev.py': '442fba8b0148d7b4e01ac8d595ade1e3e91d3c0d', 'restricted_receipt_dev.py': '6f5f4eb7c2cafcaaf1d2092b006018264496cefc'}
+{"case_sha256": "a6bdefaafb29cc187d0c57337f422689132f4f86a488fff994faf5c6bd2b9786", "comparison_verified": true, "execution_authorized": false, "remote_pid": 6888, "resume_authorized": false, "target": "amd01"}
+{"case_sha256": "a6bdefaafb29cc187d0c57337f422689132f4f86a488fff994faf5c6bd2b9786", "comparison_verified": true, "execution_authorized": false, "remote_pid": 6519, "resume_authorized": false, "target": "amd02"}
+PASS_SCOPE_M03_PARALLEL_RESTRICTED_COMPARISON_ONLY
+STDERR_BYTES 0
+CLIENT_METRICS {"wall_s": 1.1822527656331658, "cpu_s": 0.207151, "maxrss_kib": 19740, "remote_cpu_rss": "UNKNOWN"}
+SCRATCH_CLEANUP True
+PARALLEL_EXIT 0
+M03_PARALLEL_WRAPPER_EXIT 0
+
+✅ Process 839354 has finished execution
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

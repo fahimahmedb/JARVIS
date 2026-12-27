@@ -1,0 +1,24 @@
+[Reading last 19 lines (total: 19 lines)]
+
+PIN_AND_COMPILE native_authenticated_admission_fixture_r2.py 155b7e79492f0e4c7da3b8c2453133ee21e7d491
+PIN_AND_COMPILE native-authenticated-admission-r2-envelope.py a8496c152f65be7b5639746bd12344c7d023c873
+PIN_AND_COMPILE native_bound_read_guard_v2_dev.py 12f113cfd7aa3d6e563eb3f501aa8be093c040c9
+PIN_AND_COMPILE test_r2b_diagnostic_verdict.py d48df3af1fd8ae413987473bb300bccdded46e15
+PASS_R2B_EXACT_EMBEDDING_AND_FULL_COMPILE
+PYTHON 3.12.3 SQLITE 3.45.1 PID 840457 FUNCTION_SHA256 e552eb2bb1b7382c6ccaa51eccea1679c4095d971c8ed5cd06a8aaeca6a6ffca
+nominal {'strict_authority_dev': True, 'board_reconciled': True, 'synthetic_transport_ok': True, 'quiescence_proven': False}
+epoch_unknown {'strict_authority_dev': False, 'board_reconciled': True, 'synthetic_transport_ok': True, 'quiescence_proven': False}
+still_running_no_peer {'strict_authority_dev': True, 'board_reconciled': False, 'synthetic_transport_ok': False, 'quiescence_proven': False}
+no_peer_only {'strict_authority_dev': True, 'board_reconciled': True, 'synthetic_transport_ok': False, 'quiescence_proven': False}
+nonzero_exit_only {'strict_authority_dev': True, 'board_reconciled': True, 'synthetic_transport_ok': False, 'quiescence_proven': False}
+terminal_missing_run {'strict_authority_dev': True, 'board_reconciled': False, 'synthetic_transport_ok': True, 'quiescence_proven': False}
+run_end_malformed {'strict_authority_dev': True, 'board_reconciled': False, 'synthetic_transport_ok': True, 'quiescence_proven': False}
+run_claim_live {'strict_authority_dev': True, 'board_reconciled': False, 'synthetic_transport_ok': True, 'quiescence_proven': False}
+task_claim_live {'strict_authority_dev': True, 'board_reconciled': False, 'synthetic_transport_ok': True, 'quiescence_proven': False}
+unknown_status {'strict_authority_dev': True, 'board_reconciled': False, 'synthetic_transport_ok': True, 'quiescence_proven': False}
+ready_after_crash {'strict_authority_dev': True, 'board_reconciled': True, 'synthetic_transport_ok': True, 'quiescence_proven': False}
+boolean_request_count {'strict_authority_dev': True, 'board_reconciled': True, 'synthetic_transport_ok': False, 'quiescence_proven': False}
+PASS_SCOPE_M03_R2B_VERDICT_PREDICATE_SQLITE_LOCAL 12/12; no native runtime
+✅ Process completed with exit code 0 (runtime: 0.10s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

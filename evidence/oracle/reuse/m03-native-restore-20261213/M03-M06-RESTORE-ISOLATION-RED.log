@@ -1,0 +1,40 @@
+[Reading last 35 lines (total: 35 lines)]
+
+PASS_ARCHIVE_PIN 3052
+PASS_ALL_SOURCE_AND_MEMBER_PINS 3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)] 3.50.4
+EXACT_PATCH_BEGIN
+--- a/restore_preflight.py
++++ b/restore_preflight.py
+@@ -82,6 +82,13 @@
+             for c in rows(b, "tasks", CLAIMS):
+                 if any(v is not None for k, v in c.items() if k != "id"):
+                     issues.append("TARGET_CLAIM:" + c["id"])
++            # Imported task-local identities and breaker state must be scrubbed.
++            for local in rows(b, "tasks", "id,session_id,project_id,last_heartbeat_at,consecutive_failures,last_failure_error"):
++                for field in ("session_id", "project_id", "last_heartbeat_at", "last_failure_error"):
++                    if local[field] is not None:
++                        issues.append("TARGET_LOCAL_STATE:" + local["id"] + ":" + field)
++                if local["consecutive_failures"] != 0:
++                    issues.append("TARGET_LOCAL_STATE:" + local["id"] + ":consecutive_failures")
+             for f in rows(a, "tasks", "id,status,consecutive_failures,last_failure_error"):
+                 if f["status"] not in TERMINAL and (f["consecutive_failures"] or f["last_failure_error"]):
+                     # Native export resets the failure breaker. Do not lose that history.
+EXACT_PATCH_END
+patching file restore_preflight.py
+ 
+PASS_EXACT_M06_CANDIDATE_PIN 50af94689f5675b272ec9956b3685afa8dc482a2
+M06_CANDIDATE_TEST 1  Traceback (most recent call last):
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m03-m06-delta-7o4e8ka9/candidate_test.py", line 112, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/private/var/folders/0j/svycxw6924lb83nmg2kt5skm0000gn/T/jarvis-m03-m06-delta-7o4e8ka9/candidate_test.py", line 61, in main
+    assert sys.flags.isolated and __debug__
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Traceback (most recent call last):
+  File "<stdin>", line 28, in <module>
+AssertionError
+✅ Process completed with exit code 1 (runtime: 0.86s)
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]

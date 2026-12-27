@@ -1,0 +1,37 @@
+[Reading last 32 lines (total: 32 lines)]
+
+PASS_IMMEDIATE_R2B_PREFLIGHT_NONATOMIC DISK=22221246464 MEM_KIB=11360184
+M03_ADMISSION_UNIT jarvis-m03-admission-p0psrlud.service
+M03_ADMISSION_EXIT 1 SECONDS 50.32
+DIAG PASS_PINS_ISOLATION_HELPER_REUSE
+DIAG PASS_NATIVE_UNAUTHENTICATED_WS_REFUSED
+DIAG M03_DIAG_BOARD {"children": [[840705, 1]], "http": 0, "kinds": ["claimed", "spawned", "owner_admitted", "worker_lost"], "peer_failed": true, "rejected_http": 13, "run": ["running", 840705], "task": ["running", 840705]}
+DIAG M03_DIAG_WORKER_BYTES 107
+DIAG M03_DIAG_GATEWAY 2026-12-13 19:04:49,760 WARNING gateway.session_managed_worker: Managed worker lost: invalid_worker_frame
+DIAG M03_DIAG_GATEWAY 2026-12-13 19:04:49,768 ERROR gateway.session_authority: Admitted turn 577a561ff431492bb597bdbe0ee6f8b1 failed
+DIAG M03_DIAG_GATEWAY Traceback (most recent call last):
+DIAG M03_DIAG_GATEWAY persistence.core.errors.AuthorityRefusal: invalid_worker_frame
+DIAG M03_DIAG_GATEWAY_BYTES 2955
+DIAG Traceback (most recent call last):
+DIAG   File "/fixture/probe.py", line 235, in <module>
+DIAG     if __name__=="__main__":main()
+DIAG                             ~~~~^^
+DIAG   File "/fixture/probe.py", line 153, in main
+DIAG     raise RuntimeError("NATIVE_ADMISSION_MARKERS_OR_LIVE_SUBMITTER_MISSING")
+DIAG RuntimeError: NATIVE_ADMISSION_MARKERS_OR_LIVE_SUBMITTER_MISSING
+DIAG Finished with result: exit-code
+DIAG Main processes terminated with: code=exited/status=1
+DIAG Service runtime: 50.068s
+DIAG CPU time consumed: 24.851s
+DIAG Memory peak: 3.1M
+DIAG Memory swap peak: 0B
+DIAG IP traffic received: 30.5K
+DIAG IP traffic sent: 30.5K
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+PASS_OWN_TRANSIENT_CLEANUP
+M03_R2B_WRAPPER_EXIT 1
+✅ Process completed with exit code 1 (runtime: 50.44s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

@@ -1,0 +1,20 @@
+M03 DEV - closure expiry-type regression, 2026-12-13
+Scope: isolated local container, SQLite 3.46.1 / Python 3.13.5. No Oracle/AMD/Mac, no real project, no runtime admission, no activation, no new cost.
+Base: fb650d7c2029c739db466e880a7a016551a7d7f5
+Upstream: 750c82d8c6ea29fe0d431cd71d4baef86692eb64
+kanban_db.py upstream blob: a2d337774b868f194f93f445f844ecc9c4b8d814
+ORIGINAL_PATCH_BLOB d0515af6eee5757783d3f4aeba977bd9e33fdeab
+CANDIDATE_PATCH_BLOB 8a38b4ddfd752eefb14ebb70c4533409f3e7aef4
+TEST_BLOB cedecd07ba2d9eb52309893046140ff53f126cea
+Test SHA256 1323259101ec2722c79c1d67f3105b1bc80b9bec9a4587c7af7b4e13b5d3fadd
+Native extracted complete_task SHA256 255cce40d3d2a6fdb3bb8dff54445598fb86c8b32377f00dbd1a2ac0c6da10d9
+Existing patched function SHA256 487d39b5ab739bd8ff832fb2f1252b820a1f8c4a908ff7787a6756418948face
+PATCH_APPLIED_FUNCTION_SHA256 8d3fcf6bb8f1aec20a90102be4329f306f731585a9e4dfc28473b16cbd77cd2f
+Both existing function hashes matched the historical receipt before testing.
+Reduced-schema SQL: 12/12 paired comparisons; 6 malformed task/run expiries accepted by old predicate and refused by candidate; integer and expiry controls preserved.
+Exact extracted function + explicit dependency adapters + real SQLite: 8/8 paired comparisons passed; 6 malformed inputs refused without mutation; nominal/expired controls preserved. First inverse-delta assertion failed in test harness before cases, corrected by removing precisely the inserted clauses, then tests passed. No runtime failure concealed.
+Local git apply --check, git apply and compilation passed on exact extracted function padded to original line positions; full upstream module/runtime not executed.
+PASS_SCOPE_M03_PATCH_APPLIES_TO_EXACT_EXTRACTED_FUNCTION_AND_COMPILES
+Only candidate changes: typeof(claim_expires) = 'integer' and typeof(r.claim_expires) = 'integer' in existing completion CAS.
+Prior receipt https://github.com/fahimahmedb/JARVIS/issues/21#issuecomment-7678204397
+Reproduction: python3 test_relay_completion_expiry_type.py <path-to-pinned-native-kanban_db.py>; inspect script for invocation contract. Candidate not applied to upstream checkout, PR #20, or active runtime.

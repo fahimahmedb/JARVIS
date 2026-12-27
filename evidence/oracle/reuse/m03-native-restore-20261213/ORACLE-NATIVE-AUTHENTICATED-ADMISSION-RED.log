@@ -1,0 +1,36 @@
+[Reading last 31 lines (total: 31 lines)]
+
+PASS_M03_ADMISSION_PINS_AND_COMPILE
+PASS_IMMEDIATE_CONCURRENCY_PREFLIGHT_NONATOMIC
+M03_ADMISSION_UNIT jarvis-m03-admission-8uc5m0ek.service
+M03_ADMISSION_EXIT 1 SECONDS 100.615
+DIAG Running as unit: jarvis-m03-admission-8uc5m0ek.service
+DIAG PASS_PINS_ISOLATION_HELPER_REUSE
+DIAG PASS_NATIVE_UNAUTHENTICATED_WS_REFUSED
+DIAG Traceback (most recent call last):
+DIAG   File "/fixture/probe.py", line 181, in <module>
+DIAG     if __name__=="__main__":main()
+DIAG                             ~~~~^^
+DIAG   File "/fixture/probe.py", line 110, in main
+DIAG     need(peer.entered.wait(55) and not peer.failed,"WORKER_DID_NOT_REACH_PEER")
+DIAG     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DIAG   File "/fixture/probe.py", line 12, in need
+DIAG     if not ok:raise RuntimeError(label)
+DIAG               ^^^^^^^^^^^^^^^^^^^^^^^^^
+DIAG RuntimeError: WORKER_DID_NOT_REACH_PEER
+DIAG Finished with result: exit-code
+DIAG Main processes terminated with: code=exited/status=1
+DIAG Service runtime: 1min 39.843s
+DIAG CPU time consumed: 26.591s
+DIAG Memory peak: 481.4M
+DIAG Memory swap peak: 0B
+DIAG IP traffic received: 30.5K
+DIAG IP traffic sent: 30.5K
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+PASS_OWN_TRANSIENT_CLEANUP
+M03_ADMISSION_WRAPPER_EXIT 1
+✅ Process completed with exit code 1 (runtime: 100.80s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]

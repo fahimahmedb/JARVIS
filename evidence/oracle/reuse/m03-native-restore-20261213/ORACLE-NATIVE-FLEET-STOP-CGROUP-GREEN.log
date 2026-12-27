@@ -1,0 +1,55 @@
+[Reading last 50 lines (total: 50 lines)]
+
+M03_CANDIDATE_BLOB 7e09620a674e769fb1d73c6eaa97ed13584a2c05 FIXTURE_BLOB cce3b08a0438af237d521b61dd08b916659639cc
+PASS_COMPILE_ALL_AND_EXACT_FIXTURE_BINDING
+PASS_IMMEDIATE_CONCURRENCY_PREFLIGHT_NONATOMIC
+APP_PRIVATE_DESTINATION /run/jarvis-m03-stop-ybv6c0xn/scratch
+BEGIN_M02_TRANSIENT_CANARY jarvis-m03-stop-ybv6c0xn.service
+ENVELOPE_PROPERTIES {'User': '994', 'Group': '987', 'RootDirectory': '/run/jarvis-m03-stop-ybv6c0xn/root', 'WorkingDirectory': '/scratch', 'MountAPIVFS': 'yes', 'BindReadOnlyPaths': '/usr/bin:/usr/bin /usr/lib:/usr/lib /usr/share:/usr/share /var/lib/jarvis-qual/hermes-source:/input/source /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/store:/scratch/store /var/lib/jarvis-qual/pm-qual-20261213-sentinel-2a9892cf/manager:/scratch/manager /var/lib/jarvis-qual/app-qual-20261213-0152-r4/app:/scratch/app /run/jarvis-m03-stop-ybv6c0xn/fleet:/scratch/.hermes', 'BindPaths': '/run/jarvis-m03-stop-ybv6c0xn/scratch:/scratch /run/jarvis-m03-stop-ybv6c0xn/profile:/scratch/.hermes/profiles/fixture', 'ReadOnlyPaths': '/', 'ReadWritePaths': '/scratch', 'PrivateNetwork': 'yes', 'PrivateIPC': 'yes', 'PrivateDevices': 'yes', 'PrivateMounts': 'yes', 'ProtectProc': 'invisible', 'ProcSubset': 'pid', 'ProtectSystem': 'strict', 'ProtectControlGroups': 'yes', 'ProtectKernelTunables': 'yes', 'ProtectKernelModules': 'yes', 'NoNewPrivileges': 'yes', 'CapabilityBoundingSet': '', 'AmbientCapabilities': '', 'RestrictNamespaces': 'yes', 'RestrictSUIDSGID': 'yes', 'LockPersonality': 'yes', 'RestrictAddressFamilies': 'AF_UNIX AF_INET AF_INET6', 'MemoryMax': '512M', 'MemorySwapMax': '0', 'CPUQuota': '50%', 'TasksMax': '24', 'Nice': '10', 'LimitNOFILE': '128', 'LimitCORE': '0', 'LimitFSIZE': '128M', 'RuntimeMaxSec': '180s', 'TimeoutStartSec': '15s', 'TimeoutStopSec': '5s', 'KillMode': 'control-group', 'UMask': '0077'}
+PASS_REAL_DETACHED_CHILD_IN_OWN_CGROUP e149c09d6cb648ada475c1d00c42b856 /system.slice/jarvis-m03-stop-ybv6c0xn.service 839268 839269 839243 839269
+READY_PROOF {"app_identity_verified": true, "child": 839269, "child_pgrp": 839269, "native_fleet": "/scratch/.hermes", "native_profile": "/scratch/.hermes/profiles/fixture", "pins": {"agent/estop.py": "5179ae257d166ec48d94a2d5334fa4ec3618f7a3", "agent/file_safety.py": "f80af12b4df982bfdf5fd45de2cbc1cb51f64ad0", "hermes_constants.py": "6440f9a8d3b7b474a4adb17c48a1272b184ee1ac"}, "worker": 839268, "worker_pgrp": 839243}
+PASS_PROTECTED_NATIVE_FLEET_STOP_AND_FRESH_ADMISSION {"child_alive": true, "fresh_paused": true, "native_paused": true, "worker_cannot_remove": true}
+OBSERVED_NATIVE_PAUSE_NOT_HARD_STOP (4, 22) (10, 28)
+STOP_OWN_UNIT_EXIT 0
+TRANSIENT_SYSTEMD_RUN_TERMINAL 0 EXPECTED_CONTROLLER_STOP
+PASS_OWN_CGROUP_QUIESCENT_AFTER_STOP {"ActiveState": "inactive", "ControlGroup": "", "InvocationID": "", "KillMode": "control-group", "LoadState": "not-found", "MainPID": "0", "Restart": "no", "SubState": "dead", "User": ""}
+PASS_PROTECTED_STOP_PERSISTS_AFTER_UNIT_EXIT_NO_RESTART_REQUEST
+PASS_SHARED_NATIVE_STOP_SOURCE_PINS_AFTER
+PASS_SCOPE_M03_NATIVE_FLEET_STOP_OWN_CGROUP_DEV_ONLY
+UNIT_AFTER LoadState=not-found
+ActiveState=inactive
+SubState=dead
+BEGIN_OWN_UNIT_LOG
+Running as unit: jarvis-m03-stop-ybv6c0xn.service
+PASS_IDENTITY_NO_PRIVILEGES 994 987
+PASS_PRIVATE_NAMESPACE mnt 4026532651
+PASS_PRIVATE_NAMESPACE net 4026532527
+PASS_PRIVATE_NAMESPACE ipc 4026532647
+PASS_DENIAL INSIDE_READONLY 30
+PASS_DENIAL OUTSIDE_SYNTHETIC_READ 2
+PASS_DENIAL OUTSIDE_SYNTHETIC_WRITE 2
+PASS_DENIAL HOST_ROOT_HANDLE 2
+PASS_READONLY_MOUNTS
+PASS_SCRATCH_WRITE_READ
+PASS_NETWORK_LOOPBACK_ONLY ['lo']
+PASS_NO_ROUTE_NO_PAYLOAD IPV4_DOCUMENTATION_ADDRESS 101
+PASS_NO_ROUTE_NO_PAYLOAD IPV6_DOCUMENTATION_ADDRESS 101
+PASS_SOCKET_REFUSED PACKET 97
+PASS_SOCKET_REFUSED NETLINK 97
+PASS_SYNTHETIC_LOOPBACK_ONLY
+PASS_CGROUP_LIMITS 536870912 0 24 50000 100000
+PASS_SCOPE_M02_TRANSIENT_SYNTHETIC_ISOLATION
+Finished with result: success
+Main processes terminated with: code=killed/status=TERM
+Service runtime: 4.086s
+CPU time consumed: 1.843s
+Memory peak: 62.0M
+Memory swap peak: 0B
+
+END_OWN_UNIT_LOG
+PASS_OWN_TRANSIENT_CLEANUP
+M03_NATIVE_RESTORE_EXIT 0
+M03_VERIFIED_RUN_EXIT 0
+✅ Process completed with exit code 0 (runtime: 4.66s)
+
+[executed on device: quant-p0-targer (8ceea4d9-4c05-4e47-8030-07f293642676)]
