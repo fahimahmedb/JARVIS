@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-27T17:23:27.440139+00:00",
+  "timestamp_utc": "2026-12-27T17:29:17.627698+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 5 days, 6 hours, 9 minutes",
+  "uptime": "up 9 weeks, 5 days, 6 hours, 15 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 7129340,
+    "MemAvailable": 7010868,
     "SwapTotal": 4194300,
-    "SwapFree": 3948592
+    "SwapFree": 3948644
   },
   "disk_root": "/dev/sda1        96G   84G   13G  87% /",
   "systemd_units": [
@@ -18,6 +18,12 @@
     },
     {
       "unit": "jarvis-relay-0ea059abb177.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-164c21d645a9.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -35,13 +41,7 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-280fa8c4c1e2.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-5ac2e89190b6.service",
+      "unit": "jarvis-relay-28dd8a151d19.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -57,6 +57,12 @@
       "load": "jarvis-relay-bdc78221e0b5.service",
       "active": "loaded",
       "sub": "failed"
+    },
+    {
+      "unit": "jarvis-relay-c8589b69b783.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
     },
     {
       "unit": "●",
@@ -89,19 +95,19 @@
       "sub": "running"
     },
     {
+      "unit": "jarvis-sbx-164c21d645a9.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "●",
       "load": "jarvis-sbx-1f6456214ad9.service",
       "active": "loaded",
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-280fa8c4c1e2.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-5ac2e89190b6.service",
+      "unit": "jarvis-sbx-28dd8a151d19.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -117,6 +123,12 @@
       "load": "jarvis-sbx-bdc78221e0b5.service",
       "active": "loaded",
       "sub": "failed"
+    },
+    {
+      "unit": "jarvis-sbx-c8589b69b783.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
     },
     {
       "unit": "●",
