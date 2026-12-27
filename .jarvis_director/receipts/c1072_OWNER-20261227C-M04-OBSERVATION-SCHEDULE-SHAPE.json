@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227C-M04-OBSERVATION-SCHEDULE-SHAPE",
+  "role": "M04",
+  "title": "Provide a bounded plan-shape verifier for the exact M04 observation sequence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "aa2134c3f87d7c45f04b4a3d6e84ffb1bacc2db3",
+  "verify_proof_sha": "fdc7e0c1864db167",
+  "maturity": "Construit",
+  "target_functions": [
+    "F10",
+    "F15"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-20261227C-M04-OBSERVATION-SCHEDULE-SHAPE"
+}
