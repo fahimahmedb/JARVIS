@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-C-M01-CGROUP-MEMORY-COUNTER-DELTA",
+  "role": "M01",
+  "title": "M01 Compare cgroup memory event counters for one exact resource identity",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "aa2134c3f87d7c45f04b4a3d6e84ffb1bacc2db3",
+  "verify_proof_sha": "d6ba8c7c99342202",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-20261227-C-M01-CGROUP-MEMORY-COUNTER-DELTA"
+}
