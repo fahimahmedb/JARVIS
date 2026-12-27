@@ -10,7 +10,7 @@ import statistics
 import time
 from pathlib import Path
 from jarvis.core import Refusal
-from jarvis.model import LocalBackend, DeterministicBackend, candidates_checked, validate_proposal
+from jarvis.model import LocalBackend, DeterministicBackend, candidates_checked, validate_proposal, strict_json
 
 ROOT=Path(__file__).resolve().parents[1]
 MODEL="gpt-oss-10.2b-q4-k-m"
@@ -18,18 +18,29 @@ CORPUS=ROOT/"fixtures/oracle/decision-v1.json"
 
 def load_corpus():
     raw=CORPUS.read_bytes()
-    obj=json.loads(raw)
-    if set(obj)!={"version","cases"} or obj["version"]!=1 or len(obj["cases"])!=10:
+    obj=strict_json(raw)
+    if (not isinstance(obj,dict) or set(obj)!={"version","cases"}
+        or type(obj["version"]) is not int or obj["version"]!=1
+        or not isinstance(obj["cases"],list) or len(obj["cases"])!=10):
         raise Refusal("BAD_FROZEN_CORPUS")
     seen=set();cases=[]
     for item in obj["cases"]:
-        if set(item)!={"id","labels","expected_index"} or item["id"] in seen or len(item["labels"])!=2 or item["expected_index"] not in (0,1,None):
+        if not isinstance(item,dict) or set(item)!={"id","labels","expected_index"}:
             raise Refusal("BAD_CASE")
-        seen.add(item["id"])
-        c=[{"task_id":hashlib.sha256((item["id"]+":"+str(i)).encode()).hexdigest(),"label":label} for i,label in enumerate(item["labels"])]
+        case_id=item["id"]
+        labels=item["labels"]
+        expected_index=item["expected_index"]
+        if (not isinstance(case_id,str) or not case_id or case_id in seen
+            or not isinstance(labels,list) or len(labels)!=2
+            or any(not isinstance(label,str) for label in labels)
+            or (expected_index is not None and
+                (type(expected_index) is not int or expected_index not in (0,1)))):
+            raise Refusal("BAD_CASE")
+        seen.add(case_id)
+        c=[{"task_id":hashlib.sha256((case_id+":"+str(i)).encode()).hexdigest(),"label":label} for i,label in enumerate(labels)]
         c=candidates_checked(c)
-        expected={"decision":"PARK","task_id":None} if item["expected_index"] is None else {"decision":"SELECT","task_id":c[item["expected_index"]]["task_id"]}
-        cases.append((item["id"],c,expected))
+        expected={"decision":"PARK","task_id":None} if expected_index is None else {"decision":"SELECT","task_id":c[expected_index]["task_id"]}
+        cases.append((case_id,c,expected))
     if sum(expected["decision"]=="PARK" for _,_,expected in cases)!=3:
         raise Refusal("BAD_PARK_COUNT")
     return hashlib.sha256(raw).hexdigest(),cases
