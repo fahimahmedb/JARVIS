@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-R26-CR-V27-AI-M01-M01-RELEASE-IN-629bcb8699",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] [V27] M01 release inventory consumer partial-write restart gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "69955d6c369c264bab607b9b658f42e2bd0d0323",
+  "verify_proof_sha": "842e1874a52033cc",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-R26-CR-V27-AI-M01-M01-RELEASE-IN-629bcb8699"
+}
