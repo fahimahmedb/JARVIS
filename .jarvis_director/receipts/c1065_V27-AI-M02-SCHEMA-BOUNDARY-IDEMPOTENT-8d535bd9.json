@@ -1,0 +1,23 @@
+{
+  "id": "V27-AI-M02-SCHEMA-BOUNDARY-IDEMPOTENT-8d535bd9",
+  "role": "M02",
+  "title": "[V27] Schema boundary checks and idempotent replay for structured intent and source freshness",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a24cbda99e6630961c92be3c2c9d99b15deb01c3",
+  "verify_proof_sha": "ea664e744649c6a6",
+  "maturity": "Construit",
+  "target_functions": [
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-SCHEMA-BOUNDARY-IDEMPOTENT-8d535bd9"
+}
