@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-LAB-F18-M03-FEED-CURSOR-OVERLAP-67574a5523",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] LAB-F18-M03-FEED-CURSOR-OVERLAP",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "0955655a387b7817",
+  "maturity": "Construit",
+  "target_functions": [
+    "F18"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:R26-CR-LAB-F18-M03-FEED-CURSOR-OVERLAP-67574a5523"
+}
