@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-V27-AI-R09-ADVERSARIAL-FAILURE-R-c7cf4f2c4e",
+  "role": "R09",
+  "title": "[RECOVERY_RECIPE_ONLY] [V27] Adversarial failure matrix for stale sources and rollback safety",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "fa6729073e90228c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F06",
+    "F07",
+    "F08"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1065:JARVIS:R26-RO-V27-AI-R09-ADVERSARIAL-FAILURE-R-c7cf4f2c4e"
+}
