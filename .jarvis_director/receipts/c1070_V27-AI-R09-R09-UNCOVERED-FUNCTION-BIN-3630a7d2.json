@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-R09-R09-UNCOVERED-FUNCTION-BIN-3630a7d2",
+  "role": "R09",
+  "title": "[V27] Gate dossier targets against uncovered roadmap functions",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "ec4dc2f0de166e947fa93f5b860f08a22c2dc425",
+  "verify_proof_sha": "fe2bdd7965ea67e8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1070,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1070:JARVIS:V27-AI-R09-R09-UNCOVERED-FUNCTION-BIN-3630a7d2"
+}
