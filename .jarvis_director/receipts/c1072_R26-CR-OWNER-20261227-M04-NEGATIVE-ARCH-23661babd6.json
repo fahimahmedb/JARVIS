@@ -1,0 +1,20 @@
+{
+  "id": "R26-CR-OWNER-20261227-M04-NEGATIVE-ARCH-23661babd6",
+  "role": "M04",
+  "title": "[RECOVERY_CODE_REPAIR] Bind covered negative literal findings to archived review evidence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "58c913fd3202fba9187f3d0bd74521bf469a8917",
+  "verify_proof_sha": "9fde91f308be7bfb",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F10",
+    "F16"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-OWNER-20261227-M04-NEGATIVE-ARCH-23661babd6"
+}
