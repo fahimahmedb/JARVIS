@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-OWNER-20261227-C-M01-VOCAB-TRANS-9979e2c0d4",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] M01 Validate raw vocabulary-probe count evidence without inference",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "aa2134c3f87d7c45f04b4a3d6e84ffb1bacc2db3",
+  "verify_proof_sha": "d8e4aa2ee43b910a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F24"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-OWNER-20261227-C-M01-VOCAB-TRANS-9979e2c0d4"
+}
