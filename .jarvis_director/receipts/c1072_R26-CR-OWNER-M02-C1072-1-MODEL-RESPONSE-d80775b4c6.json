@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-OWNER-M02-C1072-1-MODEL-RESPONSE-d80775b4c6",
+  "role": "M02",
+  "title": "[RECOVERY_CODE_REPAIR] Route d'inférence locale : adaptateur de réponse terminale et usage explicite",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "58c913fd3202fba9187f3d0bd74521bf469a8917",
+  "verify_proof_sha": "e9e82c2ca1fc735e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-OWNER-M02-C1072-1-MODEL-RESPONSE-d80775b4c6"
+}
