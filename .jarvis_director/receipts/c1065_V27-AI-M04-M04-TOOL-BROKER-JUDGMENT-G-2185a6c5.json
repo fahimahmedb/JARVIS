@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M04-M04-TOOL-BROKER-JUDGMENT-G-2185a6c5",
+  "role": "M04",
+  "title": "[V27] Integrate M04 tool broker requests with M02 judgment gate and schema boundary",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "f1c9627ae475b03b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M04-M04-TOOL-BROKER-JUDGMENT-G-2185a6c5"
+}
