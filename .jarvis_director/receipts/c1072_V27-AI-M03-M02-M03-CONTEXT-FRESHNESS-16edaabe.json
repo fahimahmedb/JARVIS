@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M03-M02-M03-CONTEXT-FRESHNESS-16edaabe",
+  "role": "M03",
+  "title": "[V27] M02 freshness receipt to M03 chat caller gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "8a341233b51d7a104229148455bda8c6586c689e",
+  "verify_proof_sha": "cdd2d0e7ae573e78",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M03-M02-M03-CONTEXT-FRESHNESS-16edaabe"
+}
