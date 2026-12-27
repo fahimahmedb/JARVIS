@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-M01-M02-CONTEXT-FRESHNESS-c3ed2a07",
+  "role": "M01",
+  "title": "[V27] Integrate context budget health with source freshness and executive synthesis",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "4fdbd8dbf85cdd01",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-M01-M02-CONTEXT-FRESHNESS-c3ed2a07"
+}
