@@ -240,6 +240,8 @@ def compare_chat_preambles(post_json, baseline, candidate, *,
                 or type(response.get('input_tokens')) is not int or response['input_tokens'] <= 0):
             raise ValueError('native input token response invalid')
         counts.append(response['input_tokens'])
+    if frozen[0][1] == frozen[1][1] and counts[0] != counts[1]:
+        raise ValueError('native token count changed on identical preamble body')
     return {'scope': 'native_input_count_contrast_only', 'qualified': False,
             'baseline_body_sha256': frozen[0][1], 'candidate_body_sha256': frozen[1][1],
             'baseline_input_tokens': counts[0], 'candidate_input_tokens': counts[1],

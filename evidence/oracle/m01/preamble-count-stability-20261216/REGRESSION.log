@@ -1,0 +1,12 @@
+test_distinct_preambles_preserve_signed_count_difference (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_distinct_preambles_preserve_signed_count_difference) ... ok
+test_identical_body_requires_stable_count (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_identical_body_requires_stable_count) ... ok
+test_identical_body_with_equal_counts_has_zero_savings (test_m01_preamble_count_stability.PreambleCountStabilityTests.test_identical_body_with_equal_counts_has_zero_savings) ... ok
+test_exact_preamble_contrast_and_reordered_keys (test_m01_preamble_exact.PreambleExactTests.test_exact_preamble_contrast_and_reordered_keys) ... ok
+test_nested_alias_is_refused (test_m01_preamble_exact.PreambleExactTests.test_nested_alias_is_refused) ... ok
+test_numeric_type_aliases_at_root (test_m01_preamble_exact.PreambleExactTests.test_numeric_type_aliases_at_root) ... ok
+test_output_budget_alias_must_be_integer (test_m01_preamble_exact.PreambleExactTests.test_output_budget_alias_must_be_integer) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
