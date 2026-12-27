@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M01-RESTART-RECOVERY-ROLLBACK-3417f356",
+  "role": "M01",
+  "title": "[V27] Audit restart recovery and rollback safety for release guards",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1fdaf498897d5a248c7b6b4fbb4527d9dab3a6b5",
+  "verify_proof_sha": "544d017c0f56419e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-RESTART-RECOVERY-ROLLBACK-3417f356"
+}
