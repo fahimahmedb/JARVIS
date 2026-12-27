@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-M01-M03-RELEASE-INVENTORY-6be442d4",
+  "role": "M01",
+  "title": "[V27] M01->M03 release inventory consumer schema-boundary restart rollback",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "58c913fd3202fba9187f3d0bd74521bf469a8917",
+  "verify_proof_sha": "cc439f16677e1b7a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M01-M01-M03-RELEASE-INVENTORY-6be442d4"
+}
