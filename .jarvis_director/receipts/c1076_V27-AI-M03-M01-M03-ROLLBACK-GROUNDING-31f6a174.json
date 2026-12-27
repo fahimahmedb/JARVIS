@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M01-M03-ROLLBACK-GROUNDING-31f6a174",
+  "role": "M03",
+  "title": "[V27] M01 rollback must revoke M02 grounding before M03 scoped tool resume",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "1a0e4677a252251d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-M03-M01-M03-ROLLBACK-GROUNDING-31f6a174"
+}
