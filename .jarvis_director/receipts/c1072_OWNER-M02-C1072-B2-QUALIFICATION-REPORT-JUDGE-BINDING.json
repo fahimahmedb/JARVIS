@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-M02-C1072-B2-QUALIFICATION-REPORT-JUDGE-BINDING",
+  "role": "M02",
+  "title": "Atelier de compétences : liaison stricte du rapport au juge et à la version",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f86ec3e04587dffe78a0f3fa514a966c2246f84a",
+  "verify_proof_sha": "dc43f2030fe23824",
+  "maturity": "Construit",
+  "target_functions": [
+    "F29",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-M02-C1072-B2-QUALIFICATION-REPORT-JUDGE-BINDING"
+}
