@@ -1,0 +1,7 @@
+Process started with PID 29231 (shell: /bin/zsh)
+Initial output:
+{"bytes": 33769, "changed_outer_lines": [11], "collector_executed": false, "collector_sha256": "af356571bfe003a0d3e3a5202c78520a3055c4b7efcfbe684d4427d6d0acf43e", "compiled": 4, "embedded_sha256": {"DEV_SCRIPT": "fe137959b401d2af0f5055b64545f45f1ca42a8ed1c32a7c219e0fc405019bb3", "INSIDE_SCRIPT": "86e26c788f586202a253c43832db9f5bc0f7308964ecc165b386b34221525f4a", "MODEL_SCRIPT": "4d5cbbc18075c2c588d1c02ca8eb3b124269a25f7c10ceb8dacdc4fcbb0e2996"}, "marker": "PASS_SCOPE_M02_C2_WRAPPER_REPAIR_COMPILE_ONLY", "model": false, "new_blob": "c21c5b0cddbd2225f3b0d49c4092d7b609271023", "new_sha256": "0f61a414d68ab3775461a834e0cb1b540c4413061854a2dfcc97ff1cac0a1218", "old_blob": "fe0ff72c05312a0039f292ef590939bd7f9afc57", "python": "3.13.7", "reconstructed_path_only_sha256": "b54d5e93417fe7fb57e98bd01122eedfc9687766fd92c76be4fc80ffb60e093f", "seconds": 0.05268070299644023, "wrapper_executed": false}
+
+✅ Process 29231 has finished execution
+
+[executed on device: MacBook-Air.lan (a49046cc-94c2-4f5c-81a1-95d0fef7d4f3)]

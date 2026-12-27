@@ -1,0 +1,25 @@
+test_scenarios (__main__.TestTail.test_scenarios) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.041s
+
+OK
+main PASS expected denial attested
+thread PASS expected denial attested
+get PASS RuntimeError: DIAG_SCOPE
+no_post PASS RuntimeError: DIAG_SCOPE
+wrong_post PASS RuntimeError: DIAGNOSTIC_NO_HTTP_TRANSPORT
+handler PASS RuntimeError: DIAG_SCOPE
+callback PASS RuntimeError: DIAG_SCOPE
+unexpected_thread PASS RuntimeError: DIAG_SCOPE
+false_success PASS RuntimeError: DIAG_THREAD_TERMINATION
+duplicate PASS RuntimeError: DIAG_SCOPE
+swallowed PASS RuntimeError: DIAG_TERMINAL_COUNT
+bool_config PASS RuntimeError: DIAG_CONFIG_CONTEXT
+str_config PASS RuntimeError: DIAG_CONFIG_CONTEXT
+effective PASS RuntimeError: DIAG_EFFECTIVE_CONTEXT
+compressor PASS RuntimeError: DIAG_EFFECTIVE_CONTEXT
+offline PASS RuntimeError: DIAG_METADATA_OFFLINE
+tool_scope PASS RuntimeError: DIAG_TOOL_SCOPE
+drift PASS RuntimeError: DIAG_GUARD_DRIFT
+SCENARIOS 18
