@@ -1,0 +1,18 @@
+{
+  "id": "R26-RO-R26-CR-V27-AI-M03-WIRE-GROUNDED-572ac17669",
+  "role": "M03",
+  "title": "[RECOVERY_RECIPE_ONLY] [RECOVERY_CODE_REPAIR] [V27] Integrate non-AI automation runner with memory recall scope and judgment gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9187b4693b97c2dd921e7cfee92d95c3524cc757",
+  "verify_proof_sha": "47f94257c1ce570f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:R26-RO-R26-CR-V27-AI-M03-WIRE-GROUNDED-572ac17669"
+}
