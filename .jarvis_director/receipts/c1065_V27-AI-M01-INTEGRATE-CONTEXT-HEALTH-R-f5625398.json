@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-INTEGRATE-CONTEXT-HEALTH-R-f5625398",
+  "role": "M01",
+  "title": "[V27] Integrate context health release readiness with host telemetry and budget frontier",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9187b4693b97c2dd921e7cfee92d95c3524cc757",
+  "verify_proof_sha": "0105aa253091d2b4",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-INTEGRATE-CONTEXT-HEALTH-R-f5625398"
+}
