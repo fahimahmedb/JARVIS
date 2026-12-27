@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-27T11:11:17.972835+00:00",
+  "timestamp_utc": "2026-12-27T11:16:28.039551+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 23 hours, 57 minutes",
+  "uptime": "up 9 weeks, 5 days, 2 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 6510508,
+    "MemAvailable": 6078444,
     "SwapTotal": 0,
     "SwapFree": 0
   },
