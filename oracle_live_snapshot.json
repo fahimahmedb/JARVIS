@@ -1,32 +1,20 @@
 {
-  "timestamp_utc": "2026-12-27T14:57:27.269590+00:00",
+  "timestamp_utc": "2026-12-27T15:03:27.353659+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 5 days, 3 hours, 43 minutes",
+  "uptime": "up 9 weeks, 5 days, 3 hours, 49 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 6344356,
+    "MemAvailable": 9100104,
     "SwapTotal": 0,
     "SwapFree": 0
   },
   "disk_root": "/dev/sda1        96G   78G   19G  81% /",
   "systemd_units": [
     {
-      "unit": "jarvis-director.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "●",
       "load": "jarvis-relay-1f6456214ad9.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-relay-25225069d412.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "●",
@@ -35,34 +23,10 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-3dae2dbb4af2.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "●",
       "load": "jarvis-relay-6ea5d13a1d4e.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-relay-84d2a1fc7864.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-95151844be23.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-9a43fc615d3d.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "●",
@@ -71,16 +35,10 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-cd927c4fb359.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-ce13743542b1.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
+      "unit": "●",
+      "load": "jarvis-relay-cd927c4fb359.service",
+      "active": "loaded",
+      "sub": "failed"
     },
     {
       "unit": "●",
@@ -89,28 +47,10 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-f082e441fc73.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "●",
       "load": "jarvis-sbx-1f6456214ad9.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-sbx-25225069d412.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-3dae2dbb4af2.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "●",
@@ -119,52 +59,22 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-84d2a1fc7864.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-95151844be23.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-9a43fc615d3d.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "●",
       "load": "jarvis-sbx-bdc78221e0b5.service",
       "active": "loaded",
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-cd927c4fb359.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-ce13743542b1.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
+      "unit": "●",
+      "load": "jarvis-sbx-cd927c4fb359.service",
+      "active": "loaded",
+      "sub": "failed"
     },
     {
       "unit": "●",
       "load": "jarvis-sbx-cf56b9783673.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-sbx-f082e441fc73.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "jarvis-vultr-watchdog.service",
