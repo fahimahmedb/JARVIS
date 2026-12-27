@@ -1,17 +1,23 @@
 {
-  "timestamp_utc": "2026-12-27T03:42:26.721341+00:00",
+  "timestamp_utc": "2026-12-27T03:48:16.638246+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 16 hours, 28 minutes",
+  "uptime": "up 9 weeks, 4 days, 16 hours, 34 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 7454504,
+    "MemAvailable": 6931140,
     "SwapTotal": 0,
     "SwapFree": 0
   },
-  "disk_root": "/dev/sda1        96G   60G   36G  63% /",
+  "disk_root": "/dev/sda1        96G   61G   36G  63% /",
   "systemd_units": [
     {
       "unit": "jarvis-director.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-2731dcf5be09.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -23,13 +29,25 @@
       "sub": "running"
     },
     {
+      "unit": "jarvis-relay-9831c013fe5b.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-ca60aa563c88.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "jarvis-relay-e2b1b711eaa3.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-e399bd572d1a.service",
+      "unit": "jarvis-sbx-2731dcf5be09.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -41,13 +59,19 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-e2b1b711eaa3.service",
+      "unit": "jarvis-sbx-9831c013fe5b.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-e399bd572d1a.service",
+      "unit": "jarvis-sbx-ca60aa563c88.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-e2b1b711eaa3.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
