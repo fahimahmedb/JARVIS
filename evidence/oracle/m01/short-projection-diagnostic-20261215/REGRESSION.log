@@ -1,0 +1,25 @@
+test_deep_input_is_refused_without_traceback (test_m01_accounting_cli.AccountingCliTests.test_deep_input_is_refused_without_traceback) ... ok
+test_duplicate_keys_cannot_mask_accounting_or_terminal (test_m01_accounting_cli.AccountingCliTests.test_duplicate_keys_cannot_mask_accounting_or_terminal) ... ok
+test_nominal_and_finite_native_extra_fields_preserved (test_m01_accounting_cli.AccountingCliTests.test_nominal_and_finite_native_extra_fields_preserved) ... ok
+test_nonfinite_json_constants_and_overflow_are_refused (test_m01_accounting_cli.AccountingCliTests.test_nonfinite_json_constants_and_overflow_are_refused) ... ok
+test_valid_but_incomplete_response_keeps_semantic_status (test_m01_accounting_cli.AccountingCliTests.test_valid_but_incomplete_response_keeps_semantic_status) ... ok
+test_cold_and_warm_count_cache_once (test_m01_context_accounting.ContextAccountingTests.test_cold_and_warm_count_cache_once) ... ok
+test_counter_divergences_block (test_m01_context_accounting.ContextAccountingTests.test_counter_divergences_block) ... ok
+test_expected_count_and_guard_are_required (test_m01_context_accounting.ContextAccountingTests.test_expected_count_and_guard_are_required) ... ok
+test_length_or_unknown_terminal_blocks (test_m01_context_accounting.ContextAccountingTests.test_length_or_unknown_terminal_blocks) ... ok
+test_missing_and_invalid_counters_block (test_m01_context_accounting.ContextAccountingTests.test_missing_and_invalid_counters_block) ... ok
+test_reserved_budget_cannot_be_cut_after_observation (test_m01_context_accounting.ContextAccountingTests.test_reserved_budget_cannot_be_cut_after_observation) ... ok
+test_short_prompt_never_passes_configured_64k (test_m01_context_accounting.ContextAccountingTests.test_short_prompt_never_passes_configured_64k) ... ok
+test_tool_turn_is_not_mission_qualification (test_m01_context_accounting.ContextAccountingTests.test_tool_turn_is_not_mission_qualification) ... ok
+test_cli_separation_and_strict_json (test_m01_short_projection.ShortProjection.test_cli_separation_and_strict_json) ... ok
+test_invalid_or_divergent_counters (test_m01_short_projection.ShortProjection.test_invalid_or_divergent_counters) ... ok
+test_nominal_and_cached (test_m01_short_projection.ShortProjection.test_nominal_and_cached) ... ok
+test_nonstop_and_long_context_not_qualified (test_m01_short_projection.ShortProjection.test_nonstop_and_long_context_not_qualified) ... ok
+test_output_budget (test_m01_short_projection.ShortProjection.test_output_budget) ... ok
+test_projection_metadata (test_m01_short_projection.ShortProjection.test_projection_metadata) ... ok
+test_short_mismatch_hidden_by_legacy_threshold (test_m01_short_projection.ShortProjection.test_short_mismatch_hidden_by_legacy_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 15.850s
+
+OK

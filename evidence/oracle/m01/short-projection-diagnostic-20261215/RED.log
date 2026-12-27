@@ -1,0 +1,21 @@
+test_m01_short_projection (unittest.loader._FailedTest.test_m01_short_projection) ... ERROR
+
+======================================================================
+ERROR: test_m01_short_projection (unittest.loader._FailedTest.test_m01_short_projection)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_m01_short_projection
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/tmp/jarvis-m01-short-D1XVSh/tests/test_m01_short_projection.py", line 7, in <module>
+    from tools.m01_context_accounting import inspect_chat, inspect_short_projection
+ImportError: cannot import name 'inspect_short_projection' from 'tools.m01_context_accounting' (/tmp/jarvis-m01-short-D1XVSh/tools/m01_context_accounting.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
