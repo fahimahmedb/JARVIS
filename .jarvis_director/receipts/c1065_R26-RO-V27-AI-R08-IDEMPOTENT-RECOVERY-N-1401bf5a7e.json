@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-V27-AI-R08-IDEMPOTENT-RECOVERY-N-1401bf5a7e",
+  "role": "R08",
+  "title": "[RECOVERY_RECIPE_ONLY] [V27] Idempotent recovery ledger for adversarial negative-path evidence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "13a1e9220e378a8603512f3467d020c48969b8b0",
+  "verify_proof_sha": "49a6e1c96d12f641",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F08",
+    "F09"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1065:JARVIS:R26-RO-V27-AI-R08-IDEMPOTENT-RECOVERY-N-1401bf5a7e"
+}
