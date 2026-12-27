@@ -1,0 +1,21 @@
+{
+  "id": "V27-AI-M02-SCHEMA-BOUNDARY-IDEMPOTENC-2f76e1f4",
+  "role": "M02",
+  "title": "[V27] Design schema boundary and idempotency checks for intent lineage",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9ef7bfcea2c90a527137a6818317ef8e6ea3cd32",
+  "verify_proof_sha": "b8386b6e56804aac",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F05",
+    "F06",
+    "F07"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1066,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1066:JARVIS:V27-AI-M02-SCHEMA-BOUNDARY-IDEMPOTENC-2f76e1f4"
+}
