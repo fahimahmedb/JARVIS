@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M01-M01-RELEASE-INVENTORY-94fa8c61b8",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Reject conflicting release inventory payloads under same idempotency key",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "ef4cbf2e15adf4c501dc49a215e90e97f8d2f12c",
+  "verify_proof_sha": "5423002d2eac5784",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M01-M01-RELEASE-INVENTORY-94fa8c61b8"
+}
