@@ -1,17 +1,77 @@
 {
-  "timestamp_utc": "2026-12-27T11:05:26.913975+00:00",
+  "timestamp_utc": "2026-12-27T11:11:17.972835+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 23 hours, 51 minutes",
+  "uptime": "up 9 weeks, 4 days, 23 hours, 57 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 7820668,
+    "MemAvailable": 6510508,
     "SwapTotal": 0,
     "SwapFree": 0
   },
-  "disk_root": "/dev/sda1        96G   65G   31G  68% /",
+  "disk_root": "/dev/sda1        96G   66G   31G  69% /",
   "systemd_units": [
     {
       "unit": "jarvis-director.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-08abafd9e453.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-3c42ae6e87b5.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-72e559d2c3b4.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-d3fc1c8388fa.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-e7baed10bc67.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-08abafd9e453.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-3c42ae6e87b5.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-72e559d2c3b4.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-d3fc1c8388fa.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-e7baed10bc67.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
