@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-M04-SCOPE-REVOKE-CONTI-ec4eebd1",
+  "role": "M03",
+  "title": "[V27] M03→M04 scoped tool scope revocation continuity gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "91fc6581b4dbfa426074072b74e5a78ce92688a8",
+  "verify_proof_sha": "310eafa4869b03be",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M03-M03-M04-SCOPE-REVOKE-CONTI-ec4eebd1"
+}
