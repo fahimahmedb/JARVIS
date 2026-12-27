@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-19abf1ee",
+  "role": "M02",
+  "title": "[V27] M02 to M06 refusal calibration handoff journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "58abe9d15f5d4b748aef8aa1652ead2255e75863",
+  "verify_proof_sha": "7bea71df84664dbe",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-19abf1ee"
+}
