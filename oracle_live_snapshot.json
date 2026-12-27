@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-27T08:08:26.928557+00:00",
+  "timestamp_utc": "2026-12-27T08:14:16.636841+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 4 days, 20 hours, 54 minutes",
+  "uptime": "up 9 weeks, 4 days, 21 hours, 0 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 6892404,
+    "MemAvailable": 7115792,
     "SwapTotal": 0,
     "SwapFree": 0
   },
@@ -23,25 +23,25 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-12cb5dbc6884.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-relay-3c47d68f2201.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-77581b58ae1e.service",
+      "unit": "jarvis-relay-788ef44ba0de.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-relay-b975a803f812.service",
+      "unit": "jarvis-relay-85b97f26ce30.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-relay-a9b7ff661b1a.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
@@ -53,25 +53,25 @@
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-12cb5dbc6884.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-sbx-3c47d68f2201.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-77581b58ae1e.service",
+      "unit": "jarvis-sbx-788ef44ba0de.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
     },
     {
-      "unit": "jarvis-sbx-b975a803f812.service",
+      "unit": "jarvis-sbx-85b97f26ce30.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
+      "unit": "jarvis-sbx-a9b7ff661b1a.service",
       "load": "loaded",
       "active": "active",
       "sub": "running"
