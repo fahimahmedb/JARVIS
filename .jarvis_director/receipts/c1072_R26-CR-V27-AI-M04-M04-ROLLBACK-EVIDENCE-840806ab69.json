@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M04-M04-ROLLBACK-EVIDENCE-840806ab69",
+  "role": "M04",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M04 rollback evidence negative boundary journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9500b9f33377f70e0faac951e78057fdba3bc712",
+  "verify_proof_sha": "59c28e7aa4291b79",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M04-M04-ROLLBACK-EVIDENCE-840806ab69"
+}
