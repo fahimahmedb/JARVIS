@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-7390ac4a",
+  "role": "M02",
+  "title": "[V27] M02 to M06 refusal calibration user journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "f0186d0be0ff2c83",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F06"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1068,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1068:JARVIS:V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-7390ac4a"
+}
