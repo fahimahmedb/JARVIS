@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M05-M05-MOBILE-OFFLINE-DRAFT-R-c39768bc",
+  "role": "M05",
+  "title": "[V27] Mobile offline draft restart recovery with accessible retry",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "3f7887494366e25b943ac64402afd25fa425b7e6",
+  "verify_proof_sha": "c125d7da9d648e29",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M05-M05-MOBILE-OFFLINE-DRAFT-R-c39768bc"
+}
