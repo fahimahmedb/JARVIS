@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M03-F23-EGRESS-ROOT-BOUND-d66c188b4f",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] F23 egress metadata and root boundary proof",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "363ba6fe7b553776",
+  "maturity": "Construit",
+  "target_functions": [
+    "F23"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:R26-CR-V27-AI-M03-F23-EGRESS-ROOT-BOUND-d66c188b4f"
+}
