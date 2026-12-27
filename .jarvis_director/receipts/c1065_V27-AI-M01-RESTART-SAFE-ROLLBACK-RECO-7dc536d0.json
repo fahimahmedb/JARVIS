@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-RESTART-SAFE-ROLLBACK-RECO-7dc536d0",
+  "role": "M01",
+  "title": "[V27] Restart-safe rollback guard reconciliation with idempotent replay",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "4b64374a81e10b951d3d164fa2a97dbc95fe11c6",
+  "verify_proof_sha": "278bbe62056c1376",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-RESTART-SAFE-ROLLBACK-RECO-7dc536d0"
+}
