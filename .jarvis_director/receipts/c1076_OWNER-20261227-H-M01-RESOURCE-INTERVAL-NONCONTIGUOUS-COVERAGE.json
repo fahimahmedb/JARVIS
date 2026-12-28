@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-H-M01-RESOURCE-INTERVAL-NONCONTIGUOUS-COVERAGE",
+  "role": "M01",
+  "title": "Qualification locale des lacunes d'échantillonnage de ressources",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "43a9abd2e64f34c1",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M01-RESOURCE-INTERVAL-NONCONTIGUOUS-COVERAGE"
+}
