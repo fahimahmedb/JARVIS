@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-M04-SCOPED-TOOL-STALE-085c365e",
+  "role": "M03",
+  "title": "[V27] Scoped tool stale-revision reconcile gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "ce21c8c774b545a9",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M03-M03-M04-SCOPED-TOOL-STALE-085c365e"
+}
