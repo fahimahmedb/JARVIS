@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-D-M02-SKILL-COMMAND-WHITESPACE-SHAPE",
+  "role": "M02",
+  "title": "Frontière lexicale de commande de jalon",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70ea63553e596b8b684aa68582c129e41ea12b55",
+  "verify_proof_sha": "e267443807370b71",
+  "maturity": "Construit",
+  "target_functions": [
+    "F29",
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-D-M02-SKILL-COMMAND-WHITESPACE-SHAPE"
+}
