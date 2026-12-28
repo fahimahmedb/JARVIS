@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-M04-SCOPED-TOOL-TRUNCA-4a13e389",
+  "role": "M03",
+  "title": "[V27] Scoped tool truncated result resume and restart rollback gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "081f4af90254fa6a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M03-M03-M04-SCOPED-TOOL-TRUNCA-4a13e389"
+}
