@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-R26-CR-OWNER-20261227-G-M01-RESO-eba20d65de",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] Rendu unité cohérente des mesures d'un rapport ressource",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "36777f4ae4c91803",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-R26-CR-OWNER-20261227-G-M01-RESO-eba20d65de"
+}
