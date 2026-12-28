@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-H-M04-DOCUMENT-PAGE-BYTE-LINE-MAPPING-FIXTURE",
+  "role": "M04",
+  "title": "Contrat de restitution des lignes et octets d'une page documentaire",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "1600e81c35bab592",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F10",
+    "F11"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M04-DOCUMENT-PAGE-BYTE-LINE-MAPPING-FIXTURE"
+}
