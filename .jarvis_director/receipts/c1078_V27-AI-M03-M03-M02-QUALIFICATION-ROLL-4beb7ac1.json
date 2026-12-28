@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M03-M03-M02-QUALIFICATION-ROLL-4beb7ac1",
+  "role": "M03",
+  "title": "[V27] Bind M02/M03 qualification receipt to M01 rollback epoch",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "69751910ae98eca5aa4468d676d72bd86ebc296e",
+  "verify_proof_sha": "20478ad14cccd4bc",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M03-M03-M02-QUALIFICATION-ROLL-4beb7ac1"
+}
