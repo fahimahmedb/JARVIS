@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-D-M06-REVIEW-RECEIPT-DIGEST-READBACK",
+  "role": "M06",
+  "title": "Lecture du statut de revue liée à l'empreinte du reçu",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70ea63553e596b8b684aa68582c129e41ea12b55",
+  "verify_proof_sha": "e5c12e7da403d158",
+  "maturity": "Construit",
+  "target_functions": [
+    "F24",
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1077,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1077:JARVIS:OWNER-20261227-D-M06-REVIEW-RECEIPT-DIGEST-READBACK"
+}
