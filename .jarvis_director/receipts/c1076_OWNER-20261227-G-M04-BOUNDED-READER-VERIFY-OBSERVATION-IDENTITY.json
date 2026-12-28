@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-G-M04-BOUNDED-READER-VERIFY-OBSERVATION-IDENTITY",
+  "role": "M04",
+  "title": "Rapport de concordance de l'observation à la demande documentaire",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "7b50fdc3d716c61a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F10",
+    "F16"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M04-BOUNDED-READER-VERIFY-OBSERVATION-IDENTITY"
+}
