@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-R-fbdf036156",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M03->M04 scoped tool allocation residual continuity after turn crash",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "3b9677cba0ca87a8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-R-fbdf036156"
+}
