@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-G-M05-DASHBOARD-CONSULTATION-REFERENCE-DISPLAY",
+  "role": "M05",
+  "title": "Présentation des références d'une consultation documentaire",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "ac9cab10582ed664",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19",
+    "F20",
+    "F24"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M05-DASHBOARD-CONSULTATION-REFERENCE-DISPLAY"
+}
