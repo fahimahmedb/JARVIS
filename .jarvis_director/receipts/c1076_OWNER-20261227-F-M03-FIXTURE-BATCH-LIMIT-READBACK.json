@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-F-M03-FIXTURE-BATCH-LIMIT-READBACK",
+  "role": "M03",
+  "title": "Projection de progression des lots documentaires à limite explicite",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "133d98e6594bfd62a981ecc5b4ada0ee45fe7fc6",
+  "verify_proof_sha": "6efa7fbc8d0067e6",
+  "maturity": "Construit",
+  "target_functions": [
+    "F16",
+    "F25"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-F-M03-FIXTURE-BATCH-LIMIT-READBACK"
+}
