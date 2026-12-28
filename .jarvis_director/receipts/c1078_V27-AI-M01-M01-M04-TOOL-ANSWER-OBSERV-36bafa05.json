@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-M01-M04-TOOL-ANSWER-OBSERV-36bafa05",
+  "role": "M01",
+  "title": "[V27] M01 tool-answer evidence binds M04 observation identity",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "0ba38ff5e31c4af0c0f1ee8552b8b412f918a447",
+  "verify_proof_sha": "d03c0a49ed5a0e01",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M01-M01-M04-TOOL-ANSWER-OBSERV-36bafa05"
+}
