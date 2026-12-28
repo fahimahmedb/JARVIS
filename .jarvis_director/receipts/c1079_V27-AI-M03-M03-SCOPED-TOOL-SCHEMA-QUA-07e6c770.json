@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M03-M03-SCOPED-TOOL-SCHEMA-QUA-07e6c770",
+  "role": "M03",
+  "title": "[V27] M03 scoped tool schema quarantine and restart idempotency gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "ab3f7d2030557b0a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M03-M03-SCOPED-TOOL-SCHEMA-QUA-07e6c770"
+}
