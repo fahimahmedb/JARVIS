@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-G-M01-CONTEXT-FIXTURE-TOOL-ANSWER-EVIDENCE",
+  "role": "M01",
+  "title": "Vérification de la réponse outillée d'une fixture de contexte",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "f8fef3d39b67e0b5",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F24"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M01-CONTEXT-FIXTURE-TOOL-ANSWER-EVIDENCE"
+}
