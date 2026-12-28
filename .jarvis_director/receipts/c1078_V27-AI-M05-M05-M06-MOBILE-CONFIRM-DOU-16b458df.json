@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M05-M05-M06-MOBILE-CONFIRM-DOU-16b458df",
+  "role": "M05",
+  "title": "[V27] M05 cockpit confirm gate to M06 review receipt readback for mobile double-tap debounce",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "4c5c45ff91cae6dd",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M05-M05-M06-MOBILE-CONFIRM-DOU-16b458df"
+}
