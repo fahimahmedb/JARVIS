@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M04-M04-FILE-ACCEPT-RESIDUAL-B-97c56159",
+  "role": "M04",
+  "title": "[V27] M04 file acceptance residual boundary handoff",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1647e294d4b826f3b317417a35288d809737f060",
+  "verify_proof_sha": "da9866c992862260",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M04-M04-FILE-ACCEPT-RESIDUAL-B-97c56159"
+}
