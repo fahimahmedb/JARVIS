@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-CONVERSATION-RESTART-R-ca9fa65b",
+  "role": "M03",
+  "title": "[V27] Conversation restart replay idempotency and transcript rollback gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "66f67dd62fb5ac15a961ffa12822cc04f090d670",
+  "verify_proof_sha": "e6572543e01f1f92",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-M03-M03-CONVERSATION-RESTART-R-ca9fa65b"
+}
