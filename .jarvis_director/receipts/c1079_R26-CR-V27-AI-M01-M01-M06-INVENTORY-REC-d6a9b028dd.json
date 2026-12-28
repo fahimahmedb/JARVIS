@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M01-M01-M06-INVENTORY-REC-d6a9b028dd",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M01 release inventory to M06 review receipt digest readback gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "3daa96dab4051429",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:R26-CR-V27-AI-M01-M01-M06-INVENTORY-REC-d6a9b028dd"
+}
