@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-M01-M06-ROLLBACK-EVIDENCE-93d1dd26",
+  "role": "M01",
+  "title": "[V27] M01 to M06 rollback evidence retention handoff",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1647e294d4b826f3b317417a35288d809737f060",
+  "verify_proof_sha": "843fc754b6957089",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M01-M01-M06-ROLLBACK-EVIDENCE-93d1dd26"
+}
