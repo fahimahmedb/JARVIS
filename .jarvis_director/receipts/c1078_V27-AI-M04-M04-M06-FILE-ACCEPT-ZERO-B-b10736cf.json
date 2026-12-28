@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M04-M04-M06-FILE-ACCEPT-ZERO-B-b10736cf",
+  "role": "M04",
+  "title": "[V27] M04 to M06 zero-byte file accept receipt readback gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "8111386f038247e7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M04-M04-M06-FILE-ACCEPT-ZERO-B-b10736cf"
+}
