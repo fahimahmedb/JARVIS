@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M05-M05-MOBILE-FOCUS-ESCAPE-PA-db374f58",
+  "role": "M05",
+  "title": "[V27] M05 mobile confirm focus escape with paraphrase calibration",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "269b0851be559d24d489e1c52ecef593f0fcbcc1",
+  "verify_proof_sha": "ce3a8db6506c932d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-M05-M05-MOBILE-FOCUS-ESCAPE-PA-db374f58"
+}
