@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-G-M02-PILOT-REFERENCE-EXPECTED-ROWS",
+  "role": "M02",
+  "title": "Évaluation de référence des lignes d'un pilote de calcul",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "f5d769ccca8ff73d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F29"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M02-PILOT-REFERENCE-EXPECTED-ROWS"
+}
