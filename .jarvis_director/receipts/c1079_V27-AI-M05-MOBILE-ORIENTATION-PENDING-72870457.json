@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M05-MOBILE-ORIENTATION-PENDING-72870457",
+  "role": "M05",
+  "title": "[V27] Mobile orientation change preserves pending confirmation binding and receipt readback",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "aa2d69d5d64bc5cd",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M05-MOBILE-ORIENTATION-PENDING-72870457"
+}
