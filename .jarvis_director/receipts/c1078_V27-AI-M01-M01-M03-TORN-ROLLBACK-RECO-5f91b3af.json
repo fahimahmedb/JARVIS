@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M01-M01-M03-TORN-ROLLBACK-RECO-5f91b3af",
+  "role": "M01",
+  "title": "[V27] M01->M03 torn rollback record recovery gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "122d778fae2fb2e2",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06",
+    "F07"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M01-M01-M03-TORN-ROLLBACK-RECO-5f91b3af"
+}
