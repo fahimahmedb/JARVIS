@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-REFUSAL-CALIBRATION-BI-937fe435",
+  "role": "M02",
+  "title": "[V27] Refusal calibration bin-boundary stability gate for paraphrase pairs",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "04647d39fca14b6e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M02-M02-REFUSAL-CALIBRATION-BI-937fe435"
+}
