@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-M05-MOBILE-VIEWPORT-CONTROL-VISIBILITY-1227B",
+  "role": "M05",
+  "title": "Mobile layout: verify important control visibility under supplied viewport geometry",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "58c913fd3202fba9187f3d0bd74521bf469a8917",
+  "verify_proof_sha": "636a4a6d10359046",
+  "maturity": "Construit",
+  "target_functions": [
+    "F24",
+    "F25"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-M05-MOBILE-VIEWPORT-CONTROL-VISIBILITY-1227B"
+}
