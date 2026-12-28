@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-G-M06-SNAPSHOT-FIXTURE-INVENTORY-DIGEST-CONSISTENCY",
+  "role": "M06",
+  "title": "Recette de cohérence d'inventaire d'un snapshot DEV",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "478ed5b95100ce50",
+  "maturity": "Construit",
+  "target_functions": [
+    "F24",
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M06-SNAPSHOT-FIXTURE-INVENTORY-DIGEST-CONSISTENCY"
+}
