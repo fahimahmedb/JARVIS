@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-R-cac44a2f1b",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M03 to M04 scoped tool result epoch handoff continuity gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "be106682d90c51e1",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-R-cac44a2f1b"
+}
