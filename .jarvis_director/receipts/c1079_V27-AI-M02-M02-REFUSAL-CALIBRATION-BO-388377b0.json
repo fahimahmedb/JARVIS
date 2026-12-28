@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-REFUSAL-CALIBRATION-BO-388377b0",
+  "role": "M02",
+  "title": "[V27] Probe-phase refusal calibration boundary inclusivity handoff",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "2fdd8085c6cad179",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M02-M02-REFUSAL-CALIBRATION-BO-388377b0"
+}
