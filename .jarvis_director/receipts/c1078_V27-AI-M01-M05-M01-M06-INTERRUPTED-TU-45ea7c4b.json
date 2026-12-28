@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-M05-M01-M06-INTERRUPTED-TU-45ea7c4b",
+  "role": "M01",
+  "title": "[V27] Interrupted turn epoch discontinuity across M05/M01/M06",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "69751910ae98eca5aa4468d676d72bd86ebc296e",
+  "verify_proof_sha": "51f3c5955d90f9e4",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M01-M05-M01-M06-INTERRUPTED-TU-45ea7c4b"
+}
