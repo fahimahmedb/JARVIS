@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M04-M02-M04-REFERENCE-DEVIATIO-7899274f",
+  "role": "M04",
+  "title": "[V27] M02 reference deviation to M04 bounded-reader byte-limit handoff",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "69751910ae98eca5aa4468d676d72bd86ebc296e",
+  "verify_proof_sha": "13245fd120bb765e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M04-M02-M04-REFERENCE-DEVIATIO-7899274f"
+}
