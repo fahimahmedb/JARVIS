@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M04-M04-ATTENUATED-TOOL-RESULT-7bcfc3ce",
+  "role": "M04",
+  "title": "[V27] Accept tool results only under attenuated scope continuity",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "0af7257dda2e3c67",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M04-M04-ATTENUATED-TOOL-RESULT-7bcfc3ce"
+}
