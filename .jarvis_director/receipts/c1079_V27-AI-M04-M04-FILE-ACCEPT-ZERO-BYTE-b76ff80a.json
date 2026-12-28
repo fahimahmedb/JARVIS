@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M04-M04-FILE-ACCEPT-ZERO-BYTE-b76ff80a",
+  "role": "M04",
+  "title": "[V27] M04 zero-byte file acceptance refusal before receipt handoff",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "4f186a736823599c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M04-M04-FILE-ACCEPT-ZERO-BYTE-b76ff80a"
+}
