@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-H-M02-CALCULATION-CANDIDATE-FAILURE-DIAGNOSTIC",
+  "role": "M02",
+  "title": "Diagnostic de candidat de calcul non admis",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "f98c3654b9ba79ed",
+  "maturity": "Construit",
+  "target_functions": [
+    "F29",
+    "F12"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M02-CALCULATION-CANDIDATE-FAILURE-DIAGNOSTIC"
+}
