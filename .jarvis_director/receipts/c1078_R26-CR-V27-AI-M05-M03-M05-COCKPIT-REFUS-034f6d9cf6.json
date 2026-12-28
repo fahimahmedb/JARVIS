@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M05-M03-M05-COCKPIT-REFUS-034f6d9cf6",
+  "role": "M05",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M03 refusal receipt projection into M05 cockpit conversation",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "0ba38ff5e31c4af0c0f1ee8552b8b412f918a447",
+  "verify_proof_sha": "b93a744b26359341",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-V27-AI-M05-M03-M05-COCKPIT-REFUS-034f6d9cf6"
+}
