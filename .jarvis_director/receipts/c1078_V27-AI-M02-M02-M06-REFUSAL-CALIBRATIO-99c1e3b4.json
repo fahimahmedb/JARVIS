@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-99c1e3b4",
+  "role": "M02",
+  "title": "[V27] M02 refusal calibration phase label to M06 review receipt digest readback",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1647e294d4b826f3b317417a35288d809737f060",
+  "verify_proof_sha": "11717f9b2afc26b0",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-99c1e3b4"
+}
