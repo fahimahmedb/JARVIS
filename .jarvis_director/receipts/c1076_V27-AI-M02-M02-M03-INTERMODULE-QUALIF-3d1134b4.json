@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-M03-INTERMODULE-QUALIF-3d1134b4",
+  "role": "M02",
+  "title": "[V27] M02/M03 inter-module qualification receipt handoff gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a062e05f01fe7fd8fdd9741088653e04a0cc113e",
+  "verify_proof_sha": "debbacdd52d96dfb",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-M02-M02-M03-INTERMODULE-QUALIF-3d1134b4"
+}
