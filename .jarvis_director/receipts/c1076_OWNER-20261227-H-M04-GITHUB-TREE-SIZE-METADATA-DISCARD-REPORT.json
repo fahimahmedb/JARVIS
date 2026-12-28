@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-H-M04-GITHUB-TREE-SIZE-METADATA-DISCARD-REPORT",
+  "role": "M04",
+  "title": "Diagnostic de métadonnées de tailles d'arbre non probantes",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "c560112ab67303f3",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F10",
+    "F14"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M04-GITHUB-TREE-SIZE-METADATA-DISCARD-REPORT"
+}
