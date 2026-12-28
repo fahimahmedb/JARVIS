@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-M04-GROUNDING-PROVENAN-2fc63d95",
+  "role": "M02",
+  "title": "[V27] M02 to M04 grounding provenance span attribution journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a02a9de6c0581996886a1d609b4b41603afa5cf1",
+  "verify_proof_sha": "97b0076e1ba4c419",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M02-M02-M04-GROUNDING-PROVENAN-2fc63d95"
+}

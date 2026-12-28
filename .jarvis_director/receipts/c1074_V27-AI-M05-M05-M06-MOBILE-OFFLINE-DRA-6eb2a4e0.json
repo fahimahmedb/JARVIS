@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M05-M05-M06-MOBILE-OFFLINE-DRA-6eb2a4e0",
+  "role": "M05",
+  "title": "[V27] Mobile offline draft recovery announces confirmation focus",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70ea63553e596b8b684aa68582c129e41ea12b55",
+  "verify_proof_sha": "10a2ddeb24ee3c12",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1074,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1074:JARVIS:V27-AI-M05-M05-M06-MOBILE-OFFLINE-DRA-6eb2a4e0"
+}

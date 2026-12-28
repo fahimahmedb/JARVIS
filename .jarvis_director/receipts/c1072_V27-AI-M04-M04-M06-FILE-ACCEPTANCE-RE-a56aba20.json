@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M04-M04-M06-FILE-ACCEPTANCE-RE-a56aba20",
+  "role": "M04",
+  "title": "[V27] M04 to M06 file acceptance receipt restart journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "fd6d356b8f505d861189b1c75d54037e8659537b",
+  "verify_proof_sha": "8241bb378381b6cc",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M04-M04-M06-FILE-ACCEPTANCE-RE-a56aba20"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M05-M05-MOBILE-SAFARI-CON-0eaff9e937",
+  "role": "M05",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M05 mobile Safari confirm resume after interruption",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "0395fd55c22fd4725113cc2c40083b09c911ff76",
+  "verify_proof_sha": "019ce5614778d5ef",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F12"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:R26-CR-V27-AI-M05-M05-MOBILE-SAFARI-CON-0eaff9e937"
+}

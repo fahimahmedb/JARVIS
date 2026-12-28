@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M04-M04-FILE-ACCEPTANCE-RESTAR-72cae630",
+  "role": "M04",
+  "title": "[V27] M04 file acceptance restart idempotent rollback journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "65b1d89eb0d02989f83511be0ce30db12a26981f",
+  "verify_proof_sha": "84892d2a5f851db9",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M04-M04-FILE-ACCEPTANCE-RESTAR-72cae630"
+}

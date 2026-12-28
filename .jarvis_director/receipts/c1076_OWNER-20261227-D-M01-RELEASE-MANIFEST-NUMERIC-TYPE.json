@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-D-M01-RELEASE-MANIFEST-NUMERIC-TYPE",
+  "role": "M01",
+  "title": "Adapter de lecture des métadonnées numériques du manifeste de release",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70ea63553e596b8b684aa68582c129e41ea12b55",
+  "verify_proof_sha": "570602746e33e929",
+  "maturity": "Construit",
+  "target_functions": [
+    "F24",
+    "F26"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-D-M01-RELEASE-MANIFEST-NUMERIC-TYPE"
+}

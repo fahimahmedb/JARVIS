@@ -34,7 +34,7 @@ def check(db, home):
             row["status"] == "live" and row["target"] == entry["target"],
             "État incohérent",
         )
-        plan, report = workshop.verify(row)
+        plan, report = workshop.verify(row, db)
         workshop.require(
             workshop.preview(plan)[1] == report["stage_hash"], "Aperçu incohérent"
         )

@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-H-M03-SUPERVISOR-CACHE-NAME-STABLE-IDENTITY",
+  "role": "M03",
+  "title": "Contrat de restitution des noms de cache de missions",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "abf0a0b0679e56f0",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F25"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M03-SUPERVISOR-CACHE-NAME-STABLE-IDENTITY"
+}

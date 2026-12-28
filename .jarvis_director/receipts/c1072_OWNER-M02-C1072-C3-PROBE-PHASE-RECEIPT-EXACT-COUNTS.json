@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-M02-C1072-C3-PROBE-PHASE-RECEIPT-EXACT-COUNTS",
+  "role": "M02",
+  "title": "Qualification périodique : produire les compteurs issus des reçus train/use",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "aa2134c3f87d7c45f04b4a3d6e84ffb1bacc2db3",
+  "verify_proof_sha": "1327e11a001d116a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F29",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-M02-C1072-C3-PROBE-PHASE-RECEIPT-EXACT-COUNTS"
+}

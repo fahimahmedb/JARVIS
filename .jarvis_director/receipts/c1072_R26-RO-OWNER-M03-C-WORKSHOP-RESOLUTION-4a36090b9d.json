@@ -1,0 +1,20 @@
+{
+  "id": "R26-RO-OWNER-M03-C-WORKSHOP-RESOLUTION-4a36090b9d",
+  "role": "M03",
+  "title": "[RECOVERY_RECIPE_ONLY] OWNER-M03-C-WORKSHOP-RESOLUTION-OUTCOME",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "443c9c1bbb66580d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F05",
+    "F27"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-RO-OWNER-M03-C-WORKSHOP-RESOLUTION-4a36090b9d"
+}

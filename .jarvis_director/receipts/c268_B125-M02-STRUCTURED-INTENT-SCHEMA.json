@@ -1,0 +1,21 @@
+{
+  "id": "B125-M02-STRUCTURED-INTENT-SCHEMA",
+  "role": "M02",
+  "title": "B125-M02-STRUCTURED-INTENT-SCHEMA",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "372bedd8a8a8ef91",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F05",
+    "F15",
+    "F23"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 268,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "268:JARVIS:B125-M02-STRUCTURED-INTENT-SCHEMA"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M05-M05-MOBILE-SWITCH-SCAN-REC-89f74eaa",
+  "role": "M05",
+  "title": "[V27] Mobile switch-control reconnect scan resume and rollback gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "74bdc07ccba1c76db9aaf54e8b0a739774e9fb0d",
+  "verify_proof_sha": "3aada3afff973d4e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F14"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-M05-M05-MOBILE-SWITCH-SCAN-REC-89f74eaa"
+}

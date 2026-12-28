@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-G-M05-CONVERSATION-HANDLER-RESPONSE-MEDIA-FIXTURE",
+  "role": "M05",
+  "title": "Rendu du type de réponse et de la longueur dans un client de conversation",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "41b8a23350419f5a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19",
+    "F24"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M05-CONVERSATION-HANDLER-RESPONSE-MEDIA-FIXTURE"
+}

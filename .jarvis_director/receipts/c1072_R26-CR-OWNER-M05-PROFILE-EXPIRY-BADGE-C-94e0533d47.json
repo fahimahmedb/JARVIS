@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-OWNER-M05-PROFILE-EXPIRY-BADGE-C-94e0533d47",
+  "role": "M05",
+  "title": "[RECOVERY_CODE_REPAIR] Mobile profile expiry badge from authoritative epoch and explicit current wall time",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f86ec3e04587dffe78a0f3fa514a966c2246f84a",
+  "verify_proof_sha": "b12f66782482669c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19",
+    "F24"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-OWNER-M05-PROFILE-EXPIRY-BADGE-C-94e0533d47"
+}

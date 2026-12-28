@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-F19-ALERT-GATE-INTEGRATION-5f06a01f",
+  "role": "M02",
+  "title": "[V27] Gate F19 actionable alerts through correction verification and abstention",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "13a1e9220e378a8603512f3467d020c48969b8b0",
+  "verify_proof_sha": "196831a97eefa624",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-F19-ALERT-GATE-INTEGRATION-5f06a01f"
+}

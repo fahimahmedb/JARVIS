@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-LAB-F12-M04-CIVIL-ALLOCATION-RES-334296cb83",
+  "role": "M04",
+  "title": "[RECOVERY_CODE_REPAIR] LAB-F12-M04-CIVIL-ALLOCATION-RESIDUAL",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "012abb338ca5466b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F12"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:R26-CR-LAB-F12-M04-CIVIL-ALLOCATION-RES-334296cb83"
+}

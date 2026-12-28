@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M01-ROLLBACK-GUARD-HEALTH-TELE-e16879ac",
+  "role": "M01",
+  "title": "[V27] Rollback-safe drop-in guard and adversarial health telemetry handling",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "277564cfbe207a859a764569cada801d27aa5406",
+  "verify_proof_sha": "f545494f3ba9704b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06",
+    "F07"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-ROLLBACK-GUARD-HEALTH-TELE-e16879ac"
+}

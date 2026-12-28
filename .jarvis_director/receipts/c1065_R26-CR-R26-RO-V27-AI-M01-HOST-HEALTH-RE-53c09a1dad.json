@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-R26-RO-V27-AI-M01-HOST-HEALTH-RE-53c09a1dad",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_RECIPE_ONLY] [V27] Integrate host health telemetry with systemd dropin guard and release readiness",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e8848257fa045a577bd9311d6f9997c395abd8d6",
+  "verify_proof_sha": "544c30afec28dff5",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:R26-CR-R26-RO-V27-AI-M01-HOST-HEALTH-RE-53c09a1dad"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-REFUSAL-CALIBRATION-TH-a1b3a7e8",
+  "role": "M02",
+  "title": "[V27] Refusal calibration threshold boundary with unknown reason-code fail-closed gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "25f9625b10e746f0",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F06"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M02-M02-REFUSAL-CALIBRATION-TH-a1b3a7e8"
+}

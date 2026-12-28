@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-INTENT-SCHEMA-BOUNDARY-GUA-4812ec17",
+  "role": "M02",
+  "title": "[V27] Structured intent schema boundary and adversarial input guard",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "86334119943a781d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-INTENT-SCHEMA-BOUNDARY-GUA-4812ec17"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M05-M05-FINISH-EVIDENCE-PACK-83248619",
+  "role": "M05",
+  "title": "[V27] Finish M05 evidence pack for F05-F07 qualification",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a24cbda99e6630961c92be3c2c9d99b15deb01c3",
+  "verify_proof_sha": "4fd7a1793eafc5fa",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06",
+    "F07"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M05-M05-FINISH-EVIDENCE-PACK-83248619"
+}

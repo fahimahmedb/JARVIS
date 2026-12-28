@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M03-M03-CONV-SCHEMA-BOUND-7f8347062a",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Conversation schema-boundary rejection with idempotent restart retry",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "81e56cb4a0d6ee7350c29c3320f70d988b6b9229",
+  "verify_proof_sha": "a8891e2e11dc2168",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F07"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M03-M03-CONV-SCHEMA-BOUND-7f8347062a"
+}

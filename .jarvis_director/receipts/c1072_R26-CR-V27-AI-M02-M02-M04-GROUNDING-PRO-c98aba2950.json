@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M02-M02-M04-GROUNDING-PRO-c98aba2950",
+  "role": "M02",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M02 to M04 grounding provenance conflict quarantine",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "496f5e9f91a50e1f67003e75428ae5a32857fb45",
+  "verify_proof_sha": "93ae571e0cbf6cc7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M02-M02-M04-GROUNDING-PRO-c98aba2950"
+}

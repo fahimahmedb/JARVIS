@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M01-DROPIN-GUARD-ROLLBACK-862562045e",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Verify drop-in guard rollback and adversarial failure recovery",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "b3338fd721d9bceb",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:R26-CR-V27-AI-M01-DROPIN-GUARD-ROLLBACK-862562045e"
+}

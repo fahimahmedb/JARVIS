@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M05-M03-M05-COCKPIT-ABSTENTION-67469161",
+  "role": "M05",
+  "title": "[V27] M03->M05 cockpit abstention restart idempotency and schema boundary",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9bb5061f6139eb288ee5fd8375721b2bc0889e76",
+  "verify_proof_sha": "22e5433b223e9eee",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1071,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1071:JARVIS:V27-AI-M05-M03-M05-COCKPIT-ABSTENTION-67469161"
+}

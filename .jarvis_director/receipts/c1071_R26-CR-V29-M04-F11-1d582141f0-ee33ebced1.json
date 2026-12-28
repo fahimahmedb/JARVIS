@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V29-M04-F11-1d582141f0-ee33ebced1",
+  "role": "M04",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Document input through broker and receipt, reject unproven provenance",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "b6b3cc3e09423821",
+  "maturity": "Construit",
+  "target_functions": [
+    "F11"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1071,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1071:JARVIS:R26-CR-V29-M04-F11-1d582141f0-ee33ebced1"
+}

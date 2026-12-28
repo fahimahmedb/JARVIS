@@ -1,0 +1,20 @@
+{
+  "id": "V28-W1-M04-TOOL-BROKER",
+  "role": "M04",
+  "title": "[V27] [W1] M04: url canonicalizer ssrf guard",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "34ef30c5c74d94d6529237a3c7df6ee0cec8e8bb",
+  "verify_proof_sha": "1cbd4efa04dfa22a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F06",
+    "F07",
+    "F15"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 2,
+  "cycle": 1011,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1011:JARVIS:V28-W1-M04-TOOL-BROKER"
+}

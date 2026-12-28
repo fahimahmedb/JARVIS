@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-R26-CR-V27-AI-M02-M02-M04-REVISI-b153d8b9a5",
+  "role": "M02",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] [V27] M02-M04 revision-pinned citation replay with stale-source abstention",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "c621779ae2d5f4a2254bb8020945f933988ce291",
+  "verify_proof_sha": "d027479ab13be3e8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-R26-CR-V27-AI-M02-M02-M04-REVISI-b153d8b9a5"
+}

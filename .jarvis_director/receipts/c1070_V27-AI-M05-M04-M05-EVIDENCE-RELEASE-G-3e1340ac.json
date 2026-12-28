@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M05-M04-M05-EVIDENCE-RELEASE-G-3e1340ac",
+  "role": "M05",
+  "title": "[V27] M04 M05 evidence bundle to M01 release gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "72670a41d23f9016",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F11",
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1070,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1070:JARVIS:V27-AI-M05-M04-M05-EVIDENCE-RELEASE-G-3e1340ac"
+}

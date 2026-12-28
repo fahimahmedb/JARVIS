@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-F01-GAP-PROBE-3bc95770",
+  "role": "M01",
+  "title": "[V27] Probe F01 roadmap gap with bounded evidence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "d150f27c59c5c27e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-F01-GAP-PROBE-3bc95770"
+}

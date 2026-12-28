@@ -1,3 +1,5 @@
+import contextlib
+import sys
 import tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -28,3 +30,8 @@ class Probe(unittest.TestCase):
             self.assertEqual(run.call_count, 1)
         (report,) = (self.home.parent / "probe-runs").glob("*.json")
         self.assertIn("incomplete", report.read_text())
+
+
+if __name__ == "__main__":
+    with contextlib.redirect_stderr(sys.stdout):
+        unittest.main()

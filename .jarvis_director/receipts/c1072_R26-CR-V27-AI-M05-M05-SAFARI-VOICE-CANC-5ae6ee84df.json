@@ -1,0 +1,20 @@
+{
+  "id": "R26-CR-V27-AI-M05-M05-SAFARI-VOICE-CANC-5ae6ee84df",
+  "role": "M05",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M05 Safari iPhone voice cancel focus announce",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70af95c90335afa7f03ec0bb98b6d20163e06e5e",
+  "verify_proof_sha": "40017033141b5f7a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M05-M05-SAFARI-VOICE-CANC-5ae6ee84df"
+}

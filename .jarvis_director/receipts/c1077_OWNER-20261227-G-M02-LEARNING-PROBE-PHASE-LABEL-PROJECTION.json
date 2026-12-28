@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-G-M02-LEARNING-PROBE-PHASE-LABEL-PROJECTION",
+  "role": "M02",
+  "title": "Projection des étapes de sonde de compétence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "a657409750b052db",
+  "maturity": "Construit",
+  "target_functions": [
+    "F29",
+    "F18"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1077,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1077:JARVIS:OWNER-20261227-G-M02-LEARNING-PROBE-PHASE-LABEL-PROJECTION"
+}

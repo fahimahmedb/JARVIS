@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-H-M02-EVALUATION-CANDIDATE-TIE-EXPLANATION",
+  "role": "M02",
+  "title": "Rapport d'ex aequo entre score candidat et baseline",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "a394c994fa38f847",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F29"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M02-EVALUATION-CANDIDATE-TIE-EXPLANATION"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-JUDGMENT-ABSTENTION-PI-41731817",
+  "role": "M02",
+  "title": "[V27] Compose judgment gate with abstention rubric and correction verifier",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "527acf6262726463641c7149b698bf893e519408",
+  "verify_proof_sha": "f8d20f399782370e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-M02-JUDGMENT-ABSTENTION-PI-41731817"
+}

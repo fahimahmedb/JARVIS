@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-H-M05-CONVERSATION-HOST-DISPLAY-VS-SOURCE",
+  "role": "M05",
+  "title": "Diagnostic de provenance du libellé d'hôte affiché dans le client",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "5fddc1fbe80e918c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19",
+    "F24"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M05-CONVERSATION-HOST-DISPLAY-VS-SOURCE"
+}

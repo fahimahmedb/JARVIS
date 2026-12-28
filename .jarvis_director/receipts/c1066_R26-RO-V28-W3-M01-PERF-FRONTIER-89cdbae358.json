@@ -1,0 +1,19 @@
+{
+  "id": "R26-RO-V28-W3-M01-PERF-FRONTIER-89cdbae358",
+  "role": "M01",
+  "title": "[RECOVERY_RECIPE_ONLY] [V27] [W3] M01: batch concurrency rung advisor",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9fae8d2261bfb10d469ac0c897d2d8143c05caa0",
+  "verify_proof_sha": "1be7708e1012a12a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F25"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1066,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1066:JARVIS:R26-RO-V28-W3-M01-PERF-FRONTIER-89cdbae358"
+}

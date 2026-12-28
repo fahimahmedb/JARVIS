@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-V28-M02-CORRECTION-RECALL-5ae60dc1",
+  "role": "M02",
+  "title": "[V27] External correction verifier with scoped memory recall integration",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9187b4693b97c2dd921e7cfee92d95c3524cc757",
+  "verify_proof_sha": "917dbbe3891b2f74",
+  "maturity": "Construit",
+  "target_functions": [
+    "F08",
+    "F11"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-V28-M02-CORRECTION-RECALL-5ae60dc1"
+}

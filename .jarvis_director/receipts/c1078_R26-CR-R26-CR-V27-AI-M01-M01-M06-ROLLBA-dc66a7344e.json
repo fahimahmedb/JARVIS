@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-R26-CR-V27-AI-M01-M01-M06-ROLLBA-dc66a7344e",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] [V27] M01 to M06 rollback evidence retention and restart idempotency gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a062e05f01fe7fd8fdd9741088653e04a0cc113e",
+  "verify_proof_sha": "9a5b8ec9d1c43fca",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F07"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-R26-CR-V27-AI-M01-M01-M06-ROLLBA-dc66a7344e"
+}

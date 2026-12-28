@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M01-M01-M06-ACTIVATION-DE-bc726418cb",
+  "role": "M01",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M01 to M06 activation-denial rollback with retained evidence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "135e08282f4685fcb7bacf665febf080798d5222",
+  "verify_proof_sha": "f839830998bf4012",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M01-M01-M06-ACTIVATION-DE-bc726418cb"
+}

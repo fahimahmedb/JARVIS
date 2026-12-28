@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-INTEGRATE-CONTEXT-HEALTH-R-6b96728a",
+  "role": "M01",
+  "title": "[V27] Integrate context health release readiness with systemd dropin guard and release inventory",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "127728f6efa631d7d2988340688de92f6722bc10",
+  "verify_proof_sha": "deff73b79cecd81d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-INTEGRATE-CONTEXT-HEALTH-R-6b96728a"
+}

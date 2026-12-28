@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M04-F11-DOC-MANIFEST-SCHEMA-BO-bb1414c3",
+  "role": "M04",
+  "title": "[V27] F11 document manifest schema boundary and negative render audit",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "13a1e9220e378a8603512f3467d020c48969b8b0",
+  "verify_proof_sha": "97e7595e26047526",
+  "maturity": "Construit",
+  "target_functions": [
+    "F11"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M04-F11-DOC-MANIFEST-SCHEMA-BO-bb1414c3"
+}

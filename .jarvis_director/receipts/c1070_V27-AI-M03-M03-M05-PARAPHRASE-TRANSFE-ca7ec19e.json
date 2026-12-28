@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-M05-PARAPHRASE-TRANSFE-ca7ec19e",
+  "role": "M03",
+  "title": "[V27] M03->M05 paraphrase transfer cockpit regression: chat.py caller vs projection mismatch",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "ec4dc2f0de166e947fa93f5b860f08a22c2dc425",
+  "verify_proof_sha": "fafd1c9f796a113f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F05"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1070,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1070:JARVIS:V27-AI-M03-M03-M05-PARAPHRASE-TRANSFE-ca7ec19e"
+}

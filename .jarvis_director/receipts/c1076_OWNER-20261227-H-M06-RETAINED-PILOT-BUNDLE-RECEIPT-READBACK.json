@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-H-M06-RETAINED-PILOT-BUNDLE-RECEIPT-READBACK",
+  "role": "M06",
+  "title": "Rapport de parité du reçu attendu d'un paquet de pilote retenu",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "f3ab9e9ba721136d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F24",
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M06-RETAINED-PILOT-BUNDLE-RECEIPT-READBACK"
+}

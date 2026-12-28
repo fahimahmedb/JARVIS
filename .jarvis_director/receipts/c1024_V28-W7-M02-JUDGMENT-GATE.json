@@ -1,0 +1,19 @@
+{
+  "id": "V28-W7-M02-JUDGMENT-GATE",
+  "role": "M02",
+  "title": "[V27] [W7] M02: claim provenance graph builder",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "523400ffe4099802460a4118a1c3bcd0b4008d3a",
+  "verify_proof_sha": "7b35407866d19e3d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F29"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1024,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1024:JARVIS:V28-W7-M02-JUDGMENT-GATE"
+}

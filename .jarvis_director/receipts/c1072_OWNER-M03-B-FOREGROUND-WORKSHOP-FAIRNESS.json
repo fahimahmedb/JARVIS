@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-M03-B-FOREGROUND-WORKSHOP-FAIRNESS",
+  "role": "M03",
+  "title": "OWNER-M03-B-FOREGROUND-WORKSHOP-FAIRNESS",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "b75b7a14e51bb61c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F27"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-M03-B-FOREGROUND-WORKSHOP-FAIRNESS"
+}

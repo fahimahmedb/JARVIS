@@ -150,7 +150,10 @@ def periodic(home):
                         check=True,
                         env=dict(
                             PATH="/usr/bin:/bin",
-                            PYTHONPATH=os.environ["PYTHONPATH"],
+                            # Direct deterministic runs need no shell-specific
+                            # PYTHONPATH; the child script's own directory is
+                            # already importable by Python.
+                            PYTHONPATH=os.environ.get("PYTHONPATH", ""),
                             JARVIS_HOME=d,
                         ),
                     )

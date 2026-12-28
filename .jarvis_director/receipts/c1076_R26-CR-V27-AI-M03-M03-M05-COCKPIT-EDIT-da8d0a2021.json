@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M03-M03-M05-COCKPIT-EDIT-da8d0a2021",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Conversation-to-cockpit edit replay quarantine",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "13b57a89a491008fd8c6f7870f0bf7829efcd2f7",
+  "verify_proof_sha": "31a1e74f63328b58",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F05"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:R26-CR-V27-AI-M03-M03-M05-COCKPIT-EDIT-da8d0a2021"
+}

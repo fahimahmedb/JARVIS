@@ -1,0 +1,21 @@
+{
+  "id": "V27-AI-M01-HEALTH-FAILURE-RECOVERY-BA-b677b595",
+  "role": "M01",
+  "title": "[V27] Harden context health failure handling and restart recovery",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "bf6f4b7c921eda80cb8d95b9dce6eaed9e5898dc",
+  "verify_proof_sha": "69b72c0da7242c4e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F08",
+    "F09",
+    "F10",
+    "F11"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-HEALTH-FAILURE-RECOVERY-BA-b677b595"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M04-GROUNDED-BRIEF-JUDGMENT-BU-b9e6f8a6",
+  "role": "M04",
+  "title": "[V27] Integrate grounded multitool brief with judgment gate and context budget",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e8848257fa045a577bd9311d6f9997c395abd8d6",
+  "verify_proof_sha": "c7ada016b45f11ff",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F05"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M04-GROUNDED-BRIEF-JUDGMENT-BU-b9e6f8a6"
+}

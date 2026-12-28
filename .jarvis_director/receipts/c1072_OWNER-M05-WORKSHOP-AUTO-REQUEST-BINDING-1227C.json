@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-M05-WORKSHOP-AUTO-REQUEST-BINDING-1227C",
+  "role": "M05",
+  "title": "Atelier automatic-activation consent pinned to exact trial request",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f86ec3e04587dffe78a0f3fa514a966c2246f84a",
+  "verify_proof_sha": "abdeda9f022fd2ac",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19",
+    "F25"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:OWNER-M05-WORKSHOP-AUTO-REQUEST-BINDING-1227C"
+}

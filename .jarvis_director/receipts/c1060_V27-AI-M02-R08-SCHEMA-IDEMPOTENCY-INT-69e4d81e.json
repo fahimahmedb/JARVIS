@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M02-R08-SCHEMA-IDEMPOTENCY-INT-69e4d81e",
+  "role": "M02",
+  "title": "[V27] Schema boundary and idempotency guards for intent and freshness",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9187b4693b97c2dd921e7cfee92d95c3524cc757",
+  "verify_proof_sha": "dc0266fdf477fb5c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M02-R08-SCHEMA-IDEMPOTENCY-INT-69e4d81e"
+}

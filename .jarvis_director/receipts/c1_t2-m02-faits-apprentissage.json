@@ -1,0 +1,71 @@
+{
+  "id": "t2-m02-faits-apprentissage",
+  "accepted": true,
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "role": "M02/M04",
+  "title": "Raccorder vérification des faits et apprentissage",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_steps": [
+    [
+      "python3",
+      "deploy/conversation/test_workshop.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "python3",
+      "deploy/conversation/test_learning_probe.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "python3",
+      "deploy/conversation/test_cold_restore_citations.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "git",
+      "diff",
+      "--check"
+    ]
+  ],
+  "verify_proof_sha": "4482c9b5933a45fc",
+  "maturity": "Raccordé",
+  "target_functions": [
+    "F03",
+    "F10",
+    "F16",
+    "F17",
+    "F29"
+  ],
+  "changed_files": [
+    "deploy/conversation/chat.py",
+    "deploy/conversation/learning.py",
+    "deploy/conversation/learning_probe.py",
+    "deploy/conversation/skill_ops.py",
+    "deploy/conversation/test_cold_restore_citations.py",
+    "deploy/conversation/test_learning_probe.py",
+    "deploy/conversation/test_workshop.py",
+    "deploy/conversation/workshop.py"
+  ],
+  "untracked_files": [
+    "deploy/conversation/local_persistence.py"
+  ],
+  "recette": {
+    "verdict": "QUALIFIED",
+    "wiring_done": "learning.verified_packet (M02) recompte les faits P0 archives depuis le tour natif (recu canonique, messages natifs via verify_turn_continuity, extraits sources rehashes, re-verification independante verify_synthesis, modele/SHA/P0 receipt controles) et l'Atelier (M04) les consomme : parametre learn_from valide, table trial_learning, paquet recalculre et inscrit au rapport en staging, revalide avec db sur chaque promotion (promote, post-activation, skill_ops, resolve) avec rollback sur alteration, statut terminal 'unknown' sur echec d'apprentissage, garde NATIVE_PERSISTENCE dans chat.serve avec replique fixture local_persistence.py",
+    "anomalies_fixed": [],
+    "anomalies_remaining": [
+      "Les preuves s'executent sur la persistance fixture local_persistence.py (arbre Hermes epingle absent du checkout, NATIVE_PERSISTENCE=False) ; la qualification du raccord sur la persistance Hermes native reste hors perimetre de ce lot (production bloquee par need() dans serve())",
+      "Entree canon ETAT.md du lot absente du DIFF_COMPLETE.patch (enregistrement resultat/SHA/limites a realiser separatement)"
+    ],
+    "summary": "Raccord faits verifies -> apprentissage reellement execute et reproducible : les 4 commandes de VERIFY_PROOF.txt rejouees a l'identique (13+2+1 tests OK, 8 mutations -> UNKNOWN, git diff --check propre), zero regression (anciens tests sur nouveau code rc=0, aucune assertion retiree, suite conversation et rehearse_learning/release_checks OK) et 33 cas limites independants (epochs, tid, tour non-mission, archive non canonique, temoins malformes/hors bornes, commit/doc/p0_status altres, learn_from, lien coherent, verify sans db) tous rejetes ou conformes."
+  },
+  "qualification_tier": "PAID_PRO",
+  "rounds": 8,
+  "spend_usd": 4.968571,
+  "cycle": 1,
+  "published_at": "2026-12-25T14:50:15.485051+00:00"
+}

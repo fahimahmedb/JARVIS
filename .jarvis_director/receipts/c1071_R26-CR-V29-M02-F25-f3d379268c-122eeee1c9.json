@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V29-M02-F25-f3d379268c-122eeee1c9",
+  "role": "M02",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Correct an answer, verify it, then reject a conflicting second correction",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "7acb1883528b783b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1071,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1071:JARVIS:R26-CR-V29-M02-F25-f3d379268c-122eeee1c9"
+}

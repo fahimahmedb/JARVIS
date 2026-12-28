@@ -1,6 +1,7 @@
 """Contract tests with synthetic model outputs. No live credentials or inference."""
 
 import contextlib
+import copy
 import json
 from pathlib import Path
 import secrets
@@ -122,6 +123,87 @@ class Workshop(unittest.TestCase):
             self.assertIsNone(workshop.resolve(db, 1, "/jalon M05", self.docs))
         self.assertEqual(self.status()["status"], "rolled_back")
 
+    def test_learning_requires_verified_source(self):
+        self.request.update(auto=False, learn_from="a" * 32)
+        with patch.object(
+            workshop.learning,
+            "verified_packet",
+            side_effect=workshop.learning.Unknown("UNKNOWN_NO_VERIFIED_FACT"),
+        ):
+            self.start()
+        self.assertEqual(self.status()["status"], "unknown")
+        self.assertEqual(self.status()["reason"], "UNKNOWN_NO_VERIFIED_FACT")
+        with self.assertRaises(workshop.Blocked):
+            self.decide("publish")
+
+    def test_learning_tamper_before_after_promotion_and_recovery(self):
+        self.request.update(auto=False, learn_from="a" * 32)
+        packet = {
+            "source_turn": "a" * 32,
+            "verdict": "SOURCE_EXCERPTS_MATCHED",
+            "project_truth": "UNKNOWN",
+            "claims": [
+                {
+                    "text": "Fait exact cité.",
+                    "witnesses": [
+                        {
+                            "source_number": 1,
+                            "line": 4,
+                            "start_byte": 20,
+                            "end_byte": 36,
+                            "path": "ETAT.md",
+                            "commit": "b" * 40,
+                        }
+                    ],
+                }
+            ],
+            "citations": [{"number": 1, "name": "ETAT.md@rev", "sha256": "c" * 64}],
+        }
+        with patch.object(
+            workshop.learning, "verified_packet", return_value=packet
+        ) as verified:
+            self.start()
+            self.assertEqual(self.status()["report"]["learning"], packet)
+            with chat.tx() as db:
+                original = db.execute(
+                    "SELECT report FROM trials WHERE id=?", (self.request["id"],)
+                ).fetchone()[0]
+                changed = copy.deepcopy(json.loads(original))
+                changed["learning"]["claims"][0]["text"] = "Fait non sourcé."
+                db.execute(
+                    "UPDATE trials SET report=? WHERE id=?",
+                    (json.dumps(changed), self.request["id"]),
+                )
+            with self.assertRaises(workshop.Blocked):
+                self.decide("publish")
+            with chat.tx() as db:
+                db.execute(
+                    "UPDATE trials SET report=? WHERE id=?",
+                    (original, self.request["id"]),
+                )
+            self.decide("publish")
+            self.assertEqual(self.status()["status"], "live")
+
+            # The read-only operator integrity check must revalidate the same
+            # archived learning packet as promotion and native consumption.
+            import skill_ops
+
+            self.assertEqual(
+                skill_ops.operate(chat.HOME)["versions"],
+                {"bilan": self.request["id"]},
+            )
+
+            # A restart does not turn a previously checked packet into proof.
+            chat.recover()
+            altered = copy.deepcopy(packet)
+            altered["claims"][0]["witnesses"][0]["line"] = 99
+            verified.return_value = altered
+            with self.assertRaises(workshop.Blocked):
+                skill_ops.operate(chat.HOME)
+            with chat.tx() as db:
+                self.assertIsNone(workshop.resolve(db, 1, "/jalon M05", self.docs))
+            self.assertEqual(self.status()["status"], "rolled_back")
+
     def test_recover(self):
         with chat.tx() as db:
             workshop.request(db, 1, self.request)
@@ -160,3 +242,8 @@ class Workshop(unittest.TestCase):
         for _ in range(2):
             self.assertEqual(skill_ops.operate(chat.HOME, key), {"withdrawn": key})
         self.assertEqual(skill_ops.operate(chat.HOME)["versions"], {})
+
+
+if __name__ == "__main__":
+    with contextlib.redirect_stderr(sys.stdout):
+        unittest.main()

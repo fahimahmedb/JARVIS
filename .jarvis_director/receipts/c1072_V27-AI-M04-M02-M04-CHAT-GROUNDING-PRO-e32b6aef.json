@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M04-M02-M04-CHAT-GROUNDING-PRO-e32b6aef",
+  "role": "M04",
+  "title": "[V27] Bind M02 chat grounding decision to M04 provenance receipt",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "58c913fd3202fba9187f3d0bd74521bf469a8917",
+  "verify_proof_sha": "57694fae87b9c697",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M04-M02-M04-CHAT-GROUNDING-PRO-e32b6aef"
+}

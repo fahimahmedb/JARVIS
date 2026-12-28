@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M05-M05-M06-MOBILE-KEYBOARD-FO-c78f6365",
+  "role": "M05",
+  "title": "[V27] M05->M06 mobile keyboard focus escape and confirm cancellation journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1c498bece1ac16b2dda87b5b2e2129d40b1a3834",
+  "verify_proof_sha": "74a135fa71bf180b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-M05-M05-M06-MOBILE-KEYBOARD-FO-c78f6365"
+}

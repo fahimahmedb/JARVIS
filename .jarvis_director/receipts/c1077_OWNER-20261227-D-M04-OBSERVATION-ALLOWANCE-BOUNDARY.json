@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-D-M04-OBSERVATION-ALLOWANCE-BOUNDARY",
+  "role": "M04",
+  "title": "Projection de la quantité planifiée d'observations",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70ea63553e596b8b684aa68582c129e41ea12b55",
+  "verify_proof_sha": "a23f2b626c4b5289",
+  "maturity": "Construit",
+  "target_functions": [
+    "F10",
+    "F15"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1077,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1077:JARVIS:OWNER-20261227-D-M04-OBSERVATION-ALLOWANCE-BOUNDARY"
+}

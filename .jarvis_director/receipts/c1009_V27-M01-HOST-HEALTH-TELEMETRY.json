@@ -1,0 +1,19 @@
+{
+  "id": "V27-M01-HOST-HEALTH-TELEMETRY",
+  "role": "M01",
+  "title": "[V27] Collecteur sante hote Oracle ARM honnete (RAM, load, cgroup, restarts)",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "e609de04535c4a24be0ac11f9213a273b924b24b",
+  "verify_proof_sha": "82f8f550cec59f2d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1009,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1009:JARVIS:V27-M01-HOST-HEALTH-TELEMETRY"
+}

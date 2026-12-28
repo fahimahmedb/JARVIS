@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-E-bd4464cf8c",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M03-M04 scoped tool epoch rollover resume gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70ea63553e596b8b684aa68582c129e41ea12b55",
+  "verify_proof_sha": "30050d1da0aab79b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-E-bd4464cf8c"
+}

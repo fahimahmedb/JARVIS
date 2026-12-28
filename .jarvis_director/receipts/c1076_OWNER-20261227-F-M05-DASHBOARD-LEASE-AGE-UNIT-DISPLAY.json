@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-F-M05-DASHBOARD-LEASE-AGE-UNIT-DISPLAY",
+  "role": "M05",
+  "title": "Affichage de l'ancienneté d'une réservation dans le cockpit",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "133d98e6594bfd62a981ecc5b4ada0ee45fe7fc6",
+  "verify_proof_sha": "7699d1eb25dad269",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19",
+    "F20"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-F-M05-DASHBOARD-LEASE-AGE-UNIT-DISPLAY"
+}

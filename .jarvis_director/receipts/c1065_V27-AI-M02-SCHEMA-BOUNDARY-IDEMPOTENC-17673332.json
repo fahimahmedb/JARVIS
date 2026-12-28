@@ -1,0 +1,20 @@
+{
+  "id": "V27-AI-M02-SCHEMA-BOUNDARY-IDEMPOTENC-17673332",
+  "role": "M02",
+  "title": "[V27] Schema boundary and idempotent replay audit for malformed inputs",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "2baf9e5a357b8f7f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F12",
+    "F13",
+    "F14"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-SCHEMA-BOUNDARY-IDEMPOTENC-17673332"
+}

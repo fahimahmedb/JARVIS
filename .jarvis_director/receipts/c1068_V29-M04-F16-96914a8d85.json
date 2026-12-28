@@ -1,0 +1,18 @@
+{
+  "id": "V29-M04-F16-96914a8d85",
+  "role": "M04",
+  "title": "[V27] Grounded brief from a fresh source, quarantine a stale citation",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "2ad3069bc06cbe4f0ac901ec3799c3d3dd141e18",
+  "verify_proof_sha": "dc792f1de333a033",
+  "maturity": "Construit",
+  "target_functions": [
+    "F16"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1068,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1068:JARVIS:V29-M04-F16-96914a8d85"
+}

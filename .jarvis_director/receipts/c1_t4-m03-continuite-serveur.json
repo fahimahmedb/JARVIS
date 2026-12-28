@@ -1,0 +1,80 @@
+{
+  "id": "t4-m03-continuite-serveur",
+  "accepted": true,
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "role": "M03",
+  "title": "Fiabiliser chat et continuité sans double traitement",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_steps": [
+    [
+      "python3",
+      "deploy/conversation/test_chat.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "python3",
+      "deploy/conversation/test_request_continuity.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "python3",
+      "deploy/conversation/test_cold_restore_continuity.py",
+      "-v",
+      "--failfast"
+    ],
+    [
+      "node",
+      "--test",
+      "tests/mobile_readback_ui.cjs"
+    ],
+    [
+      "git",
+      "diff",
+      "--check"
+    ]
+  ],
+  "verify_proof_sha": "1d92b8ee0fb13657",
+  "maturity": "Raccordé",
+  "target_functions": [
+    "F02",
+    "F25"
+  ],
+  "changed_files": [
+    "deploy/conversation/chat.py",
+    "deploy/conversation/test_request_continuity.py"
+  ],
+  "untracked_files": [
+    "VERIFY_PROOF.txt",
+    "deploy/conversation/persistence/__init__.py",
+    "deploy/conversation/persistence/conversation/__init__.py",
+    "deploy/conversation/persistence/conversation/messages.py",
+    "deploy/conversation/persistence/conversation/sessions.py",
+    "deploy/conversation/persistence/conversation/store.py",
+    "deploy/conversation/persistence_assembly.py"
+  ],
+  "recette": {
+    "verdict": "QUALIFIED",
+    "wiring_done": "La chaîne submit → control.db → process/recover → NativeStore SQLite state.db est correctement raccordée : les renvois identiques retrouvent le tour durable sans nouvelle admission, la reprise avant premier effet est bornée, et les messages natifs sont uniques et relus dans leur ordre persistant. Les blobs livrés correspondent exactement au patch. Réexécution indépendante sur copie isolée : 11/11 tests chat, 23/23 continuité, 1/1 restauration à froid et 5/5 tests Node, auxquels s'ajoutent 9/9 tests P0 et 1/1 restauration des citations, tous au code retour 0.",
+    "anomalies_fixed": [
+      "Le renvoi après accusé perdu ne réévalue plus les droits ou l'admission et ne crée ni second tour, ni seconde mission, ni second appel au modèle.",
+      "Un tour non mission interrompu avant toute tentative est réadmis une fois ; les missions ou effets déjà éventuellement engagés restent UNKNOWN/quarantainés sans rejeu.",
+      "Les ajouts SQLite concurrents ou rejoués sont liés à un seul message par verrou maintenu durant toute la transaction et par contrainte d'unicité.",
+      "La pagination des transcriptions applique ORDER BY id avant LIMIT.",
+      "Les chaînes commençant par le préfixe JSON réservé sont échappées puis restituées comme chaînes, sans décodage structuré forgé.",
+      "Les tests existants sont conservés sans assertion affaiblie ; les nouvelles concurrences et frontières de crash sont couvertes."
+    ],
+    "anomalies_remaining": [
+      "Le bloc test_request_continuity.py du VERIFY_PROOF.txt externe est incomplet : il indique rc=0 mais omet les noms et le bilan Ran 23/OK. La preuve intégrée complète et surtout la réexécution indépendante 23/23 lèvent cette incertitude sans corriger le fichier externe.",
+      "La qualification est limitée au périmètre DEV avec SQLite réel, profils temporaires et fournisseur simulé ; elle ne constitue pas une qualification Oracle/Qwen, une endurance ou une activation en production."
+    ],
+    "summary": "Lot qualifié dans son périmètre DEV, sans régression, affaiblissement de tests, anomalie fonctionnelle résiduelle ou double traitement démontré."
+  },
+  "qualification_tier": "PAID_PRO",
+  "rounds": 5,
+  "spend_usd": 4.694222,
+  "cycle": 1,
+  "published_at": "2026-12-25T15:42:33.999212+00:00"
+}

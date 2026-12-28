@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-F-M04-BUNDLE-ADMISSION-OWNER-THREAD-SUMMARY",
+  "role": "M04",
+  "title": "Rapport de liaison au thread propriétaire pour une admission documentaire",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "133d98e6594bfd62a981ecc5b4ada0ee45fe7fc6",
+  "verify_proof_sha": "6e8e55b7070d2284",
+  "maturity": "Construit",
+  "target_functions": [
+    "F07",
+    "F10",
+    "F15"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-F-M04-BUNDLE-ADMISSION-OWNER-THREAD-SUMMARY"
+}

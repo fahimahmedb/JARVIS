@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-F25-OBS-CALIBRATION-BASELI-365f4cb2",
+  "role": "M02",
+  "title": "[V27] F25 observability evidence calibration baseline",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "6b9fa7bf04d6121a093a9f0106e4ebe4adcc097f",
+  "verify_proof_sha": "7b2d864e56f1ea2b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F25"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M02-F25-OBS-CALIBRATION-BASELI-365f4cb2"
+}

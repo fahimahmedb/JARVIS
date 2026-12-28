@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M02-M02-REFUSAL-CALIBRATI-a2d7842ad2",
+  "role": "M02",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M02 calibrated refusal transfer gate for M06 journey",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "65b1d89eb0d02989f83511be0ce30db12a26981f",
+  "verify_proof_sha": "aba454dd6d810097",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M02-M02-REFUSAL-CALIBRATI-a2d7842ad2"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-G-M03-AUTHORIZED-SCHEDULE-SELECTED-ROW-PROJECTION",
+  "role": "M03",
+  "title": "Projection de l'entrée sélectionnée par l'ordonnanceur documentaire",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "294ca6b7b6f658e4",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F23",
+    "F25"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M03-AUTHORIZED-SCHEDULE-SELECTED-ROW-PROJECTION"
+}

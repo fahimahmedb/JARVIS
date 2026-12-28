@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-ABSTENTION-VERIFIER-FR-739abf4b",
+  "role": "M02",
+  "title": "[V27] Integrate abstention rubric with correction verifier and source freshness",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "a24cbda99e6630961c92be3c2c9d99b15deb01c3",
+  "verify_proof_sha": "b508b1459bdacfce",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M02-M02-ABSTENTION-VERIFIER-FR-739abf4b"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-M01-CONTEXT-HEALTH-RELEASE-cf647d43",
+  "role": "M01",
+  "title": "[V27] Integrate context budget, host health, and release inventory into release readiness gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "fb85cb7898c416d1",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:V27-AI-M01-M01-CONTEXT-HEALTH-RELEASE-cf647d43"
+}

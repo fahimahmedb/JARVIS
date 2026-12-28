@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-CALIBRATION-BASELINE-AUDIT-c2f6ba69",
+  "role": "M02",
+  "title": "[V27] Audit calibration baselines and abstention thresholds against held-out evidence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "dd6bbde1b957a127cc460bc6087cee92db6ee9fd",
+  "verify_proof_sha": "f63e454562300bec",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1060,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1060:JARVIS:V27-AI-M02-CALIBRATION-BASELINE-AUDIT-c2f6ba69"
+}

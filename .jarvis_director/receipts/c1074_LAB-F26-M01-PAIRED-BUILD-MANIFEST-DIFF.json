@@ -1,0 +1,18 @@
+{
+  "id": "LAB-F26-M01-PAIRED-BUILD-MANIFEST-DIFF",
+  "role": "M01",
+  "title": "LAB-F26-M01-PAIRED-BUILD-MANIFEST-DIFF",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "f133dc777404acd6ca827fddc4e7d1a28b7bf9ef",
+  "verify_proof_sha": "bd9ff64751fdc680",
+  "maturity": "Construit",
+  "target_functions": [
+    "F26"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1074,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1074:JARVIS:LAB-F26-M01-PAIRED-BUILD-MANIFEST-DIFF"
+}

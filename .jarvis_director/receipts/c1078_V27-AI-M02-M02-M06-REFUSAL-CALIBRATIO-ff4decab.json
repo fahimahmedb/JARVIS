@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-ff4decab",
+  "role": "M02",
+  "title": "[V27] M02->M06 refusal calibration focus restore gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "69751910ae98eca5aa4468d676d72bd86ebc296e",
+  "verify_proof_sha": "c86cf0bc9512450f",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-ff4decab"
+}

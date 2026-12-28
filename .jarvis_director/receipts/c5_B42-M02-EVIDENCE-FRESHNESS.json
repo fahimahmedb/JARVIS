@@ -1,0 +1,20 @@
+{
+  "id": "B42-M02-EVIDENCE-FRESHNESS",
+  "role": "M02",
+  "title": "freshness/provenance decision adapter upstream of facts (not fact aggregation)",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "61ce3728c34bafa7499c798ceb2b5c31b3e5e39d",
+  "verify_proof_sha": "a473098f84a98922",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F16",
+    "F29"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 5,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "5:JARVIS:B42-M02-EVIDENCE-FRESHNESS"
+}\n

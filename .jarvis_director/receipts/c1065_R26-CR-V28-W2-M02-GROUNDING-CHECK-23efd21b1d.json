@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V28-W2-M02-GROUNDING-CHECK-23efd21b1d",
+  "role": "M02",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] [W2] M02: erasure tombstone consistency",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "127728f6efa631d7d2988340688de92f6722bc10",
+  "verify_proof_sha": "1ea6eaef456c57db",
+  "maturity": "Construit",
+  "target_functions": [
+    "F16",
+    "F17"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1065,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1065:JARVIS:R26-CR-V28-W2-M02-GROUNDING-CHECK-23efd21b1d"
+}

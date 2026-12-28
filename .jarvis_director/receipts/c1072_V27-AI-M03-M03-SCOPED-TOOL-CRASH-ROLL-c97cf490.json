@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-SCOPED-TOOL-CRASH-ROLL-c97cf490",
+  "role": "M03",
+  "title": "[V27] Scoped tool crash-safe rollback and idempotent replay gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9500b9f33377f70e0faac951e78057fdba3bc712",
+  "verify_proof_sha": "0e94bad4e15e6734",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:V27-AI-M03-M03-SCOPED-TOOL-CRASH-ROLL-c97cf490"
+}

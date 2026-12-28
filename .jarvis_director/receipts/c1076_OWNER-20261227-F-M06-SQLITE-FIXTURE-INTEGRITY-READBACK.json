@@ -1,0 +1,20 @@
+{
+  "id": "OWNER-20261227-F-M06-SQLITE-FIXTURE-INTEGRITY-READBACK",
+  "role": "M06",
+  "title": "Reçu de vérification de groupe SQLite sur fixture multi-fichiers",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "133d98e6594bfd62a981ecc5b4ada0ee45fe7fc6",
+  "verify_proof_sha": "19841bbfd0a442fd",
+  "maturity": "Construit",
+  "target_functions": [
+    "F24",
+    "F25",
+    "F30"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-F-M06-SQLITE-FIXTURE-INTEGRITY-READBACK"
+}

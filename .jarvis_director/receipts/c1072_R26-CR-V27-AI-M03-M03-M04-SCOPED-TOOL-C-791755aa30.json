@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-C-791755aa30",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Scoped tool cancel/restart rollback continuity gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "91fc6581b4dbfa426074072b74e5a78ce92688a8",
+  "verify_proof_sha": "148ece67ad284ebb",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1072,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1072:JARVIS:R26-CR-V27-AI-M03-M03-M04-SCOPED-TOOL-C-791755aa30"
+}
