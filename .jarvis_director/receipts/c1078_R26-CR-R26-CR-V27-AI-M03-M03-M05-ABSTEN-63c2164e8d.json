@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-R26-CR-V27-AI-M03-M03-M05-ABSTEN-63c2164e8d",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] [V27] M03 abstention cockpit replay idempotency gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "5371c17106e56a2b910994cfd24c122df13344a4",
+  "verify_proof_sha": "4146eaec99ae0627",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-R26-CR-V27-AI-M03-M03-M05-ABSTEN-63c2164e8d"
+}
