@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-H-M05-DASHBOARD-LEASE-TIMESTAMP-FORMAT-ROUNDTRIP",
+  "role": "M05",
+  "title": "Affichage de l'horodatage UTC d'un événement dans le cockpit",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "a18a72d1adb4db7a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19",
+    "F20"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-H-M05-DASHBOARD-LEASE-TIMESTAMP-FORMAT-ROUNDTRIP"
+}
