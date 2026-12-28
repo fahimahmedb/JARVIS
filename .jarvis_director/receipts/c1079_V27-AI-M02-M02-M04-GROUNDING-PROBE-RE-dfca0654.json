@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-M04-GROUNDING-PROBE-RE-dfca0654",
+  "role": "M02",
+  "title": "[V27] M02 to M04 grounding probe residual refusal handoff gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "6c50199cad5c604d",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M02-M02-M04-GROUNDING-PROBE-RE-dfca0654"
+}
