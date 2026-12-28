@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-M01-M06-RELEASE-MANIFEST-D-d94c424a",
+  "role": "M01",
+  "title": "[V27] M01 release manifest numeric type to M06 review receipt digest readback gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "a1dd54ea42ee6d22",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M01-M01-M06-RELEASE-MANIFEST-D-d94c424a"
+}
