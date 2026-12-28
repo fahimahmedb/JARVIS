@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-DROPIN-GUARD-ROLLBACK-RECO-963b9f94",
+  "role": "M01",
+  "title": "[V27] Drop-in guard rollback reconcile idempotency gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "1512af5e36f82f0c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M01-DROPIN-GUARD-ROLLBACK-RECO-963b9f94"
+}
