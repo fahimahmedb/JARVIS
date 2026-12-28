@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-REFUSAL-CALIB-EXACT-CO-22d637a5",
+  "role": "M02",
+  "title": "[V27] Refusal calibration exact-count confidence boundary gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "24129e20385969ea",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M02-M02-REFUSAL-CALIB-EXACT-CO-22d637a5"
+}
