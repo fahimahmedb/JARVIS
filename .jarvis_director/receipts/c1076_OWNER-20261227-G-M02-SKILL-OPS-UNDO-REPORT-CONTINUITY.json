@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-G-M02-SKILL-OPS-UNDO-REPORT-CONTINUITY",
+  "role": "M02",
+  "title": "Rapport de continuité lors d'une opération d'annulation de compétence",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "6277b8146f20102b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F29",
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M02-SKILL-OPS-UNDO-REPORT-CONTINUITY"
+}
