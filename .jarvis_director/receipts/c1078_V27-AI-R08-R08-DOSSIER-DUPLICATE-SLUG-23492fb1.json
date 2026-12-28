@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-R08-R08-DOSSIER-DUPLICATE-SLUG-23492fb1",
+  "role": "R08",
+  "title": "[V27] R08 dossier verifier rejects duplicate slugs and malformed source refs",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "0ba38ff5e31c4af0c0f1ee8552b8b412f918a447",
+  "verify_proof_sha": "b53c8fcb5f7e1180",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-R08-R08-DOSSIER-DUPLICATE-SLUG-23492fb1"
+}
