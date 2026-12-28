@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-D-M03-MISSION-READ-LINE-WINDOW",
+  "role": "M03",
+  "title": "Fenêtre de lecture affichée d'un document Git",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70ea63553e596b8b684aa68582c129e41ea12b55",
+  "verify_proof_sha": "5fe5b41757fbe29a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F20",
+    "F16"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-D-M03-MISSION-READ-LINE-WINDOW"
+}
