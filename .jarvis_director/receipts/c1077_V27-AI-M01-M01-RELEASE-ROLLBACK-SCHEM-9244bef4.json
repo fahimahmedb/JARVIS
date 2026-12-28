@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-M01-RELEASE-ROLLBACK-SCHEM-9244bef4",
+  "role": "M01",
+  "title": "[V27] Release rollback schema and idempotent receipt gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "8b2d0037c7aa41b25968bffea88dcc9e42072eb8",
+  "verify_proof_sha": "d35a02ce161a6472",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F03"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 2,
+  "cycle": 1077,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1077:JARVIS:V27-AI-M01-M01-RELEASE-ROLLBACK-SCHEM-9244bef4"
+}
