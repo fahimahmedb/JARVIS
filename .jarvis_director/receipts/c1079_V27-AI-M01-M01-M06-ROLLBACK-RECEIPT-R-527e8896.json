@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-M01-M06-ROLLBACK-RECEIPT-R-527e8896",
+  "role": "M01",
+  "title": "[V27] Retain M01 rollback evidence through M06 receipt readback",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "d665b6f36818d949",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M01-M01-M06-ROLLBACK-RECEIPT-R-527e8896"
+}
