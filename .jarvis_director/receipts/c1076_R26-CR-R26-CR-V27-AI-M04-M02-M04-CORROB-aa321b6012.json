@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-R26-CR-V27-AI-M04-M02-M04-CORROB-aa321b6012",
+  "role": "M04",
+  "title": "[RECOVERY_CODE_REPAIR] [RECOVERY_CODE_REPAIR] [V27] M02 to M04 corroborated grounding handoff gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "13b57a89a491008fd8c6f7870f0bf7829efcd2f7",
+  "verify_proof_sha": "a44ea9a4d53885be",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F05"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:R26-CR-R26-CR-V27-AI-M04-M02-M04-CORROB-aa321b6012"
+}
