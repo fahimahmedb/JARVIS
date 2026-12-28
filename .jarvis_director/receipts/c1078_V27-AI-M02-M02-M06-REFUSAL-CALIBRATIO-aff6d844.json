@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-aff6d844",
+  "role": "M02",
+  "title": "[V27] M02 to M06 refusal calibration receipt ordering gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "5371c17106e56a2b910994cfd24c122df13344a4",
+  "verify_proof_sha": "6ec75c389b67e45a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 2,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M02-M02-M06-REFUSAL-CALIBRATIO-aff6d844"
+}
