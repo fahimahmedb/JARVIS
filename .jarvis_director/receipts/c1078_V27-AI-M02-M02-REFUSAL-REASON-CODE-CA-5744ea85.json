@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-REFUSAL-REASON-CODE-CA-5744ea85",
+  "role": "M02",
+  "title": "[V27] M02 refusal reason code calibration roundtrip handoff",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "1e529e054e52a87b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M02-M02-REFUSAL-REASON-CODE-CA-5744ea85"
+}
