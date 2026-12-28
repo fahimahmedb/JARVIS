@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M04-M04-FILE-ACCEPT-RESID-eab407c39d",
+  "role": "M04",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M04 file acceptance residual refusal receipt handoff",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1647e294d4b826f3b317417a35288d809737f060",
+  "verify_proof_sha": "02a0f309f7dc58f7",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-V27-AI-M04-M04-FILE-ACCEPT-RESID-eab407c39d"
+}
