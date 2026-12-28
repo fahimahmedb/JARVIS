@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-R08-R08-DOSSIER-VERIFIER-a9c355ec35",
+  "role": "R08",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] R08 dossier verifier enforces mission count and required shape",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "5371c17106e56a2b910994cfd24c122df13344a4",
+  "verify_proof_sha": "53c989da10a6fd4a",
+  "maturity": "Construit",
+  "target_functions": [
+    "F08"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_REINFORCEMENT_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-V27-AI-R08-R08-DOSSIER-VERIFIER-a9c355ec35"
+}
