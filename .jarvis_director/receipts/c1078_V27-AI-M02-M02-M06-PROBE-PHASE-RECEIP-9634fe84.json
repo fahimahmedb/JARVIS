@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-M06-PROBE-PHASE-RECEIP-9634fe84",
+  "role": "M02",
+  "title": "[V27] M02 probe-phase exact counts to M06 review receipt digest handoff",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1647e294d4b826f3b317417a35288d809737f060",
+  "verify_proof_sha": "b28cd735f96de085",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M02-M02-M06-PROBE-PHASE-RECEIP-9634fe84"
+}
