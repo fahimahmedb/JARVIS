@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-G-M01-CONTEXT-FIXTURE-SEED-REPRODUCIBILITY",
+  "role": "M01",
+  "title": "Générateur de fixture de contexte reproductible",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "e419f6cfe8d422be",
+  "maturity": "Construit",
+  "target_functions": [
+    "F04",
+    "F24"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M01-CONTEXT-FIXTURE-SEED-REPRODUCIBILITY"
+}
