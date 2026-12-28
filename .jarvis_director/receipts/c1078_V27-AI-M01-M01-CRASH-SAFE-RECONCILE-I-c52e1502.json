@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M01-M01-CRASH-SAFE-RECONCILE-I-c52e1502",
+  "role": "M01",
+  "title": "[V27] Crash-safe release reconcile idempotent replay boundary",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "0ba38ff5e31c4af0c0f1ee8552b8b412f918a447",
+  "verify_proof_sha": "0fc3a7f3da151bd5",
+  "maturity": "Construit",
+  "target_functions": [
+    "F01",
+    "F02"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M01-M01-CRASH-SAFE-RECONCILE-I-c52e1502"
+}
