@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-REFUSAL-CALIBRATION-AB-48421b3a",
+  "role": "M02",
+  "title": "[V27] M02 refusal calibration abstention band handoff to M06 readback",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "8ee16510ff935c2b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M02-M02-REFUSAL-CALIBRATION-AB-48421b3a"
+}
