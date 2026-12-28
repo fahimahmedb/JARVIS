@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-28T08:13:47.386421+00:00",
+  "timestamp_utc": "2026-12-28T08:19:27.376615+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 5 days, 20 hours, 59 minutes",
+  "uptime": "up 9 weeks, 5 days, 21 hours, 5 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 6676752,
+    "MemAvailable": 7443156,
     "SwapTotal": 4194300,
-    "SwapFree": 2327904
+    "SwapFree": 2313288
   },
   "disk_root": "/dev/sda1       142G  111G   31G  79% /",
   "systemd_units": [
@@ -53,18 +53,6 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-805e07eb0b8b.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-relay-880b748c57ee.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "●",
       "load": "jarvis-relay-bdc78221e0b5.service",
       "active": "loaded",
@@ -81,12 +69,6 @@
       "load": "jarvis-relay-cf56b9783673.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-relay-faa456fdeafb.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "jarvis-roadmap-audit.service",
@@ -107,18 +89,6 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-805e07eb0b8b.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
-      "unit": "jarvis-sbx-880b748c57ee.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "●",
       "load": "jarvis-sbx-bdc78221e0b5.service",
       "active": "loaded",
@@ -135,12 +105,6 @@
       "load": "jarvis-sbx-cf56b9783673.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-sbx-faa456fdeafb.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "jarvis-vultr-watchdog.service",
