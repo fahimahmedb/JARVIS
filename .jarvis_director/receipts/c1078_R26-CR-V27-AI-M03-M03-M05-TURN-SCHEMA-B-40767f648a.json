@@ -1,0 +1,18 @@
+{
+  "id": "R26-CR-V27-AI-M03-M03-M05-TURN-SCHEMA-B-40767f648a",
+  "role": "M03",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] Conversation turn schema-boundary rejection preserves cockpit confirmation binding",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1647e294d4b826f3b317417a35288d809737f060",
+  "verify_proof_sha": "c0cafc470752da7e",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-V27-AI-M03-M03-M05-TURN-SCHEMA-B-40767f648a"
+}
