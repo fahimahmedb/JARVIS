@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M05-M05-MOBILE-CONFIRM-DOUBLE-6d906135",
+  "role": "M05",
+  "title": "[V27] Mobile confirm double-tap debounce with receipt digest readback",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "9f7b5aad664598b8",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M05-M05-MOBILE-CONFIRM-DOUBLE-6d906135"
+}
