@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M02-M02-PARAPHRASE-REFUSAL-TRA-8f2bc37b",
+  "role": "M02",
+  "title": "[V27] Paraphrase refusal transfer baseline exact counts",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "11f2de26ab3c9316",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 1,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M02-M02-PARAPHRASE-REFUSAL-TRA-8f2bc37b"
+}
