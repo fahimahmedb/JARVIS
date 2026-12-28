@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-D-M05-WORKSHOP-TRIAL-BLOCKED-REASON",
+  "role": "M05",
+  "title": "Affichage du motif de blocage d'un essai atelier",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "70ea63553e596b8b684aa68582c129e41ea12b55",
+  "verify_proof_sha": "fb118f568c797afb",
+  "maturity": "Construit",
+  "target_functions": [
+    "F19",
+    "F27"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1077,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1077:JARVIS:OWNER-20261227-D-M05-WORKSHOP-TRIAL-BLOCKED-REASON"
+}
