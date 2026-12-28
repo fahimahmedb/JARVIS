@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-M05-COCKPIT-PARAPHRASE-688d1e8a",
+  "role": "M03",
+  "title": "[V27] Cockpit confirm paraphrase transfer baseline for M03->M05",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "9e6b2340445334a3a1ce8de34c295b2024cb3f96",
+  "verify_proof_sha": "547e401c4888d33c",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F05"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:V27-AI-M03-M03-M05-COCKPIT-PARAPHRASE-688d1e8a"
+}
