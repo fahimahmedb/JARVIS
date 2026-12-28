@@ -1,0 +1,19 @@
+{
+  "id": "OWNER-20261227-G-M02-PILOT-REFERENCE-CANDIDATE-DEVIATION",
+  "role": "M02",
+  "title": "Restitution des écarts entre candidat et référence du pilote",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "631367edd514c0bc2f2c27147369a21398ef07b3",
+  "verify_proof_sha": "56b4efdd9a07e885",
+  "maturity": "Construit",
+  "target_functions": [
+    "F03",
+    "F29"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1076,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1076:JARVIS:OWNER-20261227-G-M02-PILOT-REFERENCE-CANDIDATE-DEVIATION"
+}
