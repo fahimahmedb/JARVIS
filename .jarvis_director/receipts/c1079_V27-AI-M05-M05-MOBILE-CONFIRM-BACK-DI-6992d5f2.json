@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M05-M05-MOBILE-CONFIRM-BACK-DI-6992d5f2",
+  "role": "M05",
+  "title": "[V27] Mobile confirm back-dismissal focus restore gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "1756b13fc473a895",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M05-M05-MOBILE-CONFIRM-BACK-DI-6992d5f2"
+}
