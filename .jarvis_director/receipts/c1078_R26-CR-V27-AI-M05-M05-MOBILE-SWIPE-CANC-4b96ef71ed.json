@@ -1,0 +1,19 @@
+{
+  "id": "R26-CR-V27-AI-M05-M05-MOBILE-SWIPE-CANC-4b96ef71ed",
+  "role": "M05",
+  "title": "[RECOVERY_CODE_REPAIR] [V27] M05 mobile confirm sheet swipe-dismiss cancels without commit and restores trigger focus",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "1647e294d4b826f3b317417a35288d809737f060",
+  "verify_proof_sha": "90b00e8455c01540",
+  "maturity": "Construit",
+  "target_functions": [
+    "F05",
+    "F06"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:R26-CR-V27-AI-M05-M05-MOBILE-SWIPE-CANC-4b96ef71ed"
+}
