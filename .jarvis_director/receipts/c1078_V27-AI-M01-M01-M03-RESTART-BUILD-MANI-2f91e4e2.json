@@ -1,0 +1,18 @@
+{
+  "id": "V27-AI-M01-M01-M03-RESTART-BUILD-MANI-2f91e4e2",
+  "role": "M01",
+  "title": "[V27] Gate M03 conversation restart on M01 paired build manifest drift",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "20a22f0ddb55e20b",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02"
+  ],
+  "qualification_tier": "FREE_ONLY",
+  "rounds": 3,
+  "cycle": 1078,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1078:JARVIS:V27-AI-M01-M01-M03-RESTART-BUILD-MANI-2f91e4e2"
+}
