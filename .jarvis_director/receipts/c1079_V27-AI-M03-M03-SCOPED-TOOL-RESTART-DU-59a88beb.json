@@ -1,0 +1,19 @@
+{
+  "id": "V27-AI-M03-M03-SCOPED-TOOL-RESTART-DU-59a88beb",
+  "role": "M03",
+  "title": "[V27] Scoped tool restart duplicate completion schema-boundary idempotency gate",
+  "verdict": "QUALIFIED",
+  "target_repo": "JARVIS",
+  "base_sha": "15d4de106742ef827a3e96a52aaaa4002078ef52",
+  "verify_proof_sha": "979edf6718586f81",
+  "maturity": "Construit",
+  "target_functions": [
+    "F02",
+    "F04"
+  ],
+  "qualification_tier": "PAID_PRO",
+  "rounds": 1,
+  "cycle": 1079,
+  "qualification_scope": "ISOLATED_CANDIDATE",
+  "ticket": "1079:JARVIS:V27-AI-M03-M03-SCOPED-TOOL-RESTART-DU-59a88beb"
+}
