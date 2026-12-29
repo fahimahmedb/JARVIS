@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-29T18:09:11.132079+00:00",
+  "timestamp_utc": "2026-12-29T18:14:12.396453+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 6 hours, 55 minutes",
+  "uptime": "up 10 weeks, 7 hours, 0 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 6490244,
+    "MemAvailable": 6369700,
     "SwapTotal": 4194300,
     "SwapFree": 1879572
   },
@@ -138,12 +138,6 @@
     },
     {
       "unit": "user-runtime-dir@987.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "exited"
-    },
-    {
-      "unit": "user-runtime-dir@988.service",
       "load": "loaded",
       "active": "active",
       "sub": "exited"
