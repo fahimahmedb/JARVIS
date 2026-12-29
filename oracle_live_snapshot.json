@@ -1,20 +1,20 @@
 {
-  "timestamp_utc": "2026-12-29T01:57:16.638382+00:00",
+  "timestamp_utc": "2026-12-29T02:02:26.637902+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 9 weeks, 6 days, 14 hours, 43 minutes",
+  "uptime": "up 9 weeks, 6 days, 14 hours, 48 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 5792152,
+    "MemAvailable": 4936548,
     "SwapTotal": 4194300,
-    "SwapFree": 344960
+    "SwapFree": 284896
   },
   "disk_root": "/dev/sda1       142G  127G   15G  90% /",
   "systemd_units": [
     {
       "unit": "jarvis-archive-retention.service",
       "load": "loaded",
-      "active": "inactive",
-      "sub": "dead"
+      "active": "activating",
+      "sub": "start"
     },
     {
       "unit": "jarvis-b-queue.service",
