@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-29T20:33:26.710902+00:00",
+  "timestamp_utc": "2026-12-29T20:38:46.730520+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 9 hours, 19 minutes",
+  "uptime": "up 10 weeks, 9 hours, 24 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 8919148,
+    "MemAvailable": 9173904,
     "SwapTotal": 4194300,
-    "SwapFree": 2061852
+    "SwapFree": 2061904
   },
   "disk_root": "/dev/sda1       142G  129G   13G  91% /",
   "systemd_units": [
@@ -77,12 +77,6 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-d16f04fed754.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-roadmap-audit.service",
       "load": "loaded",
       "active": "inactive",
@@ -117,12 +111,6 @@
       "load": "jarvis-sbx-cf56b9783673.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-sbx-d16f04fed754.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "jarvis-vultr-watchdog.service",
