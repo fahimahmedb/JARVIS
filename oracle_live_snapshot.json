@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-29T19:40:42.628433+00:00",
+  "timestamp_utc": "2026-12-29T19:45:50.924026+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 8 hours, 26 minutes",
+  "uptime": "up 10 weeks, 8 hours, 31 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 8830168,
+    "MemAvailable": 8171836,
     "SwapTotal": 4194300,
-    "SwapFree": 1895972
+    "SwapFree": 1928896
   },
   "disk_root": "/dev/sda1       142G  128G   14G  91% /",
   "systemd_units": [
@@ -41,6 +41,12 @@
       "sub": "running"
     },
     {
+      "unit": "jarvis-relay-05bc97064cd1.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "●",
       "load": "jarvis-relay-1f6456214ad9.service",
       "active": "loaded",
@@ -51,6 +57,12 @@
       "load": "jarvis-relay-27f8b7bdba30.service",
       "active": "loaded",
       "sub": "failed"
+    },
+    {
+      "unit": "jarvis-relay-499d49eb8166.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
     },
     {
       "unit": "jarvis-relay-4df859d59843.service",
@@ -95,16 +107,34 @@
       "sub": "failed"
     },
     {
+      "unit": "jarvis-relay-d4d324b5436c.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "jarvis-roadmap-audit.service",
       "load": "loaded",
       "active": "inactive",
       "sub": "dead"
     },
     {
+      "unit": "jarvis-sbx-05bc97064cd1.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "●",
       "load": "jarvis-sbx-1f6456214ad9.service",
       "active": "loaded",
       "sub": "failed"
+    },
+    {
+      "unit": "jarvis-sbx-499d49eb8166.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
     },
     {
       "unit": "jarvis-sbx-4df859d59843.service",
@@ -149,6 +179,12 @@
       "sub": "failed"
     },
     {
+      "unit": "jarvis-sbx-d4d324b5436c.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "jarvis-vultr-watchdog.service",
       "load": "loaded",
       "active": "inactive",
@@ -174,6 +210,12 @@
     },
     {
       "unit": "user-runtime-dir@987.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "exited"
+    },
+    {
+      "unit": "user-runtime-dir@988.service",
       "load": "loaded",
       "active": "active",
       "sub": "exited"
