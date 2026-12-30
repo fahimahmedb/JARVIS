@@ -1,20 +1,20 @@
 {
-  "timestamp_utc": "2026-12-30T02:01:57.294279+00:00",
+  "timestamp_utc": "2026-12-30T02:07:00.168832+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 14 hours, 47 minutes",
+  "uptime": "up 10 weeks, 14 hours, 52 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 8145540,
+    "MemAvailable": 8607680,
     "SwapTotal": 4194300,
-    "SwapFree": 1557056
+    "SwapFree": 1517180
   },
   "disk_root": "/dev/sda1       142G  129G   14G  91% /",
   "systemd_units": [
     {
       "unit": "jarvis-archive-retention.service",
       "load": "loaded",
-      "active": "activating",
-      "sub": "start"
+      "active": "inactive",
+      "sub": "dead"
     },
     {
       "unit": "jarvis-b-queue.service",
@@ -53,12 +53,6 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-relay-296c194ee7e7.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-relay-3ef6a62bc97d.service",
       "load": "loaded",
       "active": "active",
@@ -75,12 +69,6 @@
       "load": "jarvis-relay-bdc78221e0b5.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-relay-c10c8132e8e9.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "●",
@@ -107,12 +95,6 @@
       "sub": "failed"
     },
     {
-      "unit": "jarvis-sbx-296c194ee7e7.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
-    },
-    {
       "unit": "jarvis-sbx-3ef6a62bc97d.service",
       "load": "loaded",
       "active": "active",
@@ -129,12 +111,6 @@
       "load": "jarvis-sbx-bdc78221e0b5.service",
       "active": "loaded",
       "sub": "failed"
-    },
-    {
-      "unit": "jarvis-sbx-c10c8132e8e9.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "running"
     },
     {
       "unit": "●",
@@ -168,6 +144,12 @@
     },
     {
       "unit": "user-runtime-dir@1002.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "exited"
+    },
+    {
+      "unit": "user-runtime-dir@988.service",
       "load": "loaded",
       "active": "active",
       "sub": "exited"
