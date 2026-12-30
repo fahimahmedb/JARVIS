@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-30T07:28:46.738128+00:00",
+  "timestamp_utc": "2026-12-30T07:33:56.642047+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 20 hours, 14 minutes",
+  "uptime": "up 10 weeks, 20 hours, 19 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9500116,
+    "MemAvailable": 9507772,
     "SwapTotal": 4194300,
-    "SwapFree": 1441832
+    "SwapFree": 1441856
   },
   "disk_root": "/dev/sda1       142G   63G   79G  45% /",
   "systemd_units": [
@@ -79,8 +79,8 @@
     {
       "unit": "jarvis-roadmap-audit.service",
       "load": "loaded",
-      "active": "inactive",
-      "sub": "dead"
+      "active": "activating",
+      "sub": "start"
     },
     {
       "unit": "●",
