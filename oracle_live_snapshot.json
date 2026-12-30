@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-30T00:40:27.341111+00:00",
+  "timestamp_utc": "2026-12-30T00:45:34.348039+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 13 hours, 26 minutes",
+  "uptime": "up 10 weeks, 13 hours, 31 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 8876040,
+    "MemAvailable": 8895060,
     "SwapTotal": 4194300,
-    "SwapFree": 2098736
+    "SwapFree": 2095368
   },
   "disk_root": "/dev/sda1       142G  131G   12G  92% /",
   "systemd_units": [
@@ -132,12 +132,6 @@
     },
     {
       "unit": "user-runtime-dir@1002.service",
-      "load": "loaded",
-      "active": "active",
-      "sub": "exited"
-    },
-    {
-      "unit": "user-runtime-dir@988.service",
       "load": "loaded",
       "active": "active",
       "sub": "exited"
