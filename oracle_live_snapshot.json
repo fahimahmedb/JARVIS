@@ -1,14 +1,14 @@
 {
-  "timestamp_utc": "2026-12-30T10:48:16.770141+00:00",
+  "timestamp_utc": "2026-12-30T10:53:23.689268+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 23 hours, 34 minutes",
+  "uptime": "up 10 weeks, 23 hours, 39 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9370380,
+    "MemAvailable": 9116504,
     "SwapTotal": 4194300,
-    "SwapFree": 1758236
+    "SwapFree": 1784236
   },
-  "disk_root": "/dev/sda1       142G   63G   79G  45% /",
+  "disk_root": "/dev/sda1       142G   64G   79G  45% /",
   "systemd_units": [
     {
       "unit": "jarvis-archive-retention.service",
@@ -77,6 +77,12 @@
       "sub": "failed"
     },
     {
+      "unit": "jarvis-relay-d802a3a5c8e7.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "jarvis-roadmap-audit.service",
       "load": "loaded",
       "active": "inactive",
@@ -113,6 +119,12 @@
       "sub": "failed"
     },
     {
+      "unit": "jarvis-sbx-d802a3a5c8e7.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running"
+    },
+    {
       "unit": "jarvis-vultr-watchdog.service",
       "load": "loaded",
       "active": "inactive",
@@ -138,6 +150,12 @@
     },
     {
       "unit": "user-runtime-dir@987.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "exited"
+    },
+    {
+      "unit": "user-runtime-dir@988.service",
       "load": "loaded",
       "active": "active",
       "sub": "exited"
