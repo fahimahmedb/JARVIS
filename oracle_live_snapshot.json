@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2026-12-31T02:01:26.700941+00:00",
+  "timestamp_utc": "2026-12-31T02:06:34.773381+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 1 day, 14 hours, 47 minutes",
+  "uptime": "up 10 weeks, 1 day, 14 hours, 52 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9510544,
+    "MemAvailable": 9439144,
     "SwapTotal": 4194300,
-    "SwapFree": 1836328
+    "SwapFree": 1836332
   },
   "disk_root": "/dev/sda1       142G   64G   79G  45% /",
   "systemd_units": [
@@ -25,8 +25,8 @@
     {
       "unit": "jarvis-b-watchdog.service",
       "load": "loaded",
-      "active": "activating",
-      "sub": "start"
+      "active": "inactive",
+      "sub": "dead"
     },
     {
       "unit": "jarvis-director.service",
