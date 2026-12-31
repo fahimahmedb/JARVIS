@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-30T23:54:26.643105+00:00",
+  "timestamp_utc": "2026-12-31T00:00:24.735310+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 1 day, 12 hours, 40 minutes",
+  "uptime": "up 10 weeks, 1 day, 12 hours, 46 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9513460,
+    "MemAvailable": 9517100,
     "SwapTotal": 4194300,
     "SwapFree": 1832672
   },
@@ -25,8 +25,8 @@
     {
       "unit": "jarvis-b-watchdog.service",
       "load": "loaded",
-      "active": "inactive",
-      "sub": "dead"
+      "active": "activating",
+      "sub": "start"
     },
     {
       "unit": "jarvis-director.service",
