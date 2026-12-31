@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-31T15:30:26.665816+00:00",
+  "timestamp_utc": "2026-12-31T15:35:46.749504+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 2 days, 4 hours, 16 minutes",
+  "uptime": "up 10 weeks, 2 days, 4 hours, 21 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9402800,
+    "MemAvailable": 9508484,
     "SwapTotal": 4194300,
     "SwapFree": 1836816
   },
@@ -13,8 +13,8 @@
     {
       "unit": "jarvis-archive-retention.service",
       "load": "loaded",
-      "active": "activating",
-      "sub": "start"
+      "active": "inactive",
+      "sub": "dead"
     },
     {
       "unit": "jarvis-b-queue.service",
@@ -25,8 +25,8 @@
     {
       "unit": "jarvis-b-watchdog.service",
       "load": "loaded",
-      "active": "inactive",
-      "sub": "dead"
+      "active": "activating",
+      "sub": "start"
     },
     {
       "unit": "jarvis-director.service",
@@ -79,8 +79,8 @@
     {
       "unit": "jarvis-roadmap-audit.service",
       "load": "loaded",
-      "active": "inactive",
-      "sub": "dead"
+      "active": "activating",
+      "sub": "start"
     },
     {
       "unit": "●",
