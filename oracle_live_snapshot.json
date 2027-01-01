@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2027-01-01T06:17:01.701119+00:00",
+  "timestamp_utc": "2027-01-01T06:22:06.780894+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 2 days, 19 hours, 2 minutes",
+  "uptime": "up 10 weeks, 2 days, 19 hours, 8 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9493192,
+    "MemAvailable": 9486764,
     "SwapTotal": 4194300,
     "SwapFree": 1837208
   },
@@ -79,8 +79,8 @@
     {
       "unit": "jarvis-roadmap-audit.service",
       "load": "loaded",
-      "active": "inactive",
-      "sub": "dead"
+      "active": "activating",
+      "sub": "start"
     },
     {
       "unit": "●",
@@ -115,8 +115,8 @@
     {
       "unit": "jarvis-vultr-watchdog.service",
       "load": "loaded",
-      "active": "activating",
-      "sub": "start"
+      "active": "inactive",
+      "sub": "dead"
     },
     {
       "unit": "systemd-tmpfiles-clean.service",
