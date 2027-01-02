@@ -1,12 +1,12 @@
 {
-  "timestamp_utc": "2027-01-02T11:19:46.741701+00:00",
+  "timestamp_utc": "2027-01-02T11:24:51.666715+00:00",
   "hostname": "quant-p0-targer",
-  "uptime": "up 10 weeks, 4 days, 5 minutes",
+  "uptime": "up 10 weeks, 4 days, 10 minutes",
   "mem_kib": {
     "MemTotal": 12211460,
-    "MemAvailable": 9489624,
+    "MemAvailable": 9484572,
     "SwapTotal": 4194300,
-    "SwapFree": 1837688
+    "SwapFree": 1837692
   },
   "disk_root": "/dev/sda1       142G   64G   79G  45% /",
   "systemd_units": [
